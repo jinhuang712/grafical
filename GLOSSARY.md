@@ -100,6 +100,21 @@ Checked against `src/layout/` and `src/render/` on 2026-11-04.
 - **Step:** a node is placed some steps from another node.
 - **Number:** what an edge carries as part of a process.
 
+## How a feature is weighed
+
+- **Class:** how much a feature matters to the product, which the owner gives it.
+  - Lost name: *Kano category*.
+- **Must have:** a feature without which the product does not stand.
+  - Lost name: *must-be*.
+- **Magical:** a feature that changes what the product can be.
+  - Lost name: *attractive*.
+- **Better to have:** a feature that makes the product better, while the product works without it.
+  - Lost name: *one-dimensional*.
+- **Invalid:** a feature whose presence makes no difference.
+  - Lost name: *indifferent*.
+- **Better not to have:** a feature whose presence makes the product worse.
+  - Lost name: *reverse*.
+
 ## The benchmarks
 
 - **Routing case:** a small diagram in `bench/routes/` that tests one standard of a good route.

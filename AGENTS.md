@@ -54,6 +54,7 @@ Then it scans `plan/TODO.md`.
 - [WHEN]  the owner says something a document contradicts: say so before you act.
 - [WHEN]  you find a contradiction: tell the owner and pick no side.
 - [WHEN]  you make a choice that closes a fork: write its decision at once.
+- [WHEN]  a feature is agreed: propose its class in FEATURES and let the owner confirm it.
 - [WHEN]  something cannot be done now: add it to the open items at once.
 - [WHEN]  the documents and the code disagree: tell the owner and let the owner decide.
 - [WHEN]  other developers build on the project: say it may need a wiki and let the owner pick its form.

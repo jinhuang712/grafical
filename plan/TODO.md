@@ -19,13 +19,6 @@
 - found: cleaning the core documents, 2026-11-11.
 - next: the owner says whether a warning is a fact or a judgement, and the documents follow.
 
-### [P2][DISCUSSION] Whether a new fact must measurably help before it stays
-
-- description: The proposal's risk of a growing vocabulary says each new fact stays only if it measurably helps. CP3.7: Steering proven keeps three facts that no picture has shown to help, and CP2 adds dashed frames, stacked bars and notes anywhere with no model run.
-- created: 2026-11-11
-- found: cleaning the core documents, 2026-11-11.
-- next: the owner says whether the proposal or the practice changes.
-
 ### [P2][ISSUE] The test of the help's examples missed an example in an old form
 
 - description: The help page of `group --copy` showed `grafical group copy ha.grafical zone-a zone-b`, a form that no longer exists, and the test that holds every example to name its file first did not catch it. The example now reads `grafical -f ha.grafical group --copy zone-a zone-b`.
