@@ -418,6 +418,11 @@ Example:
   grafical node set cloud.grafical web,api --group vpc
 `,
   },
+  "group move": {
+    about: `Move groups, each with its inner groups, as one block in every layer they span.
+Several groups keep the order given: group move c,a,b --first puts c, a and b first,
+in that order, among what lies beside them.`,
+  },
   "group copy": {
     about: `Copy a group: a second zone, region or shard in one command. The copy holds its
 inner groups, its nodes and the edges between them, every id with --suffix, and sits
@@ -457,7 +462,7 @@ When to use:
   - Layers suit an architecture whose tiers each belong to someone.
 
 Good to know:
-  - Column lanes run left to right in the order they were made.
+  - Lanes keep the order they were made in until lane move changes it.
   - A group lies inside one lane. An edge may end at a lane.
 
 Limits:
@@ -469,6 +474,11 @@ Example:
 `,
   },
 
+  "lane move": {
+    about: `Move lanes. Several lanes keep the order given: lane move qa,dev --first puts qa
+and dev first, in that order. A lane that runs as layers takes its layers with it, as
+one block.`,
+  },
   "column set": {
     about: `Make columns, or change them: guides that nodes follow beside their layers. Every
 node of a column sits left of every node of the next column, in every layer. Nothing

@@ -204,7 +204,7 @@ const SPECS = {
     like: LIKE_NODE,
     ...own("group"),
   }),
-  "group.move": many(ID, { before: ID, after: ID }),
+  "group.move": many(ID, PLACE),
   "group.copy": one(
     {
       id: ID,
@@ -219,6 +219,7 @@ const SPECS = {
   ),
   "group.remove": many(ID, { out: z.boolean() }),
   "lane.set": many(ID, { label: TEXT, style: STYLE, like: LIKE_NODE, ...own("lane") }),
+  "lane.move": many(ID, PLACE),
   "lane.remove": many(ID, {}),
   "column.set": many(ID, { style: STYLE, ...own("column"), ...PLACE }),
   "column.move": many(ID, PLACE),

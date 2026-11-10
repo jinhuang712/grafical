@@ -64,6 +64,7 @@ import {
   FORMAT_VERSION,
   type Group,
   type LabelAlign,
+  type Lane,
   type Layer,
   type LayerLook,
   type Legend,
@@ -1783,49 +1784,145 @@ function mergeNodes(s: State, op: OpOf<"node.merge">, i: number): OpError[] {
   return [];
 }
 
-/** Puts a group's borders, its inner groups' too, before or after another group's, in every layer they share. */
-function orderGroup(s: State, id: string, place: Place, i: number): OpError[] {
+/** The place a move gives: exactly one of first, last, before and after. */
+function onePlace(op: Place, i: number): OpError[] {
+  const set = POSITION_FIELDS.filter((f) => op[f] !== undefined && op[f] !== false);
+  if (set.length > 1) return [conflicting(i, [...set])];
+  if (set.length === 0) return [missingField("first,last,before,after", i)];
+  return [];
+}
+
+/**
+ * Where a block of a layer's members goes among the rest: before the first or after the last of those `anchor` takes,
+ * or first or last among those `scope` takes, or where the block stood when the place names none of the rest.
+ */
+function blockAt<T>(
+  all: readonly T[],
+  block: readonly T[],
+  rest: readonly T[],
+  op: Place,
+  anchor: ((x: T) => boolean) | undefined,
+  scope: (x: T) => boolean,
+): number {
+  const stood = all.findIndex((x) => block.includes(x));
+  const named = anchor ?? scope;
+  if (!rest.some(named)) return stood;
+  if (op.first === true || op.before !== undefined) return rest.findIndex(named);
+  return rest.findLastIndex(named) + 1;
+}
+
+/**
+ * Puts groups, each with its inner groups, as one block in the order given: before or after another group, or first or
+ * last among the groups and nodes beside them, in every layer they span (specs/decisions, "Every region that has an
+ * order moves by the same four places").
+ */
+function moveGroups(s: State, op: OpOf<"group.move">, i: number): OpError[] {
   const d = s.d;
   const groups = d.groups ?? [];
-  if (!groups.some((g) => g.id === id)) return [unknownGroup(d, id, i, "id")];
-  const set: string[] = [];
-  if (place.before !== undefined) set.push("before");
-  if (place.after !== undefined) set.push("after");
-  if (set.length !== 1) {
-    if (set.length > 1) return [conflicting(i, set)];
+  const placeErrors = onePlace(op, i);
+  if (placeErrors.length > 0) return placeErrors;
+  for (const id of op.ids) {
+    if (!groups.some((g) => g.id === id)) return [unknownGroup(d, id, i, "id")];
+  }
+  const ref = op.before ?? op.after;
+  const field = op.before !== undefined ? "before" : "after";
+  if (ref !== undefined && !groups.some((g) => g.id === ref))
+    return [unknownGroup(d, ref, i, field)];
+  const spans = (id: string) => (l: Layer) => l.nodes.some((n) => inGroup(d, n, id));
+  // A group's borders are its own and its inner groups' (specs/decisions, "Every layered diagram type"), so a group
+  // cannot go beside itself or a group around or inside it, and no group of one move holds another.
+  for (const [k, id] of op.ids.entries()) {
+    const held = op.ids.find((x, m) => m !== k && (x === id || groupChain(d, id).includes(x)));
+    if (held !== undefined) {
+      return [{ code: "bad-reference", index: i, field: "id", found: held, facts: { group: id } }];
+    }
+    if (ref === undefined) continue;
+    if (groupChain(d, id).includes(ref) || groupChain(d, ref).includes(id)) {
+      return [{ code: "bad-reference", index: i, field, found: ref, facts: { group: id } }];
+    }
+    if (!d.layers.some((l) => spans(id)(l) && spans(ref)(l))) {
+      return [{ code: "no-shared-layer", index: i, field, found: ref, facts: { group: id } }];
+    }
+  }
+  // First and last are among what lies in the same group: the group around the moved ones, or the whole layer.
+  const around = groups.find((g) => g.id === op.ids[0])?.in;
+  const stray = op.ids.find((id) => groups.find((g) => g.id === id)?.in !== around);
+  if (ref === undefined && stray !== undefined) {
     return [
-      {
-        code: "missing-field",
-        index: i,
-        field: "place",
-        found: "",
-        facts: { allowed: ["before", "after"] },
-      },
+      { code: "bad-reference", index: i, field: "id", found: stray, facts: { group: stray } },
     ];
   }
-  const other = (place.before ?? place.after) as string;
-  const field = place.before !== undefined ? "before" : "after";
-  if (!groups.some((g) => g.id === other)) return [unknownGroup(d, other, i, field)];
-  // A group's borders are its own and its inner groups' (specs/decisions, "Every layered diagram type"), so a group cannot
-  // go beside itself or a group around or inside it.
-  if (groupChain(d, id).includes(other) || groupChain(d, other).includes(id)) {
-    return [{ code: "bad-reference", index: i, field, found: other, facts: { group: id } }];
-  }
-  const ours = (n: DiagramNode) => inGroup(d, n, id);
-  const theirs = (n: DiagramNode) => inGroup(d, n, other);
-  let shared = false;
+  const scope = (n: DiagramNode) => around === undefined || inGroup(d, n, around);
+  const anchor = ref === undefined ? undefined : (n: DiagramNode) => inGroup(d, n, ref);
   for (const l of d.layers) {
-    const mine = l.nodes.filter(ours);
-    if (mine.length === 0 || !l.nodes.some(theirs)) continue;
-    shared = true;
-    const rest = l.nodes.filter((n) => !ours(n));
-    const at = place.before !== undefined ? rest.findIndex(theirs) : rest.findLastIndex(theirs) + 1;
-    const next = [...rest.slice(0, at), ...mine, ...rest.slice(at)];
-    if (next.some((n, k) => n !== l.nodes[k])) touch(s, ...mine.map((n) => n.id));
+    const block = op.ids.flatMap((id) => l.nodes.filter((n) => inGroup(d, n, id)));
+    if (block.length === 0) continue;
+    const rest = l.nodes.filter((n) => !block.includes(n));
+    const at = blockAt(l.nodes, block, rest, op, anchor, scope);
+    const next = [...rest.slice(0, at), ...block, ...rest.slice(at)];
+    if (next.some((n, k) => n !== l.nodes[k])) touch(s, ...block.map((n) => n.id));
     l.nodes = next;
   }
-  if (!shared) {
-    return [{ code: "no-shared-layer", index: i, field, found: other, facts: { group: id } }];
+  return [];
+}
+
+/**
+ * Puts lanes in the order given: first or last, or before or after another lane. Lanes that run as columns order every
+ * layer by it, and the layers of lanes that run as layers move with their lane as one block (specs/decisions, "Every
+ * region that has an order moves by the same four places").
+ */
+function moveLanes(s: State, op: OpOf<"lane.move">, i: number): OpError[] {
+  const d = s.d;
+  const lanes = d.lanes ?? [];
+  const placeErrors = onePlace(op, i);
+  if (placeErrors.length > 0) return placeErrors;
+  for (const id of op.ids) {
+    if (!lanes.some((x) => x.id === id)) return [unknownLane(d, id, i, "id")];
+  }
+  for (const [k, id] of op.ids.entries()) {
+    if (op.ids.indexOf(id) !== k) {
+      return [{ code: "bad-reference", index: i, field: "id", found: id, facts: { lane: id } }];
+    }
+  }
+  const ref = op.before ?? op.after;
+  const field = op.before !== undefined ? "before" : "after";
+  if (ref !== undefined) {
+    if (op.ids.includes(ref)) {
+      return [{ code: "bad-reference", index: i, field, found: ref, facts: { lane: ref } }];
+    }
+    if (!lanes.some((x) => x.id === ref)) return [unknownLane(d, ref, i, field)];
+  }
+  const moved = op.ids.map((id) => lanes.find((x) => x.id === id) as Lane);
+  const others = lanes.filter((x) => !op.ids.includes(x.id));
+  const at = blockAt(
+    lanes,
+    moved,
+    others,
+    op,
+    ref === undefined ? undefined : (x) => x.id === ref,
+    () => true,
+  );
+  const next = [...others.slice(0, at), ...moved, ...others.slice(at)];
+  if (next.some((x, k) => x !== lanes[k])) {
+    d.lanes = next;
+    touch(s, ...op.ids);
+  }
+  if (laneRun(d) !== "layers") return [];
+  const block = op.ids.flatMap((id) => d.layers.filter((l) => l.lane === id));
+  if (block.length === 0) return [];
+  const rest = d.layers.filter((l) => !block.includes(l));
+  const layerAt = blockAt(
+    d.layers,
+    block,
+    rest,
+    op,
+    ref === undefined ? undefined : (l) => l.lane === ref,
+    (l) => l.lane !== undefined,
+  );
+  const layers = [...rest.slice(0, layerAt), ...block, ...rest.slice(layerAt)];
+  if (layers.some((l, k) => l !== d.layers[k])) {
+    d.layers = layers;
+    touch(s, ...block.map((l) => l.id));
   }
   return [];
 }
@@ -3073,20 +3170,12 @@ const RUNS: { [N in Op["op"]]: Run<N> } = {
     return [];
   }),
   "group.set": groupSet,
-  // Groups go beside a group in turn, as layers do: the first where it is told, each next after the one before.
-  "group.move": (s, op, i) => {
-    for (const [k, id] of op.ids.entries()) {
-      const place: Place =
-        k > 0 ? { after: op.ids[k - 1] } : { before: op.before, after: op.after };
-      const errors = orderGroup(s, id, place, i);
-      if (errors.length > 0) return errors;
-    }
-    return [];
-  },
+  "group.move": moveGroups,
   "group.copy": copyGroup,
   "group.remove": (s, op, i) =>
     each((x, id, k) => removeGroup(x, id, op.out === true, k))(s, op, i),
   "lane.set": laneSet,
+  "lane.move": moveLanes,
   "lane.remove": each(removeLane),
   "column.set": columnSet,
   "column.move": inTurn(moveColumn),

@@ -275,15 +275,19 @@ function diffOps(before: Diagram | null, after: Diagram): Op[] {
   const aGroups = (a.groups ?? []) as Group[];
   const bLanes = new Map((b.lanes ?? []).map((x) => [x.id, x]));
   const aLanes = (a.lanes ?? []) as Lane[];
-  // Groups and lanes out of creation order are removed and added again.
+  // Groups out of creation order are removed and added again. Lanes stay, and `lane --move` puts them in their new
+  // order (specs/decisions, "Every region that has an order moves by the same four places").
   const keptGroups = keptStart(
     [...bGroups.keys()],
     aGroups.map((g) => g.id),
   );
-  const keptLanes = keptStart(
-    [...bLanes.keys()],
-    aLanes.map((x) => x.id),
-  );
+  const keptLanes = new Set(aLanes.map((x) => x.id).filter((x) => bLanes.has(x)));
+  const lanesReordered =
+    [...bLanes.keys()].filter((x) => keptLanes.has(x)).join("\u0000") !==
+    aLanes
+      .map((x) => x.id)
+      .filter((x) => keptLanes.has(x))
+      .join("\u0000");
   const goneGroups = [...bGroups.keys()].filter((g) => !keptGroups.has(g));
   const goneLanes = [...bLanes.keys()].filter((x) => !keptLanes.has(x));
   // Columns (specs/decisions, "Columns beside layers") keep their order the same way: those out of step go and come back.
@@ -569,7 +573,8 @@ function diffOps(before: Diagram | null, after: Diagram): Op[] {
     const lanesChange =
       [...aN].some(([id, { node }]) => node.lane !== laneNow(id)) ||
       a.layers.some((l) => l.lane !== laneKept(laneOfLayer.get(l.id))) ||
-      (layersMove && layered.length > 0);
+      (layersMove && layered.length > 0) ||
+      lanesReordered;
     if (lanesChange && layered.length + laned.length > 0) {
       if (layered.length > 0)
         ops.push({ op: "layer.set", ids: layered.map((l) => l.id), lane: RESET });
@@ -790,6 +795,24 @@ function diffOps(before: Diagram | null, after: Diagram): Op[] {
         ...ownFlags("lane", undefined, x),
       });
     else if (x.label !== was.label) ops.push({ op: "lane.set", ids: [x.id], label: x.label });
+  }
+  // Lanes in their new order, while none holds a member whose place the move would change: every member left them
+  // above when the kept lanes changed order, and a new lane has none yet.
+  {
+    const now = [...[...bLanes.keys()].filter((x) => keptLanes.has(x))];
+    for (const x of aLanes) if (!keptLanes.has(x.id)) now.push(x.id);
+    const want = aLanes.map((x) => x.id);
+    // A kept lane moves only when the kept lanes changed order, so that one still holding members never moves.
+    const still = lanesReordered ? lcs(now, want) : keptLanes;
+    want.forEach((id, k) => {
+      if (still.has(id)) return;
+      const prev = want[k - 1];
+      ops.push(
+        prev === undefined
+          ? { op: "lane.move", ids: [id], first: true }
+          : { op: "lane.move", ids: [id], after: prev },
+      );
+    });
   }
   const columnLeave: string[] = [];
   const columnJoin = new Map<string, string[]>();

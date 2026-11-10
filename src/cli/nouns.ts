@@ -231,12 +231,9 @@ const VERBS: Verb[] = [
   {
     noun: "group",
     verb: "move",
-    about: "place groups beside a group, in the order given",
+    about: "move groups, in the order given",
     args: [IDS("the groups, comma-separated")],
-    flags: [
-      ["--before <group>", "before this group"],
-      ["--after <group>", "after this group"],
-    ],
+    flags: place("group", "of what lies beside them"),
   },
   {
     noun: "group",
@@ -270,6 +267,13 @@ const VERBS: Verb[] = [
     about: "make lanes, or change them; layers or nodes lie in one with --lane",
     args: [IDS("the lanes, comma-separated")],
     flags: [["--label <text>", "who owns what lies in it"], STYLE, like("lane")],
+  },
+  {
+    noun: "lane",
+    verb: "move",
+    about: "move lanes, in the order given",
+    args: [IDS("the lanes, comma-separated")],
+    flags: place("lane", "of the lanes"),
   },
   {
     noun: "lane",
