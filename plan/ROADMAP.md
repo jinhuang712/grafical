@@ -1,6 +1,6 @@
 # Roadmap
 
-**Current checkpoint:** [CP2: Drawing more](#cp2-drawing-more). The work now is [CP2.5: Nodes](#cp25-nodes), then [CP2.6: Regions](#cp26-regions) and [CP2.7: The legend](#cp27-the-legend).
+**Current checkpoint:** [CP2: Drawing more](#cp2-drawing-more). The work now is [CP2.6: Regions](#cp26-regions), then [CP2.7: The legend](#cp27-the-legend).
 
 The work comes in four groups of what grafical can do: draw at all · draw more · draw well · draw the hardest pictures. A release follows once the MVP bar is met. Within a group the numbers are the order of the work.
 
@@ -80,12 +80,11 @@ Roadmap
 │   │   ├── ✅ `--set` on every noun
 │   │   ├── ✅ Answers that say what happened
 │   │   └── ✅ Styles set spacing
-│   ├── 🟨 CP2.5: Nodes — a node takes a multiple of its size, an object holds a style's attributes and marks stay clear of edges
+│   ├── ✅ CP2.5: Nodes — a node takes a multiple of its size and an object holds a style's attributes
 │   │   ├── ✅ Marks
 │   │   ├── ✅ Attributes on the object
 │   │   ├── ✅ Size multiples
-│   │   ├── ✅ Emphasis as a style
-│   │   └── ⬜ Corner marks checked
+│   │   └── ✅ Emphasis as a style
 │   ├── ⬜ CP2.6: Regions — every region carries its label and a bar runs across a group
 │   │   ├── ⬜ Column headings
 │   │   └── ⬜ Bars across groups
@@ -141,6 +140,7 @@ Roadmap
 │   │   ├── ⬜ A hidden arrowhead
 │   │   ├── ⬜ A diamond's slanted edges
 │   │   ├── ⬜ Badges off a lane's side
+│   │   ├── ⬜ Corner marks checked
 │   │   ├── ⬜ Return edges off a self-loop
 │   │   └── ⬜ Even ports
 │   ├── ⬜ CP3.7: Steering proven — each fact shown to help on a picture that needs it
@@ -542,9 +542,9 @@ One command is one write, every noun makes or changes an object with `--set`, an
 
 ### CP2.5: Nodes
 
-**Status:** 🟨
+**Status:** ✅ (2026-10-13 to 2026-11-11)
 
-A node takes a multiple of its size, any object holds the attributes of a style itself, and a node's marks stay clear of the edges beside them.
+A node takes a multiple of its size, and any object holds the attributes of a style itself. Checking a corner mark against the edges beside it moved to [CP3.6: Clean edges and labels](#cp36-clean-edges-and-labels) on 2026-11-11, since it draws marks better and lets a picture hold nothing more.
 
 **Tasks:**
 
@@ -561,25 +561,22 @@ A node takes a multiple of its size, any object holds the attributes of a style 
 - ✅ Emphasis as a style: `--emphasis` and its cap of two nodes went, and any number of nodes mark the built-in style `emphasis` (2026-11-11).
   - An emphasized node draws the same SVG on every built-in stylesheet, and 17 fixtures and 300 fuzz seeds kept their bends, crossings and sizes.
   - Related: decision 112 "Emphasis is a built-in style that any node may mark".
-- ⬜ Corner marks checked: A corner mark is checked against nearby edges.
 
 **Delivers:**
 
 - [F1.1.6: Emphasis](../features/F1-elements.md#f116-emphasis)
 - [F1.1.3: Sizes](../features/F1-elements.md#f113-sizes)
 - [F1.1.8: Size multiples](../features/F1-elements.md#f118-size-multiples)
-- [F1.1.4: Marks](../features/F1-elements.md#f114-marks)
 - [F1.1.7: Node looks](../features/F1-elements.md#f117-node-looks)
 - [F1.2.6: Edge looks](../features/F1-elements.md#f126-edge-looks)
 - [F1.3.8: Container looks](../features/F1-elements.md#f138-container-looks)
 - [F2.6: Spacing](../features/F2-layout.md#f26-spacing)
-- [F4.8: Label looks](../features/F4-look.md#f48-label-looks)
 
 **Exit criteria:**
 
 - **Constraints**
-  - [R1: Stability](GOALS.md#r1-stability)
-  - [R2: Mechanical defects](GOALS.md#r2-mechanical-defects)
+  - [R1: Stability](GOALS.md#r1-stability): ✅ 2026-11-11, the stability tests passed.
+  - [R2: Mechanical defects](GOALS.md#r2-mechanical-defects): ✅ 2026-11-11, the geometry check found none in the 18 fixtures and in one picture of every shape stretched by a multiple.
 
 ### CP2.6: Regions
 
@@ -842,6 +839,9 @@ The engine draws clean edges and labels for the places the agent gives. Drawing 
   - Next: render it with square edges to see whether the route hides the arrowhead.
 - ⬜ A diamond's slanted edges: An edge meets a diamond only at a corner, measured with `pnpm bench diff` before it lands.
 - ⬜ Badges off a lane's side: A step's badge keeps off a lane's side, and `step-collision` counts one that touches it.
+- ⬜ Corner marks checked: A corner mark is checked against the edges that leave its node near it.
+  - Moved from CP2.5 on 2026-11-11.
+  - Next: the owner says whether an edge that meets a corner mark refuses the write or the router keeps clear of the mark.
 - ⬜ Return edges off a self-loop: The edges that leave and enter a node keep clear of its self-loop.
 - ⬜ Even ports: One port sits at the middle of a side and k ports at its k+1 even shares, and a try is parked on the branch `wt-centred-ports`.
   - The owner saw arrowheads far from the middle of a side and several on one side spread unevenly, on the dispatch fixture.
@@ -854,6 +854,7 @@ The engine draws clean edges and labels for the places the agent gives. Drawing 
 - [F2.7.3: Labels on edges](../features/F2-layout.md#f273-labels-on-edges)
 - [F2.7.5: Clean edges](../features/F2-layout.md#f275-clean-edges)
 - [F1.1.1: Types and shapes](../features/F1-elements.md#f111-types-and-shapes)
+- [F1.1.4: Marks](../features/F1-elements.md#f114-marks)
 
 **Exit criteria:**
 
