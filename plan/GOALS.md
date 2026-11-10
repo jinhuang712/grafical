@@ -18,7 +18,8 @@ Goals
 │   ├── M2: Cache hit rate — 90.2% of input read from the cache on 2026-10-18
 │   ├── M3: Better every round — the owner's blind rating, 24 of 25 on 2026-10-12
 │   ├── M4: Diff size — 17.3 changed lines and 231 characters a change step on 2026-11-06
-│   └── M5: Routing cases — 16 crossings and 125 bends over 29 cases on 2026-11-07
+│   ├── M5: Routing cases — 16 crossings and 125 bends over 29 cases on 2026-11-07
+│   └── ⬜ M6: Command use — the commands agents call most, get refused on and never touch
 ├── Benchmarks
 │   ├── ✅ B1: Iteration — a change request done right, fast and cheap
 │   ├── ⬜ B2: Scale — a clear picture at 50 nodes
@@ -205,6 +206,30 @@ M5 = total crossings and total bends over the cases
 ```
 
 **Last value:** 16 crossings and 125 bends over 29 cases on 2026-11-07, 0 defects.
+
+#### M6: Command use
+
+Which commands and flags agents call most, which pairs of commands they run one after another, which are refused most and which nobody calls. It shows where the work matters and what nobody wants, and decides nothing by itself.
+
+**Want:** the risk that the vocabulary grows until it is as hard as coordinates.
+
+**Checks:**
+
+- [F3.1: Operations](../features/F3-editing.md#f31-operations)
+- [F7.1: Help](../features/F7-help.md#f71-help)
+- [14. One shortest way for each situation](../DESIGNS.md#14-one-shortest-way-for-each-situation)
+
+**How:** the transcripts of a round, where every `grafical` call counts, also those chained in one Bash command.
+
+**Formula:**
+
+```
+M6 = for each command and flag: calls, and refused calls / calls
+     for each pair of commands in a row: how often it occurs
+     the commands and flags of the help that no call used
+```
+
+**Last value:** not measured.
 
 ### Benchmarks
 

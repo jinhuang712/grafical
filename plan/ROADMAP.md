@@ -142,10 +142,13 @@ Roadmap
 │   │   ├── ⬜ Badges off a lane's side
 │   │   ├── ⬜ Return edges off a self-loop
 │   │   └── ⬜ Even ports
-│   └── ⬜ CP3.7: Steering proven — each fact shown to help on a picture that needs it
-│       ├── ⬜ `--straight`
-│       ├── ⬜ `--bend`
-│       └── ⬜ `--stretch`
+│   ├── ⬜ CP3.7: Steering proven — each fact shown to help on a picture that needs it
+│   │   ├── ⬜ `--straight`
+│   │   ├── ⬜ `--bend`
+│   │   └── ⬜ `--stretch`
+│   └── ⬜ CP3.8: Command use — the commands agents call most, get refused on and never touch
+│       ├── ⬜ Count a round's commands
+│       └── ⬜ The first numbers
 ├── 🟨 CP4: The hardest pictures — every kind of diagram measured with a model
 │   ├── ✅ CP4.1: The stage 1 round — Haiku rated 24 of 25 on the public brief
 │   │   ├── ✅ The first round
@@ -641,6 +644,7 @@ A picture looks right. A test and a fixture accept each item, with no model run.
   - [CP3.5: A check before stopping](#cp35-a-check-before-stopping) is met.
   - [CP3.6: Clean edges and labels](#cp36-clean-edges-and-labels) is met.
   - [CP3.7: Steering proven](#cp37-steering-proven) is met.
+  - [CP3.8: Command use](#cp38-command-use) is met.
 
 ### CP3.1: The target look
 
@@ -877,6 +881,25 @@ Three facts that steer an edge are built, and no picture has shown that any of t
   - [O6: A picture reads at a glance](GOALS.md#o6-a-picture-reads-at-a-glance)
 - **Constraints**
   - [R1: Stability](GOALS.md#r1-stability)
+
+### CP3.8: Command use
+
+**Status:** ⬜
+
+The harness counts which commands agents call most, which they get refused on and which nobody calls, so that the work goes where agents spend their calls.
+
+**Tasks:**
+
+- ⬜ Count a round's commands: A part of `pnpm bench` counts every `grafical` call in a round's transcripts by command and flag, with its refusals and the pairs of commands in a row, at no cost.
+  - It also lists the commands and flags of the help that no call used.
+- ⬜ The first numbers: The counts of a round drawn with today's commands.
+  - The last full round, on 2026-10-18, used the old form: 434 calls led by `apply` with a batch file, `render`, `check` and `try`.
+  - A round with today's commands costs money, so its total goes to the owner first.
+
+**Exit criteria:**
+
+- **Do not hold the release**
+  - [M6: Command use](GOALS.md#m6-command-use)
 
 ## CP4: The hardest pictures
 
