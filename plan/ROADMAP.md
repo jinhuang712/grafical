@@ -868,7 +868,7 @@ An agent looks at its picture and checks it against the list in `grafical guide 
 **Exit criteria:**
 
 - **Do not hold the release**
-  - [B4: Verifiability](GOALS.md#b4-verifiability)
+  - [B3: Verifiability](GOALS.md#b3-verifiability)
 
 ### CP3.6: Clean edges and labels
 
@@ -934,7 +934,7 @@ The engine draws clean edges and labels for the places the agent gives. Drawing 
 **Exit criteria:**
 
 - **Objectives**
-  - [O6: A picture reads at a glance](GOALS.md#o6-a-picture-reads-at-a-glance)
+  - [O2: A picture reads at a glance](GOALS.md#o2-a-picture-reads-at-a-glance)
 - **Constraints**
   - [R2: Mechanical defects](GOALS.md#r2-mechanical-defects)
 - **Do not hold the release**
@@ -961,7 +961,7 @@ Three facts that steer an edge are built, and no picture has shown that any of t
 **Exit criteria:**
 
 - **Objectives**
-  - [O6: A picture reads at a glance](GOALS.md#o6-a-picture-reads-at-a-glance)
+  - [O2: A picture reads at a glance](GOALS.md#o2-a-picture-reads-at-a-glance)
 - **Constraints**
   - [R1: Stability](GOALS.md#r1-stability)
 
@@ -1073,7 +1073,7 @@ An agent given someone else's picture redraws it with grafical, and the result l
 **Exit criteria:**
 
 - **Objectives**
-  - [O4: Copy a picture, better](GOALS.md#o4-copy-a-picture-better)
+  - [O1: Copy a picture, better](GOALS.md#o1-copy-a-picture-better)
 
 ### CP4.4: The MVP bar
 
@@ -1096,8 +1096,8 @@ A round with the owner's approval of its cost first. The owner's budget for stag
 **Exit criteria:**
 
 - **Objectives**
-  - [O4: Copy a picture, better](GOALS.md#o4-copy-a-picture-better)
-  - [O6: A picture reads at a glance](GOALS.md#o6-a-picture-reads-at-a-glance)
+  - [O1: Copy a picture, better](GOALS.md#o1-copy-a-picture-better)
+  - [O2: A picture reads at a glance](GOALS.md#o2-a-picture-reads-at-a-glance)
 - **Comparisons**
   - [C1: Model gap](GOALS.md#c1-model-gap)
   - [C2: Time](GOALS.md#c2-time)
@@ -1109,7 +1109,7 @@ A round with the owner's approval of its cost first. The owner's budget for stag
   - [R4: A sound file](GOALS.md#r4-a-sound-file)
 - **Do not hold the release**
   - [C4: Context added](GOALS.md#c4-context-added)
-  - [C7: Beats the strongest model alone](GOALS.md#c7-beats-the-strongest-model-alone)
+  - [C6: Beats the strongest model alone](GOALS.md#c6-beats-the-strongest-model-alone)
   - [M3: Better every round](GOALS.md#m3-better-every-round)
 
 ### CP4.5: Every kind of diagram
@@ -1305,7 +1305,6 @@ The check of the core documents on 2026-11-09 left points that are not settled. 
 **Tasks:**
 
 - ⬜ What the check of 2026-11-09 left:
-  - The goals' numbers have gaps.
   - Guideline 14 repeats a stance of the philosophy word for word.
   - Guidelines 5 and 6 name mechanisms.
   - The feature files list flags that CLI.md holds.

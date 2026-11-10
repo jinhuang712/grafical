@@ -11,8 +11,8 @@ A status is ✅ met, ❌ not met, or ⬜ not measured, always with the date of t
 ```
 Goals
 ├── Objectives
-│   ├── ⬜ O4: Copy a picture, better — an agent redraws someone's picture and it looks better
-│   └── ⬜ O6: A picture reads at a glance — 16 points the owner reads from the picture
+│   ├── ⬜ O1: Copy a picture, better — an agent redraws someone's picture and it looks better
+│   └── ⬜ O2: A picture reads at a glance — 16 points the owner reads from the picture
 ├── Measures
 │   ├── ⬜ M1: Enough to say — what an agent wanted to state and no operation could
 │   ├── M2: Cache hit rate — 90.2% of input read from the cache on 2026-10-18
@@ -23,14 +23,14 @@ Goals
 ├── Benchmarks
 │   ├── ✅ B1: Iteration — a change request done right, fast and cheap
 │   ├── ⬜ B2: Scale — a clear picture at 50 nodes
-│   └── ❌ B4: Verifiability — an agent looks at its picture before it stops
+│   └── ❌ B3: Verifiability — an agent looks at its picture before it stops
 ├── Comparisons
 │   ├── ✅ C1: Model gap — Opus against Haiku
 │   ├── ❌ C2: Time — less than the same model drawing directly
 │   ├── ❌ C3: Token use — fewer fresh tokens than the same model drawing directly
 │   ├── ⬜ C4: Context added — less than the same model drawing directly
 │   ├── ❌ C5: Cost — less than the same model drawing directly
-│   └── ✅ C7: Beats the strongest model alone — Haiku with grafical against Opus at xhigh effort
+│   └── ✅ C6: Beats the strongest model alone — Haiku with grafical against Opus at xhigh effort
 ├── Thresholds
 │   ├── ❌ T1: Operation errors — at most 5% of operations refused
 │   └── ❌ T2: Speed — 50 ms an operation, 400 ms a command
@@ -45,7 +45,7 @@ Goals
 
 ### Objectives
 
-#### O4: Copy a picture, better
+#### O1: Copy a picture, better
 
 Given a picture someone else drew, an agent redraws it with grafical, shows the same content and looks better than the original.
 
@@ -61,7 +61,7 @@ Given a picture someone else drew, an agent redraws it with grafical, shows the 
 
 **Status:** ⬜ not run.
 
-#### O6: A picture reads at a glance
+#### O2: A picture reads at a glance
 
 A good picture shows its structure before a reader follows any edge, and everything it implies is true. The owner reads the sixteen points below from the picture, and counts only support what the eye finds: a `pyramid` render with no crossings failed on 2026-11-07.
 
@@ -281,7 +281,7 @@ kill = a defect at 25 nodes
 
 **Last score:** ⬜ not shown at 50 nodes. On 2026-10-12 all 9 drafts had no defect, and the 50-component drafts scored a clarity of 5, 5 and 4. But Haiku merged that brief into 15 to 19 nodes, so no picture of 50 nodes was judged. On 2026-10-18 one draft drew 51 nodes, with 174 crossings and an engine-owned defect; its clarity was not rated.
 
-#### B4: Verifiability
+#### B3: Verifiability
 
 The agent knows it is done from grafical's text output and its own check against the list in `grafical guide composition`, with at least 1 look at the picture per first draft and per change.
 
@@ -318,7 +318,7 @@ The checks in this section are comparative. A number such as 35.6k tokens means 
 | Haiku without grafical | 5 | $0.007 | 47 s | 20.5k | 88.7% |
 | Haiku with Mermaid | 5 | $0.004 | 16 s | 13.3k | 83.1% |
 
-The owner marked every draft without grafical, and every Mermaid draft, too bad to rate. Opus ran at its default thinking budget, and [C7: Beats the strongest model alone](#c7-beats-the-strongest-model-alone) holds the run at xhigh effort.
+The owner marked every draft without grafical, and every Mermaid draft, too bad to rate. Opus ran at its default thinking budget, and [C6: Beats the strongest model alone](#c6-beats-the-strongest-model-alone) holds the run at xhigh effort.
 
 #### C1: Model gap
 
@@ -443,7 +443,7 @@ target = below 0
 
 **Last result:** ❌ not met. Haiku cost $0.015 with grafical against $0.008 directly on 2026-10-18 (round `p1g`), and Opus $0.259 against $0.312 on 2026-10-12.
 
-#### C7: Beats the strongest model alone
+#### C6: Beats the strongest model alone
 
 Haiku with grafical is rated above Opus at xhigh effort drawing directly, on the same brief.
 
@@ -461,7 +461,7 @@ Haiku with grafical is rated above Opus at xhigh effort drawing directly, on the
 **Formula:**
 
 ```
-C7 = mean owner rating of Haiku with grafical (of 25) - mean owner rating of Opus at xhigh drawing directly (of 25)
+C6 = mean owner rating of Haiku with grafical (of 25) - mean owner rating of Opus at xhigh drawing directly (of 25)
 target = above 0
 ```
 
