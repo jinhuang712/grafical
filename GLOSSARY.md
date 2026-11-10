@@ -44,7 +44,7 @@ The words grafical uses, one name for each thing. Each entry gives the meaning, 
   - Each of its attributes may also be set on the object itself, which beats its styles.
 - **Like:** one object follows the look of another of its sort.
 - **Region:** a diagram · a group · a layer · a lane · a column.
-- **Margin:** room outside an object's own box on one side, in pixels, set on the object or in a style it marks.
+- **Margin:** room in pixels outside an object's own box on one side, set on the object or in a style it marks.
   - On the command line: `--margin-top` · `--margin-right` · `--margin-bottom` · `--margin-left`.
 - **Knot:** the point where a bundle splits.
 - **Mark:** a small image on a node: an emoji or a short text or a file.
@@ -83,12 +83,14 @@ Checked against `src/layout/` and `src/render/` on 2026-11-04.
 
 ## Operations and files
 
-- **Operation:** a named change to a diagram, such as `node.set`.
+- **Operation:** a named change to a diagram, such as `node --set`.
+  - In code: `node.set`.
   - The only way a diagram changes.
 - **Diagram file:** `<name>.grafical`.
   - It holds facts and never a coordinate.
 - **Stylesheet:** a `.grafical` file of `<type>`, `<style>` and `<weight>` blocks that sets every value of a diagram's look.
-  - A built-in one is `default`, `dark` or `print`, and one of the agent's starts from a built-in one.
+  - The built-in ones are `default`, `dark` and `print`.
+  - One of the agent's starts from a built-in one.
   - A diagram names it with `--stylesheet`.
   - Lost name: *theme*, which the code still uses for the look a stylesheet gives.
 - **Library:** the built-in stylesheets, which `grafical library` lists and searches.
