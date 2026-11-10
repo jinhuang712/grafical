@@ -46,6 +46,37 @@
 - found: building `lane --move`, 2026-11-11.
 - next: fix the example in `src/cli/help.ts`, and find why the test that holds every example to name its file first missed it.
 
+### [P2][DISCUSSION] Whether the hand drawings of the worst four cases become their targets
+
+- description: Hand drawings of four routing cases such as `ladder` show each with no crossing, reached by placement alone. Whether they become the target pictures of the routing cases is not decided.
+- created: 2026-11-11
+- found: the routing cases, 2026-11-07.
+- evidence: [worst-four-cases.png](evidence/worst-four-cases.png)
+- blocks: the task What a move needs of CP3.4: Rearranging in one command.
+
+### [P2][DISCUSSION] Whether edges share a run only when every pair it implies is real
+
+- description: A run that two edges share implies an edge between every start and end it joins, and some of those pairs are not real edges. The rule proposed is that edges share a run only when every pair it implies is real. Whether such false edges count as a hard number is open too.
+- created: 2026-11-11
+- found: the rules for clean edges, 2026-11-07.
+- evidence: [false-line.png](evidence/false-line.png)
+- blocks: the task What clean edges leave open of CP3.6: Clean edges and labels.
+
+### [P2][DISCUSSION] The least end run of a main edge
+
+- description: Every end run is at least 16 px, and 24 px at ease. A main edge may need more, and 20 px was proposed.
+- created: 2026-11-11
+- found: the rules for clean edges, 2026-11-07.
+- evidence: [end-runs.png](evidence/end-runs.png)
+- blocks: the task What clean edges leave open of CP3.6: Clean edges and labels.
+
+### [P2][DISCUSSION] Whether an SVG a model tunes by the pixel fits the philosophy
+
+- description: An exported SVG with IDs and groups would let a model tune a picture by the pixel after grafical stops. PHILOSOPHY says "Nobody places anything by the pixel", and only the owner can say how the two sit together.
+- created: 2026-11-11
+- found: the owner asking for an SVG a model can tune.
+- blocks: the task An SVG a model can tune of CP6.7: Other outputs.
+
 ### [P2][ISSUE] The citation test misses a citation split across two lines
 
 - description: `test/docs/citations.test.ts` checks only a citation that sits on one line, so a decision title cited across a line break in code is never checked.

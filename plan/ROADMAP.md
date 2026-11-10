@@ -817,7 +817,7 @@ The agent fixes a picture by placing nodes, so a move costs one command and show
   - Placement alone took `same-layer-pair` · `swapped-pair` · `crowded-gutter` · `ladder` to no crossing with no change to the router.
   - A Haiku session spent its fixes on the order of a layer and could not state the whole order at once.
   - Swap · spacing · order take many nodes in one command and never pair by pair.
-  - Open: whether the hand drawings in `plan/evidence/worst-four-cases.png` become the target pictures.
+  - Open: [Whether the hand drawings of the worst four cases become their targets](TODO.md#p2discussion-whether-the-hand-drawings-of-the-worst-four-cases-become-their-targets).
   - Evidence: `plan/evidence/ladder-options.png` · `plan/evidence/two-layers-skip-outside.png`.
   - Related: decision 033 "The agent states every order".
 - ✅ Moving: Every noun with a place takes `--move`, and `edge --set` sets an edge's ends (2026-11-10).
@@ -889,8 +889,8 @@ The engine draws clean edges and labels for the places the agent gives. Drawing 
 - ⬜ What clean edges leave open: A shared run that implies a false edge · a narrow gap where another route reads · the least end run of a main edge.
   - Placement widens a gap for an edge through an empty column, while decision 097 says the router never widens a gap.
   - A stated top in the first layer and a side `via` on a tight layer are refused by how the router is built.
-  - Open: edges share a run only if every start-to-end pair it implies is a real edge, and whether false edges count as a hard number.
-  - Open: the least end run of a main edge, where 20 px was proposed.
+  - Open: [Whether edges share a run only when every pair it implies is real](TODO.md#p2discussion-whether-edges-share-a-run-only-when-every-pair-it-implies-is-real).
+  - Open: [The least end run of a main edge](TODO.md#p2discussion-the-least-end-run-of-a-main-edge).
   - Evidence: `plan/evidence/end-runs.png` · `plan/evidence/two-layers-skip-jogs.png` · `plan/evidence/false-line.png`.
   - Related: decision 095 "A good route is one the eye can follow".
 - ⬜ Labels in a crowded gutter: Labels sit 4 px from the next edge, and two attempts at 8 px made pictures larger or added crossings.
@@ -1323,7 +1323,7 @@ Outputs past SVG and PNG that the owner wants.
   - `render --svg` writes no ID on any element and no group, so a model cannot tell one path from another.
   - Its text names the font `Inter`, so another machine may draw it differently.
   - A tuned SVG is lost at the next `render`, since the file stores no position.
-  - The philosophy says "Nobody places anything by the pixel", and only the owner can say how this sits with it.
+  - Open: [Whether an SVG a model tunes by the pixel fits the philosophy](TODO.md#p2discussion-whether-an-svg-a-model-tunes-by-the-pixel-fits-the-philosophy).
 
 **Exit criteria:** none yet.
 
