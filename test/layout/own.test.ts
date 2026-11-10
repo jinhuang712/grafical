@@ -343,6 +343,12 @@ describe("the file", () => {
     const groupLabel = text.replace('  text: "G"\n', '  text: "G"\n  fill: #ffffff\n');
     const g = readDiagram(groupLabel);
     expect(Array.isArray(g) && g[0]?.code).toBe("unknown-field");
+    // A style is a look too, and only an edge's label marks one.
+    const styled = readDiagram(text.replace('  text: "G"\n', '  text: "G"\n  style: @blue\n'));
+    expect(Array.isArray(styled) && styled[0]).toMatchObject({
+      code: "unknown-field",
+      found: "style",
+    });
   });
 
   it("diff says each as a command, and the commands give the file again", () => {

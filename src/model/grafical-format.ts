@@ -522,7 +522,7 @@ export function parseGrafical(text: string): Record<string, unknown> | OpError[]
   for (const b of of("label")) {
     const on = b.attrs.get("on");
     if (typeof on !== "string" || edgeIds.has(value(on) as string)) continue;
-    for (const name of ownAttrs("label")) {
+    for (const name of [...ownAttrs("label"), "style"]) {
       const line = b.at.get(name);
       if (line !== undefined) {
         return [{ code: "unknown-field", index: 0, field: "label", found: name, facts: { line } }];

@@ -45,13 +45,6 @@
 - found: making emphasis a style, 2026-11-11.
 - next: print the styles of every object that marks one.
 
-### [P2][ISSUE] A style on a label that is not an edge's is dropped when read
-
-- description: A `style:` in a `<label>` block whose owner is not an edge is dropped when the file is read, where DESIGNS "10. What grafical cannot fully read, it refuses" asks for a refusal.
-- created: 2026-11-10
-- found: building the attributes set on the object, 2026-11-10.
-- next: refuse it as an unknown field, as a look on such a label already is.
-
 ### [P2][DISCUSSION] How fast one operation must be once a write lays out the diagram twice
 
 - description: T2: Speed asks 50 ms an operation at 50 nodes, and one now takes up to 87.3 ms, since a write lays out the diagram as it was before to tell new warnings from old. A command takes 206 to 211 ms against its 400 ms.
