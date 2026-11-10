@@ -1160,11 +1160,13 @@ function compute(facts: Diagram, m: Measurer, withText: boolean): { scene: Scene
   let laneLeft = 0;
   let laneRight = 0;
   let headW = 0;
-  if (layerLanes.length > 0 && Number.isFinite(contentLeft)) {
+  if (layerLanes.length > 0) {
     const widest = Math.max(...layerLanes.map((x) => m.measure(x.label, laneStyle).width));
     headW = ceil4(Math.min(widest, LANE.headMax) + 2 * LANE.labelInset);
-    let left = bandLayers.size > 0 ? bandLeft : contentLeft;
-    let right = bandLayers.size > 0 ? contentRight + BAND.padX : contentRight;
+    // A lane whose layers hold no node yet still has its header, beside an empty content at the centre.
+    const empty = !Number.isFinite(contentLeft);
+    let left = bandLayers.size > 0 ? bandLeft : empty ? 0 : contentLeft;
+    let right = bandLayers.size > 0 ? contentRight + BAND.padX : empty ? 0 : contentRight;
     if (Number.isFinite(routing.minX)) left = Math.min(left, routing.minX);
     if (Number.isFinite(routing.maxX)) right = Math.max(right, routing.maxX);
     left = Math.min(left, reachLeft);

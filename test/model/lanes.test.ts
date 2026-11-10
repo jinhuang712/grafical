@@ -264,3 +264,18 @@ describe('lanes in the picture (specs/decisions, "Lanes run one way")', () => {
     expect(s.lanes).toBeUndefined();
   });
 });
+
+describe("a lane whose layers hold no node yet", () => {
+  it("draws its header and keeps its label inside", () => {
+    const { diagram: d } = ok(null, [
+      { op: "diagram.set", title: "Team" },
+      { op: "lane.set", ids: ["ops"], label: "Ops" },
+      { op: "layer.set", ids: ["a1"], lane: "ops" },
+    ] as Op[]);
+    const s = layout(d, m);
+    const x = lane(s, "ops");
+    expect(x?.head.w).toBeGreaterThan(0);
+    expect(inside(x?.label.bbox as Rect, x?.head as Rect)).toBe(true);
+    expect(check(d, s, m)).toEqual([]);
+  });
+});

@@ -31,13 +31,6 @@
 - blocks: the task An SVG a model can tune of CP6.6: Other outputs.
 - next: take it up when CP6.6: Other outputs starts.
 
-### [P2][ISSUE] A lane whose only layer is empty refuses its own label
-
-- description: `lane --set ops --label Ops`, then `layer --set a1 --lane ops` on a new layer, is refused as `overflow` with `found: Ops`. The same lane takes its layers once they hold a node, and making the lane before its layers is the natural order.
-- created: 2026-11-11
-- found: trying every region's moves through the command line, 2026-11-11.
-- next: find why an empty layer leaves a lane's label no room.
-
 ### [P2][DISCUSSION] How fast one operation must be once a write lays out the diagram twice
 
 - description: T2: Speed asks 50 ms an operation at 50 nodes, and one now takes up to 87.3 ms, since a write lays out the diagram as it was before to tell new warnings from old. A command takes 206 to 211 ms against its 400 ms.
