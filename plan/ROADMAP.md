@@ -905,11 +905,10 @@ The engine draws clean edges and labels for the places the agent gives. Drawing 
 - 🟨 Clean edges: Edges meet the rules set on 2026-11-07, built on the router as it is.
   - ✅ An edge runs at least 16 px from a node to the first track of a gutter (2026-11-08).
   - ⬜ The end run beside a gap · the level swap · a side to a side across layers · a way round the outside.
-- ⬜ What clean edges leave open: A shared run that implies a false edge · a narrow gap where another route reads · the least end run of a main edge.
+- ⬜ What clean edges leave open: A shared run that implies a false edge · a narrow gap where another route reads.
   - Placement widens a gap for an edge through an empty column, while decision 097 says the router never widens a gap.
   - A stated top in the first layer and a side `via` on a tight layer are refused by how the router is built.
   - Open: [Whether edges share a run only when every pair it implies is real](TODO.md#p2discussion-whether-edges-share-a-run-only-when-every-pair-it-implies-is-real).
-  - Open: [The least end run of a main edge](TODO.md#p2discussion-the-least-end-run-of-a-main-edge).
   - Evidence: `plan/evidence/end-runs.png` · `plan/evidence/two-layers-skip-jogs.png` · `plan/evidence/false-line.png`.
   - Related: decision 095 "A good route is one the eye can follow".
 - ⬜ Labels in a crowded gutter: Labels sit 4 px from the next edge, and two attempts at 8 px made pictures larger or added crossings.

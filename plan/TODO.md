@@ -48,14 +48,6 @@
 - evidence: [false-line.png](evidence/false-line.png)
 - blocks: the task What clean edges leave open of CP3.6: Clean edges and labels.
 
-### [P2][DISCUSSION] The least end run of a main edge
-
-- description: Every end run is at least 16 px, and 24 px at ease. A main edge may need more, and 20 px was proposed.
-- created: 2026-11-11
-- found: the rules for clean edges, 2026-11-07.
-- evidence: [end-runs.png](evidence/end-runs.png)
-- blocks: the task What clean edges leave open of CP3.6: Clean edges and labels.
-
 ### [P2][DISCUSSION] Whether an SVG a model tunes by the pixel fits the philosophy
 
 - description: An exported SVG with IDs and groups would let a model tune a picture by the pixel after grafical stops. PHILOSOPHY says "Nobody places anything by the pixel", and only the owner can say how the two sit together.
