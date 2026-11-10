@@ -1089,9 +1089,7 @@ A round with the owner's approval of its cost first. The owner's budget for stag
 - ⬜ Measure the context added: A scan of the transcripts for the context each diagram adds.
 - ⬜ Private reference brief: The round on the private reference brief.
 - ⬜ Taste and the sixteen points: The owner says whether symmetry and even space fit the stance on taste.
-  - PHILOSOPHY holds that no score settles a picture for everyone and that grafical does not supply the taste.
-  - Whether a small model can see these faults is not measured.
-  - Related: decision 098 "A picture is judged by how it reads".
+  - Open: [Whether symmetry and even space fit the stance on taste](TODO.md#p2discussion-whether-symmetry-and-even-space-fit-the-stance-on-taste).
 
 **Exit criteria:**
 

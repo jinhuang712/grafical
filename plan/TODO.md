@@ -17,6 +17,14 @@
 - found: closing CP2.5: Nodes, 2026-11-11.
 - blocks: the task Corner marks checked of CP3.6: Clean edges and labels.
 
+### [P2][DISCUSSION] Whether symmetry and even space fit the stance on taste
+
+- description: The goal A picture reads at a glance asks the owner to read symmetry and even space from a picture. PHILOSOPHY holds that no score settles a picture for everyone and that grafical does not supply the taste. Whether a small model can see these faults is not measured.
+- created: 2026-11-11
+- found: writing the sixteen points of a good picture, 2026-11-07 to 2026-11-09.
+- blocks: the task Taste and the sixteen points of CP4.4: The MVP bar.
+- related: [098. A picture is judged by how it reads](../specs/decisions/098-a-picture-is-judged-by-how-it-reads.md)
+
 ### [P2][ISSUE] The help's example of copying a group uses the old command form
 
 - description: The help page of `group --copy` shows `grafical group copy ha.grafical zone-a zone-b --label "Zone B"`, a form that no longer exists. It should read `grafical -f ha.grafical group --copy zone-a zone-b --label "Zone B"`.
@@ -80,7 +88,7 @@
 - status: HALT
 - found: `pnpm bench speed` on the branch that built decision 108, against main: median 11.0 to 19.8 ms, worst 43.9 to 87.3 ms.
 - next: the owner takes it up later, with options such as a target that counts both layouts or laying out the old diagram only when a warning could change.
-- related: [T2: Speed](GOALS.md#t2-speed)
+- related: T2: Speed
 
 ### [P2][ISSUE] The entry help's descriptions do not start at one column
 

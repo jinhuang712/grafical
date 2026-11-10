@@ -97,7 +97,9 @@ The good and the bad picture of `pyramid` are [the hand drawing](evidence/pyrami
 
 **Acceptance:** the owner looks at the first drafts of a round, where the agent placed the nodes, and finds each point met or names why it cannot be.
 
-**Status:** ⬜ not run. The points came from the routing cases on 2026-11-07 and 2026-11-08, and the checks of a route joined them on 2026-11-09. Whether symmetry and even space fit the stance on taste is open.
+**Status:** ⬜ not run.
+
+**Open:** [Whether symmetry and even space fit the stance on taste](TODO.md#p2discussion-whether-symmetry-and-even-space-fit-the-stance-on-taste)
 
 ### Measures
 
@@ -502,6 +504,8 @@ At most 50 ms in process to apply, lay out and check one operation at 50 nodes, 
 **How:** `pnpm bench speed`, on random diagrams of about 50 nodes.
 
 **Status:** ❌ not met on 2026-11-10. One operation took a median of 19.8 ms and at most 87.3 ms, since a write lays out the diagram as it was before to tell new warnings from old. A command took 206 to 211 ms, and a render 394 ms.
+
+**Open:** [How fast one operation must be once a write lays out the diagram twice](TODO.md#p2discussion-how-fast-one-operation-must-be-once-a-write-lays-out-the-diagram-twice)
 
 ### Constraints
 
