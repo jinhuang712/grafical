@@ -938,6 +938,8 @@ The engine draws clean edges and labels for the places the agent gives. Drawing 
   - Related: decision 118 "An edge that meets a corner mark refuses the write".
 - ⬜ Return edges off a self-loop: The edges that leave and enter a node keep clear of its self-loop.
 - ⬜ Even ports: One port sits at the middle of a side and k ports at its k+1 even shares, and a try is parked on the branch `wt-centred-ports`.
+  - The parked try of 2026-11-09 stands on a commit that main no longer holds, so it moves onto main before it goes on.
+  - The owner kept it in CP3.6 on 2026-11-11, after CP2 ends.
   - The owner saw arrowheads far from the middle of a side and several on one side spread unevenly, on the dispatch fixture.
   - The code spreads ports evenly first and then pulls each toward the x its edge wants.
   - The features say "spread evenly" today.
