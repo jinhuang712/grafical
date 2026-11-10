@@ -26,7 +26,7 @@ Features
 │   │   ├── ✅ F1.2.4: Numbered steps — a number on an edge
 │   │   ├── 🚧 F1.2.5: Ends at a group, a layer or a lane — one arrow to a whole system (bars across groups and stacked bars not built)
 │   │   └── ✅ F1.2.6: Edge looks — a color set on an edge or in its styles
-│   └── 🚧 F1.3: Containers — what gathers nodes (deeper nesting, lanes both ways, notes anywhere, dashed frames and group marks not built)
+│   └── 🚧 F1.3: Containers — what gathers nodes (not built: deeper nesting · lanes both ways · notes anywhere · dashed frames · group marks)
 │       ├── ✅ F1.3.1: Groups — a system drawn as one frame
 │       ├── ✅ F1.3.2: Copying a group — a second zone in one operation
 │       ├── ⬜ F1.3.3: Deeper nesting — up to five levels
@@ -64,7 +64,7 @@ Features
 │   ├── ✅ F3.5: Merging — several nodes become one
 │   ├── ⬜ F3.6: More combinations of operations — one operation for a common edit
 │   └── ✅ F3.7: Moving — objects placed in a stated order
-├── 🚧 F4: Look — how the picture looks (the legend as a small diagram, brand fonts, the styles of a hue and bold or monospace text not built)
+├── 🚧 F4: Look — how the picture looks (not built: the legend as a small diagram · brand fonts · the styles of a hue · bold or monospace text)
 │   ├── ✅ F4.1: Title, subtitle and caption — the words around the picture
 │   ├── 🚧 F4.2: Legend — a key for styles, widths and marks (the legend as a small diagram not built)
 │   │   └── ⬜ F4.2.1: A legend as a small diagram — entries, their layout and their samples
@@ -148,4 +148,4 @@ Features
 - **Zones:** walls and groups cover them.
 - **A colored band or bar:** a group around the same nodes takes any color.
 - **Ports and end labels and tags:** they add choices with little gain for architecture diagrams, and a sublabel holds a port.
-- **Patterns as one operation for a common structure:** the help's examples teach the structures, and the idea lives on in *More combinations of operations*.
+- **Patterns as one operation for a common structure:** the help's examples teach the structures, and the idea lives on in [F3.6: More combinations of operations](features/F3-editing.md#f36-more-combinations-of-operations).
