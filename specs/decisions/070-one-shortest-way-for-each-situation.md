@@ -8,7 +8,7 @@ An edge could be drawn thick with `edge emphasize` or with `edge weight`, and an
 
 ## The choice
 
-In one situation there is one shortest way. Making an element and changing it later share `--set`, which takes the same flags either way ("Every noun is changed by `--set`, `--move` and `--remove`"). An edge is drawn thick with `edge --set --weight`. Emphasis is for nodes only.
+In one situation there is one shortest way. Making an element and changing it later share `--set`, which takes the same flags either way ("Every noun is changed by `--set`, `--move` and `--remove`"). An edge is drawn thick with `edge --set --weight`.
 
 ## Not chosen
 
