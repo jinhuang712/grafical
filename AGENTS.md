@@ -37,7 +37,7 @@ Then it scans `plan/TODO.md`.
 
 - [YES]   follow these rules strictly unless the owner rejects one.
 - [YES]   read every document you work on yourself and in full.
-- [YES]   delete what is out of date at once, in documents and code alike, since git keeps the history.
+- [YES]   delete what is out of date at once in documents and code alike, since git keeps the history.
 - [YES]   scan the open items, the roadmap and the goals to see where things stand.
 - [NO]    give a document to a subagent to read or write.
 - [NO]    check the goals for a small change.
@@ -230,7 +230,7 @@ When a picture looks bad, first draw the better picture with grafical's own comm
    - The owner approves the total before the rest runs.
    - Each run is capped at $1.
 5. Keep failures.
-   - A run that fails or errors or hits its cap is reported and never dropped or rerun silently.
+   - A run that fails, errors or hits its cap is reported and never dropped or rerun silently.
 
 ## Change discipline
 
@@ -241,9 +241,11 @@ When a picture looks bad, first draw the better picture with grafical's own comm
 - No option without a second value.
 - Do not refactor unrelated code in passing.
   - Note it and change it in its own step.
-- A runtime dependency is MIT, ISC, BSD or MPL-2.0.
-  - The fonts are under the SIL Open Font License, and the Twemoji graphics are CC-BY 4.0, which asks for attribution.
-  - LGPL, GPL and EPL libraries are out, such as `libavoid-js` and `elkjs`.
+- A runtime dependency is under one of these licenses: MIT · ISC · BSD · MPL-2.0.
+  - The fonts are under the SIL Open Font License.
+  - The Twemoji graphics are CC-BY 4.0, which asks for attribution.
+  - LGPL, GPL and EPL libraries are out.
+  - So `libavoid-js` and `elkjs` are out.
 
 ## Git
 
