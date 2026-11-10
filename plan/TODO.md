@@ -99,12 +99,12 @@
 - found: making emphasis a style, 2026-11-11.
 - next: print the styles of every object that marks one.
 
-### [P2][DISCUSSION] Whether `show` gives each value's source
+### [P2][ISSUE] `show <id>` prints `kind` where the type is meant
 
-- description: Decision 089 and the file spec say `show` gives each value's source, and the code never did. `show <id>` lists the object's own values and the styles it marks.
-- created: 2026-11-10
-- found: building the attributes set on the object, 2026-11-10.
-- next: the owner chooses between dropping the claim and building it.
+- description: `show x` prints `kind: "service"` for a node's type. GLOSSARY lists *kind* as a lost name of Type, so the line should read `type`.
+- created: 2026-11-11
+- found: reading `show` for one styled node, 2026-11-11.
+- next: rename the key in `show`'s object section.
 
 ### [P2][ISSUE] A negative number after a flag is refused as an empty value
 

@@ -126,6 +126,7 @@ Roadmap
 │   │   ├── ⬜ Bold and monospace
 │   │   ├── ⬜ Looks for every label
 │   │   ├── ⬜ Every look in a style
+│   │   ├── ⬜ Where a look comes from
 │   │   ├── ⬜ Colors by hue
 │   │   ├── ⬜ Badge looks
 │   │   └── ⬜ Marks on a group
@@ -784,6 +785,8 @@ Every object and every label takes a look of its own.
   - The owner wants it in CP2 or CP3, and it sits here with the rest of a label's look.
 - ⬜ Looks for every label: The label of a node · a group · a lane marks a style as an edge's label does.
 - ⬜ Every look in a style: `<style>` holds fill · border · border-width · color · weight, and grows to every look grafical draws.
+- ⬜ Where a look comes from: `show <id>` gives each look's value and the layer it comes from, as decision 089 "An object names the styles it uses" says.
+  - The owner chose on 2026-11-11 to build it rather than drop the claim.
 - ⬜ Colors by hue: Every built-in stylesheet holds `red` · `amber` · `green` · `blue` · `purple` · `gray`, each drawn to read on its own ground.
   - Next: show the owner each hue on each built-in stylesheet in a picture before its values are kept.
   - Related: decision 110 "Built-in styles name colors by hue, and each stylesheet draws them its own way".
@@ -807,6 +810,7 @@ Every object and every label takes a look of its own.
 - [F4.6.1: Bold and monospace](../features/F4-look.md#f461-bold-and-monospace)
 - [F1.3.10: Group marks](../features/F1-elements.md#f1310-group-marks)
 - [F1.2.7: Badge looks](../features/F1-elements.md#f127-badge-looks)
+- [F5.1: Show](../features/F5-checking.md#f51-show)
 
 **Exit criteria:**
 

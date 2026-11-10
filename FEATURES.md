@@ -77,7 +77,7 @@ Features
 │   ├── 🚧 F4.7: Region labels — where any region's label sits (a column has no label)
 │   └── 🚧 F4.8: Label looks — a label's background, border and color (an edge's label only)
 ├── 🚧 F5: Checking — how an agent knows it came out right (an agent's own checks not built)
-│   ├── ✅ F5.1: Show — the diagram as facts
+│   ├── 🚧 F5.1: Show — the diagram as facts (where each look comes from not built)
 │   ├── ✅ F5.2: Counts — facts about how the picture is drawn
 │   ├── ✅ F5.3: Warnings — what the picture draws poorly
 │   │   ├── ✅ F5.3.1: Bent edges — `bent-edge`

@@ -27,6 +27,7 @@ The agent's view of a diagram, in place of reading the file.
 - **Commands:** [`show`](../CLI.md#show)
 
 - `show` prints the diagram in the same words as the operations, with every object in its order.
+- `show <id>` gives each look of one object with its value and where it comes from: the object · a style · `like` · its type · the stylesheet.
 - `show --drawn` prints how the picture is drawn, as records with no advice:
   - Each node's place: layer · order · size · edges by side.
   - Each edge's route: sides · bends · length · shortest length · layers skipped · edges crossed · layers passed.

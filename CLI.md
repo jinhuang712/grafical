@@ -511,6 +511,8 @@ Every built-in stylesheet holds the styles `compact` · `airy` · `emphasis`, an
 
 **Prints:** `OK` and a `<diagram>` section in the words of the operations on stdout, an `<object>` section for one ID, or a `<drawing>` section of records with `--drawn`.
 
+**Status of its planned output:** ⬜ the `<object>` section gives each look's value and its source.
+
 **Fails:** a usage error exits 2, and a file that cannot be read exits 1.
 
 **Example:** `grafical -f arch.grafical show` prints `layer app "App": api "Order API" service`.
