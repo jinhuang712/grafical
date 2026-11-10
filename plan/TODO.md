@@ -6,9 +6,11 @@
 
 - description: The goal A picture reads at a glance asks the owner to read symmetry and even space from a picture. PHILOSOPHY holds that no score settles a picture for everyone and that grafical does not supply the taste. Whether a small model can see these faults is not measured.
 - created: 2026-11-11
+- status: HALT
 - found: writing the sixteen points of a good picture, 2026-11-07 to 2026-11-09.
 - blocks: the task Taste and the sixteen points of CP4.4: The MVP bar.
 - related: [098. A picture is judged by how it reads](../specs/decisions/098-a-picture-is-judged-by-how-it-reads.md)
+- next: take it up when CP4.4: The MVP bar starts.
 
 ### [P2][DISCUSSION] Whether a warning says what looks wrong
 
@@ -36,16 +38,20 @@
 
 - description: A run that two edges share implies an edge between every start and end it joins, and some of those pairs are not real edges. The rule proposed is that edges share a run only when every pair it implies is real. Whether such false edges count as a hard number is open too.
 - created: 2026-11-11
+- status: HALT
 - found: the rules for clean edges, 2026-11-07.
 - evidence: [false-line.png](evidence/false-line.png)
 - blocks: the task What clean edges leave open of CP3.6: Clean edges and labels.
+- next: take it up when CP3.6: Clean edges and labels starts.
 
 ### [P2][DISCUSSION] Whether an SVG a model tunes by the pixel fits the philosophy
 
 - description: An exported SVG with IDs and groups would let a model tune a picture by the pixel after grafical stops. PHILOSOPHY says "Nobody places anything by the pixel", and only the owner can say how the two sit together.
 - created: 2026-11-11
+- status: HALT
 - found: the owner asking for an SVG a model can tune.
 - blocks: the task An SVG a model can tune of CP6.7: Other outputs.
+- next: take it up when CP6.7: Other outputs starts.
 
 ### [P2][ISSUE] The citation test misses a citation split across two lines
 
