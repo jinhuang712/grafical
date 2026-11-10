@@ -24,7 +24,6 @@ The title names the picture, and two more texts tell a reader what they see.
 
 - The subtitle is one sentence under the title.
 - The caption says what the diagram leaves out, such as "Not shown: Redis name cache".
-- `--subtitle -` or `--caption -` clears it.
 
 - **Design:** [11. Looks are free, while shape and dash follow the type](../DESIGNS.md#11-looks-are-free-while-shape-and-dash-follow-the-type)
 - **How it works:** [Placement: layers down the page](../specs/placement.md#layers-down-the-page)
@@ -40,11 +39,8 @@ A key in the top right that says, in the agent's words, what the picture's line 
 - **Commands:** [`legend`](../CLI.md#legend)
 
 - A line style or an edge width other than `thin` or a mark has an entry only when the diagram names it.
-  - An entry is named `style:<line>` · `weight:<level>` · `mark:<text>`.
   - A diagram that names nothing draws no legend.
-- `legend --remove` takes an entry away.
-- `show --drawn` prints a `legend` record for each edge style and width the picture draws, and for each named mark.
-  - `weight` is what `--weight` takes, and `text=-` marks a style or width with no entry.
+- `show --drawn` lists each line style, width and mark the picture draws, with its entry or none.
 - Marks with the same name share one entry.
 - When the legend is wider than its room, it wraps onto more lines.
 
@@ -57,14 +53,11 @@ A key in the top right that says, in the agent's words, what the picture's line 
 **Stories:**
 
 - An agent explains a style or a mark in its own words, to let a reader decode the picture.
+- An agent lays out a key to the colors of its nodes, to let a reader decode them.
 
 ### F4.2.1: A legend as a small diagram
 
-A legend is a small diagram of its own, and a picture may have one or none. Its design is open: how its entries run, across or down or in a grid, what goes in it and how each sample is drawn.
-
-**Stories:**
-
-- An agent lays out a key to the colors of its nodes, to let a reader decode them.
+A legend is a small diagram of its own, and a picture may have one or none.
 
 ## F4.3: Built-in stylesheets
 
@@ -77,13 +70,12 @@ A diagram takes its whole look from a stylesheet. grafical ships three, and a di
 - `default` draws grey lines and quiet fills on white.
 - `dark` draws light lines on a dark ground.
 - `print` draws greys with stronger edges, for paper.
-- `diagram --set --stylesheet <name>` names one.
 - `grafical library` lists them, and `grafical library <word>` finds those whose name or look holds the word.
 - They come with grafical wherever it is installed.
 - Each holds ready styles, so a simple diagram needs no value of its own:
-  - `compact` · `airy` make the whole diagram tighter or roomier.
+  - `compact` makes the whole diagram tighter and `airy` roomier.
   - `emphasis` makes a node stand out.
-  - `red` · `amber` · `green` · `blue` · `purple` · `gray` color a node, a group, a lane, an edge or a label.
+  - Six hues color any object that has a color: `red` · `amber` · `green` · `blue` · `purple` · `gray`.
   - Each stylesheet draws a hue in colors that read on its own ground, so `dark` keeps it readable.
 
 - **Design:**
@@ -108,8 +100,8 @@ A stylesheet of one's own is a `.grafical` file that starts from a built-in one 
   - [`diagram`](../CLI.md#diagram)
   - [`library`](../CLI.md#library)
 
-- It opens with a `<stylesheet>` block, and `base` names the built-in one it starts from, `default` when left out.
-- `<type>` blocks set the look of the diagram, its texts, groups, bands, lanes, nodes and edges, and of each type of node and edge.
+- It opens with a `<stylesheet>` block whose `base` names the built-in one it starts from, `default` when left out.
+- `<type>` blocks set the look of each part of the picture and of each type of node and edge.
   - `<type> diagram` also holds the diagram's margins · `row-gap` · `column-gap`.
 - A `<style>` of its own is a look a diagram may mark, and it comes before the diagram's own styles.
 - `<weight>` blocks set `thin` and `thick` and add levels such as `critical`.
@@ -175,8 +167,6 @@ An agent may set where a text breaks and how its lines line up. A text the agent
 
 Part of a label may be bold or monospace, such as the name of a field or a command.
 
-- How a label marks them is chosen when the work is planned.
-
 ## F4.7: Region labels
 
 A diagram, a group, a layer, a lane and a column are all regions, and each places its label the same way.
@@ -185,18 +175,17 @@ A diagram, a group, a layer, a lane and a column are all regions, and each place
   - [`label`](../CLI.md#label)
   - [`diagram`](../CLI.md#diagram)
 
-- `label --set` places the label of a group · a layer · a lane, and `diagram --set --title-at` places the title.
+- `label --set` places the label of a region, and `diagram --set` places the title.
 - A fraction runs from 0 to 1 along the side: 0 at its start, 0.5 at its middle and 1 at its end.
 - The label's own point at that fraction meets the side's, so it never runs past the side.
 - A subtitle or a sublabel follows its label.
 - A label that would overlap anything is refused.
-- A region that states nothing keeps the place it has today.
 - The side is `top` and the place `inside` unless the agent states them.
 - A title stops short of the legend, and at `bottom` it sits below the footnote.
 - A layer's and a lane's label run along their head, so they take a fraction and no side.
 - A bar's label with an edge through its place is refused as `label-blocked`.
 - A column has no label until [F2.4.1: Column headings](F2-layout.md#f241-column-headings).
-- Without a fraction, the engine seats a label as it did.
+- Without a fraction, the engine seats the label.
 
 - **Why:** [084. A region's label sits at a fraction of a side](../specs/decisions/084-a-region-s-label-sits-at-a-fraction-of-a-side.md)
 
@@ -215,8 +204,8 @@ A label may mark styles, as any object does.
 - Only an edge's label has a patch of its own, and any other label takes the style of its object.
 - The label's patch takes the style's `fill` and `border`.
 - The label's text takes the style's `color`.
-- Without `--style`, the label marks no style and its patch takes the color behind it.
-- `label --set --fill` · `--border` · `--border-width` · `--color` set a look on the label itself, and it beats every style the label marks.
+- A label that marks no style has a patch in the color behind it.
+- Colors and a border width set on the label itself beat every style the label marks.
 
 - **Design:** [11. Looks are free, while shape and dash follow the type](../DESIGNS.md#11-looks-are-free-while-shape-and-dash-follow-the-type)
 - **Why:**
