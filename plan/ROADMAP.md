@@ -1,6 +1,6 @@
 # Roadmap
 
-**Current checkpoint:** [CP2: Drawing more](#cp2-drawing-more). The work now is [CP2.6: Regions](#cp26-regions), then [CP2.7: The legend](#cp27-the-legend), [CP2.8: Notes anywhere](#cp28-notes-anywhere) and [CP2.9: Flow direction](#cp29-flow-direction).
+**Current checkpoint:** [CP2: Drawing more](#cp2-drawing-more). The work now is [CP2.6: Regions](#cp26-regions), then [CP2.7: The legend](#cp27-the-legend) and [CP2.8: Notes anywhere](#cp28-notes-anywhere).
 
 The work comes in four groups of what grafical can do: draw at all · draw more · draw well · draw the hardest pictures. A release follows once the MVP bar is met. Within a group the numbers are the order of the work.
 
@@ -94,12 +94,9 @@ Roadmap
 │   │   ├── ✅ The richer legend
 │   │   ├── ⬜ Design the legend
 │   │   └── ⬜ Build the legend
-│   ├── ⬜ CP2.8: Notes anywhere — a text box or a footnote on the picture itself
-│   │   ├── ⬜ Design notes anywhere
-│   │   └── ⬜ Build notes anywhere
-│   └── ⬜ CP2.9: Flow direction — a diagram that reads left to right
-│       ├── ⬜ Size the change
-│       └── ⬜ Build flow direction
+│   └── ⬜ CP2.8: Notes anywhere — a text box or a footnote on the picture itself
+│       ├── ⬜ Design notes anywhere
+│       └── ⬜ Build notes anywhere
 ├── 🟨 CP3: Drawing well — a picture that looks right
 │   ├── ✅ CP3.1: The target look — the rules of a hand-drawn target
 │   │   ├── ✅ Layers not drawn
@@ -232,7 +229,8 @@ Roadmap
     ├── ⬜ CP6.7: Other outputs
     │   ├── ⬜ An HTML export
     │   └── ⬜ An SVG a model can tune
-    ├── ⬜ CP6.8: Views
+    ├── ⬜ CP6.8: Direction and views
+    │   ├── ⬜ Flow direction
     │   ├── ⬜ Views of one file
     │   └── ⬜ Folded groups
     ├── ⬜ CP6.9: More on nodes and containers
@@ -442,7 +440,6 @@ What a picture can hold grows. A test and a fixture accept each item, with no mo
   - [CP2.6: Regions](#cp26-regions) is met.
   - [CP2.7: The legend](#cp27-the-legend) is met.
   - [CP2.8: Notes anywhere](#cp28-notes-anywhere) is met.
-  - [CP2.9: Flow direction](#cp29-flow-direction) is met.
 
 ### CP2.1: Containers
 
@@ -665,27 +662,6 @@ A note stands on the picture itself, as a small text box or a footnote, and not 
 **Delivers:**
 
 - [F1.3.7: Notes](../features/F1-elements.md#f137-notes)
-
-**Exit criteria:**
-
-- **Constraints**
-  - [R1: Stability](GOALS.md#r1-stability)
-  - [R2: Mechanical defects](GOALS.md#r2-mechanical-defects)
-
-### CP2.9: Flow direction
-
-**Status:** ⬜
-
-A diagram reads left to right as well as top to bottom. 20 of the 49 reflections agents wrote after benchmark runs mention a picture that runs left to right (2026-11-11).
-
-**Tasks:**
-
-- ⬜ Size the change: A spike measures how much of the engine assumes that layers run down, before the owner decides to build it.
-- ⬜ Build flow direction: Layers become columns, and every fact keeps its meaning.
-
-**Delivers:**
-
-- [F2.8: Flow direction](../features/F2-layout.md#f28-flow-direction)
 
 **Exit criteria:**
 
@@ -1346,19 +1322,24 @@ Outputs past SVG and PNG that the owner wants.
 
 **Exit criteria:** none yet.
 
-### CP6.8: Views
+### CP6.8: Direction and views
 
 **Status:** ⬜
 
-Other ways to read one diagram, which build on the nesting of [CP6.9: More on nodes and containers](#cp69-more-on-nodes-and-containers).
+A diagram that reads left to right, and other ways to read one diagram, which build on the nesting of [CP6.9: More on nodes and containers](#cp69-more-on-nodes-and-containers).
 
 **Tasks:**
 
+- ⬜ Flow direction: Layers become columns, and every fact keeps its meaning.
+  - 20 of the 49 reflections agents wrote after benchmark runs mention a picture that runs left to right (2026-11-11).
+  - The owner moved it here on 2026-11-11, since it reaches nearly every part of the engine.
+  - Next: a spike measures how much of the engine assumes that layers run down.
 - ⬜ Views of one file: Several pictures of parts of one file.
 - ⬜ Folded groups: A group drawn folded into one node in a view.
 
 **Delivers:**
 
+- [F2.8: Flow direction](../features/F2-layout.md#f28-flow-direction)
 - [F10.1: Views of one file](../features/F10-many-views.md#f101-views-of-one-file)
 - [F10.2: Folded groups](../features/F10-many-views.md#f102-folded-groups)
 
