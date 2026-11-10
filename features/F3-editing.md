@@ -36,19 +36,14 @@ Every change to a diagram is one named operation, run as a command. The diagram 
   - [`diagram`](../CLI.md#diagram)
   - [`node`](../CLI.md#node)
 
-- On the command line an operation is `grafical -f <file> <noun> --<verb> <ids> …`.
-  - Every other value is a flag, such as `--label`.
+- An operation is a command that names its file, a noun and a verb, such as `node --set`.
 - Every noun takes `--set` to make or change an object and `--remove` to remove it, and a noun with a place takes `--move`.
   - `--set` changes only the attributes it names, and run twice it changes nothing.
-  - One flag sets one attribute, and `-` gives it back its default.
 - One command is one write, and a shell chains many commands in one call.
-- Every write answers `WRITTEN` · `UNCHANGED` · `REFUSED` and names each object it made, changed or removed, then one block for each problem.
+- Every write says what happened and names each object it made, changed or removed, then one block for each problem.
   - A block says what the write is refused for, or what the picture draws poorly ([F3.4: Refusals](#f34-refusals) and [F5.3: Warnings](F5-checking.md#f53-warnings)).
   - A refused write changes nothing.
-- Every command takes `--json`, which prints the same report as JSON.
-- The parser refuses an unknown option, a missing argument and an unknown command.
-  - Its refusals answer `REFUSED` on standard error with a block, such as `ERROR unknown-option` with `found: --bogus`.
-  - With `--json` they print the same object as any refusal on standard output.
+- The command line refuses an unknown option, a missing argument and an unknown command with a block like any refusal.
 
 - **Stance:** [What does a change do?](../PHILOSOPHY.md#what-does-a-change-do)
 - **Design:** [1. Operations are the only way a diagram changes](../DESIGNS.md#1-operations-are-the-only-way-a-diagram-changes)
@@ -73,11 +68,9 @@ See what a command would do before making it.
 
 - **Commands:** [Global flags](../CLI.md#global-flags)
 
-Every command that writes takes `--try`. It runs the command without writing, and prints the drawing's counts before and after it and a `delta` record of the change in each. The agent decides what to try, and grafical measures.
+Every command that writes takes `--try`, which writes nothing. It shows the changes the write would make with the drawing's counts before and after it. The agent decides what to try, and grafical measures.
 
 - A command that the write would refuse is refused the same way.
-- It answers `TRIED` with the `<changes>` the write would make.
-- With `--json` it gives `{outcome, changes, before, after, delta}`.
 
 - **Design:**
   - [3. The engine never chooses for the agent](../DESIGNS.md#3-the-engine-never-chooses-for-the-agent)
@@ -112,7 +105,9 @@ The caller names every layer, group, lane, column, wall, node and edge, and a na
 
 ## F3.4: Refusals
 
-A wrong operation is refused at once, and nothing is written. Each problem is a block: what happened, what caused it, the facts, and the commands that can change it, by name ([047. Refusals say what happened and which commands can change it](../specs/decisions/047-refusals-say-what-happened-and-which-commands-can-change-it.md)).
+A wrong operation is refused at once, and nothing is written. Each problem is a block that says what happened and what caused it, gives the facts and names the commands that can change it.
+
+- **Commands:** [Output formats](../CLI.md#output-formats)
 
 ```text
 REFUSED
@@ -130,24 +125,10 @@ REFUSED
 </problems>
 ```
 
-- The kind is one of three:
-  - `ERROR`: the operation could not be read or applied.
-  - `DEFECT`: the picture would draw wrong.
-  - `WARNING`: the picture is written but drawn poorly.
-- The description is one fixed sentence per code, which says what happened and never what to do.
-- The source is one of two:
-  - The command line as typed.
-  - `already in the file`, for a problem the file had before the command.
-- A warning's source is the command that brought it, or `already in the file` in `check` and `render`.
-- The detail gives the facts, one per line:
-  - `near`: the closest IDs.
-  - `likely`: the value it most likely meant.
-  - `allowed` and `free` and `count` and `edges` and `min` and `max`.
-  - The element it concerns: `node` and `layer` and `group` and `edge` and `lane`.
-  - `line`: the line of the file that grafical could not read.
+- The description says what happened and never what to do.
 - The detail carries what the agent needs to find the change itself, such as the first and last layers a group's frame covers.
   - No refusal writes the change for it.
-- `next` names the commands that can change it in the order the help lists them, or `-` when none can.
+- A typo gets the closest IDs and the value it most likely meant.
 
 - **Design:** [7. A refusal gives the facts, and the agent writes the fix](../DESIGNS.md#7-a-refusal-gives-the-facts-and-the-agent-writes-the-fix)
 - **How it works:** [How grafical answers](../specs/answers.md)
@@ -203,13 +184,12 @@ One operation for a common edit or a common shape, such as "put a cache between 
   - [`lane`](../CLI.md#lane)
   - [`column`](../CLI.md#column)
 
-- Nodes · layers · groups · lanes · columns · styles take `--move`.
-  - Every region that has an order takes `--first` · `--last` · `--before` · `--after`.
+- Every noun with an order takes `--move`: nodes · layers · groups · lanes · columns · styles.
+  - A region with an order moves to one of four places: first · last · before another · after another.
   - Several objects keep the order given among themselves.
   - One that cannot move refuses them all.
 - A swap is one move, such as `node --move b --before a`.
-- A move changes only an order, and joining or leaving a group, a lane or a column is `--set` on the member.
-- `edge --set --from` or `--to` changes what an edge connects.
+- A move changes only an order, and a member joins or leaves a region with `--set`.
 
 - **Design:** [1. Operations are the only way a diagram changes](../DESIGNS.md#1-operations-are-the-only-way-a-diagram-changes)
 - **Why:**
