@@ -93,7 +93,7 @@ the diagram's settings, types and styles, and the styles of what stays
 → who follows whose look, and the types and styles that went
 ```
 
-An alignment that a move would break is cleared before the move and set again after it. The order of layers, and of the nodes in a layer, is compared as the longest sequence the two share, so that only the nodes that truly moved get a move. Groups, lanes and edges keep the order they were made in, and an operation can only add one at the end. So the ones a new order puts out of step are removed and added again, and only the longest start that keeps its order stays.
+An alignment that a move would break is cleared before the move and set again after it. The order of layers, and of the nodes in a layer, is compared as the longest sequence the two share, so that only the nodes that truly moved get a move. Groups and edges keep the order they were made in, and an operation can only add one at the end. So the ones a new order puts out of step are removed and added again, and only the longest start that keeps its order stays. A lane both files hold stays, and a new order of lanes comes out as `lane --move`, with a new lane moved to its place once it is made. While lanes change order their members leave them and join again after the move, so that no member shifts.
 
 ## Decisions
 

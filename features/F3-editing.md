@@ -200,16 +200,21 @@ One operation for a common edit or a common shape, such as "put a cache between 
   - [`node`](../CLI.md#node)
   - [`layer`](../CLI.md#layer)
   - [`group`](../CLI.md#group)
+  - [`lane`](../CLI.md#lane)
   - [`column`](../CLI.md#column)
 
-- Nodes · layers · groups · columns · styles take `--move`.
+- Nodes · layers · groups · lanes · columns · styles take `--move`.
+  - Every region that has an order takes `--first` · `--last` · `--before` · `--after`.
   - Several objects keep the order given among themselves.
   - One that cannot move refuses them all.
-- Swapping two nodes is moving each to the other's place.
+- A swap is one move, such as `node --move b --before a`.
+- A move changes only an order, and joining or leaving a group, a lane or a column is `--set` on the member.
 - `edge --set --from` or `--to` changes what an edge connects.
 
 - **Design:** [1. Operations are the only way a diagram changes](../DESIGNS.md#1-operations-are-the-only-way-a-diagram-changes)
-- **Why:** [107. Every noun is changed by `--set`, `--move` and `--remove`](../specs/decisions/107-every-noun-is-changed-by-set-move-and-remove.md)
+- **Why:**
+  - [107. Every noun is changed by `--set`, `--move` and `--remove`](../specs/decisions/107-every-noun-is-changed-by-set-move-and-remove.md)
+  - [113. Every region that has an order moves by the same four places](../specs/decisions/113-every-region-that-has-an-order-moves-by-the-same-four-places.md)
 
 **Stories:**
 

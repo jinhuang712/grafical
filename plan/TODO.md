@@ -2,6 +2,27 @@
 
 ## ongoing
 
+### [P2][ISSUE] The help's example of copying a group uses the old command form
+
+- description: The help page of `group --copy` shows `grafical group copy ha.grafical zone-a zone-b --label "Zone B"`, a form that no longer exists. It should read `grafical -f ha.grafical group --copy zone-a zone-b --label "Zone B"`.
+- created: 2026-11-11
+- found: building `lane --move`, 2026-11-11.
+- next: fix the example in `src/cli/help.ts`, and find why the test that holds every example to name its file first missed it.
+
+### [P2][ISSUE] The citation test misses a citation split across two lines
+
+- description: `test/docs/citations.test.ts` checks only a citation that sits on one line, so a decision title cited across a line break in code is never checked.
+- created: 2026-11-11
+- found: building `lane --move`, where `src/model/apply.ts` cites a decision across a line break, 2026-11-11.
+- next: join a comment's lines before matching.
+
+### [P2][ISSUE] A lane whose only layer is empty refuses its own label
+
+- description: `lane --set ops --label Ops`, then `layer --set a1 --lane ops` on a new layer, is refused as `overflow` with `found: Ops`. The same lane takes its layers once they hold a node, and making the lane before its layers is the natural order.
+- created: 2026-11-11
+- found: trying every region's moves through the command line, 2026-11-11.
+- next: find why an empty layer leaves a lane's label no room.
+
 ### [P2][ISSUE] `show` prints the styles of no node, edge, group or lane
 
 - description: `show` prints `[style …]` on the diagram, its layers and its columns, and on no node, edge, group or lane, so an agent that reads the whole diagram cannot see which nodes mark `emphasis`. `show <id>` lists them.

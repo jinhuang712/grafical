@@ -80,7 +80,7 @@ A column is a fact the agent states beside layers, and nothing is drawn for it. 
 
 A diagram's lanes all run one way. Layers as members make lanes that run as layers, and nodes as members make lanes that run as columns.
 
-- **Lanes as columns** go left to right in the order of the diagram's `lanes` list.
+- **Lanes as columns** go left to right in the lanes' order, which `lane --move` changes.
   - Every layer is put in lane order, so a lane's nodes stay together.
   - A node outside every lane lies left of the lanes when it comes before the layer's first lane node, and right of them otherwise.
   - A lane reaches 20 px past its content, and the contents of neighbouring lanes keep 40 px apart.

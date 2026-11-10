@@ -435,8 +435,10 @@ A group is a system, drawn as one frame around its members, which may sit in sev
   - An edge that comes near it refuses the write as `title-blocked`, naming the edges and the places where none would.
   - Without a place the engine seats the label at the leftmost spot of the head that no edge comes near.
   - Where an edge comes near every spot, the write is refused as `title-blocked` too ([040. The agent states where a group's label sits](../specs/decisions/040-the-agent-states-where-a-group-s-label-sits.md)).
-- `group --move` puts a group's nodes before or after another group's as one block in every layer the two share.
+- `group --move` moves groups as one block in every layer they span, with `--first` · `--last` · `--before` · `--after`.
+  - Several groups keep the order given, as `group --move g3,g1 --before g2`.
   - The nodes of its inner groups move with it.
+  - First and last are among what the group around them holds, or the whole layer for a group in no group.
   - A group moved beside itself or beside a group around or inside it is refused as `bad-reference`.
 - `remove` keeps the members: they move into the group around it, or with `--out` out of every group.
   - Edges that end at the group go with it.
@@ -476,7 +478,9 @@ A lane is a labelled band that says who owns what. A diagram's lanes all run one
   - `node --set --lane` puts nodes in one, and the lanes run as columns with the label on top.
   - Both in one diagram is refused as `lane-mixed`.
 - A layer lane's layers must be neighbours (`lane-gap`), and a layer added between two layers of a lane joins it.
-- Column lanes go left to right in creation order, and every layer keeps that order.
+- `lane --move` puts lanes in the order given, with `--first` · `--last` · `--before` · `--after`.
+  - Column lanes go left to right in that order, which is the order they were made in until one moves, and every layer keeps it.
+  - A layer lane carries its layers as one block among the other lanes' layers.
   - A node outside every lane sits right of the lanes, or left of them when it comes first in its layer.
 - A group lies inside one lane (`group-across-lanes`).
 - `lane --remove` keeps the members and removes the edges that end at the lane.

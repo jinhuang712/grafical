@@ -9,7 +9,8 @@ grafical has not been released; the first release will be 0.1.0, and it holds wh
 ### The command line
 
 - Every command reads `grafical -f <file> <noun> --<verb> <ids>`, as in `grafical -f a.grafical edge --set a-b --from a --to b`.
-- Every noun takes `--set` to make or change an object, `--move` to place it and `--remove` to remove it.
+- Every noun takes `--set` to make or change an object, a noun with a place takes `--move` and one that can go takes `--remove`.
+- Layers, columns, groups and lanes all move to `--first`, `--last`, `--before` or `--after`, and one command states a whole order.
 - One command is one write, and a shell chains many commands in one call.
 - `--try` on a command that writes shows the counts it would give, and writes nothing.
 - `--help` on every command is the whole reference, and a wrong command names the right one.

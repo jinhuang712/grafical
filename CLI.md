@@ -154,7 +154,7 @@ Each `--set` below lists its flags, and those a new object needs are marked as r
   - `--in <group>`: the group it sits inside.
   - `--style <styles>`: the styles it marks.
   - `--like <group>`: follow another group's look.
-- `--move <ids>` with `--before` · `--after`: place groups beside a group.
+- `--move <ids>` with `--first` · `--last` · `--before` · `--after`: move groups as one block in every layer they span, in the order given.
 - `--copy <id> <into>` with `--label` · `--suffix` · `--before` · `--after` · `--outside`: copy a group with everything inside it.
 - `--remove <ids>` with `--out`: remove groups and keep their members (in the group around them by default).
 
@@ -178,6 +178,7 @@ A node joins a group with `node --set --group`.
   - `--label <text>`: who owns what lies in it, required for a new lane.
   - `--style <styles>`: the styles it marks.
   - `--like <lane>`: follow another lane's look.
+- `--move <ids>` with `--first` · `--last` · `--before` · `--after`: move lanes in the order given, and a lane that runs as layers carries its layers as one block.
 - `--remove <ids>`: remove lanes and keep what lies in them.
 
 A layer or a node lies in a lane with `layer --set --lane` or `node --set --lane`.
