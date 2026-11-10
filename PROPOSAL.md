@@ -66,14 +66,14 @@ The agent says what the diagram holds: this node is in that layer, after that on
 
 The idea rests on three bets, each of which a test can settle:
 
-- **Discrete facts are enough:** an architecture diagram can be described by layers and order and groups and alignment and columns and multiples of a size or a gap.
+- **Discrete facts are enough:** a few kinds of fact describe an architecture diagram, such as a layer or a group.
 - **Small named operations make weak models good:** a model that only has to choose well can match a strong one.
 - **Stability can be built in:** a layout computed again from facts keeps the structure a reader already knows.
 
 ## What we want
 
 - **Fix one thing without losing the rest:** an operation changes only the facts it names, so a first draft and each change cost few turns and few tokens.
-- **Never place a node by hand:** the agent states facts such as a layer and an order and a connection and a shape and a color, and the engine places and routes everything.
+- **Never place a node by hand:** the agent states facts such as an order or a connection, and the engine places and routes everything.
 - **A picture that is complete and clear at once:** a large diagram draws without a defect and without hiding anything, and what to cut stays the agent's choice.
 - **Get a good picture from a small model:** Haiku with grafical draws better than Opus without it, because the tool does the work a model would get wrong.
 - **Copy a picture and beat it:** an agent given someone else's diagram redraws the same content quickly, and the result looks better.
@@ -83,9 +83,9 @@ The idea rests on three bets, each of which a test can settle:
 
 - **A canvas where people drag nodes:** agents draw diagrams worth keeping with grafical, and a person who wants a change asks for it in words.
 - **Placement by coordinates for anyone:** coordinates are the work models fail at, and a free position would break the promise that a change keeps every fact it does not name.
-- **grafical judging the picture:** readers prefer different things, so grafical reports facts and counts and the agent decides whether the diagram reads well.
-- **The engine deciding content:** what the diagram says belongs to the agent, so grafical never drops or merges or adds a node to make a picture tidier.
-- **A new language to draw in:** drawing has always been arranging elements, so an agent states facts through operations, and the file those facts land in is grafical's own to write.
+- **grafical judging the picture:** readers prefer different things, so grafical reports counts and the agent decides whether the diagram reads well.
+- **The engine deciding content:** grafical never changes what the diagram says to make a picture tidier, since that belongs to the agent.
+- **A new language to draw in:** drawing has always been arranging elements, so an agent states facts through operations and never writes the file.
 
 ## Who it is for
 
@@ -96,7 +96,7 @@ Coding agents first, and the engineers who ask them for diagrams.
 
 ## Risks
 
-- **The vocabulary grows until it is as hard as coordinates:** walls and notes and columns were already added, so each new fact stays only if it measurably helps.
+- **The vocabulary grows until it is as hard as coordinates:** each new fact stays only if it measurably helps.
 - **Routing through the gaps is not enough for dense diagrams:** the edges were the main complaint of the first full benchmark round, so the agent fixes a bad route by placing nodes and a geometry check counts every defect.
 - **Many small operations cost more round trips than one rewrite:** a shell chains many commands in one call, and the round trips are measured in time and cost.
 - **A small model draws what the diagram says badly even when the picture is tidy:** the help teaches choosing what to draw, and the owner reviews each round's pictures.
