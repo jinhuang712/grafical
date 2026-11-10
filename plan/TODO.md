@@ -47,14 +47,6 @@
 - found: building `lane --move`, 2026-11-11.
 - next: find why the test missed the example.
 
-### [P2][DISCUSSION] Whether the hand drawings of the worst four cases become their targets
-
-- description: Hand drawings of four routing cases such as `ladder` show each with no crossing, reached by placement alone. Whether they become the target pictures of the routing cases is not decided.
-- created: 2026-11-11
-- found: the routing cases, 2026-11-07.
-- evidence: [worst-four-cases.png](evidence/worst-four-cases.png)
-- blocks: the task What a move needs of CP3.4: Rearranging in one command.
-
 ### [P2][DISCUSSION] Whether edges share a run only when every pair it implies is real
 
 - description: A run that two edges share implies an edge between every start and end it joins, and some of those pairs are not real edges. The rule proposed is that edges share a run only when every pair it implies is real. Whether such false edges count as a hard number is open too.

@@ -827,7 +827,8 @@ The agent fixes a picture by placing nodes, so a move costs one command and show
   - Placement alone took `same-layer-pair` · `swapped-pair` · `crowded-gutter` · `ladder` to no crossing with no change to the router.
   - A Haiku session spent its fixes on the order of a layer and could not state the whole order at once.
   - Swap · spacing · order take many nodes in one command and never pair by pair.
-  - Open: [Whether the hand drawings of the worst four cases become their targets](TODO.md#p2discussion-whether-the-hand-drawings-of-the-worst-four-cases-become-their-targets).
+  - Next: redraw `pair-both-ways` · `ladder` · `two-layers-skip` with grafical's own commands, and draw as a target only what the commands cannot reach.
+  - The owner judged on 2026-11-11 that the earlier drawings of these cases, by the engine and by hand, all read badly.
   - Evidence: `plan/evidence/ladder-options.png` · `plan/evidence/two-layers-skip-outside.png`.
   - Related: decision 033 "The agent states every order".
 - ✅ Moving: Every noun with a place takes `--move`, and `edge --set` sets an edge's ends (2026-11-10).
@@ -841,6 +842,7 @@ The agent fixes a picture by placing nodes, so a move costs one command and show
   - Related: decision 055 "A weak model draws well and a stronger one superbly".
 - ⬜ A parent off the middle of its children: `tree` and `pyramid` read wrong because the grid packs nodes to the left.
   - The cases draw well by their counts and read wrong.
+  - Target: `plan/evidence/pyramid-hand-drawing.png`, the one drawing the owner judged good on 2026-11-11.
   - This is placement and not routing, so the cases may need a class and a number of their own.
   - An offset moves one node at a time, which is much work for a whole pyramid.
 - ⬜ Offsets: A node sits a fraction of a cell off the grid, as a placement relative to its cell.
