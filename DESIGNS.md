@@ -23,7 +23,7 @@ grafical is designed around 16 guidelines:
 
 ## 1. Operations are the only way a diagram changes
 
-Every change is a named operation, such as `node.set`, applied to a diagram file that nobody edits by hand. One command is one operation and writes on its own, and the caller picks every ID, which never changes. Cost: every new ability needs an operation, a chain of commands that stops halfway leaves the changes it made, and the agent must invent unique names.
+Every change is a named operation, such as `node --set`, applied to a diagram file that nobody edits by hand. One command is one operation and writes on its own, and the caller picks every ID, which never changes. Cost: every new ability needs an operation, a chain of commands that stops halfway leaves the changes it made, and the agent must invent unique names.
 
 **Ask:** Does this change go through a named operation that is checked before anything is written?
 
