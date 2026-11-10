@@ -369,7 +369,7 @@ describe("write commands", () => {
       new RegExp(`^${numbered}`),
     );
     expect(read("s.grafical")).toContain("number: 3");
-    expect(run("show", "s.grafical").out).toContain("  p-q (p->q) [step 3] read");
+    expect(run("show", "s.grafical").out).toContain("  p-q (p->q) [number 3] read");
     expect(run("show", "s.grafical", "--drawn").out).toMatch(/^ {2}edge id=p-q .* step=3$/m);
     const bad = run("edge", "set", "s.grafical", "p-q", "--number", "0");
     expect(bad.code).toBe(1);
@@ -395,7 +395,7 @@ describe("read commands", () => {
         "<diagram>",
         '  diagram "Tiny"',
         '  layer clients "Clients": web "Web" actor',
-        '  layer services "Services": api "API" service | worker "Worker" service',
+        '  layer services "Services": api "API" service [style emphasis] | worker "Worker" service',
         '  layer storage "Storage": db "DB" store | mq "MQ" queue',
         "  edges:",
         "  web-api (web->api) call",

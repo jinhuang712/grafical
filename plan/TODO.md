@@ -38,13 +38,6 @@
 - found: trying every region's moves through the command line, 2026-11-11.
 - next: find why an empty layer leaves a lane's label no room.
 
-### [P2][ISSUE] `show` prints the styles of no node, edge, group or lane
-
-- description: `show` prints `[style …]` on the diagram, its layers and its columns, and on no node, edge, group or lane, so an agent that reads the whole diagram cannot see which nodes mark `emphasis`. `show <id>` lists them.
-- created: 2026-11-11
-- found: making emphasis a style, 2026-11-11.
-- next: print the styles of every object that marks one.
-
 ### [P2][DISCUSSION] How fast one operation must be once a write lays out the diagram twice
 
 - description: T2: Speed asks 50 ms an operation at 50 nodes, and one now takes up to 87.3 ms, since a write lays out the diagram as it was before to tell new warnings from old. A command takes 206 to 211 ms against its 400 ms.

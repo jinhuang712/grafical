@@ -28,6 +28,10 @@ function owned(sort: OwnSort, o: object | undefined, as = (k: string, v: unknown
     .join("");
 }
 
+/** The styles an object marks, in the order it marks them (specs/decisions, "Styles set spacing as CSS does, and a later style wins"). */
+const styled = (o: { style?: string[] }) =>
+  o.style === undefined ? "" : ` [style ${o.style.join(",")}]`;
+
 function nodeText(n: DiagramNode): string {
   let s = `${n.id} ${JSON.stringify(n.label)} ${n.kind}`;
   if (n.size !== undefined) s += ` size=${n.size}`;
@@ -42,6 +46,7 @@ function nodeText(n: DiagramNode): string {
   if (n.from !== undefined) s += ` from=${n.from}`;
   for (const k of STEP_KEYS) if (n[k] !== undefined) s += ` ${k}=${n[k]}`;
   s += owned("node", n);
+  s += styled(n);
   for (const slot of MARK_SLOTS) {
     const m = n.marks?.[slot];
     if (m === undefined) continue;
@@ -63,15 +68,12 @@ function edgeText(e: Edge): string {
   if (e.out !== undefined) s += ` [out ${e.out}]`;
   if (e.in !== undefined) s += ` [in ${e.in}]`;
   if (e.weight !== undefined) s += ` [weight ${e.weight}]`;
-  if (e.step !== undefined) s += ` [step ${e.step}]`;
+  if (e.step !== undefined) s += ` [number ${e.step}]`;
   s += owned("edge", e, (k, v) => ` [${k} ${v}]`);
+  s += styled(e);
   if (e.label !== undefined) s += ` ${e.label.includes("\n") ? JSON.stringify(e.label) : e.label}`;
   return s;
 }
-
-/** The styles an object marks, in the order it marks them (specs/decisions, "Styles set spacing as CSS does, and a later style wins"). */
-const styled = (o: { style?: string[] }) =>
-  o.style === undefined ? "" : ` [style ${o.style.join(",")}]`;
 
 export function showDiagram(d: Diagram): string {
   const sizing = d.sizing === "fixed" ? " sizing=fixed" : "";
@@ -114,7 +116,7 @@ export function showDiagram(d: Diagram): string {
     const t = g.titleAt;
     const title = t === undefined ? "" : ` title=${t.at},${t.side},${t.place}`;
     lines.push(
-      `group ${g.id} ${JSON.stringify(g.label)}${sub}${where}${title}${owned("group", g)}: ${[...members, ...inner].join(", ") || "(empty)"}`,
+      `group ${g.id} ${JSON.stringify(g.label)}${sub}${where}${title}${owned("group", g)}${styled(g)}: ${[...members, ...inner].join(", ") || "(empty)"}`,
     );
   }
   const run = laneRun(d);
@@ -126,7 +128,7 @@ export function showDiagram(d: Diagram): string {
     const way = run === undefined ? "" : ` (${run})`;
     const at = x.labelAt === undefined ? "" : ` label-at=${x.labelAt}`;
     lines.push(
-      `lane ${x.id} ${JSON.stringify(x.label)}${way}${at}${owned("lane", x)}: ${members.join(", ") || "(empty)"}`,
+      `lane ${x.id} ${JSON.stringify(x.label)}${way}${at}${owned("lane", x)}${styled(x)}: ${members.join(", ") || "(empty)"}`,
     );
   }
   for (const c of d.columns ?? []) {

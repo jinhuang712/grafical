@@ -39,6 +39,21 @@ describe("show of one object", () => {
     expect(out).not.toMatch(/kind:|borderWidth:/);
   });
 
+  it("names the styles of every node, edge, group and lane in the whole diagram", () => {
+    for (const args of [
+      ["style", "--set", "warm", "--fill", "#fff1e6"],
+      ["group", "--set", "g", "--label", "G", "--style", "warm"],
+      ["node", "--set", "y", "--group", "g", "--style", "warm"],
+      ["edge", "--set", "x-y", "--style", "warm"],
+    ]) {
+      expect(run(...args).code).toBe(0);
+    }
+    const out = run("show").out;
+    expect(out).toMatch(/y "Y" service group=g.*\[style warm\]/);
+    expect(out).toMatch(/x-y \(x->y\).*\[style warm\]/);
+    expect(out).toMatch(/group g "G".*\[style warm\]:/);
+  });
+
   it("names an edge's number as --number does", () => {
     const out = run("show", "x-y").out;
     expect(out).toContain("number: 1");
