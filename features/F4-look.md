@@ -9,6 +9,7 @@ F4: Look
 ├── F4.4: A stylesheet of your own — colors, widths and type sizes
 ├── F4.5: Brand fonts — a team's own typeface
 ├── F4.6: Label text — breaks and alignment
+│   └── F4.6.1: Bold and monospace — part of a label set apart
 ├── F4.7: Region labels — where any region's label sits
 └── F4.8: Label looks — a label's background, border and color
 ```
@@ -168,6 +169,13 @@ An agent may set where a text breaks and how its lines line up. A text the agent
 
 - An agent breaks a label by its sense, to keep two words together.
 - An agent aligns the text of a note left, to make a list read well.
+- An agent sets a topic's name in monospace, to show it is a name in code.
+
+### F4.6.1: Bold and monospace
+
+Part of a label may be bold or monospace, such as the name of a field or a command.
+
+- How a label marks them is chosen when the work is planned.
 
 ## F4.7: Region labels
 

@@ -27,7 +27,9 @@ F1: Elements
     ├── F1.3.5: Lanes both ways — a grid of lanes and phases
     ├── F1.3.6: Walls — space that edges cross only where allowed
     ├── F1.3.7: Notes — a short text on a node, an edge or a group
-    └── F1.3.8: Container looks — colors set on a group or a lane or in its styles
+    ├── F1.3.8: Container looks — colors set on a group or a lane or in its styles
+    ├── F1.3.9: Dashed frames — a group drawn as a boundary
+    └── F1.3.10: Group marks — a small mark on a group
 ```
 
 What a diagram is made of. A node is a part of the system, an edge says that two things connect and how, and a container gathers nodes into systems, lanes and parts that edges keep apart. The agent says what each one is, and grafical gives it its shape.
@@ -287,6 +289,7 @@ An edge says that two things connect and how. The agent states its ends, its typ
 - An agent thickens the main path, to make it the first thing a reader follows.
 - An agent numbers the edges of a request, to let a reader follow it in order.
 - An agent points an edge at a whole system, to avoid one arrow per part.
+- An agent stacks a bar for each topic of a message bus, to show which service uses which topic.
 
 ### F1.2.1: Types
 
@@ -358,6 +361,7 @@ One arrow can point at a whole system instead of each of its parts.
   - An edge between two layers with no node is refused (`bar-to-bar`), and so is a bar between the first and last layers of a group (`bar-in-group`).
 - Two lanes are never the two ends of one edge (`lane-to-lane`).
 - Removing a group or a lane removes the edges that end at it.
+- Bars will stack one above another, such as one bar for each topic of a message bus.
 
 ### F1.2.6: Edge looks
 
@@ -414,6 +418,9 @@ Nodes are gathered into systems, lanes and parts that edges keep apart. A group 
 - An agent crosses lanes with phases, to show who does what and when.
 - An agent sets a wall between two parts, to keep them apart and let only named edges cross.
 - An agent attaches a note, to keep detail out of extra nodes.
+- An agent puts a short note on the picture, to say what holds for all of it.
+- An agent draws a system boundary dashed, to tell it from a group of parts.
+- An agent marks a group with the icon of its platform, to name the platform without a word.
 
 ### F1.3.1: Groups
 
@@ -523,6 +530,9 @@ A short text attached to a node, an edge or a group, to keep detail out of extra
 - A target has one note, and `note --set` changes it.
   - A note goes with its target.
 - A note of more than four lines of text is an `overflow`.
+- A note will also stand on the picture itself when it is about no single object.
+  - It is a small text box or a footnote.
+  - Its place is a fact and never a coordinate, and how it is stated is chosen when the work is planned.
 
 ### F1.3.8: Container looks
 
@@ -541,3 +551,13 @@ A group or a lane takes its colors from itself or from the styles it marks, so t
   - [092. `like` follows an object's look and nothing else](../specs/decisions/092-like-follows-an-object-s-look-and-nothing-else.md)
   - [109. Every attribute of a style may be set on the object itself](../specs/decisions/109-every-attribute-of-a-style-may-be-set-on-the-object-itself.md)
   - [111. An attribute means the same on every object it fits](../specs/decisions/111-an-attribute-means-the-same-on-every-object-it-fits.md)
+
+### F1.3.9: Dashed frames
+
+A group may be drawn with a dashed frame, as a boundary such as a C4 system boundary.
+
+- **Design:** [11. Looks are free, while shape and dash follow the type](../DESIGNS.md#11-looks-are-free-while-shape-and-dash-follow-the-type)
+
+### F1.3.10: Group marks
+
+A group carries a small mark as a node does, such as a cloud region's icon in its corner.

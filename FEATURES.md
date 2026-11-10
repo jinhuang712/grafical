@@ -19,22 +19,24 @@ Features
 │   │   ├── ✅ F1.1.7: Node looks — colors set on a node or in its styles
 │   │   ├── ✅ F1.1.8: Size multiples — a multiple of a node's width or height
 │   │   └── ⬜ F1.1.9: More shapes — a parallelogram, a trapezoid, a circle and others
-│   ├── 🚧 F1.2: Edges — what connects to what (bars across groups not built)
+│   ├── 🚧 F1.2: Edges — what connects to what (bars across groups and stacked bars not built)
 │   │   ├── ✅ F1.2.1: Types — an edge's type sets its style
 │   │   ├── ✅ F1.2.2: Arrowheads at both ends — two-way edges
 │   │   ├── ✅ F1.2.3: Weight — thicker edges for what matters more
 │   │   ├── ✅ F1.2.4: Numbered steps — a number on an edge
-│   │   ├── 🚧 F1.2.5: Ends at a group, a layer or a lane — one arrow to a whole system (a bar cannot yet cross a group)
+│   │   ├── 🚧 F1.2.5: Ends at a group, a layer or a lane — one arrow to a whole system (bars across groups and stacked bars not built)
 │   │   └── ✅ F1.2.6: Edge looks — a color set on an edge or in its styles
-│   └── 🚧 F1.3: Containers — what gathers nodes (deeper nesting and lanes both ways not built)
+│   └── 🚧 F1.3: Containers — what gathers nodes (deeper nesting, lanes both ways, notes anywhere, dashed frames and group marks not built)
 │       ├── ✅ F1.3.1: Groups — a system drawn as one frame
 │       ├── ✅ F1.3.2: Copying a group — a second zone in one operation
 │       ├── ⬜ F1.3.3: Deeper nesting — up to five levels
 │       ├── ✅ F1.3.4: Lanes — bands that say who owns what
 │       ├── ⬜ F1.3.5: Lanes both ways — a grid of lanes and phases
 │       ├── ✅ F1.3.6: Walls — space that edges cross only where allowed
-│       ├── ✅ F1.3.7: Notes — a short text on a node, an edge or a group
-│       └── ✅ F1.3.8: Container looks — colors set on a group or a lane or in its styles
+│       ├── 🚧 F1.3.7: Notes — a short text on a node, an edge or a group (notes anywhere not built)
+│       ├── ✅ F1.3.8: Container looks — colors set on a group or a lane or in its styles
+│       ├── ⬜ F1.3.9: Dashed frames — a group drawn as a boundary
+│       └── ⬜ F1.3.10: Group marks — a small mark on a group
 ├── 🚧 F2: Layout — where everything goes (edges moving apart for labels, clean edges and flow direction not built)
 │   ├── ✅ F2.1: Placing every node — grafical gives every node its place
 │   ├── ✅ F2.2: Layers and order — a node's layer and its place in it
@@ -62,14 +64,15 @@ Features
 │   ├── ✅ F3.5: Merging — several nodes become one
 │   ├── ⬜ F3.6: More combinations of operations — one operation for a common edit
 │   └── ✅ F3.7: Moving — objects placed in a stated order
-├── 🚧 F4: Look — how the picture looks (the legend as a small diagram, brand fonts and the styles of a hue not built)
+├── 🚧 F4: Look — how the picture looks (the legend as a small diagram, brand fonts, the styles of a hue and bold or monospace text not built)
 │   ├── ✅ F4.1: Title, subtitle and caption — the words around the picture
 │   ├── 🚧 F4.2: Legend — a key for styles, widths and marks (the legend as a small diagram not built)
 │   │   └── ⬜ F4.2.1: A legend as a small diagram — entries, their layout and their samples
 │   ├── 🚧 F4.3: Built-in stylesheets — the whole look from one name (the styles of a hue not built)
 │   ├── ✅ F4.4: A stylesheet of your own — colors, widths and type sizes
 │   ├── ⬜ F4.5: Brand fonts — a team's own typeface
-│   ├── 🚧 F4.6: Label text — breaks and alignment (titles of regions one line)
+│   ├── 🚧 F4.6: Label text — breaks and alignment (titles of regions one line, and bold or monospace text not built)
+│   │   └── ⬜ F4.6.1: Bold and monospace — part of a label set apart
 │   ├── 🚧 F4.7: Region labels — where any region's label sits (a column has no label)
 │   └── 🚧 F4.8: Label looks — a label's background, border and color (an edge's label only)
 ├── 🚧 F5: Checking — how an agent knows it came out right (an agent's own checks not built)
@@ -142,6 +145,7 @@ Features
 - **The same facts always giving the same picture whatever order they arrived in:** the file fixes the picture ([024. Same file exact, same facts mostly](specs/decisions/024-same-file-exact-same-facts-mostly.md)).
 - **A layer reordered by the engine to tidy it:** the engine does not choose an order, and the agent compares orders with `--try` ([033. The agent states every order](specs/decisions/033-the-agent-states-every-order.md)).
 - **Docking to an edge or placement such as "beside" and "between":** columns and steps cover them, and a second way to say one thing is one more choice.
-- **Zones and section titles:** walls and groups cover them.
+- **Zones:** walls and groups cover them.
+- **A colored band or bar:** a group around the same nodes takes any color.
 - **Ports and end labels and tags:** they add choices with little gain for architecture diagrams, and a sublabel holds a port.
 - **Patterns as one operation for a common structure:** the help's examples teach the structures, and the idea lives on in *More combinations of operations*.

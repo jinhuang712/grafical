@@ -1,6 +1,6 @@
 # Roadmap
 
-**Current checkpoint:** [CP2: Drawing more](#cp2-drawing-more). The work now is [CP2.6: Regions](#cp26-regions), then [CP2.7: The legend](#cp27-the-legend).
+**Current checkpoint:** [CP2: Drawing more](#cp2-drawing-more). The work now is [CP2.6: Regions](#cp26-regions), then [CP2.7: The legend](#cp27-the-legend), [CP2.8: Notes anywhere](#cp28-notes-anywhere) and [CP2.9: Flow direction](#cp29-flow-direction).
 
 The work comes in four groups of what grafical can do: draw at all · draw more · draw well · draw the hardest pictures. A release follows once the MVP bar is met. Within a group the numbers are the order of the work.
 
@@ -85,13 +85,21 @@ Roadmap
 │   │   ├── ✅ Attributes on the object
 │   │   ├── ✅ Size multiples
 │   │   └── ✅ Emphasis as a style
-│   ├── ⬜ CP2.6: Regions — every region carries its label and a bar runs across a group
+│   ├── ⬜ CP2.6: Regions — every region carries its label, a bar runs across a group and a group may be dashed
 │   │   ├── ⬜ Column headings
-│   │   └── ⬜ Bars across groups
-│   └── 🟨 CP2.7: The legend — a key the agent lays out as a small diagram
-│       ├── ✅ The richer legend
-│       ├── ⬜ Design the legend
-│       └── ⬜ Build the legend
+│   │   ├── ⬜ Bars across groups
+│   │   ├── ⬜ Dashed group frames
+│   │   └── ⬜ Stacked bars
+│   ├── 🟨 CP2.7: The legend — a key the agent lays out as a small diagram
+│   │   ├── ✅ The richer legend
+│   │   ├── ⬜ Design the legend
+│   │   └── ⬜ Build the legend
+│   ├── ⬜ CP2.8: Notes anywhere — a text box or a footnote on the picture itself
+│   │   ├── ⬜ Design notes anywhere
+│   │   └── ⬜ Build notes anywhere
+│   └── ⬜ CP2.9: Flow direction — a diagram that reads left to right
+│       ├── ⬜ Size the change
+│       └── ⬜ Build flow direction
 ├── 🟨 CP3: Drawing well — a picture that looks right
 │   ├── ✅ CP3.1: The target look — the rules of a hand-drawn target
 │   │   ├── ✅ Layers not drawn
@@ -115,15 +123,18 @@ Roadmap
 │   │   ├── ✅ Region labels
 │   │   ├── ✅ Label looks
 │   │   ├── 🟨 Label text
+│   │   ├── ⬜ Bold and monospace
 │   │   ├── ⬜ Looks for every label
 │   │   ├── ⬜ Every look in a style
-│   │   └── ⬜ Colors by hue
+│   │   ├── ⬜ Colors by hue
+│   │   └── ⬜ Marks on a group
 │   ├── 🟨 CP3.4: Rearranging in one command — one move takes `same-layer-pair` from 3 crossings to 0
 │   │   ├── ⬜ What a move needs
 │   │   ├── ✅ Moving
 │   │   ├── ✅ A layer's whole order
 │   │   ├── ⬜ How freely an agent adjusts a picture
-│   │   └── ⬜ A parent off the middle of its children
+│   │   ├── ⬜ A parent off the middle of its children
+│   │   └── ⬜ Offsets
 │   ├── ⬜ CP3.5: A check before stopping — the agent looks at its picture against a list
 │   │   └── ⬜ A check before stopping
 │   ├── 🟨 CP3.6: Clean edges and labels — the places given draw clean
@@ -219,8 +230,7 @@ Roadmap
     ├── ⬜ CP6.7: Other outputs
     │   ├── ⬜ An HTML export
     │   └── ⬜ An SVG a model can tune
-    ├── ⬜ CP6.8: Direction and views
-    │   ├── ⬜ Flow direction
+    ├── ⬜ CP6.8: Views
     │   ├── ⬜ Views of one file
     │   └── ⬜ Folded groups
     ├── ⬜ CP6.9: More on nodes and containers
@@ -229,8 +239,7 @@ Roadmap
     │   ├── ⬜ Deeper nesting
     │   └── ⬜ More shapes
     └── ⬜ CP6.10: Off the grid
-        ├── ⬜ The space the router works in
-        └── ⬜ Offsets
+        └── ⬜ The space the router works in
 ```
 
 ## CP1: Drawing at all
@@ -430,6 +439,8 @@ What a picture can hold grows. A test and a fixture accept each item, with no mo
   - [CP2.5: Nodes](#cp25-nodes) is met.
   - [CP2.6: Regions](#cp26-regions) is met.
   - [CP2.7: The legend](#cp27-the-legend) is met.
+  - [CP2.8: Notes anywhere](#cp28-notes-anywhere) is met.
+  - [CP2.9: Flow direction](#cp29-flow-direction) is met.
 
 ### CP2.1: Containers
 
@@ -582,12 +593,17 @@ A node takes a multiple of its size, and any object holds the attributes of a st
 
 **Status:** ⬜
 
-Every region carries its label, and a bar runs across a group. A column is the one region with no label yet.
+Every region carries its label, bars run across a group and stack, and a group may be drawn as a dashed boundary. A column is the one region with no label yet.
 
 **Tasks:**
 
 - ⬜ Column headings: A column carries a heading above its first layer.
 - ⬜ Bars across groups: A bar crosses a group's node and overlaps no node or label.
+- ⬜ Dashed group frames: A group may be drawn as a boundary with a dashed frame, as a C4 system boundary is.
+  - Open: [How a group takes a dashed frame](TODO.md#p1discussion-how-a-group-takes-a-dashed-frame).
+- ⬜ Stacked bars: Bars stack one above another, such as one bar for each topic of a message bus.
+  - Two reflections of agents asked for it.
+  - Next: try whether bars in neighbouring layers already draw it.
 
 **Delivers:**
 
@@ -595,6 +611,7 @@ Every region carries its label, and a bar runs across a group. A column is the o
 - [F2.4.1: Column headings](../features/F2-layout.md#f241-column-headings)
 - [F4.7: Region labels](../features/F4-look.md#f47-region-labels)
 - [F1.2.5: Ends at a group, a layer or a lane](../features/F1-elements.md#f125-ends-at-a-group-a-layer-or-a-lane)
+- [F1.3.9: Dashed frames](../features/F1-elements.md#f139-dashed-frames)
 
 **Exit criteria:**
 
@@ -627,6 +644,50 @@ An agent lays out its legend as a small diagram, and it can explain what a pictu
 **Exit criteria:**
 
 - **Constraints**
+  - [R2: Mechanical defects](GOALS.md#r2-mechanical-defects)
+
+### CP2.8: Notes anywhere
+
+**Status:** ⬜
+
+A note stands on the picture itself, as a small text box or a footnote, and not only on a node, an edge or a group.
+
+**Tasks:**
+
+- ⬜ Design notes anywhere: How a note that belongs to no object takes its place, as a fact and never a coordinate.
+  - A note today hangs on one object, as a card or a footnote.
+  - The owner wants a footnote or a small text box that stands in the picture on its own.
+- ⬜ Build notes anywhere: The design is built.
+
+**Delivers:**
+
+- [F1.3.7: Notes](../features/F1-elements.md#f137-notes)
+
+**Exit criteria:**
+
+- **Constraints**
+  - [R1: Stability](GOALS.md#r1-stability)
+  - [R2: Mechanical defects](GOALS.md#r2-mechanical-defects)
+
+### CP2.9: Flow direction
+
+**Status:** ⬜
+
+A diagram reads left to right as well as top to bottom. 20 of the 49 reflections agents wrote after benchmark runs mention a picture that runs left to right (2026-11-11).
+
+**Tasks:**
+
+- ⬜ Size the change: A spike measures how much of the engine assumes that layers run down, before the owner decides to build it.
+- ⬜ Build flow direction: Layers become columns, and every fact keeps its meaning.
+
+**Delivers:**
+
+- [F2.8: Flow direction](../features/F2-layout.md#f28-flow-direction)
+
+**Exit criteria:**
+
+- **Constraints**
+  - [R1: Stability](GOALS.md#r1-stability)
   - [R2: Mechanical defects](GOALS.md#r2-mechanical-defects)
 
 ## CP3: Drawing well
@@ -714,12 +775,18 @@ Every object and every label takes a look of its own.
 - ✅ Container looks: A group or a lane takes its colors from the styles it marks.
 - ✅ Region labels: The label of a diagram · a group · a layer · a lane sits at a fraction, and a column's waits for Column headings.
 - ✅ Label looks: An edge's label marks a style for its background, border and color.
-- 🟨 Label text: An agent sets the breaks and alignment of the label of a node · an edge · a wall · a lane · a note, and the titles of regions stay one line.
+- 🟨 Label text: An agent sets the breaks and alignment of the label of a node · an edge · a wall · a lane · a note.
+  - The titles of regions are still one line, and the owner chose on 2026-11-11 that they break too.
+  - A break in one is refused today as `missing-glyph`, which names no character.
+  - Related: decision 067 "An agent sets a label's breaks and its alignment".
+- ⬜ Bold and monospace: Part of a label may be bold or monospace.
+  - The owner wants it in CP2 or CP3, and it sits here with the rest of a label's look.
 - ⬜ Looks for every label: The label of a node · a group · a lane marks a style as an edge's label does.
 - ⬜ Every look in a style: `<style>` holds fill · border · border-width · color · weight, and grows to every look grafical draws.
 - ⬜ Colors by hue: Every built-in stylesheet holds `red` · `amber` · `green` · `blue` · `purple` · `gray`, each drawn to read on its own ground.
   - Next: show the owner each hue on each built-in stylesheet in a picture before its values are kept.
   - Related: decision 110 "Built-in styles name colors by hue, and each stylesheet draws them its own way".
+- ⬜ Marks on a group: A group carries a small mark as a node does.
 
 **Delivers:**
 
@@ -729,6 +796,8 @@ Every object and every label takes a look of its own.
 - [F4.6: Label text](../features/F4-look.md#f46-label-text)
 - [F4.8: Label looks](../features/F4-look.md#f48-label-looks)
 - [F4.3: Built-in stylesheets](../features/F4-look.md#f43-built-in-stylesheets)
+- [F4.6.1: Bold and monospace](../features/F4-look.md#f461-bold-and-monospace)
+- [F1.3.10: Group marks](../features/F1-elements.md#f1310-group-marks)
 
 **Exit criteria:**
 
@@ -764,11 +833,17 @@ The agent fixes a picture by placing nodes, so a move costs one command and show
   - The cases draw well by their counts and read wrong.
   - This is placement and not routing, so the cases may need a class and a number of their own.
   - An offset moves one node at a time, which is much work for a whole pyramid.
+- ⬜ Offsets: A node sits a fraction of a cell off the grid, as a placement relative to its cell.
+  - Moved from CP6.10 on 2026-11-11.
+  - A spike on 2026-11-07 drew offsets across with no defect, and offsets down ran edges through nodes.
+  - Offsets down wait for the router of CP6.10.
 
 **Delivers:**
 
 - [F3.7: Moving](../features/F3-editing.md#f37-moving)
 - [F3.5: Merging](../features/F3-editing.md#f35-merging)
+- [F2.5: Steps from another node](../features/F2-layout.md#f25-steps-from-another-node)
+- [F2.5.1: Offsets](../features/F2-layout.md#f251-offsets)
 
 **Exit criteria:**
 
@@ -841,7 +916,7 @@ The engine draws clean edges and labels for the places the agent gives. Drawing 
 - ⬜ Badges off a lane's side: A step's badge keeps off a lane's side, and `step-collision` counts one that touches it.
 - ⬜ Corner marks checked: A corner mark is checked against the edges that leave its node near it.
   - Moved from CP2.5 on 2026-11-11.
-  - Next: the owner says whether an edge that meets a corner mark refuses the write or the router keeps clear of the mark.
+  - Open: [Whether an edge that meets a corner mark is refused or routed clear](TODO.md#p2discussion-whether-an-edge-that-meets-a-corner-mark-is-refused-or-routed-clear).
 - ⬜ Return edges off a self-loop: The edges that leave and enter a node keep clear of its self-loop.
 - ⬜ Even ports: One port sits at the middle of a side and k ports at its k+1 even shares, and a try is parked on the branch `wt-centred-ports`.
   - The owner saw arrowheads far from the middle of a side and several on one side spread unevenly, on the dispatch fixture.
@@ -1256,7 +1331,7 @@ Outputs past SVG and PNG that the owner wants.
 
 **Exit criteria:** none yet.
 
-### CP6.8: Direction and views
+### CP6.8: Views
 
 **Status:** ⬜
 
@@ -1264,13 +1339,11 @@ Other ways to read one diagram, which build on the nesting of [CP6.9: More on no
 
 **Tasks:**
 
-- ⬜ Flow direction: A diagram that reads left to right.
 - ⬜ Views of one file: Several pictures of parts of one file.
 - ⬜ Folded groups: A group drawn folded into one node in a view.
 
 **Delivers:**
 
-- [F2.8: Flow direction](../features/F2-layout.md#f28-flow-direction)
 - [F10.1: Views of one file](../features/F10-many-views.md#f101-views-of-one-file)
 - [F10.2: Folded groups](../features/F10-many-views.md#f102-folded-groups)
 
@@ -1303,7 +1376,7 @@ Marks by name, lanes that run both ways, groups nested five deep and more shapes
 
 **Status:** ⬜
 
-A node off its cell, which waits for a router that works outside the layers and the gutters.
+A router that works outside the layers and the gutters, which offsets down, lanes both ways and copied pictures ask for.
 
 **Tasks:**
 
@@ -1314,11 +1387,5 @@ A node off its cell, which waits for a router that works outside the layers and 
   - In that spike offsets down ran edges through nodes.
   - Next: once rearranging is built, list what each planned capability still needs of the space.
   - Related: decision 005 "Our own gap router".
-- ⬜ Offsets: A node sits a fraction of a cell off the grid, once the router allows it.
-
-**Delivers:**
-
-- [F2.5: Steps from another node](../features/F2-layout.md#f25-steps-from-another-node)
-- [F2.5.1: Offsets](../features/F2-layout.md#f251-offsets)
 
 **Exit criteria:** none yet.
