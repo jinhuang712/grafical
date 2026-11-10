@@ -25,6 +25,20 @@
 - blocks: the task Taste and the sixteen points of CP4.4: The MVP bar.
 - related: [098. A picture is judged by how it reads](../specs/decisions/098-a-picture-is-judged-by-how-it-reads.md)
 
+### [P2][DISCUSSION] Whether a warning says what looks wrong
+
+- description: DESIGNS "8. Answers are data a script can read" says grafical never says what looks wrong, and PHILOSOPHY says it never judges the diagram. DESIGNS "6. Every write is checked, and each defect has an owner" names what the picture draws poorly a warning, such as `crowded-label`.
+- created: 2026-11-11
+- found: cleaning the core documents, 2026-11-11.
+- next: the owner says whether a warning is a fact or a judgement, and the documents follow.
+
+### [P2][DISCUSSION] Whether a new fact must measurably help before it stays
+
+- description: The proposal's risk of a growing vocabulary says each new fact stays only if it measurably helps. CP3.7: Steering proven keeps three facts that no picture has shown to help, and CP2 adds dashed frames, stacked bars and notes anywhere with no model run.
+- created: 2026-11-11
+- found: cleaning the core documents, 2026-11-11.
+- next: the owner says whether the proposal or the practice changes.
+
 ### [P2][ISSUE] The help's example of copying a group uses the old command form
 
 - description: The help page of `group --copy` shows `grafical group copy ha.grafical zone-a zone-b --label "Zone B"`, a form that no longer exists. It should read `grafical -f ha.grafical group --copy zone-a zone-b --label "Zone B"`.
