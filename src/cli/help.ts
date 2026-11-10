@@ -7,7 +7,6 @@
 // to read. Numbers are only the limits grafical enforces.
 
 import { MAX_GROUP_DEPTH } from "../model/groups.ts";
-import { MAX_EMPHASIS } from "../model/schema.ts";
 import { MARK_COLORS, MARK_SHAPES, MARK_SIZES, STEP_NUMBER_MAX } from "../model/types.ts";
 
 /** What grafical is: the top of `grafical --help`. */
@@ -72,7 +71,7 @@ grafical node set orders.grafical gateway --layer row-entry --label "API gateway
 grafical node set orders.grafical checkout --layer row-core --label checkout --sublabel "validate, price"
 grafical node set orders.grafical events --layer row-core --label "order topics" --sublabel "3 broker topics" --type queue --last
 grafical node set orders.grafical dispatcher --layer row-core --label dispatcher --sublabel "one per carrier" --last
-grafical node set orders.grafical orders-db --layer row-store --label "Orders DB" --sublabel "orders, parcels" --type store --emphasis on
+grafical node set orders.grafical orders-db --layer row-store --label "Orders DB" --sublabel "orders, parcels" --type store --style +emphasis
 grafical group set orders.grafical order-desk --label order-desk
 grafical group set orders.grafical shipping --label shipping
 grafical node set orders.grafical gateway,checkout --group order-desk
@@ -298,7 +297,6 @@ Common mistakes:
     Use terminal.
 
 Limits:
-  - At most ${MAX_EMPHASIS} nodes carry --emphasis on.
   - A sublabel holds one line, about 30 characters, and a label must fit
     the large node; longer text is refused (overflow).
   - Each step option takes 1 to 10. A node placed by steps takes no layer,
@@ -308,7 +306,7 @@ See also: node move, node merge, mark set, edge set
 
 Example:
   grafical node set shop.grafical orders-db --layer row-store --last \\
-    --label "Orders DB" --type store --sublabel Postgres --emphasis on
+    --label "Orders DB" --type store --sublabel Postgres --style +emphasis
 `,
   },
   "node merge": {
@@ -633,7 +631,6 @@ Its blocks:
                           sublabel-weight
   <type> service and each other type of node
                           fill · border · dash; state also radius
-  <style> emphasis        fill · border · border-width
   <style> of your own     what style set takes; a diagram marks it as its own,
                           and it comes before the diagram's own styles
   <type> edge             radius · label-color · label-fill · label-pad-x ·
@@ -644,7 +641,8 @@ Its blocks:
                           width; thin and thick also arrow-length · arrow-width
 
 The built-in ones hold the styles compact and airy, for a tighter or a
-roomier diagram: diagram set --style compact.
+roomier diagram: diagram set --style compact. They also hold emphasis,
+for a node that stands out: node set --style +emphasis.
 `,
   },
 

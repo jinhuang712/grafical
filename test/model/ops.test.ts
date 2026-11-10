@@ -147,7 +147,7 @@ describe("node --set", () => {
     ]);
     expect(ids(r.diagram, "top")).toEqual(["f", "a", "g", "h", "b"]);
   });
-  it("stores kind, size, sublabel, emphasis and align", () => {
+  it("stores kind, size, sublabel, styles and align", () => {
     const r = ok(base, [
       {
         op: "node.set",
@@ -157,7 +157,7 @@ describe("node --set", () => {
         type: "queue",
         size: "l",
         sublabel: ":9",
-        emphasis: "on",
+        style: "+emphasis",
         align: "a",
         first: true,
       },
@@ -168,8 +168,8 @@ describe("node --set", () => {
       kind: "queue",
       size: "l",
       sublabel: ":9",
-      emphasis: true,
       align: "a",
+      style: ["emphasis"],
     });
   });
   it("rejects an unknown layer, with the closest ids", () => {
@@ -201,17 +201,18 @@ describe("node --set", () => {
       fail(base, [{ op: "node.set", ids: ["n"], layer: "top", label: "X", before: "zz" }])[0]?.code,
     ).toBe("unknown-node");
   });
-  it("allows at most two emphases", () => {
+  it("lets any number of nodes mark emphasis", () => {
     const acc = (id: string): Op => ({
       op: "node.set",
       ids: [id],
       layer: "top",
       label: id,
-      emphasis: "on",
+      style: "+emphasis",
       last: true,
     });
-    const e = fail(base, [acc("x1"), acc("x2"), acc("x3")]);
-    expect(e[0]).toMatchObject({ code: "too-much-emphasis", index: 2 });
+    const r = ok(base, [acc("x1"), acc("x2"), acc("x3")]);
+    const marked = r.diagram.layers[0]?.nodes.filter((n) => n.style?.includes("emphasis"));
+    expect(marked?.map((n) => n.id)).toEqual(["x1", "x2", "x3"]);
   });
 });
 

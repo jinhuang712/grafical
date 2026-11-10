@@ -178,7 +178,6 @@ export interface SceneNode {
   id: string;
   layer: string;
   kind: NodeKind;
-  emphasis: boolean;
   /** What its styles set. Absent: its kind's look. */
   look?: Look;
   rect: Rect;

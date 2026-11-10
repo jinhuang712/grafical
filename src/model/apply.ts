@@ -40,7 +40,6 @@ import {
   isMarkFile,
   legendWeightProblem,
   MARK_TEXT_MAX,
-  MAX_EMPHASIS,
   markColor,
   markNameTooLong,
   weightValue,
@@ -125,7 +124,6 @@ interface NewNode extends NodePlace {
   sublabel?: string | undefined;
   size?: SizeStep | undefined;
   align?: string | undefined;
-  emphasis?: boolean | undefined;
 }
 
 /** Where the object at `k` of an operation's ids goes: the given place for the first, then each after the one before. */
@@ -1419,25 +1417,6 @@ function stepsOf(p: StepSet, own: StepSet): StepSet {
 const givesSteps = (p: NodePlace) =>
   p.from !== undefined || STEP_KEYS.some((k) => p[k] !== undefined);
 
-function tooMuchEmphasis(
-  d: Diagram,
-  i: number,
-  field: string,
-  found: string,
-  count: number,
-): OpError {
-  const emphasized = everyNode(d)
-    .filter((x) => x.emphasis)
-    .map((x) => x.id);
-  return {
-    code: "too-much-emphasis",
-    index: i,
-    field,
-    found,
-    facts: { count, max: MAX_EMPHASIS, nodes: emphasized },
-  };
-}
-
 function newNode(n: NewNode): DiagramNode {
   const node: DiagramNode = {
     id: n.id,
@@ -1446,7 +1425,6 @@ function newNode(n: NewNode): DiagramNode {
   };
   if (n.size !== undefined) node.size = n.size;
   if (n.sublabel !== undefined) node.sublabel = n.sublabel;
-  if (n.emphasis === true) node.emphasis = true;
   return node;
 }
 
@@ -1455,15 +1433,9 @@ function addNode(s: State, n: NewNode, i: number): OpError[] {
   const errors: OpError[] = [];
   const dup = dupError(d, n.id, i);
   if (dup) errors.push(dup);
-  const emphasis = () => {
-    if (n.emphasis !== true) return;
-    const count = everyNode(d).filter((x) => x.emphasis).length;
-    if (count >= MAX_EMPHASIS) errors.push(tooMuchEmphasis(d, i, "emphasis", "on", count + 1));
-  };
   if (givesSteps(n)) {
     const steps = stepsOf(n, {});
     errors.push(...stepErrors(d, n.id, n.from, steps, placeOptions(n), i));
-    emphasis();
     if (errors.length > 0) return errors;
     const node = newNode(n);
     setSteps(node, n.from, steps);
@@ -1489,7 +1461,6 @@ function addNode(s: State, n: NewNode, i: number): OpError[] {
     const e = checkAlign(d, layer.id, n.align, i);
     if (e) errors.push(e);
   }
-  emphasis();
   let slot: Slot = { at: 0 };
   if (layer) {
     slot = resolveSlot(d, layer.nodes, n, n.id, i, layer.id);
@@ -1754,7 +1725,6 @@ function mergeNodes(s: State, op: OpOf<"node.merge">, i: number): OpError[] {
   for (const id of op.nodes) {
     if (findNode(d, id)?.layer === undefined) return [fromSteps(id, i, "nodes", id)];
   }
-  const parts = op.nodes.map((id) => findNode(d, id)?.node as DiagramNode);
   const first = findNode(d, op.nodes[0] as string);
   if (!first) return [];
   const node: DiagramNode = {
@@ -1763,7 +1733,6 @@ function mergeNodes(s: State, op: OpOf<"node.merge">, i: number): OpError[] {
     kind: nodeKindOf(op.type) ?? first.node.kind,
   };
   if (op.sublabel !== undefined) node.sublabel = op.sublabel;
-  if (parts.some((p) => p.emphasis === true)) node.emphasis = true;
   if (first.node.group !== undefined) node.group = first.node.group;
   if (first.node.lane !== undefined) node.lane = first.node.lane;
   first.list[first.index] = node;
@@ -2241,7 +2210,6 @@ const nodeSet: Run<"node.set"> = (s, op, i) => {
         sublabel: op.sublabel === undefined ? undefined : orNone(op.sublabel),
         size: op.size === undefined ? undefined : (orNone(op.size) as SizeStep | undefined),
         align: op.align === undefined ? undefined : orNone(op.align),
-        emphasis: op.emphasis === "on",
         ...(stepped(op)
           ? { ...given(op), from: op.from, ...steps }
           : { layer: op.layer, ...where }),
@@ -2346,15 +2314,6 @@ function nodeFacts(s: State, at: Found, op: OpOf<"node.set">, i: number): OpErro
   if (op.size !== undefined) {
     if (op.size === RESET) delete n.size;
     else n.size = op.size as SizeStep;
-    touch(s, id);
-  }
-  if (op.emphasis !== undefined) {
-    if (op.emphasis === "off") delete n.emphasis;
-    else if (n.emphasis !== true) {
-      const count = everyNode(d).filter((x) => x.emphasis).length;
-      if (count >= MAX_EMPHASIS) return [tooMuchEmphasis(d, i, "id", id, count + 1)];
-      n.emphasis = true;
-    }
     touch(s, id);
   }
   if (op.align !== undefined) {

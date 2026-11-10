@@ -131,7 +131,7 @@ export function generate(seed: number, m: Measurer): Generated {
     };
     if (chance(0.3)) op.sublabel = chance(0.5) ? `:${7000 + i}` : text(2, 8);
     if (emphases < 2 && chance(0.05)) {
-      op.emphasis = "on";
+      op.style = "+emphasis";
       emphases++;
     }
     const inLayer = ids.filter((x) => layerOf.get(x) === layer);

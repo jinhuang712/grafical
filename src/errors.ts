@@ -210,7 +210,6 @@ export const ERROR_CODES = [
   "step-cycle",
   "style-not-found",
   "title-blocked",
-  "too-much-emphasis",
   "unknown-column",
   "unknown-edge",
   "unknown-field",

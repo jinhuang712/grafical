@@ -158,7 +158,6 @@ const SPECS = {
     size: STYLE_WORDS.size,
     width: STYLE_WORDS.width,
     height: STYLE_WORDS.height,
-    emphasis: ON_OFF,
     align: resettable(nodeId),
     group: resettable(nodeId),
     lane: resettable(nodeId),

@@ -25,7 +25,6 @@ function node(id: string, x: number, y: number, label = id, w = 120, h = 48): Sc
     id,
     layer: "l",
     kind: "service",
-    emphasis: false,
     rect,
     texts: [text("node-label", label, x + 12, y + 12)],
   };

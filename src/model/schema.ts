@@ -13,7 +13,7 @@ import { checkLanes } from "./lanes.ts";
 import { likeProblems } from "./like.ts";
 import { noteTargets } from "./notes.ts";
 import { steerProblems } from "./steer.ts";
-import { checkSteps, everyNode, MAX_STEPS, STEP_KEYS } from "./steps.ts";
+import { checkSteps, MAX_STEPS, STEP_KEYS } from "./steps.ts";
 import { closest } from "./suggest.ts";
 import {
   DEFAULT_EDGE_KIND,
@@ -52,8 +52,6 @@ import {
   type Wall,
 } from "./types.ts";
 import { checkWalls } from "./walls.ts";
-
-export const MAX_EMPHASIS = 2;
 
 /** The characters of every id, an edge's too. */
 const ID_RE = /^[a-z0-9][a-z0-9._-]*$/;
@@ -201,7 +199,6 @@ const nodeSchema = z.strictObject({
   size: z.enum(SIZE_STEPS).optional(),
   width: sizeMultiple.optional(),
   height: sizeMultiple.optional(),
-  emphasis: z.boolean().optional(),
   align: nodeId.optional(),
   group: nodeId.optional(),
   lane: nodeId.optional(),
@@ -395,7 +392,6 @@ function buildNode(n: Parsed["layers"][number]["nodes"][number] | Parsed["nodes"
   if (n.size !== undefined) node.size = n.size;
   if (n.width !== undefined) node.width = n.width;
   if (n.height !== undefined) node.height = n.height;
-  if (n.emphasis === true) node.emphasis = true;
   if ("align" in n && n.align !== undefined) node.align = n.align;
   if (n.group !== undefined) node.group = n.group;
   if ("lane" in n && n.lane !== undefined) node.lane = n.lane;
@@ -681,10 +677,8 @@ export function checkIntegrity(d: Diagram, index = 0): OpError[] {
       facts: { max: MARK_TEXT_MAX },
     });
   }
-  let emphases = (d.nodes ?? []).filter((n) => n.emphasis).length;
   d.layers.forEach((l, li) => {
     l.nodes.forEach((n, ni) => {
-      if (n.emphasis) emphases++;
       if (n.align === undefined) return;
       const field = `layers[${li}].nodes[${ni}].align`;
       const other = layerOf.get(n.align);
@@ -707,21 +701,6 @@ export function checkIntegrity(d: Diagram, index = 0): OpError[] {
       }
     });
   });
-  if (emphases > MAX_EMPHASIS) {
-    errors.push({
-      code: "too-much-emphasis",
-      index,
-      field: "emphasis",
-      found: "true",
-      facts: {
-        count: emphases,
-        max: MAX_EMPHASIS,
-        nodes: everyNode(d)
-          .filter((n) => n.emphasis)
-          .map((n) => n.id),
-      },
-    });
-  }
   return errors;
 }
 

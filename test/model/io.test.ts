@@ -54,7 +54,7 @@ const FILE = `<diagram> {
   text: "Kafka"
   layer: @ingest
   size: l
-  emphasis: true
+  style: @emphasis
 }
 
 <node> db {

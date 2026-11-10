@@ -62,8 +62,6 @@ export interface Paint {
     stateRadius: number;
     strokeWidth: number;
     kinds: Record<NodeKind, NodePaint>;
-    /** The single emphasis colour: a border and a very light fill, on one or two nodes. */
-    emphasis: { fill: string; stroke: string; strokeWidth: number };
   };
   edge: {
     strokeWidth: number;

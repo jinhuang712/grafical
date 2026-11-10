@@ -106,6 +106,7 @@
 <style> emphasis {
   fill: #132a4f
   border: #4c8dff
+  border-width: 1.5
 }
 
 <type> edge {

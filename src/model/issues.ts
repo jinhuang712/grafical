@@ -253,7 +253,7 @@ function knownKeys(
   if (path.length === 0)
     return ["grafical", "title", "subtitle", "note", "layers", "groups", "edges"];
   if (parent === "nodes")
-    return ["id", "label", "kind", "sublabel", "size", "emphasis", "align", "group", "marks"];
+    return ["id", "label", "kind", "sublabel", "size", "align", "group", "marks"];
   if (last === undefined || typeof last === "number") {
     if (parent === "groups") return ["id", "label", "sublabel", "in"];
     if (parent === "layers") return ["id", "label", "nodes"];

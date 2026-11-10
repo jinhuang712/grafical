@@ -1,5 +1,6 @@
 // Hand-built scenes for the renderer tests, independent of the layout.
 
+import type { Look } from "../../src/model/types.ts";
 import type { PlacedRun, PlacedText, Rect, Scene, SceneNode, TextRole } from "../../src/scene.ts";
 import type { FontFace } from "../../src/text/types.ts";
 
@@ -11,6 +12,9 @@ export function placed(role: TextRole, runs: PlacedRun[], bbox: Rect): PlacedTex
   return { role, runs, bbox };
 }
 
+/** The default stylesheet's `emphasis` style, which a node marks to stand out. */
+const EMPHASIS: Look = { fill: "#eef3fd", border: "#2f5fc4", borderWidth: 1.5 };
+
 function node(
   id: string,
   kind: SceneNode["kind"],
@@ -19,7 +23,14 @@ function node(
   emphasis = false,
   sub?: PlacedText,
 ): SceneNode {
-  return { id, layer: "l", kind, emphasis, rect, texts: sub ? [label, sub] : [label] };
+  return {
+    id,
+    layer: "l",
+    kind,
+    ...(emphasis ? { look: EMPHASIS } : {}),
+    rect,
+    texts: sub ? [label, sub] : [label],
+  };
 }
 
 /** Mixed Chinese and Latin runs, every node and edge kind, one emphasis, edge labels. */
@@ -251,7 +262,7 @@ export function groupedScene(): Scene {
     id,
     layer: "l",
     kind,
-    emphasis: emphasis === true,
+    ...(emphasis === true ? { look: EMPHASIS } : {}),
     rect: { x, y, w, h: 56 },
     texts: [
       t("node-label", label, lx, y + 26, 13, true, 90),

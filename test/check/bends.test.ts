@@ -25,7 +25,6 @@ const makeNode = (id: string, layer: string, x: number, y: number): SceneNode =>
   id,
   layer,
   kind: "service",
-  emphasis: false,
   rect: { x, y, w: 160, h: 48 },
   texts: [],
 });

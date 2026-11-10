@@ -111,7 +111,7 @@ export function changedParts(before: Scene | undefined, after: Scene): Rect[] {
       resized ||
       reworded ||
       was.kind !== n.kind ||
-      was.emphasis !== n.emphasis
+      JSON.stringify(was.look) !== JSON.stringify(n.look)
     ) {
       out.push(n.rect);
     }

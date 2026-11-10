@@ -1687,7 +1687,6 @@ function compute(facts: Diagram, m: Measurer, withText: boolean): { scene: Scene
         id: n.id,
         layer: l.id,
         kind: n.node.kind,
-        emphasis: n.node.emphasis ?? false,
         ...lookPart(d, n.node, followable),
         rect,
         ...(marks.length > 0 ? { marks } : {}),

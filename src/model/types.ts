@@ -171,8 +171,6 @@ export interface DiagramNode extends Own<"node"> {
   height?: SizeMultiple;
   /** A second, smaller edge, such as a port or a topic name. */
   sublabel?: string;
-  /** Marks one of the one or two things a reader should see first. */
-  emphasis?: boolean;
   /** The id of a node in another layer that this node sits directly above or below. */
   align?: string;
   /** The id of the group (system) this node belongs to (specs/decisions, "Layers unseen, groups as systems"). */

@@ -71,7 +71,7 @@ export const haikuCatalogSync: Op[] = [
     layer: "services",
     label: "catalog-api",
     sublabel: "gRPC 7190, HTTP 8080",
-    emphasis: "on",
+    style: "+emphasis",
   },
   { op: "node.set", ids: ["k-goods"], layer: "kafka", label: "catalog_goods_v1", type: "queue" },
   {

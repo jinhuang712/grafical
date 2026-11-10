@@ -33,7 +33,6 @@ function nodeText(n: DiagramNode): string {
   if (n.size !== undefined) s += ` size=${n.size}`;
   if (n.width !== undefined) s += ` width=${n.width}`;
   if (n.height !== undefined) s += ` height=${n.height}`;
-  if (n.emphasis === true) s += " emphasis";
   if (n.align !== undefined) s += ` align=${n.align}`;
   if (n.group !== undefined) s += ` group=${n.group}`;
   if (n.lane !== undefined) s += ` lane=${n.lane}`;

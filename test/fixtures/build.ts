@@ -14,11 +14,11 @@ export function n(
   label: string,
   kind: NodeKind,
   size: SizeStep,
-  extra: { sublabel?: string; emphasis?: boolean; align?: string; group?: string } = {},
+  extra: { sublabel?: string; style?: string[]; align?: string; group?: string } = {},
 ): DiagramNode {
   const node: DiagramNode = { id, label, kind, size };
   if (extra.sublabel !== undefined) node.sublabel = extra.sublabel;
-  if (extra.emphasis !== undefined) node.emphasis = extra.emphasis;
+  if (extra.style !== undefined) node.style = extra.style;
   if (extra.align !== undefined) node.align = extra.align;
   if (extra.group !== undefined) node.group = extra.group;
   return node;

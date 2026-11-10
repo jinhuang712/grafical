@@ -734,8 +734,6 @@ function diffOps(before: Diagram | null, after: Diagram): Op[] {
       if (n.size !== was.size) ops.push({ op: "node.set", ids: [id], size: str(n.size) });
       if (n.width !== was.width) ops.push({ op: "node.set", ids: [id], width: str(n.width) });
       if (n.height !== was.height) ops.push({ op: "node.set", ids: [id], height: str(n.height) });
-      if (was.emphasis === true && n.emphasis !== true)
-        ops.push({ op: "node.set", ids: [id], emphasis: "off" });
     }
     for (const slot of MARK_SLOTS) {
       const now = n.marks?.[slot];
@@ -744,8 +742,6 @@ function diffOps(before: Diagram | null, after: Diagram): Op[] {
       if (now === undefined) ops.push({ op: "mark.remove", ids: [`${id}:${slot}`] });
       else ops.push(markSet(`${id}:${slot}`, now, before));
     }
-    if (n.emphasis === true && was?.emphasis !== true)
-      ons.push({ op: "node.set", ids: [id], emphasis: "on" });
     const now =
       was?.align !== undefined && !cleared.has(id) && aN.has(was.align) ? was.align : undefined;
     if (n.align !== now) ons.push({ op: "node.set", ids: [id], align: str(n.align) });

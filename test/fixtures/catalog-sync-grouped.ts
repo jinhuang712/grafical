@@ -55,7 +55,7 @@ export const catalogSyncGrouped: Diagram = {
         }),
         n("mongo", "MongoDB catalog", "store", "m", {
           sublabel: "goods_*, ticket_*",
-          emphasis: true,
+          style: ["emphasis"],
         }),
         n("service", "service, repo", "service", "m", {
           sublabel: "assemble, Find only",

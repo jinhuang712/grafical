@@ -139,13 +139,6 @@ export function attrsOf(sort: string, id: string | undefined): Record<string, At
     }
     return undefined;
   }
-  if (sort === "style" && id === "emphasis") {
-    return {
-      fill: a("color", "paint", "node", "emphasis", "fill"),
-      border: a("color", "paint", "node", "emphasis", "stroke"),
-      "border-width": a("size", "paint", "node", "emphasis", "strokeWidth"),
-    };
-  }
   if (sort === "weight") {
     if (id === "thin" || id === "thick") {
       const at = id === "thin" ? ["paint", "edge"] : ["paint", "edge", "main"];
@@ -257,7 +250,7 @@ function readStyle(b: Block, sheet: Sheet): OpError[] {
 
 function readBlock(b: Block, seen: Set<string>, sheet: Sheet): OpError[] {
   const name = `${b.sort} ${b.id ?? ""}`.trim();
-  if (b.sort === "style" && b.id !== undefined && b.id !== "emphasis" && !seen.has(name)) {
+  if (b.sort === "style" && b.id !== undefined && !seen.has(name)) {
     seen.add(name);
     return readStyle(b, sheet);
   }
@@ -291,7 +284,6 @@ export function everyPath(): string[][] {
     ),
     ...NODE_KINDS.map((id) => ["type", id] as [string, string]),
     ...EDGE_KINDS.map((id) => ["type", id] as [string, string]),
-    ["style", "emphasis"],
     ["weight", "thin"],
     ["weight", "thick"],
   ];

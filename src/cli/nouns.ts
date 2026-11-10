@@ -135,7 +135,6 @@ const VERBS: Verb[] = [
       ["--size <size>", "s, m or l; - sized to its text"],
       ["--width <n>", "0.75, 1.25, 1.5 or 2 times the width it would have; - none"],
       ["--height <n>", "the same for its height; only this node grows"],
-      ["--emphasis <on|off>", "make it stand out, at most two nodes"],
       ["--align <node>", "sit directly above or below this node; - lets go"],
       ["--group <group>", "the group it is in; - out of every group"],
       ["--lane <lane>", "the lane it lies in, when lanes run as columns; - none"],

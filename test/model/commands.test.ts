@@ -113,19 +113,23 @@ describe("layers", () => {
 });
 
 describe("nodes", () => {
-  it("describe, kind, emphasize and align", () => {
+  it("describe, kind, styles and align", () => {
     const d = ok(fx, [
       { op: "node.set", ids: ["geo"], sublabel: "regions" },
       { op: "node.set", ids: ["i18n"], sublabel: "-" },
       { op: "node.set", ids: ["geo"], type: "service" },
-      { op: "node.set", ids: ["mongo"], emphasis: "off" },
-      { op: "node.set", ids: ["geo"], emphasis: "on" },
+      { op: "node.set", ids: ["mongo"], style: "-emphasis" },
+      { op: "node.set", ids: ["geo"], style: "+emphasis" },
       { op: "node.set", ids: ["geo"], align: "admin" },
     ]);
-    expect(node(d, "geo")).toMatchObject({ sublabel: "regions", kind: "service", emphasis: true });
+    expect(node(d, "geo")).toMatchObject({
+      sublabel: "regions",
+      kind: "service",
+      style: ["emphasis"],
+    });
     expect(node(d, "geo")?.align).toBe("admin");
     expect(node(d, "i18n")?.sublabel).toBeUndefined();
-    expect(node(d, "mongo")?.emphasis).toBeUndefined();
+    expect(node(d, "mongo")?.style ?? []).not.toContain("emphasis");
     const cleared = ok(d, [{ op: "node.set", ids: ["geo"], align: "-" }]);
     expect(node(cleared, "geo")?.align).toBeUndefined();
     expect(fail(fx, [{ op: "node.set", ids: ["geo"], align: "i18n" }])[0]?.code).toBe(
@@ -385,7 +389,7 @@ describe("parsing", () => {
       { op: "layer.split", id: "a", into: "b", label: "B" },
       { op: "node.set", ids: ["a"], sublabel: "t" },
       { op: "node.set", ids: ["a"], type: "store" },
-      { op: "node.set", ids: ["a"], emphasis: "off" },
+      { op: "node.set", ids: ["a"], style: "+emphasis" },
       { op: "node.set", ids: ["a"], align: "b" },
       { op: "node.merge", nodes: ["a", "b"], id: "c", label: "C" },
       { op: "edge.set", ids: ["a-b"], label: "x" },
