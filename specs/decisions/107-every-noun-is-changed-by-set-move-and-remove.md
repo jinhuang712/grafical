@@ -8,10 +8,10 @@ Each noun had a verb for each attribute, `--add` stood beside them, and `move` a
 
 ## The choice
 
-- Every noun takes three verbs.
-  - `--set <ids>` makes an object or changes the attributes it names ("One command is one write, and running it twice changes nothing").
-  - `--move <ids>` changes only a place.
-  - `--remove <ids>` removes.
+- A noun takes up to three verbs.
+  - `--set <ids>` makes an object or changes the attributes it names ("One command is one write, and running it twice changes nothing"), and every noun takes it.
+  - `--move <ids>` changes only a place, for a noun that has one.
+  - `--remove <ids>` removes, for a noun that can go.
 - Several IDs given to `--move` keep the order given, so one command states a whole layer's order.
 - Three acts are no attribute and keep a verb: `layer --split` · `node --merge` · `group --copy`.
 - One flag sets one attribute, named as the file names it.
