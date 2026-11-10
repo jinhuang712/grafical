@@ -35,16 +35,19 @@ Each `--set` below lists its flags, and those a new object needs are marked as r
 
 `grafical -f <file> diagram --set`
 
-- `--set` makes the file when it is missing and changes the whole diagram.
-  - `--title <text>`: the title, required for a new file.
-  - `--subtitle <text>`: one sentence under the title.
-  - `--caption <text>`: what the picture leaves out, at its foot.
-  - `--stylesheet <name>`: a built-in stylesheet or a `<name>.grafical` beside the file (`default` by default).
-  - `--style <styles>`: the styles the diagram marks, such as `compact` or `airy`.
-  - `--sizing <mode>`: `auto` · `fixed` (`auto` by default).
-  - `--lines <lines>`: `square` · `round` (`square` by default).
-  - `--title-at <at>`: where the title sits across, from 0 to 1 (the engine's by default).
-  - `--title-side <side>`: `top` · `bottom`.
+`--set` makes the file when it is missing and changes the whole diagram. It takes:
+
+| Flag | Means | Default |
+|---|---|---|
+| `--title <text>` | the title, required for a new file | — |
+| `--subtitle <text>` | one sentence under the title | — |
+| `--caption <text>` | what the picture leaves out, at its foot | — |
+| `--stylesheet <name>` | a built-in stylesheet or a `<name>.grafical` beside the file | `default` |
+| `--style <styles>` | the styles the diagram marks, such as `compact` or `airy` | — |
+| `--sizing <mode>` | `auto` · `fixed` | `auto` |
+| `--lines <lines>` | `square` · `round` | `square` |
+| `--title-at <at>` | where the title sits across, from 0 to 1 | the engine's |
+| `--title-side <side>` | `top` · `bottom` | — |
 
 **Called by:** both
 
@@ -60,15 +63,22 @@ Each `--set` below lists its flags, and those a new object needs are marked as r
 
 `grafical -f <file> layer --<verb> <ids>`
 
-- `--set <ids>`: make layers, or change them.
-  - `--label <text>`: its name, drawn only when the layer is drawn.
-  - `--look <look>`: `box` · `band`, drawn though no edge ends at it (not drawn by default).
-  - `--lane <lane>`: the lane it lies in, when lanes run as layers.
-  - `--style <styles>`: the styles it marks.
-  - `--first` · `--last` · `--before <layer>` · `--after <layer>`: the place of a new layer (last by default).
-- `--move <ids>` with `--first` · `--last` · `--before` · `--after`: move layers.
-- `--split <id> <into>` with `--label` · `--from`: move part of a layer into a new layer below it (the second half by default).
-- `--remove <ids>`: remove empty layers.
+| Verb | Does |
+|---|---|
+| `--set <ids>` | make layers, or change them |
+| `--move <ids>` with `--first` · `--last` · `--before` · `--after` | move layers |
+| `--split <id> <into>` with `--label` · `--from` | move part of a layer into a new layer below it (the second half by default) |
+| `--remove <ids>` | remove empty layers |
+
+`--set` takes:
+
+| Flag | Means | Default |
+|---|---|---|
+| `--label <text>` | its name, drawn only when the layer is drawn | — |
+| `--look <look>` | `box` · `band`, drawn though no edge ends at it | not drawn |
+| `--lane <lane>` | the lane it lies in, when lanes run as layers | — |
+| `--style <styles>` | the styles it marks | — |
+| `--first` · `--last` · `--before <layer>` · `--after <layer>` | the place of a new layer | last |
 
 **Called by:** both
 
@@ -84,23 +94,30 @@ Each `--set` below lists its flags, and those a new object needs are marked as r
 
 `grafical -f <file> node --<verb> <ids>`
 
-- `--set <ids>`: make nodes, or change them.
-  - `--label <text>`: the name, required for a new node.
-  - `--sublabel <text>`: a second, smaller line.
-  - `--type <type>`: a built-in type or one of the diagram's own (`service` by default).
-  - `--size <size>`: `s` · `m` · `l` (sized to its text by default).
-  - `--width <n>` · `--height <n>`: 0.75 · 1.25 · 1.5 · 2 times the width or height it would have, and only this node grows (none by default).
-  - `--align <node>`: sit directly above or below that node.
-  - `--group <group>`: the group it is in.
-  - `--lane <lane>`: the lane it lies in, when lanes run as columns.
-  - `--column <column>`: the column it follows.
-  - `--style <styles>`: the styles it marks.
-  - `--like <node>`: follow another node's look.
-  - `--layer <layer>` with `--first` · `--last` · `--before <node>` · `--after <node>`: the place of a new node in a layer.
-  - `--from <node>` with `--down` · `--up` · `--left` · `--right <n>`: the place of a new node by steps from another, from 1 to 10.
-- `--move <ids>` with the same place flags: move nodes, in the order given.
-- `--merge <id>` with `--nodes` · `--label` · `--sublabel` · `--type`: replace nodes with one where the first one was.
-- `--remove <ids>`: remove nodes and their edges.
+| Verb | Does |
+|---|---|
+| `--set <ids>` | make nodes, or change them |
+| `--move <ids>` with the same place flags | move nodes, in the order given |
+| `--merge <id>` with `--nodes` · `--label` · `--sublabel` · `--type` | replace nodes with one where the first one was |
+| `--remove <ids>` | remove nodes and their edges |
+
+`--set` takes:
+
+| Flag | Means | Default |
+|---|---|---|
+| `--label <text>` | the name, required for a new node | — |
+| `--sublabel <text>` | a second, smaller line | — |
+| `--type <type>` | a built-in type or one of the diagram's own | `service` |
+| `--size <size>` | `s` · `m` · `l` | sized to its text |
+| `--width <n>` · `--height <n>` | 0.75 · 1.25 · 1.5 · 2 times the width or height it would have, and only this node grows | none |
+| `--align <node>` | sit directly above or below that node | — |
+| `--group <group>` | the group it is in | — |
+| `--lane <lane>` | the lane it lies in, when lanes run as columns | — |
+| `--column <column>` | the column it follows | — |
+| `--style <styles>` | the styles it marks | — |
+| `--like <node>` | follow another node's look | — |
+| `--layer <layer>` with `--first` · `--last` · `--before <node>` · `--after <node>` | the place of a new node in a layer | — |
+| `--from <node>` with `--down` · `--up` · `--left` · `--right <n>` | the place of a new node by steps from another, from 1 to 10 | — |
 
 **Called by:** both
 
@@ -116,23 +133,30 @@ Each `--set` below lists its flags, and those a new object needs are marked as r
 
 `grafical -f <file> edge --<verb> <ids>`
 
-- `--set <ids>`: make edges, or change them.
-  - `--from <end>` · `--to <end>`: a node, a group, a layer or a lane, both required for a new edge.
-  - `--label <text>`: the words on it.
-  - `--type <type>`: a built-in type or one of the diagram's own (`call` by default).
-  - `--weight <weight>`: a level such as `thick` or a width from 0.5 to 8 (`thin` by default).
-  - `--both <on|off>`: arrowheads at both ends.
-  - `--pass <on|off>`: may pass the bars between its ends.
-  - `--out <side>` · `--in <side>`: the side it leaves or enters by (the engine's by default).
-  - `--via <object:side>`: pass a node or a group on its left or right, such as `db:left`.
-  - `--straight <on|off>`: no bend, or the write is refused.
-  - `--with <edge>`: run along that edge's trunk.
-  - `--bend-at <at>`: `0.25` · `0.5` · `0.75`, where its longest inner run sits.
-  - `--stretch <n>`: `1.25` · `1.5` · `2`, how far a detour reaches.
-  - `--number <n>`: a step number from 1 to 99.
-  - `--style <styles>`: the styles it marks.
-  - `--like <edge>`: follow another edge's look.
-- `--remove <ids>`: remove edges.
+| Verb | Does |
+|---|---|
+| `--set <ids>` | make edges, or change them |
+| `--remove <ids>` | remove edges |
+
+`--set` takes:
+
+| Flag | Means | Default |
+|---|---|---|
+| `--from <end>` · `--to <end>` | a node · a group · a layer · a lane, both required for a new edge | — |
+| `--label <text>` | the words on it | — |
+| `--type <type>` | a built-in type or one of the diagram's own | `call` |
+| `--weight <weight>` | a level such as `thick` or a width from 0.5 to 8 | `thin` |
+| `--both <on\|off>` | arrowheads at both ends | — |
+| `--pass <on\|off>` | may pass the bars between its ends | — |
+| `--out <side>` · `--in <side>` | the side it leaves or enters by | the engine's |
+| `--via <object:side>` | pass a node or a group on its left or right, such as `db:left` | — |
+| `--straight <on\|off>` | no bend, or the write is refused | — |
+| `--with <edge>` | run along that edge's trunk | — |
+| `--bend-at <at>` | `0.25` · `0.5` · `0.75`, where its longest inner run sits | — |
+| `--stretch <n>` | `1.25` · `1.5` · `2`, how far a detour reaches | — |
+| `--number <n>` | a step number from 1 to 99 | — |
+| `--style <styles>` | the styles it marks | — |
+| `--like <edge>` | follow another edge's look | — |
 
 **Called by:** both
 
@@ -148,15 +172,22 @@ Each `--set` below lists its flags, and those a new object needs are marked as r
 
 `grafical -f <file> group --<verb> <ids>`
 
-- `--set <ids>`: make groups, or change them.
-  - `--label <text>`: the name, required for a new group.
-  - `--sublabel <text>`: a second, quieter part of the label.
-  - `--in <group>`: the group it sits inside.
-  - `--style <styles>`: the styles it marks.
-  - `--like <group>`: follow another group's look.
-- `--move <ids>` with `--first` · `--last` · `--before` · `--after`: move groups as one block in every layer they span, in the order given.
-- `--copy <id> <into>` with `--label` · `--suffix` · `--before` · `--after` · `--outside`: copy a group with everything inside it.
-- `--remove <ids>` with `--out`: remove groups and keep their members (in the group around them by default).
+| Verb | Does |
+|---|---|
+| `--set <ids>` | make groups, or change them |
+| `--move <ids>` with `--first` · `--last` · `--before` · `--after` | move groups as one block in every layer they span, in the order given |
+| `--copy <id> <into>` with `--label` · `--suffix` · `--before` · `--after` · `--outside` | copy a group with everything inside it |
+| `--remove <ids>` with `--out` | remove groups and keep their members (in the group around them by default) |
+
+`--set` takes:
+
+| Flag | Means | Default |
+|---|---|---|
+| `--label <text>` | the name, required for a new group | — |
+| `--sublabel <text>` | a second, quieter part of the label | — |
+| `--in <group>` | the group it sits inside | — |
+| `--style <styles>` | the styles it marks | — |
+| `--like <group>` | follow another group's look | — |
 
 A node joins a group with `node --set --group`.
 
@@ -174,12 +205,19 @@ A node joins a group with `node --set --group`.
 
 `grafical -f <file> lane --<verb> <ids>`
 
-- `--set <ids>`: make lanes, or change them.
-  - `--label <text>`: who owns what lies in it, required for a new lane.
-  - `--style <styles>`: the styles it marks.
-  - `--like <lane>`: follow another lane's look.
-- `--move <ids>` with `--first` · `--last` · `--before` · `--after`: move lanes in the order given, and a lane that runs as layers carries its layers as one block.
-- `--remove <ids>`: remove lanes and keep what lies in them.
+| Verb | Does |
+|---|---|
+| `--set <ids>` | make lanes, or change them |
+| `--move <ids>` with `--first` · `--last` · `--before` · `--after` | move lanes in the order given, and a lane that runs as layers carries its layers as one block |
+| `--remove <ids>` | remove lanes and keep what lies in them |
+
+`--set` takes:
+
+| Flag | Means | Default |
+|---|---|---|
+| `--label <text>` | who owns what lies in it, required for a new lane | — |
+| `--style <styles>` | the styles it marks | — |
+| `--like <lane>` | follow another lane's look | — |
 
 A layer or a node lies in a lane with `layer --set --lane` or `node --set --lane`.
 
@@ -197,11 +235,18 @@ A layer or a node lies in a lane with `layer --set --lane` or `node --set --lane
 
 `grafical -f <file> column --<verb> <ids>`
 
-- `--set <ids>`: make columns, or change them.
-  - `--style <styles>`: the styles it marks.
-  - `--first` · `--last` · `--before <column>` · `--after <column>`: the place of a new column (last by default).
-- `--move <ids>` with `--first` · `--last` · `--before` · `--after`: move columns.
-- `--remove <ids>`: remove columns and keep their nodes.
+| Verb | Does |
+|---|---|
+| `--set <ids>` | make columns, or change them |
+| `--move <ids>` with `--first` · `--last` · `--before` · `--after` | move columns |
+| `--remove <ids>` | remove columns and keep their nodes |
+
+`--set` takes:
+
+| Flag | Means | Default |
+|---|---|---|
+| `--style <styles>` | the styles it marks | — |
+| `--first` · `--last` · `--before <column>` · `--after <column>` | the place of a new column | last |
 
 A node follows a column with `node --set --column`.
 
@@ -221,11 +266,18 @@ A node follows a column with `node --set --column`.
 
 `grafical -f <file> wall --<verb> <ids>`
 
-- `--set <ids>`: make walls, or change them.
-  - `--between <ids>` · `--and <ids>`: the nodes and groups of each side, both required for a new wall.
-  - `--allow <ids>`: the edges, nodes and groups it lets through, as the whole list.
-  - `--label <text>`: the words on its divider (space alone by default).
-- `--remove <ids>`: remove walls.
+| Verb | Does |
+|---|---|
+| `--set <ids>` | make walls, or change them |
+| `--remove <ids>` | remove walls |
+
+`--set` takes:
+
+| Flag | Means | Default |
+|---|---|---|
+| `--between <ids>` · `--and <ids>` | the nodes and groups of each side, both required for a new wall | — |
+| `--allow <ids>` | the edges · nodes · groups it lets through, as the whole list | — |
+| `--label <text>` | the words on its divider | space alone |
 
 **Called by:** both
 
@@ -243,11 +295,18 @@ A node follows a column with `node --set --column`.
 
 A note is named by the node, edge or group it is about.
 
-- `--set <ids>`: put notes on objects, or change them.
-  - `--text <text>`: a sentence or two, required for a new note.
-  - `--footnote <on|off>`: a number on its object and the text at the bottom (a card by default).
-  - `--align <align>`: `left` · `center` · `right`, for a card (`left` by default).
-- `--remove <ids>`: remove notes.
+| Verb | Does |
+|---|---|
+| `--set <ids>` | put notes on objects, or change them |
+| `--remove <ids>` | remove notes |
+
+`--set` takes:
+
+| Flag | Means | Default |
+|---|---|---|
+| `--text <text>` | a sentence or two, required for a new note | — |
+| `--footnote <on\|off>` | a number on its object and the text at the bottom | a card |
+| `--align <align>` | `left` · `center` · `right`, for a card | `left` |
 
 **Called by:** both
 
@@ -265,12 +324,19 @@ A note is named by the node, edge or group it is about.
 
 A label is named by its owner, and its text is the owner's `--label`.
 
-- `--set <ids>`: change how labels look and where they sit.
-  - `--style <styles>`: the styles an edge's label marks.
-  - `--align <align>`: `left` · `center` · `right` (`center` by default).
-  - `--at <at>`: where a group's, a layer's or a lane's label sits along its side, from 0 to 1 (the engine's by default).
-  - `--side <side>` · `--place <place>`: a group's label on `top` · `bottom` · `left` · `right`, `inside` · `outside`.
-  - `--seat <seat>`: `on` · `beside`, for an edge's label (`on` by default).
+| Verb | Does |
+|---|---|
+| `--set <ids>` | change how labels look and where they sit |
+
+`--set` takes:
+
+| Flag | Means | Default |
+|---|---|---|
+| `--style <styles>` | the styles an edge's label marks | — |
+| `--align <align>` | `left` · `center` · `right` | `center` |
+| `--at <at>` | where a region's label sits along its side, from 0 to 1 | the engine's |
+| `--side <side>` · `--place <place>` | a group's label on `top` · `bottom` · `left` · `right`, `inside` · `outside` | — |
+| `--seat <seat>` | `on` · `beside`, for an edge's label | `on` |
 
 **Called by:** both
 
@@ -288,12 +354,19 @@ A label is named by its owner, and its text is the owner's `--label`.
 
 A mark is named by its node and slot, such as `api:top-left`.
 
-- `--set <ids>`: put marks on nodes, or change them.
-  - `--text <text>` · `--file <file>`: an emoji or a short text, or an `.svg` or `.png` beside the diagram, one of them required for a new mark.
-  - `--bg <color>` · `--fg <color>` · `--border <color>`: a text mark's colors.
-  - `--shape <shape>`: `square` · `rounded` · `pill` (`rounded` by default).
-  - `--size <size>`: `s` · `m` · `l` (`m` by default).
-- `--remove <ids>`: take marks off.
+| Verb | Does |
+|---|---|
+| `--set <ids>` | put marks on nodes, or change them |
+| `--remove <ids>` | take marks off |
+
+`--set` takes:
+
+| Flag | Means | Default |
+|---|---|---|
+| `--text <text>` · `--file <file>` | its content as text or as an `.svg` or `.png` beside the diagram, one required for a new mark | — |
+| `--bg <color>` · `--fg <color>` · `--border <color>` | a text mark's colors | — |
+| `--shape <shape>` | `square` · `rounded` · `pill` | `rounded` |
+| `--size <size>` | `s` · `m` · `l` | `m` |
 
 **Status of its planned flags:** ⬜ `--set` with a `<set>:<name>` mark.
 
@@ -313,8 +386,10 @@ A mark is named by its node and slot, such as `api:top-left`.
 
 An entry is named `style:<line>` for `solid` · `dashed` · `dotted` · `plain`, `weight:<level>` or `mark:<text>`.
 
-- `--set <ids>` with `--text`: say what a line, a width or a mark means, and the text is required.
-- `--remove <ids>`: take entries away.
+| Verb | Does |
+|---|---|
+| `--set <ids>` with `--text` | explain a line style · a width · a mark with the required text |
+| `--remove <ids>` | take entries away |
 
 **Called by:** both
 
@@ -330,11 +405,18 @@ An entry is named `style:<line>` for `solid` · `dashed` · `dotted` · `plain`,
 
 `grafical -f <file> type --<verb> <ids>`
 
-- `--set <ids>`: make types of the diagram's own, or change them, and a change reaches every object of the type.
-  - `--base <base>`: the type it starts from, required for a new type.
-  - `--shape <shape>`: `box` · `round` · `pill` · `cylinder` · `diamond` · `small-diamond` · `dot` · `ring`.
-  - `--fill <color>` · `--border <color>` · `--border-width <n>` · `--color <color>`: its look (its base's by default).
-- `--remove <ids>`: remove types.
+| Verb | Does |
+|---|---|
+| `--set <ids>` | make the diagram's own types or change them, and a change reaches every object of the type |
+| `--remove <ids>` | remove types |
+
+`--set` takes:
+
+| Flag | Means | Default |
+|---|---|---|
+| `--base <base>` | the type it starts from, required for a new type | — |
+| `--shape <shape>` | `box` · `round` · `pill` · `cylinder` · `diamond` · `small-diamond` · `dot` · `ring` | — |
+| `--fill <color>` · `--border <color>` · `--border-width <n>` · `--color <color>` | its look | its base's |
 
 **Called by:** both
 
@@ -350,16 +432,23 @@ An entry is named `style:<line>` for `solid` · `dashed` · `dotted` · `plain`,
 
 `grafical -f <file> style --<verb> <ids>`
 
-- `--set <ids>`: make named looks, or change them.
-  - `--fill <color>` · `--border <color>`: the inside and the outline of a node, a group, a lane or an edge's label.
-  - `--border-width <n>`: from 0.5 to 8.
-  - `--color <color>`: the text of a node, a group, a lane or an edge's label, or an edge's line.
-  - `--margin-top` · `--margin-right` · `--margin-bottom` · `--margin-left <px>`: room outside the object's box on each side, a multiple of 4.
-  - `--row-gap <px>` · `--column-gap <px>`: the room between layers and between the nodes of a layer, for the diagram.
-  - `--size <size>`: `s` · `m` · `l`, for a node.
-  - `--width <n>` · `--height <n>`: 0.75 · 1.25 · 1.5 · 2 times a node's width or height.
-- `--move <ids>` with `--before` · `--after`: reorder styles, since the later one wins.
-- `--remove <ids>`: remove styles and every mark of them.
+| Verb | Does |
+|---|---|
+| `--set <ids>` | make named looks, or change them |
+| `--move <ids>` with `--before` · `--after` | reorder styles, since the later one wins |
+| `--remove <ids>` | remove styles and every mark of them |
+
+`--set` takes:
+
+| Flag | Means | Default |
+|---|---|---|
+| `--fill <color>` · `--border <color>` | the inside and the outline of an object that has them | — |
+| `--border-width <n>` | from 0.5 to 8 | — |
+| `--color <color>` | an object's text, or an edge's line | — |
+| `--margin-top` · `--margin-right` · `--margin-bottom` · `--margin-left <px>` | room outside the object's box on each side, a multiple of 4 | — |
+| `--row-gap <px>` · `--column-gap <px>` | the room between layers and between the nodes of a layer, for the diagram | — |
+| `--size <size>` | `s` · `m` · `l`, for a node | — |
+| `--width <n>` · `--height <n>` | 0.75 · 1.25 · 1.5 · 2 times a node's width or height | — |
 
 Every built-in stylesheet holds the styles `compact` · `airy` · `emphasis`, and ⬜ `red` · `amber` · `green` · `blue` · `purple` · `gray`.
 
@@ -377,7 +466,9 @@ Every built-in stylesheet holds the styles `compact` · `airy` · `emphasis`, an
 
 `grafical -f <file> show [id]`
 
-- `--drawn`: how the picture is drawn (the facts by default).
+| Flag | Means | Default |
+|---|---|---|
+| `--drawn` | how the picture is drawn | the facts |
 
 **Called by:** both
 
@@ -393,7 +484,9 @@ Every built-in stylesheet holds the styles `compact` · `airy` · `emphasis`, an
 
 `grafical -f <file> check`
 
-- `--all`: add the defects the engine owns (off by default).
+| Flag | Means | Default |
+|---|---|---|
+| `--all` | add the defects the engine owns | off |
 
 **Called by:** both
 
@@ -409,9 +502,11 @@ Every built-in stylesheet holds the styles `compact` · `airy` · `emphasis`, an
 
 `grafical -f <file> render`
 
-- `--svg [out]`: write only the SVG (beside the file by default).
-- `--png [out]`: write only the PNG (beside the file by default).
-- `--scale <n>`: PNG scale from 1 to 4 (2 by default).
+| Flag | Means | Default |
+|---|---|---|
+| `--svg [out]` | write only the SVG | beside the file |
+| `--png [out]` | write only the PNG | beside the file |
+| `--scale <n>` | PNG scale from 1 to 4 | 2 |
 
 **Called by:** both
 
@@ -443,8 +538,10 @@ The revision is `HEAD` by default.
 
 `grafical -f <file> view`
 
-- `--port <n>`: the local port (a free one by default).
-- `--no-open`: print the address and open no window (opens a window by default).
+| Flag | Means | Default |
+|---|---|---|
+| `--port <n>` | the local port | a free one |
+| `--no-open` | print the address and open no window | opens a window |
 
 **Called by:** a person
 
@@ -484,19 +581,23 @@ The revision is `HEAD` by default.
 
 ## Global flags
 
-- `-f` · `--file <file>`: the diagram file, ahead of the command, and it is required.
-- `--json`: print the answer as one JSON object (off by default).
-- `--try`: answer `TRIED` with the `<changes>` it would make and the `<before>` · `<after>` · `<delta>` counts, and write nothing (off by default).
-  - Every command that writes takes it.
-- `-h` · `--help`: print the page of a command (off by default).
+| Flag | Means | Default |
+|---|---|---|
+| `-f` · `--file <file>` | the diagram file, ahead of the command and required | — |
+| `--json` | print the answer as one JSON object | off |
+| `--try` | answer `TRIED` with the changes and counts the write would make, and write nothing | off |
+| `-h` · `--help` | print the page of a command | off |
 
-`--json` is on every command but `view`, `library` and `guide`.
+- `--json` is on every command but `view`, `library` and `guide`.
+- `--try` is on every command that writes.
 
 ## Exit codes
 
-- 0: it succeeded, with warnings or without.
-- 1: `REFUSED`, since a write, a check or a render was refused or a file could not be read.
-- 2: a usage error.
+| Code | Means |
+|---|---|
+| 0 | it succeeded, with warnings or without |
+| 1 | `REFUSED`: something was refused, or a file could not be read |
+| 2 | a usage error |
 
 Engine-owned defects exit 1 under `check --all` only.
 
