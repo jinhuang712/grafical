@@ -315,13 +315,32 @@ describe("what the help shows is what a caller types", () => {
     }
   });
 
-  it("writes every example with its file first", () => {
-    for (const page of [...pages, "diagram --set", "check"]) {
-      const out = run(...(page.split(" ") as [string]), "--help").out;
-      expect(out, page).not.toMatch(/^\s+grafical \S+\.grafical/m);
-      expect(out, page).not.toMatch(/^\s+grafical [a-z]+ --\S+ \S+\.grafical/m);
-      expect(out, page).not.toMatch(/\.grafical\.yaml/);
+  it("writes every example on every page with its file first", () => {
+    // Every page: the entry page, each noun's and each verb's, found from the lists of commands.
+    const list = (text: string, mark: RegExp) =>
+      [...(text.split("\nCommands:\n")[1]?.split("\n\n")[0] ?? "").matchAll(mark)].map(
+        (m) => m[1] as string,
+      );
+    const help = (...args: string[]) => run(...args, "--help").out;
+    const all: string[][] = [[]];
+    for (const noun of list(help(), /^ {2}([a-z]+)/gm)) {
+      all.push([noun]);
+      for (const verb of list(help(noun), /^ {2}(--[a-z]+)/gm)) all.push([noun, verb]);
     }
+    expect(all.length).toBeGreaterThan(40);
+    // A command a caller types names its file with -f first; only the commands with no file go without it.
+    const bare = ["-f", "library", "guide", "--help"];
+    const wrong = all.flatMap((page) =>
+      help(...page)
+        .split("\n")
+        .filter((line) => {
+          const first = /^\s+grafical (\S+)/.exec(line)?.[1];
+          return first !== undefined && !bare.includes(first);
+        })
+        .map((line) => `${page.join(" ")}: ${line.trim()}`),
+    );
+    expect(wrong).toEqual([]);
+    expect(help("diagram", "--set")).not.toMatch(/\.grafical\.yaml/);
   });
 
   it("names the verb a caller meant in the old form", () => {

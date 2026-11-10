@@ -12,14 +12,6 @@
 - related: [098. A picture is judged by how it reads](../specs/decisions/098-a-picture-is-judged-by-how-it-reads.md)
 - next: take it up when CP4.4: The MVP bar starts.
 
-### [P2][ISSUE] The test of the help's examples missed an example in an old form
-
-- description: The help page of `group --copy` showed `grafical group copy ha.grafical zone-a zone-b`, a form that no longer exists, and the test that holds every example to name its file first did not catch it. The example now reads `grafical -f ha.grafical group --copy zone-a zone-b`.
-- created: 2026-11-11
-- updated: 2026-11-11
-- found: building `lane --move`, 2026-11-11.
-- next: find why the test missed the example.
-
 ### [P2][DISCUSSION] Whether edges share a run only when every pair it implies is real
 
 - description: A run that two edges share implies an edge between every start and end it joins, and some of those pairs are not real edges. The rule proposed is that edges share a run only when every pair it implies is real. Whether such false edges count as a hard number is open too.
