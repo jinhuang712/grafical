@@ -42,6 +42,9 @@ Then it scans `plan/TODO.md`.
 - [NO]    give a document to a subagent to read or write.
 - [NO]    check the goals for a small change.
 - [NO]    keep an old form for compatibility before the first release, in code or in documents.
+- [WHEN]  a change needs no choice of the owner: make it, land it and report it after.
+  - A change to what grafical can do or one with a lasting effect still goes to the owner first.
+  - This replaces the skill's rule to show every change before it is committed.
 - [WHEN]  you are about to change something: read the document that owns it first.
 - [WHEN]  you are about to change a part: read its spec in `specs/` first.
 - [WHEN]  a decision is cited or its area changes: read it in `specs/decisions/`.
