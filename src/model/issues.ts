@@ -161,6 +161,23 @@ export function issuesToErrors(
         found: show(found),
         ...(type !== undefined ? { facts: { type } } : {}),
       });
+    } else if (issue.code === "too_small" && issue.origin === "number") {
+      // A number below its range, such as a border width of -1, is a wrong value and not an empty one.
+      out.push({
+        code: "bad-value",
+        index,
+        ...base,
+        found: show(found),
+        facts: { min: Number(issue.minimum) },
+      });
+    } else if (issue.code === "too_big" && issue.origin === "number") {
+      out.push({
+        code: "bad-value",
+        index,
+        ...base,
+        found: show(found),
+        facts: { max: Number(issue.maximum) },
+      });
     } else if (issue.code === "too_small") {
       out.push({ code: "empty-value", index, ...base, found: show(found), facts: { min: 1 } });
     } else {

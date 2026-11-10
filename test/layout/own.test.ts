@@ -300,6 +300,12 @@ describe("a border width", () => {
       0,
     );
   });
+  it("out of its range is a wrong value with its bound, and never an empty one", () => {
+    const low = refused(BASE, { op: "node.set", ids: ["x"], borderWidth: "-1" });
+    expect(low[0]).toMatchObject({ code: "bad-value", facts: { min: 0 } });
+    const high = refused(BASE, { op: "node.set", ids: ["x"], borderWidth: "9" });
+    expect(high[0]).toMatchObject({ code: "bad-value", facts: { max: 8 } });
+  });
 });
 
 describe("the file", () => {

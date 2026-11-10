@@ -60,13 +60,6 @@
 - found: making emphasis a style, 2026-11-11.
 - next: print the styles of every object that marks one.
 
-### [P2][ISSUE] A negative number after a flag is refused as an empty value
-
-- description: `node --set y --border-width -1` is refused as `empty-value`, whose description says the field is empty. The parser reads `-1` as an option, so the refusal says nothing about the number.
-- created: 2026-11-11
-- found: trying border widths of 0 and -1, 2026-11-11.
-- next: refuse a negative number for what it is, with the range the flag takes.
-
 ### [P2][ISSUE] A style on a label that is not an edge's is dropped when read
 
 - description: A `style:` in a `<label>` block whose owner is not an edge is dropped when the file is read, where DESIGNS "10. What grafical cannot fully read, it refuses" asks for a refusal.
