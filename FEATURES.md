@@ -4,122 +4,121 @@ What grafical does, from the side of the agent that draws and the person who ask
 
 ✅ built · 🚧 built, with a gap named beside it · ❔ claimed and not yet run · ⬜ planned
 
+A feature's class follows its name in brackets: must have · magical · better to have, as [120. A feature is weighed by its class and not by a measure](specs/decisions/120-a-feature-is-weighed-by-its-class-and-not-by-a-measure.md) sets them. An invalid or better-not-to-have feature is under *Not planned*.
+
 ## Summary
 
 ```
 Features
 ├── 🚧 F1: Elements — what a diagram is made of (gaps in nodes · edges · containers)
-│   ├── 🚧 F1.1: Nodes — the parts of the system (diamond corners and corner marks not checked, and marks by name and more shapes not built)
-│   │   ├── 🚧 F1.1.1: Types and shapes — a node's type sets its shape (an edge may still meet a diamond's slanted edge)
-│   │   ├── ✅ F1.1.2: Labels and sublabels — a label and a quieter sublabel
-│   │   ├── ✅ F1.1.3: Sizes — sized to the text, or by a step
-│   │   ├── 🚧 F1.1.4: Marks — up to five small marks on a node (a corner mark is not checked against nearby edges)
-│   │   ├── ⬜ F1.1.5: Marks by name — a mark from one bundled mark set
-│   │   ├── ✅ F1.1.6: Emphasis — a built-in style makes a node stand out
-│   │   ├── ✅ F1.1.7: Node looks — colors set on a node or in its styles
-│   │   ├── ✅ F1.1.8: Size multiples — a multiple of a node's width or height
-│   │   └── ⬜ F1.1.9: More shapes — a parallelogram, a trapezoid, a circle and others
-│   ├── 🚧 F1.2: Edges — what connects to what (not built: bars across groups · stacked bars · badge looks)
-│   │   ├── ✅ F1.2.1: Types — an edge's type sets its style
-│   │   ├── ✅ F1.2.2: Arrowheads at both ends — two-way edges
-│   │   ├── ✅ F1.2.3: Weight — thicker edges for what matters more
-│   │   ├── ✅ F1.2.4: Numbered steps — a number on an edge
-│   │   ├── 🚧 F1.2.5: Ends at a group, a layer or a lane — one arrow to a whole system (bars across groups and stacked bars not built)
-│   │   ├── ✅ F1.2.6: Edge looks — a color set on an edge or in its styles
-│   │   └── ⬜ F1.2.7: Badge looks — a step's badge in a look of its own
-│   └── 🚧 F1.3: Containers — what gathers nodes (not built: deeper nesting · lanes both ways · notes anywhere · dashed frames · group marks)
-│       ├── ✅ F1.3.1: Groups — a system drawn as one frame
-│       ├── ✅ F1.3.2: Copying a group — a second zone in one operation
-│       ├── ⬜ F1.3.3: Deeper nesting — up to five levels
-│       ├── ✅ F1.3.4: Lanes — bands that say who owns what
-│       ├── ⬜ F1.3.5: Lanes both ways — a grid of lanes and phases
-│       ├── ✅ F1.3.6: Walls — space that edges cross only where allowed
-│       ├── 🚧 F1.3.7: Notes — a short text on a node, an edge or a group (notes anywhere not built)
-│       ├── ✅ F1.3.8: Container looks — colors set on a group or a lane or in its styles
-│       ├── ⬜ F1.3.9: Dashed frames — a group drawn as a boundary
-│       └── ⬜ F1.3.10: Group marks — a small mark on a group
+│   ├── 🚧 F1.1: Nodes [must have] — the parts of the system (diamond corners and corner marks not checked, and marks by name and more shapes not built)
+│   │   ├── 🚧 F1.1.1: Types and shapes [must have] — a node's type sets its shape (an edge may still meet a diamond's slanted edge)
+│   │   ├── ✅ F1.1.2: Labels and sublabels [must have] — a label and a quieter sublabel
+│   │   ├── ✅ F1.1.3: Sizes [must have] — sized to the text, or by a step
+│   │   ├── 🚧 F1.1.4: Marks [better to have] — up to five small marks on a node (a corner mark is not checked against nearby edges)
+│   │   ├── ⬜ F1.1.5: Marks by name [better to have] — a mark from one bundled mark set
+│   │   ├── ✅ F1.1.6: Emphasis [better to have] — a built-in style makes a node stand out
+│   │   ├── ✅ F1.1.7: Node looks [better to have] — colors set on a node or in its styles
+│   │   ├── ✅ F1.1.8: Size multiples [better to have] — a multiple of a node's width or height
+│   │   └── ⬜ F1.1.9: More shapes [better to have] — a parallelogram, a trapezoid, a circle and others
+│   ├── 🚧 F1.2: Edges [must have] — what connects to what (not built: bars across groups · stacked bars · badge looks)
+│   │   ├── ✅ F1.2.1: Types [must have] — an edge's type sets its style
+│   │   ├── ✅ F1.2.2: Arrowheads at both ends [better to have] — two-way edges
+│   │   ├── ✅ F1.2.3: Weight [better to have] — thicker edges for what matters more
+│   │   ├── ✅ F1.2.4: Numbered steps [better to have] — a number on an edge
+│   │   ├── 🚧 F1.2.5: Ends at a group, a layer or a lane [better to have] — one arrow to a whole system (bars across groups and stacked bars not built)
+│   │   ├── ✅ F1.2.6: Edge looks [better to have] — a color set on an edge or in its styles
+│   │   └── ⬜ F1.2.7: Badge looks [better to have] — a step's badge in a look of its own
+│   └── 🚧 F1.3: Containers [must have] — what gathers nodes (not built: deeper nesting · lanes both ways · notes anywhere · dashed frames · group marks)
+│       ├── ✅ F1.3.1: Groups [must have] — a system drawn as one frame
+│       ├── ✅ F1.3.2: Copying a group [better to have] — a second zone in one operation
+│       ├── ⬜ F1.3.3: Deeper nesting [better to have] — up to five levels
+│       ├── ✅ F1.3.4: Lanes [better to have] — bands that say who owns what
+│       ├── ⬜ F1.3.5: Lanes both ways [better to have] — a grid of lanes and phases
+│       ├── ✅ F1.3.6: Walls [better to have] — space that edges cross only where allowed
+│       ├── 🚧 F1.3.7: Notes [better to have] — a short text on a node, an edge or a group (notes anywhere not built)
+│       ├── ✅ F1.3.8: Container looks [better to have] — colors set on a group or a lane or in its styles
+│       ├── ⬜ F1.3.9: Dashed frames [better to have] — a group drawn as a boundary
+│       └── ⬜ F1.3.10: Group marks [better to have] — a small mark on a group
 ├── 🚧 F2: Layout — where everything goes (edges moving apart for labels, clean edges and flow direction not built)
-│   ├── ✅ F2.1: Placing every node — grafical gives every node its place
-│   ├── ✅ F2.2: Layers and order — a node's layer and its place in it
-│   ├── ✅ F2.3: Alignment — one node above or below another
-│   ├── 🚧 F2.4: Columns — a second placement fact beside layers (headings not built)
-│   │   └── ⬜ F2.4.1: Column headings — a label above a column
-│   ├── 🚧 F2.5: Steps from another node — a node some cells from another (offsets not built)
-│   │   └── ⬜ F2.5.1: Offsets — a node a fraction of a cell off the grid
-│   ├── ✅ F2.6: Spacing — margins and gaps set on an object or in its styles
-│   ├── 🚧 F2.7: How edges are drawn — grafical routes every edge (edges do not move apart for labels, and most rules for clean edges are not built)
-│   │   ├── ✅ F2.7.1: Edge sides — the side an edge leaves or enters by
-│   │   ├── ✅ F2.7.2: Edge shapes — square or round
-│   │   ├── 🚧 F2.7.3: Labels on edges — an edge carries its label (edges do not move apart for one)
-│   │   ├── 🚧 F2.7.4: Steering an edge — where an edge passes and turns, as facts (a detour cannot grow the canvas)
-│   │   ├── 🚧 F2.7.5: Clean edges — the rules set on 2026-11-07 (only the end run in a gutter is built)
-│   │   ├── 🚧 F2.7.6: Straight edges — an edge with no bend (no picture shows it helps yet)
-│   │   ├── 🚧 F2.7.7: Bends — where an edge turns (no picture shows it helps yet)
-│   │   └── 🚧 F2.7.8: Stretches — how far a detour reaches (no picture shows it helps yet)
-│   └── ⬜ F2.8: Flow direction — a diagram that reads left to right
+│   ├── ✅ F2.1: Placing every node [must have] — grafical gives every node its place
+│   ├── ✅ F2.2: Layers and order [must have] — a node's layer and its place in it
+│   ├── ✅ F2.3: Alignment [better to have] — one node above or below another
+│   ├── 🚧 F2.4: Columns [better to have] — a second placement fact beside layers (headings not built)
+│   │   └── ⬜ F2.4.1: Column headings [better to have] — a label above a column
+│   ├── 🚧 F2.5: Steps from another node [better to have] — a node some cells from another (offsets not built)
+│   │   └── ⬜ F2.5.1: Offsets [better to have] — a node a fraction of a cell off the grid
+│   ├── ✅ F2.6: Spacing [better to have] — margins and gaps set on an object or in its styles
+│   ├── 🚧 F2.7: How edges are drawn [must have] — grafical routes every edge (edges do not move apart for labels, and most rules for clean edges are not built)
+│   │   ├── ✅ F2.7.1: Edge sides [better to have] — the side an edge leaves or enters by
+│   │   ├── ✅ F2.7.2: Edge shapes [better to have] — square or round
+│   │   ├── 🚧 F2.7.3: Labels on edges [must have] — an edge carries its label (edges do not move apart for one)
+│   │   ├── 🚧 F2.7.4: Steering an edge [better to have] — where an edge passes and turns, as facts (a detour cannot grow the canvas)
+│   │   ├── 🚧 F2.7.5: Clean edges [must have] — the rules set on 2026-11-07 (only the end run in a gutter is built)
+│   │   ├── 🚧 F2.7.6: Straight edges [better to have] — an edge with no bend (no picture shows it helps yet)
+│   │   ├── 🚧 F2.7.7: Bends [better to have] — where an edge turns (no picture shows it helps yet)
+│   │   └── 🚧 F2.7.8: Stretches [better to have] — how far a detour reaches (no picture shows it helps yet)
+│   └── ⬜ F2.8: Flow direction [better to have] — a diagram that reads left to right
 ├── 🚧 F3: Editing — how a diagram changes (more combinations not built)
-│   ├── ✅ F3.1: Operations — one named command per change
-│   ├── ✅ F3.2: Trying a change — see counts before writing
-│   ├── ✅ F3.3: IDs — the caller names every element
-│   ├── ✅ F3.4: Refusals — a wrong operation is refused with facts
-│   ├── ✅ F3.5: Merging — several nodes become one
-│   ├── ⬜ F3.6: More combinations of operations — one operation for a common edit
-│   └── ✅ F3.7: Moving — objects placed in a stated order
+│   ├── ✅ F3.1: Operations [must have] — one named command per change
+│   ├── ✅ F3.2: Trying a change [magical] — see counts before writing
+│   ├── ✅ F3.3: IDs [must have] — the caller names every element
+│   ├── ✅ F3.4: Refusals [must have] — a wrong operation is refused with facts
+│   ├── ✅ F3.5: Merging [better to have] — several nodes become one
+│   ├── ⬜ F3.6: More combinations of operations [better to have] — one operation for a common edit
+│   └── ✅ F3.7: Moving [must have] — objects placed in a stated order
 ├── 🚧 F4: Look — how the picture looks (not built: the legend as a small diagram · brand fonts · the styles of a hue · bold or monospace text)
-│   ├── ✅ F4.1: Title, subtitle and caption — the words around the picture
-│   ├── 🚧 F4.2: Legend — a key for styles, widths and marks (the legend as a small diagram not built)
-│   │   └── ⬜ F4.2.1: A legend as a small diagram — entries, their layout and their samples
-│   ├── 🚧 F4.3: Built-in stylesheets — the whole look from one name (the styles of a hue not built)
-│   ├── ✅ F4.4: A stylesheet of your own — colors, widths and type sizes
-│   ├── ⬜ F4.5: Brand fonts — a team's own typeface
-│   ├── 🚧 F4.6: Label text — breaks and alignment (titles of regions one line, and bold or monospace text not built)
-│   │   └── ⬜ F4.6.1: Bold and monospace — part of a label set apart
-│   ├── 🚧 F4.7: Region labels — where any region's label sits (a column has no label)
-│   └── 🚧 F4.8: Label looks — a label's background, border and color (an edge's label only)
+│   ├── ✅ F4.1: Title, subtitle and caption [must have] — the words around the picture
+│   ├── 🚧 F4.2: Legend [better to have] — a key for styles, widths and marks (the legend as a small diagram not built)
+│   │   └── ⬜ F4.2.1: A legend as a small diagram [better to have] — entries, their layout and their samples
+│   ├── 🚧 F4.3: Built-in stylesheets [must have] — the whole look from one name (the styles of a hue not built)
+│   ├── ✅ F4.4: A stylesheet of your own [better to have] — colors, widths and type sizes
+│   ├── ⬜ F4.5: Brand fonts [better to have] — a team's own typeface
+│   ├── 🚧 F4.6: Label text [better to have] — breaks and alignment (titles of regions one line, and bold or monospace text not built)
+│   │   └── ⬜ F4.6.1: Bold and monospace [better to have] — part of a label set apart
+│   ├── 🚧 F4.7: Region labels [better to have] — where any region's label sits (a column has no label)
+│   └── 🚧 F4.8: Label looks [better to have] — a label's background, border and color (an edge's label only)
 ├── 🚧 F5: Checking — how an agent knows it came out right (an agent's own checks not built)
-│   ├── 🚧 F5.1: Show — the diagram as facts (show of one object gives only its own values)
-│   ├── ✅ F5.2: Counts — facts about how the picture is drawn
-│   ├── ✅ F5.3: Warnings — what the picture draws poorly
-│   │   ├── ✅ F5.3.1: Bent edges — `bent-edge`
-│   │   ├── ✅ F5.3.2: Edges passing a layer — `passing-layer`
-│   │   ├── ✅ F5.3.3: Edges across a group — `edge-across-group`
-│   │   ├── ✅ F5.3.4: Tight edges — `tight-edges`
-│   │   ├── ✅ F5.3.5: Crowded labels — `crowded-label`
-│   │   ├── ✅ F5.3.6: Lonely nodes — `lonely-node`
-│   │   ├── ✅ F5.3.7: An edge per member — `edge-per-member`
-│   │   ├── ✅ F5.3.8: Crossings — `crossing`
-│   │   └── ✅ F5.3.9: Nodes aside — `node-aside`
-│   ├── ✅ F5.4: Check — defects, warnings and counts on demand
+│   ├── 🚧 F5.1: Show [must have] — the diagram as facts (show of one object gives only its own values)
+│   ├── ✅ F5.2: Counts [must have] — facts about how the picture is drawn
+│   ├── ✅ F5.3: Warnings [better to have] — what the picture draws poorly
+│   │   ├── ✅ F5.3.1: Bent edges [better to have] — `bent-edge`
+│   │   ├── ✅ F5.3.2: Edges passing a layer [better to have] — `passing-layer`
+│   │   ├── ✅ F5.3.3: Edges across a group [better to have] — `edge-across-group`
+│   │   ├── ✅ F5.3.4: Tight edges [better to have] — `tight-edges`
+│   │   ├── ✅ F5.3.5: Crowded labels [better to have] — `crowded-label`
+│   │   ├── ✅ F5.3.6: Lonely nodes [better to have] — `lonely-node`
+│   │   ├── ✅ F5.3.7: An edge per member [better to have] — `edge-per-member`
+│   │   ├── ✅ F5.3.8: Crossings [better to have] — `crossing`
+│   │   └── ✅ F5.3.9: Nodes aside [better to have] — `node-aside`
+│   ├── ✅ F5.4: Check [must have] — defects, warnings and counts on demand
 │   └── ⬜ F5.5: Checks of an agent's own — rules a diagram sets itself
 ├── ✅ F6: Output — what a diagram leaves behind
-│   ├── ✅ F6.1: The diagram file — one file of facts
-│   │   └── ✅ F6.1.1: The object model — objects, types and styles in a file of their own form
-│   ├── ✅ F6.2: Render — SVG and PNG, the same everywhere
-│   ├── ✅ F6.3: Live viewer — a window that redraws as the agent draws
-│   └── ✅ F6.4: Diff — a change as command lines
+│   ├── ✅ F6.1: The diagram file [must have] — one file of facts
+│   │   └── ✅ F6.1.1: The object model [must have] — objects, types and styles in a file of their own form
+│   ├── ✅ F6.2: Render [must have] — SVG and PNG, the same everywhere
+│   ├── ✅ F6.3: Live viewer [better to have] — a window that redraws as the agent draws
+│   └── ✅ F6.4: Diff [magical] — a change as command lines
 ├── 🚧 F7: Help — how an agent learns grafical (the check before stopping not built)
-│   ├── ✅ F7.1: Help — the agent's whole reference
-│   └── 🚧 F7.2: Guides — how common diagrams are usually drawn (the check before stopping not built)
-│       └── ⬜ F7.2.1: A check before stopping — look at the picture and check it against a list
+│   ├── ✅ F7.1: Help [must have] — the agent's whole reference
+│   └── 🚧 F7.2: Guides [better to have] — how common diagrams are usually drawn (the check before stopping not built)
+│       └── ⬜ F7.2.1: A check before stopping [better to have] — look at the picture and check it against a list
 ├── ⬜ F8: Diagram types — diagrams with a layout of their own
-│   ├── ⬜ F8.1: Sequence diagrams — messages in time order
-│   ├── ⬜ F8.2: Gantt charts — tasks over time
-│   ├── ⬜ F8.3: Mind maps — ideas around one topic
-│   ├── ⬜ F8.4: Pyramids — layers of a whole
-│   ├── ⬜ F8.5: Overlapping sets — what two sets share
-│   └── ⬜ F8.6: Entity-relationship and class diagrams — tables and classes
+│   ├── ⬜ F8.1: Sequence diagrams [better to have] — messages in time order
+│   ├── ⬜ F8.2: Pyramids [better to have] — layers of a whole
+│   └── ⬜ F8.3: Entity-relationship and class diagrams [better to have] — tables and classes
 ├── ⬜ F9: Import — a diagram started from an existing file
-│   ├── ⬜ F9.1: Mermaid files — start from a Mermaid file
-│   ├── ⬜ F9.2: draw.io files — start from a draw.io file
-│   ├── ⬜ F9.3: Excalidraw files — start from an Excalidraw file
-│   └── ⬜ F9.4: Someone else's picture — redraw a picture that has no source
+│   ├── ⬜ F9.1: Mermaid files [better to have] — start from a Mermaid file
+│   ├── ⬜ F9.2: draw.io files [better to have] — start from a draw.io file
+│   ├── ⬜ F9.3: Excalidraw files [better to have] — start from an Excalidraw file
+│   └── ⬜ F9.4: Someone else's picture [magical] — redraw a picture that has no source
 ├── ⬜ F10: Many views — several pictures of one system
-│   ├── ⬜ F10.1: Views of one file — several pictures of parts of one file
-│   ├── ⬜ F10.2: Folded groups — a group drawn as one node
-│   └── ⬜ F10.3: One catalog of systems — one list many diagrams share
+│   ├── ⬜ F10.1: Views of one file [better to have] — several pictures of parts of one file
+│   ├── ⬜ F10.2: Folded groups [better to have] — a group drawn as one node
+│   └── ⬜ F10.3: One catalog of systems [better to have] — one list many diagrams share
 └── ⬜ F11: Getting grafical — how grafical reaches an agent
-    ├── ⬜ F11.1: The npm package — install with one command
-    └── ⬜ F11.2: An MCP server — operations without a shell
+    ├── ⬜ F11.1: The npm package [must have] — install with one command
+    └── ⬜ F11.2: An MCP server [better to have] — operations without a shell
 ```
 
 ## Groups
@@ -149,4 +148,5 @@ Features
 - **Zones:** walls and groups cover them.
 - **A colored band or bar:** a group around the same nodes takes any color.
 - **Ports and end labels and tags:** they add choices with little gain for architecture diagrams, and a sublabel holds a port.
+- **Gantt charts, mind maps and overlapping sets:** they are not architecture diagrams, and the owner judged them invalid ([120. A feature is weighed by its class and not by a measure](specs/decisions/120-a-feature-is-weighed-by-its-class-and-not-by-a-measure.md)).
 - **Patterns as one operation for a common structure:** the help's examples teach the structures, and the idea lives on in [F3.6: More combinations of operations](features/F3-editing.md#f36-more-combinations-of-operations).

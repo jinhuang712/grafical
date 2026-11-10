@@ -205,10 +205,7 @@ Roadmap
 └── ⬜ CP6: Later — features with no plan yet
     ├── ⬜ CP6.1: Diagram types
     │   ├── ⬜ Sequence diagrams
-    │   ├── ⬜ Gantt charts
-    │   ├── ⬜ Mind maps
     │   ├── ⬜ Pyramids
-    │   ├── ⬜ Overlapping sets
     │   ├── ⬜ Entity-relationship and class diagrams
     │   └── ⬜ A name for a diagram's type
     ├── ⬜ CP6.2: Import
@@ -1198,21 +1195,15 @@ Diagrams with a layout of their own.
 **Tasks:**
 
 - ⬜ Sequence diagrams: Messages in time order.
-- ⬜ Gantt charts: Tasks over time.
-- ⬜ Mind maps: Ideas around one topic.
 - ⬜ Pyramids: Layers of a whole.
-- ⬜ Overlapping sets: What two sets share.
 - ⬜ Entity-relationship and class diagrams: Tables and classes.
 - ⬜ A name for a diagram's type: A diagram's optional type and a node's `type` share a word, and the first needs a name of its own.
 
 **Delivers:**
 
 - [F8.1: Sequence diagrams](../features/F8-diagram-types.md#f81-sequence-diagrams)
-- [F8.2: Gantt charts](../features/F8-diagram-types.md#f82-gantt-charts)
-- [F8.3: Mind maps](../features/F8-diagram-types.md#f83-mind-maps)
-- [F8.4: Pyramids](../features/F8-diagram-types.md#f84-pyramids)
-- [F8.5: Overlapping sets](../features/F8-diagram-types.md#f85-overlapping-sets)
-- [F8.6: Entity-relationship and class diagrams](../features/F8-diagram-types.md#f86-entity-relationship-and-class-diagrams)
+- [F8.2: Pyramids](../features/F8-diagram-types.md#f82-pyramids)
+- [F8.3: Entity-relationship and class diagrams](../features/F8-diagram-types.md#f83-entity-relationship-and-class-diagrams)
 
 **Exit criteria:** none yet.
 
