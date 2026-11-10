@@ -39,12 +39,13 @@
 - found: cleaning the core documents, 2026-11-11.
 - next: the owner says whether the proposal or the practice changes.
 
-### [P2][ISSUE] The help's example of copying a group uses the old command form
+### [P2][ISSUE] The test of the help's examples missed an example in an old form
 
-- description: The help page of `group --copy` shows `grafical group copy ha.grafical zone-a zone-b --label "Zone B"`, a form that no longer exists. It should read `grafical -f ha.grafical group --copy zone-a zone-b --label "Zone B"`.
+- description: The help page of `group --copy` showed `grafical group copy ha.grafical zone-a zone-b`, a form that no longer exists, and the test that holds every example to name its file first did not catch it. The example now reads `grafical -f ha.grafical group --copy zone-a zone-b`.
 - created: 2026-11-11
+- updated: 2026-11-11
 - found: building `lane --move`, 2026-11-11.
-- next: fix the example in `src/cli/help.ts`, and find why the test that holds every example to name its file first missed it.
+- next: find why the test missed the example.
 
 ### [P2][DISCUSSION] Whether the hand drawings of the worst four cases become their targets
 
