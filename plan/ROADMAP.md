@@ -127,6 +127,7 @@ Roadmap
 │   │   ├── ⬜ Looks for every label
 │   │   ├── ⬜ Every look in a style
 │   │   ├── ⬜ Colors by hue
+│   │   ├── ⬜ Badge looks
 │   │   └── ⬜ Marks on a group
 │   ├── 🟨 CP3.4: Rearranging in one command — one move takes `same-layer-pair` from 3 crossings to 0
 │   │   ├── ⬜ What a move needs
@@ -786,6 +787,13 @@ Every object and every label takes a look of its own.
 - ⬜ Colors by hue: Every built-in stylesheet holds `red` · `amber` · `green` · `blue` · `purple` · `gray`, each drawn to read on its own ground.
   - Next: show the owner each hue on each built-in stylesheet in a picture before its values are kept.
   - Related: decision 110 "Built-in styles name colors by hue, and each stylesheet draws them its own way".
+- ⬜ Badge looks: A step's badge becomes an object of its own that follows its line's color and width.
+  - By default a solid pill in the line's color, and `badge --set` changes its shape, hollow and colors.
+  - The number sits optically centred, and tabular figures cannot do it since resvg ignores them.
+  - A badge of two digits is wider, so the label beside it makes room.
+  - A mark's `square` and `rounded` become `box` and `round`.
+  - The colored back of a text mark is called a plate in the help as in the documents.
+  - Related: decision 115 "A step's badge is an object of its own on its edge" · decision 116 "Every object names its shapes with one set of words".
 - ⬜ Marks on a group: A group carries a small mark as a node does.
 
 **Delivers:**
@@ -798,6 +806,7 @@ Every object and every label takes a look of its own.
 - [F4.3: Built-in stylesheets](../features/F4-look.md#f43-built-in-stylesheets)
 - [F4.6.1: Bold and monospace](../features/F4-look.md#f461-bold-and-monospace)
 - [F1.3.10: Group marks](../features/F1-elements.md#f1310-group-marks)
+- [F1.2.7: Badge looks](../features/F1-elements.md#f127-badge-looks)
 
 **Exit criteria:**
 

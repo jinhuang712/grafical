@@ -22,6 +22,7 @@ The verbs work the same on every noun that takes them:
   - `edge`: `--color`.
   - `node` · `group` · `lane` · `layer` · `column` · `diagram`: `--margin-top` · `--margin-right` · `--margin-bottom` · `--margin-left`.
   - `node`: `--size` · `--width` · `--height`.
+  - `badge`: ⬜ `--fill` · `--border` · `--border-width` · `--color` · `--shape` · `--hollow`.
   - `diagram`: `--row-gap` · `--column-gap`.
   - A label takes them only when it is an edge's label.
 
@@ -346,6 +347,37 @@ A label is named by its owner, and its text is the owner's `--label`.
 
 **Example:** `grafical -f arch.grafical label --set api --align left` prints `WRITTEN` and `CHANGED label=api fields=align`.
 
+### badge
+
+**Status:** ⬜
+
+`grafical -f <file> badge --set <ids>`
+
+A badge is named by its edge, and its number is the edge's `--number`.
+
+| Verb | Does |
+|---|---|
+| `--set <ids>` | change how step badges look |
+
+`--set` takes:
+
+| Flag | Means | Default |
+|---|---|---|
+| `--shape <shape>` | `pill` · `round` · `box` | `pill` |
+| `--hollow <on\|off>` | the canvas's color inside, with the outline and number in the line's color | `off` |
+| `--fill <color>` · `--border <color>` | its inside and its outline | the line's color |
+| `--border-width <n>` | from 0 to 8, and 0 draws no border | the line's width |
+| `--color <color>` | its number | white or dark, whichever reads |
+| `--style <styles>` | the styles it marks | — |
+
+**Called by:** both
+
+**Prints:** the answer on stdout: `WRITTEN` · `UNCHANGED` · `TRIED` · `REFUSED`, then its sections.
+
+**Fails:** a usage error exits 2, and a refused write exits 1.
+
+**Example:** `grafical -f arch.grafical badge --set pay --shape box` prints `WRITTEN` and `CHANGED badge=pay fields=shape`.
+
 ### mark
 
 **Status:** ✅
@@ -368,7 +400,10 @@ A mark is named by its node and slot, such as `api:top-left`.
 | `--shape <shape>` | `square` · `rounded` · `pill` | `rounded` |
 | `--size <size>` | `s` · `m` · `l` | `m` |
 
-**Status of its planned flags:** ⬜ `--set` with a `<set>:<name>` mark.
+**Status of its planned flags:**
+
+- ⬜ `--set` with a `<set>:<name>` mark.
+- ⬜ `--shape` takes `round` · `box` in place of `rounded` · `square`.
 
 **Called by:** both
 
@@ -449,6 +484,8 @@ An entry is named `style:<line>` for `solid` · `dashed` · `dotted` · `plain`,
 | `--row-gap <px>` · `--column-gap <px>` | the room between layers and between the nodes of a layer, for the diagram | — |
 | `--size <size>` | `s` · `m` · `l`, for a node | — |
 | `--width <n>` · `--height <n>` | 0.75 · 1.25 · 1.5 · 2 times a node's width or height | — |
+| `--shape <shape>` | ⬜ `pill` · `round` · `box`, for a badge | — |
+| `--hollow <on\|off>` | ⬜ a hollow badge | — |
 
 Every built-in stylesheet holds the styles `compact` · `airy` · `emphasis`, and ⬜ `red` · `amber` · `green` · `blue` · `purple` · `gray`.
 

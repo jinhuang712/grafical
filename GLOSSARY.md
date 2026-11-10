@@ -50,6 +50,9 @@ The words grafical uses, one name for each thing. Each entry gives the meaning, 
 - **Mark:** a small image on a node: an emoji or a short text or a file.
   - At most five, one in each slot.
   - Lost name: *icon*.
+- **Badge:** the small shape on an edge that shows its step number.
+  - Its number is the edge's, and it takes the line's color and width unless it sets its own.
+  - The colored back of a text mark is its plate.
 - **Slot:** one of the five places a mark takes on a node: a corner or `left`.
 - **Weight:** how thick an edge is, a level or a width in pixels.
 - **Emphasis:** the built-in style `emphasis`, which makes what marks it stand out.

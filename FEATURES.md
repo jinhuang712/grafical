@@ -8,7 +8,7 @@ What grafical does, from the side of the agent that draws and the person who ask
 
 ```
 Features
-├── 🚧 F1: Elements — what a diagram is made of (gaps in nodes and containers)
+├── 🚧 F1: Elements — what a diagram is made of (gaps in nodes · edges · containers)
 │   ├── 🚧 F1.1: Nodes — the parts of the system (diamond corners and corner marks not checked, and marks by name and more shapes not built)
 │   │   ├── 🚧 F1.1.1: Types and shapes — a node's type sets its shape (an edge may still meet a diamond's slanted edge)
 │   │   ├── ✅ F1.1.2: Labels and sublabels — a label and a quieter sublabel
@@ -19,13 +19,14 @@ Features
 │   │   ├── ✅ F1.1.7: Node looks — colors set on a node or in its styles
 │   │   ├── ✅ F1.1.8: Size multiples — a multiple of a node's width or height
 │   │   └── ⬜ F1.1.9: More shapes — a parallelogram, a trapezoid, a circle and others
-│   ├── 🚧 F1.2: Edges — what connects to what (bars across groups and stacked bars not built)
+│   ├── 🚧 F1.2: Edges — what connects to what (not built: bars across groups · stacked bars · badge looks)
 │   │   ├── ✅ F1.2.1: Types — an edge's type sets its style
 │   │   ├── ✅ F1.2.2: Arrowheads at both ends — two-way edges
 │   │   ├── ✅ F1.2.3: Weight — thicker edges for what matters more
 │   │   ├── ✅ F1.2.4: Numbered steps — a number on an edge
 │   │   ├── 🚧 F1.2.5: Ends at a group, a layer or a lane — one arrow to a whole system (bars across groups and stacked bars not built)
-│   │   └── ✅ F1.2.6: Edge looks — a color set on an edge or in its styles
+│   │   ├── ✅ F1.2.6: Edge looks — a color set on an edge or in its styles
+│   │   └── ⬜ F1.2.7: Badge looks — a step's badge in a look of its own
 │   └── 🚧 F1.3: Containers — what gathers nodes (not built: deeper nesting · lanes both ways · notes anywhere · dashed frames · group marks)
 │       ├── ✅ F1.3.1: Groups — a system drawn as one frame
 │       ├── ✅ F1.3.2: Copying a group — a second zone in one operation

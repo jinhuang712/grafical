@@ -40,7 +40,7 @@ What an object sets itself goes over what its styles set, and that goes over wha
 
 ## Marks
 
-A mark sits in a slot of its node and never at a position. A corner mark is centred on its corner, takes no room and moves nothing; a wide badge grows inward from the corner. The `left` mark sits left of the text, in room the text gives up. A diamond and a dot have no `left` slot.
+A mark sits in a slot of its node and never at a position. A corner mark is centred on its corner, takes no room and moves nothing; a wide plate grows inward from the corner. The `left` mark sits left of the text, in room the text gives up. A diamond and a dot have no `left` slot.
 
 A mark is one of three things:
 
@@ -48,11 +48,11 @@ A mark is one of three things:
   - One with no image is refused as `mark-not-drawn`.
 - A file in SVG or PNG, embedded in the SVG as a data URI.
   - So the output never links to a file.
-- Any other text of up to 6 graphemes, drawn on a badge.
+- Any other text of up to 6 graphemes, drawn on a plate.
 
-A mark's size step `s`, `m` or `l` is 16, 20 or 28 px high, and a picture is square at that size. A text badge is as wide as its text plus padding and never narrower than it is high.
+A mark's size step `s`, `m` or `l` is 16, 20 or 28 px high, and a picture is square at that size. A plate is as wide as its text plus padding and never narrower than it is high.
 
-A badge's colors take a name (`red`, `amber`, `green`, `blue`, `purple`, `gray` or `dark`) or a hex, and the file stores a name as its hex in lowercase. Without `--fg`, the text color is the one that reads better on the badge. An emoji or a file takes only a size: a badge's colors or shape on one are refused as `mark-style-on-picture`.
+A plate's colors take a name (`red`, `amber`, `green`, `blue`, `purple`, `gray` or `dark`) or a hex, and the file stores a name as its hex in lowercase. Without `--fg`, the text color is the one that reads better on the badge. An emoji or a file takes only a size: a plate's colors or shape on one are refused as `mark-style-on-picture`.
 
 The command line reads a mark's file and gives its bytes to the renderer. It reads the file when the operation names it, and the diagram file stores its SHA-256. Every later load reads it again:
 

@@ -18,7 +18,8 @@ F1: Elements
 │   ├── F1.2.3: Weight — thicker edges for what matters more
 │   ├── F1.2.4: Numbered steps — a number on an edge
 │   ├── F1.2.5: Ends at a group, a layer or a lane — one arrow to a whole system
-│   └── F1.2.6: Edge looks — a color set on an edge or in its styles
+│   ├── F1.2.6: Edge looks — a color set on an edge or in its styles
+│   └── F1.2.7: Badge looks — a step's badge in a look of its own
 └── F1.3: Containers — what gathers nodes
     ├── F1.3.1: Groups — a system drawn as one frame
     ├── F1.3.2: Copying a group — a second zone in one operation
@@ -130,16 +131,16 @@ A node is sized to its text, unless the agent gives it a size step.
 
 ### F1.1.4: Marks
 
-A node can carry up to five marks, such as `⚠️` on a node that matters, or `P0` on a badge.
+A node can carry up to five marks, such as `⚠️` on a node that matters, or `P0` on a plate.
 
 - **Commands:** [`mark`](../CLI.md#mark)
 
 - A node has five slots of one mark each: `top-left` · `top-right` · `bottom-left` · `bottom-right` · `left`.
   - A diamond and a dot have corner slots only.
 - A mark is an emoji, a text of up to 6 characters or an SVG or PNG file inside the diagram's folder.
-- A text mark sits on a badge.
+- A text mark sits on a plate.
   - Its background, text and border take a color as `#rrggbb` or by name: `red` · `amber` · `green` · `blue` · `purple` · `gray` · `dark`.
-  - A badge is rounded unless the agent makes it square or a pill.
+  - A plate is rounded unless the agent makes it square or a pill.
   - Without a text color, grafical picks the light or dark text that reads better.
 - Any mark is 16 px high when small, 20 px when medium and 28 px when large.
   - Medium is the default.
@@ -288,6 +289,7 @@ An edge says that two things connect and how. The agent states its ends, its typ
 - An agent numbers the edges of a request, to let a reader follow it in order.
 - An agent points an edge at a whole system, to avoid one arrow per part.
 - An agent stacks a bar for each topic of a message bus, to show which service uses which topic.
+- An agent draws the step badges of one story hollow, to set it apart from the main one.
 
 ### F1.2.1: Types
 
@@ -379,6 +381,27 @@ An edge takes its color from itself or from the styles it marks, so that a color
   - [092. `like` follows an object's look and nothing else](../specs/decisions/092-like-follows-an-object-s-look-and-nothing-else.md)
   - [109. Every attribute of a style may be set on the object itself](../specs/decisions/109-every-attribute-of-a-style-may-be-set-on-the-object-itself.md)
   - [111. An attribute means the same on every object it fits](../specs/decisions/111-an-attribute-means-the-same-on-every-object-it-fits.md)
+
+### F1.2.7: Badge looks
+
+A step's badge takes the color and width of its line, and a look of its own over them.
+
+- **Commands:** [`badge`](../CLI.md#badge)
+
+- A badge is named by its edge's ID, and its number is the edge's number.
+- By default it is a solid pill in the line's color, with a white or dark number, whichever reads better.
+- `badge --set` changes its look:
+  - Its shape: `pill` · `round` · `box`.
+  - Hollow: the canvas's color inside, with its outline and number in the line's color.
+  - Its fill, border, border width and number color, which beat the line's.
+  - The styles it marks, which may also hold its shape and hollow.
+- The number sits in the middle of the badge as the eye sees it.
+- A badge of two digits is wider, and the label beside it makes room.
+
+- **Design:** [11. Looks are free, while shape and dash follow the type](../DESIGNS.md#11-looks-are-free-while-shape-and-dash-follow-the-type)
+- **Why:**
+  - [115. A step's badge is an object of its own on its edge](../specs/decisions/115-a-step-s-badge-is-an-object-of-its-own-on-its-edge.md)
+  - [116. Every object names its shapes with one set of words](../specs/decisions/116-every-object-names-its-shapes-with-one-set-of-words.md)
 
 ## F1.3: Containers
 

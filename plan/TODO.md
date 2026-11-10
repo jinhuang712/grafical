@@ -106,13 +106,6 @@
 - found: building the attributes set on the object, 2026-11-10.
 - next: the owner chooses between dropping the claim and building it.
 
-### [P2][DISCUSSION] A step's badge keeps its edge type's color
-
-- description: An edge with a color of its own, set on it or through a style, draws its line and arrowhead in that color, and its step badge in its type's.
-- created: 2026-11-10
-- found: building the attributes set on the object, 2026-11-10.
-- next: the owner says whether a badge is part of the edge's ink.
-
 ### [P2][ISSUE] A negative number after a flag is refused as an empty value
 
 - description: `node --set y --border-width -1` is refused as `empty-value`, whose description says the field is empty. The parser reads `-1` as an option, so the refusal says nothing about the number.
