@@ -2,6 +2,13 @@
 
 ## ongoing
 
+### [P2][ISSUE] `show` prints the styles of no node, edge, group or lane
+
+- description: `show` prints `[style …]` on the diagram, its layers and its columns, and on no node, edge, group or lane, so an agent that reads the whole diagram cannot see which nodes mark `emphasis`. `show <id>` lists them.
+- created: 2026-11-11
+- found: making emphasis a style, 2026-11-11.
+- next: print the styles of every object that marks one.
+
 ### [P2][DISCUSSION] Whether `show` gives each value's source
 
 - description: Decision 089 and the file spec say `show` gives each value's source, and the code never did. `show <id>` lists the object's own values and the styles it marks.

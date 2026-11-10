@@ -84,6 +84,7 @@ Roadmap
 │   │   ├── ✅ Marks
 │   │   ├── ✅ Attributes on the object
 │   │   ├── ✅ Size multiples
+│   │   ├── ✅ Emphasis as a style
 │   │   └── ⬜ Corner marks checked
 │   ├── ⬜ CP2.6: Regions — every region carries its label and a bar runs across a group
 │   │   ├── ⬜ Column headings
@@ -557,6 +558,9 @@ A node takes a multiple of its size, any object holds the attributes of a style 
   - The owner accepted from a picture how each shape stretches.
   - 18 fixtures and 300 fuzz seeds laid out as before.
   - Related: decision 080 "A node's width and height take a multiple of its size".
+- ✅ Emphasis as a style: `--emphasis` and its cap of two nodes went, and any number of nodes mark the built-in style `emphasis` (2026-11-11).
+  - An emphasized node draws the same SVG on every built-in stylesheet, and 17 fixtures and 300 fuzz seeds kept their bends, crossings and sizes.
+  - Related: decision 112 "Emphasis is a built-in style that any node may mark".
 - ⬜ Corner marks checked: A corner mark is checked against nearby edges.
 
 **Delivers:**

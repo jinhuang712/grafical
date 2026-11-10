@@ -33,7 +33,7 @@ An operation can only check what it touches. Some problems can only be seen in t
 
 1. Integrity: the rules a schema cannot state.
    - Every id is unique and every edge's ends exist.
-   - An alignment points to a node in another layer, and at most two nodes are emphasized.
+   - An alignment points to a node in another layer.
    - An edge between a wall's two sides is refused as `wall-crossed` unless the wall allows it.
    - A wall allows an edge it names, an edge with an end it names and an edge with an end in a group it names.
 2. Alignments: every alignment can hold with the order of the layers.

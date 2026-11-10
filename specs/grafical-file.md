@@ -237,7 +237,6 @@ A rule a diagram sets itself, marked by what follows it. It comes later, and its
 | `up` `down` `left` `right` | a whole number of steps |
 | `size` | `s`, `m` or `l` |
 | `width` `height` | `0.75`, `1.25`, `1.5` or `2` |
-| `emphasis` | `true` |
 | `like` | a node |
 | `style` | styles |
 

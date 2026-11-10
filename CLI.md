@@ -90,7 +90,6 @@ Each `--set` below lists its flags, and those a new object needs are marked as r
   - `--type <type>`: a built-in type or one of the diagram's own (`service` by default).
   - `--size <size>`: `s` · `m` · `l` (sized to its text by default).
   - `--width <n>` · `--height <n>`: 0.75 · 1.25 · 1.5 · 2 times the width or height it would have, and only this node grows (none by default).
-  - `--emphasis <on|off>`: make it stand out, at most two nodes.
   - `--align <node>`: sit directly above or below that node.
   - `--group <group>`: the group it is in.
   - `--lane <lane>`: the lane it lies in, when lanes run as columns.
@@ -361,7 +360,7 @@ An entry is named `style:<line>` for `solid` · `dashed` · `dotted` · `plain`,
 - `--move <ids>` with `--before` · `--after`: reorder styles, since the later one wins.
 - `--remove <ids>`: remove styles and every mark of them.
 
-Every built-in stylesheet holds the styles `compact` · `airy`, and ⬜ `red` · `amber` · `green` · `blue` · `purple` · `gray`.
+Every built-in stylesheet holds the styles `compact` · `airy` · `emphasis`, and ⬜ `red` · `amber` · `green` · `blue` · `purple` · `gray`.
 
 **Called by:** both
 

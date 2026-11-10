@@ -81,6 +81,7 @@ A diagram takes its whole look from a stylesheet. grafical ships three, and a di
 - They come with grafical wherever it is installed.
 - Each holds ready styles, so a simple diagram needs no value of its own:
   - `compact` · `airy` make the whole diagram tighter or roomier.
+  - `emphasis` makes a node stand out.
   - `red` · `amber` · `green` · `blue` · `purple` · `gray` color a node, a group, a lane, an edge or a label.
   - Each stylesheet draws a hue in colors that read on its own ground, so `dark` keeps it readable.
 
@@ -109,7 +110,6 @@ A stylesheet of one's own is a `.grafical` file that starts from a built-in one 
 - It opens with a `<stylesheet>` block, and `base` names the built-in one it starts from, `default` when left out.
 - `<type>` blocks set the look of the diagram, its texts, groups, bands, lanes, nodes and edges, and of each type of node and edge.
   - `<type> diagram` also holds the diagram's margins · `row-gap` · `column-gap`.
-- `<style> emphasis` sets how the nodes that stand out look.
 - A `<style>` of its own is a look a diagram may mark, and it comes before the diagram's own styles.
 - `<weight>` blocks set `thin` and `thick` and add levels such as `critical`.
 - Larger type changes the layout, and text that no longer fits is refused as `overflow`.

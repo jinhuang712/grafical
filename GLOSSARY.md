@@ -52,7 +52,7 @@ The words grafical uses, one name for each thing. Each entry gives the meaning, 
   - Lost name: *icon*.
 - **Slot:** one of the five places a mark takes on a node: a corner or `left`.
 - **Weight:** how thick an edge is, a level or a width in pixels.
-- **Emphasis:** at most two nodes that stand out.
+- **Emphasis:** the built-in style `emphasis`, which makes what marks it stand out.
   - Lost name: *accent*.
 - **Legend:** the key in the top right.
   - It says only what the agent named.

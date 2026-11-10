@@ -8,7 +8,7 @@ F1: Elements
 │   ├── F1.1.3: Sizes — sized to the text, or by a step
 │   ├── F1.1.4: Marks — up to five small marks on a node
 │   ├── F1.1.5: Marks by name — a mark from one bundled mark set
-│   ├── F1.1.6: Emphasis — at most two nodes stand out
+│   ├── F1.1.6: Emphasis — a built-in style makes a node stand out
 │   ├── F1.1.7: Node looks — colors set on a node or in its styles
 │   ├── F1.1.8: Size multiples — a multiple of a node's width or height
 │   └── F1.1.9: More shapes — a parallelogram, a trapezoid, a circle and others
@@ -64,7 +64,7 @@ A node is a part of the system: a service, a store, a queue, a person or a step.
 - An agent makes one node or many a little wider or taller, to tune a picture without a pixel.
 - An agent marks a node that matters, to draw the reader's eye to it.
 - An agent names a mark, to avoid finding a file for every node.
-- An agent picks the one or two nodes to read first, to give the picture a start.
+- An agent marks the nodes to read first, to give the picture a start.
 - An agent colors a node by what it means, to show a status and keep its shape.
 
 ### F1.1.1: Types and shapes
@@ -164,9 +164,17 @@ A mark taken by name from one mark set that grafical bundles, so that an agent n
 
 ### F1.1.6: Emphasis
 
-At most two nodes stand out, as what a reader should see first.
+A node stands out by marking the built-in style `emphasis`, as what a reader should see first.
 
-- **Commands:** [`node`](../CLI.md#node)
+- **Commands:**
+  - [`node`](../CLI.md#node)
+  - [`style`](../CLI.md#style)
+
+- `node --set api --style +emphasis` marks it, and `-emphasis` takes it off.
+- Any number of nodes may mark it, and how many stand out is the agent's choice.
+- Each built-in stylesheet draws it in colors of its own.
+
+- **Why:** [112. Emphasis is a built-in style that any node may mark](../specs/decisions/112-emphasis-is-a-built-in-style-that-any-node-may-mark.md)
 
 ### F1.1.7: Node looks
 

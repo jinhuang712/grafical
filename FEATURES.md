@@ -15,7 +15,7 @@ Features
 │   │   ├── ✅ F1.1.3: Sizes — sized to the text, or by a step
 │   │   ├── 🚧 F1.1.4: Marks — up to five small marks on a node (a corner mark is not checked against nearby edges)
 │   │   ├── ⬜ F1.1.5: Marks by name — a mark from one bundled mark set
-│   │   ├── ✅ F1.1.6: Emphasis — at most two nodes stand out
+│   │   ├── ✅ F1.1.6: Emphasis — a built-in style makes a node stand out
 │   │   ├── ✅ F1.1.7: Node looks — colors set on a node or in its styles
 │   │   ├── ✅ F1.1.8: Size multiples — a multiple of a node's width or height
 │   │   └── ⬜ F1.1.9: More shapes — a parallelogram, a trapezoid, a circle and others
