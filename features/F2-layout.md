@@ -54,8 +54,8 @@ A node sits in a layer, in an order. A layer only places, and is not drawn unles
   - [`layer`](../CLI.md#layer)
   - [`node`](../CLI.md#node)
 
-- A new layer goes to the bottom unless `--first`, `--before` or `--after` places it.
-- A node added to a layer or moved into another layer says where it goes: `--first` or `--last` or `--before` or `--after`.
+- A new layer goes to the bottom unless the agent places it elsewhere.
+- A node added to a layer or moved into another says where it goes: first · last · before a node · after a node.
   - Without one it is refused as `missing-field`, with the layer and the nodes in it.
   - Only the first node of an empty layer needs none ([033. The agent states every order](../specs/decisions/033-the-agent-states-every-order.md)).
 - A layer's label is optional.
@@ -63,17 +63,17 @@ A node sits in a layer, in an order. A layer only places, and is not drawn unles
   - A drawn layer with no label draws no name.
   - A band without one has no head ([046. A layer's label is optional](../specs/decisions/046-a-layer-s-label-is-optional.md)).
 - `layer --split` moves the second half of a layer into a new layer below it.
-  - With `--from <node>` it moves the nodes from that node on.
+  - Given a node, it moves the nodes from that node on.
 - A layer can be removed only when it is empty, and the edges that end at it go with it.
-- `layer --set --look` draws a layer and its label even when no edge ends at it.
+- A layer with a look is drawn with its label even when no edge ends at it.
   - `box` draws it with a node's paint and a dark label.
   - `band` draws it with the band's light fill and grey label.
   - Without a look, a layer is drawn only when an edge ends at it.
   - Then a layer with no node is drawn as a bar and a layer with nodes as a band.
   - A layer with no node and a look is a bar and is checked as one ([045. A layer with a look is drawn](../specs/decisions/045-a-layer-with-a-look-is-drawn.md)).
-  - An edge that passes it needs `--pass on` (`bar-crossed`).
+  - An edge that passes it is refused as `bar-crossed` unless it may pass.
   - It may not lie between the first and last layers of a group (`bar-in-group`).
-  - Taking the look away with `layer --set --look -` clears `bar-in-group`.
+  - Taking the look away clears `bar-in-group`.
 
 - **Stance:** [What may the agent set?](../PHILOSOPHY.md#what-may-the-agent-set)
 - **Design:**
@@ -117,7 +117,7 @@ A second placement fact beside layers. Nothing is drawn: a column is a guide.
 
 - Every node of a column sits left of every node of the next column in all layers.
   - At least a layer's gap lies between them.
-  - Columns go left to right in the order they were made, unless `--first`, `--before` or `--after` places them.
+  - Columns go left to right in the order they were made, unless the agent places one elsewhere.
 - `node --set --column` puts a node in a column.
   - A node in no column keeps its place beside the node left of it.
 - An order that another fact contradicts is refused as `column-order`, naming two nodes whose order cannot hold.
@@ -159,8 +159,8 @@ A node in no layer, placed some cells of the grid from another node.
   - The nodes of a layer it lands in stand aside.
 - A cell another fact keeps is refused as `step-blocked`, a node that steps from itself as `step-cycle`.
   - Steps combined with a layer or a position or an alignment or a column or a lane are refused as `conflicting-position`.
-- `node --move --layer` puts the node back in a layer.
-  - `node --move` with steps and no `--from` keeps the node it steps from, and with `--from` alone keeps the steps.
+- Moving the node into a layer takes it off its steps.
+  - A move that gives steps alone keeps the node it steps from, and one that gives that node alone keeps the steps.
 - A node wholly beside every node it connects to is a warning, `node-aside`.
   - The warning names those nodes.
 
@@ -182,7 +182,6 @@ A node snaps to its cell, unless an agent takes it off with a fraction of a cell
 - The offset is measured from the grid and never from a node.
 - An offset that overlaps anything refuses the write.
 - No other node moves for it.
-- It waits for the router, which lays its tracks with no idea that a node sits in a gutter.
 
 - **Why:** [093. A node may sit off its cell by a fraction](../specs/decisions/093-a-node-may-sit-off-its-cell-by-a-fraction.md)
 
@@ -198,7 +197,7 @@ How far apart things sit comes from margins and gaps, set on an object or in the
   - Each is in pixels, a multiple of 4 and never below 0.
   - A margin counts on all four sides of a node · a group · a layer · a lane · a column · the diagram.
   - It never reaches what lies inside its object.
-- `--margin-top` and the other margins set on an object itself beat the styles it marks, and so do `--row-gap` and `--column-gap` on the diagram.
+- A margin set on an object itself beats the styles it marks, and so do the gaps set on the diagram itself.
 - Two neighbours in a layer sit `column-gap` apart, plus the margins that face each other.
   - A node's left and right margins widen its column in every layer, and so do a layer's beside its first and last node.
   - So a layer cannot yet be indented alone.
@@ -256,6 +255,7 @@ The agent says what connects. grafical draws every edge.
 **Stories:**
 
 - An agent states what connects, to get edges that avoid nodes and text without drawing any.
+- A strong model states where an edge passes, to tune a picture without a coordinate.
 
 ### F2.7.1: Edge sides
 
@@ -292,38 +292,30 @@ An edge carries its label, and the edge passes through it. An agent may take one
 
 - A label sits on its edge by default, on an edge that turns too.
 - A label on a vertical run sits at the run's middle, or the nearest clear place to it.
-- `label --set --seat beside` puts the label next to its edge.
+- An agent may seat the label beside its edge instead.
 - A seat on an edge with no label is refused as `bad-value`, and clearing a label clears its seat.
-- Edges do not yet move apart for a label, past wrapping it.
 
 - **Why:** [066. An edge's label sits on its edge](../specs/decisions/066-an-edge-s-label-sits-on-its-edge.md)
 
 ### F2.7.4: Steering an edge
 
-An agent steers an edge with facts and never with a coordinate. Every step here is stated on one edge, and the engine still routes the edge.
+An agent steers an edge with facts and never with a coordinate. Each fact is stated on one edge, and the engine still routes the edge.
 
 - **Commands:** [`edge`](../CLI.md#edge)
 
-| Flag | What it states | Refused as |
-|---|---|---|
-| `--via` | the node or group an edge passes and on which side | `via-blocked` |
-| `--with` | one trunk with an edge that shares an end | `no-trunk` |
-
-- `-` gives a value back to the engine.
-- `--with` draws a tree with one spine: each child leaves the trunk square into its own side.
+- An edge may pass a stated node or group on a stated side, or the write is refused as `via-blocked`.
+- An edge may run along the trunk of an edge that shares an end, or the write is refused as `no-trunk`.
+  - A trunk draws a tree with one spine: each child leaves the trunk square into its own side.
   - A side the agent stated holds, and with none the edge takes the first side that reaches the trunk.
-- An edge with a label or a step's number takes none of `--with` · `--bend-at` · `--stretch`, since the text would stay behind.
-- A step that meets a node or a label or comes within 12 px along another edge refuses the write.
+- An edge with a label or a number takes no trunk, bend or stretch because the text would stay behind.
+- A steered route that meets a node or a label refuses the write.
+  - So does one that runs within 12 px along another edge.
 
 - **Design:** [5. The engine routes every edge, in plain forms](../DESIGNS.md#5-the-engine-routes-every-edge-in-plain-forms)
 - **How it works:** [Routing: facts that steer an edge](../specs/routing.md#facts-that-steer-an-edge)
 - **Why:**
   - [096. An edge is steered by facts and never by coordinates](../specs/decisions/096-an-edge-is-steered-by-facts-and-never-by-coordinates.md)
   - [103. The canvas grows with what it holds](../specs/decisions/103-the-canvas-grows-with-what-it-holds.md)
-
-**Stories:**
-
-- A strong model states where an edge passes, to tune a picture without a coordinate.
 
 ### F2.7.5: Clean edges
 
@@ -341,7 +333,7 @@ Edges meet the rules the owner set on 2026-11-07, so that the eye can follow the
 
 ### F2.7.6: Straight edges
 
-`edge --set --straight on` states an edge with no bend, and an edge that cannot run straight is refused as `not-straight`. No picture has shown it helps yet.
+An agent states an edge with no bend, and an edge that cannot run straight is refused as `not-straight`.
 
 - **Commands:** [`edge`](../CLI.md#edge)
 
@@ -349,7 +341,7 @@ Edges meet the rules the owner set on 2026-11-07, so that the eye can follow the
 
 ### F2.7.7: Bends
 
-`edge --set --bend-at` states where between its neighbours the longest inner run sits, and a bend that cannot hold is refused as `bend-blocked`. No picture has shown it helps yet.
+An agent states where the longest inner run of an edge sits between its neighbours, and a bend that cannot hold is refused as `bend-blocked`.
 
 - **Commands:** [`edge`](../CLI.md#edge)
 
@@ -357,7 +349,7 @@ Edges meet the rules the owner set on 2026-11-07, so that the eye can follow the
 
 ### F2.7.8: Stretches
 
-`edge --set --stretch` states how far a detour reaches, and a stretch that cannot hold is refused as `stretch-blocked`. No picture has shown it helps yet.
+An agent states how far a detour reaches, and a stretch that cannot hold is refused as `stretch-blocked`.
 
 - **Commands:** [`edge`](../CLI.md#edge)
 
