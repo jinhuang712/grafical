@@ -126,7 +126,6 @@ Roadmap
 │   │   ├── ⬜ Bold and monospace
 │   │   ├── ⬜ Looks for every label
 │   │   ├── ⬜ Every look in a style
-│   │   ├── ⬜ Where a look comes from
 │   │   ├── ⬜ Colors by hue
 │   │   ├── ⬜ Badge looks
 │   │   └── ⬜ Marks on a group
@@ -137,7 +136,8 @@ Roadmap
 │   │   ├── ⬜ How freely an agent adjusts a picture
 │   │   ├── ⬜ A parent off the middle of its children
 │   │   └── ⬜ Offsets
-│   ├── ⬜ CP3.5: A check before stopping — the agent looks at its picture against a list
+│   ├── ⬜ CP3.5: A check before stopping — the agent knows its picture and checks it against a list
+│   │   ├── ⬜ Everything in show
 │   │   └── ⬜ A check before stopping
 │   ├── 🟨 CP3.6: Clean edges and labels — the places given draw clean
 │   │   ├── ✅ Labels on straight edges
@@ -785,8 +785,6 @@ Every object and every label takes a look of its own.
   - The owner wants it in CP2 or CP3, and it sits here with the rest of a label's look.
 - ⬜ Looks for every label: The label of a node · a group · a lane marks a style as an edge's label does.
 - ⬜ Every look in a style: `<style>` holds fill · border · border-width · color · weight, and grows to every look grafical draws.
-- ⬜ Where a look comes from: `show <id>` gives each look's value and the layer it comes from, as decision 089 "An object names the styles it uses" says.
-  - The owner chose on 2026-11-11 to build it rather than drop the claim.
 - ⬜ Colors by hue: Every built-in stylesheet holds `red` · `amber` · `green` · `blue` · `purple` · `gray`, each drawn to read on its own ground.
   - Next: show the owner each hue on each built-in stylesheet in a picture before its values are kept.
   - Related: decision 110 "Built-in styles name colors by hue, and each stylesheet draws them its own way".
@@ -810,7 +808,6 @@ Every object and every label takes a look of its own.
 - [F4.6.1: Bold and monospace](../features/F4-look.md#f461-bold-and-monospace)
 - [F1.3.10: Group marks](../features/F1-elements.md#f1310-group-marks)
 - [F1.2.7: Badge looks](../features/F1-elements.md#f127-badge-looks)
-- [F5.1: Show](../features/F5-checking.md#f51-show)
 
 **Exit criteria:**
 
@@ -867,14 +864,21 @@ The agent fixes a picture by placing nodes, so a move costs one command and show
 
 **Status:** ⬜
 
-An agent looks at its picture and checks it against the list in `grafical guide composition` before it stops.
+An agent knows its picture from `show` and checks it against the list in `grafical guide composition` before it stops.
 
 **Tasks:**
 
+- ⬜ Everything in show: `show <id>` takes any object and gives what the picture shows of it and as much of the file as it can.
+  - Its place · what it touches · each look with its source · its drawn record · the problems that name it.
+  - The owner set on 2026-11-11 that `show` gives no coordinate and nothing of the engine's inner workings.
+  - A style cannot be shown today, and `show warm` is refused as `unknown-command`.
+  - Next: compare two or three forms of the answer on a real picture before building.
+  - Related: decision 117 "`show` gives what the picture shows and never the engine's inside" · decision 089 "An object names the styles it uses".
 - ⬜ A check before stopping: `grafical guide composition` holds the list, and the entry page points to it as the last step.
 
 **Delivers:**
 
+- [F5.1: Show](../features/F5-checking.md#f51-show)
 - [F7.2: Guides](../features/F7-help.md#f72-guides)
 - [F7.2.1: A check before stopping](../features/F7-help.md#f721-a-check-before-stopping)
 

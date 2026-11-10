@@ -27,7 +27,14 @@ The agent's view of a diagram, in place of reading the file.
 - **Commands:** [`show`](../CLI.md#show)
 
 - `show` prints the diagram in the same words as the operations, with every object in its order.
-- `show <id>` gives each look of one object with its value and where it comes from: the object · a style · `like` · its type · the stylesheet.
+- `show <id>` gives one object of any sort, styles and types too, with as much as it can:
+  - Its own values.
+  - Its place: its layer · its order and its neighbours · its group · its lane · its column.
+  - What it touches: the edges in and out with their other ends · its notes · its marks · its badge · what refers to it.
+  - Each look with where it comes from: the object · a style · `like` · its type · the stylesheet.
+  - How it is drawn, as its record under `--drawn`.
+  - The warnings and defects that name it.
+- Whatever the picture shows, `show` gives, and it never gives a coordinate or how the engine worked.
 - `show --drawn` prints how the picture is drawn, as records with no advice:
   - Each node's place: layer · order · size · edges by side.
   - Each edge's route: sides · bends · length · shortest length · layers skipped · edges crossed · layers passed.
@@ -44,6 +51,7 @@ The agent's view of a diagram, in place of reading the file.
 - **Why:**
   - [021. The help as the reference](../specs/decisions/021-the-help-as-the-reference.md)
   - [022. Records over prose](../specs/decisions/022-records-over-prose.md)
+  - [117. `show` gives what the picture shows and never the engine's inside](../specs/decisions/117-show-gives-what-the-picture-shows-and-never-the-engine-s-inside.md)
 
 **Stories:**
 

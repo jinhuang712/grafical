@@ -511,7 +511,7 @@ Every built-in stylesheet holds the styles `compact` · `airy` · `emphasis`, an
 
 **Prints:** `OK` and a `<diagram>` section in the words of the operations on stdout, an `<object>` section for one ID, or a `<drawing>` section of records with `--drawn`.
 
-**Status of its planned output:** ⬜ the `<object>` section gives each look's value and its source.
+**Status of its planned output:** ⬜ `show <id>` takes any object, styles and types too, and its `<object>` section gives its place, what it touches, each look with its source, its drawn record and the problems that name it.
 
 **Fails:** a usage error exits 2, and a file that cannot be read exits 1.
 

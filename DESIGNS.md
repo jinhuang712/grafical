@@ -187,9 +187,9 @@ Any object may take any color, a mark may be any emoji, text or file, and an edg
 
 ## 12. The command line comes first, and the help is the agent's only reference
 
-Every operation is a command, and every write reports what it changed, so that the agent need not read the diagram again. An agent learns grafical from `grafical --help` and each command's help, and reads a diagram through `show`, never the file. An MCP server may wrap the same operations later. Cost: every command pays for a process start of its own.
+Every operation is a command, and every write reports what it changed, so that the agent need not read the diagram again. An agent learns grafical from `grafical --help` and each command's help, and reads a diagram through `show`, never the file. `show` gives whatever the picture shows and as much of the rest of the file as it can, and never a coordinate or the engine's inner workings. An MCP server may wrap the same operations later. Cost: every command pays for a process start of its own, and `show` grows with everything grafical draws.
 
-**Ask:** Can an agent do this, and learn how, from the command line and its help alone?
+**Ask:** Can an agent do this, learn how and read the result from the command line and its help alone?
 
 - **Stance:** [How does an agent learn grafical?](PHILOSOPHY.md#how-does-an-agent-learn-grafical)
 - **Decisions:**
@@ -197,6 +197,7 @@ Every operation is a command, and every write reports what it changed, so that t
   - [042. One entry page, help where it is used](specs/decisions/042-one-entry-page-help-where-it-is-used.md)
   - [043. Help for the tool, guides for best practice](specs/decisions/043-help-for-the-tool-guides-for-best-practice.md)
   - [107. Every noun is changed by `--set`, `--move` and `--remove`](specs/decisions/107-every-noun-is-changed-by-set-move-and-remove.md)
+  - [117. `show` gives what the picture shows and never the engine's inside](specs/decisions/117-show-gives-what-the-picture-shows-and-never-the-engine-s-inside.md)
 - **How it works:**
   - [Architecture](specs/ARCHITECTURE.md)
   - [How grafical answers](specs/answers.md)
