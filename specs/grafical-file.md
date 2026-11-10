@@ -393,7 +393,7 @@ The legend is a small diagram, and its attributes are open.
 
 ## Stylesheets
 
-A stylesheet is a `.grafical` file that opens with a `<stylesheet>` block and holds `<type>`, `<style>` and `<weight>` blocks of looks and nothing else. A diagram names it with `stylesheet`, by a built-in name such as `dark` or by a path, which may lie anywhere. Its own `<style>` blocks are styles a diagram may mark, and they come before the diagram's. What each of its blocks takes is in the theme's spec.
+A stylesheet is a `.grafical` file that opens with a `<stylesheet>` block and holds `<type>`, `<style>` and `<weight>` blocks of looks and nothing else. A diagram names it with `stylesheet`, by a built-in name such as `dark` or by a path, which may lie anywhere. Its own `<style>` blocks are styles a diagram may mark, and they come before the diagram's.
 
 ## Decisions
 

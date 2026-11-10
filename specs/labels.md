@@ -103,8 +103,8 @@ A note is a card beside its target, joined by a dotted line. With `footnote`, it
 
 A card's lines start left unless the agent aligns them, and a card wraps at 160 px and tries its places in a fixed order, 16 px from its target and then 32 px:
 
-- **Beside a node or a group:** first on the right and then on the left, each centred or top-aligned or bottom-aligned.
-  - Then below and then above, each centred or left-aligned or right-aligned.
+- **Beside a node or a group:** first on the right and then on the left, in three alignments: centred · top · bottom.
+  - Then below and then above, in three alignments: centred · left · right.
 - **Beside an edge:** at the middle, a quarter and three quarters of its longest run.
   - Below or above a horizontal run, and right or left of a vertical one.
 
@@ -125,12 +125,13 @@ A label with no such place stays at the wall's start or its top, and the write i
 
 ## Bands, bars and lanes
 
-- **A band's label** sits in its head, 10 px from the top, at the agent's fraction of it when stated.
+- **A band's label** sits in its head 10 px from the top, at the agent's fraction of it when stated.
   - A band in a lane whose label reads the same draws none.
   - It takes the first stretch of the layer with no node below it that is the label's width plus 32 px.
   - With no such stretch it sits left of the content, 16 px from the band's side.
   - It is the one label that moves edges: vertical edges keep 6 px from it.
-- **A bar's label** sits in the bar at its left, once the edges are routed, or at the agent's fraction, where an edge through it is refused as `label-blocked`.
+- **A bar's label** sits in the bar at its left once the edges are routed, or at the agent's fraction.
+  - At a stated fraction, an edge through it is refused as `label-blocked`.
   - It takes the first stretch 16 px clear of the edges that end at the bar and of the edges that pass it.
   - With no such stretch it sits left of the content and of every edge through the bar.
   - The bar then reaches it.

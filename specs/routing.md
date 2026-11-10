@@ -50,7 +50,7 @@ A node with many edges on one side would need a port for each, and the edges wou
 - Three or more such edges always bundle.
   - Two bundle only when the side has more edges than ports 16 px apart.
 - An edge that carries something of its own never joins a bundle.
-  - That is a labelled edge or a numbered edge or a two-way edge or a self-loop or an edge to a container.
+  - Such an edge is one of these: labelled · numbered · two-way · a self-loop · to a container.
 - Two or more unlabelled edges of one style into one crowded side of a target share one port as a fan-in.
   - A two-way edge may join a fan-in.
 

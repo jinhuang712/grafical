@@ -52,7 +52,7 @@ column      0       1       2
 The grid is built in four steps:
 
 1. **Constraints.** Each node must lie left of the next in its layer.
-   - Lanes and groups and column facts and walls and nodes shared by groups add more constraints of the same kind.
+   - Other facts add constraints of the same kind: lanes · groups · columns · walls · nodes shared by groups.
 2. **Joins.** Nodes in different layers are joined into one column best first: alignments → steps → edges.
    - An edge's join scores 10 when it spans one layer and `max(1, 6 − span)` when it spans more.
    - It scores 4 more when the node has no other partner and 2 more for the median of its partners.
@@ -150,11 +150,14 @@ An edge's label counts as a track. A gutter takes the smallest of its fixed heig
 
 A margin is room outside an object's own box on that side, added to what separates it from its neighbour there, and no margin reaches what lies inside its object. Down the page, a layer's top margin is the largest among its own, its nodes' and those of the groups, lanes and columns whose first layer it is, and its bottom margin the same for those whose last layer it is. The gutter below a layer grows by the layer's bottom margin and the next layer's top margin.
 
-- Across, the left and right margins of a node, a group, a lane and a column add to the room beside their box, and a layer's add beside its first and last node, so each widens its columns in every layer.
+- Across, a node's left and right margins add to the room beside its box and widen its column in every layer.
+  - So do those of a group, a lane and a column.
+  - A layer's add beside its first and last node.
 - The side of the canvas is a neighbour, and so is the header of lanes that run as layers.
-  - A node outside every group, an outermost group, a column's strip and a layer's content keep their left and right margins from it, beyond the diagram's own.
+  - These keep their left and right margins from it, beyond the diagram's own: a node outside every group · an outermost group · a column's strip · a layer's content.
   - Content already further in has that room already.
-- Lanes that run as layers share their left and right sides, and lanes that run as columns their top and bottom, so on those sides the widest margin among them holds for all.
+- Lanes that run as layers share their left and right sides, and lanes that run as columns share their top and bottom.
+  - On a shared side the widest margin among the lanes holds for all.
 - The diagram's four margins are the canvas's.
 - A margin counts only from the object itself or a style it marks, never through `like`.
 

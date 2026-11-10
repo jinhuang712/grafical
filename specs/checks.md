@@ -18,13 +18,13 @@ A write with a defect the agent owns is refused and changes nothing. A defect th
 
 The defects the agent owns:
 
-- `overflow`: text that does not fit its node or a lane's label outside its head or a note over 4 lines.
+- `overflow`: text that does not fit: a node's text · a lane's label outside its head · a note over 4 lines.
 - `missing-glyph`: a character neither bundled font can draw.
 - `mark-covers`: a mark that covers text or another node.
 - `wall-crossed`: an edge through a wall that does not allow it.
 - `title-blocked`: a group's label that an edge comes near.
 - `side-blocked`: a stated side that no route takes.
-- `label-blocked`: an edge's label or a step's badge or a wall's label or a note's card with no clear place.
+- `label-blocked`: a text with no clear place: an edge's label · a step's badge · a wall's label · a note's card.
 
 The defects the engine owns:
 
@@ -99,7 +99,8 @@ The counts record is one line of facts with no threshold, so that the agent can 
   - Edges that share a port are one bundle and never a pair.
   - A pair is a place: two edges tight in two places count twice.
 - `crowded`: the labels with under 8 px of room on two or more of their four sides.
-  - Room is measured to the sides of nodes and groups and bands and to other edges and labels.
+  - Room is measured to the sides of nodes, groups and bands.
+  - It is also measured to other edges and labels.
   - Lanes and walls do not count.
 
 `crossings` counts points, so a pair that crosses twice counts twice there and is one `crossing` warning.

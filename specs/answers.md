@@ -25,7 +25,7 @@ A refused write checks the file once for all its problems. A problem the file al
 
 ## The help and the guides
 
-The help is the agent's only reference. `grafical --help` is the entry page, `grafical <group> --help` a group's page, and `grafical <command> --help` a command's page, so every page is at most two hops from the entry page. There is no `help` command: the word `help` is answered as an unknown command with `likely: --help`. Every page is printed at 80 columns, so it is the same text on every terminal.
+The help is the agent's only reference. `grafical --help` is the entry page, `grafical <noun> --help` a noun's page, and `grafical <noun> --<verb> --help` a command's page, so every page is at most two hops from the entry page. There is no `help` command: the word `help` is answered as an unknown command with `likely: --help`. Every page is printed at 80 columns, so it is the same text on every terminal.
 
 A command's page starts with its usage, its paragraph, its arguments and its options, named as its operation's fields. Then come the sections the page has, always in this order: When to use, Kinds, Good to know, Common mistakes, Limits, Output, See also and Example. No page says what a refusal means: the block says it. A test holds every example to name its file first, and no size limit is tested, only the 80 columns.
 
