@@ -26,14 +26,12 @@ The agent's view of a diagram, in place of reading the file.
 
 - **Commands:** [`show`](../CLI.md#show)
 
-- `show` prints the diagram in the same words as the operations.
-  - It lists the layers and the nodes in order and the groups and the lanes and the edges and the walls and the notes and the marks.
+- `show` prints the diagram in the same words as the operations, with every object in its order.
 - `show --drawn` prints how the picture is drawn, as records with no advice:
-  - Each node's layer and place and size and edges by side.
-  - Each edge's sides and bends and length and shortest length and layers skipped and edges crossed and layers passed.
+  - Each node's place: layer · order · size · edges by side.
+  - Each edge's route: sides · bends · length · shortest length · layers skipped · edges crossed · layers passed.
   - Each wall's length and the edges through it.
-  - One `gutter` record for each pair of neighbouring layers: `gutter above=<layer> below=<layer> edges=<n> crossings=<n> tight=<n> crowded=<n>`.
-    - It counts the edges with a run between the two layers and the crossings and tight pairs and crowded labels there.
+  - What each gap between two layers holds: edges · crossings · tight pairs · crowded labels.
     - It shows the agent which choice of layers costs.
   - How each note is drawn.
   - The edges bundled together, and the totals.
@@ -52,15 +50,9 @@ The agent's view of a diagram, in place of reading the file.
 
 ## F5.2: Counts
 
-After `check` and `render`, grafical prints the drawing's counts as one record in a `<counts>` section:
+After `check` and `render`, grafical prints the drawing's counts, such as crossings, bends and the canvas's size. They are facts, with no threshold and no advice: what they mean is the agent's to judge.
 
-```text
-<counts>
-  nodes=3 edges=2 crossings=0 bends=1 bent=0 length=224 width=368 height=280 fullest=data:2 busiest=api:2 longest=api-cache:176 passing=0 across=0 tight=0 crowded=0
-</counts>
-```
-
-They are facts, with no threshold and no advice: what they mean is the agent's to judge.
+- **Commands:** [Output formats](../CLI.md#output-formats)
 
 Five counts say how the picture is drawn, and each place they count is also a warning in [F5.3: Warnings](#f53-warnings):
 
@@ -86,31 +78,10 @@ Five counts say how the picture is drawn, and each place they count is also a wa
 
 A write prints a warning block for each thing the picture now draws poorly that it did not before, and never refuses for one.
 
-- `check` and `render` print them too.
-- The warnings come before the counts.
-- All of them print every time, since every change lays the whole diagram out again.
+- A write also says how many warnings it brought and cleared, and how many the picture holds.
+- `check` and `render` print every warning.
 
-A warning's source is the command that brought it, and `check` prints every warning with `already in the file` as its source ([108. An answer says what happened, and a write reports only what it changed](../specs/decisions/108-an-answer-says-what-happened-and-a-write-reports-only-what-it-changed.md)):
-
-```text
-WRITTEN
-<changes>
-  CHANGED node=geo fields=place
-</changes>
-<warnings>
-  new=1 cleared=0 total=1
-</warnings>
-<problems>
-  WARNING bent-edge
-    description: An edge bends more than twice, mostly because it skips layers.
-    source: grafical -f arch.grafical node --move geo --layer bottom --first
-    detail:
-      edge: sync-geo
-      bends: 3
-      skip: 1
-    next: layer --move, node --move
-</problems>
-```
+- **Commands:** [Output formats](../CLI.md#output-formats)
 
 - **Design:** [6. Every write is checked, and each defect has an owner](../DESIGNS.md#6-every-write-is-checked-and-each-defect-has-an-owner)
 - **How it works:** [The checker](../specs/checks.md)
@@ -126,25 +97,25 @@ WRITTEN
 
 `bent-edge` names an edge with more than two bends.
 
-- Detail: `edge` and `bends` and `skip` (the layers between its ends' layers).
+- Detail: `edge` · `bends` · `skip`, the layers between its ends' layers.
 
 ### F5.3.2: Edges passing a layer
 
 `passing-layer` names an edge that passes among the nodes of layers between its ends and meets none of them.
 
-- Detail: `edge`, `layers`.
+- Detail: `edge` · `layers`.
 
 ### F5.3.3: Edges across a group
 
 `edge-across-group` names an edge through the frame of a group holding neither of its ends.
 
-- Detail: `edge`, `groups`.
+- Detail: `edge` · `groups`.
 
 ### F5.3.4: Tight edges
 
 `tight-edges` names runs of two edges under 12 px apart for over 100 px.
 
-- Detail: `edges`, `over` (the pixels they share).
+- Detail: `edges` · `over`, the pixels they share.
 
 ### F5.3.5: Crowded labels
 
@@ -163,9 +134,9 @@ WRITTEN
 
 `edge-per-member` names a group of two or more where every node has an edge to one end outside it, or from it.
 
-- The edges are alike in type and label and weight and arrowheads.
+- The edges are alike in type, label, weight and arrowheads.
 - A group inside one with the same edges is left out.
-- Detail: `group`, `edges` ([050. An edge from every node of a group is a warning](../specs/decisions/050-an-edge-from-every-node-of-a-group-is-a-warning.md)).
+- Detail: `group` · `edges` ([050. An edge from every node of a group is a warning](../specs/decisions/050-an-edge-from-every-node-of-a-group-is-a-warning.md)).
 
 ### F5.3.8: Crossings
 
@@ -178,7 +149,7 @@ WRITTEN
 `node-aside` names a node wholly beside every node it connects to, so that its edges reach across.
 
 - It holds for a node placed in a layer or by steps.
-- Detail: `node` and `nodes`.
+- Detail: `node` · `nodes`.
 
 - **Why:** [075. A node beside its neighbours is a warning](../specs/decisions/075-a-node-beside-its-neighbours-is-a-warning.md)
 
@@ -198,7 +169,7 @@ WRITTEN
 
 ## F5.5: Checks of an agent's own
 
-An agent may state rules for its own diagram, and an object or a type marks the rule it follows. Each rule says whether it warns or refuses. Which rules exist is open until a real need shows.
+An agent may state rules for its own diagram, and an object or a type marks the rule it follows. Each rule says whether it warns or refuses.
 
 **Stories:**
 

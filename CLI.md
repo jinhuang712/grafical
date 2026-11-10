@@ -564,6 +564,8 @@ WRITTEN
 - A count by name is `name:n`.
 - The keys are the JSON's fields under the same names.
 
+`<counts>` holds one record of `nodes` · `edges` · `crossings` · `bends` · `bent` · `length` · `width` · `height` · `fullest` · `busiest` · `longest` · `passing` · `across` · `tight` · `crowded`.
+
 `show --drawn` prints in its `<drawing>` section `counts`, then one record for each `node`, `group`, `wall`, `note`, `edge`, `gutter` and `legend` entry. An `edge` record gives `id`, `from`, `to`, `leaves`, `enters`, `bends`, `length`, `direct`, `detour`, `skip`, `crosses`, `passes`, `bundle`, and `step` when the edge has one.
 
 **Blocks:** a problem is an `ERROR`, which could not be read or applied, a `DEFECT`, which would draw wrong, or a `WARNING`, which is drawn poorly.
