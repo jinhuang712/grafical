@@ -1,6 +1,6 @@
 # The .grafical file
 
-**Status:** built, except for `<check>`, a node's `width` and `height`, a type's `weight`, `both` and `sublabel`, and a style's `weight`, `size`, `width` and `height`.
+**Status:** built, except for `<check>`, a type's `weight`, `both` and `sublabel`, and a style's `weight`.
 
 A `.grafical` file holds one diagram as objects with attributes and relations. grafical is its only writer, and a model reads it through `show`, so the file is shaped for people in a diff and for git. It sits between pseudocode, a structural language, a script, CSS, YAML, JSON and LaTeX, and it takes no control flow, variables or macros.
 

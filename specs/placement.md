@@ -24,7 +24,7 @@ Every step reads only the facts and the theme, so the same file gives the same p
 
 ## Sizes
 
-A node's size step gives its size. A node with no step is medium when its text fits a medium node and large when it does not, so a short label never gets a large node. With `sizing: fixed`, a node with no step stays medium.
+A node's size step, its own or the one a style it marks gives it, sets its size. A node with no step is medium when its text fits a medium node and large when it does not, so a short label never gets a large node. With `sizing: fixed`, a node with no step stays medium.
 
 | Shape | `s` | `m` | `l` |
 |---|---|---|---|

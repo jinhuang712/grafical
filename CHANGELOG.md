@@ -21,6 +21,7 @@ grafical has not been released; the first release will be 0.1.0, and it holds wh
 - A change keeps every fact it does not name.
 - Groups nest, lanes say who owns what, walls keep edges apart, and notes sit on a node, an edge or a group.
 - An edge may take a side, a weight, a step's number, arrowheads at both ends and a label that sits on it.
+- A node may grow wider or taller by a multiple such as 1.5, and a style may set it for many nodes at once.
 - An agent steers an edge with facts: where it passes, that it runs straight, which trunk it shares, where it bends and how far it reaches.
 - Edges are drawn square or round with `diagram --set --lines`.
 

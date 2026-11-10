@@ -21,6 +21,7 @@ Every noun takes `--set`, and the nouns with a place or a removal take `--move` 
   - `node` · `group` · `lane` · `label`: `--fill` · `--border` · `--border-width` · `--color`.
   - `edge`: `--color`.
   - `node` · `group` · `lane` · `layer` · `column` · `diagram`: `--margin-top` · `--margin-right` · `--margin-bottom` · `--margin-left`.
+  - `node`: `--size` · `--width` · `--height`.
   - `diagram`: `--row-gap` · `--column-gap`.
   - A label takes them only when it is an edge's label.
 
@@ -88,6 +89,7 @@ Each `--set` below lists its flags, and those a new object needs are marked as r
   - `--sublabel <text>`: a second, smaller line.
   - `--type <type>`: a built-in type or one of the diagram's own (`service` by default).
   - `--size <size>`: `s` · `m` · `l` (sized to its text by default).
+  - `--width <n>` · `--height <n>`: 0.75 · 1.25 · 1.5 · 2 times the width or height it would have, and only this node grows (none by default).
   - `--emphasis <on|off>`: make it stand out, at most two nodes.
   - `--align <node>`: sit directly above or below that node.
   - `--group <group>`: the group it is in.
@@ -354,10 +356,10 @@ An entry is named `style:<line>` for `solid` · `dashed` · `dotted` · `plain`,
   - `--color <color>`: the text of a node, a group, a lane or an edge's label, or an edge's line.
   - `--margin-top` · `--margin-right` · `--margin-bottom` · `--margin-left <px>`: room outside the object's box on each side, a multiple of 4.
   - `--row-gap <px>` · `--column-gap <px>`: the room between layers and between the nodes of a layer, for the diagram.
+  - `--size <size>`: `s` · `m` · `l`, for a node.
+  - `--width <n>` · `--height <n>`: 0.75 · 1.25 · 1.5 · 2 times a node's width or height.
 - `--move <ids>` with `--before` · `--after`: reorder styles, since the later one wins.
 - `--remove <ids>`: remove styles and every mark of them.
-
-**Status of its planned flags:** ⬜ `--set` with `--size` · `--width` · `--height`, the last two 0.75 · 1.25 · 1.5 · 2 times a node's size.
 
 Every built-in stylesheet holds the styles `compact` · `airy`, and ⬜ `red` · `amber` · `green` · `blue` · `purple` · `gray`.
 

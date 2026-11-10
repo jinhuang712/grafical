@@ -9,15 +9,15 @@ What grafical does, from the side of the agent that draws and the person who ask
 ```
 Features
 ├── 🚧 F1: Elements — what a diagram is made of (gaps in nodes and containers)
-│   ├── 🚧 F1.1: Nodes — the parts of the system (diamond corners and corner marks not checked, and size multiples, marks by name and more shapes not built)
+│   ├── 🚧 F1.1: Nodes — the parts of the system (diamond corners and corner marks not checked, and marks by name and more shapes not built)
 │   │   ├── 🚧 F1.1.1: Types and shapes — a node's type sets its shape (an edge may still meet a diamond's slanted edge)
 │   │   ├── ✅ F1.1.2: Labels and sublabels — a label and a quieter sublabel
-│   │   ├── 🚧 F1.1.3: Sizes — sized to the text, or by a step (multiples and a step from a style not built)
+│   │   ├── ✅ F1.1.3: Sizes — sized to the text, or by a step
 │   │   ├── 🚧 F1.1.4: Marks — up to five small marks on a node (a corner mark is not checked against nearby edges)
 │   │   ├── ⬜ F1.1.5: Marks by name — a mark from one bundled mark set
 │   │   ├── ✅ F1.1.6: Emphasis — at most two nodes stand out
 │   │   ├── ✅ F1.1.7: Node looks — colors set on a node or in its styles
-│   │   ├── ⬜ F1.1.8: Size multiples — a multiple of a node's width or height
+│   │   ├── ✅ F1.1.8: Size multiples — a multiple of a node's width or height
 │   │   └── ⬜ F1.1.9: More shapes — a parallelogram, a trapezoid, a circle and others
 │   ├── 🚧 F1.2: Edges — what connects to what (bars across groups not built)
 │   │   ├── ✅ F1.2.1: Types — an edge's type sets its style

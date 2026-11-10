@@ -83,7 +83,7 @@ Roadmap
 │   ├── 🟨 CP2.5: Nodes — a node takes a multiple of its size, an object holds a style's attributes and marks stay clear of edges
 │   │   ├── ✅ Marks
 │   │   ├── ✅ Attributes on the object
-│   │   ├── ⬜ Size multiples
+│   │   ├── ✅ Size multiples
 │   │   └── ⬜ Corner marks checked
 │   ├── ⬜ CP2.6: Regions — every region carries its label and a bar runs across a group
 │   │   ├── ⬜ Column headings
@@ -549,8 +549,10 @@ A node takes a multiple of its size, any object holds the attributes of a style 
   - A lane's and a column's margins now give room outside their own box instead of reaching their members, and every region takes all four sides.
   - 18 fixtures and 300 fuzz seeds laid out as before.
   - Related: decision 109 "Every attribute of a style may be set on the object itself" · decision 111 "An attribute means the same on every object it fits".
-- ⬜ Size multiples: `width` · `height` take 0.75 · 1.25 · 1.5 · 2 on a node or in a style, and only the node named grows.
-  - Next: build it, and show the owner each shape in a picture before its rule is written down.
+- ✅ Size multiples: `width` · `height` take 0.75 · 1.25 · 1.5 · 2 on a node or in a style, and only the node named grows (2026-11-10).
+  - A style also gives a node its size step, and a dot or a `choice` refuses a multiple as `fixed-size`.
+  - The owner accepted from a picture how each shape stretches.
+  - 18 fixtures and 300 fuzz seeds laid out as before.
   - Related: decision 080 "A node's width and height take a multiple of its size".
 - ⬜ Corner marks checked: A corner mark is checked against nearby edges.
 

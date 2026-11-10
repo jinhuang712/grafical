@@ -29,7 +29,9 @@ A node came in three sizes, and a strong model tuning a picture could not widen 
 - A size on a region, of its own or reaching its nodes.
   - A region's size follows what it holds, so it has none of its own to multiply.
   - One that reached its nodes would give `width` a second meaning ("An attribute means the same on every object it fits").
+- A shape scaled whole, its lid and corners with it.
+  - A deeper lid or rounder corners would make one node of a type look unlike the others.
 
 ## Consequences
 
-A node taller than its neighbours brings back the look five of six judges named on 2026-10-13 ("Nodes sized to their text"), now only where the agent asks for it. A wider node widens its column in every layer. At 0.75 the text may no longer fit, which is refused as `overflow`. Each shape needs a rule for what a multiple does to it, such as how a cylinder's top or a diamond's corners follow, and those are chosen when it is built. Widths round to 8 px and heights to 4 px.
+A node taller than its neighbours brings back the look five of six judges named on 2026-10-13 ("Nodes sized to their text"), now only where the agent asks for it. A wider node widens its column in every layer. At 0.75 the text may no longer fit, which is refused as `overflow`. Each shape stretches with its node and keeps its fixed parts, such as a cylinder's lid and a pill's half-circle ends, and the owner accepted these rules from a picture of every shape on 2026-11-10. A very wide cylinder looks flat, and a pill made only taller looks nearly round. Widths round to 8 px and heights to 4 px.

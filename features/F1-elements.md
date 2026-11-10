@@ -207,13 +207,27 @@ A node may be wider or taller than its size by a multiple, such as 1.5, to tune 
 
 - `--width` and `--height` each take 0.75, 1.25, 1.5 or 2 times the size the node would otherwise have.
   - Any other value is refused with the four it may take.
+  - A width rounds up to 8 px and a height to 4 px.
 - A multiple is set on a node or in a style it marks.
   - Many nodes take one from a list of IDs, such as `node --set a,b,c --height 1.5`, or from one style.
+  - A multiple never comes through `like`.
   - A region takes none, since its size follows what it holds.
 - Only that node grows.
   - A taller node makes its layer taller, and the other nodes keep their height and sit centred.
   - A wider node widens its column in every layer.
-- A dot or a `choice` refuses a multiple set on it, and keeps its size under one from a style.
+- Each shape stretches with its node and keeps its fixed parts.
+
+| Shape | Stretches | Stays |
+|---|---|---|
+| box (`service` · `queue` · `external`) | the box | its corners and its dash |
+| round (`state`) | the box | its rounder corners |
+| pill (`actor` · `terminal`) | the box | half-circle ends |
+| cylinder (`store`) | its sides | the depth of its lid |
+| diamond (`decision`) | the diamond | a corner at the middle of each side |
+
+- A dot or a `choice` has one size, so a multiple set on it is refused as `fixed-size`.
+  - So is a type that makes a node with a multiple a dot or a `choice`.
+  - One from a style leaves it as it is.
 - Text that no longer fits is refused as `overflow`.
 
 - **Why:**
