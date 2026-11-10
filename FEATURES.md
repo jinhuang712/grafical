@@ -78,7 +78,7 @@ Features
 │   │   └── ⬜ F4.6.1: Bold and monospace [better to have] — part of a label set apart
 │   ├── 🚧 F4.7: Region labels [better to have] — where any region's label sits (a column has no label)
 │   └── 🚧 F4.8: Label looks [better to have] — a label's background, border and color (an edge's label only)
-├── 🚧 F5: Checking — how an agent knows it came out right (an agent's own checks not built)
+├── 🚧 F5: Checking — how an agent knows it came out right (show of one object gives only its own values)
 │   ├── 🚧 F5.1: Show [must have] — the diagram as facts (show of one object gives only its own values)
 │   ├── ✅ F5.2: Counts [must have] — facts about how the picture is drawn
 │   ├── ✅ F5.3: Warnings [better to have] — what the picture draws poorly
@@ -91,8 +91,7 @@ Features
 │   │   ├── ✅ F5.3.7: An edge per member [better to have] — `edge-per-member`
 │   │   ├── ✅ F5.3.8: Crossings [better to have] — `crossing`
 │   │   └── ✅ F5.3.9: Nodes aside [better to have] — `node-aside`
-│   ├── ✅ F5.4: Check [must have] — defects, warnings and counts on demand
-│   └── ⬜ F5.5: Checks of an agent's own — rules a diagram sets itself
+│   └── ✅ F5.4: Check [must have] — defects, warnings and counts on demand
 ├── ✅ F6: Output — what a diagram leaves behind
 │   ├── ✅ F6.1: The diagram file [must have] — one file of facts
 │   │   └── ✅ F6.1.1: The object model [must have] — objects, types and styles in a file of their own form
@@ -149,4 +148,5 @@ Features
 - **A colored band or bar:** a group around the same nodes takes any color.
 - **Ports and end labels and tags:** they add choices with little gain for architecture diagrams, and a sublabel holds a port.
 - **Gantt charts, mind maps and overlapping sets:** they are not architecture diagrams, and the owner judged them invalid ([120. A feature is weighed by its class and not by a measure](specs/decisions/120-a-feature-is-weighed-by-its-class-and-not-by-a-measure.md)).
+- **Rules a diagram sets itself:** an agent reads its own picture through `show`, and the owner judged them invalid ([120. A feature is weighed by its class and not by a measure](specs/decisions/120-a-feature-is-weighed-by-its-class-and-not-by-a-measure.md)).
 - **Patterns as one operation for a common structure:** the help's examples teach the structures, and the idea lives on in [F3.6: More combinations of operations](features/F3-editing.md#f36-more-combinations-of-operations).

@@ -219,23 +219,21 @@ Roadmap
     ├── ⬜ CP6.4: More combinations of operations
     │   ├── ⬜ Decide the form
     │   └── ⬜ Test the candidates
-    ├── ⬜ CP6.5: Checks of an agent's own
-    │   └── ⬜ Rules a diagram sets itself
-    ├── ⬜ CP6.6: Documents to their guides
+    ├── ⬜ CP6.5: Documents to their guides
     │   └── ⬜ What the check of 2026-11-09 left
-    ├── ⬜ CP6.7: Other outputs
+    ├── ⬜ CP6.6: Other outputs
     │   ├── ⬜ An HTML export
     │   └── ⬜ An SVG a model can tune
-    ├── ⬜ CP6.8: Direction and views
+    ├── ⬜ CP6.7: Direction and views
     │   ├── ⬜ Flow direction
     │   ├── ⬜ Views of one file
     │   └── ⬜ Folded groups
-    ├── ⬜ CP6.9: More on nodes and containers
+    ├── ⬜ CP6.8: More on nodes and containers
     │   ├── ⬜ Marks by name
     │   ├── ⬜ Lanes both ways
     │   ├── ⬜ Deeper nesting
     │   └── ⬜ More shapes
-    └── ⬜ CP6.10: Off the grid
+    └── ⬜ CP6.9: Off the grid
         └── ⬜ The space the router works in
 ```
 
@@ -820,9 +818,9 @@ The agent fixes a picture by placing nodes, so a move costs one command and show
   - This is placement and not routing, so the cases may need a class and a number of their own.
   - An offset moves one node at a time, which is much work for a whole pyramid.
 - ⬜ Offsets: A node sits a fraction of a cell off the grid, as a placement relative to its cell.
-  - Moved from CP6.10 on 2026-11-11.
+  - Moved from CP6.9 on 2026-11-11.
   - A spike on 2026-11-07 drew offsets across with no defect, and offsets down ran edges through nodes.
-  - Offsets down wait for the router of CP6.10.
+  - Offsets down wait for the router of CP6.9.
 
 **Delivers:**
 
@@ -1264,23 +1262,7 @@ The form is not decided with the owner yet, such as one operation for a common e
 
 **Exit criteria:** none yet.
 
-### CP6.5: Checks of an agent's own
-
-**Status:** ⬜
-
-Rules a diagram sets itself, once a real need shows which ones.
-
-**Tasks:**
-
-- ⬜ Rules a diagram sets itself: An object or a type marks a rule that warns or refuses.
-
-**Delivers:**
-
-- [F5.5: Checks of an agent's own](../features/F5-checking.md#f55-checks-of-an-agents-own)
-
-**Exit criteria:** none yet.
-
-### CP6.6: Documents to their guides
+### CP6.5: Documents to their guides
 
 **Status:** ⬜
 
@@ -1295,7 +1277,7 @@ The check of the core documents on 2026-11-09 left points that are not settled. 
 
 **Exit criteria:** none yet.
 
-### CP6.7: Other outputs
+### CP6.6: Other outputs
 
 **Status:** ⬜
 
@@ -1313,11 +1295,11 @@ Outputs past SVG and PNG that the owner wants.
 
 **Exit criteria:** none yet.
 
-### CP6.8: Direction and views
+### CP6.7: Direction and views
 
 **Status:** ⬜
 
-A diagram that reads left to right, and other ways to read one diagram, which build on the nesting of [CP6.9: More on nodes and containers](#cp69-more-on-nodes-and-containers).
+A diagram that reads left to right, and other ways to read one diagram, which build on the nesting of [CP6.8: More on nodes and containers](#cp68-more-on-nodes-and-containers).
 
 **Tasks:**
 
@@ -1336,7 +1318,7 @@ A diagram that reads left to right, and other ways to read one diagram, which bu
 
 **Exit criteria:** none yet.
 
-### CP6.9: More on nodes and containers
+### CP6.8: More on nodes and containers
 
 **Status:** ⬜
 
@@ -1359,7 +1341,7 @@ Marks by name, lanes that run both ways, groups nested five deep and more shapes
 
 **Exit criteria:** none yet.
 
-### CP6.10: Off the grid
+### CP6.9: Off the grid
 
 **Status:** ⬜
 

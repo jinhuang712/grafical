@@ -43,8 +43,8 @@
 - created: 2026-11-11
 - status: HALT
 - found: the owner asking for an SVG a model can tune.
-- blocks: the task An SVG a model can tune of CP6.7: Other outputs.
-- next: take it up when CP6.7: Other outputs starts.
+- blocks: the task An SVG a model can tune of CP6.6: Other outputs.
+- next: take it up when CP6.6: Other outputs starts.
 
 ### [P2][ISSUE] The citation test misses a citation split across two lines
 

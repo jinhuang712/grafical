@@ -1,12 +1,12 @@
 # The .grafical file
 
-**Status:** built, except for `<check>` and a style's `weight`.
+**Status:** built, except for a style's `weight`.
 
 A `.grafical` file holds one diagram as objects with attributes and relations. grafical is its only writer, and a model reads it through `show`, so the file is shaped for people in a diff and for git. It sits between pseudocode, a structural language, a script, CSS, YAML, JSON and LaTeX, and it takes no control flow, variables or macros.
 
 ```text
 <diagram>                      the root: title, global looks
-  <type> <style> <check>       what things may look like and follow
+  <type> <style>               what things may look like
   <layer> <group> <lane>
   <column> <wall>              the regions
   <order>                      the order inside a region
@@ -63,7 +63,7 @@ A `.grafical` file holds one diagram as objects with attributes and relations. g
 Blocks run in this order, and blocks of one sort run in the order they were made:
 
 ```text
-diagram  type  style  check  layer  group  lane  column  wall
+diagram  type  style  layer  group  lane  column  wall
 order  node  edge  label  mark  note  legend
 ```
 
@@ -176,10 +176,6 @@ A style holds any look grafical can draw, the room around what marks it and a no
 | `row-gap` `column-gap` | pixels, for the diagram |
 | `size` | `s`, `m` or `l`, for a node |
 | `width` `height` | `0.75`, `1.25`, `1.5` or `2`, for a node |
-
-### `<check>`
-
-A rule a diagram sets itself, marked by what follows it. It comes later, and its attributes are open.
 
 ### `<layer>`
 
