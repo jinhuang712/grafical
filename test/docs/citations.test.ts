@@ -81,7 +81,11 @@ function headings(doc: string): Set<string> {
   return out;
 }
 
-const CITATION = /\b([A-Z]+\.md|specs\/decisions), ((?:\\?"[^"\\\n]+\\?"(?:, )?)+)/g;
+// A title may run over a line break in a comment, so a quote may hold one, up to a title's length.
+const CITATION = /\b([A-Z]+\.md|specs\/decisions), ((?:\\?"[^"\\]{1,200}\\?"(?:, )?)+)/g;
+
+/** A title as one line: a break in a comment, and the comment's marks after it, read as one space. */
+const oneLine = (title: string) => title.replace(/\s*\n\s*(?:\*(?!\/)|\/\/|#)?\s*/g, " ");
 
 describe("citations of document headings", () => {
   const files = sources();
@@ -95,7 +99,8 @@ describe("citations of document headings", () => {
         const doc = m[1] ?? "";
         if (!known.has(doc)) known.set(doc, headings(doc));
         for (const name of (m[2] ?? "").matchAll(/\\?"([^"\\]+)\\?"/g)) {
-          if (!known.get(doc)?.has(name[1] ?? "")) missing.push(`${file}: ${doc}, "${name[1]}"`);
+          const title = oneLine(name[1] ?? "");
+          if (!known.get(doc)?.has(title)) missing.push(`${file}: ${doc}, "${title}"`);
         }
       }
     }

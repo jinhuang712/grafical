@@ -39,13 +39,6 @@
 - blocks: the task An SVG a model can tune of CP6.6: Other outputs.
 - next: take it up when CP6.6: Other outputs starts.
 
-### [P2][ISSUE] The citation test misses a citation split across two lines
-
-- description: `test/docs/citations.test.ts` checks only a citation that sits on one line, so a decision title cited across a line break in code is never checked.
-- created: 2026-11-11
-- found: building `lane --move`, where `src/model/apply.ts` cites a decision across a line break, 2026-11-11.
-- next: join a comment's lines before matching.
-
 ### [P2][ISSUE] A lane whose only layer is empty refuses its own label
 
 - description: `lane --set ops --label Ops`, then `layer --set a1 --lane ops` on a new layer, is refused as `overflow` with `found: Ops`. The same lane takes its layers once they hold a node, and making the lane before its layers is the natural order.
