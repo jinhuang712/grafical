@@ -106,3 +106,4 @@ The forks grafical took: what was chosen, what was not, and why. One decision is
 - [111. An attribute means the same on every object it fits](111-an-attribute-means-the-same-on-every-object-it-fits.md) (2026-11-10)
 - [112. Emphasis is a built-in style that any node may mark](112-emphasis-is-a-built-in-style-that-any-node-may-mark.md) (2026-11-11)
 - [113. Every region that has an order moves by the same four places](113-every-region-that-has-an-order-moves-by-the-same-four-places.md) (2026-11-11)
+- [114. A border width of 0 draws no border](114-a-border-width-of-0-draws-no-border.md) (2026-11-11)

@@ -186,6 +186,7 @@ A node takes its colors from itself or from the styles it marks, so that a color
 
 - A color is `#` and hex digits.
 - Colors and a border width set on the node itself beat every style the node marks.
+  - A border width runs from 0 to 8 px, and 0 draws no border.
   - The text color is its label's, and its sublabel follows it.
   - Clearing one gives it back to the styles.
 - A node may mark several styles, and where two say the same thing the one defined later in the file wins.
@@ -203,6 +204,7 @@ A node takes its colors from itself or from the styles it marks, so that a color
   - [092. `like` follows an object's look and nothing else](../specs/decisions/092-like-follows-an-object-s-look-and-nothing-else.md)
   - [109. Every attribute of a style may be set on the object itself](../specs/decisions/109-every-attribute-of-a-style-may-be-set-on-the-object-itself.md)
   - [111. An attribute means the same on every object it fits](../specs/decisions/111-an-attribute-means-the-same-on-every-object-it-fits.md)
+  - [114. A border width of 0 draws no border](../specs/decisions/114-a-border-width-of-0-draws-no-border.md)
 
 ### F1.1.8: Size multiples
 

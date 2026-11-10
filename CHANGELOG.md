@@ -40,6 +40,7 @@ grafical has not been released; the first release will be 0.1.0, and it holds wh
 - A color, a border or a margin means the same on every object: `color` is the text of a box and the line of an edge.
 - A margin is room outside an object's own box on any side, and the diagram sets the room between layers and between nodes as CSS does.
 - A legend names what each line style, width and mark means.
+- A border width of 0 draws no border.
 
 ### What the agent reads back
 

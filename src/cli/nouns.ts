@@ -407,7 +407,7 @@ const VERBS: Verb[] = [
       ["--shape <shape>", "box, round, pill, cylinder, diamond, small-diamond, dot or ring"],
       ["--fill <color>", "#rrggbb; - its base's"],
       ["--border <color>", "#rrggbb; - its base's"],
-      ["--border-width <n>", "0.5 to 8; - its base's"],
+      ["--border-width <n>", "0 to 8, and 0 draws none; - its base's"],
       ["--color <color>", "the text, or an edge's line; - its base's"],
     ],
   },
@@ -426,7 +426,7 @@ const VERBS: Verb[] = [
     flags: [
       ["--fill <color>", "#rrggbb"],
       ["--border <color>", "#rrggbb"],
-      ["--border-width <n>", "0.5 to 8"],
+      ["--border-width <n>", "0 to 8, and 0 draws none"],
       ["--color <color>", "the text, or an edge's line"],
       ["--margin-top <px>", "room above, a multiple of 4"],
       ["--margin-right <px>", "room on the right"],

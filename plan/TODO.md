@@ -113,13 +113,6 @@
 - found: building the attributes set on the object, 2026-11-10.
 - next: the owner says whether a badge is part of the edge's ink.
 
-### [P2][ISSUE] `--border-width` takes 0 where the help says 0.5 to 8
-
-- description: `style --set` and every `--set` that takes `--border-width` accept 0, and the help and CLI.md say from 0.5 to 8.
-- created: 2026-11-10
-- found: building the attributes set on the object, 2026-11-10.
-- next: refuse 0 or say that 0 draws no border.
-
 ### [P2][ISSUE] A style on a label that is not an edge's is dropped when read
 
 - description: A `style:` in a `<label>` block whose owner is not an edge is dropped when the file is read, where DESIGNS "10. What grafical cannot fully read, it refuses" asks for a refusal.

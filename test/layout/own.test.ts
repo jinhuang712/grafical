@@ -290,6 +290,18 @@ describe("a margin is room outside the object's own box", () => {
   });
 });
 
+describe("a border width", () => {
+  // specs/decisions, "A border width of 0 draws no border"
+  it("of 0 draws no border, and one past 8 is refused", () => {
+    const none = go(BASE, { op: "node.set", ids: ["x"], border: "#cc0000", borderWidth: "0" });
+    expect(node(none, "x").look?.borderWidth).toBe(0);
+    expect(renderSvg(scene(none))).toContain('stroke="#cc0000" stroke-width="0"');
+    expect(refused(BASE, { op: "node.set", ids: ["x"], borderWidth: "9" }).length).toBeGreaterThan(
+      0,
+    );
+  });
+});
+
 describe("the file", () => {
   const full = go(
     BASE,

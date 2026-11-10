@@ -443,7 +443,7 @@ An entry is named `style:<line>` for `solid` · `dashed` · `dotted` · `plain`,
 | Flag | Means | Default |
 |---|---|---|
 | `--fill <color>` · `--border <color>` | the inside and the outline of an object that has them | — |
-| `--border-width <n>` | from 0.5 to 8 | — |
+| `--border-width <n>` | from 0 to 8, and 0 draws no border | — |
 | `--color <color>` | an object's text, or an edge's line | — |
 | `--margin-top` · `--margin-right` · `--margin-bottom` · `--margin-left <px>` | room outside the object's box on each side, a multiple of 4 | — |
 | `--row-gap <px>` · `--column-gap <px>` | the room between layers and between the nodes of a layer, for the diagram | — |
