@@ -13,7 +13,7 @@ What a diagram leaves behind: one file in git, the pictures drawn from it, a win
 
 ## F6.1: The diagram file
 
-One file, `<name>.grafical`, holds the whole diagram as facts: layers and nodes in order and groups and lanes and columns and walls and notes and edges. The picture on the front page of the README is drawn from [docs/images/pipeline.grafical](../docs/images/pipeline.grafical).
+One file, `<name>.grafical`, holds the whole diagram as facts. The picture on the front page of the README is drawn from [docs/images/pipeline.grafical](../docs/images/pipeline.grafical).
 
 - grafical writes it in a fixed key order, so the same facts give the same bytes and a change reads as a small diff in git.
 - It holds no coordinate.
@@ -50,8 +50,7 @@ A diagram becomes objects with attributes and relations, with types an agent can
 
 - **Commands:** [`render`](../CLI.md#render)
 
-- With neither flag, `render` writes `<name>.svg` and `<name>.png` beside the file.
-  - One flag writes only that one.
+- `render` writes `<name>.svg` and `<name>.png` beside the file, or only the one the agent asks for.
 - The SVG carries the title and a description for screen readers.
 - The PNG is drawn with no browser, at a scale from 1 to 4.
 - The same file gives the same SVG and the same PNG pixels on macOS and Linux.
