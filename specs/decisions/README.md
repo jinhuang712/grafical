@@ -113,3 +113,4 @@ The forks grafical took: what was chosen, what was not, and why. One decision is
 - [118. An edge that meets a corner mark refuses the write](118-an-edge-that-meets-a-corner-mark-refuses-the-write.md) (2026-11-11)
 - [119. A group takes a type, and `boundary` draws a dashed frame](119-a-group-takes-a-type-and-boundary-draws-a-dashed-frame.md) (2026-11-11)
 - [120. A feature is weighed by its class and not by a measure](120-a-feature-is-weighed-by-its-class-and-not-by-a-measure.md) (2026-11-11)
+- [121. A warning states a measured condition and judges nothing](121-a-warning-states-a-measured-condition-and-judges-nothing.md) (2026-11-11)

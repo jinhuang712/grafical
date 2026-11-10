@@ -445,8 +445,8 @@ function edgesPerMember(d: Diagram): { group: string; edges: string[] }[] {
 }
 
 /**
- * What the drawing draws poorly, as warnings, in the order of their codes (specs/decisions, "Every write prints every
- * warning"): the edges bent more than twice, the edges that pass layers, the edges across a group's border, the tight runs,
+ * The measured conditions of the drawing, as warnings, in the order of their codes (specs/decisions, "An answer says
+ * what happened, and a write reports only what it changed"): the edges bent more than twice, the edges that pass layers, the edges across a group's border, the tight runs,
  * the crowded labels, the nodes no edge reaches, the nodes beside all they connect to, the groups each of whose nodes has an edge alike to one end, and each
  * pair of edges that cross. The first five are the places that bent, passing, across, tight and crowded count. `facts`
  * is the diagram drawn.

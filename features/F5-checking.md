@@ -4,7 +4,7 @@
 F5: Checking
 ├── F5.1: Show — the diagram as facts
 ├── F5.2: Counts — facts about how the picture is drawn
-├── F5.3: Warnings — what the picture draws poorly
+├── F5.3: Warnings — measured conditions a write reports
 │   ├── F5.3.1: Bent edges — `bent-edge`
 │   ├── F5.3.2: Edges passing a layer — `passing-layer`
 │   ├── F5.3.3: Edges across a group — `edge-across-group`
@@ -84,7 +84,7 @@ Five counts say how the picture is drawn, and each place they count is also a wa
 
 ## F5.3: Warnings
 
-A write prints a warning block for each thing the picture now draws poorly that it did not before, and never refuses for one.
+A write prints a warning block for each measured condition the picture now holds that it did not before, and never refuses for one. A warning judges nothing: whether the condition matters is the agent's to decide.
 
 - A write also says how many warnings it brought and cleared, and how many the picture holds.
 - `check` and `render` print every warning.

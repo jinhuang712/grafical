@@ -21,7 +21,7 @@ Every failure leaves the file as it was and says what happened, in the block des
   - `overflow` for a label that does not fit ([F1.1.2: Labels and sublabels](F1-elements.md#f112-labels-and-sublabels)).
   - `label-blocked` for a label with no place ([F2.7: How edges are drawn](F2-layout.md#f27-how-edges-are-drawn), [F1.3.6: Walls](F1-elements.md#f136-walls) and [F1.3.7: Notes](F1-elements.md#f137-notes)).
   - `title-blocked` for a group's label ([F1.3.1: Groups](F1-elements.md#f131-groups)).
-- **The picture draws poorly:** written, and reported as a warning ([F5.3: Warnings](F5-checking.md#f53-warnings)).
+- **The picture holds a measured condition:** written, and reported as a warning ([F5.3: Warnings](F5-checking.md#f53-warnings)).
 - **A file cannot be read:** nothing is drawn from it.
   - A line grafical cannot read is `bad-line` with its number.
   - A missing stylesheet fails every command that reads the diagram ([F4.4: A stylesheet of your own](F4-look.md#f44-a-stylesheet-of-your-own)).
@@ -41,7 +41,7 @@ Every change to a diagram is one named operation, run as a command. The diagram 
   - `--set` changes only the attributes it names, and run twice it changes nothing.
 - One command is one write, and a shell chains many commands in one call.
 - Every write says what happened and names each object it made, changed or removed, then one block for each problem.
-  - A block says what the write is refused for, or what the picture draws poorly ([F3.4: Refusals](#f34-refusals) and [F5.3: Warnings](F5-checking.md#f53-warnings)).
+  - A block says what the write is refused for, or which measured condition the picture holds ([F3.4: Refusals](#f34-refusals) and [F5.3: Warnings](F5-checking.md#f53-warnings)).
   - A refused write changes nothing.
 - The command line refuses an unknown option, a missing argument and an unknown command with a block like any refusal.
 

@@ -709,7 +709,7 @@ WRITTEN
 
 `show --drawn` prints in its `<drawing>` section `counts`, then one record for each `node`, `group`, `wall`, `note`, `edge`, `gutter` and `legend` entry. An `edge` record gives `id`, `from`, `to`, `leaves`, `enters`, `bends`, `length`, `direct`, `detour`, `skip`, `crosses`, `passes`, `bundle`, and `step` when the edge has one.
 
-**Blocks:** a problem is an `ERROR`, which could not be read or applied, a `DEFECT`, which would draw wrong, or a `WARNING`, which is drawn poorly.
+**Blocks:** a problem is an `ERROR`, which could not be read or applied, a `DEFECT`, which would draw wrong, or a `WARNING`, which states a measured condition of a written picture.
 
 - `<KIND> <code>` names the kind of problem.
 - `description:` is the code's one fixed sentence, and it says what happened and never what to do.

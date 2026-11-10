@@ -1,6 +1,6 @@
 # The checker
 
-The checker looks at a laid-out picture and says what is wrong with it, without changing it and without advice. Every write runs it before the file is written, and `check` and `render` run it on the file as it is. `check` first runs the model's checks of the whole diagram, and a file they refuse is neither laid out nor looked at. What it finds falls into three kinds, by what each costs a reader: defects draw wrong, warnings draw poorly, and counts only say how the picture is drawn. It lives in `src/check/`.
+The checker looks at a laid-out picture and says what is wrong with it, without changing it and without advice. Every write runs it before the file is written, and `check` and `render` run it on the file as it is. `check` first runs the model's checks of the whole diagram, and a file they refuse is neither laid out nor looked at. What it finds falls into three kinds, by what each costs a reader: defects draw wrong, warnings state measured conditions, and counts only say how the picture is drawn. It lives in `src/check/`.
 
 ```text
 laid-out picture
@@ -67,7 +67,7 @@ No refusal writes the change for the agent. A block names the commands that can 
 
 ## Warnings
 
-A warning names something the picture draws poorly, and it never refuses anything. A write lays out the diagram as it was before and as it is after, and prints only the warnings it brought, with the command as their source. It counts the warnings it cleared and names each one. `check` and `render` print every warning, with `already in the file` as the source. Each prints as its own block, in this order:
+A warning names a measured condition of the picture, such as a label with under 8 px of room on two sides, and it never refuses anything or judges. A write lays out the diagram as it was before and as it is after, and prints only the warnings it brought, with the command as their source. It counts the warnings it cleared and names each one. `check` and `render` print every warning, with `already in the file` as the source. Each prints as its own block, in this order:
 
 | Code | `next` |
 |---|---|

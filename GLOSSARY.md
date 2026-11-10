@@ -136,7 +136,8 @@ Checked against `src/layout/` and `src/render/` on 2026-11-04.
   - Nothing is written, and the answer says what happened and which commands can change it.
 - **Defect:** a problem that would draw wrong.
   - The write is refused.
-- **Warning:** a problem in a picture that is written and drawn poorly.
+- **Warning:** a measured condition of a written picture, such as a label with under 8 px of room on two sides.
+  - It judges nothing.
   - It is reported and never refused.
 - **Counts:** one record of facts about how the picture is drawn, such as crossings and bends.
   - Counts carry no threshold and no advice.

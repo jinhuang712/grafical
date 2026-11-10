@@ -32,7 +32,7 @@ export interface Report {
   ok: boolean;
   errors: OpError[];
   defects: Defect[];
-  /** What the drawing draws poorly, found in the file as it is: on check and render. */
+  /** The measured conditions of the drawing, found in the file as it is: on check and render. */
   warnings?: Warning[];
   /** What each id of the diagram the defects are found in names, so that their detail names each by its kind. */
   kinds?: ReadonlyMap<string, string>;

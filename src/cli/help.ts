@@ -196,7 +196,7 @@ Output:
   A detail key named for one thing (node, edge) holds one value; one named
   for several (nodes, edges, ends) holds a list, even of one, in --json too.
   ERROR: nothing could be applied; DEFECT: it would draw wrong; WARNING:
-  written, drawn poorly. A write prints only the warnings it brought; check
+  written, a measured fact. A write prints only the warnings it brought; check
   and render print every warning the file has:
     bent-edge          a line of over 2 bends: edge, bends, skip (the layers
                        between its ends' layers)

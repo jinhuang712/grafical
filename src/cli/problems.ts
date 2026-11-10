@@ -563,7 +563,7 @@ export function usageBlock(
 }
 
 /**
- * Something drawn poorly, as a warning block, with its source: the command that a write's new warning came from, or
+ * A measured condition, as a warning block, with its source: the command that a write's new warning came from, or
  * the file for a warning that `check` and `render` find.
  */
 export function warningBlock(w: Warning, source: string): Block {

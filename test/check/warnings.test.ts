@@ -1,4 +1,4 @@
-// What a drawing draws poorly, as warnings (specs/decisions, "An answer says what happened, and a write reports only what it changed"): each is a place that one
+// The measured conditions of a drawing, as warnings (specs/decisions, "An answer says what happened, and a write reports only what it changed"): each is a place that one
 // of the counts counts, or a node with no edges, or a pair of edges that cross, and names what it is about.
 
 import { readFileSync } from "node:fs";

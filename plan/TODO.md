@@ -12,13 +12,6 @@
 - related: [098. A picture is judged by how it reads](../specs/decisions/098-a-picture-is-judged-by-how-it-reads.md)
 - next: take it up when CP4.4: The MVP bar starts.
 
-### [P2][DISCUSSION] Whether a warning says what looks wrong
-
-- description: DESIGNS "8. Answers are data a script can read" says grafical never says what looks wrong, and PHILOSOPHY says it never judges the diagram. DESIGNS "6. Every write is checked, and each defect has an owner" names what the picture draws poorly a warning, such as `crowded-label`.
-- created: 2026-11-11
-- found: cleaning the core documents, 2026-11-11.
-- next: the owner says whether a warning is a fact or a judgement, and the documents follow.
-
 ### [P2][ISSUE] The test of the help's examples missed an example in an old form
 
 - description: The help page of `group --copy` showed `grafical group copy ha.grafical zone-a zone-b`, a form that no longer exists, and the test that holds every example to name its file first did not catch it. The example now reads `grafical -f ha.grafical group --copy zone-a zone-b`.

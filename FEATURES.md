@@ -81,7 +81,7 @@ Features
 ├── 🚧 F5: Checking — how an agent knows it came out right (show of one object gives only its own values)
 │   ├── 🚧 F5.1: Show [must have] — the diagram as facts (show of one object gives only its own values)
 │   ├── ✅ F5.2: Counts [must have] — facts about how the picture is drawn
-│   ├── ✅ F5.3: Warnings [better to have] — what the picture draws poorly
+│   ├── ✅ F5.3: Warnings [better to have] — measured conditions a write reports
 │   │   ├── ✅ F5.3.1: Bent edges [better to have] — `bent-edge`
 │   │   ├── ✅ F5.3.2: Edges passing a layer [better to have] — `passing-layer`
 │   │   ├── ✅ F5.3.3: Edges across a group [better to have] — `edge-across-group`

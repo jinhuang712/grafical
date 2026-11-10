@@ -250,7 +250,7 @@ export const USAGE_CODES = [
 export type UsageCode = (typeof USAGE_CODES)[number];
 
 /**
- * The codes of a warning: written, exit 0, and drawn poorly (specs/decisions, "Refusals say what happened and which
+ * The codes of a warning: written, exit 0, and a measured condition (specs/decisions, "Refusals say what happened and which
  * commands can change it", "An answer says what happened, and a write reports only what it changed"), in the order they
  * print: an edge with more than two
  * bends (specs/decisions, "A bent edge is reported and never refused"), the places the counts passing, across, tight and crowded count
@@ -271,7 +271,7 @@ export const WARNING_CODES = [
 export type WarningCode = (typeof WARNING_CODES)[number];
 
 /**
- * Something drawn poorly, which is written: its code and what is there. Its identity is its code and its facts, so
+ * A measured condition, which is written: its code and what is there. Its identity is its code and its facts, so
  * that a write reports only the warnings it brought and those it cleared
  * (specs/decisions, "An answer says what happened, and a write reports only what it changed").
  */
