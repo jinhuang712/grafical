@@ -10,38 +10,45 @@ grafical has not been released; the first release will be 0.1.0, and it holds wh
 
 - Every command reads `grafical -f <file> <noun> --<verb> <ids>`, as in `grafical -f a.grafical edge --set a-b --from a --to b`.
 - Every noun takes `--set` to make or change an object, a noun with a place takes `--move` and one that can go takes `--remove`.
-- Layers, columns, groups and lanes all move to `--first`, `--last`, `--before` or `--after`, and one command states a whole order.
+- Every region with an order moves to one of four places, and one command states a whole order.
 - One command is one write, and a shell chains many commands in one call.
 - `--try` on a command that writes shows the counts it would give, and writes nothing.
 - `--help` on every command is the whole reference, and a wrong command names the right one.
 
 ### Drawing
 
-- An agent states facts and never a coordinate: a node's layer and its order, an alignment, a column, steps from another node, a group, a lane.
+- An agent states facts and never a coordinate: a node's layer and order · an alignment · a column · steps from another node · a group · a lane.
 - grafical places every node, routes every edge through the gaps and draws the picture again after every change.
 - A change keeps every fact it does not name.
-- Groups nest, lanes say who owns what, walls keep edges apart, and notes sit on a node, an edge or a group.
-- An edge may take a side, a weight, a step's number, arrowheads at both ends and a label that sits on it.
+- Containers gather nodes:
+  - Groups nest.
+  - Lanes say who owns what.
+  - Walls keep edges apart.
+  - Notes sit on a node, an edge or a group.
+- An edge may take: a side · a weight · a step's number · arrowheads at both ends · a label that sits on it.
 - A node may grow wider or taller by a multiple such as 1.5, and a style may set it for many nodes at once.
-- An agent steers an edge with facts: where it passes, that it runs straight, which trunk it shares, where it bends and how far it reaches.
+- An agent steers an edge with facts: where it passes · that it runs straight · which trunk it shares · where it bends · how far it reaches.
 - Edges are drawn square or round with `diagram --set --lines`.
 
 ### Looks
 
-- Three built-in stylesheets that `grafical library` lists, and a stylesheet of your own is a `.grafical` file that starts from one and changes any color, width or type size.
+- Three built-in stylesheets come with grafical, and `grafical library` lists them.
+- A stylesheet of your own is a `.grafical` file that starts from a built-in one and changes any color, width or type size.
 - Any object may mark named styles, and where two say the same thing the later one in the file wins.
-- An object may also set any attribute of a style itself, such as `node --set api --fill "#fdd"`, and its own value beats its styles.
+- An object may also set any attribute of a style itself, and its own value beats its styles.
 - The built-in style `emphasis` makes any number of nodes stand out.
 - A color, a border or a margin means the same on every object: `color` is the text of a box and the line of an edge.
-- A margin is room outside an object's own box on any side, and the diagram sets the room between layers and between nodes, as CSS does.
+- A margin is room outside an object's own box on any side, and the diagram sets the room between layers and between nodes as CSS does.
 - A legend names what each line style, width and mark means.
 
 ### What the agent reads back
 
 - Every answer starts with one keyword such as `WRITTEN` or `REFUSED`, and its records follow in sections in tags.
 - A refused write says what happened and which commands can change it.
-- A write says what it made, changed and removed, and the warnings it brought or cleared, such as crossings and crowded labels.
-- `show` prints the diagram as facts, `diff` prints a change as command lines a shell replays, and `check --all` reports defects and counts.
+- A write says what it made, changed or removed and which warnings it brought or cleared.
+- `show` prints the diagram as facts.
+- `diff` prints a change as command lines a shell replays.
+- `check --all` reports defects and counts.
 
 ### Output
 

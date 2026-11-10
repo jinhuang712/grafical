@@ -16,11 +16,11 @@ grafical drew the picture above itself, from [docs/images/pipeline.grafical](doc
 - 🪜 **Small steps:** every change is one command, such as `node --set` or `edge --set`.
   - A change keeps every fact it does not name.
   - `--try` shows what a change would do and writes nothing.
-- ⚙️ **The engine does the dirty work:** it sizes and places and spaces every node.
+- ⚙️ **The engine does the dirty work:** it sizes, places and spaces every node.
   - It routes every edge and checks every write for defects.
   - A mistake is refused at once, with the facts to fix it.
 - 🎨 **Looks are free, places are facts:** an agent may pick any color or edge width.
-  - It states a node's place as a layer or a column or steps from another node, never as a coordinate.
+  - It states a node's place as a fact such as a layer, never as a coordinate.
 - 📁 **A file in git:** the diagram is one `.grafical` file.
   - The same file gives the same SVG and PNG on any machine.
   - `grafical diff` shows a change as operations.
