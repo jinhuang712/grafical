@@ -122,9 +122,17 @@ export function surfaceText(text: string): string {
     )
     .replace(USAGE_NOUN, "Usage: grafical -f <file> $1 --<verb> [options]")
     .replace(
-      /^ {2}([a-z-]+)\|?[a-z-]* \[options\] <file>(.*)$/gm,
-      (_, verb: string, more: string) =>
-        FILE_COMMANDS.includes(verb) ? `  ${verb}${more}` : `  --${verb}${more}`,
+      /^ {2}([a-z-]+)(\|?[a-z-]* \[options\] <file>)(.*)$/gm,
+      (_, verb: string, cut: string, more: string) => {
+        const head = FILE_COMMANDS.includes(verb) ? verb : `--${verb}`;
+        // The description stays in the column the list's other lines use: the width cut from the term comes back
+        // as spaces before it.
+        const split = /^((?: [<[][^ ]+)*)( +)(\S.*)$/.exec(more);
+        if (split === null) return `  ${head}${more}`;
+        const [, args, gap, text] = split as unknown as [string, string, string, string];
+        const width = gap.length + cut.length - (head.length - verb.length);
+        return `  ${head}${args}${" ".repeat(Math.max(2, width))}${text}`;
+      },
     )
     .replace(/\bgrafical (show|diff|check|render|view) <file>/g, "grafical -f <file> $1")
     .replace(EXAMPLE_VERB, "grafical -f $3 $1 $2")
