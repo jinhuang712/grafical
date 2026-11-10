@@ -110,3 +110,4 @@ The forks grafical took: what was chosen, what was not, and why. One decision is
 - [115. A step's badge is an object of its own on its edge](115-a-step-s-badge-is-an-object-of-its-own-on-its-edge.md) (2026-11-11)
 - [116. Every object names its shapes with one set of words](116-every-object-names-its-shapes-with-one-set-of-words.md) (2026-11-11)
 - [117. `show` gives what the picture shows and never the engine's inside](117-show-gives-what-the-picture-shows-and-never-the-engine-s-inside.md) (2026-11-11)
+- [118. An edge that meets a corner mark refuses the write](118-an-edge-that-meets-a-corner-mark-refuses-the-write.md) (2026-11-11)

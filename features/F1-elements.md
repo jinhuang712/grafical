@@ -58,6 +58,7 @@ A node is a part of the system: a service, a store, a queue, a person or a step.
   - [052. A choice is a small diamond](../specs/decisions/052-a-choice-is-a-small-diamond.md)
   - [077. An edge meets a diamond at a corner](../specs/decisions/077-an-edge-meets-a-diamond-at-a-corner.md)
   - [057. A node may take a look of its own](../specs/decisions/057-a-node-may-take-a-look-of-its-own.md)
+  - [118. An edge that meets a corner mark refuses the write](../specs/decisions/118-an-edge-that-meets-a-corner-mark-refuses-the-write.md)
 
 **Stories:**
 
@@ -152,6 +153,7 @@ A node can carry up to five marks, such as `⚠️` on a node that matters, or `
   - A path outside the diagram's folder is refused as `mark-file-outside`.
 - An emoji with no image is refused as `mark-not-drawn`.
   - A mark that covers text or another node is a defect, `mark-covers`.
+  - An edge that meets a corner mark will be the same defect, and the agent moves the mark or the edge's side.
 
 ### F1.1.5: Marks by name
 

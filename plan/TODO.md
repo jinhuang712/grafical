@@ -10,13 +10,6 @@
 - blocks: the task Dashed group frames of CP2.6: Regions.
 - related: [11. Looks are free, while shape and dash follow the type](../DESIGNS.md#11-looks-are-free-while-shape-and-dash-follow-the-type)
 
-### [P2][DISCUSSION] Whether an edge that meets a corner mark is refused or routed clear
-
-- description: A corner mark sits centred on its node's corner, and nothing checks it against the edges that leave the node near it. Either an edge that meets the mark refuses the write, or the router keeps edges clear of it.
-- created: 2026-11-11
-- found: closing CP2.5: Nodes, 2026-11-11.
-- blocks: the task Corner marks checked of CP3.6: Clean edges and labels.
-
 ### [P2][DISCUSSION] Whether symmetry and even space fit the stance on taste
 
 - description: The goal A picture reads at a glance asks the owner to read symmetry and even space from a picture. PHILOSOPHY holds that no score settles a picture for everyone and that grafical does not supply the taste. Whether a small model can see these faults is not measured.

@@ -935,7 +935,8 @@ The engine draws clean edges and labels for the places the agent gives. Drawing 
 - ⬜ Badges off a lane's side: A step's badge keeps off a lane's side, and `step-collision` counts one that touches it.
 - ⬜ Corner marks checked: A corner mark is checked against the edges that leave its node near it.
   - Moved from CP2.5 on 2026-11-11.
-  - Open: [Whether an edge that meets a corner mark is refused or routed clear](TODO.md#p2discussion-whether-an-edge-that-meets-a-corner-mark-is-refused-or-routed-clear).
+  - The owner chose on 2026-11-11 that an edge meeting a corner mark refuses the write as `mark-covers`, and the agent moves the mark or the edge's side.
+  - Related: decision 118 "An edge that meets a corner mark refuses the write".
 - ⬜ Return edges off a self-loop: The edges that leave and enter a node keep clear of its self-loop.
 - ⬜ Even ports: One port sits at the middle of a side and k ports at its k+1 even shares, and a try is parked on the branch `wt-centred-ports`.
   - The owner saw arrowheads far from the middle of a side and several on one side spread unevenly, on the dispatch fixture.
