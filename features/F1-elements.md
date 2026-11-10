@@ -89,7 +89,7 @@ A node's type says what it is and decides how it is drawn.
 - `initial` and `final` are a state machine's start and end.
 - `choice` is where an edge splits into several, and the question goes on the edge into it.
 - An edge meets a diamond only at a corner, and edges that come to one side join before it.
-- The labels of `initial` and `final` and `choice` stay in the file and are not drawn.
+- The labels of `initial`, `final` and `choice` stay in the file and are not drawn.
 
 A type of your own names a sort of node with its own shape and look. A change to it reaches every node of it.
 
@@ -107,7 +107,7 @@ A node has a label, and optionally a quieter sublabel, such as a port or a topic
 
 - **Commands:** [`node`](../CLI.md#node)
 
-- Labels wrap at spaces and hyphens and underscores and slashes.
+- Labels wrap at spaces and at hyphens, underscores or slashes.
   - Chinese text also wraps between characters.
 - A label that still does not fit its node is refused as `overflow`, with the lines of text it takes and the most it may.
 - A character the bundled fonts cannot draw is refused as `missing-glyph`.
@@ -125,7 +125,7 @@ A node is sized to its text, unless the agent gives it a size step.
 - Every node in a layer is drawn as tall as the layer's tallest, so their tops line up.
   - Dots and diamonds keep their shapes.
   - A node with a height multiple keeps its own height, and the others are centred beside it ([F1.1.8: Size multiples](#f118-size-multiples)).
-- `sizing: fixed` turns this off: a node without a size is always medium, and text that does not fit is refused.
+- Fixed sizing turns this off: a node without a size is always medium, and text that does not fit is refused.
 - A size step may come from a style the node marks, as any attribute of a style may.
 
 ### F1.1.4: Marks
@@ -134,25 +134,23 @@ A node can carry up to five marks, such as `⚠️` on a node that matters, or `
 
 - **Commands:** [`mark`](../CLI.md#mark)
 
-- A node has five slots of one mark each: `top-left` and `top-right` and `bottom-left` and `bottom-right` and `left`.
+- A node has five slots of one mark each: `top-left` · `top-right` · `bottom-left` · `bottom-right` · `left`.
   - A diamond and a dot have corner slots only.
-- A mark is an emoji or a text of up to 6 characters or an SVG or PNG file inside the diagram's folder.
+- A mark is an emoji, a text of up to 6 characters or an SVG or PNG file inside the diagram's folder.
 - A text mark sits on a badge.
-  - `--bg` and `--fg` and `--border` take a color as `#rrggbb` or by name: `red` or `amber` or `green` or `blue` or `purple` or `gray` or `dark`.
-  - `--shape` is `square`, `rounded` (the default) or `pill`.
-  - Without `--fg`, grafical picks the light or dark text that reads better.
-- `--size` is `s` or `m` or `l` for any mark: 16 or 20 or 28 px high.
-  - `m` is the default.
+  - Its background, text and border take a color as `#rrggbb` or by name: `red` · `amber` · `green` · `blue` · `purple` · `gray` · `dark`.
+  - A badge is rounded unless the agent makes it square or a pill.
+  - Without a text color, grafical picks the light or dark text that reads better.
+- Any mark is 16 px high when small, 20 px when medium and 28 px when large.
+  - Medium is the default.
 - A corner mark sits centred on its corner and moves nothing else.
   - The `left` mark takes a column inside the node, and the text gives up that width.
 - A mark file that changes or goes missing fails the load (`mark-file-changed`, `mark-file-not-found`).
   - `mark --set` on the slot again accepts the file as it is.
-  - An SVG with a script or an event handler or an outside reference is refused as `mark-file-unsafe`.
+  - An SVG with a script, an event handler or an outside reference is refused as `mark-file-unsafe`.
   - A path outside the diagram's folder is refused as `mark-file-outside`.
 - An emoji with no image is refused as `mark-not-drawn`.
   - A mark that covers text or another node is a defect, `mark-covers`.
-
-A corner mark is not yet checked against the edges that leave the node near its corner.
 
 ### F1.1.5: Marks by name
 
@@ -187,17 +185,16 @@ A node takes its colors from itself or from the styles it marks, so that a color
   - [`node`](../CLI.md#node)
 
 - A color is `#` and hex digits.
-- `node --set --fill` · `--border` · `--border-width` · `--color` set a look on the node itself, and it beats every style the node marks.
-  - `--color` is the color of its label, and its sublabel follows it.
-  - `-` gives it back to the styles.
+- Colors and a border width set on the node itself beat every style the node marks.
+  - The text color is its label's, and its sublabel follows it.
+  - Clearing one gives it back to the styles.
 - A node may mark several styles, and where two say the same thing the one defined later in the file wins.
-- `node --set --style -` clears them, `+a` adds one and `-a` takes one away.
 - A style the diagram lacks is refused as `unknown-style`.
 - The shape stays the type's.
-- `node --set --like` follows another node's look and changes with it.
+- A node may follow another node's look with `like`, and changes with it.
   - It takes no shape and no place.
   - A style the node marks overrides what it follows, and what it follows overrides its type.
-  - `--like -` lets go, and so does the node it follows going.
+  - It lets go when cleared or when the node it follows goes.
   - A follower may be followed, and a circle is refused as `like-cycle`.
 
 - **Why:**
@@ -215,7 +212,7 @@ A node may be wider or taller than its size by a multiple, such as 1.5, to tune 
   - [`node`](../CLI.md#node)
   - [`style`](../CLI.md#style)
 
-- `--width` and `--height` each take 0.75, 1.25, 1.5 or 2 times the size the node would otherwise have.
+- A width or a height takes one of four multiples of what it would otherwise be: 0.75 · 1.25 · 1.5 · 2.
   - Any other value is refused with the four it may take.
   - A width rounds up to 8 px and a height to 4 px.
 - A multiple is set on a node or in a style it marks.
@@ -255,8 +252,7 @@ Shapes past the eight grafical draws, for diagrams that use them by convention.
   - a hexagon, for a preparation step
   - a document, with a wavy foot
   - a double circle, for an end event
-- Which of them come is chosen when the work is planned.
-- Each needs its outline, its room for text, the places where edges meet it and what a size multiple does to it.
+- Each needs an outline and room for text, and says where edges meet it and how it stretches.
 
 - **Why:** [088. A type may choose its shape](../specs/decisions/088-a-type-may-choose-its-shape.md)
 
@@ -305,7 +301,7 @@ An edge's type says what it means and decides its style.
 
 - **Commands:** [`edge`](../CLI.md#edge)
 
-- `edge --set --from` or `--to` on an edge that exists moves that end and keeps the edge's ID, type and label.
+- A new end set on an edge that exists moves that end and keeps the edge's ID, type and label.
 
 ### F1.2.2: Arrowheads at both ends
 
@@ -337,7 +333,6 @@ A number on an edge, so that a reader can follow a request or a process in order
 - The agent states each number, a whole number from 1 to 99.
   - grafical draws it as a small ring on the edge, under the start of its label.
   - grafical never numbers or renumbers: edges may share a number and numbers may skip.
-  - `show` adds `[step <n>]` to the edge, and `show --drawn` adds `step=<n>` to its record.
 - A numbered edge keeps its own port as a labelled one does.
   - It never joins a bundle.
 
@@ -345,14 +340,14 @@ A number on an edge, so that a reader can follow a request or a process in order
 
 One arrow can point at a whole system instead of each of its parts.
 
-- Either end of an edge may be a node or a group or a layer or a lane.
+- An edge may end at a group, a layer or a lane as well as at a node.
   - A layer an edge ends at is drawn as a band with its label above it.
   - A band in a lane of the same name draws the name once.
   - An edge meets the band straight past its other end where nothing is in the way.
 - A layer with no node may be an end too, when the other end holds a node: a gateway or a message bus that every request passes.
   - It is drawn as one 40 px bar across the content with its label at the left ([038. A layer with no node as one bar](../specs/decisions/038-a-layer-with-no-node-as-one-bar.md)).
   - Each edge meets it straight past its other end.
-- An edge that passes a bar without ending at it is refused (`bar-crossed`) unless it may: `edge --set --pass on`.
+- An edge that passes a bar without ending at it is refused as `bar-crossed` unless the agent lets it pass.
   - It then names the bar in `passes`.
   - A layer with no node and a look is a bar too, though no edge ends at it ([F2.2: Layers and order](F2-layout.md#f22-layers-and-order)).
 - An end may not lie inside the other (`edge-inside`).
@@ -434,7 +429,7 @@ A group is a system, drawn as one frame around its members, which may sit in sev
   - A group inside itself is refused as `group-cycle`.
 - `node --set --group` puts a node in a group and takes it out of its previous one.
   - `group --set --in` puts a whole group in another.
-  - `--group -` takes a node out of every group.
+  - Clearing it takes a node out of every group.
 - `label --set` on the group says where its label sits, as [F4.7: Region labels](F4-look.md#f47-region-labels) says.
   - A label inside the bottom side sits in a foot below the last layer.
   - The foot takes the head's room, and the head keeps only its padding.
@@ -442,12 +437,12 @@ A group is a system, drawn as one frame around its members, which may sit in sev
   - An edge that comes near it refuses the write as `title-blocked`, naming the edges and the places where none would.
   - Without a place the engine seats the label at the leftmost spot of the head that no edge comes near.
   - Where an edge comes near every spot, the write is refused as `title-blocked` too ([040. The agent states where a group's label sits](../specs/decisions/040-the-agent-states-where-a-group-s-label-sits.md)).
-- `group --move` moves groups as one block in every layer they span, with `--first` · `--last` · `--before` · `--after`.
+- `group --move` moves groups as one block in every layer they span.
   - Several groups keep the order given, as `group --move g3,g1 --before g2`.
   - The nodes of its inner groups move with it.
   - First and last are among what the group around them holds, or the whole layer for a group in no group.
   - A group moved beside itself or beside a group around or inside it is refused as `bad-reference`.
-- `remove` keeps the members: they move into the group around it, or with `--out` out of every group.
+- Removing a group keeps its members in the group around it, or the agent takes them out of every group.
   - Edges that end at the group go with it.
 - A group inside a group takes the canvas's fill, so the fills alternate by depth.
   - A stylesheet may set `nesting: shade` on `<type> group` instead.
@@ -461,10 +456,10 @@ A second zone, region or shard in one operation.
 - The copy holds the group's inner groups, its nodes and the edges between them.
   - It sits in the group the original sits in.
   - Every id it makes is its original's with the suffix, except `<into>`.
-- `--outside` also copies the edges between the group and everything outside it, their inside end moved to the copy.
+- The agent may also copy the edges between the group and everything outside it, with their inside end moved to the copy.
 - Each copied node sits in its original's layer.
-  - It keeps its original's label and type and size and marks and lane and column.
-  - `--before` or `--after` puts the copy before or after a group in every layer of the copy as `group --move` does ([033. The agent states every order](../specs/decisions/033-the-agent-states-every-order.md)).
+  - It keeps what its original has: label · type · size · marks · lane · column.
+  - The copy may sit before or after a group in every layer it spans, as a moved group does ([033. The agent states every order](../specs/decisions/033-the-agent-states-every-order.md)).
   - A group with no node in one of those layers is refused as `no-shared-layer`.
 - An alignment or steps to a node outside the group are refused as `copy-conflict` ([037. A group copy holds its inside](../specs/decisions/037-a-group-copy-holds-its-inside.md)).
   - So is a lane or a column that would move the copy from its place.
@@ -485,8 +480,8 @@ A lane is a labelled band that says who owns what. A diagram's lanes all run one
   - `node --set --lane` puts nodes in one, and the lanes run as columns with the label on top.
   - Both in one diagram is refused as `lane-mixed`.
 - A layer lane's layers must be neighbours (`lane-gap`), and a layer added between two layers of a lane joins it.
-- `lane --move` puts lanes in the order given, with `--first` · `--last` · `--before` · `--after`.
-  - Column lanes go left to right in that order, which is the order they were made in until one moves, and every layer keeps it.
+- `lane --move` puts lanes in the order given.
+  - Column lanes go left to right in the order they were made until one moves, and every layer keeps that order.
   - A layer lane carries its layers as one block among the other lanes' layers.
   - A node outside every lane sits right of the lanes, or left of them when it comes first in its layer.
 - A group lies inside one lane (`group-across-lanes`).
@@ -508,7 +503,7 @@ Empty space between two parts of a picture, which edges cross only where the wal
   - Otherwise it is refused as `wall-sides`, and so is a node on both sides.
 - A wall is only as long as its two sides need.
 - An edge from one side to the other is refused as `wall-crossed`.
-  - `--allow` lets it cross by naming the edge or a node or group at one of its ends, such as a gateway.
+  - A wall lets an edge through when it allows the edge or an end of it, such as a gateway.
   - Any other edge drawn through the wall is a defect with the same code.
 - Without a label, a wall is invisible: only its space shows.
   - With a label, it draws a dashed divider through its middle.
@@ -523,8 +518,7 @@ A short text attached to a node, an edge or a group, to keep detail out of extra
 - **Commands:** [`note`](../CLI.md#note)
 
 - A note is a card beside its target, joined by a dotted line.
-  - With `--footnote on` it is a small number on the target, with the text in a numbered list at the bottom.
-  - The file holds a footnote as `footnote: true`.
+  - As a footnote it is a small number on the target, with the text in a numbered list at the bottom.
   - A card with no place beside its target clear of every node, edge and text is refused as `label-blocked` ([064. A note is what the agent states](../specs/decisions/064-a-note-is-what-the-agent-states.md)).
   - The agent then shortens it or makes it a footnote.
 - A target has one note, and `note --set` changes it.
@@ -532,7 +526,7 @@ A short text attached to a node, an edge or a group, to keep detail out of extra
 - A note of more than four lines of text is an `overflow`.
 - A note will also stand on the picture itself when it is about no single object.
   - It is a small text box or a footnote.
-  - Its place is a fact and never a coordinate, and how it is stated is chosen when the work is planned.
+  - Its place is a fact and never a coordinate.
 
 ### F1.3.8: Container looks
 
@@ -542,9 +536,9 @@ A group or a lane takes its colors from itself or from the styles it marks, so t
   - [`group`](../CLI.md#group)
   - [`lane`](../CLI.md#lane)
 
-- `--fill` · `--border` · `--border-width` · `--color` set a look on the group or the lane itself, and it beats every style it marks.
-  - `--color` is the color of its label, and a group's sublabel follows it.
-- `--like` follows another of its sort, by the same rules as a node's.
+- Colors and a border width set on the group or the lane itself beat every style it marks.
+  - The text color is its label's, and a group's sublabel follows it.
+- `like` follows another of its sort by the same rules as a node's.
 
 - **Why:**
   - [083. A group or a lane may take a look of its own](../specs/decisions/083-a-group-or-a-lane-may-take-a-look-of-its-own.md)
