@@ -187,7 +187,7 @@ Any object may take any color, a mark may be any emoji, text or file, and an edg
 
 ## 12. The command line comes first, and the help is the agent's only reference
 
-Every operation is a command, every command takes `--json`, and every write reports what it changed, so that the agent need not read the diagram again. An agent learns grafical from `grafical --help` and each command's help, and reads a diagram through `show`, never the file. An MCP server may wrap the same operations later. Cost: every command pays for a process start of its own.
+Every operation is a command, and every write reports what it changed, so that the agent need not read the diagram again. An agent learns grafical from `grafical --help` and each command's help, and reads a diagram through `show`, never the file. An MCP server may wrap the same operations later. Cost: every command pays for a process start of its own.
 
 **Ask:** Can an agent do this, and learn how, from the command line and its help alone?
 

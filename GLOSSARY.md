@@ -51,7 +51,6 @@ The words grafical uses, one name for each thing. Each entry gives the meaning, 
   - At most five, one in each slot.
   - Lost name: *icon*.
 - **Slot:** one of the five places a mark takes on a node: a corner or `left`.
-  - On the command line: `--slot`.
 - **Weight:** how thick an edge is, a level or a width in pixels.
 - **Emphasis:** at most two nodes that stand out.
   - Lost name: *accent*.

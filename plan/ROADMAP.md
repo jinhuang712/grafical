@@ -632,7 +632,7 @@ An agent lays out its legend as a small diagram, and it can explain what a pictu
 
 **Status:** 🟨
 
-A picture looks right. A test and a fixture accept each item, with no model run.
+A picture looks right.
 
 **Exit criteria:**
 
@@ -905,7 +905,7 @@ The harness counts which commands agents call most, which they get refused on an
 
 **Status:** 🟨
 
-Each kind of diagram runs through a model, and every goal not yet settled is checked here. Round `p1g` on 2026-10-18 met [B1: Iteration](GOALS.md#b1-iteration) (23 of 24 changes made) and missed [T1: Operation errors](GOALS.md#t1-operation-errors) (19% to 26% of calls refused on large diagrams, 55% on the private reference brief); the owner dropped the judged score the same day. Every round measures the cache and the size of each change.
+Each kind of diagram runs through a model, and every goal not yet settled is checked here. Round `p1g` on 2026-10-18 met [B1: Iteration](GOALS.md#b1-iteration) (23 of 24 changes made) and missed [T1: Operation errors](GOALS.md#t1-operation-errors) (19% to 26% of calls refused on large diagrams, 55% on the private reference brief). Every round measures the cache and the size of each change.
 
 **Exit criteria:**
 

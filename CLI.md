@@ -6,7 +6,7 @@ Status: ✅ built · ⬜ planned
 
 A command is a noun and flags, and a verb is a flag that takes the IDs. A call holds one verb. Every command but `library` and `guide` names its file with `-f`.
 
-Every noun takes `--set`, and the nouns with a place or a removal take `--move` and `--remove`:
+The verbs work the same on every noun that takes them:
 
 - `--set <ids>` makes each object whose ID is new and changes only what the flags name on the others.
   - The same command run twice changes nothing the second time.

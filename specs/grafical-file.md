@@ -1,6 +1,6 @@
 # The .grafical file
 
-**Status:** built, except for `<check>`, a type's `weight`, `both` and `sublabel`, and a style's `weight`.
+**Status:** built, except for `<check>` and a style's `weight`.
 
 A `.grafical` file holds one diagram as objects with attributes and relations. grafical is its only writer, and a model reads it through `show`, so the file is shaped for people in a diff and for git. It sits between pseudocode, a structural language, a script, CSS, YAML, JSON and LaTeX, and it takes no control flow, variables or macros.
 
@@ -160,9 +160,6 @@ The root has no ID, and a file has exactly one.
 | `border` | a color |
 | `border-width` | a number |
 | `color` | a color |
-| `weight` | a level or a number |
-| `both` | `true`, for arrowheads at both ends |
-| `sublabel` | text |
 
 ### `<style>`
 
