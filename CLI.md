@@ -189,6 +189,7 @@ Each `--set` below lists its flags, and those a new object needs are marked as r
 | `--in <group>` | the group it sits inside | — |
 | `--style <styles>` | the styles it marks | — |
 | `--like <group>` | follow another group's look | — |
+| `--type <type>` | ⬜ a built-in type such as `boundary`, or one of the diagram's own | `group` |
 
 A node joins a group with `node --set --group`.
 

@@ -602,7 +602,8 @@ Every region carries its label, bars run across a group and stack, and a group m
 - ⬜ Column headings: A column carries a heading above its first layer.
 - ⬜ Bars across groups: A bar crosses a group's node and overlaps no node or label.
 - ⬜ Dashed group frames: A group may be drawn as a boundary with a dashed frame, as a C4 system boundary is.
-  - Open: [How a group takes a dashed frame](TODO.md#p1discussion-how-a-group-takes-a-dashed-frame).
+  - A group takes `--type`, and the built-in `boundary` draws a dashed frame (2026-11-11).
+  - Related: decision 119 "A group takes a type, and `boundary` draws a dashed frame".
 - ⬜ Stacked bars: Bars stack one above another, such as one bar for each topic of a message bus.
   - Two reflections of agents asked for it.
   - Next: try whether bars in neighbouring layers already draw it.

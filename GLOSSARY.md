@@ -37,7 +37,7 @@ The words grafical uses, one name for each thing. Each entry gives the meaning, 
 
 ## What a node or an edge carries
 
-- **Type:** says what a node or an edge is, and decides how it is drawn.
+- **Type:** says what a node, an edge or a group is, and decides how it is drawn.
   - Lost name: *kind*.
 - **Style:** a named set of looks, spacing and sizes that an object marks.
   - Where two styles say the same thing, the one defined later in the file wins.

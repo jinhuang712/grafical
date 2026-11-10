@@ -166,7 +166,7 @@ A file of a newer format, a field the schema does not know, a mark file that cha
 
 ## 11. Looks are free, while shape and dash follow the type
 
-Any object may take any color, a mark may be any emoji, text or file, and an edge may take any width from 0.5 to 8 px. A look comes from the object, then the styles it marks with the later one in the file winning, then the object it follows with `like`, then its type, then the stylesheet. A node's shape and an edge's dash come from its type, so that a reader can trust them. Cost: two diagrams can look different, the legend has to say what a color, a width or a mark means, and a look a team shares lives in a second file.
+Any object may take any color, a mark may be any emoji, text or file, and an edge may take any width from 0.5 to 8 px. A look comes from the object, then the styles it marks with the later one in the file winning, then the object it follows with `like`, then its type, then the stylesheet. A node's shape and the dash of an edge or a group's frame come from its type, so that a reader can trust them. Cost: two diagrams can look different, the legend has to say what a color, a width or a mark means, and a look a team shares lives in a second file.
 
 **Ask:** Is this a look the agent may choose freely, or a place that must stay a fact?
 
@@ -181,6 +181,7 @@ Any object may take any color, a mark may be any emoji, text or file, and an edg
   - [092. `like` follows an object's look and nothing else](specs/decisions/092-like-follows-an-object-s-look-and-nothing-else.md)
   - [109. Every attribute of a style may be set on the object itself](specs/decisions/109-every-attribute-of-a-style-may-be-set-on-the-object-itself.md)
   - [111. An attribute means the same on every object it fits](specs/decisions/111-an-attribute-means-the-same-on-every-object-it-fits.md)
+  - [119. A group takes a type, and `boundary` draws a dashed frame](specs/decisions/119-a-group-takes-a-type-and-boundary-draws-a-dashed-frame.md)
 - **How it works:**
   - [The theme](specs/theme.md)
   - [The renderer](specs/rendering.md)

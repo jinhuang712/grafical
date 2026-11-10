@@ -111,3 +111,4 @@ The forks grafical took: what was chosen, what was not, and why. One decision is
 - [116. Every object names its shapes with one set of words](116-every-object-names-its-shapes-with-one-set-of-words.md) (2026-11-11)
 - [117. `show` gives what the picture shows and never the engine's inside](117-show-gives-what-the-picture-shows-and-never-the-engine-s-inside.md) (2026-11-11)
 - [118. An edge that meets a corner mark refuses the write](118-an-edge-that-meets-a-corner-mark-refuses-the-write.md) (2026-11-11)
+- [119. A group takes a type, and `boundary` draws a dashed frame](119-a-group-takes-a-type-and-boundary-draws-a-dashed-frame.md) (2026-11-11)

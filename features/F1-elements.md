@@ -577,7 +577,16 @@ A group or a lane takes its colors from itself or from the styles it marks, so t
 
 A group may be drawn with a dashed frame, as a boundary such as a C4 system boundary.
 
+- **Commands:**
+  - [`group`](../CLI.md#group)
+  - [`type`](../CLI.md#type)
+
+- A group takes a type as a node and an edge do, and the built-in type `boundary` draws its frame dashed.
+- A group with no type is a `group` and draws as today.
+- A group type of the diagram's own starts from `group` or `boundary`.
+
 - **Design:** [11. Looks are free, while shape and dash follow the type](../DESIGNS.md#11-looks-are-free-while-shape-and-dash-follow-the-type)
+- **Why:** [119. A group takes a type, and `boundary` draws a dashed frame](../specs/decisions/119-a-group-takes-a-type-and-boundary-draws-a-dashed-frame.md)
 
 ### F1.3.10: Group marks
 

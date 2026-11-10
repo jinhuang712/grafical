@@ -2,14 +2,6 @@
 
 ## ongoing
 
-### [P1][DISCUSSION] How a group takes a dashed frame
-
-- description: A group may be drawn with a dashed frame, as a C4 system boundary is. A dash follows the type, and a group has no type of its own.
-- created: 2026-11-11
-- found: scoping CP2 with the owner, 2026-11-11.
-- blocks: the task Dashed group frames of CP2.6: Regions.
-- related: [11. Looks are free, while shape and dash follow the type](../DESIGNS.md#11-looks-are-free-while-shape-and-dash-follow-the-type)
-
 ### [P2][DISCUSSION] Whether symmetry and even space fit the stance on taste
 
 - description: The goal A picture reads at a glance asks the owner to read symmetry and even space from a picture. PHILOSOPHY holds that no score settles a picture for everyone and that grafical does not supply the taste. Whether a small model can see these faults is not measured.
