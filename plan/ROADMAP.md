@@ -31,7 +31,7 @@ Roadmap
 │   │   └── ✅ `--try`
 │   ├── ✅ CP1.4: Replies an agent can act on — records and refusals that name the way out
 │   │   ├── ✅ The help
-│   │   ├── ✅ Help in place of `grafical guide`
+│   │   ├── ✅ The help as the reference
 │   │   ├── ✅ Records
 │   │   ├── ✅ Every order stated
 │   │   ├── ✅ Blocks that name the way out
@@ -342,7 +342,7 @@ Every reply is records or a block that names the commands that can change it.
 **Tasks:**
 
 - ✅ The help: The help teaches the agent grafical.
-- ✅ Help in place of `grafical guide`: The help took over from `grafical guide`.
+- ✅ The help as the reference: The help holds everything the tool does, and `grafical guide` holds only best practice.
 - ✅ Records: Records replace prose in every reply.
 - ✅ Every order stated: The agent states every order and the engine picks no slot.
 - ✅ Blocks that name the way out: Each problem's block says what happened and what caused it and which commands can change it.
@@ -775,7 +775,7 @@ Every object and every label takes a look of its own.
 - ✅ Container looks: A group or a lane takes its colors from the styles it marks.
 - ✅ Region labels: The label of a diagram · a group · a layer · a lane sits at a fraction, and a column's waits for Column headings.
 - ✅ Label looks: An edge's label marks a style for its background, border and color.
-- 🟨 Label text: An agent sets the breaks and alignment of the label of a node · an edge · a wall · a lane · a note.
+- 🟨 Label text: An agent breaks the label of a node · an edge · a lane · a note, and aligns that of a node · an edge · a wall · a lane.
   - The titles of regions are still one line, and the owner chose on 2026-11-11 that they break too.
   - A break in one is refused today as `missing-glyph`, which names no character.
   - Related: decision 067 "An agent sets a label's breaks and its alignment".
@@ -1028,16 +1028,13 @@ The refusals of the private reference brief were mostly `title-blocked`. Haiku s
 - ⬜ Measure the rate in a round: Only a round shows whether Haiku's refused calls fall below 5%.
 - ⬜ Find where Haiku's tokens go: Split a first draft's fresh tokens by what spent them.
 - ⬜ Cut the cost of a first draft: Spend less on what that split shows.
-- ⬜ What the first report run asked: The two sessions of 2026-11-06 compared counts by hand · read a refusal as the fix · spent 782 s on a render of 0.24 s.
+- ⬜ What the first report run asked: What the two sessions of 2026-11-06 ran into.
   - A Haiku session on the catalog-sync brief spent its fixes on the order of a layer and could not state it whole.
   - It compared the `counts` of two writes by hand to see whether crossings fell.
-  - It read `unquoted-text` as naming the field and not the fix.
   - `render` writes the SVG beside the PNG though it asked for neither by name.
   - The session took 782 s on a render of 0.24 s, and where that time went is not known.
   - Its picture has 17 crossings, and it did not widen a gap, place a label or state a side.
-  - A second run followed `diagram.grafical` and wrote `last: true` on every node.
   - It did not see layer labels in its picture, since a layer is not drawn.
-  - `passing-layer` named the problem and gave it no move to make.
   - It could not see the trade between width and crossings, though `--try` shows it.
   - The numbers of both runs are in `bench/results/report-2026-11-06.md`.
 - ✅ An edge ID in a shell: An edge's ID follows the rule of every other ID, so no `->` reaches a shell (2026-11-10).
