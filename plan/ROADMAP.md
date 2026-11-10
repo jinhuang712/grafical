@@ -222,7 +222,8 @@ Roadmap
     ├── ⬜ CP6.9: More on nodes and containers
     │   ├── ⬜ Marks by name
     │   ├── ⬜ Lanes both ways
-    │   └── ⬜ Deeper nesting
+    │   ├── ⬜ Deeper nesting
+    │   └── ⬜ More shapes
     └── ⬜ CP6.10: Off the grid
         ├── ⬜ The space the router works in
         └── ⬜ Offsets
@@ -1246,19 +1247,22 @@ Other ways to read one diagram, which build on the nesting of [CP6.9: More on no
 
 **Status:** ⬜
 
-Marks by name, lanes that run both ways and groups nested five deep, once a real picture needs them.
+Marks by name, lanes that run both ways, groups nested five deep and more shapes, once a real picture needs them.
 
 **Tasks:**
 
 - ⬜ Marks by name: A mark can be taken by name.
 - ⬜ Lanes both ways: Lanes that run as layers and as columns in one diagram.
 - ⬜ Deeper nesting: Groups up to five levels, with the fuzz test holding at five levels.
+- ⬜ More shapes: Shapes past the eight grafical draws, such as a parallelogram, a trapezoid and a circle.
+  - Which of them come is chosen when the work is planned.
 
 **Delivers:**
 
 - [F1.1.5: Marks by name](../features/F1-elements.md#f115-marks-by-name)
 - [F1.3.5: Lanes both ways](../features/F1-elements.md#f135-lanes-both-ways)
 - [F1.3.3: Deeper nesting](../features/F1-elements.md#f133-deeper-nesting)
+- [F1.1.9: More shapes](../features/F1-elements.md#f119-more-shapes)
 
 **Exit criteria:** none yet.
 

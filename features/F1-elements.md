@@ -10,7 +10,8 @@ F1: Elements
 │   ├── F1.1.5: Marks by name — a mark from one bundled mark set
 │   ├── F1.1.6: Emphasis — at most two nodes stand out
 │   ├── F1.1.7: Node looks — colors set on a node or in its styles
-│   └── F1.1.8: Size multiples — a multiple of a node's width or height
+│   ├── F1.1.8: Size multiples — a multiple of a node's width or height
+│   └── F1.1.9: More shapes — a parallelogram, a trapezoid, a circle and others
 ├── F1.2: Edges — what connects to what
 │   ├── F1.2.1: Types — an edge's type sets its style
 │   ├── F1.2.2: Arrowheads at both ends — two-way edges
@@ -218,6 +219,22 @@ A node may be wider or taller than its size by a multiple, such as 1.5, to tune 
 - **Why:**
   - [080. A node's width and height take a multiple of its size](../specs/decisions/080-a-node-s-width-and-height-take-a-multiple-of-its-size.md)
   - [109. Every attribute of a style may be set on the object itself](../specs/decisions/109-every-attribute-of-a-style-may-be-set-on-the-object-itself.md)
+
+### F1.1.9: More shapes
+
+Shapes past the eight grafical draws, for diagrams that use them by convention.
+
+- The candidates:
+  - a parallelogram, for input and output
+  - a trapezoid, for a manual step
+  - a circle that holds text
+  - a hexagon, for a preparation step
+  - a document, with a wavy foot
+  - a double circle, for an end event
+- Which of them come is chosen when the work is planned.
+- Each needs its outline, its room for text, the places where edges meet it and what a size multiple does to it.
+
+- **Why:** [088. A type may choose its shape](../specs/decisions/088-a-type-may-choose-its-shape.md)
 
 ## F1.2: Edges
 
