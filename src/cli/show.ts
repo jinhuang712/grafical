@@ -155,15 +155,21 @@ export function showDiagram(d: Diagram): string {
   return `${lines.join("\n")}\n`;
 }
 
+/** The model's names that a command calls otherwise. */
+const COMMAND_WORD: Record<string, string> = { kind: "type", step: "number" };
+
 /**
  * One object and what refers to it (specs/decisions, "The file is blocks of attributes, and a reference carries @"), or
  * undefined when no object has the ID. Nobody searches the file as text: this is how an agent finds what touches a name.
  */
 export function showObject(d: Diagram, id: string): string | undefined {
+  // A fact goes by the name a command gives it, never the model's (specs/decisions, "One name for each thing, and a
+  // name says what it is"): a type and not a kind, a number and not a step, border-width and not borderWidth.
+  const word = (k: string) => COMMAND_WORD[k] ?? k.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
   const facts = (o: object) =>
     Object.entries(o)
       .filter(([k, v]) => k !== "nodes" && v !== undefined)
-      .map(([k, v]) => `  ${k}: ${JSON.stringify(v)}`);
+      .map(([k, v]) => `  ${word(k)}: ${JSON.stringify(v)}`);
   const nodes = everyNode(d);
   const kinds: [string, { id: string } | undefined][] = [
     ["node", nodes.find((x) => x.id === id)],

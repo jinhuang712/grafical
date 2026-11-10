@@ -60,13 +60,6 @@
 - found: making emphasis a style, 2026-11-11.
 - next: print the styles of every object that marks one.
 
-### [P2][ISSUE] `show <id>` prints `kind` where the type is meant
-
-- description: `show x` prints `kind: "service"` for a node's type. GLOSSARY lists *kind* as a lost name of Type, so the line should read `type`.
-- created: 2026-11-11
-- found: reading `show` for one styled node, 2026-11-11.
-- next: rename the key in `show`'s object section.
-
 ### [P2][ISSUE] A negative number after a flag is refused as an empty value
 
 - description: `node --set y --border-width -1` is refused as `empty-value`, whose description says the field is empty. The parser reads `-1` as an option, so the refusal says nothing about the number.
