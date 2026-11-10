@@ -31,6 +31,8 @@ function owned(sort: OwnSort, o: object | undefined, as = (k: string, v: unknown
 function nodeText(n: DiagramNode): string {
   let s = `${n.id} ${JSON.stringify(n.label)} ${n.kind}`;
   if (n.size !== undefined) s += ` size=${n.size}`;
+  if (n.width !== undefined) s += ` width=${n.width}`;
+  if (n.height !== undefined) s += ` height=${n.height}`;
   if (n.emphasis === true) s += " emphasis";
   if (n.align !== undefined) s += ` align=${n.align}`;
   if (n.group !== undefined) s += ` group=${n.group}`;

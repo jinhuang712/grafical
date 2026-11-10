@@ -13,6 +13,7 @@ import {
   lookFields,
   nodeId,
   shapeField,
+  sizeMultiple,
   space,
   stepNumber,
   steps,
@@ -81,6 +82,9 @@ const STYLE_WORDS: Record<StyleKey, Words> = {
   marginLeft: resettable(space, true),
   rowGap: resettable(space, true),
   columnGap: resettable(space, true),
+  size: resettable(z.enum(SIZE_STEPS)),
+  width: resettable(sizeMultiple, true),
+  height: resettable(sizeMultiple, true),
 };
 
 /**
@@ -151,7 +155,9 @@ const SPECS = {
     label: TEXT,
     sublabel: resettable(text),
     type: resettable(nodeId),
-    size: resettable(z.enum(SIZE_STEPS)),
+    size: STYLE_WORDS.size,
+    width: STYLE_WORDS.width,
+    height: STYLE_WORDS.height,
     emphasis: ON_OFF,
     align: resettable(nodeId),
     group: resettable(nodeId),

@@ -10,14 +10,13 @@
 import { columnRanks } from "../model/columns.ts";
 import { groupChain } from "../model/groups.ts";
 import { laneRanks, laneRun } from "../model/lanes.ts";
-import { DEFAULT_SIZE, type Diagram, type DiagramNode, type GroupTitle } from "../model/types.ts";
+import type { Diagram, DiagramNode, GroupTitle } from "../model/types.ts";
 import { wallRun, wallSplit } from "../model/walls.ts";
 import { BOX, GROUP, LANE, ROUTE, WALL } from "../theme/geometry.ts";
-import { nodeBox } from "../theme/shapes.ts";
 import type { AlignmentProblem } from "./align.ts";
 import { buildGrid, type GroupProblem } from "./grid.ts";
 import type { SideSlot } from "./side.ts";
-import { layerHeights } from "./size.ts";
+import { boxOf, layerHeights } from "./size.ts";
 import {
   layerSides,
   marginOf,
@@ -129,7 +128,7 @@ export function placeAcross(d: Diagram, text: PlaceText = NO_TEXT): Placement {
     for (const node of layer.nodes) {
       if (nodes.has(node.id)) continue;
       // compute() has sized every node (size.ts).
-      const box = nodeBox(node.kind, node.size ?? DEFAULT_SIZE);
+      const box = boxOf(node);
       const pn: PNode = {
         id: node.id,
         node,

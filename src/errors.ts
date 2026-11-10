@@ -172,6 +172,7 @@ export const ERROR_CODES = [
   "file-exists",
   "file-not-found",
   "file-unreadable",
+  "fixed-size",
   "group-across-lanes",
   "group-conflict",
   "group-cycle",

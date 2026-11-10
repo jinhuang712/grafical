@@ -8,10 +8,9 @@
 // above the upper edge and below the lower one, inside the layer. The others go round
 // through the gutter below the layer.
 
-import { DEFAULT_SIZE, type Diagram } from "../model/types.ts";
+import type { Diagram } from "../model/types.ts";
 import { ROUTE } from "../theme/geometry.ts";
-import { nodeBox } from "../theme/shapes.ts";
-import { layerHeights } from "./size.ts";
+import { boxOf, layerHeights } from "./size.ts";
 
 export interface SideSlot {
   /** y of the edge, from the middle of the layer. */
@@ -58,7 +57,7 @@ export function planSideways(
         at.set(n.id, {
           layer,
           order,
-          h: heights.get(n.id) ?? nodeBox(n.kind, n.size ?? DEFAULT_SIZE).h,
+          h: heights.get(n.id) ?? boxOf(n).h,
         });
     });
   });

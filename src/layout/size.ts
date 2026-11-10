@@ -21,6 +21,7 @@ import type { Line, Measurer } from "../text/types.ts";
 import { FRAME, MARK, MARK_STEP, markTextSize } from "../theme/geometry.ts";
 import { isDot, lineRoom, nodeBox } from "../theme/shapes.ts";
 import { TYPE_RAMP, type TypeRamp, themeOf } from "../theme/themes.ts";
+import { markedLook } from "./space.ts";
 import { lineHeight } from "./text.ts";
 
 /**
@@ -175,38 +176,72 @@ function autoSize(node: DiagramNode, m: Measurer, T: TypeRamp): SizeStep {
   return step;
 }
 
-/** The step a node is drawn at. */
+/**
+ * The step a node is drawn at: its own, or else the one its styles give it, or else the one its text fits (specs/decisions,
+ * "A node's width and height take a multiple of its size").
+ */
 export function sizeOf(node: DiagramNode, d: Diagram, m: Measurer): SizeStep {
-  if (node.size !== undefined) return node.size;
+  const step = node.size ?? markedLook(d, node.style).size;
+  if (step !== undefined) return step;
   if (d.sizing === "fixed") return "m";
   return autoSize(node, m, themeOf(d).type);
 }
 
+const ceilTo = (x: number, step: number) => Math.ceil(x / step - 1e-9) * step;
+
 /**
- * Each node's node height in its layer: every node of a layer takes the height of the layer's
- * tallest node, so that their tops edge up. Dots and diamonds keep their own shapes.
- * The nodes must be sized (withSizes).
+ * The box a node is laid out in: its step's, times its multiples of width and height, rounded up to 8 px across and
+ * 4 px down so that its centre and sides stay on the 4 px grid (specs/decisions, "A node's width and height take a
+ * multiple of its size"). A dot and a choice keep their one size. The node must be sized (withSizes).
+ */
+export function boxOf(n: DiagramNode): { w: number; h: number } {
+  const box = nodeBox(n.kind, n.size ?? "m");
+  if (isDot(n.kind)) return box;
+  return {
+    w: n.width === undefined ? box.w : ceilTo(box.w * n.width, 8),
+    h: n.height === undefined ? box.h : ceilTo(box.h * n.height, 4),
+  };
+}
+
+/**
+ * Each node's height in its layer: the plain nodes of a layer take the height of the tallest of them, so that their
+ * tops line up. Dots, diamonds and a node with a multiple of its height keep their own, and a shorter shape is centred
+ * in the layer. The nodes must be sized (withSizes).
  */
 export function layerHeights(d: Diagram): Map<string, number> {
   const out = new Map<string, number>();
   for (const l of d.layers) {
-    const boxes = l.nodes.filter((n) => !isDot(n.kind) && n.kind !== "decision");
-    const tallest = Math.max(0, ...boxes.map((n) => nodeBox(n.kind, n.size ?? "m").h));
+    const boxes = l.nodes.filter(
+      (n) => !isDot(n.kind) && n.kind !== "decision" && n.height === undefined,
+    );
+    const tallest = Math.max(0, ...boxes.map((n) => boxOf(n).h));
     for (const n of l.nodes) {
       if (out.has(n.id)) continue;
-      out.set(n.id, boxes.includes(n) ? tallest : nodeBox(n.kind, n.size ?? "m").h);
+      out.set(n.id, boxes.includes(n) ? tallest : boxOf(n).h);
     }
   }
   return out;
 }
 
-/** The diagram with every node's step filled in, for layout. The input is not changed. */
+/**
+ * The diagram with every node's step filled in, and the multiples its own value or its styles give it, for layout:
+ * never through `like`, and never on a dot or a choice. The input is not changed.
+ */
 export function withSizes(d: Diagram, m: Measurer): Diagram {
+  const sized = (n: DiagramNode): DiagramNode => {
+    const look = markedLook(d, n.style);
+    const width = n.width ?? look.width;
+    const height = n.height ?? look.height;
+    const out: DiagramNode = { ...n, size: sizeOf(n, d, m) };
+    delete out.width;
+    delete out.height;
+    if (isDot(n.kind)) return out;
+    if (width !== undefined) out.width = width;
+    if (height !== undefined) out.height = height;
+    return out;
+  };
   return {
     ...d,
-    layers: d.layers.map((l) => ({
-      ...l,
-      nodes: l.nodes.map((n) => (n.size !== undefined ? n : { ...n, size: sizeOf(n, d, m) })),
-    })),
+    layers: d.layers.map((l) => ({ ...l, nodes: l.nodes.map(sized) })),
   };
 }

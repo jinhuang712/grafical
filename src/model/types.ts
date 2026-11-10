@@ -24,6 +24,10 @@ export type EdgeKind = (typeof EDGE_KINDS)[number];
 export const SIZE_STEPS = ["s", "m", "l"] as const;
 export type SizeStep = (typeof SIZE_STEPS)[number];
 
+/** The multiples a node's width or height may take of the size it would otherwise have (specs/decisions, "A node's width and height take a multiple of its size"). */
+export const SIZE_MULTIPLES = [0.75, 1.25, 1.5, 2] as const;
+export type SizeMultiple = (typeof SIZE_MULTIPLES)[number];
+
 /**
  * The edge styles an edge is drawn in (DESIGNS.md, "Looks are free, while shape and dash follow the type", specs/decisions, "Edges meet any side"): call and data are solid, async dashed,
  * optional dotted, and a link is a plain edge with no arrowhead. The legend names each.
@@ -161,6 +165,10 @@ export interface DiagramNode extends Own<"node"> {
   kind: NodeKind;
   /** Absent: the engine sizes the node to its text, unless the diagram's sizing is fixed (specs/decisions, "Nodes sized to their text"). */
   size?: SizeStep;
+  /** A multiple of the width the node would otherwise have, over its styles (specs/decisions, "A node's width and height take a multiple of its size"). */
+  width?: SizeMultiple;
+  /** A multiple of the height the node would otherwise have, over its styles. */
+  height?: SizeMultiple;
   /** A second, smaller edge, such as a port or a topic name. */
   sublabel?: string;
   /** Marks one of the one or two things a reader should see first. */
@@ -363,6 +371,12 @@ export interface Style {
   rowGap?: number;
   /** The diagram's space between two neighbouring nodes of a layer. */
   columnGap?: number;
+  /** A node's size step (specs/decisions, "A node's width and height take a multiple of its size"). */
+  size?: SizeStep;
+  /** A multiple of a node's width. */
+  width?: SizeMultiple;
+  /** A multiple of a node's height. */
+  height?: SizeMultiple;
 }
 
 /** A style's spacing attributes, as the file and the command line write them. */
@@ -432,8 +446,14 @@ export const STYLE_KEYS = [
   "marginLeft",
   "rowGap",
   "columnGap",
+  "size",
+  "width",
+  "height",
 ] as const;
 export type StyleKey = (typeof STYLE_KEYS)[number];
+
+/** A node's size attributes, which a node writes at its own place in its block and a style after its gaps. */
+export const SIZE_KEYS = ["size", "width", "height"] as const;
 
 /**
  * The attributes of a style each sort also holds itself, over the styles it marks, in the order of the `<style>`

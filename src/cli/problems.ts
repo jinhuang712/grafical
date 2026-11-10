@@ -76,6 +76,7 @@ export const DESCRIPTIONS: Record<Code, string> = {
   "file-exists": "A file is already there.",
   "file-not-found": "No file is there.",
   "file-unreadable": "The file cannot be read.",
+  "fixed-size": "A dot or a choice has one size, so it takes no multiple of its width or height.",
   "group-across-lanes": "A group's borders lie in more than one lane, and a group lies in one.",
   "group-conflict":
     "A group's border covers every layer from its top member to its bottom one, and a node or group there would sit on both sides of it.",
@@ -237,6 +238,7 @@ export const NEXT: Record<Code, Next | Readonly<Record<string, Next>>> = {
   "file-exists": [],
   "file-not-found": ["diagram set"],
   "file-unreadable": [],
+  "fixed-size": ["node set", "type set"],
   "group-across-lanes": ["layer set", "node set"],
   "group-conflict": ["node set", "node move"],
   "group-cycle": ["group set"],

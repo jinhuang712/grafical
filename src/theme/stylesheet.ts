@@ -4,7 +4,7 @@
 
 import type { OpError } from "../errors.ts";
 import { type Block, parseBlocks, value } from "../model/grafical-format.ts";
-import { EDGE_KINDS, NODE_KINDS, type Style } from "../model/types.ts";
+import { EDGE_KINDS, NODE_KINDS, SIZE_MULTIPLES, SIZE_STEPS, type Style } from "../model/types.ts";
 import { WEIGHT_LEVEL, WEIGHT_MAX, WEIGHT_MIN } from "./paint.ts";
 
 /** What a value must be. */
@@ -25,6 +25,9 @@ export const SPACE_ATTRS = {
   "row-gap": "rowGap",
   "column-gap": "columnGap",
 } as const;
+
+/** A node's size, which a style may give the nodes that mark it (specs/decisions, "A node's width and height take a multiple of its size"). */
+export const SIZE_ATTRS = { size: "size", width: "width", height: "height" } as const;
 
 /** What a style may say beside its spacing. */
 export const STYLE_LOOKS = {
@@ -189,6 +192,9 @@ export function styleValue(name: string, raw: unknown): unknown {
   if (name in SPACE_ATTRS) return check("space", raw);
   if (name === "border-width") return check("width", raw);
   if (name in STYLE_LOOKS) return check("color", raw);
+  if (name === "size") return (SIZE_STEPS as readonly unknown[]).includes(raw) ? raw : undefined;
+  if (name in SIZE_ATTRS)
+    return (SIZE_MULTIPLES as readonly unknown[]).includes(raw) ? raw : undefined;
   return undefined;
 }
 
@@ -235,7 +241,9 @@ function readStyle(b: Block, sheet: Sheet): OpError[] {
   const errors: OpError[] = [];
   for (const [key, raw] of b.attrs) {
     const field =
-      (SPACE_ATTRS as Record<string, string>)[key] ?? (STYLE_LOOKS as Record<string, string>)[key];
+      (SPACE_ATTRS as Record<string, string>)[key] ??
+      (STYLE_LOOKS as Record<string, string>)[key] ??
+      (SIZE_ATTRS as Record<string, string>)[key];
     const v = typeof raw === "string" ? styleValue(key, value(raw)) : undefined;
     if (field === undefined || v === undefined) {
       errors.push(fail(`${name}.${key}`, String(raw), b.at.get(key) ?? b.line));

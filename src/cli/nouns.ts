@@ -133,6 +133,8 @@ const VERBS: Verb[] = [
       ["--sublabel <text>", "a second, smaller line, such as a port; - clears it"],
       ["--type <type>", "a built-in type or one of your own; - its built-in type"],
       ["--size <size>", "s, m or l; - sized to its text"],
+      ["--width <n>", "0.75, 1.25, 1.5 or 2 times the width it would have; - none"],
+      ["--height <n>", "the same for its height; only this node grows"],
       ["--emphasis <on|off>", "make it stand out, at most two nodes"],
       ["--align <node>", "sit directly above or below this node; - lets go"],
       ["--group <group>", "the group it is in; - out of every group"],
@@ -429,6 +431,9 @@ const VERBS: Verb[] = [
       ["--margin-left <px>", "room on the left"],
       ["--row-gap <px>", "the diagram's room between two layers"],
       ["--column-gap <px>", "the diagram's room between two nodes of a layer"],
+      ["--size <size>", "a node's size: s, m or l"],
+      ["--width <n>", "a node's width: 0.75, 1.25, 1.5 or 2 times its own"],
+      ["--height <n>", "a node's height: 0.75, 1.25, 1.5 or 2 times its own"],
     ],
   },
   {

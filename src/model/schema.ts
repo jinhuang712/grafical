@@ -42,6 +42,7 @@ import {
   type OwnSort,
   SHAPE_KINDS,
   type Shape,
+  SIZE_MULTIPLES,
   SIZE_STEPS,
   SIZINGS,
   STEP_NUMBER_MAX,
@@ -156,8 +157,18 @@ export const spaceFields = {
   columnGap: space.optional(),
 };
 
+/** A multiple of a node's width or height (specs/decisions, "A node's width and height take a multiple of its size"). */
+export const sizeMultiple = z.literal(SIZE_MULTIPLES);
+
+/** A node's size: its step and the multiples of its width and height. */
+export const sizeFields = {
+  size: z.enum(SIZE_STEPS).optional(),
+  width: sizeMultiple.optional(),
+  height: sizeMultiple.optional(),
+};
+
 /** Every attribute of a style, checked as `style --set` checks it. */
-export const styleFields = { ...lookFields, ...spaceFields };
+export const styleFields = { ...lookFields, ...spaceFields, ...sizeFields };
 
 /** The schema of what a sort holds of a style's attributes itself (specs/decisions, "Every attribute of a style may be set on the object itself"). */
 export function ownFields<S extends OwnSort>(
@@ -188,6 +199,8 @@ const nodeSchema = z.strictObject({
   sublabel: text.optional(),
   labelAlign: z.enum(LABEL_ALIGNS).optional(),
   size: z.enum(SIZE_STEPS).optional(),
+  width: sizeMultiple.optional(),
+  height: sizeMultiple.optional(),
   emphasis: z.boolean().optional(),
   align: nodeId.optional(),
   group: nodeId.optional(),
@@ -339,7 +352,9 @@ export const diagramSchema = z.strictObject({
   ...ownFields("diagram"),
   style: styleNames,
   types: z.array(typeSchema).default([]),
-  styles: z.array(z.strictObject({ id: nodeId, ...lookFields, ...spaceFields })).default([]),
+  styles: z
+    .array(z.strictObject({ id: nodeId, ...lookFields, ...spaceFields, ...sizeFields }))
+    .default([]),
   legend: z
     .strictObject({
       solid: words.optional(),
@@ -378,6 +393,8 @@ function buildNode(n: Parsed["layers"][number]["nodes"][number] | Parsed["nodes"
   if (n.sublabel !== undefined) node.sublabel = n.sublabel;
   if (n.labelAlign !== undefined) node.labelAlign = n.labelAlign;
   if (n.size !== undefined) node.size = n.size;
+  if (n.width !== undefined) node.width = n.width;
+  if (n.height !== undefined) node.height = n.height;
   if (n.emphasis === true) node.emphasis = true;
   if ("align" in n && n.align !== undefined) node.align = n.align;
   if (n.group !== undefined) node.group = n.group;
@@ -541,6 +558,40 @@ function build(p: Parsed): Diagram {
   return d;
 }
 
+/** The kinds with one size: a state machine's dots and a choice (specs/decisions, "A choice is a small diamond"). */
+export const FIXED_SIZE = new Set<string>(["initial", "final", "choice"]);
+
+/**
+ * A dot or a choice holds no multiple of its width or height, since it has one size (specs/decisions, "A node's width
+ * and height take a multiple of its size"). One from a style leaves it as it is.
+ */
+export function fixedSizeProblems(d: Diagram, index: number): OpError[] {
+  const out: OpError[] = [];
+  const check = (n: DiagramNode, at: string) => {
+    if (!FIXED_SIZE.has(n.kind)) return;
+    for (const k of ["width", "height"] as const) {
+      const v = n[k];
+      if (v === undefined) continue;
+      out.push({
+        code: "fixed-size",
+        index,
+        field: `${at}.${k}`,
+        found: String(v),
+        facts: { kind: n.kind, node: n.id },
+      });
+    }
+  };
+  d.layers.forEach((l, li) => {
+    l.nodes.forEach((n, ni) => {
+      check(n, `layers[${li}].nodes[${ni}]`);
+    });
+  });
+  (d.nodes ?? []).forEach((n, ni) => {
+    check(n, `nodes[${ni}]`);
+  });
+  return out;
+}
+
 /**
  * The rules a schema cannot state: unique ids across layers, nodes and edges,
  * edges that point at nodes, alignments across layers, and at most two emphases.
@@ -601,6 +652,7 @@ export function checkIntegrity(d: Diagram, index = 0): OpError[] {
   errors.push(...checkNotes(d, index));
   errors.push(...likeProblems(d, index));
   errors.push(...steerProblems(d, index));
+  errors.push(...fixedSizeProblems(d, index));
   if (d.stylesheet !== undefined) {
     const problem = stylesheetProblem(d.stylesheet);
     if (problem !== undefined) {

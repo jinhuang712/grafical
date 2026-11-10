@@ -139,6 +139,15 @@ function ownFlags(sort: OwnSort, was: object | undefined, now: object | undefine
   return out;
 }
 
+/** A new node's size step and the multiples of its width and height, as `node --set` takes them. */
+function sizeFlags(n: DiagramNode): Record<string, string> {
+  const out: Record<string, string> = {};
+  if (n.size !== undefined) out.size = n.size;
+  if (n.width !== undefined) out.width = String(n.width);
+  if (n.height !== undefined) out.height = String(n.height);
+  return out;
+}
+
 /** A style list as `--style` takes it, when there is one. */
 const styleFlag = (style: readonly string[] | undefined) =>
   style === undefined || style.length === 0 ? {} : { style: style.join(",") };
@@ -169,6 +178,9 @@ const STYLE_FIELDS = [
   "marginLeft",
   "rowGap",
   "columnGap",
+  "size",
+  "width",
+  "height",
 ];
 
 /** The command that puts a mark in a slot, with a reset for each style the mark there before had and this one lacks. */
@@ -637,7 +649,7 @@ function diffOps(before: Diagram | null, after: Diagram): Op[] {
           ...place,
           type: n.type ?? n.kind,
           ...(n.sublabel === undefined ? {} : { sublabel: n.sublabel }),
-          ...(n.size === undefined ? {} : { size: n.size }),
+          ...sizeFlags(n),
           ...styleFlag(n.style),
           ...ownFlags("node", undefined, n),
         });
@@ -685,7 +697,7 @@ function diffOps(before: Diagram | null, after: Diagram): Op[] {
         ...stepFlags(n),
         type: n.type ?? n.kind,
         ...(n.sublabel === undefined ? {} : { sublabel: n.sublabel }),
-        ...(n.size === undefined ? {} : { size: n.size }),
+        ...sizeFlags(n),
         ...styleFlag(n.style),
         ...ownFlags("node", undefined, n),
       });
@@ -720,6 +732,8 @@ function diffOps(before: Diagram | null, after: Diagram): Op[] {
       if (n.kind !== was.kind || n.type !== was.type)
         ops.push({ op: "node.set", ids: [id], type: n.type ?? n.kind });
       if (n.size !== was.size) ops.push({ op: "node.set", ids: [id], size: str(n.size) });
+      if (n.width !== was.width) ops.push({ op: "node.set", ids: [id], width: str(n.width) });
+      if (n.height !== was.height) ops.push({ op: "node.set", ids: [id], height: str(n.height) });
       if (was.emphasis === true && n.emphasis !== true)
         ops.push({ op: "node.set", ids: [id], emphasis: "off" });
     }

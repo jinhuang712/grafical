@@ -34,6 +34,7 @@ import { noteTargets, pruneNotes } from "./notes.ts";
 import { flagOf, listOf, numberOf, type Op, type OpOf, parseOp, RESET } from "./ops.ts";
 import {
   checkIntegrity,
+  FIXED_SIZE,
   graphemes,
   isEmoji,
   isMarkFile,
@@ -80,6 +81,7 @@ import {
   OWN_KEYS,
   type OwnSort,
   SHAPE_KINDS,
+  type SizeMultiple,
   type SizeStep,
   type ViaSide,
   type Wall,
@@ -2283,6 +2285,8 @@ const nodeSet: Run<"node.set"> = (s, op, i) => {
       if (errors.length > 0) return errors;
     }
     ownOf(s, "node", node, id, op);
+    const sized = multiplesOf(s, node, op, i);
+    if (sized.length > 0) return sized;
     if (op.like !== undefined) {
       const errors = follow(s, id, op.like, everyNode(d), (x) => unknownNode(d, x, i, "like"), i);
       if (errors.length > 0) return errors;
@@ -2290,6 +2294,28 @@ const nodeSet: Run<"node.set"> = (s, op, i) => {
   }
   return [];
 };
+
+/**
+ * A node's multiples of its width and height (specs/decisions, "A node's width and height take a multiple of its
+ * size"). A dot or a choice has one size, so it takes none, and a type that makes a node with one a dot is refused.
+ */
+function multiplesOf(s: State, n: DiagramNode, op: OpOf<"node.set">, i: number): OpError[] {
+  const fixed = (field: string, found: string): OpError[] => [
+    { code: "fixed-size", index: i, field, found, facts: { kind: n.kind, node: n.id } },
+  ];
+  for (const k of ["width", "height"] as const) {
+    const v = op[k];
+    if (v === undefined) continue;
+    if (v === RESET) delete n[k];
+    else if (FIXED_SIZE.has(n.kind)) return fixed(k, v);
+    else n[k] = Number(v) as SizeMultiple;
+    touch(s, n.id);
+  }
+  if (op.type !== undefined && FIXED_SIZE.has(n.kind)) {
+    if (n.width !== undefined || n.height !== undefined) return fixed("type", op.type);
+  }
+  return [];
+}
 
 /** The facts `node --set` changes on a node that exists. */
 function nodeFacts(s: State, at: Found, op: OpOf<"node.set">, i: number): OpError[] {
@@ -2898,10 +2924,13 @@ const STYLE_FIELDS = [
   "marginLeft",
   "rowGap",
   "columnGap",
+  "size",
+  "width",
+  "height",
 ] as const;
 /** The fields of a type or a style that hold numbers. */
 const NUMBERS = new Set<string>(
-  STYLE_FIELDS.filter((f) => !["fill", "border", "color"].includes(f)),
+  STYLE_FIELDS.filter((f) => !["fill", "border", "color", "size"].includes(f)),
 );
 
 type Fields = Record<string, unknown>;
