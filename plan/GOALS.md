@@ -4,7 +4,7 @@ Each goal is a check with a number or a test, listed by its kind with the want o
 
 The constraints must always hold. A goal is a check and decides nothing by itself: a checkpoint's exit criteria say which goals must pass.
 
-A status is ✅ met, ❌ not met, or ⬜ not measured, always with the date of the measurement. Code and documents cite a goal by its name, such as `[T2: Speed](#t2-speed)`.
+A status is ✅ met, ❌ not met, or ⬜ not measured, always with the date of the measurement.
 
 ## Summary
 
@@ -475,7 +475,7 @@ target = above 0
 
 At most 5% of operations are refused, each recovered within 1 retry.
 
-**Want:** Never place a node by hand, Get a good picture from a small model.
+**Want:** Never place a node by hand · Get a good picture from a small model.
 
 **Checks:**
 
@@ -541,7 +541,7 @@ No overflow, overlap, edge through a node or label collision.
 
 **How:** `pnpm bench geometry` checks every rendered SVG of a round with a geometry check of its own. It does not use grafical's checker, which refuses every write it flags and so would always report zero.
 
-**Status:** ✅ met on 2026-10-18 (round `p1g`): the geometry check found none in 46 pictures. One draft of 50 components had an engine-owned `needless-bend`, which is none of the four, fixed the same day (2f101d9).
+**Status:** ✅ met on 2026-10-18 (round `p1g`): the geometry check found none in 46 pictures.
 
 #### R3: Determinism
 
