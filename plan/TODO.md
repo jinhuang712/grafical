@@ -2,13 +2,6 @@
 
 ## ongoing
 
-### [P2][ISSUE] The layout's speed test fails when the whole suite runs in parallel
-
-- description: `test/layout/layout.test.ts` asks to lay out 50 nodes and 70 edges in under 30 ms, 100 ms on Linux. It failed once in a full `pnpm test` on 2026-11-11 and passed three times alone, so a busy machine or CI can fail it with no change to the engine.
-- created: 2026-11-11
-- found: running the full suite after a change to comments and the help, 2026-11-11.
-- next: measure it apart from the other tests, or give it a margin that a loaded machine keeps.
-
 ### [P2][DISCUSSION] Whether symmetry and even space fit the stance on taste
 
 - description: The goal A picture reads at a glance asks the owner to read symmetry and even space from a picture. PHILOSOPHY holds that no score settles a picture for everyone and that grafical does not supply the taste. Whether a small model can see these faults is not measured.
