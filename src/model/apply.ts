@@ -6,7 +6,7 @@
 // leaves the file as it is changes nothing. Pure and atomic: any error means the input diagram is untouched, and the
 // errors of the first operation refused are returned with its index.
 
-import type { ErrorCode, OpError } from "../errors.ts";
+import type { ErrorCode, Facts, OpError } from "../errors.ts";
 import * as layoutModule from "../layout/index.ts";
 import { edgeWidth, WEIGHT_MAX, WEIGHT_MIN } from "../theme/paint.ts";
 import {
@@ -244,7 +244,7 @@ interface MarkSpec {
  * else: it has its own colors and outline. `field` is the flag the mark came from.
  */
 function buildMark(spec: MarkSpec, mark: string, field: string, i: number): Mark | OpError[] {
-  const bad = (code: ErrorCode, at: string, found: string, facts?: OpError["facts"]): OpError[] => [
+  const bad = (code: ErrorCode, at: string, found: string, facts?: Facts): OpError[] => [
     { code, index: i, field: at, found, ...(facts === undefined ? {} : { facts }) },
   ];
   const size =
@@ -718,6 +718,27 @@ function conflicting(i: number, set: string[]): OpError {
   };
 }
 
+/** The refusal for a place that is wanted and not given; `field` names what is missing when it is not `place`. */
+function missingPlace(i: number, facts: Facts, field = "place"): OpError {
+  return { code: "missing-field", index: i, field, found: "", facts };
+}
+
+/** The place flags a move or a set gives: those of first, last, before and after that are set. */
+function givenPlaces(place: Place): string[] {
+  return POSITION_FIELDS.filter((f) => place[f] !== undefined && place[f] !== false);
+}
+
+/** What refuses a place that names more than one of its flags, or none: at most one may be, and one must be. */
+function oneOfPlaces(
+  named: readonly string[],
+  i: number,
+  allowed: () => Facts,
+): OpError | undefined {
+  if (named.length > 1) return conflicting(i, [...named]);
+  if (named.length === 0) return missingPlace(i, allowed());
+  return undefined;
+}
+
 /** The errors for listed nodes that do not exist. */
 function missingNodes(d: Diagram, ids: readonly string[], i: number, field: string): OpError[] {
   return ids.filter((id) => !findNode(d, id)).map((id) => unknownNode(d, id, i, field));
@@ -1157,8 +1178,8 @@ function moveColumn(s: State, id: string, place: Place, i: number): OpError[] {
   const columns = d.columns ?? [];
   const ids = columns.map((c) => c.id);
   if (!ids.includes(id)) return [unknownColumn(d, id, i, "id")];
-  const given = POSITION_FIELDS.filter((f) => place[f] !== undefined && place[f] !== false);
-  if (given.length > 1) return [conflicting(i, [...given])];
+  const given = givenPlaces(place);
+  if (given.length > 1) return [conflicting(i, given)];
   const ref = place.before ?? place.after;
   if (ref !== undefined && (ref === id || !ids.includes(ref))) {
     return [unknownColumn(d, ref, i, place.before !== undefined ? "before" : "after")];
@@ -1296,29 +1317,13 @@ function resolveSlot(
   if (pos.last === true) set.push("last");
   if (pos.before !== undefined) set.push("before");
   if (pos.after !== undefined) set.push("after");
-  if (set.length > 1) {
-    return {
-      error: {
-        code: "conflicting-position",
-        index: i,
-        field: set.join(","),
-        found: set.join(","),
-        facts: { max: 1 },
-      },
-    };
-  }
-  if (set.length === 0) {
-    if (list.length === 0) return { at: 0 };
-    return {
-      error: {
-        code: "missing-field",
-        index: i,
-        field: "place",
-        found: "",
-        facts: { layer: layerId, nodes: list.map((n) => n.id), allowed: [...POSITION_FIELDS] },
-      },
-    };
-  }
+  if (set.length === 0 && list.length === 0) return { at: 0 };
+  const refused = oneOfPlaces(set, i, () => ({
+    layer: layerId,
+    nodes: list.map((n) => n.id),
+    allowed: [...POSITION_FIELDS],
+  }));
+  if (refused !== undefined) return { error: refused };
   if (pos.first === true) return { at: 0 };
   if (pos.last === true) return { at: list.length };
   const field = pos.before !== undefined ? "before" : "after";
@@ -1579,14 +1584,9 @@ function moveNode(s: State, p: NodePlace, i: number): OpError[] {
   // A node placed by steps has no layer to take a position in: --layer puts it back in one.
   if (p.layer === undefined && (!placed(p) || at.layer === undefined)) {
     return [
-      {
-        code: "missing-field",
-        index: i,
-        ...(at.layer === undefined
-          ? { field: "layer", facts: { allowed: ["layer", "from"] } }
-          : { field: "place", facts: { allowed: ["layer", ...POSITION_FIELDS] } }),
-        found: "",
-      },
+      at.layer === undefined
+        ? missingPlace(i, { allowed: ["layer", "from"] }, "layer")
+        : missingPlace(i, { allowed: ["layer", ...POSITION_FIELDS] }),
     ];
   }
   const target = p.layer === undefined ? at.layer : d.layers.find((l) => l.id === p.layer);
@@ -1667,9 +1667,9 @@ function moveLayer(s: State, id: string, place: Place, i: number): OpError[] {
   const d = s.d;
   const from = d.layers.findIndex((l) => l.id === id);
   if (from < 0) return [unknownLayer(d, id, i, "id")];
-  const set = POSITION_FIELDS.filter((f) => place[f] !== undefined && place[f] !== false);
+  const set = givenPlaces(place);
   if (set.length !== 1) {
-    if (set.length > 1) return [conflicting(i, [...set])];
+    if (set.length > 1) return [conflicting(i, set)];
     return [missingField("first,last,before,after", i)];
   }
   const [layer] = d.layers.splice(from, 1) as [Layer];
@@ -1875,8 +1875,8 @@ function mergeNodes(s: State, op: OpOf<"node.merge">, i: number): OpError[] {
 
 /** The place a move gives: exactly one of first, last, before and after. */
 function onePlace(op: Place, i: number): OpError[] {
-  const set = POSITION_FIELDS.filter((f) => op[f] !== undefined && op[f] !== false);
-  if (set.length > 1) return [conflicting(i, [...set])];
+  const set = givenPlaces(op);
+  if (set.length > 1) return [conflicting(i, set)];
   if (set.length === 0) return [missingField("first,last,before,after", i)];
   return [];
 }
@@ -2039,20 +2039,10 @@ function copyGroup(s: State, op: OpOf<"group.copy">, i: number): OpError[] {
     .filter((x) => hosts.every((l) => l.nodes.some((n) => inGroup(d, n, x.id))))
     .map((x) => x.id);
   const set = (["before", "after"] as const).filter((k) => op[k] !== undefined);
-  if (set.length > 1) return [conflicting(i, set)];
-  const field = set[0];
-  if (field === undefined) {
-    return [
-      {
-        code: "missing-field",
-        index: i,
-        field: "place",
-        found: "",
-        // The groups it may sit before or after.
-        facts: { allowed: sharing },
-      },
-    ];
-  }
+  // The groups it may sit before or after.
+  const refused = oneOfPlaces(set, i, () => ({ allowed: sharing }));
+  if (refused !== undefined) return [refused];
+  const field = set[0] as "before" | "after";
   const other = op[field] as string;
   if (!groups.some((x) => x.id === other)) return [unknownGroup(d, other, i, field)];
   // An alignment or a step to a node outside the group cannot hold for the node and its copy at once.
@@ -3337,18 +3327,8 @@ function textPlaces(p: TextAt): string[] {
 function placeText(s: State, x: DiagramText, p: TextAt, i: number): OpError[] {
   const d = s.d;
   const named = textPlaces(p);
-  if (named.length > 1) return [conflicting(i, named)];
-  if (named.length === 0) {
-    return [
-      {
-        code: "missing-field",
-        index: i,
-        field: "place",
-        found: "",
-        facts: { allowed: ["layer", "side", "foot"] },
-      },
-    ];
-  }
+  const refused = oneOfPlaces(named, i, () => ({ allowed: ["layer", "side", "foot"] }));
+  if (refused !== undefined) return [refused];
   const kind = named[0];
   if (kind === "foot") {
     if (p.foot !== "on") return [badValue("foot", p.foot ?? "", ["on"], i)];
