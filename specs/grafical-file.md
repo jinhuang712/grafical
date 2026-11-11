@@ -27,7 +27,7 @@ A `.grafical` file holds one diagram as objects with attributes and relations. g
 | Rich facts | it holds attributes, looks and relations |
 | One spelling | one set of facts gives one set of bytes |
 | Stable order | a new object leaves the others alone |
-| Any text | Chinese, emoji, colons and line breaks need no care |
+| Any text | Chinese and emoji, colons and line breaks need no care |
 | Strict | an unknown field is refused |
 | Only grows | after the first release, a field is added and never changed |
 | Merges | two branches that change different objects merge in git |
@@ -186,8 +186,8 @@ A style holds any look grafical can draw, the room around what marks it and a no
 | `weight` | a level or a number |
 | `margin-top` `margin-right` `margin-bottom` `margin-left` | pixels |
 | `row-gap` `column-gap` | pixels, for the diagram |
-| `size` | `s`, `m` or `l`, for a node |
-| `width` `height` | `0.75`, `1.25`, `1.5` or `2`, for a node |
+| `size` | `s` · `m` · `l`, for a node |
+| `width` `height` | `0.75` · `1.25` · `1.5` · `2`, for a node |
 
 ### `<layer>`
 
@@ -245,7 +245,7 @@ A style holds any look grafical can draw, the room around what marks it and a no
 | `from` | a node |
 | `up` `down` `left` `right` | a whole number of steps |
 | `size` | `s`, `m` or `l` |
-| `width` `height` | `0.75`, `1.25`, `1.5` or `2` |
+| `width` `height` | `0.75` · `1.25` · `1.5` · `2` |
 | `like` | a node |
 | `style` | styles |
 
@@ -253,11 +253,11 @@ A style holds any look grafical can draw, the room around what marks it and a no
 
 | Attribute | Value |
 |---|---|
-| `from` | a node, group, layer or lane |
-| `to` | a node, group, layer or lane |
+| `from` | a node · a group · a layer · a lane |
+| `to` | a node · a group · a layer · a lane |
 | `type` | a type |
-| `out` | `top`, `bottom`, `left` or `right` |
-| `in` | `top`, `bottom`, `left` or `right` |
+| `out` | `top` · `bottom` · `left` · `right` |
+| `in` | `top` · `bottom` · `left` · `right` |
 | `weight` | a level or a number |
 | `both` | `true` |
 | `pass` | `true` |
@@ -280,7 +280,7 @@ A label is a text on an edge or a region. A node's name is its `text`, since a n
 | `text` | text |
 | `sublabel` | text |
 | `at` | a fraction from 0 to 1 |
-| `side` | `top`, `bottom`, `left` or `right` |
+| `side` | `top` · `bottom` · `left` · `right` |
 | `place` | `inside` or `outside` |
 | `seat` | `on` or `beside`, for an edge |
 | `align` | `left`, `center` or `right` |
@@ -318,7 +318,7 @@ A text holds one place. A text in a cell is also an item of its layer's `<order>
 |---|---|
 | `text` | text |
 | `layer` | a layer, for a text in a cell |
-| `side` | `top`, `bottom`, `left` or `right` |
+| `side` | `top` · `bottom` · `left` · `right` |
 | `at` | a fraction from 0 to 1 along its side |
 | `foot` | `true` |
 

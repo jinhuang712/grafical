@@ -113,11 +113,11 @@ A group's title takes room by the place the agent states for it, and the engine 
 
 | Side and place | Room it takes |
 |---|---|
-| `top`, `inside`, or no place | a head of 40 px above the first layer |
-| `bottom`, `inside` | a foot of 40 px below the last layer; the top keeps only its 24 px padding |
-| `top` or `bottom`, `outside` | 40 px outside the frame |
-| `left` or `right`, `inside` | a strip inside, as wide as the label plus 4 px |
-| `left` or `right`, `outside` | room past that side only |
+| `top` and `inside` · no place | a head of 40 px above the first layer |
+| `bottom` and `inside` | a foot of 40 px below the last layer, and the top keeps only its 24 px padding |
+| `top` or `bottom` and `outside` | 40 px outside the frame |
+| `left` or `right` and `inside` | a strip inside, as wide as the label plus 4 px |
+| `left` or `right` and `outside` | room past that side only |
 
 A head may lie partly over the tracks of the gutter above when no edge comes near it. A title outside one side reaches out on that side only, so the picture moves off its centre edge rather than mirroring the room on the other side.
 

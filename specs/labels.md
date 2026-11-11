@@ -83,11 +83,11 @@ A group's title sits where the agent states, in room placement has already made 
 
 | Side and place | Where the label sits |
 |---|---|
-| `top`, `inside` | in the head, 12 px down, from 16 px in at one end to 16 px in at the other |
-| `bottom`, `inside` | in a foot below the last layer, across the same span |
-| `top` or `bottom`, `outside` | just outside the frame, across its full width |
-| `left` or `right`, `inside` | in a strip inside, 16 px in, from the top of the side to its bottom |
-| `left` or `right`, `outside` | 12 px past the side, from the top of the side to its bottom |
+| `top` and `inside` | in the head 12 px down, from 16 px in at one end to 16 px in at the other |
+| `bottom` and `inside` | in a foot below the last layer, across the same span |
+| `top` or `bottom` and `outside` | just outside the frame, across its full width |
+| `left` or `right` and `inside` | in a strip 16 px inside, from the top of the side to its bottom |
+| `left` or `right` and `outside` | 12 px past the side, from the top of the side to its bottom |
 
 The fraction runs from 0 to 1 along the side, and the label's own point at that fraction meets the side's, so the label never runs past the side.
 
@@ -187,7 +187,7 @@ A sample is drawn as what it explains:
 
 The agent may run the entries another way:
 
-- **Across:** the entries in the grid's order, in rows that wrap with no columns lined up, 18 px apart.
+- **Across:** the entries in the grid's order in rows that wrap with no columns lined up, 18 px apart.
 - **Down:** one entry in each row, in the same order.
 
 By default the header has two columns: the title and the subtitle on the left, and the legend on the right. The picture widens to hold the wider of the title and the subtitle, 48 px and the legend, and the drawing starts below the lower of the subtitle and the legend. Across wraps at what is left of the room beside them. A title at the bottom takes the legend with it.

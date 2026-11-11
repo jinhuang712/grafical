@@ -96,7 +96,7 @@ An agent may state the side an edge leaves by, the side it enters by, or both. S
 
 | Edge | Sides it can take |
 |---|---|
-| between neighbours | left or right facing the other, or top or bottom, going round through that gutter |
+| between neighbours | left or right facing the other, or top or bottom round through that gutter |
 | along a layer | top or bottom at each end |
 | down or up | any side of either end |
 
@@ -139,7 +139,7 @@ An agent may steer an edge with facts, and each must hold or the write is refuse
 | Fact | When | What happens | Refused when |
 |---|---|---|---|
 | `straight` | the column grid | the two ends' join scores 1000 more, so it comes first | `straight`: the drawn edge has a bend |
-| `via` | corridors | a corridor is cut to the stated side of the object | the edge, wherever it lies level with the object, is on the other side |
+| `via` | corridors | a corridor is cut to the stated side of the object | the edge is on the other side wherever it lies level with the object |
 | `with` | after routing | the edge follows the trunk to the first run that reaches its end square, and leaves it there | no run reaches, or the way is not clear |
 | `bend-at` | after routing | the longest inner run slides between its neighbours, to the fraction | none has neighbours on either side, or the way is not clear |
 | `stretch` | after routing | the longest detour reaches that multiple past its neighbours | none has neighbours on one side, or the way is not clear |
