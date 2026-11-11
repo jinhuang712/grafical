@@ -1,4 +1,4 @@
-import { OWN_KEYS, type OwnSort } from "../types.ts";
+import { OWN_KEYS, type OwnSort } from "../objects/style.ts";
 
 export const quote = (s: string) => JSON.stringify(s);
 

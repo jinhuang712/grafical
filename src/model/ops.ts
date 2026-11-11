@@ -8,6 +8,14 @@
 import { z } from "zod";
 import type { OpError } from "../errors.ts";
 import { issuesToErrors, OP_KEYS, show } from "./issues.ts";
+import { SIZINGS } from "./objects/diagram.ts";
+import { EDGE_BENDS, EDGE_SIDES, EDGE_STRETCHES } from "./objects/edge.ts";
+import { LABEL_ALIGNS, LABEL_PLACES } from "./objects/label.ts";
+import { LAYER_LOOKS } from "./objects/layer.ts";
+import { LEGEND_PLACES, LEGEND_RUNS } from "./objects/legend.ts";
+import { MARK_SHAPES, MARK_SIZES } from "./objects/mark.ts";
+import { SIZE_STEPS } from "./objects/node.ts";
+import { OWN_KEYS, type OwnSort, type StyleKey } from "./objects/style.ts";
 import {
   idSuffix,
   lookFields,
@@ -21,23 +29,6 @@ import {
   weightValue,
 } from "./schema.ts";
 import { closest } from "./suggest.ts";
-import {
-  EDGE_BENDS,
-  EDGE_SIDES,
-  EDGE_STRETCHES,
-  LABEL_ALIGNS,
-  LABEL_PLACES,
-  LAYER_LOOKS,
-  LEGEND_PLACES,
-  LEGEND_RUNS,
-  MARK_SHAPES,
-  MARK_SIZES,
-  OWN_KEYS,
-  type OwnSort,
-  SIZE_STEPS,
-  SIZINGS,
-  type StyleKey,
-} from "./types.ts";
 
 /** The words that reset an attribute. */
 export const RESET = "-";

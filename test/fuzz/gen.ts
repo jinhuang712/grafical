@@ -18,18 +18,12 @@ import { MAX_GROUP_DEPTH } from "../../src/model/groups.ts";
 import type { Op } from "../../src/model/index.ts";
 import { applyOps } from "../../src/model/index.ts";
 import { checkLanes, laneRun, orderByLanes } from "../../src/model/lanes.ts";
+import type { Diagram } from "../../src/model/objects/diagram.ts";
+import { EDGE_KINDS, type Edge, STEP_NUMBER_MAX } from "../../src/model/objects/edge.ts";
+import { GROUP_TITLES, type GroupTitle } from "../../src/model/objects/label.ts";
+import { type DiagramNode, SIZE_STEPS } from "../../src/model/objects/node.ts";
+import type { Wall } from "../../src/model/objects/wall.ts";
 import { checkIntegrity } from "../../src/model/schema.ts";
-import {
-  type Diagram,
-  type DiagramNode,
-  EDGE_KINDS,
-  type Edge,
-  GROUP_TITLES,
-  type GroupTitle,
-  SIZE_STEPS,
-  STEP_NUMBER_MAX,
-  type Wall,
-} from "../../src/model/types.ts";
 import { checkWalls } from "../../src/model/walls.ts";
 import type { Measurer } from "../../src/text/types.ts";
 

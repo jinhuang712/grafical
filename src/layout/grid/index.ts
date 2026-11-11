@@ -20,9 +20,9 @@
 import { columnRanks } from "../../model/columns.ts";
 import { groupChain } from "../../model/groups.ts";
 import { laneRanks, laneRun } from "../../model/lanes.ts";
+import type { Diagram } from "../../model/objects/diagram.ts";
 import { stepOf } from "../../model/steps.ts";
 import { closest } from "../../model/suggest.ts";
-import type { Diagram } from "../../model/types.ts";
 import { wallRun, wallSplit } from "../../model/walls.ts";
 import type { AlignmentProblem } from "../align.ts";
 import { groupConstraints } from "./groups.ts";

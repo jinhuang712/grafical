@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { check } from "../../src/check/index.ts";
 import { defectBlock, kindsOf } from "../../src/cli/problems.ts";
 import type { Defect, DefectCode } from "../../src/errors.ts";
-import type { Diagram } from "../../src/model/types.ts";
+import type { Diagram } from "../../src/model/objects/diagram.ts";
 import type { PlacedText, Rect, Scene, SceneEdge, SceneGroup, SceneNode } from "../../src/scene.ts";
 import { createStubMeasurer } from "../../src/text/index.ts";
 import type { Measurer } from "../../src/text/types.ts";

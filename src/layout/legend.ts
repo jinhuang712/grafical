@@ -6,17 +6,12 @@
 import { drawnKind, typesOf } from "../model/kinds.ts";
 import { entryId, wordsOf } from "../model/legend.ts";
 import { withFollowedWeights } from "../model/like.ts";
+import type { Diagram } from "../model/objects/diagram.ts";
+import type { EdgeKind } from "../model/objects/edge.ts";
+import { type LegendRun, weightKey } from "../model/objects/legend.ts";
+import { MARK_SLOTS, type Mark, markName } from "../model/objects/mark.ts";
+import type { NodeKind } from "../model/objects/node.ts";
 import { everyNode } from "../model/steps.ts";
-import {
-  type Diagram,
-  type EdgeKind,
-  type LegendRun,
-  MARK_SLOTS,
-  type Mark,
-  markName,
-  type NodeKind,
-  weightKey,
-} from "../model/types.ts";
 import type { LegendSample, PlacedText, Rect, SceneLegendItem } from "../scene.ts";
 import type { Measurer } from "../text/types.ts";
 import { FRAME, MARK_STEP } from "../theme/geometry.ts";

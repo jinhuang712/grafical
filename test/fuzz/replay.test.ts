@@ -8,7 +8,7 @@ import { attempt, isReport } from "../../src/cli/pipeline.ts";
 import { layout } from "../../src/layout/index.ts";
 import { diffDiagrams } from "../../src/model/diff/index.ts";
 import { writeDiagram } from "../../src/model/io.ts";
-import type { Diagram } from "../../src/model/types.ts";
+import type { Diagram } from "../../src/model/objects/diagram.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { generate } from "./gen.ts";
 

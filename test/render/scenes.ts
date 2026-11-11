@@ -1,6 +1,6 @@
 // Hand-built scenes for the renderer tests, independent of the layout.
 
-import type { Look } from "../../src/model/types.ts";
+import type { Look } from "../../src/model/objects/style.ts";
 import type { PlacedRun, PlacedText, Rect, Scene, SceneNode, TextRole } from "../../src/scene.ts";
 import type { FontFace } from "../../src/text/types.ts";
 

@@ -3,8 +3,8 @@
 import type { z } from "zod";
 import type { Facts, OpError } from "../errors.ts";
 import { WEIGHT_MAX, WEIGHT_MIN } from "../theme/paint.ts";
+import { STEP_NUMBER_MAX } from "./objects/edge.ts";
 import { closest, editDistance } from "./suggest.ts";
-import { STEP_NUMBER_MAX } from "./types.ts";
 
 export const ID_NODE = "ID_NODE";
 /** A group copy's suffix: the characters of an id, and it may start with any of them. */

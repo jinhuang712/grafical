@@ -5,8 +5,8 @@ import { spawnSync } from "node:child_process";
 import { basename, dirname } from "node:path";
 import type { Command } from "commander";
 import { readDiagram } from "../model/io.ts";
+import type { Diagram } from "../model/objects/diagram.ts";
 import { OP_NAMES, type Op, type OpName } from "../model/ops.ts";
-import type { Diagram } from "../model/types.ts";
 import { failure, fileError, type Report } from "./pipeline.ts";
 import { surfaceName } from "./surface.ts";
 

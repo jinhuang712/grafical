@@ -1,7 +1,9 @@
 import type { OpError } from "../../errors.ts";
 import { noteTargets } from "../notes.ts";
+import type { Diagram } from "../objects/diagram.ts";
+import type { LabelAlign } from "../objects/label.ts";
+import type { Note } from "../objects/note.ts";
 import { closest } from "../suggest.ts";
-import type { Diagram, LabelAlign, Note } from "../types.ts";
 import { badValue, type State, touch } from "./shared.ts";
 
 // --- Notes (specs/decisions, "Notes as callouts or footnotes"): a note is named by its target, which has one at most. ---

@@ -2,8 +2,8 @@
 // states only what it is about and its words; the layout draws it as a callout
 // beside its target, or as a numbered footnote.
 
+import type { Diagram } from "./objects/diagram.ts";
 import { everyNode } from "./steps.ts";
-import type { Diagram } from "./types.ts";
 
 /** Every id a note may be about: nodes, groups and edges. */
 export function noteTargets(d: Diagram): string[] {

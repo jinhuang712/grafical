@@ -1,6 +1,6 @@
 // The smallest useful diagram: 3 layers, 5 nodes, one alignment that holds.
 
-import type { Diagram } from "../../src/model/types.ts";
+import type { Diagram } from "../../src/model/objects/diagram.ts";
 import { e, n } from "./build.ts";
 
 export const tiny: Diagram = {

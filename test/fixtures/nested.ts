@@ -2,7 +2,7 @@
 // network holds a public and a private subnet. Three levels, the most allowed, with
 // nodes outside every group above and beside them.
 
-import type { Diagram } from "../../src/model/types.ts";
+import type { Diagram } from "../../src/model/objects/diagram.ts";
 import { e, n } from "./build.ts";
 
 export const nested: Diagram = {

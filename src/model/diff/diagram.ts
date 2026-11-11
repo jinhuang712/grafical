@@ -1,5 +1,6 @@
+import type { Diagram } from "../objects/diagram.ts";
+import { OWN_KEYS } from "../objects/style.ts";
 import { type Op, RESET } from "../ops.ts";
-import { type Diagram, OWN_KEYS } from "../types.ts";
 import type { Ctx } from "./context.ts";
 import { joined, ownFlags, same, str } from "./shared.ts";
 

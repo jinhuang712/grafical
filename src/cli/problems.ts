@@ -17,8 +17,8 @@ import {
   type Warning,
   type WarningCode,
 } from "../errors.ts";
+import type { Diagram } from "../model/objects/diagram.ts";
 import { everyNode } from "../model/steps.ts";
-import type { Diagram } from "../model/types.ts";
 import type { Value } from "../records.ts";
 import { surfaceName } from "./surface.ts";
 

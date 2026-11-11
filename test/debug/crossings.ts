@@ -3,7 +3,7 @@
 //   node test/debug/crossings.ts [catalog-sync|dense|catalog-sync-grouped]
 
 import { layout } from "../../src/layout/index.ts";
-import type { Diagram } from "../../src/model/types.ts";
+import type { Diagram } from "../../src/model/objects/diagram.ts";
 import type { Point } from "../../src/scene.ts";
 import { createStubMeasurer } from "../../src/text/stub.ts";
 import { catalogSync } from "../fixtures/catalog-sync.ts";

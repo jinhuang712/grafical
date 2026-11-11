@@ -2,8 +2,8 @@
 
 import type { OpError } from "../errors.ts";
 import { parseGrafical, writeGrafical } from "./file/index.ts";
+import type { Diagram } from "./objects/diagram.ts";
 import { validateDiagram } from "./schema.ts";
-import type { Diagram } from "./types.ts";
 
 /** A diagram from the text of a .grafical file, or the errors that refuse it. */
 export function readDiagram(text: string): Diagram | OpError[] {

@@ -1,7 +1,8 @@
 import type { OpError } from "../../errors.ts";
 import { groupChain, groupHeight, innerGroups, MAX_GROUP_DEPTH } from "../groups.ts";
+import type { Diagram } from "../objects/diagram.ts";
+import type { Group } from "../objects/group.ts";
 import { everyNode } from "../steps.ts";
-import type { Diagram, Group } from "../types.ts";
 import { dupError, findNode, missingNodes, type State, touch, unknownGroup } from "./shared.ts";
 
 // --- Groups (specs/decisions, "Every layered diagram type") ---

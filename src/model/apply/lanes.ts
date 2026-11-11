@@ -1,8 +1,10 @@
 import type { OpError } from "../../errors.ts";
 import { inGroup } from "../groups.ts";
 import { type LaneRun, laneRun } from "../lanes.ts";
+import type { Diagram } from "../objects/diagram.ts";
+import type { Layer } from "../objects/layer.ts";
+import type { DiagramNode } from "../objects/node.ts";
 import { closest } from "../suggest.ts";
-import type { Diagram, DiagramNode, Layer } from "../types.ts";
 import { findNode, fromSteps, nodeIds, orNone, type State, touch, unknownLane } from "./shared.ts";
 
 // --- Lanes (specs/decisions, "Lanes run one way") ---

@@ -1,4 +1,4 @@
-import type { Wall } from "../types.ts";
+import type { Wall } from "../objects/wall.ts";
 import type { Ctx } from "./context.ts";
 import { aligns } from "./shared.ts";
 

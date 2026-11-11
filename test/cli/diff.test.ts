@@ -15,7 +15,7 @@ import { build } from "../../src/cli/main.ts";
 import { inward } from "../../src/cli/surface.ts";
 import { diffDiagrams } from "../../src/model/diff/index.ts";
 import { readDiagram } from "../../src/model/io.ts";
-import type { Diagram } from "../../src/model/types.ts";
+import type { Diagram } from "../../src/model/objects/diagram.ts";
 import { typed } from "./argv.ts";
 
 const MAIN = resolve(import.meta.dirname, "../../src/cli/main.ts");

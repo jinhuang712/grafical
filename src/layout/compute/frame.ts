@@ -1,4 +1,4 @@
-import type { DiagramText } from "../../model/types.ts";
+import type { DiagramText } from "../../model/objects/text.ts";
 import type { PlacedText, Rect, SceneLegendItem, SceneText } from "../../scene.ts";
 import { BAND, FRAME, GROUP, HEADING, LANE, TEXT, WALL } from "../../theme/geometry.ts";
 import { shapeOf } from "../../theme/shapes/index.ts";

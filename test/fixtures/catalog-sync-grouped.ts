@@ -2,7 +2,7 @@
 // edges, two groups that span layers, a subtitle and a footnote. The engine must
 // draw it as uncluttered as the hand-drawn target.
 
-import type { Diagram } from "../../src/model/types.ts";
+import type { Diagram } from "../../src/model/objects/diagram.ts";
 import { e, n } from "./build.ts";
 
 const sync = "catalog-sync";

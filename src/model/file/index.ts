@@ -3,16 +3,12 @@
 
 import type { OpError } from "../../errors.ts";
 import { LEGEND_SORTS } from "../legend.ts";
+import type { Diagram } from "../objects/diagram.ts";
+import type { GroupTitle } from "../objects/label.ts";
+import { LEGEND_LISTS, type LegendSort } from "../objects/legend.ts";
+import { MARK_SLOTS, type Mark } from "../objects/mark.ts";
 import { STEP_KEYS } from "../steps.ts";
 import { members } from "../texts.ts";
-import {
-  type Diagram,
-  type GroupTitle,
-  LEGEND_LISTS,
-  type LegendSort,
-  MARK_SLOTS,
-  type Mark,
-} from "../types.ts";
 import {
   type Block,
   bad,

@@ -21,7 +21,8 @@
 // a trunk and those that arrive at it share a port (specs/decisions, "Edges meet any side"); a path that skips layers
 // takes one corridor, an x that is free in every layer it passes; and no vertical
 // edge passes a band's label or the label of a sideways edge.
-import type { Edge } from "../../model/types.ts";
+
+import type { Edge } from "../../model/objects/edge.ts";
 import type { PLayer, PNode } from "../place.ts";
 import { chooseGaps } from "./choose.ts";
 import { channels, gapsOf } from "./gaps.ts";

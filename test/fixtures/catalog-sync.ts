@@ -6,7 +6,7 @@
 // service under its HTTP entry, needs the Processing layer to slide by another
 // amount than the goods pipeline does, so it cannot hold with them (specs/decisions, "Layout computed again on every change").
 
-import type { Diagram } from "../../src/model/types.ts";
+import type { Diagram } from "../../src/model/objects/diagram.ts";
 import { e, n } from "./build.ts";
 
 export const catalogSync: Diagram = {

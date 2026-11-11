@@ -3,14 +3,14 @@
 // a file (DESIGNS.md, "The same file gives the same picture on any machine"). The command line reads the files and gives their bytes in here
 // before it renders, the way it gives in stylesheets (specs/decisions, "Themes and stylesheets").
 
-import { isEmoji } from "../model/schema.ts";
 import {
   DEFAULT_MARK_SHAPE,
   DEFAULT_MARK_SIZE,
   type Mark,
   markStyle,
   markText,
-} from "../model/types.ts";
+} from "../model/objects/mark.ts";
+import { isEmoji } from "../model/schema.ts";
 import type { Rect, SceneMark } from "../scene.ts";
 import { FONT_FAMILY } from "../text/faces.ts";
 import { markRadius, markTextSize } from "../theme/geometry.ts";

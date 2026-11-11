@@ -9,9 +9,9 @@ import type { Counts } from "../check/drawing.ts";
 import type { Warning } from "../errors.ts";
 import { diffDiagrams } from "../model/diff/index.ts";
 import { entryId, LEGEND_SORTS, wordsOf } from "../model/legend.ts";
+import type { Diagram } from "../model/objects/diagram.ts";
 import type { Op } from "../model/ops.ts";
 import { members } from "../model/texts.ts";
-import type { Diagram } from "../model/types.ts";
 import { block, fields, record, section, type Value } from "../records.ts";
 import { type Block, ordered } from "./problems.ts";
 

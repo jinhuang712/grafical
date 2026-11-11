@@ -1,8 +1,8 @@
 // An object may follow another object's look (specs/decisions, "`like` follows an object's look and nothing else").
 
 import type { OpError } from "../errors.ts";
+import type { Diagram } from "./objects/diagram.ts";
 import { everyNode } from "./steps.ts";
-import type { Diagram } from "./types.ts";
 
 export interface Follower {
   id: string;

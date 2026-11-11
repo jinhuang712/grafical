@@ -3,32 +3,25 @@ import { shapeOf } from "../../theme/shapes/index.ts";
 import { stylesheetProblem } from "../../theme/themes.ts";
 import { drawnKind, KINDS_OF, sortOfKind } from "../kinds.ts";
 import { withWords } from "../legend.ts";
+import type { Diagram } from "../objects/diagram.ts";
+import type { Edge, EdgeBend, EdgeSide, EdgeStretch, ViaSide } from "../objects/edge.ts";
+import { GROUP_KINDS, type Group } from "../objects/group.ts";
+import type { LabelAlign } from "../objects/label.ts";
+import type { Layer, LayerLook } from "../objects/layer.ts";
+import { MARK_SLOTS, type MarkSlot } from "../objects/mark.ts";
+import {
+  type DiagramNode,
+  NODE_KINDS,
+  type NodeKind,
+  type SizeMultiple,
+  type SizeStep,
+} from "../objects/node.ts";
+import type { Wall } from "../objects/wall.ts";
 import { listOf, type Op, type OpOf, RESET } from "../ops.ts";
 import { FIXED_SIZE } from "../schema.ts";
 import { passable } from "../steer.ts";
 import { everyNode } from "../steps.ts";
 import { closest } from "../suggest.ts";
-import {
-  type Diagram,
-  type DiagramNode,
-  type Edge,
-  type EdgeBend,
-  type EdgeSide,
-  type EdgeStretch,
-  GROUP_KINDS,
-  type Group,
-  type LabelAlign,
-  type Layer,
-  type LayerLook,
-  MARK_SLOTS,
-  type MarkSlot,
-  NODE_KINDS,
-  type NodeKind,
-  type SizeMultiple,
-  type SizeStep,
-  type ViaSide,
-  type Wall,
-} from "../types.ts";
 import { wallNames } from "../walls.ts";
 import { addColumn, columnOf, moveColumn } from "./columns.ts";
 import { addEdge, badStyle, bothOnLink, edgeType, edgeWeight, unknownEnds } from "./edges.ts";

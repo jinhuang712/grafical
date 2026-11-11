@@ -14,47 +14,36 @@ import { checkLanes } from "./lanes.ts";
 import { LEGEND_SORTS, wordsOf } from "./legend.ts";
 import { likeProblems } from "./like.ts";
 import { noteTargets } from "./notes.ts";
-import { steerProblems } from "./steer.ts";
-import { checkSteps, MAX_STEPS, STEP_KEYS } from "./steps.ts";
-import { closest } from "./suggest.ts";
+import { type Diagram, FORMAT_VERSION, SIZINGS } from "./objects/diagram.ts";
 import {
   DEFAULT_EDGE_KIND,
-  DEFAULT_NODE_KIND,
-  type Diagram,
-  type DiagramNode,
-  type DiagramText,
   EDGE_BENDS,
   EDGE_KINDS,
   EDGE_SIDES,
   EDGE_STRETCHES,
   type Edge,
-  FORMAT_VERSION,
-  GROUP_KINDS,
-  type Group,
-  LABEL_ALIGNS,
-  LABEL_PLACES,
-  LAYER_LOOKS,
-  type Layer,
-  LEGEND_LISTS,
-  MARK_COLORS,
-  MARK_SHAPES,
-  MARK_SIZES,
-  MARK_SLOTS,
-  type Mark,
+  STEP_NUMBER_MAX,
+  VIA_SIDES,
+} from "./objects/edge.ts";
+import { GROUP_KINDS, type Group } from "./objects/group.ts";
+import { LABEL_ALIGNS, LABEL_PLACES } from "./objects/label.ts";
+import { LAYER_LOOKS, type Layer } from "./objects/layer.ts";
+import { LEGEND_LISTS } from "./objects/legend.ts";
+import { MARK_COLORS, MARK_SHAPES, MARK_SIZES, MARK_SLOTS, type Mark } from "./objects/mark.ts";
+import {
+  DEFAULT_NODE_KIND,
+  type DiagramNode,
   NODE_KINDS,
-  OWN_KEYS,
-  type OwnSort,
-  SHAPE_KINDS,
-  type Shape,
   SIZE_MULTIPLES,
   SIZE_STEPS,
-  SIZINGS,
-  STEP_NUMBER_MAX,
-  type Style,
-  type TypeDef,
-  VIA_SIDES,
-  type Wall,
-} from "./types.ts";
+} from "./objects/node.ts";
+import { OWN_KEYS, type OwnSort, type Style } from "./objects/style.ts";
+import type { DiagramText } from "./objects/text.ts";
+import { SHAPE_KINDS, type Shape, type TypeDef } from "./objects/type.ts";
+import type { Wall } from "./objects/wall.ts";
+import { steerProblems } from "./steer.ts";
+import { checkSteps, MAX_STEPS, STEP_KEYS } from "./steps.ts";
+import { closest } from "./suggest.ts";
 import { checkWalls } from "./walls.ts";
 
 /** The characters of every id, an edge's too. */

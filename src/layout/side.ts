@@ -8,7 +8,7 @@
 // above the upper edge and below the lower one, inside the layer. The others go round
 // through the gutter below the layer.
 
-import type { Diagram } from "../model/types.ts";
+import type { Diagram } from "../model/objects/diagram.ts";
 import { ROUTE } from "../theme/geometry.ts";
 import { boxOf, layerHeights } from "./size.ts";
 

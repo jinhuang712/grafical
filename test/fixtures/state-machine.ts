@@ -1,7 +1,7 @@
 // A state machine (specs/decisions, "Every layered diagram type"): an order's life, from the start dot to the end ring,
 // with a loop back and a two-way pause.
 
-import type { Diagram } from "../../src/model/types.ts";
+import type { Diagram } from "../../src/model/objects/diagram.ts";
 import { e, n } from "./build.ts";
 
 export const stateMachine: Diagram = {

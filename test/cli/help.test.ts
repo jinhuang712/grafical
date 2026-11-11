@@ -12,8 +12,9 @@ import { FILE_COMMANDS, NOUNS, surfaceText } from "../../src/cli/surface.ts";
 import { DEFECT_CODES, ERROR_CODES, WARNING_CODES } from "../../src/errors.ts";
 import { writeDiagram } from "../../src/model/io.ts";
 import { OP_KEYS } from "../../src/model/issues.ts";
+import { EDGE_KINDS } from "../../src/model/objects/edge.ts";
+import { NODE_KINDS } from "../../src/model/objects/node.ts";
 import { OP_NAMES } from "../../src/model/ops.ts";
-import { EDGE_KINDS, NODE_KINDS } from "../../src/model/types.ts";
 import { edgeLooks } from "../fixtures/edge-looks.ts";
 import { typed } from "./argv.ts";
 

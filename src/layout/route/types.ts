@@ -1,4 +1,4 @@
-import type { Edge } from "../../model/types.ts";
+import type { Edge } from "../../model/objects/edge.ts";
 import type { PNode } from "../place.ts";
 import type { SideSlot } from "../side.ts";
 

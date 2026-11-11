@@ -7,7 +7,7 @@
 // Nodes come after edges so that ports look clean.
 
 import { badgeRect } from "../layout/badges.ts";
-import type { NodeKind } from "../model/types.ts";
+import type { NodeKind } from "../model/objects/node.ts";
 import type {
   PlacedText,
   Point,

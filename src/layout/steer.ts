@@ -2,7 +2,7 @@
 // facts and never by coordinates"). A fact that cannot hold leaves the edge as it was and names itself, which refuses
 // the write. Nothing here moves a node or another edge.
 
-import type { Edge, EdgeBend } from "../model/types.ts";
+import type { Edge, EdgeBend } from "../model/objects/edge.ts";
 import type { Point, Rect, SceneEdge } from "../scene.ts";
 import { simplify } from "./route/index.ts";
 

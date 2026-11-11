@@ -15,7 +15,7 @@ import {
 import { layout } from "../../src/layout/index.ts";
 import { applyOps } from "../../src/model/apply/index.ts";
 import { writeDiagram } from "../../src/model/io.ts";
-import type { Diagram } from "../../src/model/types.ts";
+import type { Diagram } from "../../src/model/objects/diagram.ts";
 import { createMeasurer, type Measurer } from "../../src/text/index.ts";
 import { tiny } from "../fixtures/tiny.ts";
 

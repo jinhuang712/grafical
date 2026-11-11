@@ -1,7 +1,8 @@
 import type { OpError } from "../../errors.ts";
 import { groupNodes } from "../groups.ts";
+import type { Diagram } from "../objects/diagram.ts";
+import type { DiagramNode } from "../objects/node.ts";
 import { closest } from "../suggest.ts";
-import type { Diagram, DiagramNode } from "../types.ts";
 import {
   conflicting,
   dupError,

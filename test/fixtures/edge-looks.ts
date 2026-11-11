@@ -2,7 +2,7 @@
 // optional read dotted, a two-way read and write, and a link with no arrowhead
 // between two related stores. The upload path is the main path.
 
-import type { Diagram } from "../../src/model/types.ts";
+import type { Diagram } from "../../src/model/objects/diagram.ts";
 import { e, n } from "./build.ts";
 
 export const edgeLooks: Diagram = {

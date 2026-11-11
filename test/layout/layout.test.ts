@@ -9,7 +9,9 @@ import {
   validateAlignments,
   validateGroups,
 } from "../../src/layout/index.ts";
-import type { Diagram, DiagramNode, Edge } from "../../src/model/types.ts";
+import type { Diagram } from "../../src/model/objects/diagram.ts";
+import type { Edge } from "../../src/model/objects/edge.ts";
+import type { DiagramNode } from "../../src/model/objects/node.ts";
 import type { Point, Rect, Scene, SceneEdge } from "../../src/scene.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { createStubMeasurer } from "../../src/text/stub.ts";

@@ -2,7 +2,8 @@
 // unlabelled edges, on edges up and down, on two edges between neighbours, on a
 // two-way edge and on an edge to a whole group, and one edge left unnumbered.
 
-import type { Diagram, Edge } from "../../src/model/types.ts";
+import type { Diagram } from "../../src/model/objects/diagram.ts";
+import type { Edge } from "../../src/model/objects/edge.ts";
 import { e, n } from "./build.ts";
 
 const step = (edge: Edge, number: number, extra: Partial<Edge> = {}): Edge => ({

@@ -7,9 +7,11 @@
 import type { OpError } from "../errors.ts";
 import { endNodes } from "./ends.ts";
 import { groupChain } from "./groups.ts";
+import type { Diagram } from "./objects/diagram.ts";
+import type { Edge } from "./objects/edge.ts";
+import type { Wall } from "./objects/wall.ts";
 import { everyNode } from "./steps.ts";
 import { closest } from "./suggest.ts";
-import type { Diagram, Edge, Wall } from "./types.ts";
 
 /** The nodes a side names: each node, and every node of each group, inner groups' included. */
 export function sideNodes(d: Diagram, ids: readonly string[]): string[] {

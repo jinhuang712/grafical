@@ -2,7 +2,7 @@
 // is named by the style or the type it explains", "A legend's entries keep the order the agent gives them"): each is
 // named by its address, such as `type:async`, and sits in the list of its sort, in the order it was first named. Pure.
 
-import { LEGEND_LISTS, type Legend, type LegendSort, type LegendWords } from "./types.ts";
+import { LEGEND_LISTS, type Legend, type LegendSort, type LegendWords } from "./objects/legend.ts";
 
 /** The sorts, in the order the file holds their lists. */
 export const LEGEND_SORTS = Object.keys(LEGEND_LISTS) as LegendSort[];

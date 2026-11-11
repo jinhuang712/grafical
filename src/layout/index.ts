@@ -1,4 +1,3 @@
-import type { Diagram } from "../model/types.ts";
 import type { Point, Scene, SceneEdge, SceneNode } from "../scene.ts";
 import type { Measurer } from "../text/types.ts";
 import type { AlignmentProblem } from "./align.ts";
@@ -11,6 +10,7 @@ export type { AlignmentCode, AlignmentProblem } from "./align.ts";
 export type { GroupCode, GroupProblem, StepProblem } from "./grid/index.ts";
 export { type LegendEntry, legendEntries } from "./legend.ts";
 
+import type { Diagram } from "../model/objects/diagram.ts";
 import { cmpIds } from "./compose.ts";
 import { compute } from "./compute/index.ts";
 

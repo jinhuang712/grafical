@@ -1,6 +1,12 @@
 import { legendOf } from "../legend.ts";
+import type { Diagram } from "../objects/diagram.ts";
+import type { Edge } from "../objects/edge.ts";
+import type { Group } from "../objects/group.ts";
+import type { Lane } from "../objects/lane.ts";
+import type { DiagramNode } from "../objects/node.ts";
+import type { DiagramText } from "../objects/text.ts";
+import type { Wall } from "../objects/wall.ts";
 import type { Op } from "../ops.ts";
-import type { Diagram, DiagramNode, DiagramText, Edge, Group, Lane, Wall } from "../types.ts";
 import { entry } from "./legend.ts";
 import { nodesOf, type Placed } from "./nodes.ts";
 import { keptStart, lcs, ownFlags } from "./shared.ts";

@@ -1,4 +1,5 @@
-import type { Diagram, Look } from "../model/types.ts";
+import type { Diagram } from "../model/objects/diagram.ts";
+import type { Look } from "../model/objects/style.ts";
 import type { PlacedText, Point, Rect, Scene, SceneBadge, SceneEdge } from "../scene.ts";
 import type { Measurer } from "../text/types.ts";
 import { ROUTE } from "../theme/geometry.ts";

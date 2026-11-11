@@ -3,7 +3,12 @@
 // Coordinates are px, origin top left, y down.
 
 import type { SteerCode } from "./layout/steer.ts";
-import type { EdgeKind, Group, Look, Mark, MarkSlot, NodeKind, TextPlace } from "./model/types.ts";
+import type { EdgeKind } from "./model/objects/edge.ts";
+import type { Group } from "./model/objects/group.ts";
+import type { Mark, MarkSlot } from "./model/objects/mark.ts";
+import type { NodeKind } from "./model/objects/node.ts";
+import type { Look } from "./model/objects/style.ts";
+import type { TextPlace } from "./model/objects/text.ts";
 import type { FontFace } from "./text/types.ts";
 import type { Paint } from "./theme/paint.ts";
 

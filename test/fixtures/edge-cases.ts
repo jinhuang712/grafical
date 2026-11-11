@@ -2,7 +2,7 @@
 // pair, edges both ways, edges within a layer, edges that skip layers, the left-most
 // gap, many ends on one side, and a fan-out bus.
 
-import type { Diagram } from "../../src/model/types.ts";
+import type { Diagram } from "../../src/model/objects/diagram.ts";
 import { e, n } from "./build.ts";
 
 export const edgeCases: Diagram = {

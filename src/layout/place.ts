@@ -10,7 +10,9 @@
 import { columnRanks } from "../model/columns.ts";
 import { groupChain } from "../model/groups.ts";
 import { laneRanks, laneRun } from "../model/lanes.ts";
-import type { Diagram, DiagramNode, GroupTitle } from "../model/types.ts";
+import type { Diagram } from "../model/objects/diagram.ts";
+import type { GroupTitle } from "../model/objects/label.ts";
+import type { DiagramNode } from "../model/objects/node.ts";
 import { wallRun, wallSplit } from "../model/walls.ts";
 import { BOX, GROUP, LANE, ROUTE, WALL } from "../theme/geometry.ts";
 import type { AlignmentProblem } from "./align.ts";

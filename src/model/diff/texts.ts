@@ -1,6 +1,7 @@
+import type { Diagram } from "../objects/diagram.ts";
+import type { DiagramText } from "../objects/text.ts";
 import type { Op } from "../ops.ts";
 import { syncOrders } from "../texts.ts";
-import type { Diagram, DiagramText } from "../types.ts";
 import type { Ctx } from "./context.ts";
 import { ownFlags } from "./shared.ts";
 

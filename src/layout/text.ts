@@ -2,7 +2,7 @@
 // wrapped to the room it is given, and whatever does not fit is left for the
 // checker to report as overflow.
 
-import type { LabelAlign } from "../model/types.ts";
+import type { LabelAlign } from "../model/objects/label.ts";
 import type { PlacedText, Rect, TextRole } from "../scene.ts";
 import type { Line, Measurer } from "../text/types.ts";
 import { TYPE_RAMP, type TypeRamp } from "../theme/themes.ts";

@@ -3,19 +3,14 @@
 
 import { laneNodes, laneRun } from "../model/lanes.ts";
 import { entryId, legendOf } from "../model/legend.ts";
+import type { Diagram } from "../model/objects/diagram.ts";
+import type { Edge } from "../model/objects/edge.ts";
+import { MARK_SLOTS, markStyle, markText } from "../model/objects/mark.ts";
+import type { DiagramNode } from "../model/objects/node.ts";
+import { OWN_KEYS, type OwnSort } from "../model/objects/style.ts";
+import type { DiagramText } from "../model/objects/text.ts";
 import { everyNode, STEP_KEYS } from "../model/steps.ts";
 import { members } from "../model/texts.ts";
-import {
-  type Diagram,
-  type DiagramNode,
-  type DiagramText,
-  type Edge,
-  MARK_SLOTS,
-  markStyle,
-  markText,
-  OWN_KEYS,
-  type OwnSort,
-} from "../model/types.ts";
 import { wallRun } from "../model/walls.ts";
 
 /** A field as the command line names it: borderWidth is border-width. */

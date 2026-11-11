@@ -17,7 +17,7 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
-import type { Diagram } from "../src/model/types.ts";
+import type { Diagram } from "../src/model/objects/diagram.ts";
 import { renderPng } from "../src/render/index.ts";
 import { createMeasurer } from "../src/text/index.ts";
 import { catalogSync } from "../test/fixtures/catalog-sync.ts";

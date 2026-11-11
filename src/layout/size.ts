@@ -4,18 +4,16 @@
 // overflow rule (specs/decisions, "Defects owned by who can fix them"), so a node the engine sizes overflows only when its text
 // does not fit the large node either.
 
-import { isEmoji } from "../model/schema.ts";
+import type { Diagram } from "../model/objects/diagram.ts";
 import {
   DEFAULT_MARK_SIZE,
-  type Diagram,
-  type DiagramNode,
   MARK_SLOTS,
   type Mark,
   markStyle,
   markText,
-  type NodeKind,
-  type SizeStep,
-} from "../model/types.ts";
+} from "../model/objects/mark.ts";
+import type { DiagramNode, NodeKind, SizeStep } from "../model/objects/node.ts";
+import { isEmoji } from "../model/schema.ts";
 import type { Rect, SceneMark } from "../scene.ts";
 import type { Line, Measurer } from "../text/types.ts";
 import { FRAME, MARK, MARK_STEP, markTextSize } from "../theme/geometry.ts";

@@ -1,5 +1,5 @@
+import type { Edge } from "../objects/edge.ts";
 import { type Op, RESET } from "../ops.ts";
-import type { Edge } from "../types.ts";
 import type { Ctx } from "./context.ts";
 import { aligns, onOff, ownFlags, str } from "./shared.ts";
 

@@ -2,7 +2,7 @@
 // comparison of route measures. Run: node test/debug/spike-order.ts
 
 import { layout, routeStats } from "../../src/layout/index.ts";
-import type { Diagram } from "../../src/model/types.ts";
+import type { Diagram } from "../../src/model/objects/diagram.ts";
 import { createStubMeasurer } from "../../src/text/stub.ts";
 import { catalogSync } from "../fixtures/catalog-sync.ts";
 import { defects, mechanical } from "../layout/checks.ts";

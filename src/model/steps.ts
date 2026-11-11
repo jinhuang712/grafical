@@ -3,8 +3,9 @@
 // engine puts the node in its cell, and the nodes of the layer it lands in stand aside.
 
 import type { OpError } from "../errors.ts";
+import type { Diagram } from "./objects/diagram.ts";
+import type { DiagramNode } from "./objects/node.ts";
 import { closest } from "./suggest.ts";
-import type { Diagram, DiagramNode } from "./types.ts";
 
 /** The most cells one step option may move a node. */
 export const MAX_STEPS = 10;

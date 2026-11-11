@@ -8,6 +8,22 @@ import { drawnKind, typeNames } from "../kinds.ts";
 import { orderByLanes } from "../lanes.ts";
 import { parseEntryId, withList, withWords, wordsOf } from "../legend.ts";
 import { type Follower, likeCircle } from "../like.ts";
+import type { Diagram } from "../objects/diagram.ts";
+import { EDGE_KINDS, type EdgeKind } from "../objects/edge.ts";
+import { GROUP_KINDS } from "../objects/group.ts";
+import type { Layer } from "../objects/layer.ts";
+import { type Legend, type LegendSort, type LegendWords, weightKey } from "../objects/legend.ts";
+import {
+  DEFAULT_MARK_SHAPE,
+  DEFAULT_MARK_SIZE,
+  MARK_COLORS,
+  type Mark,
+  type MarkShape,
+  type MarkSize,
+  type MarkStyle,
+} from "../objects/mark.ts";
+import { type DiagramNode, NODE_KINDS, type NodeKind, type SizeStep } from "../objects/node.ts";
+import { OWN_KEYS, type OwnSort } from "../objects/style.ts";
 import { listOf, numberOf, type OpOf, RESET } from "../ops.ts";
 import {
   graphemes,
@@ -22,30 +38,6 @@ import {
 import { everyNode, STEP_KEYS } from "../steps.ts";
 import { closest } from "../suggest.ts";
 import { syncOrders } from "../texts.ts";
-import {
-  DEFAULT_MARK_SHAPE,
-  DEFAULT_MARK_SIZE,
-  type Diagram,
-  type DiagramNode,
-  EDGE_KINDS,
-  type EdgeKind,
-  GROUP_KINDS,
-  type Layer,
-  type Legend,
-  type LegendSort,
-  type LegendWords,
-  MARK_COLORS,
-  type Mark,
-  type MarkShape,
-  type MarkSize,
-  type MarkStyle,
-  NODE_KINDS,
-  type NodeKind,
-  OWN_KEYS,
-  type OwnSort,
-  type SizeStep,
-  weightKey,
-} from "../types.ts";
 import { onePlace } from "./nodes.ts";
 import { NUMBERS } from "./runs.ts";
 

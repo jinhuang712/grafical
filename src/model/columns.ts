@@ -4,8 +4,9 @@
 
 import type { OpError } from "../errors.ts";
 import { laneRun } from "./lanes.ts";
+import type { Diagram } from "./objects/diagram.ts";
+import type { DiagramNode } from "./objects/node.ts";
 import { closest } from "./suggest.ts";
-import type { Diagram, DiagramNode } from "./types.ts";
 
 /** Each column's place, left to right. */
 export function columnRanks(d: Diagram): Map<string, number> {

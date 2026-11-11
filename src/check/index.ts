@@ -7,13 +7,9 @@ import { bendsOf, layout } from "../layout/index.ts";
 import { addedLayer, placeSteps } from "../layout/steps.ts";
 import { laneNodes } from "../model/lanes.ts";
 import { entryId, legendOf } from "../model/legend.ts";
-import {
-  type Diagram,
-  GROUP_TITLES,
-  type GroupTitle,
-  MARK_SLOTS,
-  markText,
-} from "../model/types.ts";
+import type { Diagram } from "../model/objects/diagram.ts";
+import { GROUP_TITLES, type GroupTitle } from "../model/objects/label.ts";
+import { MARK_SLOTS, markText } from "../model/objects/mark.ts";
 import { wallAllows } from "../model/walls.ts";
 import { isEmoji } from "../render/marks.ts";
 import type { PlacedText, Rect, Scene, SceneBadge, SceneEdge } from "../scene.ts";

@@ -2,7 +2,8 @@
 // that exports one ShapeDef; index.ts maps a node's kind to it, so that layout, the checker and the renderer ask the
 // shape and never branch on the kind.
 
-import type { Shape, SizeStep } from "../../model/types.ts";
+import type { SizeStep } from "../../model/objects/node.ts";
+import type { Shape } from "../../model/objects/type.ts";
 import type { Point, Rect } from "../../scene.ts";
 
 /** A node as the renderer draws it: its box, its paint, and the corner radii the theme gives a box and a state. */

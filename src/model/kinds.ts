@@ -1,14 +1,11 @@
 // What a type is drawn as (specs/decisions, "A type holds attributes", "A type may choose its shape"): the kind that
 // draws it, the sort of object it is for and the types an object has. Pure.
 
-import {
-  type Diagram,
-  EDGE_KINDS,
-  GROUP_KINDS,
-  NODE_KINDS,
-  SHAPE_KINDS,
-  type TypeDef,
-} from "./types.ts";
+import type { Diagram } from "./objects/diagram.ts";
+import { EDGE_KINDS } from "./objects/edge.ts";
+import { GROUP_KINDS } from "./objects/group.ts";
+import { NODE_KINDS } from "./objects/node.ts";
+import { SHAPE_KINDS, type TypeDef } from "./objects/type.ts";
 
 /** The built-in kinds of each sort of object a type may be made for. */
 export const KINDS_OF = { node: NODE_KINDS, edge: EDGE_KINDS, group: GROUP_KINDS } as const;

@@ -12,8 +12,8 @@
 // follows whose look and the types and styles that went. Groups, lanes and edges keep creation order in the file, and
 // an operation can only append one, so the ones that the new order puts out of step are removed and added again.
 
+import type { Diagram } from "../objects/diagram.ts";
 import type { Op } from "../ops.ts";
-import type { Diagram } from "../types.ts";
 import { columnsGo, columnsJoin, columnsSay } from "./columns.ts";
 import { makeContext } from "./context.ts";
 import { diagramCreated, diagramSettings, diagramStyled } from "./diagram.ts";

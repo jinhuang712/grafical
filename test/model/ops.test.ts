@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { OpError } from "../../src/errors.ts";
 import { applyOps, type Diagram, type Op, parseOp, writeDiagram } from "../../src/model/index.ts";
-import { NODE_KINDS } from "../../src/model/types.ts";
+import { NODE_KINDS } from "../../src/model/objects/node.ts";
 
 const empty: Diagram = { grafical: 1, title: "T", layers: [], edges: [] };
 

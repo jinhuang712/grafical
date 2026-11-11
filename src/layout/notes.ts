@@ -4,7 +4,7 @@
 // other card, and lies wholly inside or outside each group, lane and band. Nothing
 // moves to make room for one, and a card with no room refuses the write.
 
-import type { Diagram } from "../model/types.ts";
+import type { Diagram } from "../model/objects/diagram.ts";
 import type {
   PlacedText,
   Point,

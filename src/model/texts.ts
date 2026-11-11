@@ -2,7 +2,9 @@
 // about one object"): words of the picture's own with an ID of their own. A text in a cell is a member of its layer's order, which lists it
 // with the nodes (specs/grafical-file.md, "Position as a relation"); a text at a side or at the foot belongs to no layer.
 
-import type { Diagram, DiagramText, Layer } from "./types.ts";
+import type { Diagram } from "./objects/diagram.ts";
+import type { Layer } from "./objects/layer.ts";
+import type { DiagramText } from "./objects/text.ts";
 
 /** A layer's members in order across: nodes and the texts that sit in its cells. */
 export function members(l: Layer): string[] {

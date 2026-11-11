@@ -1,6 +1,7 @@
 import type { OpError } from "../../errors.ts";
+import type { Diagram } from "../objects/diagram.ts";
+import type { Wall } from "../objects/wall.ts";
 import { closest } from "../suggest.ts";
-import type { Diagram, Wall } from "../types.ts";
 import { wallNames } from "../walls.ts";
 import { dupError, nodeIds, type State, touch } from "./shared.ts";
 

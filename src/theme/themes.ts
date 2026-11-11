@@ -9,8 +9,9 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import type { OpError } from "../errors.ts";
+import type { Diagram } from "../model/objects/diagram.ts";
+import type { Style } from "../model/objects/style.ts";
 import { closest } from "../model/suggest.ts";
-import type { Diagram, Style } from "../model/types.ts";
 import type { TextRole } from "../scene.ts";
 import type { TextStyle } from "../text/types.ts";
 import { edgeWidth, type Paint, WEIGHT_LEVEL } from "./paint.ts";

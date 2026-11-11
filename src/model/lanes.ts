@@ -7,8 +7,9 @@
 
 import type { OpError } from "../errors.ts";
 import { inGroup } from "./groups.ts";
+import type { Diagram } from "./objects/diagram.ts";
+import type { Layer } from "./objects/layer.ts";
 import { closest } from "./suggest.ts";
-import type { Diagram, Layer } from "./types.ts";
 
 export type LaneRun = "layers" | "columns";
 

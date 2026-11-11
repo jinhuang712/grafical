@@ -1,5 +1,6 @@
 import type { OpError } from "../../errors.ts";
-import { OWN_KEYS, type OwnSort, SHAPE_KINDS, type Shape } from "../types.ts";
+import { OWN_KEYS, type OwnSort } from "../objects/style.ts";
+import { SHAPE_KINDS, type Shape } from "../objects/type.ts";
 import { kebab } from "./write.ts";
 
 export interface Block {

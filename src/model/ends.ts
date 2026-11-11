@@ -16,9 +16,9 @@
 import type { Facts, OpError } from "../errors.ts";
 import { groupNodes } from "./groups.ts";
 import { laneNodes, laneRun } from "./lanes.ts";
+import type { Diagram } from "./objects/diagram.ts";
 import { everyNode } from "./steps.ts";
 import { closest } from "./suggest.ts";
-import type { Diagram } from "./types.ts";
 
 export type EndKind = "node" | "group" | "layer" | "lane";
 

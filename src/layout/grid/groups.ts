@@ -1,6 +1,6 @@
 import type { Facts } from "../../errors.ts";
 import { groupChain } from "../../model/groups.ts";
-import type { Diagram } from "../../model/types.ts";
+import type { Diagram } from "../../model/objects/diagram.ts";
 import type { GroupProblem } from "./types.ts";
 
 export function groupConstraints(

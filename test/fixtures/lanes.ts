@@ -3,7 +3,8 @@
 // and by team as column lanes, with nodes outside every lane and an edge to a lane.
 // Fictional systems. Nodes are sized by grafical (specs/decisions, "Nodes sized to their text").
 
-import type { Diagram, DiagramNode, NodeKind } from "../../src/model/types.ts";
+import type { Diagram } from "../../src/model/objects/diagram.ts";
+import type { DiagramNode, NodeKind } from "../../src/model/objects/node.ts";
 import { e } from "./build.ts";
 
 function node(id: string, label: string, kind: NodeKind, lane?: string): DiagramNode {

@@ -1,8 +1,9 @@
 // What an edge states to steer its edge (specs/decisions, "An edge is steered by facts and never by coordinates").
 
 import type { OpError } from "../errors.ts";
+import type { Diagram } from "./objects/diagram.ts";
+import type { Edge } from "./objects/edge.ts";
 import { everyNode } from "./steps.ts";
-import type { Diagram, Edge } from "./types.ts";
 
 /** A node or a group an edge may pass. */
 export function passable(d: Diagram, id: string): boolean {

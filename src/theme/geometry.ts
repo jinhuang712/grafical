@@ -5,7 +5,8 @@
 // The sizes follow the target picture: 136 x 56 nodes, 32 px between
 // neighbours, 24 px of group padding.
 
-import type { MarkShape, MarkSize, SizeStep } from "../model/types.ts";
+import type { MarkShape, MarkSize } from "../model/objects/mark.ts";
+import type { SizeStep } from "../model/objects/node.ts";
 
 export const BOX: Record<SizeStep, { w: number; h: number }> = {
   s: { w: 112, h: 48 },

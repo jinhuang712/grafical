@@ -1,7 +1,10 @@
 // A dense variant of catalog-sync: 50 nodes and 70 edges. The admin routes and the
 // Mongo collections are spelled out as nodes, as in the phase 0 router spike.
 
-import type { Diagram, DiagramNode, Edge, Layer } from "../../src/model/types.ts";
+import type { Diagram } from "../../src/model/objects/diagram.ts";
+import type { Edge } from "../../src/model/objects/edge.ts";
+import type { Layer } from "../../src/model/objects/layer.ts";
+import type { DiagramNode } from "../../src/model/objects/node.ts";
 import { e, n } from "./build.ts";
 import { catalogSync } from "./catalog-sync.ts";
 
