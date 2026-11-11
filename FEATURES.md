@@ -10,7 +10,7 @@ A feature's class follows its name in brackets: must have · magical · better t
 
 ```
 Features
-├── 🚧 F1: Elements — what a diagram is made of (gaps in nodes · edges · containers)
+├── 🚧 F1: Elements — what a diagram is made of (gaps in nodes · edges · containers · texts)
 │   ├── 🚧 F1.1: Nodes [must have] — the parts of the system (diamond corners and corner marks not checked, and marks by name and more shapes not built)
 │   │   ├── 🚧 F1.1.1: Types and shapes [must have] — a node's type sets its shape (an edge may still meet a diamond's slanted edge)
 │   │   ├── ✅ F1.1.2: Labels and sublabels [must have] — a label and a quieter sublabel
@@ -29,17 +29,18 @@ Features
 │   │   ├── ✅ F1.2.5: Ends at a group, a layer or a lane [better to have] — one arrow to a whole system
 │   │   ├── ✅ F1.2.6: Edge looks [better to have] — a color set on an edge or in its styles
 │   │   └── ⬜ F1.2.7: Badge looks [better to have] — a step's badge in a look of its own
-│   └── 🚧 F1.3: Containers [must have] — what gathers nodes (not built: deeper nesting · lanes both ways · notes anywhere · group marks)
-│       ├── ✅ F1.3.1: Groups [must have] — a system drawn as one frame
-│       ├── ✅ F1.3.2: Copying a group [better to have] — a second zone in one operation
-│       ├── ⬜ F1.3.3: Deeper nesting [better to have] — up to five levels
-│       ├── ✅ F1.3.4: Lanes [better to have] — bands that say who owns what
-│       ├── ⬜ F1.3.5: Lanes both ways [better to have] — a grid of lanes and phases
-│       ├── ✅ F1.3.6: Walls [better to have] — space that edges cross only where allowed
-│       ├── 🚧 F1.3.7: Notes [better to have] — a short text on a node, an edge or a group (notes anywhere not built)
-│       ├── ✅ F1.3.8: Container looks [better to have] — colors set on a group or a lane or in its styles
-│       ├── ✅ F1.3.9: Dashed frames [better to have] — a group drawn as a boundary
-│       └── ⬜ F1.3.10: Group marks [better to have] — a small mark on a group
+│   ├── 🚧 F1.3: Containers [must have] — what gathers nodes (not built: deeper nesting · lanes both ways · group marks)
+│   │   ├── ✅ F1.3.1: Groups [must have] — a system drawn as one frame
+│   │   ├── ✅ F1.3.2: Copying a group [better to have] — a second zone in one operation
+│   │   ├── ⬜ F1.3.3: Deeper nesting [better to have] — up to five levels
+│   │   ├── ✅ F1.3.4: Lanes [better to have] — bands that say who owns what
+│   │   ├── ⬜ F1.3.5: Lanes both ways [better to have] — a grid of lanes and phases
+│   │   ├── ✅ F1.3.6: Walls [better to have] — space that edges cross only where allowed
+│   │   ├── ✅ F1.3.7: Notes [better to have] — a short text on a node, an edge or a group
+│   │   ├── ✅ F1.3.8: Container looks [better to have] — colors set on a group or a lane or in its styles
+│   │   ├── ✅ F1.3.9: Dashed frames [better to have] — a group drawn as a boundary
+│   │   └── ⬜ F1.3.10: Group marks [better to have] — a small mark on a group
+│   └── ⬜ F1.4: Texts [better to have] — words on the picture about no single object
 ├── 🚧 F2: Layout — where everything goes (edges moving apart for labels, clean edges and flow direction not built)
 │   ├── ✅ F2.1: Placing every node [must have] — grafical gives every node its place
 │   ├── ✅ F2.2: Layers and order [must have] — a node's layer and its place in it

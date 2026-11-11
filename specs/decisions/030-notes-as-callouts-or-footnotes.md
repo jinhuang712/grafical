@@ -18,7 +18,7 @@ A card keeps clear of every node, edge, text and other card, and stays inside th
   - A reader looks away from what the note is about, even when there is room beside it.
 - A note that the agent places.
   - Where it goes is the engine's ("Facts over coordinates").
-  - A note about no single object later took a place the agent states ("A note about no single object sits in a cell, at a side of the picture or at its foot").
+  - Words about no single object later became a text, whose place the agent states ("A text sits in a cell, at a side of the picture or at its foot").
 - Several notes on one target.
   - One note holds a sentence or two, and more is a node or a second diagram.
 

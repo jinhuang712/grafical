@@ -20,17 +20,18 @@ F1: Elements
 │   ├── F1.2.5: Ends at a group, a layer or a lane — one arrow to a whole system
 │   ├── F1.2.6: Edge looks — a color set on an edge or in its styles
 │   └── F1.2.7: Badge looks — a step's badge in a look of its own
-└── F1.3: Containers — what gathers nodes
-    ├── F1.3.1: Groups — a system drawn as one frame
-    ├── F1.3.2: Copying a group — a second zone in one operation
-    ├── F1.3.3: Deeper nesting — up to five levels
-    ├── F1.3.4: Lanes — bands that say who owns what
-    ├── F1.3.5: Lanes both ways — a grid of lanes and phases
-    ├── F1.3.6: Walls — space that edges cross only where allowed
-    ├── F1.3.7: Notes — a short text on a node, an edge or a group
-    ├── F1.3.8: Container looks — colors set on a group or a lane or in its styles
-    ├── F1.3.9: Dashed frames — a group drawn as a boundary
-    └── F1.3.10: Group marks — a small mark on a group
+├── F1.3: Containers — what gathers nodes
+│   ├── F1.3.1: Groups — a system drawn as one frame
+│   ├── F1.3.2: Copying a group — a second zone in one operation
+│   ├── F1.3.3: Deeper nesting — up to five levels
+│   ├── F1.3.4: Lanes — bands that say who owns what
+│   ├── F1.3.5: Lanes both ways — a grid of lanes and phases
+│   ├── F1.3.6: Walls — space that edges cross only where allowed
+│   ├── F1.3.7: Notes — a short text on a node, an edge or a group
+│   ├── F1.3.8: Container looks — colors set on a group or a lane or in its styles
+│   ├── F1.3.9: Dashed frames — a group drawn as a boundary
+│   └── F1.3.10: Group marks — a small mark on a group
+└── F1.4: Texts — words on the picture about no single object
 ```
 
 What a diagram is made of. A node is a part of the system, an edge says that two things connect and how, and a container gathers nodes into systems, lanes and parts that edges keep apart. The agent says what each one is, and grafical gives it its shape.
@@ -554,10 +555,7 @@ A short text attached to a node, an edge or a group, to keep detail out of extra
 - A target has one note, and `note --set` changes it.
   - A note goes with its target.
 - A note of more than four lines of text is an `overflow`.
-- A note will also stand on the picture itself when it is about no single object.
-  - It sits in one of three places: a cell as a node does · a side of the picture as a region's label does · a line at the foot.
-  - Its place is a fact and never a coordinate.
-  - How the agent states it and how it looks are not designed yet ([130. A note about no single object sits in a cell, at a side of the picture or at its foot](../specs/decisions/130-a-note-about-no-single-object-sits-in-a-cell-at-a-side-of-the-picture-or-at-its-foot.md)).
+- Words about no single object are a text ([F1.4: Texts](#f14-texts)).
 
 ### F1.3.8: Container looks
 
@@ -598,3 +596,26 @@ A group may be drawn with a dashed frame, as a boundary such as a C4 system boun
 ### F1.3.10: Group marks
 
 A group carries a small mark as a node does, such as a cloud region's icon in its corner.
+
+## F1.4: Texts
+
+Words of the picture's own about no single object, such as "All times are UTC" or a remark on several systems.
+
+- **Stance:** [What may the agent set?](../PHILOSOPHY.md#what-may-the-agent-set)
+- **Design:** [2. Places are facts, never coordinates](../DESIGNS.md#2-places-are-facts-never-coordinates)
+- **Why:**
+  - [130. A text sits in a cell, at a side of the picture or at its foot](../specs/decisions/130-a-text-sits-in-a-cell-at-a-side-of-the-picture-or-at-its-foot.md)
+  - [131. A text is the picture's own words, and a note is words about one object](../specs/decisions/131-a-text-is-the-picture-s-own-words-and-a-note-is-words-about-one-object.md)
+
+- A text has an ID of its own and no object, and it stays until it is removed.
+- It sits in one of three places, each a fact and never a coordinate:
+  - in a cell, by a layer and an order as a node does
+  - at a side of the picture, by a side and a fraction as a region's label does
+  - at the foot, as a line below the picture
+- No edge ends at a text, and a text brings no `lonely-node`.
+- How the agent states it and how it looks are not designed yet.
+
+**Stories:**
+
+- An agent says once that every time in the picture is UTC, to keep that out of every label.
+- An agent puts a remark beside the three services it is about, to say what they share without tying it to one.

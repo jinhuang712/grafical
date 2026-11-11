@@ -1,6 +1,6 @@
 # Roadmap
 
-**Current checkpoint:** [CP2: Drawing more](#cp2-drawing-more). The work now is [CP2.8: Notes anywhere](#cp28-notes-anywhere).
+**Current checkpoint:** [CP2: Drawing more](#cp2-drawing-more). The work now is [CP2.8: Texts](#cp28-texts).
 
 The work comes in four groups of what grafical can do: draw at all · draw more · draw well · draw the hardest pictures. A release follows once the MVP bar is met. Within a group the numbers are the order of the work.
 
@@ -94,9 +94,9 @@ Roadmap
 │   │   ├── ✅ The richer legend
 │   │   ├── ✅ Design the legend
 │   │   └── ✅ Build the legend
-│   └── 🟨 CP2.8: Notes anywhere — a text box or a footnote on the picture itself
-│       ├── 🟨 Design notes anywhere
-│       └── ⬜ Build notes anywhere
+│   └── 🟨 CP2.8: Texts — words on the picture about no single object
+│       ├── 🟨 Design texts
+│       └── ⬜ Build texts
 ├── 🟨 CP3: Drawing well — a picture that looks right
 │   ├── ✅ CP3.1: The target look — the rules of a hand-drawn target
 │   │   ├── ✅ Layers not drawn
@@ -436,7 +436,7 @@ What a picture can hold grows. A test and a fixture accept each item, with no mo
   - [CP2.5: Nodes](#cp25-nodes) is met.
   - [CP2.6: Regions](#cp26-regions) is met.
   - [CP2.7: The legend](#cp27-the-legend) is met.
-  - [CP2.8: Notes anywhere](#cp28-notes-anywhere) is met.
+  - [CP2.8: Texts](#cp28-texts) is met.
 
 ### CP2.1: Containers
 
@@ -672,25 +672,26 @@ An agent lays out its legend as a small diagram, and it can explain what a pictu
 - **Constraints**
   - [R2: Mechanical defects](GOALS.md#r2-mechanical-defects): ✅ 2026-11-11, the geometry check found none in the 19 fixtures and in 6 pictures of the legend's runs and places.
 
-### CP2.8: Notes anywhere
+### CP2.8: Texts
 
 **Status:** 🟨 (since 2026-11-11)
 
-A note stands on the picture itself, as a small text box or a footnote, and not only on a node, an edge or a group.
+Words of the picture's own stand on it in a cell, at a side or at the foot, apart from the notes on its objects.
 
 **Tasks:**
 
-- 🟨 Design notes anywhere: How a note that belongs to no object takes its place, as a fact and never a coordinate.
+- 🟨 Design texts: How words that belong to no object take their place, as a fact and never a coordinate.
   - A note today hangs on one object, as a card or a footnote.
   - The owner wants a footnote or a small text box that stands in the picture on its own.
   - Where it sits: in a cell · at a side of the picture · at the foot, all three kept by the owner on 2026-11-11.
-  - Next: how the agent states each, then how each looks.
-  - Related: decision 030 "Notes as callouts or footnotes" · decision 130 "A note about no single object sits in a cell, at a side of the picture or at its foot".
-- ⬜ Build notes anywhere: The design is built.
+  - Such words are a text with an ID of its own and not a note, as the owner agreed the same day.
+  - Next: the commands of `text`, then how each place looks.
+  - Related: decision 030 "Notes as callouts or footnotes" · decision 130 "A text sits in a cell, at a side of the picture or at its foot" · decision 131 "A text is the picture's own words, and a note is words about one object".
+- ⬜ Build texts: The design is built.
 
 **Delivers:**
 
-- [F1.3.7: Notes](../features/F1-elements.md#f137-notes)
+- [F1.4: Texts](../features/F1-elements.md#f14-texts)
 
 **Exit criteria:**
 

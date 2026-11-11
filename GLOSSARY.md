@@ -30,6 +30,9 @@ The words grafical uses, one name for each thing. Each entry gives the meaning, 
   - Edges cross it only where it allows.
 - **Note:** a short text attached to a node, an edge or a group.
   - It is drawn as a card or as a footnote.
+- **Text:** words of the picture's own about no single object, with an ID of its own.
+  - It sits in a cell · at a side of the picture · at the foot, as the agent states.
+  - Unlike a note it has no object, and unlike a node no edge ends at it.
 - **Bar:** a layer with no node that an edge ends at.
   - It is drawn as one 40 px bar across the picture, such as a gateway.
 - **Band:** a layer with nodes that an edge ends at, drawn as one band around them.
