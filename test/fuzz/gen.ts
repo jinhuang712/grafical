@@ -487,7 +487,7 @@ function addColumns(d: Diagram, r: () => number): void {
 }
 
 /**
- * In one seed of eight, one to three texts (specs/decisions, "A text sits in a cell, at a side of the picture or at its foot"), mostly in cells, at a random place of
+ * In one seed of eight, one to three texts (specs/decisions, "A text is the picture's own words, and a note is words about one object"), mostly in cells, at a random place of
  * their layer, the rest at a side or the foot. A text the model refuses, as one that would split a group, is dropped, as
  * an agent would drop it. Returns whether any was made.
  */

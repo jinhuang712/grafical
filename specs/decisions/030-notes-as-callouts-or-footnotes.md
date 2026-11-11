@@ -4,11 +4,17 @@ Decided: 2026-10-14
 
 ## The problem
 
-Decided by the owner on 2026-10-14. The phase planned notes: a short text that keeps detail out of extra nodes, attached to what it is about and placed by the engine. Asked whether a note should be a card beside its target or a numbered footnote, the owner chose both.
+A note is a short text that keeps detail out of extra nodes, attached to what it is about. Asked whether it should be a card beside its target or a numbered footnote, the owner chose both. The engine then turned a card with no room into a footnote the agent never asked for: 61% of the notes over 2,000 fuzz seeds.
 
 ## The choice
 
-A card keeps clear of every node, edge, text and other card, and stays inside the picture. Nothing is moved to make room for it, so a note never breaks stability ("Layout computed again on every change"). The agent states a footnote with `note --set --footnote on`, and a card with no room refuses the write as `label-blocked`. Each footnote entry starts with its target's name, so that a reader finds it even where no clear place for the number was found: the fuzz test found such edges among dense random ones. Footnotes are numbered in reading order of their targets.
+- A note is a card beside its target or a footnote, as the agent states.
+  - A note is a card unless the agent states a footnote.
+- The engine seats a card and never turns it into a footnote.
+  - A card keeps clear of every node, edge, text and other card, and nothing moves for it ("A label moves no node and no edge").
+  - A card with no room refuses the write as `label-blocked`.
+- Each footnote starts with its target's name, so a reader finds it even where its number found no clear place.
+- One target takes one note.
 
 ## Not chosen
 
@@ -16,12 +22,13 @@ A card keeps clear of every node, edge, text and other card, and stays inside th
   - A dense picture has no room, and moving nodes to make room would break stability.
 - Footnotes only.
   - A reader looks away from what the note is about, even when there is room beside it.
+- A card with no room that the engine makes a footnote.
+  - The engine would choose the note's form for the agent.
 - A note that the agent places.
-  - Where it goes is the engine's ("Facts over coordinates").
-  - Words about no single object later became a text, whose place the agent states ("A text sits in a cell, at a side of the picture or at its foot").
+  - A note belongs beside its object, and words about no single object are a text ("A text is the picture's own words, and a note is words about one object").
 - Several notes on one target.
   - One note holds a sentence or two, and more is a node or a second diagram.
 
 ## Consequences
 
-A note never moves anything, so it never breaks stability. A card with no room is refused, and the agent shortens it or makes it a footnote.
+Dense pictures seldom have room for a card, since nothing moves for one, so an agent should expect to state footnotes there.

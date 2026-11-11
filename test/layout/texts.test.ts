@@ -1,5 +1,5 @@
-// Texts in the picture (specs/decisions, "A text sits in a cell, at a side of the picture or at its foot", "A text is the picture's own words, and a note is words
-// about one object"): words alone in a cell, at a side or at the foot, clear of every node and edge, the picture growing to hold them.
+// Texts in the picture (specs/decisions, "A text is the picture's own words, and a note is words about one object"):
+// words alone in a cell, at a side or at the foot, clear of every node and edge, the picture growing to hold them.
 
 import { beforeAll, describe, expect, it } from "vitest";
 import { drawing, drawingText, warningsOf } from "../../src/check/drawing.ts";

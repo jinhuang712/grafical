@@ -35,7 +35,7 @@ function unknownText(d: Diagram, id: string, i: number, field: string): OpError 
   };
 }
 
-/** The place an operation gives a text: a cell, a side with a fraction, or the foot (specs/decisions, "A text sits in a cell, at a side of the picture or at its foot"). */
+/** The place an operation gives a text: a cell, a side with a fraction, or the foot (specs/decisions, "A text is the picture's own words, and a note is words about one object"). */
 interface TextAt extends Place {
   layer?: string | undefined;
   side?: string | undefined;

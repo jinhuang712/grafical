@@ -15,8 +15,8 @@ import { copyOwn, own, ownAttrs, ownFields, ownWords, takeOwn } from "./style.ts
 
 /**
  * A text (specs/decisions, "A text is the picture's own words, and a note is words about one object"): words of the picture's own about
- * no single object, with an ID of its own. It sits where the agent states (specs/decisions, "A text sits in a cell, at a side of the
- * picture or at its foot"): in a cell of a layer, at a side of the picture or at its foot. A text has one place: `layer` (the layer's `order`
+ * no single object, with an ID of its own. It sits where the agent states (specs/decisions, "A text is the picture's own words, and
+ * a note is words about one object"): in a cell of a layer, at a side of the picture or at its foot. A text has one place: `layer` (the layer's `order`
  * says where), `side` with `at`, or `foot`.
  */
 export interface DiagramText extends Own<"text"> {
@@ -39,7 +39,7 @@ export function textPlace(t: DiagramText): TextPlace {
   return t.layer !== undefined ? "cell" : t.side !== undefined ? "side" : "foot";
 }
 
-/** A text: words of the picture's own, in one place (specs/decisions, "A text sits in a cell, at a side of the picture or at its foot"). */
+/** A text: words of the picture's own, in one place (specs/decisions, "A text is the picture's own words, and a note is words about one object"). */
 export const textSchema = z.strictObject({
   id: nodeId,
   text,
@@ -51,7 +51,7 @@ export const textSchema = z.strictObject({
 });
 
 /**
- * Text rules (specs/decisions, "A text sits in a cell, at a side of the picture or at its foot"): a text has one place, a cell of a layer that
+ * Text rules (specs/decisions, "A text is the picture's own words, and a note is words about one object"): a text has one place, a cell of a layer that
  * exists, a side with a fraction, or the foot, and its layer's order lists its members in the order of its nodes. No edge ends at a text.
  */
 export function checkTexts(d: Diagram, index: number): OpError[] {
@@ -143,9 +143,9 @@ export function buildText(x: z.output<typeof textSchema>): DiagramText {
   return t;
 }
 
-// Texts (specs/decisions, "A text sits in a cell, at a side of the picture or at its foot", "A text is the picture's own words, and a note is words
-// about one object"): words of the picture's own with an ID of their own. A text in a cell is a member of its layer's order, which lists it
-// with the nodes (specs/grafical-file.md, "Position as a relation"); a text at a side or at the foot belongs to no layer.
+// Texts (specs/decisions, "A text is the picture's own words, and a note is words about one object"): words of the
+// picture's own with an ID of their own. A text in a cell is a member of its layer's order, which lists it with the
+// nodes (specs/grafical-file.md, "Position as a relation"); a text at a side or at the foot belongs to no layer.
 
 /** The texts that sit in a layer's cells, in creation order. */
 export function cellTexts(d: Diagram, layer: string): DiagramText[] {

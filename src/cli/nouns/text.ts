@@ -86,7 +86,7 @@ Example:
   },
 };
 
-/** A text, with the place it sits at unless a layer's line already says it (specs/decisions, "A text sits in a cell, at a side of the picture or at its foot"). */
+/** A text, with the place it sits at unless a layer's line already says it (specs/decisions, "A text is the picture's own words, and a note is words about one object"). */
 export function textText(t: DiagramText, cell: boolean): string {
   let s = `text ${t.id} ${JSON.stringify(t.text)}`;
   if (!cell && t.layer !== undefined) s += ` layer=${t.layer}`;

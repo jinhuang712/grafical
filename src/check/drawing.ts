@@ -102,7 +102,7 @@ export interface DrawnNote {
 }
 
 /**
- * A text (specs/decisions, "A text sits in a cell, at a side of the picture or at its foot"): where it sits, the layer of its cell or the side it
+ * A text (specs/decisions, "A text is the picture's own words, and a note is words about one object"): where it sits, the layer of its cell or the side it
  * sits at, how far along that side from 0 to 1, its size and the lines its words take.
  */
 export interface DrawnText {

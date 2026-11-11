@@ -20,7 +20,7 @@ export interface Note {
   text: string;
   /**
    * true: a footnote, a number on its target and its text in a list at the bottom. Absent: a card
-   * beside its target, refused where there is no room for one (specs/decisions, "A note is what the agent states").
+   * beside its target, refused where there is no room for one (specs/decisions, "Notes as callouts or footnotes").
    */
   footnote?: true;
   /** How a card's edges edge up. Absent: left. */

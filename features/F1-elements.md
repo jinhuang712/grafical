@@ -561,7 +561,7 @@ A short text attached to a node, an edge or a group, to keep detail out of extra
 
 - A note is a card beside its target, joined by a dotted line.
   - As a footnote it is a small number on the target, with the text in a numbered list at the bottom.
-  - A card with no place beside its target clear of every node, edge and text is refused as `label-blocked` ([064. A note is what the agent states](../specs/decisions/064-a-note-is-what-the-agent-states.md)).
+  - A card with no place beside its target clear of every node, edge and text is refused as `label-blocked` ([030. Notes as callouts or footnotes](../specs/decisions/030-notes-as-callouts-or-footnotes.md)).
   - The agent then shortens it or makes it a footnote.
 - A target has one note, and `note --set` changes it.
   - A note goes with its target.
@@ -616,7 +616,6 @@ Words of the picture's own about no single object, such as "All times are UTC" o
 - **Stance:** [What may the agent set?](../PHILOSOPHY.md#what-may-the-agent-set)
 - **Design:** [2. Places are facts, never coordinates](../DESIGNS.md#2-places-are-facts-never-coordinates)
 - **Why:**
-  - [130. A text sits in a cell, at a side of the picture or at its foot](../specs/decisions/130-a-text-sits-in-a-cell-at-a-side-of-the-picture-or-at-its-foot.md)
   - [131. A text is the picture's own words, and a note is words about one object](../specs/decisions/131-a-text-is-the-picture-s-own-words-and-a-note-is-words-about-one-object.md)
 
 - A text has an ID of its own and no object, and it stays until it is removed.

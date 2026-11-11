@@ -182,7 +182,7 @@ export const NOTE = {
   keyGap: 6,
 };
 
-/** Texts of the picture's own (specs/decisions, "A text sits in a cell, at a side of the picture or at its foot"). */
+/** Texts of the picture's own (specs/decisions, "A text is the picture's own words, and a note is words about one object"). */
 export const TEXT = {
   /** Widest a text's words run before they wrap, in a cell and at a side. */
   wrap: 160,

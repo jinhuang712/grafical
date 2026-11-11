@@ -41,8 +41,8 @@ export function frame(c: ReturnType<typeof across>) {
     withText,
   } = c;
   let { half } = c;
-  // Texts at the left and the right side of the picture sit between the drawing and the margin (specs/decisions, "A text sits in
-  // a cell, at a side of the picture or at its foot"): the picture grows by the widest of each side and a gap.
+  // Texts at the left and the right side of the picture sit between the drawing and the margin (specs/decisions, "A text is the
+  // picture's own words, and a note is words about one object"): the picture grows by the widest of each side and a gap.
   const diagramTexts = facts.texts ?? [];
   const textBoxes = new Map(diagramTexts.map((t) => [t.id, measureText(stepped, t, m, T)]));
   const textsBySide = new Map<string, DiagramText[]>();
@@ -361,7 +361,7 @@ export function frame(c: ReturnType<typeof across>) {
   }
   // Footnotes (specs/decisions, "Notes as callouts or footnotes") are listed below the content, above the footnote of specs/decisions, "Curation stays with the agent".
   const listTop = ceil4(y + FRAME.noteGap);
-  // A note is a footnote where the agent says so (specs/decisions, "A note is what the agent states").
+  // A note is a footnote where the agent says so (specs/decisions, "Notes as callouts or footnotes").
   const footnotes = new Set((d.notes ?? []).filter((x) => x.footnote === true).map((x) => x.on));
   const listH = withText ? footnotesHeight(d, footnotes, textW, m, T) : 0;
   if (listH > 0) {

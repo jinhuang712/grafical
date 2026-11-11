@@ -161,7 +161,7 @@ export function makeContext(before: Diagram, after: Diagram): Ctx {
     (a.notes ?? []).map((x) => x.on),
   );
 
-  // Texts (specs/decisions, "A text sits in a cell, at a side of the picture or at its foot") keep creation order the way notes do: the
+  // Texts (specs/decisions, "A text is the picture's own words, and a note is words about one object") keep creation order the way notes do: the
   // longest start of the texts that stay as they are keeps its entry, and every other text goes now and is said again once
   // the layers and nodes have their places. A kept text whose layer goes waits at the foot.
   const bTexts = b.texts ?? [];

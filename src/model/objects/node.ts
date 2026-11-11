@@ -80,7 +80,7 @@ export interface DiagramNode extends Own<"node"> {
   up?: number;
   left?: number;
   right?: number;
-  /** Layout only, never in a file: a text of a cell, laid out as a node of this box (specs/decisions, "A text sits in a cell, at a side of the picture or at its foot"). */
+  /** Layout only, never in a file: a text of a cell, laid out as a node of this box (specs/decisions, "A text is the picture's own words, and a note is words about one object"). */
   box?: { w: number; h: number };
 }
 

@@ -1,7 +1,7 @@
-// Texts (specs/decisions, "A text sits in a cell, at a side of the picture or at its foot", "A text is the picture's own words, and a note is words about one
-// object"): words of the picture's own, 12 px in the colour of a group's label, with no box unless the agent gave a fill or a
-// border. A text in a cell takes room as a node does, so the placement treats it as a node of the box its words need; a text at
-// a side or at the foot is placed around the drawing by the layout.
+// Texts (specs/decisions, "A text is the picture's own words, and a note is words about one object"): words of the
+// picture's own, 12 px in the colour of a group's label, with no box unless the agent gave a fill or a border. A text
+// in a cell takes room as a node does, so the placement treats it as a node of the box its words need; a text at a side
+// or at the foot is placed around the drawing by the layout.
 
 import type { Diagram } from "../../model/objects/diagram.ts";
 import { members } from "../../model/objects/layer.ts";

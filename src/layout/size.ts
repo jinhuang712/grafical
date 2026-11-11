@@ -194,7 +194,7 @@ const ceilTo = (x: number, step: number) => Math.ceil(x / step - 1e-9) * step;
  * multiple of its size"). A dot and a choice keep their one size. The node must be sized (withSizes).
  */
 export function boxOf(n: DiagramNode): { w: number; h: number } {
-  // A text in a cell is laid out as a node of the box its words need (specs/decisions, "A text sits in a cell, at a side of the picture or at its foot").
+  // A text in a cell is laid out as a node of the box its words need (specs/decisions, "A text is the picture's own words, and a note is words about one object").
   if (n.box !== undefined) return n.box;
   const box = nodeBox(n.kind, n.size ?? "m");
   if (isDot(n.kind)) return box;

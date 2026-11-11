@@ -88,9 +88,7 @@ Only decisions in force are kept, and git keeps the rest. A decision that anothe
 - [067. An agent sets a label's breaks and its alignment](067-an-agent-sets-a-label-s-breaks-and-its-alignment.md) (2026-11-06)
 - [084. A region's label sits at a fraction of a side](084-a-region-s-label-sits-at-a-fraction-of-a-side.md) (2026-11-06)
 - [030. Notes as callouts or footnotes](030-notes-as-callouts-or-footnotes.md) (2026-10-14)
-- [064. A note is what the agent states](064-a-note-is-what-the-agent-states.md) (2026-10-17)
 - [131. A text is the picture's own words, and a note is words about one object](131-a-text-is-the-picture-s-own-words-and-a-note-is-words-about-one-object.md) (2026-11-11)
-- [130. A text sits in a cell, at a side of the picture or at its foot](130-a-text-sits-in-a-cell-at-a-side-of-the-picture-or-at-its-foot.md) (2026-11-11)
 
 ## Looks
 

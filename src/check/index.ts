@@ -90,7 +90,7 @@ function checkLaneLabels(scene: Scene, out: Found[]): void {
   }
 }
 
-/** What takes room in the drawing as a node does: the nodes, and the texts (specs/decisions, "A text sits in a cell, at a side of the picture or at its foot"). */
+/** What takes room in the drawing as a node does: the nodes, and the texts (specs/decisions, "A text is the picture's own words, and a note is words about one object"). */
 function solidsOf(scene: Scene): { id: string; rect: Rect }[] {
   return [
     ...scene.nodes.map((n) => ({ id: n.id, rect: n.rect })),

@@ -1,5 +1,5 @@
-// Texts through the command line (specs/decisions, "A text sits in a cell, at a side of the picture or at its foot", "A text is the picture's own words, and a note is
-// words about one object"): `text --set`, `--move` and `--remove`, a place stated as a fact, and the refusals that name their commands.
+// Texts through the command line (specs/decisions, "A text is the picture's own words, and a note is words about one
+// object"): `text --set`, `--move` and `--remove`, a place stated as a fact, and the refusals that name their commands.
 
 import { spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";

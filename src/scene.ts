@@ -163,15 +163,15 @@ export interface SceneNote {
   key?: SceneBadge;
   /**
    * true: a card with no place beside its target clear of everything else, drawn at the first
-   * place anyway; the write is refused (specs/decisions, "A note is what the agent states").
+   * place anyway; the write is refused (specs/decisions, "Notes as callouts or footnotes").
    */
   blocked?: true;
 }
 
 /**
- * A text (specs/decisions, "A text sits in a cell, at a side of the picture or at its foot", "A text is the picture's own words, and a note is words about one
- * object"): words alone, or with a box of its own when it holds a fill or a border. A text in a cell takes room as a node does, but is
- * no node of the scene: no edge ends at it.
+ * A text (specs/decisions, "A text is the picture's own words, and a note is words about one object"): words alone, or
+ * with a box of its own when it holds a fill or a border. A text in a cell takes room as a node does, but is no node of
+ * the scene: no edge ends at it.
  */
 export interface SceneText {
   id: string;

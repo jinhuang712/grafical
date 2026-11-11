@@ -29,7 +29,7 @@ export function measure(c: StageInput) {
   // Column lanes keep each layer in lane order (specs/decisions, "Lanes run one way"); a file edited by hand may not.
   orderByLanes(stepped);
   orderByColumns(stepped);
-  // A text in a cell takes room as a node does (specs/decisions, "A text sits in a cell, at a side of the picture or at its foot").
+  // A text in a cell takes room as a node does (specs/decisions, "A text is the picture's own words, and a note is words about one object").
   const sized = withCellTexts(stepped, (t) => {
     const box = measureText(stepped, t, m, T);
     return { w: box.w, h: box.h };

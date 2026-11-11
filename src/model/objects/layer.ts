@@ -36,7 +36,7 @@ export interface Layer extends Own<"layer"> {
   /** Ordered: list order is the order within the layer. */
   nodes: DiagramNode[];
   /**
-   * The ids of its members in order across, nodes and texts both, kept only while a text sits in the layer (specs/decisions, "A text sits in a cell, at a side of the picture or at its foot",
+   * The ids of its members in order across, nodes and texts both, kept only while a text sits in the layer (specs/decisions, "A text is the picture's own words, and a note is words about one object",
    * specs/grafical-file.md, "Position as a relation"). Its nodes run in the order of `nodes`.
    */
   order?: string[];
@@ -187,7 +187,7 @@ export function readLayers(
     named(r, id, o);
     along(r, id, o);
     const items = orders.get(id) ?? [];
-    // A text in a cell is a member of the order too (specs/decisions, "A text sits in a cell, at a side of the picture or at its foot").
+    // A text in a cell is a member of the order too (specs/decisions, "A text is the picture's own words, and a note is words about one object").
     if (items.some((n) => textBlocks.has(n))) o.order = items;
     o.nodes = items
       .filter((n) => !textBlocks.has(n))

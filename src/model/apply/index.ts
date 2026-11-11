@@ -209,7 +209,7 @@ function write(diagram: Diagram | null, op: Op, i: number): ApplyResult {
   touch(s, ...orderByLanes(s.d));
   // Columns keep each layer in column order (specs/decisions, "Columns beside layers").
   touch(s, ...orderByColumns(s.d));
-  // Each layer's order lists its nodes and the texts in its cells (specs/decisions, "A text sits in a cell, at a side of the picture or at its foot").
+  // Each layer's order lists its nodes and the texts in its cells (specs/decisions, "A text is the picture's own words, and a note is words about one object").
   syncOrders(s.d);
   return checked(s.d, s.changed, i);
 }
