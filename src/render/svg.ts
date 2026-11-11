@@ -540,6 +540,8 @@ export function renderSvg(scene: Scene): string {
       ...texts(x.label, x.look?.color ?? P.text.laneLabel),
     );
   }
+  // A column's heading is text alone, in a lane's label colour (specs/decisions, "A column may carry a heading").
+  for (const h of scene.headings ?? []) out.push(...texts(h.label, P.text.laneLabel));
   const bp = P.band;
   // A layer in a node's look takes a service node's paint and a node's label colour (specs/decisions, "A layer with no node as one bar").
   for (const b of scene.bands ?? []) {

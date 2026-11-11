@@ -44,8 +44,8 @@ Features
 │   ├── ✅ F2.1: Placing every node [must have] — grafical gives every node its place
 │   ├── ✅ F2.2: Layers and order [must have] — a node's layer and its place in it
 │   ├── ✅ F2.3: Alignment [better to have] — one node above or below another
-│   ├── 🚧 F2.4: Columns [better to have] — a second placement fact beside layers (headings not built)
-│   │   └── ⬜ F2.4.1: Column headings [better to have] — a label above a column
+│   ├── ✅ F2.4: Columns [better to have] — a second placement fact beside layers
+│   │   └── ✅ F2.4.1: Column headings [better to have] — a label above a column
 │   ├── 🚧 F2.5: Steps from another node [better to have] — a node some cells from another (offsets not built)
 │   │   └── ⬜ F2.5.1: Offsets [better to have] — a node a fraction of a cell off the grid
 │   ├── ✅ F2.6: Spacing [better to have] — margins and gaps set on an object or in its styles
@@ -76,7 +76,7 @@ Features
 │   ├── ⬜ F4.5: Brand fonts [better to have] — a team's own typeface
 │   ├── 🚧 F4.6: Label text [better to have] — breaks and alignment (titles of regions one line, and bold or monospace text not built)
 │   │   └── ⬜ F4.6.1: Bold and monospace [better to have] — part of a label set apart
-│   ├── 🚧 F4.7: Region labels [better to have] — where any region's label sits (a column has no label)
+│   ├── ✅ F4.7: Region labels [better to have] — where any region's label sits
 │   └── 🚧 F4.8: Label looks [better to have] — a label's background, border and color (an edge's label only)
 ├── 🚧 F5: Checking — how an agent knows it came out right (show of one object gives only its own values)
 │   ├── 🚧 F5.1: Show [must have] — the diagram as facts (show of one object gives only its own values)

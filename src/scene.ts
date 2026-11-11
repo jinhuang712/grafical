@@ -111,6 +111,13 @@ export interface SceneLane {
   label: PlacedText;
 }
 
+/** A column's heading above the first layer (specs/decisions, "A column may carry a heading"): text only. */
+export interface SceneHeading {
+  /** The column's id. */
+  id: string;
+  label: PlacedText;
+}
+
 /**
  * A wall (specs/decisions, "Walls as space"): the empty space it keeps between its sides, as long as the sides
  * need. A labelled wall draws a dashed edge through the middle, the label above it.
@@ -247,6 +254,8 @@ export interface Scene {
   /** Layers an edge ends at, drawn behind the groups. Absent when there are none. */
   bands?: SceneBand[];
   lanes?: SceneLane[];
+  /** The headings of the columns that carry one, above the first layer. Absent when there are none. */
+  headings?: SceneHeading[];
   /** Walls (specs/decisions, "Walls as space"), drawn over the groups and under the edges. Absent when there are none. */
   walls?: SceneWall[];
   /** Notes (specs/decisions, "Notes as callouts or footnotes"), drawn over everything but the edges' arrowheads. Absent when there are none. */

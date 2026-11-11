@@ -235,7 +235,7 @@ describe('groups inside groups on the command line (specs/decisions, "Every laye
     const blocked = run("label", "set", f, "vpc", "--at", "0.5", "--side", "bottom");
     expect(blocked.code).not.toBe(0);
     expect(blocked.out).toContain(
-      "  DEFECT title-blocked\n    description: An edge runs where the group's title sits, and no edge moves for a title.\n",
+      "  DEFECT title-blocked\n    description: An edge runs where a region's title sits, and no edge moves for a title.\n",
     );
     expect(blocked.out).toContain(
       "    detail:\n      owner: agent\n      group: vpc\n      edge: db-backup\n      place: 0.5 bottom inside\n      clear: 0.5 top inside, ",

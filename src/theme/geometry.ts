@@ -197,6 +197,14 @@ export const LANE = {
   lineClear: 8,
 };
 
+/** A column's heading (specs/decisions, "A column may carry a heading"). */
+export const HEADING = {
+  /** Space between the heading row and what lies below it. */
+  gap: 16,
+  /** How near an edge may come to a heading before the write is refused. */
+  clear: 6,
+};
+
 /** System nodes (specs/decisions, "Layers unseen, groups as systems"). */
 export const GROUP = {
   /** Space between a group's border and its members, left, right and below. */

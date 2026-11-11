@@ -289,7 +289,11 @@ const VERBS: Verb[] = [
     own: "column",
     about: "make columns, or change them; nodes follow one with node --set --column",
     args: [IDS("the columns, comma-separated")],
-    flags: [STYLE, ...place("column", "of the columns, for a new one (last by default)")],
+    flags: [
+      ["--label <text>", "a heading above its first layer; - clears it"],
+      STYLE,
+      ...place("column", "of the columns, for a new one (last by default)"),
+    ],
   },
   {
     noun: "column",

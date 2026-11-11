@@ -2726,6 +2726,13 @@ const columnSet: Run<"column.set"> = (s, op, i) => {
       const errors = styleOf(s, column, id, op.style, i);
       if (errors.length > 0) return errors;
     }
+    if (op.label !== undefined) {
+      if (op.label === RESET) {
+        delete column.label;
+        delete column.labelAt;
+      } else column.label = op.label;
+      touch(s, id);
+    }
     ownOf(s, "column", column, id, op);
   }
   return [];
@@ -2888,9 +2895,11 @@ const labelSet: Run<"label.set"> = (s, op, i) => {
       return [badValue(field, op.side ?? op.place ?? "", ["a group's label"], i)];
     }
     // Where a layer's or a lane's label sits along its head.
-    const held = lane ?? layer;
+    const held = lane ?? layer ?? d.columns?.find((x) => x.id === id);
     if (held === undefined) {
-      return [badValue("at", op.at ?? "", ["a group's, a layer's or a lane's label"], i)];
+      return [
+        badValue("at", op.at ?? "", ["a group's, a layer's, a lane's or a column's label"], i),
+      ];
     }
     if (!labelled(held)) return [badValue("id", id, ["a layer with a label"], i)];
     if (op.at === RESET) delete held.labelAt;

@@ -222,7 +222,7 @@ const SPECS = {
   "lane.set": many(ID, { label: TEXT, style: STYLE, like: LIKE_NODE, ...own("lane") }),
   "lane.move": many(ID, PLACE),
   "lane.remove": many(ID, {}),
-  "column.set": many(ID, { style: STYLE, ...own("column"), ...PLACE }),
+  "column.set": many(ID, { label: resettable(text), style: STYLE, ...own("column"), ...PLACE }),
   "column.move": many(ID, PLACE),
   "column.remove": many(ID, {}),
   "wall.set": many(ID, {

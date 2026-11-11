@@ -74,7 +74,7 @@ An aligned node joins its target's column, so it sits directly above or below it
 
 ## Columns
 
-A column is a fact the agent states beside layers, and nothing is drawn for it. It is an order that holds in every layer: every node of a column lies left of every node of the next column, with at least the `column-gap` between them. Every write puts each layer in column order. A node in no column takes the rank of the node left of it, or comes first when nothing is left of it. An order that another fact contradicts is refused as `column-order`.
+A column is a fact the agent states beside layers, and only its heading is drawn. It is an order that holds in every layer: every node of a column lies left of every node of the next column, with at least the `column-gap` between them. Every write puts each layer in column order. A node in no column takes the rank of the node left of it, or comes first when nothing is left of it. An order that another fact contradicts is refused as `column-order`.
 
 ## Lanes
 
@@ -138,6 +138,7 @@ Once routing has said how many rows of tracks each gutter holds, every layer's y
 
 ```text
 title and subtitle, then 28 px
+the column headings, when one has a label, then 16 px
 for each layer:
   lane tops, group heads and band heads that start here
   the layer itself

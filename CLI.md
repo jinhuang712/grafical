@@ -247,12 +247,11 @@ A layer or a node lies in a lane with `layer --set --lane` or `node --set --lane
 
 | Flag | Means | Default |
 |---|---|---|
+| `--label <text>` | a heading above the first layer | — |
 | `--style <styles>` | the styles it marks | — |
 | `--first` · `--last` · `--before <column>` · `--after <column>` | the place of a new column | last |
 
-A node follows a column with `node --set --column`.
-
-**Status of its planned flags:** ⬜ `--set` with `--label`.
+A node follows a column with `node --set --column`, and `label --set --at` moves a heading along its column.
 
 **Called by:** both
 
@@ -336,7 +335,7 @@ A label is named by its owner, and its text is the owner's `--label`.
 |---|---|---|
 | `--style <styles>` | the styles an edge's label marks | — |
 | `--align <align>` | `left` · `center` · `right` | `center` |
-| `--at <at>` | where a region's label sits along its side, from 0 to 1 | the engine's |
+| `--at <at>` | where a region's label sits along its side or a column's heading along its column, from 0 to 1 | the engine's |
 | `--side <side>` · `--place <place>` | a group's label on `top` · `bottom` · `left` · `right`, `inside` · `outside` | — |
 | `--seat <seat>` | `on` · `beside`, for an edge's label | `on` |
 

@@ -39,6 +39,7 @@ import type {
   SceneBand,
   SceneEdge,
   SceneGroup,
+  SceneHeading,
   SceneLane,
   SceneLayer,
   SceneLegendItem,
@@ -46,7 +47,18 @@ import type {
   SceneWall,
 } from "../scene.ts";
 import type { Line, Measurer } from "../text/types.ts";
-import { BAND, BAR, FRAME, GROUP, LANE, MARK_STEP, ROUTE, STEP, WALL } from "../theme/geometry.ts";
+import {
+  BAND,
+  BAR,
+  FRAME,
+  GROUP,
+  HEADING,
+  LANE,
+  MARK_STEP,
+  ROUTE,
+  STEP,
+  WALL,
+} from "../theme/geometry.ts";
 import { edgeStyle, edgeWidth, hasHead, type Paint, strokeLook } from "../theme/paint.ts";
 import { isDot, textTop } from "../theme/shapes.ts";
 import { DEFAULT_THEME, type TypeRamp, themeOf } from "../theme/themes.ts";
@@ -1375,6 +1387,31 @@ function compute(facts: Diagram, m: Measurer, withText: boolean): { scene: Scene
   const gutterTops: number[] = [];
   const endPads: number[] = [];
   let y = ceil4(headBottom + FRAME.titleGap);
+  // Column headings (specs/decisions, "A column may carry a heading"): one row above the first layer, below the title
+  // block and above any head that starts there. Each is centred across its column's span and wraps at its width.
+  const spans = new Map<string, { x0: number; x1: number }>();
+  for (const l of layers) {
+    for (const n of l.nodes) {
+      const c = n.node.column;
+      if (c === undefined) continue;
+      const s = spans.get(c);
+      if (s === undefined) spans.set(c, { x0: n.x, x1: n.x + n.w });
+      else spans.set(c, { x0: Math.min(s.x0, n.x), x1: Math.max(s.x1, n.x + n.w) });
+    }
+  }
+  const headed = (d.columns ?? []).flatMap((c) => {
+    const s = spans.get(c.id);
+    return c.label === undefined || s === undefined
+      ? []
+      : [{ id: c.id, text: c.label, at: c.labelAt, ...s }];
+  });
+  const headLines = headed.map((h) =>
+    withText ? m.wrap(h.text, laneStyle, h.x1 - h.x0 - 2 * LANE.labelInset) : [],
+  );
+  const headingTop = y;
+  if (headed.length > 0) {
+    y += Math.max(1, ...headLines.map((ls) => ls.length)) * laneLh + HEADING.gap;
+  }
   const colLaneRoom = colLanes.reduce((m, x) => widestMargin(m, region(x.id)), NO_MARGIN);
   y += colLanes.length > 0 ? colLaneRoom.top : region(laneAt(0)).top;
   const lanesTop = y;
@@ -1653,6 +1690,17 @@ function compute(facts: Diagram, m: Measurer, withText: boolean): { scene: Scene
       label: laneLabel(l.id, colLines[k] ?? [], cx - laneRoom / 2, laneRoom, lanesTop, "center"),
     });
   });
+  const sceneHeadings: SceneHeading[] = headed.map((h, k) => {
+    const w = h.x1 - h.x0;
+    const along = h.at ?? 0.5;
+    const x = centre + h.x0 + along * w;
+    return {
+      id: h.id,
+      label: withText
+        ? placeLines("lane-label", headLines[k] ?? [], x, headingTop, along, m, T)
+        : empty("lane-label", x, headingTop),
+    };
+  });
   const boxOf = new Map<string, Rect>();
   for (const g of sceneGroups) boxOf.set(g.id, g.rect);
   for (const b of sceneBands) boxOf.set(b.id, b.rect);
@@ -1706,6 +1754,7 @@ function compute(facts: Diagram, m: Measurer, withText: boolean): { scene: Scene
     ...sceneGroups.flatMap((g) => [g.label.bbox, ...(g.sublabel ? [g.sublabel.bbox] : [])]),
     ...sceneBands.flatMap((b) => (b.label === undefined ? [] : [b.label.bbox])),
     ...sceneLanes.map((x) => x.head),
+    ...sceneHeadings.map((h) => h.label.bbox),
   ];
   const solid: Rect[] = [...sceneNodes.map((n) => n.rect), ...captions];
   const clearOf = (id: string) => (r: Rect) => {
@@ -2096,6 +2145,7 @@ function compute(facts: Diagram, m: Measurer, withText: boolean): { scene: Scene
             ),
             ...sceneWalls.flatMap((x) => [x.rect, ...(x.label ? [x.label.bbox] : [])]),
             ...sceneLanes.map((x) => x.head),
+            ...sceneHeadings.map((h) => h.label.bbox),
             ...legend.flatMap((it) => [it.label.bbox, ...(it.mark ? [it.mark.rect] : [])]),
             title.bbox,
             ...(subtitle ? [subtitle.bbox] : []),
@@ -2134,6 +2184,7 @@ function compute(facts: Diagram, m: Measurer, withText: boolean): { scene: Scene
   if (theme !== DEFAULT_THEME) scene.paint = theme.paint;
   if (sceneBands.length > 0) scene.bands = sceneBands;
   if (sceneLanes.length > 0) scene.lanes = sceneLanes;
+  if (sceneHeadings.length > 0) scene.headings = sceneHeadings;
   if (sceneWalls.length > 0) scene.walls = sceneWalls;
   if (placedNotes.length > 0) scene.notes = placedNotes;
   return { scene: roundScene(scene), centre };
@@ -2229,6 +2280,9 @@ function roundScene(s: Scene): Scene {
       label: roundText(x.label),
       ...(x.look === undefined ? {} : { look: x.look }),
     }));
+  }
+  if (s.headings !== undefined) {
+    out.headings = s.headings.map((h) => ({ id: h.id, label: roundText(h.label) }));
   }
   if (s.notes !== undefined) {
     const pt = (p: Point) => ({ x: round2(p.x), y: round2(p.y) });

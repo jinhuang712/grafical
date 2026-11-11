@@ -370,7 +370,15 @@ export const diagramSchema = z.strictObject({
   groups: z.array(groupSchema).default([]),
   lanes: z.array(laneSchema).default([]),
   columns: z
-    .array(z.strictObject({ id: nodeId, ...ownFields("column"), style: styleNames }))
+    .array(
+      z.strictObject({
+        id: nodeId,
+        label: text.optional(),
+        labelAt: z.number().min(0).max(1).optional(),
+        ...ownFields("column"),
+        style: styleNames,
+      }),
+    )
     .default([]),
   walls: z.array(wallSchema).default([]),
   notes: z
@@ -534,6 +542,8 @@ function build(p: Parsed): Diagram {
   if (p.columns.length > 0) {
     d.columns = p.columns.map((x) => {
       const column: NonNullable<Diagram["columns"]>[number] = { id: x.id };
+      if (x.label !== undefined) column.label = x.label;
+      if (x.labelAt !== undefined) column.labelAt = x.labelAt;
       copyOwn("column", x, column);
       if (x.style !== undefined) column.style = [...x.style];
       return column;

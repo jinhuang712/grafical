@@ -489,7 +489,7 @@ one block.`,
   "column set": {
     about: `Make columns, or change them: guides that nodes follow beside their layers. Every
 node of a column sits left of every node of the next column, in every layer. Nothing
-is drawn. A node follows one with node set --column.`,
+is drawn but a heading, when one is set. A node follows one with node set --column.`,
     after: `
 When to use:
   - When a diagram has sides: requests on the left and processing on the
@@ -503,6 +503,9 @@ Good to know:
   - grafical keeps every layer in column order; a node in no column stays
     beside the node left of it.
   - A diagram has columns or lanes that run as columns, not both.
+  - --label puts a heading above the first layer, centred on the column and
+    wrapped to its width (label set --at moves it along the column). An edge
+    near it is refused as title-blocked.
 
 Example:
   grafical column set shop.grafical requests

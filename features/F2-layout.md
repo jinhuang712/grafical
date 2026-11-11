@@ -111,7 +111,7 @@ A node sits directly above or below a node in another layer.
 
 ## F2.4: Columns
 
-A second placement fact beside layers. Nothing is drawn: a column is a guide.
+A second placement fact beside layers. A column is a guide, and only its heading is drawn.
 
 - **Commands:** [`column`](../CLI.md#column)
 
@@ -139,9 +139,18 @@ A second placement fact beside layers. Nothing is drawn: a column is a guide.
 
 A column may carry a heading above its first layer, such as a quarter.
 
-- **Commands:** [`column`](../CLI.md#column)
+- **Commands:**
+  - [`column`](../CLI.md#column)
+  - [`label`](../CLI.md#label)
 
-- An edge that comes near a heading refuses the write.
+- `column --set --label` sets the heading, and `-` clears it.
+- The headings share one row above the first layer, below the title and above every head that starts there.
+- A heading is text alone, centred on its column's nodes in every layer.
+  - It wraps at their width less 24 px, and a break the agent states holds.
+  - `label --set --at` moves it along the column, as a layer's label moves along its head.
+  - A column with no node draws no heading.
+- An edge within 6 px of a heading refuses the write as `title-blocked`.
+- A note or a step badge keeps clear of the headings, so a note with no other place is refused as `label-blocked`.
 
 - **Why:** [056. A column may carry a heading](../specs/decisions/056-a-column-may-carry-a-heading.md)
 

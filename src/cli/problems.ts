@@ -97,7 +97,7 @@ export const DESCRIPTIONS: Record<Code, string> = {
     "No route leaves or enters by the stated side, and no edge takes another side unasked.",
   "label-blocked":
     "A text has no place clear of the edges and nodes around it, and no edge moves for a text.",
-  "label-collision": "An edge's label lies on a node, an edge or another label.",
+  "label-collision": "A label or a heading lies on a node, an edge or another label.",
   "lane-gap":
     "A layer of no lane lies between layers of one lane, and a lane's layers are neighbours.",
   "lane-mixed": "The lanes hold layers and nodes, and lanes run one way: as layers or as columns.",
@@ -149,7 +149,7 @@ export const DESCRIPTIONS: Record<Code, string> = {
   "style-not-found": "No stylesheet is there.",
   "text-crossing": "An edge runs across a text.",
   "tight-edges": "Two edges run side by side less than 12 px apart for more than 100 px.",
-  "title-blocked": "An edge runs where the group's title sits, and no edge moves for a title.",
+  "title-blocked": "An edge runs where a region's title sits, and no edge moves for a title.",
   "unknown-column": "No column has the id.",
   "unknown-command": "No command has the name.",
   "unknown-edge": "No edge has the id.",
@@ -324,7 +324,10 @@ export const NEXT: Record<Code, Next | Readonly<Record<string, Next>>> = {
   "style-not-found": ["diagram set"],
   "text-crossing": [],
   "tight-edges": ["layer move", "node move"],
-  "title-blocked": ["node move", "edge remove", "label set"],
+  "title-blocked": {
+    group: ["node move", "edge remove", "label set"],
+    column: ["node move", "edge remove", "column set", "label set"],
+  },
   "unknown-column": ["column set"],
   "unknown-command": [],
   "unknown-edge": ["edge set"],
@@ -363,6 +366,9 @@ export function variantOf(
       return facts.edge === undefined ? "look" : "edge";
     case "placed-elsewhere":
       return facts.node !== undefined ? "node" : facts.layer !== undefined ? "layer" : "column";
+    case "title-blocked":
+      // A group's title, or a column's heading.
+      return of === "column" ? "column" : "group";
     case "unknown-weight":
       return facts.edge !== undefined || facts.edges !== undefined ? "edge" : "legend";
     case "conflicting-position":

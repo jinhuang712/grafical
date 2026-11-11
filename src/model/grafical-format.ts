@@ -259,6 +259,10 @@ export function writeGrafical(d: Diagram): string {
     const none = undefined;
     blocks.push(label(l.id, l.id, l.label, none, none, none, l.labelAlign, l.labelAt));
   }
+  for (const c of d.columns ?? []) {
+    if (c.label === undefined) continue;
+    blocks.push(label(c.id, c.id, c.label, undefined, undefined, undefined, undefined, c.labelAt));
+  }
   for (const w of d.walls ?? []) {
     if (w.label === undefined) continue;
     blocks.push(label(w.id, w.id, w.label, undefined, undefined, undefined, w.labelAlign));
@@ -705,6 +709,8 @@ export function parseGrafical(text: string): Record<string, unknown> | OpError[]
     const o: Record<string, unknown> = { id: b.id };
     takeOwn(b, "column", o);
     styles(b, o);
+    named(b.id as string, o);
+    along(b.id as string, o);
     return o;
   });
   out.walls = of("wall").map((b) => {

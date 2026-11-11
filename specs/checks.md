@@ -22,7 +22,7 @@ The defects the agent owns:
 - `missing-glyph`: a character neither bundled font can draw.
 - `mark-covers`: a mark that covers text or another node.
 - `wall-crossed`: an edge through a wall that does not allow it.
-- `title-blocked`: a group's label that an edge comes near.
+- `title-blocked`: a group's label or a column's heading that an edge comes near.
 - `side-blocked`: a stated side that no route takes.
 - `label-blocked`: a text with no clear place: an edge's label · a step's badge · a wall's label · a note's card.
 
@@ -31,7 +31,7 @@ The defects the engine owns:
 - `node-overlap`: nodes that overlap.
 - `edge-through-node`: an edge through a node.
 - `group-intruder`: a node inside a group it is not in.
-- `label-collision`: text that touches other text.
+- `label-collision`: text that touches other text, a column's heading included.
 - `step-collision`: a badge that touches anything.
 - `text-crossing`: an edge across text.
 - `edge-overlap`: two edges that share a run of 8 px or more, so a reader cannot tell them apart.
@@ -57,6 +57,7 @@ Where drawing would hide something a reader needs, the write is refused as a def
   - It names the target and the edges and nodes in the way.
   - Its `next` is `node --move` · `note --set` · `note --remove`.
 - A group's label that an edge comes near is `title-blocked`, naming the group and the edges.
+  - So is a column's heading, naming the column and the edges, with `next` as `node --move` · `edge --remove` · `column --set` · `label --set`.
   - It also lists as `clear` the other places where no edge would come near, each found by laying the diagram out again.
   - Checking whether the file already had the problem leaves `clear` out, since each place takes a layout.
   - Its `next` is `node --move` · `edge --remove` · `label --set`.

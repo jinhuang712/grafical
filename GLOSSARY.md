@@ -25,7 +25,7 @@ The words grafical uses, one name for each thing. Each entry gives the meaning, 
   - All lanes of a diagram run one way, as layers or as columns.
   - Lost name: *swimlane*.
 - **Column:** a second placement fact beside layers.
-  - Nothing is drawn for it.
+  - Only its heading is drawn, when it has one.
 - **Wall:** empty space between two parts of the picture.
   - Edges cross it only where it allows.
 - **Note:** a short text attached to a node, an edge or a group.

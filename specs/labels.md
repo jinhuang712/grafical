@@ -1,6 +1,6 @@
 # Text placement
 
-Text placement seats every piece of text that is not inside a node: the labels of edges, the badges of numbered steps, group titles, notes, the labels of walls, bands, bars and lanes, and the legend. It never moves a node, and apart from a band's label it never moves an edge. Where a text has no clear place, the write is refused, so that the agent changes the facts instead of the picture hiding something. It lives in `src/layout/`.
+Text placement seats every piece of text that is not inside a node: the labels of edges, the badges of numbered steps, group titles, column headings, notes, the labels of walls, bands, bars and lanes, and the legend. It never moves a node, and apart from a band's label it never moves an edge. Where a text has no clear place, the write is refused, so that the agent changes the facts instead of the picture hiding something. It lives in `src/layout/`.
 
 ## How a text finds its place
 
@@ -23,7 +23,7 @@ with the column grid    the labels of edges between neighbours, in the gaps made
 before the edges        each band's label, which the edges keep clear of
 while routing           the labels of edges in gutters, as each gutter is filled
 after routing           bar labels and the legend
-once layers have their y  lane labels, group titles, labels of routes cut at a container,
+once layers have their y  column headings, lane labels, group titles, labels of routes cut at a container,
                         wall labels, step badges, then notes
 ```
 
@@ -96,6 +96,10 @@ A title never wraps, and its sublabel follows it 10 px apart, within the same cl
 Without a stated place, the title is seated in the head once the edges are drawn. It tries every seat from 16 px in on the left to 16 px in on the right, in 4 px steps, and takes the leftmost one that no edge comes within 6 px of and no edge label overlaps. When none is clear, it sits at the leftmost seat.
 
 Wherever the title sits, an edge within 6 px of it is the agent's defect `title-blocked`.
+
+## Column headings
+
+A column's heading sits in one row above the first layer, which placement makes as tall as the tallest heading. It is centred on its column's nodes across every layer, or at the agent's fraction along them, and wraps at their width less 24 px. No node or edge moves for it. An edge within 6 px of it is the agent's defect `title-blocked`, and notes and step badges keep clear of it.
 
 ## Notes
 

@@ -876,14 +876,20 @@ function diffOps(before: Diagram | null, after: Diagram): Op[] {
   if (groupLeave.length > 0) inGroup(groupLeave, RESET);
   if (laneLeave.length > 0) inLane(laneLeave, RESET);
   // A column is made once the lanes that ran as columns are left: a diagram has one or the other.
-  for (const c of a.columns ?? [])
+  for (const c of a.columns ?? []) {
     if (!keptColumns.has(c.id))
       ops.push({
         op: "column.set",
         ids: [c.id],
+        ...(c.label === undefined ? {} : { label: c.label }),
         ...styleFlag(c.style),
         ...ownFlags("column", undefined, c),
       });
+    else {
+      const was = (b.columns ?? []).find((y) => y.id === c.id)?.label;
+      if (was !== c.label) ops.push({ op: "column.set", ids: [c.id], label: str(c.label) });
+    }
+  }
   if (columnLeave.length > 0) ops.push({ op: "node.set", ids: columnLeave, column: RESET });
   for (const c of aColumns) {
     const members = columnJoin.get(c);
@@ -916,6 +922,12 @@ function diffOps(before: Diagram | null, after: Diagram): Op[] {
   // Where a layer's or a lane's label sits along its head, and how labels line up, before the edges come.
   for (const x of [...a.layers, ...(a.lanes ?? [])]) {
     const was = [...b.layers, ...(b.lanes ?? [])].find((y) => y.id === x.id)?.labelAt;
+    if (was !== x.labelAt) ops.push({ op: "label.set", ids: [x.id], at: str(x.labelAt) });
+  }
+  // A column's heading takes its fraction with its text, so one with no heading has none to say.
+  for (const x of a.columns ?? []) {
+    if (x.label === undefined) continue;
+    const was = (b.columns ?? []).find((y) => y.id === x.id)?.labelAt;
     if (was !== x.labelAt) ops.push({ op: "label.set", ids: [x.id], at: str(x.labelAt) });
   }
   const aligns = <T extends { id: string; labelAlign?: LabelAlign }>(was: T[], now: T[]) => {

@@ -182,9 +182,8 @@ A diagram, a group, a layer, a lane and a column are all regions, and each place
 - A label that would overlap anything is refused.
 - The side is `top` and the place `inside` unless the agent states them.
 - A title stops short of the legend, and at `bottom` it sits below the footnote.
-- A layer's and a lane's label run along their head, so they take a fraction and no side.
+- A layer's and a lane's label run along their head, and a column's heading along its column, so they take a fraction and no side.
 - A bar's label with an edge through its place is refused as `label-blocked`.
-- A column has no label until [F2.4.1: Column headings](F2-layout.md#f241-column-headings).
 - Without a fraction, the engine seats the label.
 
 - **Why:** [084. A region's label sits at a fraction of a side](../specs/decisions/084-a-region-s-label-sits-at-a-fraction-of-a-side.md)

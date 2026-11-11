@@ -86,7 +86,7 @@ Roadmap
 │   │   ├── ✅ Size multiples
 │   │   └── ✅ Emphasis as a style
 │   ├── 🟨 CP2.6: Regions — every region carries its label, a bar runs across a group and a group may be dashed
-│   │   ├── ⬜ Column headings
+│   │   ├── ✅ Column headings
 │   │   ├── ⬜ Bars across groups
 │   │   ├── ✅ Dashed group frames
 │   │   └── ✅ Stacked bars
@@ -591,7 +591,11 @@ Every region carries its label, bars run across a group and stack, and a group m
 
 **Tasks:**
 
-- ⬜ Column headings: A column carries a heading above its first layer.
+- ✅ Column headings: A column carries a heading above its first layer (2026-11-11).
+  - `column --set --label` sets it, and `label --set --at` moves it along the column.
+  - An edge near a heading is `title-blocked`, whose sentence now names a region's title.
+  - Notes and step badges keep clear of the headings, and the checker finds any text on one.
+  - No fixture and no fuzz seed has a heading, so none moved.
 - ⬜ Bars across groups: A bar crosses a group's node and overlaps no node or label.
 - ✅ Dashed group frames: A group may be drawn as a boundary with a dashed frame, as a C4 system boundary is (2026-11-11).
   - `group --set --type boundary` dashes the frame, and a group type of the diagram's own starts from `group` or `boundary`.
@@ -751,7 +755,7 @@ Every object and every label takes a look of its own.
 - ✅ Node looks: A node takes its colors from the styles it marks.
 - ✅ Edge looks: An edge takes its color from the styles it marks.
 - ✅ Container looks: A group or a lane takes its colors from the styles it marks.
-- ✅ Region labels: The label of a diagram · a group · a layer · a lane sits at a fraction, and a column's waits for Column headings.
+- ✅ Region labels: The label of a diagram · a group · a layer · a lane sits at a fraction, and a column's heading came with Column headings.
 - ✅ Label looks: An edge's label marks a style for its background, border and color.
 - 🟨 Label text: An agent breaks the label of a node · an edge · a lane · a note, and aligns that of a node · an edge · a wall · a lane.
   - The titles of regions are still one line, and the owner chose on 2026-11-11 that they break too.

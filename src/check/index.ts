@@ -18,7 +18,7 @@ import { wallAllows } from "../model/walls.ts";
 import { isEmoji } from "../render/marks.ts";
 import type { PlacedText, Rect, Scene, SceneBadge, SceneEdge, SceneNode } from "../scene.ts";
 import type { Measurer } from "../text/types.ts";
-import { GROUP, NOTE, ROUTE, WALL } from "../theme/geometry.ts";
+import { GROUP, HEADING, NOTE, ROUTE, WALL } from "../theme/geometry.ts";
 import { edgeStyle, hasHead, strokeLook } from "../theme/paint.ts";
 import { textInside } from "../theme/shapes.ts";
 import { PAINT, themeOf } from "../theme/themes.ts";
@@ -186,6 +186,7 @@ function checkLabelCollision(scene: Scene, out: Found[]): void {
       }
     }
   }
+  checkHeadingCollision(scene, out);
   for (let i = 0; i < labelled.length; i++) {
     for (let j = i + 1; j < labelled.length; j++) {
       const a = labelled[i] as SceneEdge & { label: PlacedText };
@@ -199,6 +200,63 @@ function checkLabelCollision(scene: Scene, out: Found[]): void {
       }
     }
   }
+}
+
+/**
+ * A column's heading lies on no node, no other text, no note's card or badge and no lane's head
+ * (specs/decisions, "A column may carry a heading"). The layout keeps every text it seats later clear of
+ * headings, so one that lies on another is the engine's. Edges near a heading are title-blocked.
+ */
+function checkHeadingCollision(scene: Scene, out: Found[]): void {
+  const headings = scene.headings ?? [];
+  if (headings.length === 0) return;
+  const others: { id: string; rect: Rect }[] = [];
+  for (const n of scene.nodes) others.push({ id: n.id, rect: n.rect });
+  for (const e of scene.edges) {
+    if (e.label && e.blocked === undefined) others.push({ id: e.id, rect: e.label.bbox });
+    if (e.step) {
+      const b = e.step;
+      others.push({ id: e.id, rect: { x: b.x - b.r, y: b.y - b.r, w: 2 * b.r, h: 2 * b.r } });
+    }
+  }
+  for (const g of scene.groups ?? []) {
+    others.push({ id: g.id, rect: g.label.bbox });
+    if (g.sublabel) others.push({ id: g.id, rect: g.sublabel.bbox });
+  }
+  for (const b of scene.bands ?? []) if (b.label) others.push({ id: b.id, rect: b.label.bbox });
+  for (const x of scene.lanes ?? []) others.push({ id: x.id, rect: x.head });
+  for (const w of scene.walls ?? [])
+    if (w.label && w.blocked !== true) others.push({ id: w.id, rect: w.label.bbox });
+  for (const x of scene.notes ?? []) {
+    others.push({ id: x.on, rect: x.card ?? x.text.bbox });
+    for (const b of [x.mark, x.key])
+      if (b)
+        others.push({ id: x.on, rect: { x: b.x - b.r, y: b.y - b.r, w: 2 * b.r, h: 2 * b.r } });
+  }
+  for (const [id, t] of [
+    ["subtitle", scene.subtitle],
+    ["note", scene.note],
+    ["title", scene.title],
+  ] as const)
+    if (t) others.push({ id, rect: t.bbox });
+  for (const [i, item] of (scene.legend ?? []).entries())
+    others.push({ id: `legend-${i}`, rect: item.label.bbox });
+  headings.forEach((h, i) => {
+    for (const o of others) {
+      if (rectsOverlap(h.label.bbox, o.rect)) {
+        out.push({ code: "label-collision", elements: [h.id, o.id], facts: { is: "heading" } });
+      }
+    }
+    for (const k of headings.slice(i + 1)) {
+      if (rectsOverlap(h.label.bbox, k.label.bbox)) {
+        out.push({
+          code: "label-collision",
+          elements: [h.id, k.id].sort(),
+          facts: { is: "heading" },
+        });
+      }
+    }
+  });
 }
 
 /** How near a step's badge may come to anything else before it touches it (specs/decisions, "Step badges ride the edge"). */
@@ -324,6 +382,7 @@ function checkTextCrossing(scene: Scene, out: Found[]): void {
   for (const b of scene.bands ?? [])
     if (b.label) targets.push({ id: b.id, is: "layer", text: b.label });
   for (const x of scene.lanes ?? []) targets.push({ id: x.id, is: "lane", text: x.label });
+  // A column's heading is the agent's too: an edge near it is title-blocked (checkTitles), so it is no target here.
   // A wall's label with no place along its wall is the agent's: label-blocked.
   for (const w of scene.walls ?? []) {
     if (w.label && w.blocked !== true) targets.push({ id: w.id, is: "wall", text: w.label });
@@ -692,6 +751,16 @@ export function acrossTitle(scene: Scene, id: string): string[] {
     .map((e) => e.id);
 }
 
+/** The edges within HEADING.clear of a column's heading, by id (specs/decisions, "A column may carry a heading"). */
+export function acrossHeading(scene: Scene, id: string): string[] {
+  const h = scene.headings?.find((x) => x.id === id);
+  if (h === undefined) return [];
+  const box = inset(h.label.bbox, -HEADING.clear);
+  return scene.edges
+    .filter((e) => segmentsOf(e.points).some((s) => segmentCrossesRect(s, box)))
+    .map((e) => e.id);
+}
+
 /**
  * A label at a place the agent stated moves no edge and no node, so an edge across it is the
  * agent's to fix: another place, or none (specs/decisions, "The agent states where a group's label sits").
@@ -704,6 +773,12 @@ function checkTitles(
   places: boolean,
   out: Found[],
 ): void {
+  // A column's heading moves no edge either: the agent moves a node, removes the edge, or sets the heading elsewhere.
+  for (const column of facts.columns ?? []) {
+    const acrossEdges = acrossHeading(scene, column.id);
+    if (acrossEdges.length === 0) continue;
+    out.push({ code: "title-blocked", elements: [column.id, ...acrossEdges], facts: {} });
+  }
   for (const group of facts.groups ?? []) {
     const place = group.titleAt;
     const acrossEdges = acrossTitle(scene, group.id);

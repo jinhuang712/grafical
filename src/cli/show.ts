@@ -136,8 +136,10 @@ export function showDiagram(d: Diagram): string {
     const members = d.layers.flatMap((l) =>
       l.nodes.filter((n) => n.column === c.id).map((n) => n.id),
     );
+    const label = c.label === undefined ? "" : ` ${JSON.stringify(c.label)}`;
+    const at = c.labelAt === undefined ? "" : ` label-at=${c.labelAt}`;
     lines.push(
-      `column ${c.id}${owned("column", c)}${styled(c)}: ${members.join(", ") || "(empty)"}`,
+      `column ${c.id}${label}${at}${owned("column", c)}${styled(c)}: ${members.join(", ") || "(empty)"}`,
     );
   }
   for (const w of d.walls ?? []) {
