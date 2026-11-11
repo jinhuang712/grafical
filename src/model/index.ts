@@ -83,3 +83,4 @@ export type { Wall } from "./objects/wall.ts";
 export * from "./ops.ts";
 export { checkIntegrity, validateDiagram } from "./schema.ts";
 export { closest, editDistance } from "./suggest.ts";
+export { flagOf, listOf, numberOf, RESET } from "./words.ts";

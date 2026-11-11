@@ -1,3 +1,6 @@
+// A text: its fields, its schema, its form in the .grafical file, its checks and the table of its operations.
+// Its operations run in apply/text.ts and its difference in diff/text.ts.
+
 import { z } from "zod";
 import type { OpError } from "../../errors.ts";
 import { barLayers } from "../ends.ts";

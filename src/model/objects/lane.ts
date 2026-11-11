@@ -1,3 +1,6 @@
+// A lane: its fields, its schema, its form in the .grafical file, its checks and the table of its operations.
+// Its operations run in apply/lane.ts and its difference in diff/lane.ts.
+
 import { z } from "zod";
 import type { OpError } from "../../errors.ts";
 import { nodeId, styleNames, text } from "../fields.ts";

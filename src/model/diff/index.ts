@@ -14,23 +14,23 @@
 
 import type { Diagram } from "../objects/diagram.ts";
 import type { Op } from "../ops.ts";
-import { columnsGo, columnsJoin, columnsSay } from "./columns.ts";
+import { columnsGo, columnsJoin, columnsSay } from "./column.ts";
 import { makeContext } from "./context.ts";
 import { diagramCreated, diagramSettings, diagramStyled } from "./diagram.ts";
-import { edgesCome, edgesGo } from "./edges.ts";
-import { groupsGo, groupsJoin, groupsLeave, groupsSay } from "./groups.ts";
-import { labelsSay } from "./labels.ts";
-import { lanesJoin, lanesLeave, lanesMove, lanesSay } from "./lanes.ts";
-import { layersGo, layersMove, layersSay } from "./layers.ts";
+import { edgesCome, edgesGo } from "./edge.ts";
+import { groupsGo, groupsJoin, groupsLeave, groupsSay } from "./group.ts";
+import { labelsSay } from "./label.ts";
+import { lanesJoin, lanesLeave, lanesMove, lanesSay } from "./lane.ts";
+import { layersGo, layersMove, layersSay } from "./layer.ts";
 import { legendGoes, legendSays } from "./legend.ts";
 import { likesSay } from "./like.ts";
 import { membersLeave, membersOf } from "./members.ts";
-import { alignsClear, nodesFacts, nodesGo, nodesPlace, nodesStep, nodesWait } from "./nodes.ts";
-import { notesCome, notesGo } from "./notes.ts";
-import { stylesGo, stylesKept, stylesOrder, stylesSet } from "./styles.ts";
-import { textsGo, textsSay } from "./texts.ts";
-import { typesGo, typesSet } from "./types.ts";
-import { wallsCome, wallsGo } from "./walls.ts";
+import { alignsClear, nodesFacts, nodesGo, nodesPlace, nodesStep, nodesWait } from "./node.ts";
+import { notesCome, notesGo } from "./note.ts";
+import { stylesGo, stylesKept, stylesOrder, stylesSet } from "./style.ts";
+import { textsGo, textsSay } from "./text.ts";
+import { typesGo, typesSet } from "./type.ts";
+import { wallsCome, wallsGo } from "./wall.ts";
 
 /** The commands that turn `before` into `after`. With no `before`, they build `after` from nothing. */
 function diffOps(before: Diagram | null, after: Diagram): Op[] {

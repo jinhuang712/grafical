@@ -1,3 +1,6 @@
+// A layer: its fields, its schema, its form in the .grafical file, its checks and the table of its operations.
+// Its operations run in apply/layer.ts and its difference in diff/layer.ts.
+
 import { z } from "zod";
 import { nodeId, styleNames, text } from "../fields.ts";
 import { list, type Read, styles, take, value } from "../file/read.ts";

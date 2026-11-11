@@ -3,7 +3,7 @@ import type { DiagramNode } from "../objects/node.ts";
 import { STEP_KEYS } from "../objects/node.ts";
 import { RESET } from "../words.ts";
 import type { Ctx } from "./context.ts";
-import { marksOf } from "./marks.ts";
+import { marksOf } from "./mark.ts";
 import { lcs, ownFlags, str, styleFlag } from "./shared.ts";
 
 export interface Placed {

@@ -1,3 +1,6 @@
+// A group: its fields, its schema, its form in the .grafical file, its checks and the table of its operations.
+// Its operations run in apply/group.ts and its difference in diff/group.ts.
+
 import { z } from "zod";
 import type { OpError } from "../../errors.ts";
 import { EDGE_SIDES, idSuffix, nodeId, styleNames, text } from "../fields.ts";

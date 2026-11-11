@@ -1,3 +1,6 @@
+// A mark: its fields, its schema, its form in the .grafical file, its checks and the table of its operations.
+// Its operations run in apply/mark.ts and its difference in diff/mark.ts.
+
 import { z } from "zod";
 import { text } from "../fields.ts";
 import { type Read, take, value } from "../file/read.ts";

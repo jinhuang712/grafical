@@ -1,3 +1,6 @@
+// The legend: its fields, its schema, its form in the .grafical file, its checks and the table of its operations.
+// Its operations run in apply/legend.ts and its difference in diff/legend.ts.
+
 import { z } from "zod";
 import type { Facts, OpError } from "../../errors.ts";
 import { WEIGHT_LEVEL, WEIGHT_MAX, WEIGHT_MIN } from "../../theme/paint.ts";

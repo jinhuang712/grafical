@@ -1,3 +1,6 @@
+// A column: its fields, its schema, its form in the .grafical file, its checks and the table of its operations.
+// Its operations run in apply/column.ts and its difference in diff/column.ts.
+
 import { z } from "zod";
 import type { OpError } from "../../errors.ts";
 import { nodeId, styleNames, text } from "../fields.ts";

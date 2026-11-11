@@ -8,9 +8,9 @@ import type { DiagramText } from "../objects/text.ts";
 import type { Wall } from "../objects/wall.ts";
 import type { Op } from "../ops.ts";
 import { entry } from "./legend.ts";
-import { nodesOf, type Placed } from "./nodes.ts";
+import { nodesOf, type Placed } from "./node.ts";
 import { keptStart, lcs, ownFlags } from "./shared.ts";
-import { sameWall } from "./walls.ts";
+import { sameWall } from "./wall.ts";
 
 /** What the diff keeps while it walks its steps: both sides, the sets of what stays, and what a step tells a later one. */
 export interface Ctx {

@@ -1,3 +1,6 @@
+// The diagram: its fields, its schema, its form in the .grafical file, its checks and the table of its operations.
+// Its operations run in apply/diagram.ts and its difference in diff/diagram.ts.
+
 import { z } from "zod";
 import type { OpError } from "../../errors.ts";
 import { STYLESHEET_SUFFIX, stylesheetProblem, THEMES } from "../../theme/themes.ts";

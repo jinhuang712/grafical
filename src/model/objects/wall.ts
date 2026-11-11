@@ -1,3 +1,6 @@
+// A wall: its fields, its schema, its form in the .grafical file, its checks and the table of its operations.
+// Its operations run in apply/wall.ts and its difference in diff/wall.ts.
+
 import { z } from "zod";
 import type { OpError } from "../../errors.ts";
 import { endNodes } from "../ends.ts";

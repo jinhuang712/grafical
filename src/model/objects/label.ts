@@ -1,3 +1,6 @@
+// A label: its fields, its schema, its form in the .grafical file, its checks and the table of its operations.
+// Its operations run in apply/label.ts and its difference in diff/label.ts.
+
 import { z } from "zod";
 import { EDGE_SIDES, type EdgeSide } from "../fields.ts";
 import { type Read, take, value } from "../file/read.ts";

@@ -1,3 +1,6 @@
+// A type: its fields, its schema, its form in the .grafical file, its checks and the table of its operations.
+// Its operations run in apply/type.ts and its difference in diff/type.ts.
+
 import { z } from "zod";
 import { nodeId } from "../fields.ts";
 import { type Block, type Read, take, value } from "../file/read.ts";

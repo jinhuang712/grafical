@@ -1,3 +1,6 @@
+// An edge: its fields, its schema, its form in the .grafical file, its checks and the table of its operations.
+// Its operations run in apply/edge.ts and its difference in diff/edge.ts.
+
 import { z } from "zod";
 import type { OpError } from "../../errors.ts";
 import { WEIGHT_LEVEL, WEIGHT_MAX, WEIGHT_MIN } from "../../theme/paint.ts";
