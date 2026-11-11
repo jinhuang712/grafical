@@ -59,14 +59,20 @@ A key in the top right that says, in the agent's words, what the picture's line 
 
 A legend is a small diagram of its own, and a picture may have one or none.
 
+- **Commands:** [`legend`](../CLI.md#legend)
+
 - It may explain every look a reader could ask the meaning of:
   - the colors of a style, on a node · an edge · a group
   - the shape or the frame of a type, such as a cylinder or a dashed boundary
   - a line style · a width · a mark, as today
 - An entry still needs the agent's words.
-- How its entries are named, how they run and how each sample is drawn are not designed yet.
+- The agent names an entry by the style or the type it explains, as it names them everywhere else.
+  - A line's dash is explained through the type of edge that draws it.
+- How its entries run and how each sample is drawn are not designed yet.
 
-- **Why:** [123. The legend may explain a style's colors and a type's shape](../specs/decisions/123-the-legend-may-explain-a-style-s-colors-and-a-type-s-shape.md)
+- **Why:**
+  - [123. The legend may explain a style's colors and a type's shape](../specs/decisions/123-the-legend-may-explain-a-style-s-colors-and-a-type-s-shape.md)
+  - [124. A legend entry is named by the style or the type it explains](../specs/decisions/124-a-legend-entry-is-named-by-the-style-or-the-type-it-explains.md)
 
 ## F4.3: Built-in stylesheets
 

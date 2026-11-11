@@ -426,6 +426,11 @@ An entry is named `style:<line>` for `solid` · `dashed` · `dotted` · `plain`,
 | `--set <ids>` with `--text` | explain a line style · a width · a mark with the required text |
 | `--remove <ids>` | take entries away |
 
+**Status of its planned entries:**
+
+- ⬜ `style:<style>` names a style, and `type:<type>` names a type of node · edge · group.
+- ⬜ A line's dash is named through its edge type such as `type:async`, and `style:<line>` goes.
+
 **Called by:** both
 
 **Prints:** the answer on stdout: `WRITTEN` · `UNCHANGED` · `TRIED` · `REFUSED`, then its sections.

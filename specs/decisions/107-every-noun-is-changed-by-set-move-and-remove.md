@@ -23,7 +23,7 @@ Each noun had a verb for each attribute, `--add` stood beside them, and `move` a
 - An object with no ID of its own is named by what it sits on.
   - A note by its target and a label by its owner.
   - A mark by `<node>:<slot>`.
-  - A legend entry by `style:<id>` · `weight:<level>` · `mark:<text>`.
+  - A legend entry by `style:<id>` · `type:<id>` · `weight:<level>` · `mark:<text>`.
 - An edge's ID follows the rule of every other ID, with no `->` form and no `#<n>` ending.
 - `diagram --set` makes the file, and `new` goes.
 - Swapping, reversing and plugging give way to stating the result.

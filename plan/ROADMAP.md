@@ -645,8 +645,9 @@ An agent lays out its legend as a small diagram, and it can explain what a pictu
   - A key of small nodes such as "Works" and "Bug" and "Fixed" is drawn as a group of plain nodes.
   - Every one of them gets `lonely-node`, six warnings for a picture that is right.
   - What goes in it: the owner chose colors and shapes on 2026-11-11, from three drawings of one picture.
-  - Next: how the entries are named, since `style:` names a line's dash today.
-  - Related: decision 057 "A node may take a look of its own" · decision 123 "The legend may explain a style's colors and a type's shape".
+  - An entry is named by the style or the type it explains, as the owner chose the same day.
+  - Next: how the entries run: across · down · in a grid.
+  - Related: decision 057 "A node may take a look of its own" · decision 123 "The legend may explain a style's colors and a type's shape" · decision 124 "A legend entry is named by the style or the type it explains".
 - ⬜ Build the legend: The design is built.
 
 **Delivers:**
