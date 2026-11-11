@@ -16,7 +16,7 @@ export const labelSet: Run<"label.set"> = (s, op, i) => {
     const layer = d.layers.find((x) => x.id === id);
     const labelled = (x: { label?: string } | undefined) => (x?.label ?? "") !== "";
     if (op.style !== undefined) {
-      // What an edge's label looks like (specs/decisions, "A label may mark a style").
+      // What an edge's label looks like (specs/decisions, "An object names the styles it uses").
       if (edge === undefined || !labelled(edge)) {
         return [badValue("id", id, ["an edge with a label"], i)];
       }

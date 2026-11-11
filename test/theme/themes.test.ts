@@ -40,7 +40,7 @@ const SHEET = `<stylesheet> {
 }
 `;
 
-describe('stylesheets (specs/decisions, "Themes and stylesheets")', () => {
+describe('stylesheets (specs/decisions, "A stylesheet is a .grafical file, and the built-in ones form a library")', () => {
   it("start from a base theme and override any value", () => {
     const t = parseStylesheet(SHEET, "brand.grafical") as Theme;
     expect(Array.isArray(t)).toBe(false);
@@ -51,7 +51,7 @@ describe('stylesheets (specs/decisions, "Themes and stylesheets")', () => {
     expect(t.type.title.weight).toBe(600);
   });
 
-  it('dash a boundary in every built-in theme, and let a stylesheet change its dash (specs/decisions, "A group takes a type, and `boundary` draws a dashed frame")', () => {
+  it('dash a boundary in every built-in theme, and let a stylesheet change its dash (specs/decisions, "A type sets a shape and a dash, and one object cannot change them")', () => {
     for (const name of ["default", "dark", "print"]) {
       expect(THEMES[name]?.paint.boundary.dash, name).toBe(PAINT.boundary.dash);
     }

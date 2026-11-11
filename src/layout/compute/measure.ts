@@ -21,7 +21,7 @@ import type { StageInput } from "./input.ts";
 /** The type sizes, the nodes as they sit in layers, the margins and the room each label asks for. */
 export function measure(c: StageInput) {
   const { facts, m } = c;
-  // The diagram's theme decides the type sizes here and the paint in the scene (specs/decisions, "Themes and stylesheets").
+  // The diagram's theme decides the type sizes here and the paint in the scene (specs/decisions, "A stylesheet is a .grafical file, and the built-in ones form a library").
   const theme = themeOf(facts);
   const T = theme.type;
   // Nodes placed by steps sit in layers from here on (specs/decisions, "Steps from another node").

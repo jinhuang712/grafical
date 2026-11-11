@@ -59,7 +59,7 @@ A node is a part of the system: a service, a store, a queue, a person or a step.
   - [025. Marks of any kind](../specs/decisions/025-marks-of-any-kind.md)
   - [052. A choice is a small diamond](../specs/decisions/052-a-choice-is-a-small-diamond.md)
   - [077. An edge meets a diamond at a corner](../specs/decisions/077-an-edge-meets-a-diamond-at-a-corner.md)
-  - [057. A node may take a look of its own](../specs/decisions/057-a-node-may-take-a-look-of-its-own.md)
+  - [109. Every attribute of a style may be set on the object itself](../specs/decisions/109-every-attribute-of-a-style-may-be-set-on-the-object-itself.md)
   - [118. An edge that meets a corner mark refuses the write](../specs/decisions/118-an-edge-that-meets-a-corner-mark-refuses-the-write.md)
 
 **Stories:**
@@ -103,7 +103,7 @@ A type of your own names a sort of node with its own shape and look. A change to
 
 - **Why:**
   - [087. A type holds attributes](../specs/decisions/087-a-type-holds-attributes.md)
-  - [088. A type may choose its shape](../specs/decisions/088-a-type-may-choose-its-shape.md)
+  - [088. A type sets a shape and a dash, and one object cannot change them](../specs/decisions/088-a-type-sets-a-shape-and-a-dash-and-one-object-cannot-change-them.md)
 
 ### F1.1.2: Labels and sublabels
 
@@ -179,7 +179,7 @@ A node stands out by marking the built-in style `emphasis`, as what a reader sho
 - Any number of nodes may mark it, and how many stand out is the agent's choice.
 - Each built-in stylesheet draws it in colors of its own.
 
-- **Why:** [112. Emphasis is a built-in style that any node may mark](../specs/decisions/112-emphasis-is-a-built-in-style-that-any-node-may-mark.md)
+- **Why:** [110. Built-in styles name colors by hue, and each stylesheet draws them its own way](../specs/decisions/110-built-in-styles-name-colors-by-hue-and-each-stylesheet-draws-them-its-own-way.md)
 
 ### F1.1.7: Node looks
 
@@ -204,12 +204,10 @@ A node takes its colors from itself or from the styles it marks, so that a color
   - A follower may be followed, and a circle is refused as `like-cycle`.
 
 - **Why:**
-  - [057. A node may take a look of its own](../specs/decisions/057-a-node-may-take-a-look-of-its-own.md)
+  - [109. Every attribute of a style may be set on the object itself](../specs/decisions/109-every-attribute-of-a-style-may-be-set-on-the-object-itself.md)
   - [089. An object names the styles it uses](../specs/decisions/089-an-object-names-the-styles-it-uses.md)
   - [092. `like` follows an object's look and nothing else](../specs/decisions/092-like-follows-an-object-s-look-and-nothing-else.md)
-  - [109. Every attribute of a style may be set on the object itself](../specs/decisions/109-every-attribute-of-a-style-may-be-set-on-the-object-itself.md)
   - [111. An attribute means the same on every object it fits](../specs/decisions/111-an-attribute-means-the-same-on-every-object-it-fits.md)
-  - [114. A border width of 0 draws no border](../specs/decisions/114-a-border-width-of-0-draws-no-border.md)
 
 ### F1.1.8: Size multiples
 
@@ -261,7 +259,7 @@ Shapes past the eight grafical draws, for diagrams that use them by convention.
   - a double circle, for an end event
 - Each needs an outline and room for text, and says where edges meet it and how it stretches.
 
-- **Why:** [088. A type may choose its shape](../specs/decisions/088-a-type-may-choose-its-shape.md)
+- **Why:** [088. A type sets a shape and a dash, and one object cannot change them](../specs/decisions/088-a-type-sets-a-shape-and-a-dash-and-one-object-cannot-change-them.md)
 
 ### F1.1.10: Rich content
 
@@ -394,9 +392,8 @@ An edge takes its color from itself or from the styles it marks, so that a color
   - A weight the edge states stays its own.
 
 - **Why:**
-  - [081. An edge may take a color of its own](../specs/decisions/081-an-edge-may-take-a-color-of-its-own.md)
-  - [092. `like` follows an object's look and nothing else](../specs/decisions/092-like-follows-an-object-s-look-and-nothing-else.md)
   - [109. Every attribute of a style may be set on the object itself](../specs/decisions/109-every-attribute-of-a-style-may-be-set-on-the-object-itself.md)
+  - [092. `like` follows an object's look and nothing else](../specs/decisions/092-like-follows-an-object-s-look-and-nothing-else.md)
   - [111. An attribute means the same on every object it fits](../specs/decisions/111-an-attribute-means-the-same-on-every-object-it-fits.md)
 
 ### F1.2.7: Badge looks
@@ -418,7 +415,7 @@ A step's badge takes the color and width of its line, and a look of its own over
 - **Design:** [11. Looks are free, while shape and dash follow the type](../DESIGNS.md#11-looks-are-free-while-shape-and-dash-follow-the-type)
 - **Why:**
   - [039. Step badges ride the edge](../specs/decisions/039-step-badges-ride-the-edge.md)
-  - [116. Every object names its shapes with one set of words](../specs/decisions/116-every-object-names-its-shapes-with-one-set-of-words.md)
+  - [111. An attribute means the same on every object it fits](../specs/decisions/111-an-attribute-means-the-same-on-every-object-it-fits.md)
 
 ## F1.3: Containers
 
@@ -580,9 +577,8 @@ A group or a lane takes its colors from itself or from the styles it marks, so t
 - `like` follows another of its sort by the same rules as a node's.
 
 - **Why:**
-  - [083. A group or a lane may take a look of its own](../specs/decisions/083-a-group-or-a-lane-may-take-a-look-of-its-own.md)
-  - [092. `like` follows an object's look and nothing else](../specs/decisions/092-like-follows-an-object-s-look-and-nothing-else.md)
   - [109. Every attribute of a style may be set on the object itself](../specs/decisions/109-every-attribute-of-a-style-may-be-set-on-the-object-itself.md)
+  - [092. `like` follows an object's look and nothing else](../specs/decisions/092-like-follows-an-object-s-look-and-nothing-else.md)
   - [111. An attribute means the same on every object it fits](../specs/decisions/111-an-attribute-means-the-same-on-every-object-it-fits.md)
 
 ### F1.3.9: Dashed frames
@@ -601,7 +597,7 @@ A group may be drawn with a dashed frame, as a boundary such as a C4 system boun
 - A stylesheet sets the dash in `<type> boundary`.
 
 - **Design:** [11. Looks are free, while shape and dash follow the type](../DESIGNS.md#11-looks-are-free-while-shape-and-dash-follow-the-type)
-- **Why:** [119. A group takes a type, and `boundary` draws a dashed frame](../specs/decisions/119-a-group-takes-a-type-and-boundary-draws-a-dashed-frame.md)
+- **Why:** [088. A type sets a shape and a dash, and one object cannot change them](../specs/decisions/088-a-type-sets-a-shape-and-a-dash-and-one-object-cannot-change-them.md)
 
 ### F1.3.10: Group marks
 

@@ -1,7 +1,7 @@
 // Marks in the SVG (specs/decisions, "Marks of any kind"). Pure: no Node APIs. An emoji or a file is
 // drawn as an image that the SVG holds as a data URI, so the output never links to
 // a file (DESIGNS.md, "The same file gives the same picture on any machine"). The command line reads the files and gives their bytes in here
-// before it renders, the way it gives in stylesheets (specs/decisions, "Themes and stylesheets").
+// before it renders, the way it gives in stylesheets (specs/decisions, "A stylesheet is a .grafical file, and the built-in ones form a library").
 
 import {
   DEFAULT_MARK_SHAPE,

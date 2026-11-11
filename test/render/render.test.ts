@@ -63,7 +63,7 @@ describe('frames inside frames (specs/decisions, "Every layered diagram type")',
     ]);
   });
 
-  it('dashes the frame of a boundary only (specs/decisions, "A group takes a type, and `boundary` draws a dashed frame")', () => {
+  it('dashes the frame of a boundary only (specs/decisions, "A type sets a shape and a dash, and one object cannot change them")', () => {
     const scene = layout(nested, createStubMeasurer());
     const frames = (svg: string) =>
       [...svg.matchAll(/<rect [^>]*rx="8" [^>]*stroke="#d5d9df"[^>]*\/>/g)].map((x) =>
@@ -81,7 +81,7 @@ describe('frames inside frames (specs/decisions, "Every layered diagram type")',
   });
 });
 
-describe('the patch behind a label and a badge (specs/decisions, "A group or a lane may take a look of its own")', () => {
+describe('the patch behind a label and a badge (specs/decisions, "Every attribute of a style may be set on the object itself")', () => {
   it("takes the fill its group or its lane is drawn with", () => {
     for (const into of [
       [

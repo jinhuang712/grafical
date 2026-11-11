@@ -176,14 +176,14 @@ Any object may take any color, a mark may be any emoji, text or file, and an edg
 - **Decisions:**
   - [025. Marks of any kind](specs/decisions/025-marks-of-any-kind.md)
   - [026. Edge weights](specs/decisions/026-edge-weights.md)
-  - [016. Themes and stylesheets](specs/decisions/016-themes-and-stylesheets.md)
+  - [104. A stylesheet is a .grafical file, and the built-in ones form a library](specs/decisions/104-a-stylesheet-is-a-grafical-file-and-the-built-in-ones-form-a-library.md)
   - [034. The legend says only what the agent named](specs/decisions/034-the-legend-says-only-what-the-agent-named.md)
   - [125. A legend is a grid beside the title unless the agent states otherwise](specs/decisions/125-a-legend-is-a-grid-beside-the-title-unless-the-agent-states-otherwise.md)
-  - [091. A label may mark a style](specs/decisions/091-a-label-may-mark-a-style.md)
+  - [089. An object names the styles it uses](specs/decisions/089-an-object-names-the-styles-it-uses.md)
   - [092. `like` follows an object's look and nothing else](specs/decisions/092-like-follows-an-object-s-look-and-nothing-else.md)
   - [109. Every attribute of a style may be set on the object itself](specs/decisions/109-every-attribute-of-a-style-may-be-set-on-the-object-itself.md)
   - [111. An attribute means the same on every object it fits](specs/decisions/111-an-attribute-means-the-same-on-every-object-it-fits.md)
-  - [119. A group takes a type, and `boundary` draws a dashed frame](specs/decisions/119-a-group-takes-a-type-and-boundary-draws-a-dashed-frame.md)
+  - [088. A type sets a shape and a dash, and one object cannot change them](specs/decisions/088-a-type-sets-a-shape-and-a-dash-and-one-object-cannot-change-them.md)
 - **How it works:**
   - [The theme](specs/theme.md)
   - [The renderer](specs/rendering.md)

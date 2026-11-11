@@ -1,5 +1,5 @@
 // A type of the diagram's own is a sort of one kind of object (specs/decisions, "A type holds attributes", "A type
-// may choose its shape"): it keeps the sort it was made for, and only a node's type chooses a shape.
+// sets a shape and a dash, and one object cannot change them"): it keeps the sort it was made for, and only a node's type chooses a shape.
 
 import { describe, expect, it } from "vitest";
 import { writeGrafical } from "../../src/model/file/index.ts";
@@ -57,7 +57,7 @@ describe("a type of one's own", () => {
   });
 });
 
-describe('a group\'s type (specs/decisions, "A group takes a type, and `boundary` draws a dashed frame")', () => {
+describe('a group\'s type (specs/decisions, "A type sets a shape and a dash, and one object cannot change them")', () => {
   const grouped = go(
     BASE,
     { op: "group.set", ids: ["sys"], label: "System" },

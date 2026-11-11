@@ -1,4 +1,4 @@
-// Themes and stylesheets (specs/decisions, "Themes and stylesheets", "A stylesheet is a .grafical file, and the built-in ones form a library").
+// Themes and stylesheets (specs/decisions, "A stylesheet is a .grafical file, and the built-in ones form a library").
 // A theme is every value of the look: paint (colours, strokes, radii) and the type ramp. The built-in themes are
 // stylesheets in presets/, and a stylesheet an agent writes starts from one of them and overrides some of its values.
 // A diagram names its stylesheet; layout and rendering read the result.

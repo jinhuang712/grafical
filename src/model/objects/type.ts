@@ -12,7 +12,7 @@ import { GROUP_KINDS } from "./group.ts";
 import { NODE_KINDS } from "./node.ts";
 import { lookFields } from "./style.ts";
 
-/** The shapes a type may choose (specs/decisions, "A type may choose its shape"), with the kind that draws each. */
+/** The shapes a type may choose (specs/decisions, "A type sets a shape and a dash, and one object cannot change them"), with the kind that draws each. */
 export const SHAPE_KINDS = {
   box: "service",
   round: "state",
@@ -53,7 +53,7 @@ export function buildType(s: z.output<typeof typeSchema>): TypeDef {
   ) as unknown as TypeDef;
 }
 
-// What a type is drawn as (specs/decisions, "A type holds attributes", "A type may choose its shape"): the kind that
+// What a type is drawn as (specs/decisions, "A type holds attributes", "A type sets a shape and a dash, and one object cannot change them"): the kind that
 // draws it, the sort of object it is for and the types an object has. Pure.
 
 /** The built-in kinds of each sort of object a type may be made for. */

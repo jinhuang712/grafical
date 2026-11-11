@@ -15,7 +15,7 @@ import type { DiagramNode } from "./node.ts";
 import type { Own } from "./style.ts";
 import { copyOwn, own, ownAttrs, ownFields, ownWords, takeOwn } from "./style.ts";
 
-/** The built-in types of a group (specs/decisions, "A group takes a type, and `boundary` draws a dashed frame"). */
+/** The built-in types of a group (specs/decisions, "A type sets a shape and a dash, and one object cannot change them"). */
 export const GROUP_KINDS = ["group", "boundary"] as const;
 export type GroupKind = (typeof GROUP_KINDS)[number];
 

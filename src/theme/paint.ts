@@ -1,4 +1,4 @@
-// Paint: every colour and stroke value of a theme, by role (DESIGNS.md, "Looks are free, while shape and dash follow the type", specs/decisions, "Themes and stylesheets").
+// Paint: every colour and stroke value of a theme, by role (DESIGNS.md, "Looks are free, while shape and dash follow the type", specs/decisions, "A stylesheet is a .grafical file, and the built-in ones form a library").
 // The SVG writer reads roles from a scene's paint and never holds a hex code itself.
 // The values of each theme live in its stylesheet in presets/ (themes.ts).
 
@@ -57,7 +57,7 @@ export interface Paint {
    * colour, which is darker on a light theme.
    */
   nesting: "alternate" | "shade";
-  /** A group of the type `boundary` (specs/decisions, "A group takes a type, and `boundary` draws a dashed frame"): its frame's dash. */
+  /** A group of the type `boundary` (specs/decisions, "A type sets a shape and a dash, and one object cannot change them"): its frame's dash. */
   boundary: { dash?: string };
   /** A layer an edge ends at, drawn behind its groups: lighter than a group (specs/decisions, "Edges that end at containers"). */
   band: BoxPaint;

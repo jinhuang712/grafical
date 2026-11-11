@@ -140,7 +140,7 @@ describe('diff as operations (specs/decisions, "Git as the history")', () => {
     replays(null, looked);
   });
 
-  it('gives a group its type, built-in or its own (specs/decisions, "A group takes a type, and `boundary` draws a dashed frame")', () => {
+  it('gives a group its type, built-in or its own (specs/decisions, "A type sets a shape and a dash, and one object cannot change them")', () => {
     const [first, second] = (nested.groups ?? []).map((g) => g.id);
     if (first === undefined || second === undefined) throw new Error("nested has two groups");
     const typed = edited(nested, [

@@ -27,8 +27,8 @@ export function groupFill(g: SceneGroup, P: Paint): string {
 
 function groupShapes(g: SceneGroup, P: Paint): string[] {
   const p = P.group;
-  // A boundary's frame is dashed by its type, as an edge's line is (specs/decisions, "A group takes a type, and
-  // `boundary` draws a dashed frame").
+  // A boundary's frame is dashed by its type, as an edge's line is (specs/decisions, "A type sets a shape and a
+  // dash, and one object cannot change them").
   const dash = dashAttr(g.kind === "boundary" ? P.boundary.dash : undefined);
   const out = [
     `<rect ${rectAttrs(g.rect)} rx="${num(p.radius)}" fill="${g.look?.fill ?? groupFill(g, P)}" stroke="${g.look?.border ?? p.stroke}" stroke-width="${num(g.look?.borderWidth ?? p.strokeWidth)}"${dash}/>`,

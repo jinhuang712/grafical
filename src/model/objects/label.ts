@@ -155,9 +155,9 @@ export function along(r: Read, id: string, o: Record<string, unknown>): void {
   if (at !== undefined) o.labelAt = Number(at);
 }
 
-/** The line of the first label with a look of its own that is not an edge's, or undefined (specs/decisions, "A label may mark a style"). */
+/** The line of the first label with a look of its own that is not an edge's, or undefined (specs/decisions, "An object names the styles it uses"). */
 export function strayLook(r: Read): { name: string; line: number } | undefined {
-  // Only an edge's label holds a look of its own (specs/decisions, "A label may mark a style").
+  // Only an edge's label holds a look of its own (specs/decisions, "An object names the styles it uses").
   const edgeIds = new Set(r.of("edge").map((b) => b.id));
   for (const b of r.of("label")) {
     const on = b.attrs.get("on");

@@ -98,7 +98,7 @@ export function loadDiagram(file: string, setting: Set<string> = new Set()): Dia
 
 /**
  * Reads the stylesheets a diagram names, relative to its folder, and hands them
- * to layout (specs/decisions, "Themes and stylesheets"). Returns a report for the first one that is missing or wrong,
+ * to layout (specs/decisions, "A stylesheet is a .grafical file, and the built-in ones form a library"). Returns a report for the first one that is missing or wrong,
  * its errors with the source and the operation's index `sourceOf` gives the stylesheet. A style that is not a valid
  * name is left for the model to refuse.
  */

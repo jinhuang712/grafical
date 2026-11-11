@@ -16,6 +16,8 @@ Once every attribute of a style could be set on the object itself, each object h
   - The side of the canvas is a neighbour, and so is the header of lanes that run as layers.
   - No margin reaches what lies inside its object.
 - `row-gap` and `column-gap` belong to the diagram.
+- `shape` takes one set of words on every object: `box` · `round` · `pill`.
+- A `border-width` of 0 draws no border on every object that takes one, as it does in CSS.
 - A value set on the object and the same value from a style draw the same picture.
 
 ## Not chosen
@@ -28,6 +30,10 @@ Once every attribute of a style could be set on the object itself, each object h
   - Those sides would be exceptions of their own.
 - A sublabel that keeps its type's grey.
   - It cannot be read on a dark fill.
+- A mark's own words for its shapes, `square` and `rounded`.
+  - An agent would learn which object takes which word.
+- A word such as `none` for a border's color.
+  - It adds a value to every color where a width already says it.
 
 ## Consequences
 

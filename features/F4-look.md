@@ -112,7 +112,6 @@ A diagram takes its whole look from a stylesheet. grafical ships three, and a di
   - [16. A simple diagram needs no setting](../DESIGNS.md#16-a-simple-diagram-needs-no-setting)
 - **How it works:** [The theme: stylesheets](../specs/theme.md#stylesheets)
 - **Why:**
-  - [016. Themes and stylesheets](../specs/decisions/016-themes-and-stylesheets.md)
   - [104. A stylesheet is a .grafical file, and the built-in ones form a library](../specs/decisions/104-a-stylesheet-is-a-grafical-file-and-the-built-in-ones-form-a-library.md)
   - [110. Built-in styles name colors by hue, and each stylesheet draws them its own way](../specs/decisions/110-built-in-styles-name-colors-by-hue-and-each-stylesheet-draws-them-its-own-way.md)
 
@@ -251,7 +250,7 @@ A label may mark styles, as any object does.
 
 - **Design:** [11. Looks are free, while shape and dash follow the type](../DESIGNS.md#11-looks-are-free-while-shape-and-dash-follow-the-type)
 - **Why:**
-  - [091. A label may mark a style](../specs/decisions/091-a-label-may-mark-a-style.md)
+  - [089. An object names the styles it uses](../specs/decisions/089-an-object-names-the-styles-it-uses.md)
   - [109. Every attribute of a style may be set on the object itself](../specs/decisions/109-every-attribute-of-a-style-may-be-set-on-the-object-itself.md)
   - [111. An attribute means the same on every object it fits](../specs/decisions/111-an-attribute-means-the-same-on-every-object-it-fits.md)
 

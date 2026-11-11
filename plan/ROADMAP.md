@@ -626,7 +626,7 @@ A node takes a multiple of its size, and any object holds the attributes of a st
 - ✅ Emphasis as a style: `--emphasis` and its cap of two nodes went, and any number of nodes mark the built-in style `emphasis` (2026-11-11).
   - An emphasized node draws the same SVG on every built-in stylesheet.
   - 17 fixtures and 300 fuzz seeds kept their bends, crossings and sizes.
-  - Related: decision 112 "Emphasis is a built-in style that any node may mark".
+  - Related: decision 112 "Built-in styles name colors by hue, and each stylesheet draws them its own way".
 
 **Delivers:**
 
@@ -669,7 +669,7 @@ Every region carries its label, bars run across a group and stack, and a group m
   - `group --set --type boundary` dashes the frame, and a group type of the diagram's own starts from `group` or `boundary`.
   - A type now keeps the sort of object it was made for, where a node type could be rebased onto an edge and break the file.
   - Only the drawing of a typed group changed, so no fixture and no fuzz seed moved.
-  - Related: decision 119 "A group takes a type, and `boundary` draws a dashed frame".
+  - Related: decision 119 "A type sets a shape and a dash, and one object cannot change them".
 - ✅ Stacked bars: Bars in neighbouring layers stack one above another, such as one bar for each topic of a message bus (2026-11-11).
   - Two reflections of agents asked for it.
   - Bars in neighbouring layers already drew it, so only the help gained a line.
@@ -715,7 +715,7 @@ An agent lays out its legend as a small diagram, and it can explain what a pictu
   - By default it sits beside the title with no frame, and the owner allowed the other places and a frame the same day.
   - The agent sets the whole legend on `diagram --set`, as the owner chose the same day.
   - Entries keep the order the agent gives them, and the file lists them by the sort of name they take.
-  - Related: decision 057 "A node may take a look of its own" · decision 123 "The legend says only what the agent named" · decision 124 "The legend says only what the agent named" · decision 125 "A legend is a grid beside the title unless the agent states otherwise" · decision 126 "A legend is a grid beside the title unless the agent states otherwise" · decision 127 "A legend is a grid beside the title unless the agent states otherwise" · decision 128 "The legend says only what the agent named".
+  - Related: decision 057 "Every attribute of a style may be set on the object itself" · decision 123 "The legend says only what the agent named" · decision 124 "The legend says only what the agent named" · decision 125 "A legend is a grid beside the title unless the agent states otherwise" · decision 126 "A legend is a grid beside the title unless the agent states otherwise" · decision 127 "A legend is a grid beside the title unless the agent states otherwise" · decision 128 "The legend says only what the agent named".
 - ✅ Build the legend: The design is built (2026-11-11).
   - ✅ Entries and the grid: names by style and type · lists in the file · the agent's order with `legend --move` · samples · the grid beside the title.
   - `bench diff` changed 2 of 19 fixtures in their legend alone and 0 of 2,000 fuzz seeds.
@@ -1067,7 +1067,7 @@ Every object and every label takes a look of its own.
   - A badge of two digits is wider, so the label beside it makes room.
   - A mark's `square` and `rounded` become `box` and `round`.
   - The colored back of a text mark is called a plate in the help as in the documents.
-  - Related: decision 115 "Step badges ride the edge" · decision 116 "Every object names its shapes with one set of words".
+  - Related: decision 115 "Step badges ride the edge" · decision 116 "An attribute means the same on every object it fits".
 - ⬜ Looks of a legend entry: A legend entry takes a fill, a border and a color of its own.
   - The file holds one block for each entry.
   - The owner found the samples about right on 2026-11-11 and asked that one can be tuned, such as the pale frame of a boundary.

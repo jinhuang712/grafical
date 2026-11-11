@@ -432,7 +432,7 @@ A stylesheet is a `.grafical` file that opens with a `<stylesheet>` block and ho
 - [085. A diagram is objects with attributes and relations](decisions/085-a-diagram-is-objects-with-attributes-and-relations.md)
 - [086. The file is blocks of attributes, and a reference carries @](decisions/086-the-file-is-blocks-of-attributes-and-a-reference-carries.md)
 - [087. A type holds attributes](decisions/087-a-type-holds-attributes.md)
-- [088. A type may choose its shape](decisions/088-a-type-may-choose-its-shape.md)
+- [088. A type sets a shape and a dash, and one object cannot change them](decisions/088-a-type-sets-a-shape-and-a-dash-and-one-object-cannot-change-them.md)
 - [089. An object names the styles it uses](decisions/089-an-object-names-the-styles-it-uses.md)
 - [106. Styles set spacing as CSS does, and a later style wins](decisions/106-styles-set-spacing-as-css-does-and-a-later-style-wins.md)
 - [109. Every attribute of a style may be set on the object itself](decisions/109-every-attribute-of-a-style-may-be-set-on-the-object-itself.md)

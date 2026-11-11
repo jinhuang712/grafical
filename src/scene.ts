@@ -71,7 +71,7 @@ export interface SceneGroup {
   rect: Rect;
   /** What its styles set. */
   look?: Look;
-  /** The kind that draws its frame (specs/decisions, "A group takes a type, and `boundary` draws a dashed frame"). Absent: a solid frame. */
+  /** The kind that draws its frame (specs/decisions, "A type sets a shape and a dash, and one object cannot change them"). Absent: a solid frame. */
   kind?: Group["kind"];
   label: PlacedText;
   /** Ids of the member nodes, the nodes of its inner groups included. */
@@ -264,7 +264,7 @@ export interface SceneEdge {
 }
 
 export interface Scene {
-  /** The paint of the diagram's theme (specs/decisions, "Themes and stylesheets"). Absent: the default theme. */
+  /** The paint of the diagram's theme (specs/decisions, "A stylesheet is a .grafical file, and the built-in ones form a library"). Absent: the default theme. */
   paint?: Paint;
   /** Round corners where room allows, from `diagram --lines round` (specs/decisions, "Edges may be drawn square or round"). Absent: square. */
   lines?: "round";

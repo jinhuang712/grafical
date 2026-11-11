@@ -30,7 +30,7 @@ export function bothOnLink(id: string, i: number, field: string, found: string):
   return { code: "both-on-link", index: i, field, found, facts: { edge: id, kind: "link" } };
 }
 
-/** A style that names no built-in stylesheet and no .grafical file (specs/decisions, "Themes and stylesheets"). */
+/** A style that names no built-in stylesheet and no .grafical file (specs/decisions, "A stylesheet is a .grafical file, and the built-in ones form a library"). */
 export function badStyle(style: string, problem: ErrorCode, i: number, field = "style"): OpError {
   return {
     code: problem,

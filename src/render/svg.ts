@@ -23,7 +23,7 @@ import { drawTexts } from "./text.ts";
 import { drawWalls } from "./wall.ts";
 
 export function renderSvg(scene: Scene): string {
-  // The scene carries its theme's paint (specs/decisions, "Themes and stylesheets"); a scene without one is the default theme.
+  // The scene carries its theme's paint (specs/decisions, "A stylesheet is a .grafical file, and the built-in ones form a library"); a scene without one is the default theme.
   const P = scene.paint ?? PAINT;
   const behindAt = behindOf(scene, P);
   const out = [

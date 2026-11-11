@@ -291,7 +291,7 @@ describe("a margin is room outside the object's own box", () => {
 });
 
 describe("a border width", () => {
-  // specs/decisions, "A border width of 0 draws no border"
+  // specs/decisions, "An attribute means the same on every object it fits"
   it("of 0 draws no border, and one past 8 is refused", () => {
     const none = go(BASE, { op: "node.set", ids: ["x"], border: "#cc0000", borderWidth: "0" });
     expect(node(none, "x").look?.borderWidth).toBe(0);

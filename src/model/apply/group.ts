@@ -179,7 +179,7 @@ export function setGroupKind(g: Group, kind: string): void {
 }
 
 /**
- * A group's type (specs/decisions, "A group takes a type, and `boundary` draws a dashed frame"): a built-in one, one of
+ * A group's type (specs/decisions, "A type sets a shape and a dash, and one object cannot change them"): a built-in one, one of
  * the diagram's own group types, or `-` for the built-in type that draws it.
  */
 function groupType(s: State, g: Group, id: string, raw: string, i: number): OpError[] {

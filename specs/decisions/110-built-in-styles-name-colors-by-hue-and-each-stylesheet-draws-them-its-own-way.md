@@ -12,7 +12,7 @@ A simple diagram should need no setting, and its common changes should come read
   - They are the names a mark's colors take.
   - Each stylesheet draws them in colors that read on its own ground.
 - A node · a group · a lane · an edge · a label may mark them as any other style.
-- Their values are chosen when they are built and shown to the owner in a picture.
+- `emphasis` is one more built-in style, marked as any other and by any number of objects.
 
 ## Not chosen
 
@@ -22,6 +22,8 @@ A simple diagram should need no setting, and its common changes should come read
   - An agent would make up a hex value for every status.
 - `dark` as a seventh style.
   - It is the name of a stylesheet, so `--style dark` and `--stylesheet dark` would read alike.
+- A switch on a node for emphasis, with a cap of two nodes.
+  - It is a second way to mark one style, and how much stands out is the agent's taste ("Curation stays with the agent").
 
 ## Consequences
 

@@ -34,7 +34,6 @@ The arrowhead grows with the width, from the thin edge's size to the main path's
 
 ## Decisions
 
-- [016. Themes and stylesheets](decisions/016-themes-and-stylesheets.md)
 - [104. A stylesheet is a .grafical file, and the built-in ones form a library](decisions/104-a-stylesheet-is-a-grafical-file-and-the-built-in-ones-form-a-library.md)
 - [026. Edge weights](decisions/026-edge-weights.md)
 - [106. Styles set spacing as CSS does, and a later style wins](decisions/106-styles-set-spacing-as-css-does-and-a-later-style-wins.md)

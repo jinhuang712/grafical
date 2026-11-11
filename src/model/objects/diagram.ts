@@ -68,7 +68,7 @@ export interface Diagram extends Own<"diagram"> {
   titleAt?: DiagramTitle;
   /** "fixed": a node with no size is a medium node, whatever its text. Absent: auto (specs/decisions, "Nodes sized to their text"). */
   sizing?: "fixed";
-  /** A built-in stylesheet's name, or a stylesheet's path relative to the file (specs/decisions, "Themes and stylesheets"). Absent: the default. */
+  /** A built-in stylesheet's name, or a stylesheet's path relative to the file (specs/decisions, "A stylesheet is a .grafical file, and the built-in ones form a library"). Absent: the default. */
   stylesheet?: string;
   /** The styles the diagram marks, such as its spacing (specs/decisions, "Styles set spacing as CSS does, and a later style wins"). */
   style?: string[];

@@ -38,7 +38,7 @@ export interface Edge extends Own<"edge"> {
   to: string;
   kind: EdgeKind;
   label?: string;
-  /** The styles its label marks (specs/decisions, "A label may mark a style"). */
+  /** The styles its label marks (specs/decisions, "An object names the styles it uses"). */
   labelStyle?: string[];
   /** The look its label holds itself, over the styles it marks (specs/decisions, "Every attribute of a style may be set on the object itself"). */
   labelLook?: Own<"label">;
