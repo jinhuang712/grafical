@@ -3,7 +3,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { parseGrafical, writeGrafical } from "../../src/model/grafical-format.ts";
+import { parseGrafical, writeGrafical } from "../../src/model/file/index.ts";
 import { type Diagram, readDiagram, writeDiagram } from "../../src/model/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { generate } from "../fuzz/gen.ts";

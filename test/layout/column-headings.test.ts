@@ -6,7 +6,7 @@ import { showDiagram } from "../../src/cli/show.ts";
 import type { OpError } from "../../src/errors.ts";
 import { layout } from "../../src/layout/index.ts";
 import { diffDiagrams } from "../../src/model/diff/index.ts";
-import { writeGrafical } from "../../src/model/grafical-format.ts";
+import { writeGrafical } from "../../src/model/file/index.ts";
 import {
   applyOps,
   type Diagram,

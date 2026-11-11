@@ -2,7 +2,7 @@
 // may choose its shape"): it keeps the sort it was made for, and only a node's type chooses a shape.
 
 import { describe, expect, it } from "vitest";
-import { writeGrafical } from "../../src/model/grafical-format.ts";
+import { writeGrafical } from "../../src/model/file/index.ts";
 import { applyOps, type Diagram, type Op, readDiagram } from "../../src/model/index.ts";
 
 const go = (d: Diagram | null, ...ops: object[]) => {

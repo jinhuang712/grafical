@@ -3,7 +3,7 @@
 // The built-in themes are stylesheets too, and a stylesheet an agent writes starts from one of them.
 
 import type { OpError } from "../errors.ts";
-import { type Block, parseBlocks, value } from "../model/grafical-format.ts";
+import { type Block, parseBlocks, value } from "../model/file/read.ts";
 import { EDGE_KINDS, NODE_KINDS, SIZE_MULTIPLES, SIZE_STEPS, type Style } from "../model/types.ts";
 import { WEIGHT_LEVEL, WEIGHT_MAX, WEIGHT_MIN } from "./paint.ts";
 

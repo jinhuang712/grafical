@@ -1,7 +1,7 @@
 // Reading and writing the diagram file (FEATURES.md, "The diagram file"; DESIGNS.md, "What grafical cannot fully read, it refuses").
 
 import type { OpError } from "../errors.ts";
-import { parseGrafical, writeGrafical } from "./grafical-format.ts";
+import { parseGrafical, writeGrafical } from "./file/index.ts";
 import { validateDiagram } from "./schema.ts";
 import type { Diagram } from "./types.ts";
 
