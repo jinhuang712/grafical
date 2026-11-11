@@ -1067,7 +1067,7 @@ Every object and every label takes a look of its own.
   - A badge of two digits is wider, so the label beside it makes room.
   - A mark's `square` and `rounded` become `box` and `round`.
   - The colored back of a text mark is called a plate in the help as in the documents.
-  - Related: decision 115 "A step's badge is an object of its own on its edge" · decision 116 "Every object names its shapes with one set of words".
+  - Related: decision 115 "Step badges ride the edge" · decision 116 "Every object names its shapes with one set of words".
 - ⬜ Looks of a legend entry: A legend entry takes a fill, a border and a color of its own.
   - The file holds one block for each entry.
   - The owner found the samples about right on 2026-11-11 and asked that one can be tuned, such as the pale frame of a boundary.

@@ -156,7 +156,6 @@ An edge from a node to itself loops through the gutter below the node. Its two e
 - [015. Edges that end at containers](decisions/015-edges-that-end-at-containers.md)
 - [019. Edges meet any side](decisions/019-edges-meet-any-side.md)
 - [023. Fan-outs of three bundle](decisions/023-fan-outs-of-three-bundle.md)
-- [090. A bundle splits at one knot](decisions/090-a-bundle-splits-at-one-knot.md)
 - [032. Who chose is punished](decisions/032-who-chose-is-punished.md)
 - [061. A label moves no node and no edge](decisions/061-a-label-moves-no-node-and-no-edge.md)
 - [095. A good route is one the eye can follow](decisions/095-a-good-route-is-one-the-eye-can-follow.md)

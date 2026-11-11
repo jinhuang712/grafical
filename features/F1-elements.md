@@ -417,7 +417,7 @@ A step's badge takes the color and width of its line, and a look of its own over
 
 - **Design:** [11. Looks are free, while shape and dash follow the type](../DESIGNS.md#11-looks-are-free-while-shape-and-dash-follow-the-type)
 - **Why:**
-  - [115. A step's badge is an object of its own on its edge](../specs/decisions/115-a-step-s-badge-is-an-object-of-its-own-on-its-edge.md)
+  - [039. Step badges ride the edge](../specs/decisions/039-step-badges-ride-the-edge.md)
   - [116. Every object names its shapes with one set of words](../specs/decisions/116-every-object-names-its-shapes-with-one-set-of-words.md)
 
 ## F1.3: Containers

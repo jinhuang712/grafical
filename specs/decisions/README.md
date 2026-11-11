@@ -62,7 +62,6 @@ Only decisions in force are kept, and git keeps the rest. A decision that anothe
 - [019. Edges meet any side](019-edges-meet-any-side.md) (2026-10-12)
 - [015. Edges that end at containers](015-edges-that-end-at-containers.md) (2026-10-11)
 - [023. Fan-outs of three bundle](023-fan-outs-of-three-bundle.md) (2026-10-13)
-- [090. A bundle splits at one knot](090-a-bundle-splits-at-one-knot.md) (2026-11-06)
 - [058. An agent may state the side of an edge](058-an-agent-may-state-the-side-of-an-edge.md) (2026-11-06)
 - [059. Edges may be drawn square or round](059-edges-may-be-drawn-square-or-round.md) (2026-11-06)
 - [096. An edge is steered by facts and never by coordinates](096-an-edge-is-steered-by-facts-and-never-by-coordinates.md) (2026-11-07)
@@ -71,7 +70,6 @@ Only decisions in force are kept, and git keeps the rest. A decision that anothe
 - [102. Routing trouble that placement can fix is the agent's](102-routing-trouble-that-placement-can-fix-is-the-agent-s.md) (2026-11-08)
 - [103. The canvas grows with what it holds](103-the-canvas-grows-with-what-it-holds.md) (2026-11-09)
 - [039. Step badges ride the edge](039-step-badges-ride-the-edge.md) (2026-10-16)
-- [115. A step's badge is an object of its own on its edge](115-a-step-s-badge-is-an-object-of-its-own-on-its-edge.md) (2026-11-11)
 - [077. An edge meets a diamond at a corner](077-an-edge-meets-a-diamond-at-a-corner.md) (2026-11-06)
 
 ## Text

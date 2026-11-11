@@ -93,7 +93,6 @@ Edges run through the gaps between layers and nodes, and how an edge is drawn ov
   - [019. Edges meet any side](specs/decisions/019-edges-meet-any-side.md)
   - [015. Edges that end at containers](specs/decisions/015-edges-that-end-at-containers.md)
   - [023. Fan-outs of three bundle](specs/decisions/023-fan-outs-of-three-bundle.md)
-  - [090. A bundle splits at one knot](specs/decisions/090-a-bundle-splits-at-one-knot.md)
   - [065. Unreadable is refused and costly is reported](specs/decisions/065-unreadable-is-refused-and-costly-is-reported.md)
   - [058. An agent may state the side of an edge](specs/decisions/058-an-agent-may-state-the-side-of-an-edge.md)
   - [059. Edges may be drawn square or round](specs/decisions/059-edges-may-be-drawn-square-or-round.md)
