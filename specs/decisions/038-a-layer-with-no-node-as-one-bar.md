@@ -10,7 +10,7 @@ Decided by the owner on 2026-10-16. Redrawing the dispatch diagram, the owner sa
 
 Now a layer with no node may be an edge end when the edge's other end holds a node, and it is drawn as one bar across the content with its label in it. A layer with no node that no edge ends at is drawn as before, and a layer that holds nodes is still a band.
 
-- **One bar, 40 px high** with its label in it at the left.
+- **One bar, 40 px high** with its label in it, where "A bar's name sits in its middle unless an edge passes there" puts it.
   - No edge runs over the label, and none moves for it ("Unreadable is refused and costly is reported").
   - Until 2026-10-19 the label was seated before the edges and clear only of the edges that end at the bar.
   - The router kept every edge that passes the bar off it.
@@ -52,8 +52,6 @@ Now a layer with no node may be an edge end when the edge's other end holds a no
   - It would read as one very wide node.
 - A band's head and padding around an empty layer, about 104 px with the label above the layer.
   - Most of it would be empty.
-- The label centred in the bar.
-  - Groups, bands and walls put their labels at the left.
 
 ## Consequences
 

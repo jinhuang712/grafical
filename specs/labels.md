@@ -134,9 +134,10 @@ A label with no such place stays at the wall's start or its top, and the write i
   - It takes the first stretch of the layer with no node below it that is the label's width plus 32 px.
   - With no such stretch it sits left of the content, 16 px from the band's side.
   - It is the one label that moves edges: vertical edges keep 6 px from it.
-- **A bar's label** sits in the bar at its left once the edges are routed, or at the agent's fraction.
+- **A bar's label** sits in the bar once the edges are routed, or at the agent's fraction.
   - At a stated fraction, an edge through it is refused as `label-blocked`.
-  - It takes the first stretch 16 px clear of the edges that end at the bar and of the edges that pass it.
+  - It takes the middle of the bar when that is 16 px clear of the edges that end at the bar and of the edges that pass it.
+  - Otherwise it takes the first such stretch from the left.
   - With no such stretch it sits left of the content and of every edge through the bar.
   - The bar then reaches it.
 - **A lane's label** sits in the lane's header, at the agent's fraction along it when stated.
@@ -161,3 +162,4 @@ The legend wraps onto more lines when it is wider than its room: the larger of i
 - [066. An edge's label sits on its edge](decisions/066-an-edge-s-label-sits-on-its-edge.md)
 - [065. Unreadable is refused and costly is reported](decisions/065-unreadable-is-refused-and-costly-is-reported.md)
 - [076. A band in a lane of its name draws no label](decisions/076-a-band-in-a-lane-of-its-name-draws-no-label.md)
+- [122. A bar's name sits in its middle unless an edge passes there](decisions/122-a-bar-s-name-sits-in-its-middle-unless-an-edge-passes-there.md)

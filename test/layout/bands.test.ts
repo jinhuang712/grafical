@@ -1,6 +1,7 @@
 // Edges that end at a layer: the layer is drawn as a band across the content, so an edge
 // meets it straight past its other end, wherever that is clear.
 
+import { readFileSync } from "node:fs";
 import { beforeAll, describe, expect, it } from "vitest";
 import { parse } from "yaml";
 import { drawing } from "../../src/check/drawing.ts";
@@ -158,6 +159,57 @@ edges:
         expect(near, e.id).toBeGreaterThanOrEqual(16);
       }
     }
+  });
+});
+
+describe("a bar's name (specs/decisions, \"A bar's name sits in its middle unless an edge passes there\")", () => {
+  const named = (edges: string, at = "") =>
+    fromYaml(`grafical: 1
+title: bar name
+layers:
+  - {id: apps, label: Apps, nodes: [${node("rider", "actor")}, ${node("driver", "actor")}, ${node("guest", "actor")}]}
+  - {id: gateway, label: Gateway${at}, nodes: []}
+edges:
+${edges}
+`) as Diagram;
+  const seat = (d: Diagram) => {
+    const s = layout(d, m);
+    const b = s.bands?.find((x) => x.id === "gateway");
+    const t = b?.label?.bbox;
+    if (b === undefined || t === undefined) throw new Error("no label");
+    return { b, t, s };
+  };
+
+  it("is centred on the bar when no edge comes near its middle", () => {
+    const { b, t } = seat(named("  - {id: rider-gateway, from: rider, to: gateway}"));
+    expect(t.x + t.w / 2).toBeCloseTo(b.rect.x + b.rect.w / 2, 0);
+  });
+
+  it("takes the first clear stretch from the left when an edge meets the middle", () => {
+    const d = named("  - {id: driver-gateway, from: driver, to: gateway}");
+    const { b, t, s } = seat(d);
+    const e = s.edges.find((x) => x.id === "driver-gateway");
+    const x = e?.points[e.points.length - 1]?.x ?? Number.NaN;
+    expect(Math.abs(x - (b.rect.x + b.rect.w / 2))).toBeLessThan(t.w / 2 + 16);
+    expect(t.x + t.w).toBeLessThanOrEqual(x - 16);
+    expect(t.x + t.w / 2).toBeLessThan(b.rect.x + b.rect.w / 2);
+  });
+
+  it("is centred on the bar as drawn, which a band's name left of the content widens", () => {
+    const d = readDiagram(
+      readFileSync(new URL("../fixtures/clinic-rows.grafical", import.meta.url), "utf8"),
+    ) as Diagram;
+    const b = layout(d, m).bands?.find((x) => x.id === "row-bus");
+    const t = b?.label?.bbox;
+    if (b === undefined || t === undefined) throw new Error("no label");
+    expect(t.x + t.w / 2).toBeCloseTo(b.rect.x + b.rect.w / 2, 0);
+  });
+
+  it("stays where an agent stated it", () => {
+    const { b, t } = seat(
+      named("  - {id: rider-gateway, from: rider, to: gateway}", ", labelAt: 0"),
+    );
+    expect(t.x).toBeLessThan(b.rect.x + 24);
   });
 });
 

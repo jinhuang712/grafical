@@ -1015,44 +1015,69 @@ function compute(facts: Diagram, m: Measurer, withText: boolean): { scene: Scene
     ]),
   });
 
-  // A bar's label sits in it, at its left, in the first stretch that no edge meets: 16 px clear of
-  // the stand-ins of the edges that end at it, and of each edge that passes it, where the router ran
-  // it. Failing that, left of the content and of those edges, and the bar reaches it. No edge moves
-  // for it (specs/decisions, "A layer with no node as one bar", "Unreadable is refused and costly is reported").
-  for (const [i, b] of bandLayers) {
-    if (!b.bar || b.label === undefined) continue;
-    const taken: [number, number][] = (barStands.get(i) ?? []).map((s) => [s.x, s.x + s.w]);
-    for (const pl of routing.plans) {
-      // As assembled: an edge runs down through each layer between its ends at its gap's x.
-      let x = pl.turn ?? pl.srcPort;
-      pl.between.forEach((li, j) => {
-        x = pl.gapX[j] ?? x;
-        if (li === i) taken.push([x, x]);
-      });
-    }
-    taken.sort((p, q) => p[0] - q[0] || p[1] - q[1]);
-    let edge = contentLeft - BAND.padX + BAND.labelInset;
-    let labelX: number | undefined;
-    const stated = d.layers[i]?.labelAt;
-    if (stated !== undefined) {
-      const x = headX(stated, b.labelW);
-      const hit = taken.some((s) => s[0] - GROUP.clear < x + b.labelW && x < s[1] + GROUP.clear);
-      bandLayers.set(i, { ...b, labelX: x, ...(hit ? { blocked: true as const } : {}) });
-      continue;
-    }
-    for (const s of [...taken, undefined]) {
-      const end = s === undefined ? contentRight + BAND.padX - BAND.labelInset : s[0] - GROUP.clear;
-      if (end - edge >= b.labelW) {
-        labelX = edge;
-        break;
-      }
-      if (s !== undefined) edge = Math.max(edge, s[1] + GROUP.clear);
-    }
-    const left = Math.min(
-      contentLeft - BAND.padX - BAND.labelInset,
-      ...taken.map((s) => s[0] - GROUP.clear),
+  // A bar's label sits in the middle of it when no edge meets that stretch: 16 px clear of the
+  // stand-ins of the edges that end at it, and of each edge that passes it, where the router ran it
+  // (specs/decisions, "A bar's name sits in its middle unless an edge passes there"). Else it takes
+  // the first such stretch from the left. Failing that, left of the content and of those edges, and
+  // the bar reaches it. No edge moves for it (specs/decisions, "A layer with no node as one bar",
+  // "Unreadable is refused and costly is reported").
+  // The bar's middle is its drawn one: a band's label left of the content widens every bar, so the
+  // seats are drawn again from the bar they made, a few times at most.
+  const bandsLeft = () =>
+    Math.min(
+      contentLeft - BAND.padX,
+      ...[...bandLayers.values()]
+        .filter((b) => Number.isFinite(b.labelX))
+        .map((b) => b.labelX - BAND.labelInset),
     );
-    bandLayers.set(i, { ...b, labelX: labelX ?? left - b.labelW });
+  let barLeft = bandsLeft();
+  for (let pass = 0; pass < 4; pass++) {
+    for (const [i, b] of bandLayers) {
+      if (!b.bar || b.label === undefined) continue;
+      const taken: [number, number][] = (barStands.get(i) ?? []).map((s) => [s.x, s.x + s.w]);
+      for (const pl of routing.plans) {
+        // As assembled: an edge runs down through each layer between its ends at its gap's x.
+        let x = pl.turn ?? pl.srcPort;
+        pl.between.forEach((li, j) => {
+          x = pl.gapX[j] ?? x;
+          if (li === i) taken.push([x, x]);
+        });
+      }
+      taken.sort((p, q) => p[0] - q[0] || p[1] - q[1]);
+      let edge = contentLeft - BAND.padX + BAND.labelInset;
+      let labelX: number | undefined;
+      const stated = d.layers[i]?.labelAt;
+      if (stated !== undefined) {
+        const x = headX(stated, b.labelW);
+        const hit = taken.some((s) => s[0] - GROUP.clear < x + b.labelW && x < s[1] + GROUP.clear);
+        bandLayers.set(i, { ...b, labelX: x, ...(hit ? { blocked: true as const } : {}) });
+        continue;
+      }
+      const middle = (barLeft + contentRight + BAND.padX - b.labelW) / 2;
+      if (
+        !taken.some((s) => s[0] - GROUP.clear < middle + b.labelW && middle < s[1] + GROUP.clear)
+      ) {
+        bandLayers.set(i, { ...b, labelX: middle });
+        continue;
+      }
+      for (const s of [...taken, undefined]) {
+        const end =
+          s === undefined ? contentRight + BAND.padX - BAND.labelInset : s[0] - GROUP.clear;
+        if (end - edge >= b.labelW) {
+          labelX = edge;
+          break;
+        }
+        if (s !== undefined) edge = Math.max(edge, s[1] + GROUP.clear);
+      }
+      const left = Math.min(
+        contentLeft - BAND.padX - BAND.labelInset,
+        ...taken.map((s) => s[0] - GROUP.clear),
+      );
+      bandLayers.set(i, { ...b, labelX: labelX ?? left - b.labelW });
+    }
+    const next = bandsLeft();
+    if (next === barLeft) break;
+    barLeft = next;
   }
   // A band reaches the label it carries, when that sits left of the content.
   const bandLeft = Math.min(

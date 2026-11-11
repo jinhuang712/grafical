@@ -28,6 +28,7 @@ grafical has not been released; the first release will be 0.1.0, and it holds wh
 - An edge may take: a side · a weight · a step's number · arrowheads at both ends · a label that sits on it.
 - A column may carry a heading above the first layer, such as a quarter.
 - A layer with no node is drawn as a bar such as a gateway, and bars in neighbouring layers stack, such as one for each topic of a message bus.
+- A bar's name sits in its middle, or further left when an edge passes there.
 - A node may grow wider or taller by a multiple such as 1.5, and a style may set it for many nodes at once.
 - An agent steers an edge with facts: where it passes · that it runs straight · which trunk it shares · where it bends · how far it reaches.
 - Edges are drawn square or round with `diagram --set --lines`.

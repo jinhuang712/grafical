@@ -351,7 +351,8 @@ One arrow can point at a whole system instead of each of its parts.
   - A band in a lane of the same name draws the name once.
   - An edge meets the band straight past its other end where nothing is in the way.
 - A layer with no node may be an end too, when the other end holds a node: a gateway or a message bus that every request passes.
-  - It is drawn as one 40 px bar across the content with its label at the left ([038. A layer with no node as one bar](../specs/decisions/038-a-layer-with-no-node-as-one-bar.md)).
+  - It is drawn as one 40 px bar across the content ([038. A layer with no node as one bar](../specs/decisions/038-a-layer-with-no-node-as-one-bar.md)).
+  - Its label sits in its middle, or in the first stretch from the left that no edge comes near when one passes the middle ([122. A bar's name sits in its middle unless an edge passes there](../specs/decisions/122-a-bar-s-name-sits-in-its-middle-unless-an-edge-passes-there.md)).
   - Each edge meets it straight past its other end.
 - An edge that passes a bar without ending at it is refused as `bar-crossed` unless the agent lets it pass.
   - It then names the bar in `passes`, and no `passing-layer` warning names it.
