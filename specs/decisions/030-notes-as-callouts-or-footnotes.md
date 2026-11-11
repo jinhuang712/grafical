@@ -11,7 +11,7 @@ A note is a short text that keeps detail out of extra nodes, attached to what it
 - A note is a card beside its target or a footnote, as the agent states.
   - A note is a card unless the agent states a footnote.
 - The engine seats a card and never turns it into a footnote.
-  - A card keeps clear of every node, edge, text and other card, and nothing moves for it ("A label moves no node and no edge").
+  - A card keeps clear of everything drawn, and nothing moves for it ("A label moves no node and no edge").
   - A card with no room refuses the write as `label-blocked`.
 - Each footnote starts with its target's name, so a reader finds it even where its number found no clear place.
 - One target takes one note.

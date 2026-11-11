@@ -23,7 +23,7 @@ A text is a noun of its own, told from a note by what it is.
   - **In a cell:** it takes a layer and an order as a node does, beside the objects it is about.
   - **At a side of the picture:** it takes a side and a fraction along it, as a region's label does.
   - **At the foot:** it is a line below the picture.
-- A text is words alone with no box, and it may take a fill, a border and a color of its own.
+- A text is words alone with no box, and it may take a look of its own.
 - A text is no node: no edge ends at it, and it brings no `lonely-node`.
 - The title, the subtitle and the caption are words of the picture's own in fixed places.
 

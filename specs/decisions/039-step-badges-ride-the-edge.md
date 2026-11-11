@@ -11,7 +11,7 @@ A flow in steps needs each step numbered, and the owner asked for "a small badge
 - **The number is the agent's fact.** A step is a whole number from 1 to 99 on an edge.
   - grafical draws it and never numbers, renumbers or checks the order.
   - Two edges may share a number, and numbers may skip.
-- **The badge rides the edge**, on the run that carries the edge's label, and the router finds its seat as it finds a label's.
+- **The badge rides the edge** on the run that carries the edge's label, and the router finds its seat as it finds a label's.
   - A numbered edge keeps a port of its own, since a badge on a shared trunk could not say whose step it is ("Fan-outs of three bundle").
   - A badge that touches anything is the engine's defect `step-collision`.
 - **The badge is an object of its own**, named by its edge's ID as a label is.

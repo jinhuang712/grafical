@@ -11,7 +11,7 @@ An agent should not size nodes in pixels, yet every label must fit its node. Tex
 - A node given no size is fitted to its text: it is medium when its text fits a medium node and large when it does not.
   - Such a node overflows only when its text does not fit the largest size either ("Defects owned by who can fix them").
 - The file stores no size for it, so the size follows the text on every layout: a rename that shortens the label shrinks the node again.
-- A diagram can turn fitting off, and the switch is a fact in the file, because the file alone decides the picture.
+- A diagram can turn fitting off with a switch in its file, since the file alone decides the picture.
 - Every plain node of a layer is drawn as tall as the layer's tallest, so that the tops of a layer line up.
   - A node with a height multiple keeps its own height ("A node's width and height take a multiple of its size").
 
