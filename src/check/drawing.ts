@@ -55,7 +55,7 @@ export interface DrawnEdge {
   skip: number;
   /** The edges it crosses, in id order. */
   crosses: string[];
-  /** Layers between its ends that it runs through, among their nodes, without meeting a node of. */
+  /** Layers between its ends that it runs through, among their nodes, without meeting a node of, and the bars it was let past. */
   passes: string[];
   /** The edges it leaves or arrives with through one port, drawn as one bundle there (specs/decisions, "Fan-outs of three bundle"), in id order. */
   bundle: string[];
@@ -165,9 +165,24 @@ function gapOf(a: Rect, b: Rect): number {
   return dx + dy;
 }
 
+/**
+ * The layers that hold no node, which an edge passes only as a bar the agent let it pass with `--pass on` (specs/decisions,
+ * "A layer with no node as one bar"). An edge names such a bar in `passes`, and neither `passing` nor `passing-layer`
+ * counts it, since the edge already says it passes.
+ */
+function barsOf(d: Diagram): Set<string> {
+  return new Set(d.layers.filter((l) => l.nodes.length === 0).map((l) => l.id));
+}
+
+/** The layers an edge passes among their nodes: its `passes` without the bars it was let past. */
+function passedAmongNodes(l: DrawnEdge, bars: Set<string>): string[] {
+  return l.passes.filter((p) => !bars.has(p));
+}
+
 export function drawing(facts: Diagram, scene: Scene): Drawing {
   // Nodes placed by steps count in the layers they are drawn in (specs/decisions, "Steps from another node").
   const d = placeSteps(facts).d;
+  const bars = barsOf(d);
   /** A layer's name in the output: a layer the engine added is "-". */
   const layerName = (id: string) => (addedLayer(id) ? "-" : id);
   // Every element an edge can end at, with the node it is drawn in.
@@ -363,7 +378,7 @@ export function drawing(facts: Diagram, scene: Scene): Drawing {
       fullest,
       busiest,
       longest,
-      passing: drawnEdges.filter((l) => l.passes.length > 0).length,
+      passing: drawnEdges.filter((l) => passedAmongNodes(l, bars).length > 0).length,
       across: comp.across.length,
       tight: comp.tight.length,
       crowded: comp.crowded.length,
@@ -455,6 +470,7 @@ export function warningsOf(dr: Drawing, facts: Diagram): Warning[] {
   const c = dr.composition;
   // An edge to a group, a layer or a lane reaches every node it holds: those nodes are connected in the picture.
   const d = placeSteps(facts).d;
+  const bars = barsOf(d);
   const reached = new Set(
     d.edges
       .flatMap((e) => [e.from, e.to])
@@ -465,9 +481,10 @@ export function warningsOf(dr: Drawing, facts: Diagram): Warning[] {
     ...bentEdges(dr.edges).map(
       (l): Warning => ({ code: "bent-edge", facts: { edge: l.id, bends: l.bends, skip: l.skip } }),
     ),
-    ...dr.edges
-      .filter((l) => l.passes.length > 0)
-      .map((l): Warning => ({ code: "passing-layer", facts: { edge: l.id, layers: l.passes } })),
+    ...dr.edges.flatMap((l): Warning[] => {
+      const layers = passedAmongNodes(l, bars);
+      return layers.length === 0 ? [] : [{ code: "passing-layer", facts: { edge: l.id, layers } }];
+    }),
     ...c.across.map(
       (a): Warning => ({ code: "edge-across-group", facts: { edge: a.id, groups: a.groups } }),
     ),

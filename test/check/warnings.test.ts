@@ -284,6 +284,8 @@ describe('warnings (specs/decisions, "An answer says what happened, and a write 
     const diagrams = [
       fixture("dispatch"),
       fixture("catalog-sync-help3"),
+      fixture("order-bus"),
+      fixture("clinic-rows"),
       catalogSync,
       dense,
       alone,
@@ -325,6 +327,19 @@ describe('warnings (specs/decisions, "An answer says what happened, and a write 
       expect(order, d.title).toEqual([...order].sort((a, b) => a - b));
     }
     expect([...seen].sort()).toEqual([...WARNING_CODES].sort());
+  });
+
+  it('name no bar an edge was let past, which its drawn record still names (specs/decisions, "A layer with no node as one bar")', () => {
+    for (const name of ["order-bus", "clinic-rows"]) {
+      const d = fixture(name);
+      const dr = drawing(d, layout(d, m));
+      expect(dr.edges.filter((l) => l.passes.length > 0).length, name).toBeGreaterThan(0);
+      expect(
+        warningsOf(dr, d).filter((w) => w.code === "passing-layer"),
+        name,
+      ).toEqual([]);
+      expect(dr.counts.passing, name).toBe(0);
+    }
   });
 
   it("name a node with no edges", () => {

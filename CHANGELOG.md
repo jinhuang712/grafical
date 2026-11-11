@@ -47,6 +47,7 @@ grafical has not been released; the first release will be 0.1.0, and it holds wh
 - Every answer starts with one keyword such as `WRITTEN` or `REFUSED`, and its records follow in sections in tags.
 - A refused write says what happened and which commands can change it.
 - A write says what it made, changed or removed and which warnings it brought or cleared.
+- An edge the agent let pass a bar brings no warning for it, since `--pass on` already says it passes.
 - `show` prints the diagram as facts.
 - `diff` prints a change as command lines a shell replays.
 - `check --all` reports defects and counts.

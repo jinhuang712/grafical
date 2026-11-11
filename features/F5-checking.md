@@ -65,7 +65,7 @@ After `check` and `render`, grafical prints the drawing's counts, such as crossi
 Five counts say how the picture is drawn, and each place they count is also a warning in [F5.3: Warnings](#f53-warnings):
 
 - `bent` counts the edges drawn with more than two bends.
-- `passing` counts the edges that run through a layer they do not connect.
+- `passing` counts the edges that run among the nodes of a layer they do not connect.
 - `across` counts the edges that cross the frame of a group holding neither of their ends.
 - `tight` counts the pairs of runs of two edges closer than 12 px for more than 100 px.
   - Two runs of one bundle are left out.
@@ -111,6 +111,7 @@ A write prints a warning block for each measured condition the picture now holds
 
 `passing-layer` names an edge that passes among the nodes of layers between its ends and meets none of them.
 
+- A bar the agent let the edge pass with `--pass on` is left out, since the edge already says it passes.
 - Detail: `edge` · `layers`.
 
 ### F5.3.3: Edges across a group

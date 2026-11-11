@@ -354,7 +354,7 @@ One arrow can point at a whole system instead of each of its parts.
   - It is drawn as one 40 px bar across the content with its label at the left ([038. A layer with no node as one bar](../specs/decisions/038-a-layer-with-no-node-as-one-bar.md)).
   - Each edge meets it straight past its other end.
 - An edge that passes a bar without ending at it is refused as `bar-crossed` unless the agent lets it pass.
-  - It then names the bar in `passes`.
+  - It then names the bar in `passes`, and no `passing-layer` warning names it.
   - A layer with no node and a look is a bar too, though no edge ends at it ([F2.2: Layers and order](F2-layout.md#f22-layers-and-order)).
 - An end may not lie inside the other (`edge-inside`).
   - A group or a lane end must hold a node (`empty-container`).

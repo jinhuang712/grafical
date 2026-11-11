@@ -91,7 +91,7 @@ The counts record is one line of facts with no threshold, so that the agent can 
 
 - `bent`: the edges with more than two bends.
 - `passing`: the edges with a vertical run in a layer strictly between their ends' layers, within that layer's height and between its outermost nodes.
-  - A layer with no node counts as a layer here.
+  - A bar, a layer with no node, does not count, since an edge passes one only when the agent lets it with `--pass on`.
 - `across`: the edges with a run through the frame of a group that holds neither end.
   - A group holds an end that is the group or a member, or that lies inside its frame.
   - An edge counts once, however many groups it crosses.

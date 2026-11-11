@@ -1,0 +1,123 @@
+<diagram> {
+  format: 1
+  title: "Order events"
+  subtitle: "Two topics of one message bus, drawn as two bars that stack."
+}
+
+<layer> svc {
+}
+
+<layer> orders-topic {
+}
+
+<layer> payments-topic {
+}
+
+<layer> consumers {
+}
+
+<order> layers {
+  of: @diagram
+  axis: down
+  items:
+    @svc
+    @orders-topic
+    @payments-topic
+    @consumers
+}
+
+<order> svc-order {
+  of: @svc
+  axis: across
+  items:
+    @orders
+    @pay
+}
+
+<order> consumers-order {
+  of: @consumers
+  axis: across
+  items:
+    @mail
+    @ledger
+    @stats
+}
+
+<node> orders {
+  type: @service
+  text: "Order API"
+  layer: @svc
+}
+
+<node> pay {
+  type: @service
+  text: "Payments"
+  layer: @svc
+}
+
+<node> mail {
+  type: @service
+  text: "Mailer"
+  layer: @consumers
+}
+
+<node> ledger {
+  type: @service
+  text: "Ledger"
+  layer: @consumers
+}
+
+<node> stats {
+  type: @service
+  text: "Analytics"
+  layer: @consumers
+}
+
+<edge> o-pub {
+  from: @orders
+  to: @orders-topic
+  type: @async
+}
+
+<edge> mail-sub {
+  from: @orders-topic
+  to: @mail
+  type: @async
+  pass: true
+}
+
+<edge> p-pub {
+  from: @pay
+  to: @payments-topic
+  type: @async
+  pass: true
+}
+
+<edge> stats-orders {
+  from: @orders-topic
+  to: @stats
+  type: @async
+  pass: true
+}
+
+<edge> stats-pay {
+  from: @payments-topic
+  to: @stats
+  type: @async
+}
+
+<edge> ledger-sub {
+  from: @payments-topic
+  to: @ledger
+  type: @async
+}
+
+<label> orders-topic-label {
+  on: @orders-topic
+  text: "topic: orders"
+}
+
+<label> payments-topic-label {
+  on: @payments-topic
+  text: "topic: payments"
+}
