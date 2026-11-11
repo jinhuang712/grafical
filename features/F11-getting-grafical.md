@@ -13,7 +13,7 @@ How grafical reaches the agent that uses it.
 
 grafical installed from npm, so that it runs without a clone.
 
-- **Design:** [12. The command line comes first, and the help is the agent's only reference](../DESIGNS.md#12-the-command-line-comes-first-and-the-help-is-the-agents-only-reference)
+- **Design:** [12. The command line comes first, and it holds all an agent needs](../DESIGNS.md#12-the-command-line-comes-first-and-it-holds-all-an-agent-needs)
 
 **Stories:**
 
@@ -23,7 +23,7 @@ grafical installed from npm, so that it runs without a clone.
 
 The same operations served to an agent without a shell.
 
-- **Design:** [12. The command line comes first, and the help is the agent's only reference](../DESIGNS.md#12-the-command-line-comes-first-and-the-help-is-the-agents-only-reference)
+- **Design:** [12. The command line comes first, and it holds all an agent needs](../DESIGNS.md#12-the-command-line-comes-first-and-it-holds-all-an-agent-needs)
 
 **Stories:**
 

@@ -134,7 +134,7 @@ The share of input an agent reads from the cache. A higher share is no aim in it
 **Checks:**
 
 - [F7.1: Help](../features/F7-help.md#f71-help)
-- [12. The command line comes first, and the help is the agent's only reference](../DESIGNS.md#12-the-command-line-comes-first-and-the-help-is-the-agents-only-reference)
+- [12. The command line comes first, and it holds all an agent needs](../DESIGNS.md#12-the-command-line-comes-first-and-it-holds-all-an-agent-needs)
 
 **How:** the benchmark harness, per run.
 
@@ -331,7 +331,7 @@ Opus's score minus Haiku's on the same task is at most 4.
 **Checks:**
 
 - [F7.1: Help](../features/F7-help.md#f71-help)
-- [12. The command line comes first, and the help is the agent's only reference](../DESIGNS.md#12-the-command-line-comes-first-and-the-help-is-the-agents-only-reference)
+- [12. The command line comes first, and it holds all an agent needs](../DESIGNS.md#12-the-command-line-comes-first-and-it-holds-all-an-agent-needs)
 
 **Against:** Opus, on the same brief.
 
@@ -356,7 +356,7 @@ A diagram takes less wall time than the same model takes drawing directly.
 **Checks:**
 
 - [F7.1: Help](../features/F7-help.md#f71-help)
-- [12. The command line comes first, and the help is the agent's only reference](../DESIGNS.md#12-the-command-line-comes-first-and-the-help-is-the-agents-only-reference)
+- [12. The command line comes first, and it holds all an agent needs](../DESIGNS.md#12-the-command-line-comes-first-and-it-holds-all-an-agent-needs)
 
 **Against:** the same model drawing directly.
 
@@ -380,7 +380,7 @@ A diagram costs fewer fresh tokens than the same model uses drawing directly.
 **Checks:**
 
 - [F7.1: Help](../features/F7-help.md#f71-help)
-- [12. The command line comes first, and the help is the agent's only reference](../DESIGNS.md#12-the-command-line-comes-first-and-the-help-is-the-agents-only-reference)
+- [12. The command line comes first, and it holds all an agent needs](../DESIGNS.md#12-the-command-line-comes-first-and-it-holds-all-an-agent-needs)
 
 **Against:** the same model drawing directly.
 
@@ -430,7 +430,7 @@ A diagram costs less money than the same model pays drawing directly.
 **Checks:**
 
 - [F7.1: Help](../features/F7-help.md#f71-help)
-- [12. The command line comes first, and the help is the agent's only reference](../DESIGNS.md#12-the-command-line-comes-first-and-the-help-is-the-agents-only-reference)
+- [12. The command line comes first, and it holds all an agent needs](../DESIGNS.md#12-the-command-line-comes-first-and-it-holds-all-an-agent-needs)
 
 **Against:** the same model drawing directly.
 

@@ -30,7 +30,7 @@ The entry page and one page per command hold everything an agent needs to use gr
   - `grafical node.set --help` gives `found: node.set` and `likely: node --set`.
 
 - **Stance:** [How does an agent learn grafical?](../PHILOSOPHY.md#how-does-an-agent-learn-grafical)
-- **Design:** [12. The command line comes first, and the help is the agent's only reference](../DESIGNS.md#12-the-command-line-comes-first-and-the-help-is-the-agents-only-reference)
+- **Design:** [12. The command line comes first, and it holds all an agent needs](../DESIGNS.md#12-the-command-line-comes-first-and-it-holds-all-an-agent-needs)
 - **How it works:** [How grafical answers](../specs/answers.md)
 - **Why:**
   - [021. The help as the reference](../specs/decisions/021-the-help-as-the-reference.md)
@@ -63,7 +63,7 @@ How common kinds of diagram are usually drawn: best practice, for an agent that 
 - A name that is no guide is refused as `unknown-guide` with the likely ones.
 - The entry page names `grafical guide` once, and no command page names it.
 
-- **Design:** [12. The command line comes first, and the help is the agent's only reference](../DESIGNS.md#12-the-command-line-comes-first-and-the-help-is-the-agents-only-reference)
+- **Design:** [12. The command line comes first, and it holds all an agent needs](../DESIGNS.md#12-the-command-line-comes-first-and-it-holds-all-an-agent-needs)
 - **How it works:** [How grafical answers](../specs/answers.md)
 - **Why:**
   - [043. Help for the tool, guides for best practice](../specs/decisions/043-help-for-the-tool-guides-for-best-practice.md)

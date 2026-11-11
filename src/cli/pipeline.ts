@@ -1,4 +1,4 @@
-// The write path shared by every write command (DESIGNS.md, "The command line comes first, and the help is the agent's only reference", specs/decisions, "Defects owned by who can fix them"):
+// The write path shared by every write command (DESIGNS.md, "The command line comes first, and it holds all an agent needs", specs/decisions, "Defects owned by who can fix them"):
 // read, apply, lay out, check, and write only if nothing is wrong.
 
 import { existsSync, readFileSync, renameSync, writeFileSync } from "node:fs";

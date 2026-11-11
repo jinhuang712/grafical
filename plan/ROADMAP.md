@@ -1295,7 +1295,6 @@ The check of the core documents on 2026-11-09 left points that are not settled. 
 **Tasks:**
 
 - ⬜ What the check of 2026-11-09 left:
-  - Guideline 14 repeats a stance of the philosophy word for word.
   - Guidelines 5 and 6 name mechanisms.
   - About 70 lines repeat "and" or "or".
 

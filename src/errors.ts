@@ -1,4 +1,4 @@
-// What grafical reports back to the caller (DESIGNS.md, "Every write is checked, and each defect has an owner", "The command line comes first, and the help is the agent's only reference", specs/decisions, "Defects owned by who can fix them").
+// What grafical reports back to the caller (DESIGNS.md, "Every write is checked, and each defect has an owner", "The command line comes first, and it holds all an agent needs", specs/decisions, "Defects owned by who can fix them").
 
 /**
  * What is there, as discrete values (specs/decisions, "Records over prose", "Refusals say what happened and which commands

@@ -19,7 +19,7 @@ Asked for by the owner on 2026-10-14, on the public brief's draft with steps: "w
   - It costs longer edges, and every write warns of it as `node-aside` ("A node beside its neighbours is a warning").
 - **The staircase** of a busy node's edges is not punished yet.
   - On the public brief's draft it comes from the nodes that sit under the busy node's own column in a layer its edges must pass, so that its edges step around them; the owner proposed spreading the nodes apart so that the edges have room.
-  - Not yet decided.
+  - The room is the agent's to give ("A fact is the agent's and a coordinate is the engine's"), and whether a staircase is warned of is not yet decided.
 
 ## Not chosen
 

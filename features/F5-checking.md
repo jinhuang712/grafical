@@ -41,7 +41,7 @@ The agent's view of a diagram, in place of reading the file.
 
 - **Design:**
   - [8. Answers are data a script can read](../DESIGNS.md#8-answers-are-data-a-script-can-read)
-  - [12. The command line comes first, and the help is the agent's only reference](../DESIGNS.md#12-the-command-line-comes-first-and-the-help-is-the-agents-only-reference)
+  - [12. The command line comes first, and it holds all an agent needs](../DESIGNS.md#12-the-command-line-comes-first-and-it-holds-all-an-agent-needs)
 - **How it works:** [How grafical answers](../specs/answers.md)
 - **Why:**
   - [021. The help as the reference](../specs/decisions/021-the-help-as-the-reference.md)

@@ -1,5 +1,5 @@
 // `grafical show`: a compact view of a diagram in the operations' own
-// vocabulary (DESIGNS.md, "The command line comes first, and the help is the agent's only reference"). One line per layer, then one line per edge.
+// vocabulary (DESIGNS.md, "The command line comes first, and it holds all an agent needs"). One line per layer, then one line per edge.
 
 import type { Diagram } from "../model/objects/diagram.ts";
 import { everyNode } from "../model/objects/node.ts";

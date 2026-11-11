@@ -27,6 +27,78 @@
 - related: [098. A picture is judged by how it reads](../specs/decisions/098-a-picture-is-judged-by-how-it-reads.md)
 - next: take it up when CP7.4: The MVP bar starts.
 
+### [P1][TASK] Write the goals again from the stance on floor and ceiling
+
+- description:
+  - The stance now puts a picture's floor and ceiling before its cost and time.
+  - The MVP bar still rests on four goals: cost · time · a small gap between models · copying.
+  - C1: Model gap asks for a gap of at most 4, so a strong model that draws a complex diagram better would fail it.
+  - C2: Time and C5: Cost ask for less than drawing directly, where the stance asks only for a red line against the other ways to draw.
+  - The red line has no number: the owner wants the multiples measured in every round first and sets it before release.
+  - What counts as a complex diagram has no definition.
+  - Neither objective on how good a picture is has run, and the owner's reference pictures are not chosen.
+  - The work takes in three things: the goals · how a round measures them · what the tests hold on every commit.
+- created: 2026-11-12
+- status: HALT
+- found: the owner naming what grafical is for, 2026-11-12.
+- blocks: CP7.4: The MVP bar.
+- next: start once the talk on PHILOSOPHY and DESIGNS ends.
+- related:
+  - [C1: Model gap](GOALS.md#c1-model-gap)
+  - [C2: Time](GOALS.md#c2-time)
+  - [C5: Cost](GOALS.md#c5-cost)
+  - [136. A picture's floor and ceiling come before its cost](../specs/decisions/136-a-picture-s-floor-and-ceiling-come-before-its-cost.md)
+
+### [P2][DISCUSSION] Whether the proposal and the features not planned follow the new stances
+
+- description:
+  - The proposal's first line names architecture diagrams, and the stance now takes any kind of diagram that shows structure or workings.
+  - The proposal's second bet says a weak model can match a strong one, and the stance now gives a strong model a higher ceiling.
+  - The proposal says the one who draws thinks in sentences, and the stance now says it speaks in facts and can think about space.
+  - FEATURES rules three kinds out as not architecture diagrams: Gantt charts · mind maps · overlapping sets.
+- created: 2026-11-12
+- status: OPEN
+- found: writing the stances on what a diagram is and on what makes grafical good, 2026-11-12.
+- next: the owner says which of the four change.
+- related:
+  - [135. grafical draws structure and workings and never a likeness](../specs/decisions/135-grafical-draws-structure-and-workings-and-never-a-likeness.md)
+  - [136. A picture's floor and ceiling come before its cost](../specs/decisions/136-a-picture-s-floor-and-ceiling-come-before-its-cost.md)
+
+### [P2][IDEA] A write says how far the picture moved
+
+- description:
+  - A change keeps every fact it does not name, and about half of all single operations still move nodes sideways in layers they did not touch.
+  - The agent is not told, so one that tunes a picture sees the side effect only by looking.
+  - A count of the nodes that moved would put it in the write's answer.
+- created: 2026-11-12
+- found: the owner's talk on PHILOSOPHY and DESIGNS, 2026-11-12.
+- related: [072. A change keeps the structure and positions may shift](../specs/decisions/072-a-change-keeps-the-structure-and-positions-may-shift.md)
+
+### [P2][DISCUSSION] How the decisions are put in order
+
+- description:
+  - The owner finds the decisions a pile: a choice was often added where it came up.
+  - The folder holds 126 decisions made since 2026-10-11, and its index lists them in one flat run.
+  - One decision on where edges meet a node holds twenty dated steps with their measurements.
+  - The legend alone has seven decisions of one day.
+- created: 2026-11-12
+- status: HALT
+- found: the owner's talk on PHILOSOPHY and DESIGNS, 2026-11-12.
+- next: take it up once the talk on PHILOSOPHY and DESIGNS ends, since the decisions rest on both.
+
+### [P2][DISCUSSION] How an agent comes to give a busy node its room
+
+- description:
+  - A busy node gets its room from the agent, and no saved first draft shows an agent giving it.
+  - No warning names a busy node, and room is set as a number of pixels.
+  - Three ways were named and none is agreed as a feature: a warning that names the node · a word for room in place of pixels · a guide that teaches it.
+  - The stance on how an agent learns ranks them: what the tool says and lets the agent inspect comes before a guide.
+- created: 2026-11-12
+- status: OPEN
+- found: the owner settling where the engine's work ends, 2026-11-12.
+- next: the owner says whether the warning and the word become features.
+- related: [134. A fact is the agent's and a coordinate is the engine's](../specs/decisions/134-a-fact-is-the-agent-s-and-a-coordinate-is-the-engine-s.md)
+
 ### [P2][DISCUSSION] Whether edges share a run only when every pair it implies is real
 
 - description: A run that two edges share implies an edge between every start and end it joins, and some of those pairs are not real edges. The rule proposed is that edges share a run only when every pair it implies is real. Whether such false edges count as a hard number is open too.

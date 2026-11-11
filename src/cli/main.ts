@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// The grafical command line (DESIGNS.md, "The command line comes first, and the help is the agent's only reference"). Exit codes: 0 success, 1 an
+// The grafical command line (DESIGNS.md, "The command line comes first, and it holds all an agent needs"). Exit codes: 0 success, 1 an
 // operation error or a defect, 2 a usage error.
 
 import { existsSync } from "node:fs";

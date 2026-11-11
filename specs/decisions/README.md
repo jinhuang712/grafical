@@ -126,3 +126,7 @@ The forks grafical took: what was chosen, what was not, and why. One decision is
 - [131. A text is the picture's own words, and a note is words about one object](131-a-text-is-the-picture-s-own-words-and-a-note-is-words-about-one-object.md) (2026-11-11)
 - [132. A feature is planned by its class and by how much it changes a picture](132-a-feature-is-planned-by-its-class-and-by-how-much-it-changes-a-picture.md) (2026-11-11)
 - [133. Each part of the code keeps one file for each sort of object](133-each-part-of-the-code-keeps-one-file-for-each-sort-of-object.md) (2026-11-11)
+- [134. A fact is the agent's and a coordinate is the engine's](134-a-fact-is-the-agent-s-and-a-coordinate-is-the-engine-s.md) (2026-11-12)
+- [135. grafical draws structure and workings and never a likeness](135-grafical-draws-structure-and-workings-and-never-a-likeness.md) (2026-11-12)
+- [136. A picture's floor and ceiling come before its cost](136-a-picture-s-floor-and-ceiling-come-before-its-cost.md) (2026-11-12)
+- [137. An agent learns from the tool's answers and its own looking, before the help and the guides](137-an-agent-learns-from-the-tool-s-answers-and-its-own-looking-before-the-help-and-the-guides.md) (2026-11-12)
