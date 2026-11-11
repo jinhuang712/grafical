@@ -59,7 +59,9 @@ A key in the top right that says, in the agent's words, what the picture's line 
 
 A legend is a small diagram of its own, and a picture may have one or none.
 
-- **Commands:** [`legend`](../CLI.md#legend)
+- **Commands:**
+  - [`legend`](../CLI.md#legend)
+  - [`diagram`](../CLI.md#diagram)
 
 - It may explain every look a reader could ask the meaning of:
   - the colors of a style, on a node · an edge · a group
@@ -79,7 +81,7 @@ A legend is a small diagram of its own, and a picture may have one or none.
   - under the title and the subtitle, above the picture
   - under the picture, as a key after it
   - in a light frame of its own, in any place
-- How the agent states these choices is not designed yet.
+- The agent states these choices on the whole diagram, as it states where the title sits.
 
 - **Why:**
   - [123. The legend may explain a style's colors and a type's shape](../specs/decisions/123-the-legend-may-explain-a-style-s-colors-and-a-type-s-shape.md)

@@ -16,7 +16,7 @@ The owner chose on 2026-11-11 from six drawings of one picture: three places, ea
   - under the title and the subtitle, above the picture
   - under the picture, as a key after it
 - The agent may draw it in a light frame of its own in any place.
-- How the agent states the place and the frame is decided apart.
+- The agent states the place and the frame on the whole diagram, as it states where the title sits.
 
 ## Not chosen
 

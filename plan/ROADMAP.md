@@ -92,7 +92,7 @@ Roadmap
 │   │   └── ✅ Stacked bars
 │   ├── 🟨 CP2.7: The legend — a key the agent lays out as a small diagram
 │   │   ├── ✅ The richer legend
-│   │   ├── 🟨 Design the legend
+│   │   ├── ✅ Design the legend
 │   │   └── ⬜ Build the legend
 │   └── ⬜ CP2.8: Notes anywhere — a text box or a footnote on the picture itself
 │       ├── ⬜ Design notes anywhere
@@ -639,7 +639,7 @@ An agent lays out its legend as a small diagram, and it can explain what a pictu
 **Tasks:**
 
 - ✅ The richer legend: The legend covers styles, widths and marks.
-- 🟨 Design the legend: The owner designs it as a small diagram: what goes in it · how its entries run · how each sample is drawn.
+- ✅ Design the legend: The owner designed it as a small diagram on 2026-11-11: what goes in it · how its entries run · how each sample is drawn.
   - A picture may have one legend or none, and its entries may run across, down or in a grid.
   - `legend --set` explains line styles and widths and marks but not a node's fill.
   - A key of small nodes such as "Works" and "Bug" and "Fixed" is drawn as a group of plain nodes.
@@ -650,7 +650,7 @@ An agent lays out its legend as a small diagram, and it can explain what a pictu
   - A sample is a small swatch beside the agent's words, as the owner chose the same day from two rounds of drawings.
   - The owner kept the columns of the grid lined up, since rows that flow read messy.
   - By default it sits beside the title with no frame, and the owner allowed the other places and a frame the same day.
-  - Next: how the agent states these choices on the command line.
+  - The agent sets the whole legend on `diagram --set`, as the owner chose the same day.
   - Related: decision 057 "A node may take a look of its own" · decision 123 "The legend may explain a style's colors and a type's shape" · decision 124 "A legend entry is named by the style or the type it explains" · decision 125 "A legend runs as a grid by kind unless the agent chooses across or down" · decision 126 "A legend sample is a small swatch beside the agent's words" · decision 127 "A legend sits beside the title unless the agent puts it under the title or the picture".
 - ⬜ Build the legend: The design is built.
 

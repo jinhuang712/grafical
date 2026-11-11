@@ -16,7 +16,8 @@ The owner chose on 2026-11-11 from three drawings of one picture with seven entr
 - The agent may choose instead:
   - across, in rows that wrap as the legend ran before
   - down, in one column
-- Where the legend sits and how the agent states its choice are decided apart.
+- The agent states its choice on the whole diagram, as it states where the title sits.
+- Where the legend sits is decided apart.
 
 ## Not chosen
 
