@@ -594,7 +594,7 @@ export function renderSvg(scene: Scene): string {
         }
       : undefined;
   // What lies behind a point, for a label's patch and a badge's fill: the innermost node it
-  // sits in, as nodes come outer first, or the page.
+  // sits in, as nodes come outer first, or the page, each in the fill it is drawn with.
   const behindAt = (cx: number, cy: number): string => {
     const inGroup = groups.findLast(
       (g) =>
@@ -604,18 +604,18 @@ export function renderSvg(scene: Scene): string {
       (b) =>
         cx >= b.rect.x && cx <= b.rect.x + b.rect.w && cy >= b.rect.y && cy <= b.rect.y + b.rect.h,
     );
-    const inLane = lanes.some(
+    const inLane = lanes.findLast(
       (x) =>
         cx >= x.rect.x && cx <= x.rect.x + x.rect.w && cy >= x.rect.y && cy <= x.rect.y + x.rect.h,
     );
     return inGroup
-      ? groupFill(inGroup, P)
+      ? (inGroup.look?.fill ?? groupFill(inGroup, P))
       : inBand
         ? inBand.box === true
           ? P.node.kinds.service.fill
           : P.band.fill
         : inLane
-          ? P.lane.fill
+          ? (inLane.look?.fill ?? P.lane.fill)
           : lb.fill;
   };
   for (const e of scene.edges) {

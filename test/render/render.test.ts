@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { PNG } from "pngjs";
 import { describe, expect, it } from "vitest";
 import { layout } from "../../src/layout/index.ts";
+import { applyOps, type Op } from "../../src/model/index.ts";
 import { renderPng, renderSvg } from "../../src/render/index.ts";
 import type { Point, SceneEdge, SceneNode } from "../../src/scene.ts";
 import { createStubMeasurer } from "../../src/text/stub.ts";
@@ -77,6 +78,36 @@ describe('frames inside frames (specs/decisions, "Every layered diagram type")',
       ),
     };
     expect(frames(renderSvg(dashed))).toEqual([true, false, false, false]);
+  });
+});
+
+describe('the patch behind a label and a badge (specs/decisions, "A group or a lane may take a look of its own")', () => {
+  it("takes the fill its group or its lane is drawn with", () => {
+    for (const into of [
+      [
+        { op: "group.set", ids: ["box"], label: "Box", style: "warm" },
+        { op: "node.set", ids: ["a", "b"], group: "box" },
+      ],
+      [
+        { op: "lane.set", ids: ["box"], label: "Box", style: "warm" },
+        { op: "node.set", ids: ["a", "b"], lane: "box" },
+      ],
+    ]) {
+      const r = applyOps(null, [
+        { op: "diagram.set", title: "t" },
+        { op: "style.set", ids: ["warm"], fill: "#fff1e6" },
+        { op: "layer.set", ids: ["top", "low"] },
+        { op: "node.set", ids: ["a"], layer: "top", label: "A" },
+        { op: "node.set", ids: ["b"], layer: "low", label: "B" },
+        { op: "edge.set", ids: ["a-b"], from: "a", to: "b", label: "writes", number: "1" },
+        ...into,
+      ] as Op[]);
+      if ("errors" in r) throw new Error(JSON.stringify(r.errors));
+      const svg = renderSvg(layout(r.diagram, createStubMeasurer()));
+      const r0 = PAINT.edge.labelBackground.radius;
+      expect(svg, into[0]?.op).toMatch(new RegExp(`<rect [^>]*rx="${r0}" fill="#fff1e6"/>`));
+      expect(svg, into[0]?.op).toMatch(/<circle [^>]*fill="#fff1e6"/);
+    }
   });
 });
 
