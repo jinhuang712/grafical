@@ -11,7 +11,7 @@ grafical is designed around 16 guidelines:
 5. **The engine routes every edge, in plain forms:** edges run through the gaps in a few plain forms the eye can follow
 6. **Every write is checked, and each defect has an owner:** a defect fails the write when the agent can fix it
 7. **A refusal gives the facts, and the agent writes the fix:** grafical states what went wrong and never writes the fix
-8. **Answers are data a script can read:** every answer is keys and values
+8. **Answers are data a script can read:** every answer is records in one grammar, and never advice
 9. **The same file gives the same picture on any machine:** nothing depends on the host
 10. **What grafical cannot fully read, it refuses:** a file is read whole or refused
 11. **Looks are free, while shape and dash follow the type:** colors and widths take any value while the type sets the shape
@@ -23,7 +23,7 @@ grafical is designed around 16 guidelines:
 
 ## 1. Operations are the only way a diagram changes
 
-Every change is a named operation, such as `node --set`, applied to a diagram file that nobody edits by hand. One command is one operation and writes on its own, and the caller picks every ID, which never changes. Cost: every new ability needs an operation, a chain of commands that stops halfway leaves the changes it made, and the agent must invent unique names.
+Every change is a named operation, such as `node --set`, applied to a diagram file that nobody edits by hand. A file written whole again changes parts nobody asked about, while an operation changes the facts it names and is checked before anything is written. One command is one operation and writes on its own, and the caller picks every ID, which never changes. A file changed any other way, by hand or by a merge, is read under the same checks and refused when it fails them. Cost: every new ability needs an operation, a chain of commands that stops halfway leaves the changes it made, and the agent must invent unique names.
 
 **Ask:** Does this change go through a named operation that is checked before anything is written?
 
@@ -36,7 +36,7 @@ Every change is a named operation, such as `node --set`, applied to a diagram fi
 
 ## 2. Places are facts, never coordinates
 
-A node's place is its layer, its order in the layer, its group, its column, an alignment, a number of steps from another node, or a fraction of a cell off its cell. How far apart things sit comes from margins and gaps in pixels on the 4 px grid, set on an object or in the styles it marks, and never as a position. A node's size is a step or a multiple of it. Cost: an agent moves one node only by a stated fraction of the grid, and every new need for placement becomes a new fact.
+A node's place is its layer, its order in the layer, its group, its column, an alignment, a number of steps from another node, or a fraction of a cell off its cell. Coordinates are the work models get wrong, and they go stale when anything around them moves. How far apart things sit comes from margins and gaps in pixels on the 4 px grid, set on an object or in the styles it marks, and never as a position. A node's size is a step or a multiple of it. Cost: an agent moves one node only by a stated fraction of the grid, and every new need for placement becomes a new fact.
 
 **Ask:** Does this ask the agent for a position, a node's size in pixels or a bend point?
 
@@ -63,13 +63,15 @@ The engine never adds, drops, merges or reorders what the agent stated, and neve
   - [033. The agent states every order](specs/decisions/033-the-agent-states-every-order.md)
   - [032. Who chose is punished](specs/decisions/032-who-chose-is-punished.md)
   - [013. Curation stays with the agent](specs/decisions/013-curation-stays-with-the-agent.md)
+  - [061. A label moves no node and no edge](specs/decisions/061-a-label-moves-no-node-and-no-edge.md)
+  - [102. Routing trouble that placement can fix is the agent's](specs/decisions/102-routing-trouble-that-placement-can-fix-is-the-agent-s.md)
 - **How it works:**
   - [Placement](specs/placement.md)
   - [The model](specs/model.md)
 
 ## 4. A change keeps every fact it does not name
 
-The layout is computed again from the facts after every write, and positions are never stored. An operation changes the facts it names, and every other layer, order, group, lane and alignment stays. Cost: every write pays for a full layout, and a column grid solved again can move nodes sideways in layers the change did not touch.
+The layout is computed again from the facts after every write, and positions are never stored. An operation changes the facts it names, and every other layer, order, group, lane and alignment stays, so a reader who learned a diagram's structure never has to learn it again because of a change elsewhere. What cannot stay without a named fact goes with it, such as the edges of a removed node, and the answer names each. Cost: every write pays for a full layout, and a column grid solved again can move nodes sideways in layers the change did not touch.
 
 **Ask:** Does any fact change that the operation did not name?
 
@@ -123,7 +125,7 @@ When grafical refuses a write, it says what went wrong, what caused it and which
 
 **Ask:** Can the agent find the fix from this refusal alone, without grafical writing it?
 
-- **Stance:** [How does an agent learn grafical?](PHILOSOPHY.md#how-does-an-agent-learn-grafical)
+- **Stance:** [How does it learn the tool?](PHILOSOPHY.md#how-does-it-learn-the-tool)
 - **Decisions:**
   - [047. Refusals say what happened and which commands can change it](specs/decisions/047-refusals-say-what-happened-and-which-commands-can-change-it.md)
   - [043. Help for the tool, guides for best practice](specs/decisions/043-help-for-the-tool-guides-for-best-practice.md)
@@ -131,7 +133,7 @@ When grafical refuses a write, it says what went wrong, what caused it and which
 
 ## 8. Answers are data a script can read
 
-grafical answers in fixed keys and values, never in sentences of advice. The one sentence it prints is the fixed description of a problem's code. Cost: grafical never says what looks wrong, so the agent judges the picture itself, from the records and by looking.
+grafical answers in one grammar: an outcome word, records of fixed keys and values, and a block for each problem. It never answers in sentences of advice, since an agent would have to parse English to find a number, and advice decides what is the agent's to decide. The one sentence it prints is the fixed description of a problem's code. Cost: grafical never says what looks wrong, so the agent judges the picture itself, from the records and by looking.
 
 **Ask:** Could a script read this answer without parsing English?
 
@@ -143,7 +145,7 @@ grafical answers in fixed keys and values, never in sentences of advice. The one
 
 ## 9. The same file gives the same picture on any machine
 
-Under one version of grafical, the same file and stylesheet give the same SVG bytes and PNG pixels. Nothing depends on the host: not its fonts, locale, clock or the order of an unordered collection. Text is measured from bundled fonts, never from the system. Cost: the fonts are bundled, about 2.75 MB per weight for the Chinese subset, every list keeps a fixed order, and a character outside the subset is a defect the agent must fix.
+Under one version of grafical, the same file and stylesheet give the same SVG bytes and PNG pixels, so a picture can be reviewed, compared and trusted to come back the same. Nothing depends on the host: not its fonts, locale, clock or the order of an unordered collection. Text is measured from bundled fonts, never from the system. Cost: the fonts are bundled, about 2.75 MB per weight for the Chinese subset, every list keeps a fixed order, and a character outside the subset is a defect the agent must fix.
 
 **Ask:** Does anything here depend on the machine it runs on?
 
@@ -158,19 +160,24 @@ Under one version of grafical, the same file and stylesheet give the same SVG by
 
 ## 10. What grafical cannot fully read, it refuses
 
-A file of a newer format, a field the schema does not know, a mark file that changed and a missing stylesheet all fail the load. Nothing is half read. The file records its format version, and after the first release the format only grows: a field may be added, but changing or removing one needs a new major version. Cost: an older grafical cannot open a newer file, and old fields keep their meaning forever.
+A file of a newer format, a field the schema does not know, a mark file that changed and a missing stylesheet all fail the load. Nothing is half read, since a picture drawn from part of a file says something its facts do not. The file records its format version, and after the first release the format only grows: a field may be added, but changing or removing one needs a new major version. Cost: an older grafical cannot open a newer file, and old fields keep their meaning forever.
 
 **Ask:** Does an old file keep its meaning, and does an unreadable file fail loudly instead of being guessed at?
 
 - **Stance:** [What does a change do?](PHILOSOPHY.md#what-does-a-change-do)
-- **Decisions:** [001. Operations over whole-file rewrites](specs/decisions/001-operations-over-whole-file-rewrites.md)
+- **Decisions:**
+  - [001. Operations over whole-file rewrites](specs/decisions/001-operations-over-whole-file-rewrites.md)
+  - [085. A diagram is objects with attributes and relations](specs/decisions/085-a-diagram-is-objects-with-attributes-and-relations.md)
+  - [086. The file is blocks of attributes, and a reference carries @](specs/decisions/086-the-file-is-blocks-of-attributes-and-a-reference-carries.md)
+  - [025. Marks of any kind](specs/decisions/025-marks-of-any-kind.md)
+  - [104. A stylesheet is a .grafical file, and the built-in ones form a library](specs/decisions/104-a-stylesheet-is-a-grafical-file-and-the-built-in-ones-form-a-library.md)
 - **How it works:** [The .grafical file](specs/grafical-file.md)
 
 ## 11. Looks are free, while shape and dash follow the type
 
-Any object may take any color, a mark may be any emoji, text or file, and an edge may take any width from 0.5 to 8 px. A look comes from the object, then the styles it marks with the later one in the file winning, then the object it follows with `like`, then its type, then the stylesheet. A node's shape and the dash of an edge or a group's frame come from its type, so that a reader can trust them. Cost: two diagrams can look different, the legend has to say what a color, a width or a mark means, and a look a team shares lives in a second file.
+Any object may take any color, a mark may be any emoji, text or file, and an edge may take any width from 0.5 to 8 px, since no look can break a place. Where a look comes from follows one fixed order, and `show` names the source of each value. A node's shape and the dash of an edge or a group's frame come from its type, so that a reader can trust them. Cost: two diagrams can look different, the legend has to say what a color, a width or a mark means, and a look a team shares lives in a second file.
 
-**Ask:** Is this a look the agent may choose freely, or a place that must stay a fact?
+**Ask:** Is this a look the agent may choose freely, a shape or a dash that a reader must trust, or a place that must stay a fact?
 
 - **Stance:** [What may the agent set?](PHILOSOPHY.md#what-may-the-agent-set)
 - **Decisions:**
@@ -210,19 +217,20 @@ Every write lays out, routes and checks the whole diagram again ([4. A change ke
 
 **Ask:** Does any step here search without a cap, or grow faster than the diagram?
 
-- **Stance:** [Why are good diagrams rare?](PHILOSOPHY.md#why-are-good-diagrams-rare)
+- **Stance:** [Why do people settle?](PHILOSOPHY.md#why-do-people-settle)
 - **Decisions:** [033. The agent states every order](specs/decisions/033-the-agent-states-every-order.md)
 - **How it works:** [Placement](specs/placement.md)
 
 ## 14. One shortest way for each situation
 
-In one situation an agent has one shortest way to do a thing. Making an element and changing it later share `--set`, so one form states a fact either way. A value set on one object and a style marked on many are each the shortest in their own situation. Cost: a convenient short form goes when it repeats another, and every new command must name the situation it serves.
+In one situation an agent has one shortest way to do a thing, since a choice with no difference behind it costs a thought and is one more thing to get wrong. Making an element and changing it later share `--set`, so one form states a fact either way. A value set on one object and a style marked on many are each the shortest in their own situation. Cost: a convenient short form goes when it repeats another, and every new command must name the situation it serves.
 
 **Ask:** Is there already a way to do this in the same situation, and which of the two is shorter?
 
 - **Stance:** [What does a choice cost an agent?](PHILOSOPHY.md#what-does-a-choice-cost-an-agent)
 - **Decisions:**
   - [070. One shortest way for each situation](specs/decisions/070-one-shortest-way-for-each-situation.md)
+  - [069. One name for each thing, and a name says what it is](specs/decisions/069-one-name-for-each-thing-and-a-name-says-what-it-is.md)
   - [043. Help for the tool, guides for best practice](specs/decisions/043-help-for-the-tool-guides-for-best-practice.md)
   - [109. Every attribute of a style may be set on the object itself](specs/decisions/109-every-attribute-of-a-style-may-be-set-on-the-object-itself.md)
 - **How it works:** [Architecture](specs/ARCHITECTURE.md)
@@ -250,8 +258,9 @@ Every attribute has a default that draws a simple diagram well, so an agent that
 
 **Ask:** Does a simple diagram draw well with this left unset, and does its common use come ready-made?
 
-- **Stance:** [What makes grafical good?](PHILOSOPHY.md#what-makes-grafical-good)
+- **Stance:** [What does a weak model get?](PHILOSOPHY.md#what-does-a-weak-model-get)
 - **Decisions:**
+  - [136. A picture's floor and ceiling come before its cost](specs/decisions/136-a-picture-s-floor-and-ceiling-come-before-its-cost.md)
   - [014. Nodes sized to their text](specs/decisions/014-nodes-sized-to-their-text.md)
   - [106. Styles set spacing as CSS does, and a later style wins](specs/decisions/106-styles-set-spacing-as-css-does-and-a-later-style-wins.md)
   - [110. Built-in styles name colors by hue, and each stylesheet draws them its own way](specs/decisions/110-built-in-styles-name-colors-by-hue-and-each-stylesheet-draws-them-its-own-way.md)

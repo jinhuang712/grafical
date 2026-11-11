@@ -95,11 +95,42 @@
   - No warning names a busy node, and room is set as a number of pixels.
   - Three ways were named and none is agreed as a feature: a warning that names the node · a word for room in place of pixels · a guide that teaches it.
   - The stance on how an agent learns ranks them: what the tool says and lets the agent inspect comes before a guide.
+  - Two guidelines pull against room in pixels: a node's size may never be in pixels, and a common change comes ready-made so that the agent makes up no value.
 - created: 2026-11-12
 - status: OPEN
 - found: the owner settling where the engine's work ends, 2026-11-12.
 - next: the owner says whether the warning and the word become features.
 - related: [134. A fact is the agent's and a coordinate is the engine's](../specs/decisions/134-a-fact-is-the-agent-s-and-a-coordinate-is-the-engine-s.md)
+
+### [P2][DISCUSSION] Whether a label's fraction is a fact or an exception to places as facts
+
+- description:
+  - A guideline is never traded, and the decision on a region's label calls its fraction a position and an exception to places as facts.
+  - Two other fractions count as facts already: a node off its cell and the point where an edge turns, each one of 0.25 · 0.5 · 0.75.
+  - A label's fraction takes any number from 0 to 1, so it is the one place stated on a continuous scale.
+  - Two lines could be drawn: a place is a fact when it is stated against something the diagram names, or only when it takes one of a few values.
+- created: 2026-11-12
+- status: OPEN
+- found: going through the guidelines of DESIGNS against their decisions, 2026-11-12.
+- next: the owner says where the line runs, and the guideline or the decision then changes its words.
+- related:
+  - [Places are facts, never coordinates](../DESIGNS.md#2-places-are-facts-never-coordinates)
+  - [084. A region's label sits at a fraction of a side](../specs/decisions/084-a-region-s-label-sits-at-a-fraction-of-a-side.md)
+
+### [P2][DISCUSSION] Whether two stances need a guideline of their own
+
+- description:
+  - A new design is checked against the guidelines, and two stances that rule on new designs have none.
+  - Few kinds of mark, each made well: nothing asks of a new shape or mark whether a picture needs one more kind.
+  - Composing again costs as little as adding: nothing asks of a new object whether a whole part of it moves in one step.
+  - Three stances have no guideline and need none now: what a diagram is · who draws · what a better picture may cost.
+- created: 2026-11-12
+- status: OPEN
+- found: going through the guidelines of DESIGNS against the stances, 2026-11-12.
+- next: the owner says whether either becomes a guideline.
+- related:
+  - [Is grafical a new way to draw?](../PHILOSOPHY.md#is-grafical-a-new-way-to-draw)
+  - [Why does a diagram get worse as it grows?](../PHILOSOPHY.md#why-does-a-diagram-get-worse-as-it-grows)
 
 ### [P2][DISCUSSION] Whether edges share a run only when every pair it implies is real
 
