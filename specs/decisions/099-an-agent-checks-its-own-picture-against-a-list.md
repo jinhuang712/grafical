@@ -23,8 +23,10 @@ Decided: 2026-11-08
 - The counts and warnings alone.
   - Some points need the picture, such as whether the structure shows at once.
 - The list printed in the help.
-  - A rule in words before any mistake is what "An agent learns a tool by using it" holds against, and it would reach every agent at length.
+  - It is a rule in words before any mistake, and it would reach every agent at length ("An agent learns from the tool's answers and its own looking, before the help and the guides").
 
 ## Consequences
 
-This reverses in part "Help for the tool, guides for best practice", where nothing told an agent to read a guide, and its test changes. One line of the help is close to a rule in words: it says when to check, and the rules stay in the guide. Whether a small model can see these faults is not measured. An agent looks at least once in a draft and in a change, with no upper limit, so the cost of looking shows in time and tokens and not in a limit on looks.
+One line of the help is close to a rule in words: it says when to check, and the rules stay in the guide ("Help for the tool, guides for best practice"). Whether a small model can see these faults is not measured. An agent looks at least once in a draft and in a change, with no upper limit, so the cost of looking shows in time and tokens and not in a limit on looks.
+
+The last step of the help is not built: it still names the guide as there if wanted, and does not tell the agent to check its picture before it stops.

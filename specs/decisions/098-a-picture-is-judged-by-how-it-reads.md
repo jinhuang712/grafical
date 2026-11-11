@@ -25,6 +25,4 @@ The points bind the engine and the agent alike, since placement is the agent's a
 
 ## Consequences
 
-A change cannot prove itself by script, so each judgement costs the owner a look.
-
-The stance "What makes grafical good?" holds that no score settles a picture for everyone and that grafical does not supply the taste. The points are no score, and two of them, symmetry and even space, lean toward taste. Only the owner changes that stance, and the question stays open.
+A change cannot prove itself by script, so each judgement costs the owner a look. The points are no score, and two of them lean toward taste: symmetry and even space.

@@ -4,34 +4,22 @@ Decided: 2026-10-12
 
 ## The problem
 
-Decided by the owner on 2026-10-12: C4 context and container diagrams, cloud and infrastructure, event flow, flowcharts, state machines, lane processes, dependency graphs, data flow and deployment.
+grafical began with layered architecture diagrams. The owner asked on 2026-10-12 for every kind that layers can draw: C4 context and container diagrams, cloud and infrastructure, event flow, flowcharts, state machines, lane processes, dependency graphs, data flow and deployment.
 
 ## The choice
 
-- **Node types.** Five new node types give the shapes these diagram types need.
-  - They are a state and a decision and a terminal and the start and end dots of a state machine.
-  - The other diagram types need no new shape.
-  - Shape, text room and edge ends live with each shape in a file of its own in `src/theme/shapes/`.
-  - Layout, the checker and the renderer share it.
-  - A diamond holds text only in its middle: a padded block of width tw and height th fits when tw/w + th/h <= 1, so its node per size step is larger than a plain node's.
-  - A dot is one size whatever its size step.
-  - A size on a dot is ignored rather than refused, so that a script that sizes every node still runs.
-- **Nested groups.** A group may sit inside another up to three levels deep, as a region holds a network that holds hosts.
-  - This reverses part of "Layers unseen, groups as systems".
-  - A group's members are its own nodes and its inner groups' nodes, for every rule that asks who is in it.
-    - Those rules are its block in each layer and the nodes an edge to it reaches and its lane and which nodes may lie inside its frame.
-  - The owner chose alternating fills as the default, and asked for shades as a stylesheet choice.
-  - The fuzz test nests groups in about a quarter of its diagrams.
-  - It found that an edge into a layer under stacked heads crossed a label.
-  - Labels were then seated outer first, and an inner label left the edges room past the outer ones.
+- Every kind of diagram that layers can draw is drawn with the same blocks: layers · groups · lanes · edges.
+- What a kind needs beyond them is a shape, so it comes as node types: a state · a decision · a terminal · the start and end dots of a state machine.
+  - Shape, text room and edge ends live with each shape, and layout, the checker and the renderer share them.
+- A group may sit inside another, as a region holds a network that holds hosts ("Layers unseen, groups as systems").
 
 ## Not chosen
 
-For stage 1:
-
-- Sequence diagrams or entity-relationship and class diagrams or mind maps or timelines.
-  - Each needs a layout family of its own, and the core diagram has not yet met the MVP bar.
+- A mode for each kind of diagram with rules of its own.
+  - Every such diagram is composed from the same blocks, and the node types already say what is drawn.
+- Sequence diagrams, entity-relationship and class diagrams, mind maps and timelines in the same step.
+  - Each needs a layout of its own ("An optional type sets the diagram's space").
 
 ## Consequences
 
-Each new type needs only shapes, kept in one module. Types that need a layout of their own, such as sequence diagrams, wait.
+Each new kind that layers can draw costs only shapes, kept in one module. A kind with a layout of its own waits for that layout, and is not ruled out ("grafical draws structure and workings and never a likeness").

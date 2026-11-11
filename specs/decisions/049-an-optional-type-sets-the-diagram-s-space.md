@@ -4,62 +4,34 @@ Decided: 2026-10-19
 
 ## The problem
 
-Decided by the owner on 2026-10-19. A diagram has no type by default and is drawn as it is today. An agent may give it a type, and the type sets the space the diagram is drawn in, and with it which operations apply and which are refused. Two spaces never share one picture: nobody draws a fishbone and an entity-relationship diagram together. This reverses in part "Every layered diagram type", which rejected a setting for the diagram's type because the node types already say what is drawn. A node type says what a node is; a space says what a place and an edge mean.
+Every diagram was drawn in one space: layers from top to bottom with an order in each. A sequence diagram or a mind map cannot be said in it. A node type says what a node is, and nothing said what a place and an edge mean.
 
 ## The choice
 
-- **What a space is.** A layout gives four things a meaning: a place across and a place down and an edge and a frame around nodes.
+- A diagram has no type by default and is drawn in layers.
+- An agent may give it a type, and the type sets the space the diagram is drawn in.
+  - With the space it sets which operations apply and which are refused.
+- A space gives four things a meaning: a place across · a place down · an edge · a frame around nodes.
   - Two layouts share a space only when all four agree.
-  - When one differs, a reader cannot tell which rule an edge or a place follows.
-  - A lane process and a sequence diagram both give each actor a column and run time down the page.
-  - In a sequence every message has a height of its own and is the event.
-  - In a lane process a node is the event, and an edge only says what comes next.
-- **The spaces found so far.**
-  - No type: layers from top to bottom with an order in each layer.
-    - Edges are routed between them.
-    - Groups are frames and lanes are bands.
-    - Everything grafical draws today.
+- Two spaces never share one picture.
+- The spaces found so far:
+  - No type: layers from top to bottom, where groups are frames and lanes are bands.
   - Sequence: participants across in a stated order, and messages down in a strict order.
-    - Each message is a straight edge at its own height.
-    - A distributed system's space-time diagram is one too.
-  - A time scale: one axis in units of time and tracks on the other axis.
-    - Each item is placed and sized by its dates.
-    - Gantt charts, trace waterfalls and UML timing diagrams.
+  - A time scale: one axis in units of time, where each item is placed and sized by its dates.
   - A radial tree: a centre, and depth as the distance from it.
-    - Mind maps and radial trees; a fishbone is a tree along a spine.
   - A shape that is the content: pyramids, funnels and cycles.
-  - Overlapping sets: Venn and Euler diagrams, where an overlap is an intersection.
-    - A node is in one group at most, so the space with no type cannot say it.
-- **Diagrams that need no space of their own.** Drawn on 2026-10-19 with today's commands, each in the end with no crossing:
-  - Time in order only, with columns for the periods and lanes for the tracks.
-    - A roadmap by quarter: 13 nodes and 3 edges, after one `layer --move`.
-    - A git history by branch: 8 commits and 9 edges.
-    - Two things were missing.
-    - A column has no heading, so the quarters were nodes in a layer of their own.
-    - Each was warned as a `lonely-node`.
-    - No node spans two periods.
-    - The entry page says grafical draws no timelines, which holds only for a time scale.
-  - Concentric layers, as nested groups.
-    - An onion architecture of three layers reads as three nested frames: 10 nodes and 8 edges.
-    - Groups nest three deep at most.
-  - Nodes with fields may be a type of node in the space with no type, as in entity-relationship and class diagrams.
-    - Edges would then end at a field.
-    - Not drawn: an edge's end at a field and a mark at an edge's end are among the ports, end labels and tags that were turned down.
-- **What a type changes.** The operations that apply.
-  - An operation of another space is refused, and so is a type that does not fit what the file already holds.
-- **What a type does not do.** It does not check a diagram against the conventions of its kind, and it adds no default words ("The legend says only what the agent named").
-- **Not built.** Each space needs a layout, checks and help of its own.
+  - Overlapping sets, where an overlap is an intersection.
+- A type does not check a diagram against the conventions of its kind, and it adds no default words ("The legend says only what the agent named").
+
 ## Not chosen
 
-- One space for every diagram, as since "Every layered diagram type".
+- One space for every diagram.
   - It cannot draw a sequence or a mind map.
 - Spaces mixed in one picture.
-  - An edge or a place would mean two things.
+  - An edge or a place would mean two things, and a reader could not tell which rule it follows.
 - No type, with the operations used deciding the space.
-  - Then the first sequence operation makes the file a sequence diagram.
-  - Proposed the same day.
-  - The agent would change what the diagram is without saying so.
+  - The first sequence operation would change what the diagram is without the agent saying so.
 
 ## Consequences
 
-A type sets only the diagram's space. A type that checks its conventions stays out, since grafical would be judging content.
+Each space needs a layout, checks and help of its own, and none but the first is built. Some kinds need no space of their own: time in order only is columns and lanes, and concentric layers are nested groups. A type that checks its conventions stays out, since grafical would be judging content.

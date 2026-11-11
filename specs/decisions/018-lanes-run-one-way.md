@@ -13,12 +13,12 @@ A lane names who owns what. A diagram's lanes all run one way, as layers or as c
 ## Not chosen
 
 - Layers and columns in one diagram, as a grid of lanes and phases.
-  - It is the most expressive form and the most work, and no brief needs it yet.
+  - It is the most expressive form and the most work, and columns give a lane process its phases ("Columns beside layers").
 - Listing members on the lane.
-  - Every other membership in the file is named by the member, and `show` then prints it on the member's line.
+  - Every other membership in the file is named by the member.
 - A setting for the way lanes run.
   - It would be one more fact that could disagree with the members.
 
 ## Consequences
 
-As built, 2026-10-12: column lanes keep every layer in lane order on every write and in layout, so that each lane takes a block of grid columns. Neighbouring lanes' contents, nodes included, keep 40 px apart, their shared border runs in the middle, and no vertical edge runs within 8 px of a border. Layer lanes share one header column on the left, as wide as the widest label up to 112 px, left of everything the layers hold. An edge to a column lane never leaves its source by a side, because the lane's full-height border would cut a side exit to a stub. A node outside its lane, or inside a lane it is not in, is an engine-owned defect, `lane-stray`. The fuzz test gives lanes to half its diagrams. Since 2026-10-15 a lane's side is an edge to labels too: the label of an edge that crosses from one column lane into the next sits past their shared side, which then runs close to the first lane's content instead of in the middle; a label in a gutter keeps off every column lane's side, as it keeps off a group's; and a label moved off a route cut at a lane keeps off every lane's side where some place is clear of other edges, if need be just past the cut end, inside the lane the edge leaves. Where no place is, it lay across the lane's border, an engine-owned `text-crossing`; since 2026-10-18 the write is refused as `label-blocked` ("A label moves no node and no edge").
+Lanes that run as columns keep every layer in lane order on every write, so that each lane takes a block of the grid. A node outside its lane is a defect the engine owns, `lane-stray`.
