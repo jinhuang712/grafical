@@ -11,7 +11,8 @@ F1: Elements
 │   ├── F1.1.6: Emphasis — a built-in style makes a node stand out
 │   ├── F1.1.7: Node looks — colors set on a node or in its styles
 │   ├── F1.1.8: Size multiples — a multiple of a node's width or height
-│   └── F1.1.9: More shapes — a parallelogram, a trapezoid, a circle and others
+│   ├── F1.1.9: More shapes — a parallelogram, a trapezoid, a circle and others
+│   └── F1.1.10: Rich content — a list of text or a small key inside a node
 ├── F1.2: Edges — what connects to what
 │   ├── F1.2.1: Types — an edge's type sets its style
 │   ├── F1.2.2: Arrowheads at both ends — two-way edges
@@ -261,6 +262,17 @@ Shapes past the eight grafical draws, for diagrams that use them by convention.
 - Each needs an outline and room for text, and says where edges meet it and how it stretches.
 
 - **Why:** [088. A type may choose its shape](../specs/decisions/088-a-type-may-choose-its-shape.md)
+
+### F1.1.10: Rich content
+
+A node of a complex architecture holds more than a label: a list of what it does, or a small key of its own parts.
+
+- The agent states the content, and grafical sizes the node to it as it does to a label.
+- How the content is stated and drawn is not designed yet.
+
+**Stories:**
+
+- An agent lists the five jobs of a worker inside its node, to explain it without five more nodes.
 
 ## F1.2: Edges
 

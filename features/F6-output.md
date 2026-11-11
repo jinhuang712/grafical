@@ -3,10 +3,13 @@
 ```
 F6: Output
 ├── F6.1: The diagram file — one file of facts
-│   └── F6.1.1: The object model — objects, types and styles in a file of their own form
+│   ├── F6.1.1: The object model — objects, types and styles in a file of their own form
+│   └── F6.1.2: A tuned file form — the form improved before the first release fixes it
 ├── F6.2: Render — SVG and PNG, the same everywhere
 ├── F6.3: Live viewer — a window that redraws as the agent draws
+│   └── F6.3.1: Watching it drawn — each step drawn in turn with what it changed
 └── F6.4: Diff — a change as command lines
+    └── F6.4.1: A picture of a change — two versions drawn with what changed marked
 ```
 
 What a diagram leaves behind: one file in git, the pictures drawn from it, a window that shows them, and a change read as command lines.
@@ -43,6 +46,18 @@ A diagram becomes objects with attributes and relations, with types an agent can
 - **Why:**
   - [085. A diagram is objects with attributes and relations](../specs/decisions/085-a-diagram-is-objects-with-attributes-and-relations.md)
   - [104. A stylesheet is a .grafical file, and the built-in ones form a library](../specs/decisions/104-a-stylesheet-is-a-grafical-file-and-the-built-in-ones-form-a-library.md)
+
+### F6.1.2: A tuned file form
+
+The file form gets its last improvements before the first release, since after it the form only grows.
+
+- What changes is not designed yet.
+
+- **Design:** [10. What grafical cannot fully read, it refuses](../DESIGNS.md#10-what-grafical-cannot-fully-read-it-refuses)
+
+**Stories:**
+
+- An engineer reads a diagram's file in a review, to follow a change without the picture.
 
 ## F6.2: Render
 
@@ -88,6 +103,16 @@ A window that shows the diagram as it is now, while an agent draws it.
 
 - The owner watches a window that redraws, to see the work as it happens.
 
+### F6.3.1: Watching it drawn
+
+A person watches a diagram being drawn step by step: each operation drawn in turn, and what it changed marked, also after the agent is done.
+
+- How the steps are kept and played is not designed yet.
+
+**Stories:**
+
+- The owner plays back how an agent built a picture, to see where it went wrong.
+
 ## F6.4: Diff
 
 `diff` reports how the file differs from a git revision, `HEAD` by default, as one command line per change. A shell that runs them in order on the revision's file gives the file on disk, unless a picture in between would draw wrong and its line is refused. Outside git it fails with `not-in-git`.
@@ -103,3 +128,13 @@ A window that shows the diagram as it is now, while an agent draws it.
 **Stories:**
 
 - A reviewer reads how a file differs from a revision, to review a diagram change like code.
+
+### F6.4.1: A picture of a change
+
+Two versions of a diagram drawn with what changed marked, so a reviewer sees what moved instead of two pictures that differ.
+
+- How the change is marked is not designed yet.
+
+**Stories:**
+
+- A reviewer opens a pull request that changes the architecture, to see at a glance which nodes and edges changed.

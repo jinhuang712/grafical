@@ -4,23 +4,24 @@ What grafical does, from the side of the agent that draws and the person who ask
 
 ✅ built · 🚧 built, with a gap named beside it · ❔ claimed and not yet run · ⬜ planned
 
-A feature's class follows its name in brackets: must have · magical · better to have, as [120. A feature is weighed by its class and not by a measure](specs/decisions/120-a-feature-is-weighed-by-its-class-and-not-by-a-measure.md) sets them. An invalid or better-not-to-have feature is under *Not planned*.
+A feature's class follows its name in brackets: must have · magical · better to have, as [120. A feature is weighed by its class and not by a measure](specs/decisions/120-a-feature-is-weighed-by-its-class-and-not-by-a-measure.md) sets them. A feature not yet built also shows its urgency, by how much it changes the quality of a picture: urgent · normal · not urgent, as [132. A feature is planned by its class and by how much it changes a picture](specs/decisions/132-a-feature-is-planned-by-its-class-and-by-how-much-it-changes-a-picture.md) sets them. An invalid or better-not-to-have feature is under *Not planned*.
 
 ## Summary
 
 ```
 Features
 ├── 🚧 F1: Elements — what a diagram is made of (gaps in nodes · edges · containers)
-│   ├── 🚧 F1.1: Nodes [must have] — the parts of the system (diamond corners and corner marks not checked, and marks by name and more shapes not built)
-│   │   ├── 🚧 F1.1.1: Types and shapes [must have] — a node's type sets its shape (an edge may still meet a diamond's slanted edge)
+│   ├── 🚧 F1.1: Nodes [must have] — the parts of the system (diamond corners and corner marks not checked, and marks by name · more shapes · rich content not built)
+│   │   ├── 🚧 F1.1.1: Types and shapes [must have · urgent] — a node's type sets its shape (an edge may still meet a diamond's slanted edge)
 │   │   ├── ✅ F1.1.2: Labels and sublabels [must have] — a label and a quieter sublabel
 │   │   ├── ✅ F1.1.3: Sizes [must have] — sized to the text, or by a step
-│   │   ├── 🚧 F1.1.4: Marks [better to have] — up to five small marks on a node (a corner mark is not checked against nearby edges)
-│   │   ├── ⬜ F1.1.5: Marks by name [better to have] — a mark from one bundled mark set
+│   │   ├── 🚧 F1.1.4: Marks [better to have · urgent] — up to five small marks on a node (a corner mark is not checked against nearby edges)
+│   │   ├── ⬜ F1.1.5: Marks by name [better to have · normal] — a mark from one bundled mark set
 │   │   ├── ✅ F1.1.6: Emphasis [better to have] — a built-in style makes a node stand out
 │   │   ├── ✅ F1.1.7: Node looks [better to have] — colors set on a node or in its styles
 │   │   ├── ✅ F1.1.8: Size multiples [better to have] — a multiple of a node's width or height
-│   │   └── ⬜ F1.1.9: More shapes [better to have] — a parallelogram, a trapezoid, a circle and others
+│   │   ├── ⬜ F1.1.9: More shapes [better to have · normal] — a parallelogram, a trapezoid, a circle and others
+│   │   └── ⬜ F1.1.10: Rich content [magical · normal] — a list of text or a small key inside a node
 │   ├── 🚧 F1.2: Edges [must have] — what connects to what (not built: badge looks)
 │   │   ├── ✅ F1.2.1: Types [must have] — an edge's type sets its style
 │   │   ├── ✅ F1.2.2: Arrowheads at both ends [better to have] — two-way edges
@@ -28,18 +29,18 @@ Features
 │   │   ├── ✅ F1.2.4: Numbered steps [better to have] — a number on an edge
 │   │   ├── ✅ F1.2.5: Ends at a group, a layer or a lane [better to have] — one arrow to a whole system
 │   │   ├── ✅ F1.2.6: Edge looks [better to have] — a color set on an edge or in its styles
-│   │   └── ⬜ F1.2.7: Badge looks [better to have] — a step's badge in a look of its own
+│   │   └── ⬜ F1.2.7: Badge looks [better to have · normal] — a step's badge in a look of its own
 │   ├── 🚧 F1.3: Containers [must have] — what gathers nodes (not built: deeper nesting · lanes both ways · group marks)
 │   │   ├── ✅ F1.3.1: Groups [must have] — a system drawn as one frame
 │   │   ├── ✅ F1.3.2: Copying a group [better to have] — a second zone in one operation
-│   │   ├── ⬜ F1.3.3: Deeper nesting [better to have] — up to five levels
+│   │   ├── ⬜ F1.3.3: Deeper nesting [better to have · not urgent] — up to five levels
 │   │   ├── ✅ F1.3.4: Lanes [better to have] — bands that say who owns what
-│   │   ├── ⬜ F1.3.5: Lanes both ways [better to have] — a grid of lanes and phases
+│   │   ├── ⬜ F1.3.5: Lanes both ways [better to have · not urgent] — a grid of lanes and phases
 │   │   ├── ✅ F1.3.6: Walls [better to have] — space that edges cross only where allowed
 │   │   ├── ✅ F1.3.7: Notes [better to have] — a short text on a node, an edge or a group
 │   │   ├── ✅ F1.3.8: Container looks [better to have] — colors set on a group or a lane or in its styles
 │   │   ├── ✅ F1.3.9: Dashed frames [better to have] — a group drawn as a boundary
-│   │   └── ⬜ F1.3.10: Group marks [better to have] — a small mark on a group
+│   │   └── ⬜ F1.3.10: Group marks [better to have · normal] — a small mark on a group
 │   └── ✅ F1.4: Texts [better to have] — words on the picture about no single object
 ├── 🚧 F2: Layout — where everything goes (edges moving apart for labels, clean edges and flow direction not built)
 │   ├── ✅ F2.1: Placing every node [must have] — grafical gives every node its place
@@ -47,41 +48,44 @@ Features
 │   ├── ✅ F2.3: Alignment [better to have] — one node above or below another
 │   ├── 🚧 F2.4: Columns [better to have] — a second placement fact beside layers (dividers not built)
 │   │   ├── ✅ F2.4.1: Column headings [better to have] — a label above a column
-│   │   └── ⬜ F2.4.2: Column dividers [better to have] — a dashed line between neighbouring columns
+│   │   └── ⬜ F2.4.2: Column dividers [better to have · normal] — a dashed line between neighbouring columns
 │   ├── 🚧 F2.5: Steps from another node [better to have] — a node some cells from another (offsets not built)
-│   │   └── ⬜ F2.5.1: Offsets [better to have] — a node a fraction of a cell off the grid
+│   │   └── ⬜ F2.5.1: Offsets [better to have · urgent] — a node a fraction of a cell off the grid
 │   ├── ✅ F2.6: Spacing [better to have] — margins and gaps set on an object or in its styles
 │   ├── 🚧 F2.7: How edges are drawn [must have] — grafical routes every edge (edges do not move apart for labels, and most rules for clean edges are not built)
 │   │   ├── ✅ F2.7.1: Edge sides [better to have] — the side an edge leaves or enters by
 │   │   ├── ✅ F2.7.2: Edge shapes [better to have] — square or round
-│   │   ├── 🚧 F2.7.3: Labels on edges [must have] — an edge carries its label (edges do not move apart for one)
-│   │   ├── 🚧 F2.7.4: Steering an edge [better to have] — where an edge passes and turns, as facts (a detour cannot grow the canvas)
-│   │   ├── 🚧 F2.7.5: Clean edges [must have] — the rules set on 2026-11-07 (only the end run in a gutter is built)
-│   │   ├── 🚧 F2.7.6: Straight edges [better to have] — an edge with no bend (no picture shows it helps yet)
-│   │   ├── 🚧 F2.7.7: Bends [better to have] — where an edge turns (no picture shows it helps yet)
-│   │   └── 🚧 F2.7.8: Stretches [better to have] — how far a detour reaches (no picture shows it helps yet)
-│   └── ⬜ F2.8: Flow direction [better to have] — a diagram that reads left to right
-├── 🚧 F3: Editing — how a diagram changes (more combinations not built)
+│   │   ├── 🚧 F2.7.3: Labels on edges [better to have · urgent] — an edge carries its label (edges do not move apart for one)
+│   │   ├── 🚧 F2.7.4: Steering an edge [better to have · urgent] — where an edge passes and turns, as facts (a detour cannot grow the canvas)
+│   │   ├── 🚧 F2.7.5: Clean edges [better to have · urgent] — the rules set on 2026-11-07 (only the end run in a gutter is built)
+│   │   ├── 🚧 F2.7.6: Straight edges [better to have · urgent] — an edge with no bend (no picture shows it helps yet)
+│   │   ├── 🚧 F2.7.7: Bends [better to have · urgent] — where an edge turns (no picture shows it helps yet)
+│   │   └── 🚧 F2.7.8: Stretches [better to have · urgent] — how far a detour reaches (no picture shows it helps yet)
+│   └── ⬜ F2.8: Flow direction [better to have · normal] — a diagram that reads left to right
+├── 🚧 F3: Editing — how a diagram changes (more combinations and speed not built)
 │   ├── ✅ F3.1: Operations [must have] — one named command per change
 │   ├── ✅ F3.2: Trying a change [magical] — see counts before writing
 │   ├── ✅ F3.3: IDs [must have] — the caller names every element
 │   ├── ✅ F3.4: Refusals [must have] — a wrong operation is refused with facts
 │   ├── ✅ F3.5: Merging [better to have] — several nodes become one
-│   ├── ⬜ F3.6: More combinations of operations [better to have] — one operation for a common edit
-│   └── ✅ F3.7: Moving [must have] — objects placed in a stated order
+│   ├── ⬜ F3.6: More combinations of operations [better to have · normal] — one operation for a common edit
+│   ├── ✅ F3.7: Moving [must have] — objects placed in a stated order
+│   └── ⬜ F3.8: Speed [better to have · normal] — every operation and command answers fast
 ├── 🚧 F4: Look — how the picture looks (not built: a legend entry's own look · brand fonts · the styles of a hue · bold or monospace text)
 │   ├── ✅ F4.1: Title, subtitle and caption [must have] — the words around the picture
 │   ├── 🚧 F4.2: Legend [better to have] — a key for colors, shapes, lines, widths and marks (an entry's own look not built)
-│   │   └── 🚧 F4.2.1: A legend as a small diagram [better to have] — entries, their layout and their samples (an entry's own look not built)
-│   ├── 🚧 F4.3: Built-in stylesheets [must have] — the whole look from one name (the styles of a hue not built)
+│   │   └── 🚧 F4.2.1: A legend as a small diagram [better to have · normal] — entries, their layout and their samples (an entry's own look not built)
+│   ├── 🚧 F4.3: Built-in stylesheets [must have] — the whole look from one name (colors by hue not built)
+│   │   └── ⬜ F4.3.1: Colors by hue [better to have · normal] — six hues drawn to read on each stylesheet
 │   ├── ✅ F4.4: A stylesheet of your own [better to have] — colors, widths and type sizes
-│   ├── ⬜ F4.5: Brand fonts [better to have] — a team's own typeface
-│   ├── 🚧 F4.6: Label text [better to have] — breaks and alignment (titles of regions one line, and bold or monospace text not built)
-│   │   └── ⬜ F4.6.1: Bold and monospace [better to have] — part of a label set apart
+│   ├── ⬜ F4.5: Brand fonts [better to have · not urgent] — a team's own typeface
+│   ├── 🚧 F4.6: Label text [better to have · normal] — breaks and alignment (titles of regions one line, and bold or monospace text not built)
+│   │   └── ⬜ F4.6.1: Bold and monospace [better to have · normal] — part of a label set apart
 │   ├── ✅ F4.7: Region labels [better to have] — where any region's label sits
-│   └── 🚧 F4.8: Label looks [better to have] — a label's background, border and color (an edge's label only)
-├── 🚧 F5: Checking — how an agent knows it came out right (show of one object gives only its own values)
-│   ├── 🚧 F5.1: Show [must have] — the diagram as facts (show of one object gives only its own values)
+│   └── 🚧 F4.8: Label looks [better to have · normal] — a label's background, border and color (an edge's label only)
+├── 🚧 F5: Checking — how an agent knows it came out right (everything about one object and a clearer command line not built)
+│   ├── 🚧 F5.1: Show [must have] — the diagram as facts (everything about one object not built)
+│   │   └── ⬜ F5.1.1: Everything about one object [better to have · normal] — `show <id>` gives an object's place, ties, looks and problems
 │   ├── ✅ F5.2: Counts [must have] — facts about how the picture is drawn
 │   ├── ✅ F5.3: Warnings [better to have] — measured conditions a write reports
 │   │   ├── ✅ F5.3.1: Bent edges [better to have] — `bent-edge`
@@ -93,33 +97,38 @@ Features
 │   │   ├── ✅ F5.3.7: An edge per member [better to have] — `edge-per-member`
 │   │   ├── ✅ F5.3.8: Crossings [better to have] — `crossing`
 │   │   └── ✅ F5.3.9: Nodes aside [better to have] — `node-aside`
-│   └── ✅ F5.4: Check [must have] — defects, warnings and counts on demand
-├── ✅ F6: Output — what a diagram leaves behind
-│   ├── ✅ F6.1: The diagram file [must have] — one file of facts
-│   │   └── ✅ F6.1.1: The object model [must have] — objects, types and styles in a file of their own form
+│   ├── ✅ F5.4: Check [must have] — defects, warnings and counts on demand
+│   └── ⬜ F5.5: A clearer command line [better to have · normal] — answers, status and the viewer read at a glance
+├── 🚧 F6: Output — what a diagram leaves behind (a tuned file form, watching it drawn and a picture of a change not built)
+│   ├── 🚧 F6.1: The diagram file [must have] — one file of facts (a tuned file form not built)
+│   │   ├── ✅ F6.1.1: The object model [must have] — objects, types and styles in a file of their own form
+│   │   └── ⬜ F6.1.2: A tuned file form [better to have · normal] — the form improved before the first release fixes it
 │   ├── ✅ F6.2: Render [must have] — SVG and PNG, the same everywhere
-│   ├── ✅ F6.3: Live viewer [better to have] — a window that redraws as the agent draws
-│   └── ✅ F6.4: Diff [magical] — a change as command lines
+│   ├── 🚧 F6.3: Live viewer [better to have] — a window that redraws as the agent draws (watching it drawn not built)
+│   │   └── ⬜ F6.3.1: Watching it drawn [magical · not urgent] — each step drawn in turn with what it changed
+│   └── 🚧 F6.4: Diff [magical] — a change as command lines (a picture of a change not built)
+│       └── ⬜ F6.4.1: A picture of a change [magical · not urgent] — two versions drawn with what changed marked
 ├── 🚧 F7: Help — how an agent learns grafical (the check before stopping not built)
 │   ├── ✅ F7.1: Help [must have] — the agent's whole reference
 │   └── 🚧 F7.2: Guides [better to have] — how common diagrams are usually drawn (the check before stopping not built)
-│       └── ⬜ F7.2.1: A check before stopping [better to have] — look at the picture and check it against a list
+│       └── ⬜ F7.2.1: A check before stopping [better to have · normal] — look at the picture and check it against a list
 ├── ⬜ F8: Diagram types — diagrams with a layout of their own
-│   ├── ⬜ F8.1: Sequence diagrams [better to have] — messages in time order
-│   ├── ⬜ F8.2: Pyramids [better to have] — layers of a whole
-│   └── ⬜ F8.3: Entity-relationship and class diagrams [better to have] — tables and classes
+│   ├── ⬜ F8.1: Sequence diagrams [better to have · not urgent] — messages in time order
+│   ├── ⬜ F8.2: Pyramids [better to have · not urgent] — layers of a whole
+│   └── ⬜ F8.3: Entity-relationship and class diagrams [better to have · not urgent] — tables and classes
 ├── ⬜ F9: Import — a diagram started from an existing file
-│   ├── ⬜ F9.1: Mermaid files [better to have] — start from a Mermaid file
-│   ├── ⬜ F9.2: draw.io files [better to have] — start from a draw.io file
-│   ├── ⬜ F9.3: Excalidraw files [better to have] — start from an Excalidraw file
-│   └── ⬜ F9.4: Someone else's picture [magical] — redraw a picture that has no source
+│   ├── ⬜ F9.1: Mermaid files [better to have · not urgent] — start from a Mermaid file
+│   ├── ⬜ F9.2: draw.io files [better to have · not urgent] — start from a draw.io file
+│   ├── ⬜ F9.3: Excalidraw files [better to have · not urgent] — start from an Excalidraw file
+│   └── ⬜ F9.4: Someone else's picture [magical · not urgent] — redraw a picture that has no source
 ├── ⬜ F10: Many views — several pictures of one system
-│   ├── ⬜ F10.1: Views of one file [better to have] — several pictures of parts of one file
-│   ├── ⬜ F10.2: Folded groups [better to have] — a group drawn as one node
-│   └── ⬜ F10.3: One catalog of systems [better to have] — one list many diagrams share
+│   ├── ⬜ F10.1: Views of one file [better to have · not urgent] — several pictures of parts of one file
+│   ├── ⬜ F10.2: Folded groups [better to have · not urgent] — a group drawn as one node
+│   └── ⬜ F10.3: One catalog of systems [better to have · not urgent] — one list many diagrams share
 └── ⬜ F11: Getting grafical — how grafical reaches an agent
-    ├── ⬜ F11.1: The npm package [must have] — install with one command
-    └── ⬜ F11.2: An MCP server [better to have] — operations without a shell
+    ├── ⬜ F11.1: The npm package [must have · not urgent] — install with one command
+    ├── ⬜ F11.2: An MCP server [better to have · not urgent] — operations without a shell
+    └── ⬜ F11.3: A skill for agents [must have · not urgent] — an agent finds grafical and knows when to use it
 ```
 
 ## Groups

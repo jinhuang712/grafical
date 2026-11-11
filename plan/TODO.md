@@ -41,9 +41,17 @@
 - blocks: the task What clean edges leave open of CP3.6: Clean edges and labels.
 - next: take it up when CP3.6: Clean edges and labels starts.
 
+### [P2][DISCUSSION] Whether a person may drag on a canvas
+
+- description: A magical need the owner named on 2026-11-11: after the agent draws, a person adjusts the picture by simple drags on a canvas. Today a person steers a diagram only by telling the agent, and loses the feel of holding it. It conflicts with PHILOSOPHY "Who draws?" · PROPOSAL "A canvas where people drag nodes" · FEATURES *Not planned* "A board where people edit the diagram". A drag that only states facts, such as moving a node to another layer as `node --move` does, might keep "Places are facts".
+- created: 2026-11-11
+- status: HALT
+- found: the owner sorting the requirements before CP3.
+- next: the owner says whether the stance on who draws changes, before any design.
+
 ### [P2][DISCUSSION] Whether an SVG a model tunes by the pixel fits the philosophy
 
-- description: An exported SVG with IDs and groups would let a model tune a picture by the pixel after grafical stops. PHILOSOPHY says "Nobody places anything by the pixel", and only the owner can say how the two sit together.
+- description: An exported SVG with IDs and groups would let a model tune a picture by the pixel after grafical stops. PHILOSOPHY says "Nobody places anything by the pixel", and only the owner can say how the two sit together. On 2026-11-11 the owner named the same need a magical "custom mode": a picture that is nearly right gets its last details by the pixel, much later.
 - created: 2026-11-11
 - status: HALT
 - found: the owner asking for an SVG a model can tune.

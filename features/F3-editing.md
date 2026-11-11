@@ -8,7 +8,8 @@ F3: Editing
 ├── F3.4: Refusals — a wrong operation is refused with facts
 ├── F3.5: Merging — several nodes become one
 ├── F3.6: More combinations of operations — one operation for a common edit
-└── F3.7: Moving — objects placed in a stated order
+├── F3.7: Moving — objects placed in a stated order
+└── F3.8: Speed — every operation and command answers fast
 ```
 
 An agent changes a diagram only through named operations, and grafical checks each one before it writes anything. The agent sends one command at a time, can try a change before making it, and names every element itself. When something is wrong, the write is refused, the file stays as it was, and the refusal says what happened and which commands can change it.
@@ -199,3 +200,16 @@ One operation for a common edit or a common shape, such as "put a cache between 
 **Stories:**
 
 - An agent moves several nodes in one command, to rearrange a picture in one step.
+
+## F3.8: Speed
+
+Every operation and every command answers fast enough that an agent never waits on grafical, at any size of picture it draws.
+
+- An operation and a command answer within the time the goals set for speed.
+- How it is made fast is not designed yet.
+
+- **Design:** [13. Every search the engine runs has a cap](../DESIGNS.md#13-every-search-the-engine-runs-has-a-cap)
+
+**Stories:**
+
+- An agent tries a dozen orders of a layer in a row, to pick the best without waiting.

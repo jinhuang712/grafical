@@ -124,3 +124,4 @@ The forks grafical took: what was chosen, what was not, and why. One decision is
 - [129. A legend entry may take a look of its own](129-a-legend-entry-may-take-a-look-of-its-own.md) (2026-11-11)
 - [130. A text sits in a cell, at a side of the picture or at its foot](130-a-text-sits-in-a-cell-at-a-side-of-the-picture-or-at-its-foot.md) (2026-11-11)
 - [131. A text is the picture's own words, and a note is words about one object](131-a-text-is-the-picture-s-own-words-and-a-note-is-words-about-one-object.md) (2026-11-11)
+- [132. A feature is planned by its class and by how much it changes a picture](132-a-feature-is-planned-by-its-class-and-by-how-much-it-changes-a-picture.md) (2026-11-11)

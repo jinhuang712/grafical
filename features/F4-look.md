@@ -6,6 +6,7 @@ F4: Look
 ├── F4.2: Legend — a key for colors, shapes, lines, widths and marks
 │   └── F4.2.1: A legend as a small diagram — entries, their layout and their samples
 ├── F4.3: Built-in stylesheets — the whole look from one name
+│   └── F4.3.1: Colors by hue — six hues drawn to read on each stylesheet
 ├── F4.4: A stylesheet of your own — colors, widths and type sizes
 ├── F4.5: Brand fonts — a team's own typeface
 ├── F4.6: Label text — breaks and alignment
@@ -110,8 +111,7 @@ A diagram takes its whole look from a stylesheet. grafical ships three, and a di
 - Each holds ready styles, so a simple diagram needs no value of its own:
   - `compact` makes the whole diagram tighter and `airy` roomier.
   - `emphasis` makes a node stand out.
-  - Six hues color any object that has a color: `red` · `amber` · `green` · `blue` · `purple` · `gray`.
-  - Each stylesheet draws a hue in colors that read on its own ground, so `dark` keeps it readable.
+  - Six hues are planned in [F4.3.1: Colors by hue](#f431-colors-by-hue).
 
 - **Design:**
   - [11. Looks are free, while shape and dash follow the type](../DESIGNS.md#11-looks-are-free-while-shape-and-dash-follow-the-type)
@@ -126,6 +126,19 @@ A diagram takes its whole look from a stylesheet. grafical ships three, and a di
 
 - An agent picks a built-in stylesheet, to give a diagram the look the user asks for in one word.
 - An agent marks a node `red`, to show a status without choosing a color value.
+
+### F4.3.1: Colors by hue
+
+Six built-in styles color any object that has a color: `red` · `amber` · `green` · `blue` · `purple` · `gray`.
+
+- Each stylesheet draws a hue in colors that read on its own ground, so `dark` keeps it readable.
+- An agent names a hue and never makes up a value.
+
+- **Why:** [110. Built-in styles name colors by hue, and each stylesheet draws them its own way](../specs/decisions/110-built-in-styles-name-colors-by-hue-and-each-stylesheet-draws-them-its-own-way.md)
+
+**Stories:**
+
+- An agent marks a broken service `red`, to show its state on any stylesheet.
 
 ## F4.4: A stylesheet of your own
 

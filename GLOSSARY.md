@@ -118,6 +118,8 @@ Checked against `src/layout/` and `src/render/` on 2026-11-04.
   - Lost name: *indifferent*.
 - **Better not to have:** a feature whose presence makes the product worse.
   - Lost name: *reverse*.
+- **Urgency:** how much a feature not yet built changes the quality of a picture: urgent · normal · not urgent.
+- **Big matter:** a body of better-to-have work that feels whole when it is done, such as layout.
 
 ## The benchmarks
 

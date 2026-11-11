@@ -3,6 +3,7 @@
 ```
 F5: Checking
 ├── F5.1: Show — the diagram as facts
+│   └── F5.1.1: Everything about one object — its place, ties, looks and problems
 ├── F5.2: Counts — facts about how the picture is drawn
 ├── F5.3: Warnings — measured conditions a write reports
 │   ├── F5.3.1: Bent edges — `bent-edge`
@@ -14,7 +15,8 @@ F5: Checking
 │   ├── F5.3.7: An edge per member — `edge-per-member`
 │   ├── F5.3.8: Crossings — `crossing`
 │   └── F5.3.9: Nodes aside — `node-aside`
-└── F5.4: Check — defects, warnings and counts on demand
+├── F5.4: Check — defects, warnings and counts on demand
+└── F5.5: A clearer command line — answers, status and the viewer read at a glance
 ```
 
 How an agent knows a diagram came out right. It reads the diagram as facts, counts and warnings, and checks the file on demand.
@@ -26,13 +28,7 @@ The agent's view of a diagram, in place of reading the file.
 - **Commands:** [`show`](../CLI.md#show)
 
 - `show` prints the diagram in the same words as the operations, with every object in its order.
-- `show <id>` gives one object of any sort, styles and types too, with as much as it can:
-  - Its own values.
-  - Its place: its layer · its order and its neighbours · its group · its lane · its column.
-  - What it touches: the edges in and out with their other ends · its notes · its marks · its badge · what refers to it.
-  - Each look with where it comes from: the object · a style · `like` · its type · the stylesheet.
-  - How it is drawn, as its record under `--drawn`.
-  - The warnings and defects that name it.
+- `show <id>` gives one object with its own values, and [F5.1.1: Everything about one object](#f511-everything-about-one-object) gives the rest.
 - Whatever the picture shows, `show` gives, and it never gives a coordinate or how the engine worked.
 - `show --drawn` prints how the picture is drawn, as records with no advice:
   - Each node's place: layer · order · size · edges by side.
@@ -55,6 +51,23 @@ The agent's view of a diagram, in place of reading the file.
 **Stories:**
 
 - An agent reads the diagram as facts, to see what it drew without reading the file.
+
+### F5.1.1: Everything about one object
+
+`show <id>` gives one object of any sort, styles and types too, with as much as it can:
+
+- Its own values.
+- Its place: its layer · its order and its neighbours · its group · its lane · its column.
+- What it touches: the edges in and out with their other ends · its notes · its marks · its badge · what refers to it.
+- Each look with where it comes from: the object · a style · `like` · its type · the stylesheet.
+- How it is drawn, as its record under `--drawn`.
+- The warnings and defects that name it.
+
+- **Why:** [117. `show` gives what the picture shows and never the engine's inside](../specs/decisions/117-show-gives-what-the-picture-shows-and-never-the-engine-s-inside.md)
+
+**Stories:**
+
+- An agent asks why a node is red, to find the style that colors it.
 
 ## F5.2: Counts
 
@@ -175,3 +188,13 @@ A write prints a warning block for each measured condition the picture now holds
 **Stories:**
 
 - An agent runs `check`, to know the file is sound.
+
+## F5.5: A clearer command line
+
+What grafical prints, the state of a diagram and the live viewer read at a glance, for an agent and for the person who watches.
+
+- How each answer and view gets clearer is not designed yet.
+
+**Stories:**
+
+- The owner glances at the viewer, to see where a drawing stands without reading records.
