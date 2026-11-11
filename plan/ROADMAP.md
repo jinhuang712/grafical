@@ -94,8 +94,8 @@ Roadmap
 │   │   ├── ✅ The richer legend
 │   │   ├── ✅ Design the legend
 │   │   └── ✅ Build the legend
-│   └── ⬜ CP2.8: Notes anywhere — a text box or a footnote on the picture itself
-│       ├── ⬜ Design notes anywhere
+│   └── 🟨 CP2.8: Notes anywhere — a text box or a footnote on the picture itself
+│       ├── 🟨 Design notes anywhere
 │       └── ⬜ Build notes anywhere
 ├── 🟨 CP3: Drawing well — a picture that looks right
 │   ├── ✅ CP3.1: The target look — the rules of a hand-drawn target
@@ -674,15 +674,18 @@ An agent lays out its legend as a small diagram, and it can explain what a pictu
 
 ### CP2.8: Notes anywhere
 
-**Status:** ⬜
+**Status:** 🟨 (since 2026-11-11)
 
 A note stands on the picture itself, as a small text box or a footnote, and not only on a node, an edge or a group.
 
 **Tasks:**
 
-- ⬜ Design notes anywhere: How a note that belongs to no object takes its place, as a fact and never a coordinate.
+- 🟨 Design notes anywhere: How a note that belongs to no object takes its place, as a fact and never a coordinate.
   - A note today hangs on one object, as a card or a footnote.
   - The owner wants a footnote or a small text box that stands in the picture on its own.
+  - Where it sits: in a cell · at a side of the picture · at the foot, all three kept by the owner on 2026-11-11.
+  - Next: how the agent states each, then how each looks.
+  - Related: decision 030 "Notes as callouts or footnotes" · decision 130 "A note about no single object sits in a cell, at a side of the picture or at its foot".
 - ⬜ Build notes anywhere: The design is built.
 
 **Delivers:**

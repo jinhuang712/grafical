@@ -122,3 +122,4 @@ The forks grafical took: what was chosen, what was not, and why. One decision is
 - [127. A legend sits beside the title unless the agent puts it under the title or the picture](127-a-legend-sits-beside-the-title-unless-the-agent-puts-it-under-the-title-or-the-picture.md) (2026-11-11)
 - [128. A legend's entries keep the order the agent gives them](128-a-legend-s-entries-keep-the-order-the-agent-gives-them.md) (2026-11-11)
 - [129. A legend entry may take a look of its own](129-a-legend-entry-may-take-a-look-of-its-own.md) (2026-11-11)
+- [130. A note about no single object sits in a cell, at a side of the picture or at its foot](130-a-note-about-no-single-object-sits-in-a-cell-at-a-side-of-the-picture-or-at-its-foot.md) (2026-11-11)

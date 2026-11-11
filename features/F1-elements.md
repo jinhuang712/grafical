@@ -555,8 +555,9 @@ A short text attached to a node, an edge or a group, to keep detail out of extra
   - A note goes with its target.
 - A note of more than four lines of text is an `overflow`.
 - A note will also stand on the picture itself when it is about no single object.
-  - It is a small text box or a footnote.
+  - It sits in one of three places: a cell as a node does · a side of the picture as a region's label does · a line at the foot.
   - Its place is a fact and never a coordinate.
+  - How the agent states it and how it looks are not designed yet ([130. A note about no single object sits in a cell, at a side of the picture or at its foot](../specs/decisions/130-a-note-about-no-single-object-sits-in-a-cell-at-a-side-of-the-picture-or-at-its-foot.md)).
 
 ### F1.3.8: Container looks
 
