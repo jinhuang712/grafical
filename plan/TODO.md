@@ -88,6 +88,18 @@
 - found: the owner's talk on PHILOSOPHY and DESIGNS, 2026-11-12.
 - related: [072. A change keeps the structure and positions may shift](../specs/decisions/072-a-change-keeps-the-structure-and-positions-may-shift.md)
 
+### [P2][IDEA] A command starts in half the time from cached or bundled code
+
+- description:
+  - `--help` takes 154 ms where an empty Node process takes 17 ms, since each start loads 191 source files.
+  - Node's compile cache took `--help` from 154 ms to 85 ms, with no build step and no new dependency.
+  - One bundled file took `--help` to 69 ms and `show` on the fixture dispatch from 161 ms to 75 ms, with the same output.
+  - The cache writes files to the user's temporary folder, while a bundle needs a build step and a bundler.
+- created: 2026-11-12
+- found: checking how long a command takes to start, with the median of nine runs on one Mac, 2026-11-12.
+- next: the owner says which of the two the package takes when CP8.1: The npm package starts.
+- related: [T2: Speed](GOALS.md#t2-speed)
+
 ### [P2][DISCUSSION] How an agent comes to give a busy node its room
 
 - description:
