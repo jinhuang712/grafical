@@ -34,9 +34,7 @@ The guides say how common kinds of diagram are usually drawn: architecture, C4, 
 ## Decisions
 
 - [022. Records over prose](decisions/022-records-over-prose.md)
-- [042. One entry page, help where it is used](decisions/042-one-entry-page-help-where-it-is-used.md)
 - [043. Help for the tool, guides for best practice](decisions/043-help-for-the-tool-guides-for-best-practice.md)
-- [044. One way to a page, and a wrong command names the right one](decisions/044-one-way-to-a-page-and-a-wrong-command-names-the-right-one.md)
 - [047. Refusals say what happened and which commands can change it](decisions/047-refusals-say-what-happened-and-which-commands-can-change-it.md)
 - [108. An answer says what happened, and a write reports only what it changed](decisions/108-an-answer-says-what-happened-and-a-write-reports-only-what-it-changed.md)
 - [105. One command is one write, and running it twice changes nothing](decisions/105-one-command-is-one-write-and-running-it-twice-changes-nothing.md)

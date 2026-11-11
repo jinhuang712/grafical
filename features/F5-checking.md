@@ -44,7 +44,7 @@ The agent's view of a diagram, in place of reading the file.
   - [12. The command line comes first, and it holds all an agent needs](../DESIGNS.md#12-the-command-line-comes-first-and-it-holds-all-an-agent-needs)
 - **How it works:** [How grafical answers](../specs/answers.md)
 - **Why:**
-  - [021. The help as the reference](../specs/decisions/021-the-help-as-the-reference.md)
+  - [043. Help for the tool, guides for best practice](../specs/decisions/043-help-for-the-tool-guides-for-best-practice.md)
   - [022. Records over prose](../specs/decisions/022-records-over-prose.md)
   - [117. `show` gives what the picture shows and never the engine's inside](../specs/decisions/117-show-gives-what-the-picture-shows-and-never-the-engine-s-inside.md)
 

@@ -146,7 +146,7 @@ export const FACT_ORDER: readonly (keyof Facts)[] = [
 /**
  * Every code an operation error may carry. A code names the kind of problem, so that the agent and the harness
  * can tell one from another; what to change is in the error's own facts, never in a page to look up (specs/decisions,
- * "One entry page, help where it is used").
+ * "Help for the tool, guides for best practice").
  */
 export const ERROR_CODES = [
   "align-same-layer",

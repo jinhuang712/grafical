@@ -114,9 +114,6 @@ Only decisions in force are kept, and git keeps the rest. A decision that anothe
 - [070. One shortest way for each situation](070-one-shortest-way-for-each-situation.md) (2026-11-06)
 - [069. One name for each thing, and a name says what it is](069-one-name-for-each-thing-and-a-name-says-what-it-is.md) (2026-11-06)
 - [043. Help for the tool, guides for best practice](043-help-for-the-tool-guides-for-best-practice.md) (2026-10-17)
-- [021. The help as the reference](021-the-help-as-the-reference.md) (2026-10-12)
-- [042. One entry page, help where it is used](042-one-entry-page-help-where-it-is-used.md) (2026-10-17)
-- [044. One way to a page, and a wrong command names the right one](044-one-way-to-a-page-and-a-wrong-command-names-the-right-one.md) (2026-10-18)
 - [017. A viewer that only shows](017-a-viewer-that-only-shows.md) (2026-10-11)
 
 ## The output

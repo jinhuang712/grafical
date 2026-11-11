@@ -100,7 +100,7 @@ function renderName(file: string): string {
 const paragraph = (text: string) => surfaceText(text.replace(/(\S)\n(?=\S)/g, "$1 "));
 
 /**
- * Gives each command its help page (specs/decisions, "One entry page, help where it is used"): the one-line description
+ * Gives each command its help page (specs/decisions, "Help for the tool, guides for best practice"): the one-line description
  * stays the summary in its parent's list, and the page's paragraph and its sections show on its own help.
  */
 function attachHelp(parent: Command, path: string[] = []): void {

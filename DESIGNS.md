@@ -126,7 +126,7 @@ When grafical refuses a write, it says what went wrong, what caused it and which
 - **Stance:** [How does an agent learn grafical?](PHILOSOPHY.md#how-does-an-agent-learn-grafical)
 - **Decisions:**
   - [047. Refusals say what happened and which commands can change it](specs/decisions/047-refusals-say-what-happened-and-which-commands-can-change-it.md)
-  - [044. One way to a page, and a wrong command names the right one](specs/decisions/044-one-way-to-a-page-and-a-wrong-command-names-the-right-one.md)
+  - [043. Help for the tool, guides for best practice](specs/decisions/043-help-for-the-tool-guides-for-best-practice.md)
 - **How it works:** [How grafical answers](specs/answers.md)
 
 ## 8. Answers are data a script can read
@@ -197,8 +197,6 @@ Every operation is a command, and every write reports what it changed, so that t
 - **Stance:** [How does an agent learn grafical?](PHILOSOPHY.md#how-does-an-agent-learn-grafical)
 - **Decisions:**
   - [137. An agent learns from the tool's answers and its own looking, before the help and the guides](specs/decisions/137-an-agent-learns-from-the-tool-s-answers-and-its-own-looking-before-the-help-and-the-guides.md)
-  - [021. The help as the reference](specs/decisions/021-the-help-as-the-reference.md)
-  - [042. One entry page, help where it is used](specs/decisions/042-one-entry-page-help-where-it-is-used.md)
   - [043. Help for the tool, guides for best practice](specs/decisions/043-help-for-the-tool-guides-for-best-practice.md)
   - [107. Every noun is changed by `--set`, `--move` and `--remove`](specs/decisions/107-every-noun-is-changed-by-set-move-and-remove.md)
   - [117. `show` gives what the picture shows and never the engine's inside](specs/decisions/117-show-gives-what-the-picture-shows-and-never-the-engine-s-inside.md)
@@ -225,7 +223,7 @@ In one situation an agent has one shortest way to do a thing. Making an element 
 - **Stance:** [What does a choice cost an agent?](PHILOSOPHY.md#what-does-a-choice-cost-an-agent)
 - **Decisions:**
   - [070. One shortest way for each situation](specs/decisions/070-one-shortest-way-for-each-situation.md)
-  - [044. One way to a page, and a wrong command names the right one](specs/decisions/044-one-way-to-a-page-and-a-wrong-command-names-the-right-one.md)
+  - [043. Help for the tool, guides for best practice](specs/decisions/043-help-for-the-tool-guides-for-best-practice.md)
   - [109. Every attribute of a style may be set on the object itself](specs/decisions/109-every-attribute-of-a-style-may-be-set-on-the-object-itself.md)
 - **How it works:** [Architecture](specs/ARCHITECTURE.md)
 

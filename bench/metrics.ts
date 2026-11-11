@@ -189,7 +189,7 @@ const READ_COMMANDS = new Set(["show", "check", "render", "view", "diff", "guide
 /** A part that only reads: its help, or a write tried with --try (FEATURES.md, "Trying a change"). */
 const READS_ONLY = /\s(--help|-h|--try)(\s|$)/;
 
-/** What a step read before its first write (specs/decisions, "One entry page, help where it is used"). */
+/** What a step read before its first write (specs/decisions, "Help for the tool, guides for best practice"). */
 function beforeWrite(events: Event[]): BeforeWrite {
   const results = toolResults(events);
   const seen: BeforeWrite = { help: 0, guides: 0, unknownCommands: 0 };

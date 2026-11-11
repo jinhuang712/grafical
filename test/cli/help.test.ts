@@ -54,7 +54,7 @@ function page(c: Command): string {
   return out;
 }
 
-describe('help pages (specs/decisions, "One entry page, help where it is used")', () => {
+describe('help pages (specs/decisions, "Help for the tool, guides for best practice")', () => {
   it("each page belongs to a command, shows its paragraph and sections, and fits a terminal", () => {
     build();
     for (const path of ["", ...Object.keys(PAGES)]) {

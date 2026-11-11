@@ -12,7 +12,7 @@
 //   hints3  the same with improve taking only safe hints
 //   hints4  the same with improve removed: the agent runs each hint itself
 //   help    a prompt for each diagram type, the public brief and the 25-component brief,
-//           the agent learning grafical from its help alone (specs/decisions, "The help as the reference"), Haiku, 3 runs
+//           the agent learning grafical from its help alone (specs/decisions, "Help for the tool, guides for best practice"), Haiku, 3 runs
 //   brief   the public brief again, 6 runs, after the refusals learned to say how to fix
 //   help2   the help round again, after the refusals and the help said how to fix
 //   help3   again, after the kinds were named, layers took ids like row-users, and hints

@@ -1,10 +1,9 @@
-// The help pages: how to use grafical (specs/decisions, "One entry page, help where it is used", "Help for the tool, guides
-// for best practice"). The entry page is read once, before a first draft: what grafical is, how to work, and every
-// way to draw, by the story each tells. A command's page is read when the command is used: commander's usage and
-// options, then this file's sections, always in this order: When to use, Kinds, Good to know, Common mistakes,
-// Limits, Output, See also, Example. A page shows the ones it has. How
-// common kinds of diagram are usually drawn is not here but in the guides (guides.ts), which no page tells an agent
-// to read. Numbers are only the limits grafical enforces.
+// The help pages: how to use grafical (specs/decisions, "Help for the tool, guides for best practice"). The entry page
+// is read once, before a first draft: what grafical is, how to work, and every way to draw, by the story each tells. A
+// command's page is read when the command is used: commander's usage and options, then this file's sections, always in
+// this order: When to use, Kinds, Good to know, Common mistakes, Limits, Output, See also, Example. A page shows the
+// ones it has. How common kinds of diagram are usually drawn is not here but in the guides (guides.ts), which no page
+// tells an agent to read. Numbers are only the limits grafical enforces.
 
 import { NOUNS } from "./nouns/index.ts";
 import type { Page } from "./nouns/shared.ts";

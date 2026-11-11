@@ -33,9 +33,7 @@ The entry page and one page per command hold everything an agent needs to use gr
 - **Design:** [12. The command line comes first, and it holds all an agent needs](../DESIGNS.md#12-the-command-line-comes-first-and-it-holds-all-an-agent-needs)
 - **How it works:** [How grafical answers](../specs/answers.md)
 - **Why:**
-  - [021. The help as the reference](../specs/decisions/021-the-help-as-the-reference.md)
-  - [042. One entry page, help where it is used](../specs/decisions/042-one-entry-page-help-where-it-is-used.md)
-  - [044. One way to a page, and a wrong command names the right one](../specs/decisions/044-one-way-to-a-page-and-a-wrong-command-names-the-right-one.md)
+  - [043. Help for the tool, guides for best practice](../specs/decisions/043-help-for-the-tool-guides-for-best-practice.md)
 
 **Stories:**
 

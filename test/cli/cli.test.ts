@@ -490,7 +490,7 @@ describe("read commands", () => {
     expect(beside.out).toMatch(/^OK\n<files>\n {2}single.png\n<\/files>\n<counts>\n {2}nodes=/);
   });
 
-  // No size limit while the help's correctness comes first (specs/decisions, "One entry page, help where it is used").
+  // No size limit while the help's correctness comes first (specs/decisions, "Help for the tool, guides for best practice").
   it("the help read before a draft is byte-stable", () => {
     const a = run("--help");
     const b = run("--help");

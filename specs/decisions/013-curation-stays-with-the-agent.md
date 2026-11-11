@@ -12,7 +12,7 @@ A good diagram leaves things out, and only the agent can decide what. grafical h
 - **Counts.** grafical reports how many nodes a diagram has and warns on what draws poorly, and it never asks for a merge.
 - **Coaching.** The help tells agents to merge what a reader does not need apart, such as several topics into one node.
   - It also tells them to keep a diagram to one story.
-  - The help is `grafical --help` ("The help as the reference"), and at first it was `grafical guide`.
+  - The help is `grafical --help` ("Help for the tool, guides for best practice"), and at first it was `grafical guide`.
   - It says to merge only nodes with the same edges, because a merged node claims every edge of every member.
   - It says never to wrap one node in a group of its own name.
   - Both were added on 2026-10-11, after the phase 1b judges found merged nodes that drew calls the brief does not have.
