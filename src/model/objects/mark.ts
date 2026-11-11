@@ -2,6 +2,7 @@ import { z } from "zod";
 import { text } from "../fields.ts";
 import { type Read, take, value } from "../file/read.ts";
 import { type Attr, block, quote, ref } from "../file/write.ts";
+import { many, resettable, TEXT, words } from "../words.ts";
 import type { DiagramNode } from "./node.ts";
 
 /**
@@ -220,3 +221,19 @@ export function readMarks(r: Read): Map<string, Record<string, unknown>> {
   }
   return marksOn;
 }
+
+/** The operations on a mark, by name, as the command line takes them. */
+export const MARK_OPS = {
+  "mark.set": many(TEXT, {
+    text: TEXT,
+    file: TEXT,
+    bg: resettable(text),
+    fg: resettable(text),
+    border: resettable(text),
+    shape: resettable(z.enum(MARK_SHAPES)),
+    size: resettable(z.enum(MARK_SIZES)),
+    /** The file's hash, which the command line reads before the operation is applied. */
+    sha256: words(z.string().regex(/^[0-9a-f]{64}$/)),
+  }),
+  "mark.remove": many(TEXT, {}),
+};

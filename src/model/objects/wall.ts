@@ -5,6 +5,7 @@ import { nodeId, text } from "../fields.ts";
 import { list, type Read } from "../file/read.ts";
 import { block, quote, ref } from "../file/write.ts";
 import { closest } from "../suggest.ts";
+import { ID, many, resettable, words } from "../words.ts";
 import type { Diagram } from "./diagram.ts";
 import type { Edge } from "./edge.ts";
 import { groupChain } from "./group.ts";
@@ -314,3 +315,14 @@ export function readWalls(r: Read): Record<string, unknown>[] {
     return o;
   });
 }
+
+/** The operations on a wall, by name, as the command line takes them. */
+export const WALL_OPS = {
+  "wall.set": many(ID, {
+    between: words(nodeId, { list: true }),
+    and: words(nodeId, { list: true }),
+    allow: words(z.string(), { list: true, reset: true }),
+    label: resettable(text),
+  }),
+  "wall.remove": many(ID, {}),
+};

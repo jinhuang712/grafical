@@ -4,6 +4,7 @@ import { STYLESHEET_SUFFIX, stylesheetProblem, THEMES } from "../../theme/themes
 import { styleNames, text } from "../fields.ts";
 import { type Block, styles, take } from "../file/read.ts";
 import { block, flag, marks, opt, quote } from "../file/write.ts";
+import { one, resettable, STYLE, TEXT } from "../words.ts";
 import type { Column } from "./column.ts";
 import { buildColumn, columnSchema } from "./column.ts";
 import type { Edge } from "./edge.ts";
@@ -15,13 +16,22 @@ import { buildLane, laneSchema } from "./lane.ts";
 import type { Layer } from "./layer.ts";
 import { buildLayer, layerSchema } from "./layer.ts";
 import type { Legend, LegendPlace, LegendRun } from "./legend.ts";
-import { buildLegend, legendSchema } from "./legend.ts";
+import { buildLegend, LEGEND_PLACES, LEGEND_RUNS, legendSchema } from "./legend.ts";
 import type { DiagramNode } from "./node.ts";
 import { buildNode, stepNodeSchema } from "./node.ts";
 import type { Note } from "./note.ts";
 import { buildNote, noteSchema } from "./note.ts";
 import type { Own, Style } from "./style.ts";
-import { buildStyle, copyOwn, own, ownAttrs, ownFields, styleSchema, takeOwn } from "./style.ts";
+import {
+  buildStyle,
+  copyOwn,
+  own,
+  ownAttrs,
+  ownFields,
+  ownWords,
+  styleSchema,
+  takeOwn,
+} from "./style.ts";
 import type { DiagramText } from "./text.ts";
 import { buildText, textSchema } from "./text.ts";
 import type { TypeDef } from "./type.ts";
@@ -240,3 +250,22 @@ export function readDiagramBlock(root: Block, out: Record<string, unknown>): voi
   takeOwn(root, "diagram", out);
   styles(root, out);
 }
+
+/** The operations on the diagram, by name, as the command line takes them. */
+export const DIAGRAM_OPS = {
+  "diagram.set": one({
+    title: TEXT,
+    subtitle: resettable(text),
+    caption: resettable(text),
+    stylesheet: resettable(text),
+    style: STYLE,
+    sizing: resettable(z.enum(SIZINGS)),
+    lines: resettable(z.enum(["square", "round"])),
+    titleAt: resettable(z.number().min(0).max(1), true),
+    titleSide: resettable(z.enum(["top", "bottom"])),
+    legendRun: resettable(z.enum(LEGEND_RUNS)),
+    legendPlace: resettable(z.enum(LEGEND_PLACES)),
+    legendFrame: resettable(z.enum(["on", "off"])),
+    ...ownWords("diagram"),
+  }),
+};

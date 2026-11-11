@@ -2,6 +2,7 @@ import { z } from "zod";
 import { nodeId } from "../fields.ts";
 import { type Block, type Read, take, value } from "../file/read.ts";
 import { block, num, ref } from "../file/write.ts";
+import { ID, many, resettable } from "../words.ts";
 import type { Diagram } from "./diagram.ts";
 import { EDGE_KINDS } from "./edge.ts";
 import { GROUP_KINDS } from "./group.ts";
@@ -168,3 +169,16 @@ export function typed(b: Block, types: Block[], o: Record<string, unknown>): voi
   o.kind = kindOf(types, id);
   if (types.some((x) => x.id === id)) o.type = id;
 }
+
+/** The operations on a type, by name, as the command line takes them. */
+export const TYPE_OPS = {
+  "type.set": many(ID, {
+    base: ID,
+    shape: resettable(shapeField),
+    fill: resettable(lookFields.fill),
+    border: resettable(lookFields.border),
+    borderWidth: resettable(lookFields.borderWidth, true),
+    color: resettable(lookFields.color),
+  }),
+  "type.remove": many(ID, {}),
+};

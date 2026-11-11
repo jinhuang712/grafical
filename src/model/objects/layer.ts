@@ -2,12 +2,13 @@ import { z } from "zod";
 import { nodeId, styleNames, text } from "../fields.ts";
 import { list, type Read, styles, take, value } from "../file/read.ts";
 import { block, marks, opt, ref } from "../file/write.ts";
+import { ID, many, one, PLACE, resettable, STYLE, TEXT } from "../words.ts";
 import type { Diagram } from "./diagram.ts";
 import { along, named } from "./label.ts";
 import type { DiagramNode } from "./node.ts";
 import { buildNode, nodeSchema, readNode } from "./node.ts";
 import type { Own } from "./style.ts";
-import { copyOwn, own, ownAttrs, ownFields, takeOwn } from "./style.ts";
+import { copyOwn, own, ownAttrs, ownFields, ownWords, takeOwn } from "./style.ts";
 import { cellTexts } from "./text.ts";
 
 /**
@@ -216,3 +217,18 @@ export function badOrder(r: Read, orders: Map<string, string[]>): number | undef
   }
   return undefined;
 }
+
+/** The operations on a layer, by name, as the command line takes them. */
+export const LAYER_OPS = {
+  "layer.set": many(ID, {
+    label: resettable(text),
+    look: resettable(z.enum(LAYER_LOOKS)),
+    lane: resettable(nodeId),
+    style: STYLE,
+    ...ownWords("layer"),
+    ...PLACE,
+  }),
+  "layer.move": many(ID, PLACE),
+  "layer.split": one({ id: ID, into: ID, label: TEXT, from: ID }, ["id", "into"]),
+  "layer.remove": many(ID, {}),
+};

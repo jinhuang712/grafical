@@ -1,8 +1,10 @@
+import { z } from "zod";
+import { EDGE_SIDES, type EdgeSide } from "../fields.ts";
 import { type Read, take, value } from "../file/read.ts";
 import { block, marks, opt, quote, ref } from "../file/write.ts";
+import { many, resettable, STYLE, TEXT } from "../words.ts";
 import type { Diagram } from "./diagram.ts";
-import type { EdgeSide } from "./edge.ts";
-import { own, ownAttrs } from "./style.ts";
+import { own, ownAttrs, ownWords } from "./style.ts";
 
 /**
  * Where a group's label sits, as the agent states it (specs/decisions, "The agent states where a group's label sits"):
@@ -164,3 +166,16 @@ export function strayLook(r: Read): { name: string; line: number } | undefined {
   }
   return undefined;
 }
+
+/** The operations on a label, by name, as the command line takes them. */
+export const LABEL_OPS = {
+  "label.set": many(TEXT, {
+    style: STYLE,
+    align: resettable(z.enum(LABEL_ALIGNS)),
+    at: resettable(z.number().min(0).max(1), true),
+    side: resettable(z.enum(EDGE_SIDES)),
+    place: resettable(z.enum(LABEL_PLACES)),
+    seat: resettable(z.enum(["on", "beside"])),
+    ...ownWords("label"),
+  }),
+};

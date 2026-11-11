@@ -4,8 +4,9 @@ import { STYLESHEET_SUFFIX, THEMES, themeOf } from "../../theme/themes.ts";
 import { endIds, endKind } from "../ends.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import { DEFAULT_EDGE_KIND, EDGE_KINDS, type Edge } from "../objects/edge.ts";
-import { numberOf, RESET } from "../ops.ts";
+
 import { closest } from "../suggest.ts";
+import { numberOf, RESET } from "../words.ts";
 import { dupError, edgeKindOf, orNone, type State, setType, touch } from "./shared.ts";
 
 // --- Edges ---

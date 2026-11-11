@@ -1,9 +1,9 @@
 import type { OpError } from "../../errors.ts";
 import { shapeOf } from "../../theme/shapes/index.ts";
 import { stylesheetProblem } from "../../theme/themes.ts";
-
+import type { EdgeSide } from "../fields.ts";
 import type { Diagram } from "../objects/diagram.ts";
-import type { Edge, EdgeBend, EdgeSide, EdgeStretch, ViaSide } from "../objects/edge.ts";
+import type { Edge, EdgeBend, EdgeStretch, ViaSide } from "../objects/edge.ts";
 import { passable } from "../objects/edge.ts";
 import { GROUP_KINDS, type Group } from "../objects/group.ts";
 import type { LabelAlign } from "../objects/label.ts";
@@ -21,8 +21,9 @@ import type { SizeMultiple, SizeStep } from "../objects/style.ts";
 import { drawnKind, KINDS_OF, sortOfKind } from "../objects/type.ts";
 import type { Wall } from "../objects/wall.ts";
 import { wallNames } from "../objects/wall.ts";
-import { listOf, type Op, type OpOf, RESET } from "../ops.ts";
+import type { Op, OpOf } from "../ops.ts";
 import { closest } from "../suggest.ts";
+import { listOf, RESET } from "../words.ts";
 import { addColumn, columnOf, moveColumn } from "./columns.ts";
 import { addEdge, badStyle, bothOnLink, edgeType, edgeWeight, unknownEnds } from "./edges.ts";
 import { addGroup, joinGroup, leaveGroup } from "./groups.ts";

@@ -48,8 +48,9 @@ import {
 } from "../objects/node.ts";
 import { OWN_KEYS, type OwnSort, type SizeStep } from "../objects/style.ts";
 import { drawnKind, typeNames } from "../objects/type.ts";
-import { listOf, numberOf, type OpOf, RESET } from "../ops.ts";
+import type { OpOf } from "../ops.ts";
 import { closest } from "../suggest.ts";
+import { listOf, numberOf, RESET } from "../words.ts";
 import { onePlace } from "./nodes.ts";
 import { NUMBERS } from "./runs.ts";
 

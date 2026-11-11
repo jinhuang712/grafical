@@ -1,15 +1,14 @@
 import { z } from "zod";
 import type { OpError } from "../../errors.ts";
 import { barLayers } from "../ends.ts";
-import { nodeId, text } from "../fields.ts";
+import { EDGE_SIDES, type EdgeSide, nodeId, text } from "../fields.ts";
 import { type Read, take } from "../file/read.ts";
 import { block, flag, num, opt, quote } from "../file/write.ts";
 import { closest } from "../suggest.ts";
+import { ID, many, ON_OFF, PLACE, TEXT, words } from "../words.ts";
 import type { Diagram } from "./diagram.ts";
-import type { EdgeSide } from "./edge.ts";
-import { EDGE_SIDES } from "./edge.ts";
 import type { Own } from "./style.ts";
-import { copyOwn, own, ownAttrs, ownFields, takeOwn } from "./style.ts";
+import { copyOwn, own, ownAttrs, ownFields, ownWords, takeOwn } from "./style.ts";
 
 /**
  * A text (specs/decisions, "A text is the picture's own words, and a note is words about one object"): words of the picture's own about
@@ -178,3 +177,24 @@ export function readTexts(r: Read): Record<string, unknown>[] {
     return o;
   });
 }
+
+/** The operations on a text, by name, as the command line takes them. */
+export const TEXT_OPS = {
+  "text.set": many(ID, {
+    text: TEXT,
+    layer: ID,
+    ...PLACE,
+    side: words(z.enum(EDGE_SIDES)),
+    at: words(z.number().min(0).max(1), { number: true }),
+    foot: ON_OFF,
+    ...ownWords("text"),
+  }),
+  "text.move": many(ID, {
+    layer: ID,
+    ...PLACE,
+    side: words(z.enum(EDGE_SIDES)),
+    at: words(z.number().min(0).max(1), { number: true }),
+    foot: ON_OFF,
+  }),
+  "text.remove": many(ID, {}),
+};

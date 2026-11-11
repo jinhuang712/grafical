@@ -4,13 +4,14 @@ import { nodeId, styleNames, text } from "../fields.ts";
 import { type Read, styles, take } from "../file/read.ts";
 import { block, marks, opt } from "../file/write.ts";
 import { closest } from "../suggest.ts";
+import { ID, LIKE_NODE, many, PLACE, STYLE, TEXT } from "../words.ts";
 import type { Diagram } from "./diagram.ts";
 import { inGroup } from "./group.ts";
 import type { LabelAlign } from "./label.ts";
 import { along, LABEL_ALIGNS, named } from "./label.ts";
 import type { Layer } from "./layer.ts";
 import type { Own } from "./style.ts";
-import { copyOwn, own, ownAttrs, ownFields, takeOwn } from "./style.ts";
+import { copyOwn, own, ownAttrs, ownFields, ownWords, takeOwn } from "./style.ts";
 
 /**
  * A lane: a labelled band that names who owns what (specs/decisions, "Lanes run one way"). Its members name
@@ -223,3 +224,10 @@ export function readLanes(r: Read): Record<string, unknown>[] {
     return o;
   });
 }
+
+/** The operations on a lane, by name, as the command line takes them. */
+export const LANE_OPS = {
+  "lane.set": many(ID, { label: TEXT, style: STYLE, like: LIKE_NODE, ...ownWords("lane") }),
+  "lane.move": many(ID, PLACE),
+  "lane.remove": many(ID, {}),
+};

@@ -4,6 +4,7 @@ import { text } from "../fields.ts";
 import { type Read, take } from "../file/read.ts";
 import { block, flag, quote, ref } from "../file/write.ts";
 import { closest } from "../suggest.ts";
+import { ID, many, ON_OFF, resettable, TEXT } from "../words.ts";
 import type { Diagram } from "./diagram.ts";
 import type { LabelAlign } from "./label.ts";
 import { LABEL_ALIGNS } from "./label.ts";
@@ -111,3 +112,13 @@ export function readNotes(r: Read): Record<string, unknown>[] {
     return o;
   });
 }
+
+/** The operations on a note, by name, as the command line takes them. */
+export const NOTE_OPS = {
+  "note.set": many(ID, {
+    text: TEXT,
+    footnote: ON_OFF,
+    align: resettable(z.enum(LABEL_ALIGNS)),
+  }),
+  "note.remove": many(ID, {}),
+};

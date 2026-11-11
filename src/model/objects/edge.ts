@@ -1,15 +1,24 @@
 import { z } from "zod";
 import type { OpError } from "../../errors.ts";
 import { WEIGHT_LEVEL, WEIGHT_MAX, WEIGHT_MIN } from "../../theme/paint.ts";
-import { nodeId, STEP_NUMBER, styleNames, text, WEIGHT } from "../fields.ts";
+import {
+  EDGE_SIDES,
+  type EdgeSide,
+  nodeId,
+  STEP_NUMBER,
+  styleNames,
+  text,
+  WEIGHT,
+} from "../fields.ts";
 import { type Read, styles, take, value } from "../file/read.ts";
 import { block, flag, marks, num, opt, ref } from "../file/write.ts";
+import { ID, many, ON_OFF, resettable, STYLE } from "../words.ts";
 import type { Diagram } from "./diagram.ts";
 import type { LabelAlign } from "./label.ts";
 import { LABEL_ALIGNS, named } from "./label.ts";
 import { everyNode } from "./node.ts";
 import type { Own } from "./style.ts";
-import { copyOwn, own, ownAttrs, ownFields, takeOwn } from "./style.ts";
+import { copyOwn, own, ownAttrs, ownFields, ownWords, takeOwn } from "./style.ts";
 
 export const EDGE_KINDS = ["call", "async", "data", "link", "optional"] as const;
 export type EdgeKind = (typeof EDGE_KINDS)[number];
@@ -81,10 +90,6 @@ export type EdgeBend = (typeof EDGE_BENDS)[number];
 
 export const EDGE_STRETCHES = [1.25, 1.5, 2] as const;
 export type EdgeStretch = (typeof EDGE_STRETCHES)[number];
-
-/** A side of a node that an edge leaves or enters by. */
-export const EDGE_SIDES = ["top", "bottom", "left", "right"] as const;
-export type EdgeSide = (typeof EDGE_SIDES)[number];
 
 export const DEFAULT_EDGE_KIND: EdgeKind = "call";
 
@@ -306,3 +311,28 @@ export function readEdges(r: Read): Record<string, unknown>[] {
     return o;
   });
 }
+
+/** The operations on a edge, by name, as the command line takes them. */
+export const EDGE_OPS = {
+  "edge.set": many(ID, {
+    from: ID,
+    to: ID,
+    label: resettable(text),
+    type: resettable(nodeId),
+    weight: resettable(weightValue, true),
+    both: ON_OFF,
+    pass: ON_OFF,
+    out: resettable(z.enum(EDGE_SIDES)),
+    in: resettable(z.enum(EDGE_SIDES)),
+    via: resettable(text),
+    straight: ON_OFF,
+    with: resettable(nodeId),
+    bendAt: resettable(z.literal(EDGE_BENDS), true),
+    stretch: resettable(z.literal(EDGE_STRETCHES), true),
+    number: resettable(stepNumber, true),
+    style: STYLE,
+    like: resettable(nodeId),
+    ...ownWords("edge"),
+  }),
+  "edge.remove": many(ID, {}),
+};

@@ -5,6 +5,7 @@ import { nodeId, text } from "../fields.ts";
 import { bad, type Read } from "../file/read.ts";
 import { type Attr, block, quote, ref } from "../file/write.ts";
 import { closest } from "../suggest.ts";
+import { many, TEXT } from "../words.ts";
 import type { Diagram } from "./diagram.ts";
 import { MARK_TEXT_MAX, markNameTooLong } from "./mark.ts";
 import { typeNames } from "./type.ts";
@@ -48,11 +49,11 @@ export function weightKey(w: string | number): string {
 }
 
 /** A legend entry's words (specs/decisions, "The legend says only what the agent named"). */
-const words = text;
+const entryWords = text;
 
 /** One list of the legend: the names of its sort, each with the agent's words, in the order the agent gave. */
 export const legendList = (key: z.ZodType<string>) =>
-  z.array(z.strictObject({ id: key, text: words }));
+  z.array(z.strictObject({ id: key, text: entryWords }));
 
 /** A width in pixels, written as a legend's key (specs/decisions, "A legend for widths and marks"). */
 export const WIDTH_KEY = /^[0-9]+(\.[0-9]+)?$/;
@@ -260,3 +261,13 @@ export function readLegend(r: Read): Record<string, unknown> | OpError[] | undef
   }
   return o;
 }
+
+/** A place among a legend's entries, which are named by their addresses. */
+const LEGEND_PLACE = { first: z.boolean(), last: z.boolean(), before: TEXT, after: TEXT };
+
+/** The operations on a legend, by name, as the command line takes them. */
+export const LEGEND_OPS = {
+  "legend.set": many(TEXT, { text: TEXT }, ["text"]),
+  "legend.move": many(TEXT, LEGEND_PLACE),
+  "legend.remove": many(TEXT, {}),
+};

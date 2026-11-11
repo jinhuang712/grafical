@@ -1,16 +1,16 @@
 import { z } from "zod";
 import type { OpError } from "../../errors.ts";
-import { nodeId, styleNames, text } from "../fields.ts";
+import { EDGE_SIDES, idSuffix, nodeId, styleNames, text } from "../fields.ts";
 import { type Read, styles, take } from "../file/read.ts";
 import { block, marks, opt } from "../file/write.ts";
 import { closest } from "../suggest.ts";
+import { ID, LIKE_NODE, many, one, PLACE, resettable, STYLE, TEXT, words } from "../words.ts";
 import type { Diagram } from "./diagram.ts";
-import { EDGE_SIDES } from "./edge.ts";
 import type { GroupTitle } from "./label.ts";
 import { LABEL_PLACES, named } from "./label.ts";
 import type { DiagramNode } from "./node.ts";
 import type { Own } from "./style.ts";
-import { copyOwn, own, ownAttrs, ownFields, takeOwn } from "./style.ts";
+import { copyOwn, own, ownAttrs, ownFields, ownWords, takeOwn } from "./style.ts";
 
 /** The built-in types of a group (specs/decisions, "A group takes a type, and `boundary` draws a dashed frame"). */
 export const GROUP_KINDS = ["group", "boundary"] as const;
@@ -199,3 +199,30 @@ export function readGroups(r: Read): Record<string, unknown>[] {
     return o;
   });
 }
+
+/** The operations on a group, by name, as the command line takes them. */
+export const GROUP_OPS = {
+  "group.set": many(ID, {
+    label: TEXT,
+    sublabel: resettable(text),
+    type: resettable(nodeId),
+    in: resettable(nodeId),
+    style: STYLE,
+    like: LIKE_NODE,
+    ...ownWords("group"),
+  }),
+  "group.move": many(ID, PLACE),
+  "group.copy": one(
+    {
+      id: ID,
+      into: ID,
+      label: TEXT,
+      suffix: words(idSuffix),
+      before: ID,
+      after: ID,
+      outside: z.boolean(),
+    },
+    ["id", "into", "label", "suffix"],
+  ),
+  "group.remove": many(ID, { out: z.boolean() }),
+};

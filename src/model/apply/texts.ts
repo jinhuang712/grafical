@@ -1,6 +1,6 @@
 import type { OpError } from "../../errors.ts";
+import type { EdgeSide } from "../fields.ts";
 import type { Diagram } from "../objects/diagram.ts";
-import type { EdgeSide } from "../objects/edge.ts";
 import { members } from "../objects/layer.ts";
 import type { DiagramText } from "../objects/text.ts";
 import { closest } from "../suggest.ts";

@@ -4,6 +4,7 @@ import { nodeId, styleNames, text } from "../fields.ts";
 import { type Block, type Read, styles, take } from "../file/read.ts";
 import { type Attr, block, marks, num, opt, quote, ref } from "../file/write.ts";
 import { closest } from "../suggest.ts";
+import { ID, LIKE_NODE, many, one, PLACE, resettable, STYLE, TEXT, words } from "../words.ts";
 import type { Diagram } from "./diagram.ts";
 import type { LabelAlign } from "./label.ts";
 import { LABEL_ALIGNS } from "./label.ts";
@@ -15,9 +16,11 @@ import {
   own,
   ownAttrs,
   ownFields,
+  ownWords,
   SIZE_STEPS,
   type SizeMultiple,
   type SizeStep,
+  STYLE_WORDS,
   sizeMultiple,
   takeOwn,
 } from "./style.ts";
@@ -405,3 +408,35 @@ export function readPlacedNodes(
     .filter((b) => !b.attrs.has("layer"))
     .map((b) => readNode(r, marksOn, b));
 }
+
+const STEP = words(steps, { number: true });
+
+const STEPS = { from: ID, down: STEP, up: STEP, left: STEP, right: STEP };
+
+/** The operations on a node, by name, as the command line takes them. */
+export const NODE_OPS = {
+  "node.set": many(ID, {
+    label: TEXT,
+    sublabel: resettable(text),
+    type: resettable(nodeId),
+    size: STYLE_WORDS.size,
+    width: STYLE_WORDS.width,
+    height: STYLE_WORDS.height,
+    align: resettable(nodeId),
+    group: resettable(nodeId),
+    lane: resettable(nodeId),
+    column: resettable(nodeId),
+    style: STYLE,
+    like: LIKE_NODE,
+    ...ownWords("node"),
+    layer: ID,
+    ...PLACE,
+    ...STEPS,
+  }),
+  "node.move": many(ID, { layer: ID, ...PLACE, ...STEPS }),
+  "node.merge": one(
+    { id: ID, nodes: z.array(nodeId).min(2), label: TEXT, sublabel: TEXT, type: ID },
+    ["id", "nodes", "label"],
+  ),
+  "node.remove": many(ID, {}),
+};

@@ -4,12 +4,13 @@ import { nodeId, styleNames, text } from "../fields.ts";
 import { type Read, styles } from "../file/read.ts";
 import { block, marks } from "../file/write.ts";
 import { closest } from "../suggest.ts";
+import { ID, many, PLACE, resettable, STYLE } from "../words.ts";
 import type { Diagram } from "./diagram.ts";
 import { along, named } from "./label.ts";
 import { laneRun } from "./lane.ts";
 import type { DiagramNode } from "./node.ts";
 import type { Own } from "./style.ts";
-import { copyOwn, own, ownAttrs, ownFields, takeOwn } from "./style.ts";
+import { copyOwn, own, ownAttrs, ownFields, ownWords, takeOwn } from "./style.ts";
 
 /** A column (specs/decisions, "Columns beside layers"): a guide that its nodes follow, left of the next column's in every layer. */
 export interface Column extends Own<"column"> {
@@ -143,3 +144,15 @@ export function readColumns(r: Read): Record<string, unknown>[] {
     return o;
   });
 }
+
+/** The operations on a column, by name, as the command line takes them. */
+export const COLUMN_OPS = {
+  "column.set": many(ID, {
+    label: resettable(text),
+    style: STYLE,
+    ...ownWords("column"),
+    ...PLACE,
+  }),
+  "column.move": many(ID, PLACE),
+  "column.remove": many(ID, {}),
+};

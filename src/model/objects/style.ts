@@ -2,6 +2,7 @@ import { z } from "zod";
 import { nodeId } from "../fields.ts";
 import { type Block, type Read, take } from "../file/read.ts";
 import { type Attr, block, kebab, num } from "../file/write.ts";
+import { ID, many, resettable, type Words } from "../words.ts";
 import type { Diagram } from "./diagram.ts";
 
 /**
@@ -268,3 +269,36 @@ export const ownAttrs = (sort: OwnSort): string[] => OWN_KEYS[sort].map(kebab);
 export function takeOwn(b: Block, sort: OwnSort, o: Record<string, unknown>): void {
   take(b, Object.fromEntries(OWN_KEYS[sort].map((k) => [kebab(k), k])), o);
 }
+
+/** A style's attributes as flags, checked as the file's are; `-` takes one away. */
+export const STYLE_WORDS: Record<StyleKey, Words> = {
+  fill: resettable(lookFields.fill),
+  border: resettable(lookFields.border),
+  borderWidth: resettable(lookFields.borderWidth, true),
+  color: resettable(lookFields.color),
+  marginTop: resettable(space, true),
+  marginRight: resettable(space, true),
+  marginBottom: resettable(space, true),
+  marginLeft: resettable(space, true),
+  rowGap: resettable(space, true),
+  columnGap: resettable(space, true),
+  size: resettable(z.enum(SIZE_STEPS)),
+  width: resettable(sizeMultiple, true),
+  height: resettable(sizeMultiple, true),
+};
+
+/**
+ * The flags of a style's attributes that a sort holds itself (specs/decisions, "Every attribute of a style may be set
+ * on the object itself"); `-` gives one back to its styles.
+ */
+export const ownWords = <S extends OwnSort>(sort: S) =>
+  Object.fromEntries(OWN_KEYS[sort].map((k) => [k, STYLE_WORDS[k]])) as {
+    [K in (typeof OWN_KEYS)[S][number]]: Words;
+  };
+
+/** The operations on a style, by name, as the command line takes them. */
+export const STYLE_OPS = {
+  "style.set": many(ID, STYLE_WORDS),
+  "style.move": many(ID, { before: ID, after: ID }),
+  "style.remove": many(ID, {}),
+};

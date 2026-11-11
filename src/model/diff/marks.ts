@@ -1,6 +1,7 @@
 import { MARK_SLOTS, type Mark } from "../objects/mark.ts";
 import type { DiagramNode } from "../objects/node.ts";
-import { type Op, RESET } from "../ops.ts";
+import type { Op } from "../ops.ts";
+import { RESET } from "../words.ts";
 
 /** The command that puts a mark in a slot, with a reset for each style the mark there before had and this one lacks. */
 function markSet(id: string, now: Mark, before: Mark | undefined): Op {
