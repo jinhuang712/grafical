@@ -232,7 +232,8 @@ Roadmap
     │   ├── ⬜ Marks by name
     │   ├── ⬜ Lanes both ways
     │   ├── ⬜ Deeper nesting
-    │   └── ⬜ More shapes
+    │   ├── ⬜ More shapes
+    │   └── ⬜ Column dividers
     └── ⬜ CP6.9: Off the grid
         └── ⬜ The space the router works in
 ```
@@ -1330,7 +1331,7 @@ A diagram that reads left to right, and other ways to read one diagram, which bu
 
 **Status:** ⬜
 
-Marks by name, lanes that run both ways, groups nested five deep and more shapes, once a real picture needs them.
+Marks by name, lanes that run both ways, groups nested five deep, more shapes and column dividers, once a real picture needs them.
 
 **Tasks:**
 
@@ -1339,6 +1340,9 @@ Marks by name, lanes that run both ways, groups nested five deep and more shapes
 - ⬜ Deeper nesting: Groups up to five levels, with the fuzz test holding at five levels.
 - ⬜ More shapes: Shapes past the eight grafical draws, such as a parallelogram, a trapezoid and a circle.
   - Which of them come is chosen when the work is planned.
+- ⬜ Column dividers: A dashed line between neighbouring columns, as an aid to the eye.
+  - The owner asked for it on 2026-11-11, after comparing four ways to tie a column's heading to its column.
+  - Evidence: `plan/evidence/column-heading-options.png`, where the fourth way draws the dividers.
 
 **Delivers:**
 
@@ -1346,6 +1350,7 @@ Marks by name, lanes that run both ways, groups nested five deep and more shapes
 - [F1.3.5: Lanes both ways](../features/F1-elements.md#f135-lanes-both-ways)
 - [F1.3.3: Deeper nesting](../features/F1-elements.md#f133-deeper-nesting)
 - [F1.1.9: More shapes](../features/F1-elements.md#f119-more-shapes)
+- [F2.4.2: Column dividers](../features/F2-layout.md#f242-column-dividers)
 
 **Exit criteria:** none yet.
 

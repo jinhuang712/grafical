@@ -6,7 +6,8 @@ F2: Layout
 ├── F2.2: Layers and order — a node's layer and its place in it
 ├── F2.3: Alignment — one node above or below another
 ├── F2.4: Columns — a second placement fact beside layers
-│   └── F2.4.1: Column headings — a label above a column
+│   ├── F2.4.1: Column headings — a label above a column
+│   └── F2.4.2: Column dividers — a dashed line between neighbouring columns
 ├── F2.5: Steps from another node — a node some cells from another
 │   └── F2.5.1: Offsets — a node a fraction of a cell off the grid
 ├── F2.6: Spacing — margins and gaps set on an object or in its styles
@@ -153,6 +154,12 @@ A column may carry a heading above its first layer, such as a quarter.
 - A note or a step badge keeps clear of the headings, so a note with no other place is refused as `label-blocked`.
 
 - **Why:** [056. A column may carry a heading](../specs/decisions/056-a-column-may-carry-a-heading.md)
+
+### F2.4.2: Column dividers
+
+A dashed line between two neighbouring columns, so that a reader sees where one column ends and the next begins.
+
+- It runs between the columns from the first layer to the last.
 
 ## F2.5: Steps from another node
 
