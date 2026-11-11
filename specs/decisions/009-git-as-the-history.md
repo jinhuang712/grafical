@@ -19,4 +19,4 @@ The file holds the current state only, and git keeps the history. `grafical diff
 
 ## Consequences
 
-A diagram kept outside git has no history and no undo. `diff` must give command lines that replay to the same file, and a test holds that on pairs of random diagrams.
+A diagram kept outside git has no history and no undo. A group or an edge whose order changed comes back removed and added again, since an operation adds one only at the end. `diff` must give command lines that replay to the same file, and a test holds that on pairs of random diagrams.
