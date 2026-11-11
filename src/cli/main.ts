@@ -20,7 +20,7 @@ import { type Answer, answerJson, answerText, exitOf } from "./answer.ts";
 import { atRevision, commandLines, opCommands } from "./diff.ts";
 import { GUIDES, guideList, guideNamed } from "./guides.ts";
 import { PAGES, PROGRAM_ABOUT, PROGRAM_AFTER } from "./help.ts";
-import { addNouns } from "./nouns.ts";
+import { addNouns } from "./nouns/index.ts";
 import {
   blocks,
   failure,

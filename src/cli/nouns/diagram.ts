@@ -1,0 +1,107 @@
+// The diagram noun: its flags, its help pages and its line in `show`.
+
+import type { Diagram } from "../../model/objects/diagram.ts";
+import { type Noun, owned, STYLE, styled } from "./shared.ts";
+
+/** The example of `grafical diagram set --help`: a whole draft, one command a line, which the tests build and check. */
+const EXAMPLE_DRAFT = `grafical diagram set orders.grafical --title "Order desk and shipping" --subtitle "Two services coupled only by the shared orders database."
+grafical layer set orders.grafical row-callers --label Callers
+grafical layer set orders.grafical row-entry --label Entry
+grafical layer set orders.grafical row-core --label Core
+grafical layer set orders.grafical row-store --label Store
+grafical node set orders.grafical shoppers --layer row-callers --label Shoppers --sublabel "web, mobile" --type actor
+grafical node set orders.grafical gateway --layer row-entry --label "API gateway" --sublabel "REST, :8080"
+grafical node set orders.grafical checkout --layer row-core --label checkout --sublabel "validate, price"
+grafical node set orders.grafical events --layer row-core --label "order topics" --sublabel "3 broker topics" --type queue --last
+grafical node set orders.grafical dispatcher --layer row-core --label dispatcher --sublabel "one per carrier" --last
+grafical node set orders.grafical orders-db --layer row-store --label "Orders DB" --sublabel "orders, parcels" --type store --style +emphasis
+grafical group set orders.grafical order-desk --label order-desk
+grafical group set orders.grafical shipping --label shipping
+grafical node set orders.grafical gateway,checkout --group order-desk
+grafical node set orders.grafical events,dispatcher --group shipping
+grafical edge set orders.grafical shoppers-gateway --from shoppers --to gateway
+grafical edge set orders.grafical gateway-checkout --from gateway --to checkout
+grafical edge set orders.grafical checkout-events --from checkout --to events --label publish --type async
+grafical edge set orders.grafical events-dispatcher --from events --to dispatcher --type async
+grafical edge set orders.grafical checkout-db --from checkout --to orders-db
+grafical edge set orders.grafical dispatcher-db --from dispatcher --to orders-db --label persist
+grafical render orders.grafical
+`;
+
+const indent = (text: string) =>
+  text
+    .split("\n")
+    .map((l) => (l === "" ? l : `  ${l}`))
+    .join("\n");
+
+export const diagram: Noun = {
+  name: "diagram",
+  about: "the whole diagram",
+  verbs: [
+    {
+      noun: "diagram",
+      verb: "set",
+      own: "diagram",
+      about: "make the file, or change the whole diagram",
+      args: [],
+      flags: [
+        ["--title <text>", "the title; the file is made with one"],
+        ["--subtitle <text>", "one sentence under the title; - clears it"],
+        ["--caption <text>", "what the picture leaves out, at its foot; - clears it"],
+        [
+          "--stylesheet <name>",
+          "a built-in stylesheet (grafical library lists them) or a <name>.grafical beside the file; - the default",
+        ],
+        STYLE,
+        ["--sizing <mode>", "auto or fixed: how a node without --size is sized"],
+        ["--lines <lines>", "square or round"],
+        ["--title-at <at>", "where the title sits across, 0 to 1; - the engine's"],
+        ["--title-side <side>", "top or bottom"],
+        ["--legend-run <run>", "how the legend runs: grid, across or down; - grid"],
+        [
+          "--legend-place <place>",
+          "where the legend sits: beside-title, under-title or under-picture; - beside-title",
+        ],
+        ["--legend-frame <on|off>", "draw the legend in a light frame"],
+      ],
+    },
+  ],
+  pages: {
+    "diagram set": {
+      about: `Make the diagram file, named <name>.grafical, or change the whole diagram. The file
+is made with a --title; every other option changes what it names and keeps the rest.`,
+      after: `
+Good to know:
+  - The title names the system or process. The subtitle says in one
+    sentence what the diagram shows. The caption says what it leaves out.
+  - Leave --stylesheet, --sizing and --style out unless the user asks.
+  - Next, draw the draft one command at a time: layers first, then nodes,
+    then groups and lanes, then edges.
+  - An id is lowercase letters, digits, ".", "_" or "-", and unique across
+    layers, nodes, groups, lanes and edges: a node cannot share its layer's id.
+  - Give - to an option to clear it, or to set it back to its default.
+  - The legend as a whole is set here: --legend-run (grid by kind, across or
+    down), --legend-place (beside-title, under-title or under-picture) and
+    --legend-frame (on draws a light frame around it, off by default).
+
+Example: two systems around a shared store
+${indent(EXAMPLE_DRAFT)}`,
+    },
+  },
+};
+
+/** The diagram's own line, its subtitle and its caption. */
+export function showDiagramHead(d: Diagram): string[] {
+  const sizing = d.sizing === "fixed" ? " sizing=fixed" : "";
+  const sheet = d.stylesheet === undefined ? "" : ` stylesheet=${d.stylesheet}`;
+  const legendSet =
+    (d.legendRun === undefined ? "" : ` legend-run=${d.legendRun}`) +
+    (d.legendPlace === undefined ? "" : ` legend-place=${d.legendPlace}`) +
+    (d.legendFrame === true ? " legend-frame=on" : "");
+  const lines = [
+    `diagram ${JSON.stringify(d.title)}${sheet}${sizing}${legendSet}${owned("diagram", d)}${styled(d)}`,
+  ];
+  if (d.subtitle !== undefined) lines.push(`subtitle ${JSON.stringify(d.subtitle)}`);
+  if (d.caption !== undefined) lines.push(`caption ${JSON.stringify(d.caption)}`);
+  return lines;
+}
