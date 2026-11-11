@@ -9,11 +9,12 @@ Moving takes many shapes: an order, left and right, up and down, into a containe
 ## The choice
 
 - Every move is one of two facts: a place in an order, or a container.
-  - `--move` changes the place, and left, right, up and down are places in an order across or down.
+  - `--move` changes the place, and left · right · up · down are places in an order across or down.
   - A container stays a membership set on the member with `--set` ("Every noun is changed by `--set`, `--move` and `--remove`").
 - Every region that has an order moves with `--first` · `--last` · `--before` · `--after`, and several IDs keep the order given.
   - A layer and a column have a place of their own, and they take it on `--set` too.
-  - A group and a lane follow their members, so they take no place on `--set`, and `--move` moves the whole block.
+  - A group and a lane follow their members, so they take no place on `--set`.
+  - `--move` moves the whole block.
   - A lane that runs as layers moves its layers as one block.
 
 ## Not chosen

@@ -17,7 +17,7 @@ An edge's label sits on its edge by default, and the edge passes through it, whe
 - One switch for a whole diagram.
   - A label belongs to its edge, so the choice is the edge's.
 - Keeping the refusal for an edge's label with no room.
-  - Where an edge can move, nothing is hidden and the cost is only room and bends, which are reported.
+  - Where an edge can move nothing is hidden, and the only cost is room and bends that are reported.
 
 ## Consequences
 

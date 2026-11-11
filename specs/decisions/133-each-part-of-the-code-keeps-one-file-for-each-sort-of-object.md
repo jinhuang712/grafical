@@ -12,21 +12,22 @@ The owner chose on 2026-11-11 from a drawn tree of the code.
 
 - The parts stay as they are: the model · the layout · the theme · the renderer · the checker · the command line · the text measurer.
 - Within a part that deals with objects, each sort of object has a file of its own:
-  - the model: its fields · its check · its file form in `objects/`, its operations in `apply/` and its diff in `diff/`, each file named after the sort
+  - the model: in `objects/` its fields with its check and file form · in `apply/` its operations · in `diff/` its diff, each file named after the sort
   - the renderer: how it is drawn
   - the command line: its flags · its help page · its line in `show`
   - the layout: the objects that seat their own text, such as a note or the legend
 - Each shape of a node has a file of its own in the theme.
 - What sees every object at once stays by mechanism: placement · the grid · routing · the checker.
-- A new sort of object then takes one file in the model, one in the renderer and one in the command line, and one in the layout when it seats its own text.
+- A new sort of object then takes a file in each of these: the model · the renderer · the command line · the layout when it seats its own text.
 
 ## Not chosen
 
 - One folder for each sort of object across the parts.
   - Placement, routing and the checker see every object at once and would have no home.
 - The model's operations and diff in the same file as the object's fields.
-  - Built on 2026-11-11, the model then failed as it loaded, since an object's file reads other objects' tables while the operations call each other the other way.
-- One folder for each sort of object in the model, holding its fields, its operations and its diff.
+  - Built on 2026-11-11, the model then failed as it loaded.
+  - An object's file reads other objects' tables while the operations call each other the other way.
+- One folder for each sort of object in the model with a file for each part: fields · operations · diff.
   - The owner kept the three folders with one name for each sort.
 
 ## Consequences

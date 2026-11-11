@@ -12,7 +12,7 @@ A command is a noun and flags: `grafical -f <file> edge --set <id> --label <text
 
 ## Not chosen
 
-- An ID in place of a verb, as in `edge <id> --label read --color <color>`, with verbs only for actions.
+- An ID in place of a verb as in `edge <id> --label read --color <color>`, with verbs only for actions.
   - It would set several fields in one call, and it was offered and not chosen.
 - Keeping the levels.
   - The owner finds them too many.

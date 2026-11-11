@@ -9,10 +9,10 @@ An agent reads a diagram through `show` and never the file, yet `show` gave litt
 ## The choice
 
 - Whatever the picture shows, `show` gives.
-- What the file holds and the picture does not, such as where a look comes from or what refers to an object, `show` gives as far as it can.
-- `show <id>` takes any object and gives as much meaningful information as it can: its own values, its place, what it touches, each look with its source, how it is drawn and the problems that name it.
-- `show` never gives the engine's inner workings, such as tracks, corridors, stand-ins or scores.
-- `show` never gives a coordinate, and gives places as relative facts: an order, the neighbours, a size, a gap.
+- `show` gives as far as it can what the file holds and the picture does not, such as where a look comes from.
+- `show <id>` takes any object and gives as much meaningful information as it can: its own values · its place · what it touches · each look with its source · how it is drawn · the problems that name it.
+- `show` never gives the engine's inner workings such as tracks · corridors · stand-ins · scores.
+- `show` never gives a coordinate, and gives places as relative facts: an order · the neighbours · a size · a gap.
 
 ## Not chosen
 

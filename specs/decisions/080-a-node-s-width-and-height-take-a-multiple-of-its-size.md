@@ -8,13 +8,13 @@ A node came in three sizes, and a strong model tuning a picture could not widen 
 
 ## The choice
 
-- A node's `width` and `height` each take a multiple: 0.75, 1.25, 1.5 or 2.
+- A node's `width` and `height` each take a multiple: 0.75 · 1.25 · 1.5 · 2.
   - It applies to the size the node would otherwise have, from its text or its `size`.
 - Only the node named grows: the other nodes of its layer keep their shared height and sit centred in the taller layer.
-- Both are attributes of a style, and so is `size`, so they are set on the node or in a style it marks ("Every attribute of a style may be set on the object itself").
+- Both are attributes of a style as `size` is, so they are set on the node or in a style it marks ("Every attribute of a style may be set on the object itself").
   - Many nodes take one multiple from a list of IDs or from one style.
 - Only a node takes them.
-- A type with a fixed size, a dot or a `choice`, refuses a multiple set on it, and one from a style leaves it as it is.
+- A type with a fixed size such as a dot or a `choice` refuses a multiple set on it, and one from a style leaves it as it is.
 
 ## Not chosen
 

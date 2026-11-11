@@ -12,9 +12,9 @@ A step's number was drawn as a thin grey ring in its edge type's color, even on 
   - Its value stays the edge's `--number`, and `badge --set` changes only how it looks.
   - It takes `--set` alone, as a label does.
 - It takes the line's color and width unless it sets its own.
-  - By default it is a solid `pill` in the line's color, with a white or dark number, whichever reads better.
+  - By default it is a solid `pill` in the line's color with a white or dark number, whichever reads better.
   - `--hollow on` fills it with the canvas's color and draws its outline and number in the line's color.
-- It takes `--shape`, `--hollow`, `--fill`, `--border`, `--border-width`, `--color` and `--style`.
+- It takes these flags: `--shape` · `--hollow` · `--fill` · `--border` · `--border-width` · `--color` · `--style`.
   - A style may hold `shape` and `hollow`, which fit a badge alone.
 - The number sits optically centred, at half a digit's height and with a correction for the narrow `1`.
 

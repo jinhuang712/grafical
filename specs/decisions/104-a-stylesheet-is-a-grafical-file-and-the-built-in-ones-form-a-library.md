@@ -9,7 +9,7 @@ A diagram was a `.grafical` file, while the look many diagrams share was a YAML 
 ## The choice
 
 - A stylesheet is a `.grafical` file of `<type>`, `<style>` and `<weight>` blocks that says every value of a look.
-- The built-in stylesheets `default`, `dark` and `print` are files of that form, and together they are the library grafical ships.
+- The built-in stylesheets `default` · `dark` · `print` are files of that form, and together they are the library grafical ships.
 - `grafical library` lists them and finds them by a word.
 - A diagram takes `default` unless it names another built-in one or a stylesheet of its own.
 - A stylesheet of its own starts from a built-in one and says only what it changes.
@@ -19,7 +19,8 @@ A diagram was a `.grafical` file, while the look many diagrams share was a YAML 
 ## Not chosen
 
 - A library as one file of types and styles that a diagram names, with the YAML stylesheet gone and the built-in themes in the code.
-  - The background, the frames and the type sizes could not be said, and the themes would stay a second home.
+  - Three looks could not be said: the background · the frames · the type sizes.
+  - The themes would stay a second home.
 - Keeping the YAML stylesheet beside the types and styles.
   - Two forms and two names for one look.
 

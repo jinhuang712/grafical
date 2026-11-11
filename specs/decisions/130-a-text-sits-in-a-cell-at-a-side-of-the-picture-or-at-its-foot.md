@@ -13,7 +13,7 @@ The owner chose on 2026-11-11 from three drawings of one picture, and kept all t
 - **In a cell:** the text takes a layer and an order as a node does, and sits beside the objects it is about without hanging on one.
 - **At a side of the picture:** the text takes a side and a fraction along it, as a region's label does.
 - **At the foot:** the text is a line below the picture.
-- In every place a text is words alone, with no box, 12 px in the color of a group's label.
+- In every place a text is words alone with no box, 12 px in the color of a group's label.
   - The owner chose it on 2026-11-11 from three looks: a card · words alone · a tinted card.
   - Like any object it takes a fill, a border and a color of its own ("Every attribute of a style may be set on the object itself").
 

@@ -14,7 +14,7 @@ grafical reports what happened and never teaches. A record gives the facts and t
   - It holds its kind and code and its description and its source and its detail and its next.
 - **Three kinds.** An `ERROR` could not be read or applied; a `DEFECT` would draw wrong ("Defects owned by who can fix them"); a `WARNING` is written and says what draws poorly.
 - **A description per code.** One fixed sentence for each code says what happened and not what to do, and it is never made for the case at hand.
-- **The source** says what caused the problem: the command, or `already in the file`, never a guess.
+- **The source** says what caused the problem: the command or `already in the file`, never a guess.
 - **The detail** gives one fact per line, under the names the facts had.
   - Found by review the same day: a defect's ids had been lists even of one and an error's and a warning's not, so the rule became one for all.
 - **Next** names the commands that can change it and never ids or values or options.

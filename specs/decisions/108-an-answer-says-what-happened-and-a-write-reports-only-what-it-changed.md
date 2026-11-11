@@ -10,7 +10,7 @@ An answer could mislead an agent, and an agent builds every later step on what i
 
 An answer meets seven conditions:
 
-- It says what happened to each object: made, changed, removed or nothing.
+- It says what happened to each object: made · changed · removed · nothing.
 - It says whether the file was written.
 - It names what grafical changed as a consequence and what caused it.
 - It tells a problem this command caused from one the file already had.
@@ -23,7 +23,8 @@ The form that meets them:
 - The first line is one uppercase word: `WRITTEN` · `UNCHANGED` · `TRIED` · `REFUSED`, or `OK` for a command that only reads.
 - Sections follow in a fixed order, each in `<name>` and `</name>` tags and left out when empty.
   - `<changes>` gives one line per object: `MADE` · `CHANGED` with the fields that changed · `REMOVED`, and `by=` names the cause of a consequence.
-  - `<warnings>` gives how many warnings the write brought, cleared and left, and a `CLEARED` line for each one gone.
+  - `<warnings>` counts three sets of warnings: brought · cleared · left.
+  - It gives a `CLEARED` line for each one gone.
   - `<problems>` gives one block per problem, headed `ERROR` · `DEFECT` · `WARNING`.
   - `--try` adds `<before>` · `<after>` · `<delta>`, and `check` and `render` add `<counts>`.
 - A write prints only the warnings it brought, with the command as their source.

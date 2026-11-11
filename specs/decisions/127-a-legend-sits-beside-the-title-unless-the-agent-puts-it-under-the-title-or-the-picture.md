@@ -10,7 +10,7 @@ The legend sat in the top right, level with the title, and wrapped into rows whe
 
 The owner chose on 2026-11-11 from six drawings of one picture: three places, each open and in a frame.
 
-- By default the legend sits beside the title, in the corner the title leaves empty, with no frame.
+- By default the legend sits with no frame beside the title, in the corner the title leaves empty.
   - The subtitle stays under the title, and the legend runs beside both.
 - The agent may put it in another place:
   - under the title and the subtitle, above the picture

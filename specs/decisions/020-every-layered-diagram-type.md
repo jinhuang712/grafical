@@ -11,7 +11,7 @@ Decided by the owner on 2026-10-12: C4 context and container diagrams, cloud and
 - **Node types.** Five new node types give the shapes these diagram types need.
   - They are a state and a decision and a terminal and the start and end dots of a state machine.
   - The other diagram types need no new shape.
-  - Shape, text room and edge ends live with each shape, one file each in `src/theme/shapes/`.
+  - Shape, text room and edge ends live with each shape in a file of its own in `src/theme/shapes/`.
   - Layout, the checker and the renderer share it.
   - A diamond holds text only in its middle: a padded block of width tw and height th fits when tw/w + th/h <= 1, so its node per size step is larger than a plain node's.
   - A dot is one size whatever its size step.

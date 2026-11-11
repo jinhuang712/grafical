@@ -22,7 +22,7 @@ So:
     - Two names in one word, such as `"node set"` or `node.set`.
     - `help` before or inside a group, such as `grafical node help add`.
     - A misspelling near one name such as `nodee`, with at most a third of its letters wrong or one.
-  - `likely` is the word meant: `--help` for `help`, the command's name for the rest, such as `node --set`.
+  - `likely` is the word meant: `--help` for `help` and the command's name such as `node --set` for the rest.
   - A word near no command has no `likely`, with `--help` or without.
   - The record replaces the page commander would print.
 
