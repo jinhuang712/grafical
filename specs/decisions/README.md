@@ -159,9 +159,3 @@ Only decisions in force are kept, and git keeps the rest. A decision that anothe
 ## The code
 
 - [133. Each part of the code keeps one file for each sort of object](133-each-part-of-the-code-keeps-one-file-for-each-sort-of-object.md) (2026-11-11)
-
-## Other
-
-- [074. Safety and licenses are no design guidelines](074-safety-and-licenses-are-no-design-guidelines.md) (2026-11-06)
-- [100. The MVP bar is a checkpoint's exit criteria](100-the-mvp-bar-is-a-checkpoint-s-exit-criteria.md) (2026-11-08)
-- [101. The CLI document lists flags in bullets](101-the-cli-document-lists-flags-in-bullets.md) (2026-11-08)

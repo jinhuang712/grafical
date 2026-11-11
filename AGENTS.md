@@ -109,6 +109,7 @@ What just happened?
   - `test/docs/citations.test.ts` checks that the name exists.
   - A decision cites only other decisions.
 - A status mark sits on a `Status:` line and never in a heading.
+- `CLI.md` lists flags and exit codes in bullets, where the skill's guide writes tables.
 - Only the owner changes the philosophy.
 - Only the owner changes the MVP bar, which is the exit criteria of its checkpoint.
 - A change that conflicts with the philosophy stops until the owner decides.
