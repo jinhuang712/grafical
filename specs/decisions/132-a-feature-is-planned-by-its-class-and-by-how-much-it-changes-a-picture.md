@@ -23,7 +23,7 @@ The owner set on 2026-11-11 how the work is sorted.
   - more kinds of diagram
   - ways in and out
 - The must-haves were the work of CP2, and the better-to-haves are the work of CP3 to CP6, one checkpoint for each urgent or normal big matter.
-- Every checkpoint ends with a clean-up of the code.
+- Every checkpoint ends with a clean-up whose only aim is code that is easy to keep and to extend.
 
 ## Not chosen
 

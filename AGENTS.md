@@ -66,7 +66,8 @@ Then it scans `plan/TODO.md`.
 - [WHEN]  a checkpoint ends or a release is near: check the goals.
 - [WHEN]  a checkpoint ends: run the `what-we-build` skill's start pass if it is installed.
 - [WHEN]  a checkpoint's features are done: start its clean-up without being asked.
-  - Optimize what the work made slow · refactor what it made tangled · delete what it made dead · settle what it left open.
+  - Its only aim is code that is easy to keep and to extend, and speed is work of its own.
+  - Refactor what the work made tangled · delete what it made dead · settle what it left open.
   - A clean-up changes no picture unless it says so, and `pnpm bench diff` shows it.
 - [WHEN]  something in this tree happens: update the documents it names in the same change.
 - [WHEN]  the owner stops you: stop at once.

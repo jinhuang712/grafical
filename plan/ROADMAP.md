@@ -2,7 +2,7 @@
 
 **Current checkpoint:** [CP2: Drawing more](#cp2-drawing-more). Its features ended on 2026-11-11, and [CP2.9: Clean up](#cp29-clean-up) comes next, then [CP3: Layout](#cp3-layout).
 
-The work comes in groups: a proof of concept in CP1 · the must-haves in CP2 · the better-to-haves in CP3 to CP6, one big matter each from the most urgent · the hardest pictures in CP7 · the release in CP8 · what has no plan yet in CP9. Every checkpoint ends with a clean-up of the code. Within a group the numbers are the order of the work.
+The work comes in groups: a proof of concept in CP1 · the must-haves in CP2 · the better-to-haves in CP3 to CP6, one big matter each from the most urgent · the hardest pictures in CP7 · the release in CP8 · what has no plan yet in CP9. Every checkpoint ends with a clean-up that makes the code easy to keep and to extend. Within a group the numbers are the order of the work.
 
 ## Summary
 
@@ -98,7 +98,7 @@ Roadmap
 │   │   ├── ✅ Design texts
 │   │   └── ✅ Build texts
 │   └── ⬜ CP2.9: Clean up — the code after the must-haves
-│       └── ⬜ Optimize, refactor and clean
+│       └── ⬜ Keep and extend
 ├── 🟨 CP3: Layout — routing · overlap · arrangement, better to have and urgent
 │   ├── ✅ CP3.1: The target look — the rules of a hand-drawn target
 │   │   ├── ✅ Layers not drawn
@@ -143,7 +143,7 @@ Roadmap
 │   │   ├── ⬜ A parent off the middle of its children
 │   │   └── ⬜ Offsets
 │   └── ⬜ CP3.5: Clean up — the code after the layout
-│       └── ⬜ Optimize, refactor and clean
+│       └── ⬜ Keep and extend
 ├── 🟨 CP4: Shapes and formats — the look and the shape of every object, better to have and normal
 │   ├── 🟨 CP4.1: Looks — colors and labels of every object
 │   │   ├── ✅ Node looks
@@ -164,7 +164,7 @@ Roadmap
 │   │   ├── ⬜ More shapes
 │   │   └── ⬜ Column dividers
 │   └── ⬜ CP4.3: Clean up — the code after the shapes and formats
-│       └── ⬜ Optimize, refactor and clean
+│       └── ⬜ Keep and extend
 ├── ⬜ CP5: Knowing the picture — an agent knows what it drew, better to have and normal
 │   ├── ⬜ CP5.1: A check before stopping — the agent knows its picture and checks it against a list
 │   │   ├── ⬜ Everything in show
@@ -173,7 +173,7 @@ Roadmap
 │   │   ├── ⬜ Count a round's commands
 │   │   └── ⬜ The first numbers
 │   └── ⬜ CP5.3: Clean up — the code after knowing the picture
-│       └── ⬜ Optimize, refactor and clean
+│       └── ⬜ Keep and extend
 ├── ⬜ CP6: Engineering — speed · a clearer command line · a tuned file form, better to have and normal
 │   ├── ⬜ CP6.1: Speed — an operation and a command within the goals
 │   │   └── ⬜ Speed
@@ -184,7 +184,7 @@ Roadmap
 │   ├── ⬜ CP6.4: Documents to their guides
 │   │   └── ⬜ What the check of 2026-11-09 left
 │   └── ⬜ CP6.5: Clean up — the code after the engineering
-│       └── ⬜ Optimize, refactor and clean
+│       └── ⬜ Keep and extend
 ├── 🟨 CP7: The hardest pictures — every kind of diagram measured with a model
 │   ├── ✅ CP7.1: The stage 1 round — Haiku rated 24 of 25 on the public brief
 │   │   ├── ✅ The first round
@@ -221,7 +221,7 @@ Roadmap
 │   │   ├── ⬜ 25 nodes
 │   │   └── ⬜ A true 50-node picture
 │   └── ⬜ CP7.7: Clean up — the code after the hardest pictures
-│       └── ⬜ Optimize, refactor and clean
+│       └── ⬜ Keep and extend
 ├── ⬜ CP8: Release 0.1.0 — grafical on npm
 │   ├── ⬜ CP8.1: The npm package
 │   │   ├── ⬜ A package that can be published
@@ -231,7 +231,7 @@ Roadmap
 │   │   ├── ⬜ Install from npm
 │   │   └── ⬜ A skill for agents
 │   └── ⬜ CP8.2: Clean up — the code before the release
-│       └── ⬜ Optimize, refactor and clean
+│       └── ⬜ Keep and extend
 └── ⬜ CP9: Later — features with no plan yet
     ├── ⬜ CP9.1: Diagram types
     │   ├── ⬜ Sequence diagrams
@@ -754,11 +754,11 @@ Words of the picture's own stand on it in a cell, at a side or at the foot, apar
 
 **Status:** ⬜
 
-The code is optimized, refactored and cleaned once the work of CP2 is done, and what that work left behind is settled before the checkpoint ends.
+Once the work of CP2 is done, its code is made easy to keep and to extend, which is the only aim of a clean-up.
 
 **Tasks:**
 
-- ⬜ Optimize, refactor and clean: Optimize what the checkpoint's work made slow · refactor what it made tangled · delete what it made dead · settle what it left open.
+- ⬜ Keep and extend: Refactor what the checkpoint's work made tangled · delete what it made dead · settle what it left open.
 
 **Exit criteria:**
 
@@ -969,11 +969,11 @@ The agent fixes a picture by placing nodes, so a move costs one command and show
 
 **Status:** ⬜
 
-The code is optimized, refactored and cleaned once the work of CP3 is done, and what that work left behind is settled before the checkpoint ends.
+Once the work of CP3 is done, its code is made easy to keep and to extend, which is the only aim of a clean-up.
 
 **Tasks:**
 
-- ⬜ Optimize, refactor and clean: Optimize what the checkpoint's work made slow · refactor what it made tangled · delete what it made dead · settle what it left open.
+- ⬜ Keep and extend: Refactor what the checkpoint's work made tangled · delete what it made dead · settle what it left open.
 
 **Exit criteria:**
 
@@ -1080,11 +1080,11 @@ More shapes for a node, marks taken by name and a dashed line between columns.
 
 **Status:** ⬜
 
-The code is optimized, refactored and cleaned once the work of CP4 is done, and what that work left behind is settled before the checkpoint ends.
+Once the work of CP4 is done, its code is made easy to keep and to extend, which is the only aim of a clean-up.
 
 **Tasks:**
 
-- ⬜ Optimize, refactor and clean: Optimize what the checkpoint's work made slow · refactor what it made tangled · delete what it made dead · settle what it left open.
+- ⬜ Keep and extend: Refactor what the checkpoint's work made tangled · delete what it made dead · settle what it left open.
 
 **Exit criteria:**
 
@@ -1157,11 +1157,11 @@ The harness counts which commands agents call most, which they get refused on an
 
 **Status:** ⬜
 
-The code is optimized, refactored and cleaned once the work of CP5 is done, and what that work left behind is settled before the checkpoint ends.
+Once the work of CP5 is done, its code is made easy to keep and to extend, which is the only aim of a clean-up.
 
 **Tasks:**
 
-- ⬜ Optimize, refactor and clean: Optimize what the checkpoint's work made slow · refactor what it made tangled · delete what it made dead · settle what it left open.
+- ⬜ Keep and extend: Refactor what the checkpoint's work made tangled · delete what it made dead · settle what it left open.
 
 **Exit criteria:**
 
@@ -1261,11 +1261,11 @@ The check of the core documents on 2026-11-09 left points that are not settled. 
 
 **Status:** ⬜
 
-The code is optimized, refactored and cleaned once the work of CP6 is done, and what that work left behind is settled before the checkpoint ends.
+Once the work of CP6 is done, its code is made easy to keep and to extend, which is the only aim of a clean-up.
 
 **Tasks:**
 
-- ⬜ Optimize, refactor and clean: Optimize what the checkpoint's work made slow · refactor what it made tangled · delete what it made dead · settle what it left open.
+- ⬜ Keep and extend: Refactor what the checkpoint's work made tangled · delete what it made dead · settle what it left open.
 
 **Exit criteria:**
 
@@ -1449,11 +1449,11 @@ A picture of about 50 nodes that a reader can follow.
 
 **Status:** ⬜
 
-The code is optimized, refactored and cleaned once the work of CP7 is done, and what that work left behind is settled before the checkpoint ends.
+Once the work of CP7 is done, its code is made easy to keep and to extend, which is the only aim of a clean-up.
 
 **Tasks:**
 
-- ⬜ Optimize, refactor and clean: Optimize what the checkpoint's work made slow · refactor what it made tangled · delete what it made dead · settle what it left open.
+- ⬜ Keep and extend: Refactor what the checkpoint's work made tangled · delete what it made dead · settle what it left open.
 
 **Exit criteria:**
 
@@ -1505,11 +1505,11 @@ grafical installed from npm.
 
 **Status:** ⬜
 
-The code is optimized, refactored and cleaned once the work of CP8 is done, and what that work left behind is settled before the checkpoint ends.
+Once the work of CP8 is done, its code is made easy to keep and to extend, which is the only aim of a clean-up.
 
 **Tasks:**
 
-- ⬜ Optimize, refactor and clean: Optimize what the checkpoint's work made slow · refactor what it made tangled · delete what it made dead · settle what it left open.
+- ⬜ Keep and extend: Refactor what the checkpoint's work made tangled · delete what it made dead · settle what it left open.
 
 **Exit criteria:**
 
