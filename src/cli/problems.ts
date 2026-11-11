@@ -83,7 +83,7 @@ export const DESCRIPTIONS: Record<Code, string> = {
   "group-cycle": "Groups would sit inside each other in a circle.",
   "group-intruder": "A node that is not a member lies inside a group's border.",
   "group-split":
-    "A node sits between members of the group in one layer, and a group's border cannot split around it.",
+    "A node or a text sits between members of the group in one layer, and a group's border cannot split around it.",
   "group-too-deep": "Groups would nest deeper than grafical draws.",
   invalid: "A field holds a value that is not valid there.",
   "invalid-argument": "An option holds a value that it does not take.",

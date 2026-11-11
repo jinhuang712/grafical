@@ -12,15 +12,6 @@
 - next: the owner says whether the router keeps the decision here or the decision changes.
 - related: [038. A layer with no node as one bar](../specs/decisions/038-a-layer-with-no-node-as-one-bar.md)
 
-### [P2][ISSUE] A refusal about a text calls it a node
-
-- description: A text placed between the members of a group is refused as `group-split`, whose sentence says "a node" and whose detail lists the text under `node:`. A text is no node, so the refusal should name it as a text.
-- created: 2026-11-11
-- status: OPEN
-- found: building texts for CP2.8: Texts, 2026-11-11.
-- next: give `group-split` a text variant, as `duplicate-id` and `placed-elsewhere` have.
-- related: [131. A text is the picture's own words, and a note is words about one object](../specs/decisions/131-a-text-is-the-picture-s-own-words-and-a-note-is-words-about-one-object.md)
-
 ### [P2][DISCUSSION] Whether symmetry and even space fit the stance on taste
 
 - description: The goal A picture reads at a glance asks the owner to read symmetry and even space from a picture. PHILOSOPHY holds that no score settles a picture for everyone and that grafical does not supply the taste. Whether a small model can see these faults is not measured.

@@ -888,12 +888,15 @@ function groupConstraints(
         const left = members.filter((x) => x < at0).at(-1) ?? first;
         const right = members.find((x) => x > at0) ?? last;
         const between = [left, right].map((k) => ids[list[k] as number] as string);
+        // A text is no node, so the facts name it as a text (specs/decisions, "A text is the picture's own words, and a
+        // note is words about one object").
+        const stands = (d.texts ?? []).some((t) => t.id === s) ? { text: s } : { node: s };
         failed = {
           code: "group-split",
           group: g,
           node: s,
           found: s,
-          facts: { node: s, layer: layer, group: inner, between },
+          facts: { ...stands, layer: layer, group: inner, between },
         };
         break;
       }

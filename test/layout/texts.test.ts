@@ -450,7 +450,12 @@ describe("a text and the groups", () => {
     // Two members that stand side by side are split by a text between them.
     const adjacent = grouped.nodes.indexOf(b) === grouped.nodes.indexOf(a) + 1;
     expect("errors" in between).toBe(adjacent);
-    if ("errors" in between) expect(between.errors[0]?.code).toBe("group-split");
+    if ("errors" in between) {
+      expect(between.errors[0]?.code).toBe("group-split");
+      // A text is no node, so the refusal names it as a text.
+      expect(between.errors[0]?.facts?.text).toBe("utc");
+      expect(between.errors[0]?.facts?.node).toBeUndefined();
+    }
   });
 });
 
