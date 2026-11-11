@@ -262,8 +262,8 @@ export const groupSet: Run<"group.set"> = (s, op, i) => {
 
 /**
  * Puts groups, each with its inner groups, as one block in the order given: before or after another group, or first or
- * last among the groups and nodes beside them, in every layer they span (specs/decisions, "Every region that has an
- * order moves by the same four places").
+ * last among the groups and nodes beside them, in every layer they span (specs/decisions, "Every noun is changed by
+ * `--set`, `--move` and `--remove`").
  */
 export function moveGroups(s: State, op: OpOf<"group.move">, i: number): OpError[] {
   const d = s.d;

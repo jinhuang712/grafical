@@ -28,4 +28,4 @@ A batch was a YAML list beside the commands, a second form to learn where a shel
   - On 2026-11-10, 7 of 90 fuzz diagrams replayed from an empty file were refused partway.
 - Each command pays for a process of its own.
 - Swapping and reversing give way to stating the result.
-- One call may set several attributes, which "A command's verb is a flag" once gave as its reason against an ID in place of a verb.
+- One call may set several attributes of one object.

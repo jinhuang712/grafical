@@ -1,7 +1,7 @@
-// The command line a caller meets (specs/decisions, "A command names its file with a flag", "A command's verb is a
-// flag", "One name for each thing, and a name says what it is"): `grafical -f <file> edge --look <id>`. Inside, each
-// verb stays a subcommand of its noun that takes the file first, so that commander parses its arguments, options and
-// help. This file turns the words one way on the way in and the text the other way on the way out.
+// The command line a caller meets (specs/decisions, "Every noun is changed by `--set`, `--move` and `--remove`", "One
+// name for each thing, and a name says what it is"): `grafical -f <file> edge --look <id>`. Inside, each verb stays a
+// subcommand of its noun that takes the file first, so that commander parses its arguments, options and help. This file
+// turns the words one way on the way in and the text the other way on the way out.
 
 /** The nouns that hold verbs. */
 export const NOUNS = [

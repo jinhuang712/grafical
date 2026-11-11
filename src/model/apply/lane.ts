@@ -162,7 +162,7 @@ export const laneSet: Run<"lane.set"> = (s, op, i) => {
 /**
  * Puts lanes in the order given: first or last, or before or after another lane. Lanes that run as columns order every
  * layer by it, and the layers of lanes that run as layers move with their lane as one block (specs/decisions, "Every
- * region that has an order moves by the same four places").
+ * noun is changed by `--set`, `--move` and `--remove`").
  */
 export function moveLanes(s: State, op: OpOf<"lane.move">, i: number): OpError[] {
   const d = s.d;

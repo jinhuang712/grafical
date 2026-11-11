@@ -78,7 +78,7 @@ export function makeContext(before: Diagram, after: Diagram): Ctx {
   const bLanes = new Map((b.lanes ?? []).map((x) => [x.id, x]));
   const aLanes = (a.lanes ?? []) as Lane[];
   // Groups out of creation order are removed and added again. Lanes stay, and `lane --move` puts them in their new
-  // order (specs/decisions, "Every region that has an order moves by the same four places").
+  // order (specs/decisions, "Every noun is changed by `--set`, `--move` and `--remove`").
   const keptGroups = keptStart(
     [...bGroups.keys()],
     aGroups.map((g) => g.id),

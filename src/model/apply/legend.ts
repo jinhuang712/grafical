@@ -122,8 +122,8 @@ function unknownLegend(id: string, i: number, field: string): OpError {
 
 /**
  * Puts legend entries in the order given within their list: first or last, or before or after another entry of the
- * list (specs/decisions, "The legend says only what the agent named", "Every region that has an order
- * moves by the same four places"). One move holds the entries of one sort.
+ * list (specs/decisions, "The legend says only what the agent named", "Every noun is changed by
+ * `--set`, `--move` and `--remove`"). One move holds the entries of one sort.
  */
 export function moveLegend(s: State, op: OpOf<"legend.move">, i: number): OpError[] {
   const placeErrors = onePlace(op, i);

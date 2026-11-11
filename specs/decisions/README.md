@@ -108,9 +108,6 @@ Only decisions in force are kept, and git keeps the rest. A decision that anothe
 ## The command line and the help
 
 - [107. Every noun is changed by `--set`, `--move` and `--remove`](107-every-noun-is-changed-by-set-move-and-remove.md) (2026-11-10)
-- [068. A command names its file with a flag](068-a-command-names-its-file-with-a-flag.md) (2026-11-06)
-- [082. A command's verb is a flag](082-a-command-s-verb-is-a-flag.md) (2026-11-06)
-- [113. Every region that has an order moves by the same four places](113-every-region-that-has-an-order-moves-by-the-same-four-places.md) (2026-11-11)
 - [070. One shortest way for each situation](070-one-shortest-way-for-each-situation.md) (2026-11-06)
 - [069. One name for each thing, and a name says what it is](069-one-name-for-each-thing-and-a-name-says-what-it-is.md) (2026-11-06)
 - [043. Help for the tool, guides for best practice](043-help-for-the-tool-guides-for-best-practice.md) (2026-10-17)

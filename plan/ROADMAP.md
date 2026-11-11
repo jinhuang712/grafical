@@ -972,7 +972,7 @@ The agent fixes a picture by placing nodes, so a move costs one command and show
 - ✅ Moving: Every noun with a place takes `--move`, and `edge --set` sets an edge's ends (2026-11-10).
   - Lanes took `--move` and groups `--first` · `--last` on 2026-11-11, so every region that has an order moves by the same four places.
   - Several groups now move as one block, where `group --move g3,g1 --before g2` had been refused as `group-conflict`.
-  - Related: decision 113 "Every region that has an order moves by the same four places".
+  - Related: decision 113 "Every noun is changed by `--set`, `--move` and `--remove`".
 - ✅ A layer's whole order: `node --move` with every node of a layer states its order (2026-11-10).
 - ⬜ How freely an agent adjusts a picture: Where a node sits beside another · where notes and step badges sit.
   - The owner takes this one dimension at a time, and each decided one is a decision.

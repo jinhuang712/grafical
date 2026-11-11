@@ -1,5 +1,5 @@
-// Every region that has an order moves by the same four places (specs/decisions, "Every region that has an order moves
-// by the same four places"): a group and a lane take --first, --last, --before and --after as a layer and a column do,
+// Every region that has an order moves by the same four places (specs/decisions, "Every noun is changed by `--set`,
+// `--move` and `--remove`"): a group and a lane take --first, --last, --before and --after as a layer and a column do,
 // several ids keep the order given, and a move changes nothing but an order.
 
 import { describe, expect, it } from "vitest";

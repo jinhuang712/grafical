@@ -54,11 +54,9 @@ Every change to a diagram is one named operation, run as a command. The diagram 
   - [The model](../specs/model.md)
 - **Why:**
   - [001. Operations over whole-file rewrites](../specs/decisions/001-operations-over-whole-file-rewrites.md)
-  - [068. A command names its file with a flag](../specs/decisions/068-a-command-names-its-file-with-a-flag.md)
-  - [069. One name for each thing, and a name says what it is](../specs/decisions/069-one-name-for-each-thing-and-a-name-says-what-it-is.md)
-  - [082. A command's verb is a flag](../specs/decisions/082-a-command-s-verb-is-a-flag.md)
-  - [105. One command is one write, and running it twice changes nothing](../specs/decisions/105-one-command-is-one-write-and-running-it-twice-changes-nothing.md)
   - [107. Every noun is changed by `--set`, `--move` and `--remove`](../specs/decisions/107-every-noun-is-changed-by-set-move-and-remove.md)
+  - [069. One name for each thing, and a name says what it is](../specs/decisions/069-one-name-for-each-thing-and-a-name-says-what-it-is.md)
+  - [105. One command is one write, and running it twice changes nothing](../specs/decisions/105-one-command-is-one-write-and-running-it-twice-changes-nothing.md)
 
 **Stories:**
 
@@ -196,7 +194,6 @@ One operation for a common edit or a common shape, such as "put a cache between 
 - **Design:** [1. Operations are the only way a diagram changes](../DESIGNS.md#1-operations-are-the-only-way-a-diagram-changes)
 - **Why:**
   - [107. Every noun is changed by `--set`, `--move` and `--remove`](../specs/decisions/107-every-noun-is-changed-by-set-move-and-remove.md)
-  - [113. Every region that has an order moves by the same four places](../specs/decisions/113-every-region-that-has-an-order-moves-by-the-same-four-places.md)
 
 **Stories:**
 

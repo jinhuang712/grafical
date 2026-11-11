@@ -1,4 +1,4 @@
-// The command line a caller types (specs/decisions, "A command names its file with a flag", "A command's verb is a flag").
+// The command line a caller types (specs/decisions, "Every noun is changed by `--set`, `--move` and `--remove`").
 
 import { spawnSync } from "node:child_process";
 import { mkdtempSync, rmSync } from "node:fs";
