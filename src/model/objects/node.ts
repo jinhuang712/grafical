@@ -1,6 +1,22 @@
+import { z } from "zod";
+import type { OpError } from "../../errors.ts";
+import { nodeId, styleNames, text } from "../fields.ts";
+
+import { closest } from "../suggest.ts";
+import type { Diagram } from "./diagram.ts";
 import type { LabelAlign } from "./label.ts";
+import { LABEL_ALIGNS } from "./label.ts";
 import type { Mark, MarkSlot } from "./mark.ts";
+import { compactMark, iconsSchema, MARK_SLOTS } from "./mark.ts";
 import type { Own } from "./style.ts";
+import {
+  copyOwn,
+  ownFields,
+  SIZE_STEPS,
+  type SizeMultiple,
+  type SizeStep,
+  sizeMultiple,
+} from "./style.ts";
 
 export const NODE_KINDS = [
   "service",
@@ -16,13 +32,6 @@ export const NODE_KINDS = [
   "choice",
 ] as const;
 export type NodeKind = (typeof NODE_KINDS)[number];
-
-export const SIZE_STEPS = ["s", "m", "l"] as const;
-export type SizeStep = (typeof SIZE_STEPS)[number];
-
-/** The multiples a node's width or height may take of the size it would otherwise have (specs/decisions, "A node's width and height take a multiple of its size"). */
-export const SIZE_MULTIPLES = [0.75, 1.25, 1.5, 2] as const;
-export type SizeMultiple = (typeof SIZE_MULTIPLES)[number];
 
 export interface DiagramNode extends Own<"node"> {
   id: string;
@@ -67,4 +76,231 @@ export interface DiagramNode extends Own<"node"> {
 
 export const DEFAULT_NODE_KIND: NodeKind = "service";
 
-export const DEFAULT_SIZE: SizeStep = "m";
+/** The most cells one step option may move a node. */
+export const MAX_STEPS = 10;
+
+/** The step options, in the order the file writes them. */
+export const STEP_KEYS = ["down", "up", "left", "right"] as const;
+
+export const nodeSchema = z.strictObject({
+  id: nodeId,
+  label: text,
+  kind: z.enum(NODE_KINDS).default(DEFAULT_NODE_KIND),
+  sublabel: text.optional(),
+  labelAlign: z.enum(LABEL_ALIGNS).optional(),
+  size: z.enum(SIZE_STEPS).optional(),
+  width: sizeMultiple.optional(),
+  height: sizeMultiple.optional(),
+  align: nodeId.optional(),
+  group: nodeId.optional(),
+  lane: nodeId.optional(),
+  column: nodeId.optional(),
+  type: nodeId.optional(),
+  ...ownFields("node"),
+  like: nodeId.optional(),
+  style: styleNames,
+  marks: iconsSchema.optional(),
+});
+
+/** A whole number of steps (specs/decisions, "Steps from another node"). */
+export const steps = z.number().int().min(1).max(MAX_STEPS);
+
+/** A node in no layer, placed by steps from another node (specs/decisions, "Steps from another node"). It has no layer, alignment, column or lane. */
+export const stepNodeSchema = nodeSchema.omit({ align: true, lane: true, column: true }).extend({
+  from: nodeId,
+  down: steps.optional(),
+  up: steps.optional(),
+  left: steps.optional(),
+  right: steps.optional(),
+});
+
+/** The kinds with one size: a state machine's dots and a choice (specs/decisions, "A choice is a small diamond"). */
+export const FIXED_SIZE = new Set<string>(["initial", "final", "choice"]);
+
+/**
+ * A dot or a choice holds no multiple of its width or height, since it has one size (specs/decisions, "A node's width
+ * and height take a multiple of its size"). One from a style leaves it as it is.
+ */
+export function fixedSizeProblems(d: Diagram, index: number): OpError[] {
+  const out: OpError[] = [];
+  const check = (n: DiagramNode, at: string) => {
+    if (!FIXED_SIZE.has(n.kind)) return;
+    for (const k of ["width", "height"] as const) {
+      const v = n[k];
+      if (v === undefined) continue;
+      out.push({
+        code: "fixed-size",
+        index,
+        field: `${at}.${k}`,
+        found: String(v),
+        facts: { kind: n.kind, node: n.id },
+      });
+    }
+  };
+  d.layers.forEach((l, li) => {
+    l.nodes.forEach((n, ni) => {
+      check(n, `layers[${li}].nodes[${ni}]`);
+    });
+  });
+  (d.nodes ?? []).forEach((n, ni) => {
+    check(n, `nodes[${ni}]`);
+  });
+  return out;
+}
+
+/** A node of a parsed file, as the model holds it: one in a layer or one placed by steps. */
+export function buildNode(
+  n: z.output<typeof nodeSchema> | z.output<typeof stepNodeSchema>,
+): DiagramNode {
+  const node: DiagramNode = { id: n.id, label: n.label, kind: n.kind };
+  if (n.sublabel !== undefined) node.sublabel = n.sublabel;
+  if (n.labelAlign !== undefined) node.labelAlign = n.labelAlign;
+  if (n.size !== undefined) node.size = n.size;
+  if (n.width !== undefined) node.width = n.width;
+  if (n.height !== undefined) node.height = n.height;
+  if ("align" in n && n.align !== undefined) node.align = n.align;
+  if (n.group !== undefined) node.group = n.group;
+  if ("lane" in n && n.lane !== undefined) node.lane = n.lane;
+  if ("column" in n && n.column !== undefined) node.column = n.column;
+  if (n.marks !== undefined) {
+    const marks: NonNullable<DiagramNode["marks"]> = {};
+    for (const slot of MARK_SLOTS) {
+      const m = n.marks[slot];
+      if (m !== undefined) marks[slot] = compactMark(m);
+    }
+    if (Object.keys(marks).length > 0) node.marks = marks;
+  }
+  if (n.type !== undefined) node.type = n.type;
+  copyOwn("node", n, node);
+  if (n.like !== undefined) node.like = n.like;
+  if (n.style !== undefined) node.style = [...n.style];
+  if ("from" in n) {
+    node.from = n.from;
+    for (const k of STEP_KEYS) if (n[k] !== undefined) node[k] = n[k];
+  }
+  return node;
+}
+
+/** A node's `align` names a node that exists, in a layer other than its own. */
+export function checkAligns(
+  d: Diagram,
+  index: number,
+  layerOf: ReadonlyMap<string, string>,
+  nodeIds: readonly string[],
+): OpError[] {
+  const errors: OpError[] = [];
+  d.layers.forEach((l, li) => {
+    l.nodes.forEach((n, ni) => {
+      if (n.align === undefined) return;
+      const field = `layers[${li}].nodes[${ni}].align`;
+      const other = layerOf.get(n.align);
+      if (other === undefined) {
+        errors.push({
+          code: "unknown-node",
+          index,
+          field,
+          found: n.align,
+          facts: { near: closest(n.align, nodeIds) },
+        });
+      } else if (other === l.id) {
+        errors.push({
+          code: "align-same-layer",
+          index,
+          field,
+          found: n.align,
+          facts: { node: n.id, layer: l.id },
+        });
+      }
+    });
+  });
+  return errors;
+}
+
+// Nodes placed by steps (specs/decisions, "Steps from another node"): a node in no layer, placed some cells of the
+// column grid from another node, which it moves with. The agent states the steps; the
+// engine puts the node in its cell, and the nodes of the layer it lands in stand aside.
+
+/** Every node: each layer's, in order, then the nodes placed by steps. */
+export function everyNode(d: Diagram): DiagramNode[] {
+  const allNodes = d.layers.flatMap((l) => l.nodes);
+  return d.nodes === undefined || d.nodes.length === 0 ? allNodes : [...allNodes, ...d.nodes];
+}
+
+/** A node's steps as cells across and down: right less left, down less up. */
+export function stepOf(n: DiagramNode): { dx: number; dy: number } {
+  return { dx: (n.right ?? 0) - (n.left ?? 0), dy: (n.down ?? 0) - (n.up ?? 0) };
+}
+
+/**
+ * The nodes a node's steps lead back through, nearest first: the node it steps from,
+ * the node that one steps from, and on. Stops at a node in a layer, an unknown id, or a
+ * node seen before, so a node that steps from itself through others ends its own chain.
+ */
+export function stepChain(d: Diagram, id: string): string[] {
+  const from = new Map((d.nodes ?? []).map((n) => [n.id, n.from]));
+  const out: string[] = [];
+  for (let at = from.get(id); at !== undefined && !out.includes(at); at = from.get(at)) {
+    out.push(at);
+  }
+  return out;
+}
+
+/** The nodes that step from a node. */
+export function steppedFrom(d: Diagram, id: string): string[] {
+  return (d.nodes ?? []).filter((n) => n.from === id).map((n) => n.id);
+}
+
+/**
+ * Step rules: each node in no layer steps from a node that exists, never from itself
+ * through others, by at least one step, and not both ways at once.
+ */
+export function checkSteps(d: Diagram, index: number): OpError[] {
+  const errors: OpError[] = [];
+  const ids = everyNode(d).map((n) => n.id);
+  (d.nodes ?? []).forEach((n, ni) => {
+    const field = `nodes[${ni}]`;
+    const from = n.from;
+    if (from === undefined || !ids.includes(from)) {
+      errors.push({
+        code: from === undefined ? "missing-field" : "unknown-node",
+        index,
+        field: `${field}.from`,
+        found: from ?? "",
+        ...(from === undefined ? {} : { facts: { near: closest(from, ids) } }),
+      });
+      return;
+    }
+    const chain = stepChain(d, n.id);
+    if (chain.includes(n.id)) {
+      errors.push({
+        code: "step-cycle",
+        index,
+        field: `${field}.from`,
+        found: from,
+        facts: { chain: [n.id, ...chain] },
+      });
+      return;
+    }
+    const set = STEP_KEYS.filter((k) => n[k] !== undefined);
+    if (set.length === 0) {
+      errors.push({
+        code: "missing-field",
+        index,
+        field: STEP_KEYS.join(","),
+        found: "",
+        facts: { node: n.id },
+      });
+    }
+    for (const pair of [["down", "up"] as const, ["left", "right"] as const]) {
+      if (n[pair[0]] === undefined || n[pair[1]] === undefined) continue;
+      errors.push({
+        code: "conflicting-position",
+        index,
+        field: pair.join(","),
+        found: pair.join(","),
+        facts: { node: n.id, max: 1 },
+      });
+    }
+  });
+  return errors;
+}

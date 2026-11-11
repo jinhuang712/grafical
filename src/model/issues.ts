@@ -3,16 +3,9 @@
 import type { z } from "zod";
 import type { Facts, OpError } from "../errors.ts";
 import { WEIGHT_MAX, WEIGHT_MIN } from "../theme/paint.ts";
+import { ID_NODE, ID_SUFFIX, STEP_NUMBER, WEIGHT } from "./fields.ts";
 import { STEP_NUMBER_MAX } from "./objects/edge.ts";
 import { closest, editDistance } from "./suggest.ts";
-
-export const ID_NODE = "ID_NODE";
-/** A group copy's suffix: the characters of an id, and it may start with any of them. */
-export const ID_SUFFIX = "ID_SUFFIX";
-/** An edge weight that is neither a level name nor a width within the limits (specs/decisions, "Edge weights"). */
-export const WEIGHT = "WEIGHT";
-/** A step number that is not a whole number within the limits (specs/decisions, "Step badges ride the edge"). */
-export const STEP_NUMBER = "STEP_NUMBER";
 
 /** The characters an id may hold. */
 const ID_CHARS = ["a-z", "0-9", ".", "_", "-"];

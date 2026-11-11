@@ -1,8 +1,9 @@
 import type { OpError } from "../../errors.ts";
-import { noteTargets } from "../notes.ts";
+
 import type { Diagram } from "../objects/diagram.ts";
 import type { LabelAlign } from "../objects/label.ts";
 import type { Note } from "../objects/note.ts";
+import { noteTargets } from "../objects/note.ts";
 import { closest } from "../suggest.ts";
 import { badValue, type State, touch } from "./shared.ts";
 

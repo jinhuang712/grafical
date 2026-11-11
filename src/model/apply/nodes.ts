@@ -1,16 +1,22 @@
 import type { OpError } from "../../errors.ts";
-import { orderByColumns } from "../columns.ts";
-import { groupChain, groupNodes, inGroup } from "../groups.ts";
-import { laneRun, orderByLanes } from "../lanes.ts";
+import { orderByColumns } from "../objects/column.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import type { Edge } from "../objects/edge.ts";
 import type { Group } from "../objects/group.ts";
+import { groupChain, groupNodes, inGroup } from "../objects/group.ts";
 import type { Lane } from "../objects/lane.ts";
+import { laneRun, orderByLanes } from "../objects/lane.ts";
 import type { Layer } from "../objects/layer.ts";
-import { DEFAULT_NODE_KIND, type DiagramNode } from "../objects/node.ts";
+import { insertMember, members } from "../objects/layer.ts";
+import {
+  DEFAULT_NODE_KIND,
+  type DiagramNode,
+  STEP_KEYS,
+  stepChain,
+  steppedFrom,
+} from "../objects/node.ts";
+import { cellTexts } from "../objects/text.ts";
 import type { OpOf } from "../ops.ts";
-import { STEP_KEYS, stepChain, steppedFrom } from "../steps.ts";
-import { cellTexts, insertMember, members } from "../texts.ts";
 import {
   conflicting,
   dupError,

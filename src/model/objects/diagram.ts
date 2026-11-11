@@ -1,15 +1,31 @@
+import { z } from "zod";
+import type { OpError } from "../../errors.ts";
+import { STYLESHEET_SUFFIX, stylesheetProblem, THEMES } from "../../theme/themes.ts";
+import { styleNames, text } from "../fields.ts";
 import type { Column } from "./column.ts";
+import { buildColumn, columnSchema } from "./column.ts";
 import type { Edge } from "./edge.ts";
+import { buildEdge, edgeSchema } from "./edge.ts";
 import type { Group } from "./group.ts";
+import { buildGroup, groupSchema } from "./group.ts";
 import type { Lane } from "./lane.ts";
+import { buildLane, laneSchema } from "./lane.ts";
 import type { Layer } from "./layer.ts";
+import { buildLayer, layerSchema } from "./layer.ts";
 import type { Legend, LegendPlace, LegendRun } from "./legend.ts";
+import { buildLegend, legendSchema } from "./legend.ts";
 import type { DiagramNode } from "./node.ts";
+import { buildNode, stepNodeSchema } from "./node.ts";
 import type { Note } from "./note.ts";
+import { buildNote, noteSchema } from "./note.ts";
 import type { Own, Style } from "./style.ts";
+import { buildStyle, copyOwn, ownFields, styleSchema } from "./style.ts";
 import type { DiagramText } from "./text.ts";
+import { buildText, textSchema } from "./text.ts";
 import type { TypeDef } from "./type.ts";
+import { buildType, typeSchema } from "./type.ts";
 import type { Wall } from "./wall.ts";
+import { buildWall, wallSchema } from "./wall.ts";
 
 export const FORMAT_VERSION = 1;
 
@@ -71,4 +87,89 @@ export interface Diagram extends Own<"diagram"> {
   texts?: DiagramText[];
   /** Ordered: list order is creation order, and decides nothing visual. */
   edges: Edge[];
+}
+
+export const diagramSchema = z.strictObject({
+  grafical: z.number().int().min(1),
+  title: text,
+  subtitle: text.optional(),
+  caption: text.optional(),
+  lines: z.enum(["round"]).optional(),
+  titleAt: z
+    .strictObject({ at: z.number().min(0).max(1), side: z.enum(["top", "bottom"]) })
+    .optional(),
+  sizing: z.enum(SIZINGS).optional(),
+  legendRun: z.enum(["across", "down"]).optional(),
+  legendPlace: z.enum(["under-title", "under-picture"]).optional(),
+  legendFrame: z.literal(true).optional(),
+  stylesheet: text.optional(),
+  ...ownFields("diagram"),
+  style: styleNames,
+  types: z.array(typeSchema).default([]),
+  styles: z.array(styleSchema).default([]),
+  legend: legendSchema.optional(),
+  layers: z.array(layerSchema).default([]),
+  nodes: z.array(stepNodeSchema).default([]),
+  groups: z.array(groupSchema).default([]),
+  lanes: z.array(laneSchema).default([]),
+  columns: z.array(columnSchema).default([]),
+  walls: z.array(wallSchema).default([]),
+  notes: z.array(noteSchema).default([]),
+  texts: z.array(textSchema).default([]),
+  edges: z.array(edgeSchema).default([]),
+});
+
+type Parsed = z.output<typeof diagramSchema>;
+
+/** The diagram a parsed file holds: each object builds itself, and this puts them in the diagram. */
+export function build(p: Parsed): Diagram {
+  const d: Diagram = {
+    grafical: p.grafical,
+    title: p.title,
+    layers: p.layers.map(buildLayer),
+    edges: p.edges.map(buildEdge),
+  };
+  if (p.sizing === "fixed") d.sizing = "fixed";
+  if (p.lines !== undefined) d.lines = p.lines;
+  if (p.legendRun !== undefined) d.legendRun = p.legendRun;
+  if (p.legendPlace !== undefined) d.legendPlace = p.legendPlace;
+  if (p.legendFrame !== undefined) d.legendFrame = p.legendFrame;
+  if (p.titleAt !== undefined) d.titleAt = p.titleAt;
+  if (p.stylesheet !== undefined) d.stylesheet = p.stylesheet;
+  copyOwn("diagram", p, d);
+  if (p.style !== undefined) d.style = [...p.style];
+  if (p.types.length > 0) d.types = p.types.map(buildType);
+  if (p.styles.length > 0) d.styles = p.styles.map(buildStyle);
+  if (p.legend !== undefined) {
+    const legend = buildLegend(p.legend);
+    if (legend !== undefined) d.legend = legend;
+  }
+  if (p.subtitle !== undefined) d.subtitle = p.subtitle;
+  if (p.caption !== undefined) d.caption = p.caption;
+  if (p.groups.length > 0) d.groups = p.groups.map(buildGroup);
+  if (p.nodes.length > 0) d.nodes = p.nodes.map(buildNode);
+  if (p.lanes.length > 0) d.lanes = p.lanes.map(buildLane);
+  if (p.columns.length > 0) d.columns = p.columns.map(buildColumn);
+  if (p.walls.length > 0) d.walls = p.walls.map(buildWall);
+  if (p.notes.length > 0) d.notes = p.notes.map(buildNote);
+  if (p.texts.length > 0) d.texts = p.texts.map(buildText);
+  return d;
+}
+
+/** The stylesheet the diagram names must be one that exists. */
+export function checkStylesheet(d: Diagram, index: number): OpError[] {
+  const errors: OpError[] = [];
+  if (d.stylesheet !== undefined) {
+    const problem = stylesheetProblem(d.stylesheet);
+    if (problem !== undefined) {
+      errors.push({
+        code: problem,
+        index,
+        field: "stylesheet",
+        found: d.stylesheet,
+        facts: { allowed: [...Object.keys(THEMES), `<name>${STYLESHEET_SUFFIX}`] },
+      });
+    }
+  }
+  return errors;
 }

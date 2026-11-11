@@ -1,7 +1,8 @@
 import type { OpError } from "../../errors.ts";
-import { inGroup } from "../groups.ts";
-import { type LaneRun, laneRun } from "../lanes.ts";
+
 import type { Diagram } from "../objects/diagram.ts";
+import { inGroup } from "../objects/group.ts";
+import { type LaneRun, laneRun } from "../objects/lane.ts";
 import type { Layer } from "../objects/layer.ts";
 import type { DiagramNode } from "../objects/node.ts";
 import { closest } from "../suggest.ts";

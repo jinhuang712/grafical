@@ -4,10 +4,10 @@
 // a side or at the foot is placed around the drawing by the layout.
 
 import type { Diagram } from "../model/objects/diagram.ts";
+import { members } from "../model/objects/layer.ts";
 import type { DiagramNode } from "../model/objects/node.ts";
 import type { Look } from "../model/objects/style.ts";
 import type { DiagramText } from "../model/objects/text.ts";
-import { members } from "../model/texts.ts";
 import type { PlacedText, Rect, SceneText } from "../scene.ts";
 import type { Line, Measurer } from "../text/types.ts";
 import { TEXT } from "../theme/geometry.ts";

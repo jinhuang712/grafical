@@ -5,8 +5,9 @@
 import type { OpError } from "../errors.ts";
 import { type Block, parseBlocks, value } from "../model/file/read.ts";
 import { EDGE_KINDS } from "../model/objects/edge.ts";
-import { NODE_KINDS, SIZE_MULTIPLES, SIZE_STEPS } from "../model/objects/node.ts";
+import { NODE_KINDS } from "../model/objects/node.ts";
 import type { Style } from "../model/objects/style.ts";
+import { SIZE_MULTIPLES, SIZE_STEPS } from "../model/objects/style.ts";
 import { WEIGHT_LEVEL, WEIGHT_MAX, WEIGHT_MIN } from "./paint.ts";
 
 /** What a value must be. */

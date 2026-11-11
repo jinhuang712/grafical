@@ -8,10 +8,15 @@ import { createRequire } from "node:module";
 import { dirname, isAbsolute, join, normalize } from "node:path";
 import type { ErrorCode, OpError } from "../errors.ts";
 import type { Diagram } from "../model/objects/diagram.ts";
-import { MARK_SLOTS, type Mark, type MarkSlot, markText } from "../model/objects/mark.ts";
+import {
+  isMarkFile,
+  MARK_SLOTS,
+  type Mark,
+  type MarkSlot,
+  markText,
+} from "../model/objects/mark.ts";
+import { everyNode } from "../model/objects/node.ts";
 import type { Op } from "../model/ops.ts";
-import { isMarkFile } from "../model/schema.ts";
-import { everyNode } from "../model/steps.ts";
 import { isEmoji, markKey, provideMarkImage } from "../render/marks.ts";
 
 const require = createRequire(import.meta.url);

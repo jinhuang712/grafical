@@ -1,3 +1,6 @@
+import { z } from "zod";
+import { text } from "../fields.ts";
+
 /**
  * Where a mark sits on a node (specs/decisions, "Marks of any kind"): over one of its four corners, or in a column
  * inside the node, left of the text.
@@ -71,3 +74,73 @@ export function markText(m: Mark): string | undefined {
 export function markName(m: Mark): string {
   return markText(m) ?? (m as { file: string }).file;
 }
+
+/** The most characters a text mark may hold; a longer text belongs in the label (specs/decisions, "Marks of any kind"). */
+export const MARK_TEXT_MAX = 6;
+
+/** The characters a person sees, so that one emoji counts as one. */
+export function graphemes(s: string): string[] {
+  return [...new Intl.Segmenter("en", { granularity: "grapheme" }).segment(s)].map(
+    (x) => x.segment,
+  );
+}
+
+/** A parsed mark without its absent fields, which the types do not allow to be undefined. */
+export function compactMark(m: z.output<typeof markSchema>): Mark {
+  if (typeof m === "string") return m;
+  return Object.fromEntries(Object.entries(m).filter(([, v]) => v !== undefined)) as Mark;
+}
+
+/** Does this text hold one emoji? Anything else short is drawn as text (specs/decisions, "Marks of any kind"). */
+export function isEmoji(text: string): boolean {
+  return /^\p{Extended_Pictographic}/u.test(text) && graphemes(text).length === 1;
+}
+
+/** The `#rrggbb` a color name or a hex value means, or undefined when it means none. */
+export function markColor(v: string): string | undefined {
+  const named = (MARK_COLORS as Record<string, string>)[v.toLowerCase()];
+  if (named !== undefined) return named;
+  return /^#[0-9a-fA-F]{6}$/.test(v) ? v.toLowerCase() : undefined;
+}
+
+/** Does a mark value name an image file rather than hold a text? */
+export function isMarkFile(v: string): boolean {
+  return /\.(svg|png)$/i.test(v);
+}
+
+/** Is this longer than any mark can be, so that no mark is named by it (specs/decisions, "A legend for widths and marks")? */
+export function markNameTooLong(name: string): boolean {
+  return !isMarkFile(name) && graphemes(name).length > MARK_TEXT_MAX;
+}
+
+const markText1 = z
+  .string()
+  .min(1)
+  .refine((v) => graphemes(v).length <= MARK_TEXT_MAX, { message: "mark-too-long" });
+
+const hexColor = z.string().regex(/^#[0-9a-f]{6}$/);
+
+const markSchema = z.union([
+  markText1,
+  z.strictObject({
+    file: text,
+    sha256: z.string().regex(/^[0-9a-f]{64}$/),
+    size: z.enum(MARK_SIZES).optional(),
+  }),
+  z.strictObject({
+    text: markText1,
+    bg: hexColor.optional(),
+    border: hexColor.optional(),
+    fg: hexColor.optional(),
+    shape: z.enum(MARK_SHAPES).optional(),
+    size: z.enum(MARK_SIZES).optional(),
+  }),
+]);
+
+export const iconsSchema = z.strictObject({
+  "top-left": markSchema.optional(),
+  "top-right": markSchema.optional(),
+  "bottom-left": markSchema.optional(),
+  "bottom-right": markSchema.optional(),
+  left: markSchema.optional(),
+});

@@ -1,4 +1,5 @@
-import type { SizeMultiple, SizeStep } from "./node.ts";
+import { z } from "zod";
+import { nodeId } from "../fields.ts";
 
 /**
  * A named look that objects mark (specs/decisions, "An object names the styles it uses", "Styles set spacing as CSS
@@ -111,3 +112,77 @@ export type OwnSort = keyof typeof OWN_KEYS;
 
 /** What an object of a sort holds of a style's attributes itself. */
 export type Own<S extends OwnSort> = Pick<Look, (typeof OWN_KEYS)[S][number]>;
+
+export const SIZE_STEPS = ["s", "m", "l"] as const;
+export type SizeStep = (typeof SIZE_STEPS)[number];
+
+/** The multiples a node's width or height may take of the size it would otherwise have (specs/decisions, "A node's width and height take a multiple of its size"). */
+export const SIZE_MULTIPLES = [0.75, 1.25, 1.5, 2] as const;
+export type SizeMultiple = (typeof SIZE_MULTIPLES)[number];
+
+export const DEFAULT_SIZE: SizeStep = "m";
+
+const COLOR = /^#[0-9a-fA-F]{3,8}$/;
+
+/** A style's values (specs/decisions, "An object names the styles it uses"). */
+export const lookFields = {
+  fill: z.string().regex(COLOR).optional(),
+  border: z.string().regex(COLOR).optional(),
+  borderWidth: z.number().min(0).max(8).optional(),
+  color: z.string().regex(COLOR).optional(),
+};
+
+/** A margin or a gap: pixels on the 4 px grid, never negative (specs/decisions, "Styles set spacing as CSS does, and a later style wins"). */
+export const space = z.number().int().min(0).max(400).multipleOf(4);
+
+export const spaceFields = {
+  marginTop: space.optional(),
+  marginRight: space.optional(),
+  marginBottom: space.optional(),
+  marginLeft: space.optional(),
+  rowGap: space.optional(),
+  columnGap: space.optional(),
+};
+
+/** A multiple of a node's width or height (specs/decisions, "A node's width and height take a multiple of its size"). */
+export const sizeMultiple = z.literal(SIZE_MULTIPLES);
+
+/** A node's size: its step and the multiples of its width and height. */
+export const sizeFields = {
+  size: z.enum(SIZE_STEPS).optional(),
+  width: sizeMultiple.optional(),
+  height: sizeMultiple.optional(),
+};
+
+/** Every attribute of a style, checked as `style --set` checks it. */
+export const styleFields = { ...lookFields, ...spaceFields, ...sizeFields };
+
+/** The schema of what a sort holds of a style's attributes itself (specs/decisions, "Every attribute of a style may be set on the object itself"). */
+export function ownFields<S extends OwnSort>(
+  sort: S,
+): { [K in (typeof OWN_KEYS)[S][number]]: (typeof styleFields)[K] } {
+  return Object.fromEntries(OWN_KEYS[sort].map((k) => [k, styleFields[k]])) as {
+    [K in (typeof OWN_KEYS)[S][number]]: (typeof styleFields)[K];
+  };
+}
+
+/** Copies what an object holds of a style's attributes itself, in the table's order. */
+export function copyOwn(sort: OwnSort, from: object, to: object): void {
+  const src = from as Record<string, unknown>;
+  const dst = to as Record<string, unknown>;
+  for (const k of OWN_KEYS[sort]) if (src[k] !== undefined) dst[k] = src[k];
+}
+
+export const styleSchema = z.strictObject({
+  id: nodeId,
+  ...lookFields,
+  ...spaceFields,
+  ...sizeFields,
+});
+
+/** A style of a parsed file, as the model holds it. */
+export function buildStyle(s: z.output<typeof styleSchema>): Style {
+  return Object.fromEntries(
+    Object.entries(s).filter(([, v]) => v !== undefined),
+  ) as unknown as Style;
+}

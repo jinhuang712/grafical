@@ -1,8 +1,8 @@
-import { legendOf } from "../legend.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import type { Edge } from "../objects/edge.ts";
 import type { Group } from "../objects/group.ts";
 import type { Lane } from "../objects/lane.ts";
+import { legendOf } from "../objects/legend.ts";
 import type { DiagramNode } from "../objects/node.ts";
 import type { DiagramText } from "../objects/text.ts";
 import type { Wall } from "../objects/wall.ts";

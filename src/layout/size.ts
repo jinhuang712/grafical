@@ -7,13 +7,14 @@
 import type { Diagram } from "../model/objects/diagram.ts";
 import {
   DEFAULT_MARK_SIZE,
+  isEmoji,
   MARK_SLOTS,
   type Mark,
   markStyle,
   markText,
 } from "../model/objects/mark.ts";
-import type { DiagramNode, NodeKind, SizeStep } from "../model/objects/node.ts";
-import { isEmoji } from "../model/schema.ts";
+import type { DiagramNode, NodeKind } from "../model/objects/node.ts";
+import type { SizeStep } from "../model/objects/style.ts";
 import type { Rect, SceneMark } from "../scene.ts";
 import type { Line, Measurer } from "../text/types.ts";
 import { FRAME, MARK, MARK_STEP, markTextSize } from "../theme/geometry.ts";

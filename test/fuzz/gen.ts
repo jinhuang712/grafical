@@ -12,19 +12,22 @@ import {
   validateSteps,
 } from "../../src/layout/index.ts";
 import { fits } from "../../src/layout/size.ts";
-import { orderByColumns } from "../../src/model/columns.ts";
+
 import { checkEnds } from "../../src/model/ends.ts";
-import { MAX_GROUP_DEPTH } from "../../src/model/groups.ts";
+
 import type { Op } from "../../src/model/index.ts";
 import { applyOps } from "../../src/model/index.ts";
-import { checkLanes, laneRun, orderByLanes } from "../../src/model/lanes.ts";
+import { orderByColumns } from "../../src/model/objects/column.ts";
 import type { Diagram } from "../../src/model/objects/diagram.ts";
 import { EDGE_KINDS, type Edge, STEP_NUMBER_MAX } from "../../src/model/objects/edge.ts";
+import { MAX_GROUP_DEPTH } from "../../src/model/objects/group.ts";
 import { GROUP_TITLES, type GroupTitle } from "../../src/model/objects/label.ts";
-import { type DiagramNode, SIZE_STEPS } from "../../src/model/objects/node.ts";
+import { checkLanes, laneRun, orderByLanes } from "../../src/model/objects/lane.ts";
+import type { DiagramNode } from "../../src/model/objects/node.ts";
+import { SIZE_STEPS } from "../../src/model/objects/style.ts";
 import type { Wall } from "../../src/model/objects/wall.ts";
+import { checkWalls } from "../../src/model/objects/wall.ts";
 import { checkIntegrity } from "../../src/model/schema.ts";
-import { checkWalls } from "../../src/model/walls.ts";
 import type { Measurer } from "../../src/text/types.ts";
 
 /** mulberry32: a small, fast, seeded generator. Never Math.random (DESIGNS.md, "The same file gives the same picture on any machine"). */

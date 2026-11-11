@@ -6,8 +6,8 @@
 // common kinds of diagram are usually drawn is not here but in the guides (guides.ts), which no page tells an agent
 // to read. Numbers are only the limits grafical enforces.
 
-import { MAX_GROUP_DEPTH } from "../model/groups.ts";
 import { STEP_NUMBER_MAX } from "../model/objects/edge.ts";
+import { MAX_GROUP_DEPTH } from "../model/objects/group.ts";
 import { MARK_COLORS, MARK_SHAPES, MARK_SIZES } from "../model/objects/mark.ts";
 
 /** What grafical is: the top of `grafical --help`. */

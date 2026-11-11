@@ -7,13 +7,13 @@
 // packed from the left, as close as that room allows, and the picture is centred
 // on one centre line. Every x here is relative to that line.
 
-import { columnRanks } from "../model/columns.ts";
-import { groupChain } from "../model/groups.ts";
-import { laneRanks, laneRun } from "../model/lanes.ts";
+import { columnRanks } from "../model/objects/column.ts";
 import type { Diagram } from "../model/objects/diagram.ts";
+import { groupChain } from "../model/objects/group.ts";
 import type { GroupTitle } from "../model/objects/label.ts";
+import { laneRanks, laneRun } from "../model/objects/lane.ts";
 import type { DiagramNode } from "../model/objects/node.ts";
-import { wallRun, wallSplit } from "../model/walls.ts";
+import { wallRun, wallSplit } from "../model/objects/wall.ts";
 import { BOX, GROUP, LANE, ROUTE, WALL } from "../theme/geometry.ts";
 import type { AlignmentProblem } from "./align.ts";
 import { buildGrid, type GroupProblem } from "./grid/index.ts";

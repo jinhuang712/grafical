@@ -8,17 +8,19 @@
 
 import type { OpError } from "../../errors.ts";
 import * as layoutModule from "../../layout/index.ts";
-import { orderByColumns } from "../columns.ts";
+
 import { writeDiagram } from "../io.ts";
-import { orderByLanes } from "../lanes.ts";
+
 import { pruneLikes } from "../like.ts";
-import { pruneNotes } from "../notes.ts";
+import { orderByColumns } from "../objects/column.ts";
 import { type Diagram, FORMAT_VERSION } from "../objects/diagram.ts";
+import { pruneSteer } from "../objects/edge.ts";
+import { orderByLanes } from "../objects/lane.ts";
+import { syncOrders } from "../objects/layer.ts";
+import { pruneNotes } from "../objects/note.ts";
+import { pruneWalls, wallNames } from "../objects/wall.ts";
 import { flagOf, type Op, parseOp } from "../ops.ts";
 import { checkIntegrity } from "../schema.ts";
-import { pruneSteer } from "../steer.ts";
-import { syncOrders } from "../texts.ts";
-import { pruneWalls, wallNames } from "../walls.ts";
 import { moveColumn, removeColumn } from "./columns.ts";
 import { removeGroup } from "./groups.ts";
 import { removeLane } from "./lanes.ts";

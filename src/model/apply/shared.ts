@@ -1,43 +1,55 @@
 import type { ErrorCode, Facts, OpError } from "../../errors.ts";
 import { edgeWidth, WEIGHT_MAX, WEIGHT_MIN } from "../../theme/paint.ts";
 import { stylesOf, themeOf } from "../../theme/themes.ts";
-import { orderByColumns } from "../columns.ts";
+
 import { writeDiagram } from "../io.ts";
 import { likelyType } from "../issues.ts";
-import { drawnKind, typeNames } from "../kinds.ts";
-import { orderByLanes } from "../lanes.ts";
-import { parseEntryId, withList, withWords, wordsOf } from "../legend.ts";
+
 import { type Follower, likeCircle } from "../like.ts";
+import { orderByColumns } from "../objects/column.ts";
 import type { Diagram } from "../objects/diagram.ts";
-import { EDGE_KINDS, type EdgeKind } from "../objects/edge.ts";
+import { EDGE_KINDS, type EdgeKind, weightValue } from "../objects/edge.ts";
 import { GROUP_KINDS } from "../objects/group.ts";
+import { orderByLanes } from "../objects/lane.ts";
 import type { Layer } from "../objects/layer.ts";
-import { type Legend, type LegendSort, type LegendWords, weightKey } from "../objects/legend.ts";
+import { syncOrders } from "../objects/layer.ts";
+import {
+  type Legend,
+  type LegendSort,
+  type LegendWords,
+  legendWeightProblem,
+  parseEntryId,
+  weightKey,
+  withList,
+  withWords,
+  wordsOf,
+} from "../objects/legend.ts";
 import {
   DEFAULT_MARK_SHAPE,
   DEFAULT_MARK_SIZE,
+  graphemes,
+  isEmoji,
+  isMarkFile,
   MARK_COLORS,
+  MARK_TEXT_MAX,
   type Mark,
   type MarkShape,
   type MarkSize,
   type MarkStyle,
-} from "../objects/mark.ts";
-import { type DiagramNode, NODE_KINDS, type NodeKind, type SizeStep } from "../objects/node.ts";
-import { OWN_KEYS, type OwnSort } from "../objects/style.ts";
-import { listOf, numberOf, type OpOf, RESET } from "../ops.ts";
-import {
-  graphemes,
-  isEmoji,
-  isMarkFile,
-  legendWeightProblem,
-  MARK_TEXT_MAX,
   markColor,
   markNameTooLong,
-  weightValue,
-} from "../schema.ts";
-import { everyNode, STEP_KEYS } from "../steps.ts";
+} from "../objects/mark.ts";
+import {
+  type DiagramNode,
+  everyNode,
+  NODE_KINDS,
+  type NodeKind,
+  STEP_KEYS,
+} from "../objects/node.ts";
+import { OWN_KEYS, type OwnSort, type SizeStep } from "../objects/style.ts";
+import { drawnKind, typeNames } from "../objects/type.ts";
+import { listOf, numberOf, type OpOf, RESET } from "../ops.ts";
 import { closest } from "../suggest.ts";
-import { syncOrders } from "../texts.ts";
 import { onePlace } from "./nodes.ts";
 import { NUMBERS } from "./runs.ts";
 

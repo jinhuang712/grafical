@@ -2,13 +2,13 @@
 // facts as the model, so reading builds the plain object that validateDiagram checks, and nothing is half read.
 
 import type { OpError } from "../../errors.ts";
-import { LEGEND_SORTS } from "../legend.ts";
+
 import type { Diagram } from "../objects/diagram.ts";
 import type { GroupTitle } from "../objects/label.ts";
-import { LEGEND_LISTS, type LegendSort } from "../objects/legend.ts";
+import { members } from "../objects/layer.ts";
+import { LEGEND_LISTS, LEGEND_SORTS, type LegendSort } from "../objects/legend.ts";
 import { MARK_SLOTS, type Mark } from "../objects/mark.ts";
-import { STEP_KEYS } from "../steps.ts";
-import { members } from "../texts.ts";
+import { STEP_KEYS } from "../objects/node.ts";
 import {
   type Block,
   bad,

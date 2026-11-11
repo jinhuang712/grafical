@@ -1,4 +1,12 @@
+import { z } from "zod";
+import type { OpError } from "../../errors.ts";
+import { text } from "../fields.ts";
+
+import { closest } from "../suggest.ts";
+import type { Diagram } from "./diagram.ts";
 import type { LabelAlign } from "./label.ts";
+import { LABEL_ALIGNS } from "./label.ts";
+import { everyNode } from "./node.ts";
 
 /** A note (specs/decisions, "Notes as callouts or footnotes"): a short text about a node, a group or an edge, drawn as a callout or a footnote. */
 export interface Note {
@@ -12,4 +20,72 @@ export interface Note {
   footnote?: true;
   /** How a card's edges edge up. Absent: left. */
   labelAlign?: LabelAlign;
+}
+
+/** Note rules (specs/decisions, "Notes as callouts or footnotes"): a note is about a node, a group or an edge that exists, one note each. */
+export function checkNotes(d: Diagram, index: number): OpError[] {
+  const errors: OpError[] = [];
+  const targets = noteTargets(d);
+  const seen = new Set<string>();
+  (d.notes ?? []).forEach((x, i) => {
+    if (!targets.includes(x.on)) {
+      errors.push({
+        code: "unknown-node",
+        index,
+        field: `notes[${i}].on`,
+        found: x.on,
+        facts: { near: closest(x.on, targets) },
+      });
+    } else if (seen.has(x.on)) {
+      errors.push({
+        code: "duplicate-id",
+        index,
+        field: `notes[${i}].on`,
+        found: x.on,
+        facts: { is: "note" },
+      });
+    }
+    seen.add(x.on);
+  });
+  return errors;
+}
+
+export const noteSchema = z.strictObject({
+  on: z.string().min(1),
+  text,
+  footnote: z.boolean().optional(),
+  labelAlign: z.enum(LABEL_ALIGNS).optional(),
+});
+
+/** A note of a parsed file, as the model holds it. */
+export function buildNote(x: z.output<typeof noteSchema>): Note {
+  return {
+    on: x.on,
+    text: x.text,
+    ...(x.footnote === true ? { footnote: true as const } : {}),
+    ...(x.labelAlign === undefined ? {} : { labelAlign: x.labelAlign }),
+  };
+}
+
+// Notes (specs/decisions, "Notes as callouts or footnotes"): a short text about a node, a group or an edge. The agent
+// states only what it is about and its words; the layout draws it as a callout
+// beside its target, or as a numbered footnote.
+
+/** Every id a note may be about: nodes, groups and edges. */
+export function noteTargets(d: Diagram): string[] {
+  return [
+    ...everyNode(d).map((n) => n.id),
+    ...(d.groups ?? []).map((g) => g.id),
+    ...d.edges.map((e) => e.id),
+  ];
+}
+
+/** After an operation removed nodes, groups or edges, their notes go too. Returns their ids. */
+export function pruneNotes(d: Diagram, gone: ReadonlySet<string>): string[] {
+  if (gone.size === 0 || d.notes === undefined) return [];
+  const left = d.notes.filter((x) => !gone.has(x.on));
+  const removed = d.notes.filter((x) => gone.has(x.on)).map((x) => x.on);
+  if (left.length > 0) d.notes = left;
+  else delete d.notes;
+  return removed;
 }

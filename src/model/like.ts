@@ -2,7 +2,7 @@
 
 import type { OpError } from "../errors.ts";
 import type { Diagram } from "./objects/diagram.ts";
-import { everyNode } from "./steps.ts";
+import { everyNode } from "./objects/node.ts";
 
 export interface Follower {
   id: string;

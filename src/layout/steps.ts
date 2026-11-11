@@ -8,7 +8,7 @@ import type { Facts } from "../errors.ts";
 import type { Diagram } from "../model/objects/diagram.ts";
 import type { Layer } from "../model/objects/layer.ts";
 import type { DiagramNode } from "../model/objects/node.ts";
-import { stepOf } from "../model/steps.ts";
+import { stepOf } from "../model/objects/node.ts";
 import { buildGrid, type StepProblem } from "./grid/index.ts";
 
 /**

@@ -1,5 +1,15 @@
+import { z } from "zod";
+import type { OpError } from "../../errors.ts";
+import { nodeId, styleNames, text } from "../fields.ts";
+
+import { closest } from "../suggest.ts";
+import type { Diagram } from "./diagram.ts";
+import { EDGE_SIDES } from "./edge.ts";
 import type { GroupTitle } from "./label.ts";
+import { LABEL_PLACES } from "./label.ts";
+import type { DiagramNode } from "./node.ts";
 import type { Own } from "./style.ts";
+import { copyOwn, ownFields } from "./style.ts";
 
 /** The built-in types of a group (specs/decisions, "A group takes a type, and `boundary` draws a dashed frame"). */
 export const GROUP_KINDS = ["group", "boundary"] as const;
@@ -23,4 +33,134 @@ export interface Group extends Own<"group"> {
   like?: string;
   /** The styles it marks. */
   style?: string[];
+}
+
+/** Where a region's label sits (specs/decisions, "A region's label sits at a fraction of a side"). */
+export const groupTitle = z.strictObject({
+  at: z.number().min(0).max(1),
+  side: z.enum(EDGE_SIDES),
+  place: z.enum(LABEL_PLACES),
+});
+
+export const groupSchema = z.strictObject({
+  id: nodeId,
+  label: text,
+  sublabel: text.optional(),
+  in: nodeId.optional(),
+  titleAt: groupTitle.optional(),
+  kind: z.enum(GROUP_KINDS).optional(),
+  type: nodeId.optional(),
+  ...ownFields("group"),
+  like: nodeId.optional(),
+  style: styleNames,
+});
+
+/**
+ * Group rules: members and inner groups name an existing group, and groups sit
+ * inside each other at most three deep, with no group inside itself (specs/decisions, "Layers unseen, groups as systems", "Every layered diagram type").
+ */
+export function checkGroups(d: Diagram, index: number): OpError[] {
+  const errors: OpError[] = [];
+  const groups = d.groups ?? [];
+  const ids = groups.map((g) => g.id);
+  const listed = [
+    ...d.layers.flatMap((l, li) =>
+      l.nodes.map((n, ni) => ({ n, at: `layers[${li}].nodes[${ni}]` })),
+    ),
+    ...(d.nodes ?? []).map((n, ni) => ({ n, at: `nodes[${ni}]` })),
+  ];
+  for (const { n, at } of listed) {
+    if (n.group === undefined || ids.includes(n.group)) continue;
+    errors.push({
+      code: "unknown-group",
+      index,
+      field: `${at}.group`,
+      found: n.group,
+      facts: { near: closest(n.group, ids) },
+    });
+  }
+  groups.forEach((g, gi) => {
+    if (g.in === undefined) return;
+    if (!ids.includes(g.in)) {
+      errors.push({
+        code: "unknown-group",
+        index,
+        field: `groups[${gi}].in`,
+        found: g.in,
+        facts: { near: closest(g.in, ids) },
+      });
+      return;
+    }
+    const chain = groupChain(d, g.id);
+    const parent = groups.find((x) => x.id === chain[chain.length - 1])?.in;
+    if (parent !== undefined && chain.includes(parent)) {
+      errors.push({
+        code: "group-cycle",
+        index,
+        field: `groups[${gi}].in`,
+        found: g.in,
+        facts: { chain: [...chain, parent] },
+      });
+    } else if (chain.length > MAX_GROUP_DEPTH) {
+      errors.push({
+        code: "group-too-deep",
+        index,
+        field: `groups[${gi}].in`,
+        found: g.in,
+        facts: { count: chain.length, max: MAX_GROUP_DEPTH, chain },
+      });
+    }
+  });
+  return errors;
+}
+
+/** A group of a parsed file, as the model holds it. */
+export function buildGroup(g: z.output<typeof groupSchema>): Group {
+  const group: Group = { id: g.id, label: g.label };
+  if (g.sublabel !== undefined) group.sublabel = g.sublabel;
+  if (g.in !== undefined) group.in = g.in;
+  if (g.titleAt !== undefined) group.titleAt = g.titleAt;
+  if (g.kind !== undefined && g.kind !== "group") group.kind = g.kind;
+  if (g.type !== undefined) group.type = g.type;
+  copyOwn("group", g, group);
+  if (g.like !== undefined) group.like = g.like;
+  if (g.style !== undefined) group.style = [...g.style];
+  return group;
+}
+
+// Groups inside groups (specs/decisions, "Layers unseen, groups as systems", "Every layered diagram type"): which groups hold a node or a group, through
+// every level. A group names the group it sits in; a node names its innermost one.
+
+/** Groups may sit inside each other this deep: a region, a network in it, a host group in that. */
+export const MAX_GROUP_DEPTH = 3;
+
+/** A group and every group around it, innermost first. Stops at a cycle or an unknown parent. */
+export function groupChain(d: Diagram, id: string | undefined): string[] {
+  const parent = new Map((d.groups ?? []).map((g) => [g.id, g.in]));
+  const out: string[] = [];
+  for (let at = id; at !== undefined && !out.includes(at); at = parent.get(at)) {
+    out.push(at);
+    if (!parent.has(at)) break;
+  }
+  return out;
+}
+
+/** Whether a node lies in a group, directly or through the groups inside it. */
+export function inGroup(d: Diagram, n: DiagramNode, id: string): boolean {
+  return groupChain(d, n.group).includes(id);
+}
+
+/** The nodes of a group, its own and its inner groups', in layer order, then those placed by steps. */
+export function groupNodes(d: Diagram, id: string): DiagramNode[] {
+  return [...d.layers.flatMap((l) => l.nodes), ...(d.nodes ?? [])].filter((n) => inGroup(d, n, id));
+}
+
+/** How many levels a group and the groups inside it take: 1 with none inside it. */
+export function groupHeight(d: Diagram, id: string): number {
+  return 1 + Math.max(0, ...innerGroups(d, id).map((c) => groupHeight(d, c)));
+}
+
+/** The groups directly inside a group. */
+export function innerGroups(d: Diagram, id: string): string[] {
+  return (d.groups ?? []).filter((g) => g.in === id).map((g) => g.id);
 }

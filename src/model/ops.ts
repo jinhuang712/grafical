@@ -7,27 +7,25 @@
 
 import { z } from "zod";
 import type { OpError } from "../errors.ts";
+import { idSuffix, nodeId, text } from "./fields.ts";
 import { issuesToErrors, OP_KEYS, show } from "./issues.ts";
 import { SIZINGS } from "./objects/diagram.ts";
-import { EDGE_BENDS, EDGE_SIDES, EDGE_STRETCHES } from "./objects/edge.ts";
+import { EDGE_BENDS, EDGE_SIDES, EDGE_STRETCHES, stepNumber, weightValue } from "./objects/edge.ts";
 import { LABEL_ALIGNS, LABEL_PLACES } from "./objects/label.ts";
 import { LAYER_LOOKS } from "./objects/layer.ts";
 import { LEGEND_PLACES, LEGEND_RUNS } from "./objects/legend.ts";
 import { MARK_SHAPES, MARK_SIZES } from "./objects/mark.ts";
-import { SIZE_STEPS } from "./objects/node.ts";
-import { OWN_KEYS, type OwnSort, type StyleKey } from "./objects/style.ts";
+import { steps } from "./objects/node.ts";
 import {
-  idSuffix,
   lookFields,
-  nodeId,
-  shapeField,
+  OWN_KEYS,
+  type OwnSort,
+  SIZE_STEPS,
+  type StyleKey,
   sizeMultiple,
   space,
-  stepNumber,
-  steps,
-  text,
-  weightValue,
-} from "./schema.ts";
+} from "./objects/style.ts";
+import { shapeField } from "./objects/type.ts";
 import { closest } from "./suggest.ts";
 
 /** The words that reset an attribute. */

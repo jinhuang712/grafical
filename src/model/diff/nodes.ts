@@ -1,7 +1,7 @@
 import type { Diagram } from "../objects/diagram.ts";
 import type { DiagramNode } from "../objects/node.ts";
+import { STEP_KEYS } from "../objects/node.ts";
 import { RESET } from "../ops.ts";
-import { STEP_KEYS } from "../steps.ts";
 import type { Ctx } from "./context.ts";
 import { marksOf } from "./marks.ts";
 import { lcs, ownFlags, str, styleFlag } from "./shared.ts";

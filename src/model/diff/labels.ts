@@ -1,4 +1,4 @@
-import { everyNode } from "../steps.ts";
+import { everyNode } from "../objects/node.ts";
 import type { Ctx } from "./context.ts";
 import { aligns, str } from "./shared.ts";
 

@@ -14,10 +14,11 @@
 //   stand between them in that layer.
 
 import type { Facts, OpError } from "../errors.ts";
-import { groupNodes } from "./groups.ts";
-import { laneNodes, laneRun } from "./lanes.ts";
+
 import type { Diagram } from "./objects/diagram.ts";
-import { everyNode } from "./steps.ts";
+import { groupNodes } from "./objects/group.ts";
+import { laneNodes, laneRun } from "./objects/lane.ts";
+import { everyNode } from "./objects/node.ts";
 import { closest } from "./suggest.ts";
 
 export type EndKind = "node" | "group" | "layer" | "lane";

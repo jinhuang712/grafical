@@ -68,14 +68,9 @@ export {
 } from "./model/objects/mark.ts";
 export {
   DEFAULT_NODE_KIND,
-  DEFAULT_SIZE,
   type DiagramNode,
   NODE_KINDS,
   type NodeKind,
-  SIZE_MULTIPLES,
-  SIZE_STEPS,
-  type SizeMultiple,
-  type SizeStep,
 } from "./model/objects/node.ts";
 export type { Note } from "./model/objects/note.ts";
 export {

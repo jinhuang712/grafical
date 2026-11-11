@@ -17,13 +17,14 @@
 // 4. Balance: each class then moves, within its room, toward the columns of the
 //    nodes it connects to.
 // Pure: no measurement and no pixels. place.ts turns columns into x.
-import { columnRanks } from "../../model/columns.ts";
-import { groupChain } from "../../model/groups.ts";
-import { laneRanks, laneRun } from "../../model/lanes.ts";
+
+import { columnRanks } from "../../model/objects/column.ts";
 import type { Diagram } from "../../model/objects/diagram.ts";
-import { stepOf } from "../../model/steps.ts";
+import { groupChain } from "../../model/objects/group.ts";
+import { laneRanks, laneRun } from "../../model/objects/lane.ts";
+import { stepOf } from "../../model/objects/node.ts";
+import { wallRun, wallSplit } from "../../model/objects/wall.ts";
 import { closest } from "../../model/suggest.ts";
-import { wallRun, wallSplit } from "../../model/walls.ts";
 import type { AlignmentProblem } from "../align.ts";
 import { groupConstraints } from "./groups.ts";
 import { type Cand, cellKey, cellOff, cellRow, cmp, FIRST, SLACK } from "./shared.ts";

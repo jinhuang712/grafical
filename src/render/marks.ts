@@ -6,11 +6,11 @@
 import {
   DEFAULT_MARK_SHAPE,
   DEFAULT_MARK_SIZE,
+  isEmoji,
   type Mark,
   markStyle,
   markText,
 } from "../model/objects/mark.ts";
-import { isEmoji } from "../model/schema.ts";
 import type { Rect, SceneMark } from "../scene.ts";
 import { FONT_FAMILY } from "../text/faces.ts";
 import { markRadius, markTextSize } from "../theme/geometry.ts";

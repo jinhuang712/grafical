@@ -6,7 +6,8 @@
 // One file per shape, each exporting a ShapeDef. A new shape is its file, its line in SHAPES, the kinds that draw it in
 // KIND_SHAPE, and its name in the model's SHAPE_KINDS.
 
-import type { NodeKind, SizeStep } from "../../model/objects/node.ts";
+import type { NodeKind } from "../../model/objects/node.ts";
+import type { SizeStep } from "../../model/objects/style.ts";
 import type { Shape } from "../../model/objects/type.ts";
 import type { Point, Rect } from "../../scene.ts";
 import { ROUTE } from "../geometry.ts";

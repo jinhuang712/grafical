@@ -3,9 +3,9 @@
 // change them, and the styles any region or node marks give it a margin of its own. What an object holds itself beats
 // the styles it marks (specs/decisions, "Every attribute of a style may be set on the object itself"). Pure.
 
-import { typeOf } from "../model/kinds.ts";
 import type { Diagram } from "../model/objects/diagram.ts";
 import type { Look } from "../model/objects/style.ts";
+import { typeOf } from "../model/objects/type.ts";
 import { GUTTER_STEPS, TRACK_PITCH } from "../theme/geometry.ts";
 import { stylesOf, themeOf } from "../theme/themes.ts";
 

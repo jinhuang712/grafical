@@ -1,17 +1,17 @@
 // `grafical show`: a compact view of a diagram in the operations' own
 // vocabulary (DESIGNS.md, "The command line comes first, and the help is the agent's only reference"). One line per layer, then one line per edge.
 
-import { laneNodes, laneRun } from "../model/lanes.ts";
-import { entryId, legendOf } from "../model/legend.ts";
 import type { Diagram } from "../model/objects/diagram.ts";
 import type { Edge } from "../model/objects/edge.ts";
+import { laneNodes, laneRun } from "../model/objects/lane.ts";
+import { members } from "../model/objects/layer.ts";
+import { entryId, legendOf } from "../model/objects/legend.ts";
 import { MARK_SLOTS, markStyle, markText } from "../model/objects/mark.ts";
 import type { DiagramNode } from "../model/objects/node.ts";
+import { everyNode, STEP_KEYS } from "../model/objects/node.ts";
 import { OWN_KEYS, type OwnSort } from "../model/objects/style.ts";
 import type { DiagramText } from "../model/objects/text.ts";
-import { everyNode, STEP_KEYS } from "../model/steps.ts";
-import { members } from "../model/texts.ts";
-import { wallRun } from "../model/walls.ts";
+import { wallRun } from "../model/objects/wall.ts";
 
 /** A field as the command line names it: borderWidth is border-width. */
 const kebab = (k: string) => k.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);

@@ -1,5 +1,13 @@
+import { z } from "zod";
+import type { OpError } from "../../errors.ts";
+import { WEIGHT_LEVEL, WEIGHT_MAX, WEIGHT_MIN } from "../../theme/paint.ts";
+import { nodeId, STEP_NUMBER, styleNames, text, WEIGHT } from "../fields.ts";
+import type { Diagram } from "./diagram.ts";
 import type { LabelAlign } from "./label.ts";
+import { LABEL_ALIGNS } from "./label.ts";
+import { everyNode } from "./node.ts";
 import type { Own } from "./style.ts";
+import { copyOwn, ownFields } from "./style.ts";
 
 export const EDGE_KINDS = ["call", "async", "data", "link", "optional"] as const;
 export type EdgeKind = (typeof EDGE_KINDS)[number];
@@ -77,3 +85,133 @@ export const EDGE_SIDES = ["top", "bottom", "left", "right"] as const;
 export type EdgeSide = (typeof EDGE_SIDES)[number];
 
 export const DEFAULT_EDGE_KIND: EdgeKind = "call";
+
+/** An edge weight: a level name, or a width in pixels (specs/decisions, "Edge weights"). Whether the level exists is checked once the stylesheet is read. */
+export const weightValue = z.union([
+  z.string().regex(WEIGHT_LEVEL, { message: WEIGHT }),
+  z.number().min(WEIGHT_MIN, { message: WEIGHT }).max(WEIGHT_MAX, { message: WEIGHT }),
+]);
+
+/** An edge's step number (specs/decisions, "Step badges ride the edge"): a whole number from 1 to STEP_NUMBER_MAX. */
+export const stepNumber = z
+  .number()
+  .int({ message: STEP_NUMBER })
+  .min(1, { message: STEP_NUMBER })
+  .max(STEP_NUMBER_MAX, { message: STEP_NUMBER });
+
+export const edgeSchema = z.strictObject({
+  id: nodeId,
+  from: nodeId,
+  to: nodeId,
+  kind: z.enum(EDGE_KINDS).default(DEFAULT_EDGE_KIND),
+  label: text.optional(),
+  labelAlign: z.enum(LABEL_ALIGNS).optional(),
+  labelStyle: styleNames,
+  labelLook: z.strictObject(ownFields("label")).optional(),
+  both: z.boolean().optional(),
+  pass: z.boolean().optional(),
+  seat: z.enum(["beside"]).optional(),
+  out: z.enum(EDGE_SIDES).optional(),
+  in: z.enum(EDGE_SIDES).optional(),
+  weight: weightValue.optional(),
+  step: stepNumber.optional(),
+  via: z.strictObject({ object: nodeId, side: z.enum(VIA_SIDES) }).optional(),
+  straight: z.boolean().optional(),
+  with: nodeId.optional(),
+  bendAt: z.literal(EDGE_BENDS).optional(),
+  stretch: z.literal(EDGE_STRETCHES).optional(),
+  type: nodeId.optional(),
+  ...ownFields("edge"),
+  like: nodeId.optional(),
+  style: styleNames,
+});
+
+/** An edge of a parsed file, as the model holds it. */
+export function buildEdge(e: z.output<typeof edgeSchema>): Edge {
+  const edge: Edge = { id: e.id, from: e.from, to: e.to, kind: e.kind };
+  if (e.label !== undefined) edge.label = e.label;
+  if (e.labelAlign !== undefined) edge.labelAlign = e.labelAlign;
+  if (e.labelStyle !== undefined) edge.labelStyle = [...e.labelStyle];
+  if (e.labelLook !== undefined) {
+    const look = {};
+    copyOwn("label", e.labelLook, look);
+    if (Object.keys(look).length > 0) edge.labelLook = look;
+  }
+  if (e.both === true) edge.both = true;
+  if (e.pass === true) edge.pass = true;
+  if (e.seat !== undefined) edge.seat = e.seat;
+  if (e.out !== undefined) edge.out = e.out;
+  if (e.in !== undefined) edge.in = e.in;
+  if (e.weight !== undefined) edge.weight = e.weight;
+  if (e.step !== undefined) edge.step = e.step;
+  if (e.via !== undefined) edge.via = { ...e.via };
+  if (e.straight === true) edge.straight = true;
+  if (e.with !== undefined) edge.with = e.with;
+  if (e.bendAt !== undefined) edge.bendAt = e.bendAt;
+  if (e.stretch !== undefined) edge.stretch = e.stretch;
+  if (e.type !== undefined) edge.type = e.type;
+  copyOwn("edge", e, edge);
+  if (e.like !== undefined) edge.like = e.like;
+  if (e.style !== undefined) edge.style = [...e.style];
+  return edge;
+}
+
+// What an edge states to steer its edge (specs/decisions, "An edge is steered by facts and never by coordinates").
+
+/** A node or a group an edge may pass. */
+export function passable(d: Diagram, id: string): boolean {
+  return everyNode(d).some((n) => n.id === id) || (d.groups ?? []).some((g) => g.id === id);
+}
+
+/** Two edges that may share a trunk: they share a start or an end. */
+export function shareEnd(a: Edge, b: Edge): boolean {
+  return a.from === b.from || a.to === b.to;
+}
+
+/** The trunks an edge runs along, itself first, and whether they close a circle. */
+function trunkChain(d: Diagram, e: Edge): { chain: string[]; circle: boolean } {
+  const chain = [e.id];
+  for (let at = e.with; at !== undefined; ) {
+    if (chain.includes(at)) return { chain: [...chain, at], circle: true };
+    chain.push(at);
+    const here: string = at;
+    at = d.edges.find((x) => x.id === here)?.with;
+  }
+  return { chain, circle: false };
+}
+
+/** What a diagram's steering breaks: a name nothing holds, a circle, or a trunk that shares no end. */
+export function steerProblems(d: Diagram, index: number): OpError[] {
+  const errors: OpError[] = [];
+  for (const e of d.edges) {
+    if (e.via !== undefined && !passable(d, e.via.object)) {
+      errors.push({ code: "unknown-node", index, field: "via", found: e.via.object, facts: {} });
+    }
+    if (e.with === undefined) continue;
+    const other = d.edges.find((x) => x.id === e.with);
+    if (other === undefined) {
+      errors.push({ code: "unknown-edge", index, field: "with", found: e.with, facts: {} });
+    } else if (!shareEnd(e, other) || trunkChain(d, e).circle) {
+      const { chain } = trunkChain(d, e);
+      errors.push({ code: "no-trunk", index, field: "with", found: e.id, facts: { chain } });
+    }
+  }
+  return errors;
+}
+
+/** After operations removed an object, the edges that named it let go. Returns who let go. */
+export function pruneSteer(d: Diagram): string[] {
+  const gone: string[] = [];
+  const edges = new Set(d.edges.map((e) => e.id));
+  for (const e of d.edges) {
+    if (e.via !== undefined && !passable(d, e.via.object)) {
+      delete e.via;
+      gone.push(e.id);
+    }
+    if (e.with !== undefined && !edges.has(e.with)) {
+      delete e.with;
+      gone.push(e.id);
+    }
+  }
+  return gone;
+}
