@@ -23,15 +23,10 @@ import type {
 import { FONT_FAMILY } from "../text/faces.ts";
 import { FRAME, TEXT } from "../theme/geometry.ts";
 import { hasHead, type Paint, strokeLook } from "../theme/paint.ts";
-import { meetOutline } from "../theme/shapes.ts";
+import { dashAttr, num, rectAttrs } from "../theme/shapes/draw.ts";
+import { meetOutline, shapeOf } from "../theme/shapes/index.ts";
 import { PAINT } from "../theme/themes.ts";
 import { markShape } from "./marks.ts";
-
-/** At most 2 decimals, no trailing zeros, never "-0". */
-export function num(v: number): string {
-  const r = Math.round(v * 100) / 100;
-  return r === 0 ? "0" : String(r);
-}
 
 // biome-ignore lint/suspicious/noControlCharactersInRegex: strips characters XML cannot hold
 const XML_ILLEGAL = /[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g;
@@ -60,79 +55,18 @@ function texts(t: PlacedText, fill: string): string[] {
   });
 }
 
-function rectAttrs(r: Rect): string {
-  return `x="${num(r.x)}" y="${num(r.y)}" width="${num(r.w)}" height="${num(r.h)}"`;
-}
-
-function dashAttr(dash: string | undefined): string {
-  return dash ? ` stroke-dasharray="${dash}"` : "";
-}
-
 function nodeShape(n: SceneNode, P: Paint): string[] {
   const p = P.node;
   const kind: { fill: string; stroke: string; dash?: string } = p.kinds[n.kind];
-  const stroke = n.look?.border ?? kind.stroke;
-  const fill = n.look?.fill ?? kind.fill;
-  const sw = n.look?.borderWidth ?? p.strokeWidth;
-  if (n.kind === "store") return cylinder(n.rect, fill, stroke, sw);
-  if (n.kind === "initial" || n.kind === "final") {
-    // A start is a filled dot; an end is a ring around a smaller dot.
-    const rad = n.rect.w / 2;
-    const cx = num(n.rect.x + rad);
-    const cy = num(n.rect.y + rad);
-    const out = [
-      `<circle cx="${cx}" cy="${cy}" r="${num(rad)}" fill="${fill}" stroke="${stroke}" stroke-width="${num(sw)}"/>`,
-    ];
-    if (n.kind === "final") {
-      out.push(`<circle cx="${cx}" cy="${cy}" r="${num(rad - 5)}" fill="${stroke}"/>`);
-    }
-    return out;
-  }
-  if (n.kind === "decision" || n.kind === "choice") {
-    const r = n.rect;
-    const cx = r.x + r.w / 2;
-    const cy = r.y + r.h / 2;
-    const d = `M${num(cx)} ${num(r.y)}L${num(r.x + r.w)} ${num(cy)}L${num(cx)} ${num(r.y + r.h)}L${num(r.x)} ${num(cy)}Z`;
-    return [
-      `<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${num(sw)}"${dashAttr(kind.dash)}/>`,
-    ];
-  }
-  // An actor and a terminal are pills; a state is rounder than a node (specs/decisions, "Every layered diagram type").
-  const pill = n.kind === "actor" || n.kind === "terminal";
-  const rx = pill ? n.rect.h / 2 : n.kind === "state" ? p.stateRadius : p.radius;
-  return [
-    `<rect ${rectAttrs(n.rect)} rx="${num(rx)}" fill="${fill}" stroke="${stroke}" stroke-width="${num(sw)}"${dashAttr(kind.dash)}/>`,
-  ];
-}
-
-/**
- * A store is a cylinder inside its node: straight sides, an elliptical lid seen
- * from a little above, and the curved front of its bottom. The lid's back edge
- * touches the node top and the bottom's front edge the node bottom, so edges meet
- * the shape where they meet the node at its middle.
- */
-function cylinder(
-  r: Rect,
-  fill: string,
-  stroke: string,
-  sw: number,
-  ry: number = FRAME.storeLid,
-): string[] {
-  const hw = r.w / 2;
-  const x0 = r.x;
-  const x1 = r.x + r.w;
-  const top = r.y + ry;
-  const bottom = r.y + r.h - ry;
-  const arc = (x: number, y: number, sweep: 0 | 1) =>
-    `A${num(hw)} ${num(ry)} 0 0 ${sweep} ${num(x)} ${num(y)}`;
-  const body =
-    `M${num(x0)} ${num(top)}${arc(x1, top, 1)}L${num(x1)} ${num(bottom)}` +
-    `${arc(x0, bottom, 1)}Z`;
-  const lid = `M${num(x0)} ${num(top)}${arc(x1, top, 0)}`;
-  return [
-    `<path d="${body}" fill="${fill}" stroke="${stroke}" stroke-width="${num(sw)}"/>`,
-    `<path d="${lid}" fill="none" stroke="${stroke}" stroke-width="${num(sw)}"/>`,
-  ];
+  return shapeOf(n.kind).draw({
+    rect: n.rect,
+    fill: n.look?.fill ?? kind.fill,
+    stroke: n.look?.border ?? kind.stroke,
+    sw: n.look?.borderWidth ?? p.strokeWidth,
+    dash: kind.dash,
+    radius: p.radius,
+    stateRadius: p.stateRadius,
+  });
 }
 
 /** The head is a small filled triangle with its tip at `tip`, pointing along `dir`. */
@@ -455,26 +389,7 @@ function shapeSample(
   sw: number,
   dash: string | undefined,
 ): string[] {
-  const paint = `fill="${fill}" stroke="${stroke}" stroke-width="${num(sw)}"`;
-  const cx = r.x + r.w / 2;
-  const cy = r.y + r.h / 2;
-  if (kind === "store") return cylinder(r, fill, stroke, sw, FRAME.legendLid);
-  if (kind === "initial" || kind === "final") {
-    const rad = r.h / 2 - sw / 2;
-    const out = [`<circle cx="${num(cx)}" cy="${num(cy)}" r="${num(rad)}" ${paint}/>`];
-    if (kind === "final") {
-      out.push(`<circle cx="${num(cx)}" cy="${num(cy)}" r="${num(rad / 2)}" fill="${stroke}"/>`);
-    }
-    return out;
-  }
-  if (kind === "decision" || kind === "choice") {
-    // A choice is a small diamond: as wide as it is high.
-    const hw = (kind === "choice" ? r.h : r.w) / 2;
-    const d = `M${num(cx)} ${num(r.y)}L${num(cx + hw)} ${num(cy)}L${num(cx)} ${num(r.y + r.h)}L${num(cx - hw)} ${num(cy)}Z`;
-    return [`<path d="${d}" ${paint}${dashAttr(dash)}/>`];
-  }
-  const rx = kind === "actor" || kind === "terminal" ? r.h / 2 : FRAME.legendRadius;
-  return [`<rect ${rectAttrs(r)} rx="${num(rx)}" ${paint}${dashAttr(dash)}/>`];
+  return shapeOf(kind).sample({ rect: r, fill, stroke, sw, dash });
 }
 
 function legendSample(item: SceneLegendItem, P: Paint): string[] {

@@ -19,7 +19,7 @@ import {
 import type { Rect, SceneMark } from "../scene.ts";
 import type { Line, Measurer } from "../text/types.ts";
 import { FRAME, MARK, MARK_STEP, markTextSize } from "../theme/geometry.ts";
-import { isDot, lineRoom, nodeBox } from "../theme/shapes.ts";
+import { isDot, lineRoom, nodeBox, shapeOf } from "../theme/shapes/index.ts";
 import { TYPE_RAMP, type TypeRamp, themeOf } from "../theme/themes.ts";
 import { markedLook } from "./space.ts";
 import { lineHeight } from "./text.ts";
@@ -44,7 +44,7 @@ export function markHeight(mark: Mark): number {
 /** The width a node's text gives up for its left mark (specs/decisions, "Marks of any kind"). A diamond and a dot have no left slot. */
 export function leftInset(node: DiagramNode, m: Measurer): number {
   const mark = node.marks?.left;
-  if (mark === undefined || node.kind === "decision" || isDot(node.kind)) return 0;
+  if (mark === undefined || !shapeOf(node.kind).leftSlot) return 0;
   return markWidth(mark, m) + MARK.leftGap;
 }
 
@@ -95,7 +95,7 @@ export function nodeLines(
       sublabel === undefined || sublabel === "" ? [] : m.wrap(sublabel, T["node-sublabel"], room),
     room,
   });
-  if (kind !== "decision") return wrap(lineRoom(kind, w, h, 0) - inset);
+  if (!shapeOf(kind).narrowsWithText) return wrap(lineRoom(kind, w, h, 0) - inset);
   // A diamond's edges narrow as its text block grows, so wrap again until the block
   // the edges were wrapped for holds them.
   const lh = lineHeight("node-label", m, T);
@@ -214,8 +214,7 @@ export function layerHeights(d: Diagram): Map<string, number> {
   const out = new Map<string, number>();
   for (const l of d.layers) {
     const boxes = l.nodes.filter(
-      (n) =>
-        !isDot(n.kind) && n.kind !== "decision" && n.height === undefined && n.box === undefined,
+      (n) => !shapeOf(n.kind).ownHeight && n.height === undefined && n.box === undefined,
     );
     const tallest = Math.max(0, ...boxes.map((n) => boxOf(n).h));
     for (const n of l.nodes) {

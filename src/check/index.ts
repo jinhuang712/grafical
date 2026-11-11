@@ -20,7 +20,7 @@ import type { PlacedText, Rect, Scene, SceneBadge, SceneEdge } from "../scene.ts
 import type { Measurer } from "../text/types.ts";
 import { GROUP, HEADING, NOTE, ROUTE, WALL } from "../theme/geometry.ts";
 import { edgeStyle, hasHead, strokeLook } from "../theme/paint.ts";
-import { textInside } from "../theme/shapes.ts";
+import { textInside } from "../theme/shapes/index.ts";
 import { PAINT, themeOf } from "../theme/themes.ts";
 import {
   collinearOverlap,

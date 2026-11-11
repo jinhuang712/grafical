@@ -1,7 +1,7 @@
 import type { Edge } from "../../model/types.ts";
 import { ROUTE } from "../../theme/geometry.ts";
 import { edgeStyle } from "../../theme/paint.ts";
-import { portInset } from "../../theme/shapes.ts";
+import { portInset } from "../../theme/shapes/index.ts";
 import { centreX, type PLayer, type PNode } from "../place.ts";
 import { nearestFree } from "./assign.ts";
 import { inSpans } from "./gaps.ts";

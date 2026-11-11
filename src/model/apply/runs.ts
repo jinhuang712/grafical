@@ -1,4 +1,5 @@
 import type { OpError } from "../../errors.ts";
+import { shapeOf } from "../../theme/shapes/index.ts";
 import { stylesheetProblem } from "../../theme/themes.ts";
 import { drawnKind, KINDS_OF, sortOfKind } from "../kinds.ts";
 import { withWords } from "../legend.ts";
@@ -903,10 +904,7 @@ export const markSet: Run<"mark.set"> = (s, op, i) => {
         },
       ];
     }
-    if (
-      a.slot === "left" &&
-      (n.kind === "decision" || n.kind === "initial" || n.kind === "final" || n.kind === "choice")
-    ) {
+    if (a.slot === "left" && !shapeOf(n.kind).leftSlot) {
       return [
         {
           code: "bad-value",

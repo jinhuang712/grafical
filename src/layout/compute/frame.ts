@@ -1,6 +1,7 @@
 import type { DiagramText } from "../../model/types.ts";
 import type { PlacedText, Rect, SceneLegendItem, SceneText } from "../../scene.ts";
-import { BAND, FRAME, GROUP, HEADING, LANE, ROUTE, TEXT, WALL } from "../../theme/geometry.ts";
+import { BAND, FRAME, GROUP, HEADING, LANE, TEXT, WALL } from "../../theme/geometry.ts";
+import { shapeOf } from "../../theme/shapes/index.ts";
 import { ceil4, ceil8, empty, gutterHeight } from "../compose.ts";
 import { legendEntries, legendGrid, type Named, placeLegend, widestEntry } from "../legend.ts";
 import { footnotesHeight } from "../notes.ts";
@@ -281,8 +282,9 @@ export function frame(c: ReturnType<typeof across>) {
   const borders = new Map<number, number>();
   /** Where the lane below gutter i starts, past the margins of the lanes on either side of its border. */
   const laneTops = new Map<number, number>();
-  /** A layer that holds a store: the gutters beside it keep more room from its cylinders. */
-  const storeLayer = (i: number) => (layers[i]?.nodes ?? []).some((n) => n.node.kind === "store");
+  /** The room the gutters beside a layer keep from its shapes, such as a store's cylinders. */
+  const shapeRoom = (i: number) =>
+    Math.max(0, ...(layers[i]?.nodes ?? []).map((n) => shapeOf(n.node.kind).roomBeside));
   layers.forEach((l, i) => {
     // A margin adds to the row gap: the larger one above a gutter, and the larger one below it.
     if (i === 0) y += marginAt(l.id).top;
@@ -294,7 +296,7 @@ export function frame(c: ReturnType<typeof across>) {
     const pad =
       padsAt(i) +
       (bandHead(i) ? BAND.pad : 0) +
-      (rows > 0 && storeLayer(i) ? ROUTE.storeRoom : 0) +
+      (rows > 0 ? shapeRoom(i) : 0) +
       marginAt(l.id).bottom;
     const walls = wallsAt(i);
     // A gutter with no runs keeps its least height only when no wall gives it room.
@@ -303,7 +305,7 @@ export function frame(c: ReturnType<typeof across>) {
         ? last || walls > 0
           ? 0
           : (sp.gutterSteps[0] ?? 48)
-        : gutterHeight(rows, sp) + (storeLayer(i + 1) ? ROUTE.storeRoom : 0),
+        : gutterHeight(rows, sp) + shapeRoom(i + 1),
     );
     gutterTops.push(y);
     endPads.push(pad);
@@ -465,7 +467,7 @@ export function frame(c: ReturnType<typeof across>) {
     lanesTop,
     borders,
     laneTops,
-    storeLayer,
+    shapeRoom,
     lanesBottom,
     bottom,
     listTop,

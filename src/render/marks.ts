@@ -14,7 +14,8 @@ import {
 import type { Rect, SceneMark } from "../scene.ts";
 import { FONT_FAMILY } from "../text/faces.ts";
 import { markRadius, markTextSize } from "../theme/geometry.ts";
-import { escapeXml, num } from "./svg.ts";
+import { num } from "../theme/shapes/draw.ts";
+import { escapeXml } from "./svg.ts";
 
 /** A mark and the rect it is drawn in: on a node, or in the legend (specs/decisions, "Marks of any kind", "A legend for widths and marks"). */
 type DrawnMark = Pick<SceneMark, "mark" | "rect">;

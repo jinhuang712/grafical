@@ -12,7 +12,7 @@ import type {
 } from "../../scene.ts";
 import type { Line } from "../../text/types.ts";
 import { BAND, GROUP, LANE } from "../../theme/geometry.ts";
-import { isDot, textTop } from "../../theme/shapes.ts";
+import { isDot, textTop } from "../../theme/shapes/index.ts";
 import { ceil4, empty, lookPart, overlaps, trackLead } from "../compose.ts";
 import { atSide, outsideOf } from "../place.ts";
 import { assemble } from "../route/index.ts";

@@ -49,18 +49,6 @@ export function markRadius(shape: MarkShape, h: number): number {
   return shape === "square" ? 0 : shape === "pill" ? h / 2 : 4;
 }
 
-/** The one size of a state machine's start and end dots (specs/decisions, "Every layered diagram type"). */
-export const DOT = 24;
-
-/** The one size of a choice, a small diamond with no label (specs/decisions, "A choice is a small diamond"). */
-export const CHOICE = 28;
-
-export const DIAMOND: Record<SizeStep, { w: number; h: number }> = {
-  s: { w: 136, h: 64 },
-  m: { w: 184, h: 80 },
-  l: { w: 232, h: 96 },
-};
-
 /**
  * How a gutter grows past the row gap for the tracks it holds (specs/decisions, "Styles set spacing as CSS does, and a
  * later style wins"): it takes the smallest step its tracks fit in, each step the row gap plus one of these, and past

@@ -10,7 +10,8 @@ import { writeGrafical } from "../../src/model/grafical-format.ts";
 import { applyOps, type Diagram, type Op, parseOp, readDiagram } from "../../src/model/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import type { Measurer } from "../../src/text/types.ts";
-import { BOX, DIAMOND } from "../../src/theme/geometry.ts";
+import { BOX } from "../../src/theme/geometry.ts";
+import { DIAMOND } from "../../src/theme/shapes/diamond.ts";
 
 let m: Measurer;
 beforeAll(async () => {

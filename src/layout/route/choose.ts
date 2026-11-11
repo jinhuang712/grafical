@@ -1,5 +1,5 @@
 import { GROUP, ROUTE } from "../../theme/geometry.ts";
-import { portInset } from "../../theme/shapes.ts";
+import { portInset } from "../../theme/shapes/index.ts";
 import { centreX, type PNode } from "../place.ts";
 import { capacity, freeParts, gapKey } from "./gaps.ts";
 import { trackKey } from "./tracks.ts";

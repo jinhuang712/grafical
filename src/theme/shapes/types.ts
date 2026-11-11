@@ -1,0 +1,54 @@
+// What a node shape answers (DESIGNS.md, "Looks are free, while shape and dash follow the type"). A shape is one file
+// that exports one ShapeDef; index.ts maps a node's kind to it, so that layout, the checker and the renderer ask the
+// shape and never branch on the kind.
+
+import type { Shape, SizeStep } from "../../model/types.ts";
+import type { Point, Rect } from "../../scene.ts";
+
+/** A node as the renderer draws it: its box, its paint, and the corner radii the theme gives a box and a state. */
+export interface DrawnNode {
+  rect: Rect;
+  fill: string;
+  stroke: string;
+  sw: number;
+  dash: string | undefined;
+  radius: number;
+  stateRadius: number;
+}
+
+/** A legend sample: the shape in the small room of a swatch. */
+export interface SampleOf {
+  rect: Rect;
+  fill: string;
+  stroke: string;
+  sw: number;
+  dash: string | undefined;
+}
+
+export interface ShapeDef {
+  name: Shape;
+  /** A dot has one size, a small box of no step, and draws no label. */
+  dot: boolean;
+  /** Does a left mark have a slot? A diamond and a dot have none. */
+  leftSlot: boolean;
+  /** Does the room for text narrow as the text block grows? Only a diamond's does. */
+  narrowsWithText: boolean;
+  /** Does the node keep its own height in a layer, so that the layer's plain nodes do not take it? */
+  ownHeight: boolean;
+  /** Extra room the gutters beside a layer holding this shape keep from it, in px. */
+  roomBeside: number;
+  /** The node this shape is laid out in, for a size step. */
+  box(step: SizeStep): { w: number; h: number };
+  /** The widest a line of text may be, for a text block `blockH` tall. */
+  lineRoom(w: number, h: number, blockH: number): number;
+  /** Does the text box `t` lie inside the room this shape has for text? */
+  textInside(r: Rect, t: Rect): boolean;
+  /** The top of the text block, `blockH` tall. */
+  textTop(r: Rect, blockH: number): number;
+  /** Where an edge ending at the node's side at `end`, next at `next`, meets the drawn outline. */
+  meet(r: Rect, end: Point, next: Point): Point;
+  /** The outline on a node, as SVG elements. */
+  draw(n: DrawnNode): string[];
+  /** The outline in the small room of a legend sample, as SVG elements. */
+  sample(s: SampleOf): string[];
+}
