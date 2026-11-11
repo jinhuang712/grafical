@@ -32,5 +32,202 @@
         "organizeImports": "on"
       }
     }
-  }
+  },
+  "overrides": [
+    {
+      "includes": ["src/**"],
+      "linter": {
+        "rules": {
+          "complexity": {
+            "noExcessiveLinesPerFunction": {
+              "level": "error",
+              "options": {
+                "maxLines": 150
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/check/drawing.ts"],
+      "linter": {
+        "rules": {
+          "complexity": {
+            "noExcessiveLinesPerFunction": {
+              "level": "error",
+              "options": {
+                "maxLines": 216
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/cli/main.ts"],
+      "linter": {
+        "rules": {
+          "complexity": {
+            "noExcessiveLinesPerFunction": {
+              "level": "error",
+              "options": {
+                "maxLines": 201
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/layout/compute/across.ts"],
+      "linter": {
+        "rules": {
+          "complexity": {
+            "noExcessiveLinesPerFunction": {
+              "level": "error",
+              "options": {
+                "maxLines": 253
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/layout/compute/edges.ts"],
+      "linter": {
+        "rules": {
+          "complexity": {
+            "noExcessiveLinesPerFunction": {
+              "level": "error",
+              "options": {
+                "maxLines": 234
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/layout/compute/finish.ts"],
+      "linter": {
+        "rules": {
+          "complexity": {
+            "noExcessiveLinesPerFunction": {
+              "level": "error",
+              "options": {
+                "maxLines": 217
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/layout/compute/frame.ts"],
+      "linter": {
+        "rules": {
+          "complexity": {
+            "noExcessiveLinesPerFunction": {
+              "level": "error",
+              "options": {
+                "maxLines": 438
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/layout/compute/scene.ts"],
+      "linter": {
+        "rules": {
+          "complexity": {
+            "noExcessiveLinesPerFunction": {
+              "level": "error",
+              "options": {
+                "maxLines": 243
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/layout/grid/index.ts"],
+      "linter": {
+        "rules": {
+          "complexity": {
+            "noExcessiveLinesPerFunction": {
+              "level": "error",
+              "options": {
+                "maxLines": 563
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/layout/gutter.ts"],
+      "linter": {
+        "rules": {
+          "complexity": {
+            "noExcessiveLinesPerFunction": {
+              "level": "error",
+              "options": {
+                "maxLines": 214
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/layout/place.ts"],
+      "linter": {
+        "rules": {
+          "complexity": {
+            "noExcessiveLinesPerFunction": {
+              "level": "error",
+              "options": {
+                "maxLines": 467
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/layout/route/assign.ts"],
+      "linter": {
+        "rules": {
+          "complexity": {
+            "noExcessiveLinesPerFunction": {
+              "level": "error",
+              "options": {
+                "maxLines": 225
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/model/diff/context.ts"],
+      "linter": {
+        "rules": {
+          "complexity": {
+            "noExcessiveLinesPerFunction": {
+              "level": "error",
+              "options": {
+                "maxLines": 197
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
 }

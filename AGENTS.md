@@ -252,6 +252,9 @@ When a picture looks bad, first draw the better picture with grafical's own comm
 - No option without a second value.
 - Do not refactor unrelated code in passing.
   - Note it and change it in its own step.
+- A function in `src/` holds at most 150 lines of code, which `pnpm lint` checks.
+  - `biome.json` gives each file with a longer function that function's length as its limit.
+  - A limit there only goes down.
 - A runtime dependency is under one of these licenses: MIT · ISC · BSD · MPL-2.0.
   - The fonts are under the SIL Open Font License.
   - The Twemoji graphics are CC-BY 4.0, which asks for attribution.
