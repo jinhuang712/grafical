@@ -19,4 +19,4 @@ The MVP bar is what a checkpoint must meet, so it lives in the exit criteria of 
 
 ## Consequences
 
-Only the owner changes the bar. The owner must look at the pictures before a release. The goal O1 goes, and its number is not reused.
+Only the owner changes the bar. The owner must look at the pictures before a release. The goal that held the bar went.
