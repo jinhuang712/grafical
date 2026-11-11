@@ -360,7 +360,7 @@ function addBars(d: Diagram, r: () => number): void {
 }
 
 /**
- * Layers drawn for their look alone (specs/decisions, "A layer with a look is drawn"). In two seeds of ten a layer with nodes
+ * Layers drawn for their look alone (specs/decisions, "Layers unseen, groups as systems"). In two seeds of ten a layer with nodes
  * that no edge ends at takes a look, box or band. In one seed of ten a layer with no node and a look is put between two
  * layers, or above or below them all, with no edge to it: every edge that passes it says it may, and one that a check
  * refuses, such as inside a group's layers, is dropped.

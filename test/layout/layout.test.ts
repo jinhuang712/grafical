@@ -521,7 +521,7 @@ describe('stability (specs/decisions, "Layout computed again on every change")',
       expect(out).toEqual([]);
     });
 
-    // specs/decisions, "A layer with a look is drawn": the look draws that layer and moves no node across, nor anything above it.
+    // specs/decisions, "Layers unseen, groups as systems": the look draws that layer and moves no node across, nor anything above it.
     it(`${name}: give each layer a look, which draws only that layer`, () => {
       const before = layoutFramed(d, m);
       const across = (f: typeof before) =>

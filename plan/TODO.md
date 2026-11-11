@@ -5,7 +5,7 @@
 ### [P2][ISSUE] An edge meets a bar off the line of its other end
 
 - description:
-  - Decision 038 says each edge meets a bar straight past its other end, and two edges in the fixture order-bus do not.
+  - The decision on bars says each edge meets a bar straight past its other end, and two edges in the fixture order-bus do not.
   - With the consumers in the order Mailer · Analytics · Ledger, the edge from Payments meets the lower bar 32 px right of its port.
   - The edge from the upper bar leaves it 48 px right of its port on Analytics.
   - The two jog in the gutter between the bars and cross, where two straight edges would not.

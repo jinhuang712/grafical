@@ -207,6 +207,6 @@ Across wraps there at the width of the drawing. In any place the agent may frame
 - [061. A label moves no node and no edge](decisions/061-a-label-moves-no-node-and-no-edge.md)
 - [066. An edge's label sits on its edge](decisions/066-an-edge-s-label-sits-on-its-edge.md)
 - [065. Unreadable is refused and costly is reported](decisions/065-unreadable-is-refused-and-costly-is-reported.md)
-- [076. A band in a lane of its name draws no label](decisions/076-a-band-in-a-lane-of-its-name-draws-no-label.md)
-- [122. A bar's name sits in its middle unless an edge passes there](decisions/122-a-bar-s-name-sits-in-its-middle-unless-an-edge-passes-there.md)
+- [003. Layers unseen, groups as systems](decisions/003-layers-unseen-groups-as-systems.md)
+- [038. A layer with no node as one bar](decisions/038-a-layer-with-no-node-as-one-bar.md)
 - [125. A legend is a grid beside the title unless the agent states otherwise](decisions/125-a-legend-is-a-grid-beside-the-title-unless-the-agent-states-otherwise.md)

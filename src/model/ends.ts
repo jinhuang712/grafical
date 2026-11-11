@@ -5,7 +5,7 @@
 // operation errors:
 // - an end must exist, and a group or lane end must hold at least one node. A layer
 //   with no node may be an end, drawn as a bar, when the other end holds one. A bar may
-//   cross a group's frame (specs/decisions, "A bar may cross a group"); the layout's check
+//   cross a group's frame (specs/decisions, "A layer with no node as one bar"); the layout's check
 //   refuses one that would cover the group's title;
 // - an edge passes a bar between its ends only when it says it may;
 // - neither end may lie inside the other, and a layer may not cross a column lane;
@@ -58,7 +58,7 @@ export function isBar(d: Diagram, id: string): boolean {
 
 /**
  * The layers drawn as bars: those with no node that an edge ends at or that have a look
- * (specs/decisions, "A layer with no node as one bar", "A layer with a look is drawn").
+ * (specs/decisions, "A layer with no node as one bar", "Layers unseen, groups as systems").
  */
 export function barLayers(d: Diagram): Set<string> {
   const ends = new Set(d.edges.flatMap((e) => [e.from, e.to]));

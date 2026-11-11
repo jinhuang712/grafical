@@ -43,9 +43,6 @@ Only decisions in force are kept, and git keeps the rest. A decision that anothe
 
 - [002. Facts over coordinates](002-facts-over-coordinates.md) (2026-10-11)
 - [003. Layers unseen, groups as systems](003-layers-unseen-groups-as-systems.md) (2026-10-11)
-- [045. A layer with a look is drawn](045-a-layer-with-a-look-is-drawn.md) (2026-10-18)
-- [046. A layer's label is optional](046-a-layer-s-label-is-optional.md) (2026-10-18)
-- [076. A band in a lane of its name draws no label](076-a-band-in-a-lane-of-its-name-draws-no-label.md) (2026-11-06)
 - [018. Lanes run one way](018-lanes-run-one-way.md) (2026-10-11)
 - [027. Columns beside layers](027-columns-beside-layers.md) (2026-10-13)
 - [031. Steps from another node](031-steps-from-another-node.md) (2026-10-14)
@@ -55,8 +52,6 @@ Only decisions in force are kept, and git keeps the rest. A decision that anothe
 - [037. A group copy holds its inside](037-a-group-copy-holds-its-inside.md) (2026-10-16)
 - [029. Walls as space](029-walls-as-space.md) (2026-10-14)
 - [038. A layer with no node as one bar](038-a-layer-with-no-node-as-one-bar.md) (2026-10-16)
-- [078. A bar may cross a group](078-a-bar-may-cross-a-group.md) (2026-11-06)
-- [122. A bar's name sits in its middle unless an edge passes there](122-a-bar-s-name-sits-in-its-middle-unless-an-edge-passes-there.md) (2026-11-11)
 - [020. Every layered diagram type](020-every-layered-diagram-type.md) (2026-10-12)
 - [049. An optional type sets the diagram's space](049-an-optional-type-sets-the-diagram-s-space.md) (2026-10-19)
 - [052. A choice is a small diamond](052-a-choice-is-a-small-diamond.md) (2026-10-30)

@@ -61,7 +61,7 @@ export function bars(c: ReturnType<typeof sides>) {
 /** The bands: layers an edge ends at or that have a look. */
 export function bands(c: ReturnType<typeof bars>) {
   const { T, ends, d, layers, nodes, groups, barStands, m } = c;
-  // Bands (specs/decisions, "Edges that end at containers", "A layer with a look is drawn"): the layers an edge ends at or
+  // Bands (specs/decisions, "Edges that end at containers", "Layers unseen, groups as systems"): the layers an edge ends at or
   // that have a look, drawn across the content. Each band's label sits in its head above the layer, at the content's
   // left edge.
   let contentLeft = Number.POSITIVE_INFINITY;
@@ -89,11 +89,11 @@ export function bands(c: ReturnType<typeof bars>) {
   layers.forEach((l, i) => {
     if (!ends.bands.has(l.id) || !Number.isFinite(contentLeft)) return;
     const stands = barStands.get(i);
-    // The lane already says it (specs/decisions, "A band in a lane of its name draws no label").
+    // The lane already says it (specs/decisions, "Layers unseen, groups as systems").
     const laneId = d.layers.find((x) => x.id === l.id)?.lane;
     const inLane = d.lanes?.find((x) => x.id === laneId)?.label === l.label;
     const label = inLane ? undefined : l.label;
-    // A layer with no label draws no name (specs/decisions, "A layer with a look is drawn"), and its band has no head.
+    // A layer with no label draws no name (specs/decisions, "Layers unseen, groups as systems"), and its band has no head.
     if (label === undefined) {
       const labelX = contentLeft - BAND.padX + BAND.labelInset;
       bandLayers.set(i, { id: l.id, labelX, labelW: 0, bar: stands !== undefined });

@@ -87,7 +87,7 @@ export interface SceneBand {
   /** The layer's id. */
   id: string;
   rect: Rect;
-  /** Absent for a layer with no label (specs/decisions, "A layer with a look is drawn"). */
+  /** Absent for a layer with no label (specs/decisions, "Layers unseen, groups as systems"). */
   label?: PlacedText;
   /** A layer with no node, drawn as one bar that edges meet and may pass (specs/decisions, "A layer with no node as one bar"). */
   bar?: true;

@@ -74,7 +74,7 @@ export function removeEdge(d: Diagram, id: string): Applied {
   };
 }
 
-/** Gives a layer a look, which draws it (specs/decisions, "A layer with a look is drawn"). It names no node and no edge. */
+/** Gives a layer a look, which draws it (specs/decisions, "Layers unseen, groups as systems"). It names no node and no edge. */
 export function lookLayer(d: Diagram, id: string, look: LayerLook): Applied {
   return {
     diagram: { ...d, layers: d.layers.map((l) => (l.id === id ? { ...l, look } : l)) },

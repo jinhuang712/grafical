@@ -25,11 +25,11 @@ export interface Layer extends Own<"layer"> {
   id: string;
   /** Where its label sits, from 0 to 1 along its head (specs/decisions, "A region's label sits at a fraction of a side"). */
   labelAt?: number;
-  /** Its name, drawn only when the layer is drawn (specs/decisions, "A layer with a look is drawn"). */
+  /** Its name, drawn only when the layer is drawn (specs/decisions, "Layers unseen, groups as systems"). */
   label?: string;
   /** The lane this layer lies in, when lanes run as layers (specs/decisions, "Lanes run one way"). */
   lane?: string;
-  /** How the layer is drawn; a layer with a look is drawn though no edge ends at it. Absent: the layer is drawn only once an edge ends at it, a node with no node in it and a band with nodes (specs/decisions, "A layer with no node as one bar", "A layer with a look is drawn"). */
+  /** How the layer is drawn; a layer with a look is drawn though no edge ends at it. Absent: the layer is drawn only once an edge ends at it, a node with no node in it and a band with nodes (specs/decisions, "A layer with no node as one bar", "Layers unseen, groups as systems"). */
   look?: LayerLook;
   /** The styles it marks (specs/decisions, "Styles set spacing as CSS does, and a later style wins"). */
   style?: string[];

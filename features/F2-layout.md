@@ -62,7 +62,7 @@ A node sits in a layer, in an order. A layer only places, and is not drawn unles
 - A layer's label is optional.
   - It is drawn only with the layer: in a band's head, or in a bar.
   - A drawn layer with no label draws no name.
-  - A band without one has no head ([046. A layer's label is optional](../specs/decisions/046-a-layer-s-label-is-optional.md)).
+  - A band without one has no head ([003. Layers unseen, groups as systems](../specs/decisions/003-layers-unseen-groups-as-systems.md)).
 - `layer --split` moves the second half of a layer into a new layer below it.
   - Given a node, it moves the nodes from that node on.
 - A layer can be removed only when it is empty, and the edges that end at it go with it.
@@ -71,7 +71,7 @@ A node sits in a layer, in an order. A layer only places, and is not drawn unles
   - `band` draws it with the band's light fill and grey label.
   - Without a look, a layer is drawn only when an edge ends at it.
   - Then a layer with no node is drawn as a bar and a layer with nodes as a band.
-  - A layer with no node and a look is a bar and is checked as one ([045. A layer with a look is drawn](../specs/decisions/045-a-layer-with-a-look-is-drawn.md)).
+  - A layer with no node and a look is a bar and is checked as one ([003. Layers unseen, groups as systems](../specs/decisions/003-layers-unseen-groups-as-systems.md)).
   - An edge that passes it is refused as `bar-crossed` unless it may pass.
   - It may cross a group and is drawn over the frame, unless it would cover the group's title (`bar-in-group`).
 
@@ -85,8 +85,6 @@ A node sits in a layer, in an order. A layer only places, and is not drawn unles
 - **Why:**
   - [003. Layers unseen, groups as systems](../specs/decisions/003-layers-unseen-groups-as-systems.md)
   - [033. The agent states every order](../specs/decisions/033-the-agent-states-every-order.md)
-  - [045. A layer with a look is drawn](../specs/decisions/045-a-layer-with-a-look-is-drawn.md)
-  - [046. A layer's label is optional](../specs/decisions/046-a-layer-s-label-is-optional.md)
 
 **Stories:**
 

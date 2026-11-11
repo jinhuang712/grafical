@@ -28,7 +28,7 @@ export interface EndPlan {
   edges: Edge[];
   /** Container ends by edge id. */
   ends: Map<string, { from?: ContainerEnd; to?: ContainerEnd }>;
-  /** The layers drawn as bands: those an edge ends at, and those with a look (specs/decisions, "A layer with a look is drawn"). */
+  /** The layers drawn as bands: those an edge ends at, and those with a look (specs/decisions, "Layers unseen, groups as systems"). */
   bands: Set<string>;
   /** The bands with no node: each is drawn as one bar, and its ends stand in until placement. */
   bars: Set<string>;

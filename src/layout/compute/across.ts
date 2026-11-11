@@ -34,7 +34,7 @@ export function across(c: ReturnType<typeof forbidden>) {
   } = c;
   // A bar's label sits in the middle of it when no edge meets that stretch: 16 px clear of the
   // stand-ins of the edges that end at it, and of each edge that passes it, where the router ran it
-  // (specs/decisions, "A bar's name sits in its middle unless an edge passes there"). Else it takes
+  // (specs/decisions, "A layer with no node as one bar"). Else it takes
   // the first such stretch from the left. Failing that, left of the content and of those edges, and
   // the bar reaches it. No edge moves for it (specs/decisions, "A layer with no node as one bar",
   // "Unreadable is refused and costly is reported").

@@ -815,7 +815,7 @@ function checkTitles(
 /**
  * A bar runs over the groups it crosses, and covers no title: a group's title in a side strip runs the whole height of
  * the group, so a bar between its layers can meet it, and no title moves for a bar. The agent places the title elsewhere
- * or moves the layer (specs/decisions, "A bar may cross a group").
+ * or moves the layer (specs/decisions, "A layer with no node as one bar").
  */
 function checkBarsAcross(scene: Scene, out: Found[]): void {
   for (const b of scene.bands ?? []) {

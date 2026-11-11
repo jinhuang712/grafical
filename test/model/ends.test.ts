@@ -240,7 +240,7 @@ describe('a layer with no node as one bar (specs/decisions, "A layer with no nod
     });
   });
 
-  // A bar may cross a group's frame (specs/decisions, "A bar may cross a group"); only what it would cover is refused, by
+  // A bar may cross a group's frame (specs/decisions, "A layer with no node as one bar"); only what it would cover is refused, by
   // the layout's check.
   it("accepts a bar between the first and last layers of a group", () => {
     const d = ok(base, [
@@ -311,7 +311,7 @@ describe('a layer with no node as one bar (specs/decisions, "A layer with no nod
     expect(diffDiagrams(a, b)).toEqual([{ op: "layer.set", ids: ["gateway"], look: "band" }]);
   });
 
-  // specs/decisions, "A layer with a look is drawn".
+  // specs/decisions, "Layers unseen, groups as systems".
   it("checks a layer with no node and a look as a bar, though no edge ends at it", () => {
     const passing = ok(base, [
       { op: "edge.set", ids: ["driver-payments"], from: "driver", to: "payments" },

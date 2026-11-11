@@ -664,7 +664,7 @@ Every region carries its label, bars run across a group and stack, and a group m
   - A bar that would cover a group's title on its side refuses the write as `bar-in-group`.
   - A bar's name now sits in its middle unless an edge passes there.
   - Over 2,000 fuzz seeds the generator now keeps the bars inside groups it used to drop, and 2 are refused for a title on the side.
-  - Related: decision 078 "A bar may cross a group" · decision 122 "A bar's name sits in its middle unless an edge passes there".
+  - Related: decision 078 "A layer with no node as one bar" · decision 122 "A layer with no node as one bar".
 - ✅ Dashed group frames: A group may be drawn as a boundary with a dashed frame, as a C4 system boundary is (2026-11-11).
   - `group --set --type boundary` dashes the frame, and a group type of the diagram's own starts from `group` or `boundary`.
   - A type now keeps the sort of object it was made for, where a node type could be rebased onto an edge and break the file.

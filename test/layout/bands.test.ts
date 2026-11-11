@@ -164,7 +164,7 @@ edges:
   });
 });
 
-describe("a bar's name (specs/decisions, \"A bar's name sits in its middle unless an edge passes there\")", () => {
+describe('a bar\'s name (specs/decisions, "A layer with no node as one bar")', () => {
   const named = (edges: string, at = "") =>
     fromYaml(`grafical: 1
 title: bar name
@@ -215,7 +215,7 @@ ${edges}
   });
 });
 
-describe('a bar across a group (specs/decisions, "A bar may cross a group")', () => {
+describe('a bar across a group (specs/decisions, "A layer with no node as one bar")', () => {
   const across = (bar: string, edges: string) =>
     fromYaml(`grafical: 1
 title: across
@@ -296,7 +296,7 @@ ${edges}
   });
 });
 
-describe('a layer with a look (specs/decisions, "A layer with a look is drawn")', () => {
+describe('a layer with a look (specs/decisions, "Layers unseen, groups as systems")', () => {
   const layered = (core = "", bundle = "") =>
     fromYaml(`grafical: 1
 title: looks
@@ -371,7 +371,7 @@ edges:
   });
 });
 
-describe('a band in a lane of its name (specs/decisions, "A band in a lane of its name draws no label")', () => {
+describe('a band in a lane of its name (specs/decisions, "Layers unseen, groups as systems")', () => {
   const inLane = (lane: string) =>
     fromYaml(`grafical: 1
 title: lane
