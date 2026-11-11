@@ -88,18 +88,6 @@
 - found: the owner's talk on PHILOSOPHY and DESIGNS, 2026-11-12.
 - related: [072. A change keeps the structure and positions may shift](../specs/decisions/072-a-change-keeps-the-structure-and-positions-may-shift.md)
 
-### [P2][DISCUSSION] How the decisions are put in order
-
-- description:
-  - The owner finds the decisions a pile: a choice was often added where it came up.
-  - The folder holds 126 decisions made since 2026-10-11, and its index lists them in one flat run.
-  - One decision on where edges meet a node holds twenty dated steps with their measurements.
-  - The legend alone has seven decisions of one day.
-- created: 2026-11-12
-- status: HALT
-- found: the owner's talk on PHILOSOPHY and DESIGNS, 2026-11-12.
-- next: take it up once the talk on PHILOSOPHY and DESIGNS ends, since the decisions rest on both.
-
 ### [P2][DISCUSSION] How an agent comes to give a busy node its room
 
 - description:
