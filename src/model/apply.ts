@@ -3007,7 +3007,17 @@ function merged(
   return out;
 }
 
-/** Sorts of node or edge of the diagram's own: a change reaches every object of the sort. */
+/** The sort of object a built-in kind draws, or undefined for a name that is no kind. */
+function sortOfKind(kind: string): "node" | "edge" | undefined {
+  if ((NODE_KINDS as readonly string[]).includes(kind)) return "node";
+  if ((EDGE_KINDS as readonly string[]).includes(kind)) return "edge";
+  return undefined;
+}
+
+/**
+ * Sorts of node or edge of the diagram's own: a change reaches every object of the sort. A type keeps the sort of
+ * object it was made for, and only a node's type chooses a shape, so that no object ever changes its sort.
+ */
 const typeSet: Run<"type.set"> = (s, op, i) => {
   const d = s.d;
   for (const id of op.ids) {
@@ -3023,10 +3033,16 @@ const typeSet: Run<"type.set"> = (s, op, i) => {
       const up = others.find((y) => y.id === x);
       return up === undefined ? [x] : [x, ...chainOf(up.base)];
     };
-    const root = chainOf(type.base).at(-1) as string;
-    const known = [...NODE_KINDS, ...EDGE_KINDS] as readonly string[];
-    if (!known.includes(root) || chainOf(type.base).includes(id)) {
+    const sort = sortOfKind(chainOf(type.base).at(-1) as string);
+    if (sort === undefined || chainOf(type.base).includes(id)) {
       return [unknownType(d, type.base, i, [], "base")];
+    }
+    const was = now === undefined ? undefined : sortOfKind(chainOf(now.base).at(-1) as string);
+    if (was !== undefined && was !== sort) {
+      return [unknownType(d, type.base, i, was === "node" ? NODE_KINDS : EDGE_KINDS, "base")];
+    }
+    if (type.shape !== undefined && sort !== "node") {
+      return [{ code: "unknown-field", index: i, field: "shape", found: "shape", facts: {} }];
     }
     const at = list.findIndex((x) => x.id === id);
     if (at >= 0) list[at] = type;
