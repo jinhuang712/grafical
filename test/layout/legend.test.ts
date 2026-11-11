@@ -1,7 +1,6 @@
-// The legend (DESIGNS.md, "Looks are free, while shape and dash follow the type", specs/decisions, "A legend for widths
-// and marks", "The legend may explain a style's colors and a type's shape", "A legend runs as a grid by kind unless the
-// agent chooses across or down", "A legend sample is a small swatch beside the agent's words", "A legend sits beside the
-// title unless the agent puts it under the title or the picture"): what it draws and how its grid sits.
+// The legend (DESIGNS.md, "Looks are free, while shape and dash follow the type", specs/decisions, "The legend says
+// only what the agent named", "A legend is a grid beside the title unless the agent states otherwise"): what it draws
+// and how its grid sits.
 
 import { describe, expect, it } from "vitest";
 import type { OpError } from "../../src/errors.ts";

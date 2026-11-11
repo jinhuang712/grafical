@@ -77,7 +77,7 @@ export function markText(m: Mark): string | undefined {
   return "text" in m ? m.text : undefined;
 }
 
-/** What the legend names a mark by: its emoji or text, or its file's name (specs/decisions, "A legend for widths and marks"). */
+/** What the legend names a mark by: its emoji or text, or its file's name (specs/decisions, "The legend says only what the agent named"). */
 export function markName(m: Mark): string {
   return markText(m) ?? (m as { file: string }).file;
 }
@@ -115,7 +115,7 @@ export function isMarkFile(v: string): boolean {
   return /\.(svg|png)$/i.test(v);
 }
 
-/** Is this longer than any mark can be, so that no mark is named by it (specs/decisions, "A legend for widths and marks")? */
+/** Is this longer than any mark can be, so that no mark is named by it (specs/decisions, "The legend says only what the agent named")? */
 export function markNameTooLong(name: string): boolean {
   return !isMarkFile(name) && graphemes(name).length > MARK_TEXT_MAX;
 }

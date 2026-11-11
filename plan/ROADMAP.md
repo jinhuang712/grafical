@@ -715,7 +715,7 @@ An agent lays out its legend as a small diagram, and it can explain what a pictu
   - By default it sits beside the title with no frame, and the owner allowed the other places and a frame the same day.
   - The agent sets the whole legend on `diagram --set`, as the owner chose the same day.
   - Entries keep the order the agent gives them, and the file lists them by the sort of name they take.
-  - Related: decision 057 "A node may take a look of its own" · decision 123 "The legend may explain a style's colors and a type's shape" · decision 124 "A legend entry is named by the style or the type it explains" · decision 125 "A legend runs as a grid by kind unless the agent chooses across or down" · decision 126 "A legend sample is a small swatch beside the agent's words" · decision 127 "A legend sits beside the title unless the agent puts it under the title or the picture" · decision 128 "A legend's entries keep the order the agent gives them".
+  - Related: decision 057 "A node may take a look of its own" · decision 123 "The legend says only what the agent named" · decision 124 "The legend says only what the agent named" · decision 125 "A legend is a grid beside the title unless the agent states otherwise" · decision 126 "A legend is a grid beside the title unless the agent states otherwise" · decision 127 "A legend is a grid beside the title unless the agent states otherwise" · decision 128 "The legend says only what the agent named".
 - ✅ Build the legend: The design is built (2026-11-11).
   - ✅ Entries and the grid: names by style and type · lists in the file · the agent's order with `legend --move` · samples · the grid beside the title.
   - `bench diff` changed 2 of 19 fixtures in their legend alone and 0 of 2,000 fuzz seeds.
@@ -1071,7 +1071,7 @@ Every object and every label takes a look of its own.
 - ⬜ Looks of a legend entry: A legend entry takes a fill, a border and a color of its own.
   - The file holds one block for each entry.
   - The owner found the samples about right on 2026-11-11 and asked that one can be tuned, such as the pale frame of a boundary.
-  - Related: decision 129 "A legend entry may take a look of its own".
+  - Related: decision 129 "A legend is a grid beside the title unless the agent states otherwise".
 - ⬜ Marks on a group: A group carries a small mark as a node does.
 
 **Delivers:**

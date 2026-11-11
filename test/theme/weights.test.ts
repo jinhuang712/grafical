@@ -112,7 +112,7 @@ describe('edge weights (specs/decisions, "Edge weights")', () => {
     const d = ok(fx, [{ op: "edge.set", ids: [EDGE], weight: "heavy" }]);
     expect(layout(d, m).legend).toEqual([]);
     const named = ok(d, [{ op: "legend.set", ids: ["weight:heavy"], text: "critical" }]);
-    // Drawn at the width it stands for (specs/decisions, "A legend for widths and marks").
+    // Drawn at the width it stands for (specs/decisions, "The legend says only what the agent named").
     expect(layout(named, m).legend?.at(-1)).toMatchObject({
       id: "weight:heavy",
       sample: { width: 4 },

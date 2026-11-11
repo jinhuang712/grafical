@@ -9,8 +9,8 @@ import { arrowHead } from "./edge.ts";
 import { markShape } from "./mark.ts";
 
 /**
- * The outline of a node's shape in the small room of a legend sample (specs/decisions, "A legend sample is a small
- * swatch beside the agent's words"): the shape the kind draws on a node, as a box, a rounder box, a pill, a cylinder,
+ * The outline of a node's shape in the small room of a legend sample (specs/decisions, "A legend is a grid beside
+ * the title unless the agent states otherwise"): the shape the kind draws on a node, as a box, a rounder box, a pill, a cylinder,
  * a diamond, a small diamond, a dot or a ring.
  */
 function shapeSample(

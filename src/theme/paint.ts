@@ -47,7 +47,7 @@ export interface Paint {
     nodeSublabel: string;
     edgeLabel: string;
   };
-  /** The frame a legend may be drawn in (specs/decisions, "A legend sits beside the title unless the agent puts it under the title or the picture"). */
+  /** The frame a legend may be drawn in (specs/decisions, "A legend is a grid beside the title unless the agent states otherwise"). */
   legend: { fill: string; stroke: string };
   /** A system node behind its nodes (specs/decisions, "Layers unseen, groups as systems"). Layers are not drawn. */
   group: BoxPaint;

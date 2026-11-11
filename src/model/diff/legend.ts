@@ -6,8 +6,8 @@ import type { Ctx } from "./context.ts";
 export const entry = (e: { sort: LegendSort; id: string }) => entryId(e.sort, e.id);
 export function legendGoes(cx: Ctx): void {
   const { ops, bEntries, wanted } = cx;
-  // A legend entry that goes is removed before anything it names changes or goes (specs/decisions, "A legend entry is
-  // named by the style or the type it explains"); the entries that come or change are said once the types and styles
+  // A legend entry that goes is removed before anything it names changes or goes (specs/decisions, "The legend says
+  // only what the agent named"); the entries that come or change are said once the types and styles
   // are there.
   for (const e of bEntries) {
     if (!wanted.has(entry(e))) ops.push({ op: "legend.remove", ids: [entry(e)] });
@@ -16,8 +16,8 @@ export function legendGoes(cx: Ctx): void {
 
 export function legendSays(cx: Ctx): void {
   const { ops, bEntries, aEntries, wanted } = cx;
-  // The legend's words, and each list in the order the agent gave (specs/decisions, "A legend's entries keep the order the
-  // agent gives them"): a new entry goes last in its list, and each entry out of place moves to its own.
+  // The legend's words, and each list in the order the agent gave (specs/decisions, "The legend says only what the agent
+  // named"): a new entry goes last in its list, and each entry out of place moves to its own.
   const was = new Map(bEntries.map((e) => [entry(e), e.text]));
   for (const e of aEntries) {
     if (was.get(entry(e)) !== e.text) {

@@ -47,7 +47,6 @@ A key beside the title that says, in the agent's words, what the picture's color
 - **Design:** [11. Looks are free, while shape and dash follow the type](../DESIGNS.md#11-looks-are-free-while-shape-and-dash-follow-the-type)
 - **How it works:** [Text placement: the legend](../specs/labels.md#the-legend)
 - **Why:**
-  - [028. A legend for widths and marks](../specs/decisions/028-a-legend-for-widths-and-marks.md)
   - [034. The legend says only what the agent named](../specs/decisions/034-the-legend-says-only-what-the-agent-named.md)
 
 **Stories:**
@@ -87,13 +86,8 @@ A legend is a small diagram of its own, and a picture may have one or none.
 - The agent states these choices on the whole diagram, as it states where the title sits.
 
 - **Why:**
-  - [123. The legend may explain a style's colors and a type's shape](../specs/decisions/123-the-legend-may-explain-a-style-s-colors-and-a-type-s-shape.md)
-  - [124. A legend entry is named by the style or the type it explains](../specs/decisions/124-a-legend-entry-is-named-by-the-style-or-the-type-it-explains.md)
-  - [125. A legend runs as a grid by kind unless the agent chooses across or down](../specs/decisions/125-a-legend-runs-as-a-grid-by-kind-unless-the-agent-chooses-across-or-down.md)
-  - [126. A legend sample is a small swatch beside the agent's words](../specs/decisions/126-a-legend-sample-is-a-small-swatch-beside-the-agent-s-words.md)
-  - [127. A legend sits beside the title unless the agent puts it under the title or the picture](../specs/decisions/127-a-legend-sits-beside-the-title-unless-the-agent-puts-it-under-the-title-or-the-picture.md)
-  - [128. A legend's entries keep the order the agent gives them](../specs/decisions/128-a-legend-s-entries-keep-the-order-the-agent-gives-them.md)
-  - [129. A legend entry may take a look of its own](../specs/decisions/129-a-legend-entry-may-take-a-look-of-its-own.md)
+  - [034. The legend says only what the agent named](../specs/decisions/034-the-legend-says-only-what-the-agent-named.md)
+  - [125. A legend is a grid beside the title unless the agent states otherwise](../specs/decisions/125-a-legend-is-a-grid-beside-the-title-unless-the-agent-states-otherwise.md)
 
 ## F4.3: Built-in stylesheets
 

@@ -212,6 +212,4 @@ Across wraps there at the width of the drawing. In any place the agent may frame
 - [065. Unreadable is refused and costly is reported](decisions/065-unreadable-is-refused-and-costly-is-reported.md)
 - [076. A band in a lane of its name draws no label](decisions/076-a-band-in-a-lane-of-its-name-draws-no-label.md)
 - [122. A bar's name sits in its middle unless an edge passes there](decisions/122-a-bar-s-name-sits-in-its-middle-unless-an-edge-passes-there.md)
-- [125. A legend runs as a grid by kind unless the agent chooses across or down](decisions/125-a-legend-runs-as-a-grid-by-kind-unless-the-agent-chooses-across-or-down.md)
-- [126. A legend sample is a small swatch beside the agent's words](decisions/126-a-legend-sample-is-a-small-swatch-beside-the-agent-s-words.md)
-- [127. A legend sits beside the title unless the agent puts it under the title or the picture](decisions/127-a-legend-sits-beside-the-title-unless-the-agent-puts-it-under-the-title-or-the-picture.md)
+- [125. A legend is a grid beside the title unless the agent states otherwise](decisions/125-a-legend-is-a-grid-beside-the-title-unless-the-agent-states-otherwise.md)

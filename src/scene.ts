@@ -186,7 +186,7 @@ export interface SceneText {
 }
 
 /**
- * What a legend entry's sample draws (specs/decisions, "A legend sample is a small swatch beside the agent's words"):
+ * What a legend entry's sample draws (specs/decisions, "A legend is a grid beside the title unless the agent states otherwise"):
  * a short edge in its line, the outline of a node's shape, a small group frame, a swatch of a style's colors, or a mark.
  */
 export type LegendSample =
@@ -203,7 +203,7 @@ export type LegendSample =
   | { kind: "swatch"; fill: string; stroke: string; strokeWidth: number }
   | { kind: "mark"; mark: Mark };
 
-/** One entry of the legend: its address, its sample in a rect, and the agent's words beside it (specs/decisions, "A legend runs as a grid by kind unless the agent chooses across or down"). */
+/** One entry of the legend: its address, its sample in a rect, and the agent's words beside it (specs/decisions, "A legend is a grid beside the title unless the agent states otherwise"). */
 export interface SceneLegendItem {
   /** The entry's address, such as `type:async`. */
   id: string;
@@ -277,7 +277,7 @@ export interface Scene {
   note?: PlacedText;
   /** The edge styles the diagram uses, top right (DESIGNS.md, "Looks are free, while shape and dash follow the type"). Empty when it has no edges. */
   legend?: SceneLegendItem[];
-  /** The frame the legend is drawn in, when the agent asked for one (specs/decisions, "A legend sits beside the title unless the agent puts it under the title or the picture"). */
+  /** The frame the legend is drawn in, when the agent asked for one (specs/decisions, "A legend is a grid beside the title unless the agent states otherwise"). */
   legendFrame?: Rect;
   layers: SceneLayer[];
   /** System nodes, drawn behind nodes and edges (specs/decisions, "Layers unseen, groups as systems"). */

@@ -76,11 +76,11 @@ export interface Diagram extends Own<"diagram"> {
   types?: TypeDef[];
   /** Named looks, in creation order. Absent: none. */
   styles?: Style[];
-  /** The legend's words (specs/decisions, "A legend for widths and marks", "The legend says only what the agent named"). */
+  /** The legend's words (specs/decisions, "The legend says only what the agent named"). */
   legend?: Legend;
-  /** How the legend runs. Absent: a grid by kind (specs/decisions, "A legend runs as a grid by kind unless the agent chooses across or down"). */
+  /** How the legend runs. Absent: a grid by kind (specs/decisions, "A legend is a grid beside the title unless the agent states otherwise"). */
   legendRun?: Exclude<LegendRun, "grid">;
-  /** Where the legend sits. Absent: beside the title (specs/decisions, "A legend sits beside the title unless the agent puts it under the title or the picture"). */
+  /** Where the legend sits. Absent: beside the title (specs/decisions, "A legend is a grid beside the title unless the agent states otherwise"). */
   legendPlace?: Exclude<LegendPlace, "beside-title">;
   /** The legend is drawn in a light frame. Absent: no frame. */
   legendFrame?: true;

@@ -72,7 +72,7 @@ export interface DrawnGroup {
 
 /**
  * A style, a type, an edge width or a mark the picture draws, or a mark the diagram names, in the legend's grid order
- * (specs/decisions, "A legend for widths and marks", "The legend says only what the agent named").
+ * (specs/decisions, "The legend says only what the agent named").
  */
 export interface DrawnLegend {
   /** The entry's address: `style:<style>`, `type:<type>`, `weight:<level>` or `mark:<text>`. */

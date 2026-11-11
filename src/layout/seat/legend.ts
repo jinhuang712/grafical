@@ -1,7 +1,6 @@
-// The legend (specs/decisions, "The legend may explain a style's colors and a type's shape", "A legend entry is named by
-// the style or the type it explains", "A legend runs as a grid by kind unless the agent chooses across or down", "A legend
-// sample is a small swatch beside the agent's words", "A legend's entries keep the order the agent gives them"): which
-// entries the picture draws and what each sample looks like, then the grid they sit in. Pure.
+// The legend (specs/decisions, "The legend says only what the agent named", "A legend is a grid beside the title unless
+// the agent states otherwise"): which entries the picture draws and what each sample looks like, then the grid they sit
+// in. Pure.
 
 import { withFollowedWeights } from "../../model/like.ts";
 import type { Diagram } from "../../model/objects/diagram.ts";
@@ -38,7 +37,7 @@ export interface LegendEntry {
 /** An entry the agent named, which the legend draws. */
 export type Named = LegendEntry & { text: string };
 
-/** A mark at the small size, as the legend draws it (specs/decisions, "A legend for widths and marks"). */
+/** A mark at the small size, as the legend draws it (specs/decisions, "The legend says only what the agent named"). */
 function smallMark(mk: Mark): Mark {
   return typeof mk === "string" ? { text: mk, size: "s" } : { ...mk, size: "s" };
 }
@@ -244,8 +243,8 @@ const entryWidth = (e: Named, m: Measurer, T: TypeRamp) =>
   sampleWidth(e, m) + FRAME.legendLabelGap + m.measure(e.text, T.legend).width;
 
 /**
- * The legend's entries in rows (specs/decisions, "A legend runs as a grid by kind unless the agent chooses across or
- * down"). grid: a row for each kind of entry that has one, the k-th entry of every row starting at one x, each column as
+ * The legend's entries in rows (specs/decisions, "A legend is a grid beside the title unless the agent states
+ * otherwise"). grid: a row for each kind of entry that has one, the k-th entry of every row starting at one x, each column as
  * wide as its widest entry. across: the entries in one sequence, in the grid's order, in rows that wrap at `room` with no
  * columns lined up. down: one entry to a row. The rows are placed with their top left corner at (0, 0).
  */

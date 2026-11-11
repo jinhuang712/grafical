@@ -23,7 +23,7 @@ import { onePlace } from "./place.ts";
 import { badValue, type State, touch } from "./shared.ts";
 import { knownStyle, unknownStyle } from "./style.ts";
 
-/** A type or a style that goes takes its legend entry with it (specs/decisions, "A legend entry is named by the style or the type it explains"). */
+/** A type or a style that goes takes its legend entry with it (specs/decisions, "The legend says only what the agent named"). */
 export function unname(d: Diagram, sort: "type" | "style", id: string): void {
   const legend = withWords(d.legend, sort, id, undefined);
   if (legend === undefined) delete d.legend;
@@ -35,8 +35,8 @@ const legendAddress = (id: string, i: number): OpError =>
   badValue("id", id, ["type:<type>", "style:<style>", "weight:<level>", "mark:<text>"], i);
 
 /**
- * What an entry's name must be for the legend to name it (specs/decisions, "A legend entry is named by the style or the
- * type it explains"): a type or a style the diagram or its stylesheet has, a weight its stylesheet has, or a mark's name
+ * What an entry's name must be for the legend to name it (specs/decisions, "The legend says only what the agent
+ * named"): a type or a style the diagram or its stylesheet has, a weight its stylesheet has, or a mark's name
  * that a mark can have. The weight's key is as the legend writes it. An error names the address.
  */
 function legendName(
@@ -98,11 +98,10 @@ function legendName(
 }
 
 /**
- * Sets one legend entry's words, or without text takes them away, and with them the entry (specs/decisions, "A
- * legend for widths and marks", "The legend says only what the agent named"). The entry is named by its address,
- * `type:<type>`, `style:<style>`, `weight:<level>` or `mark:<text>`, and an error names the address. A new entry takes
- * the last place of its list, and new words keep an entry's place (specs/decisions, "A legend's entries keep the order
- * the agent gives them").
+ * Sets one legend entry's words, or without text takes them away, and with them the entry (specs/decisions, "The legend
+ * says only what the agent named"). The entry is named by its address, `type:<type>`, `style:<style>`, `weight:<level>`
+ * or `mark:<text>`, and an error names the address. A new entry takes the last place of its list, and new words keep an
+ * entry's place (specs/decisions, "The legend says only what the agent named").
  */
 export function setLegend(s: State, id: string, text: string | undefined, i: number): OpError[] {
   const at = parseEntryId(id);
@@ -123,7 +122,7 @@ function unknownLegend(id: string, i: number, field: string): OpError {
 
 /**
  * Puts legend entries in the order given within their list: first or last, or before or after another entry of the
- * list (specs/decisions, "A legend's entries keep the order the agent gives them", "Every region that has an order
+ * list (specs/decisions, "The legend says only what the agent named", "Every region that has an order
  * moves by the same four places"). One move holds the entries of one sort.
  */
 export function moveLegend(s: State, op: OpOf<"legend.move">, i: number): OpError[] {

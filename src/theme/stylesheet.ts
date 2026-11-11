@@ -92,7 +92,7 @@ export function attrsOf(sort: string, id: string | undefined): Record<string, At
         ),
       };
     }
-    // The legend also has a frame of its own (specs/decisions, "A legend sits beside the title unless the agent puts it under the title or the picture").
+    // The legend also has a frame of its own (specs/decisions, "A legend is a grid beside the title unless the agent states otherwise").
     if (id === "legend") {
       return {
         color: a("color", "paint", "text", id),

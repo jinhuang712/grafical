@@ -1,7 +1,5 @@
-// The legend's words (specs/decisions, "A legend for widths and marks", "The legend says only what the agent named",
-// "The legend may explain a style's colors and a type's shape", "A legend entry is named by the style or the type it
-// explains", "A legend's entries keep the order the agent gives them"): naming types, styles, widths and marks,
-// through the operation and the file.
+// The legend's words (specs/decisions, "The legend says only what the agent named"): naming types, styles, widths and
+// marks, through the operation and the file.
 
 import { describe, expect, it } from "vitest";
 import { drawing, drawingText } from "../../src/check/drawing.ts";
@@ -60,7 +58,7 @@ const weighted = ok(fx, [
   { op: "edge.set", ids: ["pipelines-postgres"], weight: "3" },
 ]);
 
-describe('the legend names edge widths (specs/decisions, "A legend for widths and marks")', () => {
+describe('the legend names edge widths (specs/decisions, "The legend says only what the agent named")', () => {
   it("widths it does not name have no entry", () => {
     expect(entries(weighted).filter((x) => x.id.startsWith("weight:"))).toEqual([]);
   });
@@ -149,7 +147,7 @@ const marked = ok(fx, [
 const markEntries = (d: Diagram) =>
   (layout(d, m).legend ?? []).filter((x) => x.sample.kind === "mark");
 
-describe('the legend names marks (specs/decisions, "A legend for widths and marks")', () => {
+describe('the legend names marks (specs/decisions, "The legend says only what the agent named")', () => {
   it("a mark is in the legend only once it is named, and once for each name", () => {
     expect(markEntries(marked)).toEqual([]);
     const d = ok(marked, [
@@ -193,7 +191,7 @@ describe('the legend names marks (specs/decisions, "A legend for widths and mark
   });
 });
 
-describe('an entry is named by what it explains (specs/decisions, "A legend entry is named by the style or the type it explains")', () => {
+describe('an entry is named by what it explains (specs/decisions, "The legend says only what the agent named")', () => {
   it("takes a type, built in or the diagram's own, and a style, the stylesheet's or the diagram's own", () => {
     const d = ok(fx, [
       { op: "type.set", ids: ["ledger"], base: "store", fill: "#ffeeaa" },

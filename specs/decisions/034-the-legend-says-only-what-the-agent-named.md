@@ -4,33 +4,43 @@ Decided: 2026-10-15
 
 ## The problem
 
-Decided by the owner on 2026-10-15, after a field study that redrew ten published and classic diagrams with grafical. The legend printed "call" on a flowchart, a state machine and two lane processes, and "related" on an org chart. Those are meanings the agent never stated, and they were wrong in all of those pictures. grafical never adds a fact the agent did not state.
+A legend that the engine fills states meanings nobody gave it. It printed "call" on a flowchart, a state machine and two lane processes and "related" on an org chart, and each was wrong. A legend that explains only lines also left a reader to guess what a color, a shape or a dashed frame means, and agents drew a key from plain nodes that each brought `lonely-node`.
 
 ## The choice
 
-- **An entry needs the agent's words.** An entry of any sort shows only when `legend --set` names it, as a mark's already did ("A legend for widths and marks").
+- An entry shows only when the agent names it and the picture draws what it explains.
   - A diagram that names nothing draws no legend.
-- **The agent sees what it left unnamed.** `show --drawn` prints a `legend` record for each entry the picture could draw, with `text=-` where the agent gave no words.
-  - A width's record also gives its `weight`, the word a `weight:` entry takes.
-  - Its pixels alone cannot name a `thick` edge.
-- **`--hide` is gone.** It left out an entry that had default words, and with none it did what naming nothing does.
-  - Chosen by the owner the same day, over keeping it.
-- Built on 2026-10-15.
-  - Eight fixtures lost their legend:
-    - catalog-sync and its grouped version.
-    - dense, photo sharing and nested.
-    - The two lane fixtures and tiny.
-  - Nothing else in their pictures moved.
-  - The flowchart and the state machine already named theirs.
+  - A name for something not drawn is kept, and its entry shows once it is drawn.
+- The agent gives the words, and the sample is drawn from what the entry explains.
+- The legend may explain every look a reader could ask the meaning of:
+  - the colors of a style
+  - the shape or the frame of a type
+  - the dash of a type of edge
+  - a width
+  - a mark
+- An entry is named by what the agent named: `style:<style>` · `type:<type>` · `weight:<level>` · `mark:<text>`.
+  - A line's dash is explained through the type of edge that draws it.
+  - Marks with the same name share one entry.
+- Entries keep the order the agent gave them, and `legend --move` changes it ("The agent states every order").
+- `show --drawn` lists each entry the picture could draw and the agent left unnamed.
 
 ## Not chosen
 
-- Keeping the default words: "call or read" and "message" and "optional" and "related" and "main path".
-  - They suit an architecture diagram but are wrong on a flowchart.
-  - They are the engine stating a meaning.
-- Default words per diagram type.
+- Default words such as "call or read" and "main path".
+  - They suit an architecture diagram and are wrong on a flowchart, and they are the engine stating a meaning.
+- Default words for each diagram type.
   - A type sets only the diagram's space ("An optional type sets the diagram's space").
+- Free entries that need not match what is drawn.
+  - The legend could then list what the picture does not draw.
+- Lines and widths only.
+  - Colors and shapes take any value, and a mark's meaning is what a reader cannot guess.
+- `style:` kept for a line's dash with a second word for a style.
+  - A dashed line would have two names.
+- An order by name or by width.
+  - It breaks an order the agent means, such as a status from good to bad.
+- A switch that hides an entry.
+  - Naming nothing already does that.
 
 ## Consequences
 
-A diagram that names nothing draws no legend, and `show --drawn` lists each entry the agent left unnamed.
+Two types drawn with the same dash take two entries with the same sample. A legend may hold many entries, so its form matters ("A legend is a grid beside the title unless the agent states otherwise"). A look the agent leaves unnamed stays unexplained, and grafical does not judge that.

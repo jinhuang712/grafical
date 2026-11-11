@@ -70,7 +70,7 @@ export const FRAME = {
   noteGap: 24,
   /** Least space between the title and the legend beside it. */
   legendGap: 48,
-  /** The width of a legend's sample: a short edge, a shape, a frame or a swatch (specs/decisions, "A legend sample is a small swatch beside the agent's words"). */
+  /** The width of a legend's sample: a short edge, a shape, a frame or a swatch (specs/decisions, "A legend is a grid beside the title unless the agent states otherwise"). */
   legendSampleW: 20,
   /** The height of a legend's sample. */
   legendSampleH: 14,
@@ -80,13 +80,13 @@ export const FRAME = {
   legendLid: 3,
   /** Space between a sample and its words. */
   legendLabelGap: 6,
-  /** Space between two columns of the legend, which line up across its rows (specs/decisions, "A legend runs as a grid by kind unless the agent chooses across or down"). */
+  /** Space between two columns of the legend, which line up across its rows (specs/decisions, "A legend is a grid beside the title unless the agent states otherwise"). */
   legendColumnGap: 18,
   /** Space between two rows of the legend. */
   legendRowGap: 8,
   /** Space between the subtitle (or the title) and a legend under it. */
   legendUnder: 14,
-  /** Room inside a legend's frame, on every side (specs/decisions, "A legend sits beside the title unless the agent puts it under the title or the picture"). */
+  /** Room inside a legend's frame, on every side (specs/decisions, "A legend is a grid beside the title unless the agent states otherwise"). */
   legendPad: 12,
   /** The corner radius of a legend's frame. */
   legendFrameRadius: 8,

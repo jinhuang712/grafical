@@ -78,9 +78,8 @@ export function frame(c: ReturnType<typeof across>) {
     ? legendEntries(d, theme.paint).filter((it): it is Named => it.text !== undefined)
     : [];
   const hasLegend = entries.length > 0;
-  // Where the legend sits, how it runs and whether it has a frame (specs/decisions, "A legend sits beside the title
-  // unless the agent puts it under the title or the picture", "A legend runs as a grid by kind unless the agent chooses
-  // across or down"). A legend that names nothing draws nothing, whatever its settings.
+  // Where the legend sits, how it runs and whether it has a frame (specs/decisions, "A legend is a grid beside the
+  // title unless the agent states otherwise"). A legend that names nothing draws nothing, whatever its settings.
   const place = d.legendPlace ?? "beside-title";
   const beside = hasLegend && place === "beside-title";
   const legendPad = hasLegend && d.legendFrame === true ? FRAME.legendPad : 0;

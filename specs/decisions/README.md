@@ -118,14 +118,7 @@ Only decisions in force are kept, and git keeps the rest. A decision that anothe
 - [025. Marks of any kind](025-marks-of-any-kind.md) (2026-10-13)
 - [026. Edge weights](026-edge-weights.md) (2026-10-13)
 - [034. The legend says only what the agent named](034-the-legend-says-only-what-the-agent-named.md) (2026-10-15)
-- [028. A legend for widths and marks](028-a-legend-for-widths-and-marks.md) (2026-10-14)
-- [123. The legend may explain a style's colors and a type's shape](123-the-legend-may-explain-a-style-s-colors-and-a-type-s-shape.md) (2026-11-11)
-- [124. A legend entry is named by the style or the type it explains](124-a-legend-entry-is-named-by-the-style-or-the-type-it-explains.md) (2026-11-11)
-- [128. A legend's entries keep the order the agent gives them](128-a-legend-s-entries-keep-the-order-the-agent-gives-them.md) (2026-11-11)
-- [125. A legend runs as a grid by kind unless the agent chooses across or down](125-a-legend-runs-as-a-grid-by-kind-unless-the-agent-chooses-across-or-down.md) (2026-11-11)
-- [126. A legend sample is a small swatch beside the agent's words](126-a-legend-sample-is-a-small-swatch-beside-the-agent-s-words.md) (2026-11-11)
-- [127. A legend sits beside the title unless the agent puts it under the title or the picture](127-a-legend-sits-beside-the-title-unless-the-agent-puts-it-under-the-title-or-the-picture.md) (2026-11-11)
-- [129. A legend entry may take a look of its own](129-a-legend-entry-may-take-a-look-of-its-own.md) (2026-11-11)
+- [125. A legend is a grid beside the title unless the agent states otherwise](125-a-legend-is-a-grid-beside-the-title-unless-the-agent-states-otherwise.md) (2026-11-11)
 
 ## Answers
 

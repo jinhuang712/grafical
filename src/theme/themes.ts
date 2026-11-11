@@ -148,7 +148,7 @@ export function unknownStyles(d: Diagram, index = 0): OpError[] {
       });
     }
   }
-  // A style the legend explains must be there too (specs/decisions, "A legend entry is named by the style or the type it explains").
+  // A style the legend explains must be there too (specs/decisions, "The legend says only what the agent named").
   for (const { id } of d.legend?.styles ?? []) {
     if (known.has(id)) continue;
     errors.push({
@@ -190,7 +190,7 @@ export function parseStylesheet(text: string, ref: string): Theme | OpError[] {
 
 /**
  * An error for each edge weight, and each width the legend names, that is a level the
- * diagram's stylesheet lacks (specs/decisions, "Edge weights", "A legend for widths and marks").
+ * diagram's stylesheet lacks (specs/decisions, "Edge weights", "The legend says only what the agent named").
  * Run after the stylesheet is provided, because the file is read before its stylesheet.
  */
 export function unknownWeights(d: Diagram, index = 0): OpError[] {
@@ -207,7 +207,7 @@ export function unknownWeights(d: Diagram, index = 0): OpError[] {
       facts: { edge: e.id, near: closest(e.weight, allowed), allowed },
     });
   });
-  // The legend may name a level only the stylesheet has (specs/decisions, "A legend for widths and marks").
+  // The legend may name a level only the stylesheet has (specs/decisions, "The legend says only what the agent named").
   for (const { id: key } of d.legend?.weights ?? []) {
     if (!WEIGHT_LEVEL.test(key) || key === "thin" || edgeWidth({ weight: key }, P) !== undefined) {
       continue;

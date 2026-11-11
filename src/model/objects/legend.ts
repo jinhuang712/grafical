@@ -20,7 +20,7 @@ export interface LegendWords {
   text: string;
 }
 
-/** The sorts of name a legend holds, each with the key of its list, in the order the file holds them (specs/decisions, "The legend may explain a style's colors and a type's shape"). */
+/** The sorts of name a legend holds, each with the key of its list, in the order the file holds them (specs/decisions, "The legend says only what the agent named"). */
 export const LEGEND_LISTS = {
   type: "types",
   style: "styles",
@@ -30,23 +30,22 @@ export const LEGEND_LISTS = {
 export type LegendSort = keyof typeof LEGEND_LISTS;
 
 /**
- * The legend's words (specs/decisions, "A legend for widths and marks", "The legend may explain a style's colors and a
- * type's shape"): one list for each sort of name, each in the order the agent gave (specs/decisions, "A legend's entries
- * keep the order the agent gives them"). A weight is named by its level or, for a width in pixels, by its number written
- * as a string; a mark by its name. What is not named has no entry (specs/decisions, "The legend says only what the agent
- * named").
+ * The legend's words (specs/decisions, "The legend says only what the agent named"): one list for each sort of name,
+ * each in the order the agent gave (specs/decisions, "The legend says only what the agent named"). A weight is named by
+ * its level or, for a width in pixels, by its number written as a string; a mark by its name. What is not named has no
+ * entry (specs/decisions, "The legend says only what the agent named").
  */
 export type Legend = { [S in LegendSort as (typeof LEGEND_LISTS)[S]]?: LegendWords[] };
 
-/** How a legend's entries run (specs/decisions, "A legend runs as a grid by kind unless the agent chooses across or down"). */
+/** How a legend's entries run (specs/decisions, "A legend is a grid beside the title unless the agent states otherwise"). */
 export const LEGEND_RUNS = ["grid", "across", "down"] as const;
 export type LegendRun = (typeof LEGEND_RUNS)[number];
 
-/** Where a legend sits (specs/decisions, "A legend sits beside the title unless the agent puts it under the title or the picture"). */
+/** Where a legend sits (specs/decisions, "A legend is a grid beside the title unless the agent states otherwise"). */
 export const LEGEND_PLACES = ["beside-title", "under-title", "under-picture"] as const;
 export type LegendPlace = (typeof LEGEND_PLACES)[number];
 
-/** How the legend names an edge's weight: its level, or its width in pixels as text (specs/decisions, "A legend for widths and marks"). */
+/** How the legend names an edge's weight: its level, or its width in pixels as text (specs/decisions, "The legend says only what the agent named"). */
 export function weightKey(w: string | number): string {
   return typeof w === "number" ? String(w) : w;
 }
@@ -58,11 +57,11 @@ const entryWords = text;
 export const legendList = (key: z.ZodType<string>) =>
   z.array(z.strictObject({ id: key, text: entryWords }));
 
-/** A width in pixels, written as a legend's key (specs/decisions, "A legend for widths and marks"). */
+/** A width in pixels, written as a legend's key (specs/decisions, "The legend says only what the agent named"). */
 export const WIDTH_KEY = /^[0-9]+(\.[0-9]+)?$/;
 
 /**
- * What a legend may name as a weight (specs/decisions, "A legend for widths and marks"): a level other than thin, or a width in
+ * What a legend may name as a weight (specs/decisions, "The legend says only what the agent named"): a level other than thin, or a width in
  * pixels within the limits. Returns the facts of a refusal, or undefined. `levels` are
  * the levels the stylesheet has; whether a level exists is checked once it is read.
  */
@@ -144,9 +143,8 @@ export function checkLegend(d: Diagram, index: number): OpError[] {
   return errors;
 }
 
-// The legend's entries (specs/decisions, "The legend may explain a style's colors and a type's shape", "A legend entry
-// is named by the style or the type it explains", "A legend's entries keep the order the agent gives them"): each is
-// named by its address, such as `type:async`, and sits in the list of its sort, in the order it was first named. Pure.
+// The legend's entries (specs/decisions, "The legend says only what the agent named"): each is named by its address,
+// such as `type:async`, and sits in the list of its sort, in the order it was first named. Pure.
 
 /** The sorts, in the order the file holds their lists. */
 export const LEGEND_SORTS = Object.keys(LEGEND_LISTS) as LegendSort[];
