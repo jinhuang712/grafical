@@ -58,7 +58,8 @@ Where drawing would hide something a reader needs, the write is refused as a def
   - It names the target and the edges and nodes in the way.
   - Its `next` is `node --move` · `note --set` · `note --remove`.
 - A group's label that an edge comes near is `title-blocked`, naming the group and the edges.
-  - So is a column's heading, naming the column and the edges, with `next` as `node --move` · `edge --remove` · `column --set` · `label --set`.
+  - A column's heading is too, and the refusal names the column and the edges.
+  - Its `next` is `node --move` · `edge --remove` · `column --set` · `label --set`.
   - It also lists as `clear` the other places where no edge would come near, each found by laying the diagram out again.
   - Checking whether the file already had the problem leaves `clear` out, since each place takes a layout.
   - Its `next` is `node --move` · `edge --remove` · `label --set`.
@@ -93,7 +94,7 @@ The counts record is one line of facts with no threshold, so that the agent can 
 
 - `bent`: the edges with more than two bends.
 - `passing`: the edges with a vertical run in a layer strictly between their ends' layers, within that layer's height and between its outermost nodes.
-  - A bar, a layer with no node, does not count, since an edge passes one only when the agent lets it with `--pass on`.
+  - A bar does not count, since an edge passes a bar only when the agent lets it with `--pass on`.
 - `across`: the edges with a run through the frame of a group that holds neither end.
   - A group holds an end that is the group or a member, or that lies inside its frame.
   - An edge counts once, however many groups it crosses.

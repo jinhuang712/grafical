@@ -449,7 +449,7 @@ An entry is named `style:<line>` for `solid` · `dashed` · `dotted` · `plain`,
 
 | Flag | Means | Default |
 |---|---|---|
-| `--base <base>` | the type it starts from, which fixes the sort of object it is for, required for a new type | — |
+| `--base <base>` | the type it starts from and the sort it is for, required for a new type | — |
 | `--shape <shape>` | a node type's: `box` · `round` · `pill` · `cylinder` · `diamond` · `small-diamond` · `dot` · `ring` | — |
 | `--fill <color>` · `--border <color>` · `--border-width <n>` · `--color <color>` | its look | its base's |
 

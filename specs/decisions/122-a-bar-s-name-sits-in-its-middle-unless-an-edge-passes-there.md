@@ -9,7 +9,7 @@ A bar's name sat at its left, as the names of groups, bands and walls do ("A lay
 ## The choice
 
 - A bar's name sits in the middle of the bar.
-- When an edge comes near the middle, it takes the first stretch of the bar, from the left, that no edge comes near, as before.
+- An edge near the middle sends it to the first stretch from the left that no edge comes near, as before.
 - A fraction the agent states still places it, and an edge through it is still refused.
 
 ## Not chosen

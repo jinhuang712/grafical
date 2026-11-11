@@ -597,7 +597,7 @@ Every region carries its label, bars run across a group and stack, and a group m
   - An edge near a heading is `title-blocked`, whose sentence now names a region's title.
   - Notes and step badges keep clear of the headings, and the checker finds any text on one.
   - No fixture and no fuzz seed has a heading, so none moved.
-  - The owner compared four ways to tie a heading to its column and kept the text alone, and the dashed line between columns went to CP6.8.
+  - The owner compared four ways to tie a heading to its column and kept the text alone, and the dashed line between columns went to CP6.8: More on nodes and containers.
 - ✅ Bars across groups: A bar crosses a group's frame and overlaps no node or label (2026-11-11).
   - The owner picked from three drawings: the bar runs over the group, whole across the picture.
   - A bar that would cover a group's title on its side refuses the write as `bar-in-group`.
@@ -610,7 +610,8 @@ Every region carries its label, bars run across a group and stack, and a group m
   - Only the drawing of a typed group changed, so no fixture and no fuzz seed moved.
   - Related: decision 119 "A group takes a type, and `boundary` draws a dashed frame".
 - ✅ Stacked bars: Bars in neighbouring layers stack one above another, such as one bar for each topic of a message bus (2026-11-11).
-  - Two reflections of agents asked for it, and bars in neighbouring layers already drew it, so only the help gained a line.
+  - Two reflections of agents asked for it.
+  - Bars in neighbouring layers already drew it, so only the help gained a line.
   - An edge let past a bar with `--pass on` no longer brings `passing-layer`, since the edge already says it passes.
   - The fixture order-bus draws two topics and six edges with no crossing and no bend.
   - The owner kept bars apart by a gutter on 2026-11-11, and bars drawn as the tracks of one bus wait for a real picture that needs them.
@@ -627,7 +628,7 @@ Every region carries its label, bars run across a group and stack, and a group m
 
 - **Constraints**
   - [R1: Stability](GOALS.md#r1-stability): ✅ 2026-11-11, the stability tests passed.
-  - [R2: Mechanical defects](GOALS.md#r2-mechanical-defects): ✅ 2026-11-11, the geometry check found none in the 19 fixtures and in 7 pictures of headings, boundaries and bars across groups.
+  - [R2: Mechanical defects](GOALS.md#r2-mechanical-defects): ✅ 2026-11-11, the geometry check found none in the 19 fixtures and in 7 pictures of the new regions.
 
 ### CP2.7: The legend
 

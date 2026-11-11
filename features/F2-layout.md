@@ -73,7 +73,7 @@ A node sits in a layer, in an order. A layer only places, and is not drawn unles
   - Then a layer with no node is drawn as a bar and a layer with nodes as a band.
   - A layer with no node and a look is a bar and is checked as one ([045. A layer with a look is drawn](../specs/decisions/045-a-layer-with-a-look-is-drawn.md)).
   - An edge that passes it is refused as `bar-crossed` unless it may pass.
-  - It may cross a group, drawn over the group's frame, unless it would cover the group's title (`bar-in-group`).
+  - It may cross a group and is drawn over the frame, unless it would cover the group's title (`bar-in-group`).
 
 - **Stance:** [What may the agent set?](../PHILOSOPHY.md#what-may-the-agent-set)
 - **Design:**

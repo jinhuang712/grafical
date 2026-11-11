@@ -362,7 +362,7 @@ One arrow can point at a whole system instead of each of its parts.
   - An end that shares a layer with a group must sit right beside it there (`edge-blocked`).
   - An edge between two layers with no node is refused (`bar-to-bar`).
 - A bar may run across a group, drawn over the group's frame and whole across the picture.
-  - One that would cover the group's title, placed on a side, refuses the write as `bar-in-group`.
+  - One that would cover a title on the group's side refuses the write as `bar-in-group`.
 - Two lanes are never the two ends of one edge (`lane-to-lane`).
 - Removing a group or a lane removes the edges that end at it.
 - Bars in neighbouring layers stack one above another, such as one bar for each topic of a message bus.

@@ -71,8 +71,9 @@ order  node  edge  label  mark  note  legend
 
 A type says what a sort of thing looks like, and an object says which one it is and where it sits.
 
-- A type may inherit from another with `base`, and a type is for one sort of object: a node, an edge or a group.
-- A built-in type is named as any other, such as `@service`, `@call` or `@boundary`.
+- A type may inherit from another with `base`.
+- A type is for one sort of object: a node · an edge · a group.
+- A built-in type is named as any other: `@service` · `@call` · `@boundary`.
 - A change to a type changes every object of that type.
 - An object may override what its type holds, except its shape.
 

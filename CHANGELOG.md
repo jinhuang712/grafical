@@ -21,13 +21,15 @@ grafical has not been released; the first release will be 0.1.0, and it holds wh
 - grafical places every node, routes every edge through the gaps and draws the picture again after every change.
 - A change keeps every fact it does not name.
 - Containers gather nodes:
-  - Groups nest, and a group of the type `boundary` draws a dashed frame, as a C4 system boundary does.
+  - Groups nest.
+  - A group of the type `boundary` draws a dashed frame as a C4 system boundary does.
   - Lanes say who owns what.
   - Walls keep edges apart.
   - Notes sit on a node, an edge or a group.
 - An edge may take: a side · a weight · a step's number · arrowheads at both ends · a label that sits on it.
 - A column may carry a heading above the first layer, such as a quarter.
-- A layer with no node is drawn as a bar such as a gateway, and bars in neighbouring layers stack, such as one for each topic of a message bus.
+- A layer with no node is drawn as a bar such as a gateway.
+- Bars in neighbouring layers stack, such as one for each topic of a message bus.
 - A bar's name sits in its middle, or further left when an edge passes there.
 - A bar may run across a group, such as one message bus that several teams use.
 - A node may grow wider or taller by a multiple such as 1.5, and a style may set it for many nodes at once.
