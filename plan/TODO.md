@@ -2,6 +2,16 @@
 
 ## ongoing
 
+### [P2][ISSUE] An edge meets a bar off the line of its other end
+
+- description: Decision 038 says each edge meets a bar straight past its other end, and two edges in the fixture order-bus do not. With the consumers in the order Mailer · Analytics · Ledger, the edge from Payments meets the lower bar 32 px right of its port. The edge from the upper bar leaves it 48 px right of its port on Analytics. The two jog in the gutter between the bars and cross, where two straight edges would not. The order Mailer · Ledger · Analytics draws every edge straight.
+- created: 2026-11-11
+- status: OPEN
+- found: trying stacked bars for CP2.6: Regions, 2026-11-11.
+- evidence: [bar-end-off-line.png](evidence/bar-end-off-line.png), drawn from the fixture order-bus after `node --move mail,stats,ledger --first`.
+- next: the owner says whether the router keeps the decision here or the decision changes.
+- related: [038. A layer with no node as one bar](../specs/decisions/038-a-layer-with-no-node-as-one-bar.md)
+
 ### [P2][DISCUSSION] Whether symmetry and even space fit the stance on taste
 
 - description: The goal A picture reads at a glance asks the owner to read symmetry and even space from a picture. PHILOSOPHY holds that no score settles a picture for everyone and that grafical does not supply the taste. Whether a small model can see these faults is not measured.
