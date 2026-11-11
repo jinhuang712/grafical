@@ -243,6 +243,12 @@ describe('guides (specs/decisions, "Help for the tool, guides for best practice"
       for (const line of text.split("\n")) expect(line.length, line).toBeLessThanOrEqual(80);
   });
 
+  it("names a command as it is typed, its verb a flag", () => {
+    // A guide is printed as it is written, so `group set` there would name a command that does not exist.
+    const bare = new RegExp(`\\b(${OP_NAMES.map((n) => n.replace(".", " ")).join("|")})\\b`);
+    for (const [name, g] of Object.entries(GUIDES)) expect(g.text, name).not.toMatch(bare);
+  });
+
   it("finds a guide by another name for its kind, and refuses a name that is none", () => {
     expect(run("guide", "cloud").out).toBe(`${GUIDES.infrastructure?.text}\n`);
     const r = run("guide", "flowchat");
