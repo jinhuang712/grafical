@@ -649,8 +649,9 @@ An agent lays out its legend as a small diagram, and it can explain what a pictu
   - The entries run as a grid by kind unless the agent chooses across or down, as the owner allowed the same day.
   - A sample is a small swatch beside the agent's words, as the owner chose the same day from two rounds of drawings.
   - The owner kept the columns of the grid lined up, since rows that flow read messy.
-  - Next: where the legend sits and whether it has a frame.
-  - Related: decision 057 "A node may take a look of its own" · decision 123 "The legend may explain a style's colors and a type's shape" · decision 124 "A legend entry is named by the style or the type it explains" · decision 125 "A legend runs as a grid by kind unless the agent chooses across or down" · decision 126 "A legend sample is a small swatch beside the agent's words".
+  - By default it sits beside the title with no frame, and the owner allowed the other places and a frame the same day.
+  - Next: how the agent states these choices on the command line.
+  - Related: decision 057 "A node may take a look of its own" · decision 123 "The legend may explain a style's colors and a type's shape" · decision 124 "A legend entry is named by the style or the type it explains" · decision 125 "A legend runs as a grid by kind unless the agent chooses across or down" · decision 126 "A legend sample is a small swatch beside the agent's words" · decision 127 "A legend sits beside the title unless the agent puts it under the title or the picture".
 - ⬜ Build the legend: The design is built.
 
 **Delivers:**

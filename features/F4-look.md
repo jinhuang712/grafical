@@ -75,13 +75,18 @@ A legend is a small diagram of its own, and a picture may have one or none.
   - a color as a swatch in the style's fill and border
   - a shape or a frame as the type's outline
   - a line as a short edge
-- Where the legend sits and whether it has a frame are not designed yet.
+- It sits beside the title with no frame, unless the agent chooses otherwise:
+  - under the title and the subtitle, above the picture
+  - under the picture, as a key after it
+  - in a light frame of its own, in any place
+- How the agent states these choices is not designed yet.
 
 - **Why:**
   - [123. The legend may explain a style's colors and a type's shape](../specs/decisions/123-the-legend-may-explain-a-style-s-colors-and-a-type-s-shape.md)
   - [124. A legend entry is named by the style or the type it explains](../specs/decisions/124-a-legend-entry-is-named-by-the-style-or-the-type-it-explains.md)
   - [125. A legend runs as a grid by kind unless the agent chooses across or down](../specs/decisions/125-a-legend-runs-as-a-grid-by-kind-unless-the-agent-chooses-across-or-down.md)
   - [126. A legend sample is a small swatch beside the agent's words](../specs/decisions/126-a-legend-sample-is-a-small-swatch-beside-the-agent-s-words.md)
+  - [127. A legend sits beside the title unless the agent puts it under the title or the picture](../specs/decisions/127-a-legend-sits-beside-the-title-unless-the-agent-puts-it-under-the-title-or-the-picture.md)
 
 ## F4.3: Built-in stylesheets
 
