@@ -30,4 +30,4 @@ Nothing said where the engine's work ends. The stance gave the engine the dirty 
 
 ## Consequences
 
-The habit is a bet. No saved draft shows an agent giving a busy node room, no warning names such a node and room is set as a number of pixels. The staircase of "Who chose is punished" is the agent's to clear.
+The habit is a bet. No saved draft shows an agent giving a busy node room, no warning names such a node and room is set as a number of pixels. The staircase of a busy node's edges is the agent's to clear.

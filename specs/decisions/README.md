@@ -25,8 +25,6 @@ Only decisions in force are kept, and git keeps the rest. A decision that anothe
 - [008. Defects owned by who can fix them](008-defects-owned-by-who-can-fix-them.md) (2026-10-11)
 - [065. Unreadable is refused and costly is reported](065-unreadable-is-refused-and-costly-is-reported.md) (2026-10-16)
 - [121. A warning states a measured condition and judges nothing](121-a-warning-states-a-measured-condition-and-judges-nothing.md) (2026-11-11)
-- [060. A bent edge is reported and never refused](060-a-bent-edge-is-reported-and-never-refused.md) (2026-10-16)
-- [075. A node beside its neighbours is a warning](075-a-node-beside-its-neighbours-is-a-warning.md) (2026-11-06)
 - [050. An edge from every node of a group is a warning](050-an-edge-from-every-node-of-a-group-is-a-warning.md) (2026-10-19)
 - [118. An edge that meets a corner mark refuses the write](118-an-edge-that-meets-a-corner-mark-refuses-the-write.md) (2026-11-11)
 

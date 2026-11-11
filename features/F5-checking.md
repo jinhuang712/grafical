@@ -173,7 +173,7 @@ A write prints a warning block for each measured condition the picture now holds
 - It holds for a node placed in a layer or by steps.
 - Detail: `node` · `nodes`.
 
-- **Why:** [075. A node beside its neighbours is a warning](../specs/decisions/075-a-node-beside-its-neighbours-is-a-warning.md)
+- **Why:** [032. Who chose is punished](../specs/decisions/032-who-chose-is-punished.md)
 
 ## F5.4: Check
 

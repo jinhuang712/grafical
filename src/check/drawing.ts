@@ -121,7 +121,7 @@ export interface Counts {
   /** Every point where two edges cross. */
   crossings: number;
   bends: number;
-  /** Edges with more than two bends (specs/decisions, "A bent edge is reported and never refused"). */
+  /** Edges with more than two bends (specs/decisions, "Who chose is punished"). */
   bent: number;
   /** The length of every edge together. */
   length: number;
@@ -441,7 +441,7 @@ export function drawing(facts: Diagram, scene: Scene): Drawing {
   };
 }
 
-/** The edges drawn with more than two bends (specs/decisions, "A bent edge is reported and never refused"), in drawing order. */
+/** The edges drawn with more than two bends (specs/decisions, "Who chose is punished"), in drawing order. */
 export function bentEdges(drawnAll: DrawnEdge[]): DrawnEdge[] {
   return drawnAll.filter((l) => l.bends > MAX_BENDS);
 }

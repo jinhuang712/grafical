@@ -157,7 +157,7 @@ An edge from a node to itself loops through the gutter below the node. Its two e
 - [019. Edges meet any side](decisions/019-edges-meet-any-side.md)
 - [023. Fan-outs of three bundle](decisions/023-fan-outs-of-three-bundle.md)
 - [090. A bundle splits at one knot](decisions/090-a-bundle-splits-at-one-knot.md)
-- [060. A bent edge is reported and never refused](decisions/060-a-bent-edge-is-reported-and-never-refused.md)
+- [032. Who chose is punished](decisions/032-who-chose-is-punished.md)
 - [061. An edge never moves for its label](decisions/061-an-edge-never-moves-for-its-label.md)
 - [095. A good route is one the eye can follow](decisions/095-a-good-route-is-one-the-eye-can-follow.md)
 - [096. An edge is steered by facts and never by coordinates](decisions/096-an-edge-is-steered-by-facts-and-never-by-coordinates.md)

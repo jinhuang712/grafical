@@ -288,8 +288,8 @@ describe('the counts in place of hints (specs/decisions, "Records over prose")',
     );
     expect(out).toContain(`<problems>\n${bent}\n</problems>\n`);
     expect(out).not.toMatch(/^(hint|lines):/m);
-    // A write that leaves it as it is says only that it is still there (specs/decisions, "A bent edge is reported and
-    // never refused").
+    // A write that leaves it as it is says only that it is still there (specs/decisions, "Who chose is
+    // punished").
     expect(run("diagram", "set", photos(), "--subtitle", "Uploads").out).toBe(
       "WRITTEN\n<changes>\n  CHANGED diagram fields=subtitle\n</changes>\n<warnings>\n  new=0 cleared=0 total=1\n</warnings>\n",
     );

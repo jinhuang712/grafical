@@ -44,7 +44,7 @@ function diagram(store: DiagramNode, low: DiagramNode[] = []): Diagram {
 const asides = (d: Diagram) =>
   warningsOf(drawing(d, layout(d, m)), d).filter((w) => w.code === "node-aside");
 
-describe('a node beside every node it connects to (specs/decisions, "A node beside its neighbours is a warning")', () => {
+describe('a node beside every node it connects to (specs/decisions, "Who chose is punished")', () => {
   it("warns and never fails the write when the agent placed it there by steps", () => {
     const aside = diagram(makeNode("db", { kind: "store", from: "b", down: 1, right: 1 }));
     expect(asideNodes(layout(aside, m))).toEqual([{ node: "db", users: ["a", "b"] }]);

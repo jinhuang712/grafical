@@ -261,7 +261,7 @@ export type UsageCode = (typeof USAGE_CODES)[number];
  * The codes of a warning: written, exit 0, and a measured condition (specs/decisions, "Refusals say what happened and which
  * commands can change it", "An answer says what happened, and a write reports only what it changed"), in the order they
  * print: an edge with more than two
- * bends (specs/decisions, "A bent edge is reported and never refused"), the places the counts passing, across, tight and crowded count
+ * bends (specs/decisions, "Who chose is punished"), the places the counts passing, across, tight and crowded count
  * (specs/decisions, "Composition counts"), a node no edge reaches, an edge alike from every node of a group to one end (specs/decisions,
  * "An edge from every node of a group is a warning"), and two edges that cross.
  */
