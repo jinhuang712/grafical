@@ -2,12 +2,14 @@ import { z } from "zod";
 import type { OpError } from "../../errors.ts";
 import { WEIGHT_LEVEL, WEIGHT_MAX, WEIGHT_MIN } from "../../theme/paint.ts";
 import { nodeId, STEP_NUMBER, styleNames, text, WEIGHT } from "../fields.ts";
+import { type Read, styles, take, value } from "../file/read.ts";
+import { block, flag, marks, num, opt, ref } from "../file/write.ts";
 import type { Diagram } from "./diagram.ts";
 import type { LabelAlign } from "./label.ts";
-import { LABEL_ALIGNS } from "./label.ts";
+import { LABEL_ALIGNS, named } from "./label.ts";
 import { everyNode } from "./node.ts";
 import type { Own } from "./style.ts";
-import { copyOwn, ownFields } from "./style.ts";
+import { copyOwn, own, ownAttrs, ownFields, takeOwn } from "./style.ts";
 
 export const EDGE_KINDS = ["call", "async", "data", "link", "optional"] as const;
 export type EdgeKind = (typeof EDGE_KINDS)[number];
@@ -214,4 +216,93 @@ export function pruneSteer(d: Diagram): string[] {
     }
   }
   return gone;
+}
+
+export const EDGE_ATTRS = [
+  "from",
+  "to",
+  "type",
+  "out",
+  "in",
+  "weight",
+  "both",
+  "pass",
+  "number",
+  "via",
+  "straight",
+  "with",
+  "bend-at",
+  "stretch",
+  "like",
+  "style",
+  ...ownAttrs("edge"),
+];
+
+export function writeEdges(d: Diagram): string[] {
+  return d.edges.map((e) =>
+    block("edge", e.id, [
+      ["from", ref(e.from)],
+      ["to", ref(e.to)],
+      ["type", ref(e.type ?? e.kind)],
+      ["out", e.out],
+      ["in", e.in],
+      ["weight", e.weight === undefined ? undefined : String(e.weight)],
+      ["both", flag(e.both)],
+      ["pass", flag(e.pass)],
+      ["number", num(e.step)],
+      ["via", e.via === undefined ? undefined : `${ref(e.via.object)} ${e.via.side}`],
+      ["straight", flag(e.straight)],
+      ["with", opt(e.with)],
+      ["bend-at", num(e.bendAt)],
+      ["stretch", num(e.stretch)],
+      ...own("edge", e),
+      ["like", opt(e.like)],
+      ["style", marks(e.style)],
+    ]),
+  );
+}
+
+export function readEdges(r: Read): Record<string, unknown>[] {
+  return r.of("edge").map((b) => {
+    const o: Record<string, unknown> = { id: b.id };
+    take(
+      b,
+      {
+        from: "from",
+        to: "to",
+        weight: "weight",
+        both: "both",
+        pass: "pass",
+        number: "step",
+        straight: "straight",
+        with: "with",
+        "bend-at": "bendAt",
+        stretch: "stretch",
+        like: "like",
+        out: "out",
+        in: "in",
+      },
+      o,
+    );
+    const via = b.attrs.get("via");
+    if (typeof via === "string") {
+      const [object, side] = via.split(" ");
+      o.via = { object: value(object as string), side };
+    }
+    takeOwn(b, "edge", o);
+    r.typed(b, o);
+    styles(b, o);
+    named(r, b.id as string, o);
+    const tag = r.labels.get(b.id as string);
+    if (tag !== undefined) {
+      const look: Record<string, unknown> = {};
+      takeOwn(tag, "label", look);
+      if (Object.keys(look).length > 0) o.labelLook = look;
+    }
+    const seat = r.labels.get(b.id as string)?.attrs.get("seat");
+    if (seat !== undefined) o.seat = seat;
+    const look = r.labels.get(b.id as string)?.attrs.get("style");
+    if (typeof look === "string") o.labelStyle = look.split(" ").map((x) => x.slice(1));
+    return o;
+  });
 }

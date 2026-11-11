@@ -1,12 +1,15 @@
 import { z } from "zod";
 import type { OpError } from "../../errors.ts";
 import { nodeId, styleNames, text } from "../fields.ts";
+import { type Read, styles } from "../file/read.ts";
+import { block, marks } from "../file/write.ts";
 import { closest } from "../suggest.ts";
 import type { Diagram } from "./diagram.ts";
+import { along, named } from "./label.ts";
 import { laneRun } from "./lane.ts";
 import type { DiagramNode } from "./node.ts";
 import type { Own } from "./style.ts";
-import { copyOwn, ownFields } from "./style.ts";
+import { copyOwn, own, ownAttrs, ownFields, takeOwn } from "./style.ts";
 
 /** A column (specs/decisions, "Columns beside layers"): a guide that its nodes follow, left of the next column's in every layer. */
 export interface Column extends Own<"column"> {
@@ -120,4 +123,23 @@ export function checkColumns(d: Diagram, index: number): OpError[] {
     });
   }
   return errors;
+}
+
+export const COLUMN_ATTRS = ["style", ...ownAttrs("column")];
+
+export function writeColumns(d: Diagram): string[] {
+  return (d.columns ?? []).map((c) =>
+    block("column", c.id, [...own("column", c), ["style", marks(c.style)]]),
+  );
+}
+
+export function readColumns(r: Read): Record<string, unknown>[] {
+  return r.of("column").map((b) => {
+    const o: Record<string, unknown> = { id: b.id };
+    takeOwn(b, "column", o);
+    styles(b, o);
+    named(r, b.id as string, o);
+    along(r, b.id as string, o);
+    return o;
+  });
 }

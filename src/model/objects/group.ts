@@ -1,15 +1,16 @@
 import { z } from "zod";
 import type { OpError } from "../../errors.ts";
 import { nodeId, styleNames, text } from "../fields.ts";
-
+import { type Read, styles, take } from "../file/read.ts";
+import { block, marks, opt } from "../file/write.ts";
 import { closest } from "../suggest.ts";
 import type { Diagram } from "./diagram.ts";
 import { EDGE_SIDES } from "./edge.ts";
 import type { GroupTitle } from "./label.ts";
-import { LABEL_PLACES } from "./label.ts";
+import { LABEL_PLACES, named } from "./label.ts";
 import type { DiagramNode } from "./node.ts";
 import type { Own } from "./style.ts";
-import { copyOwn, ownFields } from "./style.ts";
+import { copyOwn, own, ownAttrs, ownFields, takeOwn } from "./style.ts";
 
 /** The built-in types of a group (specs/decisions, "A group takes a type, and `boundary` draws a dashed frame"). */
 export const GROUP_KINDS = ["group", "boundary"] as const;
@@ -163,4 +164,38 @@ export function groupHeight(d: Diagram, id: string): number {
 /** The groups directly inside a group. */
 export function innerGroups(d: Diagram, id: string): string[] {
   return (d.groups ?? []).filter((g) => g.in === id).map((g) => g.id);
+}
+
+export const GROUP_ATTRS = ["type", "in", "like", "style", ...ownAttrs("group")];
+
+export function writeGroups(d: Diagram): string[] {
+  return (d.groups ?? []).map((g) =>
+    block("group", g.id, [
+      ["type", opt(g.type ?? g.kind)],
+      ["in", opt(g.in)],
+      ...own("group", g),
+      ["like", opt(g.like)],
+      ["style", marks(g.style)],
+    ]),
+  );
+}
+
+export function readGroups(r: Read): Record<string, unknown>[] {
+  return r.of("group").map((b) => {
+    const o: Record<string, unknown> = { id: b.id };
+    r.typed(b, o);
+    take(b, { in: "in", like: "like" }, o);
+    takeOwn(b, "group", o);
+    styles(b, o);
+    named(r, b.id as string, o);
+    const title = r.labels.get(b.id as string)?.attrs;
+    if (title?.has("at") === true) {
+      o.titleAt = {
+        at: Number(title.get("at")),
+        side: title.get("side"),
+        place: title.get("place"),
+      };
+    }
+    return o;
+  });
 }

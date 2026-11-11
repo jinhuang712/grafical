@@ -2,12 +2,14 @@ import { z } from "zod";
 import type { OpError } from "../../errors.ts";
 import { barLayers } from "../ends.ts";
 import { nodeId, text } from "../fields.ts";
+import { type Read, take } from "../file/read.ts";
+import { block, flag, num, opt, quote } from "../file/write.ts";
 import { closest } from "../suggest.ts";
 import type { Diagram } from "./diagram.ts";
 import type { EdgeSide } from "./edge.ts";
 import { EDGE_SIDES } from "./edge.ts";
 import type { Own } from "./style.ts";
-import { copyOwn, ownFields } from "./style.ts";
+import { copyOwn, own, ownAttrs, ownFields, takeOwn } from "./style.ts";
 
 /**
  * A text (specs/decisions, "A text is the picture's own words, and a note is words about one object"): words of the picture's own about
@@ -151,4 +153,28 @@ export function cellTexts(d: Diagram, layer: string): DiagramText[] {
 /** The texts at the foot, in the order they were made. */
 export function footTexts(d: Diagram): DiagramText[] {
   return (d.texts ?? []).filter((t) => t.foot === true);
+}
+
+export const TEXT_ATTRS = ["text", "layer", "side", "at", "foot", ...ownAttrs("text")];
+
+export function writeTexts(d: Diagram): string[] {
+  return (d.texts ?? []).map((t) =>
+    block("text", t.id, [
+      ["text", quote(t.text)],
+      ["layer", opt(t.layer)],
+      ["side", t.side],
+      ["at", num(t.at)],
+      ["foot", flag(t.foot)],
+      ...own("text", t),
+    ]),
+  );
+}
+
+export function readTexts(r: Read): Record<string, unknown>[] {
+  return r.of("text").map((b) => {
+    const o: Record<string, unknown> = { id: b.id };
+    take(b, { text: "text", layer: "layer", side: "side", at: "at", foot: "foot" }, o);
+    takeOwn(b, "text", o);
+    return o;
+  });
 }

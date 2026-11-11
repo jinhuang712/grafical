@@ -1,14 +1,16 @@
 import { z } from "zod";
 import type { OpError } from "../../errors.ts";
 import { nodeId, styleNames, text } from "../fields.ts";
+import { type Read, styles, take } from "../file/read.ts";
+import { block, marks, opt } from "../file/write.ts";
 import { closest } from "../suggest.ts";
 import type { Diagram } from "./diagram.ts";
 import { inGroup } from "./group.ts";
 import type { LabelAlign } from "./label.ts";
-import { LABEL_ALIGNS } from "./label.ts";
+import { along, LABEL_ALIGNS, named } from "./label.ts";
 import type { Layer } from "./layer.ts";
 import type { Own } from "./style.ts";
-import { copyOwn, ownFields } from "./style.ts";
+import { copyOwn, own, ownAttrs, ownFields, takeOwn } from "./style.ts";
 
 /**
  * A lane: a labelled band that names who owns what (specs/decisions, "Lanes run one way"). Its members name
@@ -200,4 +202,24 @@ function groupsAcross(d: Diagram, index: number): OpError[] {
     });
   });
   return errors;
+}
+
+export const LANE_ATTRS = ["like", "style", ...ownAttrs("lane")];
+
+export function writeLanes(d: Diagram): string[] {
+  return (d.lanes ?? []).map((l) =>
+    block("lane", l.id, [...own("lane", l), ["like", opt(l.like)], ["style", marks(l.style)]]),
+  );
+}
+
+export function readLanes(r: Read): Record<string, unknown>[] {
+  return r.of("lane").map((b) => {
+    const o: Record<string, unknown> = { id: b.id };
+    take(b, { like: "like" }, o);
+    takeOwn(b, "lane", o);
+    styles(b, o);
+    named(r, b.id as string, o);
+    along(r, b.id as string, o);
+    return o;
+  });
 }

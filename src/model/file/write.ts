@@ -1,5 +1,3 @@
-import { OWN_KEYS, type OwnSort } from "../objects/style.ts";
-
 export const quote = (s: string) => JSON.stringify(s);
 
 export const ref = (id: string) => `@${id}`;
@@ -31,12 +29,3 @@ export const marks = (v: string[] | undefined) =>
 
 /** A field as the file names it: borderWidth is border-width. */
 export const kebab = (k: string) => k.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
-
-/**
- * What an object holds of a style's attributes itself, in the order of the `<style>` table (specs/decisions, "Every
- * attribute of a style may be set on the object itself"). It comes right before the object's `like` and `style`.
- */
-export function own(sort: OwnSort, o: object | undefined): Attr[] {
-  const v = (o ?? {}) as Record<string, unknown>;
-  return OWN_KEYS[sort].map((k): Attr => [kebab(k), v[k] === undefined ? undefined : String(v[k])]);
-}

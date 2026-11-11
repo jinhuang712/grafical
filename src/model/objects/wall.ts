@@ -2,12 +2,14 @@ import { z } from "zod";
 import type { OpError } from "../../errors.ts";
 import { endNodes } from "../ends.ts";
 import { nodeId, text } from "../fields.ts";
+import { list, type Read } from "../file/read.ts";
+import { block, quote, ref } from "../file/write.ts";
 import { closest } from "../suggest.ts";
 import type { Diagram } from "./diagram.ts";
 import type { Edge } from "./edge.ts";
 import { groupChain } from "./group.ts";
 import type { LabelAlign } from "./label.ts";
-import { LABEL_ALIGNS } from "./label.ts";
+import { LABEL_ALIGNS, named } from "./label.ts";
 import { everyNode } from "./node.ts";
 
 /**
@@ -285,4 +287,30 @@ export function pruneWalls(d: Diagram, gone: ReadonlySet<string>): string[] {
   if (kept.length > 0) d.walls = kept;
   else delete d.walls;
   return touched;
+}
+
+export const WALL_ATTRS = ["between", "and", "allow"];
+
+export function writeWalls(d: Diagram): string[] {
+  return (d.walls ?? []).map((w) =>
+    block("wall", w.id, [
+      ["between", w.between.map(ref)],
+      ["and", w.and.map(ref)],
+      ["allow", w.allow !== undefined && w.allow.length > 0 ? w.allow.map(quote) : undefined],
+    ]),
+  );
+}
+
+export function readWalls(r: Read): Record<string, unknown>[] {
+  return r.of("wall").map((b) => {
+    const o: Record<string, unknown> = {
+      id: b.id,
+      between: list(b.attrs.get("between")),
+      and: list(b.attrs.get("and")),
+    };
+    const allow = list(b.attrs.get("allow"));
+    if (allow !== undefined) o.allow = allow;
+    named(r, b.id as string, o);
+    return o;
+  });
 }

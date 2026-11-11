@@ -1,7 +1,8 @@
 import { z } from "zod";
 import type { OpError } from "../../errors.ts";
 import { text } from "../fields.ts";
-
+import { type Read, take } from "../file/read.ts";
+import { block, flag, quote, ref } from "../file/write.ts";
 import { closest } from "../suggest.ts";
 import type { Diagram } from "./diagram.ts";
 import type { LabelAlign } from "./label.ts";
@@ -88,4 +89,25 @@ export function pruneNotes(d: Diagram, gone: ReadonlySet<string>): string[] {
   if (left.length > 0) d.notes = left;
   else delete d.notes;
   return removed;
+}
+
+export const NOTE_ATTRS = ["on", "text", "align", "footnote"];
+
+export function writeNotes(d: Diagram): string[] {
+  return (d.notes ?? []).map((n, i) =>
+    block("note", `note-${i + 1}`, [
+      ["on", ref(n.on)],
+      ["text", quote(n.text)],
+      ["align", n.labelAlign],
+      ["footnote", flag(n.footnote)],
+    ]),
+  );
+}
+
+export function readNotes(r: Read): Record<string, unknown>[] {
+  return r.of("note").map((b) => {
+    const o: Record<string, unknown> = {};
+    take(b, { on: "on", text: "text", footnote: "footnote", align: "labelAlign" }, o);
+    return o;
+  });
 }

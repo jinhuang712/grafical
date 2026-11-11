@@ -1,5 +1,8 @@
 import { z } from "zod";
 import { text } from "../fields.ts";
+import { type Read, take, value } from "../file/read.ts";
+import { type Attr, block, quote, ref } from "../file/write.ts";
+import type { DiagramNode } from "./node.ts";
 
 /**
  * Where a mark sits on a node (specs/decisions, "Marks of any kind"): over one of its four corners, or in a column
@@ -144,3 +147,76 @@ export const iconsSchema = z.strictObject({
   "bottom-right": markSchema.optional(),
   left: markSchema.optional(),
 });
+
+export const MARK_ATTRS = [
+  "on",
+  "slot",
+  "file",
+  "hash",
+  "bg",
+  "border",
+  "fg",
+  "shape",
+  "size",
+  "text",
+];
+
+function markAttrs(m: Mark): Attr[] {
+  if (typeof m === "string") return [["text", quote(m)]];
+  if ("file" in m) {
+    return [
+      ["file", quote(m.file)],
+      ["hash", quote(m.sha256)],
+      ["size", m.size],
+    ];
+  }
+  const o = m as unknown as Record<string, string | undefined>;
+  return ["bg", "border", "fg", "shape", "size", "text"].map((k) => [
+    k,
+    o[k] === undefined ? undefined : quote(o[k] as string),
+  ]);
+}
+
+/** The marks of the nodes, each node's in the order of its slots. */
+export function writeMarks(nodes: readonly DiagramNode[]): string[] {
+  const blocks: string[] = [];
+  for (const n of nodes) {
+    for (const slot of MARK_SLOTS) {
+      const m = n.marks?.[slot];
+      if (m === undefined) continue;
+      blocks.push(
+        block("mark", `${n.id}-${slot}`, [["on", ref(n.id)], ["slot", slot], ...markAttrs(m)]),
+      );
+    }
+  }
+  return blocks;
+}
+
+/** The marks of each node, by its ID, in the slots they name. */
+export function readMarks(r: Read): Map<string, Record<string, unknown>> {
+  const marksOn = new Map<string, Record<string, unknown>>();
+  for (const b of r.of("mark")) {
+    const on = value(b.attrs.get("on") as string) as string;
+    const slot = b.attrs.get("slot") as string;
+    const o: Record<string, unknown> = {};
+    take(
+      b,
+      {
+        file: "file",
+        hash: "sha256",
+        bg: "bg",
+        border: "border",
+        fg: "fg",
+        shape: "shape",
+        size: "size",
+        text: "text",
+      },
+      o,
+    );
+    const keys = Object.keys(o);
+    const onNode = marksOn.get(on) ?? {};
+    onNode[slot] = keys.length === 1 && keys[0] === "text" ? o.text : o;
+    marksOn.set(on, onNode);
+  }
+  return marksOn;
+}

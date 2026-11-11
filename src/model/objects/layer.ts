@@ -1,10 +1,13 @@
 import { z } from "zod";
 import { nodeId, styleNames, text } from "../fields.ts";
+import { list, type Read, styles, take, value } from "../file/read.ts";
+import { block, marks, opt, ref } from "../file/write.ts";
 import type { Diagram } from "./diagram.ts";
+import { along, named } from "./label.ts";
 import type { DiagramNode } from "./node.ts";
-import { buildNode, nodeSchema } from "./node.ts";
+import { buildNode, nodeSchema, readNode } from "./node.ts";
 import type { Own } from "./style.ts";
-import { copyOwn, ownFields } from "./style.ts";
+import { copyOwn, own, ownAttrs, ownFields, takeOwn } from "./style.ts";
 import { cellTexts } from "./text.ts";
 
 /**
@@ -107,4 +110,109 @@ export function insertMember(d: Diagram, l: Layer, node: Layer["nodes"][number],
   l.nodes.splice(index, 0, node);
   ids.splice(at, 0, node.id);
   if (cellTexts(d, l.id).length > 0) l.order = ids;
+}
+
+export const LAYER_ATTRS = ["lane", "look", "style", ...ownAttrs("layer")];
+
+/** The `<order>` blocks' attributes: the layers top to bottom, and the members of each layer across. */
+export const ORDER_ATTRS = ["of", "axis", "items"];
+
+export function writeLayers(d: Diagram): string[] {
+  return d.layers.map((l) =>
+    block("layer", l.id, [
+      ["lane", opt(l.lane)],
+      ["look", l.look],
+      ...own("layer", l),
+      ["style", marks(l.style)],
+    ]),
+  );
+}
+
+/** The order of the layers, then the order of each layer's members. */
+export function writeOrders(d: Diagram): string[] {
+  const blocks: string[] = [];
+  if (d.layers.length > 0) {
+    blocks.push(
+      block("order", "layers", [
+        ["of", "@diagram"],
+        ["axis", "down"],
+        ["items", d.layers.map((l) => ref(l.id))],
+      ]),
+    );
+  }
+  for (const l of d.layers) {
+    if (members(l).length === 0) continue;
+    blocks.push(
+      block("order", `${l.id}-order`, [
+        ["of", ref(l.id)],
+        ["axis", "across"],
+        ["items", members(l).map(ref)],
+      ]),
+    );
+  }
+  return blocks;
+}
+
+/** Each order's items, by the ID of what it orders: `diagram` for the layers. */
+export function readOrders(r: Read): Map<string, string[]> {
+  return new Map(
+    r
+      .of("order")
+      .map((b) => [value(b.attrs.get("of") as string) as string, list(b.attrs.get("items")) ?? []]),
+  );
+}
+
+/** The layers, in the diagram's order, each with the nodes its order lists. */
+export function readLayers(
+  r: Read,
+  orders: Map<string, string[]>,
+  marksOn: Map<string, Record<string, unknown>>,
+): Record<string, unknown>[] {
+  const byId = new Map(r.of("node").map((b) => [b.id as string, b]));
+  const textBlocks = new Map(r.of("text").map((b) => [b.id as string, b]));
+  const layerBlocks = new Map(r.of("layer").map((b) => [b.id as string, b]));
+  const ids = orders.get("diagram") ?? [];
+  return ids.map((id) => {
+    const b = layerBlocks.get(id);
+    const o: Record<string, unknown> = { id };
+    if (b !== undefined) {
+      take(b, { lane: "lane", look: "look" }, o);
+      takeOwn(b, "layer", o);
+      styles(b, o);
+    }
+    named(r, id, o);
+    along(r, id, o);
+    const items = orders.get(id) ?? [];
+    // A text in a cell is a member of the order too (specs/decisions, "A text sits in a cell, at a side of the picture or at its foot").
+    if (items.some((n) => textBlocks.has(n))) o.order = items;
+    o.nodes = items
+      .filter((n) => !textBlocks.has(n))
+      .map((n) => {
+        const nb = byId.get(n);
+        return nb === undefined ? { id: n } : readNode(r, marksOn, nb);
+      });
+    return o;
+  });
+}
+
+/** The line of the first order that disagrees with the layers its members name, or undefined. */
+export function badOrder(r: Read, orders: Map<string, string[]>): number | undefined {
+  const byId = new Map(r.of("node").map((b) => [b.id as string, b]));
+  const textBlocks = new Map(r.of("text").map((b) => [b.id as string, b]));
+  // An order names every member of its region and nothing else (specs/grafical-file.md, "Position as a relation").
+  for (const b of [...r.of("node"), ...textBlocks.values()]) {
+    const layer = b.attrs.get("layer");
+    if (typeof layer !== "string") continue;
+    const items = orders.get(value(layer) as string) ?? [];
+    if (!items.includes(b.id as string)) return b.line;
+  }
+  for (const [id, items] of orders) {
+    if (id === "diagram") continue;
+    for (const item of items) {
+      const b = byId.get(item) ?? textBlocks.get(item);
+      const layer = b?.attrs.get("layer");
+      if (typeof layer !== "string" || value(layer) !== id) return 1;
+    }
+  }
+  return undefined;
 }

@@ -1,5 +1,8 @@
 import { z } from "zod";
 import { nodeId } from "../fields.ts";
+import { type Block, type Read, take } from "../file/read.ts";
+import { type Attr, block, kebab, num } from "../file/write.ts";
+import type { Diagram } from "./diagram.ts";
 
 /**
  * A named look that objects mark (specs/decisions, "An object names the styles it uses", "Styles set spacing as CSS
@@ -185,4 +188,83 @@ export function buildStyle(s: z.output<typeof styleSchema>): Style {
   return Object.fromEntries(
     Object.entries(s).filter(([, v]) => v !== undefined),
   ) as unknown as Style;
+}
+
+export const STYLE_ATTRS = [
+  "fill",
+  "border",
+  "border-width",
+  "color",
+  "margin-top",
+  "margin-right",
+  "margin-bottom",
+  "margin-left",
+  "row-gap",
+  "column-gap",
+  "size",
+  "width",
+  "height",
+];
+
+export function writeStyles(d: Diagram): string[] {
+  return (d.styles ?? []).map((s) =>
+    block("style", s.id, [
+      ["fill", s.fill],
+      ["border", s.border],
+      ["border-width", num(s.borderWidth)],
+      ["color", s.color],
+      ["margin-top", num(s.marginTop)],
+      ["margin-right", num(s.marginRight)],
+      ["margin-bottom", num(s.marginBottom)],
+      ["margin-left", num(s.marginLeft)],
+      ["row-gap", num(s.rowGap)],
+      ["column-gap", num(s.columnGap)],
+      ["size", s.size],
+      ["width", num(s.width)],
+      ["height", num(s.height)],
+    ]),
+  );
+}
+
+export function readStyles(r: Read): Record<string, unknown>[] {
+  return r.of("style").map((b) => {
+    const o: Record<string, unknown> = { id: b.id };
+    take(
+      b,
+      {
+        fill: "fill",
+        border: "border",
+        "border-width": "borderWidth",
+        color: "color",
+        "margin-top": "marginTop",
+        "margin-right": "marginRight",
+        "margin-bottom": "marginBottom",
+        "margin-left": "marginLeft",
+        "row-gap": "rowGap",
+        "column-gap": "columnGap",
+        size: "size",
+        width: "width",
+        height: "height",
+      },
+      o,
+    );
+    return o;
+  });
+}
+
+/**
+ * What an object holds of a style's attributes itself, in the order of the `<style>` table (specs/decisions, "Every
+ * attribute of a style may be set on the object itself"). It comes right before the object's `like` and `style`.
+ */
+export function own(sort: OwnSort, o: object | undefined): Attr[] {
+  const v = (o ?? {}) as Record<string, unknown>;
+  return OWN_KEYS[sort].map((k): Attr => [kebab(k), v[k] === undefined ? undefined : String(v[k])]);
+}
+
+/** The file's names of what a sort holds of a style's attributes itself. */
+export const ownAttrs = (sort: OwnSort): string[] => OWN_KEYS[sort].map(kebab);
+
+/** What a block holds of a style's attributes itself, as the model names them. */
+export function takeOwn(b: Block, sort: OwnSort, o: Record<string, unknown>): void {
+  take(b, Object.fromEntries(OWN_KEYS[sort].map((k) => [kebab(k), k])), o);
 }

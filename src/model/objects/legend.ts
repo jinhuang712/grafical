@@ -2,7 +2,8 @@ import { z } from "zod";
 import type { Facts, OpError } from "../../errors.ts";
 import { WEIGHT_LEVEL, WEIGHT_MAX, WEIGHT_MIN } from "../../theme/paint.ts";
 import { nodeId, text } from "../fields.ts";
-
+import { bad, type Read } from "../file/read.ts";
+import { type Attr, block, quote, ref } from "../file/write.ts";
 import { closest } from "../suggest.ts";
 import type { Diagram } from "./diagram.ts";
 import { MARK_TEXT_MAX, markNameTooLong } from "./mark.ts";
@@ -207,4 +208,55 @@ export function withWords(
     sort,
     list.map((x, k) => (k === at ? { id, text } : x)),
   );
+}
+
+export const LEGEND_ATTRS = Object.values(LEGEND_LISTS);
+
+export function writeLegend(d: Diagram): string[] {
+  if (d.legend === undefined || Object.keys(d.legend).length === 0) return [];
+  // A type or a style is a reference; a weight or a mark, the text that names it. Each list keeps the agent's order.
+  const lines = (sort: LegendSort, key: (id: string) => string): Attr => {
+    const list = d.legend?.[LEGEND_LISTS[sort]] ?? [];
+    return [
+      LEGEND_LISTS[sort],
+      list.length > 0 ? list.map((x) => `${key(x.id)} ${quote(x.text)}`) : undefined,
+    ];
+  };
+  return [
+    block("legend", undefined, [
+      lines("type", ref),
+      lines("style", ref),
+      lines("weight", quote),
+      lines("mark", quote),
+    ]),
+  ];
+}
+
+/** The legend's lists as the plain object, or the refusal of the line that is no entry; undefined when the file has no legend. */
+export function readLegend(r: Read): Record<string, unknown> | OpError[] | undefined {
+  const legend = r.of("legend")[0];
+  if (legend === undefined) return undefined;
+  const o: Record<string, unknown> = {};
+  for (const sort of LEGEND_SORTS) {
+    const key = LEGEND_LISTS[sort];
+    const lines = legend.attrs.get(key);
+    if (!Array.isArray(lines)) continue;
+    const keyPart = sort === "type" || sort === "style" ? "@(\\S+)" : '("(?:[^"\\\\]|\\\\.)*")';
+    const entry = new RegExp(`^${keyPart} ("(?:[^"\\\\]|\\\\.)*")$`);
+    const items: { id: string; text: string }[] = [];
+    for (const [k, line] of lines.entries()) {
+      const m = entry.exec(line);
+      const at = (legend.at.get(key) ?? legend.line) + 1 + k;
+      if (m === null) return [bad(r.text, at)];
+      try {
+        const id =
+          sort === "type" || sort === "style" ? (m[1] as string) : JSON.parse(m[1] as string);
+        items.push({ id, text: JSON.parse(m[2] as string) as string });
+      } catch {
+        return [bad(r.text, at)];
+      }
+    }
+    o[key] = items;
+  }
+  return o;
 }

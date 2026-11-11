@@ -1,7 +1,4 @@
 import type { OpError } from "../../errors.ts";
-import { OWN_KEYS, type OwnSort } from "../objects/style.ts";
-import { SHAPE_KINDS, type Shape } from "../objects/type.ts";
-import { kebab } from "./write.ts";
 
 export interface Block {
   sort: string;
@@ -11,9 +8,6 @@ export interface Block {
   /** The line each attribute sits on. */
   at: Map<string, number>;
 }
-
-/** The file's names of what a sort holds of a style's attributes itself. */
-export const ownAttrs = (sort: OwnSort): string[] => OWN_KEYS[sort].map(kebab);
 
 /** An edge the form cannot read, as the refusal of a file. */
 export function bad(text: string, line: number): OpError {
@@ -82,29 +76,6 @@ export function styles(b: Block, o: Record<string, unknown>): void {
   if (typeof v === "string") o.style = v.split(" ").map((x) => x.slice(1));
 }
 
-/** The kind that draws a type: its shape's, or its base's. */
-function kindOf(types: Block[], id: string): string {
-  const seen = new Set<string>();
-  let at = id;
-  for (;;) {
-    const b = types.find((x) => x.id === at);
-    if (b === undefined || seen.has(at)) return at;
-    seen.add(at);
-    const shape = b.attrs.get("shape");
-    if (typeof shape === "string") return SHAPE_KINDS[shape as Shape] ?? at;
-    at = value(b.attrs.get("base") as string) as string;
-  }
-}
-
-/** An object's type: `kind` for the kind that draws it, and `type` when an agent defined it. */
-export function typed(b: Block, types: Block[], o: Record<string, unknown>): void {
-  const v = b.attrs.get("type");
-  if (typeof v !== "string") return;
-  const id = value(v) as string;
-  o.kind = kindOf(types, id);
-  if (types.some((x) => x.id === id)) o.type = id;
-}
-
 export function take(b: Block, map: Record<string, string>, o: Record<string, unknown>): void {
   for (const [key, field] of Object.entries(map)) {
     const v = b.attrs.get(key);
@@ -112,7 +83,32 @@ export function take(b: Block, map: Record<string, string>, o: Record<string, un
   }
 }
 
-/** What a block holds of a style's attributes itself, as the model names them. */
-export function takeOwn(b: Block, sort: OwnSort, o: Record<string, unknown>): void {
-  take(b, Object.fromEntries(OWN_KEYS[sort].map((k) => [kebab(k), k])), o);
+/** What the readers of the objects share: the file's blocks, the types and the labels by what they are on. */
+export interface Read {
+  text: string;
+  blocks: Block[];
+  /** The blocks of a sort, in file order. */
+  of: (sort: string) => Block[];
+  types: Block[];
+  /** An object's type: the kind that draws it, and the type's ID when an agent defined it. */
+  typed: (b: Block, o: Record<string, unknown>) => void;
+  /** The label block of each object, by the ID of the object it is on. */
+  labels: Map<string, Block>;
+}
+
+export function reading(
+  text: string,
+  blocks: Block[],
+  typed: (b: Block, types: Block[], o: Record<string, unknown>) => void,
+): Read {
+  const of = (sort: string) => blocks.filter((b) => b.sort === sort);
+  const types = of("type");
+  return {
+    text,
+    blocks,
+    of,
+    types,
+    typed: (b, o) => typed(b, types, o),
+    labels: new Map(of("label").map((b) => [value(b.attrs.get("on") as string) as string, b])),
+  };
 }

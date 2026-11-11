@@ -1,5 +1,7 @@
 import { z } from "zod";
 import { nodeId } from "../fields.ts";
+import { type Block, type Read, take, value } from "../file/read.ts";
+import { block, num, ref } from "../file/write.ts";
 import type { Diagram } from "./diagram.ts";
 import { EDGE_KINDS } from "./edge.ts";
 import { GROUP_KINDS } from "./group.ts";
@@ -108,4 +110,61 @@ export function typesOf(d: Pick<Diagram, "types">, o: { type?: string; kind?: st
     out.push(at);
   }
   return out;
+}
+
+export const TYPE_ATTRS = ["base", "shape", "fill", "border", "border-width", "color"];
+
+export function writeTypes(d: Diagram): string[] {
+  return (d.types ?? []).map((s) =>
+    block("type", s.id, [
+      ["base", ref(s.base)],
+      ["shape", s.shape],
+      ["fill", s.fill],
+      ["border", s.border],
+      ["border-width", num(s.borderWidth)],
+      ["color", s.color],
+    ]),
+  );
+}
+
+export function readTypes(r: Read): Record<string, unknown>[] {
+  return r.types.map((b) => {
+    const o: Record<string, unknown> = { id: b.id };
+    take(
+      b,
+      {
+        base: "base",
+        shape: "shape",
+        fill: "fill",
+        border: "border",
+        "border-width": "borderWidth",
+        color: "color",
+      },
+      o,
+    );
+    return o;
+  });
+}
+
+/** The kind that draws a type: its shape's, or its base's. */
+function kindOf(types: Block[], id: string): string {
+  const seen = new Set<string>();
+  let at = id;
+  for (;;) {
+    const b = types.find((x) => x.id === at);
+    if (b === undefined || seen.has(at)) return at;
+    seen.add(at);
+    const shape = b.attrs.get("shape");
+    if (typeof shape === "string") return SHAPE_KINDS[shape as Shape] ?? at;
+    at = value(b.attrs.get("base") as string) as string;
+  }
+}
+
+/** An object's type: `kind` for the kind that draws it, and `type` when an agent defined it. */
+export function typed(b: Block, types: Block[], o: Record<string, unknown>): void {
+  const v = b.attrs.get("type");
+  if (typeof v !== "string") return;
+  const id = value(v) as string;
+  o.kind = kindOf(types, id);
+  if (types.some((x) => x.id === id)) o.type = id;
 }

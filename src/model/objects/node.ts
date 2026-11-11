@@ -1,7 +1,8 @@
 import { z } from "zod";
 import type { OpError } from "../../errors.ts";
 import { nodeId, styleNames, text } from "../fields.ts";
-
+import { type Block, type Read, styles, take } from "../file/read.ts";
+import { type Attr, block, marks, num, opt, quote, ref } from "../file/write.ts";
 import { closest } from "../suggest.ts";
 import type { Diagram } from "./diagram.ts";
 import type { LabelAlign } from "./label.ts";
@@ -11,11 +12,14 @@ import { compactMark, iconsSchema, MARK_SLOTS } from "./mark.ts";
 import type { Own } from "./style.ts";
 import {
   copyOwn,
+  own,
+  ownAttrs,
   ownFields,
   SIZE_STEPS,
   type SizeMultiple,
   type SizeStep,
   sizeMultiple,
+  takeOwn,
 } from "./style.ts";
 
 export const NODE_KINDS = [
@@ -303,4 +307,101 @@ export function checkSteps(d: Diagram, index: number): OpError[] {
     }
   });
   return errors;
+}
+
+export const NODE_ATTRS = [
+  "type",
+  "text",
+  "sublabel",
+  "text-align",
+  "layer",
+  "group",
+  "lane",
+  "column",
+  "align",
+  "from",
+  ...STEP_KEYS,
+  "size",
+  "width",
+  "height",
+  "like",
+  "style",
+  ...ownAttrs("node"),
+];
+
+/** Every node with the layer it sits in, if any: the layers' nodes in order, then the nodes placed by steps. */
+export function listedNodes(d: Diagram): { n: DiagramNode; layer: string | undefined }[] {
+  return [
+    ...d.layers.flatMap((l) => l.nodes.map((n) => ({ n, layer: l.id as string | undefined }))),
+    ...(d.nodes ?? []).map((n) => ({ n, layer: undefined })),
+  ];
+}
+
+export function writeNodes(d: Diagram): string[] {
+  return listedNodes(d).map(({ n, layer }) =>
+    block("node", n.id, [
+      ["type", ref(n.type ?? n.kind)],
+      ["text", quote(n.label)],
+      ["sublabel", opt(n.sublabel, quote)],
+      ["text-align", n.labelAlign],
+      ["layer", opt(layer)],
+      ["group", opt(n.group)],
+      ["lane", opt(n.lane)],
+      ["column", opt(n.column)],
+      ["align", opt(n.align)],
+      ["from", opt(n.from)],
+      ...STEP_KEYS.map((k): Attr => [k, num(n[k])]),
+      ["size", n.size],
+      ["width", num(n.width)],
+      ["height", num(n.height)],
+      ...own("node", n),
+      ["like", opt(n.like)],
+      ["style", marks(n.style)],
+    ]),
+  );
+}
+
+/** One node block as the plain object, with the marks that name it. */
+export function readNode(
+  r: Read,
+  marksOn: Map<string, Record<string, unknown>>,
+  b: Block,
+): Record<string, unknown> {
+  const o: Record<string, unknown> = { id: b.id };
+  take(
+    b,
+    {
+      text: "label",
+      sublabel: "sublabel",
+      "text-align": "labelAlign",
+      group: "group",
+      lane: "lane",
+      column: "column",
+      align: "align",
+      from: "from",
+      size: "size",
+      width: "width",
+      height: "height",
+      like: "like",
+      ...Object.fromEntries(STEP_KEYS.map((k) => [k, k])),
+    },
+    o,
+  );
+  takeOwn(b, "node", o);
+  r.typed(b, o);
+  styles(b, o);
+  const onNode = marksOn.get(b.id as string);
+  if (onNode !== undefined) o.marks = onNode;
+  return o;
+}
+
+/** The nodes in no layer, placed by steps. */
+export function readPlacedNodes(
+  r: Read,
+  marksOn: Map<string, Record<string, unknown>>,
+): Record<string, unknown>[] {
+  return r
+    .of("node")
+    .filter((b) => !b.attrs.has("layer"))
+    .map((b) => readNode(r, marksOn, b));
 }

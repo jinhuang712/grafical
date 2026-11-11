@@ -2,6 +2,8 @@ import { z } from "zod";
 import type { OpError } from "../../errors.ts";
 import { STYLESHEET_SUFFIX, stylesheetProblem, THEMES } from "../../theme/themes.ts";
 import { styleNames, text } from "../fields.ts";
+import { type Block, styles, take } from "../file/read.ts";
+import { block, flag, marks, opt, quote } from "../file/write.ts";
 import type { Column } from "./column.ts";
 import { buildColumn, columnSchema } from "./column.ts";
 import type { Edge } from "./edge.ts";
@@ -19,7 +21,7 @@ import { buildNode, stepNodeSchema } from "./node.ts";
 import type { Note } from "./note.ts";
 import { buildNote, noteSchema } from "./note.ts";
 import type { Own, Style } from "./style.ts";
-import { buildStyle, copyOwn, ownFields, styleSchema } from "./style.ts";
+import { buildStyle, copyOwn, own, ownAttrs, ownFields, styleSchema, takeOwn } from "./style.ts";
 import type { DiagramText } from "./text.ts";
 import { buildText, textSchema } from "./text.ts";
 import type { TypeDef } from "./type.ts";
@@ -172,4 +174,69 @@ export function checkStylesheet(d: Diagram, index: number): OpError[] {
     }
   }
   return errors;
+}
+
+/** The attributes the diagram's block may hold: anything else is refused (DESIGNS.md, "What grafical cannot fully read, it refuses"). */
+export const DIAGRAM_ATTRS = [
+  "format",
+  "title",
+  "subtitle",
+  "caption",
+  "stylesheet",
+  "style",
+  "lines",
+  "title-at",
+  "title-side",
+  "legend-run",
+  "legend-place",
+  "legend-frame",
+  "sizing",
+  ...ownAttrs("diagram"),
+];
+
+/** The diagram's own block. */
+export function writeDiagramBlock(d: Diagram): string[] {
+  return [
+    block("diagram", undefined, [
+      ["format", String(d.grafical)],
+      ["title", quote(d.title)],
+      ["subtitle", opt(d.subtitle, quote)],
+      ["caption", opt(d.caption, quote)],
+      ["stylesheet", opt(d.stylesheet, quote)],
+      ...own("diagram", d),
+      ["style", marks(d.style)],
+      ["lines", d.lines],
+      ["title-at", d.titleAt === undefined ? undefined : String(d.titleAt.at)],
+      ["title-side", d.titleAt?.side],
+      ["legend-run", d.legendRun],
+      ["legend-place", d.legendPlace],
+      ["legend-frame", flag(d.legendFrame)],
+      ["sizing", d.sizing === "fixed" ? "fixed" : undefined],
+    ]),
+  ];
+}
+
+/** The diagram's block as the first fields of the plain object. */
+export function readDiagramBlock(root: Block, out: Record<string, unknown>): void {
+  if (root.attrs.has("title-at")) {
+    out.titleAt = { at: Number(root.attrs.get("title-at")), side: root.attrs.get("title-side") };
+  }
+  take(
+    root,
+    {
+      format: "grafical",
+      title: "title",
+      subtitle: "subtitle",
+      caption: "caption",
+      stylesheet: "stylesheet",
+      lines: "lines",
+      "legend-run": "legendRun",
+      "legend-place": "legendPlace",
+      "legend-frame": "legendFrame",
+      sizing: "sizing",
+    },
+    out,
+  );
+  takeOwn(root, "diagram", out);
+  styles(root, out);
 }
