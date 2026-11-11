@@ -11,7 +11,7 @@ import { createServer, type Server, type ServerResponse } from "node:http";
 import { basename, dirname } from "node:path";
 import { drawing } from "../check/drawing.ts";
 import { layout } from "../layout/index.ts";
-import { diffDiagrams } from "../model/diff.ts";
+import { diffDiagrams } from "../model/diff/index.ts";
 import type { Op } from "../model/ops.ts";
 import { everyNode } from "../model/steps.ts";
 import type { Diagram } from "../model/types.ts";

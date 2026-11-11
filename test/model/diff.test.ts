@@ -1,5 +1,5 @@
 import { beforeAll, describe, expect, it, vi } from "vitest";
-import { diffDiagrams } from "../../src/model/diff.ts";
+import { diffDiagrams } from "../../src/model/diff/index.ts";
 import { applyOps, type Diagram, type Op } from "../../src/model/index.ts";
 import { writeDiagram } from "../../src/model/io.ts";
 import { createMeasurer } from "../../src/text/index.ts";

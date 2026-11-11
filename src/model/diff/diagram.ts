@@ -1,0 +1,71 @@
+import { type Op, RESET } from "../ops.ts";
+import { type Diagram, OWN_KEYS } from "../types.ts";
+import type { Ctx } from "./context.ts";
+import { joined, ownFlags, same, str } from "./shared.ts";
+
+/** The first command of a diagram built from nothing, and `after` as that command leaves it. */
+export function diagramCreated(after: Diagram): { created: Op; empty: Diagram } {
+  const created: Op = {
+    op: "diagram.set",
+    title: after.title,
+    ...(after.sizing === "fixed" ? { sizing: "fixed" } : {}),
+    ...(after.stylesheet === undefined ? {} : { stylesheet: after.stylesheet }),
+    ...(after.subtitle === undefined ? {} : { subtitle: after.subtitle }),
+    ...(after.caption === undefined ? {} : { caption: after.caption }),
+  };
+  // Only what the first command makes: every other fact is said by a command of its own.
+  const empty: Diagram = { ...after, layers: [], edges: [] };
+  delete empty.types;
+  delete empty.styles;
+  delete empty.lines;
+  delete empty.titleAt;
+  delete empty.legendRun;
+  delete empty.legendPlace;
+  delete empty.legendFrame;
+  delete empty.nodes;
+  delete empty.groups;
+  delete empty.lanes;
+  delete empty.walls;
+  delete empty.columns;
+  delete empty.notes;
+  delete empty.texts;
+  delete empty.legend;
+  delete empty.style;
+  for (const k of OWN_KEYS.diagram) delete empty[k];
+  return { created, empty };
+}
+export function diagramSettings(cx: Ctx): void {
+  const { b, a, ops } = cx;
+  // 1. Diagram settings.
+  if (a.title !== b.title) ops.push({ op: "diagram.set", title: a.title });
+  if (a.subtitle !== b.subtitle) ops.push({ op: "diagram.set", subtitle: str(a.subtitle) });
+  if (a.caption !== b.caption) ops.push({ op: "diagram.set", caption: str(a.caption) });
+  if (a.lines !== b.lines) ops.push({ op: "diagram.set", lines: a.lines ?? "square" });
+  if (JSON.stringify(a.titleAt) !== JSON.stringify(b.titleAt)) {
+    ops.push(
+      a.titleAt === undefined
+        ? { op: "diagram.set", titleAt: RESET }
+        : { op: "diagram.set", titleAt: String(a.titleAt.at), titleSide: a.titleAt.side },
+    );
+  }
+  if (a.legendRun !== b.legendRun) {
+    ops.push({ op: "diagram.set", legendRun: a.legendRun ?? RESET });
+  }
+  if (a.legendPlace !== b.legendPlace) {
+    ops.push({ op: "diagram.set", legendPlace: a.legendPlace ?? RESET });
+  }
+  if (a.legendFrame !== b.legendFrame) {
+    ops.push({ op: "diagram.set", legendFrame: a.legendFrame === true ? "on" : RESET });
+  }
+  if ((a.sizing ?? "auto") !== (b.sizing ?? "auto")) {
+    ops.push({ op: "diagram.set", sizing: a.sizing ?? "auto" });
+  }
+  if (a.stylesheet !== b.stylesheet) ops.push({ op: "diagram.set", stylesheet: str(a.stylesheet) });
+}
+
+export function diagramStyled(cx: Ctx): void {
+  const { b, a, ops } = cx;
+  if (!same(b.style, a.style)) ops.push({ op: "diagram.set", style: joined(a.style) });
+  const diagramOwn = ownFlags("diagram", b, a);
+  if (Object.keys(diagramOwn).length > 0) ops.push({ op: "diagram.set", ...diagramOwn });
+}

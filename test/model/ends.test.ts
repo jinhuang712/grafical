@@ -2,7 +2,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { check } from "../../src/check/index.ts";
 import type { OpError } from "../../src/errors.ts";
 import { layout } from "../../src/layout/index.ts";
-import { diffDiagrams } from "../../src/model/diff.ts";
+import { diffDiagrams } from "../../src/model/diff/index.ts";
 import {
   applyOps,
   type Diagram,

@@ -8,7 +8,7 @@ import { drawing, drawingText } from "../../src/check/drawing.ts";
 import { answerText, changesOf } from "../../src/cli/answer.ts";
 import type { OpError } from "../../src/errors.ts";
 import { layout } from "../../src/layout/index.ts";
-import { diffDiagrams } from "../../src/model/diff.ts";
+import { diffDiagrams } from "../../src/model/diff/index.ts";
 import {
   applyOps,
   type Diagram,

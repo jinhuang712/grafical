@@ -6,7 +6,7 @@ import { showDiagram } from "../../src/cli/show.ts";
 import type { OpError } from "../../src/errors.ts";
 import { buildGrid } from "../../src/layout/grid.ts";
 import { layout, placeSteps } from "../../src/layout/index.ts";
-import { diffDiagrams } from "../../src/model/diff.ts";
+import { diffDiagrams } from "../../src/model/diff/index.ts";
 import {
   applyOps,
   type Diagram,

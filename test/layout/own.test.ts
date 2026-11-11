@@ -4,7 +4,7 @@
 
 import { beforeAll, describe, expect, it } from "vitest";
 import { layout } from "../../src/layout/index.ts";
-import { diffDiagrams } from "../../src/model/diff.ts";
+import { diffDiagrams } from "../../src/model/diff/index.ts";
 import { writeGrafical } from "../../src/model/grafical-format.ts";
 import { applyOps, type Diagram, type Op, parseOp, readDiagram } from "../../src/model/index.ts";
 import { renderSvg } from "../../src/render/svg.ts";

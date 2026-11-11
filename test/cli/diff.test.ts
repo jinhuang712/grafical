@@ -13,7 +13,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { commandLines } from "../../src/cli/diff.ts";
 import { build } from "../../src/cli/main.ts";
 import { inward } from "../../src/cli/surface.ts";
-import { diffDiagrams } from "../../src/model/diff.ts";
+import { diffDiagrams } from "../../src/model/diff/index.ts";
 import { readDiagram } from "../../src/model/io.ts";
 import type { Diagram } from "../../src/model/types.ts";
 import { typed } from "./argv.ts";

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { diffDiagrams } from "../../src/model/diff.ts";
+import { diffDiagrams } from "../../src/model/diff/index.ts";
 import {
   applyOps,
   type Diagram,

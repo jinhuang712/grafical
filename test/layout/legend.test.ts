@@ -6,7 +6,7 @@
 import { describe, expect, it } from "vitest";
 import type { OpError } from "../../src/errors.ts";
 import { layout } from "../../src/layout/index.ts";
-import { diffDiagrams } from "../../src/model/diff.ts";
+import { diffDiagrams } from "../../src/model/diff/index.ts";
 import { writeGrafical } from "../../src/model/grafical-format.ts";
 import {
   applyOps,

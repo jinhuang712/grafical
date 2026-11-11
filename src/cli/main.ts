@@ -9,7 +9,7 @@ import { drawing, drawingText, warningsOf } from "../check/drawing.ts";
 import type { Facts, UsageCode } from "../errors.ts";
 import { USAGE_CODES } from "../errors.ts";
 import { layout } from "../layout/index.ts";
-import { diffDiagrams } from "../model/diff.ts";
+import { diffDiagrams } from "../model/diff/index.ts";
 import { parseOp } from "../model/ops.ts";
 import { closest, editDistance } from "../model/suggest.ts";
 import { record } from "../records.ts";

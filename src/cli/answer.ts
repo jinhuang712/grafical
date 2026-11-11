@@ -7,7 +7,7 @@
 
 import type { Counts } from "../check/drawing.ts";
 import type { Warning } from "../errors.ts";
-import { diffDiagrams } from "../model/diff.ts";
+import { diffDiagrams } from "../model/diff/index.ts";
 import { entryId, LEGEND_SORTS, wordsOf } from "../model/legend.ts";
 import type { Op } from "../model/ops.ts";
 import { members } from "../model/texts.ts";
