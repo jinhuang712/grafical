@@ -24,7 +24,9 @@ The owner chose on 2026-11-11 from three drawings of one picture with seven entr
   - The owner allowed all three.
 - Across as the default.
   - Its rows mix the kinds and end ragged.
+- Rows by kind that flow, with no columns lined up.
+  - The owner found them messy on 2026-11-11, from the same four designs drawn both ways.
 
 ## Consequences
 
-A legend with several kinds is wider than before, so the picture may widen to hold the title and the legend. The legend gains a fact that applies to it as a whole, while `legend --set` today names only entries.
+A legend with several kinds is wider than before, so the picture may widen to hold the title and the legend. A column as wide as its widest entry leaves a gap beside a narrow one, such as a short color in a column with a long shape. The legend gains a fact that applies to it as a whole, while `legend --set` today names only entries.
