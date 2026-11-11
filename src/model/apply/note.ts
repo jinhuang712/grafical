@@ -5,7 +5,8 @@ import type { LabelAlign } from "../objects/label.ts";
 import type { Note } from "../objects/note.ts";
 import { noteTargets } from "../objects/note.ts";
 import { closest } from "../suggest.ts";
-import { badValue, type State, touch } from "./shared.ts";
+import { RESET } from "../words.ts";
+import { badValue, missingField, type Run, type State, touch } from "./shared.ts";
 
 // --- Notes (specs/decisions, "Notes as callouts or footnotes"): a note is named by its target, which has one at most. ---
 
@@ -78,3 +79,26 @@ export function removeNote(s: State, on: string, i: number): OpError[] {
   touch(s, on);
   return [];
 }
+
+export const noteSet: Run<"note.set"> = (s, op, i) => {
+  for (const on of op.ids) {
+    const n = s.d.notes?.find((x) => x.on === on);
+    const foot = op.footnote === undefined ? undefined : op.footnote === "on";
+    if (
+      n === undefined ||
+      op.text !== undefined ||
+      (foot !== undefined && foot !== (n.footnote === true))
+    ) {
+      const text = op.text ?? n?.text;
+      if (text === undefined) return [missingField("text", i)];
+      const errors = setNote(s, on, text, foot ?? n?.footnote === true, i);
+      if (errors.length > 0) return errors;
+    }
+    if (op.align !== undefined) {
+      const align = (op.align === RESET ? "left" : op.align) as LabelAlign;
+      const errors = alignNote(s, on, align, i);
+      if (errors.length > 0) return errors;
+    }
+  }
+  return [];
+};

@@ -22,54 +22,23 @@ import { pruneWalls, wallNames } from "../objects/wall.ts";
 import { type Op, parseOp } from "../ops.ts";
 import { checkIntegrity } from "../schema.ts";
 import { flagOf } from "../words.ts";
-import { moveColumn, removeColumn } from "./columns.ts";
-import { removeGroup } from "./groups.ts";
-import { removeLane } from "./lanes.ts";
-import {
-  copyGroup,
-  mergeNodes,
-  moveGroups,
-  moveLanes,
-  moveLayer,
-  removeLayer,
-  removeNode,
-  splitLayer,
-} from "./nodes.ts";
-import { removeNote } from "./notes.ts";
-import {
-  columnSet,
-  diagramSet,
-  edgeSet,
-  groupSet,
-  labelSet,
-  laneSet,
-  layerSet,
-  markRemove,
-  markSet,
-  nodeMove,
-  nodeSet,
-  noteSet,
-  type Run,
-  styleMove,
-  styleRemove,
-  styleSet,
-  typeRemove,
-  typeSet,
-  wallSet,
-} from "./runs.ts";
-import {
-  type ApplyResult,
-  missingField,
-  moveLegend,
-  type Place,
-  placeOf,
-  type State,
-  setLegend,
-  touch,
-  unknownEdge,
-} from "./shared.ts";
-import { textMove, textRemove, textSet } from "./texts.ts";
-import { removeWall } from "./walls.ts";
+import { columnSet, moveColumn, removeColumn } from "./column.ts";
+import { diagramSet } from "./diagram.ts";
+import { edgeSet, unknownEdge } from "./edge.ts";
+import { copyGroup, groupSet, moveGroups, removeGroup } from "./group.ts";
+import { labelSet } from "./label.ts";
+import { laneSet, moveLanes, removeLane } from "./lane.ts";
+import { layerSet, moveLayer, removeLayer, splitLayer } from "./layer.ts";
+import { moveLegend, setLegend } from "./legend.ts";
+import { markRemove, markSet } from "./mark.ts";
+import { mergeNodes, nodeMove, nodeSet, removeNode } from "./node.ts";
+import { noteSet, removeNote } from "./note.ts";
+import { type Place, placeOf } from "./place.ts";
+import { type ApplyResult, missingField, type Run, type State, touch } from "./shared.ts";
+import { styleMove, styleRemove, styleSet } from "./style.ts";
+import { textMove, textRemove, textSet } from "./text.ts";
+import { typeRemove, typeSet } from "./type.ts";
+import { removeWall, wallSet } from "./wall.ts";
 
 export type { ApplyResult } from "./shared.ts";
 

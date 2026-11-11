@@ -2,11 +2,16 @@ import type { OpError } from "../../errors.ts";
 
 import type { Diagram } from "../objects/diagram.ts";
 import { inGroup } from "../objects/group.ts";
-import { type LaneRun, laneRun } from "../objects/lane.ts";
+import { type Lane, type LaneRun, laneRun } from "../objects/lane.ts";
 import type { Layer } from "../objects/layer.ts";
 import type { DiagramNode } from "../objects/node.ts";
+import type { OpOf } from "../ops.ts";
 import { closest } from "../suggest.ts";
-import { findNode, fromSteps, nodeIds, orNone, type State, touch, unknownLane } from "./shared.ts";
+import { follow } from "./like.ts";
+import { findNode, fromSteps, nodeIds } from "./node.ts";
+import { blockAt, onePlace } from "./place.ts";
+import { dupError, missingField, orNone, type Run, type State, touch } from "./shared.ts";
+import { ownOf, styleOf } from "./style.ts";
 
 // --- Lanes (specs/decisions, "Lanes run one way") ---
 
@@ -124,4 +129,108 @@ export function removeLane(s: State, id: string, i: number): OpError[] {
   d.edges = d.edges.filter((e) => e.from !== lane.id && e.to !== lane.id);
   touch(s, ...gone.map((e) => e.id));
   return [];
+}
+
+export const laneSet: Run<"lane.set"> = (s, op, i) => {
+  const d = s.d;
+  for (const id of op.ids) {
+    const lane = d.lanes?.find((x) => x.id === id);
+    if (lane === undefined) {
+      if (op.label === undefined) return [missingField("label", i)];
+      const dup = dupError(d, id, i);
+      if (dup) return [dup];
+      d.lanes = [...(d.lanes ?? []), { id, label: op.label }];
+      touch(s, id);
+    } else if (op.label !== undefined) {
+      lane.label = op.label;
+      touch(s, id);
+    }
+    const now = d.lanes?.find((x) => x.id === id) as NonNullable<Diagram["lanes"]>[number];
+    if (op.style !== undefined) {
+      const errors = styleOf(s, now, id, op.style, i);
+      if (errors.length > 0) return errors;
+    }
+    ownOf(s, "lane", now, id, op);
+    if (op.like !== undefined) {
+      const errors = follow(s, id, op.like, d.lanes ?? [], (x) => unknownLane(d, x, i, "like"), i);
+      if (errors.length > 0) return errors;
+    }
+  }
+  return [];
+};
+
+/**
+ * Puts lanes in the order given: first or last, or before or after another lane. Lanes that run as columns order every
+ * layer by it, and the layers of lanes that run as layers move with their lane as one block (specs/decisions, "Every
+ * region that has an order moves by the same four places").
+ */
+export function moveLanes(s: State, op: OpOf<"lane.move">, i: number): OpError[] {
+  const d = s.d;
+  const lanes = d.lanes ?? [];
+  const placeErrors = onePlace(op, i);
+  if (placeErrors.length > 0) return placeErrors;
+  for (const id of op.ids) {
+    if (!lanes.some((x) => x.id === id)) return [unknownLane(d, id, i, "id")];
+  }
+  for (const [k, id] of op.ids.entries()) {
+    if (op.ids.indexOf(id) !== k) {
+      return [{ code: "bad-reference", index: i, field: "id", found: id, facts: { lane: id } }];
+    }
+  }
+  const ref = op.before ?? op.after;
+  const field = op.before !== undefined ? "before" : "after";
+  if (ref !== undefined) {
+    if (op.ids.includes(ref)) {
+      return [{ code: "bad-reference", index: i, field, found: ref, facts: { lane: ref } }];
+    }
+    if (!lanes.some((x) => x.id === ref)) return [unknownLane(d, ref, i, field)];
+  }
+  const moved = op.ids.map((id) => lanes.find((x) => x.id === id) as Lane);
+  const others = lanes.filter((x) => !op.ids.includes(x.id));
+  const at = blockAt(
+    lanes,
+    moved,
+    others,
+    op,
+    ref === undefined ? undefined : (x) => x.id === ref,
+    () => true,
+  );
+  const next = [...others.slice(0, at), ...moved, ...others.slice(at)];
+  if (next.some((x, k) => x !== lanes[k])) {
+    d.lanes = next;
+    touch(s, ...op.ids);
+  }
+  if (laneRun(d) !== "layers") return [];
+  const block = op.ids.flatMap((id) => d.layers.filter((l) => l.lane === id));
+  if (block.length === 0) return [];
+  const rest = d.layers.filter((l) => !block.includes(l));
+  const layerAt = blockAt(
+    d.layers,
+    block,
+    rest,
+    op,
+    ref === undefined ? undefined : (l) => l.lane === ref,
+    (l) => l.lane !== undefined,
+  );
+  const layers = [...rest.slice(0, layerAt), ...block, ...rest.slice(layerAt)];
+  if (layers.some((l, k) => l !== d.layers[k])) {
+    d.layers = layers;
+    touch(s, ...block.map((l) => l.id));
+  }
+  return [];
+}
+
+export function unknownLane(d: Diagram, id: string, i: number, field: string): OpError {
+  return {
+    code: "unknown-lane",
+    index: i,
+    field,
+    found: id,
+    facts: {
+      near: closest(
+        id,
+        (d.lanes ?? []).map((x) => x.id),
+      ),
+    },
+  };
 }

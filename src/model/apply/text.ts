@@ -4,23 +4,19 @@ import type { Diagram } from "../objects/diagram.ts";
 import { members } from "../objects/layer.ts";
 import type { DiagramText } from "../objects/text.ts";
 import { closest } from "../suggest.ts";
-import { resolveSlot, type Slot } from "./nodes.ts";
-import type { Run } from "./runs.ts";
+import { unknownLayer } from "./layer.ts";
+import { oneOfPlaces, type Place, placed, placeOf, resolveSlot, type Slot } from "./place.ts";
 import {
   badValue,
   dupError,
   elsewhere,
   holds,
   missingField,
-  oneOfPlaces,
-  ownOf,
-  type Place,
-  placed,
-  placeOf,
+  type Run,
   type State,
   touch,
-  unknownLayer,
 } from "./shared.ts";
+import { ownOf } from "./style.ts";
 
 // --- Texts (specs/decisions, "A text is the picture's own words, and a note is words about one object") ---
 

@@ -4,18 +4,11 @@ import type { Diagram } from "../objects/diagram.ts";
 import { groupNodes } from "../objects/group.ts";
 import type { DiagramNode } from "../objects/node.ts";
 import { closest } from "../suggest.ts";
-import {
-  conflicting,
-  dupError,
-  findNode,
-  fromSteps,
-  givenPlaces,
-  nodeIds,
-  orNone,
-  type Place,
-  type State,
-  touch,
-} from "./shared.ts";
+import { RESET } from "../words.ts";
+import { findNode, fromSteps, nodeIds } from "./node.ts";
+import { conflicting, givenPlaces, type Place, placed, placeOf } from "./place.ts";
+import { dupError, elsewhere, holds, orNone, type Run, type State, touch } from "./shared.ts";
+import { ownOf, styleOf } from "./style.ts";
 
 // --- Columns (specs/decisions, "Columns beside layers") ---
 // Members are nodes, or groups that bring their nodes. Layers are put in column order once the operation is applied.
@@ -161,3 +154,31 @@ export function removeColumn(s: State, id: string, i: number): OpError[] {
   touch(s, id);
   return [];
 }
+
+export const columnSet: Run<"column.set"> = (s, op, i) => {
+  const d = s.d;
+  for (const [k, id] of op.ids.entries()) {
+    const where = placeOf(op, k, op.ids);
+    const c = d.columns?.find((x) => x.id === id);
+    if (c === undefined) {
+      const errors = addColumn(s, id, where, i);
+      if (errors.length > 0) return errors;
+    } else if (placed(op) && !holds(s, (x) => moveColumn(x, id, where, i))) {
+      return [elsewhere(id, "column", i)];
+    }
+    const column = d.columns?.find((x) => x.id === id) as NonNullable<Diagram["columns"]>[number];
+    if (op.style !== undefined) {
+      const errors = styleOf(s, column, id, op.style, i);
+      if (errors.length > 0) return errors;
+    }
+    if (op.label !== undefined) {
+      if (op.label === RESET) {
+        delete column.label;
+        delete column.labelAt;
+      } else column.label = op.label;
+      touch(s, id);
+    }
+    ownOf(s, "column", column, id, op);
+  }
+  return [];
+};
