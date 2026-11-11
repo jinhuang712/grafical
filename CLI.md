@@ -439,6 +439,7 @@ An entry is named `style:<line>` for `solid` · `dashed` · `dotted` · `plain`,
 - ⬜ `style:<style>` names a style, and `type:<type>` names a type of node · edge · group.
 - ⬜ A line's dash is named through its edge type such as `type:async`, and `style:<line>` goes.
 - ⬜ The legend as a whole is set on `diagram --set`: `--legend-run` · `--legend-place` · `--legend-frame`.
+- ⬜ `--move <ids>` with `--first` · `--last` · `--before` · `--after` puts entries in the order given.
 
 **Called by:** both
 

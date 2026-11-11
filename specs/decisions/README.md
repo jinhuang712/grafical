@@ -120,3 +120,4 @@ The forks grafical took: what was chosen, what was not, and why. One decision is
 - [125. A legend runs as a grid by kind unless the agent chooses across or down](125-a-legend-runs-as-a-grid-by-kind-unless-the-agent-chooses-across-or-down.md) (2026-11-11)
 - [126. A legend sample is a small swatch beside the agent's words](126-a-legend-sample-is-a-small-swatch-beside-the-agent-s-words.md) (2026-11-11)
 - [127. A legend sits beside the title unless the agent puts it under the title or the picture](127-a-legend-sits-beside-the-title-unless-the-agent-puts-it-under-the-title-or-the-picture.md) (2026-11-11)
+- [128. A legend's entries keep the order the agent gives them](128-a-legend-s-entries-keep-the-order-the-agent-gives-them.md) (2026-11-11)

@@ -651,7 +651,8 @@ An agent lays out its legend as a small diagram, and it can explain what a pictu
   - The owner kept the columns of the grid lined up, since rows that flow read messy.
   - By default it sits beside the title with no frame, and the owner allowed the other places and a frame the same day.
   - The agent sets the whole legend on `diagram --set`, as the owner chose the same day.
-  - Related: decision 057 "A node may take a look of its own" · decision 123 "The legend may explain a style's colors and a type's shape" · decision 124 "A legend entry is named by the style or the type it explains" · decision 125 "A legend runs as a grid by kind unless the agent chooses across or down" · decision 126 "A legend sample is a small swatch beside the agent's words" · decision 127 "A legend sits beside the title unless the agent puts it under the title or the picture".
+  - Entries keep the order the agent gives them, and the file lists them by the sort of name they take.
+  - Related: decision 057 "A node may take a look of its own" · decision 123 "The legend may explain a style's colors and a type's shape" · decision 124 "A legend entry is named by the style or the type it explains" · decision 125 "A legend runs as a grid by kind unless the agent chooses across or down" · decision 126 "A legend sample is a small swatch beside the agent's words" · decision 127 "A legend sits beside the title unless the agent puts it under the title or the picture" · decision 128 "A legend's entries keep the order the agent gives them".
 - ⬜ Build the legend: The design is built.
 
 **Delivers:**
