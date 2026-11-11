@@ -12,7 +12,7 @@ import { laneNodes } from "../model/objects/lane.ts";
 import { entryId, legendOf } from "../model/objects/legend.ts";
 import { MARK_SLOTS, markText } from "../model/objects/mark.ts";
 import { wallAllows } from "../model/objects/wall.ts";
-import { isEmoji } from "../render/marks.ts";
+import { isEmoji } from "../render/mark.ts";
 import type { PlacedText, Rect, Scene, SceneBadge, SceneEdge } from "../scene.ts";
 import type { Measurer } from "../text/types.ts";
 import { GROUP, HEADING, NOTE, ROUTE, WALL } from "../theme/geometry.ts";

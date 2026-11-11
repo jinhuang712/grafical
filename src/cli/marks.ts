@@ -17,7 +17,7 @@ import {
 } from "../model/objects/mark.ts";
 import { everyNode } from "../model/objects/node.ts";
 import type { Op } from "../model/ops.ts";
-import { isEmoji, markKey, provideMarkImage } from "../render/marks.ts";
+import { isEmoji, markKey, provideMarkImage } from "../render/mark.ts";
 
 const require = createRequire(import.meta.url);
 
