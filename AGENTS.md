@@ -203,6 +203,10 @@ When a picture looks bad, first draw the better picture with grafical's own comm
   - The promise is the same pixels and not the same PNG bytes.
 - Stability tests apply one operation and assert what stayed the same.
 - Fixtures live in `test/fixtures/`.
+  - Each fixture diagram is a `.grafical` file.
+- The counts test in `test/layout/counts.test.ts` compares what every fixture's picture measures with `test/fixtures/counts.txt`.
+  - It fails when any number moves and judges none.
+  - Save new records with `UPDATE_COUNTS=1 pnpm test test/layout/counts.test.ts` in the commit that means the change.
 - Public benchmark briefs live in `bench/briefs/`.
 - The fuzz test lays out random diagrams from fixed seeds.
   - It asserts that none has a defect the engine owns.
