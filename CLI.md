@@ -21,6 +21,7 @@ The verbs work the same on every noun that takes them:
   - `node` · `group` · `lane` · `label`: `--fill` · `--border` · `--border-width` · `--color`.
   - `edge`: `--color`.
   - ⬜ `legend`: `--fill` · `--border` · `--border-width` · `--color`.
+  - ⬜ `text`: `--fill` · `--border` · `--border-width` · `--color`.
   - `node` · `group` · `lane` · `layer` · `column` · `diagram`: `--margin-top` · `--margin-right` · `--margin-bottom` · `--margin-left`.
   - `node`: `--size` · `--width` · `--height`.
   - `badge`: ⬜ `--fill` · `--border` · `--border-width` · `--color` · `--shape` · `--hollow`.

@@ -614,7 +614,7 @@ Words of the picture's own about no single object, such as "All times are UTC" o
   - at a side of the picture, by a side and a fraction as a region's label does
   - at the foot, as a line below the picture
 - No edge ends at a text, and a text brings no `lonely-node`.
-- How it looks in each place is not designed yet.
+- It is words alone with no box, unless the agent gives it a fill, a border or a color of its own.
 
 **Stories:**
 
