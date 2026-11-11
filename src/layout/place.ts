@@ -14,7 +14,7 @@ import type { Diagram, DiagramNode, GroupTitle } from "../model/types.ts";
 import { wallRun, wallSplit } from "../model/walls.ts";
 import { BOX, GROUP, LANE, ROUTE, WALL } from "../theme/geometry.ts";
 import type { AlignmentProblem } from "./align.ts";
-import { buildGrid, type GroupProblem } from "./grid.ts";
+import { buildGrid, type GroupProblem } from "./grid/index.ts";
 import type { SideSlot } from "./side.ts";
 import { boxOf, layerHeights } from "./size.ts";
 import {

@@ -7,7 +7,7 @@
 import type { Facts } from "../errors.ts";
 import { stepOf } from "../model/steps.ts";
 import type { Diagram, DiagramNode, Layer } from "../model/types.ts";
-import { buildGrid, type StepProblem } from "./grid.ts";
+import { buildGrid, type StepProblem } from "./grid/index.ts";
 
 /**
  * Whether a layer is one the engine adds for nodes placed past the first or last layer. Its
