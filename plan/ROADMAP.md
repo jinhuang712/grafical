@@ -85,11 +85,11 @@ Roadmap
 │   │   ├── ✅ Attributes on the object
 │   │   ├── ✅ Size multiples
 │   │   └── ✅ Emphasis as a style
-│   ├── ⬜ CP2.6: Regions — every region carries its label, a bar runs across a group and a group may be dashed
+│   ├── 🟨 CP2.6: Regions — every region carries its label, a bar runs across a group and a group may be dashed
 │   │   ├── ⬜ Column headings
 │   │   ├── ⬜ Bars across groups
 │   │   ├── ⬜ Dashed group frames
-│   │   └── ⬜ Stacked bars
+│   │   └── ✅ Stacked bars
 │   ├── 🟨 CP2.7: The legend — a key the agent lays out as a small diagram
 │   │   ├── ✅ The richer legend
 │   │   ├── ⬜ Design the legend
@@ -585,7 +585,7 @@ A node takes a multiple of its size, and any object holds the attributes of a st
 
 ### CP2.6: Regions
 
-**Status:** ⬜
+**Status:** 🟨 (since 2026-11-11)
 
 Every region carries its label, bars run across a group and stack, and a group may be drawn as a dashed boundary. A column is the one region with no label yet.
 
@@ -596,9 +596,11 @@ Every region carries its label, bars run across a group and stack, and a group m
 - ⬜ Dashed group frames: A group may be drawn as a boundary with a dashed frame, as a C4 system boundary is.
   - A group takes `--type`, and the built-in `boundary` draws a dashed frame (2026-11-11).
   - Related: decision 119 "A group takes a type, and `boundary` draws a dashed frame".
-- ⬜ Stacked bars: Bars stack one above another, such as one bar for each topic of a message bus.
-  - Two reflections of agents asked for it.
-  - Next: try whether bars in neighbouring layers already draw it.
+- ✅ Stacked bars: Bars in neighbouring layers stack one above another, such as one bar for each topic of a message bus (2026-11-11).
+  - Two reflections of agents asked for it, and bars in neighbouring layers already drew it, so only the help gained a line.
+  - An edge let past a bar with `--pass on` no longer brings `passing-layer`, since the edge already says it passes.
+  - The fixture order-bus draws two topics and six edges with no crossing and no bend.
+  - The owner kept bars apart by a gutter on 2026-11-11, and bars drawn as the tracks of one bus wait for a real picture that needs them.
 
 **Delivers:**
 

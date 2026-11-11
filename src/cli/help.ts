@@ -235,6 +235,8 @@ Good to know:
     ends at it or --look gives it a look: around its nodes as a band, or,
     with no nodes, as one bar that edges meet straight past their other
     ends, such as a gateway or a bundle.
+  - Bars in neighbouring layers stack, such as one bar for each topic of a
+    message bus.
   - --label names a layer by what it holds ("Entry", "Stores"). The name shows
     only when the layer is drawn; a layer drawn with no name shows none.
   - Layers and nodes share one set of ids: give layers ids like row-users.

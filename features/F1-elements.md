@@ -362,7 +362,7 @@ One arrow can point at a whole system instead of each of its parts.
   - An edge between two layers with no node is refused (`bar-to-bar`), and so is a bar between the first and last layers of a group (`bar-in-group`).
 - Two lanes are never the two ends of one edge (`lane-to-lane`).
 - Removing a group or a lane removes the edges that end at it.
-- Bars will stack one above another, such as one bar for each topic of a message bus.
+- Bars in neighbouring layers stack one above another, such as one bar for each topic of a message bus.
 
 ### F1.2.6: Edge looks
 

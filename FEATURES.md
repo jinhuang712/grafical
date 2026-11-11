@@ -21,12 +21,12 @@ Features
 │   │   ├── ✅ F1.1.7: Node looks [better to have] — colors set on a node or in its styles
 │   │   ├── ✅ F1.1.8: Size multiples [better to have] — a multiple of a node's width or height
 │   │   └── ⬜ F1.1.9: More shapes [better to have] — a parallelogram, a trapezoid, a circle and others
-│   ├── 🚧 F1.2: Edges [must have] — what connects to what (not built: bars across groups · stacked bars · badge looks)
+│   ├── 🚧 F1.2: Edges [must have] — what connects to what (not built: bars across groups · badge looks)
 │   │   ├── ✅ F1.2.1: Types [must have] — an edge's type sets its style
 │   │   ├── ✅ F1.2.2: Arrowheads at both ends [better to have] — two-way edges
 │   │   ├── ✅ F1.2.3: Weight [better to have] — thicker edges for what matters more
 │   │   ├── ✅ F1.2.4: Numbered steps [better to have] — a number on an edge
-│   │   ├── 🚧 F1.2.5: Ends at a group, a layer or a lane [better to have] — one arrow to a whole system (bars across groups and stacked bars not built)
+│   │   ├── 🚧 F1.2.5: Ends at a group, a layer or a lane [better to have] — one arrow to a whole system (bars across groups not built)
 │   │   ├── ✅ F1.2.6: Edge looks [better to have] — a color set on an edge or in its styles
 │   │   └── ⬜ F1.2.7: Badge looks [better to have] — a step's badge in a look of its own
 │   └── 🚧 F1.3: Containers [must have] — what gathers nodes (not built: deeper nesting · lanes both ways · notes anywhere · dashed frames · group marks)
