@@ -4,7 +4,7 @@ What grafical does, from the side of the agent that draws and the person who ask
 
 ✅ built · 🚧 built, with a gap named beside it · ❔ claimed and not yet run · ⬜ planned
 
-A feature's class follows its name in brackets: must have · magical · better to have, as [120. A feature is weighed by its class and not by a measure](specs/decisions/120-a-feature-is-weighed-by-its-class-and-not-by-a-measure.md) sets them. A feature not yet built also shows its urgency, by how much it changes the quality of a picture: urgent · normal · not urgent, as [132. A feature is planned by its class and by how much it changes a picture](specs/decisions/132-a-feature-is-planned-by-its-class-and-by-how-much-it-changes-a-picture.md) sets them. An invalid or better-not-to-have feature is under *Not planned*.
+A feature's class follows its name in brackets: must have · magical · better to have. A feature not yet built also shows its urgency, by how much it changes the quality of a picture: urgent · normal · not urgent. [120. A feature is weighed by its class and not by a measure](specs/decisions/120-a-feature-is-weighed-by-its-class-and-not-by-a-measure.md) sets both. An invalid or better-not-to-have feature is under *Not planned*.
 
 ## Summary
 

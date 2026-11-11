@@ -9,12 +9,10 @@ Only decisions in force are kept, and git keeps the rest. A decision that anothe
 - [135. grafical draws structure and workings and never a likeness](135-grafical-draws-structure-and-workings-and-never-a-likeness.md) (2026-11-12)
 - [136. A picture's floor and ceiling come before its cost](136-a-picture-s-floor-and-ceiling-come-before-its-cost.md) (2026-11-12)
 - [053. Success rests on cost, time, model gap and copying](053-success-rests-on-cost-time-model-gap-and-copying.md) (2026-11-05)
-- [055. A weak model draws well and a stronger one superbly](055-a-weak-model-draws-well-and-a-stronger-one-superbly.md) (2026-11-05)
 - [098. A picture is judged by how it reads](098-a-picture-is-judged-by-how-it-reads.md) (2026-11-08)
 - [099. An agent checks its own picture against a list](099-an-agent-checks-its-own-picture-against-a-list.md) (2026-11-08)
 - [137. An agent learns from the tool's answers and its own looking, before the help and the guides](137-an-agent-learns-from-the-tool-s-answers-and-its-own-looking-before-the-help-and-the-guides.md) (2026-11-12)
 - [120. A feature is weighed by its class and not by a measure](120-a-feature-is-weighed-by-its-class-and-not-by-a-measure.md) (2026-11-11)
-- [132. A feature is planned by its class and by how much it changes a picture](132-a-feature-is-planned-by-its-class-and-by-how-much-it-changes-a-picture.md) (2026-11-11)
 
 ## Who owns what
 

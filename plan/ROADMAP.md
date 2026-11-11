@@ -626,7 +626,7 @@ A node takes a multiple of its size, and any object holds the attributes of a st
 - ✅ Emphasis as a style: `--emphasis` and its cap of two nodes went, and any number of nodes mark the built-in style `emphasis` (2026-11-11).
   - An emphasized node draws the same SVG on every built-in stylesheet.
   - 17 fixtures and 300 fuzz seeds kept their bends, crossings and sizes.
-  - Related: decision 112 "Built-in styles name colors by hue, and each stylesheet draws them its own way".
+  - Related: decision 110 "Built-in styles name colors by hue, and each stylesheet draws them its own way".
 
 **Delivers:**
 
@@ -664,12 +664,12 @@ Every region carries its label, bars run across a group and stack, and a group m
   - A bar that would cover a group's title on its side refuses the write as `bar-in-group`.
   - A bar's name now sits in its middle unless an edge passes there.
   - Over 2,000 fuzz seeds the generator now keeps the bars inside groups it used to drop, and 2 are refused for a title on the side.
-  - Related: decision 078 "A layer with no node as one bar" · decision 122 "A layer with no node as one bar".
+  - Related: decision 038 "A layer with no node as one bar".
 - ✅ Dashed group frames: A group may be drawn as a boundary with a dashed frame, as a C4 system boundary is (2026-11-11).
   - `group --set --type boundary` dashes the frame, and a group type of the diagram's own starts from `group` or `boundary`.
   - A type now keeps the sort of object it was made for, where a node type could be rebased onto an edge and break the file.
   - Only the drawing of a typed group changed, so no fixture and no fuzz seed moved.
-  - Related: decision 119 "A type sets a shape and a dash, and one object cannot change them".
+  - Related: decision 088 "A type sets a shape and a dash, and one object cannot change them".
 - ✅ Stacked bars: Bars in neighbouring layers stack one above another, such as one bar for each topic of a message bus (2026-11-11).
   - Two reflections of agents asked for it.
   - Bars in neighbouring layers already drew it, so only the help gained a line.
@@ -715,7 +715,7 @@ An agent lays out its legend as a small diagram, and it can explain what a pictu
   - By default it sits beside the title with no frame, and the owner allowed the other places and a frame the same day.
   - The agent sets the whole legend on `diagram --set`, as the owner chose the same day.
   - Entries keep the order the agent gives them, and the file lists them by the sort of name they take.
-  - Related: decision 057 "Every attribute of a style may be set on the object itself" · decision 123 "The legend says only what the agent named" · decision 124 "The legend says only what the agent named" · decision 125 "A legend is a grid beside the title unless the agent states otherwise" · decision 126 "A legend is a grid beside the title unless the agent states otherwise" · decision 127 "A legend is a grid beside the title unless the agent states otherwise" · decision 128 "The legend says only what the agent named".
+  - Related: decision 109 "Every attribute of a style may be set on the object itself" · decision 034 "The legend says only what the agent named" · decision 125 "A legend is a grid beside the title unless the agent states otherwise".
 - ✅ Build the legend: The design is built (2026-11-11).
   - ✅ Entries and the grid: names by style and type · lists in the file · the agent's order with `legend --move` · samples · the grid beside the title.
   - `bench diff` changed 2 of 19 fixtures in their legend alone and 0 of 2,000 fuzz seeds.
@@ -751,7 +751,7 @@ Words of the picture's own stand on it in a cell, at a side or at the foot, apar
   - Such words are a text with an ID of its own and not a note, as the owner agreed the same day.
   - The owner agreed the same day on the commands of `text`, which take the place flags of a node or a region's label or `--foot`.
   - A text is words alone with no box, as the owner chose the same day from three looks.
-  - Related: decision 030 "Notes as callouts or footnotes" · decision 130 "A text is the picture's own words, and a note is words about one object" · decision 131 "A text is the picture's own words, and a note is words about one object".
+  - Related: decision 030 "Notes as callouts or footnotes" · decision 131 "A text is the picture's own words, and a note is words about one object".
 - ✅ Build texts: The design is built (2026-11-11).
   - `text --set` takes a cell, a side or the foot.
   - `text --move` and `text --remove` work as on every noun.
@@ -972,12 +972,12 @@ The agent fixes a picture by placing nodes, so a move costs one command and show
 - ✅ Moving: Every noun with a place takes `--move`, and `edge --set` sets an edge's ends (2026-11-10).
   - Lanes took `--move` and groups `--first` · `--last` on 2026-11-11, so every region that has an order moves by the same four places.
   - Several groups now move as one block, where `group --move g3,g1 --before g2` had been refused as `group-conflict`.
-  - Related: decision 113 "Every noun is changed by `--set`, `--move` and `--remove`".
+  - Related: decision 107 "Every noun is changed by `--set`, `--move` and `--remove`".
 - ✅ A layer's whole order: `node --move` with every node of a layer states its order (2026-11-10).
 - ⬜ How freely an agent adjusts a picture: Where a node sits beside another · where notes and step badges sit.
   - The owner takes this one dimension at a time, and each decided one is a decision.
   - Next: the owner names the next dimension when a real picture shows a gap.
-  - Related: decision 055 "A weak model draws well and a stronger one superbly".
+  - Related: decision 136 "A picture's floor and ceiling come before its cost".
 - ⬜ A parent off the middle of its children: `tree` and `pyramid` read wrong because the grid packs nodes to the left.
   - The cases draw well by their counts and read wrong.
   - Target: `plan/evidence/pyramid-hand-drawing.png`, the one drawing the owner judged good on 2026-11-11.
@@ -1067,11 +1067,11 @@ Every object and every label takes a look of its own.
   - A badge of two digits is wider, so the label beside it makes room.
   - A mark's `square` and `rounded` become `box` and `round`.
   - The colored back of a text mark is called a plate in the help as in the documents.
-  - Related: decision 115 "Step badges ride the edge" · decision 116 "An attribute means the same on every object it fits".
+  - Related: decision 039 "Step badges ride the edge" · decision 111 "An attribute means the same on every object it fits".
 - ⬜ Looks of a legend entry: A legend entry takes a fill, a border and a color of its own.
   - The file holds one block for each entry.
   - The owner found the samples about right on 2026-11-11 and asked that one can be tuned, such as the pale frame of a boundary.
-  - Related: decision 129 "A legend is a grid beside the title unless the agent states otherwise".
+  - Related: decision 125 "A legend is a grid beside the title unless the agent states otherwise".
 - ⬜ Marks on a group: A group carries a small mark as a node does.
 
 **Delivers:**
