@@ -69,6 +69,7 @@ Then it scans `plan/TODO.md`.
   - Its only aim is code that is easy to keep and to extend, and speed is work of its own.
   - Refactor what the work made tangled · delete what it made dead · settle what it left open.
   - A clean-up changes no picture unless it says so, and `pnpm bench diff` shows it.
+  - A series of commits that only moves code runs the tests on each commit and `pnpm bench diff` once at its end, with `--seeds 200`.
 - [WHEN]  something in this tree happens: update the documents it names in the same change.
 - [WHEN]  the owner stops you: stop at once.
 - [WHEN]  the owner stops you: stop every agent you started and every agent those started.

@@ -768,6 +768,8 @@ Once the work of CP2 is done, its code is made easy to keep and to extend, which
   - A scan found no export that nothing imports and no unused local.
   - `bench diff` after each step changed 0 of 19 fixtures and 0 of 2,000 fuzz seeds.
   - The owner then chose a tree of the code with one file for each sort of object in each part, and each shape of a node in a file of its own.
+  - The router, the diff and the column grid split into `route/` · `diff/` with one file for each sort of object · `grid/`, and each shape of a node took a file in `src/theme/shapes/`.
+  - `bench diff` over that series with 200 fuzz seeds changed 0 of 19 fixtures and 0 of 200 seeds.
   - Related: decision 133 "Each part of the code keeps one file for each sort of object".
 
 **Exit criteria:**
@@ -987,6 +989,7 @@ Once the work of CP3 is done, its code is made easy to keep and to extend, which
 - ⬜ Type in the code as on the command line: The code says `kind` where the command line says type, in two senses: the shape a type draws and the type itself.
   - Left from CP2.9: Clean up, since it reaches many files and is safer once they are small.
 - ⬜ One context for the layout's stages: Each stage hands the next all it holds, so a value one stage writes late can go stale in the next.
+  - The column grid's builder is still one function of about 700 lines, since its closures write state they share, and it needs the same context.
   - Left from CP2.9: Clean up, where the stages were split.
 
 **Exit criteria:**
