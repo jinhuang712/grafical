@@ -647,8 +647,9 @@ An agent lays out its legend as a small diagram, and it can explain what a pictu
   - What goes in it: the owner chose colors and shapes on 2026-11-11, from three drawings of one picture.
   - An entry is named by the style or the type it explains, as the owner chose the same day.
   - The entries run as a grid by kind unless the agent chooses across or down, as the owner allowed the same day.
-  - Next: how each sample is drawn, then where the legend sits.
-  - Related: decision 057 "A node may take a look of its own" · decision 123 "The legend may explain a style's colors and a type's shape" · decision 124 "A legend entry is named by the style or the type it explains" · decision 125 "A legend runs as a grid by kind unless the agent chooses across or down".
+  - A sample is a small swatch beside the agent's words, as the owner chose the same day from two rounds of drawings.
+  - Next: whether the columns of the grid line up, then where the legend sits and whether it has a frame.
+  - Related: decision 057 "A node may take a look of its own" · decision 123 "The legend may explain a style's colors and a type's shape" · decision 124 "A legend entry is named by the style or the type it explains" · decision 125 "A legend runs as a grid by kind unless the agent chooses across or down" · decision 126 "A legend sample is a small swatch beside the agent's words".
 - ⬜ Build the legend: The design is built.
 
 **Delivers:**

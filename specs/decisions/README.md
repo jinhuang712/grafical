@@ -118,3 +118,4 @@ The forks grafical took: what was chosen, what was not, and why. One decision is
 - [123. The legend may explain a style's colors and a type's shape](123-the-legend-may-explain-a-style-s-colors-and-a-type-s-shape.md) (2026-11-11)
 - [124. A legend entry is named by the style or the type it explains](124-a-legend-entry-is-named-by-the-style-or-the-type-it-explains.md) (2026-11-11)
 - [125. A legend runs as a grid by kind unless the agent chooses across or down](125-a-legend-runs-as-a-grid-by-kind-unless-the-agent-chooses-across-or-down.md) (2026-11-11)
+- [126. A legend sample is a small swatch beside the agent's words](126-a-legend-sample-is-a-small-swatch-beside-the-agent-s-words.md) (2026-11-11)

@@ -71,12 +71,17 @@ A legend is a small diagram of its own, and a picture may have one or none.
 - Its entries run as a grid with one row for each kind, and the columns line up.
   - The kinds are lines · colors · shapes · marks.
   - The agent may choose rows that wrap across or one column down instead.
-- How each sample is drawn and where the legend sits are not designed yet.
+- Each sample is a small swatch beside the agent's words, drawn as what it explains:
+  - a color as a swatch in the style's fill and border
+  - a shape or a frame as the type's outline
+  - a line as a short edge
+- Where the legend sits and whether it has a frame are not designed yet.
 
 - **Why:**
   - [123. The legend may explain a style's colors and a type's shape](../specs/decisions/123-the-legend-may-explain-a-style-s-colors-and-a-type-s-shape.md)
   - [124. A legend entry is named by the style or the type it explains](../specs/decisions/124-a-legend-entry-is-named-by-the-style-or-the-type-it-explains.md)
   - [125. A legend runs as a grid by kind unless the agent chooses across or down](../specs/decisions/125-a-legend-runs-as-a-grid-by-kind-unless-the-agent-chooses-across-or-down.md)
+  - [126. A legend sample is a small swatch beside the agent's words](../specs/decisions/126-a-legend-sample-is-a-small-swatch-beside-the-agent-s-words.md)
 
 ## F4.3: Built-in stylesheets
 
