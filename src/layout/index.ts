@@ -1120,8 +1120,14 @@ function compute(facts: Diagram, m: Measurer, withText: boolean): { scene: Scene
       : [low, high];
   // Texts at the left and the right side of the picture sit between the drawing and the margin (specs/decisions, "A text sits in
   // a cell, at a side of the picture or at its foot"): the picture grows by the widest of each side and a gap.
-  const textBoxes = new Map((facts.texts ?? []).map((t) => [t.id, measureText(stepped, t, m, T)]));
-  const textsAt = (side: string) => (facts.texts ?? []).filter((t) => t.side === side);
+  const diagramTexts = facts.texts ?? [];
+  const textBoxes = new Map(diagramTexts.map((t) => [t.id, measureText(stepped, t, m, T)]));
+  const textsBySide = new Map<string, DiagramText[]>();
+  for (const t of diagramTexts) {
+    if (t.side !== undefined) textsBySide.set(t.side, [...(textsBySide.get(t.side) ?? []), t]);
+  }
+  const textsAt = (side: string): readonly DiagramText[] => textsBySide.get(side) ?? [];
+  const footTexts = diagramTexts.filter((t) => t.foot === true);
   const textEdge = (side: string) => {
     const ws = textsAt(side).map((t) => textBoxes.get(t.id)?.w ?? 0);
     return ws.length === 0 ? 0 : Math.max(...ws) + TEXT.gap;
@@ -1417,10 +1423,10 @@ function compute(facts: Diagram, m: Measurer, withText: boolean): { scene: Scene
       y = Math.max(y, top + box.h);
     }
   }
-  for (const t of textsAt("bottom")) {
+  for (const [k, t] of textsAt("bottom").entries()) {
     const box = textBoxes.get(t.id) as TextBox;
     const x = sp.margin.left + (t.at ?? 0) * (width - sides - box.w);
-    const top = ceil4(y + (t === textsAt("bottom")[0] ? TEXT.gap : TEXT.footGap));
+    const top = ceil4(y + (k === 0 ? TEXT.gap : TEXT.footGap));
     sceneTexts.push(seatText(t, box, "side", x, top, m, T, withText));
     y = top + box.h;
   }
@@ -1440,8 +1446,7 @@ function compute(facts: Diagram, m: Measurer, withText: boolean): { scene: Scene
     bottom = y;
   }
   // Texts at the foot follow the footnotes, in the order they were made, and come before the caption.
-  const foot = (facts.texts ?? []).filter((t) => t.foot === true);
-  for (const [k, t] of foot.entries()) {
+  for (const [k, t] of footTexts.entries()) {
     const box = measureText(stepped, t, m, T, textW);
     const top = ceil4(y + (k === 0 ? FRAME.noteGap : TEXT.footGap));
     sceneTexts.push(seatText(t, box, "foot", sp.margin.left, top, m, T, withText));
@@ -1685,7 +1690,7 @@ function compute(facts: Diagram, m: Measurer, withText: boolean): { scene: Scene
       const rect: Rect = { x: centre + n.x, y: nodeTop(l.index, n.h), w: n.w, h: n.h };
       // A text in a cell is no node of the scene: no edge ends at it.
       if (n.node.box !== undefined) {
-        const t = (facts.texts ?? []).find((x) => x.id === n.id) as DiagramText;
+        const t = diagramTexts.find((x) => x.id === n.id) as DiagramText;
         const box = textBoxes.get(n.id) as TextBox;
         sceneTexts.push(seatText(t, box, "cell", rect.x, rect.y, m, T, withText));
         continue;
@@ -2014,7 +2019,7 @@ function compute(facts: Diagram, m: Measurer, withText: boolean): { scene: Scene
     sceneWalls.push(out);
   }
   // The text a wall's label and edge keep clear of: edge, group, band and lane labels.
-  const texts: Rect[] = [
+  const labelRects: Rect[] = [
     ...sceneEdges.flatMap((e) => (e.label === undefined ? [] : [e.label.bbox])),
     ...sceneEdges.flatMap((e) => (e.step === undefined ? [] : [badgeRect(e.step)])),
     ...sceneGroups.flatMap((g) => [g.label.bbox, ...(g.sublabel ? [g.sublabel.bbox] : [])]),
@@ -2043,7 +2048,7 @@ function compute(facts: Diagram, m: Measurer, withText: boolean): { scene: Scene
         const c = WALL.labelClear;
         const r = { x: mid - w / 2 - c, y: top - c, w: w + 2 * c, h: h + 2 * c };
         if (sceneNodes.some((n) => overlaps(n.rect, r))) return false;
-        if (texts.some((t) => overlaps(t, r))) return false;
+        if (labelRects.some((t) => overlaps(t, r))) return false;
         return sceneEdges.every((e) =>
           e.points.slice(1).every((p, j) => !segmentHits(e.points[j] as Point, p, r)),
         );
@@ -2071,7 +2076,7 @@ function compute(facts: Diagram, m: Measurer, withText: boolean): { scene: Scene
     const others = sceneWalls.flatMap((x) =>
       x === wl || x.label === undefined ? [] : [x.label.bbox],
     );
-    const gaps = [...texts, ...others]
+    const gaps = [...labelRects, ...others]
       .filter((t) =>
         across
           ? t.y < a.y && t.y + t.h > a.y && t.x < b.x && t.x + t.w > a.x
@@ -2117,7 +2122,7 @@ function compute(facts: Diagram, m: Measurer, withText: boolean): { scene: Scene
           groups: sceneGroups,
           edges: sceneEdges,
           solid: [
-            ...texts,
+            ...labelRects,
             // A note's dotted line meets its edge, but keeps off the edge's badge.
             ...sceneEdges.flatMap((e) =>
               e.step === undefined ? [] : [badgeRect({ ...e.step, r: e.step.r + STEP.clear })],
@@ -2169,7 +2174,7 @@ function compute(facts: Diagram, m: Measurer, withText: boolean): { scene: Scene
   if (sceneWalls.length > 0) scene.walls = sceneWalls;
   if (placedNotes.length > 0) scene.notes = placedNotes;
   // The texts in the order they were made.
-  const made = new Map((facts.texts ?? []).map((t, k) => [t.id, k]));
+  const made = new Map(diagramTexts.map((t, k) => [t.id, k]));
   if (sceneTexts.length > 0) {
     scene.texts = sceneTexts.sort((a, b) => (made.get(a.id) ?? 0) - (made.get(b.id) ?? 0));
   }
