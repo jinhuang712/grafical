@@ -78,12 +78,10 @@ import { addWall, removeWall, unique, unknownAmong } from "./walls.ts";
 
 export type Run<N extends Op["op"]> = (s: State, op: OpOf<N>, i: number) => OpError[];
 
-/** The diagram's own facts. A diagram made by this operation names nothing it changed but what follows its making. */
-export function diagramSet(s: State, op: OpOf<"diagram.set">, i: number, made = false): OpError[] {
-  const d = s.d;
-  const said = (id: string) => {
-    if (!made) touch(s, id);
-  };
+type Said = (id: string) => void;
+
+/** The diagram's title, subtitle and caption. */
+function diagramWords(d: Diagram, op: OpOf<"diagram.set">, said: Said) {
   if (op.title !== undefined) {
     d.title = op.title;
     said("title");
@@ -95,6 +93,11 @@ export function diagramSet(s: State, op: OpOf<"diagram.set">, i: number, made = 
     else d[field] = v;
     said(field);
   }
+}
+
+/** The diagram's stylesheet, sizing, styles, own paint and lines. */
+function diagramLook(s: State, op: OpOf<"diagram.set">, i: number, said: Said): OpError[] {
+  const d = s.d;
   if (op.stylesheet !== undefined) {
     if (op.stylesheet === RESET) delete d.stylesheet;
     else {
@@ -122,6 +125,12 @@ export function diagramSet(s: State, op: OpOf<"diagram.set">, i: number, made = 
     else delete d.lines;
     touch(s, "lines");
   }
+  return [];
+}
+
+/** How the legend runs, where it sits and whether it has a frame. */
+function diagramLegend(s: State, op: OpOf<"diagram.set">) {
+  const d = s.d;
   if (op.legendRun !== undefined) {
     if (op.legendRun === "across" || op.legendRun === "down") d.legendRun = op.legendRun;
     else delete d.legendRun;
@@ -138,20 +147,36 @@ export function diagramSet(s: State, op: OpOf<"diagram.set">, i: number, made = 
     else delete d.legendFrame;
     touch(s, "legend");
   }
-  if (op.titleAt !== undefined || op.titleSide !== undefined) {
-    if (op.titleAt === RESET) delete d.titleAt;
-    else {
-      const at = op.titleAt === undefined ? (d.titleAt?.at ?? 0) : Number(op.titleAt);
-      const side =
-        op.titleSide === undefined
-          ? (d.titleAt?.side ?? "top")
-          : op.titleSide === RESET
-            ? "top"
-            : (op.titleSide as "top" | "bottom");
-      d.titleAt = { at, side };
-    }
-    touch(s, "title");
+}
+
+/** Where the title sits: along its side and on which. */
+function diagramTitleAt(s: State, op: OpOf<"diagram.set">) {
+  const d = s.d;
+  if (op.titleAt === undefined && op.titleSide === undefined) return;
+  if (op.titleAt === RESET) delete d.titleAt;
+  else {
+    const at = op.titleAt === undefined ? (d.titleAt?.at ?? 0) : Number(op.titleAt);
+    const side =
+      op.titleSide === undefined
+        ? (d.titleAt?.side ?? "top")
+        : op.titleSide === RESET
+          ? "top"
+          : (op.titleSide as "top" | "bottom");
+    d.titleAt = { at, side };
   }
+  touch(s, "title");
+}
+
+/** The diagram's own facts. A diagram made by this operation names nothing it changed but what follows its making. */
+export function diagramSet(s: State, op: OpOf<"diagram.set">, i: number, made = false): OpError[] {
+  const said: Said = (id) => {
+    if (!made) touch(s, id);
+  };
+  diagramWords(s.d, op, said);
+  const errors = diagramLook(s, op, i, said);
+  if (errors.length > 0) return errors;
+  diagramLegend(s, op);
+  diagramTitleAt(s, op);
   return [];
 }
 
