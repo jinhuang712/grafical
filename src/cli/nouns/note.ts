@@ -40,12 +40,12 @@ Good to know:
   - Keep it short: more than four lines at 160 px is an overflow.
   - A note goes when what it is about is removed.
   - Words about no one object, such as "All times are UTC.", are a text
-    (text set), which has an id of its own and stays until removed.
+    (text --set), which has an id of its own and stays until removed.
   - show --drawn says how each note is drawn.
 
 Example:
-  grafical note set shop.grafical retry --text "retries 5 times, then the DLQ"
-  grafical note set shop.grafical retry --footnote on
+  grafical -f shop.grafical note --set retry --text "retries 5 times, then the DLQ"
+  grafical -f shop.grafical note --set retry --footnote on
 `,
     },
     "note remove": { about: "Remove the notes of nodes, groups or edges." },

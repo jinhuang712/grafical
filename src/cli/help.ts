@@ -20,11 +20,11 @@ on a time scale, such as Gantt charts.`;
 /** The rest of `grafical --help`: how to work, every way to draw, and where the guides are. */
 export const PROGRAM_AFTER = `
 How to work:
-  1. grafical diagram set <file> --title <text> --subtitle <text>
+  1. grafical -f <file> diagram --set --title <text> --subtitle <text>
   2. Draw the draft one command at a time: layers, then nodes, then groups
-     and lanes, then edges. diagram set --help shows a whole draft.
-  3. grafical render <file> and look at the PNG, or read
-     grafical show <file> --drawn.
+     and lanes, then edges. diagram --set --help shows a whole draft.
+  3. grafical -f <file> render and look at the PNG, or read
+     grafical -f <file> show --drawn.
   4. Improve one change at a time. A command that writes takes --try, which
      prints the counts before and after it and writes nothing.
   --set makes an object or changes what it names, and run twice it changes
@@ -33,28 +33,28 @@ How to work:
   edit the file by hand.
 
 Ways to draw, by the story each tells:
-  the way things move     layers, top to bottom (layer set); the order of a
-                          layer decides most crossings (node move)
-  a thing, step or state  node set --type; node merge for several a reader
-                          need not tell apart; mark set for a mark
-  a node beside a node    node set --from <node> --right 1, which moves with
-                          it; node set --align, directly above or below
-  what talks to what      edge set --from --to --type; an end may be a group,
+  the way things move     layers, top to bottom (layer --set); the order of a
+                          layer decides most crossings (node --move)
+  a thing, step or state  node --set --type; node --merge for several a reader
+                          need not tell apart; mark --set for a mark
+  a node beside a node    node --set --from <node> --right 1, which moves with
+                          it; node --set --align, directly above or below
+  what talks to what      edge --set --from --to --type; an end may be a group,
                           a layer or a lane, for one line to the whole
-  one path, in order      edge set --number numbers its edges; --weight
+  one path, in order      edge --set --number numbers its edges; --weight
                           draws it thick
   what every request      a layer with no nodes that edges end at, drawn as
   passes                  one bar: a gateway or a bundle
-  one system or team      group set, nested with --in; node set --group puts
-                          nodes in it; label set places its label; a second
-                          zone is a group copy
-  who does what           lane set; layer set or node set --lane
-  two sides               column set and node set --column; wall set keeps
+  one system or team      group --set, nested with --in; node --set --group puts
+                          nodes in it; label --set places its label; a second
+                          zone is a group --copy
+  who does what           lane --set; layer --set or node --set --lane
+  two sides               column --set and node --set --column; wall --set keeps
                           two parts apart, and with --label draws a divider
-  what the nodes cannot   note set, a card or a footnote; text set, words of
-  say                     the picture's own; legend set; the subtitle and
-                          the caption (diagram set)
-  how far apart           style set --row-gap, --column-gap or a margin, and
+  what the nodes cannot   note --set, a card or a footnote; text --set, words of
+  say                     the picture's own; legend --set; the subtitle and
+                          the caption (diagram --set)
+  how far apart           style --set --row-gap, --column-gap or a margin, and
                           --style on the diagram or on what it spaces
 
 How common kinds of diagram are usually drawn, if you want it: grafical guide.
@@ -170,7 +170,7 @@ Output:
     length together, in pixels. fullest: the layer with most nodes,
     <layer>:<nodes>; busiest: the node with most edges, <node>:<edges>;
     longest: <edge>:<length>; bent, passing, across, tight and crowded
-    count the warnings of their kind. grafical show <file> --drawn prints a
+    count the warnings of their kind. grafical -f <file> show --drawn prints a
     record per node and edge.
   Exit codes: 0 done, 1 refused, 2 a usage error.
 `,
@@ -216,7 +216,7 @@ Its blocks:
                           sublabel-weight
   <type> service and each other type of node
                           fill · border · dash; state also radius
-  <style> of your own     what style set takes; a diagram marks it as its own,
+  <style> of your own     what style --set takes; a diagram marks it as its own,
                           and it comes before the diagram's own styles
   <type> edge             radius · label-color · label-fill · label-pad-x ·
                           label-pad-y · label-radius · text-size · text-weight
@@ -226,8 +226,8 @@ Its blocks:
                           width; thin and thick also arrow-length · arrow-width
 
 The built-in ones hold the styles compact and airy, for a tighter or a
-roomier diagram: diagram set --style compact. They also hold emphasis,
-for a node that stands out: node set --style +emphasis.
+roomier diagram: diagram --set --style compact. They also hold emphasis,
+for a node that stands out: node --set --style +emphasis.
 `,
   },
 };

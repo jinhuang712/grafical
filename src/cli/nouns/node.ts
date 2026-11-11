@@ -90,9 +90,9 @@ Kinds:
 Good to know:
   - Leave --size out: grafical sizes the node to its text. Shorten a long
     label rather than reaching for a large node.
-  - Several nodes take one value at once: node set a,b,c --group payments.
+  - Several nodes take one value at once: node --set a,b,c --group payments.
   - The order of a layer decides most crossings. Compare two orders with
-    --try on node move and keep the one with fewer.
+    --try on node --move and keep the one with fewer.
   - A step is one cell of grafical's grid: a layer down or up, a column left
     or right. A node placed by steps moves with the node it steps from, and
     the nodes of the layer it lands in stand aside. Past the first or last
@@ -112,10 +112,10 @@ Limits:
   - Each step option takes 1 to 10. A node placed by steps takes no layer,
     position, --align, column or lane.
 
-See also: node move, node merge, mark set, edge set
+See also: node --move, node --merge, mark --set, edge --set
 
 Example:
-  grafical node set shop.grafical orders-db --layer row-store --last \\
+  grafical -f shop.grafical node --set orders-db --layer row-store --last \\
     --label "Orders DB" --type store --sublabel Postgres --style +emphasis
 `,
     },

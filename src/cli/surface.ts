@@ -1,7 +1,8 @@
 // The command line a caller meets (specs/decisions, "Every noun is changed by `--set`, `--move` and `--remove`", "One
 // name for each thing, and a name says what it is"): `grafical -f <file> edge --look <id>`. Inside, each verb stays a
 // subcommand of its noun that takes the file first, so that commander parses its arguments, options and help. This file
-// turns the words one way on the way in and the text the other way on the way out.
+// turns the words one way on the way in, and on the way out the usage lines and the lists of verbs that the parser
+// prints. The words of a help page are written as a caller types them and pass unchanged.
 
 /** The nouns that hold verbs. */
 export const NOUNS = [
@@ -81,7 +82,6 @@ export function inward(args: readonly string[]): string[] | Unread {
 }
 
 const NOUN_WORDS = NOUNS.join("|");
-const VERB_WORDS = new RegExp(`\\b(${NOUN_WORDS}) ([a-z][a-z-]*)\\b`, "g");
 const USAGE_VERB = new RegExp(
   `^Usage: grafical (${NOUN_WORDS}) ([a-z-]+)(?:\\|[a-z-]+)? \\[options\\] <file>(.*)$`,
   "gm",
@@ -90,17 +90,11 @@ const USAGE_NOUN = new RegExp(
   `^Usage: grafical (${NOUN_WORDS}) \\[options\\] \\[command\\]$`,
   "gm",
 );
-/** An example of a verb: `grafical node set a.grafical x`, or `grafical node set <file> x`. */
-const EXAMPLE_VERB = new RegExp(
-  `\\bgrafical (${NOUN_WORDS}) ([a-z-]+) (\\S+\\.grafical\\b|<file>)`,
-  "g",
-);
-const EXAMPLE_COMMAND = /\bgrafical (show|diff|check|render|view) (\S+\.grafical)\b/g;
 
 /** Every verb a noun has, by its subcommand's name. */
 const known = new Map<string, Set<string>>();
 
-/** Tells this file which commands exist, so that it rewrites them and no other words. */
+/** Tells this file which commands exist, so that a verb typed without its dashes is answered with the command meant. */
 export function learn(names: readonly string[]): void {
   for (const name of names) {
     const [noun, verb] = name.split(" ");
@@ -109,7 +103,10 @@ export function learn(names: readonly string[]): void {
   }
 }
 
-/** Help text as a caller reads it: every command in the form it is typed. */
+/**
+ * The parser's help as a caller reads it: the usage line and the list of verbs in the form a command is typed. The
+ * pages' own words are written in that form already, so only what the parser prints is turned.
+ */
 export function surfaceText(text: string): string {
   return text
     .replace(
@@ -134,11 +131,5 @@ export function surfaceText(text: string): string {
         const width = gap.length + cut.length - (head.length - verb.length);
         return `  ${head}${args}${" ".repeat(Math.max(2, width))}${text}`;
       },
-    )
-    .replace(/\bgrafical (show|diff|check|render|view) <file>/g, "grafical -f <file> $1")
-    .replace(EXAMPLE_VERB, "grafical -f $3 $1 $2")
-    .replace(EXAMPLE_COMMAND, "grafical -f $2 $1")
-    .replace(VERB_WORDS, (whole, noun: string, verb: string) =>
-      known.get(noun)?.has(verb) === true ? `${noun} --${verb}` : whole,
     );
 }

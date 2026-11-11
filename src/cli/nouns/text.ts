@@ -67,15 +67,15 @@ How it looks:
     with 8 px of room around the words.
 
 Good to know:
-  - Two places at once are refused. text move changes the place of a text
+  - Two places at once are refused. text --move changes the place of a text
     that exists; a place on set must already hold.
   - A layer that holds a text is not empty: move or remove the text first.
   - A text between the members of a group splits it (group-split).
 
 Example:
-  grafical text set shop.grafical utc --text "All times are UTC." --foot on
-  grafical text set shop.grafical retry --text "Retries were off." --layer edge --after web
-  grafical text set shop.grafical key --text "Dashed lines are async." --side bottom --at 1
+  grafical -f shop.grafical text --set utc --text "All times are UTC." --foot on
+  grafical -f shop.grafical text --set retry --text "Retries were off." --layer edge --after web
+  grafical -f shop.grafical text --set key --text "Dashed lines are async." --side bottom --at 1
 `,
     },
     "text move": {

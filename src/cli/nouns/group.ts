@@ -61,16 +61,16 @@ export const group: Noun = {
     "group set": {
       about: `Make groups, or change them: one border around the parts of one system, service or
 team. Its members may sit in several layers; the border spans them all. A node joins
-a group with node set --group, and a group sits inside another with --in.`,
+a group with node --set --group, and a group sits inside another with --in.`,
       after: `
 Types:
   group      one system, drawn as one border (default)
   boundary   the edge of a system, as C4 draws it: a dashed border
-  A type of your own starts from either: type set --base boundary.
+  A type of your own starts from either: type --set --base boundary.
 
 When to use:
   - Around the parts one team owns or one service deploys together.
-  - To show who does each step of a process, use lanes (lane set --help).
+  - To show who does each step of a process, use lanes (lane --set --help).
 
 Limits:
   - A node is in one group at most. Groups nest at most ${MAX_GROUP_DEPTH} deep.
@@ -80,16 +80,16 @@ Limits:
     a group: it is drawn over the border, whole across the picture. A bar that
     would cover the group's title is refused (bar-in-group): move the title.
 
-See also: node set, label set, lane set
+See also: node --set, label --set, lane --set
 
 Example:
-  grafical group set cloud.grafical vpc --label "Main network" --in region
-  grafical node set cloud.grafical web,api --group vpc
+  grafical -f cloud.grafical group --set vpc --label "Main network" --in region
+  grafical -f cloud.grafical node --set web,api --group vpc
 `,
     },
     "group move": {
       about: `Move groups, each with its inner groups, as one block in every layer they span.
-Several groups keep the order given: group move c,a,b --first puts c, a and b first,
+Several groups keep the order given: group --move c,a,b --first puts c, a and b first,
 in that order, among what lies beside them.`,
     },
     "group copy": {
@@ -99,7 +99,7 @@ in the group the original sits in.`,
       after: `
 Place:
   Each copied node sits in its original's layer, --before or --after a group
-  with a node in every layer of the copy, as group move puts it.
+  with a node in every layer of the copy, as group --move puts it.
 
 Good to know:
   - Copied nodes keep their labels, kinds, sizes, marks, lanes and columns.
@@ -109,7 +109,7 @@ Good to know:
   - Notes and walls are not copied.
 
 Example:
-  grafical group copy ha.grafical zone-a zone-b --label "Zone B" \\
+  grafical -f ha.grafical group --copy zone-a zone-b --label "Zone B" \\
     --suffix -b --after zone-a --outside
 `,
     },

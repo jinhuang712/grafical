@@ -54,7 +54,7 @@ Good to know:
   - A node, an edge, a label, a group, a layer, a lane, a column and the
     diagram mark styles with --style.
   - Where two styles say one thing, the one later in the file wins, and
-    style move changes the order.
+    style --move changes the order.
   - An option that does not apply to what marks the style is left out, as
     --row-gap on a node.
   - An object may set these options on itself too, and they beat its styles.
@@ -62,12 +62,12 @@ Good to know:
     column's parts it from what lies beside it, a layer's left and right keep
     its content from the canvas side, and none reaches what lies inside.
   - A node's margin widens its whole column, in every layer.
-  - The stylesheet gives every value a style does not say: diagram set
+  - The stylesheet gives every value a style does not say: diagram --set
     --stylesheet names it, and grafical library lists the built-in ones.
 
 Example:
-  grafical style set shop.grafical roomy --row-gap 64 --column-gap 48
-  grafical diagram set shop.grafical --style roomy
+  grafical -f shop.grafical style --set roomy --row-gap 64 --column-gap 48
+  grafical -f shop.grafical diagram --set --style roomy
 `,
     },
   },

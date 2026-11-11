@@ -3,29 +3,29 @@
 import type { Diagram } from "../../model/objects/diagram.ts";
 import { type Noun, owned, STYLE, styled } from "./shared.ts";
 
-/** The example of `grafical diagram set --help`: a whole draft, one command a line, which the tests build and check. */
-const EXAMPLE_DRAFT = `grafical diagram set orders.grafical --title "Order desk and shipping" --subtitle "Two services coupled only by the shared orders database."
-grafical layer set orders.grafical row-callers --label Callers
-grafical layer set orders.grafical row-entry --label Entry
-grafical layer set orders.grafical row-core --label Core
-grafical layer set orders.grafical row-store --label Store
-grafical node set orders.grafical shoppers --layer row-callers --label Shoppers --sublabel "web, mobile" --type actor
-grafical node set orders.grafical gateway --layer row-entry --label "API gateway" --sublabel "REST, :8080"
-grafical node set orders.grafical checkout --layer row-core --label checkout --sublabel "validate, price"
-grafical node set orders.grafical events --layer row-core --label "order topics" --sublabel "3 broker topics" --type queue --last
-grafical node set orders.grafical dispatcher --layer row-core --label dispatcher --sublabel "one per carrier" --last
-grafical node set orders.grafical orders-db --layer row-store --label "Orders DB" --sublabel "orders, parcels" --type store --style +emphasis
-grafical group set orders.grafical order-desk --label order-desk
-grafical group set orders.grafical shipping --label shipping
-grafical node set orders.grafical gateway,checkout --group order-desk
-grafical node set orders.grafical events,dispatcher --group shipping
-grafical edge set orders.grafical shoppers-gateway --from shoppers --to gateway
-grafical edge set orders.grafical gateway-checkout --from gateway --to checkout
-grafical edge set orders.grafical checkout-events --from checkout --to events --label publish --type async
-grafical edge set orders.grafical events-dispatcher --from events --to dispatcher --type async
-grafical edge set orders.grafical checkout-db --from checkout --to orders-db
-grafical edge set orders.grafical dispatcher-db --from dispatcher --to orders-db --label persist
-grafical render orders.grafical
+/** The example of `grafical diagram --set --help`: a whole draft, one command a line, which the tests build and check. */
+const EXAMPLE_DRAFT = `grafical -f orders.grafical diagram --set --title "Order desk and shipping" --subtitle "Two services coupled only by the shared orders database."
+grafical -f orders.grafical layer --set row-callers --label Callers
+grafical -f orders.grafical layer --set row-entry --label Entry
+grafical -f orders.grafical layer --set row-core --label Core
+grafical -f orders.grafical layer --set row-store --label Store
+grafical -f orders.grafical node --set shoppers --layer row-callers --label Shoppers --sublabel "web, mobile" --type actor
+grafical -f orders.grafical node --set gateway --layer row-entry --label "API gateway" --sublabel "REST, :8080"
+grafical -f orders.grafical node --set checkout --layer row-core --label checkout --sublabel "validate, price"
+grafical -f orders.grafical node --set events --layer row-core --label "order topics" --sublabel "3 broker topics" --type queue --last
+grafical -f orders.grafical node --set dispatcher --layer row-core --label dispatcher --sublabel "one per carrier" --last
+grafical -f orders.grafical node --set orders-db --layer row-store --label "Orders DB" --sublabel "orders, parcels" --type store --style +emphasis
+grafical -f orders.grafical group --set order-desk --label order-desk
+grafical -f orders.grafical group --set shipping --label shipping
+grafical -f orders.grafical node --set gateway,checkout --group order-desk
+grafical -f orders.grafical node --set events,dispatcher --group shipping
+grafical -f orders.grafical edge --set shoppers-gateway --from shoppers --to gateway
+grafical -f orders.grafical edge --set gateway-checkout --from gateway --to checkout
+grafical -f orders.grafical edge --set checkout-events --from checkout --to events --label publish --type async
+grafical -f orders.grafical edge --set events-dispatcher --from events --to dispatcher --type async
+grafical -f orders.grafical edge --set checkout-db --from checkout --to orders-db
+grafical -f orders.grafical edge --set dispatcher-db --from dispatcher --to orders-db --label persist
+grafical -f orders.grafical render
 `;
 
 const indent = (text: string) =>

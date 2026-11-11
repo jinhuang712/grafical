@@ -78,10 +78,10 @@ Good to know:
 Limits:
   --number is a whole number from 1 to ${STEP_NUMBER_MAX}.
 
-See also: label set, legend set
+See also: label --set, legend --set
 
 Example:
-  grafical edge set shop.grafical checkout-events --from checkout --to events \\
+  grafical -f shop.grafical edge --set checkout-events --from checkout --to events \\
     --label publish --type async --number 2
 `,
     },

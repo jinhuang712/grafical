@@ -70,14 +70,14 @@ Good to know:
   - --label names a layer by what it holds ("Entry", "Stores"). The name shows
     only when the layer is drawn; a layer drawn with no name shows none.
   - Layers and nodes share one set of ids: give layers ids like row-users.
-  - An edge that passes a bar is refused (bar-crossed) unless edge set --pass
+  - An edge that passes a bar is refused (bar-crossed) unless edge --set --pass
     on lets it.
 
-See also: layer move, layer split, node set
+See also: layer --move, layer --split, node --set
 `,
     },
     "layer move": {
-      about: `Move layers. Several layers keep the order given: layer move a,b,c
+      about: `Move layers. Several layers keep the order given: layer --move a,b,c
 --first puts a, b and c at the top, in that order.`,
     },
     "layer split": {
@@ -87,7 +87,7 @@ See also: layer move, layer split, node set
 When to use:
   - A layer holds more nodes than read well side by side; the counts give
     the layer with most nodes (fullest) and the picture's width.
-  - Or merge nodes a reader need not tell apart (node merge).
+  - Or merge nodes a reader need not tell apart (node --merge).
 `,
     },
   },

@@ -45,8 +45,8 @@ Good to know:
   - An edge's label marks styles for its background, border and color.
 
 Example:
-  grafical label set booking.grafical app --at 0 --side bottom
-  grafical label set booking.grafical app --at 0.5 --side left --place outside
+  grafical -f booking.grafical label --set app --at 0 --side bottom
+  grafical -f booking.grafical label --set app --at 0.5 --side left --place outside
 `,
     },
   },

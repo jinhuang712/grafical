@@ -58,8 +58,8 @@ Good to know:
     a larger size, or put the mark in the slot on the other side.
 
 Example:
-  grafical mark set d.grafical billing:top-left --text "⚠️"
-  grafical mark set d.grafical billing:top-right --text P0 --bg red
+  grafical -f d.grafical mark --set billing:top-left --text "⚠️"
+  grafical -f d.grafical mark --set billing:top-right --text P0 --bg red
 `,
     },
   },

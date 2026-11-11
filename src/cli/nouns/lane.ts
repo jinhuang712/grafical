@@ -34,8 +34,8 @@ export const lane: Noun = {
   pages: {
     "lane set": {
       about: `Make swimlanes, or change them: labelled bands that say who owns what. A lane holds
-layers (lanes run as layers: layer set --lane) or nodes (lanes run as columns: node
-set --lane), one way per diagram.`,
+layers (lanes run as layers: layer --set --lane) or nodes (lanes run as columns:
+node --set --lane), one way per diagram.`,
       after: `
 When to use:
   - Only when who does what is part of the story: teams, people or systems
@@ -45,19 +45,19 @@ When to use:
   - Layers suit an architecture whose tiers each belong to someone.
 
 Good to know:
-  - Lanes keep the order they were made in until lane move changes it.
+  - Lanes keep the order they were made in until lane --move changes it.
   - A group lies inside one lane. An edge may end at a lane.
 
 Limits:
   - A layer lane holds neighbouring layers only. An edge never joins two lanes.
 
 Example:
-  grafical lane set laptop.grafical it --label IT
-  grafical layer set laptop.grafical order,setup --lane it
+  grafical -f laptop.grafical lane --set it --label IT
+  grafical -f laptop.grafical layer --set order,setup --lane it
 `,
     },
     "lane move": {
-      about: `Move lanes. Several lanes keep the order given: lane move qa,dev --first puts qa
+      about: `Move lanes. Several lanes keep the order given: lane --move qa,dev --first puts qa
 and dev first, in that order. A lane that runs as layers takes its layers with it, as
 one block.`,
     },

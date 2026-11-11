@@ -58,8 +58,8 @@ Layout:
   The legend sits beside the title as a grid of rows by kind: lines (edge
   types, then widths), colors (styles), shapes (node types, then group types)
   and marks. Each list keeps the order you named its entries in; naming an
-  entry again changes its words and keeps its place. legend move changes the
-  order. The legend as a whole is set on diagram set: --legend-run grid,
+  entry again changes its words and keeps its place. legend --move changes the
+  order. The legend as a whole is set on diagram --set: --legend-run grid,
   across or down; --legend-place beside-title, under-title or under-picture;
   --legend-frame on or off.
 
@@ -69,17 +69,17 @@ Edge widths:
   edge types' entries say what the dash of a thin edge means.
 
 Marks:
-  A mark's emoji, its text or its file, as mark set gave it. Marks with the
+  A mark's emoji, its text or its file, as mark --set gave it. Marks with the
   same name share one entry.
 
 Example:
-  grafical legend set shop.grafical type:async --text "a message"
-  grafical legend set shop.grafical style:broken --text "to fix"
+  grafical -f shop.grafical legend --set type:async --text "a message"
+  grafical -f shop.grafical legend --set style:broken --text "to fix"
 `,
     },
     "legend move": {
       about: `Move legend entries within their kind. Several entries keep the order given:
-legend move type:store,type:queue --first puts store and queue first among the types, in
+legend --move type:store,type:queue --first puts store and queue first among the types, in
 that order. The kinds are type:, style:, weight: and mark:; one move holds entries of one kind.`,
     },
   },

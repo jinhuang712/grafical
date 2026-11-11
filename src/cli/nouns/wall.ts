@@ -58,7 +58,7 @@ Good to know:
     an empty side goes too.
 
 Example:
-  grafical wall set shop.grafical net --between web,mobile --and orders,users \\
+  grafical -f shop.grafical wall --set net --between web,mobile --and orders,users \\
     --allow gateway --label "private network"
 `,
     },
