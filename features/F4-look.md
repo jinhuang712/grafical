@@ -59,6 +59,15 @@ A key in the top right that says, in the agent's words, what the picture's line 
 
 A legend is a small diagram of its own, and a picture may have one or none.
 
+- It may explain every look a reader could ask the meaning of:
+  - the colors of a style, on a node · an edge · a group
+  - the shape or the frame of a type, such as a cylinder or a dashed boundary
+  - a line style · a width · a mark, as today
+- An entry still needs the agent's words.
+- How its entries are named, how they run and how each sample is drawn are not designed yet.
+
+- **Why:** [123. The legend may explain a style's colors and a type's shape](../specs/decisions/123-the-legend-may-explain-a-style-s-colors-and-a-type-s-shape.md)
+
 ## F4.3: Built-in stylesheets
 
 A diagram takes its whole look from a stylesheet. grafical ships three, and a diagram that names none takes `default`.

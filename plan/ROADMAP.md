@@ -92,7 +92,7 @@ Roadmap
 │   │   └── ✅ Stacked bars
 │   ├── 🟨 CP2.7: The legend — a key the agent lays out as a small diagram
 │   │   ├── ✅ The richer legend
-│   │   ├── ⬜ Design the legend
+│   │   ├── 🟨 Design the legend
 │   │   └── ⬜ Build the legend
 │   └── ⬜ CP2.8: Notes anywhere — a text box or a footnote on the picture itself
 │       ├── ⬜ Design notes anywhere
@@ -639,12 +639,14 @@ An agent lays out its legend as a small diagram, and it can explain what a pictu
 **Tasks:**
 
 - ✅ The richer legend: The legend covers styles, widths and marks.
-- ⬜ Design the legend: The owner designs it as a small diagram: what goes in it · how its entries run · how each sample is drawn.
+- 🟨 Design the legend: The owner designs it as a small diagram: what goes in it · how its entries run · how each sample is drawn.
   - A picture may have one legend or none, and its entries may run across, down or in a grid.
   - `legend --set` explains line styles and widths and marks but not a node's fill.
   - A key of small nodes such as "Works" and "Bug" and "Fixed" is drawn as a group of plain nodes.
   - Every one of them gets `lonely-node`, six warnings for a picture that is right.
-  - Related: decision 057 "A node may take a look of its own".
+  - What goes in it: the owner chose colors and shapes on 2026-11-11, from three drawings of one picture.
+  - Next: how the entries are named, since `style:` names a line's dash today.
+  - Related: decision 057 "A node may take a look of its own" · decision 123 "The legend may explain a style's colors and a type's shape".
 - ⬜ Build the legend: The design is built.
 
 **Delivers:**

@@ -115,3 +115,4 @@ The forks grafical took: what was chosen, what was not, and why. One decision is
 - [120. A feature is weighed by its class and not by a measure](120-a-feature-is-weighed-by-its-class-and-not-by-a-measure.md) (2026-11-11)
 - [121. A warning states a measured condition and judges nothing](121-a-warning-states-a-measured-condition-and-judges-nothing.md) (2026-11-11)
 - [122. A bar's name sits in its middle unless an edge passes there](122-a-bar-s-name-sits-in-its-middle-unless-an-edge-passes-there.md) (2026-11-11)
+- [123. The legend may explain a style's colors and a type's shape](123-the-legend-may-explain-a-style-s-colors-and-a-type-s-shape.md) (2026-11-11)
