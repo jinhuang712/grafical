@@ -3,7 +3,7 @@
 ```
 F4: Look
 ├── F4.1: Title, subtitle and caption — the words around the picture
-├── F4.2: Legend — a key for styles, widths and marks
+├── F4.2: Legend — a key for colors, shapes, lines, widths and marks
 │   └── F4.2.1: A legend as a small diagram — entries, their layout and their samples
 ├── F4.3: Built-in stylesheets — the whole look from one name
 ├── F4.4: A stylesheet of your own — colors, widths and type sizes
@@ -34,15 +34,14 @@ The title names the picture, and two more texts tell a reader what they see.
 
 ## F4.2: Legend
 
-A key in the top right that says, in the agent's words, what the picture's line styles, widths and marks mean.
+A key beside the title that says, in the agent's words, what the picture's colors, shapes, lines, widths and marks mean.
 
 - **Commands:** [`legend`](../CLI.md#legend)
 
-- A line style or an edge width other than `thin` or a mark has an entry only when the diagram names it.
+- An entry shows only when the agent names it and the picture draws it.
   - A diagram that names nothing draws no legend.
-- `show --drawn` lists each line style, width and mark the picture draws, with its entry or none.
+- `show --drawn` lists what the picture draws that an entry could explain, with its words or none.
 - Marks with the same name share one entry.
-- When the legend is wider than its room, it wraps onto more lines.
 
 - **Design:** [11. Looks are free, while shape and dash follow the type](../DESIGNS.md#11-looks-are-free-while-shape-and-dash-follow-the-type)
 - **How it works:** [Text placement: the legend](../specs/labels.md#the-legend)

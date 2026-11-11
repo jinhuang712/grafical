@@ -147,6 +147,17 @@ export function unknownStyles(d: Diagram, index = 0): OpError[] {
       });
     }
   }
+  // A style the legend explains must be there too (specs/decisions, "A legend entry is named by the style or the type it explains").
+  for (const { id } of d.legend?.styles ?? []) {
+    if (known.has(id)) continue;
+    errors.push({
+      code: "unknown-style",
+      index,
+      field: "legend.styles",
+      found: id,
+      facts: { near: closest(id, [...known]), allowed: [...known] },
+    });
+  }
   return errors;
 }
 
@@ -196,7 +207,7 @@ export function unknownWeights(d: Diagram, index = 0): OpError[] {
     });
   });
   // The legend may name a level only the stylesheet has (specs/decisions, "A legend for widths and marks").
-  for (const key of Object.keys(d.legend?.weights ?? {})) {
+  for (const { id: key } of d.legend?.weights ?? []) {
     if (!WEIGHT_LEVEL.test(key) || key === "thin" || edgeWidth({ weight: key }, P) !== undefined) {
       continue;
     }

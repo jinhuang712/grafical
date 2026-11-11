@@ -334,16 +334,24 @@ describe("the target look", () => {
     }
   });
 
-  it("has a subtitle, a footnote and a legend of the two edge styles it names", () => {
+  it("has a subtitle, a footnote and a legend of the two edge types it names", () => {
     expect(scene.subtitle?.runs.length).toBeGreaterThan(0);
     expect(scene.note?.runs.length).toBeGreaterThan(0);
     // It names nothing, so it draws no legend (specs/decisions, "The legend says only what the agent named").
     expect(scene.legend).toEqual([]);
     const named = layout(
-      { ...catalogSyncGrouped, legend: { solid: "call or read", dashed: "message" } },
+      {
+        ...catalogSyncGrouped,
+        legend: {
+          types: [
+            { id: "call", text: "call or read" },
+            { id: "async", text: "message" },
+          ],
+        },
+      },
       m,
     );
-    expect(named.legend?.map((x) => x.style)).toEqual(["solid", "dashed"]);
+    expect(named.legend?.map((x) => x.id)).toEqual(["type:call", "type:async"]);
     const legendRight = Math.max(
       ...(named.legend ?? []).map((x) => x.label.bbox.x + x.label.bbox.w),
     );

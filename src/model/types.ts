@@ -34,10 +34,9 @@ export type SizeMultiple = (typeof SIZE_MULTIPLES)[number];
 
 /**
  * The edge styles an edge is drawn in (DESIGNS.md, "Looks are free, while shape and dash follow the type", specs/decisions, "Edges meet any side"): call and data are solid, async dashed,
- * optional dotted, and a link is a plain edge with no arrowhead. The legend names each.
+ * optional dotted, and a link is a plain edge with no arrowhead. The legend explains each through its edge type.
  */
-export const EDGE_STYLES = ["solid", "dashed", "dotted", "plain"] as const;
-export type EdgeStyleName = (typeof EDGE_STYLES)[number];
+export type EdgeStyleName = "solid" | "dashed" | "dotted" | "plain";
 
 /**
  * How a layer is drawn once an edge ends at it (specs/decisions, "A layer with no node as one bar"): as a node, with a node's
@@ -347,15 +346,30 @@ export interface Edge extends Own<"edge"> {
 /** The highest step number: two digits fit the badge (specs/decisions, "Step badges ride the edge"). */
 export const STEP_NUMBER_MAX = 99;
 
+/** One legend entry: what it names and the agent's words. */
+export interface LegendWords {
+  /** A type's or a style's id, a weight's level or width as text, or a mark's name. */
+  id: string;
+  text: string;
+}
+
+/** The sorts of name a legend holds, each with the key of its list, in the order the file holds them (specs/decisions, "The legend may explain a style's colors and a type's shape"). */
+export const LEGEND_LISTS = {
+  type: "types",
+  style: "styles",
+  weight: "weights",
+  mark: "marks",
+} as const;
+export type LegendSort = keyof typeof LEGEND_LISTS;
+
 /**
- * The legend's words (specs/decisions, "A legend for widths and marks"): per edge style; per edge width, named by its level or, for
- * a width in pixels, by its number written as a string; and per mark, by its name.
- * What is not named has no entry (specs/decisions, "The legend says only what the agent named").
+ * The legend's words (specs/decisions, "A legend for widths and marks", "The legend may explain a style's colors and a
+ * type's shape"): one list for each sort of name, each in the order the agent gave (specs/decisions, "A legend's entries
+ * keep the order the agent gives them"). A weight is named by its level or, for a width in pixels, by its number written
+ * as a string; a mark by its name. What is not named has no entry (specs/decisions, "The legend says only what the agent
+ * named").
  */
-export type Legend = Partial<Record<EdgeStyleName, string>> & {
-  weights?: Record<string, string>;
-  marks?: Record<string, string>;
-};
+export type Legend = { [S in LegendSort as (typeof LEGEND_LISTS)[S]]?: LegendWords[] };
 
 /** How the legend names an edge's weight: its level, or its width in pixels as text (specs/decisions, "A legend for widths and marks"). */
 export function weightKey(w: string | number): string {

@@ -93,7 +93,7 @@ Roadmap
 │   ├── 🟨 CP2.7: The legend — a key the agent lays out as a small diagram
 │   │   ├── ✅ The richer legend
 │   │   ├── ✅ Design the legend
-│   │   └── ⬜ Build the legend
+│   │   └── 🟨 Build the legend
 │   └── ⬜ CP2.8: Notes anywhere — a text box or a footnote on the picture itself
 │       ├── ⬜ Design notes anywhere
 │       └── ⬜ Build notes anywhere
@@ -653,7 +653,11 @@ An agent lays out its legend as a small diagram, and it can explain what a pictu
   - The agent sets the whole legend on `diagram --set`, as the owner chose the same day.
   - Entries keep the order the agent gives them, and the file lists them by the sort of name they take.
   - Related: decision 057 "A node may take a look of its own" · decision 123 "The legend may explain a style's colors and a type's shape" · decision 124 "A legend entry is named by the style or the type it explains" · decision 125 "A legend runs as a grid by kind unless the agent chooses across or down" · decision 126 "A legend sample is a small swatch beside the agent's words" · decision 127 "A legend sits beside the title unless the agent puts it under the title or the picture" · decision 128 "A legend's entries keep the order the agent gives them".
-- ⬜ Build the legend: The design is built.
+- 🟨 Build the legend: The design is built.
+  - ✅ Entries and the grid (2026-11-11): names by style and type · lists in the file · the agent's order with `legend --move` · samples · the grid beside the title.
+  - `bench diff` changed 2 of 19 fixtures in their legend alone and 0 of 2,000 fuzz seeds, with no change in bends, crossings, sizes or defects.
+  - The old engine cannot read the catalog-sync-help3 fixture since its legend took the new form.
+  - ⬜ The whole legend: `diagram --set --legend-run` · `--legend-place` · `--legend-frame`.
 
 **Delivers:**
 

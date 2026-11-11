@@ -6,9 +6,9 @@ import { arrowheads } from "../layout/badges.ts";
 import { bendsOf, layout } from "../layout/index.ts";
 import { addedLayer, placeSteps } from "../layout/steps.ts";
 import { laneNodes } from "../model/lanes.ts";
+import { entryId, legendOf } from "../model/legend.ts";
 import {
   type Diagram,
-  EDGE_STYLES,
   GROUP_TITLES,
   type GroupTitle,
   MARK_SLOTS,
@@ -712,14 +712,7 @@ function checkMissingGlyphs(diagram: Diagram, m: Measurer, out: Found[]): void {
     add(g.id, "sublabel", g.sublabel);
   }
   for (const x of diagram.lanes ?? []) add(x.id, "label", x.label, true);
-  for (const styleName of EDGE_STYLES)
-    add(`legend-${styleName}`, "text", diagram.legend?.[styleName]);
-  for (const [w, text] of Object.entries(diagram.legend?.weights ?? {})) {
-    add(`legend-${w}`, "text", text);
-  }
-  for (const [mark, text] of Object.entries(diagram.legend?.marks ?? {})) {
-    add(`legend-${mark}`, "text", text);
-  }
+  for (const e of legendOf(diagram.legend)) add(`legend-${entryId(e.sort, e.id)}`, "text", e.text);
   for (const layer of diagram.layers) {
     if (!addedLayer(layer.id)) add(layer.id, "label", layer.label);
     for (const n of layer.nodes) {

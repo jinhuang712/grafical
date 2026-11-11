@@ -7,6 +7,7 @@
 // Nodes come after edges so that ports look clean.
 
 import { badgeRect } from "../layout/badges.ts";
+import type { NodeKind } from "../model/types.ts";
 import type {
   PlacedText,
   Point,
@@ -16,11 +17,12 @@ import type {
   SceneBand,
   SceneEdge,
   SceneGroup,
+  SceneLegendItem,
   SceneNode,
 } from "../scene.ts";
 import { FONT_FAMILY } from "../text/faces.ts";
 import { FRAME } from "../theme/geometry.ts";
-import { hasHead, type Paint, STYLE_KIND, strokeLook } from "../theme/paint.ts";
+import { hasHead, type Paint, strokeLook } from "../theme/paint.ts";
 import { meetOutline } from "../theme/shapes.ts";
 import { PAINT } from "../theme/themes.ts";
 import { markShape } from "./marks.ts";
@@ -109,8 +111,13 @@ function nodeShape(n: SceneNode, P: Paint): string[] {
  * touches the node top and the bottom's front edge the node bottom, so edges meet
  * the shape where they meet the node at its middle.
  */
-function cylinder(r: Rect, fill: string, stroke: string, sw: number): string[] {
-  const ry = FRAME.storeLid;
+function cylinder(
+  r: Rect,
+  fill: string,
+  stroke: string,
+  sw: number,
+  ry: number = FRAME.storeLid,
+): string[] {
   const hw = r.w / 2;
   const x0 = r.x;
   const x1 = r.x + r.w;
@@ -435,28 +442,79 @@ function edgeShapes(
   return out;
 }
 
-function legendShapes(scene: Scene, P: Paint): string[] {
-  const out: string[] = [];
-  const paint = P.edge;
-  const stroke = paint.kinds.call.stroke;
-  for (const item of scene.legend ?? []) {
-    if (item.mark !== undefined) {
-      out.push(...markShape(item.mark), ...texts(item.label, P.text.legend));
-      continue;
+/**
+ * The outline of a node's shape in the small room of a legend sample (specs/decisions, "A legend sample is a small
+ * swatch beside the agent's words"): the shape the kind draws on a node, as a box, a rounder box, a pill, a cylinder,
+ * a diamond, a small diamond, a dot or a ring.
+ */
+function shapeSample(
+  kind: NodeKind,
+  r: Rect,
+  fill: string,
+  stroke: string,
+  sw: number,
+  dash: string | undefined,
+): string[] {
+  const paint = `fill="${fill}" stroke="${stroke}" stroke-width="${num(sw)}"`;
+  const cx = r.x + r.w / 2;
+  const cy = r.y + r.h / 2;
+  if (kind === "store") return cylinder(r, fill, stroke, sw, FRAME.legendLid);
+  if (kind === "initial" || kind === "final") {
+    const rad = r.h / 2 - sw / 2;
+    const out = [`<circle cx="${num(cx)}" cy="${num(cy)}" r="${num(rad)}" ${paint}/>`];
+    if (kind === "final") {
+      out.push(`<circle cx="${num(cx)}" cy="${num(cy)}" r="${num(rad / 2)}" fill="${stroke}"/>`);
     }
-    const style = item.style ?? "solid";
-    const { x1, x2, y } = item.sample;
-    const look = strokeLook(item.width, P);
-    const head = hasHead(STYLE_KIND[style])
-      ? arrowHead({ x: x2, y }, { x: x1, y }, stroke, look.arrow)
+    return out;
+  }
+  if (kind === "decision" || kind === "choice") {
+    // A choice is a small diamond: as wide as it is high.
+    const hw = (kind === "choice" ? r.h : r.w) / 2;
+    const d = `M${num(cx)} ${num(r.y)}L${num(cx + hw)} ${num(cy)}L${num(cx)} ${num(r.y + r.h)}L${num(cx - hw)} ${num(cy)}Z`;
+    return [`<path d="${d}" ${paint}${dashAttr(dash)}/>`];
+  }
+  const rx = kind === "actor" || kind === "terminal" ? r.h / 2 : FRAME.legendRadius;
+  return [`<rect ${rectAttrs(r)} rx="${num(rx)}" ${paint}${dashAttr(dash)}/>`];
+}
+
+function legendSample(item: SceneLegendItem, P: Paint): string[] {
+  const { sample, rect } = item;
+  if (sample.kind === "mark") return markShape({ mark: sample.mark, rect });
+  if (sample.kind === "shape") {
+    return shapeSample(
+      sample.shape,
+      rect,
+      sample.fill,
+      sample.stroke,
+      sample.strokeWidth,
+      sample.dash,
+    );
+  }
+  if (sample.kind === "edge") {
+    const y = rect.y + rect.h / 2;
+    const x1 = rect.x;
+    const x2 = rect.x + rect.w;
+    const look = strokeLook(sample.width, P);
+    const head = sample.head
+      ? arrowHead({ x: x2, y }, { x: x1, y }, sample.stroke, look.arrow)
       : undefined;
     const end = head ? head.base.x : x2;
-    const dash = paint.kinds[STYLE_KIND[style]].dash;
-    out.push(
-      `<path d="M${num(x1)} ${num(y)}L${num(end)} ${num(y)}" fill="none" stroke="${stroke}" stroke-width="${num(look.strokeWidth)}"${dashAttr(dash)}/>`,
-    );
+    const out = [
+      `<path d="M${num(x1)} ${num(y)}L${num(end)} ${num(y)}" fill="none" stroke="${sample.stroke}" stroke-width="${num(look.strokeWidth)}"${dashAttr(sample.dash)}/>`,
+    ];
     if (head) out.push(head.d);
-    out.push(...texts(item.label, P.text.legend));
+    return out;
+  }
+  const dash = sample.kind === "frame" ? dashAttr(sample.dash) : "";
+  return [
+    `<rect ${rectAttrs(rect)} rx="${num(FRAME.legendRadius)}" fill="${sample.fill}" stroke="${sample.stroke}" stroke-width="${num(sample.strokeWidth)}"${dash}/>`,
+  ];
+}
+
+function legendShapes(scene: Scene, P: Paint): string[] {
+  const out: string[] = [];
+  for (const item of scene.legend ?? []) {
+    out.push(...legendSample(item, P), ...texts(item.label, P.text.legend));
   }
   return out;
 }

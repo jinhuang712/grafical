@@ -12,7 +12,6 @@ import { endKind, endLayers, endNodes } from "../model/ends.ts";
 import { groupChain } from "../model/groups.ts";
 import type { Diagram } from "../model/index.ts";
 import { withFollowedWeights } from "../model/like.ts";
-import { markName } from "../model/types.ts";
 import { record } from "../records.ts";
 import type { Point, Rect, Scene } from "../scene.ts";
 import { themeOf } from "../theme/themes.ts";
@@ -71,19 +70,15 @@ export interface DrawnGroup {
 }
 
 /**
- * An edge style or an edge width the picture draws, or a mark the diagram names, in the legend's
- * order (specs/decisions, "A legend for widths and marks", "The legend says only what the agent named").
+ * A style, a type, an edge width or a mark the picture draws, or a mark the diagram names, in the legend's grid order
+ * (specs/decisions, "A legend for widths and marks", "The legend says only what the agent named").
  */
 export interface DrawnLegend {
-  /** The edge style of an edge's sample; null for a mark. */
-  style: string | null;
-  /** An edge width's weight, as diagram legend names it; null for a thin edge or a mark. */
-  weight: string | null;
-  /** An edge width's sample width in pixels; null for a thin edge or a mark. */
+  /** The entry's address: `style:<style>`, `type:<type>`, `weight:<level>` or `mark:<text>`. */
+  id: string;
+  /** An edge width's sample width in pixels; null for any other entry. */
   width: number | null;
-  /** A mark's name: its emoji, text or file; null for an edge. */
-  mark: string | null;
-  /** The agent's words; null for a style or width it has not named, which the legend leaves out. */
+  /** The agent's words; null for a style, type or width it has not named, which the legend leaves out. */
   text: string | null;
 }
 
@@ -406,10 +401,8 @@ export function drawing(facts: Diagram, scene: Scene): Drawing {
       lines: new Set(x.text.runs.map((r) => r.y)).size,
     })),
     legend: legendEntries(facts, themeOf(facts).paint).map((it) => ({
-      style: it.mark === undefined ? (it.style ?? null) : null,
-      weight: it.weight ?? null,
+      id: it.id,
       width: it.width ?? null,
-      mark: it.mark === undefined ? null : markName(it.mark),
       text: it.text ?? null,
     })),
   };

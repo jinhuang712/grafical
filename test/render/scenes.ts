@@ -321,14 +321,16 @@ export function groupedScene(): Scene {
     note: t("note", "Not shown: retries, metrics.", 32, 632, 11, false, 150),
     legend: [
       {
-        style: "solid",
-        sample: { x1: 728, x2: 756, y: 36 },
-        label: t("legend", "call", 764, 40, 11, false, 24),
+        id: "type:call",
+        rect: { x: 728, y: 29, w: 20, h: 14 },
+        sample: { kind: "edge", stroke: "#6f7681", width: 1.25, head: true },
+        label: t("legend", "call", 754, 40, 11, false, 24),
       },
       {
-        style: "dashed",
-        sample: { x1: 801.9, x2: 829.9, y: 36 },
-        label: t("legend", "Kafka message", 837.9, 40, 11, false, 80),
+        id: "type:async",
+        rect: { x: 796, y: 29, w: 20, h: 14 },
+        sample: { kind: "edge", stroke: "#6f7681", width: 1.25, dash: "5 3", head: true },
+        label: t("legend", "Kafka message", 822, 40, 11, false, 80),
       },
     ],
     layers: [],

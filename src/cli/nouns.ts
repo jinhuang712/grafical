@@ -389,10 +389,21 @@ const VERBS: Verb[] = [
   {
     noun: "legend",
     verb: "set",
-    about: "say in the legend what a style, a width or a mark means",
-    args: [IDS("the entries: style:<style>, weight:<level> or mark:<text>, comma-separated")],
+    about: "say in the legend what a type, a style, a width or a mark means",
+    args: [
+      IDS(
+        "the entries: type:<type>, style:<style>, weight:<level> or mark:<text>, comma-separated",
+      ),
+    ],
     flags: [],
     required: [["--text <text>", "what it means"]],
+  },
+  {
+    noun: "legend",
+    verb: "move",
+    about: "move legend entries within their kind, in the order given",
+    args: [IDS("the entries of one kind, comma-separated")],
+    flags: place("entry", "of the entries of their kind"),
   },
   {
     noun: "legend",
@@ -479,7 +490,7 @@ const NOUN_ABOUT: Record<string, string> = {
   note: "notes on a node, edge or group",
   label: "how a label looks and where it sits",
   mark: "small marks on a node",
-  legend: "the key in the top right",
+  legend: "the key beside the title",
   type: "sorts of node, edge or group of your own",
   style: "named looks that objects mark, and spacing",
 };

@@ -37,5 +37,5 @@ export const flowchart: Diagram = {
     e("refund", "end", "call"),
     e("decline", "end", "call"),
   ],
-  legend: { solid: "next step" },
+  legend: { types: [{ id: "call", text: "next step" }] },
 };

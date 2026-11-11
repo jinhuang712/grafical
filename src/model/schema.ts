@@ -9,7 +9,9 @@ import { checkColumns } from "./columns.ts";
 import { checkEnds } from "./ends.ts";
 import { groupChain, MAX_GROUP_DEPTH } from "./groups.ts";
 import { ID_NODE, ID_SUFFIX, issuesToErrors, STEP_NUMBER, WEIGHT } from "./issues.ts";
+import { typeNames } from "./kinds.ts";
 import { checkLanes } from "./lanes.ts";
+import { LEGEND_SORTS, wordsOf } from "./legend.ts";
 import { likeProblems } from "./like.ts";
 import { noteTargets } from "./notes.ts";
 import { steerProblems } from "./steer.ts";
@@ -24,7 +26,6 @@ import {
   EDGE_KINDS,
   EDGE_SIDES,
   EDGE_STRETCHES,
-  EDGE_STYLES,
   type Edge,
   FORMAT_VERSION,
   GROUP_KINDS,
@@ -33,6 +34,7 @@ import {
   LABEL_PLACES,
   LAYER_LOOKS,
   type Layer,
+  LEGEND_LISTS,
   MARK_COLORS,
   MARK_SHAPES,
   MARK_SIZES,
@@ -66,6 +68,9 @@ const words = text;
 
 /** The most characters a text mark may hold; a longer text belongs in the label (specs/decisions, "Marks of any kind"). */
 export const MARK_TEXT_MAX = 6;
+
+/** One list of the legend: the names of its sort, each with the agent's words, in the order the agent gave. */
+const legendList = (key: z.ZodType<string>) => z.array(z.strictObject({ id: key, text: words }));
 
 /** The characters a person sees, so that one emoji counts as one. */
 export function graphemes(s: string): string[] {
@@ -357,12 +362,10 @@ export const diagramSchema = z.strictObject({
     .default([]),
   legend: z
     .strictObject({
-      solid: words.optional(),
-      dashed: words.optional(),
-      dotted: words.optional(),
-      plain: words.optional(),
-      weights: z.record(z.string(), words).optional(),
-      marks: z.record(z.string(), text).optional(),
+      types: legendList(nodeId).optional(),
+      styles: legendList(nodeId).optional(),
+      weights: legendList(z.string()).optional(),
+      marks: legendList(z.string()).optional(),
     })
     .optional(),
   layers: z.array(layerSchema).default([]),
@@ -494,17 +497,15 @@ function build(p: Parsed): Diagram {
   }
   if (p.legend !== undefined) {
     const legend: NonNullable<Diagram["legend"]> = {};
-    for (const styleName of EDGE_STYLES) {
-      const text = p.legend[styleName];
-      if (typeof text === "string") legend[styleName] = text;
-    }
-    // A width is named as the edge's number names it: 2.5 and not 2.50.
-    const weights = Object.entries(p.legend.weights ?? {}).flatMap(([k, v]) =>
-      typeof v === "string" ? [[WIDTH_KEY.test(k) ? String(Number(k)) : k, v] as const] : [],
-    );
-    if (weights.length > 0) legend.weights = Object.fromEntries(weights);
-    if (p.legend.marks !== undefined && Object.keys(p.legend.marks).length > 0) {
-      legend.marks = { ...p.legend.marks };
+    for (const sort of LEGEND_SORTS) {
+      const key = LEGEND_LISTS[sort];
+      const list = p.legend[key];
+      if (list === undefined || list.length === 0) continue;
+      // A width is named as the edge's number names it: 2.5 and not 2.50.
+      legend[key] = list.map((x) => ({
+        id: sort === "weight" && WIDTH_KEY.test(x.id) ? String(Number(x.id)) : x.id,
+        text: x.text,
+      }));
     }
     if (Object.keys(legend).length > 0) d.legend = legend;
   }
@@ -676,21 +677,38 @@ export function checkIntegrity(d: Diagram, index = 0): OpError[] {
       });
     }
   }
-  for (const key of Object.keys(d.legend?.weights ?? {})) {
-    const facts = legendWeightProblem(key);
-    if (facts !== undefined) {
-      errors.push({ code: "bad-value", index, field: "legend.weights", found: key, facts });
+  for (const sort of LEGEND_SORTS) {
+    const list = wordsOf(d.legend, sort);
+    const field = `legend.${LEGEND_LISTS[sort]}`;
+    const again = new Set<string>();
+    for (const { id } of list) {
+      if (again.has(id)) {
+        errors.push({ code: "duplicate-id", index, field, found: id, facts: { is: "legend" } });
+      }
+      again.add(id);
+      if (sort === "type" && !typeNames(d).includes(id)) {
+        errors.push({
+          code: "unknown-type",
+          index,
+          field,
+          found: id,
+          facts: { near: closest(id, typeNames(d), 3) },
+        });
+      }
+      if (sort === "weight") {
+        const facts = legendWeightProblem(id);
+        if (facts !== undefined) errors.push({ code: "bad-value", index, field, found: id, facts });
+      }
+      if (sort === "mark" && markNameTooLong(id)) {
+        errors.push({
+          code: "mark-too-long",
+          index,
+          field,
+          found: id,
+          facts: { max: MARK_TEXT_MAX },
+        });
+      }
     }
-  }
-  for (const name of Object.keys(d.legend?.marks ?? {})) {
-    if (!markNameTooLong(name)) continue;
-    errors.push({
-      code: "mark-too-long",
-      index,
-      field: "legend.marks",
-      found: name,
-      facts: { max: MARK_TEXT_MAX },
-    });
   }
   d.layers.forEach((l, li) => {
     l.nodes.forEach((n, ni) => {

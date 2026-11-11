@@ -45,7 +45,8 @@ grafical has not been released; the first release will be 0.1.0, and it holds wh
 - The built-in style `emphasis` makes any number of nodes stand out.
 - A color, a border or a margin means the same on every object: `color` is the text of a box and the line of an edge.
 - A margin is room outside an object's own box on any side, and the diagram sets the room between layers and between nodes as CSS does.
-- A legend names what each line style, width and mark means.
+- A legend says in the agent's words what a style's color, a type's shape or line, a width and a mark mean.
+  - It runs as a grid with one row for each kind, in the order the agent gave, beside the title.
 - A border width of 0 draws no border.
 
 ### What the agent reads back

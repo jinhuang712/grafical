@@ -155,3 +155,50 @@ export function layerSides(d: Diagram): (layer: string) => Margin {
     return { ...NO_MARGIN, left: m.left, right: m.right };
   };
 }
+
+/** What an object's look is made from: what it holds itself, the styles it marks, what it follows and its type. */
+export interface Looking extends Pick<Look, "fill" | "border" | "borderWidth" | "color"> {
+  id: string;
+  like?: string;
+  style?: string[];
+  type?: string;
+}
+
+/**
+ * What an object's look is: its type's, under what it follows, under the styles it marks, of which the one defined
+ * later wins, under what it holds itself (specs/decisions, "An object names the styles it uses", "Styles set spacing
+ * as CSS does, and a later style wins", "Every attribute of a style may be set on the object itself").
+ */
+export function lookOf(
+  d: Diagram,
+  o: Looking | undefined,
+  among: readonly Looking[] = [],
+): Look | undefined {
+  const look: Look = {};
+  const chain: string[] = [];
+  for (let at = o?.type; at !== undefined; at = d.types?.find((x) => x.id === at)?.base)
+    chain.unshift(at);
+  for (const id of chain) {
+    const { fill, border, borderWidth, color } = d.types?.find((x) => x.id === id) ?? {};
+    Object.assign(look, {
+      ...(fill === undefined ? {} : { fill }),
+      ...(border === undefined ? {} : { border }),
+      ...(borderWidth === undefined ? {} : { borderWidth }),
+      ...(color === undefined ? {} : { color }),
+    });
+  }
+  // A followed look sits over the type and under the object's own styles (specs/decisions, "`like` follows an object's look and nothing else").
+  const followed = among.find((x) => x.id === o?.like);
+  if (followed !== undefined) Object.assign(look, lookOf(d, followed, among));
+  // Spacing is placement's: only the paint of a style is a look.
+  for (const from of [markedLook(d, o?.style), o ?? {}]) {
+    const { fill, border, borderWidth, color } = from;
+    Object.assign(look, {
+      ...(fill === undefined ? {} : { fill }),
+      ...(border === undefined ? {} : { border }),
+      ...(borderWidth === undefined ? {} : { borderWidth }),
+      ...(color === undefined ? {} : { color }),
+    });
+  }
+  return Object.keys(look).length > 0 ? look : undefined;
+}

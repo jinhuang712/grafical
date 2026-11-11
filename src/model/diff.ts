@@ -12,16 +12,17 @@
 // follows whose look and the types and styles that went. Groups, lanes and edges keep creation order in the file, and
 // an operation can only append one, so the ones that the new order puts out of step are removed and added again.
 
+import { entryId, LEGEND_SORTS, legendOf } from "./legend.ts";
 import { type Op, RESET } from "./ops.ts";
 import { everyNode, STEP_KEYS } from "./steps.ts";
 import {
   type Diagram,
   type DiagramNode,
-  EDGE_STYLES,
   type Edge,
   type Group,
   type LabelAlign,
   type Lane,
+  type LegendSort,
   MARK_SLOTS,
   type Mark,
   OWN_KEYS,
@@ -235,6 +236,17 @@ function diffOps(before: Diagram | null, after: Diagram): Op[] {
   const a = after;
   const ops: Op[] = [];
 
+  // A legend entry that goes is removed before anything it names changes or goes (specs/decisions, "A legend entry is
+  // named by the style or the type it explains"); the entries that come or change are said once the types and styles
+  // are there.
+  const bEntries = legendOf(b.legend);
+  const aEntries = legendOf(a.legend);
+  const entry = (e: { sort: LegendSort; id: string }) => entryId(e.sort, e.id);
+  const wanted = new Set(aEntries.map(entry));
+  for (const e of bEntries) {
+    if (!wanted.has(entry(e))) ops.push({ op: "legend.remove", ids: [entry(e)] });
+  }
+
   // 1. Diagram settings.
   if (a.title !== b.title) ops.push({ op: "diagram.set", title: a.title });
   if (a.subtitle !== b.subtitle) ops.push({ op: "diagram.set", subtitle: str(a.subtitle) });
@@ -251,24 +263,6 @@ function diffOps(before: Diagram | null, after: Diagram): Op[] {
     ops.push({ op: "diagram.set", sizing: a.sizing ?? "auto" });
   }
   if (a.stylesheet !== b.stylesheet) ops.push({ op: "diagram.set", stylesheet: str(a.stylesheet) });
-  /** A legend entry's words, or its removal: the legend says only what the agent named (specs/decisions, "A legend for widths and marks"). */
-  const legend = (id: string, text: string | undefined): Op =>
-    text === undefined ? { op: "legend.remove", ids: [id] } : { op: "legend.set", ids: [id], text };
-  for (const styleName of EDGE_STYLES) {
-    const words = a.legend?.[styleName];
-    if (words !== b.legend?.[styleName]) ops.push(legend(`style:${styleName}`, words));
-  }
-  const aw = a.legend?.weights ?? {};
-  const bw = b.legend?.weights ?? {};
-  for (const key of [...new Set([...Object.keys(bw), ...Object.keys(aw)])].sort()) {
-    if (aw[key] !== bw[key]) ops.push(legend(`weight:${key}`, aw[key]));
-  }
-  const am = a.legend?.marks ?? {};
-  const bm = b.legend?.marks ?? {};
-  for (const mark of [...new Set([...Object.keys(bm), ...Object.keys(am)])].sort()) {
-    if (am[mark] !== bm[mark]) ops.push(legend(`mark:${mark}`, am[mark]));
-  }
-
   const bN = nodesOf(b);
   const aN = nodesOf(a);
   const bGroups = new Map((b.groups ?? []).map((g) => [g.id, g]));
@@ -390,6 +384,34 @@ function diffOps(before: Diagram | null, after: Diagram): Op[] {
     styleOrder.splice(styleOrder.indexOf(id), 1);
     styleOrder.splice(styleOrder.indexOf(prev) + 1, 0, id);
     ops.push({ op: "style.move", ids: [id], after: prev });
+  }
+
+  // The legend's words, and each list in the order the agent gave (specs/decisions, "A legend's entries keep the order the
+  // agent gives them"): a new entry goes last in its list, and each entry out of place moves to its own.
+  const was = new Map(bEntries.map((e) => [entry(e), e.text]));
+  for (const e of aEntries) {
+    if (was.get(entry(e)) !== e.text) {
+      ops.push({ op: "legend.set", ids: [entry(e)], text: e.text });
+    }
+  }
+  for (const sort of LEGEND_SORTS) {
+    const want = aEntries.filter((e) => e.sort === sort).map((e) => e.id);
+    const have = bEntries.filter((e) => e.sort === sort && wanted.has(entry(e))).map((e) => e.id);
+    const now = [...have, ...want.filter((id) => !have.includes(id))];
+    for (const [k, id] of want.entries()) {
+      if (now[k] === id) continue;
+      now.splice(now.indexOf(id), 1);
+      now.splice(k, 0, id);
+      ops.push(
+        k === 0
+          ? { op: "legend.move", ids: [entryId(sort, id)], first: true }
+          : {
+              op: "legend.move",
+              ids: [entryId(sort, id)],
+              after: entryId(sort, want[k - 1] as string),
+            },
+      );
+    }
   }
 
   // The styles the diagram and what stays mark come next, before anything is placed, so that every later step is laid

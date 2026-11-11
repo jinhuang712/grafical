@@ -110,10 +110,13 @@ describe('edge weights (specs/decisions, "Edge weights")', () => {
 
   it("the legend names a width heavier than thin once the agent names it", () => {
     const d = ok(fx, [{ op: "edge.set", ids: [EDGE], weight: "heavy" }]);
-    expect(layout(d, m).legend?.some((l) => l.width !== undefined)).toBe(false);
+    expect(layout(d, m).legend).toEqual([]);
     const named = ok(d, [{ op: "legend.set", ids: ["weight:heavy"], text: "critical" }]);
     // Drawn at the width it stands for (specs/decisions, "A legend for widths and marks").
-    expect(layout(named, m).legend?.at(-1)).toMatchObject({ width: 4 });
+    expect(layout(named, m).legend?.at(-1)).toMatchObject({
+      id: "weight:heavy",
+      sample: { width: 4 },
+    });
   });
 
   it("a heavier edge grows its arrowhead by the same step, up to a limit", () => {

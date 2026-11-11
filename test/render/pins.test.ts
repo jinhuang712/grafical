@@ -34,13 +34,13 @@ const PINS: Record<string, { diagram: Diagram; svg: string; png: string }> = {
   },
   flowchart: {
     diagram: flowchart,
-    svg: "4536346abc0b986a0f5555532b244b3c60c22c0418c6b457ee903218833005ba",
-    png: "58bb866413e58f9bde56ccde8a43da6efbe291c8b87a1af20f439c7849cbb8ab",
+    svg: "6ecc548fee582a3122f0ef31ed30a8ca5bd194729ddbca52f18bd7f53169328c",
+    png: "7ec75f05f627b4e93b2453f290be975dff09049b25b08a909bab010afdd07a77",
   },
   stateMachine: {
     diagram: stateMachine,
-    svg: "b06ca31a5efb61deef19def2441ff77b2e8cb3690a98fe690a2a8ad8f9344545",
-    png: "00e001dfff02615cda7a2aa4032cff7a7f75e7b93e860918a3c44e3c16b22625",
+    svg: "78a796ef429ca0fa339e9eead10a45186b0ae1d173f41202f2f3cead83e7e1e1",
+    png: "4d76758751afddbc4734dc36079d16302f58e6af93afafac31e5c93a11eec4fd",
   },
   nested: {
     diagram: nested,

@@ -308,7 +308,16 @@ A label is a text on an edge or a region. A node's name is its `text`, since a n
 
 ### `<legend>`
 
-The legend is a small diagram, and its attributes are open.
+The legend holds one list for each sort of name, each line a name and its words, in the order the agent gave them.
+
+| Attribute | Each line |
+|---|---|
+| `types` | a reference to a type, such as `@async "Async"` |
+| `styles` | a reference to a style, such as `@broken "Broken"` |
+| `weights` | a weight in quotes, such as `"thick" "Main path"` |
+| `marks` | a mark in quotes, such as `"P0" "Urgent"` |
+
+A reference to a type or a style that does not exist refuses the file, as every reference does.
 
 ## A whole file
 

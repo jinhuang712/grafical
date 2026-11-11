@@ -137,14 +137,6 @@ export function strokeLook(
   };
 }
 
-/** The kind whose paint draws an edge style's sample in the legend. */
-export const STYLE_KIND: Record<EdgeStyleName, EdgeKind> = {
-  solid: "call",
-  dashed: "async",
-  dotted: "optional",
-  plain: "link",
-};
-
 /** A link says two things are related, with no direction, so it has no arrowhead (specs/decisions, "Edges meet any side"). */
 export function hasHead(kind: EdgeKind): boolean {
   return kind !== "link";

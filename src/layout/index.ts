@@ -17,18 +17,7 @@ import { orderByColumns } from "../model/columns.ts";
 import { laneRun, orderByLanes } from "../model/lanes.ts";
 import { withFollowedWeights } from "../model/like.ts";
 import { everyNode } from "../model/steps.ts";
-import {
-  type Diagram,
-  EDGE_KINDS,
-  EDGE_STYLES,
-  type EdgeStyleName,
-  type LabelAlign,
-  type Look,
-  MARK_SLOTS,
-  type Mark,
-  markName,
-  weightKey,
-} from "../model/types.ts";
+import type { Diagram, LabelAlign, Look } from "../model/types.ts";
 import { wallRun, wallSplit } from "../model/walls.ts";
 import type {
   PlacedText,
@@ -42,24 +31,12 @@ import type {
   SceneHeading,
   SceneLane,
   SceneLayer,
-  SceneLegendItem,
   SceneNode,
   SceneWall,
 } from "../scene.ts";
 import type { Line, Measurer } from "../text/types.ts";
-import {
-  BAND,
-  BAR,
-  FRAME,
-  GROUP,
-  HEADING,
-  LANE,
-  MARK_STEP,
-  ROUTE,
-  STEP,
-  WALL,
-} from "../theme/geometry.ts";
-import { edgeStyle, edgeWidth, hasHead, type Paint, strokeLook } from "../theme/paint.ts";
+import { BAND, BAR, FRAME, GROUP, HEADING, LANE, ROUTE, STEP, WALL } from "../theme/geometry.ts";
+import { edgeWidth, hasHead, strokeLook } from "../theme/paint.ts";
 import { isDot, textTop } from "../theme/shapes.ts";
 import { DEFAULT_THEME, type TypeRamp, themeOf } from "../theme/themes.ts";
 import type { AlignmentProblem } from "./align.ts";
@@ -67,6 +44,7 @@ import { badgeRect, settleBadges, stepPlace } from "./badges.ts";
 import { cutRoute, planEnds, refineEnds, straightIntoBand } from "./ends.ts";
 import { buildGrid, type GroupProblem } from "./grid.ts";
 import { ON_CLEAR } from "./gutter.ts";
+import { legendEntries, legendGrid, type Named, placeLegend } from "./legend.ts";
 import { footnotesHeight, numberBadge, placeNotes } from "./notes.ts";
 import { atSide, centreX, outsideOf, type PNode, placeAcross, reach } from "./place.ts";
 import {
@@ -78,12 +56,13 @@ import {
   routeAcross,
 } from "./route.ts";
 import { planSideways } from "./side.ts";
-import { leftInset, markRects, markWidth, nodeLines, withSizes } from "./size.ts";
+import { leftInset, markRects, nodeLines, withSizes } from "./size.ts";
 import {
+  type Looking,
   layerMargins,
   layerSides,
+  lookOf,
   marginOf,
-  markedLook,
   NO_MARGIN,
   regionMargins,
   type Spacing,
@@ -97,6 +76,7 @@ import { alignedIn, lineBox, lineHeight, placeLine, placeLines } from "./text.ts
 
 export type { AlignmentCode, AlignmentProblem } from "./align.ts";
 export type { GroupCode, GroupProblem, StepProblem } from "./grid.ts";
+export { type LegendEntry, legendEntries } from "./legend.ts";
 export { type RouteStats, routeStats } from "./stats.ts";
 export { addedLayer, placeSteps, validateSteps } from "./steps.ts";
 
@@ -137,53 +117,6 @@ export function validateAlignments(diagram: Diagram): AlignmentProblem[] {
  */
 export function validateGroups(diagram: Diagram): GroupProblem[] {
   return buildGrid(placeSteps(diagram).d).groupProblems;
-}
-
-/** What an object's look is made from: what it holds itself, the styles it marks, what it follows and its type. */
-interface Looking extends Pick<Look, "fill" | "border" | "borderWidth" | "color"> {
-  id: string;
-  like?: string;
-  style?: string[];
-  type?: string;
-}
-
-/**
- * What an object's look is: its type's, under what it follows, under the styles it marks, of which the one defined
- * later wins, under what it holds itself (specs/decisions, "An object names the styles it uses", "Styles set spacing
- * as CSS does, and a later style wins", "Every attribute of a style may be set on the object itself").
- */
-function lookOf(
-  d: Diagram,
-  o: Looking | undefined,
-  among: readonly Looking[] = [],
-): Look | undefined {
-  const look: Look = {};
-  const chain: string[] = [];
-  for (let at = o?.type; at !== undefined; at = d.types?.find((x) => x.id === at)?.base)
-    chain.unshift(at);
-  for (const id of chain) {
-    const { fill, border, borderWidth, color } = d.types?.find((x) => x.id === id) ?? {};
-    Object.assign(look, {
-      ...(fill === undefined ? {} : { fill }),
-      ...(border === undefined ? {} : { border }),
-      ...(borderWidth === undefined ? {} : { borderWidth }),
-      ...(color === undefined ? {} : { color }),
-    });
-  }
-  // A followed look sits over the type and under the object's own styles (specs/decisions, "`like` follows an object's look and nothing else").
-  const followed = among.find((x) => x.id === o?.like);
-  if (followed !== undefined) Object.assign(look, lookOf(d, followed, among));
-  // Spacing is placement's: only the paint of a style is a look.
-  for (const from of [markedLook(d, o?.style), o ?? {}]) {
-    const { fill, border, borderWidth, color } = from;
-    Object.assign(look, {
-      ...(fill === undefined ? {} : { fill }),
-      ...(border === undefined ? {} : { border }),
-      ...(borderWidth === undefined ? {} : { borderWidth }),
-      ...(color === undefined ? {} : { color }),
-    });
-  }
-  return Object.keys(look).length > 0 ? look : undefined;
 }
 
 function lookPart(
@@ -388,86 +321,6 @@ export function gutterHeight(rows: number, sp: Spacing): number {
   let h = last;
   while (h < need) h += inc;
   return h;
-}
-
-/** A legend entry, or a style or width the picture draws with no entry (specs/decisions, "The legend says only what the agent named"). */
-export interface LegendEntry {
-  /** An edge's entry: the style of its sample. */
-  style?: EdgeStyleName;
-  /** The agent's words; none for a style or width it has not named, which the legend leaves out. */
-  text?: string;
-  /** An edge width's entry: the weight as the legend names it, and its sample's width (specs/decisions, "A legend for widths and marks"). */
-  weight?: string;
-  width?: number;
-  /** A mark's entry: the mark, at the small size (specs/decisions, "A legend for widths and marks"). */
-  mark?: Mark;
-}
-type LegendItem = LegendEntry & { text: string };
-
-/** A mark at the small size, as the legend draws it (specs/decisions, "A legend for widths and marks"). */
-function smallMark(mk: Mark): Mark {
-  return typeof mk === "string" ? { text: mk, size: "s" } : { ...mk, size: "s" };
-}
-
-/**
- * The legend's entries and what it leaves unnamed (specs/decisions, "A legend for widths and marks", "The legend says only what the
- * agent named"): each edge style the diagram uses, then each edge width other than thin, from the thinnest,
- * each with the agent's words or none; then each mark the diagram names, drawn like the
- * first one found: layers top to bottom, nodes in order, slots in order.
- */
-export function legendEntries(facts: Diagram, P: Paint): LegendEntry[] {
-  const d = withFollowedWeights(facts);
-  const kinds = new Set(d.edges.map((e) => e.kind));
-  const out: LegendEntry[] = [];
-  for (const style of EDGE_STYLES) {
-    if (!EDGE_KINDS.some((k) => kinds.has(k) && edgeStyle(k) === style)) continue;
-    const text = d.legend?.[style];
-    out.push(text === undefined ? { style } : { style, text });
-  }
-  const widths = new Map<string, number>();
-  for (const e of d.edges) {
-    const w = e.weight;
-    const px = edgeWidth(e, P);
-    if (w !== undefined && w !== "thin" && px !== undefined) widths.set(weightKey(w), px);
-  }
-  const weighted: LegendEntry[] = [];
-  for (const [weight, width] of widths) {
-    const text = d.legend?.weights?.[weight];
-    weighted.push({ style: "solid", weight, width, ...(text === undefined ? {} : { text }) });
-  }
-  // Sorting is stable: equal widths keep the order of the edges.
-  weighted.sort((a, b) => (a.width ?? 0) - (b.width ?? 0));
-  const marks: LegendEntry[] = [];
-  const seen = new Set<string>();
-  for (const n of d.layers.flatMap((l) => l.nodes)) {
-    for (const slot of MARK_SLOTS) {
-      const mk = n.marks?.[slot];
-      if (mk === undefined) continue;
-      const name = markName(mk);
-      const text = d.legend?.marks?.[name];
-      if (text === undefined || seen.has(name)) continue;
-      seen.add(name);
-      marks.push({ text, mark: smallMark(mk) });
-    }
-  }
-  return [...out, ...weighted, ...marks];
-}
-
-/** Items, by width, in edges no wider than `room`. An edge holds at least one item (specs/decisions, "A legend for widths and marks"). */
-function wrapItems(
-  widths: number[],
-  room: number,
-  gap: number,
-): { items: number[]; width: number }[] {
-  const rows: { items: number[]; width: number }[] = [];
-  widths.forEach((w, i) => {
-    const last = rows[rows.length - 1];
-    if (last !== undefined && last.width + gap + w <= room) {
-      last.items.push(i);
-      last.width += gap + w;
-    } else rows.push({ items: [i], width: w });
-  });
-  return rows;
 }
 
 const overlaps = (a: Rect, b: Rect) =>
@@ -1256,26 +1109,14 @@ function compute(facts: Diagram, m: Measurer, withText: boolean): { scene: Scene
   let title = withText
     ? placeLine("title", d.title, sp.margin.left, sp.margin.top, m, T)
     : empty("title", sp.margin.left, sp.margin.top);
-  const legendStyle = T.legend;
   // The legend draws only what the agent named (specs/decisions, "The legend says only what the agent named").
-  const items = withText
-    ? legendEntries(d, theme.paint).filter((it): it is LegendItem => it.text !== undefined)
+  const entries = withText
+    ? legendEntries(d, theme.paint).filter((it): it is Named => it.text !== undefined)
     : [];
-  // An edge's sample is a short edge; a mark's is the mark (specs/decisions, "A legend for widths and marks").
-  const sampleW = items.map((it) =>
-    it.mark === undefined ? FRAME.legendSample : markWidth(it.mark, m),
-  );
-  const itemW = items.map(
-    (it, i) => (sampleW[i] ?? 0) + FRAME.legendLabelGap + m.measure(it.text, legendStyle).width,
-  );
+  const grid = legendGrid(entries, m, T);
+  const hasLegend = entries.length > 0;
+  const legendW = grid.width;
   const textW = Math.max(2 * half, FRAME.minTextWidth);
-  // A legend wider than the room right of the title wraps into more edges (specs/decisions, "A legend for widths and marks").
-  const legendRows = wrapItems(
-    itemW,
-    Math.max(0, ...itemW, textW - title.bbox.w - FRAME.legendGap),
-    FRAME.legendItemGap,
-  );
-  const legendW = Math.max(0, ...legendRows.map((r) => r.width));
   const subLines =
     withText && d.subtitle !== undefined && d.subtitle !== ""
       ? m.wrap(d.subtitle, T.subtitle, textW)
@@ -1284,71 +1125,56 @@ function compute(facts: Diagram, m: Measurer, withText: boolean): { scene: Scene
     withText && d.caption !== undefined && d.caption !== "" ? m.wrap(d.caption, T.note, textW) : [];
   const widest = (lines: { width: number }[]) => Math.max(0, ...lines.map((l) => l.width));
   const sides = sp.margin.left + sp.margin.right;
+  // The title and the subtitle stand in one column, the legend beside them in another (specs/decisions, "A legend sits
+  // beside the title unless the agent puts it under the title or the picture").
   const width = ceil8(
     Math.max(
       sides + 2 * half,
-      sides + title.bbox.w + (items.length > 0 ? FRAME.legendGap + legendW : 0),
-      sides + widest(subLines),
+      sides +
+        Math.max(title.bbox.w, widest(subLines)) +
+        (hasLegend ? FRAME.legendGap + legendW : 0),
       sides + widest(noteLines),
     ),
   );
   const centre = (width + sp.margin.left - sp.margin.right) / 2 - shift;
 
-  // The legend's first line is level with the title, and each further line starts
-  // at the same left edge below it (specs/decisions, "A legend for widths and marks").
-  const legend: SceneLegendItem[] = [];
-  const lh = lineBox("legend", m, T);
-  // A line of the legend is as high as its text, or as a mark when it lists one.
-  const lineH = items.some((it) => it.mark !== undefined) ? Math.max(lh, MARK_STEP.s.h) : lh;
+  // The legend's first row is level with the title, and its right side is at the right margin.
   const firstMid = title.bbox.y + title.bbox.h / 2;
-  const legendPitch = lineH + FRAME.legendLineGap;
-  legendRows.forEach((row, r) => {
-    const mid = firstMid + r * legendPitch;
-    let x = width - sp.margin.right - legendW;
-    for (const i of row.items) {
-      const it = items[i];
-      if (it === undefined) continue;
-      const w = sampleW[i] ?? 0;
-      const h = MARK_STEP.s.h;
-      legend.push({
-        ...(it.style !== undefined ? { style: it.style } : {}),
-        ...(it.width !== undefined ? { width: it.width } : {}),
-        sample: { x1: x, x2: x + w, y: mid },
-        ...(it.mark !== undefined
-          ? { mark: { mark: it.mark, rect: { x, y: mid - h / 2, w, h } } }
-          : {}),
-        label: placeLine("legend", it.text, x + w + FRAME.legendLabelGap, mid - lh / 2, m),
-      });
-      x += (itemW[i] ?? 0) + FRAME.legendItemGap;
-    }
-  });
-  const legendBottom = firstMid + (legendRows.length - 1) * legendPitch + lineH / 2;
-  // A subtitle starts below the title, and below the legend when it wraps.
-  const titleBottom = Math.max(title.bbox.y + ceil4(title.bbox.h), ceil4(legendBottom));
+  const legend = placeLegend(
+    grid,
+    { x: width - sp.margin.right - legendW, y: firstMid - grid.firstRow / 2 },
+    m,
+    T,
+  );
+  const legendBottom = firstMid - grid.firstRow / 2 + grid.height;
+  const titleBottom = title.bbox.y + ceil4(title.bbox.h);
   // A stated title sits at a fraction of the picture's width, short of the legend, and a
   // subtitle follows it (specs/decisions, "A region's label sits at a fraction of a side").
   const stated = d.titleAt;
   const along = stated?.at ?? 0;
   const textRoom = width - sides;
-  const titleRoom = textRoom - (items.length > 0 ? FRAME.legendGap + legendW : 0);
+  const titleRoom = textRoom - (hasLegend ? FRAME.legendGap + legendW : 0);
   const titleLine = (y: number) =>
     withText
       ? placeLine("title", d.title, sp.margin.left + along * (titleRoom - title.bbox.w), y, m, T)
       : empty("title", sp.margin.left, y);
+  // The subtitle stays under the title, short of the legend beside it.
   const subtitleAt = (y: number) =>
     subLines.length > 0
-      ? placeLines("subtitle", subLines, sp.margin.left + along * textRoom, y, along, m, T)
+      ? placeLines("subtitle", subLines, sp.margin.left + along * titleRoom, y, along, m, T)
       : undefined;
   const below = stated?.side === "bottom";
   if (stated !== undefined && !below) title = titleLine(sp.margin.top);
   let subtitle = below ? undefined : subtitleAt(titleBottom + FRAME.subtitleGap);
+  // The drawing starts below the lower of the title, the subtitle and the legend.
   const headBottom = below
-    ? items.length > 0
+    ? hasLegend
       ? ceil4(legendBottom)
       : sp.margin.top - FRAME.titleGap
-    : subtitle !== undefined
-      ? subtitle.bbox.y + subtitle.bbox.h
-      : titleBottom;
+    : Math.max(
+        subtitle !== undefined ? subtitle.bbox.y + subtitle.bbox.h : titleBottom,
+        hasLegend ? ceil4(legendBottom) : 0,
+      );
 
   // Down: layers and gutters. A gutter holds, top to bottom, the padding of the
   // groups whose last layer is above it, its tracks, and the head of the groups
@@ -2171,7 +1997,7 @@ function compute(facts: Diagram, m: Measurer, withText: boolean): { scene: Scene
             ...sceneWalls.flatMap((x) => [x.rect, ...(x.label ? [x.label.bbox] : [])]),
             ...sceneLanes.map((x) => x.head),
             ...sceneHeadings.map((h) => h.label.bbox),
-            ...legend.flatMap((it) => [it.label.bbox, ...(it.mark ? [it.mark.rect] : [])]),
+            ...legend.flatMap((it) => [it.label.bbox, it.rect]),
             title.bbox,
             ...(subtitle ? [subtitle.bbox] : []),
           ],
@@ -2265,12 +2091,9 @@ function roundScene(s: Scene): Scene {
   if (s.note !== undefined) out.note = roundText(s.note);
   if (s.legend !== undefined) {
     out.legend = s.legend.map((it) => ({
-      ...(it.style !== undefined ? { style: it.style } : {}),
-      ...(it.width !== undefined ? { width: it.width } : {}),
-      sample: { x1: round2(it.sample.x1), x2: round2(it.sample.x2), y: round2(it.sample.y) },
-      ...(it.mark !== undefined
-        ? { mark: { mark: it.mark.mark, rect: roundRect(it.mark.rect) } }
-        : {}),
+      id: it.id,
+      rect: roundRect(it.rect),
+      sample: it.sample,
       label: roundText(it.label),
     }));
   }

@@ -22,7 +22,7 @@
 }
 
 <type> legend {
-  color: #9aa3ad
+  color: #c5cad1
 }
 
 <type> group {

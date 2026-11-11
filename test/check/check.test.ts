@@ -440,8 +440,9 @@ describe("text-crossing", () => {
     const legend = withEdge(down(), {
       legend: [
         {
-          style: "solid",
-          sample: { x1: 60, x2: 80, y: 130 },
+          id: "type:call",
+          rect: { x: 60, y: 123, w: 20, h: 14 },
+          sample: { kind: "edge", stroke: "#6f7681", width: 1.25, head: true },
           label: box("legend", 90, 124),
         },
       ],

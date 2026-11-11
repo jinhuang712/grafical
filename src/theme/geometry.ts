@@ -81,14 +81,20 @@ export const FRAME = {
   noteGap: 24,
   /** Least space between the title and the legend beside it. */
   legendGap: 48,
-  /** Length of a legend's sample edge. */
-  legendSample: 28,
-  /** Space between a sample edge and its label. */
-  legendLabelGap: 8,
-  /** Space between two legend items. */
-  legendItemGap: 24,
-  /** Space between two lines of a legend that wraps (specs/decisions, "A legend for widths and marks"). */
-  legendLineGap: 6,
+  /** The width of a legend's sample: a short edge, a shape, a frame or a swatch (specs/decisions, "A legend sample is a small swatch beside the agent's words"). */
+  legendSampleW: 20,
+  /** The height of a legend's sample. */
+  legendSampleH: 14,
+  /** The corner radius of a legend sample that is a box, a frame or a swatch. */
+  legendRadius: 3,
+  /** Half the height of a store sample's elliptical lid and bottom. */
+  legendLid: 3,
+  /** Space between a sample and its words. */
+  legendLabelGap: 6,
+  /** Space between two columns of the legend, which line up across its rows (specs/decisions, "A legend runs as a grid by kind unless the agent chooses across or down"). */
+  legendColumnGap: 18,
+  /** Space between two rows of the legend. */
+  legendRowGap: 8,
   /** The subtitle and the footnote wrap at the content's width, but never narrower than this. */
   minTextWidth: 480,
   /**

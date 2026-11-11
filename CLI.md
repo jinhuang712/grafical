@@ -427,19 +427,17 @@ A mark is named by its node and slot, such as `api:top-left`.
 
 `grafical -f <file> legend --<verb> <ids>`
 
-An entry is named `style:<line>` for `solid` · `dashed` · `dotted` · `plain`, `weight:<level>` or `mark:<text>`.
+An entry is named `type:<type>` for a type of node · edge · group, `style:<style>`, `weight:<level>` or `mark:<text>`. A line's dash is named through its edge type, such as `type:async`.
 
 | Verb | Does |
 |---|---|
-| `--set <ids>` with `--text` | explain a line style · a width · a mark with the required text |
+| `--set <ids>` with `--text` | explain a type · a style · a width · a mark with the required text |
+| `--move <ids>` with `--first` · `--last` · `--before` · `--after` | put entries of one sort in the order given |
 | `--remove <ids>` | take entries away |
 
 **Status of its planned entries:**
 
-- ⬜ `style:<style>` names a style, and `type:<type>` names a type of node · edge · group.
-- ⬜ A line's dash is named through its edge type such as `type:async`, and `style:<line>` goes.
 - ⬜ The legend as a whole is set on `diagram --set`: `--legend-run` · `--legend-place` · `--legend-frame`.
-- ⬜ `--move <ids>` with `--first` · `--last` · `--before` · `--after` puts entries in the order given.
 
 **Called by:** both
 
@@ -447,7 +445,7 @@ An entry is named `style:<line>` for `solid` · `dashed` · `dotted` · `plain`,
 
 **Fails:** a usage error exits 2, and a refused write exits 1.
 
-**Example:** `grafical -f arch.grafical legend --set style:dashed --text Async` prints `WRITTEN` and `MADE legend=style:dashed`.
+**Example:** `grafical -f arch.grafical legend --set type:async --text Async` prints `WRITTEN` and `MADE legend=type:async`.
 
 ### type
 

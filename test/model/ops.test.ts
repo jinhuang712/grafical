@@ -17,14 +17,20 @@ function fail(d: Diagram | null, ops: Op[]): OpError[] {
 }
 
 describe("refusals that say what was meant", () => {
-  it("an edge kind given as a legend's line names the look it is drawn in", () => {
-    const e = fail(empty, [{ op: "legend.set", ids: ["style:async"], text: "event" }]);
-    expect(e[0]).toMatchObject({ code: "bad-value", field: "id", found: "async" });
-    expect(e[0]?.facts?.likely).toEqual(["dashed"]);
-    // A wording given as the style is a value it does not take; the record lists the styles and gives no command.
-    const worded = fail(empty, [{ op: "legend.remove", ids: ["style:solid: request"] }]);
-    expect(worded[0]).toMatchObject({ code: "bad-value", field: "id", found: "solid: request" });
-    expect(worded[0]?.facts?.likely).toBeUndefined();
+  it("a legend entry names a type or a style that is not there, with the nearest ones", () => {
+    const type = fail(empty, [{ op: "legend.set", ids: ["type:asink"], text: "event" }]);
+    expect(type[0]).toMatchObject({ code: "unknown-type", field: "id", found: "asink" });
+    expect(type[0]?.facts?.near?.[0]).toBe("async");
+    const style = fail(empty, [{ op: "legend.set", ids: ["style:emphasys"], text: "event" }]);
+    expect(style[0]).toMatchObject({ code: "unknown-style", field: "id", found: "emphasys" });
+    expect(style[0]?.facts?.near?.[0]).toBe("emphasis");
+    // The old form, a line's dash, is no entry any more.
+    expect(
+      fail(empty, [{ op: "legend.set", ids: ["style:dashed"], text: "event" }])[0],
+    ).toMatchObject({
+      code: "unknown-style",
+      found: "dashed",
+    });
   });
 
   const typed = (op: object) => {

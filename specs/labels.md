@@ -146,9 +146,32 @@ A label with no such place stays at the wall's start or its top, and the write i
 
 ## The legend
 
-The legend is a key in the top right, its first line level with the middle of the title and its right side at the margin. It holds an entry only for what the agent named: an edge style, a weight other than `thin`, or a mark, with marks of the same name sharing one entry. Each entry is a 28 px sample, 8 px of space and its words, with 24 px between entries.
+The legend sits beside the title, its first row level with the middle of the title and its right side at the margin. It holds an entry only for what the agent named and the picture draws: a type that an object has, itself or through its base · a style that an object marks · a weight other than `thin` · a mark, with marks of the same name sharing one entry.
 
-The legend wraps onto more lines when it is wider than its room: the larger of its widest entry and the picture's width, at least 480 px, less the title and 48 px. The picture widens to hold the title, 48 px and the legend. A subtitle drops below a wrapped legend.
+Its entries run as a grid with one row for each kind, top to bottom:
+
+```text
+lines    the types of edge, then the widths
+colors   the styles
+shapes   the types of node, then the types of group
+marks    the marks
+```
+
+A row holds its entries in the order the agent gave them, and an empty row is left out. The columns line up across the rows: the k-th entry of every row starts at one x, and a column is as wide as its widest entry, with 18 px between columns. Each entry is a sample 20 by 14 px, or a mark at its small size, then 6 px and its words. A row is as high as its words, its samples or its mark, with 8 px between rows.
+
+A sample is drawn as what it explains:
+
+| Entry | Sample |
+|---|---|
+| a type of edge | a short edge with its arrowhead in the type's dash and color |
+| a width | a short edge of that width |
+| a style marked by a node, a group or a lane | a swatch in the style's fill and border |
+| a style marked only by edges | a short edge in the style's color |
+| a type of node | the type's shape in its own fill and border |
+| a type of group | a small frame in the group's look with the type's dash |
+| a mark | the mark |
+
+The header has two columns: the title and the subtitle on the left, and the legend on the right. The picture widens to hold the wider of the title and the subtitle, 48 px and the legend, and the drawing starts below the lower of the subtitle and the legend.
 
 ## Decisions
 
@@ -163,3 +186,6 @@ The legend wraps onto more lines when it is wider than its room: the larger of i
 - [065. Unreadable is refused and costly is reported](decisions/065-unreadable-is-refused-and-costly-is-reported.md)
 - [076. A band in a lane of its name draws no label](decisions/076-a-band-in-a-lane-of-its-name-draws-no-label.md)
 - [122. A bar's name sits in its middle unless an edge passes there](decisions/122-a-bar-s-name-sits-in-its-middle-unless-an-edge-passes-there.md)
+- [125. A legend runs as a grid by kind unless the agent chooses across or down](decisions/125-a-legend-runs-as-a-grid-by-kind-unless-the-agent-chooses-across-or-down.md)
+- [126. A legend sample is a small swatch beside the agent's words](decisions/126-a-legend-sample-is-a-small-swatch-beside-the-agent-s-words.md)
+- [127. A legend sits beside the title unless the agent puts it under the title or the picture](decisions/127-a-legend-sits-beside-the-title-unless-the-agent-puts-it-under-the-title-or-the-picture.md)

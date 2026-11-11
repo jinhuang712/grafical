@@ -123,8 +123,11 @@ export function frameParts(s: Scene): { behind: string[]; front: string[] } {
   const front: string[] = [];
   if (s.subtitle) front.push(...realText(s.subtitle, "#6b727c"));
   for (const it of s.legend ?? []) {
-    const { x1, x2, y } = it.sample;
-    const dash = it.style === "dashed" ? ' stroke-dasharray="5 3"' : "";
+    const x1 = it.rect.x;
+    const x2 = it.rect.x + it.rect.w;
+    const y = it.rect.y + it.rect.h / 2;
+    const dash =
+      it.sample.kind === "edge" && it.sample.dash ? ` stroke-dasharray="${it.sample.dash}"` : "";
     front.push(
       `<path d="M${r2(x1)} ${r2(y)}L${r2(x2 - 7)} ${r2(y)}" fill="none" stroke="#6f7681" stroke-width="1.25"${dash}/>`,
       `<path d="M${r2(x2)} ${r2(y)}L${r2(x2 - 7)} ${r2(y + 3)}L${r2(x2 - 7)} ${r2(y - 3)}Z" fill="#6f7681"/>`,

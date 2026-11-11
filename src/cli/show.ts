@@ -2,11 +2,11 @@
 // vocabulary (DESIGNS.md, "The command line comes first, and the help is the agent's only reference"). One line per layer, then one line per edge.
 
 import { laneNodes, laneRun } from "../model/lanes.ts";
+import { entryId, legendOf } from "../model/legend.ts";
 import { everyNode, STEP_KEYS } from "../model/steps.ts";
 import {
   type Diagram,
   type DiagramNode,
-  EDGE_STYLES,
   type Edge,
   MARK_SLOTS,
   markStyle,
@@ -83,15 +83,8 @@ export function showDiagram(d: Diagram): string {
   ];
   if (d.subtitle !== undefined) lines.push(`subtitle ${JSON.stringify(d.subtitle)}`);
   if (d.caption !== undefined) lines.push(`caption ${JSON.stringify(d.caption)}`);
-  for (const styleName of EDGE_STYLES) {
-    const text = d.legend?.[styleName];
-    if (text !== undefined) lines.push(`legend ${styleName} ${JSON.stringify(text)}`);
-  }
-  for (const [w, text] of Object.entries(d.legend?.weights ?? {})) {
-    lines.push(`legend weight ${w} ${JSON.stringify(text)}`);
-  }
-  for (const [mark, text] of Object.entries(d.legend?.marks ?? {})) {
-    lines.push(`legend mark ${JSON.stringify(mark)} ${JSON.stringify(text)}`);
+  for (const e of legendOf(d.legend)) {
+    lines.push(`legend ${entryId(e.sort, e.id)} ${JSON.stringify(e.text)}`);
   }
   for (const l of d.layers) {
     const nodes = l.nodes.length > 0 ? l.nodes.map(nodeText).join(" | ") : "(empty)";

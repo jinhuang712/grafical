@@ -3,15 +3,7 @@
 // Coordinates are px, origin top left, y down.
 
 import type { SteerCode } from "./layout/steer.ts";
-import type {
-  EdgeKind,
-  EdgeStyleName,
-  Group,
-  Look,
-  Mark,
-  MarkSlot,
-  NodeKind,
-} from "./model/types.ts";
+import type { EdgeKind, Group, Look, Mark, MarkSlot, NodeKind } from "./model/types.ts";
 import type { FontFace } from "./text/types.ts";
 import type { Paint } from "./theme/paint.ts";
 
@@ -170,16 +162,30 @@ export interface SceneNote {
   blocked?: true;
 }
 
-/** One edge style, edge width or mark in the legend, with its sample (DESIGNS.md, "Looks are free, while shape and dash follow the type", specs/decisions, "A legend for widths and marks"). */
+/**
+ * What a legend entry's sample draws (specs/decisions, "A legend sample is a small swatch beside the agent's words"):
+ * a short edge in its line, the outline of a node's shape, a small group frame, a swatch of a style's colors, or a mark.
+ */
+export type LegendSample =
+  | { kind: "edge"; stroke: string; width: number; dash?: string; head: boolean }
+  | {
+      kind: "shape";
+      shape: NodeKind;
+      fill: string;
+      stroke: string;
+      strokeWidth: number;
+      dash?: string;
+    }
+  | { kind: "frame"; fill: string; stroke: string; strokeWidth: number; dash?: string }
+  | { kind: "swatch"; fill: string; stroke: string; strokeWidth: number }
+  | { kind: "mark"; mark: Mark };
+
+/** One entry of the legend: its address, its sample in a rect, and the agent's words beside it (specs/decisions, "A legend runs as a grid by kind unless the agent chooses across or down"). */
 export interface SceneLegendItem {
-  /** The edge style the sample is drawn in (DESIGNS.md, "Looks are free, while shape and dash follow the type"). A mark's entry has none. */
-  style?: EdgeStyleName;
-  /** The sample's width in pixels when it is not the thin one: an edge width's entry (specs/decisions, "Edge weights", "A legend for widths and marks"). */
-  width?: number;
-  /** Where the sample sits, left to right, at the label's middle height. An edge is drawn along it. */
-  sample: { x1: number; x2: number; y: number };
-  /** A mark's entry: the mark, at the small size, in this rect (specs/decisions, "A legend for widths and marks"). */
-  mark?: { mark: Mark; rect: Rect };
+  /** The entry's address, such as `type:async`. */
+  id: string;
+  rect: Rect;
+  sample: LegendSample;
   label: PlacedText;
 }
 

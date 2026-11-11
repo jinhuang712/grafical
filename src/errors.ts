@@ -215,6 +215,7 @@ export const ERROR_CODES = [
   "unknown-group",
   "unknown-lane",
   "unknown-layer",
+  "unknown-legend",
   "unknown-style",
   "unknown-type",
   "unknown-node",

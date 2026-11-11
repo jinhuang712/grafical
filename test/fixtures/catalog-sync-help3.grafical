@@ -429,5 +429,6 @@
 }
 
 <legend> {
-  dashed: "async, via a topic"
+  types:
+    @async "async, via a topic"
 }

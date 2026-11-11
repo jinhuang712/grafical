@@ -24,8 +24,8 @@ const EXPECTED = {
     png: "fc6b4be4333c56e0a9850b48aa28016e984a512f5522508f523d6e17bcf75798",
   },
   grouped: {
-    svg: "e9f23e192786118351230f0887c63f74d111afc994764f3a67aa99d52f054b71",
-    png: "0d6b7e26d15b4072cd587d03e89dcd159df79ad5fbbf34d673bca365182055a5",
+    svg: "00725e911a9628690b59d4f8e0cf5c1d2e9068cf1c6913926205301f42273de5",
+    png: "d44afc233b85ea5356c0e5bbf12e98adf70062ad5da66c8e3ccc044dcd93df31",
   },
   escape: {
     svg: "8fd21fe8b59a88bb37c573a42527d6a241ddda5ba0875a04f711390a35c59f12",
@@ -281,7 +281,7 @@ describe("the target look", () => {
     expect(svg).toContain(">Kafka message</text>");
     expect(svg).toContain(">Not shown: retries, metrics.</text>");
     expect(svg).toContain(
-      '<path d="M801.9 36L822.9 36" fill="none" stroke="#6f7681" stroke-width="1.25" stroke-dasharray="5 3"/>',
+      '<path d="M796 36L809 36" fill="none" stroke="#6f7681" stroke-width="1.25" stroke-dasharray="5 3"/>',
     );
   });
 

@@ -44,7 +44,7 @@ person or a caller. Edges are calls, reads and writes.
   People and other systems stay out of it.
 - Label every edge with what its source does ("reads from", "sends e-mail
   using").
-- Legend: solid "uses".
+- Legend: type:call "uses".
 - Otherwise as an architecture diagram: grafical guide architecture.`,
   },
   infrastructure: {
@@ -66,7 +66,7 @@ person or a caller. Edges are calls, reads and writes.
 - What depends on top, what it needs below.
 - No labels: every edge means "depends on".
 - Kind optional for a dependency that degrades gracefully.
-- Legend: solid "depends on", dotted "optional".`,
+- Legend: type:call "depends on", type:optional "optional".`,
   },
   "data-flow": {
     about: "sources, processes and stores, and the data between them",
@@ -75,7 +75,7 @@ person or a caller. Edges are calls, reads and writes.
 - Nodes are sources and sinks (often actor or external), processes
   (service) and stores (store).
 - Every edge is kind data, labelled with the data ("card details").
-- Legend: solid "data".`,
+- Legend: type:data "data".`,
   },
   "event-flow": {
     about: "producers, topics and consumers",
@@ -85,7 +85,7 @@ person or a caller. Edges are calls, reads and writes.
 - Edges in and out of a topic are kind async; the producer's edge names
   the event.
 - Emphasize the path of the event the diagram is about.
-- Legend: dashed "event".`,
+- Legend: type:async "event".`,
   },
   flowchart: {
     about: "steps and decisions, in order",
@@ -98,7 +98,7 @@ person or a caller. Edges are calls, reads and writes.
 - A long question that splits into many answers: kind choice, a small diamond
   with no text, and the question as the label of the edge into it.
 - Groups only where the steps fall into clear phases.
-- Legend: solid "next step".`,
+- Legend: type:call "next step".`,
   },
   swimlane: {
     about: "a process, by who does each step",
@@ -119,7 +119,7 @@ person or a caller. Edges are calls, reads and writes.
   ("Paid").
 - Label every transition with its event ("pay", "cancel").
 - Emphasize the usual life of the thing.
-- Legend: solid "transition".`,
+- Legend: type:call "transition".`,
   },
   composition: {
     about: "what makes any diagram good, and what to change",
@@ -139,9 +139,9 @@ A good diagram:
   back.
 - Keep labels short; detail (port, technology, count) goes in the
   sublabel, one line of about 30 characters, or a note.
-- Accent what the story is about. Name in the legend what each edge style,
-  width and mark means. Say what you left out in a note that starts "Not
-  shown:".
+- Accent what the story is about. Name in the legend what each edge type,
+  width, color, shape and mark means. Say what you left out in a note that
+  starts "Not shown:".
 
 When the picture looks wrong, change the composition first, and compare
 the choices with --try on the command that makes each:

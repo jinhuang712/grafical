@@ -43,16 +43,16 @@ describe("diagram settings", () => {
   it("title and legend wording, round-tripped", () => {
     const d = ok(fx, [
       { op: "diagram.set", title: "New title" },
-      { op: "legend.set", ids: ["style:dashed"], text: "Kafka message" },
+      { op: "legend.set", ids: ["type:async"], text: "Kafka message" },
     ]);
     expect(d).toMatchObject({ title: "New title" });
-    expect(d.legend).toEqual({ dashed: "Kafka message" });
+    expect(d.legend).toEqual({ types: [{ id: "async", text: "Kafka message" }] });
     const text = writeDiagram(d);
-    expect(text).toContain('<legend> {\n  dashed: "Kafka message"\n}');
+    expect(text).toContain('<legend> {\n  types:\n    @async "Kafka message"\n}');
     roundTrips(d);
     const legend = layout(d, m).legend?.map((it) => it.label.runs.map((r) => r.text).join(""));
     expect(legend).toContain("Kafka message");
-    const cleared = ok(d, [{ op: "legend.remove", ids: ["style:dashed"] }]);
+    const cleared = ok(d, [{ op: "legend.remove", ids: ["type:async"] }]);
     expect(cleared.legend).toBeUndefined();
   });
 });
@@ -191,7 +191,7 @@ describe("edges", () => {
     expect(scene.legend).toEqual([]);
     const named = ok(d, [{ op: "legend.set", ids: ["weight:thick"], text: "main path" }]);
     expect(layout(named, m).legend?.at(-1)).toMatchObject({
-      width: 2.5,
+      sample: { width: 2.5 },
       label: { runs: [{ text: "main path" }] },
     });
   });
@@ -382,7 +382,8 @@ describe("parsing", () => {
   it("every new operation parses from its fields", () => {
     const items = [
       { op: "diagram.set", title: "T" },
-      { op: "legend.set", ids: ["style:solid"], text: "HTTP" },
+      { op: "legend.set", ids: ["type:call"], text: "HTTP" },
+      { op: "legend.move", ids: ["type:call"], first: true },
       { op: "layer.set", ids: ["a"], label: "A" },
       { op: "layer.move", ids: ["a"], last: true },
       { op: "layer.remove", ids: ["a"] },
@@ -413,6 +414,6 @@ describe("parsing", () => {
       const parsed = parseOp(item, k);
       expect(Array.isArray(parsed), JSON.stringify(item)).toBe(false);
     }
-    expect(fail(fx, [{ op: "legend.remove", ids: ["style:wavy"] }])[0]?.code).toBe("bad-value");
+    expect(fail(fx, [{ op: "legend.remove", ids: ["style:wavy"] }])[0]?.code).toBe("unknown-style");
   });
 });

@@ -138,8 +138,9 @@ Good to know:
       gutter above= below= edges= crossings= tight= crowded=
       wall id= run= length= space= edges=   edges: the edges through it
       note on= as= number= lines=   as: callout or footnote
-      legend style= weight= width= mark= text=   each style and width the
-           picture draws, and each named mark; text=- has no entry
+      legend id= width= text=   each type, style and width the picture
+           draws, and each named mark, by address (type:async); text=- has
+           no entry
     place counts from 1 at the layer's left, and of is how many nodes the
     layer holds. sides counts a node's edges by side, as top:1,bottom:2, and
     reach is their length together. direct is the shortest an edge between
@@ -597,25 +598,49 @@ Example:
   },
 
   "legend set": {
-    about: `Say in the legend what an edge style, an edge width or a mark means. An entry's
-address is what it names: style:dashed, weight:thick or mark:P0.`,
+    about: `Say in the legend what a type, a style, an edge width or a mark means. An entry's
+address is what it names: type:async, style:broken, weight:thick or mark:P0.`,
     after: `
-The legend says only what you name. A diagram that names nothing has no
-legend. show --drawn prints a legend record for each edge style and width
-the picture draws, with text=- for those you have not named.
+The legend says only what you name, and only what the picture draws. A diagram
+that names nothing has no legend. show --drawn prints a legend record for
+each type, style, width and mark the picture draws, with text=- for those you
+have not named.
+
+What each entry draws, beside its words:
+  - type of an edge: a short edge in its dash and color, with its arrowhead.
+  - type of a node: its shape, in its fill and border.
+  - type of a group: a small frame in its look, dashed for a boundary.
+  - style: a swatch of its fill and border when a node, group or lane marks
+    it; a short edge in its color when only edges do.
+  - weight: a short edge as wide as the weight.
+  - mark: the mark, at its small size.
+
+Layout:
+  The legend sits beside the title as a grid of rows by kind: lines (edge
+  types, then widths), colors (styles), shapes (node types, then group types)
+  and marks. Each list keeps the order you named its entries in; naming an
+  entry again changes its words and keeps its place. legend move changes the
+  order.
 
 Edge widths:
   thick, heavy, a stylesheet's level, or the pixels an edge's --weight gives,
-  as the legend record's weight says. Each named width has its own entry.
-  Thin edges are what the edge styles' entries say.
+  as the legend record's id says. Each named width has its own entry. The
+  edge types' entries say what the dash of a thin edge means.
 
 Marks:
   A mark's emoji, its text or its file, as mark set gave it. Marks with the
   same name share one entry.
 
 Example:
-  grafical legend set shop.grafical style:dashed --text "a message"
+  grafical legend set shop.grafical type:async --text "a message"
+  grafical legend set shop.grafical style:broken --text "to fix"
 `,
+  },
+
+  "legend move": {
+    about: `Move legend entries within their kind. Several entries keep the order given:
+legend move type:store,type:queue --first puts store and queue first among the types, in
+that order. The kinds are type:, style:, weight: and mark:; one move holds entries of one kind.`,
   },
 
   library: {

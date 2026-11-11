@@ -8,9 +8,9 @@ Decided by the owner on 2026-10-15, after a field study that redrew ten publishe
 
 ## The choice
 
-- **An entry needs the agent's words.** An edge style or a width gets an entry only when `legend --set` names it, as a mark already does ("A legend for widths and marks").
+- **An entry needs the agent's words.** An entry of any sort shows only when `legend --set` names it, as a mark's already did ("A legend for widths and marks").
   - A diagram that names nothing draws no legend.
-- **The agent sees what it left unnamed.** `show --drawn` prints a `legend` record for each style and width the picture draws, with `text=-` where the agent gave no words.
+- **The agent sees what it left unnamed.** `show --drawn` prints a `legend` record for each entry the picture could draw, with `text=-` where the agent gave no words.
   - A width's record also gives its `weight`, the word a `weight:` entry takes.
   - Its pixels alone cannot name a `thick` edge.
 - **`--hide` is gone.** It left out an entry that had default words, and with none it did what naming nothing does.
@@ -33,4 +33,4 @@ Decided by the owner on 2026-10-15, after a field study that redrew ten publishe
 
 ## Consequences
 
-A diagram that names nothing draws no legend, and `show --drawn` lists each style and width the agent left unnamed.
+A diagram that names nothing draws no legend, and `show --drawn` lists each entry the agent left unnamed.

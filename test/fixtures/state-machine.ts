@@ -32,5 +32,5 @@ export const stateMachine: Diagram = {
     e("shipped", "end", "call"),
     e("cancelled", "end", "call"),
   ],
-  legend: { solid: "transition" },
+  legend: { types: [{ id: "call", text: "transition" }] },
 };

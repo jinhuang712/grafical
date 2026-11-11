@@ -25,4 +25,4 @@ A simple diagram should need no setting, and its common changes should come read
 
 ## Consequences
 
-A color named by hue follows the stylesheet, and a hex value stays as written. Until the legend can name a color, a reader may have to guess what a hue means.
+A color named by hue follows the stylesheet, and a hex value stays as written. The legend says what a hue means once the agent names it ("The legend may explain a style's colors and a type's shape").

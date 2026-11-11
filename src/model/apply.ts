@@ -8,7 +8,7 @@
 
 import type { ErrorCode, OpError } from "../errors.ts";
 import * as layoutModule from "../layout/index.ts";
-import { edgeStyle, edgeWidth, WEIGHT_MAX, WEIGHT_MIN } from "../theme/paint.ts";
+import { edgeWidth, WEIGHT_MAX, WEIGHT_MIN } from "../theme/paint.ts";
 import {
   STYLESHEET_SUFFIX,
   stylesheetProblem,
@@ -28,7 +28,9 @@ import {
 } from "./groups.ts";
 import { writeDiagram } from "./io.ts";
 import { likelyType } from "./issues.ts";
+import { drawnKind, KINDS_OF, sortOfKind, typeNames } from "./kinds.ts";
 import { type LaneRun, laneRun, orderByLanes } from "./lanes.ts";
+import { parseEntryId, withList, withWords, wordsOf } from "./legend.ts";
 import { type Follower, likeCircle, pruneLikes } from "./like.ts";
 import { noteTargets, pruneNotes } from "./notes.ts";
 import { flagOf, listOf, numberOf, type Op, type OpOf, parseOp, RESET } from "./ops.ts";
@@ -55,7 +57,6 @@ import {
   type Diagram,
   type DiagramNode,
   EDGE_KINDS,
-  EDGE_STYLES,
   type Edge,
   type EdgeBend,
   type EdgeKind,
@@ -69,6 +70,8 @@ import {
   type Layer,
   type LayerLook,
   type Legend,
+  type LegendSort,
+  type LegendWords,
   MARK_COLORS,
   MARK_SLOTS,
   type Mark,
@@ -81,7 +84,6 @@ import {
   type Note,
   OWN_KEYS,
   type OwnSort,
-  SHAPE_KINDS,
   type SizeMultiple,
   type SizeStep,
   type ViaSide,
@@ -281,58 +283,42 @@ function buildMark(spec: MarkSpec, mark: string, field: string, i: number): Mark
   return Object.keys(style).length === 0 ? mark : { text: mark, ...style };
 }
 
-/** A map with one key set, or removed when the value is undefined; undefined when empty. */
-function setWords<V>(
-  words: Record<string, V> | undefined,
-  key: string,
-  value: V | undefined,
-): Record<string, V> | undefined {
-  const out = { ...(words ?? {}) };
-  if (value === undefined) delete out[key];
-  else out[key] = value;
-  return Object.keys(out).length > 0 ? out : undefined;
-}
+/** An entry's address the legend does not take: what the four sorts are. */
+const legendAddress = (id: string, i: number): OpError =>
+  badValue("id", id, ["type:<type>", "style:<style>", "weight:<level>", "mark:<text>"], i);
 
 /**
- * Sets one legend entry's words, or without text takes them away, and with them the entry (specs/decisions, "A
- * legend for widths and marks", "The legend says only what the agent named"). The entry is named by its address,
- * `style:<style>`, `weight:<level>` or `mark:<text>`, and an error names the address.
+ * What an entry's name must be for the legend to name it (specs/decisions, "A legend entry is named by the style or the
+ * type it explains"): a type or a style the diagram or its stylesheet has, a weight its stylesheet has, or a mark's name
+ * that a mark can have. The weight's key is as the legend writes it. An error names the address.
  */
-function setLegend(s: State, id: string, text: string | undefined, i: number): OpError[] {
-  const cut = id.indexOf(":");
-  const kind = id.slice(0, cut);
-  const value = id.slice(cut + 1);
-  if (cut <= 0 || value === "" || !["style", "weight", "mark"].includes(kind)) {
-    return [badValue("id", id, ["style:<style>", "weight:<level>", "mark:<text>"], i)];
+function legendName(
+  d: Diagram,
+  at: { sort: LegendSort; id: string },
+  i: number,
+): OpError[] | string {
+  const { sort, id } = at;
+  if (sort === "type") {
+    if (typeNames(d).includes(id)) return id;
+    return [
+      {
+        code: "unknown-type",
+        index: i,
+        field: "id",
+        found: id,
+        facts: { near: closest(id, typeNames(d), 3) },
+      },
+    ];
   }
-  const legend: Legend = { ...(s.d.legend ?? {}) };
-  if (kind === "style") {
-    if (!(EDGE_STYLES as readonly string[]).includes(value)) {
-      // How the edges of a kind look, given as the kind: the legend names the look.
-      const likely = (EDGE_KINDS as readonly string[]).includes(value)
-        ? { likely: [edgeStyle(value as EdgeKind)] }
-        : {};
-      return [
-        {
-          code: "bad-value",
-          index: i,
-          field: "id",
-          found: value,
-          facts: { allowed: [...EDGE_STYLES], ...likely },
-        },
-      ];
-    }
-    const look = value as (typeof EDGE_STYLES)[number];
-    if (text === undefined) delete legend[look];
-    else legend[look] = text;
-  } else if (kind === "weight") {
-    const weight = numberOf(value);
+  if (sort === "style") return knownStyle(d, id) ? id : [unknownStyle(d, id, i, "id")];
+  if (sort === "weight") {
+    const weight = numberOf(id);
     if (!weightValue.safeParse(weight).success) {
       const facts = { allowed: ["thick", "heavy"], min: WEIGHT_MIN, max: WEIGHT_MAX };
-      return [{ code: "bad-value", index: i, field: "id", found: value, facts }];
+      return [{ code: "bad-value", index: i, field: "id", found: id, facts }];
     }
     const key = weightKey(weight);
-    const P = themeOf(s.d).paint;
+    const P = themeOf(d).paint;
     const levels = ["thick", ...Object.keys(P.edge.weights)];
     const facts = legendWeightProblem(key, levels);
     if (facts !== undefined)
@@ -348,28 +334,98 @@ function setLegend(s: State, id: string, text: string | undefined, i: number): O
         },
       ];
     }
-    const weights = setWords(legend.weights, key, text);
-    if (weights === undefined) delete legend.weights;
-    else legend.weights = weights;
-  } else {
-    if (markNameTooLong(value)) {
-      return [
-        {
-          code: "mark-too-long",
-          index: i,
-          field: "id",
-          found: value,
-          facts: { max: MARK_TEXT_MAX },
-        },
-      ];
-    }
-    const marks = setWords(legend.marks, value, text);
-    if (marks === undefined) delete legend.marks;
-    else legend.marks = marks;
+    return key;
   }
-  if (Object.keys(legend).length > 0) s.d.legend = legend;
-  else delete s.d.legend;
+  if (markNameTooLong(id)) {
+    return [
+      {
+        code: "mark-too-long",
+        index: i,
+        field: "id",
+        found: id,
+        facts: { max: MARK_TEXT_MAX },
+      },
+    ];
+  }
+  return id;
+}
+
+/**
+ * Sets one legend entry's words, or without text takes them away, and with them the entry (specs/decisions, "A
+ * legend for widths and marks", "The legend says only what the agent named"). The entry is named by its address,
+ * `type:<type>`, `style:<style>`, `weight:<level>` or `mark:<text>`, and an error names the address. A new entry takes
+ * the last place of its list, and new words keep an entry's place (specs/decisions, "A legend's entries keep the order
+ * the agent gives them").
+ */
+function setLegend(s: State, id: string, text: string | undefined, i: number): OpError[] {
+  const at = parseEntryId(id);
+  if (at === undefined) return [legendAddress(id, i)];
+  const name = legendName(s.d, at, i);
+  if (typeof name !== "string") return name;
+  const legend = withWords(s.d.legend, at.sort, name, text);
+  if (legend === undefined) delete s.d.legend;
+  else s.d.legend = legend;
   touch(s, "legend");
+  return [];
+}
+
+/** The error for an entry the legend does not hold. */
+function unknownLegend(id: string, i: number, field: string): OpError {
+  return { code: "unknown-legend", index: i, field, found: id, facts: {} };
+}
+
+/**
+ * Puts legend entries in the order given within their list: first or last, or before or after another entry of the
+ * list (specs/decisions, "A legend's entries keep the order the agent gives them", "Every region that has an order
+ * moves by the same four places"). One move holds the entries of one sort.
+ */
+function moveLegend(s: State, op: OpOf<"legend.move">, i: number): OpError[] {
+  const placeErrors = onePlace(op, i);
+  if (placeErrors.length > 0) return placeErrors;
+  const named = op.ids.map((id) => ({ id, at: parseEntryId(id) }));
+  const first = named[0]?.at;
+  for (const { id, at } of named) {
+    if (at === undefined) return [legendAddress(id, i)];
+    if (at.sort !== first?.sort) {
+      return [badValue("id", id, [`${first?.sort}:<${first?.sort}>`], i)];
+    }
+  }
+  const sort = (first as { sort: LegendSort }).sort;
+  const list = wordsOf(s.d.legend, sort);
+  const ref = op.before ?? op.after;
+  const field = op.before !== undefined ? "before" : "after";
+  const keyOf = (id: string) => (parseEntryId(id) as { id: string }).id;
+  const names = named.map((x) => keyOf(x.id));
+  for (const [k, id] of op.ids.entries()) {
+    if (!list.some((x) => x.id === names[k])) return [unknownLegend(id, i, "id")];
+    if (names.indexOf(names[k] as string) !== k) {
+      return [{ code: "bad-reference", index: i, field: "id", found: id, facts: {} }];
+    }
+  }
+  let anchor: string | undefined;
+  if (ref !== undefined) {
+    const at = parseEntryId(ref);
+    if (at === undefined) return [legendAddress(ref, i)];
+    if (at.sort !== sort) return [badValue(field, ref, [`${sort}:<${sort}>`], i)];
+    if (names.includes(at.id)) {
+      return [{ code: "bad-reference", index: i, field, found: ref, facts: {} }];
+    }
+    if (!list.some((x) => x.id === at.id)) return [unknownLegend(ref, i, field)];
+    anchor = at.id;
+  }
+  const moved = names.map((n) => list.find((x) => x.id === n) as LegendWords);
+  const others = list.filter((x) => !names.includes(x.id));
+  const at =
+    op.first === true
+      ? 0
+      : anchor === undefined
+        ? others.length
+        : others.findIndex((x) => x.id === anchor) + (op.after !== undefined ? 1 : 0);
+  const next = [...others.slice(0, at), ...moved, ...others.slice(at)];
+  if (next.some((x, k) => x !== list[k])) {
+    s.d.legend = withList(s.d.legend, sort, next) as Legend;
+    touch(s, "legend");
+  }
   return [];
 }
 
@@ -448,13 +504,6 @@ function unknownType(
       ...(kinds.length > 0 ? { allowed: [...kinds, ...own] } : {}),
     },
   };
-}
-
-/** The kind that draws a type: its shape's, or its base's. */
-function drawnKind(d: Diagram, id: string): string {
-  const t = d.types?.find((x) => x.id === id);
-  if (t === undefined) return id;
-  return t.shape === undefined ? drawnKind(d, t.base) : SHAPE_KINDS[t.shape];
 }
 
 /** A type's built-in kind, when it names one. */
@@ -3055,17 +3104,6 @@ function merged(
   return out;
 }
 
-/** The kinds of each sort of object a type may be made for. */
-const KINDS_OF = { node: NODE_KINDS, edge: EDGE_KINDS, group: GROUP_KINDS } as const;
-
-/** The sort of object a built-in kind draws, or undefined for a name that is no kind. */
-function sortOfKind(kind: string): keyof typeof KINDS_OF | undefined {
-  for (const [sort, kinds] of Object.entries(KINDS_OF)) {
-    if ((kinds as readonly string[]).includes(kind)) return sort as keyof typeof KINDS_OF;
-  }
-  return undefined;
-}
-
 /**
  * Sorts of node, edge or group of the diagram's own: a change reaches every object of the sort. A type keeps the sort of
  * object it was made for, and only a node's type chooses a shape, so that no object ever changes its sort.
@@ -3109,6 +3147,13 @@ const typeSet: Run<"type.set"> = (s, op, i) => {
   return [];
 };
 
+/** A type or a style that goes takes its legend entry with it (specs/decisions, "A legend entry is named by the style or the type it explains"). */
+function unname(d: Diagram, sort: "type" | "style", id: string): void {
+  const legend = withWords(d.legend, sort, id, undefined);
+  if (legend === undefined) delete d.legend;
+  else d.legend = legend;
+}
+
 const typeRemove: Run<"type.remove"> = (s, op, i) => {
   const d = s.d;
   for (const id of op.ids) {
@@ -3120,6 +3165,7 @@ const typeRemove: Run<"type.remove"> = (s, op, i) => {
     for (const o of [...everyNode(d), ...d.edges, ...(d.groups ?? [])]) {
       if (o.type === id) delete o.type;
     }
+    unname(d, "type", id);
     touch(s, id);
   }
   return [];
@@ -3173,6 +3219,7 @@ const styleRemove: Run<"style.remove"> = (s, op, i) => {
     const left = (d.styles ?? []).filter((x) => x.id !== id);
     if (left.length > 0) d.styles = left;
     else delete d.styles;
+    unname(d, "style", id);
     const clear = (o: { style?: string[] }) => {
       const rest = o.style?.filter((x) => x !== id);
       if (rest === undefined) return;
@@ -3259,6 +3306,7 @@ const RUNS: { [N in Op["op"]]: Run<N> } = {
   "mark.set": markSet,
   "mark.remove": markRemove,
   "legend.set": (s, op, i) => each((x, id, k) => setLegend(x, id, op.text, k))(s, op, i),
+  "legend.move": moveLegend,
   "legend.remove": each((s, id, i) => setLegend(s, id, undefined, i)),
   "type.set": typeSet,
   "type.remove": typeRemove,

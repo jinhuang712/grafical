@@ -2,11 +2,13 @@
 // facts as the model, so reading builds the plain object that validateDiagram checks, and nothing is half read.
 
 import type { OpError } from "../errors.ts";
+import { LEGEND_SORTS } from "./legend.ts";
 import { STEP_KEYS } from "./steps.ts";
 import {
   type Diagram,
-  EDGE_STYLES,
   type GroupTitle,
+  LEGEND_LISTS,
+  type LegendSort,
   MARK_SLOTS,
   type Mark,
   OWN_KEYS,
@@ -306,17 +308,20 @@ export function writeGrafical(d: Diagram): string {
     );
   });
   if (d.legend !== undefined && Object.keys(d.legend).length > 0) {
-    const sorted = (o: Record<string, string> | undefined) =>
-      Object.entries(o ?? {})
-        .sort(([a], [b]) => (a < b ? -1 : 1))
-        .map(([k, v]) => `${quote(k)} ${quote(v)}`);
-    const weights = sorted(d.legend.weights);
-    const marks = sorted(d.legend.marks);
+    // A type or a style is a reference; a weight or a mark, the text that names it. Each list keeps the agent's order.
+    const lines = (sort: LegendSort, key: (id: string) => string): Attr => {
+      const list = d.legend?.[LEGEND_LISTS[sort]] ?? [];
+      return [
+        LEGEND_LISTS[sort],
+        list.length > 0 ? list.map((x) => `${key(x.id)} ${quote(x.text)}`) : undefined,
+      ];
+    };
     blocks.push(
       block("legend", undefined, [
-        ...EDGE_STYLES.map((s): Attr => [s, opt(d.legend?.[s], quote)]),
-        ["weights", weights.length > 0 ? weights : undefined],
-        ["marks", marks.length > 0 ? marks : undefined],
+        lines("type", ref),
+        lines("style", ref),
+        lines("weight", quote),
+        lines("mark", quote),
       ]),
     );
   }
@@ -387,7 +392,7 @@ const ATTRS: Record<string, readonly string[]> = {
   ),
   mark: ["on", "slot", "file", "hash", "bg", "border", "fg", "shape", "size", "text"],
   note: ["on", "text", "align", "footnote"],
-  legend: [...EDGE_STYLES, "weights", "marks"],
+  legend: Object.values(LEGEND_LISTS),
 };
 
 /** An edge the form cannot read, as the refusal of a file. */
@@ -813,16 +818,26 @@ export function parseGrafical(text: string): Record<string, unknown> | OpError[]
   const legend = of("legend")[0];
   if (legend !== undefined) {
     const o: Record<string, unknown> = {};
-    take(legend, Object.fromEntries(EDGE_STYLES.map((s) => [s, s])), o);
-    for (const key of ["weights", "marks"]) {
+    for (const sort of LEGEND_SORTS) {
+      const key = LEGEND_LISTS[sort];
       const lines = legend.attrs.get(key);
       if (!Array.isArray(lines)) continue;
-      o[key] = Object.fromEntries(
-        lines.map((l) => {
-          const m = /^("(?:[^"\\]|\\.)*") (.*)$/.exec(l) as RegExpExecArray;
-          return [JSON.parse(m[1] as string), JSON.parse(m[2] as string)];
-        }),
-      );
+      const keyPart = sort === "type" || sort === "style" ? "@(\\S+)" : '("(?:[^"\\\\]|\\\\.)*")';
+      const entry = new RegExp(`^${keyPart} ("(?:[^"\\\\]|\\\\.)*")$`);
+      const items: { id: string; text: string }[] = [];
+      for (const [k, line] of lines.entries()) {
+        const m = entry.exec(line);
+        const at = (legend.at.get(key) ?? legend.line) + 1 + k;
+        if (m === null) return [bad(text, at)];
+        try {
+          const id =
+            sort === "type" || sort === "style" ? (m[1] as string) : JSON.parse(m[1] as string);
+          items.push({ id, text: JSON.parse(m[2] as string) as string });
+        } catch {
+          return [bad(text, at)];
+        }
+      }
+      o[key] = items;
     }
     out.legend = o;
   }

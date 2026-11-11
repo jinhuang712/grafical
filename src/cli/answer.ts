@@ -8,6 +8,7 @@
 import type { Counts } from "../check/drawing.ts";
 import type { Warning } from "../errors.ts";
 import { diffDiagrams } from "../model/diff.ts";
+import { entryId, LEGEND_SORTS, wordsOf } from "../model/legend.ts";
 import type { Op } from "../model/ops.ts";
 import type { Diagram } from "../model/types.ts";
 import { block, fields, record, section, type Value } from "../records.ts";
@@ -244,6 +245,14 @@ function placesOf(
     "style",
     (d.styles ?? []).map((s) => s.id),
   );
+  // The legend's entries have a place in the list of their kind.
+  for (const sort of LEGEND_SORTS) {
+    rank(
+      "legend",
+      wordsOf(d.legend, sort).map((x) => entryId(sort, x.id)),
+      `${sort}:`,
+    );
+  }
   return out;
 }
 
@@ -263,6 +272,8 @@ function relatedOf(sort: Sort, id: string, flags: Map<string, string> | undefine
   if (sort === "layer") take("lane");
   if (sort === "wall") ["between", "and", "allow"].forEach(take);
   if (sort === "mark") out.push(id.split(":")[0] as string);
+  // A legend entry is about what it names: the type, style, width or mark after its kind.
+  if (sort === "legend") out.push(id.slice(id.indexOf(":") + 1));
   if (sort === "note" || sort === "label") out.push(id);
   return out;
 }

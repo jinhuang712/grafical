@@ -171,7 +171,7 @@ The default stylesheet gives these, and its styles `compact` and `airy` change t
 | `compact` | 32 | 24 | 24 |
 | `airy` | 56 | 48 | 40 |
 
-The canvas is as wide as the widest of its nodes, groups, bands, lanes, side labels and routes, plus its margins. It is never narrower than its title with the legend, its subtitle or its note. Both sides are rounded up to multiples of 8 px across and 4 px down.
+The canvas is as wide as the widest of its nodes, groups, bands, lanes, side labels and routes, plus its margins. It is never narrower than the wider of its title and its subtitle with the legend beside them, or than its note. Both sides are rounded up to multiples of 8 px across and 4 px down.
 
 ## What stays when the diagram changes
 

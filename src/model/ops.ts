@@ -98,6 +98,8 @@ const own = <S extends OwnSort>(sort: S) =>
 
 /** A place among an object's kind: first, last, or before or after one of them. */
 const PLACE = { first: z.boolean(), last: z.boolean(), before: ID, after: ID };
+/** A place among a legend's entries, which are named by their addresses. */
+const LEGEND_PLACE = { first: z.boolean(), last: z.boolean(), before: TEXT, after: TEXT };
 const STEPS = { from: ID, down: STEP, up: STEP, left: STEP, right: STEP };
 
 /** An operation's fields: a flag's words, the ids it names, or a switch without words. */
@@ -260,6 +262,7 @@ const SPECS = {
   }),
   "mark.remove": many(TEXT, {}),
   "legend.set": many(TEXT, { text: TEXT }, ["text"]),
+  "legend.move": many(TEXT, LEGEND_PLACE),
   "legend.remove": many(TEXT, {}),
   "type.set": many(ID, {
     base: ID,
