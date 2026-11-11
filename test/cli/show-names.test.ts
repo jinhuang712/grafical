@@ -54,6 +54,13 @@ describe("show of one object", () => {
     expect(out).toMatch(/group g "G".*\[style warm\]:/);
   });
 
+  it("names an object of a type of the diagram's own by that type alone", () => {
+    expect(run("type", "--set", "db", "--base", "store").code).toBe(0);
+    expect(run("node", "--set", "y", "--type", "db").code).toBe(0);
+    const types = run("show", "y").out.match(/ {2}type: .*/g);
+    expect(types).toEqual(['  type: "db"']);
+  });
+
   it("names an edge's number as --number does", () => {
     const out = run("show", "x-y").out;
     expect(out).toContain("number: 1");

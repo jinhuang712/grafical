@@ -168,9 +168,11 @@ export function showObject(d: Diagram, id: string): string | undefined {
   // A fact goes by the name a command gives it, never the model's (specs/decisions, "One name for each thing, and a
   // name says what it is"): a type and not a kind, a number and not a step, border-width and not borderWidth.
   const word = (k: string) => COMMAND_WORD[k] ?? k.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
+  // An object of a type of the diagram's own is named by that type, and the kind that draws it is the type's.
   const facts = (o: object) =>
     Object.entries(o)
       .filter(([k, v]) => k !== "nodes" && v !== undefined)
+      .filter(([k]) => k !== "kind" || (o as { type?: string }).type === undefined)
       .map(([k, v]) => `  ${word(k)}: ${JSON.stringify(v)}`);
   const nodes = everyNode(d);
   const kinds: [string, { id: string } | undefined][] = [
