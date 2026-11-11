@@ -11,11 +11,11 @@ import { ceil4, narrower } from "../compose.ts";
 import { planEnds, refineEnds } from "../ends.ts";
 import { placeAcross } from "../place.ts";
 import type { LabelBox, LabelForm } from "../route/index.ts";
+import { measureText, withCellTexts } from "../seat/text.ts";
 import { planSideways } from "../side.ts";
 import { withSizes } from "../size.ts";
 import { layerMargins, spacingOf } from "../space.ts";
 import { placeSteps } from "../steps.ts";
-import { measureText, withCellTexts } from "../texts.ts";
 import type { StageInput } from "./input.ts";
 
 /** The type sizes, the nodes as they sit in layers, the margins and the room each label asks for. */

@@ -3,12 +3,12 @@ import type { PlacedText, Rect, SceneLegendItem, SceneText } from "../../scene.t
 import { BAND, FRAME, GROUP, HEADING, LANE, TEXT, WALL } from "../../theme/geometry.ts";
 import { shapeOf } from "../../theme/shapes/index.ts";
 import { ceil4, ceil8, empty, gutterHeight } from "../compose.ts";
-import { legendEntries, legendGrid, type Named, placeLegend, widestEntry } from "../legend.ts";
-import { footnotesHeight } from "../notes.ts";
 import { outsideOf } from "../place.ts";
+import { legendEntries, legendGrid, type Named, placeLegend, widestEntry } from "../seat/legend.ts";
+import { footnotesHeight } from "../seat/note.ts";
+import { measureText, seatText, type TextBox } from "../seat/text.ts";
 import { NO_MARGIN, widest as widestMargin } from "../space.ts";
 import { placeLine, placeLines } from "../text.ts";
-import { measureText, seatText, type TextBox } from "../texts.ts";
 import type { across } from "./across.ts";
 
 /** The texts at the sides, the title, the subtitle and the legend, then the layers and gutters from top to bottom with the texts and notes around them. */

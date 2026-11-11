@@ -2,13 +2,13 @@ import type { Point, Scene, SceneEdge, SceneNode } from "../scene.ts";
 import type { Measurer } from "../text/types.ts";
 import type { AlignmentProblem } from "./align.ts";
 import { buildGrid, type GroupProblem } from "./grid/index.ts";
+import { withCellTexts } from "./seat/text.ts";
 import { routeStats } from "./stats.ts";
 import { placeSteps } from "./steps.ts";
-import { withCellTexts } from "./texts.ts";
 
 export type { AlignmentCode, AlignmentProblem } from "./align.ts";
 export type { GroupCode, GroupProblem, StepProblem } from "./grid/index.ts";
-export { type LegendEntry, legendEntries } from "./legend.ts";
+export { type LegendEntry, legendEntries } from "./seat/legend.ts";
 
 import type { Diagram } from "../model/objects/diagram.ts";
 import { cmpIds } from "./compose.ts";

@@ -3,22 +3,22 @@
 // sample is a small swatch beside the agent's words", "A legend's entries keep the order the agent gives them"): which
 // entries the picture draws and what each sample looks like, then the grid they sit in. Pure.
 
-import { withFollowedWeights } from "../model/like.ts";
-import type { Diagram } from "../model/objects/diagram.ts";
-import type { EdgeKind } from "../model/objects/edge.ts";
-import { entryId, type LegendRun, weightKey, wordsOf } from "../model/objects/legend.ts";
-import { MARK_SLOTS, type Mark, markName } from "../model/objects/mark.ts";
-import type { NodeKind } from "../model/objects/node.ts";
-import { everyNode } from "../model/objects/node.ts";
-import { drawnKind, typesOf } from "../model/objects/type.ts";
-import type { LegendSample, PlacedText, Rect, SceneLegendItem } from "../scene.ts";
-import type { Measurer } from "../text/types.ts";
-import { FRAME, MARK_STEP } from "../theme/geometry.ts";
-import { edgeWidth, hasHead, type Paint } from "../theme/paint.ts";
-import { stylesOf, type TypeRamp } from "../theme/themes.ts";
-import { markWidth } from "./size.ts";
-import { lookOf, markedLook } from "./space.ts";
-import { lineBox, placeLine } from "./text.ts";
+import { withFollowedWeights } from "../../model/like.ts";
+import type { Diagram } from "../../model/objects/diagram.ts";
+import type { EdgeKind } from "../../model/objects/edge.ts";
+import { entryId, type LegendRun, weightKey, wordsOf } from "../../model/objects/legend.ts";
+import { MARK_SLOTS, type Mark, markName } from "../../model/objects/mark.ts";
+import type { NodeKind } from "../../model/objects/node.ts";
+import { everyNode } from "../../model/objects/node.ts";
+import { drawnKind, typesOf } from "../../model/objects/type.ts";
+import type { LegendSample, PlacedText, Rect, SceneLegendItem } from "../../scene.ts";
+import type { Measurer } from "../../text/types.ts";
+import { FRAME, MARK_STEP } from "../../theme/geometry.ts";
+import { edgeWidth, hasHead, type Paint } from "../../theme/paint.ts";
+import { stylesOf, type TypeRamp } from "../../theme/themes.ts";
+import { markWidth } from "../size.ts";
+import { lookOf, markedLook } from "../space.ts";
+import { lineBox, placeLine } from "../text.ts";
 
 /** The rows of the grid, top to bottom: lines, colors, shapes, marks. */
 export const LEGEND_ROWS = ["lines", "colors", "shapes", "marks"] as const;

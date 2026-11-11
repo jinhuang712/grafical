@@ -4,7 +4,7 @@
 // other card, and lies wholly inside or outside each group, lane and band. Nothing
 // moves to make room for one, and a card with no room refuses the write.
 
-import type { Diagram } from "../model/objects/diagram.ts";
+import type { Diagram } from "../../model/objects/diagram.ts";
 import type {
   PlacedText,
   Point,
@@ -14,11 +14,11 @@ import type {
   SceneGroup,
   SceneNode,
   SceneNote,
-} from "../scene.ts";
-import type { Line, Measurer } from "../text/types.ts";
-import { NOTE } from "../theme/geometry.ts";
-import type { TypeRamp } from "../theme/themes.ts";
-import { alignedIn, lineHeight, placeLines } from "./text.ts";
+} from "../../scene.ts";
+import type { Line, Measurer } from "../../text/types.ts";
+import { NOTE } from "../../theme/geometry.ts";
+import type { TypeRamp } from "../../theme/themes.ts";
+import { alignedIn, lineHeight, placeLines } from "../text.ts";
 
 /** What a card keeps clear of, and where it and the footnotes may go. */
 export interface NoteRoom {

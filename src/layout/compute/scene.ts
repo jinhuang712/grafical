@@ -17,10 +17,10 @@ import { isDot, textTop } from "../../theme/shapes/index.ts";
 import { ceil4, empty, lookPart, overlaps, trackLead } from "../compose.ts";
 import { atSide, outsideOf } from "../place.ts";
 import { assemble } from "../route/index.ts";
+import { seatText, type TextBox } from "../seat/text.ts";
 import { leftInset, markRects, nodeLines } from "../size.ts";
 import { lookOf } from "../space.ts";
 import { alignedIn, lineHeight, placeLine, placeLines } from "../text.ts";
-import { seatText, type TextBox } from "../texts.ts";
 import type { frame } from "./frame.ts";
 
 /** The scene's layers, groups, bands, lanes and headings. */

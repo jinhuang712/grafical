@@ -1,4 +1,4 @@
-import { badgeRect } from "../layout/badges.ts";
+import { badgeRect } from "../layout/seat/badge.ts";
 import type { Point, Rect, Scene, SceneEdge, SceneNode } from "../scene.ts";
 import { hasHead, type Paint, strokeLook } from "../theme/paint.ts";
 import { dashAttr, num } from "../theme/shapes/draw.ts";

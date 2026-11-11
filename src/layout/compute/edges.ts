@@ -1,10 +1,10 @@
 import type { Point, Rect, SceneEdge } from "../../scene.ts";
 import { ROUTE, STEP, WALL } from "../../theme/geometry.ts";
 import { edgeWidth, hasHead, strokeLook } from "../../theme/paint.ts";
-import { stepPlace } from "../badges.ts";
 import { besideRoute, centred, ontoEdge, overlaps, segmentHits } from "../compose.ts";
 import { cutRoute, straightIntoBand } from "../ends.ts";
-import { numberBadge } from "../notes.ts";
+import { stepPlace } from "../seat/badge.ts";
+import { numberBadge } from "../seat/note.ts";
 import { lookOf } from "../space.ts";
 import { alignedIn, placeLine, placeLines } from "../text.ts";
 import type { nodes } from "./scene.ts";

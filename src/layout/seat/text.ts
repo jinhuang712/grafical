@@ -3,17 +3,17 @@
 // border. A text in a cell takes room as a node does, so the placement treats it as a node of the box its words need; a text at
 // a side or at the foot is placed around the drawing by the layout.
 
-import type { Diagram } from "../model/objects/diagram.ts";
-import { members } from "../model/objects/layer.ts";
-import type { DiagramNode } from "../model/objects/node.ts";
-import type { Look } from "../model/objects/style.ts";
-import type { DiagramText } from "../model/objects/text.ts";
-import type { PlacedText, Rect, SceneText } from "../scene.ts";
-import type { Line, Measurer } from "../text/types.ts";
-import { TEXT } from "../theme/geometry.ts";
-import type { TypeRamp } from "../theme/themes.ts";
-import { lookOf } from "./space.ts";
-import { lineHeight, placeLines } from "./text.ts";
+import type { Diagram } from "../../model/objects/diagram.ts";
+import { members } from "../../model/objects/layer.ts";
+import type { DiagramNode } from "../../model/objects/node.ts";
+import type { Look } from "../../model/objects/style.ts";
+import type { DiagramText } from "../../model/objects/text.ts";
+import type { PlacedText, Rect, SceneText } from "../../scene.ts";
+import type { Line, Measurer } from "../../text/types.ts";
+import { TEXT } from "../../theme/geometry.ts";
+import type { TypeRamp } from "../../theme/themes.ts";
+import { lookOf } from "../space.ts";
+import { lineHeight, placeLines } from "../text.ts";
 
 /** The words of a text, wrapped, and the box they take. */
 export interface TextBox {

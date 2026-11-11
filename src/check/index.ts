@@ -2,8 +2,8 @@
 // measurer, and returns every mechanical flaw, in a deterministic order.
 
 import { DEFECT_CODES, DEFECT_OWNER, type Defect } from "../errors.ts";
-import { arrowheads } from "../layout/badges.ts";
 import { bendsOf, layout } from "../layout/index.ts";
+import { arrowheads } from "../layout/seat/badge.ts";
 import { addedLayer, placeSteps } from "../layout/steps.ts";
 
 import type { Diagram } from "../model/objects/diagram.ts";
