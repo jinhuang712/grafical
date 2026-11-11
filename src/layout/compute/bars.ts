@@ -153,7 +153,7 @@ export function forbidden(c: ReturnType<typeof bands>) {
   // Where no vertical edge may pass: a band's label, above its layer, and the label of an
   // edge that runs sideways, in the gap it crosses. A group's label moves no edge: an edge
   // across it refuses the write; nor does a bar's, seated once the edges are routed
-  // (specs/decisions, "A group's label moves no node and no edge").
+  // (specs/decisions, "A label moves no node and no edge").
   const forbidTop = new Map<number, [number, number][]>();
   // No edge runs down through a wall up and down, in the layers it spans (specs/decisions, "Walls as space").
   for (const b of besideWalls) {

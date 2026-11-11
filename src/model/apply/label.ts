@@ -57,7 +57,7 @@ export const labelSet: Run<"label.set"> = (s, op, i) => {
     }
     if (op.at === undefined && op.side === undefined && op.place === undefined) continue;
     if (group !== undefined) {
-      // Where a group's label sits (specs/decisions, "The agent states where a group's label sits").
+      // Where a group's label sits (specs/decisions, "A region's label sits at a fraction of a side").
       if (op.at === RESET) delete group.titleAt;
       else {
         const now = group.titleAt;

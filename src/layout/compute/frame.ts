@@ -182,7 +182,7 @@ export function frame(c: ReturnType<typeof across>) {
   // one's, and one that ends in the same layer its padding above it (specs/decisions, "Every layered diagram type").
   // A label in the foot takes the head's height there, and leaves a padding's at the top; a
   // label outside the node takes a head's height outside its side, and leaves a padding's
-  // inside (specs/decisions, "The agent states where a group's label sits").
+  // inside (specs/decisions, "A region's label sits at a fraction of a side").
   const outside = (g: (typeof groups)[number], side: "top" | "bottom") =>
     outsideOf(g, side) ? GROUP.head : 0;
   const inHead = (g: (typeof groups)[number]) =>

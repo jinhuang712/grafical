@@ -210,7 +210,7 @@ export interface Routing {
   rows: number[];
   /**
    * The edges whose label no gutter of their path could hold clear of the other edges, each
-   * with those gutters (specs/decisions, "An edge never moves for its label"). The label sits in the slot
+   * with those gutters (specs/decisions, "A label moves no node and no edge"). The label sits in the slot
    * that costs least, and the write is refused.
    */
   blocked: Map<string, number[]>;

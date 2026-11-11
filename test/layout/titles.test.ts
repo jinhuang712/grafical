@@ -1,4 +1,4 @@
-// Where a group's label sits when the agent states it (specs/decisions, "The agent states where a group's label sits").
+// Where a group's label sits when the agent states it (specs/decisions, "A region's label sits at a fraction of a side").
 
 import { beforeAll, describe, expect, it } from "vitest";
 import { parse } from "yaml";

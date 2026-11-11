@@ -95,7 +95,7 @@ export function segmentHits(a: Point, b: Point, r: Rect): boolean {
  * the text in a place, which a step's badge may push out of it (specs/decisions, "Step
  * badges ride the edge"): the text too must be clear. Failing every place, no edge
  * moves for the label: it takes the first place `free` accepts across the border,
- * or else the first place, and is not clear (specs/decisions, "An edge never moves for its label").
+ * or else the first place, and is not clear (specs/decisions, "A label moves no node and no edge").
  */
 export function besideRoute(
   points: Point[],

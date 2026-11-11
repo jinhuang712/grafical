@@ -238,7 +238,7 @@ export const GROUP = {
   gap: 24,
   /** Space kept between a group's label and any edge that passes it. */
   labelClear: 6,
-  /** Space between a group's side and its label outside it (specs/decisions, "The agent states where a group's label sits"). */
+  /** Space between a group's side and its label outside it (specs/decisions, "A region's label sits at a fraction of a side"). */
   outsideGap: 12,
 };
 

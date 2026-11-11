@@ -104,7 +104,7 @@ export function walls(c: ReturnType<typeof edges>) {
           return x + w <= end ? x : undefined;
         };
         // Along the wall, and nowhere else: where no place is clear, the label sits at the
-        // start, and the write is refused (specs/decisions, "A wall's label stays along its wall").
+        // start, and the write is refused (specs/decisions, "A label moves no node and no edge").
         const placed = free(x0 + WALL.reach, x1 - WALL.reach);
         if (placed === undefined) out.blocked = true;
         out.label = placeLine("layer-label", wall.label, placed ?? x0 + WALL.reach, top, m, T);
@@ -148,7 +148,7 @@ export function walls(c: ReturnType<typeof edges>) {
         );
       };
       // Down the wall from its top, and nowhere else: where no place is clear, the label sits
-      // at the top, and the write is refused (specs/decisions, "A wall's label stays along its wall").
+      // at the top, and the write is refused (specs/decisions, "A label moves no node and no edge").
       const tops: number[] = [];
       for (let t = y0; t + h <= y1; t += 4) tops.push(t);
       const placed = tops.find(clear);

@@ -203,10 +203,8 @@ Across wraps there at the width of the drawing. In any place the agent may frame
 
 - [030. Notes as callouts or footnotes](decisions/030-notes-as-callouts-or-footnotes.md)
 - [039. Step badges ride the edge](decisions/039-step-badges-ride-the-edge.md)
-- [040. The agent states where a group's label sits](decisions/040-the-agent-states-where-a-group-s-label-sits.md)
-- [061. An edge never moves for its label](decisions/061-an-edge-never-moves-for-its-label.md)
-- [062. A group's label moves no node and no edge](decisions/062-a-group-s-label-moves-no-node-and-no-edge.md)
-- [063. A wall's label stays along its wall](decisions/063-a-wall-s-label-stays-along-its-wall.md)
+- [084. A region's label sits at a fraction of a side](decisions/084-a-region-s-label-sits-at-a-fraction-of-a-side.md)
+- [061. A label moves no node and no edge](decisions/061-a-label-moves-no-node-and-no-edge.md)
 - [064. A note is what the agent states](decisions/064-a-note-is-what-the-agent-states.md)
 - [066. An edge's label sits on its edge](decisions/066-an-edge-s-label-sits-on-its-edge.md)
 - [065. Unreadable is refused and costly is reported](decisions/065-unreadable-is-refused-and-costly-is-reported.md)

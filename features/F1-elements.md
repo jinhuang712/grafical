@@ -445,7 +445,7 @@ Nodes are gathered into systems, lanes and parts that edges keep apart. A group 
   - [029. Walls as space](../specs/decisions/029-walls-as-space.md)
   - [030. Notes as callouts or footnotes](../specs/decisions/030-notes-as-callouts-or-footnotes.md)
   - [037. A group copy holds its inside](../specs/decisions/037-a-group-copy-holds-its-inside.md)
-  - [040. The agent states where a group's label sits](../specs/decisions/040-the-agent-states-where-a-group-s-label-sits.md)
+  - [084. A region's label sits at a fraction of a side](../specs/decisions/084-a-region-s-label-sits-at-a-fraction-of-a-side.md)
 
 **Stories:**
 
@@ -478,7 +478,7 @@ A group is a system, drawn as one frame around its members, which may sit in sev
   - It sits exactly there and takes only its own room: no node and no edge moves for it.
   - An edge that comes near it refuses the write as `title-blocked`, naming the edges and the places where none would.
   - Without a place the engine seats the label at the leftmost spot of the head that no edge comes near.
-  - Where an edge comes near every spot, the write is refused as `title-blocked` too ([040. The agent states where a group's label sits](../specs/decisions/040-the-agent-states-where-a-group-s-label-sits.md)).
+  - Where an edge comes near every spot, the write is refused as `title-blocked` too ([084. A region's label sits at a fraction of a side](../specs/decisions/084-a-region-s-label-sits-at-a-fraction-of-a-side.md)).
 - `group --move` moves groups as one block in every layer they span.
   - Several groups keep the order given, as `group --move g3,g1 --before g2`.
   - The nodes of its inner groups move with it.
@@ -550,7 +550,7 @@ Empty space between two parts of a picture, which edges cross only where the wal
 - Without a label, a wall is invisible: only its space shows.
   - With a label, it draws a dashed divider through its middle.
   - The label sits along it at the first place no edge comes near.
-  - Where none is, the write is refused as `label-blocked` ([063. A wall's label stays along its wall](../specs/decisions/063-a-wall-s-label-stays-along-its-wall.md)).
+  - Where none is, the write is refused as `label-blocked` ([061. A label moves no node and no edge](../specs/decisions/061-a-label-moves-no-node-and-no-edge.md)).
 - A node or group that is removed leaves the wall's sides, and a wall left with an empty side goes.
 
 ### F1.3.7: Notes

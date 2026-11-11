@@ -58,7 +58,7 @@ describe("fuzz", () => {
       );
       expect(found).toEqual([]);
     },
-    // Each seed lays out again to move a title an edge runs across (specs/decisions, "A group's label moves no node and no edge").
+    // Each seed lays out again to move a title an edge runs across (specs/decisions, "A label moves no node and no edge").
     Math.max(60_000, seeds * 200),
   );
 

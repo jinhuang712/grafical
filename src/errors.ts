@@ -363,13 +363,13 @@ export const DEFECT_OWNER: Record<DefectCode, DefectOwner> = {
   "lane-stray": "engine",
   // One x would have served both ends of the edge (specs/decisions, "Who chose is punished").
   "needless-bend": "engine",
-  // An edge runs where a group's label sits, and no edge moves for it: the agent states a place (specs/decisions, "A group's label moves no node and no edge").
+  // An edge runs where a group's label sits, and no edge moves for it: the agent states a place (specs/decisions, "A label moves no node and no edge").
   "title-blocked": "agent",
   // A bar crosses a group where it would cover the group's title, and no title moves for a bar: the agent places the title
   // elsewhere or moves the layer (specs/decisions, "A bar may cross a group").
   "bar-in-group": "agent",
   // No gutter of its path holds an edge's label clear, and no edge moves for it: the agent shortens
-  // or drops the text, or changes layers (specs/decisions, "An edge never moves for its label").
+  // or drops the text, or changes layers (specs/decisions, "A label moves no node and no edge").
   "label-blocked": "agent",
   // The router has no route by a stated side, and takes no other: the agent changes the side or the layers
   // (specs/decisions, "An agent may state the side of an edge").

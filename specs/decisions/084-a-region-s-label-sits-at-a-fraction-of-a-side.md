@@ -4,29 +4,29 @@ Decided: 2026-11-06
 
 ## The problem
 
-The diagram's title sat at the top left with no choice, and a picture the owner drew on 2026-11-06 centres it. A group's label had 13 named places, and other regions had none. The owner holds that a diagram, a group, a layer, a lane and a column are all regions.
+A group's label sat in its head where placement had made room, and in one C4 diagram the owner found it in a weird spot between two edges. The diagram's title sat at the top left with no choice, while a picture the owner drew centres it. A group's label then took 13 named places and other regions took none. The owner holds that a diagram, a group, a layer, a lane and a column are all regions.
 
 ## The choice
 
-A region's label is placed by three things: a fraction from 0 to 1 along a side, the side, and inside or outside the region. At 0.7 the label's own 70% point meets the side's 70% point, so a label never runs past its side.
+- The agent states where a region's label sits, and the label sits exactly there.
+- The place is three things: a fraction from 0 to 1 along a side · the side · inside or outside the region.
+  - At 0.7 the label's own 70% point meets the side's 70% point, so a label never runs past its side.
+- Nothing moves for it, and a label an edge comes near refuses the write ("A label moves no node and no edge").
+- A label with no stated place takes the seat its kind has by default.
 
 ## Not chosen
 
+- The engine moving a label to the bottom left when the head is crowded, the C4 habit.
+  - The engine would choose a look for the agent.
 - Left, centre and right as words.
   - A number holds all three, and a second form would be a second way.
-- The 13 named places of a group.
+- Named places, 13 for a group.
   - Each is a fraction, a side and inside or outside.
 - A separate rule for the title.
   - It is one more region.
+- Sliding a stated label along its side to the nearest clear stretch.
+  - The label would no longer be where the agent said.
 
 ## Consequences
 
-A fraction is a position, which is an exception to places as facts. It holds only for a text along its own region, and it moves no node and no edge. A label that would overlap anything is refused. A label inside a region can make the region taller.
-
-Built on 2026-11-06:
-
-- The 12 named places went on the owner's word, since a fraction with a side and a place says each of them.
-- The flags are `--side` and `--place`, as on the `<label>` block.
-- A title takes a fraction and `top` or `bottom`, and stops short of the legend.
-- A layer's and a lane's label take a fraction along their head and no side, since the head stays where it is.
-- A column has no label yet, so it waits for "Column headings" on the owner's word.
+A fraction is a position, which is an exception to places as facts. It holds only for a text along its own region, and it moves no node and no edge. A label inside a region can make the region taller. A title takes `top` or `bottom`, and the label of a layer, a lane or a column takes a fraction along its head and no side.

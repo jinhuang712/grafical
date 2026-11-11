@@ -8,7 +8,7 @@ import { buildVisits } from "./visits.ts";
  * The layers and labels of every gutter. A label that its gutter cannot hold clear of
  * every other edge moves to the next gutter of its path. Once it has tried them all, no
  * edge moves for it: it sits in the slot that costs least on its longest run, and it is
- * returned as blocked (specs/decisions, "An edge never moves for its label").
+ * returned as blocked (specs/decisions, "A label moves no node and no edge").
  */
 export function channels(
   plans: Plan[],

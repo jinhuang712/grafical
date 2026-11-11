@@ -241,7 +241,7 @@ export function generate(seed: number, m: Measurer): Generated {
 }
 
 /**
- * As an agent does after a label-blocked refusal (specs/decisions, "An edge never moves for its label"): an edge's
+ * As an agent does after a label-blocked refusal (specs/decisions, "A label moves no node and no edge"): an edge's
  * label that no gutter of its path holds, or a wall's that no place along its wall holds, shortens
  * to its first word, and a word, or a step's badge, that still finds no room is dropped; a note
  * whose card finds no place becomes a footnote.
@@ -275,10 +275,10 @@ function fitLabels(d: Diagram, m: Measurer): void {
 }
 
 /**
- * A stated place for each group's label in three seeds of ten (specs/decisions, "The agent states where a group's label sits"),
+ * A stated place for each group's label in three seeds of ten (specs/decisions, "A region's label sits at a fraction of a side"),
  * a place of its own for each group. Then, as an agent does after a title-blocked refusal, a
  * label an edge runs across, stated or seated by the engine, moves to a place no edge comes near
- * (specs/decisions, "A group's label moves no node and no edge"), the first of the places in a random order, which picks
+ * (specs/decisions, "A label moves no node and no edge"), the first of the places in a random order, which picks
  * among those the refusal names clear as a random pick would; where none is, its text shortens
  * to one word, then to one letter.
  */

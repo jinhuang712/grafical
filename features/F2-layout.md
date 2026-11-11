@@ -248,7 +248,7 @@ The agent says what connects. grafical draws every edge.
   - Where edges join on purpose, a dot marks the join.
 - A label sits on its edge and the edge passes through it, unless the agent takes it off.
   - With no room on the edge it has three ways: it sits beside the edge · it wraps · it moves to another gap on its way.
-  - Where no gap on its way has room, no edge moves for it and the write is refused as `label-blocked` ([061. An edge never moves for its label](../specs/decisions/061-an-edge-never-moves-for-its-label.md)).
+  - Where no gap on its way has room, no edge moves for it and the write is refused as `label-blocked` ([061. A label moves no node and no edge](../specs/decisions/061-a-label-moves-no-node-and-no-edge.md)).
   - The refusal names the edge, the edges across the label and the gaps it tried.
   - `node --size` is among the commands that can change it.
   - grafical never widens a node for its edges.
@@ -263,7 +263,7 @@ The agent says what connects. grafical draws every edge.
   - [005. Our own gap router](../specs/decisions/005-our-own-gap-router.md)
   - [019. Edges meet any side](../specs/decisions/019-edges-meet-any-side.md)
   - [023. Fan-outs of three bundle](../specs/decisions/023-fan-outs-of-three-bundle.md)
-  - [061. An edge never moves for its label](../specs/decisions/061-an-edge-never-moves-for-its-label.md)
+  - [061. A label moves no node and no edge](../specs/decisions/061-a-label-moves-no-node-and-no-edge.md)
   - [065. Unreadable is refused and costly is reported](../specs/decisions/065-unreadable-is-refused-and-costly-is-reported.md)
   - [095. A good route is one the eye can follow](../specs/decisions/095-a-good-route-is-one-the-eye-can-follow.md)
 

@@ -83,12 +83,9 @@ Only decisions in force are kept, and git keeps the rest. A decision that anothe
 
 ## Text
 
-- [061. An edge never moves for its label](061-an-edge-never-moves-for-its-label.md) (2026-10-17)
-- [062. A group's label moves no node and no edge](062-a-group-s-label-moves-no-node-and-no-edge.md) (2026-10-17)
-- [063. A wall's label stays along its wall](063-a-wall-s-label-stays-along-its-wall.md) (2026-10-17)
+- [061. A label moves no node and no edge](061-a-label-moves-no-node-and-no-edge.md) (2026-10-17)
 - [066. An edge's label sits on its edge](066-an-edge-s-label-sits-on-its-edge.md) (2026-11-06)
 - [067. An agent sets a label's breaks and its alignment](067-an-agent-sets-a-label-s-breaks-and-its-alignment.md) (2026-11-06)
-- [040. The agent states where a group's label sits](040-the-agent-states-where-a-group-s-label-sits.md) (2026-10-16)
 - [084. A region's label sits at a fraction of a side](084-a-region-s-label-sits-at-a-fraction-of-a-side.md) (2026-11-06)
 - [030. Notes as callouts or footnotes](030-notes-as-callouts-or-footnotes.md) (2026-10-14)
 - [064. A note is what the agent states](064-a-note-is-what-the-agent-states.md) (2026-10-17)

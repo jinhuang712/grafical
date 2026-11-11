@@ -10,7 +10,7 @@ import type { Diagram } from "./diagram.ts";
 import { own, ownAttrs, ownWords } from "./style.ts";
 
 /**
- * Where a group's label sits, as the agent states it (specs/decisions, "The agent states where a group's label sits"):
+ * Where a group's label sits, as the agent states it (specs/decisions, "A region's label sits at a fraction of a side"):
  * in the head or the foot, at the node's left, middle or right, or centred just outside its
  * top or bottom side, or beside its layers inside or outside its left or right side. Absent:
  * in the head, where the edges into the group's first layer keep their centres.

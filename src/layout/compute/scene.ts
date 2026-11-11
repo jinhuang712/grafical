@@ -112,7 +112,7 @@ export function regions(c: ReturnType<typeof frame>) {
    * Where a label the agent did not place starts: the leftmost seat in its group's head, every
    * 4 px and the rightmost exactly, that no edge and no edge's label comes nearer than the
    * engine keeps its edges. No edge or node moves for it: where no seat is clear, it sits at
-   * the left, and the write is refused as title-blocked (specs/decisions, "A group's label moves no node and no edge").
+   * the left, and the write is refused as title-blocked (specs/decisions, "A label moves no node and no edge").
    */
   const seat = (g: (typeof groups)[number], ly: number): number => {
     const first = centre + g.x0 + GROUP.labelInset;

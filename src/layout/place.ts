@@ -70,7 +70,7 @@ export interface PGroup {
   /** Left end of the label. */
   labelX: number;
   labelW: number;
-  /** Where the agent said the label sits (specs/decisions, "The agent states where a group's label sits"). */
+  /** Where the agent said the label sits (specs/decisions, "A region's label sits at a fraction of a side"). */
   titleAt?: GroupTitle;
 }
 
@@ -244,7 +244,7 @@ export function placeAcross(d: Diagram, text: PlaceText = NO_TEXT): Placement {
       columnOrder.push(byRank.get(r) as PNode[]);
   }
   const columns = Math.max(1, grid.columns);
-  // A stated label place takes only its own room (specs/decisions, "The agent states where a group's label sits"): a
+  // A stated label place takes only its own room (specs/decisions, "A region's label sits at a fraction of a side"): a
   // strip inside the node beside its layers, or room past its left or right side. Where an edge
   // runs under it, the write is refused as title-blocked; no node moves for it.
   const titleOf = (g: string) => d.groups?.find((x) => x.id === g)?.titleAt;
@@ -300,7 +300,7 @@ export function placeAcross(d: Diagram, text: PlaceText = NO_TEXT): Placement {
   const right = (c: number) => colMargin.get(c)?.right ?? 0;
   const groupById = new Map((d.groups ?? []).map((g) => [g.id, g]));
   const groupMargin = (g: string) => marginOf(d, groupById.get(g));
-  // No node moves for a group's label: an edge across it refuses the write (specs/decisions, "A group's label moves no node and no edge").
+  // No node moves for a group's label: an edge across it refuses the write (specs/decisions, "A label moves no node and no edge").
   const groups = solve().groups;
 
   function solve(): { groups: PGroup[] } {

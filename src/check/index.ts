@@ -768,7 +768,7 @@ export function acrossHeading(scene: Scene, id: string): string[] {
 
 /**
  * A label at a place the agent stated moves no edge and no node, so an edge across it is the
- * agent's to fix: another place, or none (specs/decisions, "The agent states where a group's label sits").
+ * agent's to fix: another place, or none (specs/decisions, "A region's label sits at a fraction of a side").
  * The facts name the places where no edge would come near it.
  */
 function checkTitles(

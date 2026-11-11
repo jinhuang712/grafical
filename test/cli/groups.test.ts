@@ -218,7 +218,7 @@ const longVpc = {
 };
 
 describe('groups inside groups on the command line (specs/decisions, "Every layered diagram type")', () => {
-  it("label set says where a group's label sits, and show prints it (specs/decisions, \"The agent states where a group's label sits\")", () => {
+  it("label set says where a group's label sits, and show prints it (specs/decisions, \"A region's label sits at a fraction of a side\")", () => {
     const f = "titled.grafical";
     writeFileSync(join(dir, f), writeDiagram(nested));
     expect(run("label", "set", f, "vpc", "--at", "1").code).toBe(0);

@@ -129,7 +129,7 @@ export interface SceneWall {
   label?: PlacedText;
   /**
    * true: no place along the wall keeps its label clear of the edges across it, so the label lies
-   * across one, and the write is refused (specs/decisions, "A wall's label stays along its wall").
+   * across one, and the write is refused (specs/decisions, "A label moves no node and no edge").
    */
   blocked?: true;
 }
@@ -258,7 +258,7 @@ export interface SceneEdge {
   /**
    * The gutters its label, or its step's badge, tried when none could hold it clear of the other
    * edges, each as the layers above and below it joined by a slash. No edge moves for it, so it lies
-   * across another edge, and the write is refused (specs/decisions, "An edge never moves for its label").
+   * across another edge, and the write is refused (specs/decisions, "A label moves no node and no edge").
    */
   blocked?: string[];
 }
