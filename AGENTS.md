@@ -256,6 +256,7 @@ When a picture looks bad, first draw the better picture with grafical's own comm
   - `biome.json` gives each file with a longer function that function's length as its limit.
   - A limit there only goes down.
 - A runtime dependency is under one of these licenses: MIT · ISC · BSD · MPL-2.0.
+  - `test/docs/licenses.test.ts` checks every installed one.
   - The fonts are under the SIL Open Font License.
   - The Twemoji graphics are CC-BY 4.0, which asks for attribution.
   - LGPL, GPL and EPL libraries are out.
