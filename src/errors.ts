@@ -20,7 +20,7 @@ export interface Facts {
   allowed?: readonly string[];
   /** How many there are, and the limits grafical enforces. */
   count?: number;
-  /** For text: how many edges it takes. */
+  /** For text: how many lines it takes. */
   lines?: number;
   min?: number;
   max?: number;

@@ -11,13 +11,13 @@ export interface Vertical {
   /** Absolute x of the centre line. */
   centre: number;
   top(n: PNode): number;
-  /** The middle of a layer's layer, for edges between neighbours. */
+  /** The middle of a layer, for edges between neighbours. */
   layerMid(layer: number): number;
   trackY(gutter: number, row: number): number;
 }
 
 export interface AssembledLabel extends Rect {
-  /** Edges the label takes; more than one wraps it at maxWidth. */
+  /** Lines the label takes; more than one wraps it at maxWidth. */
   lines: number;
   maxWidth: number;
 }

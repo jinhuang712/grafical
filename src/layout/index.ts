@@ -29,7 +29,7 @@ function framed(diagram: Diagram, m: Measurer): { scene: Scene; centre: number }
 
 /**
  * The scene and the absolute x of the centre line the grid is centred on.
- * Positions may be compared relative to that edge: a wider canvas may shift
+ * Positions may be compared relative to that line: a wider canvas may shift
  * everything by the same amount.
  */
 export function layoutFramed(diagram: Diagram, m: Measurer): { scene: Scene; centre: number } {

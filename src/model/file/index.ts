@@ -1,4 +1,4 @@
-// The .grafical file (specs/grafical-file.md): objects as blocks with one attribute on each edge. It holds the same
+// The .grafical file (specs/grafical-file.md): objects as blocks with one attribute on each line. It holds the same
 // facts as the model, so reading builds the plain object that validateDiagram checks, and nothing is half read.
 // Each object writes and reads its own blocks (model/objects/); this is the order they run in, and what no single
 // object sees: the sorts and attributes a file may hold, and the objects that must name something that exists.

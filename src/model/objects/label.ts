@@ -41,7 +41,7 @@ export const GROUP_TITLES: readonly GroupTitle[] = [
   { at: 0.5, side: "right", place: "outside" },
 ];
 
-/** How a text's edges edge up (specs/decisions, "An agent sets a label's breaks and its alignment"). */
+/** How a text's lines line up (specs/decisions, "An agent sets a label's breaks and its alignment"). */
 export const LABEL_ALIGNS = ["left", "center", "right"] as const;
 export type LabelAlign = (typeof LABEL_ALIGNS)[number];
 

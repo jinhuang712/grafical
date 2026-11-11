@@ -1,8 +1,8 @@
-// Node sizes (specs/decisions, "Nodes sized to their text"). A node with no size takes a medium node, or a large
-// one when its text does not fit the medium node. A diagram whose sizing is fixed
-// gives every such node a medium node, as before specs/decisions, "Nodes sized to their text". The fit test is the checker's
+// Node sizes (specs/decisions, "Nodes sized to their text"). A node with no size takes a medium box, or a large
+// one when its text does not fit the medium box. A diagram whose sizing is fixed
+// gives every such node a medium box, as before specs/decisions, "Nodes sized to their text". The fit test is the checker's
 // overflow rule (specs/decisions, "Defects owned by who can fix them"), so a node the engine sizes overflows only when its text
-// does not fit the large node either.
+// does not fit the large box either.
 
 import type { Diagram } from "../model/objects/diagram.ts";
 import {
@@ -51,7 +51,7 @@ export function leftInset(node: DiagramNode, m: Measurer): number {
  * Where a node's marks go (specs/decisions, "Marks of any kind"). A corner mark is centred on its corner, on the height
  * of the mark: half of it lies outside the node on each axis, so a large mark covers the
  * corner as a small one does. A wide badge grows inward along the edge. The left mark is
- * inside the node, centred in its column. A diamond and a dot have corner marks only.
+ * inside the box, centred in its column. A diamond and a dot have corner marks only.
  */
 export function markRects(node: DiagramNode, r: Rect, m: Measurer): SceneMark[] {
   const out: SceneMark[] = [];
@@ -95,8 +95,8 @@ export function nodeLines(
     room,
   });
   if (!shapeOf(kind).narrowsWithText) return wrap(lineRoom(kind, w, h, 0) - inset);
-  // A diamond's edges narrow as its text block grows, so wrap again until the block
-  // the edges were wrapped for holds them.
+  // A diamond's lines narrow as its text block grows, so wrap again until the block
+  // the lines were wrapped for holds them.
   const lh = lineHeight("node-label", m, T);
   const subLh = lineHeight("node-sublabel", m, T);
   let blockH = lh;

@@ -98,7 +98,7 @@ export function regions(c: ReturnType<typeof frame>) {
     const parent = groups.find((p) => p.id === g.parent);
     return parent === undefined ? 1 : 1 + depthOf(parent);
   };
-  // Outer nodes first, so that each is drawn under the nodes inside it.
+  // Outer boxes first, so that each is drawn under the boxes inside it.
   const outerFirst = groups
     .map((g, k) => ({ g, k }))
     .sort((a, b) => depthOf(a.g) - depthOf(b.g) || a.k - b.k)
@@ -173,7 +173,7 @@ export function regions(c: ReturnType<typeof frame>) {
   });
 
   const sceneBands: SceneBand[] = [...bandLayers].map(([i, b]): SceneBand => {
-    // A layer's look is the agent's; without one, a bar is a node and a band a band.
+    // A layer's look is the agent's; without one, a bar is a box and a band a band.
     const box =
       (d.layers[i]?.look ?? (b.bar ? "box" : "band")) === "box" ? { box: true as const } : {};
     if (b.bar) {

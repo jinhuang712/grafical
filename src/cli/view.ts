@@ -37,7 +37,7 @@ export interface Frame {
   svg: string;
   width: number;
   height: number;
-  /** Nodes around the parts that changed since the last frame. */
+  /** Boxes around the parts that changed since the last frame. */
   changed: Rect[];
   /** Errors, defects and the counts, one per line. */
   problems: string[];
@@ -92,7 +92,7 @@ function bounds(points: { x: number; y: number }[], pad: number): Rect {
 }
 
 /**
- * Nodes around what an agent changed since `before`: new nodes and edges, text
+ * Boxes around what an agent changed since `before`: new nodes and edges, text
  * that changed, a node that changed size, an edge with new ends, kind or label.
  * Elements that only moved because the layout re-flowed are not marked.
  */

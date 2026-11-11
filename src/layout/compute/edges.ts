@@ -50,7 +50,7 @@ export function edges(c: ReturnType<typeof nodes>) {
     const pad = ROUTE.labelClear / 2;
     const wide = { x: r.x - pad, y: r.y - pad, w: r.w + 2 * pad, h: r.h + 2 * pad };
     if (solid.some((s) => overlaps(wide, s))) return false;
-    // The border of a group or a band is an edge: the label lies wholly inside the node or
+    // The border of a group or a band is an edge: the label lies wholly inside the box or
     // wholly outside it.
     const within = (b: Rect) =>
       wide.x >= b.x &&
@@ -78,7 +78,7 @@ export function edges(c: ReturnType<typeof nodes>) {
     return true;
   };
 
-  // A container end's route stops at its node.
+  // A container end's route stops at its box.
   const routes = new Map<string, Point[]>();
   for (const e of d.edges) {
     const a = assembled.get(e.id);

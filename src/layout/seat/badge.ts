@@ -66,7 +66,7 @@ const EPS = 0.01;
 
 /**
  * Where a step's badge goes on its edge, and where its label's text then goes. `slot` is
- * the label's node as the router placed it, the badge's room included; `text` the
+ * the label's box as the router placed it, the badge's room included; `text` the
  * text's size, 0 wide for none. Along a run the badge sits under the start of the text,
  * or under its end where the start is off the run, and the text stands off the edge
  * past it; beside an edge up or down, the badge sits on the edge level with the text.

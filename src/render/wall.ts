@@ -3,7 +3,7 @@ import type { Paint } from "../theme/paint.ts";
 import { num } from "../theme/shapes/draw.ts";
 import { texts } from "./draw.ts";
 
-/** A wall is space (specs/decisions, "Walls as space"); a labelled one draws a dashed edge over the groups, under the edges. */
+/** A wall is space (specs/decisions, "Walls as space"); a labelled one draws a dashed line over the groups, under the edges. */
 export function drawWalls(scene: Scene, P: Paint): string[] {
   const out: string[] = [];
   for (const wl of scene.walls ?? []) {

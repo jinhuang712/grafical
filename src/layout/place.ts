@@ -1,6 +1,6 @@
 // Placement across (specs/decisions, "Layers unseen, groups as systems", "Layout computed again on every change"): every node sits on a column of one grid
 // shared by all layers (grid.ts). Each column gets an x from the room its nodes need:
-// node widths and the gap between neighbours, group nodes and the space between a
+// box widths and the gap between neighbours, group boxes and the space between a
 // node and the nodes outside it, the space between column lanes (specs/decisions, "Lanes run one way"), labels of
 // edges that run sideways between neighbours, and edges that pass a layer through
 // an empty column. Columns are
@@ -49,7 +49,7 @@ export interface PLayer {
   id: string;
   label?: string;
   nodes: PNode[];
-  /** Height of the tallest node in the layer, or of a medium node if it is empty. */
+  /** Height of the tallest node in the layer, or of a medium box if it is empty. */
   layerH: number;
 }
 
@@ -245,17 +245,17 @@ export function placeAcross(d: Diagram, text: PlaceText = NO_TEXT): Placement {
   }
   const columns = Math.max(1, grid.columns);
   // A stated label place takes only its own room (specs/decisions, "A region's label sits at a fraction of a side"): a
-  // strip inside the node beside its layers, or room past its left or right side. Where an edge
+  // strip inside the box beside its layers, or room past its left or right side. Where an edge
   // runs under it, the write is refused as title-blocked; no node moves for it.
   const titleOf = (g: string) => d.groups?.find((x) => x.id === g)?.titleAt;
-  /** The strip a label beside a group's layers takes inside its node, clear of every member. */
+  /** The strip a label beside a group's layers takes inside its box, clear of every member. */
   const strip = (g: string): { left: number; right: number } => {
     const at = titleOf(g);
     if (!atSide({ titleAt: at }) || at?.place !== "inside") return { left: 0, right: 0 };
     const w = ceil4(text.groupLabelW(g) + 2 * GROUP.labelClear + GROUP.labelInset - GROUP.pad);
     return at.side === "left" ? { left: w, right: 0 } : { left: 0, right: w };
   };
-  /** The room a label outside a group's left or right side takes past its node. */
+  /** The room a label outside a group's left or right side takes past its box. */
   const outRoom = (g: string): { left: number; right: number } => {
     const at = titleOf(g);
     if (!atSide({ titleAt: at }) || at?.place !== "outside") return { left: 0, right: 0 };
@@ -321,7 +321,7 @@ export function placeAcross(d: Diagram, text: PlaceText = NO_TEXT): Placement {
         );
       }
     }
-    // A node placed by steps (specs/decisions, "Steps from another node"): each step across keeps a medium node and a gap, so
+    // A node placed by steps (specs/decisions, "Steps from another node"): each step across keeps a medium box and a gap, so
     // that two steps never look like one.
     for (const n of nodes.values()) {
       const from = n.node.from === undefined ? undefined : nodes.get(n.node.from);
@@ -330,7 +330,7 @@ export function placeAcross(d: Diagram, text: PlaceText = NO_TEXT): Placement {
         add(c, c + 1, BOX.m.w + right(c) + sp.columnGap + left(c + 1));
       }
     }
-    // A label above or below the layers takes the node's width; one beside them its height.
+    // A label above or below the layers takes the box's width; one beside them its height.
     const labelSpan = (g: string) =>
       besideLayers(g) ? 0 : text.groupLabelW(g) + 2 * GROUP.labelInset;
     /** Whether a group, or one inside it, takes room past its members for its label. */
@@ -338,11 +338,11 @@ export function placeAcross(d: Diagram, text: PlaceText = NO_TEXT): Placement {
       strip(g).left + strip(g).right + outRoom(g).left + outRoom(g).right > 0 ||
       innerOf(g).some(grows);
     /**
-     * The left side of a group's border, as terms x - d from each member: a node's padding per
+     * The left side of a group's border, as terms x - d from each member: a box's padding per
      * level, and the room its label takes, and its inner groups'.
      */
     const leftEdge = (g: string): { col: number; d: number }[] => {
-      // The room its label takes, past its members and past its inner nodes alike.
+      // The room its label takes, past its members and past its inner boxes alike.
       const room = strip(g).left + outRoom(g).left;
       return [
         ...(membersOf.get(g) ?? []).map((m) => ({
@@ -384,7 +384,7 @@ export function placeAcross(d: Diagram, text: PlaceText = NO_TEXT): Placement {
       (x !== undefined && y !== undefined ? GROUP.gap : GROUP.clear) +
       (x === undefined ? 0 : groupMargin(x).right) +
       (y === undefined ? 0 : groupMargin(y).left);
-    // Every node beside a group's members in a layer keeps clear of its node, and so
+    // Every node beside a group's members in a layer keeps clear of its box, and so
     // does every other group's border.
     for (const l of layers) {
       for (let k = 1; k < l.nodes.length; k++) {
@@ -407,7 +407,7 @@ export function placeAcross(d: Diagram, text: PlaceText = NO_TEXT): Placement {
       for (let r = top; r <= bottom; r++) {
         const list = layers[r]?.nodes ?? [];
         const at = list.map((n, k) => (chainOf(n).includes(g) ? k : -1)).filter((k) => k >= 0);
-        // A layer the node spans with no member keeps its nodes beside the node, as grid.ts
+        // A layer the box spans with no member keeps its nodes beside the box, as grid.ts
         // put them: the last one left of its columns and the first one right of them.
         const left =
           at.length > 0 ? list[(at[0] as number) - 1] : list.filter((n) => n.col < lo).pop();
@@ -547,7 +547,7 @@ export function placeAcross(d: Diagram, text: PlaceText = NO_TEXT): Placement {
 
     for (const n of nodes.values()) n.x = (xs[n.col] ?? 0) - n.w / 2;
     // Each node: past its members by a padding per level, past its label, and past
-    // each inner node by a padding.
+    // each inner box by a padding.
     const sides = new Map<string, [number, number]>();
     const sideOf = (g: string): [number, number] => {
       const known = sides.get(g);
@@ -759,7 +759,7 @@ function laneSides(
 export const atSide = (g: { titleAt?: GroupTitle | undefined }): boolean =>
   g.titleAt?.side === "left" || g.titleAt?.side === "right";
 
-/** Whether a group's label sits outside this side of its node. */
+/** Whether a group's label sits outside this side of its box. */
 export const outsideOf = (g: { titleAt?: GroupTitle | undefined }, side: GroupTitle["side"]) =>
   g.titleAt?.side === side && g.titleAt.place === "outside";
 

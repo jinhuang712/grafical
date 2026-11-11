@@ -9,7 +9,7 @@ export interface Block {
   at: Map<string, number>;
 }
 
-/** An edge the form cannot read, as the refusal of a file. */
+/** A line the form cannot read, as the refusal of a file. */
 export function bad(text: string, line: number): OpError {
   return {
     code: "bad-line",

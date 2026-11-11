@@ -27,7 +27,7 @@ export interface Wall {
   and: string[];
   /** Edges, nodes and groups the wall lets through. */
   allow?: string[];
-  /** Drawn as a dashed edge through the wall's middle, with these words at its start. Absent: invisible. */
+  /** Drawn as a dashed line through the wall's middle, with these words at its start. Absent: invisible. */
   label?: string;
   /** Absent: centred. */
   labelAlign?: LabelAlign;

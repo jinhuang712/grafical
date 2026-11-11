@@ -8,7 +8,7 @@ import { num } from "./draw.ts";
 import type { ShapeDef } from "./types.ts";
 
 /**
- * A store is a cylinder inside its node: straight sides, an elliptical lid seen
+ * A store is a cylinder inside its box: straight sides, an elliptical lid seen
  * from a little above, and the curved front of its bottom. The lid's back edge
  * touches the node top and the bottom's front edge the node bottom, so edges meet
  * the shape where they meet the node at its middle.
@@ -39,7 +39,7 @@ function outline(
 
 /**
  * How far below the node top (or above the node bottom) a store's outline lies at
- * x: the lid and the bottom are half-ellipses, so the outline leaves the node edge
+ * x: the lid and the bottom are half-ellipses, so the outline leaves the box edge
  * away from the middle.
  */
 function storeInset(r: Rect, x: number): number {

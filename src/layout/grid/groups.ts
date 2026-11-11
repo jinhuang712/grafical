@@ -64,7 +64,7 @@ export function groupConstraints(
       const list = rows[r] ?? [];
       const at = list.map((i, k) => (isIn(i, g) ? k : -1)).filter((k) => k >= 0);
       if (at.length === 0) {
-        // A layer inside the group's span with no member (specs/decisions, "Layers unseen, groups as systems"): the node spans it, so each
+        // A layer inside the group's span with no member (specs/decisions, "Layers unseen, groups as systems"): the box spans it, so each
         // of its nodes sits wholly left or right of the node, the layer keeping its order.
         const layer = d.layers[r]?.id ?? "";
         const split = gapSplit(list, ms, g, rows, chainOf, links, reaches, cls);
@@ -214,7 +214,7 @@ function gapSplit(
 }
 
 /**
- * A node or another group that would lie left of group g's node in one layer and right of it in another: the node
+ * A node or another group that would lie left of group g's box in one layer and right of it in another: the box
  * covers every layer from its top member to its bottom one, which the facts name (`top`, `bottom`). The facts say
  * where: the layer and the node in it, or the layer whose nodes cannot all stand on one side, or the other group
  * (`beside`).

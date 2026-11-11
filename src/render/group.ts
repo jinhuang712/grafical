@@ -15,7 +15,7 @@ function mix(from: string, to: string, share: number): string {
 }
 
 /**
- * A node inside a node is told apart by its fill (specs/decisions, "Every layered diagram type"): the group fill and the
+ * A box inside a box is told apart by its fill (specs/decisions, "Every layered diagram type"): the group fill and the
  * background take turns by depth, or each level is a third of the way nearer the
  * border colour.
  */

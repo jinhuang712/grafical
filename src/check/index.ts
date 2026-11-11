@@ -36,13 +36,13 @@ import { PAINT, themeOf } from "../theme/themes.ts";
 export const NODE_PADDING = 8;
 /**
  * Text must stay this far inside its node's rect, top and bottom. It is smaller
- * than the side padding because a text bbox is an edge node: it already includes
+ * than the side padding because a text bbox is a line box: it already includes
  * the fonts' ascent and descent, which reach well beyond the visible letters.
  */
 export const NODE_PADDING_Y = 4;
 /** An edge may graze a node's rect by this much, at its ports. */
 export const PORT_TOLERANCE = 4;
-/** How far a text's node may reach under a corner mark before the mark covers it (specs/decisions, "Marks of any kind"). */
+/** How far a text's box may reach under a corner mark before the mark covers it (specs/decisions, "Marks of any kind"). */
 export const MARK_TEXT_SLACK = 3;
 /** Two edges must share at least this much length to count as overlapping. */
 export const MIN_SHARED_LENGTH = 8;
@@ -120,7 +120,7 @@ function checkNodeOverlap(scene: Scene, out: Found[]): void {
 function checkMarkCovers(scene: Scene, out: Found[]): void {
   for (const n of scene.nodes) {
     for (const mark of n.marks ?? []) {
-      // A text's node is taller and wider than its ink, so a few pixels of it may meet a mark.
+      // A text's box is taller and wider than its ink, so a few pixels of it may meet a mark.
       if (n.texts.some((t) => rectsOverlap(inset(t.bbox, MARK_TEXT_SLACK), mark.rect))) {
         out.push({
           code: "mark-covers",
@@ -572,7 +572,7 @@ function checkLaneStray(diagram: Diagram, scene: Scene, out: Found[]): void {
   }
 }
 
-/** A note takes at most four edges at its width (specs/decisions, "Notes as callouts or footnotes"); the agent shortens it. */
+/** A note takes at most four lines at its width (specs/decisions, "Notes as callouts or footnotes"); the agent shortens it. */
 function checkNotes(diagram: Diagram, measurer: Measurer, out: Found[]): void {
   const style = themeOf(diagram).type.note;
   for (const x of diagram.notes ?? []) {

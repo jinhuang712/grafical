@@ -142,7 +142,7 @@ export function sides(c: ReturnType<typeof measure>) {
     }
   }
   // Walls up and down (specs/decisions, "Walls as space"): each label wraps to a few words, and the wall is as wide as
-  // its widest edge, or its least space.
+  // its widest line, or its least space.
   const wallStyle = T["layer-label"];
   const wallLines = new Map(
     (d.walls ?? []).map((w) => [

@@ -66,7 +66,7 @@ export interface Diagram extends Own<"diagram"> {
   lines?: "round";
   /** Where the title sits (specs/decisions, "A region's label sits at a fraction of a side"). Absent: top left. */
   titleAt?: DiagramTitle;
-  /** "fixed": a node with no size is a medium node, whatever its text. Absent: auto (specs/decisions, "Nodes sized to their text"). */
+  /** "fixed": a node with no size is a medium box, whatever its text. Absent: auto (specs/decisions, "Nodes sized to their text"). */
   sizing?: "fixed";
   /** A built-in stylesheet's name, or a stylesheet's path relative to the file (specs/decisions, "A stylesheet is a .grafical file, and the built-in ones form a library"). Absent: the default. */
   stylesheet?: string;

@@ -7,7 +7,11 @@ import { textTop } from "./common.ts";
 import { dashAttr, num } from "./draw.ts";
 import type { DrawnNode, SampleOf, ShapeDef } from "./types.ts";
 
-/** The nodes a decision is laid out in, by size step. */
+/**
+ * A decision's box per size step (specs/decisions, "Every layered diagram type"). A diamond holds text only in its middle, so
+ * its box is larger than a plain box of the same step: medium fits "Within 30
+ * days?" on one line, large two short lines of about 115 px.
+ */
 export const DIAMOND: Record<SizeStep, { w: number; h: number }> = {
   s: { w: 136, h: 64 },
   m: { w: 184, h: 80 },
@@ -62,7 +66,7 @@ export const diamond: ShapeDef = {
   /**
    * The widest a line of a node's text may be, for a text block `blockH` tall. In a
    * diamond, a padded block of width tw and height th fits when tw/w + th/h <= 1,
-   * so a taller block leaves narrower edges.
+   * so a taller block leaves narrower lines.
    */
   lineRoom: (w, h, blockH) =>
     Math.max(0, w * (1 - (blockH + 2 * FRAME.textPadY) / h) - 2 * FRAME.textPad),

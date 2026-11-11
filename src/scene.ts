@@ -51,12 +51,12 @@ export interface PlacedRun {
 export interface PlacedText {
   role: TextRole;
   runs: PlacedRun[];
-  /** The edge nodes' union: what the checker tests for overflow and collisions. */
+  /** The line boxes' union: what the checker tests for overflow and collisions. */
   bbox: Rect;
 }
 
 /**
- * A layer's layer. Layers are not drawn (specs/decisions, "Layers unseen, groups as systems"): the band and label stay in the scene
+ * A layer as it is laid out. Layers are not drawn (specs/decisions, "Layers unseen, groups as systems"): the band and label stay in the scene
  * for the checker and for debugging, and the renderer skips them.
  */
 export interface SceneLayer {
@@ -65,7 +65,7 @@ export interface SceneLayer {
   label: PlacedText;
 }
 
-/** A system node around its member nodes (specs/decisions, "Layers unseen, groups as systems"). */
+/** A system box around its member nodes (specs/decisions, "Layers unseen, groups as systems"). */
 export interface SceneGroup {
   id: string;
   rect: Rect;
@@ -91,7 +91,7 @@ export interface SceneBand {
   label?: PlacedText;
   /** A layer with no node, drawn as one bar that edges meet and may pass (specs/decisions, "A layer with no node as one bar"). */
   bar?: true;
-  /** Drawn with a node's paint and a dark label, not the band's (specs/decisions, "A layer with no node as one bar"). */
+  /** Drawn with a box's paint and a dark label, not the band's (specs/decisions, "A layer with no node as one bar"). */
   box?: true;
   /** true: an edge runs through the place the agent stated for the bar's label, and the write is refused. */
   blocked?: true;
@@ -118,7 +118,7 @@ export interface SceneHeading {
 
 /**
  * A wall (specs/decisions, "Walls as space"): the empty space it keeps between its sides, as long as the sides
- * need. A labelled wall draws a dashed edge through the middle, the label above it.
+ * need. A labelled wall draws a dashed line through the middle, the label above it.
  */
 export interface SceneWall {
   id: string;

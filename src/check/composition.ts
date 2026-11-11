@@ -21,10 +21,10 @@ export interface Tight {
 }
 
 export interface Composition {
-  /** The edges that cross the node of a group that holds neither of their ends, in id order, with those groups. */
+  /** The edges that cross the box of a group that holds neither of their ends, in id order, with those groups. */
   across: { id: string; groups: string[] }[];
   tight: Tight[];
-  /** The edges whose label is crowded, with the label's node. */
+  /** The edges whose label is crowded, with the label's box. */
   crowded: { id: string; rect: Rect }[];
 }
 

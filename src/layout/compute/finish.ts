@@ -47,7 +47,7 @@ export function walls(c: ReturnType<typeof edges>) {
   } = c;
   const { y } = c;
   // Walls (specs/decisions, "Walls as space"): each as long as the nodes of its sides. A labelled one draws a dashed
-  // edge through its middle, and its label above the edge at the first place along
+  // line through its middle, and its label above the line at the first place along
   // it that no crossing edge comes near.
   const nodeRects = new Map(sceneNodes.map((n) => [n.id, n.rect]));
   steerEdges({
@@ -123,7 +123,7 @@ export function walls(c: ReturnType<typeof edges>) {
   ];
   // Walls up and down: from the top of the highest node of either side to the bottom of
   // the lowest. A label sits at the top, centred, at the first height no crossing edge
-  // comes near, and the dashed edge runs on below it.
+  // comes near, and the dashed line runs on below it.
   for (const b of besideWalls) {
     const rects = [...b.wall.between, ...b.wall.and].flatMap((id) => boxRects.get(id) ?? []);
     if (rects.length === 0) continue;

@@ -1,6 +1,6 @@
 // Edges that end at a container (specs/decisions, "Edges that end at containers"). The router knows only nodes, so
 // each container end is routed to a node of the container that faces the other
-// end, and the route is then cut where it meets the container's node. A group is
+// end, and the route is then cut where it meets the container's box. A group is
 // met at its top or bottom when the other end lies above or below all its layers,
 // and at its side when the two share a layer: then the facing node is the member
 // beside the other end. A layer, drawn as a band, is met at its top or bottom. A layer
@@ -187,8 +187,8 @@ function straightInto(
 }
 
 /**
- * An edge that meets a band across layers was routed to the band's node nearest its other
- * end, so it may turn toward that node before it meets the band. The band spans the
+ * An edge that meets a band across layers was routed to the band's box nearest its other
+ * end, so it may turn toward that box before it meets the band. The band spans the
  * content, so the edge runs straight on into it from its earliest stretch that already
  * heads there, where that stretch is clear of every node, text and other edge.
  */

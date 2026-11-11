@@ -23,7 +23,7 @@ export interface Note {
    * beside its target, refused where there is no room for one (specs/decisions, "Notes as callouts or footnotes").
    */
   footnote?: true;
-  /** How a card's edges edge up. Absent: left. */
+  /** How a card's lines line up. Absent: left. */
   labelAlign?: LabelAlign;
 }
 

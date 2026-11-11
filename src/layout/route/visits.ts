@@ -120,7 +120,7 @@ export function buildVisits(
         label,
         row: -1,
       };
-      // The edges of a fan-in meet at its port, each on its own layer.
+      // The edges of a fan-in meet at its port, each on its own row.
       if (pl.fanIn !== undefined && j === last) visit.bundle = pl.fanIn.id;
       list.push(visit);
       pl.visits[j] = visit;

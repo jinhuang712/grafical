@@ -65,7 +65,7 @@ describe("layers", () => {
     ]);
     expect(d.layers.map((l) => l.id)).toEqual(["entry", "topics", "work", "deps", "sources"]);
     expect(d.layers[3]?.label).toBe("Outside");
-    // A layer moved between a group's layers: the node spans it, and its nodes stay beside the node (specs/decisions, "Layers unseen, groups as systems").
+    // A layer moved between a group's layers: the box spans it, and its nodes stay beside the box (specs/decisions, "Layers unseen, groups as systems").
     const moved = ok(fx, [{ op: "layer.move", ids: ["deps"], before: "work" }]);
     expect(check(moved, layout(moved, m), m)).toEqual([]);
     expect(fail(fx, [{ op: "layer.move", ids: ["deps"] }])[0]?.code).toBe("missing-field");

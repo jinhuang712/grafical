@@ -1,18 +1,18 @@
 // One gutter channel (specs/decisions, "Our own gap router"): orders the horizontal runs inside a gutter,
-// gives each a layer, and places the labels the gutter carries. It sees only the
+// gives each a row, and places the labels the gutter carries. It sees only the
 // visits inside this gutter.
 //
-// The layers are built so that no two edges and no label touch (specs/decisions, "Defects owned by who can fix them"):
+// The rows are built so that no two edges and no label touch (specs/decisions, "Defects owned by who can fix them"):
 // 1. Two edges that would run on top of each other fix an order: the one that
 //    enters from the top ends above the one that enters from the bottom.
 // 2. Each label takes the best slot along its run that no edge crosses from top to
 //    bottom, and that slot fixes an order too: an edge that reaches it from above
 //    ends above the label, one that reaches it from below starts below it. A label
-//    with no such slot tries again wrapped onto two or three edges.
+//    with no such slot tries again wrapped onto two or three lines.
 // 3. The runs are ordered for few crossings, within the fixed order.
 // 4. Each run, in that order, takes the first layer from its earliest one where it
 //    and its label touch nothing placed so far. The gutter grows rather than
-//    squeezes (specs/decisions, "Layout computed again on every change"): the fixed order guarantees such a layer further down.
+//    squeezes (specs/decisions, "Layout computed again on every change"): the fixed order guarantees such a row further down.
 // A label with no free slot at all is returned, so that it can move to another
 // gutter of its path. When it has none left, no edge moves for it: it takes the slot
 // that costs least, and the write is refused (specs/decisions, "A label moves no node and no edge").
@@ -20,7 +20,7 @@
 // The runs of one fan-out or fan-in carry the same `bundle`: their stubs at one x are
 // the shared trunk, one line, and never count against each other.
 //
-// Vertical positions here are in "row px": layer t lies at t * pitch. Assembly turns
+// Vertical positions here are in "row px": row t lies at t * pitch. Assembly turns
 // them into absolute y once the gutter's height step is known.
 
 import { ROUTE, STEP } from "../theme/geometry.ts";
@@ -35,7 +35,7 @@ const LABEL_HIT = 4;
 const SLOT_EDGE = 8;
 /** Each crossing a label's slot forces, by the order it fixes, costs this many px of sliding. */
 const SLOT_CROSS = 64;
-/** An edge on another edge weighs more than an edge through a label: a free layer always avoids it. */
+/** An edge on another edge weighs more than an edge through a label: a free row always avoids it. */
 const ON_EDGE = 100;
 /** How far a label on a run keeps from the run's corners. */
 export const ON_CLEAR = 8;
@@ -187,7 +187,7 @@ function setForm(lab: VisitLabel, form: LabelForm): void {
   lab.maxWidth = form.maxWidth;
 }
 
-/** Vertical extent of a stub in layer px: a top stub runs from the gutter's top to its layer. */
+/** Vertical extent of a stub in row px: a top stub runs from the gutter's top to its row. */
 function spanAt(top: boolean, row: number, pitch: number): [number, number] {
   if (row < 0) return [Number.NEGATIVE_INFINITY, Number.POSITIVE_INFINITY];
   const y = row * pitch;
@@ -206,7 +206,7 @@ function geometry(pitch: number) {
   };
   const badgeOf = (u: Visit, row: number): Box | undefined =>
     u.label === undefined || row < 0 ? undefined : badgeBox(u, u.label, row, pitch);
-  /** Edges of u, on layer ru, that touch the node. */
+  /** Edges of u, on row ru, that touch the box. */
   const hits = (b: Box, u: Visit, ru: number, clr = ROUTE.labelClear): number => {
     let c = 0;
     for (const s of u.stubs) {
@@ -224,7 +224,7 @@ function geometry(pitch: number) {
     p.x0 < q.x1 + space && q.x0 < p.x1 + space && p.y0 < q.y1 + clr && q.y0 < p.y1 + clr;
   const near = (p: Box, q: Box, d: number) =>
     p.x0 < q.x1 + d && q.x0 < p.x1 + d && p.y0 < q.y1 + d && q.y0 < p.y1 + d;
-  /** Conflicts between v on layer rv with label node bv, and u on layer ru with node bu. */
+  /** Conflicts between v on row rv with label box bv, and u on row ru with box bu. */
   const pair = (
     v: Visit,
     rv: number,
@@ -244,7 +244,7 @@ function geometry(pitch: number) {
         if (d >= NEAR) continue;
         // The runs of one fan-out or fan-in share their trunk's stub: one line.
         if (oneBus && d < 0.5) continue;
-        // Edges that enter from one boundary, or that need no layer, are kept apart
+        // Edges that enter from one boundary, or that need no row, are kept apart
         // across by the ports and tracks; only a true overlap counts between them.
         const opposite = s.top !== t.top && rv >= 0 && ru >= 0;
         if (!opposite && d >= 0.5) continue;
@@ -258,7 +258,7 @@ function geometry(pitch: number) {
       c += hits(bv, u, ru);
       if (bu !== undefined && clash(bv, bu)) c++;
     }
-    // A step's badge reaches across its run, past its label's node, and keeps clear of the
+    // A step's badge reaches across its run, past its label's box, and keeps clear of the
     // other's edges, label and badge there (specs/decisions, "Step badges ride the edge").
     const gv = badgeOf(v, rv);
     const gu = badgeOf(u, ru);
@@ -302,12 +302,12 @@ function geometry(pitch: number) {
 export interface GutterResult {
   /** Layers the gutter needs, labels included. */
   rows: number;
-  /** Edges whose label found no clear slot here, on any number of edges. */
+  /** Edges whose label found no clear slot here, on any number of lines. */
   stranded: string[];
 }
 
 /**
- * Orders the runs, gives each a layer and places every label. `sides` holds the x of each
+ * Orders the runs, gives each a row and places every label. `sides` holds the x of each
  * group side that runs through the gutter: like an edge, no label lies across one.
  */
 export function routeGutter(
@@ -320,7 +320,7 @@ export function routeGutter(
   const ranked = visits
     .filter((v) => v.hi - v.lo > EPS || v.label !== undefined)
     .sort((a, b) => cmp(a.id, b.id));
-  // Straight edges without a label need no layer: they cross the whole gutter.
+  // Straight edges without a label need no row: they cross the whole gutter.
   const fixed = visits.filter((v) => !ranked.includes(v));
   const n = ranked.length;
   if (n === 0) return { rows: 0, stranded: [] };
@@ -395,7 +395,7 @@ export function routeGutter(
   // Label slots. A slot is open if no edge crosses it from top to bottom; it then
   // fixes who lies above and below the run. The labels with the fewest open slots
   // choose first, each its best open slot whose order fits the order fixed so far.
-  // A label with none tries again wrapped onto more edges, which is narrower.
+  // A label with none tries again wrapped onto more lines, which is narrower.
   const slotsOf = (v: Visit, lab: VisitLabel): Slot[] => {
     const i = index.get(v) ?? 0;
     const now = closure([]);
@@ -503,7 +503,7 @@ export function routeGutter(
   }
 
   // Layers, in that order: the first clear one from the earliest allowed. Below the
-  // deepest run and two of the tallest labels, every layer is clear.
+  // deepest run and two of the tallest labels, every row is clear.
   const geo = geometry(pitch);
   const placed: Visit[] = [...fixed];
   let deepest = -1;

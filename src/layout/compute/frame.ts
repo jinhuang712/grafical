@@ -178,7 +178,7 @@ export function frame(c: ReturnType<typeof across>) {
   // whose first layer is below it. A head may rise beside the tracks, as in the
   // target, where no run, label or node of the gutter comes near the group; it
   // then adds only what the tracks do not already give it.
-  // A node inside a node that starts in the same layer has its head below the outer
+  // A box inside a box that starts in the same layer has its head below the outer
   // one's, and one that ends in the same layer its padding above it (specs/decisions, "Every layered diagram type").
   // A label in the foot takes the head's height there, and leaves a padding's at the top; a
   // label outside the node takes a head's height outside its side, and leaves a padding's

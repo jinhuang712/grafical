@@ -4,7 +4,7 @@ export const ref = (id: string) => `@${id}`;
 
 export type Attr = [string, string | string[] | undefined];
 
-/** A block: its sort, its ID and its attributes, in the order given. A list takes one item on each edge. */
+/** A block: its sort, its ID and its attributes, in the order given. A list takes one item on each line. */
 export function block(sort: string, id: string | undefined, attrs: Attr[]): string {
   const out = [`<${sort}>${id === undefined ? "" : ` ${id}`} {`];
   for (const [key, value] of attrs) {

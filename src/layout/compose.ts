@@ -24,7 +24,7 @@ export const ceil4 = (x: number) => Math.ceil(x / 4 - 1e-9) * 4;
 export const ceil8 = (x: number) => Math.ceil(x / 8 - 1e-9) * 8;
 
 /**
- * An edge label on two and on three edges, each at the least width that wraps it
+ * An edge label on two and on three lines, each at the least width that wraps it
  * onto that many, for a label that finds no clear slot on one line. A label that
  * cannot break, or gets no narrower, has none.
  */

@@ -15,7 +15,7 @@ import { copyOwn, own, ownAttrs, ownFields, ownWords, takeOwn } from "./style.ts
 import { cellTexts } from "./text.ts";
 
 /**
- * How a layer is drawn once an edge ends at it (specs/decisions, "A layer with no node as one bar"): as a node, with a node's
+ * How a layer is drawn once an edge ends at it (specs/decisions, "A layer with no node as one bar"): as a box, with a box's
  * paint and a dark label, or as a band, with the band's light fill and muted label.
  */
 export const LAYER_LOOKS = ["box", "band"] as const;
@@ -29,7 +29,7 @@ export interface Layer extends Own<"layer"> {
   label?: string;
   /** The lane this layer lies in, when lanes run as layers (specs/decisions, "Lanes run one way"). */
   lane?: string;
-  /** How the layer is drawn; a layer with a look is drawn though no edge ends at it. Absent: the layer is drawn only once an edge ends at it, a node with no node in it and a band with nodes (specs/decisions, "A layer with no node as one bar", "Layers unseen, groups as systems"). */
+  /** How the layer is drawn; a layer with a look is drawn though no edge ends at it. Absent: the layer is drawn only once an edge ends at it, a box with no node in it and a band with nodes (specs/decisions, "A layer with no node as one bar", "Layers unseen, groups as systems"). */
   look?: LayerLook;
   /** The styles it marks (specs/decisions, "Styles set spacing as CSS does, and a later style wins"). */
   style?: string[];

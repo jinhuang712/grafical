@@ -49,10 +49,10 @@ export interface Paint {
   };
   /** The frame a legend may be drawn in (specs/decisions, "A legend is a grid beside the title unless the agent states otherwise"). */
   legend: { fill: string; stroke: string };
-  /** A system node behind its nodes (specs/decisions, "Layers unseen, groups as systems"). Layers are not drawn. */
+  /** A system box behind its nodes (specs/decisions, "Layers unseen, groups as systems"). Layers are not drawn. */
   group: BoxPaint;
   /**
-   * How a node inside a node is told apart (specs/decisions, "Every layered diagram type"). alternate: the fill and the
+   * How a box inside a box is told apart (specs/decisions, "Every layered diagram type"). alternate: the fill and the
    * background take turns by depth. shade: each level a shade nearer the border
    * colour, which is darker on a light theme.
    */

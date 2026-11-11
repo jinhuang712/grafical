@@ -142,7 +142,7 @@ function checked(d: Diagram, changed: string[], index: number): ApplyResult {
     );
   }
   // A group the engine cannot draw without a non-member inside is an operation error (specs/decisions, "Layers unseen, groups as systems").
-  // A layer between members that holds none is boxed over, its nodes beside the node. No field of an operation is at
+  // A layer between members that holds none is boxed over, its nodes beside the box. No field of an operation is at
   // fault, so the facts name what is there.
   const groupProblems = layoutModule.validateGroups(s.d);
   if (groupProblems.length > 0) {

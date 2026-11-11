@@ -1,6 +1,6 @@
 // Geometry tokens: node sizes per size step and the steps a gutter grows by (specs/decisions, "Facts over coordinates", "Layout computed again on every change").
 // How far apart things sit is the stylesheet's and the styles' (specs/decisions, "Styles set spacing as CSS does, and a later style wins").
-// Owned by the layout. Every value is a multiple of 4, and every node width a
+// Owned by the layout. Every value is a multiple of 4, and every box width a
 // multiple of 8, so that node centres and edges stay on the 4 px grid.
 // The sizes follow the target picture: 136 x 56 nodes, 32 px between
 // neighbours, 24 px of group padding.
@@ -15,14 +15,9 @@ export const BOX: Record<SizeStep, { w: number; h: number }> = {
 };
 
 /**
- * A decision's node per size step (specs/decisions, "Every layered diagram type"). A diamond holds text only in its middle, so
- * its node is larger than a plain node of the same step: medium fits "Within 30
- * days?" on one line, large two short lines of about 115 px.
- */
-/**
  * Marks on a node (specs/decisions, "Marks of any kind"). A corner mark is centred on its corner: half its height lies
  * outside the node on each axis, whatever its size. The left mark takes a column inside
- * the node, which the text gives up.
+ * the box, which the text gives up.
  */
 export const MARK = {
   /** Space between the left mark and the text. */
@@ -64,9 +59,9 @@ export const TRACK_PITCH = 12;
 export const FRAME = {
   /** Space between the subtitle (or the title) and the first layer. */
   titleGap: 28,
-  /** Space between the title's edge node and the subtitle's. */
+  /** Space between the title's line box and the subtitle's. */
   subtitleGap: 4,
-  /** Space between the last layer (or group node) and the footnote. */
+  /** Space between the last layer (or group box) and the footnote. */
   noteGap: 24,
   /** Least space between the title and the legend beside it. */
   legendGap: 48,
@@ -93,16 +88,16 @@ export const FRAME = {
   /** The subtitle and the footnote wrap at the content's width, but never narrower than this. */
   minTextWidth: 480,
   /**
-   * Horizontal padding inside a node. Its text wraps to the node width minus twice
+   * Horizontal padding inside a node. Its text wraps to the box width minus twice
    * this, which is the room the checker allows (specs/decisions, "Defects owned by who can fix them"), so that an edge that fits is
    * never wrapped.
    */
   textPad: 8,
   /** Vertical padding inside a node, the room the checker allows above and below text (specs/decisions, "Defects owned by who can fix them"). */
   textPadY: 4,
-  /** Edges a node label may take before it overflows. */
+  /** Lines a node label may take before it overflows. */
   labelLines: 2,
-  /** Edges a sublabel may take before it overflows. */
+  /** Lines a sublabel may take before it overflows. */
   sublabelLines: 1,
   /**
    * Half the height of a store's elliptical lid and bottom: a store is drawn as a
@@ -119,7 +114,7 @@ export const BAND = {
   head: 32,
   /** Space between the band's bottom and its layer, or the bottom of the groups that end in it. */
   pad: 16,
-  /** Distance from the band's top to the top of the label's edge node. */
+  /** Distance from the band's top to the top of the label's line box. */
   labelTop: 10,
   /** Distance from the band's left side to the label. */
   labelInset: 16,
@@ -141,7 +136,7 @@ export const WALL = {
   space: 48,
   /** How far a wall reaches past the outermost nodes of its sides. */
   reach: 16,
-  /** Space between a labelled wall's dashed edge and the bottom of its label. */
+  /** Space between a labelled wall's dashed line and the bottom of its label. */
   labelGap: 4,
   /** Least space between a wall's label and an edge that crosses the wall. */
   labelClear: 8,
@@ -167,14 +162,14 @@ export const STEP = {
 export const NOTE = {
   /** Widest a note's text runs before it wraps. */
   wrap: 160,
-  /** The most edges a note may take. */
+  /** The most lines a note may take. */
   maxLines: 4,
   /** Space between a card's side and its text, across and down. */
   padX: 8,
   padY: 6,
   /** Space between a card and what it is about: the length of the dotted line. */
   gaps: [16, 32],
-  /** Least space between a card and any other node, edge or text. */
+  /** Least space between a card and any other box, line or text. */
   clear: 8,
   /** Radius of a footnote's number. */
   badge: 8,
@@ -206,7 +201,7 @@ export const LANE = {
   headMax: 112,
   /** Space around a lane's label inside its header. */
   labelInset: 12,
-  /** Distance from the header's top to the top of the label's edge node. */
+  /** Distance from the header's top to the top of the label's line box. */
   labelTop: 10,
   /** Space kept between a column lane's side and any edge that runs beside it. */
   lineClear: 8,
@@ -226,7 +221,7 @@ export const GROUP = {
   pad: 24,
   /** Space between a group's border top and the top of its first layer: the label sits in it. */
   head: 40,
-  /** Distance from the node's top to the top of the label's edge node. */
+  /** Distance from the node's top to the top of the label's line box. */
   labelTop: 12,
   /** Distance from the node's left side to the label. */
   labelInset: 16,

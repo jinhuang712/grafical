@@ -25,7 +25,7 @@ export interface NoteRoom {
   nodes: SceneNode[];
   groups: SceneGroup[];
   edges: SceneEdge[];
-  /** Texts and other solid nodes, besides the nodes. */
+  /** Texts and other solid boxes, besides the nodes. */
   solid: Rect[];
   /** Areas a card lies wholly inside or wholly outside: groups, lanes and bands. */
   areas: Rect[];
@@ -35,7 +35,7 @@ export interface NoteRoom {
   list: { x: number; y: number; w: number };
 }
 
-/** The edges a note's text wraps to in a card. */
+/** The lines a note's text wraps to in a card. */
 export function cardLines(text: string, m: Measurer, T: TypeRamp): Line[] {
   return m.wrap(text, T.note, NOTE.wrap);
 }

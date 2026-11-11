@@ -10,7 +10,7 @@ import type { DiagramNode } from "./node.ts";
 
 /**
  * Where a mark sits on a node (specs/decisions, "Marks of any kind"): over one of its four corners, or in a column
- * inside the node, left of the text.
+ * inside the box, left of the text.
  */
 export const MARK_SLOTS = ["top-left", "top-right", "bottom-left", "bottom-right", "left"] as const;
 export type MarkSlot = (typeof MARK_SLOTS)[number];

@@ -51,7 +51,7 @@ function foreign(b: Box, pl: Plan): boolean {
 }
 
 /**
- * Where an edge keeps out of in a layer: the margin and the border of every group node
+ * Where an edge keeps out of in a layer: the margin and the border of every group box
  * that spans the layer and holds neither of its ends, from a padding inside the border
  * to a clearance outside it.
  */
@@ -64,7 +64,7 @@ export function margins(boxes: Box[], pl: Plan, layer: number): [number, number]
     ]);
 }
 
-/** The group nodes an edge would pass through at x that hold neither of its ends. */
+/** The group boxes an edge would pass through at x that hold neither of its ends. */
 /** The x span of a node or a group, by its ID. */
 function spanOf(id: string, nodes: Map<string, PNode>, boxes: Box[]): [number, number] | undefined {
   const n = nodes.get(id);

@@ -77,13 +77,13 @@ export interface LabelBox {
    * part (specs/decisions, "Step badges ride the edge"): how far the edge's arrowheads reach, at its start and end.
    */
   badge?: { start: number; end: number };
-  /** The label wrapped onto more edges, narrower: asked for only when it does not fit on one. */
+  /** The label wrapped onto more lines, narrower: asked for only when it does not fit on one. */
   narrower?: () => LabelForm[];
   /** The agent took the label off its edge (specs/decisions, "An edge's label sits on its edge"). */
   beside?: boolean;
 }
 
-/** One way to set a label: its node, its edges, and the width it wraps at. */
+/** One way to set a label: its box, its lines, and the width it wraps at. */
 export interface LabelForm {
   w: number;
   h: number;
@@ -129,7 +129,7 @@ export interface Plan {
   labelAt: number;
   /** The fan-out this edge leaves by: one port and one trunk. */
   bundle: Bundle | undefined;
-  /** The fan-in this edge arrives by: one port, each edge joining it on its own layer. */
+  /** The fan-in this edge arrives by: one port, each edge joining it on its own row. */
   fanIn: Bundle | undefined;
   /** Where a sideways edge runs. */
   side: SideSlot | undefined;
@@ -191,7 +191,7 @@ export interface VisitLabel {
   beside?: boolean;
   w: number;
   h: number;
-  /** Edges the label takes, and the width it wraps at when that is more than one. */
+  /** Lines the label takes, and the width it wraps at when that is more than one. */
   lines: number;
   maxWidth: number;
   narrower: (() => LabelForm[]) | undefined;

@@ -4,7 +4,7 @@ import { num, rectAttrs } from "../theme/shapes/draw.ts";
 import { texts } from "./draw.ts";
 
 /**
- * A layer in a node's look takes a service node's paint and a node's label colour (specs/decisions, "A layer with no node as one bar").
+ * A layer in the box look takes a service node's paint and a node's label colour (specs/decisions, "A layer with no node as one bar").
  * A band with nodes lies behind the groups. A bar runs over them, with its name, so that it is whole across the picture
  * and a group's frame shows above and below it (specs/decisions, "A layer with no node as one bar").
  */

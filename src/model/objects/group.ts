@@ -19,13 +19,13 @@ import { copyOwn, own, ownAttrs, ownFields, ownWords, takeOwn } from "./style.ts
 export const GROUP_KINDS = ["group", "boundary"] as const;
 export type GroupKind = (typeof GROUP_KINDS)[number];
 
-/** A system drawn as one node around its member nodes, which may sit in several layers (specs/decisions, "Layers unseen, groups as systems"). */
+/** A system drawn as one box around its member nodes, which may sit in several layers (specs/decisions, "Layers unseen, groups as systems"). */
 export interface Group extends Own<"group"> {
   id: string;
   label: string;
   /** A second, quieter part of the label, such as "write side". */
   sublabel?: string;
-  /** The group this one sits inside, drawn as a node within its node (specs/decisions, "Every layered diagram type"). */
+  /** The group this one sits inside, drawn as a box within its box (specs/decisions, "Every layered diagram type"). */
   in?: string;
   /** Where its label sits. Absent: the engine seats it in the head. */
   titleAt?: GroupTitle;

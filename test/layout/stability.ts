@@ -2,7 +2,7 @@
 // operation changes only the facts it names. The engine chooses columns, so
 // positions may shift to keep the picture tidy; the structure may not. After one
 // operation, for every node the operation does not name:
-// - it stays in its layer, and the picture draws it in that layer's layer;
+// - it stays in its layer, and the picture draws it in that layer's band;
 // - it keeps its place in its layer's order, and the picture draws the layer's
 //   nodes left to right in that order;
 // - it keeps its group, and the picture draws it inside that group's frame and the
