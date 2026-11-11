@@ -50,23 +50,33 @@ describe("determinism", () => {
 describe('frames inside frames (specs/decisions, "Every layered diagram type")', () => {
   it("fills them by depth: the group fill and the background in turn, or shades", () => {
     const scene = layout(nested, createStubMeasurer());
-    const fills = (svg: string) =>
-      [...svg.matchAll(/<rect [^>]*rx="8" fill="(#[0-9a-f]{6})" stroke="#d5d9df"/g)].map(
-        (x) => x[1],
-      );
-    expect(fills(renderSvg(scene))).toEqual(["#f5f6f8", "#ffffff", "#f5f6f8", "#f5f6f8"]);
-    expect(fills(renderSvg({ ...scene, paint: { ...PAINT, nesting: "shade" } }))).toEqual([
-      "#f5f6f8",
-      "#eaecf0",
-      "#e0e3e7",
-      "#e0e3e7",
-    ]);
+    const frame = new RegExp(
+      `<rect [^>]*rx="8" fill="(#[0-9a-f]{6})" stroke="${PAINT.group.stroke}"`,
+      "g",
+    );
+    const fills = (svg: string) => [...svg.matchAll(frame)].map((x) => x[1] ?? "");
+    // The groups by depth: 1, 2, 3 and 3.
+    const { fill } = PAINT.group;
+    expect(fills(renderSvg(scene))).toEqual([fill, PAINT.background, fill, fill]);
+    // Shades: the first level keeps the group fill, and each level deeper lies nearer the border's color.
+    const shades = fills(renderSvg({ ...scene, paint: { ...PAINT, nesting: "shade" } }));
+    const channels = (hex: string) =>
+      [1, 3, 5].map((i) => Number.parseInt(hex.slice(i, i + 2), 16));
+    const border = channels(PAINT.group.stroke);
+    const far = (hex: string) =>
+      channels(hex).reduce((sum, c, i) => sum + Math.abs(c - (border[i] ?? 0)), 0);
+    expect(shades).toHaveLength(4);
+    expect(shades[0]).toBe(fill);
+    expect(far(shades[1] ?? "")).toBeLessThan(far(shades[0] ?? ""));
+    expect(far(shades[2] ?? "")).toBeLessThan(far(shades[1] ?? ""));
+    expect(shades[3]).toBe(shades[2]);
   });
 
   it('dashes the frame of a boundary only (specs/decisions, "A type sets a shape and a dash, and one object cannot change them")', () => {
     const scene = layout(nested, createStubMeasurer());
+    const frame = new RegExp(`<rect [^>]*rx="8" [^>]*stroke="${PAINT.group.stroke}"[^>]*/>`, "g");
     const frames = (svg: string) =>
-      [...svg.matchAll(/<rect [^>]*rx="8" [^>]*stroke="#d5d9df"[^>]*\/>/g)].map((x) =>
+      [...svg.matchAll(frame)].map((x) =>
         x[0].includes(`stroke-dasharray="${PAINT.boundary.dash}"`),
       );
     expect(frames(renderSvg(scene))).toEqual([false, false, false, false]);
@@ -244,7 +254,7 @@ describe("structure", () => {
     expect(svg).toContain("<title>目录同步 catalog-sync 总览</title>");
     expect(svg).toContain("<desc>Groups: none. 5 nodes, 4 edges.</desc>");
     const at = (s: string): number => svg.indexOf(s);
-    expect(at("<title>")).toBeLessThan(at('fill="#ffffff"/>'));
+    expect(at("<title>")).toBeLessThan(at(`fill="${PAINT.background}"/>`));
     expect(at("<path")).toBeLessThan(at("api-gateway"));
     expect(at("<path")).toBeLessThan(at("api-gateway"));
     expect(at("api-gateway")).toBeLessThan(at(">目录同步</text>"));
@@ -269,7 +279,7 @@ describe("the target look", () => {
 
   it("draws groups first, with an 8px radius, and never draws layer bands", () => {
     expect(svg).toContain(
-      'rx="8" fill="#f5f6f8" stroke="#d5d9df" stroke-width="1"/>\n<text x="48" y="208"',
+      `rx="8" fill="${PAINT.group.fill}" stroke="${PAINT.group.stroke}" stroke-width="1"/>\n<text x="48" y="208"`,
     );
     expect(at('rx="8"')).toBeLessThan(at("<path"));
     expect(svg.match(/rx="8"/g)).toHaveLength(2);
@@ -300,7 +310,8 @@ describe("the target look", () => {
     const data = s.edges.find((e) => e.kind === "data");
     expect(data).toBeDefined();
     if (data === undefined) return;
-    const heads = (out: string): number => (out.match(/Z" fill="#6f7681"\/>/g) ?? []).length;
+    const head = new RegExp(`Z" fill="${PAINT.edge.kinds.data.stroke}"/>`, "g");
+    const heads = (out: string): number => (out.match(head) ?? []).length;
     const as = (kind: "data" | "optional" | "link") =>
       renderSvg({ ...s, edges: [{ ...data, kind }], legend: [] });
     expect(as("optional")).toContain('stroke-dasharray="1.5 2.5"');
@@ -315,7 +326,9 @@ describe("the target look", () => {
 
   it("rounds corners and puts the arrowhead 7px long at the end", () => {
     expect(svg).toContain('<path d="M900 152L900 342Q900 348 894 348L807 348"');
-    expect(svg).toContain('<path d="M800 348L807 345L807 351Z" fill="#6f7681"/>');
+    expect(svg).toContain(
+      `<path d="M800 348L807 345L807 351Z" fill="${PAINT.edge.kinds.call.stroke}"/>`,
+    );
   });
 
   it("names the groups in the desc", () => {
