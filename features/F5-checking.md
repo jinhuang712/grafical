@@ -29,7 +29,7 @@ The agent's view of a diagram, in place of reading the file.
 
 - `show` prints the diagram in the same words as the operations, with every object in its order.
 - `show <id>` gives one object with its own values, and [F5.1.1: Everything about one object](#f511-everything-about-one-object) gives the rest.
-- Whatever the picture shows, `show` gives, and it never gives a coordinate or how the engine worked.
+- `show` gives whatever the picture shows, and never a coordinate or how the engine worked.
 - `show --drawn` prints how the picture is drawn, as records with no advice:
   - Each node's place: layer · order · size · edges by side.
   - Each edge's route: sides · bends · length · shortest length · layers skipped · edges crossed · layers passed.
@@ -156,7 +156,7 @@ A write prints a warning block for each measured condition the picture now holds
 
 `edge-per-member` names a group of two or more where every node has an edge to one end outside it, or from it.
 
-- The edges are alike in type, label, weight and arrowheads.
+- The edges are alike in all of these: type · label · weight · arrowheads.
 - A group inside one with the same edges is left out.
 - Detail: `group` · `edges` ([050. An edge from every node of a group is a warning](../specs/decisions/050-an-edge-from-every-node-of-a-group-is-a-warning.md)).
 

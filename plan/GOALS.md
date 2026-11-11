@@ -18,7 +18,7 @@ Goals
 │   ├── M2: Cache hit rate — 90.2% of input read from the cache on 2026-10-18
 │   ├── M3: Better every round — the owner's blind rating, 24 of 25 on 2026-10-12
 │   ├── M4: Diff size — 17.3 changed lines and 231 characters a change step on 2026-11-06
-│   ├── M5: Routing cases — 16 crossings and 125 bends over 29 cases on 2026-11-07
+│   ├── M5: Routing cases — 16 crossings and 125 bends over 29 cases on 2026-11-11
 │   └── ⬜ M6: Command use — the commands agents call most, get refused on and never touch
 ├── Benchmarks
 │   ├── ✅ B1: Iteration — a change request done right, fast and cheap
@@ -207,7 +207,7 @@ M5 = total crossings and total bends over the cases
      with the cases better and worse than the saved baseline
 ```
 
-**Last value:** 16 crossings and 125 bends over 29 cases on 2026-11-07, 0 defects.
+**Last value:** 16 crossings and 125 bends over 29 cases on 2026-11-11 with 0 defects, as on 2026-11-07.
 
 #### M6: Command use
 
@@ -503,7 +503,7 @@ At most 50 ms in process to apply, lay out and check one operation at 50 nodes, 
 
 **How:** `pnpm bench speed`, on random diagrams of about 50 nodes.
 
-**Status:** ❌ not met on 2026-11-10. One operation took a median of 19.8 ms and at most 87.3 ms, since a write lays out the diagram as it was before to tell new warnings from old. A command took 206 to 211 ms, and a render 394 ms.
+**Status:** ❌ not met on 2026-11-11. One operation took a median of 23.4 ms and at most 90.5 ms, since a write lays out the diagram as it was before to tell new warnings from old. A command took a median of 253 to 277 ms, and a render 473 ms.
 
 **Open:** [How fast one operation must be once a write lays out the diagram twice](TODO.md#p2discussion-how-fast-one-operation-must-be-once-a-write-lays-out-the-diagram-twice)
 

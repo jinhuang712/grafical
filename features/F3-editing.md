@@ -37,11 +37,12 @@ Every change to a diagram is one named operation, run as a command. The diagram 
   - [`diagram`](../CLI.md#diagram)
   - [`node`](../CLI.md#node)
 
-- An operation is a command that names its file, a noun and a verb, such as `node --set`.
+- An operation is a command such as `node --set` that names its file, a noun and a verb.
 - Every noun takes `--set` to make or change an object and `--remove` to remove it, and a noun with a place takes `--move`.
   - `--set` changes only the attributes it names, and run twice it changes nothing.
 - One command is one write, and a shell chains many commands in one call.
-- Every write says what happened and names each object it made, changed or removed, then one block for each problem.
+- Every write says what happened and names each object it made, changed or removed.
+- A block follows for each problem.
   - A block says what the write is refused for, or which measured condition the picture holds ([F3.4: Refusals](#f34-refusals) and [F5.3: Warnings](F5-checking.md#f53-warnings)).
   - A refused write changes nothing.
 - The command line refuses an unknown option, a missing argument and an unknown command with a block like any refusal.
@@ -88,10 +89,10 @@ Every command that writes takes `--try`, which writes nothing. It shows the chan
 
 ## F3.3: IDs
 
-The caller names every layer, group, lane, column, wall, node and edge, and a name never changes while the element exists.
+The caller names every layer, group, lane, column, wall, node, edge and text, and a name never changes while the element exists.
 
 - A rename changes the label, never the ID.
-- An edge's ID is the agent's too, such as `api-db`, and follows the rule of every other ID.
+- An edge's ID such as `api-db` is the agent's too, and follows the rule of every other ID.
   - An edge whose ends change keeps its ID.
 - `--set` on an ID that exists changes that object.
   - An ID another sort of object holds is refused as `duplicate-id`.

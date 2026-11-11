@@ -223,7 +223,7 @@ A node may be wider or taller than its size by a multiple, such as 1.5, to tune 
   - Any other value is refused with the four it may take.
   - A width rounds up to 8 px and a height to 4 px.
 - A multiple is set on a node or in a style it marks.
-  - Many nodes take one from a list of IDs, such as `node --set a,b,c --height 1.5`, or from one style.
+  - Many nodes take one from a list of IDs such as `node --set a,b,c --height 1.5`, or from one style.
   - A multiple never comes through `like`.
   - A region takes none, since its size follows what it holds.
 - Only that node grows.
@@ -407,11 +407,11 @@ A step's badge takes the color and width of its line, and a look of its own over
 - **Commands:** [`badge`](../CLI.md#badge)
 
 - A badge is named by its edge's ID, and its number is the edge's number.
-- By default it is a solid pill in the line's color, with a white or dark number, whichever reads better.
+- By default it is a solid pill in the line's color with a white or dark number, whichever reads better.
 - `badge --set` changes its look:
   - Its shape: `pill` · `round` · `box`.
   - Hollow: the canvas's color inside, with its outline and number in the line's color.
-  - Its fill, border, border width and number color, which beat the line's.
+  - Colors and a border width of its own beat the line's.
   - The styles it marks, which may also hold its shape and hollow.
 - The number sits in the middle of the badge as the eye sees it.
 - A badge of two digits is wider, and the label beside it makes room.
@@ -456,7 +456,6 @@ Nodes are gathered into systems, lanes and parts that edges keep apart. A group 
 - An agent crosses lanes with phases, to show who does what and when.
 - An agent sets a wall between two parts, to keep them apart and let only named edges cross.
 - An agent attaches a note, to keep detail out of extra nodes.
-- An agent puts a short note on the picture, to say what holds for all of it.
 - An agent draws a system boundary dashed, to tell it from a group of parts.
 - An agent marks a group with the icon of its platform, to name the platform without a word.
 
@@ -630,7 +629,7 @@ Words of the picture's own about no single object, such as "All times are UTC" o
 - At the foot the texts follow the footnotes and come before the caption.
 - A layer that holds a text is removed only once the text moves or goes, and is otherwise refused as `layer-not-empty`.
 - A layer drawn as a bar holds no text, and a text there is refused as `text-in-bar`.
-- It is words alone with no box, unless the agent gives it a fill, a border or a color of its own.
+- It is words alone with no box, unless the agent gives it looks of its own such as a fill.
 
 **Stories:**
 

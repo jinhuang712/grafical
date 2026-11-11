@@ -173,7 +173,7 @@ A node in no layer, placed some cells of the grid from another node.
   - `show --drawn` names that layer `-`.
   - The nodes of a layer it lands in stand aside.
 - A cell another fact keeps is refused as `step-blocked`, a node that steps from itself as `step-cycle`.
-  - Steps combined with a layer or a position or an alignment or a column or a lane are refused as `conflicting-position`.
+  - Steps combined with any other place are refused as `conflicting-position`: a layer · a position · an alignment · a column · a lane.
 - Moving the node into a layer takes it off its steps.
   - A move that gives steps alone keeps the node it steps from, and one that gives that node alone keeps the steps.
 - A node wholly beside every node it connects to is a warning, `node-aside`.

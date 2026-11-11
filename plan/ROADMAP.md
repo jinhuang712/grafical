@@ -1,8 +1,17 @@
 # Roadmap
 
-**Current checkpoint:** [CP3: Layout](#cp3-layout). CP2 ended on 2026-11-11 with its clean-up.
+**Current checkpoint:** [CP3: Layout](#cp3-layout). [CP2: Drawing more](#cp2-drawing-more) ended on 2026-11-11 with its clean-up.
 
-The work comes in groups: a proof of concept in CP1 · the must-haves in CP2 · the better-to-haves in CP3 to CP6, one big matter each from the most urgent · the hardest pictures in CP7 · the release in CP8 · what has no plan yet in CP9. Every checkpoint ends with a clean-up that makes the code easy to keep and to extend. Within a group the numbers are the order of the work.
+The work comes in groups, and within a group the numbers are the order of the work:
+
+- CP1: Drawing at all, a proof of concept
+- CP2: Drawing more, the must-haves
+- CP3: Layout to CP6: Engineering: the better-to-haves, one big matter each from the most urgent
+- CP7: The hardest pictures, the round of the MVP bar
+- CP8: Release 0.1.0
+- CP9: Later, what has no plan yet
+
+Every checkpoint ends with a clean-up that makes the code easy to keep and to extend.
 
 ## Summary
 
@@ -439,10 +448,12 @@ A diagram is objects with types and styles, in a form of its own, before the fir
 
 - ✅ Design the model and its form: The owner designed them on 2026-11-06.
 - ✅ Build the model: grafical reads and writes the form · styles · types · `like`.
-- ✅ Stylesheets as .grafical files: The built-in stylesheets are `.grafical` files that `grafical library` lists, a stylesheet of one's own starts from one, and no value of a look is written in the code (2026-11-09).
+- ✅ Stylesheets as .grafical files: The built-in stylesheets are `.grafical` files that `grafical library` lists (2026-11-09).
+  - A stylesheet of one's own starts from one, and no value of a look is written in the code.
 - ✅ The colon after an attribute: The owner kept it on 2026-11-09, since only a change to what the file already holds must come before the release.
 - ✅ The README's pictures in the file form: Both pictures are drawn from `.grafical` files (2026-11-09).
-- ✅ No YAML diagram: grafical reads and writes a diagram only in the file form, every alias kept for old saved runs went, and `bench diff` lays out the fixtures and the fuzz seeds (2026-11-09).
+- ✅ No YAML diagram: grafical reads and writes a diagram only in the file form (2026-11-09).
+  - Every alias kept for old saved runs went, and `bench diff` lays out the fixtures and the fuzz seeds.
 
 **Delivers:**
 
@@ -564,14 +575,16 @@ One command is one write, every noun makes or changes an object with `--set`, an
 **Tasks:**
 
 - ✅ One command is one write: `apply` · batch files · `try` went, every write takes `--try` and `diff` prints command lines (2026-11-10).
-- ✅ A `diff` that replays: `diff` orders its lines so that each leaves a diagram the model accepts, and only a picture in between that would draw wrong refuses one, which the owner holds as expected (2026-11-10).
+- ✅ A `diff` that replays: `diff` orders its lines so that each leaves a diagram the model accepts (2026-11-10).
+  - Only a picture in between that would draw wrong refuses one, which the owner holds as expected.
   - Of 90 fuzz diagrams replayed from an empty file, 7 are refused partway against 12 before: `title-blocked` 5 · `label-blocked` 2.
   - At the model level 0 of the diff test's 120 replays fail against 9, and 7 of 900 where a node placed by steps moves with the column grid.
   - A fuzz test keeps the list of refused seeds, which may only shrink.
 - ✅ A typo that makes an object: `--set` on a mistyped ID still makes a new object, and the answer now says `MADE` where the agent meant a change (2026-11-10).
   - Refusing a new ID near an existing one was not chosen, since it guesses what the agent meant.
 - ✅ `--set` on every noun: Every noun takes `--set` · `--move` · `--remove`, and the model's operations are the commands (2026-11-10).
-- ✅ Answers that say what happened: Every answer starts with a keyword and gives its records in tagged sections, and a write names what it made, changed and removed and only the warnings it brought or cleared (2026-11-10).
+- ✅ Answers that say what happened: Every answer starts with a keyword and gives its records in tagged sections (2026-11-10).
+  - A write names what it made, changed and removed and only the warnings it brought or cleared.
   - A write now lays out the diagram as it was before, and one operation at 50 nodes takes up to 87.3 ms against the 50 ms of T2: Speed.
   - Related: decision 108 "An answer says what happened, and a write reports only what it changed".
 - ✅ Styles set spacing: a margin on each side · `row-gap` · `column-gap` · `--style` in four forms · `--stylesheet`, and density and `gap` went (2026-11-10).
@@ -611,7 +624,8 @@ A node takes a multiple of its size, and any object holds the attributes of a st
   - 18 fixtures and 300 fuzz seeds laid out as before.
   - Related: decision 080 "A node's width and height take a multiple of its size".
 - ✅ Emphasis as a style: `--emphasis` and its cap of two nodes went, and any number of nodes mark the built-in style `emphasis` (2026-11-11).
-  - An emphasized node draws the same SVG on every built-in stylesheet, and 17 fixtures and 300 fuzz seeds kept their bends, crossings and sizes.
+  - An emphasized node draws the same SVG on every built-in stylesheet.
+  - 17 fixtures and 300 fuzz seeds kept their bends, crossings and sizes.
   - Related: decision 112 "Emphasis is a built-in style that any node may mark".
 
 **Delivers:**
@@ -688,7 +702,8 @@ An agent lays out its legend as a small diagram, and it can explain what a pictu
 
 - ✅ The richer legend: The legend covers styles, widths and marks.
 - ✅ Design the legend: The owner designed it as a small diagram on 2026-11-11: what goes in it · how its entries run · how each sample is drawn.
-  - A picture may have one legend or none, and its entries may run across, down or in a grid.
+  - A picture may have one legend or none.
+  - Its entries may run across, down or in a grid.
   - `legend --set` explains line styles and widths and marks but not a node's fill.
   - A key of small nodes such as "Works" and "Bug" and "Fixed" is drawn as a group of plain nodes.
   - Every one of them gets `lonely-node`, six warnings for a picture that is right.
@@ -703,7 +718,8 @@ An agent lays out its legend as a small diagram, and it can explain what a pictu
   - Related: decision 057 "A node may take a look of its own" · decision 123 "The legend may explain a style's colors and a type's shape" · decision 124 "A legend entry is named by the style or the type it explains" · decision 125 "A legend runs as a grid by kind unless the agent chooses across or down" · decision 126 "A legend sample is a small swatch beside the agent's words" · decision 127 "A legend sits beside the title unless the agent puts it under the title or the picture" · decision 128 "A legend's entries keep the order the agent gives them".
 - ✅ Build the legend: The design is built (2026-11-11).
   - ✅ Entries and the grid: names by style and type · lists in the file · the agent's order with `legend --move` · samples · the grid beside the title.
-  - `bench diff` changed 2 of 19 fixtures in their legend alone and 0 of 2,000 fuzz seeds, with no change in bends, crossings, sizes or defects.
+  - `bench diff` changed 2 of 19 fixtures in their legend alone and 0 of 2,000 fuzz seeds.
+  - Their bends and crossings, sizes and defects did not change.
   - The old engine cannot read the catalog-sync-help3 fixture since its legend took the new form.
   - ✅ The whole legend: `diagram --set --legend-run` · `--legend-place` · `--legend-frame`.
   - `bench diff` changed 0 of 19 fixtures and 0 of 2,000 fuzz seeds, since the default draws as before.
@@ -737,7 +753,8 @@ Words of the picture's own stand on it in a cell, at a side or at the foot, apar
   - A text is words alone with no box, as the owner chose the same day from three looks.
   - Related: decision 030 "Notes as callouts or footnotes" · decision 130 "A text sits in a cell, at a side of the picture or at its foot" · decision 131 "A text is the picture's own words, and a note is words about one object".
 - ✅ Build texts: The design is built (2026-11-11).
-  - `text --set` takes a cell, a side or the foot, and `text --move` and `text --remove` work as on every noun.
+  - `text --set` takes a cell, a side or the foot.
+  - `text --move` and `text --remove` work as on every noun.
   - A layer drawn as a bar holds no text, and a layer that holds one is removed only once the text goes.
   - The fuzz generator adds texts to one seed in eight.
   - `bench diff` changed 0 of 19 fixtures, and the 242 of 2,000 fuzz seeds that changed are the 242 the generator now gives a text.
@@ -749,28 +766,32 @@ Words of the picture's own stand on it in a cell, at a side or at the foot, apar
 **Exit criteria:**
 
 - **Constraints**
-  - [R1: Stability](GOALS.md#r1-stability): ✅ 2026-11-11, the stability tests passed, one of them adding a text.
+  - [R1: Stability](GOALS.md#r1-stability): ✅ 2026-11-11, the stability tests passed with one that adds a text.
   - [R2: Mechanical defects](GOALS.md#r2-mechanical-defects): ✅ 2026-11-11, the geometry check found none in the 19 fixtures and in 4 pictures of a text in each place.
 
 ### CP2.9: Clean up
 
 **Status:** ✅ (2026-11-11)
 
-Once the work of CP2 is done, its code is made easy to keep and to extend, which is the only aim of a clean-up.
+Once the work of CP2: Drawing more is done, its code is made easy to keep and to extend, which is the only aim of a clean-up.
 
 **Tasks:**
 
 - ✅ Keep and extend: Refactor what the checkpoint's work made tangled · delete what it made dead · settle what it left open (2026-11-11).
-  - The function that lays out a picture had grown to 1,663 lines, and every feature of CP2 went into it: it is now twelve stages in `src/layout/compute/`.
+  - The function that lays out a picture had grown to 1,663 lines, and every feature of CP2: Drawing more went into it: it is now twelve stages in `src/layout/compute/`.
   - The 3,654 lines of operations split into one file for each sort of object in `src/model/apply/`.
   - Repeated code became one helper each: an object's paint · a type by its ID · the texts of each side · a missing place and its refusal.
   - A text between the members of a group is refused as a text and no longer as a node.
   - A scan found no export that nothing imports and no unused local.
   - `bench diff` after each step changed 0 of 19 fixtures and 0 of 2,000 fuzz seeds.
   - The owner then chose a tree of the code with one file for each sort of object in each part, and each shape of a node in a file of its own.
-  - The router, the diff and the column grid split into `route/` · `diff/` with one file for each sort of object · `grid/`, and each shape of a node took a file in `src/theme/shapes/`.
+  - Three files split into folders: the router into `route/` · the diff into `diff/` with a file for each sort of object · the column grid into `grid/`.
+  - Each shape of a node took a file in `src/theme/shapes/`.
   - `bench diff` over that series with 200 fuzz seeds changed 0 of 19 fixtures and 0 of 200 seeds.
-  - The code then moved to that tree: the model in `objects/` · `apply/` · `diff/` with one file for each sort, the renderer and the command line with one file for each object, and badges, the legend, notes and texts in `layout/seat/`.
+  - The code then moved to that tree.
+    - The model keeps one file for each sort in `objects/` · `apply/` · `diff/`.
+    - The renderer and the command line keep one file for each object.
+    - The objects that seat their own text went to `layout/seat/`: badges · the legend · notes · texts.
   - `bench diff` over that series with 200 fuzz seeds again changed 0 of 19 fixtures and 0 of 200 seeds.
   - Related: decision 133 "Each part of the code keeps one file for each sort of object".
 
@@ -778,7 +799,7 @@ Once the work of CP2 is done, its code is made easy to keep and to extend, which
 
 - **Constraints**
   - [R1: Stability](GOALS.md#r1-stability): ✅ 2026-11-11, the stability tests passed.
-  - [R2: Mechanical defects](GOALS.md#r2-mechanical-defects): ✅ 2026-11-11, no picture changed, and the geometry check had found none in them the same day.
+  - [R2: Mechanical defects](GOALS.md#r2-mechanical-defects): ✅ 2026-11-11, no picture changed and the geometry check had found none in them the same day.
 
 ## CP3: Layout
 
@@ -853,7 +874,7 @@ The engine draws clean edges and labels for the places the agent gives. Drawing 
   - Next: look again now that labels sit on their edges.
   - Related: decision 066 "An edge's label sits on its edge".
 - ⬜ Seven labels off their edges: 7 of the 54 labels of the fixtures stay off their edges.
-  - F2.7.3 "Labels on edges" still lists edges that move apart for a label.
+  - F2.7.3: Labels on edges still lists edges that move apart for a label.
   - Classifying the seven costs nothing and comes before any change to the router.
 - ⬜ A label on a short run: The `resync` label of the catalog-sync-grouped fixture takes most of its run.
   - The edge shows only two short pieces past the label, and the owner finds it less natural than the others.
@@ -866,13 +887,13 @@ The engine draws clean edges and labels for the places the agent gives. Drawing 
 - ⬜ A diamond's slanted edges: An edge meets a diamond only at a corner, measured with `pnpm bench diff` before it lands.
 - ⬜ Badges off a lane's side: A step's badge keeps off a lane's side, and `step-collision` counts one that touches it.
 - ⬜ Corner marks checked: A corner mark is checked against the edges that leave its node near it.
-  - Moved from CP2.5 on 2026-11-11.
+  - Moved from CP2.5: Nodes on 2026-11-11.
   - The owner chose on 2026-11-11 that an edge meeting a corner mark refuses the write as `mark-covers`, and the agent moves the mark or the edge's side.
   - Related: decision 118 "An edge that meets a corner mark refuses the write".
 - ⬜ Return edges off a self-loop: The edges that leave and enter a node keep clear of its self-loop.
 - ⬜ Even ports: One port sits at the middle of a side and k ports at its k+1 even shares, and a try is parked on the branch `wt-centred-ports`.
   - The parked try of 2026-11-09 stands on a commit that main no longer holds, so it moves onto main before it goes on.
-  - The owner kept it in CP3.2 on 2026-11-11, after CP2 ends.
+  - The owner kept it in CP3.2: Clean edges and labels on 2026-11-11, after CP2: Drawing more ends.
   - The owner saw arrowheads far from the middle of a side and several on one side spread unevenly, on the dispatch fixture.
   - The code spreads ports evenly first and then pulls each toward the x its edge wants.
   - The features say "spread evenly" today.
@@ -945,7 +966,7 @@ The agent fixes a picture by placing nodes, so a move costs one command and show
   - A Haiku session spent its fixes on the order of a layer and could not state the whole order at once.
   - Swap · spacing · order take many nodes in one command and never pair by pair.
   - Next: redraw `pair-both-ways` · `ladder` · `two-layers-skip` with grafical's own commands, and draw as a target only what the commands cannot reach.
-  - The owner judged on 2026-11-11 that the earlier drawings of these cases, by the engine and by hand, all read badly.
+  - The owner judged on 2026-11-11 that the earlier drawings of these cases by the engine and by hand all read badly.
   - Evidence: `plan/evidence/ladder-options.png` · `plan/evidence/two-layers-skip-outside.png`.
   - Related: decision 033 "The agent states every order".
 - ✅ Moving: Every noun with a place takes `--move`, and `edge --set` sets an edge's ends (2026-11-10).
@@ -963,7 +984,7 @@ The agent fixes a picture by placing nodes, so a move costs one command and show
   - This is placement and not routing, so the cases may need a class and a number of their own.
   - An offset moves one node at a time, which is much work for a whole pyramid.
 - ⬜ Offsets: A node sits a fraction of a cell off the grid, as a placement relative to its cell.
-  - Moved from CP9.8 on 2026-11-11.
+  - Moved from CP9.8: Off the grid on 2026-11-11.
   - A spike on 2026-11-07 drew offsets across with no defect, and offsets down ran edges through nodes.
   - Offsets down wait for the router of CP9.8.
 
@@ -983,7 +1004,7 @@ The agent fixes a picture by placing nodes, so a move costs one command and show
 
 **Status:** ⬜
 
-Once the work of CP3 is done, its code is made easy to keep and to extend, which is the only aim of a clean-up.
+Once the work of CP3: Layout is done, its code is made easy to keep and to extend, which is the only aim of a clean-up.
 
 **Tasks:**
 
@@ -991,7 +1012,8 @@ Once the work of CP3 is done, its code is made easy to keep and to extend, which
 - ⬜ Type in the code as on the command line: The code says `kind` where the command line says type, in two senses: the shape a type draws and the type itself.
   - Left from CP2.9: Clean up, since it reaches many files and is safer once they are small.
 - ⬜ One context for the layout's stages: Each stage hands the next all it holds, so a value one stage writes late can go stale in the next.
-  - The column grid's builder is still one function of about 700 lines, since its closures write state they share, and it needs the same context.
+  - The column grid's builder is still one function of about 700 lines, since its closures write state they share.
+  - It needs the same context.
   - Left from CP2.9: Clean up, where the stages were split.
 
 **Exit criteria:**
@@ -1032,20 +1054,22 @@ Every object and every label takes a look of its own.
   - A break in one is refused today as `missing-glyph`, which names no character.
   - Related: decision 067 "An agent sets a label's breaks and its alignment".
 - ⬜ Bold and monospace: Part of a label may be bold or monospace.
-  - The owner wants it in CP2 or CP3, and it sits here with the rest of a label's look.
+  - The owner wanted it in CP2: Drawing more or CP3: Layout, and it sits here with the rest of a label's look.
 - ⬜ Looks for every label: The label of a node · a group · a lane marks a style as an edge's label does.
 - ⬜ Every look in a style: `<style>` holds fill · border · border-width · color · weight, and grows to every look grafical draws.
 - ⬜ Colors by hue: Every built-in stylesheet holds `red` · `amber` · `green` · `blue` · `purple` · `gray`, each drawn to read on its own ground.
   - Next: show the owner each hue on each built-in stylesheet in a picture before its values are kept.
   - Related: decision 110 "Built-in styles name colors by hue, and each stylesheet draws them its own way".
 - ⬜ Badge looks: A step's badge becomes an object of its own that follows its line's color and width.
-  - By default a solid pill in the line's color, and `badge --set` changes its shape, hollow and colors.
+  - By default a solid pill in the line's color.
+  - `badge --set` changes its shape, hollow and colors.
   - The number sits optically centred, and tabular figures cannot do it since resvg ignores them.
   - A badge of two digits is wider, so the label beside it makes room.
   - A mark's `square` and `rounded` become `box` and `round`.
   - The colored back of a text mark is called a plate in the help as in the documents.
   - Related: decision 115 "A step's badge is an object of its own on its edge" · decision 116 "Every object names its shapes with one set of words".
-- ⬜ Looks of a legend entry: A legend entry takes a fill, a border and a color of its own, and the file holds one block for each entry.
+- ⬜ Looks of a legend entry: A legend entry takes a fill, a border and a color of its own.
+  - The file holds one block for each entry.
   - The owner found the samples about right on 2026-11-11 and asked that one can be tuned, such as the pale frame of a boundary.
   - Related: decision 129 "A legend entry may take a look of its own".
 - ⬜ Marks on a group: A group carries a small mark as a node does.
@@ -1078,7 +1102,7 @@ More shapes for a node, marks taken by name and a dashed line between columns.
 **Tasks:**
 
 - ⬜ Marks by name: A mark can be taken by name.
-- ⬜ More shapes: Shapes past the eight grafical draws, such as a parallelogram, a trapezoid and a circle.
+- ⬜ More shapes: Shapes past the eight grafical draws such as a parallelogram, a trapezoid and a circle.
   - Which of them come is chosen when the work is planned.
 - ⬜ Column dividers: A dashed line between neighbouring columns, as an aid to the eye.
   - The owner asked for it on 2026-11-11, after comparing four ways to tie a column's heading to its column.
@@ -1099,7 +1123,7 @@ More shapes for a node, marks taken by name and a dashed line between columns.
 
 **Status:** ⬜
 
-Once the work of CP4 is done, its code is made easy to keep and to extend, which is the only aim of a clean-up.
+Once the work of CP4: Shapes and formats is done, its code is made easy to keep and to extend, which is the only aim of a clean-up.
 
 **Tasks:**
 
@@ -1161,10 +1185,11 @@ The harness counts which commands agents call most, which they get refused on an
 
 **Tasks:**
 
-- ⬜ Count a round's commands: A part of `pnpm bench` counts every `grafical` call in a round's transcripts by command and flag, with its refusals and the pairs of commands in a row, at no cost.
+- ⬜ Count a round's commands: A part of `pnpm bench` counts every `grafical` call in a round's transcripts by command and flag at no cost.
+  - It counts the refusals and the pairs of commands in a row too.
   - It also lists the commands and flags of the help that no call used.
 - ⬜ The first numbers: The counts of a round drawn with today's commands.
-  - The last full round, on 2026-10-18, used the old form: 434 calls led by `apply` with a batch file, `render`, `check` and `try`.
+  - The last full round on 2026-10-18 used the old form: 434 calls led by `apply` with a batch file · `render` · `check` · `try`.
   - A round with today's commands costs money, so its total goes to the owner first.
 
 **Exit criteria:**
@@ -1176,7 +1201,7 @@ The harness counts which commands agents call most, which they get refused on an
 
 **Status:** ⬜
 
-Once the work of CP5 is done, its code is made easy to keep and to extend, which is the only aim of a clean-up.
+Once the work of CP5: Knowing the picture is done, its code is made easy to keep and to extend, which is the only aim of a clean-up.
 
 **Tasks:**
 
@@ -1280,7 +1305,7 @@ The check of the core documents on 2026-11-09 left points that are not settled. 
 
 **Status:** ⬜
 
-Once the work of CP6 is done, its code is made easy to keep and to extend, which is the only aim of a clean-up.
+Once the work of CP6: Engineering is done, its code is made easy to keep and to extend, which is the only aim of a clean-up.
 
 **Tasks:**
 
@@ -1345,7 +1370,8 @@ The refusals of the private reference brief were mostly `title-blocked`. Haiku s
   - It compared the `counts` of two writes by hand to see whether crossings fell.
   - `render` writes the SVG beside the PNG though it asked for neither by name.
   - The session took 782 s on a render of 0.24 s, and where that time went is not known.
-  - Its picture has 17 crossings, and it did not widen a gap, place a label or state a side.
+  - Its picture has 17 crossings.
+  - It did not widen a gap, place a label or state a side.
   - It did not see layer labels in its picture, since a layer is not drawn.
   - It could not see the trade between width and crossings, though `--try` shows it.
   - The numbers of both runs are in `bench/results/report-2026-11-06.md`.
@@ -1468,7 +1494,7 @@ A picture of about 50 nodes that a reader can follow.
 
 **Status:** ⬜
 
-Once the work of CP7 is done, its code is made easy to keep and to extend, which is the only aim of a clean-up.
+Once the work of CP7: The hardest pictures is done, its code is made easy to keep and to extend, which is the only aim of a clean-up.
 
 **Tasks:**
 
@@ -1524,7 +1550,7 @@ grafical installed from npm.
 
 **Status:** ⬜
 
-Once the work of CP8 is done, its code is made easy to keep and to extend, which is the only aim of a clean-up.
+Once the work of CP8: Release 0.1.0 is done, its code is made easy to keep and to extend, which is the only aim of a clean-up.
 
 **Tasks:**
 
