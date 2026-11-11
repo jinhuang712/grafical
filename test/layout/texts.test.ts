@@ -13,9 +13,7 @@ import { createMeasurer } from "../../src/text/index.ts";
 import type { Measurer } from "../../src/text/types.ts";
 import { TEXT } from "../../src/theme/geometry.ts";
 import { THEMES } from "../../src/theme/themes.ts";
-import { catalogSync } from "../fixtures/catalog-sync.ts";
-import { catalogSyncGrouped } from "../fixtures/catalog-sync-grouped.ts";
-import { nested } from "../fixtures/nested.ts";
+import { catalogSync, catalogSyncGrouped, nested } from "../fixtures/diagrams.ts";
 import { d10 } from "./stability.ts";
 
 let m: Measurer;

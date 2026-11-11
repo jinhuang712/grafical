@@ -15,7 +15,7 @@ import { OP_KEYS } from "../../src/model/issues.ts";
 import { EDGE_KINDS } from "../../src/model/objects/edge.ts";
 import { NODE_KINDS } from "../../src/model/objects/node.ts";
 import { OP_NAMES } from "../../src/model/ops.ts";
-import { edgeLooks } from "../fixtures/edge-looks.ts";
+import { edgeLooks } from "../fixtures/diagrams.ts";
 import { typed } from "./argv.ts";
 
 // Each page runs the real command line.

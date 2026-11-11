@@ -10,7 +10,7 @@ import type { DiagramNode } from "../../src/model/objects/node.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import type { Measurer } from "../../src/text/types.ts";
 import { MARK, MARK_STEP } from "../../src/theme/geometry.ts";
-import { tiny } from "../fixtures/tiny.ts";
+import { tiny } from "../fixtures/diagrams.ts";
 
 let m: Measurer;
 beforeAll(async () => {

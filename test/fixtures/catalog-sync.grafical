@@ -1,0 +1,738 @@
+<diagram> {
+  format: 1
+  title: "catalog-sync and catalog-api"
+}
+
+<layer> upstream {
+}
+
+<layer> topics {
+}
+
+<layer> entry {
+}
+
+<layer> kafka {
+}
+
+<layer> processing {
+}
+
+<layer> stores {
+}
+
+<order> layers {
+  of: @diagram
+  axis: down
+  items:
+    @upstream
+    @topics
+    @entry
+    @kafka
+    @processing
+    @stores
+}
+
+<order> upstream-order {
+  of: @upstream
+  axis: across
+  items:
+    @operators
+    @inventory
+    @pricing
+    @merchant
+    @promotions
+    @storefront
+}
+
+<order> topics-order {
+  of: @topics
+  axis: across
+  items:
+    @goods_topics
+    @ticket_topics
+    @upstream_change
+}
+
+<order> entry-order {
+  of: @entry
+  axis: across
+  items:
+    @admin
+    @relay
+    @grpc
+    @http
+}
+
+<order> kafka-order {
+  of: @kafka
+  axis: across
+  items:
+    @goods_v1
+    @retry_v1
+    @tickets_v1
+}
+
+<order> processing-order {
+  of: @processing
+  axis: across
+  items:
+    @full_load
+    @goods_pipe
+    @retry_runner
+    @tickets_pipe
+    @api_service
+}
+
+<order> stores-order {
+  of: @stores
+  axis: across
+  items:
+    @auth
+    @mongo_control
+    @redis
+    @geo
+    @postgres
+    @mongo_catalog
+    @i18n
+    @mongo_inventory
+    @campaign
+}
+
+<node> operators {
+  type: @actor
+  text: "operators"
+  sublabel: "ops, resync"
+  layer: @upstream
+  size: s
+}
+
+<node> inventory {
+  type: @external
+  text: "inventory-svc"
+  layer: @upstream
+  size: s
+}
+
+<node> pricing {
+  type: @external
+  text: "pricing-svc"
+  layer: @upstream
+  size: s
+}
+
+<node> merchant {
+  type: @external
+  text: "merchant-portal"
+  layer: @upstream
+  size: m
+}
+
+<node> promotions {
+  type: @actor
+  text: "promotions"
+  sublabel: "snapshots"
+  layer: @upstream
+  size: s
+}
+
+<node> storefront {
+  type: @actor
+  text: "storefront"
+  layer: @upstream
+  size: s
+}
+
+<node> goods_topics {
+  type: @queue
+  text: "goods change topics"
+  sublabel: "Item, Variant, Offer"
+  layer: @topics
+  size: l
+}
+
+<node> ticket_topics {
+  type: @queue
+  text: "ticket topics"
+  sublabel: "SearchIndex, listing"
+  layer: @topics
+  size: m
+}
+
+<node> upstream_change {
+  type: @queue
+  text: "UpstreamChangeTopic"
+  sublabel: "name not final"
+  layer: @topics
+  size: l
+}
+
+<node> admin {
+  type: @service
+  text: "admin HTTP"
+  sublabel: "sync :7102"
+  layer: @entry
+  size: m
+}
+
+<node> relay {
+  type: @service
+  text: "catalog-relay"
+  sublabel: "tier 1, :7101"
+  layer: @entry
+  size: m
+  style: @emphasis
+}
+
+<node> grpc {
+  type: @service
+  text: "CatalogApiService"
+  sublabel: "gRPC :7190"
+  layer: @entry
+  align: @promotions
+  size: m
+}
+
+<node> http {
+  type: @service
+  text: "catalog-api HTTP"
+  sublabel: ":8080"
+  layer: @entry
+  size: m
+}
+
+<node> goods_v1 {
+  type: @queue
+  text: "catalog_goods_v1"
+  layer: @kafka
+  size: m
+}
+
+<node> retry_v1 {
+  type: @queue
+  text: "catalog_retry_v1"
+  layer: @kafka
+  size: m
+}
+
+<node> tickets_v1 {
+  type: @queue
+  text: "catalog_tickets_v1"
+  layer: @kafka
+  size: m
+}
+
+<node> full_load {
+  type: @service
+  text: "full-load job"
+  sublabel: "external trigger"
+  layer: @processing
+  size: m
+}
+
+<node> goods_pipe {
+  type: @service
+  text: "goods pipeline"
+  sublabel: "line 10"
+  layer: @processing
+  align: @goods_v1
+  size: m
+}
+
+<node> retry_runner {
+  type: @service
+  text: "retry runner"
+  layer: @processing
+  size: m
+}
+
+<node> tickets_pipe {
+  type: @service
+  text: "tickets pipeline"
+  sublabel: "line 20"
+  layer: @processing
+  size: m
+}
+
+<node> api_service {
+  type: @service
+  text: "catalog-api service"
+  sublabel: "assembly"
+  layer: @processing
+  size: l
+  style: @emphasis
+}
+
+<node> auth {
+  type: @external
+  text: "auth-svc"
+  layer: @stores
+  size: s
+}
+
+<node> mongo_control {
+  type: @store
+  text: "Mongo control"
+  sublabel: "dlq, retry, jobs"
+  layer: @stores
+  size: m
+}
+
+<node> redis {
+  type: @store
+  text: "Redis"
+  sublabel: "name cache"
+  layer: @stores
+  size: s
+}
+
+<node> geo {
+  type: @external
+  text: "geo-svc"
+  layer: @stores
+  size: s
+}
+
+<node> postgres {
+  type: @store
+  text: "Postgres replicas"
+  sublabel: "read-only"
+  layer: @stores
+  size: m
+}
+
+<node> mongo_catalog {
+  type: @store
+  text: "MongoDB catalog"
+  sublabel: "goods_*, ticket_*"
+  layer: @stores
+  size: l
+}
+
+<node> i18n {
+  type: @external
+  text: "i18n-svc"
+  layer: @stores
+  size: s
+}
+
+<node> mongo_inventory {
+  type: @store
+  text: "Mongo inventory"
+  sublabel: "stock"
+  layer: @stores
+  size: m
+}
+
+<node> campaign {
+  type: @external
+  text: "campaign-svc"
+  layer: @stores
+  size: s
+}
+
+<edge> inventory-goods_topics {
+  from: @inventory
+  to: @goods_topics
+  type: @async
+}
+
+<edge> pricing-goods_topics {
+  from: @pricing
+  to: @goods_topics
+  type: @async
+}
+
+<edge> merchant-goods_topics {
+  from: @merchant
+  to: @goods_topics
+  type: @async
+}
+
+<edge> goods_topics-relay {
+  from: @goods_topics
+  to: @relay
+  type: @async
+}
+
+<edge> ticket_topics-relay {
+  from: @ticket_topics
+  to: @relay
+  type: @async
+}
+
+<edge> upstream_change-relay {
+  from: @upstream_change
+  to: @relay
+  type: @async
+}
+
+<edge> operators-admin {
+  from: @operators
+  to: @admin
+  type: @call
+}
+
+<edge> promotions-grpc {
+  from: @promotions
+  to: @grpc
+  type: @call
+}
+
+<edge> storefront-grpc {
+  from: @storefront
+  to: @grpc
+  type: @call
+}
+
+<edge> storefront-http {
+  from: @storefront
+  to: @http
+  type: @call
+}
+
+<edge> relay-goods_v1 {
+  from: @relay
+  to: @goods_v1
+  type: @async
+}
+
+<edge> relay-tickets_v1 {
+  from: @relay
+  to: @tickets_v1
+  type: @async
+}
+
+<edge> admin-auth {
+  from: @admin
+  to: @auth
+  type: @call
+}
+
+<edge> admin-goods_v1 {
+  from: @admin
+  to: @goods_v1
+  type: @async
+}
+
+<edge> admin-full_load {
+  from: @admin
+  to: @full_load
+  type: @call
+}
+
+<edge> admin-mongo_control {
+  from: @admin
+  to: @mongo_control
+  type: @data
+}
+
+<edge> goods_v1-goods_pipe {
+  from: @goods_v1
+  to: @goods_pipe
+  type: @async
+}
+
+<edge> tickets_v1-tickets_pipe {
+  from: @tickets_v1
+  to: @tickets_pipe
+  type: @async
+}
+
+<edge> goods_pipe-goods_v1 {
+  from: @goods_pipe
+  to: @goods_v1
+  type: @async
+}
+
+<edge> goods_pipe-retry_v1 {
+  from: @goods_pipe
+  to: @retry_v1
+  type: @async
+}
+
+<edge> tickets_pipe-retry_v1 {
+  from: @tickets_pipe
+  to: @retry_v1
+  type: @async
+}
+
+<edge> retry_v1-retry_runner {
+  from: @retry_v1
+  to: @retry_runner
+  type: @async
+}
+
+<edge> retry_runner-goods_v1 {
+  from: @retry_runner
+  to: @goods_v1
+  type: @async
+}
+
+<edge> retry_runner-tickets_v1 {
+  from: @retry_runner
+  to: @tickets_v1
+  type: @async
+}
+
+<edge> retry_runner-mongo_control {
+  from: @retry_runner
+  to: @mongo_control
+  type: @data
+}
+
+<edge> full_load-postgres {
+  from: @full_load
+  to: @postgres
+  type: @data
+}
+
+<edge> full_load-goods_v1 {
+  from: @full_load
+  to: @goods_v1
+  type: @async
+}
+
+<edge> full_load-mongo_control {
+  from: @full_load
+  to: @mongo_control
+  type: @data
+}
+
+<edge> goods_pipe-postgres {
+  from: @goods_pipe
+  to: @postgres
+  type: @data
+}
+
+<edge> goods_pipe-redis {
+  from: @goods_pipe
+  to: @redis
+  type: @data
+}
+
+<edge> goods_pipe-geo {
+  from: @goods_pipe
+  to: @geo
+  type: @call
+}
+
+<edge> goods_pipe-i18n {
+  from: @goods_pipe
+  to: @i18n
+  type: @call
+}
+
+<edge> goods_pipe-mongo_catalog {
+  from: @goods_pipe
+  to: @mongo_catalog
+  type: @data
+}
+
+<edge> tickets_pipe-postgres {
+  from: @tickets_pipe
+  to: @postgres
+  type: @data
+}
+
+<edge> tickets_pipe-mongo_catalog {
+  from: @tickets_pipe
+  to: @mongo_catalog
+  type: @data
+}
+
+<edge> grpc-api_service {
+  from: @grpc
+  to: @api_service
+  type: @call
+}
+
+<edge> http-api_service {
+  from: @http
+  to: @api_service
+  type: @call
+}
+
+<edge> api_service-mongo_catalog {
+  from: @api_service
+  to: @mongo_catalog
+  type: @data
+}
+
+<edge> api_service-mongo_inventory {
+  from: @api_service
+  to: @mongo_inventory
+  type: @data
+}
+
+<edge> api_service-campaign {
+  from: @api_service
+  to: @campaign
+  type: @call
+}
+
+<edge> api_service-i18n {
+  from: @api_service
+  to: @i18n
+  type: @call
+}
+
+<label> upstream-label {
+  on: @upstream
+  text: "Upstream and callers"
+}
+
+<label> topics-label {
+  on: @topics
+  text: "Upstream topics"
+}
+
+<label> entry-label {
+  on: @entry
+  text: "Entry points"
+}
+
+<label> kafka-label {
+  on: @kafka
+  text: "Kafka"
+}
+
+<label> processing-label {
+  on: @processing
+  text: "Processing"
+}
+
+<label> stores-label {
+  on: @stores
+  text: "Stores and dependencies"
+}
+
+<label> inventory-goods_topics-label {
+  on: @inventory-goods_topics
+  text: "publish"
+}
+
+<label> goods_topics-relay-label {
+  on: @goods_topics-relay
+  text: "consume"
+}
+
+<label> operators-admin-label {
+  on: @operators-admin
+  text: "resync, ops"
+}
+
+<label> promotions-grpc-label {
+  on: @promotions-grpc
+  text: "snapshots"
+}
+
+<label> storefront-http-label {
+  on: @storefront-http
+  text: "GET"
+}
+
+<label> relay-goods_v1-label {
+  on: @relay-goods_v1
+  text: "line:id"
+}
+
+<label> admin-auth-label {
+  on: @admin-auth
+  text: "auth check"
+}
+
+<label> admin-goods_v1-label {
+  on: @admin-goods_v1
+  text: "resync"
+}
+
+<label> admin-full_load-label {
+  on: @admin-full_load
+  text: "run"
+}
+
+<label> admin-mongo_control-label {
+  on: @admin-mongo_control
+  text: "dlq ops"
+}
+
+<label> goods_v1-goods_pipe-label {
+  on: @goods_v1-goods_pipe
+  text: "consume"
+}
+
+<label> tickets_v1-tickets_pipe-label {
+  on: @tickets_v1-tickets_pipe
+  text: "consume"
+}
+
+<label> goods_pipe-goods_v1-label {
+  on: @goods_pipe-goods_v1
+  text: "fanout"
+}
+
+<label> goods_pipe-retry_v1-label {
+  on: @goods_pipe-retry_v1
+  text: "failed"
+}
+
+<label> retry_runner-goods_v1-label {
+  on: @retry_runner-goods_v1
+  text: "redrive"
+}
+
+<label> retry_runner-mongo_control-label {
+  on: @retry_runner-mongo_control
+  text: "dlq after 5"
+}
+
+<label> full_load-postgres-label {
+  on: @full_load-postgres
+  text: "scan"
+}
+
+<label> full_load-goods_v1-label {
+  on: @full_load-goods_v1
+  text: "seed"
+}
+
+<label> full_load-mongo_control-label {
+  on: @full_load-mongo_control
+  text: "job state"
+}
+
+<label> goods_pipe-postgres-label {
+  on: @goods_pipe-postgres
+  text: "fetch"
+}
+
+<label> goods_pipe-geo-label {
+  on: @goods_pipe-geo
+  text: "regions"
+}
+
+<label> goods_pipe-mongo_catalog-label {
+  on: @goods_pipe-mongo_catalog
+  text: "persist"
+}
+
+<label> api_service-mongo_catalog-label {
+  on: @api_service-mongo_catalog
+  text: "Find"
+}
+
+<label> api_service-mongo_inventory-label {
+  on: @api_service-mongo_inventory
+  text: "stock"
+}
+
+<label> api_service-campaign-label {
+  on: @api_service-campaign
+  text: "tags"
+}
+
+<label> api_service-i18n-label {
+  on: @api_service-i18n
+  text: "text"
+}

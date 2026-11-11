@@ -1,0 +1,245 @@
+<diagram> {
+  format: 1
+  title: "Checkout request"
+  subtitle: "One order, from the shopper's click to the saved order."
+}
+
+<layer> row-users {
+}
+
+<layer> row-entry {
+}
+
+<layer> row-core {
+}
+
+<layer> row-data {
+}
+
+<group> shop {
+}
+
+<group> pay {
+}
+
+<order> layers {
+  of: @diagram
+  axis: down
+  items:
+    @row-users
+    @row-entry
+    @row-core
+    @row-data
+}
+
+<order> row-users-order {
+  of: @row-users
+  axis: across
+  items:
+    @shopper
+}
+
+<order> row-entry-order {
+  of: @row-entry
+  axis: across
+  items:
+    @gateway
+}
+
+<order> row-core-order {
+  of: @row-core
+  axis: across
+  items:
+    @checkout
+    @payments
+}
+
+<order> row-data-order {
+  of: @row-data
+  axis: across
+  items:
+    @orders
+    @events
+    @card
+}
+
+<node> shopper {
+  type: @actor
+  text: "shopper"
+  layer: @row-users
+  size: m
+}
+
+<node> gateway {
+  type: @service
+  text: "API gateway"
+  layer: @row-entry
+  size: m
+}
+
+<node> checkout {
+  type: @service
+  text: "checkout"
+  layer: @row-core
+  group: @shop
+  size: m
+}
+
+<node> payments {
+  type: @service
+  text: "payments"
+  layer: @row-core
+  group: @pay
+  size: m
+}
+
+<node> orders {
+  type: @store
+  text: "orders db"
+  layer: @row-data
+  group: @shop
+  size: m
+}
+
+<node> events {
+  type: @queue
+  text: "order events"
+  layer: @row-data
+  group: @shop
+  size: m
+}
+
+<node> card {
+  type: @external
+  text: "card network"
+  layer: @row-data
+  size: m
+}
+
+<edge> shopper-gateway {
+  from: @shopper
+  to: @gateway
+  type: @call
+  number: 1
+}
+
+<edge> gateway-checkout {
+  from: @gateway
+  to: @checkout
+  type: @call
+  number: 2
+}
+
+<edge> checkout-payments {
+  from: @checkout
+  to: @payments
+  type: @call
+  number: 3
+}
+
+<edge> payments-card {
+  from: @payments
+  to: @card
+  type: @call
+  both: true
+  number: 4
+}
+
+<edge> payments-checkout {
+  from: @payments
+  to: @checkout
+  type: @async
+  number: 5
+}
+
+<edge> checkout-orders {
+  from: @checkout
+  to: @orders
+  type: @data
+  number: 6
+}
+
+<edge> checkout-events {
+  from: @checkout
+  to: @events
+  type: @async
+  number: 7
+}
+
+<edge> events-pay {
+  from: @events
+  to: @pay
+  type: @async
+  number: 8
+}
+
+<edge> gateway-payments {
+  from: @gateway
+  to: @payments
+  type: @optional
+}
+
+<label> row-users-label {
+  on: @row-users
+  text: "Users"
+}
+
+<label> row-entry-label {
+  on: @row-entry
+  text: "Entry"
+}
+
+<label> row-core-label {
+  on: @row-core
+  text: "Core"
+}
+
+<label> row-data-label {
+  on: @row-data
+  text: "Data"
+}
+
+<label> shop-label {
+  on: @shop
+  text: "shop"
+}
+
+<label> pay-label {
+  on: @pay
+  text: "payments"
+}
+
+<label> shopper-gateway-label {
+  on: @shopper-gateway
+  text: "POST /checkout"
+}
+
+<label> checkout-payments-label {
+  on: @checkout-payments
+  text: "charge"
+}
+
+<label> payments-card-label {
+  on: @payments-card
+  text: "authorize"
+}
+
+<label> payments-checkout-label {
+  on: @payments-checkout
+  text: "approved"
+}
+
+<label> checkout-orders-label {
+  on: @checkout-orders
+  text: "save"
+}
+
+<label> checkout-events-label {
+  on: @checkout-events
+  text: "order-placed"
+}
+
+<label> gateway-payments-label {
+  on: @gateway-payments
+  text: "health"
+}

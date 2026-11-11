@@ -1,0 +1,243 @@
+<diagram> {
+  format: 1
+  title: "Refund request"
+}
+
+<layer> begin {
+}
+
+<layer> intake {
+}
+
+<layer> check {
+}
+
+<layer> rule {
+}
+
+<layer> act {
+}
+
+<layer> close {
+}
+
+<order> layers {
+  of: @diagram
+  axis: down
+  items:
+    @begin
+    @intake
+    @check
+    @rule
+    @act
+    @close
+}
+
+<order> begin-order {
+  of: @begin
+  axis: across
+  items:
+    @start
+}
+
+<order> intake-order {
+  of: @intake
+  axis: across
+  items:
+    @form
+}
+
+<order> check-order {
+  of: @check
+  axis: across
+  items:
+    @complete
+    @ask
+}
+
+<order> rule-order {
+  of: @rule
+  axis: across
+  items:
+    @within
+}
+
+<order> act-order {
+  of: @act
+  axis: across
+  items:
+    @refund
+    @decline
+}
+
+<order> close-order {
+  of: @close
+  axis: across
+  items:
+    @end
+}
+
+<node> start {
+  type: @terminal
+  text: "Start"
+  layer: @begin
+  size: m
+}
+
+<node> form {
+  type: @service
+  text: "Read the request"
+  layer: @intake
+  size: m
+}
+
+<node> complete {
+  type: @decision
+  text: "Details complete?"
+  layer: @check
+  size: l
+}
+
+<node> ask {
+  type: @service
+  text: "Ask for details"
+  layer: @check
+  size: m
+}
+
+<node> within {
+  type: @decision
+  text: "Within 30 days?"
+  layer: @rule
+  size: l
+}
+
+<node> refund {
+  type: @service
+  text: "Issue refund"
+  layer: @act
+  size: m
+}
+
+<node> decline {
+  type: @service
+  text: "Decline"
+  layer: @act
+  size: m
+}
+
+<node> end {
+  type: @terminal
+  text: "End"
+  layer: @close
+  size: m
+}
+
+<edge> start-form {
+  from: @start
+  to: @form
+  type: @call
+}
+
+<edge> form-complete {
+  from: @form
+  to: @complete
+  type: @call
+}
+
+<edge> complete-ask {
+  from: @complete
+  to: @ask
+  type: @call
+}
+
+<edge> ask-form {
+  from: @ask
+  to: @form
+  type: @call
+}
+
+<edge> complete-within {
+  from: @complete
+  to: @within
+  type: @call
+}
+
+<edge> within-refund {
+  from: @within
+  to: @refund
+  type: @call
+}
+
+<edge> within-decline {
+  from: @within
+  to: @decline
+  type: @call
+}
+
+<edge> refund-end {
+  from: @refund
+  to: @end
+  type: @call
+}
+
+<edge> decline-end {
+  from: @decline
+  to: @end
+  type: @call
+}
+
+<label> begin-label {
+  on: @begin
+  text: "Begin"
+}
+
+<label> intake-label {
+  on: @intake
+  text: "Intake"
+}
+
+<label> check-label {
+  on: @check
+  text: "Check"
+}
+
+<label> rule-label {
+  on: @rule
+  text: "Rule"
+}
+
+<label> act-label {
+  on: @act
+  text: "Act"
+}
+
+<label> close-label {
+  on: @close
+  text: "Close"
+}
+
+<label> complete-ask-label {
+  on: @complete-ask
+  text: "no"
+}
+
+<label> complete-within-label {
+  on: @complete-within
+  text: "yes"
+}
+
+<label> within-refund-label {
+  on: @within-refund
+  text: "yes"
+}
+
+<label> within-decline-label {
+  on: @within-decline
+  text: "no"
+}
+
+<legend> {
+  types:
+    @call "next step"
+}

@@ -18,7 +18,7 @@ import {
 import { renderSvg } from "../../src/render/svg.ts";
 import type { Rect, Scene } from "../../src/scene.ts";
 import { createStubMeasurer } from "../../src/text/stub.ts";
-import { catalogSyncGrouped } from "../fixtures/catalog-sync-grouped.ts";
+import { catalogSyncGrouped } from "../fixtures/diagrams.ts";
 
 const m = createStubMeasurer();
 

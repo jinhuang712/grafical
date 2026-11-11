@@ -10,15 +10,18 @@ import type { SceneBadge, SceneEdge } from "../../src/scene.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import type { Measurer } from "../../src/text/types.ts";
 import { STEP } from "../../src/theme/geometry.ts";
-import { catalogSync } from "../fixtures/catalog-sync.ts";
-import { catalogSyncGrouped } from "../fixtures/catalog-sync-grouped.ts";
-import { dense } from "../fixtures/dense.ts";
-import { edgeLooks } from "../fixtures/edge-looks.ts";
-import { flowchart } from "../fixtures/flowchart.ts";
-import { lanesColumns, lanesLayers } from "../fixtures/lanes.ts";
-import { nested } from "../fixtures/nested.ts";
-import { stateMachine } from "../fixtures/state-machine.ts";
-import { steps } from "../fixtures/steps.ts";
+import {
+  catalogSync,
+  catalogSyncGrouped,
+  dense,
+  edgeLooks,
+  flowchart,
+  lanesColumns,
+  lanesLayers,
+  nested,
+  stateMachine,
+  steps,
+} from "../fixtures/diagrams.ts";
 
 let m: Measurer;
 beforeAll(async () => {

@@ -11,7 +11,7 @@ import type { Rect } from "../../src/scene.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import type { Measurer } from "../../src/text/types.ts";
 import { NOTE } from "../../src/theme/geometry.ts";
-import { catalogSyncGrouped as fx } from "../fixtures/catalog-sync-grouped.ts";
+import { catalogSyncGrouped as fx } from "../fixtures/diagrams.ts";
 import { generate } from "../fuzz/gen.ts";
 
 let m: Measurer;

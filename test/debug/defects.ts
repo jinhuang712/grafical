@@ -2,10 +2,7 @@
 
 import { layout } from "../../src/layout/index.ts";
 import { createStubMeasurer } from "../../src/text/stub.ts";
-import { catalogSync } from "../fixtures/catalog-sync.ts";
-import { dense } from "../fixtures/dense.ts";
-import { edgeCases } from "../fixtures/edge-cases.ts";
-import { tiny } from "../fixtures/tiny.ts";
+import { catalogSync, dense, edgeCases, tiny } from "../fixtures/diagrams.ts";
 import { defects, mechanical } from "../layout/checks.ts";
 
 const m = createStubMeasurer();

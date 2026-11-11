@@ -5,11 +5,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { layout, routeStats } from "../../src/layout/index.ts";
 import { createStubMeasurer } from "../../src/text/stub.ts";
-import { catalogSync } from "../fixtures/catalog-sync.ts";
-import { catalogSyncGrouped } from "../fixtures/catalog-sync-grouped.ts";
-import { dense } from "../fixtures/dense.ts";
-import { edgeCases } from "../fixtures/edge-cases.ts";
-import { tiny } from "../fixtures/tiny.ts";
+import { catalogSync, catalogSyncGrouped, dense, edgeCases, tiny } from "../fixtures/diagrams.ts";
 import { debugPng, debugSvg } from "./svg.ts";
 
 const out = join(import.meta.dirname, "..", "..", ".out", "layout");

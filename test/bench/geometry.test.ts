@@ -5,14 +5,17 @@ import type { Diagram } from "../../src/model/objects/diagram.ts";
 import { renderSvg } from "../../src/render/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import type { Measurer } from "../../src/text/types.ts";
-import { catalogSync } from "../fixtures/catalog-sync.ts";
-import { catalogSyncGrouped } from "../fixtures/catalog-sync-grouped.ts";
-import { dense } from "../fixtures/dense.ts";
-import { edgeLooks } from "../fixtures/edge-looks.ts";
-import { flowchart } from "../fixtures/flowchart.ts";
-import { lanesColumns, lanesLayers } from "../fixtures/lanes.ts";
-import { stateMachine } from "../fixtures/state-machine.ts";
-import { tiny } from "../fixtures/tiny.ts";
+import {
+  catalogSync,
+  catalogSyncGrouped,
+  dense,
+  edgeLooks,
+  flowchart,
+  lanesColumns,
+  lanesLayers,
+  stateMachine,
+  tiny,
+} from "../fixtures/diagrams.ts";
 import { generate } from "../fuzz/gen.ts";
 
 // Lays out many random diagrams: slower CI machines need more than the default 5 s.

@@ -4,7 +4,7 @@
 import { layout, routeStats } from "../../src/layout/index.ts";
 import type { Diagram } from "../../src/model/objects/diagram.ts";
 import { createStubMeasurer } from "../../src/text/stub.ts";
-import { catalogSync } from "../fixtures/catalog-sync.ts";
+import { catalogSync } from "../fixtures/diagrams.ts";
 import { defects, mechanical } from "../layout/checks.ts";
 
 const spikeOrders: Record<string, string[]> = {

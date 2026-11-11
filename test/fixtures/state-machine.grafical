@@ -1,0 +1,219 @@
+<diagram> {
+  format: 1
+  title: "Order states"
+}
+
+<layer> begin {
+}
+
+<layer> new {
+}
+
+<layer> work {
+}
+
+<layer> out {
+}
+
+<layer> close {
+}
+
+<order> layers {
+  of: @diagram
+  axis: down
+  items:
+    @begin
+    @new
+    @work
+    @out
+    @close
+}
+
+<order> begin-order {
+  of: @begin
+  axis: across
+  items:
+    @start
+}
+
+<order> new-order {
+  of: @new
+  axis: across
+  items:
+    @placed
+}
+
+<order> work-order {
+  of: @work
+  axis: across
+  items:
+    @paid
+    @held
+}
+
+<order> out-order {
+  of: @out
+  axis: across
+  items:
+    @shipped
+    @cancelled
+}
+
+<order> close-order {
+  of: @close
+  axis: across
+  items:
+    @end
+}
+
+<node> start {
+  type: @initial
+  text: "start"
+  layer: @begin
+  size: m
+}
+
+<node> placed {
+  type: @state
+  text: "Placed"
+  layer: @new
+  size: m
+}
+
+<node> paid {
+  type: @state
+  text: "Paid"
+  layer: @work
+  size: m
+}
+
+<node> held {
+  type: @state
+  text: "On hold"
+  layer: @work
+  size: m
+}
+
+<node> shipped {
+  type: @state
+  text: "Shipped"
+  layer: @out
+  size: m
+}
+
+<node> cancelled {
+  type: @state
+  text: "Cancelled"
+  layer: @out
+  size: m
+}
+
+<node> end {
+  type: @final
+  text: "end"
+  layer: @close
+  size: m
+}
+
+<edge> start-placed {
+  from: @start
+  to: @placed
+  type: @call
+}
+
+<edge> placed-paid {
+  from: @placed
+  to: @paid
+  type: @call
+}
+
+<edge> placed-cancelled {
+  from: @placed
+  to: @cancelled
+  type: @call
+}
+
+<edge> paid-held {
+  from: @paid
+  to: @held
+  type: @call
+}
+
+<edge> held-paid {
+  from: @held
+  to: @paid
+  type: @call
+}
+
+<edge> paid-shipped {
+  from: @paid
+  to: @shipped
+  type: @call
+}
+
+<edge> shipped-end {
+  from: @shipped
+  to: @end
+  type: @call
+}
+
+<edge> cancelled-end {
+  from: @cancelled
+  to: @end
+  type: @call
+}
+
+<label> begin-label {
+  on: @begin
+  text: "Begin"
+}
+
+<label> new-label {
+  on: @new
+  text: "New"
+}
+
+<label> work-label {
+  on: @work
+  text: "Work"
+}
+
+<label> out-label {
+  on: @out
+  text: "Out"
+}
+
+<label> close-label {
+  on: @close
+  text: "Close"
+}
+
+<label> placed-paid-label {
+  on: @placed-paid
+  text: "pay"
+}
+
+<label> placed-cancelled-label {
+  on: @placed-cancelled
+  text: "cancel"
+}
+
+<label> paid-held-label {
+  on: @paid-held
+  text: "hold"
+}
+
+<label> held-paid-label {
+  on: @held-paid
+  text: "release"
+}
+
+<label> paid-shipped-label {
+  on: @paid-shipped
+  text: "ship"
+}
+
+<legend> {
+  types:
+    @call "transition"
+}

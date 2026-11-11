@@ -21,7 +21,7 @@ import {
   type Theme,
   unknownWeights,
 } from "../../src/theme/themes.ts";
-import { catalogSyncGrouped as fx } from "../fixtures/catalog-sync-grouped.ts";
+import { catalogSyncGrouped as fx } from "../fixtures/diagrams.ts";
 
 let m: Measurer;
 beforeAll(async () => {

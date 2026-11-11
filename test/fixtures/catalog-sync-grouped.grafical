@@ -1,0 +1,372 @@
+<diagram> {
+  format: 1
+  title: "catalog-sync and catalog-api"
+  subtitle: "Two Go services coupled only by the shared MongoDB catalog database."
+  caption: "Not shown: the retry runner and its DLQ, full-load jobs, Redis and auth-svc."
+}
+
+<layer> sources {
+}
+
+<layer> entry {
+}
+
+<layer> topics {
+}
+
+<layer> work {
+}
+
+<layer> deps {
+}
+
+<group> catalog-sync {
+}
+
+<group> catalog-api {
+}
+
+<order> layers {
+  of: @diagram
+  axis: down
+  items:
+    @sources
+    @entry
+    @topics
+    @work
+    @deps
+}
+
+<order> sources-order {
+  of: @sources
+  axis: across
+  items:
+    @upstream
+    @callers
+}
+
+<order> entry-order {
+  of: @entry
+  axis: across
+  items:
+    @admin
+    @relay
+}
+
+<order> topics-order {
+  of: @topics
+  axis: across
+  items:
+    @retry
+    @line_topics
+    @handlers
+}
+
+<order> work-order {
+  of: @work
+  axis: across
+  items:
+    @pipelines
+    @mongo
+    @service
+}
+
+<order> deps-order {
+  of: @deps
+  axis: across
+  items:
+    @geo
+    @postgres
+    @i18n
+    @inventory
+    @campaign
+}
+
+<node> upstream {
+  type: @queue
+  text: "upstream topics"
+  sublabel: "6 broker topics"
+  layer: @sources
+  size: m
+}
+
+<node> callers {
+  type: @actor
+  text: "API callers"
+  sublabel: "storefront, promotions"
+  layer: @sources
+  size: m
+}
+
+<node> admin {
+  type: @service
+  text: "admin HTTP"
+  sublabel: ":7102, operators"
+  layer: @entry
+  group: @catalog-sync
+  size: m
+}
+
+<node> relay {
+  type: @service
+  text: "catalog-relay"
+  sublabel: "tier 1, :7101"
+  layer: @entry
+  group: @catalog-sync
+  size: m
+}
+
+<node> retry {
+  type: @queue
+  text: "catalog_retry_v1"
+  sublabel: "re-sent when due"
+  layer: @topics
+  group: @catalog-sync
+  size: m
+}
+
+<node> line_topics {
+  type: @queue
+  text: "line topics"
+  sublabel: "goods_v1, tickets_v1"
+  layer: @topics
+  group: @catalog-sync
+  size: m
+}
+
+<node> handlers {
+  type: @service
+  text: "API handlers"
+  sublabel: "gRPC, HTTP, no auth"
+  layer: @topics
+  group: @catalog-api
+  size: m
+}
+
+<node> pipelines {
+  type: @service
+  text: "line pipelines"
+  sublabel: "goods 10, tickets 20"
+  layer: @work
+  group: @catalog-sync
+  size: m
+}
+
+<node> mongo {
+  type: @store
+  text: "MongoDB catalog"
+  sublabel: "goods_*, ticket_*"
+  layer: @work
+  size: m
+  style: @emphasis
+}
+
+<node> service {
+  type: @service
+  text: "service, repo"
+  sublabel: "assemble, Find only"
+  layer: @work
+  group: @catalog-api
+  size: m
+}
+
+<node> geo {
+  type: @external
+  text: "geo-svc"
+  sublabel: "region tree"
+  layer: @deps
+  size: m
+}
+
+<node> postgres {
+  type: @store
+  text: "Postgres replicas"
+  sublabel: "goods, tickets"
+  layer: @deps
+  size: m
+}
+
+<node> i18n {
+  type: @external
+  text: "i18n-svc"
+  sublabel: "translated text"
+  layer: @deps
+  size: m
+}
+
+<node> inventory {
+  type: @store
+  text: "inventory"
+  sublabel: "MongoDB, stock"
+  layer: @deps
+  size: m
+}
+
+<node> campaign {
+  type: @external
+  text: "campaign-svc"
+  sublabel: "campaign tags"
+  layer: @deps
+  size: m
+}
+
+<edge> upstream-relay {
+  from: @upstream
+  to: @relay
+  type: @async
+}
+
+<edge> relay-line_topics {
+  from: @relay
+  to: @line_topics
+  type: @async
+}
+
+<edge> line_topics-pipelines {
+  from: @line_topics
+  to: @pipelines
+  type: @async
+}
+
+<edge> callers-handlers {
+  from: @callers
+  to: @handlers
+  type: @call
+}
+
+<edge> handlers-service {
+  from: @handlers
+  to: @service
+  type: @call
+}
+
+<edge> admin-line_topics {
+  from: @admin
+  to: @line_topics
+  type: @async
+}
+
+<edge> pipelines-retry {
+  from: @pipelines
+  to: @retry
+  type: @async
+}
+
+<edge> retry-line_topics {
+  from: @retry
+  to: @line_topics
+  type: @async
+}
+
+<edge> pipelines-mongo {
+  from: @pipelines
+  to: @mongo
+  type: @call
+}
+
+<edge> service-mongo {
+  from: @service
+  to: @mongo
+  type: @call
+}
+
+<edge> pipelines-postgres {
+  from: @pipelines
+  to: @postgres
+  type: @call
+}
+
+<edge> pipelines-geo {
+  from: @pipelines
+  to: @geo
+  type: @call
+}
+
+<edge> pipelines-i18n {
+  from: @pipelines
+  to: @i18n
+  type: @call
+}
+
+<edge> service-inventory {
+  from: @service
+  to: @inventory
+  type: @call
+}
+
+<edge> service-campaign {
+  from: @service
+  to: @campaign
+  type: @call
+}
+
+<edge> service-i18n {
+  from: @service
+  to: @i18n
+  type: @call
+}
+
+<label> sources-label {
+  on: @sources
+  text: "Sources and callers"
+}
+
+<label> entry-label {
+  on: @entry
+  text: "Entry points"
+}
+
+<label> topics-label {
+  on: @topics
+  text: "Topics and handlers"
+}
+
+<label> work-label {
+  on: @work
+  text: "Processing"
+}
+
+<label> deps-label {
+  on: @deps
+  text: "Stores and dependencies"
+}
+
+<label> catalog-sync-label {
+  on: @catalog-sync
+  text: "catalog-sync"
+}
+
+<label> catalog-api-label {
+  on: @catalog-api
+  text: "catalog-api"
+}
+
+<label> upstream-relay-label {
+  on: @upstream-relay
+  text: "consume"
+}
+
+<label> relay-line_topics-label {
+  on: @relay-line_topics
+  text: "by line"
+}
+
+<label> admin-line_topics-label {
+  on: @admin-line_topics
+  text: "resync"
+}
+
+<label> pipelines-retry-label {
+  on: @pipelines-retry
+  text: "failed"
+}
+
+<label> pipelines-mongo-label {
+  on: @pipelines-mongo
+  text: "persist"
+}
+
+<label> service-mongo-label {
+  on: @service-mongo
+  text: "Find"
+}

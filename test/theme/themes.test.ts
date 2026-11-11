@@ -15,7 +15,7 @@ import {
   type Theme,
   themeOf,
 } from "../../src/theme/themes.ts";
-import { catalogSyncGrouped } from "../fixtures/catalog-sync-grouped.ts";
+import { catalogSyncGrouped } from "../fixtures/diagrams.ts";
 
 let m: Measurer;
 beforeAll(async () => {

@@ -9,7 +9,7 @@ import { layout } from "../../src/layout/index.ts";
 import { applyOps, type Diagram, type Op, readDiagram } from "../../src/model/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import type { Measurer } from "../../src/text/types.ts";
-import { lanesColumns } from "../fixtures/lanes.ts";
+import { lanesColumns } from "../fixtures/diagrams.ts";
 import { generate } from "../fuzz/gen.ts";
 
 let m: Measurer;

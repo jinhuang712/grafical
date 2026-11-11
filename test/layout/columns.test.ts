@@ -9,7 +9,7 @@ import { applyOps, type Diagram } from "../../src/model/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import type { Measurer } from "../../src/text/types.ts";
 import { THEMES } from "../../src/theme/themes.ts";
-import { edgeLooks } from "../fixtures/edge-looks.ts";
+import { edgeLooks } from "../fixtures/diagrams.ts";
 
 let m: Measurer;
 beforeAll(async () => {

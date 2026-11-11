@@ -17,7 +17,7 @@ import { applyOps } from "../../src/model/apply/index.ts";
 import { writeDiagram } from "../../src/model/io.ts";
 import type { Diagram } from "../../src/model/objects/diagram.ts";
 import { createMeasurer, type Measurer } from "../../src/text/index.ts";
-import { tiny } from "../fixtures/tiny.ts";
+import { tiny } from "../fixtures/diagrams.ts";
 
 vi.setConfig({ testTimeout: 30_000 });
 

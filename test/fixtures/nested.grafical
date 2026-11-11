@@ -1,0 +1,274 @@
+<diagram> {
+  format: 1
+  title: "Shop deployment"
+  subtitle: "One region; the web tier in a public subnet, everything else private."
+}
+
+<layer> edge {
+}
+
+<layer> web {
+}
+
+<layer> app {
+}
+
+<layer> data {
+}
+
+<group> region {
+}
+
+<group> vpc {
+  in: @region
+}
+
+<group> public {
+  in: @vpc
+}
+
+<group> private {
+  in: @vpc
+}
+
+<order> layers {
+  of: @diagram
+  axis: down
+  items:
+    @edge
+    @web
+    @app
+    @data
+}
+
+<order> edge-order {
+  of: @edge
+  axis: across
+  items:
+    @users
+    @cdn
+}
+
+<order> web-order {
+  of: @web
+  axis: across
+  items:
+    @lb
+    @servers
+}
+
+<order> app-order {
+  of: @app
+  axis: across
+  items:
+    @api
+    @worker
+}
+
+<order> data-order {
+  of: @data
+  axis: across
+  items:
+    @db
+    @queue
+    @backup
+}
+
+<node> users {
+  type: @actor
+  text: "shoppers"
+  sublabel: "web and mobile"
+  layer: @edge
+  size: m
+}
+
+<node> cdn {
+  type: @external
+  text: "CDN"
+  sublabel: "static files"
+  layer: @edge
+  size: m
+}
+
+<node> lb {
+  type: @service
+  text: "load balancer"
+  layer: @web
+  group: @public
+  size: m
+}
+
+<node> servers {
+  type: @service
+  text: "web servers"
+  sublabel: "3 instances"
+  layer: @web
+  group: @public
+  size: m
+}
+
+<node> api {
+  type: @service
+  text: "orders API"
+  layer: @app
+  group: @private
+  size: m
+}
+
+<node> worker {
+  type: @service
+  text: "fulfilment worker"
+  layer: @app
+  group: @private
+  size: m
+}
+
+<node> db {
+  type: @store
+  text: "orders db"
+  sublabel: "primary"
+  layer: @data
+  group: @private
+  size: m
+}
+
+<node> queue {
+  type: @queue
+  text: "order events"
+  layer: @data
+  group: @private
+  size: m
+}
+
+<node> backup {
+  type: @store
+  text: "backups"
+  sublabel: "object storage"
+  layer: @data
+  group: @region
+  size: m
+}
+
+<edge> users-cdn {
+  from: @users
+  to: @cdn
+  type: @call
+}
+
+<edge> users-lb {
+  from: @users
+  to: @lb
+  type: @call
+}
+
+<edge> lb-servers {
+  from: @lb
+  to: @servers
+  type: @call
+}
+
+<edge> servers-api {
+  from: @servers
+  to: @api
+  type: @call
+}
+
+<edge> api-db {
+  from: @api
+  to: @db
+  type: @data
+}
+
+<edge> api-queue {
+  from: @api
+  to: @queue
+  type: @async
+}
+
+<edge> queue-worker {
+  from: @queue
+  to: @worker
+  type: @async
+}
+
+<edge> worker-db {
+  from: @worker
+  to: @db
+  type: @data
+}
+
+<edge> db-backup {
+  from: @db
+  to: @backup
+  type: @async
+}
+
+<label> edge-label {
+  on: @edge
+  text: "Edge"
+}
+
+<label> web-label {
+  on: @web
+  text: "Web"
+}
+
+<label> app-label {
+  on: @app
+  text: "Application"
+}
+
+<label> data-label {
+  on: @data
+  text: "Data"
+}
+
+<label> region-label {
+  on: @region
+  text: "eu-west"
+}
+
+<label> vpc-label {
+  on: @vpc
+  text: "shop network"
+}
+
+<label> public-label {
+  on: @public
+  text: "public subnet"
+}
+
+<label> private-label {
+  on: @private
+  text: "private subnet"
+}
+
+<label> users-cdn-label {
+  on: @users-cdn
+  text: "pages"
+}
+
+<label> users-lb-label {
+  on: @users-lb
+  text: "HTTPS"
+}
+
+<label> api-db-label {
+  on: @api-db
+  text: "write"
+}
+
+<label> api-queue-label {
+  on: @api-queue
+  text: "publish"
+}
+
+<label> queue-worker-label {
+  on: @queue-worker
+  text: "consume"
+}
+
+<label> db-backup-label {
+  on: @db-backup
+  text: "nightly"
+}

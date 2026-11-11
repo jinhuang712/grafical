@@ -1,0 +1,253 @@
+<diagram> {
+  format: 1
+  title: "Checkout, by owner"
+}
+
+<layer> clients {
+  lane: @customer
+}
+
+<layer> edge {
+  lane: @platform
+}
+
+<layer> services {
+  lane: @platform
+}
+
+<layer> money {
+  lane: @pay
+}
+
+<layer> data {
+  lane: @stores
+}
+
+<lane> customer {
+}
+
+<lane> platform {
+}
+
+<lane> pay {
+}
+
+<lane> stores {
+}
+
+<order> layers {
+  of: @diagram
+  axis: down
+  items:
+    @clients
+    @edge
+    @services
+    @money
+    @data
+}
+
+<order> clients-order {
+  of: @clients
+  axis: across
+  items:
+    @web
+    @mobile
+}
+
+<order> edge-order {
+  of: @edge
+  axis: across
+  items:
+    @gateway
+}
+
+<order> services-order {
+  of: @services
+  axis: across
+  items:
+    @orders
+    @catalog
+}
+
+<order> money-order {
+  of: @money
+  axis: across
+  items:
+    @payments
+    @ledger
+}
+
+<order> data-order {
+  of: @data
+  axis: across
+  items:
+    @ordersdb
+    @events
+}
+
+<node> web {
+  type: @actor
+  text: "web shop"
+  layer: @clients
+}
+
+<node> mobile {
+  type: @actor
+  text: "mobile app"
+  layer: @clients
+}
+
+<node> gateway {
+  type: @service
+  text: "api gateway"
+  layer: @edge
+}
+
+<node> orders {
+  type: @service
+  text: "orders-api"
+  layer: @services
+}
+
+<node> catalog {
+  type: @service
+  text: "catalog-api"
+  layer: @services
+}
+
+<node> payments {
+  type: @service
+  text: "payments-api"
+  layer: @money
+}
+
+<node> ledger {
+  type: @store
+  text: "ledger"
+  layer: @money
+}
+
+<node> ordersdb {
+  type: @store
+  text: "orders db"
+  layer: @data
+}
+
+<node> events {
+  type: @queue
+  text: "order events"
+  layer: @data
+}
+
+<edge> web-gateway {
+  from: @web
+  to: @gateway
+  type: @call
+}
+
+<edge> mobile-gateway {
+  from: @mobile
+  to: @gateway
+  type: @call
+}
+
+<edge> gateway-orders {
+  from: @gateway
+  to: @orders
+  type: @call
+}
+
+<edge> gateway-catalog {
+  from: @gateway
+  to: @catalog
+  type: @call
+}
+
+<edge> orders-payments {
+  from: @orders
+  to: @payments
+  type: @call
+}
+
+<edge> payments-ledger {
+  from: @payments
+  to: @ledger
+  type: @data
+}
+
+<edge> orders-ordersdb {
+  from: @orders
+  to: @ordersdb
+  type: @data
+}
+
+<edge> orders-events {
+  from: @orders
+  to: @events
+  type: @async
+}
+
+<label> clients-label {
+  on: @clients
+  text: "Clients"
+}
+
+<label> edge-label {
+  on: @edge
+  text: "Edge"
+}
+
+<label> services-label {
+  on: @services
+  text: "Services"
+}
+
+<label> money-label {
+  on: @money
+  text: "Money"
+}
+
+<label> data-label {
+  on: @data
+  text: "Data"
+}
+
+<label> customer-label {
+  on: @customer
+  text: "Customer"
+}
+
+<label> platform-label {
+  on: @platform
+  text: "Platform team"
+}
+
+<label> pay-label {
+  on: @pay
+  text: "Payments team"
+}
+
+<label> stores-label {
+  on: @stores
+  text: "Data stores"
+}
+
+<label> web-gateway-label {
+  on: @web-gateway
+  text: "HTTPS"
+}
+
+<label> mobile-gateway-label {
+  on: @mobile-gateway
+  text: "HTTPS"
+}
+
+<label> orders-payments-label {
+  on: @orders-payments
+  text: "charge"
+}
+
+<label> orders-events-label {
+  on: @orders-events
+  text: "publish"
+}

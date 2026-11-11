@@ -6,9 +6,7 @@ import { layout } from "../../src/layout/index.ts";
 import type { Diagram } from "../../src/model/objects/diagram.ts";
 import type { Point } from "../../src/scene.ts";
 import { createStubMeasurer } from "../../src/text/stub.ts";
-import { catalogSync } from "../fixtures/catalog-sync.ts";
-import { catalogSyncGrouped } from "../fixtures/catalog-sync-grouped.ts";
-import { dense } from "../fixtures/dense.ts";
+import { catalogSync, catalogSyncGrouped, dense } from "../fixtures/diagrams.ts";
 
 const fixtures: Record<string, Diagram> = {
   "catalog-sync": catalogSync,

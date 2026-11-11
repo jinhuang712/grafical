@@ -12,7 +12,7 @@ import {
   writeDiagram,
 } from "../../src/model/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
-import { nested } from "../fixtures/nested.ts";
+import { nested } from "../fixtures/diagrams.ts";
 
 const empty: Diagram = { grafical: 1, title: "T", layers: [], edges: [] };
 

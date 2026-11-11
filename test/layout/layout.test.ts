@@ -17,12 +17,14 @@ import { createMeasurer } from "../../src/text/index.ts";
 import { createStubMeasurer } from "../../src/text/stub.ts";
 import type { Measurer } from "../../src/text/types.ts";
 import { e, n } from "../fixtures/build.ts";
-import { catalogSync } from "../fixtures/catalog-sync.ts";
-import { catalogSyncGrouped } from "../fixtures/catalog-sync-grouped.ts";
-import { dense } from "../fixtures/dense.ts";
-import { edgeCases } from "../fixtures/edge-cases.ts";
-import { nested } from "../fixtures/nested.ts";
-import { tiny } from "../fixtures/tiny.ts";
+import {
+  catalogSync,
+  catalogSyncGrouped,
+  dense,
+  edgeCases,
+  nested,
+  tiny,
+} from "../fixtures/diagrams.ts";
 import { defects, groupIntruders, mechanical, taste, textCrossings } from "./checks.ts";
 import {
   type Applied,

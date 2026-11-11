@@ -1,0 +1,207 @@
+<diagram> {
+  format: 1
+  title: "Photo sharing"
+}
+
+<layer> callers {
+}
+
+<layer> entry {
+}
+
+<layer> core {
+}
+
+<layer> storage {
+}
+
+<order> layers {
+  of: @diagram
+  axis: down
+  items:
+    @callers
+    @entry
+    @core
+    @storage
+}
+
+<order> callers-order {
+  of: @callers
+  axis: across
+  items:
+    @web
+}
+
+<order> entry-order {
+  of: @entry
+  axis: across
+  items:
+    @api
+}
+
+<order> core-order {
+  of: @core
+  axis: across
+  items:
+    @uploads
+    @thumbs
+}
+
+<order> storage-order {
+  of: @storage
+  axis: across
+  items:
+    @cache
+    @photos
+    @cdn
+}
+
+<node> web {
+  type: @actor
+  text: "web app"
+  layer: @callers
+  size: m
+}
+
+<node> api {
+  type: @service
+  text: "photo-api"
+  layer: @entry
+  size: m
+}
+
+<node> uploads {
+  type: @queue
+  text: "upload events"
+  layer: @core
+  size: m
+}
+
+<node> thumbs {
+  type: @service
+  text: "thumbnailer"
+  layer: @core
+  size: m
+}
+
+<node> cache {
+  type: @store
+  text: "Redis"
+  layer: @storage
+  size: m
+}
+
+<node> photos {
+  type: @store
+  text: "photos db"
+  layer: @storage
+  size: m
+}
+
+<node> cdn {
+  type: @external
+  text: "CDN"
+  layer: @storage
+  size: m
+}
+
+<edge> web-api {
+  from: @web
+  to: @api
+  type: @call
+  weight: thick
+}
+
+<edge> api-uploads {
+  from: @api
+  to: @uploads
+  type: @async
+  weight: thick
+}
+
+<edge> uploads-thumbs {
+  from: @uploads
+  to: @thumbs
+  type: @async
+  weight: thick
+}
+
+<edge> api-photos {
+  from: @api
+  to: @photos
+  type: @data
+}
+
+<edge> thumbs-photos {
+  from: @thumbs
+  to: @photos
+  type: @data
+  both: true
+}
+
+<edge> api-cache {
+  from: @api
+  to: @cache
+  type: @optional
+}
+
+<edge> photos-cdn {
+  from: @photos
+  to: @cdn
+  type: @link
+}
+
+<label> callers-label {
+  on: @callers
+  text: "Callers"
+}
+
+<label> entry-label {
+  on: @entry
+  text: "Entry"
+}
+
+<label> core-label {
+  on: @core
+  text: "Core"
+}
+
+<label> storage-label {
+  on: @storage
+  text: "Storage"
+}
+
+<label> web-api-label {
+  on: @web-api
+  text: "HTTPS"
+}
+
+<label> api-uploads-label {
+  on: @api-uploads
+  text: "publish"
+}
+
+<label> uploads-thumbs-label {
+  on: @uploads-thumbs
+  text: "consume"
+}
+
+<label> api-photos-label {
+  on: @api-photos
+  text: "write"
+}
+
+<label> thumbs-photos-label {
+  on: @thumbs-photos
+  text: "read, write"
+}
+
+<label> api-cache-label {
+  on: @api-cache
+  text: "warm reads"
+}
+
+<label> photos-cdn-label {
+  on: @photos-cdn
+  text: "mirrors"
+}

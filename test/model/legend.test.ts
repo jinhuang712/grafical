@@ -18,7 +18,7 @@ import {
 } from "../../src/model/index.ts";
 import { createStubMeasurer } from "../../src/text/stub.ts";
 import { unknownStyles } from "../../src/theme/themes.ts";
-import { catalogSyncGrouped as fx } from "../fixtures/catalog-sync-grouped.ts";
+import { catalogSyncGrouped as fx } from "../fixtures/diagrams.ts";
 
 const m = createStubMeasurer();
 

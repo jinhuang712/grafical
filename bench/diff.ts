@@ -1,7 +1,7 @@
 // `pnpm bench diff <ref>`: what an engine change does to every picture we have.
 // Lays out two corpora with the engine at <ref> and with the working tree, and
 // prints key=value records (specs/decisions, "Records over prose"). No model calls, no cost.
-//   fixtures  test/fixtures/*.grafical and the TypeScript fixtures of test/debug/check-fixtures.ts
+//   fixtures  test/fixtures/*.grafical
 //   fuzz      seeds 1..N of test/fuzz/gen.ts (--seeds <n>, default 2000)
 
 import { execFileSync } from "node:child_process";
@@ -20,16 +20,6 @@ import { dirname, join, resolve } from "node:path";
 import type { Diagram } from "../src/model/objects/diagram.ts";
 import { renderPng } from "../src/render/index.ts";
 import { createMeasurer } from "../src/text/index.ts";
-import { catalogSync } from "../test/fixtures/catalog-sync.ts";
-import { catalogSyncGrouped } from "../test/fixtures/catalog-sync-grouped.ts";
-import { dense } from "../test/fixtures/dense.ts";
-import { edgeLooks } from "../test/fixtures/edge-looks.ts";
-import { flowchart } from "../test/fixtures/flowchart.ts";
-import { lanesColumns, lanesLayers } from "../test/fixtures/lanes.ts";
-import { nested } from "../test/fixtures/nested.ts";
-import { stateMachine } from "../test/fixtures/state-machine.ts";
-import { steps } from "../test/fixtures/steps.ts";
-import { tiny } from "../test/fixtures/tiny.ts";
 import { generate } from "../test/fuzz/gen.ts";
 
 export const CORPORA = ["fixtures", "fuzz"] as const;
@@ -200,24 +190,10 @@ export function mainCheckout(cwd: string): string {
 async function corpusItems(corpus: Corpus, o: { cwd: string; seeds: number }): Promise<Item[]> {
   if (corpus === "fixtures") {
     const dir = join(o.cwd, "test", "fixtures");
-    const files = readdirSync(dir)
+    return readdirSync(dir)
       .filter((f) => f.endsWith(".grafical"))
       .sort()
       .map((f) => ({ id: f.replace(/\.grafical$/, ""), file: join(dir, f), render: true }));
-    const built: [string, Diagram][] = [
-      ["tiny", tiny],
-      ["catalog-sync-grouped", catalogSyncGrouped],
-      ["catalog-sync", catalogSync],
-      ["dense", dense],
-      ["lanes-rows", lanesLayers],
-      ["lanes-columns", lanesColumns],
-      ["edge-looks", edgeLooks],
-      ["flowchart", flowchart],
-      ["state-machine", stateMachine],
-      ["nested", nested],
-      ["steps", steps],
-    ];
-    return [...files, ...built.map(([id, diagram]) => ({ id, diagram, render: true }))];
   }
   const m = await createMeasurer();
   const items: Item[] = [];

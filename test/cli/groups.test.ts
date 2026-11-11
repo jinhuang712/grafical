@@ -5,7 +5,7 @@ import { join, resolve } from "node:path";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { applyOps, type Op } from "../../src/model/index.ts";
 import { writeDiagram } from "../../src/model/io.ts";
-import { nested } from "../fixtures/nested.ts";
+import { nested } from "../fixtures/diagrams.ts";
 import { typed } from "./argv.ts";
 
 const MAIN = resolve(import.meta.dirname, "../../src/cli/main.ts");

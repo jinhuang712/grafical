@@ -12,7 +12,7 @@ import {
   readDiagram,
   writeDiagram,
 } from "../../src/model/index.ts";
-import { catalogSyncGrouped as fx } from "../fixtures/catalog-sync-grouped.ts";
+import { catalogSyncGrouped as fx } from "../fixtures/diagrams.ts";
 
 function ok(d: Diagram, ops: Op[]) {
   const r = applyOps(d, ops);

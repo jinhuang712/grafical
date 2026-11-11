@@ -11,12 +11,15 @@ import type { Diagram } from "../../src/model/objects/diagram.ts";
 import { renderPng, renderSvg } from "../../src/render/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import type { Measurer } from "../../src/text/types.ts";
-import { catalogSyncGrouped } from "../fixtures/catalog-sync-grouped.ts";
-import { flowchart } from "../fixtures/flowchart.ts";
-import { lanesColumns, lanesLayers } from "../fixtures/lanes.ts";
-import { nested } from "../fixtures/nested.ts";
-import { stateMachine } from "../fixtures/state-machine.ts";
-import { steps } from "../fixtures/steps.ts";
+import {
+  catalogSyncGrouped,
+  flowchart,
+  lanesColumns,
+  lanesLayers,
+  nested,
+  stateMachine,
+  steps,
+} from "../fixtures/diagrams.ts";
 
 const sha = (d: string | Uint8Array): string => createHash("sha256").update(d).digest("hex");
 const pixels = (png: Uint8Array): string => sha(PNG.sync.read(Buffer.from(png)).data);

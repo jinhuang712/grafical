@@ -7,7 +7,7 @@ import { renderPng, renderSvg } from "../../src/render/index.ts";
 import type { Point, SceneEdge, SceneNode } from "../../src/scene.ts";
 import { createStubMeasurer } from "../../src/text/stub.ts";
 import { PAINT } from "../../src/theme/themes.ts";
-import { nested } from "../fixtures/nested.ts";
+import { nested } from "../fixtures/diagrams.ts";
 import { escapeScene, groupedScene, mixedScene, tinyScene } from "./scenes.ts";
 
 const sha = (d: string | Uint8Array): string => createHash("sha256").update(d).digest("hex");

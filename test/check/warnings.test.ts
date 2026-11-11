@@ -11,8 +11,7 @@ import { type Diagram, readDiagram } from "../../src/model/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import type { Measurer } from "../../src/text/types.ts";
 import { e, n } from "../fixtures/build.ts";
-import { catalogSync } from "../fixtures/catalog-sync.ts";
-import { dense } from "../fixtures/dense.ts";
+import { catalogSync, dense } from "../fixtures/diagrams.ts";
 import { generate } from "../fuzz/gen.ts";
 
 vi.setConfig({ testTimeout: 60_000 });

@@ -1,0 +1,198 @@
+<diagram> {
+  format: 1
+  title: "Checkout, by team"
+}
+
+<layer> entry {
+}
+
+<layer> services {
+}
+
+<layer> data {
+}
+
+<lane> webteam {
+}
+
+<lane> orderteam {
+}
+
+<lane> payteam {
+}
+
+<order> layers {
+  of: @diagram
+  axis: down
+  items:
+    @entry
+    @services
+    @data
+}
+
+<order> entry-order {
+  of: @entry
+  axis: across
+  items:
+    @web
+    @ops
+}
+
+<order> services-order {
+  of: @services
+  axis: across
+  items:
+    @bff
+    @orders
+    @payments
+    @fraud
+}
+
+<order> data-order {
+  of: @data
+  axis: across
+  items:
+    @ordersdb
+    @ledger
+}
+
+<node> web {
+  type: @actor
+  text: "web shop"
+  layer: @entry
+  lane: @webteam
+}
+
+<node> ops {
+  type: @actor
+  text: "on-call"
+  layer: @entry
+}
+
+<node> bff {
+  type: @service
+  text: "storefront bff"
+  layer: @services
+  lane: @webteam
+}
+
+<node> orders {
+  type: @service
+  text: "orders-api"
+  layer: @services
+  lane: @orderteam
+}
+
+<node> payments {
+  type: @service
+  text: "payments-api"
+  layer: @services
+  lane: @payteam
+}
+
+<node> fraud {
+  type: @external
+  text: "fraud check"
+  layer: @services
+}
+
+<node> ordersdb {
+  type: @store
+  text: "orders db"
+  layer: @data
+  lane: @orderteam
+}
+
+<node> ledger {
+  type: @store
+  text: "ledger"
+  layer: @data
+  lane: @payteam
+}
+
+<edge> web-bff {
+  from: @web
+  to: @bff
+  type: @call
+}
+
+<edge> bff-orders {
+  from: @bff
+  to: @orders
+  type: @call
+}
+
+<edge> orders-ordersdb {
+  from: @orders
+  to: @ordersdb
+  type: @data
+}
+
+<edge> orders-payments {
+  from: @orders
+  to: @payments
+  type: @call
+}
+
+<edge> payments-ledger {
+  from: @payments
+  to: @ledger
+  type: @data
+}
+
+<edge> payments-fraud {
+  from: @payments
+  to: @fraud
+  type: @call
+}
+
+<edge> ops-payteam {
+  from: @ops
+  to: @payteam
+  type: @call
+}
+
+<label> entry-label {
+  on: @entry
+  text: "Entry"
+}
+
+<label> services-label {
+  on: @services
+  text: "Services"
+}
+
+<label> data-label {
+  on: @data
+  text: "Data"
+}
+
+<label> webteam-label {
+  on: @webteam
+  text: "Web team"
+}
+
+<label> orderteam-label {
+  on: @orderteam
+  text: "Orders team"
+}
+
+<label> payteam-label {
+  on: @payteam
+  text: "Payments team"
+}
+
+<label> web-bff-label {
+  on: @web-bff
+  text: "HTTPS"
+}
+
+<label> orders-payments-label {
+  on: @orders-payments
+  text: "charge"
+}
+
+<label> ops-payteam-label {
+  on: @ops-payteam
+  text: "pages"
+}

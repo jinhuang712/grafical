@@ -1,0 +1,148 @@
+<diagram> {
+  format: 1
+  title: "Tiny"
+}
+
+<layer> callers {
+}
+
+<layer> services {
+}
+
+<layer> storage {
+}
+
+<order> layers {
+  of: @diagram
+  axis: down
+  items:
+    @callers
+    @services
+    @storage
+}
+
+<order> callers-order {
+  of: @callers
+  axis: across
+  items:
+    @web
+}
+
+<order> services-order {
+  of: @services
+  axis: across
+  items:
+    @api
+    @worker
+}
+
+<order> storage-order {
+  of: @storage
+  axis: across
+  items:
+    @db
+    @queue
+}
+
+<node> web {
+  type: @actor
+  text: "web app"
+  layer: @callers
+  size: m
+}
+
+<node> api {
+  type: @service
+  text: "orders-api"
+  sublabel: ":8080"
+  layer: @services
+  size: m
+  style: @emphasis
+}
+
+<node> worker {
+  type: @service
+  text: "orders-worker"
+  layer: @services
+  size: m
+}
+
+<node> db {
+  type: @store
+  text: "orders db"
+  layer: @storage
+  align: @api
+  size: l
+}
+
+<node> queue {
+  type: @queue
+  text: "order events"
+  layer: @storage
+  size: s
+}
+
+<edge> web-api {
+  from: @web
+  to: @api
+  type: @call
+}
+
+<edge> api-db {
+  from: @api
+  to: @db
+  type: @data
+}
+
+<edge> api-queue {
+  from: @api
+  to: @queue
+  type: @async
+}
+
+<edge> queue-worker {
+  from: @queue
+  to: @worker
+  type: @async
+}
+
+<edge> worker-db {
+  from: @worker
+  to: @db
+  type: @data
+}
+
+<label> callers-label {
+  on: @callers
+  text: "Callers"
+}
+
+<label> services-label {
+  on: @services
+  text: "Services"
+}
+
+<label> storage-label {
+  on: @storage
+  text: "Storage"
+}
+
+<label> web-api-label {
+  on: @web-api
+  text: "HTTPS"
+}
+
+<label> api-db-label {
+  on: @api-db
+  text: "write"
+}
+
+<label> api-queue-label {
+  on: @api-queue
+  text: "publish"
+}
+
+<label> queue-worker-label {
+  on: @queue-worker
+  text: "consume"
+}

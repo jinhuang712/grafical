@@ -11,7 +11,7 @@ import { type Diagram, readDiagram } from "../../src/model/index.ts";
 import type { Scene } from "../../src/scene.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import type { Measurer } from "../../src/text/types.ts";
-import { dense } from "../fixtures/dense.ts";
+import { dense } from "../fixtures/diagrams.ts";
 
 let m: Measurer;
 beforeAll(async () => {

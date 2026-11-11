@@ -10,7 +10,7 @@ import type { Rect } from "../../src/scene.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import type { Measurer } from "../../src/text/types.ts";
 import { WALL } from "../../src/theme/geometry.ts";
-import { catalogSyncGrouped as fx } from "../fixtures/catalog-sync-grouped.ts";
+import { catalogSyncGrouped as fx } from "../fixtures/diagrams.ts";
 
 let m: Measurer;
 beforeAll(async () => {
