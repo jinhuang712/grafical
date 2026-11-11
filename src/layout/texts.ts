@@ -1,0 +1,120 @@
+// Texts (specs/decisions, "A text sits in a cell, at a side of the picture or at its foot", "A text is the picture's own words, and a note is words about one
+// object"): words of the picture's own, 12 px in the colour of a group's label, with no box unless the agent gave a fill or a
+// border. A text in a cell takes room as a node does, so the placement treats it as a node of the box its words need; a text at
+// a side or at the foot is placed around the drawing by the layout.
+
+import { members } from "../model/texts.ts";
+import type { Diagram, DiagramNode, DiagramText, Look } from "../model/types.ts";
+import type { PlacedText, Rect, SceneText } from "../scene.ts";
+import type { Line, Measurer } from "../text/types.ts";
+import { TEXT } from "../theme/geometry.ts";
+import type { TypeRamp } from "../theme/themes.ts";
+import { lookOf } from "./space.ts";
+import { lineHeight, placeLines } from "./text.ts";
+
+/** The words of a text, wrapped, and the box they take. */
+export interface TextBox {
+  lines: Line[];
+  w: number;
+  h: number;
+  look?: Look;
+  /** A fill or a border draws a box with room inside it. */
+  boxed: boolean;
+}
+
+const ceilTo = (x: number, step: number) => Math.ceil(x / step - 1e-9) * step;
+
+/** Whether a look draws a box around the words. */
+function boxes(look: Look | undefined): boolean {
+  return (
+    look !== undefined &&
+    (look.fill !== undefined || look.border !== undefined || (look.borderWidth ?? 0) > 0)
+  );
+}
+
+/** A text's words wrapped to `room` px, and the box they take: 8 px wider across and 4 px on the grid down. */
+export function measureText(
+  d: Diagram,
+  t: DiagramText,
+  m: Measurer,
+  T: TypeRamp,
+  room: number = TEXT.wrap,
+): TextBox {
+  const look = lookOf(d, t);
+  const boxed = boxes(look);
+  const lines = m.wrap(t.text, T.text, room);
+  const ink = Math.max(0, ...lines.map((l) => l.width));
+  const pad = boxed ? 2 * TEXT.pad : 0;
+  return {
+    lines,
+    w: ceilTo(ink + pad, 8),
+    h: ceilTo(lines.length * lineHeight("text", m, T) + pad, 4),
+    ...(look === undefined ? {} : { look }),
+    boxed,
+  };
+}
+
+/** The scene's text for a box seated with its top left corner at (x, y). */
+export function seatText(
+  t: DiagramText,
+  box: TextBox,
+  place: SceneText["place"],
+  x: number,
+  y: number,
+  m: Measurer,
+  T: TypeRamp,
+  withText: boolean,
+): SceneText {
+  const rect: Rect = { x, y, w: box.w, h: box.h };
+  const pad = box.boxed ? TEXT.pad : 0;
+  const words: PlacedText = withText
+    ? placeLines("text", box.lines, x + pad, y + pad, "start", m, T)
+    : { role: "text", runs: [], bbox: { x: x + pad, y: y + pad, w: 0, h: 0 } };
+  return {
+    id: t.id,
+    place,
+    rect,
+    ...(box.look === undefined ? {} : { look: box.look }),
+    ...(box.boxed ? { boxed: true as const } : {}),
+    text: words,
+  };
+}
+
+/**
+ * The diagram with each text of a cell as a node of its layer, in the order the layer's order gives, of the box its words
+ * need: placement keeps its gaps and the router its edges clear of it as of any node. It has no edge, so no port is made for it.
+ */
+export function withCellTexts(
+  d: Diagram,
+  size: (t: DiagramText) => { w: number; h: number },
+): Diagram {
+  const cell = (d.texts ?? []).filter((t) => t.layer !== undefined);
+  if (cell.length === 0) return d;
+  const byId = new Map(cell.map((t) => [t.id, t]));
+  return {
+    ...d,
+    layers: d.layers.map((l) => {
+      if (!cell.some((t) => t.layer === l.id)) return l;
+      const nodes = new Map(l.nodes.map((n) => [n.id, n]));
+      const held = members(l).flatMap((id): DiagramNode[] => {
+        const node = nodes.get(id);
+        if (node !== undefined) return [node];
+        const t = byId.get(id);
+        if (t === undefined) return [];
+        return [{ id: t.id, label: t.text, kind: "service", size: "m", box: size(t) }];
+      });
+      // Lanes run as columns: a text joins the lane of the member before it, or of the one after it, so that it stands
+      // within a lane and splits none (specs/decisions, "Lanes run one way").
+      const laned = held.map((n, k) => {
+        if (n.box === undefined) return n;
+        const near = held
+          .slice(0, k)
+          .reverse()
+          .concat(held.slice(k + 1));
+        const lane = near.find((x) => x.box === undefined)?.lane;
+        return lane === undefined ? n : { ...n, lane };
+      });
+      return { ...l, nodes: laned };
+    }),
+  };
+}

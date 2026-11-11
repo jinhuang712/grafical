@@ -39,10 +39,14 @@ export interface Facts {
   wall?: string;
   /** A note, by what it is on. */
   note?: string;
+  /** A text, by its id. */
+  text?: string;
   /** The lanes it lies in; none for outside every lane. */
   lanes?: readonly string[];
   /** The nodes of that layer or group. */
   nodes?: readonly string[];
+  /** The texts in the cells of that layer. */
+  texts?: readonly string[];
   /** The layers an edge runs through without meeting a node of them. */
   layers?: readonly string[];
   /** The first and last layers a group's border covers, top to bottom. */
@@ -106,7 +110,9 @@ export const FACT_ORDER: readonly (keyof Facts)[] = [
   "lane",
   "wall",
   "note",
+  "text",
   "nodes",
+  "texts",
   "layers",
   "groups",
   "top",
@@ -208,6 +214,7 @@ export const ERROR_CODES = [
   "step-blocked",
   "step-cycle",
   "style-not-found",
+  "text-in-bar",
   "title-blocked",
   "unknown-column",
   "unknown-edge",
@@ -222,6 +229,7 @@ export const ERROR_CODES = [
   "no-trunk",
   "unknown-note",
   "unknown-op",
+  "unknown-text",
   "unknown-wall",
   "unknown-weight",
   "wall-crossed",

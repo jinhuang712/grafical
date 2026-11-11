@@ -614,6 +614,10 @@ Words of the picture's own about no single object, such as "All times are UTC" o
   - at a side of the picture, by a side and a fraction as a region's label does
   - at the foot, as a line below the picture
 - No edge ends at a text, and a text brings no `lonely-node`.
+- Texts at one side stack in the order of their fractions.
+- At the foot the texts follow the footnotes and come before the caption.
+- A layer that holds a text is removed only once the text moves or goes, and is otherwise refused as `layer-not-empty`.
+- A layer drawn as a bar holds no text, and a text there is refused as `text-in-bar`.
 - It is words alone with no box, unless the agent gives it a fill, a border or a color of its own.
 
 **Stories:**

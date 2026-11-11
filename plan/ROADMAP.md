@@ -1,6 +1,6 @@
 # Roadmap
 
-**Current checkpoint:** [CP2: Drawing more](#cp2-drawing-more). The work now is [CP2.8: Texts](#cp28-texts).
+**Current checkpoint:** [CP3: Drawing well](#cp3-drawing-well). CP2 ended on 2026-11-11.
 
 The work comes in four groups of what grafical can do: draw at all · draw more · draw well · draw the hardest pictures. A release follows once the MVP bar is met. Within a group the numbers are the order of the work.
 
@@ -53,7 +53,7 @@ Roadmap
 │       ├── ✅ The colon after an attribute
 │       ├── ✅ The README's pictures in the file form
 │       └── ✅ No YAML diagram
-├── 🟨 CP2: Drawing more — what a picture can hold
+├── ✅ CP2: Drawing more — what a picture can hold
 │   ├── ✅ CP2.1: Containers — groups · lanes · walls · notes
 │   │   ├── ✅ Edges that end at containers
 │   │   ├── ✅ Swimlanes
@@ -94,9 +94,9 @@ Roadmap
 │   │   ├── ✅ The richer legend
 │   │   ├── ✅ Design the legend
 │   │   └── ✅ Build the legend
-│   └── 🟨 CP2.8: Texts — words on the picture about no single object
+│   └── ✅ CP2.8: Texts — words on the picture about no single object
 │       ├── ✅ Design texts
-│       └── ⬜ Build texts
+│       └── ✅ Build texts
 ├── 🟨 CP3: Drawing well — a picture that looks right
 │   ├── ✅ CP3.1: The target look — the rules of a hand-drawn target
 │   │   ├── ✅ Layers not drawn
@@ -422,7 +422,7 @@ A diagram is objects with types and styles, in a form of its own, before the fir
 
 ## CP2: Drawing more
 
-**Status:** 🟨
+**Status:** ✅ (2026-10-11 to 2026-11-11)
 
 What a picture can hold grows. A test and a fixture accept each item, with no model run.
 
@@ -674,7 +674,7 @@ An agent lays out its legend as a small diagram, and it can explain what a pictu
 
 ### CP2.8: Texts
 
-**Status:** 🟨 (since 2026-11-11)
+**Status:** ✅ (2026-11-11)
 
 Words of the picture's own stand on it in a cell, at a side or at the foot, apart from the notes on its objects.
 
@@ -688,7 +688,11 @@ Words of the picture's own stand on it in a cell, at a side or at the foot, apar
   - The owner agreed the same day on the commands of `text`, which take the place flags of a node or a region's label or `--foot`.
   - A text is words alone with no box, as the owner chose the same day from three looks.
   - Related: decision 030 "Notes as callouts or footnotes" · decision 130 "A text sits in a cell, at a side of the picture or at its foot" · decision 131 "A text is the picture's own words, and a note is words about one object".
-- ⬜ Build texts: The design is built.
+- ✅ Build texts: The design is built (2026-11-11).
+  - `text --set` takes a cell, a side or the foot, and `text --move` and `text --remove` work as on every noun.
+  - A layer drawn as a bar holds no text, and a layer that holds one is removed only once the text goes.
+  - The fuzz generator adds texts to one seed in eight.
+  - `bench diff` changed 0 of 19 fixtures, and the 242 of 2,000 fuzz seeds that changed are the 242 the generator now gives a text.
 
 **Delivers:**
 
@@ -697,8 +701,8 @@ Words of the picture's own stand on it in a cell, at a side or at the foot, apar
 **Exit criteria:**
 
 - **Constraints**
-  - [R1: Stability](GOALS.md#r1-stability)
-  - [R2: Mechanical defects](GOALS.md#r2-mechanical-defects)
+  - [R1: Stability](GOALS.md#r1-stability): ✅ 2026-11-11, the stability tests passed, one of them adding a text.
+  - [R2: Mechanical defects](GOALS.md#r2-mechanical-defects): ✅ 2026-11-11, the geometry check found none in the 19 fixtures and in 4 pictures of a text in each place.
 
 ## CP3: Drawing well
 

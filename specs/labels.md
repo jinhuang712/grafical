@@ -1,6 +1,6 @@
 # Text placement
 
-Text placement seats every piece of text that is not inside a node: the labels of edges, the badges of numbered steps, group titles, column headings, notes, the labels of walls, bands, bars and lanes, and the legend. It never moves a node, and apart from a band's label it never moves an edge. Where a text has no clear place, the write is refused, so that the agent changes the facts instead of the picture hiding something. It lives in `src/layout/`.
+Text placement seats every piece of text that is not inside a node: the labels of edges, the badges of numbered steps, group titles, column headings, notes, texts, the labels of walls, bands, bars and lanes, and the legend. It never moves a node, and apart from a band's label it never moves an edge. Where a text has no clear place, the write is refused, so that the agent changes the facts instead of the picture hiding something. It lives in `src/layout/`.
 
 ## How a text finds its place
 
@@ -143,6 +143,20 @@ A label with no such place stays at the wall's start or its top, and the write i
 - **A lane's label** sits in the lane's header, at the agent's fraction along it when stated.
   - For lanes as layers it sits in the header column on the left, 12 px in and 10 px down.
   - For lanes as columns, it is centred in the header on top and wraps at the lane's width less 24 px.
+
+## Texts
+
+A text is words alone, 12 px in the stylesheet's `<type> text`, and its lines start left. A fill or a border of its own draws a box 8 px larger on each side with a corner of 4 px.
+
+- **In a cell:** placement takes it as a node of its words' size, wrapped at 160 px.
+  - It holds its member's place in the layer's order, so edges route around it.
+  - It has no ports, so no edge ends at it.
+- **At a side:** it sits between the drawing and the margin, and the picture grows to hold it.
+  - At the top or the bottom it runs along the width between the margins, wrapped at 160 px.
+  - At the left or the right it runs along the drawing's height, 16 px off the drawing.
+  - Its own point at the fraction meets the side's, and texts on one side stack in the order of their fractions.
+  - At the top it sits under the title, the subtitle and a legend beside them.
+- **At the foot:** it is a line wrapped at the content width, after the footnotes and before the caption.
 
 ## The legend
 

@@ -12,6 +12,7 @@ A `.grafical` file holds one diagram as objects with attributes and relations. g
   <order>                      the order inside a region
   <node> <edge>                the parts and what connects them
   <label> <mark> <note>        what sits on them
+  <text>                       the picture's own words
   <legend>                     the key
 ```
 
@@ -64,7 +65,7 @@ Blocks run in this order, and blocks of one sort run in the order they were made
 
 ```text
 diagram  type  style  layer  group  lane  column  wall
-order  node  edge  label  mark  note  legend
+order  node  edge  label  mark  note  text  legend
 ```
 
 ## Types and objects
@@ -308,6 +309,20 @@ A label is a text on an edge or a region. A node's name is its `text`, since a n
 | `text` | text |
 | `footnote` | `true` |
 | `align` | `left`, `center` or `right` |
+
+### `<text>`
+
+A text holds one place. A text in a cell is also an item of its layer's `<order>`.
+
+| Attribute | Value |
+|---|---|
+| `text` | text |
+| `layer` | a layer, for a text in a cell |
+| `side` | `top`, `bottom`, `left` or `right` |
+| `at` | a fraction from 0 to 1 along its side |
+| `foot` | `true` |
+
+It also takes the looks every object that fits them takes.
 
 ### `<legend>`
 

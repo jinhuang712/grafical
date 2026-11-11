@@ -245,6 +245,23 @@ const SPECS = {
     align: resettable(z.enum(LABEL_ALIGNS)),
   }),
   "note.remove": many(ID, {}),
+  "text.set": many(ID, {
+    text: TEXT,
+    layer: ID,
+    ...PLACE,
+    side: words(z.enum(EDGE_SIDES)),
+    at: words(z.number().min(0).max(1), { number: true }),
+    foot: ON_OFF,
+    ...own("text"),
+  }),
+  "text.move": many(ID, {
+    layer: ID,
+    ...PLACE,
+    side: words(z.enum(EDGE_SIDES)),
+    at: words(z.number().min(0).max(1), { number: true }),
+    foot: ON_OFF,
+  }),
+  "text.remove": many(ID, {}),
   "label.set": many(TEXT, {
     style: STYLE,
     align: resettable(z.enum(LABEL_ALIGNS)),

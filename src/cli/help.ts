@@ -52,8 +52,9 @@ Ways to draw, by the story each tells:
   who does what           lane set; layer set or node set --lane
   two sides               column set and node set --column; wall set keeps
                           two parts apart, and with --label draws a divider
-  what the nodes cannot   note set, a card or a footnote; legend set; the
-  say                     subtitle and the caption (diagram set)
+  what the nodes cannot   note set, a card or a footnote; text set, words of
+  say                     the picture's own; legend set; the subtitle and
+                          the caption (diagram set)
   how far apart           style set --row-gap, --column-gap or a margin, and
                           --style on the diagram or on what it spaces
 
@@ -141,6 +142,8 @@ Good to know:
       gutter above= below= edges= crossings= tight= crowded=
       wall id= run= length= space= edges=   edges: the edges through it
       note on= as= number= lines=   as: callout or footnote
+      text id= place= in= at= width= height= lines=   place: cell, side or foot;
+           in: the layer of a cell, or the side; at: along the side
       legend id= width= text=   each type, style and width the picture
            draws, and each named mark, by address (type:async); text=- has
            no entry
@@ -567,6 +570,8 @@ How it is drawn:
 Good to know:
   - Keep it short: more than four lines at 160 px is an overflow.
   - A note goes when what it is about is removed.
+  - Words about no one object, such as "All times are UTC.", are a text
+    (text set), which has an id of its own and stays until removed.
   - show --drawn says how each note is drawn.
 
 Example:
@@ -575,6 +580,45 @@ Example:
 `,
   },
   "note remove": { about: "Remove the notes of nodes, groups or edges." },
+
+  "text set": {
+    about: `Put words of the picture's own on it, or change them: "All times are UTC." A text is
+about no one object, has an id of its own and stays until it is removed. A new
+text needs --text and one place.`,
+    after: `
+Where it sits, one of three:
+  - In a cell: --layer with --first, --last, --before or --after, as a node
+    takes its place. The text is a member of the layer's order, takes room
+    like a node, and edges run round it. No edge ends at a text.
+  - At a side of the picture: --side top, bottom, left or right, and --at from
+    0 to 1 along it, 0 by default. It sits between the drawing and the
+    margin, and the picture grows to hold it. At the top it sits under the
+    title, the subtitle and the legend beside them.
+  - At the foot: --foot on, a line under the picture, after the footnotes and
+    before the caption, the texts in the order they were made.
+
+How it looks:
+  - Words alone, 12 px, wrapped at 160 px in a cell and at a side, and at the
+    picture's width at the foot. A --fill or a --border of its own draws a box
+    with 8 px of room around the words.
+
+Good to know:
+  - Two places at once are refused. text move changes the place of a text
+    that exists; a place on set must already hold.
+  - A layer that holds a text is not empty: move or remove the text first.
+  - A text between the members of a group splits it (group-split).
+
+Example:
+  grafical text set shop.grafical utc --text "All times are UTC." --foot on
+  grafical text set shop.grafical retry --text "Retries were off." --layer edge --after web
+  grafical text set shop.grafical key --text "Dashed lines are async." --side bottom --at 1
+`,
+  },
+  "text move": {
+    about: `Move texts to a place, in the order given: a cell (--layer with --first, --last,
+--before or --after), a side (--side with --at) or the foot (--foot on).`,
+  },
+  "text remove": { about: "Remove texts." },
 
   "label set": {
     about: `Change how a label looks and where it sits. Its text is its owner's --label; the

@@ -20,6 +20,10 @@
   color: #444444
 }
 
+<type> text {
+  color: #222222
+}
+
 <type> legend {
   fill: #fafafa
   border: #d6d6d6

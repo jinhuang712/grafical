@@ -236,6 +236,9 @@ export function generate(seed: number, m: Measurer): Generated {
   addTitles(d, rng(seed ^ 0x27d4eb2f), m);
   // A title's place may move a node, and an edge with it.
   if (JSON.stringify(d.groups ?? []) !== titles) fitLabels(d, m);
+  // A stream of its own, so that a seed with no text is the same diagram as before texts.
+  const made = addTexts(d, rng(seed ^ 0x6a09e667), text);
+  if (made) fitLabels(d, m);
 
   return { diagram: d, ops, rejected };
 }
@@ -484,6 +487,44 @@ function addColumns(d: Diagram, r: () => number): void {
   if (refused) return;
   d.layers = trial.layers;
   d.columns = columns;
+}
+
+/**
+ * In one seed of eight, one to three texts (specs/decisions, "A text sits in a cell, at a side of the picture or at its foot"), mostly in cells, at a random place of
+ * their layer, the rest at a side or the foot. A text the model refuses, as one that would split a group, is dropped, as
+ * an agent would drop it. Returns whether any was made.
+ */
+function addTexts(d: Diagram, r: () => number, text: (lo: number, hi: number) => string): boolean {
+  const int = (lo: number, hi: number) => lo + Math.floor(r() * (hi - lo + 1));
+  if (r() >= 0.125 || d.layers.length === 0) return false;
+  let made = false;
+  const count = int(1, 3);
+  for (let k = 0; k < count; k++) {
+    const id = `tx${k}`;
+    const op: Op = { op: "text.set", ids: [id], text: text(8, 70) };
+    const way = r();
+    if (way < 0.7) {
+      const layer = d.layers[int(0, d.layers.length - 1)];
+      if (layer === undefined) continue;
+      Object.assign(op, { layer: layer.id });
+      const at = r();
+      const members = [...layer.nodes.map((n) => n.id), ...(d.texts ?? []).map((t) => t.id)];
+      const ref = members[int(0, Math.max(0, members.length - 1))];
+      if (members.length === 0 || at < 0.3) Object.assign(op, { first: true });
+      else if (at < 0.6 || ref === undefined) Object.assign(op, { last: true });
+      else Object.assign(op, at < 0.8 ? { before: ref } : { after: ref });
+    } else if (way < 0.9) {
+      const sides = ["top", "bottom", "left", "right"];
+      Object.assign(op, { side: sides[int(0, 3)], at: String(int(0, 4) / 4) });
+    } else Object.assign(op, { foot: "on" });
+    if (r() < 0.2) Object.assign(op, { fill: "#fbf6e6" });
+    const result = applyOps(d, [op]);
+    if ("errors" in result) continue;
+    d.layers = result.diagram.layers;
+    if (result.diagram.texts !== undefined) d.texts = result.diagram.texts;
+    made = true;
+  }
+  return made;
 }
 
 /**

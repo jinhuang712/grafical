@@ -14,6 +14,7 @@ export const NOUNS = [
   "column",
   "wall",
   "note",
+  "text",
   "label",
   "mark",
   "legend",

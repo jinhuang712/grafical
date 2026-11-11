@@ -4,9 +4,11 @@
 import { laneNodes, laneRun } from "../model/lanes.ts";
 import { entryId, legendOf } from "../model/legend.ts";
 import { everyNode, STEP_KEYS } from "../model/steps.ts";
+import { members } from "../model/texts.ts";
 import {
   type Diagram,
   type DiagramNode,
+  type DiagramText,
   type Edge,
   MARK_SLOTS,
   markStyle,
@@ -56,6 +58,15 @@ function nodeText(n: DiagramNode): string {
   return s;
 }
 
+/** A text, with the place it sits at unless a layer's line already says it (specs/decisions, "A text sits in a cell, at a side of the picture or at its foot"). */
+function textText(t: DiagramText, cell: boolean): string {
+  let s = `text ${t.id} ${JSON.stringify(t.text)}`;
+  if (!cell && t.layer !== undefined) s += ` layer=${t.layer}`;
+  if (t.side !== undefined) s += ` side=${t.side} at=${t.at ?? 0}`;
+  if (t.foot === true) s += " foot=on";
+  return s + owned("text", t);
+}
+
 function edgeText(e: Edge): string {
   let s = `${e.id} (${e.from}->${e.to})`;
   if (e.kind !== "call") s += ` [${e.kind}]`;
@@ -91,7 +102,12 @@ export function showDiagram(d: Diagram): string {
     lines.push(`legend ${entryId(e.sort, e.id)} ${JSON.stringify(e.text)}`);
   }
   for (const l of d.layers) {
-    const nodes = l.nodes.length > 0 ? l.nodes.map(nodeText).join(" | ") : "(empty)";
+    const byId = new Map<string, string>([
+      ...l.nodes.map((n) => [n.id, nodeText(n)] as const),
+      ...(d.texts ?? []).map((t) => [t.id, textText(t, true)] as const),
+    ]);
+    const held = members(l).map((id) => byId.get(id) as string);
+    const nodes = held.length > 0 ? held.join(" | ") : "(empty)";
     const lane = l.lane === undefined ? "" : ` lane=${l.lane}`;
     const look = l.look === undefined ? "" : ` look=${l.look}`;
     const label = l.label === undefined ? "" : ` ${JSON.stringify(l.label)}`;
@@ -152,6 +168,7 @@ export function showDiagram(d: Diagram): string {
       `note on=${x.on}${x.footnote === true ? " footnote" : ""}${x.labelAlign === undefined ? "" : ` [text ${x.labelAlign}]`} ${JSON.stringify(x.text)}`,
     );
   }
+  for (const t of d.texts ?? []) if (t.layer === undefined) lines.push(textText(t, false));
   lines.push(d.edges.length > 0 ? "edges:" : "edges: (none)");
   for (const e of d.edges) lines.push(edgeText(e));
   return `${lines.join("\n")}\n`;
@@ -183,6 +200,7 @@ export function showObject(d: Diagram, id: string): string | undefined {
     ["lane", d.lanes?.find((x) => x.id === id)],
     ["column", d.columns?.find((x) => x.id === id)],
     ["wall", d.walls?.find((x) => x.id === id)],
+    ["text", d.texts?.find((x) => x.id === id)],
   ];
   const found = kinds.find(([, o]) => o !== undefined);
   if (found === undefined) return undefined;
@@ -199,6 +217,7 @@ export function showObject(d: Diagram, id: string): string | undefined {
     ...d.layers.filter((l) => l.lane === id).map((l) => `layer ${l.id}`),
     ...(d.groups ?? []).filter((g) => g.in === id).map((g) => `group ${g.id}`),
     ...(d.notes ?? []).filter((n) => n.on === id).map(() => "note"),
+    ...(d.texts ?? []).filter((t) => t.layer === id).map((t) => `text ${t.id}`),
   ];
   const [sort, object] = found;
   const head = [`${sort} ${id}`, ...facts(object as object)];

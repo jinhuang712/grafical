@@ -3,7 +3,7 @@
 // Coordinates are px, origin top left, y down.
 
 import type { SteerCode } from "./layout/steer.ts";
-import type { EdgeKind, Group, Look, Mark, MarkSlot, NodeKind } from "./model/types.ts";
+import type { EdgeKind, Group, Look, Mark, MarkSlot, NodeKind, TextPlace } from "./model/types.ts";
 import type { FontFace } from "./text/types.ts";
 import type { Paint } from "./theme/paint.ts";
 
@@ -23,6 +23,7 @@ export type TextRole =
   | "title"
   | "subtitle"
   | "note"
+  | "text"
   | "legend"
   | "group-label"
   | "group-sublabel"
@@ -163,6 +164,23 @@ export interface SceneNote {
 }
 
 /**
+ * A text (specs/decisions, "A text sits in a cell, at a side of the picture or at its foot", "A text is the picture's own words, and a note is words about one
+ * object"): words alone, or with a box of its own when it holds a fill or a border. A text in a cell takes room as a node does, but is
+ * no node of the scene: no edge ends at it.
+ */
+export interface SceneText {
+  id: string;
+  place: TextPlace;
+  /** Its box: the words alone, or the words and their room when it is drawn in a box. */
+  rect: Rect;
+  /** What the text holds of a look itself. Absent: the stylesheet's words alone. */
+  look?: Look;
+  /** true: a fill, a border or both draw a box around the words. */
+  boxed?: true;
+  text: PlacedText;
+}
+
+/**
  * What a legend entry's sample draws (specs/decisions, "A legend sample is a small swatch beside the agent's words"):
  * a short edge in its line, the outline of a node's shape, a small group frame, a swatch of a style's colors, or a mark.
  */
@@ -268,6 +286,8 @@ export interface Scene {
   walls?: SceneWall[];
   /** Notes (specs/decisions, "Notes as callouts or footnotes"), drawn over everything but the edges' arrowheads. Absent when there are none. */
   notes?: SceneNote[];
+  /** Texts (specs/decisions, "A text is the picture's own words, and a note is words about one object"), in creation order. Absent when there are none. */
+  texts?: SceneText[];
   nodes: SceneNode[];
   edges: SceneEdge[];
 }

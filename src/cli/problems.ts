@@ -58,7 +58,7 @@ export const DESCRIPTIONS: Record<Code, string> = {
   "conflicting-fields": "The operation gives two fields, and it takes one of them.",
   "conflicting-option": "The command was given two options, and it takes one of them.",
   "conflicting-position":
-    "The operation gives a node more than one place, or a place in a layer to a node placed by steps.",
+    "The operation gives a node or a text more than one place, or a place in a layer to a node placed by steps.",
   "copy-conflict":
     "A copied node's alignment, steps, lane or column cannot hold for the copy where it is put.",
   "crowded-label": "An edge's label has less than 8 px of room on two or more sides.",
@@ -68,7 +68,7 @@ export const DESCRIPTIONS: Record<Code, string> = {
     "An edge that ends at a group, layer or lane has no way to it: other nodes stand between its ends in their layer.",
   "edge-inside": "An edge joins a group, layer or lane and something inside it.",
   "edge-overlap": "Two edges run on top of each other.",
-  "edge-through-node": "An edge runs through a node.",
+  "edge-through-node": "An edge runs through a node or a text.",
   "empty-container": "An edge ends at a group or lane that holds no node.",
   "empty-value": "A field is empty, and it takes at least one value.",
   "excess-arguments": "The command was given more arguments than it takes.",
@@ -96,13 +96,13 @@ export const DESCRIPTIONS: Record<Code, string> = {
     "No route leaves or enters by the stated side, and no edge takes another side unasked.",
   "label-blocked":
     "A text has no place clear of the edges and nodes around it, and no edge moves for a text.",
-  "label-collision": "A label or a heading lies on a node, an edge or another label.",
+  "label-collision": "A label or a heading lies on a node, a text, an edge or another label.",
   "lane-gap":
     "A layer of no lane lies between layers of one lane, and a lane's layers are neighbours.",
   "lane-mixed": "The lanes hold layers and nodes, and lanes run one way: as layers or as columns.",
   "lane-stray": "A node lies outside its lane, or inside a lane it is not in.",
   "lane-to-lane": "An edge joins two lanes.",
-  "layer-not-empty": "The layer still holds nodes.",
+  "layer-not-empty": "The layer still holds nodes or texts.",
   "layer-too-small": "The layer holds fewer than two nodes.",
   "edge-across-group": "An edge runs through the node of a group that holds neither of its ends.",
   "edge-per-member":
@@ -129,7 +129,7 @@ export const DESCRIPTIONS: Record<Code, string> = {
   "no-diagram": "There is no diagram to apply the operation to.",
   "no-folder": "The file's folder is not there.",
   "no-shared-layer": "The group given has no node in a layer of the group being placed.",
-  "node-overlap": "Two nodes overlap.",
+  "node-overlap": "Two nodes, or a node and a text, overlap.",
   "not-allowed": "Only a new file can be made into a diagram.",
   "not-in-git": "The file is not in a git repository.",
   "not-in-layer": "A place names a node that is not in the layer.",
@@ -147,6 +147,7 @@ export const DESCRIPTIONS: Record<Code, string> = {
   "step-cycle": "A node would be placed by steps from itself, through other nodes.",
   "style-not-found": "No stylesheet is there.",
   "text-crossing": "An edge runs across a text.",
+  "text-in-bar": "A text sits in a layer drawn as a bar, and a bar holds no text.",
   "tight-edges": "Two edges run side by side less than 12 px apart for more than 100 px.",
   "title-blocked": "An edge runs where a region's title sits, and no edge moves for a title.",
   "unknown-column": "No column has the id.",
@@ -163,6 +164,7 @@ export const DESCRIPTIONS: Record<Code, string> = {
   "unknown-node": "No node has the id.",
   "unknown-note": "No note is on the id.",
   "unknown-op": "No operation has the name.",
+  "unknown-text": "No text has the id.",
   "unknown-option": "The command has no option of the name.",
   "unknown-wall": "No wall has the id.",
   "unknown-weight": "No edge weight has the name.",
@@ -222,6 +224,7 @@ export const NEXT: Record<Code, Next | Readonly<Record<string, Next>>> = {
     column: ["column remove"],
     edge: ["edge remove"],
     note: ["note remove"],
+    text: ["text remove"],
     other: [],
   },
   "edge-blocked": ["node move", "edge set", "edge remove"],
@@ -240,7 +243,7 @@ export const NEXT: Record<Code, Next | Readonly<Record<string, Next>>> = {
   "group-cycle": ["group set"],
   "like-cycle": ["node set", "edge set", "group set", "lane set"],
   "group-intruder": [],
-  "group-split": ["node set", "node move"],
+  "group-split": ["node set", "node move", "text move"],
   "group-too-deep": ["group set", "group remove"],
   invalid: [],
   "invalid-argument": [],
@@ -260,7 +263,7 @@ export const NEXT: Record<Code, Next | Readonly<Record<string, Next>>> = {
   "lane-mixed": ["layer set", "node set"],
   "lane-stray": [],
   "lane-to-lane": ["edge set", "edge remove"],
-  "layer-not-empty": ["node move", "node remove"],
+  "layer-not-empty": ["node move", "node remove", "text move", "text remove"],
   "layer-too-small": ["node set", "node move"],
   "edge-across-group": ["node move", "group move"],
   "edge-per-member": ["edge set", "edge remove"],
@@ -286,6 +289,7 @@ export const NEXT: Record<Code, Next | Readonly<Record<string, Next>>> = {
     lane: ["lane set"],
     wall: ["wall set"],
     "on-note": ["note set"],
+    text: ["text set"],
     layer: ["layer set"],
     node: ["node set", "mark set"],
     edge: ["edge set"],
@@ -304,6 +308,7 @@ export const NEXT: Record<Code, Next | Readonly<Record<string, Next>>> = {
     layer: ["layer move"],
     node: ["node move"],
     column: ["column move"],
+    text: ["text move"],
   },
   "option-missing-argument": [],
   overflow: {
@@ -320,6 +325,7 @@ export const NEXT: Record<Code, Next | Readonly<Record<string, Next>>> = {
   "step-cycle": ["node move"],
   "style-not-found": ["diagram set"],
   "text-crossing": [],
+  "text-in-bar": ["layer set", "edge set", "edge remove", "text move", "text remove"],
   "tight-edges": ["layer move", "node move"],
   "title-blocked": {
     group: ["node move", "edge remove", "label set"],
@@ -339,6 +345,7 @@ export const NEXT: Record<Code, Next | Readonly<Record<string, Next>>> = {
   "unknown-node": ["node set"],
   "unknown-note": ["note set"],
   "unknown-op": [],
+  "unknown-text": ["text set"],
   "unknown-option": [],
   "unknown-wall": ["wall set"],
   // An edge or a legend names a weight its stylesheet lacks: another stylesheet, or another weight for the edge, or no
@@ -360,7 +367,13 @@ export function variantOf(
 ): string {
   switch (code) {
     case "placed-elsewhere":
-      return facts.node !== undefined ? "node" : facts.layer !== undefined ? "layer" : "column";
+      return facts.node !== undefined
+        ? "node"
+        : facts.layer !== undefined
+          ? "layer"
+          : facts.text !== undefined
+            ? "text"
+            : "column";
     case "title-blocked":
       // A group's title, or a column's heading.
       return of === "column" ? "column" : "group";
@@ -416,6 +429,7 @@ export function kindsOf(d: Diagram): Map<string, string> {
   for (const x of d.walls ?? []) out.set(x.id, "wall");
   for (const x of d.columns ?? []) out.set(x.id, "column");
   for (const e of d.edges) out.set(e.id, "edge");
+  for (const x of d.texts ?? []) out.set(x.id, "text");
   return out;
 }
 
@@ -429,6 +443,7 @@ const LISTS: ReadonlySet<keyof Facts> = new Set<keyof Facts>([
   "edges",
   "ends",
   "nodes",
+  "texts",
   "layers",
   "groups",
   "lanes",

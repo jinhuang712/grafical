@@ -262,6 +262,7 @@ export function textCrossings(s: Scene): string[] {
     { id: "title", box: s.title.bbox },
     ...s.nodes.flatMap((n) => n.texts.map((t, i) => ({ id: `node ${n.id}#${i}`, box: t.bbox }))),
     ...(s.legend ?? []).map((it, i) => ({ id: `legend ${i}`, box: it.label.bbox })),
+    ...(s.texts ?? []).map((t) => ({ id: `text ${t.id}`, box: t.rect })),
   ];
   if (s.subtitle) texts.push({ id: "subtitle", box: s.subtitle.bbox });
   if (s.note) texts.push({ id: "note", box: s.note.bbox });
@@ -288,6 +289,9 @@ export function groupIntruders(s: Scene): string[] {
   for (const g of s.groups ?? []) {
     for (const n of s.nodes) {
       if (!g.members.includes(n.id) && rectsOverlap(n.rect, g.rect)) out.push(`${n.id} in ${g.id}`);
+    }
+    for (const t of s.texts ?? []) {
+      if (rectsOverlap(t.rect, g.rect)) out.push(`${t.id} in ${g.id}`);
     }
   }
   return out;

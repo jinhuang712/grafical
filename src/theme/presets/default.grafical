@@ -32,6 +32,12 @@
   text-weight: 400
 }
 
+<type> text {
+  color: #4b525c
+  text-size: 12
+  text-weight: 400
+}
+
 <type> legend {
   fill: #fafbfc
   border: #e3e6ea

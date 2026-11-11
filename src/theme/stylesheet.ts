@@ -64,8 +64,14 @@ function box(key: string): Record<string, Attr> {
   };
 }
 
-/** Text that stands alone: the title, the subtitle, notes and the legend. */
-const WORDS = { title: "title", subtitle: "subtitle", note: "note", legend: "legend" } as const;
+/** Text that stands alone: the title, the subtitle, notes, a text of the picture's own and the legend. */
+const WORDS = {
+  title: "title",
+  subtitle: "subtitle",
+  note: "note",
+  text: "text",
+  legend: "legend",
+} as const;
 
 /** Dashed edges keep their dash, and a solid edge never takes one (DESIGNS.md, "Looks are free, while shape and dash follow the type"). */
 const DASHED_EDGES = new Set(["async", "optional"]);

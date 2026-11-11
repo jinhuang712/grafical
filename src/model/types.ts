@@ -197,6 +197,8 @@ export interface DiagramNode extends Own<"node"> {
   up?: number;
   left?: number;
   right?: number;
+  /** Layout only, never in a file: a text of a cell, laid out as a node of this box (specs/decisions, "A text sits in a cell, at a side of the picture or at its foot"). */
+  box?: { w: number; h: number };
 }
 
 /** A system drawn as one node around its member nodes, which may sit in several layers (specs/decisions, "Layers unseen, groups as systems"). */
@@ -233,6 +235,11 @@ export interface Layer extends Own<"layer"> {
   style?: string[];
   /** Ordered: list order is the order within the layer. */
   nodes: DiagramNode[];
+  /**
+   * The ids of its members in order across, nodes and texts both, kept only while a text sits in the layer (specs/decisions, "A text sits in a cell, at a side of the picture or at its foot",
+   * specs/grafical-file.md, "Position as a relation"). Its nodes run in the order of `nodes`.
+   */
+  order?: string[];
 }
 
 /**
@@ -297,6 +304,32 @@ export interface Note {
   footnote?: true;
   /** How a card's edges edge up. Absent: left. */
   labelAlign?: LabelAlign;
+}
+
+/**
+ * A text (specs/decisions, "A text is the picture's own words, and a note is words about one object"): words of the picture's own about
+ * no single object, with an ID of its own. It sits where the agent states (specs/decisions, "A text sits in a cell, at a side of the
+ * picture or at its foot"): in a cell of a layer, at a side of the picture or at its foot. A text has one place: `layer` (the layer's `order`
+ * says where), `side` with `at`, or `foot`.
+ */
+export interface DiagramText extends Own<"text"> {
+  id: string;
+  text: string;
+  /** The layer whose order lists it. */
+  layer?: string;
+  /** The side of the picture it sits at, and from 0 to 1 along it where its own point meets the side's. */
+  side?: EdgeSide;
+  at?: number;
+  /** true: a line below the picture, in the order the texts were made. */
+  foot?: true;
+}
+
+export const TEXT_PLACES = ["cell", "side", "foot"] as const;
+export type TextPlace = (typeof TEXT_PLACES)[number];
+
+/** Where a text sits. */
+export function textPlace(t: DiagramText): TextPlace {
+  return t.layer !== undefined ? "cell" : t.side !== undefined ? "side" : "foot";
 }
 
 export interface Edge extends Own<"edge"> {
@@ -530,6 +563,7 @@ export const OWN_KEYS = {
   ],
   column: ["marginTop", "marginRight", "marginBottom", "marginLeft"],
   label: ["fill", "border", "borderWidth", "color"],
+  text: ["fill", "border", "borderWidth", "color"],
 } as const satisfies Record<string, readonly StyleKey[]>;
 export type OwnSort = keyof typeof OWN_KEYS;
 
@@ -580,6 +614,8 @@ export interface Diagram extends Own<"diagram"> {
   walls?: Wall[];
   /** One note at most per node, group or edge, in creation order (specs/decisions, "Notes as callouts or footnotes"). */
   notes?: Note[];
+  /** Words of the picture's own, in creation order (specs/decisions, "A text is the picture's own words, and a note is words about one object"). Absent or empty: none. */
+  texts?: DiagramText[];
   /** Ordered: list order is creation order, and decides nothing visual. */
   edges: Edge[];
 }

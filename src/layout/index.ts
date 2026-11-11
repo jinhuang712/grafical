@@ -17,7 +17,7 @@ import { orderByColumns } from "../model/columns.ts";
 import { laneRun, orderByLanes } from "../model/lanes.ts";
 import { withFollowedWeights } from "../model/like.ts";
 import { everyNode } from "../model/steps.ts";
-import type { Diagram, LabelAlign, Look } from "../model/types.ts";
+import type { Diagram, DiagramText, LabelAlign, Look } from "../model/types.ts";
 import { wallRun, wallSplit } from "../model/walls.ts";
 import type {
   PlacedText,
@@ -33,10 +33,22 @@ import type {
   SceneLayer,
   SceneLegendItem,
   SceneNode,
+  SceneText,
   SceneWall,
 } from "../scene.ts";
 import type { Line, Measurer } from "../text/types.ts";
-import { BAND, BAR, FRAME, GROUP, HEADING, LANE, ROUTE, STEP, WALL } from "../theme/geometry.ts";
+import {
+  BAND,
+  BAR,
+  FRAME,
+  GROUP,
+  HEADING,
+  LANE,
+  ROUTE,
+  STEP,
+  TEXT,
+  WALL,
+} from "../theme/geometry.ts";
 import { edgeWidth, hasHead, strokeLook } from "../theme/paint.ts";
 import { isDot, textTop } from "../theme/shapes.ts";
 import { DEFAULT_THEME, type TypeRamp, themeOf } from "../theme/themes.ts";
@@ -74,6 +86,7 @@ import { routeStats } from "./stats.ts";
 import { steerEdges } from "./steer.ts";
 import { placeSteps } from "./steps.ts";
 import { alignedIn, lineBox, lineHeight, placeLine, placeLines } from "./text.ts";
+import { measureText, seatText, type TextBox, withCellTexts } from "./texts.ts";
 
 export type { AlignmentCode, AlignmentProblem } from "./align.ts";
 export type { GroupCode, GroupProblem, StepProblem } from "./grid.ts";
@@ -99,6 +112,9 @@ export function layoutFramed(diagram: Diagram, m: Measurer): { scene: Scene; cen
   return framed(diagram, m);
 }
 
+/** The box a text in a cell is given where only its place counts, not its size. */
+const UNSIZED = { w: 8, h: 4 };
+
 /**
  * Alignments that cannot hold (specs/decisions, "Layout computed again on every change"): an aligned node must share its target's
  * column, and the order of a layer, another alignment or a group can put that
@@ -107,7 +123,7 @@ export function layoutFramed(diagram: Diagram, m: Measurer): { scene: Scene; cen
  * an operation error.
  */
 export function validateAlignments(diagram: Diagram): AlignmentProblem[] {
-  return buildGrid(placeSteps(diagram).d).alignProblems;
+  return buildGrid(withCellTexts(placeSteps(diagram).d, () => UNSIZED)).alignProblems;
 }
 
 /**
@@ -117,7 +133,7 @@ export function validateAlignments(diagram: Diagram): AlignmentProblem[] {
  * error.
  */
 export function validateGroups(diagram: Diagram): GroupProblem[] {
-  return buildGrid(placeSteps(diagram).d).groupProblems;
+  return buildGrid(withCellTexts(placeSteps(diagram).d, () => UNSIZED)).groupProblems;
 }
 
 function lookPart(
@@ -502,10 +518,15 @@ function compute(facts: Diagram, m: Measurer, withText: boolean): { scene: Scene
   const theme = themeOf(facts);
   const T = theme.type;
   // Nodes placed by steps sit in layers from here on (specs/decisions, "Steps from another node").
-  const sized = withSizes(placeSteps(withFollowedWeights(facts)).d, m);
+  const stepped = withSizes(placeSteps(withFollowedWeights(facts)).d, m);
   // Column lanes keep each layer in lane order (specs/decisions, "Lanes run one way"); a file edited by hand may not.
-  orderByLanes(sized);
-  orderByColumns(sized);
+  orderByLanes(stepped);
+  orderByColumns(stepped);
+  // A text in a cell takes room as a node does (specs/decisions, "A text sits in a cell, at a side of the picture or at its foot").
+  const sized = withCellTexts(stepped, (t) => {
+    const box = measureText(stepped, t, m, T);
+    return { w: box.w, h: box.h };
+  });
   // Container ends route to a stand-in node and are cut at the container (specs/decisions, "Edges that end at containers").
   const ends = planEnds(sized);
   const d: Diagram = { ...sized, edges: ends.edges };
@@ -1093,14 +1114,27 @@ function compute(facts: Diagram, m: Measurer, withText: boolean): { scene: Scene
   // Layer lanes hold everything across, header included, and a group's label outside its
   // left or right side reaches out on one side only: the picture centres on what it holds,
   // not on the centre line, so that the header's or label's width is not mirrored as empty space.
-  const [lo, hi] =
+  const [drawLo, drawHi] =
     layerLanes.length > 0
       ? [laneLeft - layerLaneRoom.left, laneRight + layerLaneRoom.right]
       : [low, high];
+  // Texts at the left and the right side of the picture sit between the drawing and the margin (specs/decisions, "A text sits in
+  // a cell, at a side of the picture or at its foot"): the picture grows by the widest of each side and a gap.
+  const textBoxes = new Map((facts.texts ?? []).map((t) => [t.id, measureText(stepped, t, m, T)]));
+  const textsAt = (side: string) => (facts.texts ?? []).filter((t) => t.side === side);
+  const textEdge = (side: string) => {
+    const ws = textsAt(side).map((t) => textBoxes.get(t.id)?.w ?? 0);
+    return ws.length === 0 ? 0 : Math.max(...ws) + TEXT.gap;
+  };
+  const textLeft = textEdge("left");
+  const textRight = textEdge("right");
+  const [lo, hi] = [drawLo - textLeft, drawHi + textRight];
   const offCentre =
     layerLanes.length > 0 ||
     indented ||
     colLaneSides ||
+    textLeft > 0 ||
+    textRight > 0 ||
     groups.some((g) => outsideOf(g, "left") || outsideOf(g, "right"));
   const shift = offCentre ? Math.round((lo + hi) / 8) * 4 : 0;
   if (offCentre) half = Math.max(shift - lo, hi - shift);
@@ -1155,6 +1189,12 @@ function compute(facts: Diagram, m: Measurer, withText: boolean): { scene: Scene
       sides + Math.max(title.bbox.w, widest(subLines)) + besideW,
       sides + widest(noteLines),
       sides + (hasLegend ? legendW : 0),
+      // A text at the top or the bottom is as wide as its words need, within the picture.
+      sides +
+        Math.max(
+          0,
+          ...[...textsAt("top"), ...textsAt("bottom")].map((t) => textBoxes.get(t.id)?.w ?? 0),
+        ),
     ),
   );
   const centre = (width + sp.margin.left - sp.margin.right) / 2 - shift;
@@ -1267,6 +1307,16 @@ function compute(facts: Diagram, m: Measurer, withText: boolean): { scene: Scene
   const gutterTops: number[] = [];
   const endPads: number[] = [];
   let y = ceil4(headBottom + FRAME.titleGap);
+  // Texts at the top sit below the header and above the drawing, one row each, in the order they were made.
+  const sceneTexts: SceneText[] = [];
+  for (const t of textsAt("top")) {
+    const box = textBoxes.get(t.id) as TextBox;
+    const x = sp.margin.left + (t.at ?? 0) * (width - sides - box.w);
+    sceneTexts.push(seatText(t, box, "side", x, y, m, T, withText));
+    y = ceil4(y + box.h + TEXT.footGap);
+  }
+  if (textsAt("top").length > 0) y = ceil4(y - TEXT.footGap + TEXT.gap);
+  const drawTop = y;
   // Column headings (specs/decisions, "A column may carry a heading"): one row above the first layer, below the title
   // block and above any head that starts there. Each is centred across its column's span and wraps at its width.
   const spans = new Map<string, { x0: number; x1: number }>();
@@ -1353,6 +1403,27 @@ function compute(facts: Diagram, m: Measurer, withText: boolean): { scene: Scene
   if (colLanes.length > 0 || laneAt(layers.length - 1) !== undefined) y += LANE.pad;
   const lanesBottom = y;
   y += colLanes.length > 0 ? colLaneRoom.bottom : region(laneAt(layers.length - 1)).bottom;
+  // Texts at the left and the right side sit beside the drawing, each at its fraction of its height and clear of the one before;
+  // one taller than the drawing lets the picture grow below it. Texts at the bottom sit right under it, one row each.
+  for (const side of ["left", "right"] as const) {
+    let floor = drawTop;
+    for (const t of [...textsAt(side)].sort((a, b) => (a.at ?? 0) - (b.at ?? 0))) {
+      const box = textBoxes.get(t.id) as TextBox;
+      const along = Math.max(0, lanesBottom - drawTop - box.h);
+      const top = ceil4(Math.max(floor, drawTop + (t.at ?? 0) * along));
+      const x = side === "left" ? centre + drawLo - TEXT.gap - box.w : centre + drawHi + TEXT.gap;
+      sceneTexts.push(seatText(t, box, "side", x, top, m, T, withText));
+      floor = top + box.h + TEXT.footGap;
+      y = Math.max(y, top + box.h);
+    }
+  }
+  for (const t of textsAt("bottom")) {
+    const box = textBoxes.get(t.id) as TextBox;
+    const x = sp.margin.left + (t.at ?? 0) * (width - sides - box.w);
+    const top = ceil4(y + (t === textsAt("bottom")[0] ? TEXT.gap : TEXT.footGap));
+    sceneTexts.push(seatText(t, box, "side", x, top, m, T, withText));
+    y = top + box.h;
+  }
   let bottom = y;
   // A legend under the picture follows it by a title's gap, and comes before the footnotes and the caption.
   if (hasLegend && place === "under-picture") {
@@ -1366,6 +1437,15 @@ function compute(facts: Diagram, m: Measurer, withText: boolean): { scene: Scene
   const listH = withText ? footnotesHeight(d, footnotes, textW, m, T) : 0;
   if (listH > 0) {
     y = listTop + listH;
+    bottom = y;
+  }
+  // Texts at the foot follow the footnotes, in the order they were made, and come before the caption.
+  const foot = (facts.texts ?? []).filter((t) => t.foot === true);
+  for (const [k, t] of foot.entries()) {
+    const box = measureText(stepped, t, m, T, textW);
+    const top = ceil4(y + (k === 0 ? FRAME.noteGap : TEXT.footGap));
+    sceneTexts.push(seatText(t, box, "foot", sp.margin.left, top, m, T, withText));
+    y = top + box.h;
     bottom = y;
   }
   const note =
@@ -1603,6 +1683,13 @@ function compute(facts: Diagram, m: Measurer, withText: boolean): { scene: Scene
   for (const l of layers) {
     for (const n of l.nodes) {
       const rect: Rect = { x: centre + n.x, y: nodeTop(l.index, n.h), w: n.w, h: n.h };
+      // A text in a cell is no node of the scene: no edge ends at it.
+      if (n.node.box !== undefined) {
+        const t = (facts.texts ?? []).find((x) => x.id === n.id) as DiagramText;
+        const box = textBoxes.get(n.id) as TextBox;
+        sceneTexts.push(seatText(t, box, "cell", rect.x, rect.y, m, T, withText));
+        continue;
+      }
       const marks = markRects(n.node, rect, m);
       const texts: PlacedText[] = [];
       const inset = leftInset(n.node, m);
@@ -1645,6 +1732,7 @@ function compute(facts: Diagram, m: Measurer, withText: boolean): { scene: Scene
     ...sceneBands.flatMap((b) => (b.label === undefined ? [] : [b.label.bbox])),
     ...sceneLanes.map((x) => x.head),
     ...sceneHeadings.map((h) => h.label.bbox),
+    ...sceneTexts.map((x) => x.rect),
   ];
   const solid: Rect[] = [...sceneNodes.map((n) => n.rect), ...captions];
   const clearOf = (id: string) => (r: Rect) => {
@@ -1932,6 +2020,7 @@ function compute(facts: Diagram, m: Measurer, withText: boolean): { scene: Scene
     ...sceneGroups.flatMap((g) => [g.label.bbox, ...(g.sublabel ? [g.sublabel.bbox] : [])]),
     ...sceneBands.flatMap((x) => (x.label === undefined ? [] : [x.label.bbox])),
     ...sceneLanes.map((x) => x.label.bbox),
+    ...sceneTexts.map((x) => x.rect),
   ];
   // Walls up and down: from the top of the highest node of either side to the bottom of
   // the lowest. A label sits at the top, centred, at the first height no crossing edge
@@ -2079,6 +2168,11 @@ function compute(facts: Diagram, m: Measurer, withText: boolean): { scene: Scene
   if (sceneHeadings.length > 0) scene.headings = sceneHeadings;
   if (sceneWalls.length > 0) scene.walls = sceneWalls;
   if (placedNotes.length > 0) scene.notes = placedNotes;
+  // The texts in the order they were made.
+  const made = new Map((facts.texts ?? []).map((t, k) => [t.id, k]));
+  if (sceneTexts.length > 0) {
+    scene.texts = sceneTexts.sort((a, b) => (made.get(a.id) ?? 0) - (made.get(b.id) ?? 0));
+  }
   return { scene: roundScene(scene), centre };
 }
 
@@ -2186,6 +2280,16 @@ function roundScene(s: Scene): Scene {
       ...(x.mark === undefined ? {} : { mark: roundBadge(x.mark) }),
       ...(x.key === undefined ? {} : { key: roundBadge(x.key) }),
       ...(x.blocked === true ? { blocked: true as const } : {}),
+    }));
+  }
+  if (s.texts !== undefined) {
+    out.texts = s.texts.map((x) => ({
+      id: x.id,
+      place: x.place,
+      rect: roundRect(x.rect),
+      text: roundText(x.text),
+      ...(x.look === undefined ? {} : { look: x.look }),
+      ...(x.boxed === true ? { boxed: true as const } : {}),
     }));
   }
   if (s.walls !== undefined) {

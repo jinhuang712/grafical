@@ -21,7 +21,7 @@ import type {
   SceneNode,
 } from "../scene.ts";
 import { FONT_FAMILY } from "../text/faces.ts";
-import { FRAME } from "../theme/geometry.ts";
+import { FRAME, TEXT } from "../theme/geometry.ts";
 import { hasHead, type Paint, strokeLook } from "../theme/paint.ts";
 import { meetOutline } from "../theme/shapes.ts";
 import { PAINT } from "../theme/themes.ts";
@@ -741,6 +741,22 @@ export function renderSvg(scene: Scene): string {
       out.push(...texts(t, n.look?.color ?? (quiet ? P.text.nodeSublabel : P.text.nodeLabel)));
     }
     for (const m of n.marks ?? []) out.push(...markShape(m));
+  }
+
+  // Texts (specs/decisions, "A text is the picture's own words, and a note is words about one object"): words alone, or in a box when a fill or a border of
+  // their own draws one.
+  for (const x of scene.texts ?? []) {
+    if (x.boxed === true) {
+      const l = x.look;
+      const stroke =
+        (l?.border !== undefined || (l?.borderWidth ?? 0) > 0) && l?.borderWidth !== 0
+          ? ` stroke="${l?.border ?? P.band.stroke}" stroke-width="${num(l?.borderWidth ?? 1)}"`
+          : "";
+      out.push(
+        `<rect ${rectAttrs(x.rect)} rx="${num(TEXT.radius)}" fill="${l?.fill ?? "none"}"${stroke}/>`,
+      );
+    }
+    out.push(...texts(x.text, x.look?.color ?? P.text.text));
   }
 
   // Notes (specs/decisions, "Notes as callouts or footnotes"): a card and its dotted line, or a footnote's numbers; over the nodes,

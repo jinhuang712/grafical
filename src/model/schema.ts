@@ -6,7 +6,7 @@ import { placeSteps } from "../layout/steps.ts";
 import { WEIGHT_LEVEL, WEIGHT_MAX, WEIGHT_MIN } from "../theme/paint.ts";
 import { STYLESHEET_SUFFIX, stylesheetProblem, THEMES } from "../theme/themes.ts";
 import { checkColumns } from "./columns.ts";
-import { checkEnds } from "./ends.ts";
+import { barLayers, checkEnds } from "./ends.ts";
 import { groupChain, MAX_GROUP_DEPTH } from "./groups.ts";
 import { ID_NODE, ID_SUFFIX, issuesToErrors, STEP_NUMBER, WEIGHT } from "./issues.ts";
 import { typeNames } from "./kinds.ts";
@@ -22,6 +22,7 @@ import {
   DEFAULT_NODE_KIND,
   type Diagram,
   type DiagramNode,
+  type DiagramText,
   EDGE_BENDS,
   EDGE_KINDS,
   EDGE_SIDES,
@@ -277,6 +278,18 @@ const layerSchema = z.strictObject({
   ...ownFields("layer"),
   style: styleNames,
   nodes: z.array(nodeSchema).default([]),
+  order: z.array(nodeId).optional(),
+});
+
+/** A text: words of the picture's own, in one place (specs/decisions, "A text sits in a cell, at a side of the picture or at its foot"). */
+const textSchema = z.strictObject({
+  id: nodeId,
+  text,
+  layer: nodeId.optional(),
+  side: z.enum(EDGE_SIDES).optional(),
+  at: z.number().min(0).max(1).optional(),
+  foot: z.literal(true).optional(),
+  ...ownFields("text"),
 });
 
 /** A width in pixels, written as a legend's key (specs/decisions, "A legend for widths and marks"). */
@@ -397,6 +410,7 @@ export const diagramSchema = z.strictObject({
       }),
     )
     .default([]),
+  texts: z.array(textSchema).default([]),
   edges: z.array(edgeSchema).default([]),
 });
 
@@ -445,6 +459,7 @@ function build(p: Parsed): Diagram {
     copyOwn("layer", l, layer);
     if (l.style !== undefined) layer.style = [...l.style];
     layer.nodes = l.nodes.map(buildNode);
+    if (l.order !== undefined) layer.order = [...l.order];
     return layer;
   });
   const edges: Edge[] = p.edges.map((e) => {
@@ -573,6 +588,17 @@ function build(p: Parsed): Diagram {
       ...(x.labelAlign === undefined ? {} : { labelAlign: x.labelAlign }),
     }));
   }
+  if (p.texts.length > 0) {
+    d.texts = p.texts.map((x) => {
+      const t: DiagramText = { id: x.id, text: x.text };
+      if (x.layer !== undefined) t.layer = x.layer;
+      if (x.side !== undefined) t.side = x.side;
+      if (x.at !== undefined) t.at = x.at;
+      if (x.foot === true) t.foot = true;
+      copyOwn("text", x, t);
+      return t;
+    });
+  }
   return d;
 }
 
@@ -658,6 +684,9 @@ export function checkIntegrity(d: Diagram, index = 0): OpError[] {
   (d.walls ?? []).forEach((x, i) => {
     claim(x.id, `walls[${i}].id`, "wall");
   });
+  (d.texts ?? []).forEach((x, i) => {
+    claim(x.id, `texts[${i}].id`, "text");
+  });
   d.edges.forEach((e, ei) => {
     claim(e.id, `edges[${ei}].id`, "edge");
   });
@@ -668,6 +697,7 @@ export function checkIntegrity(d: Diagram, index = 0): OpError[] {
   errors.push(...checkColumns(d, index));
   errors.push(...checkWalls(placed, index));
   errors.push(...checkNotes(d, index));
+  errors.push(...checkTexts(d, index));
   errors.push(...likeProblems(d, index));
   errors.push(...steerProblems(d, index));
   errors.push(...fixedSizeProblems(d, index));
@@ -739,6 +769,88 @@ export function checkIntegrity(d: Diagram, index = 0): OpError[] {
         });
       }
     });
+  });
+  return errors;
+}
+
+/**
+ * Text rules (specs/decisions, "A text sits in a cell, at a side of the picture or at its foot"): a text has one place, a cell of a layer that
+ * exists, a side with a fraction, or the foot, and its layer's order lists its members in the order of its nodes. No edge ends at a text.
+ */
+function checkTexts(d: Diagram, index: number): OpError[] {
+  const errors: OpError[] = [];
+  (d.texts ?? []).forEach((x, i) => {
+    const field = `texts[${i}]`;
+    const named = [
+      x.layer !== undefined ? "layer" : undefined,
+      x.side !== undefined ? "side" : undefined,
+      x.foot === true ? "foot" : undefined,
+    ].filter((k): k is string => k !== undefined);
+    if (named.length > 1) {
+      errors.push({
+        code: "conflicting-position",
+        index,
+        field,
+        found: named.join(","),
+        facts: { max: 1, text: x.id },
+      });
+    } else if (named.length === 0) {
+      errors.push({
+        code: "missing-field",
+        index,
+        field: `${field}.place`,
+        found: "",
+        facts: { allowed: ["layer", "side", "foot"], text: x.id },
+      });
+    } else if (x.layer !== undefined && !d.layers.some((l) => l.id === x.layer)) {
+      errors.push({
+        code: "unknown-layer",
+        index,
+        field: `${field}.layer`,
+        found: x.layer,
+        facts: {
+          near: closest(
+            x.layer,
+            d.layers.map((l) => l.id),
+          ),
+        },
+      });
+    }
+    // A bar is a layer with no node that an edge ends at or that has a look: one bar high, so it holds no text.
+    if (x.layer !== undefined && barLayers(d).has(x.layer)) {
+      errors.push({
+        code: "text-in-bar",
+        index,
+        field: `${field}.layer`,
+        found: x.layer,
+        facts: { layer: x.layer, text: x.id },
+      });
+    }
+    if (x.side !== undefined && x.at === undefined) {
+      errors.push({ code: "missing-field", index, field: `${field}.at`, found: "" });
+    }
+    if (x.side === undefined && x.at !== undefined) {
+      errors.push({ code: "missing-field", index, field: `${field}.side`, found: "" });
+    }
+  });
+  d.layers.forEach((l, li) => {
+    const cell = (d.texts ?? []).filter((x) => x.layer === l.id).map((x) => x.id);
+    if (l.order === undefined && cell.length === 0) return;
+    const nodes = l.nodes.map((n) => n.id);
+    const order = l.order ?? [];
+    const wholly =
+      order.length === nodes.length + cell.length &&
+      [...nodes, ...cell].every((id) => order.includes(id)) &&
+      order.filter((id) => nodes.includes(id)).join("\u0000") === nodes.join("\u0000");
+    if (!wholly) {
+      errors.push({
+        code: "bad-value",
+        index,
+        field: `layers[${li}].order`,
+        found: order.join(","),
+        facts: { allowed: [...nodes, ...cell] },
+      });
+    }
   });
   return errors;
 }

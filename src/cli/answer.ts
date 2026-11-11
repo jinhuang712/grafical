@@ -10,6 +10,7 @@ import type { Warning } from "../errors.ts";
 import { diffDiagrams } from "../model/diff.ts";
 import { entryId, LEGEND_SORTS, wordsOf } from "../model/legend.ts";
 import type { Op } from "../model/ops.ts";
+import { members } from "../model/texts.ts";
 import type { Diagram } from "../model/types.ts";
 import { block, fields, record, section, type Value } from "../records.ts";
 import { type Block, ordered } from "./problems.ts";
@@ -32,6 +33,7 @@ const SORTS = [
   "label",
   "mark",
   "note",
+  "text",
   "legend",
 ] as const;
 export type Sort = (typeof SORTS)[number];
@@ -176,6 +178,7 @@ const PLACING: Partial<Record<Sort, readonly string[]>> = {
   node: ["layer", "first", "last", "before", "after", "from", "up", "down", "left", "right"],
   layer: ["first", "last", "before", "after"],
   column: ["first", "last", "before", "after"],
+  text: ["layer", "first", "last", "before", "after"],
 };
 
 /** One object as the commands that would make it say it: its flags and their values, and where it sits. */
@@ -245,6 +248,13 @@ function placesOf(
     "style",
     (d.styles ?? []).map((s) => s.id),
   );
+  // A text in a cell has a place among the members of its layer, the nodes it stands among included.
+  for (const l of d.layers) {
+    const ids = members(l).filter((id) => common("node", id) || common("text", id));
+    for (const [i, id] of ids.entries()) {
+      if (common("text", id)) out.set(keyOf("text", id), `${l.id}:${i}`);
+    }
+  }
   // The legend's entries have a place in the list of their kind.
   for (const sort of LEGEND_SORTS) {
     rank(

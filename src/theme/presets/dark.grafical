@@ -21,6 +21,10 @@
   color: #9aa3ad
 }
 
+<type> text {
+  color: #c5cad1
+}
+
 <type> legend {
   fill: #12171d
   border: #262c34

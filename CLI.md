@@ -21,7 +21,7 @@ The verbs work the same on every noun that takes them:
   - `node` · `group` · `lane` · `label`: `--fill` · `--border` · `--border-width` · `--color`.
   - `edge`: `--color`.
   - ⬜ `legend`: `--fill` · `--border` · `--border-width` · `--color`.
-  - ⬜ `text`: `--fill` · `--border` · `--border-width` · `--color`.
+  - `text`: `--fill` · `--border` · `--border-width` · `--color`.
   - `node` · `group` · `lane` · `layer` · `column` · `diagram`: `--margin-top` · `--margin-right` · `--margin-bottom` · `--margin-left`.
   - `node`: `--size` · `--width` · `--height`.
   - `badge`: ⬜ `--fill` · `--border` · `--border-width` · `--color` · `--shape` · `--hollow`.
@@ -324,7 +324,7 @@ A note is named by the node, edge or group it is about.
 
 ### text
 
-**Status:** ⬜
+**Status:** ✅
 
 `grafical -f <file> text --<verb> <ids>`
 
@@ -343,7 +343,7 @@ A text is words of the picture's own about no single object, with an ID of its o
 | `--text <text>` | its words, required for a new text | — |
 | `--layer <layer>` with `--first` · `--last` · `--before <id>` · `--after <id>` | a cell in a layer, as a node takes one | — |
 | `--side <side>` with `--at <at>` | `top` · `bottom` · `left` · `right` of the picture, and a fraction along it from 0 to 1 | — |
-| `--foot <on\|off>` | a line below the picture, in the order the texts were made | — |
+| `--foot on` | a line below the picture, in the order the texts were made | — |
 
 A new text needs one place.
 

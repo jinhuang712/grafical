@@ -16,7 +16,7 @@ import {
 } from "../model/types.ts";
 import { wallAllows } from "../model/walls.ts";
 import { isEmoji } from "../render/marks.ts";
-import type { PlacedText, Rect, Scene, SceneBadge, SceneEdge, SceneNode } from "../scene.ts";
+import type { PlacedText, Rect, Scene, SceneBadge, SceneEdge } from "../scene.ts";
 import type { Measurer } from "../text/types.ts";
 import { GROUP, HEADING, NOTE, ROUTE, WALL } from "../theme/geometry.ts";
 import { edgeStyle, hasHead, strokeLook } from "../theme/paint.ts";
@@ -93,12 +93,20 @@ function checkLaneLabels(scene: Scene, out: Found[]): void {
   }
 }
 
+/** What takes room in the drawing as a node does: the nodes, and the texts (specs/decisions, "A text sits in a cell, at a side of the picture or at its foot"). */
+function solidsOf(scene: Scene): { id: string; rect: Rect }[] {
+  return [
+    ...scene.nodes.map((n) => ({ id: n.id, rect: n.rect })),
+    ...(scene.texts ?? []).map((t) => ({ id: t.id, rect: t.rect })),
+  ];
+}
+
 function checkNodeOverlap(scene: Scene, out: Found[]): void {
-  const nodes = scene.nodes;
+  const nodes = solidsOf(scene);
   for (let i = 0; i < nodes.length; i++) {
     for (let j = i + 1; j < nodes.length; j++) {
-      const a = nodes[i] as SceneNode;
-      const b = nodes[j] as SceneNode;
+      const a = nodes[i] as (typeof nodes)[number];
+      const b = nodes[j] as (typeof nodes)[number];
       if (rectsOverlap(a.rect, b.rect)) {
         out.push({
           code: "node-overlap",
@@ -145,7 +153,7 @@ function checkMarkCovers(scene: Scene, out: Found[]): void {
 function checkEdgeThroughNode(scene: Scene, out: Found[]): void {
   for (const e of scene.edges) {
     const segs = segmentsOf(e.points);
-    for (const n of scene.nodes) {
+    for (const n of solidsOf(scene)) {
       if (n.id === e.from || n.id === e.to) continue;
       const core = inset(n.rect, PORT_TOLERANCE);
       if (segs.some((s) => segmentCrossesRect(s, core))) {
@@ -173,6 +181,11 @@ function checkLabelCollision(scene: Scene, out: Found[]): void {
           elements: [e.id, n.id],
           facts: { is: "node" },
         });
+      }
+    }
+    for (const x of scene.texts ?? []) {
+      if (rectsOverlap(box, x.rect)) {
+        out.push({ code: "label-collision", elements: [e.id, x.id], facts: { is: "text" } });
       }
     }
     for (const o of scene.edges) {
@@ -210,8 +223,7 @@ function checkLabelCollision(scene: Scene, out: Found[]): void {
 function checkHeadingCollision(scene: Scene, out: Found[]): void {
   const headings = scene.headings ?? [];
   if (headings.length === 0) return;
-  const others: { id: string; rect: Rect }[] = [];
-  for (const n of scene.nodes) others.push({ id: n.id, rect: n.rect });
+  const others: { id: string; rect: Rect }[] = solidsOf(scene);
   for (const e of scene.edges) {
     if (e.label && e.blocked === undefined) others.push({ id: e.id, rect: e.label.bbox });
     if (e.step) {
@@ -284,6 +296,7 @@ function checkSteps(scene: Scene, out: Found[]): void {
   for (const e of scene.edges)
     if (e.label && e.blocked === undefined)
       texts.push({ id: e.id, is: "label", rect: e.label.bbox });
+  for (const x of scene.texts ?? []) texts.push({ id: x.id, is: "text", rect: x.rect });
   for (const g of scene.groups ?? []) {
     texts.push({ id: g.id, is: "group", rect: g.label.bbox });
     if (g.sublabel) texts.push({ id: g.id, is: "group", rect: g.sublabel.bbox });
@@ -372,6 +385,7 @@ function checkTextCrossing(scene: Scene, out: Found[]): void {
   for (const n of scene.nodes) {
     for (const t of n.texts) targets.push({ id: n.id, is: "node", text: t });
   }
+  for (const x of scene.texts ?? []) targets.push({ id: x.id, is: "text", text: x.text });
   // A label no gutter could hold is the agent's: label-blocked.
   for (const e of scene.edges) {
     if (e.label && e.blocked === undefined) {
@@ -536,7 +550,7 @@ function checkLabelRoom(scene: Scene, out: Found[]): void {
 function checkGroupIntruder(scene: Scene, out: Found[]): void {
   for (const g of scene.groups ?? []) {
     const members = new Set(g.members);
-    for (const n of scene.nodes) {
+    for (const n of solidsOf(scene)) {
       if (members.has(n.id) || !rectsOverlap(n.rect, g.rect)) continue;
       out.push({
         code: "group-intruder",
@@ -730,6 +744,7 @@ function checkMissingGlyphs(diagram: Diagram, m: Measurer, out: Found[]): void {
   // A wall's label (specs/decisions, "Walls as space") and a note (specs/decisions, "Notes as callouts or footnotes") are drawn too.
   for (const w of diagram.walls ?? []) add(w.id, "label", w.label);
   for (const x of diagram.notes ?? []) add(x.on, "note", x.text, true);
+  for (const x of diagram.texts ?? []) add(x.id, "text", x.text, true);
 }
 
 /** The edges that pass a group's label or its sublabel nearer than the engine keeps its own edges, by id. */

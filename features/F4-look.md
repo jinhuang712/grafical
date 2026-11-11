@@ -70,6 +70,7 @@ A legend is a small diagram of its own, and a picture may have one or none.
 - The agent names an entry by the style or the type it explains, as it names them everywhere else.
   - A line's dash is explained through the type of edge that draws it.
 - Each row shows its entries in the order the agent gave them, and the agent may move them.
+  - Moving an entry the agent has not named is refused as `unknown-legend`.
 - An entry may take a fill, a border and a color of its own for its sample and its words.
 - Its entries run as a grid with one row for each kind, and the columns line up.
   - The kinds are lines · colors · shapes · marks.

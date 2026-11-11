@@ -100,6 +100,20 @@ export interface DrawnNote {
   lines: number;
 }
 
+/**
+ * A text (specs/decisions, "A text sits in a cell, at a side of the picture or at its foot"): where it sits, the layer of its cell or the side it
+ * sits at, how far along that side from 0 to 1, its size and the lines its words take.
+ */
+export interface DrawnText {
+  id: string;
+  place: string;
+  in: string | null;
+  at: number | null;
+  width: number;
+  height: number;
+  lines: number;
+}
+
 export interface Counts {
   nodes: number;
   edges: number;
@@ -137,6 +151,7 @@ export interface Drawing {
   groups: DrawnGroup[];
   walls: DrawnWall[];
   notes: DrawnNote[];
+  texts: DrawnText[];
   legend: DrawnLegend[];
   /** The nodes wholly beside every node they connect to, with those nodes. */
   aside: { node: string; users: string[] }[];
@@ -400,6 +415,23 @@ export function drawing(facts: Diagram, scene: Scene): Drawing {
       number: x.number ?? null,
       lines: new Set(x.text.runs.map((r) => r.y)).size,
     })),
+    texts: (scene.texts ?? []).map((x) => {
+      const fact = facts.texts?.find((t) => t.id === x.id);
+      return {
+        id: x.id,
+        place: x.place,
+        in:
+          x.place === "cell"
+            ? (fact?.layer ?? null)
+            : x.place === "side"
+              ? (fact?.side ?? null)
+              : null,
+        at: x.place === "side" ? (fact?.at ?? 0) : null,
+        width: Math.round(x.rect.w),
+        height: Math.round(x.rect.h),
+        lines: new Set(x.text.runs.map((r) => r.y)).size,
+      };
+    }),
     legend: legendEntries(facts, themeOf(facts).paint).map((it) => ({
       id: it.id,
       width: it.width ?? null,
@@ -525,6 +557,7 @@ export function drawingText(dr: Drawing): string {
   for (const g of dr.groups) out.push(record("group", { ...g }));
   for (const w of dr.walls) out.push(record("wall", { ...w }));
   for (const x of dr.notes) out.push(record("note", { ...x }));
+  for (const x of dr.texts) out.push(record("text", { ...x }));
   for (const l of dr.edges) out.push(record("edge", { ...l }));
   for (const g of dr.gutters) out.push(record("gutter", { ...g }));
   for (const x of dr.legend) out.push(record("legend", { ...x }));

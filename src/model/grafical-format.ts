@@ -4,6 +4,7 @@
 import type { OpError } from "../errors.ts";
 import { LEGEND_SORTS } from "./legend.ts";
 import { STEP_KEYS } from "./steps.ts";
+import { members } from "./texts.ts";
 import {
   type Diagram,
   type GroupTitle,
@@ -166,12 +167,12 @@ export function writeGrafical(d: Diagram): string {
     );
   }
   for (const l of d.layers) {
-    if (l.nodes.length === 0) continue;
+    if (members(l).length === 0) continue;
     blocks.push(
       block("order", `${l.id}-order`, [
         ["of", ref(l.id)],
         ["axis", "across"],
-        ["items", l.nodes.map((n) => ref(n.id))],
+        ["items", members(l).map(ref)],
       ]),
     );
   }
@@ -310,6 +311,18 @@ export function writeGrafical(d: Diagram): string {
       ]),
     );
   });
+  for (const t of d.texts ?? []) {
+    blocks.push(
+      block("text", t.id, [
+        ["text", quote(t.text)],
+        ["layer", opt(t.layer)],
+        ["side", t.side],
+        ["at", num(t.at)],
+        ["foot", flag(t.foot)],
+        ...own("text", t),
+      ]),
+    );
+  }
   if (d.legend !== undefined && Object.keys(d.legend).length > 0) {
     // A type or a style is a reference; a weight or a mark, the text that names it. Each list keeps the agent's order.
     const lines = (sort: LegendSort, key: (id: string) => string): Attr => {
@@ -398,6 +411,7 @@ const ATTRS: Record<string, readonly string[]> = {
   ),
   mark: ["on", "slot", "file", "hash", "bg", "border", "fg", "shape", "size", "text"],
   note: ["on", "text", "align", "footnote"],
+  text: ["text", "layer", "side", "at", "foot", ...ownAttrs("text")],
   legend: Object.values(LEGEND_LISTS),
 };
 
@@ -523,6 +537,7 @@ export function parseGrafical(text: string): Record<string, unknown> | OpError[]
     "label",
     "mark",
     "note",
+    "text",
     "legend",
   ];
   const stray = blocks.find((b) => !known.includes(b.sort));
@@ -652,6 +667,7 @@ export function parseGrafical(text: string): Record<string, unknown> | OpError[]
   };
   const nodes = of("node");
   const byId = new Map(nodes.map((b) => [b.id as string, b]));
+  const textBlocks = new Map(of("text").map((b) => [b.id as string, b]));
   const orders = new Map(
     of("order").map((b) => [
       value(b.attrs.get("of") as string) as string,
@@ -670,14 +686,19 @@ export function parseGrafical(text: string): Record<string, unknown> | OpError[]
     }
     named(id, o);
     along(id, o);
-    o.nodes = (orders.get(id) ?? []).map((n) => {
-      const nb = byId.get(n);
-      return nb === undefined ? { id: n } : node(nb);
-    });
+    const items = orders.get(id) ?? [];
+    // A text in a cell is a member of the order too (specs/decisions, "A text sits in a cell, at a side of the picture or at its foot").
+    if (items.some((n) => textBlocks.has(n))) o.order = items;
+    o.nodes = items
+      .filter((n) => !textBlocks.has(n))
+      .map((n) => {
+        const nb = byId.get(n);
+        return nb === undefined ? { id: n } : node(nb);
+      });
     return o;
   });
   // An order names every member of its region and nothing else (specs/grafical-file.md, "Position as a relation").
-  for (const b of nodes) {
+  for (const b of [...nodes, ...textBlocks.values()]) {
     const layer = b.attrs.get("layer");
     if (typeof layer !== "string") continue;
     const items = orders.get(value(layer) as string) ?? [];
@@ -686,7 +707,7 @@ export function parseGrafical(text: string): Record<string, unknown> | OpError[]
   for (const [id, items] of orders) {
     if (id === "diagram") continue;
     for (const item of items) {
-      const b = byId.get(item);
+      const b = byId.get(item) ?? textBlocks.get(item);
       const layer = b?.attrs.get("layer");
       if (typeof layer !== "string" || value(layer) !== id) return [bad(text, 1)];
     }
@@ -741,6 +762,12 @@ export function parseGrafical(text: string): Record<string, unknown> | OpError[]
   out.notes = of("note").map((b) => {
     const o: Record<string, unknown> = {};
     take(b, { on: "on", text: "text", footnote: "footnote", align: "labelAlign" }, o);
+    return o;
+  });
+  out.texts = of("text").map((b) => {
+    const o: Record<string, unknown> = { id: b.id };
+    take(b, { text: "text", layer: "layer", side: "side", at: "at", foot: "foot" }, o);
+    takeOwn(b, "text", o);
     return o;
   });
   out.edges = of("edge").map((b) => {

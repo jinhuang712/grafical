@@ -49,6 +49,7 @@ import {
 import { passable, pruneSteer } from "./steer.ts";
 import { everyNode, STEP_KEYS, stepChain, steppedFrom } from "./steps.ts";
 import { closest } from "./suggest.ts";
+import { cellTexts, insertMember, members, syncOrders } from "./texts.ts";
 import {
   DEFAULT_EDGE_KIND,
   DEFAULT_MARK_SHAPE,
@@ -56,6 +57,7 @@ import {
   DEFAULT_NODE_KIND,
   type Diagram,
   type DiagramNode,
+  type DiagramText,
   EDGE_KINDS,
   type Edge,
   type EdgeBend,
@@ -179,6 +181,7 @@ function unusedKind(d: Diagram, id: string): string | undefined {
   if ((d.columns ?? []).some((x) => x.id === id)) return "column";
   if (everyNode(d).some((n) => n.id === id)) return "node";
   if (d.edges.some((e) => e.id === id)) return "edge";
+  if ((d.texts ?? []).some((x) => x.id === id)) return "text";
   return undefined;
 }
 
@@ -215,6 +218,7 @@ function holds(s: State, move: (x: State) => OpError[]): boolean {
   if (move(x).length > 0) return false;
   orderByLanes(x.d);
   orderByColumns(x.d);
+  syncOrders(x.d);
   return writeDiagram(x.d) === writeDiagram(s.d);
 }
 
@@ -1280,11 +1284,12 @@ type Slot = { at: number } | { error: OpError };
  */
 function resolveSlot(
   d: Diagram,
-  list: DiagramNode[],
+  list: { id: string }[],
   pos: Place,
   self: string,
   i: number,
   layerId: string,
+  noun: "node" | "text" = "node",
 ): Slot {
   const set: string[] = [];
   if (pos.first === true) set.push("first");
@@ -1320,12 +1325,12 @@ function resolveSlot(
   const ref = (pos.before ?? pos.after) as string;
   if (ref === self) {
     return {
-      error: { code: "bad-reference", index: i, field, found: ref, facts: { node: self } },
+      error: { code: "bad-reference", index: i, field, found: ref, facts: { [noun]: self } },
     };
   }
   const idx = list.findIndex((n) => n.id === ref);
   if (idx < 0) {
-    if (findNode(d, ref)) {
+    if (findNode(d, ref) || (d.texts ?? []).some((x) => x.id === ref)) {
       return {
         error: {
           code: "not-in-layer",
@@ -1518,13 +1523,20 @@ function addNode(s: State, n: NewNode, i: number): OpError[] {
   }
   let slot: Slot = { at: 0 };
   if (layer) {
-    slot = resolveSlot(d, layer.nodes, n, n.id, i, layer.id);
+    slot = resolveSlot(
+      d,
+      members(layer).map((id) => ({ id })),
+      n,
+      n.id,
+      i,
+      layer.id,
+    );
     if ("error" in slot) errors.push(slot.error);
   }
   if (errors.length > 0 || !layer) return errors;
   const node = newNode(n);
   if (n.align !== undefined) node.align = n.align;
-  if ("at" in slot) layer.nodes.splice(slot.at, 0, node);
+  if ("at" in slot) insertMember(d, layer, node, slot.at);
   touch(s, n.id);
   return [];
 }
@@ -1604,17 +1616,23 @@ function moveNode(s: State, p: NodePlace, i: number): OpError[] {
       });
     }
   }
-  const rest = target.nodes.filter((n) => n.id !== p.id);
+  const rest = members(target)
+    .filter((id) => id !== p.id)
+    .map((id) => ({ id }));
   // A node already in its layer, with no place given, stays where it is.
   const slot: Slot =
     target.id === at.layer?.id && !placed(p)
-      ? { at: at.index }
+      ? { at: members(target).indexOf(p.id) }
       : resolveSlot(d, rest, p, p.id, i, target.id);
   if ("error" in slot) errors.push(slot.error);
   if (errors.length > 0) return errors;
+  // The node leaves the members it stood among, then takes its slot among the rest.
+  if (at.layer !== undefined && at.layer.order !== undefined) {
+    at.layer.order = at.layer.order.filter((id) => id !== p.id);
+  }
   unlist(d, at);
   setSteps(at.node, undefined, {});
-  if ("at" in slot) target.nodes.splice(slot.at, 0, at.node);
+  if ("at" in slot) insertMember(d, target, at.node, slot.at);
   touch(s, p.id);
   return [];
 }
@@ -1680,14 +1698,21 @@ function removeLayer(s: State, id: string, i: number): OpError[] {
   const k = d.layers.findIndex((l) => l.id === id);
   const layer = d.layers[k];
   if (layer === undefined) return [unknownLayer(d, id, i, "id")];
-  if (layer.nodes.length > 0) {
+  // A text that sits in the layer holds it as a node does (specs/decisions, "A text sits in a cell, at a side of the picture or at its foot").
+  const texts = cellTexts(d, id).map((x) => x.id);
+  if (layer.nodes.length + texts.length > 0) {
     return [
       {
         code: "layer-not-empty",
         index: i,
         field: "id",
         found: id,
-        facts: { count: layer.nodes.length, max: 0, nodes: layer.nodes.map((n) => n.id) },
+        facts: {
+          count: layer.nodes.length + texts.length,
+          max: 0,
+          nodes: layer.nodes.map((n) => n.id),
+          ...(texts.length === 0 ? {} : { texts }),
+        },
       },
     ];
   }
@@ -1745,12 +1770,22 @@ function splitLayer(s: State, op: OpOf<"layer.split">, i: number): OpError[] {
       ];
     }
   }
+  // The texts that stood among the moved nodes go with them.
+  const ids = members(layer);
+  const tail = ids.slice(ids.indexOf((layer.nodes[at] as DiagramNode).id));
   const moved = layer.nodes.splice(at);
   const into: Layer = {
     id: op.into,
     ...(op.label === undefined ? {} : { label: op.label }),
     nodes: moved,
   };
+  for (const x of d.texts ?? []) {
+    if (x.layer !== op.id || !tail.includes(x.id)) continue;
+    x.layer = op.into;
+    into.order = tail;
+    touch(s, x.id);
+  }
+  if (layer.order !== undefined) layer.order = ids.filter((id) => !tail.includes(id));
   if (layer.lane !== undefined) into.lane = layer.lane;
   d.layers.splice(k + 1, 0, into);
   touch(s, op.into, ...moved.map((n) => n.id));
@@ -3263,6 +3298,165 @@ const styleRemove: Run<"style.remove"> = (s, op, i) => {
   return [];
 };
 
+// --- Texts (specs/decisions, "A text is the picture's own words, and a note is words about one object") ---
+
+function unknownText(d: Diagram, id: string, i: number, field: string): OpError {
+  return {
+    code: "unknown-text",
+    index: i,
+    field,
+    found: id,
+    facts: {
+      near: closest(
+        id,
+        (d.texts ?? []).map((x) => x.id),
+      ),
+    },
+  };
+}
+
+/** The place an operation gives a text: a cell, a side with a fraction, or the foot (specs/decisions, "A text sits in a cell, at a side of the picture or at its foot"). */
+interface TextAt extends Place {
+  layer?: string | undefined;
+  side?: string | undefined;
+  at?: string | undefined;
+  foot?: string | undefined;
+}
+
+/** The places an operation names: at most one may be. A fraction alone moves a text along its side. */
+function textPlaces(p: TextAt): string[] {
+  const out: string[] = [];
+  if (p.layer !== undefined || placed(p)) out.push("layer");
+  if (p.side !== undefined) out.push("side");
+  else if (p.at !== undefined) out.push("at");
+  if (p.foot !== undefined) out.push("foot");
+  return out;
+}
+
+/** Puts a text in the place the operation gives; the text leaves the place it had. */
+function placeText(s: State, x: DiagramText, p: TextAt, i: number): OpError[] {
+  const d = s.d;
+  const named = textPlaces(p);
+  if (named.length > 1) return [conflicting(i, named)];
+  if (named.length === 0) {
+    return [
+      {
+        code: "missing-field",
+        index: i,
+        field: "place",
+        found: "",
+        facts: { allowed: ["layer", "side", "foot"] },
+      },
+    ];
+  }
+  const kind = named[0];
+  if (kind === "foot") {
+    if (p.foot !== "on") return [badValue("foot", p.foot ?? "", ["on"], i)];
+    leaveCell(d, x);
+    delete x.side;
+    delete x.at;
+    x.foot = true;
+  } else if (kind === "layer") {
+    const layerId = p.layer ?? x.layer;
+    if (layerId === undefined) return [missingField("layer", i)];
+    const layer = d.layers.find((l) => l.id === layerId);
+    if (layer === undefined) return [unknownLayer(d, layerId, i, "layer")];
+    const stays = x.layer === layerId && !placed(p);
+    const rest = members(layer)
+      .filter((id) => id !== x.id)
+      .map((id) => ({ id }));
+    const slot: Slot = stays
+      ? { at: members(layer).indexOf(x.id) }
+      : resolveSlot(d, rest, p, x.id, i, layer.id, "text");
+    if ("error" in slot) return [slot.error];
+    leaveCell(d, x);
+    delete x.side;
+    delete x.at;
+    delete x.foot;
+    x.layer = layerId;
+    const ids = rest.map((r) => r.id);
+    ids.splice(slot.at, 0, x.id);
+    layer.order = ids;
+  } else {
+    const side = (p.side ?? x.side) as EdgeSide | undefined;
+    if (side === undefined) return [badValue("at", p.at ?? "", ["a text at a side"], i)];
+    const at = p.at === undefined ? (x.at ?? 0) : Number(p.at);
+    leaveCell(d, x);
+    delete x.foot;
+    x.side = side;
+    x.at = at;
+  }
+  touch(s, x.id);
+  return [];
+}
+
+/** A text leaves the layer whose order lists it. */
+function leaveCell(d: Diagram, x: DiagramText) {
+  if (x.layer === undefined) return;
+  const layer = d.layers.find((l) => l.id === x.layer);
+  if (layer?.order !== undefined) layer.order = layer.order.filter((id) => id !== x.id);
+  delete x.layer;
+}
+
+/** The place an operation gives the text at `k` of its ids: the same side or foot for each, or a cell, each after the one before. */
+function textAtOf(op: TextAt, k: number, ids: readonly string[]): TextAt {
+  const out: TextAt = {};
+  if (op.layer !== undefined || placed(op))
+    Object.assign(out, placeOf(op, k, ids), { layer: op.layer });
+  if (op.side !== undefined) out.side = op.side;
+  if (op.at !== undefined) out.at = op.at;
+  if (op.foot !== undefined) out.foot = op.foot;
+  return out;
+}
+
+const textSet: Run<"text.set"> = (s, op, i) => {
+  const d = s.d;
+  for (const [k, id] of op.ids.entries()) {
+    const given = textAtOf(op, k, op.ids);
+    const x = d.texts?.find((y) => y.id === id);
+    if (x === undefined) {
+      if (op.text === undefined) return [missingField("text", i)];
+      const dup = dupError(d, id, i);
+      if (dup) return [dup];
+      const made: DiagramText = { id, text: op.text };
+      d.texts = [...(d.texts ?? []), made];
+      const errors = placeText(s, made, given, i);
+      if (errors.length > 0) return errors;
+      ownOf(s, "text", made, id, op);
+      continue;
+    }
+    const moved = (y: State) =>
+      placeText(y, y.d.texts?.find((z) => z.id === id) as DiagramText, given, i);
+    if (textPlaces(given).length > 0 && !holds(s, moved)) return [elsewhere(id, "text", i)];
+    if (op.text !== undefined && op.text !== x.text) {
+      x.text = op.text;
+      touch(s, id);
+    }
+    ownOf(s, "text", x, id, op);
+  }
+  return [];
+};
+
+const textMove: Run<"text.move"> = (s, op, i) => {
+  for (const [k, id] of op.ids.entries()) {
+    const x = s.d.texts?.find((y) => y.id === id);
+    if (x === undefined) return [unknownText(s.d, id, i, "id")];
+    const errors = placeText(s, x, textAtOf(op, k, op.ids), i);
+    if (errors.length > 0) return errors;
+  }
+  return [];
+};
+
+const textRemove = (s: State, id: string, i: number): OpError[] => {
+  const x = s.d.texts?.find((y) => y.id === id);
+  if (x === undefined) return [unknownText(s.d, id, i, "id")];
+  leaveCell(s.d, x);
+  s.d.texts = (s.d.texts ?? []).filter((y) => y !== x);
+  if (s.d.texts.length === 0) delete s.d.texts;
+  touch(s, id);
+  return [];
+};
+
 /** Each of the ids, in turn. */
 const each =
   (one: (s: State, id: string, i: number) => OpError[]) =>
@@ -3318,6 +3512,9 @@ const RUNS: { [N in Op["op"]]: Run<N> } = {
   "wall.remove": each(removeWall),
   "note.set": noteSet,
   "note.remove": each(removeNote),
+  "text.set": textSet,
+  "text.move": textMove,
+  "text.remove": each(textRemove),
   "label.set": labelSet,
   "mark.set": markSet,
   "mark.remove": markRemove,
@@ -3427,6 +3624,8 @@ function write(diagram: Diagram | null, op: Op, i: number): ApplyResult {
   touch(s, ...orderByLanes(s.d));
   // Columns keep each layer in column order (specs/decisions, "Columns beside layers").
   touch(s, ...orderByColumns(s.d));
+  // Each layer's order lists its nodes and the texts in its cells (specs/decisions, "A text sits in a cell, at a side of the picture or at its foot").
+  syncOrders(s.d);
   return checked(s.d, s.changed, i);
 }
 

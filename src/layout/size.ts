@@ -195,6 +195,8 @@ const ceilTo = (x: number, step: number) => Math.ceil(x / step - 1e-9) * step;
  * multiple of its size"). A dot and a choice keep their one size. The node must be sized (withSizes).
  */
 export function boxOf(n: DiagramNode): { w: number; h: number } {
+  // A text in a cell is laid out as a node of the box its words need (specs/decisions, "A text sits in a cell, at a side of the picture or at its foot").
+  if (n.box !== undefined) return n.box;
   const box = nodeBox(n.kind, n.size ?? "m");
   if (isDot(n.kind)) return box;
   return {
@@ -212,7 +214,8 @@ export function layerHeights(d: Diagram): Map<string, number> {
   const out = new Map<string, number>();
   for (const l of d.layers) {
     const boxes = l.nodes.filter(
-      (n) => !isDot(n.kind) && n.kind !== "decision" && n.height === undefined,
+      (n) =>
+        !isDot(n.kind) && n.kind !== "decision" && n.height === undefined && n.box === undefined,
     );
     const tallest = Math.max(0, ...boxes.map((n) => boxOf(n).h));
     for (const n of l.nodes) {

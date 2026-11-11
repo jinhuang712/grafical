@@ -193,6 +193,20 @@ export const NOTE = {
   keyGap: 6,
 };
 
+/** Texts of the picture's own (specs/decisions, "A text sits in a cell, at a side of the picture or at its foot"). */
+export const TEXT = {
+  /** Widest a text's words run before they wrap, in a cell and at a side. */
+  wrap: 160,
+  /** Room between the words and the box a fill or a border draws around them, on every side. */
+  pad: 8,
+  /** The corner radius of that box. */
+  radius: 4,
+  /** Space between the drawing and a text at its side, and between the texts of a side. */
+  gap: 16,
+  /** Space between two texts at the foot. */
+  footGap: 8,
+};
+
 /** Lanes (specs/decisions, "Lanes run one way"). */
 export const LANE = {
   /** Space between a lane's side and the content in it, across. */

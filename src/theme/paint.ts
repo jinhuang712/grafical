@@ -35,6 +35,8 @@ export interface Paint {
     title: string;
     subtitle: string;
     note: string;
+    /** The words of a text of the picture's own (specs/decisions, "A text is the picture's own words, and a note is words about one object"). */
+    text: string;
     legend: string;
     groupLabel: string;
     /** The lighter part of a group label, such as "write side", and a band's label. */

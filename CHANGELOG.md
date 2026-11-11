@@ -26,6 +26,7 @@ grafical has not been released; the first release will be 0.1.0, and it holds wh
   - Lanes say who owns what.
   - Walls keep edges apart.
   - Notes sit on a node, an edge or a group.
+- A text puts words of the picture's own in a cell, at a side of the picture or at its foot, such as "All times are UTC".
 - An edge may take: a side · a weight · a step's number · arrowheads at both ends · a label that sits on it.
 - A column may carry a heading above the first layer, such as a quarter.
 - A layer with no node is drawn as a bar such as a gateway.

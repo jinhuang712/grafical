@@ -10,7 +10,7 @@ A feature's class follows its name in brackets: must have · magical · better t
 
 ```
 Features
-├── 🚧 F1: Elements — what a diagram is made of (gaps in nodes · edges · containers · texts)
+├── 🚧 F1: Elements — what a diagram is made of (gaps in nodes · edges · containers)
 │   ├── 🚧 F1.1: Nodes [must have] — the parts of the system (diamond corners and corner marks not checked, and marks by name and more shapes not built)
 │   │   ├── 🚧 F1.1.1: Types and shapes [must have] — a node's type sets its shape (an edge may still meet a diamond's slanted edge)
 │   │   ├── ✅ F1.1.2: Labels and sublabels [must have] — a label and a quieter sublabel
@@ -40,7 +40,7 @@ Features
 │   │   ├── ✅ F1.3.8: Container looks [better to have] — colors set on a group or a lane or in its styles
 │   │   ├── ✅ F1.3.9: Dashed frames [better to have] — a group drawn as a boundary
 │   │   └── ⬜ F1.3.10: Group marks [better to have] — a small mark on a group
-│   └── ⬜ F1.4: Texts [better to have] — words on the picture about no single object
+│   └── ✅ F1.4: Texts [better to have] — words on the picture about no single object
 ├── 🚧 F2: Layout — where everything goes (edges moving apart for labels, clean edges and flow direction not built)
 │   ├── ✅ F2.1: Placing every node [must have] — grafical gives every node its place
 │   ├── ✅ F2.2: Layers and order [must have] — a node's layer and its place in it
