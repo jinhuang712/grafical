@@ -1,6 +1,6 @@
 # Roadmap
 
-**Current checkpoint:** [CP2: Drawing more](#cp2-drawing-more). Its features ended on 2026-11-11, and [CP2.9: Clean up](#cp29-clean-up) comes next, then [CP3: Layout](#cp3-layout).
+**Current checkpoint:** [CP3: Layout](#cp3-layout). CP2 ended on 2026-11-11 with its clean-up.
 
 The work comes in groups: a proof of concept in CP1 · the must-haves in CP2 · the better-to-haves in CP3 to CP6, one big matter each from the most urgent · the hardest pictures in CP7 · the release in CP8 · what has no plan yet in CP9. Every checkpoint ends with a clean-up that makes the code easy to keep and to extend. Within a group the numbers are the order of the work.
 
@@ -53,7 +53,7 @@ Roadmap
 │       ├── ✅ The colon after an attribute
 │       ├── ✅ The README's pictures in the file form
 │       └── ✅ No YAML diagram
-├── 🟨 CP2: Drawing more — what a picture can hold
+├── ✅ CP2: Drawing more — what a picture can hold
 │   ├── ✅ CP2.1: Containers — groups · lanes · walls · notes
 │   │   ├── ✅ Edges that end at containers
 │   │   ├── ✅ Swimlanes
@@ -97,8 +97,8 @@ Roadmap
 │   ├── ✅ CP2.8: Texts — words on the picture about no single object
 │   │   ├── ✅ Design texts
 │   │   └── ✅ Build texts
-│   └── ⬜ CP2.9: Clean up — the code after the must-haves
-│       └── ⬜ Keep and extend
+│   └── ✅ CP2.9: Clean up — the code after the must-haves
+│       └── ✅ Keep and extend
 ├── 🟨 CP3: Layout — routing · overlap · arrangement, better to have and urgent
 │   ├── ✅ CP3.1: The target look — the rules of a hand-drawn target
 │   │   ├── ✅ Layers not drawn
@@ -143,7 +143,9 @@ Roadmap
 │   │   ├── ⬜ A parent off the middle of its children
 │   │   └── ⬜ Offsets
 │   └── ⬜ CP3.5: Clean up — the code after the layout
-│       └── ⬜ Keep and extend
+│       ├── ⬜ Keep and extend
+│       ├── ⬜ Type in the code as on the command line
+│       └── ⬜ One context for the layout's stages
 ├── 🟨 CP4: Shapes and formats — the look and the shape of every object, better to have and normal
 │   ├── 🟨 CP4.1: Looks — colors and labels of every object
 │   │   ├── ✅ Node looks
@@ -459,7 +461,7 @@ A diagram is objects with types and styles, in a form of its own, before the fir
 ## CP2: Drawing more
 
 
-**Status:** 🟨
+**Status:** ✅ (2026-10-11 to 2026-11-11)
 
 What a picture can hold grows. A test and a fixture accept each item, with no model run.
 
@@ -752,19 +754,25 @@ Words of the picture's own stand on it in a cell, at a side or at the foot, apar
 
 ### CP2.9: Clean up
 
-**Status:** ⬜
+**Status:** ✅ (2026-11-11)
 
 Once the work of CP2 is done, its code is made easy to keep and to extend, which is the only aim of a clean-up.
 
 **Tasks:**
 
-- ⬜ Keep and extend: Refactor what the checkpoint's work made tangled · delete what it made dead · settle what it left open.
+- ✅ Keep and extend: Refactor what the checkpoint's work made tangled · delete what it made dead · settle what it left open (2026-11-11).
+  - The function that lays out a picture had grown to 1,663 lines, and every feature of CP2 went into it: it is now twelve stages in `src/layout/compute/`.
+  - The 3,654 lines of operations split into one file for each sort of object in `src/model/apply/`.
+  - Repeated code became one helper each: an object's paint · a type by its ID · the texts of each side · a missing place and its refusal.
+  - A text between the members of a group is refused as a text and no longer as a node.
+  - A scan found no export that nothing imports and no unused local.
+  - `bench diff` after each step changed 0 of 19 fixtures and 0 of 2,000 fuzz seeds.
 
 **Exit criteria:**
 
 - **Constraints**
-  - [R1: Stability](GOALS.md#r1-stability)
-  - [R2: Mechanical defects](GOALS.md#r2-mechanical-defects)
+  - [R1: Stability](GOALS.md#r1-stability): ✅ 2026-11-11, the stability tests passed.
+  - [R2: Mechanical defects](GOALS.md#r2-mechanical-defects): ✅ 2026-11-11, no picture changed, and the geometry check had found none in them the same day.
 
 ## CP3: Layout
 
@@ -974,6 +982,10 @@ Once the work of CP3 is done, its code is made easy to keep and to extend, which
 **Tasks:**
 
 - ⬜ Keep and extend: Refactor what the checkpoint's work made tangled · delete what it made dead · settle what it left open.
+- ⬜ Type in the code as on the command line: The code says `kind` where the command line says type, in two senses: the shape a type draws and the type itself.
+  - Left from CP2.9: Clean up, since it reaches many files and is safer once they are small.
+- ⬜ One context for the layout's stages: Each stage hands the next all it holds, so a value one stage writes late can go stale in the next.
+  - Left from CP2.9: Clean up, where the stages were split.
 
 **Exit criteria:**
 
