@@ -171,7 +171,19 @@ A sample is drawn as what it explains:
 | a type of group | a small frame in the group's look with the type's dash |
 | a mark | the mark |
 
-The header has two columns: the title and the subtitle on the left, and the legend on the right. The picture widens to hold the wider of the title and the subtitle, 48 px and the legend, and the drawing starts below the lower of the subtitle and the legend.
+The agent may run the entries another way:
+
+- **Across:** the entries in the grid's order, in rows that wrap with no columns lined up, 18 px apart.
+- **Down:** one entry in each row, in the same order.
+
+By default the header has two columns: the title and the subtitle on the left, and the legend on the right. The picture widens to hold the wider of the title and the subtitle, 48 px and the legend, and the drawing starts below the lower of the subtitle and the legend. Across wraps at what is left of the room beside them. A title at the bottom takes the legend with it.
+
+The agent may put the legend elsewhere, from the left margin:
+
+- **Under the title:** 14 px below the subtitle, and the drawing starts 28 px below the legend.
+- **Under the picture:** 28 px below the drawing and above everything at its foot.
+
+Across wraps there at the width of the drawing. In any place the agent may frame the legend: 12 px of room inside, a corner of 8 px, and the fill and border of the stylesheet's `<type> legend`. The frame counts wherever the legend's size counts, and notes keep clear of it.
 
 ## Decisions
 

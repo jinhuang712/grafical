@@ -221,6 +221,9 @@ function diffOps(before: Diagram | null, after: Diagram): Op[] {
     delete empty.styles;
     delete empty.lines;
     delete empty.titleAt;
+    delete empty.legendRun;
+    delete empty.legendPlace;
+    delete empty.legendFrame;
     delete empty.nodes;
     delete empty.groups;
     delete empty.lanes;
@@ -258,6 +261,15 @@ function diffOps(before: Diagram | null, after: Diagram): Op[] {
         ? { op: "diagram.set", titleAt: RESET }
         : { op: "diagram.set", titleAt: String(a.titleAt.at), titleSide: a.titleAt.side },
     );
+  }
+  if (a.legendRun !== b.legendRun) {
+    ops.push({ op: "diagram.set", legendRun: a.legendRun ?? RESET });
+  }
+  if (a.legendPlace !== b.legendPlace) {
+    ops.push({ op: "diagram.set", legendPlace: a.legendPlace ?? RESET });
+  }
+  if (a.legendFrame !== b.legendFrame) {
+    ops.push({ op: "diagram.set", legendFrame: a.legendFrame === true ? "on" : RESET });
   }
   if ((a.sizing ?? "auto") !== (b.sizing ?? "auto")) {
     ops.push({ op: "diagram.set", sizing: a.sizing ?? "auto" });

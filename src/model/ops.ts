@@ -28,6 +28,8 @@ import {
   LABEL_ALIGNS,
   LABEL_PLACES,
   LAYER_LOOKS,
+  LEGEND_PLACES,
+  LEGEND_RUNS,
   MARK_SHAPES,
   MARK_SIZES,
   OWN_KEYS,
@@ -140,6 +142,9 @@ const SPECS = {
     lines: resettable(z.enum(["square", "round"])),
     titleAt: resettable(z.number().min(0).max(1), true),
     titleSide: resettable(z.enum(["top", "bottom"])),
+    legendRun: resettable(z.enum(LEGEND_RUNS)),
+    legendPlace: resettable(z.enum(LEGEND_PLACES)),
+    legendFrame: resettable(z.enum(["on", "off"])),
     ...own("diagram"),
   }),
   "layer.set": many(ID, {

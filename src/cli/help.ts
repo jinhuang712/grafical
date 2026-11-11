@@ -109,6 +109,9 @@ Good to know:
   - An id is lowercase letters, digits, ".", "_" or "-", and unique across
     layers, nodes, groups, lanes and edges: a node cannot share its layer's id.
   - Give - to an option to clear it, or to set it back to its default.
+  - The legend as a whole is set here: --legend-run (grid by kind, across or
+    down), --legend-place (beside-title, under-title or under-picture) and
+    --legend-frame (on draws a light frame around it, off by default).
 
 Example: two systems around a shared store
 ${indent(EXAMPLE_DRAFT)}`,
@@ -620,7 +623,9 @@ Layout:
   types, then widths), colors (styles), shapes (node types, then group types)
   and marks. Each list keeps the order you named its entries in; naming an
   entry again changes its words and keeps its place. legend move changes the
-  order.
+  order. The legend as a whole is set on diagram set: --legend-run grid,
+  across or down; --legend-place beside-title, under-title or under-picture;
+  --legend-frame on or off.
 
 Edge widths:
   thick, heavy, a stylesheet's level, or the pixels an edge's --weight gives,
@@ -669,8 +674,10 @@ Its blocks:
   <type> diagram          fill · muted (quieter text) · margin-top ·
                           margin-right · margin-bottom · margin-left ·
                           row-gap · column-gap
-  <type> title, subtitle, note, legend
+  <type> title, subtitle, note
                           color · text-size · text-weight
+  <type> legend           color · text-size · text-weight; also fill · border,
+                          the legend's frame
   <type> group            fill · border · border-width · radius · color ·
                           nesting · text-size · text-weight · sublabel-size ·
                           sublabel-weight

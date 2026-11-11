@@ -513,6 +513,12 @@ function legendSample(item: SceneLegendItem, P: Paint): string[] {
 
 function legendShapes(scene: Scene, P: Paint): string[] {
   const out: string[] = [];
+  const f = scene.legendFrame;
+  if (f !== undefined) {
+    out.push(
+      `<rect ${rectAttrs(f)} rx="${num(FRAME.legendFrameRadius)}" fill="${P.legend.fill}" stroke="${P.legend.stroke}" stroke-width="1"/>`,
+    );
+  }
   for (const item of scene.legend ?? []) {
     out.push(...legendSample(item, P), ...texts(item.label, P.text.legend));
   }

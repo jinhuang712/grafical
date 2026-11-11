@@ -10,6 +10,7 @@ import { everyNode } from "../model/steps.ts";
 import {
   type Diagram,
   type EdgeKind,
+  type LegendRun,
   MARK_SLOTS,
   type Mark,
   markName,
@@ -238,20 +239,53 @@ export interface LegendGrid {
   firstRow: number;
 }
 
+/** The width of the widest entry: the least room a legend can run in. */
+export function widestEntry(entries: Named[], m: Measurer, T: TypeRamp): number {
+  return Math.max(0, ...entries.map((e) => entryWidth(e, m, T)));
+}
+
+const sampleWidth = (e: Named, m: Measurer) =>
+  e.sample.kind === "mark" ? markWidth(e.sample.mark, m) : FRAME.legendSampleW;
+const entryWidth = (e: Named, m: Measurer, T: TypeRamp) =>
+  sampleWidth(e, m) + FRAME.legendLabelGap + m.measure(e.text, T.legend).width;
+
 /**
- * The legend as a grid by kind (specs/decisions, "A legend runs as a grid by kind unless the agent chooses across or
- * down"): a row for each kind of entry that has one, the k-th entry of every row starting at one x, and each column as
- * wide as its widest entry. The grid is placed with its top left corner at (0, 0).
+ * The legend's entries in rows (specs/decisions, "A legend runs as a grid by kind unless the agent chooses across or
+ * down"). grid: a row for each kind of entry that has one, the k-th entry of every row starting at one x, each column as
+ * wide as its widest entry. across: the entries in one sequence, in the grid's order, in rows that wrap at `room` with no
+ * columns lined up. down: one entry to a row. The rows are placed with their top left corner at (0, 0).
  */
-export function legendGrid(entries: Named[], m: Measurer, T: TypeRamp): LegendGrid {
-  const rows = LEGEND_ROWS.map((row) => entries.filter((e) => e.row === row)).filter(
-    (r) => r.length > 0,
-  );
+export function legendGrid(
+  entries: Named[],
+  m: Measurer,
+  T: TypeRamp,
+  run: LegendRun = "grid",
+  room = Number.POSITIVE_INFINITY,
+): LegendGrid {
   const lh = lineBox("legend", m, T);
-  const sampleW = (e: Named) =>
-    e.sample.kind === "mark" ? markWidth(e.sample.mark, m) : FRAME.legendSampleW;
-  const entryW = (e: Named) =>
-    sampleW(e) + FRAME.legendLabelGap + m.measure(e.text, T.legend).width;
+  const entryW = (e: Named) => entryWidth(e, m, T);
+  const rows: Named[][] = [];
+  if (run === "grid") {
+    for (const row of LEGEND_ROWS) {
+      const of = entries.filter((e) => e.row === row);
+      if (of.length > 0) rows.push(of);
+    }
+  } else if (run === "down") {
+    for (const e of entries) rows.push([e]);
+  } else {
+    // Each row takes entries while the next one still fits; an entry wider than the room has a row to itself.
+    let x = 0;
+    for (const e of entries) {
+      const last = rows[rows.length - 1];
+      if (last === undefined || x + FRAME.legendColumnGap + entryW(e) > room) {
+        rows.push([e]);
+        x = entryW(e);
+      } else {
+        last.push(e);
+        x += FRAME.legendColumnGap + entryW(e);
+      }
+    }
+  }
   const columns = Math.max(0, ...rows.map((r) => r.length));
   const colW = Array.from({ length: columns }, (_, k) =>
     Math.max(0, ...rows.map((r) => (r[k] === undefined ? 0 : entryW(r[k] as Named)))),
@@ -261,29 +295,35 @@ export function legendGrid(entries: Named[], m: Measurer, T: TypeRamp): LegendGr
   );
   const items: LegendGrid["items"] = [];
   let y = 0;
+  let width = 0;
   const rowH: number[] = [];
   for (const row of rows) {
     // A row is as high as its words, its samples, or the small mark it holds.
     const hasMark = row.some((e) => e.sample.kind === "mark");
     const h = Math.max(lh, FRAME.legendSampleH, hasMark ? MARK_STEP.s.h : 0);
     rowH.push(h);
+    let x = 0;
     row.forEach((e, k) => {
-      const w = sampleW(e);
+      const w = sampleWidth(e, m);
       const sh = e.sample.kind === "mark" ? MARK_STEP.s.h : FRAME.legendSampleH;
+      const at = run === "grid" ? (colX[k] as number) : x;
       items.push({
         id: e.id,
         sample: e.sample,
         text: e.text,
-        rect: { x: colX[k] as number, y: y + (h - sh) / 2, w, h: sh },
+        rect: { x: at, y: y + (h - sh) / 2, w, h: sh },
       });
+      x = at + entryW(e) + FRAME.legendColumnGap;
+      width = Math.max(width, at + entryW(e));
     });
     y += h + FRAME.legendRowGap;
   }
-  const width =
-    colW.reduce((sum, w) => sum + w, 0) + Math.max(0, columns - 1) * FRAME.legendColumnGap;
   return {
     items,
-    width,
+    width:
+      run === "grid"
+        ? colW.reduce((sum, w) => sum + w, 0) + Math.max(0, columns - 1) * FRAME.legendColumnGap
+        : width,
     height: rows.length === 0 ? 0 : y - FRAME.legendRowGap,
     firstRow: rowH[0] ?? 0,
   };

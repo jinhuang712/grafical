@@ -254,6 +254,8 @@ export interface Scene {
   note?: PlacedText;
   /** The edge styles the diagram uses, top right (DESIGNS.md, "Looks are free, while shape and dash follow the type"). Empty when it has no edges. */
   legend?: SceneLegendItem[];
+  /** The frame the legend is drawn in, when the agent asked for one (specs/decisions, "A legend sits beside the title unless the agent puts it under the title or the picture"). */
+  legendFrame?: Rect;
   layers: SceneLayer[];
   /** System nodes, drawn behind nodes and edges (specs/decisions, "Layers unseen, groups as systems"). */
   groups?: SceneGroup[];

@@ -371,6 +371,14 @@ export type LegendSort = keyof typeof LEGEND_LISTS;
  */
 export type Legend = { [S in LegendSort as (typeof LEGEND_LISTS)[S]]?: LegendWords[] };
 
+/** How a legend's entries run (specs/decisions, "A legend runs as a grid by kind unless the agent chooses across or down"). */
+export const LEGEND_RUNS = ["grid", "across", "down"] as const;
+export type LegendRun = (typeof LEGEND_RUNS)[number];
+
+/** Where a legend sits (specs/decisions, "A legend sits beside the title unless the agent puts it under the title or the picture"). */
+export const LEGEND_PLACES = ["beside-title", "under-title", "under-picture"] as const;
+export type LegendPlace = (typeof LEGEND_PLACES)[number];
+
 /** How the legend names an edge's weight: its level, or its width in pixels as text (specs/decisions, "A legend for widths and marks"). */
 export function weightKey(w: string | number): string {
   return typeof w === "number" ? String(w) : w;
@@ -552,6 +560,12 @@ export interface Diagram extends Own<"diagram"> {
   styles?: Style[];
   /** The legend's words (specs/decisions, "A legend for widths and marks", "The legend says only what the agent named"). */
   legend?: Legend;
+  /** How the legend runs. Absent: a grid by kind (specs/decisions, "A legend runs as a grid by kind unless the agent chooses across or down"). */
+  legendRun?: Exclude<LegendRun, "grid">;
+  /** Where the legend sits. Absent: beside the title (specs/decisions, "A legend sits beside the title unless the agent puts it under the title or the picture"). */
+  legendPlace?: Exclude<LegendPlace, "beside-title">;
+  /** The legend is drawn in a light frame. Absent: no frame. */
+  legendFrame?: true;
   /** Ordered top to bottom. */
   layers: Layer[];
   /** Nodes in no layer, each placed by steps from another node, in creation order (specs/decisions, "Steps from another node"). */

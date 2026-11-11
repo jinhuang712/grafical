@@ -1,6 +1,6 @@
 # Roadmap
 
-**Current checkpoint:** [CP2: Drawing more](#cp2-drawing-more). The work now is [CP2.7: The legend](#cp27-the-legend), then [CP2.8: Notes anywhere](#cp28-notes-anywhere).
+**Current checkpoint:** [CP2: Drawing more](#cp2-drawing-more). The work now is [CP2.8: Notes anywhere](#cp28-notes-anywhere).
 
 The work comes in four groups of what grafical can do: draw at all · draw more · draw well · draw the hardest pictures. A release follows once the MVP bar is met. Within a group the numbers are the order of the work.
 
@@ -90,10 +90,10 @@ Roadmap
 │   │   ├── ✅ Bars across groups
 │   │   ├── ✅ Dashed group frames
 │   │   └── ✅ Stacked bars
-│   ├── 🟨 CP2.7: The legend — a key the agent lays out as a small diagram
+│   ├── ✅ CP2.7: The legend — a key the agent lays out as a small diagram
 │   │   ├── ✅ The richer legend
 │   │   ├── ✅ Design the legend
-│   │   └── 🟨 Build the legend
+│   │   └── ✅ Build the legend
 │   └── ⬜ CP2.8: Notes anywhere — a text box or a footnote on the picture itself
 │       ├── ⬜ Design notes anywhere
 │       └── ⬜ Build notes anywhere
@@ -632,7 +632,7 @@ Every region carries its label, bars run across a group and stack, and a group m
 
 ### CP2.7: The legend
 
-**Status:** 🟨
+**Status:** ✅ (2026-11-11)
 
 An agent lays out its legend as a small diagram, and it can explain what a picture's colors mean.
 
@@ -653,11 +653,13 @@ An agent lays out its legend as a small diagram, and it can explain what a pictu
   - The agent sets the whole legend on `diagram --set`, as the owner chose the same day.
   - Entries keep the order the agent gives them, and the file lists them by the sort of name they take.
   - Related: decision 057 "A node may take a look of its own" · decision 123 "The legend may explain a style's colors and a type's shape" · decision 124 "A legend entry is named by the style or the type it explains" · decision 125 "A legend runs as a grid by kind unless the agent chooses across or down" · decision 126 "A legend sample is a small swatch beside the agent's words" · decision 127 "A legend sits beside the title unless the agent puts it under the title or the picture" · decision 128 "A legend's entries keep the order the agent gives them".
-- 🟨 Build the legend: The design is built.
-  - ✅ Entries and the grid (2026-11-11): names by style and type · lists in the file · the agent's order with `legend --move` · samples · the grid beside the title.
+- ✅ Build the legend: The design is built (2026-11-11).
+  - ✅ Entries and the grid: names by style and type · lists in the file · the agent's order with `legend --move` · samples · the grid beside the title.
   - `bench diff` changed 2 of 19 fixtures in their legend alone and 0 of 2,000 fuzz seeds, with no change in bends, crossings, sizes or defects.
   - The old engine cannot read the catalog-sync-help3 fixture since its legend took the new form.
-  - ⬜ The whole legend: `diagram --set --legend-run` · `--legend-place` · `--legend-frame`.
+  - ✅ The whole legend: `diagram --set --legend-run` · `--legend-place` · `--legend-frame`.
+  - `bench diff` changed 0 of 19 fixtures and 0 of 2,000 fuzz seeds, since the default draws as before.
+  - A title at the bottom now takes the legend with it, where the legend had stayed at the top.
 
 **Delivers:**
 
@@ -667,7 +669,7 @@ An agent lays out its legend as a small diagram, and it can explain what a pictu
 **Exit criteria:**
 
 - **Constraints**
-  - [R2: Mechanical defects](GOALS.md#r2-mechanical-defects)
+  - [R2: Mechanical defects](GOALS.md#r2-mechanical-defects): ✅ 2026-11-11, the geometry check found none in the 19 fixtures and in 6 pictures of the legend's runs and places.
 
 ### CP2.8: Notes anywhere
 

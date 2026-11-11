@@ -353,6 +353,9 @@ export const diagramSchema = z.strictObject({
     .strictObject({ at: z.number().min(0).max(1), side: z.enum(["top", "bottom"]) })
     .optional(),
   sizing: z.enum(SIZINGS).optional(),
+  legendRun: z.enum(["across", "down"]).optional(),
+  legendPlace: z.enum(["under-title", "under-picture"]).optional(),
+  legendFrame: z.literal(true).optional(),
   stylesheet: text.optional(),
   ...ownFields("diagram"),
   style: styleNames,
@@ -475,6 +478,9 @@ function build(p: Parsed): Diagram {
   const d: Diagram = { grafical: p.grafical, title: p.title, layers, edges };
   if (p.sizing === "fixed") d.sizing = "fixed";
   if (p.lines !== undefined) d.lines = p.lines;
+  if (p.legendRun !== undefined) d.legendRun = p.legendRun;
+  if (p.legendPlace !== undefined) d.legendPlace = p.legendPlace;
+  if (p.legendFrame !== undefined) d.legendFrame = p.legendFrame;
   if (p.titleAt !== undefined) d.titleAt = p.titleAt;
   if (p.stylesheet !== undefined) d.stylesheet = p.stylesheet;
   copyOwn("diagram", p, d);

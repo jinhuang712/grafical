@@ -79,6 +79,12 @@ const VERBS: Verb[] = [
       ["--lines <lines>", "square or round"],
       ["--title-at <at>", "where the title sits across, 0 to 1; - the engine's"],
       ["--title-side <side>", "top or bottom"],
+      ["--legend-run <run>", "how the legend runs: grid, across or down; - grid"],
+      [
+        "--legend-place <place>",
+        "where the legend sits: beside-title, under-title or under-picture; - beside-title",
+      ],
+      ["--legend-frame <on|off>", "draw the legend in a light frame"],
     ],
   },
   {

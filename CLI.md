@@ -49,14 +49,9 @@ Each `--set` below lists its flags, and those a new object needs are marked as r
 | `--lines <lines>` | `square` · `round` | `square` |
 | `--title-at <at>` | where the title sits across, from 0 to 1 | the engine's |
 | `--title-side <side>` | `top` · `bottom` | — |
-
-**Status of its planned flags:**
-
-| Flag | Means | Default |
-|---|---|---|
-| ⬜ `--legend-run <run>` | how the legend's entries run: `grid` · `across` · `down` | `grid` |
-| ⬜ `--legend-place <place>` | where the legend sits: `beside-title` · `under-title` · `under-picture` | `beside-title` |
-| ⬜ `--legend-frame <on\|off>` | a light frame around the legend | `off` |
+| `--legend-run <run>` | how the legend's entries run: `grid` · `across` · `down` | `grid` |
+| `--legend-place <place>` | where the legend sits: `beside-title` · `under-title` · `under-picture` | `beside-title` |
+| `--legend-frame <on\|off>` | a light frame around the legend | `off` |
 
 **Called by:** both
 
@@ -435,9 +430,7 @@ An entry is named `type:<type>` for a type of node · edge · group, `style:<sty
 | `--move <ids>` with `--first` · `--last` · `--before` · `--after` | put entries of one sort in the order given |
 | `--remove <ids>` | take entries away |
 
-**Status of its planned entries:**
-
-- ⬜ The legend as a whole is set on `diagram --set`: `--legend-run` · `--legend-place` · `--legend-frame`.
+The legend as a whole is set on `diagram --set`: `--legend-run` · `--legend-place` · `--legend-frame`.
 
 **Called by:** both
 

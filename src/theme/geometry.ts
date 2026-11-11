@@ -95,6 +95,12 @@ export const FRAME = {
   legendColumnGap: 18,
   /** Space between two rows of the legend. */
   legendRowGap: 8,
+  /** Space between the subtitle (or the title) and a legend under it. */
+  legendUnder: 14,
+  /** Room inside a legend's frame, on every side (specs/decisions, "A legend sits beside the title unless the agent puts it under the title or the picture"). */
+  legendPad: 12,
+  /** The corner radius of a legend's frame. */
+  legendFrameRadius: 8,
   /** The subtitle and the footnote wrap at the content's width, but never narrower than this. */
   minTextWidth: 480,
   /**

@@ -78,8 +78,12 @@ function edgeText(e: Edge): string {
 export function showDiagram(d: Diagram): string {
   const sizing = d.sizing === "fixed" ? " sizing=fixed" : "";
   const sheet = d.stylesheet === undefined ? "" : ` stylesheet=${d.stylesheet}`;
+  const legendSet =
+    (d.legendRun === undefined ? "" : ` legend-run=${d.legendRun}`) +
+    (d.legendPlace === undefined ? "" : ` legend-place=${d.legendPlace}`) +
+    (d.legendFrame === true ? " legend-frame=on" : "");
   const lines = [
-    `diagram ${JSON.stringify(d.title)}${sheet}${sizing}${owned("diagram", d)}${styled(d)}`,
+    `diagram ${JSON.stringify(d.title)}${sheet}${sizing}${legendSet}${owned("diagram", d)}${styled(d)}`,
   ];
   if (d.subtitle !== undefined) lines.push(`subtitle ${JSON.stringify(d.subtitle)}`);
   if (d.caption !== undefined) lines.push(`caption ${JSON.stringify(d.caption)}`);

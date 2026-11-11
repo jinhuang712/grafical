@@ -68,10 +68,10 @@ Features
 │   ├── ✅ F3.5: Merging [better to have] — several nodes become one
 │   ├── ⬜ F3.6: More combinations of operations [better to have] — one operation for a common edit
 │   └── ✅ F3.7: Moving [must have] — objects placed in a stated order
-├── 🚧 F4: Look — how the picture looks (not built: the legend's other runs and places · brand fonts · the styles of a hue · bold or monospace text)
+├── 🚧 F4: Look — how the picture looks (not built: brand fonts · the styles of a hue · bold or monospace text)
 │   ├── ✅ F4.1: Title, subtitle and caption [must have] — the words around the picture
-│   ├── 🚧 F4.2: Legend [better to have] — a key for colors, shapes, lines, widths and marks (other runs and places not built)
-│   │   └── 🚧 F4.2.1: A legend as a small diagram [better to have] — entries, their layout and their samples (across · down · other places · a frame not built)
+│   ├── ✅ F4.2: Legend [better to have] — a key for colors, shapes, lines, widths and marks
+│   │   └── ✅ F4.2.1: A legend as a small diagram [better to have] — entries, their layout and their samples
 │   ├── 🚧 F4.3: Built-in stylesheets [must have] — the whole look from one name (the styles of a hue not built)
 │   ├── ✅ F4.4: A stylesheet of your own [better to have] — colors, widths and type sizes
 │   ├── ⬜ F4.5: Brand fonts [better to have] — a team's own typeface

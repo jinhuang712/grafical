@@ -58,7 +58,7 @@ The words grafical uses, one name for each thing. Each entry gives the meaning, 
 - **Weight:** how thick an edge is, a level or a width in pixels.
 - **Emphasis:** the built-in style `emphasis`, which makes what marks it stand out.
   - Lost name: *accent*.
-- **Legend:** the key beside the title.
+- **Legend:** the key beside the title, under it or under the picture.
   - It says only what the agent named.
 
 ## How edges are drawn

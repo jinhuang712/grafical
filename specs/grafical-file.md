@@ -156,6 +156,9 @@ The root has no ID, and a file has exactly one.
 | `lines` | `square` or `round` |
 | `title-at` | a fraction from 0 to 1 |
 | `title-side` | `top` or `bottom` |
+| `legend-run` | `across` or `down` |
+| `legend-place` | `under-title` or `under-picture` |
+| `legend-frame` | `true` |
 | `sizing` | `auto` or `fixed` |
 
 ### `<type>`

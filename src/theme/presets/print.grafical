@@ -21,6 +21,8 @@
 }
 
 <type> legend {
+  fill: #fafafa
+  border: #d6d6d6
   color: #222222
 }
 

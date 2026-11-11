@@ -2285,6 +2285,22 @@ function diagramSet(s: State, op: OpOf<"diagram.set">, i: number, made = false):
     else delete d.lines;
     touch(s, "lines");
   }
+  if (op.legendRun !== undefined) {
+    if (op.legendRun === "across" || op.legendRun === "down") d.legendRun = op.legendRun;
+    else delete d.legendRun;
+    touch(s, "legend");
+  }
+  if (op.legendPlace !== undefined) {
+    if (op.legendPlace === "under-title" || op.legendPlace === "under-picture") {
+      d.legendPlace = op.legendPlace;
+    } else delete d.legendPlace;
+    touch(s, "legend");
+  }
+  if (op.legendFrame !== undefined) {
+    if (op.legendFrame === "on") d.legendFrame = true;
+    else delete d.legendFrame;
+    touch(s, "legend");
+  }
   if (op.titleAt !== undefined || op.titleSide !== undefined) {
     if (op.titleAt === RESET) delete d.titleAt;
     else {

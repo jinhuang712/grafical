@@ -541,7 +541,7 @@ No overflow, overlap, edge through a node or label collision.
 
 **How:** `pnpm bench geometry` checks every rendered SVG of a round with a geometry check of its own. It does not use grafical's checker, which refuses every write it flags and so would always report zero.
 
-**Status:** ✅ met on 2026-10-18 (round `p1g`): the geometry check found none in 46 pictures.
+**Status:** ✅ met on 2026-11-11: the geometry check found none in the 19 fixtures and in 6 pictures of the legend. On 2026-10-18 (round `p1g`) it found none in 46 pictures.
 
 #### R3: Determinism
 

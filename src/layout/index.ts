@@ -31,6 +31,7 @@ import type {
   SceneHeading,
   SceneLane,
   SceneLayer,
+  SceneLegendItem,
   SceneNode,
   SceneWall,
 } from "../scene.ts";
@@ -44,7 +45,7 @@ import { badgeRect, settleBadges, stepPlace } from "./badges.ts";
 import { cutRoute, planEnds, refineEnds, straightIntoBand } from "./ends.ts";
 import { buildGrid, type GroupProblem } from "./grid.ts";
 import { ON_CLEAR } from "./gutter.ts";
-import { legendEntries, legendGrid, type Named, placeLegend } from "./legend.ts";
+import { legendEntries, legendGrid, type Named, placeLegend, widestEntry } from "./legend.ts";
 import { footnotesHeight, numberBadge, placeNotes } from "./notes.ts";
 import { atSide, centreX, outsideOf, type PNode, placeAcross, reach } from "./place.ts";
 import {
@@ -1113,9 +1114,13 @@ function compute(facts: Diagram, m: Measurer, withText: boolean): { scene: Scene
   const entries = withText
     ? legendEntries(d, theme.paint).filter((it): it is Named => it.text !== undefined)
     : [];
-  const grid = legendGrid(entries, m, T);
   const hasLegend = entries.length > 0;
-  const legendW = grid.width;
+  // Where the legend sits, how it runs and whether it has a frame (specs/decisions, "A legend sits beside the title
+  // unless the agent puts it under the title or the picture", "A legend runs as a grid by kind unless the agent chooses
+  // across or down"). A legend that names nothing draws nothing, whatever its settings.
+  const place = d.legendPlace ?? "beside-title";
+  const beside = hasLegend && place === "beside-title";
+  const legendPad = hasLegend && d.legendFrame === true ? FRAME.legendPad : 0;
   const textW = Math.max(2 * half, FRAME.minTextWidth);
   const subLines =
     withText && d.subtitle !== undefined && d.subtitle !== ""
@@ -1125,35 +1130,57 @@ function compute(facts: Diagram, m: Measurer, withText: boolean): { scene: Scene
     withText && d.caption !== undefined && d.caption !== "" ? m.wrap(d.caption, T.note, textW) : [];
   const widest = (lines: { width: number }[]) => Math.max(0, ...lines.map((l) => l.width));
   const sides = sp.margin.left + sp.margin.right;
-  // The title and the subtitle stand in one column, the legend beside them in another (specs/decisions, "A legend sits
-  // beside the title unless the agent puts it under the title or the picture").
+  // An across legend wraps at the room its place gives: beside the title, what the content leaves beside the title and
+  // the subtitle; under it, the content's width. The frame's room inside it comes off. It is never less than its widest entry.
+  const roomFor = beside
+    ? Math.max(2 * half, FRAME.minTextWidth) -
+      Math.max(title.bbox.w, widest(subLines)) -
+      FRAME.legendGap
+    : 2 * half;
+  const grid = legendGrid(
+    entries,
+    m,
+    T,
+    d.legendRun ?? "grid",
+    Math.max(widestEntry(entries, m, T), roomFor - 2 * legendPad),
+  );
+  /** The legend with its frame's room: what its size counts as. */
+  const legendW = hasLegend ? grid.width + 2 * legendPad : 0;
+  const legendH = hasLegend ? grid.height + 2 * legendPad : 0;
+  const besideW = beside ? FRAME.legendGap + legendW : 0;
+  // The title and the subtitle stand in one column, the legend beside them in another.
   const width = ceil8(
     Math.max(
       sides + 2 * half,
-      sides +
-        Math.max(title.bbox.w, widest(subLines)) +
-        (hasLegend ? FRAME.legendGap + legendW : 0),
+      sides + Math.max(title.bbox.w, widest(subLines)) + besideW,
       sides + widest(noteLines),
+      sides + (hasLegend ? legendW : 0),
     ),
   );
   const centre = (width + sp.margin.left - sp.margin.right) / 2 - shift;
 
-  // The legend's first row is level with the title, and its right side is at the right margin.
-  const firstMid = title.bbox.y + title.bbox.h / 2;
-  const legend = placeLegend(
-    grid,
-    { x: width - sp.margin.right - legendW, y: firstMid - grid.firstRow / 2 },
-    m,
-    T,
-  );
-  const legendBottom = firstMid - grid.firstRow / 2 + grid.height;
+  let legend: SceneLegendItem[] = [];
+  let legendFrame: Rect | undefined;
+  /** Seats the legend, frame included, with its top left corner at (x, y), and gives its bottom. */
+  const seatLegend = (x: number, y: number): number => {
+    legend = placeLegend(grid, { x: x + legendPad, y: y + legendPad }, m, T);
+    if (legendPad > 0) legendFrame = { x, y, w: legendW, h: legendH };
+    return y + legendH;
+  };
+  /** Beside the title: the first row level with the title's middle, the right side at the right margin. */
+  const seatBeside = (at: PlacedText): number =>
+    seatLegend(
+      width - sp.margin.right - legendW,
+      at.bbox.y + at.bbox.h / 2 - grid.firstRow / 2 - legendPad,
+    );
+  const legendBeside = beside && d.titleAt?.side !== "bottom" ? seatBeside(title) : 0;
   const titleBottom = title.bbox.y + ceil4(title.bbox.h);
   // A stated title sits at a fraction of the picture's width, short of the legend, and a
   // subtitle follows it (specs/decisions, "A region's label sits at a fraction of a side").
   const stated = d.titleAt;
   const along = stated?.at ?? 0;
   const textRoom = width - sides;
-  const titleRoom = textRoom - (hasLegend ? FRAME.legendGap + legendW : 0);
+  const titleRoom = textRoom - besideW;
   const titleLine = (y: number) =>
     withText
       ? placeLine("title", d.title, sp.margin.left + along * (titleRoom - title.bbox.w), y, m, T)
@@ -1166,15 +1193,17 @@ function compute(facts: Diagram, m: Measurer, withText: boolean): { scene: Scene
   const below = stated?.side === "bottom";
   if (stated !== undefined && !below) title = titleLine(sp.margin.top);
   let subtitle = below ? undefined : subtitleAt(titleBottom + FRAME.subtitleGap);
-  // The drawing starts below the lower of the title, the subtitle and the legend.
-  const headBottom = below
-    ? hasLegend
-      ? ceil4(legendBottom)
-      : sp.margin.top - FRAME.titleGap
+  // The drawing starts below the lower of the title, the subtitle and the legend. A title at the bottom takes its
+  // legend with it, so the top holds neither.
+  let headBottom = below
+    ? sp.margin.top - FRAME.titleGap
     : Math.max(
         subtitle !== undefined ? subtitle.bbox.y + subtitle.bbox.h : titleBottom,
-        hasLegend ? ceil4(legendBottom) : 0,
+        legendBeside > 0 ? ceil4(legendBeside) : 0,
       );
+  if (hasLegend && place === "under-title" && !below) {
+    headBottom = ceil4(seatLegend(sp.margin.left, ceil4(headBottom + FRAME.legendUnder)));
+  }
 
   // Down: layers and gutters. A gutter holds, top to bottom, the padding of the
   // groups whose last layer is above it, its tracks, and the head of the groups
@@ -1325,6 +1354,11 @@ function compute(facts: Diagram, m: Measurer, withText: boolean): { scene: Scene
   const lanesBottom = y;
   y += colLanes.length > 0 ? colLaneRoom.bottom : region(laneAt(layers.length - 1)).bottom;
   let bottom = y;
+  // A legend under the picture follows it by a title's gap, and comes before the footnotes and the caption.
+  if (hasLegend && place === "under-picture") {
+    bottom = seatLegend(sp.margin.left, ceil4(y + FRAME.titleGap));
+    y = bottom;
+  }
   // Footnotes (specs/decisions, "Notes as callouts or footnotes") are listed below the content, above the footnote of specs/decisions, "Curation stays with the agent".
   const listTop = ceil4(y + FRAME.noteGap);
   // A note is a footnote where the agent says so (specs/decisions, "A note is what the agent states").
@@ -1344,6 +1378,11 @@ function compute(facts: Diagram, m: Measurer, withText: boolean): { scene: Scene
     bottom = title.bbox.y + title.bbox.h;
     subtitle = subtitleAt(ceil4(bottom) + FRAME.subtitleGap);
     if (subtitle !== undefined) bottom = subtitle.bbox.y + subtitle.bbox.h;
+    // The legend goes with the title: beside it, or under it and its subtitle.
+    if (beside) bottom = Math.max(bottom, seatBeside(title));
+    else if (hasLegend && place === "under-title") {
+      bottom = seatLegend(sp.margin.left, ceil4(bottom + FRAME.legendUnder));
+    }
   }
   const height = ceil4(bottom + sp.margin.bottom);
 
@@ -1997,6 +2036,7 @@ function compute(facts: Diagram, m: Measurer, withText: boolean): { scene: Scene
             ...sceneWalls.flatMap((x) => [x.rect, ...(x.label ? [x.label.bbox] : [])]),
             ...sceneLanes.map((x) => x.head),
             ...sceneHeadings.map((h) => h.label.bbox),
+            ...(legendFrame === undefined ? [] : [legendFrame]),
             ...legend.flatMap((it) => [it.label.bbox, it.rect]),
             title.bbox,
             ...(subtitle ? [subtitle.bbox] : []),
@@ -2030,6 +2070,7 @@ function compute(facts: Diagram, m: Measurer, withText: boolean): { scene: Scene
   if (subtitle !== undefined) scene.subtitle = subtitle;
   if (note !== undefined) scene.note = note;
   scene.legend = legend;
+  if (legendFrame !== undefined) scene.legendFrame = legendFrame;
   scene.groups = sceneGroups;
   if (d.lines !== undefined) scene.lines = d.lines;
   if (theme !== DEFAULT_THEME) scene.paint = theme.paint;
@@ -2089,6 +2130,7 @@ function roundScene(s: Scene): Scene {
   if (s.lines !== undefined) out.lines = s.lines;
   if (s.subtitle !== undefined) out.subtitle = roundText(s.subtitle);
   if (s.note !== undefined) out.note = roundText(s.note);
+  if (s.legendFrame !== undefined) out.legendFrame = roundRect(s.legendFrame);
   if (s.legend !== undefined) {
     out.legend = s.legend.map((it) => ({
       id: it.id,

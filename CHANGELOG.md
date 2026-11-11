@@ -47,6 +47,7 @@ grafical has not been released; the first release will be 0.1.0, and it holds wh
 - A margin is room outside an object's own box on any side, and the diagram sets the room between layers and between nodes as CSS does.
 - A legend says in the agent's words what a style's color, a type's shape or line, a width and a mark mean.
   - It runs as a grid with one row for each kind, in the order the agent gave, beside the title.
+  - The agent may run it across or down, put it under the title or under the picture, and frame it.
 - A border width of 0 draws no border.
 
 ### What the agent reads back
