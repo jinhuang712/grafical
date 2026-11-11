@@ -524,7 +524,7 @@ No fact changes that no operation named: a layer, an order, a group, a lane or a
 
 **How:** the stability tests apply single operations, and `grafical diff` compares each change step with the one before. Any unnamed fact change is a failure.
 
-**Status:** ✅ met on 2026-11-09: the stability tests passed. On 2026-10-12 there were 0 unnamed changes in all 169 single operations of the tests and in every change step of the stage 1 round.
+**Status:** ✅ met on 2026-11-11: the stability tests passed. On 2026-10-12 there were 0 unnamed changes in all 169 single operations of the tests and in every change step of the stage 1 round.
 
 #### R2: Mechanical defects
 
@@ -582,4 +582,4 @@ The `.grafical` file does what a plain data file cannot promise:
 
 **How:** `test/model/grafical-format.test.ts`, over the fixtures and 200 random diagrams.
 
-**Status:** ✅ met on 2026-11-09, by the 9 tests of that file.
+**Status:** ✅ met on 2026-11-11, by the 9 tests of that file.
