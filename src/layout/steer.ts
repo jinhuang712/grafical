@@ -4,7 +4,7 @@
 
 import type { Edge, EdgeBend } from "../model/types.ts";
 import type { Point, Rect, SceneEdge } from "../scene.ts";
-import { simplify } from "./route.ts";
+import { simplify } from "./route/index.ts";
 
 export type SteerCode =
   | "via-blocked"

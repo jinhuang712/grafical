@@ -24,7 +24,7 @@
 // them into absolute y once the gutter's height step is known.
 
 import { ROUTE, STEP } from "../theme/geometry.ts";
-import type { LabelForm, Visit, VisitLabel } from "./route.ts";
+import type { LabelForm, Visit, VisitLabel } from "./route/index.ts";
 
 const EPS = 1e-6;
 /** Two vertical edges closer than this would read as one. */

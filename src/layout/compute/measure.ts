@@ -10,7 +10,7 @@ import { themeOf } from "../../theme/themes.ts";
 import { ceil4, narrower } from "../compose.ts";
 import { planEnds, refineEnds } from "../ends.ts";
 import { placeAcross } from "../place.ts";
-import type { LabelBox, LabelForm } from "../route.ts";
+import type { LabelBox, LabelForm } from "../route/index.ts";
 import { planSideways } from "../side.ts";
 import { withSizes } from "../size.ts";
 import { layerMargins, spacingOf } from "../space.ts";

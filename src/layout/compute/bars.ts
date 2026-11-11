@@ -3,7 +3,7 @@ import { wallRun } from "../../model/walls.ts";
 import { BAND, BAR, GROUP, LANE, WALL } from "../../theme/geometry.ts";
 import { cmpIds } from "../compose.ts";
 import { centreX, type PNode, reach } from "../place.ts";
-import { routeAcross } from "../route.ts";
+import { routeAcross } from "../route/index.ts";
 import type { sides } from "./measure.ts";
 
 /** The bars: layers with no node that an edge ends at. */

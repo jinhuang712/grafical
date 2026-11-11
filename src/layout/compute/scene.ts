@@ -15,7 +15,7 @@ import { BAND, GROUP, LANE } from "../../theme/geometry.ts";
 import { isDot, textTop } from "../../theme/shapes.ts";
 import { ceil4, empty, lookPart, overlaps, trackLead } from "../compose.ts";
 import { atSide, outsideOf } from "../place.ts";
-import { assemble } from "../route.ts";
+import { assemble } from "../route/index.ts";
 import { leftInset, markRects, nodeLines } from "../size.ts";
 import { lookOf } from "../space.ts";
 import { alignedIn, lineHeight, placeLine, placeLines } from "../text.ts";

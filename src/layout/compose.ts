@@ -4,7 +4,7 @@ import type { Measurer } from "../text/types.ts";
 import { ROUTE } from "../theme/geometry.ts";
 import type { TypeRamp } from "../theme/themes.ts";
 import { ON_CLEAR } from "./gutter.ts";
-import { type AssembledLabel, type LabelForm, round2 } from "./route.ts";
+import { type AssembledLabel, type LabelForm, round2 } from "./route/index.ts";
 import { type Looking, lookOf, type Spacing } from "./space.ts";
 
 export function lookPart(
