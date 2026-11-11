@@ -2,22 +2,6 @@
 // measurer, and returns every mechanical flaw, in a deterministic order.
 
 import { DEFECT_CODES, DEFECT_OWNER, type Defect } from "../errors.ts";
-import { bendsOf, layout } from "../layout/index.ts";
-import { arrowheads } from "../layout/seat/badge.ts";
-import { addedLayer, placeSteps } from "../layout/steps.ts";
-
-import type { Diagram } from "../model/objects/diagram.ts";
-import { GROUP_TITLES, type GroupTitle } from "../model/objects/label.ts";
-import { laneNodes } from "../model/objects/lane.ts";
-import { entryId, legendOf } from "../model/objects/legend.ts";
-import { isEmoji, MARK_SLOTS, markText } from "../model/objects/mark.ts";
-import { wallAllows } from "../model/objects/wall.ts";
-import type { PlacedText, Rect, Scene, SceneBadge, SceneEdge } from "../scene.ts";
-import type { Measurer } from "../text/types.ts";
-import { GROUP, HEADING, NOTE, ROUTE, WALL } from "../theme/geometry.ts";
-import { edgeStyle, hasHead, strokeLook } from "../theme/paint.ts";
-import { textInside } from "../theme/shapes/index.ts";
-import { PAINT, themeOf } from "../theme/themes.ts";
 import {
   collinearOverlap,
   inset,
@@ -31,7 +15,22 @@ import {
   toBorder,
   toRect,
   toSegment,
-} from "./geometry.ts";
+} from "../geometry.ts";
+import { bendsOf, layout } from "../layout/index.ts";
+import { arrowheads } from "../layout/seat/badge.ts";
+import { addedLayer, placeSteps } from "../layout/steps.ts";
+import type { Diagram } from "../model/objects/diagram.ts";
+import { GROUP_TITLES, type GroupTitle } from "../model/objects/label.ts";
+import { laneNodes } from "../model/objects/lane.ts";
+import { entryId, legendOf } from "../model/objects/legend.ts";
+import { isEmoji, MARK_SLOTS, markText } from "../model/objects/mark.ts";
+import { wallAllows } from "../model/objects/wall.ts";
+import type { PlacedText, Rect, Scene, SceneBadge, SceneEdge } from "../scene.ts";
+import type { Measurer } from "../text/types.ts";
+import { GROUP, HEADING, NOTE, ROUTE, WALL } from "../theme/geometry.ts";
+import { edgeStyle, hasHead, strokeLook } from "../theme/paint.ts";
+import { textInside } from "../theme/shapes/index.ts";
+import { PAINT, themeOf } from "../theme/themes.ts";
 
 /** Text must stay this far inside its node's rect, left and right. */
 export const NODE_PADDING = 8;

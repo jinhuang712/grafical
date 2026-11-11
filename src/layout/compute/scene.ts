@@ -1,4 +1,4 @@
-import { segmentCrossesRect, segmentsOf } from "../../check/geometry.ts";
+import { segmentCrossesRect, segmentsOf } from "../../geometry.ts";
 import type { LabelAlign } from "../../model/objects/label.ts";
 import type { DiagramText } from "../../model/objects/text.ts";
 import type {

@@ -98,7 +98,7 @@ Folder: `src/render/`.
 
 ## The shared records
 
-What the parts pass to each other and back to the caller: the scene the layout computes, the checker reads and the renderer draws; the problems, with their codes and facts; and the records grafical prints. The library entry point that the command line is built on sits here too.
+What the parts pass to each other and back to the caller: the scene the layout computes, the checker reads and the renderer draws; the problems, with their codes and facts; and the records grafical prints. The small geometry helpers that the layout and the checker share sit here, and so does the library entry point that the command line is built on.
 
 Folder: the files at the top of `src/`.
 

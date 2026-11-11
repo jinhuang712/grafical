@@ -6,10 +6,10 @@
 // judges nothing.
 
 import type { Warning } from "../errors.ts";
+import { segmentCrossesRect, segmentsOf } from "../geometry.ts";
 import { asideNodes, bendsOf, crossingsOf, legendEntries } from "../layout/index.ts";
 import { addedLayer, placeSteps } from "../layout/steps.ts";
 import { endKind, endLayers, endNodes } from "../model/ends.ts";
-
 import type { Diagram } from "../model/index.ts";
 import { withFollowedWeights } from "../model/like.ts";
 import { groupChain } from "../model/objects/group.ts";
@@ -17,7 +17,6 @@ import { record } from "../records.ts";
 import type { Point, Rect, Scene } from "../scene.ts";
 import { themeOf } from "../theme/themes.ts";
 import { type Composition, composition, type Gutter, gutterOf } from "./composition.ts";
-import { segmentCrossesRect, segmentsOf } from "./geometry.ts";
 import { MAX_BENDS } from "./taste.ts";
 
 export type Side = "top" | "bottom" | "left" | "right";

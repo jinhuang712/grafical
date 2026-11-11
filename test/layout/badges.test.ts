@@ -2,8 +2,8 @@
 // text beside it; and the checker finds one that touches something.
 
 import { beforeAll, describe, expect, it } from "vitest";
-import { segmentsOf, toRect, toSegment } from "../../src/check/geometry.ts";
 import { check } from "../../src/check/index.ts";
+import { segmentsOf, toRect, toSegment } from "../../src/geometry.ts";
 import { layout } from "../../src/layout/index.ts";
 import type { Diagram } from "../../src/model/objects/diagram.ts";
 import type { SceneBadge, SceneEdge } from "../../src/scene.ts";

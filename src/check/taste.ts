@@ -1,8 +1,8 @@
 // What the picture is measured by: the bend limit and the count of crossings. Pure.
 // The file keeps its name because `pnpm bench diff` loads it from older engines.
 
+import { EPS, type Segment, segmentsOf } from "../geometry.ts";
 import type { SceneEdge } from "../scene.ts";
-import { EPS, type Segment, segmentsOf } from "./geometry.ts";
 
 /** An edge with more bends is a warning (specs/decisions, "Who chose is punished"). */
 export const MAX_BENDS = 2;

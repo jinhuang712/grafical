@@ -4,7 +4,7 @@
 // the slot over a straight part of the edge. A badge that the slot still leaves
 // touching something slides along its edge to the nearest clear place.
 
-import { type Segment, segmentsOf, toBorder, toRect, toSegment } from "../../check/geometry.ts";
+import { type Segment, segmentsOf, toBorder, toRect, toSegment } from "../../geometry.ts";
 import type { Point, Rect, SceneBadge, SceneEdge } from "../../scene.ts";
 import { ROUTE, STEP } from "../../theme/geometry.ts";
 

@@ -3,8 +3,8 @@
 
 import { beforeAll, describe, expect, it } from "vitest";
 import { drawing, drawingText, warningsOf } from "../../src/check/drawing.ts";
-import { segmentCrossesRect, segmentsOf } from "../../src/check/geometry.ts";
 import { check } from "../../src/check/index.ts";
+import { segmentCrossesRect, segmentsOf } from "../../src/geometry.ts";
 import { layout, layoutFramed } from "../../src/layout/index.ts";
 import { applyOps, type Diagram, type Op } from "../../src/model/index.ts";
 import { renderSvg } from "../../src/render/svg.ts";

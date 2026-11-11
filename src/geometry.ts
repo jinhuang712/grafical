@@ -1,6 +1,6 @@
-// Small geometry helpers for the checker, and for the layout where it keeps to the same rule. Pure.
+// Small geometry helpers that the layout and the checker share, so that both keep to the same rule. Pure.
 
-import type { Point, Rect } from "../scene.ts";
+import type { Point, Rect } from "./scene.ts";
 
 export interface Segment {
   a: Point;
