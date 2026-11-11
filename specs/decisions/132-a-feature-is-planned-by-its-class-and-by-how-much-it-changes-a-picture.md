@@ -22,7 +22,8 @@ The owner set on 2026-11-11 how the work is sorted.
   - engineering: speed · a clearer command line · a tuned file form
   - more kinds of diagram
   - ways in and out
-- The must-haves were the work of CP2, and the better-to-haves are the work of CP3.
+- The must-haves were the work of CP2, and the better-to-haves are the work of CP3 to CP6, one checkpoint for each urgent or normal big matter.
+- Every checkpoint ends with a clean-up of the code.
 
 ## Not chosen
 

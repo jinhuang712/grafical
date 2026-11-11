@@ -1,8 +1,8 @@
 # Roadmap
 
-**Current checkpoint:** [CP3: Drawing well](#cp3-drawing-well). CP2 ended on 2026-11-11.
+**Current checkpoint:** [CP2: Drawing more](#cp2-drawing-more). Its features ended on 2026-11-11, and [CP2.9: Clean up](#cp29-clean-up) comes next, then [CP3: Layout](#cp3-layout).
 
-The work comes in four groups of what grafical can do: draw at all · draw more · draw well · draw the hardest pictures. A release follows once the MVP bar is met. Within a group the numbers are the order of the work.
+The work comes in groups: a proof of concept in CP1 · the must-haves in CP2 · the better-to-haves in CP3 to CP6, one big matter each from the most urgent · the hardest pictures in CP7 · the release in CP8 · what has no plan yet in CP9. Every checkpoint ends with a clean-up of the code. Within a group the numbers are the order of the work.
 
 ## Summary
 
@@ -53,7 +53,7 @@ Roadmap
 │       ├── ✅ The colon after an attribute
 │       ├── ✅ The README's pictures in the file form
 │       └── ✅ No YAML diagram
-├── ✅ CP2: Drawing more — what a picture can hold
+├── 🟨 CP2: Drawing more — what a picture can hold
 │   ├── ✅ CP2.1: Containers — groups · lanes · walls · notes
 │   │   ├── ✅ Edges that end at containers
 │   │   ├── ✅ Swimlanes
@@ -94,10 +94,12 @@ Roadmap
 │   │   ├── ✅ The richer legend
 │   │   ├── ✅ Design the legend
 │   │   └── ✅ Build the legend
-│   └── ✅ CP2.8: Texts — words on the picture about no single object
-│       ├── ✅ Design texts
-│       └── ✅ Build texts
-├── 🟨 CP3: Drawing well — a picture that looks right
+│   ├── ✅ CP2.8: Texts — words on the picture about no single object
+│   │   ├── ✅ Design texts
+│   │   └── ✅ Build texts
+│   └── ⬜ CP2.9: Clean up — the code after the must-haves
+│       └── ⬜ Optimize, refactor and clean
+├── 🟨 CP3: Layout — routing · overlap · arrangement, better to have and urgent
 │   ├── ✅ CP3.1: The target look — the rules of a hand-drawn target
 │   │   ├── ✅ Layers not drawn
 │   │   ├── ✅ Groups as systems
@@ -107,37 +109,7 @@ Roadmap
 │   │   ├── ✅ Themes and stylesheets
 │   │   ├── ✅ Bundled fan-outs
 │   │   └── ✅ Room around stores
-│   ├── 🟨 CP3.2: Steering an edge — passage · trunk · shape
-│   │   ├── ✅ Edge shapes
-│   │   ├── ✅ `--with`
-│   │   ├── ✅ `--via`
-│   │   ├── ⬜ The canvas grows for every route
-│   │   └── ⬜ A curve end to end
-│   ├── 🟨 CP3.3: Looks — colors and labels of every object
-│   │   ├── ✅ Node looks
-│   │   ├── ✅ Edge looks
-│   │   ├── ✅ Container looks
-│   │   ├── ✅ Region labels
-│   │   ├── ✅ Label looks
-│   │   ├── 🟨 Label text
-│   │   ├── ⬜ Bold and monospace
-│   │   ├── ⬜ Looks for every label
-│   │   ├── ⬜ Every look in a style
-│   │   ├── ⬜ Colors by hue
-│   │   ├── ⬜ Badge looks
-│   │   ├── ⬜ Looks of a legend entry
-│   │   └── ⬜ Marks on a group
-│   ├── 🟨 CP3.4: Rearranging in one command — one move takes `same-layer-pair` from 3 crossings to 0
-│   │   ├── ⬜ What a move needs
-│   │   ├── ✅ Moving
-│   │   ├── ✅ A layer's whole order
-│   │   ├── ⬜ How freely an agent adjusts a picture
-│   │   ├── ⬜ A parent off the middle of its children
-│   │   └── ⬜ Offsets
-│   ├── ⬜ CP3.5: A check before stopping — the agent knows its picture and checks it against a list
-│   │   ├── ⬜ Everything in show
-│   │   └── ⬜ A check before stopping
-│   ├── 🟨 CP3.6: Clean edges and labels — the places given draw clean
+│   ├── 🟨 CP3.2: Clean edges and labels — the places given draw clean
 │   │   ├── ✅ Labels on straight edges
 │   │   ├── ✅ Choice diamonds
 │   │   ├── ✅ Footnote numbers
@@ -153,19 +125,71 @@ Roadmap
 │   │   ├── ⬜ Badges off a lane's side
 │   │   ├── ⬜ Corner marks checked
 │   │   ├── ⬜ Return edges off a self-loop
-│   │   └── ⬜ Even ports
-│   ├── ⬜ CP3.7: Steering proven — each fact shown to help on a picture that needs it
+│   │   ├── ⬜ Even ports
+│   │   └── ⬜ The canvas grows for every route
+│   ├── 🟨 CP3.3: Steering an edge — passage · trunk · shape
+│   │   ├── ✅ Edge shapes
+│   │   ├── ✅ `--with`
+│   │   ├── ✅ `--via`
+│   │   ├── ⬜ A curve end to end
 │   │   ├── ⬜ `--straight`
 │   │   ├── ⬜ `--bend`
 │   │   └── ⬜ `--stretch`
-│   └── ⬜ CP3.8: Command use — the commands agents call most, get refused on and never touch
-│       ├── ⬜ Count a round's commands
-│       └── ⬜ The first numbers
-├── 🟨 CP4: The hardest pictures — every kind of diagram measured with a model
-│   ├── ✅ CP4.1: The stage 1 round — Haiku rated 24 of 25 on the public brief
+│   ├── 🟨 CP3.4: Rearranging in one command — one move takes `same-layer-pair` from 3 crossings to 0
+│   │   ├── ⬜ What a move needs
+│   │   ├── ✅ Moving
+│   │   ├── ✅ A layer's whole order
+│   │   ├── ⬜ How freely an agent adjusts a picture
+│   │   ├── ⬜ A parent off the middle of its children
+│   │   └── ⬜ Offsets
+│   └── ⬜ CP3.5: Clean up — the code after the layout
+│       └── ⬜ Optimize, refactor and clean
+├── 🟨 CP4: Shapes and formats — the look and the shape of every object, better to have and normal
+│   ├── 🟨 CP4.1: Looks — colors and labels of every object
+│   │   ├── ✅ Node looks
+│   │   ├── ✅ Edge looks
+│   │   ├── ✅ Container looks
+│   │   ├── ✅ Region labels
+│   │   ├── ✅ Label looks
+│   │   ├── 🟨 Label text
+│   │   ├── ⬜ Bold and monospace
+│   │   ├── ⬜ Looks for every label
+│   │   ├── ⬜ Every look in a style
+│   │   ├── ⬜ Colors by hue
+│   │   ├── ⬜ Badge looks
+│   │   ├── ⬜ Looks of a legend entry
+│   │   └── ⬜ Marks on a group
+│   ├── ⬜ CP4.2: More shapes and marks — shapes · marks by name · column dividers
+│   │   ├── ⬜ Marks by name
+│   │   ├── ⬜ More shapes
+│   │   └── ⬜ Column dividers
+│   └── ⬜ CP4.3: Clean up — the code after the shapes and formats
+│       └── ⬜ Optimize, refactor and clean
+├── ⬜ CP5: Knowing the picture — an agent knows what it drew, better to have and normal
+│   ├── ⬜ CP5.1: A check before stopping — the agent knows its picture and checks it against a list
+│   │   ├── ⬜ Everything in show
+│   │   └── ⬜ A check before stopping
+│   ├── ⬜ CP5.2: Command use — the commands agents call most, get refused on and never touch
+│   │   ├── ⬜ Count a round's commands
+│   │   └── ⬜ The first numbers
+│   └── ⬜ CP5.3: Clean up — the code after knowing the picture
+│       └── ⬜ Optimize, refactor and clean
+├── ⬜ CP6: Engineering — speed · a clearer command line · a tuned file form, better to have and normal
+│   ├── ⬜ CP6.1: Speed — an operation and a command within the goals
+│   │   └── ⬜ Speed
+│   ├── ⬜ CP6.2: A clearer command line — answers, status and the viewer at a glance
+│   │   └── ⬜ A clearer command line
+│   ├── ⬜ CP6.3: A tuned file form — the form settled before the release
+│   │   └── ⬜ A tuned file form
+│   ├── ⬜ CP6.4: Documents to their guides
+│   │   └── ⬜ What the check of 2026-11-09 left
+│   └── ⬜ CP6.5: Clean up — the code after the engineering
+│       └── ⬜ Optimize, refactor and clean
+├── 🟨 CP7: The hardest pictures — every kind of diagram measured with a model
+│   ├── ✅ CP7.1: The stage 1 round — Haiku rated 24 of 25 on the public brief
 │   │   ├── ✅ The first round
 │   │   └── ✅ The rerun
-│   ├── 🟨 CP4.2: Errors and cost — cheaper and faster than drawing directly
+│   ├── 🟨 CP7.2: Errors and cost — cheaper and faster than drawing directly
 │   │   ├── ✅ Fewer blocked labels
 │   │   ├── ⬜ Measure the rate in a round
 │   │   ├── ⬜ Find where Haiku's tokens go
@@ -173,16 +197,16 @@ Roadmap
 │   │   ├── ⬜ What the first report run asked
 │   │   ├── ✅ An edge ID in a shell
 │   │   └── ⬜ A render that hung
-│   ├── ⬜ CP4.3: Copying a picture — someone else's picture redrawn better
+│   ├── ⬜ CP7.3: Copying a picture — someone else's picture redrawn better
 │   │   ├── ⬜ Choose the reference pictures
 │   │   ├── ⬜ Hand an agent a picture
 │   │   └── ⬜ Copy reference pictures
-│   ├── 🟨 CP4.4: The MVP bar — one round says whether grafical succeeds
+│   ├── 🟨 CP7.4: The MVP bar — one round says whether grafical succeeds
 │   │   ├── ✅ Run Opus at xhigh effort
 │   │   ├── ⬜ Measure the context added
 │   │   ├── ⬜ Private reference brief
 │   │   └── ⬜ Taste and the sixteen points
-│   ├── ⬜ CP4.5: Every kind of diagram — each kind in a round
+│   ├── ⬜ CP7.5: Every kind of diagram — each kind in a round
 │   │   ├── ⬜ State machine
 │   │   ├── ⬜ Flowchart
 │   │   ├── ⬜ Dependency graph
@@ -192,54 +216,59 @@ Roadmap
 │   │   ├── ⬜ Event flow
 │   │   ├── ⬜ C4
 │   │   └── ⬜ Infrastructure
-│   └── ⬜ CP4.6: Size — a clear picture at 50 nodes
-│       ├── ⬜ 10 nodes
-│       ├── ⬜ 25 nodes
-│       └── ⬜ A true 50-node picture
-├── ⬜ CP5: Release 0.1.0 — grafical on npm
-│   └── ⬜ CP5.1: The npm package
-│       ├── ⬜ A package that can be published
-│       ├── ⬜ Fix the font name tables
-│       ├── ⬜ Credit Twemoji
-│       ├── ⬜ Publish 0.1.0
-│       └── ⬜ Install from npm
-└── ⬜ CP6: Later — features with no plan yet
-    ├── ⬜ CP6.1: Diagram types
+│   ├── ⬜ CP7.6: Size — a clear picture at 50 nodes
+│   │   ├── ⬜ 10 nodes
+│   │   ├── ⬜ 25 nodes
+│   │   └── ⬜ A true 50-node picture
+│   └── ⬜ CP7.7: Clean up — the code after the hardest pictures
+│       └── ⬜ Optimize, refactor and clean
+├── ⬜ CP8: Release 0.1.0 — grafical on npm
+│   ├── ⬜ CP8.1: The npm package
+│   │   ├── ⬜ A package that can be published
+│   │   ├── ⬜ Fix the font name tables
+│   │   ├── ⬜ Credit Twemoji
+│   │   ├── ⬜ Publish 0.1.0
+│   │   ├── ⬜ Install from npm
+│   │   └── ⬜ A skill for agents
+│   └── ⬜ CP8.2: Clean up — the code before the release
+│       └── ⬜ Optimize, refactor and clean
+└── ⬜ CP9: Later — features with no plan yet
+    ├── ⬜ CP9.1: Diagram types
     │   ├── ⬜ Sequence diagrams
     │   ├── ⬜ Pyramids
     │   ├── ⬜ Entity-relationship and class diagrams
     │   └── ⬜ A name for a diagram's type
-    ├── ⬜ CP6.2: Import
+    ├── ⬜ CP9.2: Import
     │   ├── ⬜ Mermaid files
     │   ├── ⬜ draw.io files
     │   └── ⬜ Excalidraw files
-    ├── ⬜ CP6.3: For teams
+    ├── ⬜ CP9.3: For teams
     │   ├── ⬜ One catalog of systems
     │   ├── ⬜ Brand fonts
     │   └── ⬜ An MCP server
-    ├── ⬜ CP6.4: More combinations of operations
+    ├── ⬜ CP9.4: More combinations of operations
     │   ├── ⬜ Decide the form
     │   └── ⬜ Test the candidates
-    ├── ⬜ CP6.5: Documents to their guides
-    │   └── ⬜ What the check of 2026-11-09 left
-    ├── ⬜ CP6.6: Other outputs
+    ├── ⬜ CP9.5: Other outputs
     │   ├── ⬜ An HTML export
     │   └── ⬜ An SVG a model can tune
-    ├── ⬜ CP6.7: Direction and views
+    ├── ⬜ CP9.6: Direction and views
     │   ├── ⬜ Flow direction
     │   ├── ⬜ Views of one file
     │   └── ⬜ Folded groups
-    ├── ⬜ CP6.8: More on nodes and containers
-    │   ├── ⬜ Marks by name
+    ├── ⬜ CP9.7: Deeper containers — lanes both ways · deeper nesting
     │   ├── ⬜ Lanes both ways
-    │   ├── ⬜ Deeper nesting
-    │   ├── ⬜ More shapes
-    │   └── ⬜ Column dividers
-    └── ⬜ CP6.9: Off the grid
-        └── ⬜ The space the router works in
+    │   └── ⬜ Deeper nesting
+    ├── ⬜ CP9.8: Off the grid
+    │   └── ⬜ The space the router works in
+    └── ⬜ CP9.9: Magical — rich content · watching it drawn · a picture of a change
+        ├── ⬜ Rich content
+        ├── ⬜ Watching it drawn
+        └── ⬜ A picture of a change
 ```
 
 ## CP1: Drawing at all
+
 
 **Status:** ✅ (2026-10-11 to 2026-11-09)
 
@@ -257,6 +286,7 @@ What an agent needs to draw with grafical alone. Most of it was built before the
   - [CP1.7: The file form](#cp17-the-file-form) is met.
 
 ### CP1.1: The risky questions
+
 
 **Status:** ✅ (2026-10-11)
 
@@ -277,6 +307,7 @@ Spikes chose our own gap router, `harfbuzzjs`, the 8,105-character Chinese font 
   - [R3: Determinism](GOALS.md#r3-determinism): ✅ 2026-10-11, the same file gave the same pixels on macOS and Linux.
 
 ### CP1.2: The loop
+
 
 **Status:** ✅ (2026-10-11 to 2026-10-12)
 
@@ -310,6 +341,7 @@ The smallest path from operations to a picture: an agent built the public brief 
 
 ### CP1.3: Stability
 
+
 **Status:** ✅ (2026-10-12 to 2026-10-14)
 
 The stability rule enforced by tests, a change printed as command lines, and a change tried before it is written (`bench/results/phase2.md`).
@@ -331,6 +363,7 @@ The stability rule enforced by tests, a change printed as command lines, and a c
   - [R1: Stability](GOALS.md#r1-stability): ✅ 2026-10-12, 0 unnamed changes in 169 single operations.
 
 ### CP1.4: Replies an agent can act on
+
 
 **Status:** ✅ (2026-10-12 to 2026-10-19)
 
@@ -359,6 +392,7 @@ Every reply is records or a block that names the commands that can change it.
 
 ### CP1.5: Speed
 
+
 **Status:** ✅ (2026-10-15)
 
 Adding a node without a position took up to 189.7 ms at 50 nodes, against 50 ms.
@@ -374,6 +408,7 @@ Adding a node without a position took up to 189.7 ms at 50 nodes, against 50 ms.
   - [T2: Speed](GOALS.md#t2-speed): ✅ 2026-10-15, the worst operation took 18.6 ms.
 
 ### CP1.6: One form for the command line
+
 
 **Status:** ✅ (2026-11-06 to 2026-11-08)
 
@@ -392,6 +427,7 @@ Every command names its file the same way, a verb is a flag, each thing has one 
   - [R1: Stability](GOALS.md#r1-stability): ✅ 2026-11-08, the stability tests passed.
 
 ### CP1.7: The file form
+
 
 **Status:** ✅ (2026-11-06 to 2026-11-09)
 
@@ -422,7 +458,8 @@ A diagram is objects with types and styles, in a form of its own, before the fir
 
 ## CP2: Drawing more
 
-**Status:** ✅ (2026-10-11 to 2026-11-11)
+
+**Status:** 🟨
 
 What a picture can hold grows. A test and a fixture accept each item, with no model run.
 
@@ -437,8 +474,10 @@ What a picture can hold grows. A test and a fixture accept each item, with no mo
   - [CP2.6: Regions](#cp26-regions) is met.
   - [CP2.7: The legend](#cp27-the-legend) is met.
   - [CP2.8: Texts](#cp28-texts) is met.
+  - [CP2.9: Clean up](#cp29-clean-up) is met.
 
 ### CP2.1: Containers
+
 
 **Status:** ✅ (2026-10-11 to 2026-10-19)
 
@@ -466,6 +505,7 @@ What gathers nodes and what an edge may end at.
 
 ### CP2.2: Placement facts
 
+
 **Status:** ✅ (2026-10-13 to 2026-11-06)
 
 Places beside a layer and an order.
@@ -487,6 +527,7 @@ Places beside a layer and an order.
   - [R1: Stability](GOALS.md#r1-stability): ✅ 2026-11-08, the stability tests passed.
 
 ### CP2.3: Kinds of edge
+
 
 **Status:** ✅ (2026-10-12 to 2026-11-06)
 
@@ -512,6 +553,7 @@ What an edge can say past joining two ends.
   - [R1: Stability](GOALS.md#r1-stability): ✅ 2026-11-08, the stability tests passed.
 
 ### CP2.4: Commands and styles
+
 
 **Status:** ✅ (2026-11-10)
 
@@ -549,9 +591,10 @@ One command is one write, every noun makes or changes an object with `--set`, an
 
 ### CP2.5: Nodes
 
+
 **Status:** ✅ (2026-10-13 to 2026-11-11)
 
-A node takes a multiple of its size, and any object holds the attributes of a style itself. Checking a corner mark against the edges beside it moved to [CP3.6: Clean edges and labels](#cp36-clean-edges-and-labels) on 2026-11-11, since it draws marks better and lets a picture hold nothing more.
+A node takes a multiple of its size, and any object holds the attributes of a style itself. Checking a corner mark against the edges beside it moved to [CP3.2: Clean edges and labels](#cp32-clean-edges-and-labels) on 2026-11-11, since it draws marks better and lets a picture hold nothing more.
 
 **Tasks:**
 
@@ -587,6 +630,7 @@ A node takes a multiple of its size, and any object holds the attributes of a st
 
 ### CP2.6: Regions
 
+
 **Status:** ✅ (2026-11-11)
 
 Every region carries its label, bars run across a group and stack, and a group may be drawn as a dashed boundary.
@@ -598,7 +642,7 @@ Every region carries its label, bars run across a group and stack, and a group m
   - An edge near a heading is `title-blocked`, whose sentence now names a region's title.
   - Notes and step badges keep clear of the headings, and the checker finds any text on one.
   - No fixture and no fuzz seed has a heading, so none moved.
-  - The owner compared four ways to tie a heading to its column and kept the text alone, and the dashed line between columns went to CP6.8: More on nodes and containers.
+  - The owner compared four ways to tie a heading to its column and kept the text alone, and the dashed line between columns went to CP4.2: More shapes and marks.
 - ✅ Bars across groups: A bar crosses a group's frame and overlaps no node or label (2026-11-11).
   - The owner picked from three drawings: the bar runs over the group, whole across the picture.
   - A bar that would cover a group's title on its side refuses the write as `bar-in-group`.
@@ -632,6 +676,7 @@ Every region carries its label, bars run across a group and stack, and a group m
   - [R2: Mechanical defects](GOALS.md#r2-mechanical-defects): ✅ 2026-11-11, the geometry check found none in the 19 fixtures and in 7 pictures of the new regions.
 
 ### CP2.7: The legend
+
 
 **Status:** ✅ (2026-11-11)
 
@@ -674,6 +719,7 @@ An agent lays out its legend as a small diagram, and it can explain what a pictu
 
 ### CP2.8: Texts
 
+
 **Status:** ✅ (2026-11-11)
 
 Words of the picture's own stand on it in a cell, at a side or at the foot, apart from the notes on its objects.
@@ -704,25 +750,39 @@ Words of the picture's own stand on it in a cell, at a side or at the foot, apar
   - [R1: Stability](GOALS.md#r1-stability): ✅ 2026-11-11, the stability tests passed, one of them adding a text.
   - [R2: Mechanical defects](GOALS.md#r2-mechanical-defects): ✅ 2026-11-11, the geometry check found none in the 19 fixtures and in 4 pictures of a text in each place.
 
-## CP3: Drawing well
+### CP2.9: Clean up
+
+**Status:** ⬜
+
+The code is optimized, refactored and cleaned once the work of CP2 is done, and what that work left behind is settled before the checkpoint ends.
+
+**Tasks:**
+
+- ⬜ Optimize, refactor and clean: Optimize what the checkpoint's work made slow · refactor what it made tangled · delete what it made dead · settle what it left open.
+
+**Exit criteria:**
+
+- **Constraints**
+  - [R1: Stability](GOALS.md#r1-stability)
+  - [R2: Mechanical defects](GOALS.md#r2-mechanical-defects)
+
+## CP3: Layout
 
 **Status:** 🟨
 
-A picture looks right.
+Every edge and label is drawn clean, an agent steers an edge with facts, and a picture is rearranged in one command. Everything here is better to have and urgent, since it changes the quality of every picture.
 
 **Exit criteria:**
 
 - **Sub-checkpoints**
   - [CP3.1: The target look](#cp31-the-target-look) is met.
-  - [CP3.2: Steering an edge](#cp32-steering-an-edge) is met.
-  - [CP3.3: Looks](#cp33-looks) is met.
+  - [CP3.2: Clean edges and labels](#cp32-clean-edges-and-labels) is met.
+  - [CP3.3: Steering an edge](#cp33-steering-an-edge) is met.
   - [CP3.4: Rearranging in one command](#cp34-rearranging-in-one-command) is met.
-  - [CP3.5: A check before stopping](#cp35-a-check-before-stopping) is met.
-  - [CP3.6: Clean edges and labels](#cp36-clean-edges-and-labels) is met.
-  - [CP3.7: Steering proven](#cp37-steering-proven) is met.
-  - [CP3.8: Command use](#cp38-command-use) is met.
+  - [CP3.5: Clean up](#cp35-clean-up) is met.
 
 ### CP3.1: The target look
+
 
 **Status:** ✅ (2026-10-11 to 2026-10-14)
 
@@ -747,165 +807,8 @@ The engine was rebuilt toward a hand-drawn target that judges scored 57 of 60, a
 
 **Exit criteria:** none, since it was built before the goals were written on 2026-10-15.
 
-### CP3.2: Steering an edge
+### CP3.2: Clean edges and labels
 
-**Status:** 🟨 (since 2026-11-06)
-
-A strong model steers an edge with facts and draws it square or round.
-
-**Tasks:**
-
-- ✅ Edge shapes: A command draws edges square or round.
-- ✅ `--with`: An edge joins another's trunk, which draws a tree with one spine.
-- ✅ `--via`: An edge passes a stated object on a stated side.
-- ⬜ The canvas grows for every route: A step after routing grows the canvas as layout does.
-- ⬜ A curve end to end: A third edge shape with no straight run, and what happens when it meets what lies beside it.
-  - Edges are drawn square or round today.
-  - A curve through a route's points cuts corners and can meet what lies beside it.
-  - Next: the owner designs it.
-  - Related: decision 059 "Edges may be drawn square or round".
-
-**Delivers:**
-
-- [F2.7.2: Edge shapes](../features/F2-layout.md#f272-edge-shapes)
-- [F2.7.4: Steering an edge](../features/F2-layout.md#f274-steering-an-edge)
-
-**Exit criteria:**
-
-- **Constraints**
-  - [R1: Stability](GOALS.md#r1-stability)
-  - [R2: Mechanical defects](GOALS.md#r2-mechanical-defects)
-
-### CP3.3: Looks
-
-**Status:** 🟨 (since 2026-11-06)
-
-Every object and every label takes a look of its own.
-
-**Tasks:**
-
-- ✅ Node looks: A node takes its colors from the styles it marks.
-- ✅ Edge looks: An edge takes its color from the styles it marks.
-- ✅ Container looks: A group or a lane takes its colors from the styles it marks.
-- ✅ Region labels: The label of a diagram · a group · a layer · a lane sits at a fraction, and a column's heading came with Column headings.
-- ✅ Label looks: An edge's label marks a style for its background, border and color.
-- 🟨 Label text: An agent breaks the label of a node · an edge · a lane · a note, and aligns that of a node · an edge · a wall · a lane.
-  - The titles of regions are still one line, and the owner chose on 2026-11-11 that they break too.
-  - A break in one is refused today as `missing-glyph`, which names no character.
-  - Related: decision 067 "An agent sets a label's breaks and its alignment".
-- ⬜ Bold and monospace: Part of a label may be bold or monospace.
-  - The owner wants it in CP2 or CP3, and it sits here with the rest of a label's look.
-- ⬜ Looks for every label: The label of a node · a group · a lane marks a style as an edge's label does.
-- ⬜ Every look in a style: `<style>` holds fill · border · border-width · color · weight, and grows to every look grafical draws.
-- ⬜ Colors by hue: Every built-in stylesheet holds `red` · `amber` · `green` · `blue` · `purple` · `gray`, each drawn to read on its own ground.
-  - Next: show the owner each hue on each built-in stylesheet in a picture before its values are kept.
-  - Related: decision 110 "Built-in styles name colors by hue, and each stylesheet draws them its own way".
-- ⬜ Badge looks: A step's badge becomes an object of its own that follows its line's color and width.
-  - By default a solid pill in the line's color, and `badge --set` changes its shape, hollow and colors.
-  - The number sits optically centred, and tabular figures cannot do it since resvg ignores them.
-  - A badge of two digits is wider, so the label beside it makes room.
-  - A mark's `square` and `rounded` become `box` and `round`.
-  - The colored back of a text mark is called a plate in the help as in the documents.
-  - Related: decision 115 "A step's badge is an object of its own on its edge" · decision 116 "Every object names its shapes with one set of words".
-- ⬜ Looks of a legend entry: A legend entry takes a fill, a border and a color of its own, and the file holds one block for each entry.
-  - The owner found the samples about right on 2026-11-11 and asked that one can be tuned, such as the pale frame of a boundary.
-  - Related: decision 129 "A legend entry may take a look of its own".
-- ⬜ Marks on a group: A group carries a small mark as a node does.
-
-**Delivers:**
-
-- [F1.1.7: Node looks](../features/F1-elements.md#f117-node-looks)
-- [F1.2.6: Edge looks](../features/F1-elements.md#f126-edge-looks)
-- [F1.3.8: Container looks](../features/F1-elements.md#f138-container-looks)
-- [F4.6: Label text](../features/F4-look.md#f46-label-text)
-- [F4.8: Label looks](../features/F4-look.md#f48-label-looks)
-- [F4.3: Built-in stylesheets](../features/F4-look.md#f43-built-in-stylesheets)
-- [F4.6.1: Bold and monospace](../features/F4-look.md#f461-bold-and-monospace)
-- [F1.3.10: Group marks](../features/F1-elements.md#f1310-group-marks)
-- [F1.2.7: Badge looks](../features/F1-elements.md#f127-badge-looks)
-- [F4.2.1: A legend as a small diagram](../features/F4-look.md#f421-a-legend-as-a-small-diagram)
-
-**Exit criteria:**
-
-- **Constraints**
-  - [R1: Stability](GOALS.md#r1-stability)
-  - [R2: Mechanical defects](GOALS.md#r2-mechanical-defects)
-
-### CP3.4: Rearranging in one command
-
-**Status:** 🟨 (since 2026-11-07)
-
-The agent fixes a picture by placing nodes, so a move costs one command and shows its effect before the write. On `same-layer-pair` one move of C took crossings from 3 to 0. What a move needs is not settled yet.
-
-**Tasks:**
-
-- ⬜ What a move needs: A move costs one command and shows its effect before the write.
-  - Placement alone took `same-layer-pair` · `swapped-pair` · `crowded-gutter` · `ladder` to no crossing with no change to the router.
-  - A Haiku session spent its fixes on the order of a layer and could not state the whole order at once.
-  - Swap · spacing · order take many nodes in one command and never pair by pair.
-  - Next: redraw `pair-both-ways` · `ladder` · `two-layers-skip` with grafical's own commands, and draw as a target only what the commands cannot reach.
-  - The owner judged on 2026-11-11 that the earlier drawings of these cases, by the engine and by hand, all read badly.
-  - Evidence: `plan/evidence/ladder-options.png` · `plan/evidence/two-layers-skip-outside.png`.
-  - Related: decision 033 "The agent states every order".
-- ✅ Moving: Every noun with a place takes `--move`, and `edge --set` sets an edge's ends (2026-11-10).
-  - Lanes took `--move` and groups `--first` · `--last` on 2026-11-11, so every region that has an order moves by the same four places.
-  - Several groups now move as one block, where `group --move g3,g1 --before g2` had been refused as `group-conflict`.
-  - Related: decision 113 "Every region that has an order moves by the same four places".
-- ✅ A layer's whole order: `node --move` with every node of a layer states its order (2026-11-10).
-- ⬜ How freely an agent adjusts a picture: Where a node sits beside another · where notes and step badges sit.
-  - The owner takes this one dimension at a time, and each decided one is a decision.
-  - Next: the owner names the next dimension when a real picture shows a gap.
-  - Related: decision 055 "A weak model draws well and a stronger one superbly".
-- ⬜ A parent off the middle of its children: `tree` and `pyramid` read wrong because the grid packs nodes to the left.
-  - The cases draw well by their counts and read wrong.
-  - Target: `plan/evidence/pyramid-hand-drawing.png`, the one drawing the owner judged good on 2026-11-11.
-  - This is placement and not routing, so the cases may need a class and a number of their own.
-  - An offset moves one node at a time, which is much work for a whole pyramid.
-- ⬜ Offsets: A node sits a fraction of a cell off the grid, as a placement relative to its cell.
-  - Moved from CP6.9 on 2026-11-11.
-  - A spike on 2026-11-07 drew offsets across with no defect, and offsets down ran edges through nodes.
-  - Offsets down wait for the router of CP6.9.
-
-**Delivers:**
-
-- [F3.7: Moving](../features/F3-editing.md#f37-moving)
-- [F3.5: Merging](../features/F3-editing.md#f35-merging)
-- [F2.5: Steps from another node](../features/F2-layout.md#f25-steps-from-another-node)
-- [F2.5.1: Offsets](../features/F2-layout.md#f251-offsets)
-
-**Exit criteria:**
-
-- **Constraints**
-  - [R1: Stability](GOALS.md#r1-stability)
-
-### CP3.5: A check before stopping
-
-**Status:** ⬜
-
-An agent knows its picture from `show` and checks it against the list in `grafical guide composition` before it stops.
-
-**Tasks:**
-
-- ⬜ Everything in show: `show <id>` takes any object and gives what the picture shows of it and as much of the file as it can.
-  - Its place · what it touches · each look with its source · its drawn record · the problems that name it.
-  - The owner set on 2026-11-11 that `show` gives no coordinate and nothing of the engine's inner workings.
-  - A style cannot be shown today, and `show warm` is refused as `unknown-command`.
-  - Next: compare two or three forms of the answer on a real picture before building.
-  - Related: decision 117 "`show` gives what the picture shows and never the engine's inside" · decision 089 "An object names the styles it uses".
-- ⬜ A check before stopping: `grafical guide composition` holds the list, and the entry page points to it as the last step.
-
-**Delivers:**
-
-- [F5.1: Show](../features/F5-checking.md#f51-show)
-- [F7.2: Guides](../features/F7-help.md#f72-guides)
-- [F7.2.1: A check before stopping](../features/F7-help.md#f721-a-check-before-stopping)
-
-**Exit criteria:**
-
-- **Do not hold the release**
-  - [B3: Verifiability](GOALS.md#b3-verifiability)
-
-### CP3.6: Clean edges and labels
 
 **Status:** 🟨 (since 2026-10-30)
 
@@ -955,10 +858,11 @@ The engine draws clean edges and labels for the places the agent gives. Drawing 
 - ⬜ Return edges off a self-loop: The edges that leave and enter a node keep clear of its self-loop.
 - ⬜ Even ports: One port sits at the middle of a side and k ports at its k+1 even shares, and a try is parked on the branch `wt-centred-ports`.
   - The parked try of 2026-11-09 stands on a commit that main no longer holds, so it moves onto main before it goes on.
-  - The owner kept it in CP3.6 on 2026-11-11, after CP2 ends.
+  - The owner kept it in CP3.2 on 2026-11-11, after CP2 ends.
   - The owner saw arrowheads far from the middle of a side and several on one side spread unevenly, on the dispatch fixture.
   - The code spreads ports evenly first and then pulls each toward the x its edge wants.
   - The features say "spread evenly" today.
+- ⬜ The canvas grows for every route: A step after routing grows the canvas as layout does.
 
 **Delivers:**
 
@@ -977,20 +881,30 @@ The engine draws clean edges and labels for the places the agent gives. Drawing 
 - **Do not hold the release**
   - [M5: Routing cases](GOALS.md#m5-routing-cases)
 
-### CP3.7: Steering proven
+### CP3.3: Steering an edge
 
-**Status:** ⬜
+**Status:** 🟨 (since 2026-11-06)
 
-Three facts that steer an edge are built, and no picture has shown that any of them helps. The owner keeps them as needed, and each is tried on a picture that needs it once rearranging is built.
+A strong model steers an edge with facts and draws it square or round. Three of the facts that steer an edge are built, and no picture has shown yet that any of them helps, so each is tried on a picture that needs it.
 
 **Tasks:**
 
+- ✅ Edge shapes: A command draws edges square or round.
+- ✅ `--with`: An edge joins another's trunk, which draws a tree with one spine.
+- ✅ `--via`: An edge passes a stated object on a stated side.
+- ⬜ A curve end to end: A third edge shape with no straight run, and what happens when it meets what lies beside it.
+  - Edges are drawn square or round today.
+  - A curve through a route's points cuts corners and can meet what lies beside it.
+  - Next: the owner designs it.
+  - Related: decision 059 "Edges may be drawn square or round".
 - ⬜ `--straight`: A picture where an edge with no bend reads better.
 - ⬜ `--bend`: A picture where a stated turn reads better.
 - ⬜ `--stretch`: A picture where a wider detour reads better.
 
 **Delivers:**
 
+- [F2.7.2: Edge shapes](../features/F2-layout.md#f272-edge-shapes)
+- [F2.7.4: Steering an edge](../features/F2-layout.md#f274-steering-an-edge)
 - [F2.7.6: Straight edges](../features/F2-layout.md#f276-straight-edges)
 - [F2.7.7: Bends](../features/F2-layout.md#f277-bends)
 - [F2.7.8: Stretches](../features/F2-layout.md#f278-stretches)
@@ -1001,8 +915,226 @@ Three facts that steer an edge are built, and no picture has shown that any of t
   - [O2: A picture reads at a glance](GOALS.md#o2-a-picture-reads-at-a-glance)
 - **Constraints**
   - [R1: Stability](GOALS.md#r1-stability)
+  - [R2: Mechanical defects](GOALS.md#r2-mechanical-defects)
 
-### CP3.8: Command use
+### CP3.4: Rearranging in one command
+
+
+**Status:** 🟨 (since 2026-11-07)
+
+The agent fixes a picture by placing nodes, so a move costs one command and shows its effect before the write. On `same-layer-pair` one move of C took crossings from 3 to 0. What a move needs is not settled yet.
+
+**Tasks:**
+
+- ⬜ What a move needs: A move costs one command and shows its effect before the write.
+  - Placement alone took `same-layer-pair` · `swapped-pair` · `crowded-gutter` · `ladder` to no crossing with no change to the router.
+  - A Haiku session spent its fixes on the order of a layer and could not state the whole order at once.
+  - Swap · spacing · order take many nodes in one command and never pair by pair.
+  - Next: redraw `pair-both-ways` · `ladder` · `two-layers-skip` with grafical's own commands, and draw as a target only what the commands cannot reach.
+  - The owner judged on 2026-11-11 that the earlier drawings of these cases, by the engine and by hand, all read badly.
+  - Evidence: `plan/evidence/ladder-options.png` · `plan/evidence/two-layers-skip-outside.png`.
+  - Related: decision 033 "The agent states every order".
+- ✅ Moving: Every noun with a place takes `--move`, and `edge --set` sets an edge's ends (2026-11-10).
+  - Lanes took `--move` and groups `--first` · `--last` on 2026-11-11, so every region that has an order moves by the same four places.
+  - Several groups now move as one block, where `group --move g3,g1 --before g2` had been refused as `group-conflict`.
+  - Related: decision 113 "Every region that has an order moves by the same four places".
+- ✅ A layer's whole order: `node --move` with every node of a layer states its order (2026-11-10).
+- ⬜ How freely an agent adjusts a picture: Where a node sits beside another · where notes and step badges sit.
+  - The owner takes this one dimension at a time, and each decided one is a decision.
+  - Next: the owner names the next dimension when a real picture shows a gap.
+  - Related: decision 055 "A weak model draws well and a stronger one superbly".
+- ⬜ A parent off the middle of its children: `tree` and `pyramid` read wrong because the grid packs nodes to the left.
+  - The cases draw well by their counts and read wrong.
+  - Target: `plan/evidence/pyramid-hand-drawing.png`, the one drawing the owner judged good on 2026-11-11.
+  - This is placement and not routing, so the cases may need a class and a number of their own.
+  - An offset moves one node at a time, which is much work for a whole pyramid.
+- ⬜ Offsets: A node sits a fraction of a cell off the grid, as a placement relative to its cell.
+  - Moved from CP9.8 on 2026-11-11.
+  - A spike on 2026-11-07 drew offsets across with no defect, and offsets down ran edges through nodes.
+  - Offsets down wait for the router of CP9.8.
+
+**Delivers:**
+
+- [F3.7: Moving](../features/F3-editing.md#f37-moving)
+- [F3.5: Merging](../features/F3-editing.md#f35-merging)
+- [F2.5: Steps from another node](../features/F2-layout.md#f25-steps-from-another-node)
+- [F2.5.1: Offsets](../features/F2-layout.md#f251-offsets)
+
+**Exit criteria:**
+
+- **Constraints**
+  - [R1: Stability](GOALS.md#r1-stability)
+
+### CP3.5: Clean up
+
+**Status:** ⬜
+
+The code is optimized, refactored and cleaned once the work of CP3 is done, and what that work left behind is settled before the checkpoint ends.
+
+**Tasks:**
+
+- ⬜ Optimize, refactor and clean: Optimize what the checkpoint's work made slow · refactor what it made tangled · delete what it made dead · settle what it left open.
+
+**Exit criteria:**
+
+- **Constraints**
+  - [R1: Stability](GOALS.md#r1-stability)
+  - [R2: Mechanical defects](GOALS.md#r2-mechanical-defects)
+
+## CP4: Shapes and formats
+
+**Status:** 🟨
+
+Every object and label takes the look and the shape a picture needs. Everything here is better to have and normal.
+
+**Exit criteria:**
+
+- **Sub-checkpoints**
+  - [CP4.1: Looks](#cp41-looks) is met.
+  - [CP4.2: More shapes and marks](#cp42-more-shapes-and-marks) is met.
+  - [CP4.3: Clean up](#cp43-clean-up) is met.
+
+### CP4.1: Looks
+
+
+**Status:** 🟨 (since 2026-11-06)
+
+Every object and every label takes a look of its own.
+
+**Tasks:**
+
+- ✅ Node looks: A node takes its colors from the styles it marks.
+- ✅ Edge looks: An edge takes its color from the styles it marks.
+- ✅ Container looks: A group or a lane takes its colors from the styles it marks.
+- ✅ Region labels: The label of a diagram · a group · a layer · a lane sits at a fraction, and a column's heading came with Column headings.
+- ✅ Label looks: An edge's label marks a style for its background, border and color.
+- 🟨 Label text: An agent breaks the label of a node · an edge · a lane · a note, and aligns that of a node · an edge · a wall · a lane.
+  - The titles of regions are still one line, and the owner chose on 2026-11-11 that they break too.
+  - A break in one is refused today as `missing-glyph`, which names no character.
+  - Related: decision 067 "An agent sets a label's breaks and its alignment".
+- ⬜ Bold and monospace: Part of a label may be bold or monospace.
+  - The owner wants it in CP2 or CP3, and it sits here with the rest of a label's look.
+- ⬜ Looks for every label: The label of a node · a group · a lane marks a style as an edge's label does.
+- ⬜ Every look in a style: `<style>` holds fill · border · border-width · color · weight, and grows to every look grafical draws.
+- ⬜ Colors by hue: Every built-in stylesheet holds `red` · `amber` · `green` · `blue` · `purple` · `gray`, each drawn to read on its own ground.
+  - Next: show the owner each hue on each built-in stylesheet in a picture before its values are kept.
+  - Related: decision 110 "Built-in styles name colors by hue, and each stylesheet draws them its own way".
+- ⬜ Badge looks: A step's badge becomes an object of its own that follows its line's color and width.
+  - By default a solid pill in the line's color, and `badge --set` changes its shape, hollow and colors.
+  - The number sits optically centred, and tabular figures cannot do it since resvg ignores them.
+  - A badge of two digits is wider, so the label beside it makes room.
+  - A mark's `square` and `rounded` become `box` and `round`.
+  - The colored back of a text mark is called a plate in the help as in the documents.
+  - Related: decision 115 "A step's badge is an object of its own on its edge" · decision 116 "Every object names its shapes with one set of words".
+- ⬜ Looks of a legend entry: A legend entry takes a fill, a border and a color of its own, and the file holds one block for each entry.
+  - The owner found the samples about right on 2026-11-11 and asked that one can be tuned, such as the pale frame of a boundary.
+  - Related: decision 129 "A legend entry may take a look of its own".
+- ⬜ Marks on a group: A group carries a small mark as a node does.
+
+**Delivers:**
+
+- [F1.1.7: Node looks](../features/F1-elements.md#f117-node-looks)
+- [F1.2.6: Edge looks](../features/F1-elements.md#f126-edge-looks)
+- [F1.3.8: Container looks](../features/F1-elements.md#f138-container-looks)
+- [F4.6: Label text](../features/F4-look.md#f46-label-text)
+- [F4.8: Label looks](../features/F4-look.md#f48-label-looks)
+- [F4.3.1: Colors by hue](../features/F4-look.md#f431-colors-by-hue)
+- [F4.6.1: Bold and monospace](../features/F4-look.md#f461-bold-and-monospace)
+- [F1.3.10: Group marks](../features/F1-elements.md#f1310-group-marks)
+- [F1.2.7: Badge looks](../features/F1-elements.md#f127-badge-looks)
+- [F4.2.1: A legend as a small diagram](../features/F4-look.md#f421-a-legend-as-a-small-diagram)
+
+**Exit criteria:**
+
+- **Constraints**
+  - [R1: Stability](GOALS.md#r1-stability)
+  - [R2: Mechanical defects](GOALS.md#r2-mechanical-defects)
+
+### CP4.2: More shapes and marks
+
+**Status:** ⬜
+
+More shapes for a node, marks taken by name and a dashed line between columns.
+
+**Tasks:**
+
+- ⬜ Marks by name: A mark can be taken by name.
+- ⬜ More shapes: Shapes past the eight grafical draws, such as a parallelogram, a trapezoid and a circle.
+  - Which of them come is chosen when the work is planned.
+- ⬜ Column dividers: A dashed line between neighbouring columns, as an aid to the eye.
+  - The owner asked for it on 2026-11-11, after comparing four ways to tie a column's heading to its column.
+  - Evidence: `plan/evidence/column-heading-options.png`, where the fourth way draws the dividers.
+
+**Delivers:**
+
+- [F1.1.5: Marks by name](../features/F1-elements.md#f115-marks-by-name)
+- [F1.1.9: More shapes](../features/F1-elements.md#f119-more-shapes)
+- [F2.4.2: Column dividers](../features/F2-layout.md#f242-column-dividers)
+
+**Exit criteria:**
+
+- **Constraints**
+  - [R2: Mechanical defects](GOALS.md#r2-mechanical-defects)
+
+### CP4.3: Clean up
+
+**Status:** ⬜
+
+The code is optimized, refactored and cleaned once the work of CP4 is done, and what that work left behind is settled before the checkpoint ends.
+
+**Tasks:**
+
+- ⬜ Optimize, refactor and clean: Optimize what the checkpoint's work made slow · refactor what it made tangled · delete what it made dead · settle what it left open.
+
+**Exit criteria:**
+
+- **Constraints**
+  - [R1: Stability](GOALS.md#r1-stability)
+  - [R2: Mechanical defects](GOALS.md#r2-mechanical-defects)
+
+## CP5: Knowing the picture
+
+**Status:** ⬜
+
+An agent knows its picture from `show` and checks it before it stops, and the harness counts the commands agents use. Everything here is better to have and normal.
+
+**Exit criteria:**
+
+- **Sub-checkpoints**
+  - [CP5.1: A check before stopping](#cp51-a-check-before-stopping) is met.
+  - [CP5.2: Command use](#cp52-command-use) is met.
+  - [CP5.3: Clean up](#cp53-clean-up) is met.
+
+### CP5.1: A check before stopping
+
+
+**Status:** ⬜
+
+An agent knows its picture from `show` and checks it against the list in `grafical guide composition` before it stops.
+
+**Tasks:**
+
+- ⬜ Everything in show: `show <id>` takes any object and gives what the picture shows of it and as much of the file as it can.
+  - Its place · what it touches · each look with its source · its drawn record · the problems that name it.
+  - The owner set on 2026-11-11 that `show` gives no coordinate and nothing of the engine's inner workings.
+  - A style cannot be shown today, and `show warm` is refused as `unknown-command`.
+  - Next: compare two or three forms of the answer on a real picture before building.
+  - Related: decision 117 "`show` gives what the picture shows and never the engine's inside" · decision 089 "An object names the styles it uses".
+- ⬜ A check before stopping: `grafical guide composition` holds the list, and the entry page points to it as the last step.
+
+**Delivers:**
+
+- [F5.1.1: Everything about one object](../features/F5-checking.md#f511-everything-about-one-object)
+- [F7.2: Guides](../features/F7-help.md#f72-guides)
+- [F7.2.1: A check before stopping](../features/F7-help.md#f721-a-check-before-stopping)
+
+**Exit criteria:**
+
+- **Do not hold the release**
+  - [B3: Verifiability](GOALS.md#b3-verifiability)
+
+### CP5.2: Command use
+
 
 **Status:** ⬜
 
@@ -1021,7 +1153,128 @@ The harness counts which commands agents call most, which they get refused on an
 - **Do not hold the release**
   - [M6: Command use](GOALS.md#m6-command-use)
 
-## CP4: The hardest pictures
+### CP5.3: Clean up
+
+**Status:** ⬜
+
+The code is optimized, refactored and cleaned once the work of CP5 is done, and what that work left behind is settled before the checkpoint ends.
+
+**Tasks:**
+
+- ⬜ Optimize, refactor and clean: Optimize what the checkpoint's work made slow · refactor what it made tangled · delete what it made dead · settle what it left open.
+
+**Exit criteria:**
+
+- **Constraints**
+  - [R1: Stability](GOALS.md#r1-stability)
+  - [R2: Mechanical defects](GOALS.md#r2-mechanical-defects)
+
+## CP6: Engineering
+
+**Status:** ⬜
+
+grafical answers fast, prints clearly and settles its file form before the release. Everything here is better to have and normal.
+
+**Exit criteria:**
+
+- **Sub-checkpoints**
+  - [CP6.1: Speed](#cp61-speed) is met.
+  - [CP6.2: A clearer command line](#cp62-a-clearer-command-line) is met.
+  - [CP6.3: A tuned file form](#cp63-a-tuned-file-form) is met.
+  - [CP6.4: Documents to their guides](#cp64-documents-to-their-guides) is met.
+  - [CP6.5: Clean up](#cp65-clean-up) is met.
+
+### CP6.1: Speed
+
+**Status:** ⬜
+
+Every operation and every command answers fast enough that an agent never waits on grafical.
+
+**Tasks:**
+
+- ⬜ Speed: One operation and one command within the time the goals set, at the size of picture an agent draws.
+  - A write lays out the diagram as it was before to tell new warnings from old, and one operation took up to 87.3 ms on 2026-11-10.
+  - Open: [How fast one operation must be once a write lays out the diagram twice](TODO.md#p2discussion-how-fast-one-operation-must-be-once-a-write-lays-out-the-diagram-twice).
+
+**Delivers:**
+
+- [F3.8: Speed](../features/F3-editing.md#f38-speed)
+
+**Exit criteria:**
+
+- **Thresholds**
+  - [T2: Speed](GOALS.md#t2-speed)
+
+### CP6.2: A clearer command line
+
+**Status:** ⬜
+
+What grafical prints, the state of a diagram and the live viewer read at a glance.
+
+**Tasks:**
+
+- ⬜ A clearer command line: Answers · the state of a diagram · the live viewer, each made clearer for an agent and for the person who watches.
+  - The owner asked for it on 2026-11-11, after the command line was rebuilt in CP2.4: Commands and styles.
+
+**Delivers:**
+
+- [F5.5: A clearer command line](../features/F5-checking.md#f55-a-clearer-command-line)
+
+**Exit criteria:** none yet.
+
+### CP6.3: A tuned file form
+
+**Status:** ⬜
+
+The file form gets its last improvements before the first release, since after it the form only grows.
+
+**Tasks:**
+
+- ⬜ A tuned file form: What the form holds and how it reads in a diff are improved before CP8.1: The npm package publishes it.
+
+**Delivers:**
+
+- [F6.1.2: A tuned file form](../features/F6-output.md#f612-a-tuned-file-form)
+
+**Exit criteria:**
+
+- **Constraints**
+  - [R4: A sound file](GOALS.md#r4-a-sound-file)
+
+### CP6.4: Documents to their guides
+
+
+**Status:** ⬜
+
+The check of the core documents on 2026-11-09 left points that are not settled. How each is done is not decided.
+
+**Tasks:**
+
+- ⬜ What the check of 2026-11-09 left:
+  - Guideline 14 repeats a stance of the philosophy word for word.
+  - Guidelines 5 and 6 name mechanisms.
+  - About 70 lines repeat "and" or "or".
+
+**Exit criteria:** none yet.
+
+### CP6.5: Clean up
+
+**Status:** ⬜
+
+The code is optimized, refactored and cleaned once the work of CP6 is done, and what that work left behind is settled before the checkpoint ends.
+
+**Tasks:**
+
+- ⬜ Optimize, refactor and clean: Optimize what the checkpoint's work made slow · refactor what it made tangled · delete what it made dead · settle what it left open.
+
+**Exit criteria:**
+
+- **Constraints**
+  - [R1: Stability](GOALS.md#r1-stability)
+  - [R2: Mechanical defects](GOALS.md#r2-mechanical-defects)
+
+## CP7: The hardest pictures
+
 
 **Status:** 🟨
 
@@ -1030,17 +1283,19 @@ Each kind of diagram runs through a model, and every goal not yet settled is che
 **Exit criteria:**
 
 - **Sub-checkpoints**
-  - [CP4.1: The stage 1 round](#cp41-the-stage-1-round) is met.
-  - [CP4.2: Errors and cost](#cp42-errors-and-cost) is met.
-  - [CP4.3: Copying a picture](#cp43-copying-a-picture) is met.
-  - [CP4.4: The MVP bar](#cp44-the-mvp-bar) is met.
-  - [CP4.5: Every kind of diagram](#cp45-every-kind-of-diagram) is met.
-  - [CP4.6: Size](#cp46-size) is met.
+  - [CP7.1: The stage 1 round](#cp71-the-stage-1-round) is met.
+  - [CP7.2: Errors and cost](#cp72-errors-and-cost) is met.
+  - [CP7.3: Copying a picture](#cp73-copying-a-picture) is met.
+  - [CP7.4: The MVP bar](#cp74-the-mvp-bar) is met.
+  - [CP7.5: Every kind of diagram](#cp75-every-kind-of-diagram) is met.
+  - [CP7.6: Size](#cp76-size) is met.
+  - [CP7.7: Clean up](#cp77-clean-up) is met.
 - **Do not hold the release**
   - [M2: Cache hit rate](GOALS.md#m2-cache-hit-rate)
   - [M4: Diff size](GOALS.md#m4-diff-size)
 
-### CP4.1: The stage 1 round
+### CP7.1: The stage 1 round
+
 
 **Status:** ✅ (2026-10-12)
 
@@ -1053,7 +1308,8 @@ The first full benchmark round, and its rerun after the edge work (`bench/result
 
 **Exit criteria:** none, since it was built before the goals were written on 2026-10-15.
 
-### CP4.2: Errors and cost
+### CP7.2: Errors and cost
+
 
 **Status:** 🟨
 
@@ -1088,7 +1344,8 @@ The refusals of the private reference brief were mostly `title-blocked`. Haiku s
   - [C3: Token use](GOALS.md#c3-token-use)
   - [T1: Operation errors](GOALS.md#t1-operation-errors)
 
-### CP4.3: Copying a picture
+### CP7.3: Copying a picture
+
 
 **Status:** ⬜
 
@@ -1109,7 +1366,8 @@ An agent given someone else's picture redraws it with grafical, and the result l
 - **Objectives**
   - [O1: Copy a picture, better](GOALS.md#o1-copy-a-picture-better)
 
-### CP4.4: The MVP bar
+### CP7.4: The MVP bar
+
 
 **Status:** 🟨
 
@@ -1144,7 +1402,8 @@ A round with the owner's approval of its cost first. The owner's budget for stag
   - [C6: Beats the strongest model alone](GOALS.md#c6-beats-the-strongest-model-alone)
   - [M3: Better every round](GOALS.md#m3-better-every-round)
 
-### CP4.5: Every kind of diagram
+### CP7.5: Every kind of diagram
+
 
 **Status:** ⬜
 
@@ -1168,7 +1427,8 @@ Diagrams with no container, diagrams that show what belongs together and who own
   - [B1: Iteration](GOALS.md#b1-iteration)
   - [M3: Better every round](GOALS.md#m3-better-every-round)
 
-### CP4.6: Size
+### CP7.6: Size
+
 
 **Status:** ⬜
 
@@ -1185,22 +1445,41 @@ A picture of about 50 nodes that a reader can follow.
 - **Do not hold the release**
   - [B2: Scale](GOALS.md#b2-scale)
 
-## CP5: Release 0.1.0
+### CP7.7: Clean up
 
 **Status:** ⬜
 
-Publish `grafical` on npm once [CP4.4: The MVP bar](#cp44-the-mvp-bar) is met. A recorded decision may recalibrate any target, and only the owner changes what the MVP bar holds.
+The code is optimized, refactored and cleaned once the work of CP7 is done, and what that work left behind is settled before the checkpoint ends.
+
+**Tasks:**
+
+- ⬜ Optimize, refactor and clean: Optimize what the checkpoint's work made slow · refactor what it made tangled · delete what it made dead · settle what it left open.
+
+**Exit criteria:**
+
+- **Constraints**
+  - [R1: Stability](GOALS.md#r1-stability)
+  - [R2: Mechanical defects](GOALS.md#r2-mechanical-defects)
+
+## CP8: Release 0.1.0
+
+
+**Status:** ⬜
+
+Publish `grafical` on npm once [CP7.4: The MVP bar](#cp74-the-mvp-bar) is met. A recorded decision may recalibrate any target, and only the owner changes what the MVP bar holds.
 
 **Exit criteria:**
 
 - **Sub-checkpoints**
-  - [CP5.1: The npm package](#cp51-the-npm-package) is met.
+  - [CP8.1: The npm package](#cp81-the-npm-package) is met.
+  - [CP8.2: Clean up](#cp82-clean-up) is met.
 - **Do not hold the release**
   - [M1: Enough to say](GOALS.md#m1-enough-to-say)
   - [M2: Cache hit rate](GOALS.md#m2-cache-hit-rate)
   - [M4: Diff size](GOALS.md#m4-diff-size)
 
-### CP5.1: The npm package
+### CP8.1: The npm package
+
 
 **Status:** ⬜
 
@@ -1213,14 +1492,33 @@ grafical installed from npm.
 - ⬜ Credit Twemoji: CC-BY 4.0 asks for attribution of its graphics and `LICENSE` does not name it.
 - ⬜ Publish 0.1.0: The first version on npm.
 - ⬜ Install from npm: The install steps use npm in place of a clone.
+- ⬜ A skill for agents: An agent that has grafical finds it and knows when a picture calls for it.
 
 **Delivers:**
 
 - [F11.1: The npm package](../features/F11-getting-grafical.md#f111-the-npm-package)
+- [F11.3: A skill for agents](../features/F11-getting-grafical.md#f113-a-skill-for-agents)
 
 **Exit criteria:** none yet.
 
-## CP6: Later
+### CP8.2: Clean up
+
+**Status:** ⬜
+
+The code is optimized, refactored and cleaned once the work of CP8 is done, and what that work left behind is settled before the checkpoint ends.
+
+**Tasks:**
+
+- ⬜ Optimize, refactor and clean: Optimize what the checkpoint's work made slow · refactor what it made tangled · delete what it made dead · settle what it left open.
+
+**Exit criteria:**
+
+- **Constraints**
+  - [R1: Stability](GOALS.md#r1-stability)
+  - [R2: Mechanical defects](GOALS.md#r2-mechanical-defects)
+
+## CP9: Later
+
 
 **Status:** ⬜
 
@@ -1228,7 +1526,8 @@ Features with no plan yet wait here, and one moves into a planned checkpoint whe
 
 **Exit criteria:** none, since nothing here is planned.
 
-### CP6.1: Diagram types
+### CP9.1: Diagram types
+
 
 **Status:** ⬜
 
@@ -1249,7 +1548,8 @@ Diagrams with a layout of their own.
 
 **Exit criteria:** none yet.
 
-### CP6.2: Import
+### CP9.2: Import
+
 
 **Status:** ⬜
 
@@ -1269,7 +1569,8 @@ A diagram started from an existing file.
 
 **Exit criteria:** none yet.
 
-### CP6.3: For teams
+### CP9.3: For teams
+
 
 **Status:** ⬜
 
@@ -1289,7 +1590,8 @@ What a team needs past one diagram in one repository.
 
 **Exit criteria:** none yet.
 
-### CP6.4: More combinations of operations
+### CP9.4: More combinations of operations
+
 
 **Status:** ⬜
 
@@ -1306,22 +1608,8 @@ The form is not decided with the owner yet, such as one operation for a common e
 
 **Exit criteria:** none yet.
 
-### CP6.5: Documents to their guides
+### CP9.5: Other outputs
 
-**Status:** ⬜
-
-The check of the core documents on 2026-11-09 left points that are not settled. How each is done is not decided.
-
-**Tasks:**
-
-- ⬜ What the check of 2026-11-09 left:
-  - Guideline 14 repeats a stance of the philosophy word for word.
-  - Guidelines 5 and 6 name mechanisms.
-  - About 70 lines repeat "and" or "or".
-
-**Exit criteria:** none yet.
-
-### CP6.6: Other outputs
 
 **Status:** ⬜
 
@@ -1339,11 +1627,12 @@ Outputs past SVG and PNG that the owner wants.
 
 **Exit criteria:** none yet.
 
-### CP6.7: Direction and views
+### CP9.6: Direction and views
+
 
 **Status:** ⬜
 
-A diagram that reads left to right, and other ways to read one diagram, which build on the nesting of [CP6.8: More on nodes and containers](#cp68-more-on-nodes-and-containers).
+A diagram that reads left to right, and other ways to read one diagram, which build on the nesting of [CP9.7: Deeper containers](#cp97-deeper-containers).
 
 **Tasks:**
 
@@ -1362,34 +1651,26 @@ A diagram that reads left to right, and other ways to read one diagram, which bu
 
 **Exit criteria:** none yet.
 
-### CP6.8: More on nodes and containers
+### CP9.7: Deeper containers
 
 **Status:** ⬜
 
-Marks by name, lanes that run both ways, groups nested five deep, more shapes and column dividers, once a real picture needs them.
+Lanes that run both ways and groups nested five deep, once a real picture needs them.
 
 **Tasks:**
 
-- ⬜ Marks by name: A mark can be taken by name.
 - ⬜ Lanes both ways: Lanes that run as layers and as columns in one diagram.
 - ⬜ Deeper nesting: Groups up to five levels, with the fuzz test holding at five levels.
-- ⬜ More shapes: Shapes past the eight grafical draws, such as a parallelogram, a trapezoid and a circle.
-  - Which of them come is chosen when the work is planned.
-- ⬜ Column dividers: A dashed line between neighbouring columns, as an aid to the eye.
-  - The owner asked for it on 2026-11-11, after comparing four ways to tie a column's heading to its column.
-  - Evidence: `plan/evidence/column-heading-options.png`, where the fourth way draws the dividers.
 
 **Delivers:**
 
-- [F1.1.5: Marks by name](../features/F1-elements.md#f115-marks-by-name)
 - [F1.3.5: Lanes both ways](../features/F1-elements.md#f135-lanes-both-ways)
 - [F1.3.3: Deeper nesting](../features/F1-elements.md#f133-deeper-nesting)
-- [F1.1.9: More shapes](../features/F1-elements.md#f119-more-shapes)
-- [F2.4.2: Column dividers](../features/F2-layout.md#f242-column-dividers)
 
 **Exit criteria:** none yet.
 
-### CP6.9: Off the grid
+### CP9.8: Off the grid
+
 
 **Status:** ⬜
 
@@ -1404,5 +1685,24 @@ A router that works outside the layers and the gutters, which offsets down, lane
   - In that spike offsets down ran edges through nodes.
   - Next: once rearranging is built, list what each planned capability still needs of the space.
   - Related: decision 005 "Our own gap router".
+
+**Exit criteria:** none yet.
+### CP9.9: Magical
+
+**Status:** ⬜
+
+The magical features with no plan yet: what a node holds past its label, and two ways to see a drawing change.
+
+**Tasks:**
+
+- ⬜ Rich content: A node holds a list of text or a small key, as a complex architecture needs.
+- ⬜ Watching it drawn: A person plays a drawing step by step, with what each step changed marked.
+- ⬜ A picture of a change: Two versions drawn with what changed marked, for a reviewer.
+
+**Delivers:**
+
+- [F1.1.10: Rich content](../features/F1-elements.md#f1110-rich-content)
+- [F6.3.1: Watching it drawn](../features/F6-output.md#f631-watching-it-drawn)
+- [F6.4.1: A picture of a change](../features/F6-output.md#f641-a-picture-of-a-change)
 
 **Exit criteria:** none yet.

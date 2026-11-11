@@ -27,9 +27,9 @@
 - created: 2026-11-11
 - status: HALT
 - found: writing the sixteen points of a good picture, 2026-11-07 to 2026-11-09.
-- blocks: the task Taste and the sixteen points of CP4.4: The MVP bar.
+- blocks: the task Taste and the sixteen points of CP7.4: The MVP bar.
 - related: [098. A picture is judged by how it reads](../specs/decisions/098-a-picture-is-judged-by-how-it-reads.md)
-- next: take it up when CP4.4: The MVP bar starts.
+- next: take it up when CP7.4: The MVP bar starts.
 
 ### [P2][DISCUSSION] Whether edges share a run only when every pair it implies is real
 
@@ -38,8 +38,8 @@
 - status: HALT
 - found: the rules for clean edges, 2026-11-07.
 - evidence: [false-line.png](evidence/false-line.png)
-- blocks: the task What clean edges leave open of CP3.6: Clean edges and labels.
-- next: take it up when CP3.6: Clean edges and labels starts.
+- blocks: the task What clean edges leave open of CP3.2: Clean edges and labels.
+- next: take it up when CP3.2: Clean edges and labels starts.
 
 ### [P2][DISCUSSION] Whether a person may drag on a canvas
 
@@ -55,8 +55,8 @@
 - created: 2026-11-11
 - status: HALT
 - found: the owner asking for an SVG a model can tune.
-- blocks: the task An SVG a model can tune of CP6.6: Other outputs.
-- next: take it up when CP6.6: Other outputs starts.
+- blocks: the task An SVG a model can tune of CP9.5: Other outputs.
+- next: take it up when CP9.5: Other outputs starts.
 
 ### [P2][DISCUSSION] How fast one operation must be once a write lays out the diagram twice
 
