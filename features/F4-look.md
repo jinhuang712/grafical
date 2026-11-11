@@ -70,6 +70,7 @@ A legend is a small diagram of its own, and a picture may have one or none.
 - The agent names an entry by the style or the type it explains, as it names them everywhere else.
   - A line's dash is explained through the type of edge that draws it.
 - Each row shows its entries in the order the agent gave them, and the agent may move them.
+- An entry may take a fill, a border and a color of its own for its sample and its words.
 - Its entries run as a grid with one row for each kind, and the columns line up.
   - The kinds are lines · colors · shapes · marks.
   - The agent may choose rows that wrap across or one column down instead.
@@ -90,6 +91,7 @@ A legend is a small diagram of its own, and a picture may have one or none.
   - [126. A legend sample is a small swatch beside the agent's words](../specs/decisions/126-a-legend-sample-is-a-small-swatch-beside-the-agent-s-words.md)
   - [127. A legend sits beside the title unless the agent puts it under the title or the picture](../specs/decisions/127-a-legend-sits-beside-the-title-unless-the-agent-puts-it-under-the-title-or-the-picture.md)
   - [128. A legend's entries keep the order the agent gives them](../specs/decisions/128-a-legend-s-entries-keep-the-order-the-agent-gives-them.md)
+  - [129. A legend entry may take a look of its own](../specs/decisions/129-a-legend-entry-may-take-a-look-of-its-own.md)
 
 ## F4.3: Built-in stylesheets
 

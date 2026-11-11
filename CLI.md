@@ -20,6 +20,7 @@ The verbs work the same on every noun that takes them:
 - Every flag of `style --set` is also a flag of `--set` on each noun it fits, such as `node --set api --fill "#fdd"`, and a value set on the object beats its styles:
   - `node` · `group` · `lane` · `label`: `--fill` · `--border` · `--border-width` · `--color`.
   - `edge`: `--color`.
+  - ⬜ `legend`: `--fill` · `--border` · `--border-width` · `--color`.
   - `node` · `group` · `lane` · `layer` · `column` · `diagram`: `--margin-top` · `--margin-right` · `--margin-bottom` · `--margin-left`.
   - `node`: `--size` · `--width` · `--height`.
   - `badge`: ⬜ `--fill` · `--border` · `--border-width` · `--color` · `--shape` · `--hollow`.

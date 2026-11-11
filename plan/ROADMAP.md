@@ -125,6 +125,7 @@ Roadmap
 │   │   ├── ⬜ Every look in a style
 │   │   ├── ⬜ Colors by hue
 │   │   ├── ⬜ Badge looks
+│   │   ├── ⬜ Looks of a legend entry
 │   │   └── ⬜ Marks on a group
 │   ├── 🟨 CP3.4: Rearranging in one command — one move takes `same-layer-pair` from 3 crossings to 0
 │   │   ├── ⬜ What a move needs
@@ -797,6 +798,9 @@ Every object and every label takes a look of its own.
   - A mark's `square` and `rounded` become `box` and `round`.
   - The colored back of a text mark is called a plate in the help as in the documents.
   - Related: decision 115 "A step's badge is an object of its own on its edge" · decision 116 "Every object names its shapes with one set of words".
+- ⬜ Looks of a legend entry: A legend entry takes a fill, a border and a color of its own, and the file holds one block for each entry.
+  - The owner found the samples about right on 2026-11-11 and asked that one can be tuned, such as the pale frame of a boundary.
+  - Related: decision 129 "A legend entry may take a look of its own".
 - ⬜ Marks on a group: A group carries a small mark as a node does.
 
 **Delivers:**
@@ -810,6 +814,7 @@ Every object and every label takes a look of its own.
 - [F4.6.1: Bold and monospace](../features/F4-look.md#f461-bold-and-monospace)
 - [F1.3.10: Group marks](../features/F1-elements.md#f1310-group-marks)
 - [F1.2.7: Badge looks](../features/F1-elements.md#f127-badge-looks)
+- [F4.2.1: A legend as a small diagram](../features/F4-look.md#f421-a-legend-as-a-small-diagram)
 
 **Exit criteria:**
 

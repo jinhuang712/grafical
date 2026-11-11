@@ -184,6 +184,7 @@ Any object may take any color, a mark may be any emoji, text or file, and an edg
   - [126. A legend sample is a small swatch beside the agent's words](specs/decisions/126-a-legend-sample-is-a-small-swatch-beside-the-agent-s-words.md)
   - [127. A legend sits beside the title unless the agent puts it under the title or the picture](specs/decisions/127-a-legend-sits-beside-the-title-unless-the-agent-puts-it-under-the-title-or-the-picture.md)
   - [128. A legend's entries keep the order the agent gives them](specs/decisions/128-a-legend-s-entries-keep-the-order-the-agent-gives-them.md)
+  - [129. A legend entry may take a look of its own](specs/decisions/129-a-legend-entry-may-take-a-look-of-its-own.md)
   - [091. A label may mark a style](specs/decisions/091-a-label-may-mark-a-style.md)
   - [092. `like` follows an object's look and nothing else](specs/decisions/092-like-follows-an-object-s-look-and-nothing-else.md)
   - [109. Every attribute of a style may be set on the object itself](specs/decisions/109-every-attribute-of-a-style-may-be-set-on-the-object-itself.md)

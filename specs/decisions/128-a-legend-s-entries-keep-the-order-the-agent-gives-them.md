@@ -13,8 +13,9 @@ The owner chose on 2026-11-11.
 - Each row of the legend shows its entries in the order the agent gave them.
   - An entry takes its place when the agent first names it.
   - `legend --move` puts entries in another order, as `--move` does on every noun.
-- The file holds one list for each sort of name in that order: `types` · `styles` · `weights` · `marks`.
-  - A style and a type are written as references such as `@broken`, so a file that names a missing one is refused.
+- The file keeps the entries in that order, and a style or a type is written as a reference such as `@broken`.
+  - A file that names a missing one is refused.
+  - "A legend entry may take a look of its own" sets the blocks that hold them.
 - The row of lines shows the types of edge before the widths.
 
 ## Not chosen
