@@ -321,6 +321,39 @@ A note is named by the node, edge or group it is about.
 
 **Example:** `grafical -f arch.grafical note --set api --text "Retries twice"` prints `WRITTEN` and `MADE note=api`.
 
+### text
+
+**Status:** ⬜
+
+`grafical -f <file> text --<verb> <ids>`
+
+A text is words of the picture's own about no single object, with an ID of its own.
+
+| Verb | Does |
+|---|---|
+| `--set <ids>` | make texts, or change them |
+| `--move <ids>` with the place flags | move texts, in the order given |
+| `--remove <ids>` | remove texts |
+
+`--set` takes the words and one of three places, and two places at once are refused:
+
+| Flag | Means | Default |
+|---|---|---|
+| `--text <text>` | its words, required for a new text | — |
+| `--layer <layer>` with `--first` · `--last` · `--before <id>` · `--after <id>` | a cell in a layer, as a node takes one | — |
+| `--side <side>` with `--at <at>` | `top` · `bottom` · `left` · `right` of the picture, and a fraction along it from 0 to 1 | — |
+| `--foot <on\|off>` | a line below the picture, in the order the texts were made | — |
+
+A new text needs one place.
+
+**Called by:** both
+
+**Prints:** the answer on stdout: `WRITTEN` · `UNCHANGED` · `TRIED` · `REFUSED`, then its sections.
+
+**Fails:** a usage error exits 2, and a refused write exits 1.
+
+**Example:** `grafical -f arch.grafical text --set utc --text "All times are UTC." --foot on` prints `WRITTEN` and `MADE text=utc`.
+
 ### label
 
 **Status:** ✅

@@ -601,6 +601,7 @@ A group carries a small mark as a node does, such as a cloud region's icon in it
 
 Words of the picture's own about no single object, such as "All times are UTC" or a remark on several systems.
 
+- **Commands:** [`text`](../CLI.md#text)
 - **Stance:** [What may the agent set?](../PHILOSOPHY.md#what-may-the-agent-set)
 - **Design:** [2. Places are facts, never coordinates](../DESIGNS.md#2-places-are-facts-never-coordinates)
 - **Why:**
@@ -613,7 +614,7 @@ Words of the picture's own about no single object, such as "All times are UTC" o
   - at a side of the picture, by a side and a fraction as a region's label does
   - at the foot, as a line below the picture
 - No edge ends at a text, and a text brings no `lonely-node`.
-- How the agent states it and how it looks are not designed yet.
+- How it looks in each place is not designed yet.
 
 **Stories:**
 

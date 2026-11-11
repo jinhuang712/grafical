@@ -685,7 +685,8 @@ Words of the picture's own stand on it in a cell, at a side or at the foot, apar
   - The owner wants a footnote or a small text box that stands in the picture on its own.
   - Where it sits: in a cell · at a side of the picture · at the foot, all three kept by the owner on 2026-11-11.
   - Such words are a text with an ID of its own and not a note, as the owner agreed the same day.
-  - Next: the commands of `text`, then how each place looks.
+  - The owner agreed the same day on the commands of `text`, which take the place flags of a node or a region's label or `--foot`.
+  - Next: how each place looks.
   - Related: decision 030 "Notes as callouts or footnotes" · decision 130 "A text sits in a cell, at a side of the picture or at its foot" · decision 131 "A text is the picture's own words, and a note is words about one object".
 - ⬜ Build texts: The design is built.
 
