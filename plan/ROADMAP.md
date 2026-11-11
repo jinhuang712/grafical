@@ -767,6 +767,8 @@ Once the work of CP2 is done, its code is made easy to keep and to extend, which
   - A text between the members of a group is refused as a text and no longer as a node.
   - A scan found no export that nothing imports and no unused local.
   - `bench diff` after each step changed 0 of 19 fixtures and 0 of 2,000 fuzz seeds.
+  - The owner then chose a tree of the code with one file for each sort of object in each part, and each shape of a node in a file of its own.
+  - Related: decision 133 "Each part of the code keeps one file for each sort of object".
 
 **Exit criteria:**
 
