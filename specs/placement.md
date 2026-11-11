@@ -186,7 +186,6 @@ The stability tests in `test/layout/stability.ts` apply single operations and as
 - [004. Layout computed again on every change](decisions/004-layout-computed-again-on-every-change.md)
 - [027. Columns beside layers](decisions/027-columns-beside-layers.md)
 - [031. Steps from another node](decisions/031-steps-from-another-node.md)
-- [035. Columns hold across layers](decisions/035-columns-hold-across-layers.md)
 - [072. A change keeps the structure and positions may shift](decisions/072-a-change-keeps-the-structure-and-positions-may-shift.md)
 - [080. A node's width and height take a multiple of its size](decisions/080-a-node-s-width-and-height-take-a-multiple-of-its-size.md)
 - [106. Styles set spacing as CSS does, and a later style wins](decisions/106-styles-set-spacing-as-css-does-and-a-later-style-wins.md)

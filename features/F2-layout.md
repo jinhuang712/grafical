@@ -128,8 +128,6 @@ A second placement fact beside layers. A column is a guide, and only its heading
 - **How it works:** [Placement: columns](../specs/placement.md#columns)
 - **Why:**
   - [027. Columns beside layers](../specs/decisions/027-columns-beside-layers.md)
-  - [035. Columns hold across layers](../specs/decisions/035-columns-hold-across-layers.md)
-  - [056. A column may carry a heading](../specs/decisions/056-a-column-may-carry-a-heading.md)
 
 **Stories:**
 
@@ -152,7 +150,7 @@ A column may carry a heading above its first layer, such as a quarter.
 - An edge within 6 px of a heading refuses the write as `title-blocked`.
 - A note or a step badge keeps clear of the headings, so a note with no other place is refused as `label-blocked`.
 
-- **Why:** [056. A column may carry a heading](../specs/decisions/056-a-column-may-carry-a-heading.md)
+- **Why:** [027. Columns beside layers](../specs/decisions/027-columns-beside-layers.md)
 
 ### F2.4.2: Column dividers
 

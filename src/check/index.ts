@@ -214,7 +214,7 @@ function checkLabelCollision(scene: Scene, out: Found[]): void {
 
 /**
  * A column's heading lies on no node, no other text, no note's card or badge and no lane's head
- * (specs/decisions, "A column may carry a heading"). The layout keeps every text it seats later clear of
+ * (specs/decisions, "Columns beside layers"). The layout keeps every text it seats later clear of
  * headings, so one that lies on another is the engine's. Edges near a heading are title-blocked.
  */
 function checkHeadingCollision(scene: Scene, out: Found[]): void {
@@ -756,7 +756,7 @@ export function acrossTitle(scene: Scene, id: string): string[] {
     .map((e) => e.id);
 }
 
-/** The edges within HEADING.clear of a column's heading, by id (specs/decisions, "A column may carry a heading"). */
+/** The edges within HEADING.clear of a column's heading, by id (specs/decisions, "Columns beside layers"). */
 export function acrossHeading(scene: Scene, id: string): string[] {
   const h = scene.headings?.find((x) => x.id === id);
   if (h === undefined) return [];

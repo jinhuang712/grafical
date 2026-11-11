@@ -18,7 +18,7 @@ import { copyOwn, own, ownAttrs, ownFields, ownWords, takeOwn } from "./style.ts
 /** A column (specs/decisions, "Columns beside layers"): a guide that its nodes follow, left of the next column's in every layer. */
 export interface Column extends Own<"column"> {
   id: string;
-  /** A heading above the first layer (specs/decisions, "A column may carry a heading"). */
+  /** A heading above the first layer (specs/decisions, "Columns beside layers"). */
   label?: string;
   /** Where its heading sits, from 0 to 1 along the column's span. Absent: centred. */
   labelAt?: number;

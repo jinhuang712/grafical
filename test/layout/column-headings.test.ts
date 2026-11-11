@@ -1,4 +1,4 @@
-// A column may carry a heading (specs/decisions, "A column may carry a heading"): text above the first layer.
+// A column may carry a heading (specs/decisions, "Columns beside layers"): text above the first layer.
 
 import { beforeAll, describe, expect, it } from "vitest";
 import { check } from "../../src/check/index.ts";

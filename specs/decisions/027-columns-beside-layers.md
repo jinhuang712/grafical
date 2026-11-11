@@ -4,20 +4,31 @@ Decided: 2026-10-13
 
 ## The problem
 
-Asked for by the owner on 2026-10-13 ("not just layers, we shall involve another thing called columns") and approved the same day in the phase 1e list: "Columns, optional … build it after bundled fan-outs", "as long as they help and have gains". A prototype that day, in a scratch copy of the engine, gave photo sharing 5 bends instead of 6 and a picture 744 px wide instead of 840, and the private reference draft 0 crossings instead of 1 and 23 bends instead of 27. The public brief, already in column order, did not change. The step was then left out of a question about what to build next, by mistake, and the owner asked for it again on 2026-10-14.
+A layer says how far down a node sits, and nothing said how far across. The owner asked on 2026-10-13 for "another thing called columns". A lane process with lanes across and a column for each phase then drew a node of the fifth column right above one of the fourth. A roadmap by quarter had to draw its quarters as nodes, each warned of as a `lonely-node`.
 
 ## The choice
 
-A column is a guide, and nothing is drawn. Every node of a column lies left of every node of the next, in every layer: each layer is kept in column order on every write, as layers are for column lanes ("Lanes run one way"), and the column grid takes the same order. A node in no column keeps its place beside the node left of it, and so does a new one, at the place the agent stated ("The agent states every order"). Columns and lanes that run as columns are two ways to say one thing, so a diagram has one or the other.
+- A column is a guide, and nothing of it is drawn but a heading it may carry.
+- Every node of a column lies left of every node of the next column, in all layers.
+  - So the phases of a process line up across lanes.
+- A node in no column keeps the place the agent stated beside its neighbours ("The agent states every order").
+- A column may carry a heading above the first layer.
+  - It is text and draws no band.
+- Columns and lanes that run as columns are two ways to say one thing, so a diagram has one or the other ("Lanes run one way").
 
 ## Not chosen
 
 - Drawing columns as bands.
-  - Lanes that run as columns are already that, and a column is a guide.
-- A node in no column that drifts to the mean column of what it connects to on every write, as the prototype did.
-  - An edge added elsewhere would move it, against "Layout computed again on every change".
-  - A node that belongs to no layer and no column is a separate step ("Steps from another node").
+  - Lanes that run as columns are already that.
+- Columns that order nodes only within a layer.
+  - Lanes across with phases could not be drawn.
+- A node in no column that drifts to the mean column of what it connects to.
+  - An edge added elsewhere would move it ("Layout computed again on every change").
+- Nodes standing in for headings.
+  - They are nodes in the file, and every write warns of them.
+- Waiting for lanes that run both ways to give a heading.
+  - It is the larger feature, and it would give the agent a second way to say one thing.
 
 ## Consequences
 
-The order holds across all layers ("Columns hold across layers").
+A picture that uses columns may grow wider, since edges between nodes of different columns can no longer run straight: one lane process grew from 944 px to 1448 px. A heading is one more text that needs a clear place, and an edge that comes near it refuses the write ("A label moves no node and no edge").

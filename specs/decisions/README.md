@@ -48,8 +48,6 @@ Only decisions in force are kept, and git keeps the rest. A decision that anothe
 - [076. A band in a lane of its name draws no label](076-a-band-in-a-lane-of-its-name-draws-no-label.md) (2026-11-06)
 - [018. Lanes run one way](018-lanes-run-one-way.md) (2026-10-11)
 - [027. Columns beside layers](027-columns-beside-layers.md) (2026-10-13)
-- [035. Columns hold across layers](035-columns-hold-across-layers.md) (2026-10-15)
-- [056. A column may carry a heading](056-a-column-may-carry-a-heading.md) (2026-11-05)
 - [031. Steps from another node](031-steps-from-another-node.md) (2026-10-14)
 - [093. A node may sit off its cell by a fraction](093-a-node-may-sit-off-its-cell-by-a-fraction.md) (2026-11-07)
 - [014. Nodes sized to their text](014-nodes-sized-to-their-text.md) (2026-10-11)

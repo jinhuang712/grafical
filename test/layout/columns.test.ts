@@ -42,7 +42,7 @@ describe('columns in the picture (specs/decisions, "Columns beside layers")', ()
     expect(scene.walls).toBeUndefined();
   });
 
-  it('hold across layers that share no node (specs/decisions, "Columns hold across layers")', () => {
+  it('hold across layers that share no node (specs/decisions, "Columns beside layers")', () => {
     const d: Diagram = {
       grafical: 1,
       title: "T",

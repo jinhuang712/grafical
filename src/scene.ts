@@ -109,7 +109,7 @@ export interface SceneLane {
   label: PlacedText;
 }
 
-/** A column's heading above the first layer (specs/decisions, "A column may carry a heading"): text only. */
+/** A column's heading above the first layer (specs/decisions, "Columns beside layers"): text only. */
 export interface SceneHeading {
   /** The column's id. */
   id: string;

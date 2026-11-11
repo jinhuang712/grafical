@@ -231,7 +231,7 @@ export function placeAcross(d: Diagram, text: PlaceText = NO_TEXT): Placement {
   };
   const laneBlock = (lane: number): PNode[] =>
     laneOrder.find((ns) => ranks.get((ns[0] as PNode).id) === lane) ?? [];
-  // Columns (specs/decisions, "Columns hold across layers"): the nodes of each column that holds one, left to right.
+  // Columns (specs/decisions, "Columns beside layers"): the nodes of each column that holds one, left to right.
   const columnRank = columnRanks(d);
   const columnOrder: PNode[][] = [];
   {

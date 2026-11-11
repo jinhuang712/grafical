@@ -245,7 +245,7 @@ export function frame(c: ReturnType<typeof across>) {
   }
   if (textsAt("top").length > 0) y = ceil4(y - TEXT.footGap + TEXT.gap);
   const drawTop = y;
-  // Column headings (specs/decisions, "A column may carry a heading"): one row above the first layer, below the title
+  // Column headings (specs/decisions, "Columns beside layers"): one row above the first layer, below the title
   // block and above any head that starts there. Each is centred across its column's span and wraps at its width.
   const spans = new Map<string, { x0: number; x1: number }>();
   for (const l of layers) {

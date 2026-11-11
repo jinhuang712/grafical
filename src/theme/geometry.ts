@@ -212,7 +212,7 @@ export const LANE = {
   lineClear: 8,
 };
 
-/** A column's heading (specs/decisions, "A column may carry a heading"). */
+/** A column's heading (specs/decisions, "Columns beside layers"). */
 export const HEADING = {
   /** Space between the heading row and what lies below it. */
   gap: 16,
