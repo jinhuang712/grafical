@@ -1,7 +1,14 @@
 // What a type is drawn as (specs/decisions, "A type holds attributes", "A type may choose its shape"): the kind that
 // draws it, the sort of object it is for and the types an object has. Pure.
 
-import { type Diagram, EDGE_KINDS, GROUP_KINDS, NODE_KINDS, SHAPE_KINDS } from "./types.ts";
+import {
+  type Diagram,
+  EDGE_KINDS,
+  GROUP_KINDS,
+  NODE_KINDS,
+  SHAPE_KINDS,
+  type TypeDef,
+} from "./types.ts";
 
 /** The built-in kinds of each sort of object a type may be made for. */
 export const KINDS_OF = { node: NODE_KINDS, edge: EDGE_KINDS, group: GROUP_KINDS } as const;
@@ -15,16 +22,21 @@ export function sortOfKind(kind: string): TypeSort | undefined {
   return undefined;
 }
 
+/** The diagram's own type of this id, or undefined for a built-in kind or an unknown name. */
+export function typeOf(d: Pick<Diagram, "types">, id: string): TypeDef | undefined {
+  return d.types?.find((x) => x.id === id);
+}
+
 /** The kind that draws a type: its shape's, or its base's. A built-in kind draws itself. */
 export function drawnKind(d: Pick<Diagram, "types">, id: string): string {
-  const t = d.types?.find((x) => x.id === id);
+  const t = typeOf(d, id);
   if (t === undefined) return id;
   return t.shape === undefined ? drawnKind(d, t.base) : SHAPE_KINDS[t.shape];
 }
 
 /** The built-in kind at the end of a type's chain of bases: the sort of object the type is for. */
 export function baseKind(d: Pick<Diagram, "types">, id: string): string {
-  const t = d.types?.find((x) => x.id === id);
+  const t = typeOf(d, id);
   return t === undefined ? id : baseKind(d, t.base);
 }
 
@@ -51,7 +63,7 @@ export function typesOf(d: Pick<Diagram, "types">, o: { type?: string; kind?: st
   for (
     let at: string | undefined = o.type;
     at !== undefined && !out.includes(at);
-    at = d.types?.find((x) => x.id === at)?.base
+    at = typeOf(d, at)?.base
   ) {
     out.push(at);
   }

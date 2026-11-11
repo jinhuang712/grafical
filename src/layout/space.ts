@@ -3,6 +3,7 @@
 // change them, and the styles any region or node marks give it a margin of its own. What an object holds itself beats
 // the styles it marks (specs/decisions, "Every attribute of a style may be set on the object itself"). Pure.
 
+import { typeOf } from "../model/kinds.ts";
 import type { Diagram, Look } from "../model/types.ts";
 import { GUTTER_STEPS, TRACK_PITCH } from "../theme/geometry.ts";
 import { stylesOf, themeOf } from "../theme/themes.ts";
@@ -164,6 +165,17 @@ export interface Looking extends Pick<Look, "fill" | "border" | "borderWidth" | 
   type?: string;
 }
 
+/** The paint an object holds, only what it sets. */
+function paintOf(from: Pick<Look, "fill" | "border" | "borderWidth" | "color">): Look {
+  const { fill, border, borderWidth, color } = from;
+  return {
+    ...(fill === undefined ? {} : { fill }),
+    ...(border === undefined ? {} : { border }),
+    ...(borderWidth === undefined ? {} : { borderWidth }),
+    ...(color === undefined ? {} : { color }),
+  };
+}
+
 /**
  * What an object's look is: its type's, under what it follows, under the styles it marks, of which the one defined
  * later wins, under what it holds itself (specs/decisions, "An object names the styles it uses", "Styles set spacing
@@ -176,29 +188,16 @@ export function lookOf(
 ): Look | undefined {
   const look: Look = {};
   const chain: string[] = [];
-  for (let at = o?.type; at !== undefined; at = d.types?.find((x) => x.id === at)?.base)
-    chain.unshift(at);
+  for (let at = o?.type; at !== undefined; at = typeOf(d, at)?.base) chain.unshift(at);
   for (const id of chain) {
-    const { fill, border, borderWidth, color } = d.types?.find((x) => x.id === id) ?? {};
-    Object.assign(look, {
-      ...(fill === undefined ? {} : { fill }),
-      ...(border === undefined ? {} : { border }),
-      ...(borderWidth === undefined ? {} : { borderWidth }),
-      ...(color === undefined ? {} : { color }),
-    });
+    Object.assign(look, paintOf(typeOf(d, id) ?? {}));
   }
   // A followed look sits over the type and under the object's own styles (specs/decisions, "`like` follows an object's look and nothing else").
   const followed = among.find((x) => x.id === o?.like);
   if (followed !== undefined) Object.assign(look, lookOf(d, followed, among));
   // Spacing is placement's: only the paint of a style is a look.
   for (const from of [markedLook(d, o?.style), o ?? {}]) {
-    const { fill, border, borderWidth, color } = from;
-    Object.assign(look, {
-      ...(fill === undefined ? {} : { fill }),
-      ...(border === undefined ? {} : { border }),
-      ...(borderWidth === undefined ? {} : { borderWidth }),
-      ...(color === undefined ? {} : { color }),
-    });
+    Object.assign(look, paintOf(from));
   }
   return Object.keys(look).length > 0 ? look : undefined;
 }
