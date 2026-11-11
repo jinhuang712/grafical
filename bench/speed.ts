@@ -12,7 +12,7 @@ import { drawing, warningsOf } from "../src/check/drawing.ts";
 import { check } from "../src/check/index.ts";
 import { changesOf, warningMoves } from "../src/cli/answer.ts";
 import { layout } from "../src/layout/index.ts";
-import { applyOps } from "../src/model/apply.ts";
+import { applyOps } from "../src/model/apply/index.ts";
 import type { Diagram } from "../src/model/index.ts";
 import { writeDiagram } from "../src/model/io.ts";
 import type { Op } from "../src/model/ops.ts";

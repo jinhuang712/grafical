@@ -7,7 +7,7 @@ import { delta, drawing, warningsOf } from "../check/drawing.ts";
 import { check } from "../check/index.ts";
 import type { Defect, ErrorCode, Facts, OpError, Warning } from "../errors.ts";
 import { layout } from "../layout/index.ts";
-import { applyOps } from "../model/apply.ts";
+import { applyOps } from "../model/apply/index.ts";
 import { readDiagram, writeDiagram } from "../model/io.ts";
 import type { Op } from "../model/ops.ts";
 import type { Diagram } from "../model/types.ts";
