@@ -9,6 +9,7 @@ import { dirname, isAbsolute, join, normalize } from "node:path";
 import type { ErrorCode, OpError } from "../errors.ts";
 import type { Diagram } from "../model/objects/diagram.ts";
 import {
+  isEmoji,
   isMarkFile,
   MARK_SLOTS,
   type Mark,
@@ -17,7 +18,7 @@ import {
 } from "../model/objects/mark.ts";
 import { everyNode } from "../model/objects/node.ts";
 import type { Op } from "../model/ops.ts";
-import { isEmoji, markKey, provideMarkImage } from "../render/mark.ts";
+import { markKey, provideMarkImage } from "../render/mark.ts";
 
 const require = createRequire(import.meta.url);
 

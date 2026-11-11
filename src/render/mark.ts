@@ -20,8 +20,6 @@ import { escapeXml } from "./draw.ts";
 /** A mark and the rect it is drawn in: on a node, or in the legend (specs/decisions, "Marks of any kind", "The legend says only what the agent named"). */
 type DrawnMark = Pick<SceneMark, "mark" | "rect">;
 
-export { isEmoji };
-
 export interface MarkImage {
   mime: "image/svg+xml" | "image/png";
   base64: string;
