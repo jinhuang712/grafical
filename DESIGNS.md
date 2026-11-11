@@ -180,6 +180,7 @@ Any object may take any color, a mark may be any emoji, text or file, and an edg
   - [034. The legend says only what the agent named](specs/decisions/034-the-legend-says-only-what-the-agent-named.md)
   - [123. The legend may explain a style's colors and a type's shape](specs/decisions/123-the-legend-may-explain-a-style-s-colors-and-a-type-s-shape.md)
   - [124. A legend entry is named by the style or the type it explains](specs/decisions/124-a-legend-entry-is-named-by-the-style-or-the-type-it-explains.md)
+  - [125. A legend runs as a grid by kind unless the agent chooses across or down](specs/decisions/125-a-legend-runs-as-a-grid-by-kind-unless-the-agent-chooses-across-or-down.md)
   - [091. A label may mark a style](specs/decisions/091-a-label-may-mark-a-style.md)
   - [092. `like` follows an object's look and nothing else](specs/decisions/092-like-follows-an-object-s-look-and-nothing-else.md)
   - [109. Every attribute of a style may be set on the object itself](specs/decisions/109-every-attribute-of-a-style-may-be-set-on-the-object-itself.md)
