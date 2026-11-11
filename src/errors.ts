@@ -156,7 +156,6 @@ export const ERROR_CODES = [
   "bad-type",
   "bad-value",
   "bar-crossed",
-  "bar-in-group",
   "bar-to-bar",
   "both-on-link",
   "column-lanes",
@@ -320,6 +319,7 @@ export const DEFECT_CODES = [
   "wall-crossed",
   "needless-bend",
   "title-blocked",
+  "bar-in-group",
   "label-blocked",
   "side-blocked",
   "via-blocked",
@@ -356,6 +356,9 @@ export const DEFECT_OWNER: Record<DefectCode, DefectOwner> = {
   "needless-bend": "engine",
   // An edge runs where a group's label sits, and no edge moves for it: the agent states a place (specs/decisions, "A group's label moves no node and no edge").
   "title-blocked": "agent",
+  // A bar crosses a group where it would cover the group's title, and no title moves for a bar: the agent places the title
+  // elsewhere or moves the layer (specs/decisions, "A bar may cross a group").
+  "bar-in-group": "agent",
   // No gutter of its path holds an edge's label clear, and no edge moves for it: the agent shortens
   // or drops the text, or changes layers (specs/decisions, "An edge never moves for its label").
   "label-blocked": "agent",

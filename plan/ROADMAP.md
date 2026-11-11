@@ -1,6 +1,6 @@
 # Roadmap
 
-**Current checkpoint:** [CP2: Drawing more](#cp2-drawing-more). The work now is [CP2.6: Regions](#cp26-regions), then [CP2.7: The legend](#cp27-the-legend) and [CP2.8: Notes anywhere](#cp28-notes-anywhere).
+**Current checkpoint:** [CP2: Drawing more](#cp2-drawing-more). The work now is [CP2.7: The legend](#cp27-the-legend), then [CP2.8: Notes anywhere](#cp28-notes-anywhere).
 
 The work comes in four groups of what grafical can do: draw at all · draw more · draw well · draw the hardest pictures. A release follows once the MVP bar is met. Within a group the numbers are the order of the work.
 
@@ -85,9 +85,9 @@ Roadmap
 │   │   ├── ✅ Attributes on the object
 │   │   ├── ✅ Size multiples
 │   │   └── ✅ Emphasis as a style
-│   ├── 🟨 CP2.6: Regions — every region carries its label, a bar runs across a group and a group may be dashed
+│   ├── ✅ CP2.6: Regions — every region carries its label, a bar runs across a group and a group may be dashed
 │   │   ├── ✅ Column headings
-│   │   ├── ⬜ Bars across groups
+│   │   ├── ✅ Bars across groups
 │   │   ├── ✅ Dashed group frames
 │   │   └── ✅ Stacked bars
 │   ├── 🟨 CP2.7: The legend — a key the agent lays out as a small diagram
@@ -586,9 +586,9 @@ A node takes a multiple of its size, and any object holds the attributes of a st
 
 ### CP2.6: Regions
 
-**Status:** 🟨 (since 2026-11-11)
+**Status:** ✅ (2026-11-11)
 
-Every region carries its label, bars run across a group and stack, and a group may be drawn as a dashed boundary. A column is the one region with no label yet.
+Every region carries its label, bars run across a group and stack, and a group may be drawn as a dashed boundary.
 
 **Tasks:**
 
@@ -597,7 +597,13 @@ Every region carries its label, bars run across a group and stack, and a group m
   - An edge near a heading is `title-blocked`, whose sentence now names a region's title.
   - Notes and step badges keep clear of the headings, and the checker finds any text on one.
   - No fixture and no fuzz seed has a heading, so none moved.
-- ⬜ Bars across groups: A bar crosses a group's node and overlaps no node or label.
+  - The owner compared four ways to tie a heading to its column and kept the text alone, and the dashed line between columns went to CP6.8.
+- ✅ Bars across groups: A bar crosses a group's frame and overlaps no node or label (2026-11-11).
+  - The owner picked from three drawings: the bar runs over the group, whole across the picture.
+  - A bar that would cover a group's title on its side refuses the write as `bar-in-group`.
+  - A bar's name now sits in its middle unless an edge passes there.
+  - Over 2,000 fuzz seeds the generator now keeps the bars inside groups it used to drop, and 2 are refused for a title on the side.
+  - Related: decision 078 "A bar may cross a group" · decision 122 "A bar's name sits in its middle unless an edge passes there".
 - ✅ Dashed group frames: A group may be drawn as a boundary with a dashed frame, as a C4 system boundary is (2026-11-11).
   - `group --set --type boundary` dashes the frame, and a group type of the diagram's own starts from `group` or `boundary`.
   - A type now keeps the sort of object it was made for, where a node type could be rebased onto an edge and break the file.
@@ -620,8 +626,8 @@ Every region carries its label, bars run across a group and stack, and a group m
 **Exit criteria:**
 
 - **Constraints**
-  - [R1: Stability](GOALS.md#r1-stability)
-  - [R2: Mechanical defects](GOALS.md#r2-mechanical-defects)
+  - [R1: Stability](GOALS.md#r1-stability): ✅ 2026-11-11, the stability tests passed.
+  - [R2: Mechanical defects](GOALS.md#r2-mechanical-defects): ✅ 2026-11-11, the geometry check found none in the 19 fixtures and in 7 pictures of headings, boundaries and bars across groups.
 
 ### CP2.7: The legend
 

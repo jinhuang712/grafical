@@ -1,7 +1,7 @@
 // The SVG writer (DESIGNS.md, "The same file gives the same picture on any machine", specs/decisions, "Our own SVG writer"). Fixed element and attribute order, no
 // timestamps, numbers with at most 2 decimals. Pure: no Node APIs.
 //
-// Draw order: background, groups, edges and their labels, the dots where edges
+// Draw order: background, bands, groups, bars, edges and their labels, the dots where edges
 // merge, nodes and their texts, title, subtitle, legend, footnote. Layer layers are
 // not drawn (specs/decisions, "Layers unseen, groups as systems").
 // Nodes come after edges so that ports look clean.
@@ -13,6 +13,7 @@ import type {
   Rect,
   Scene,
   SceneBadge,
+  SceneBand,
   SceneEdge,
   SceneGroup,
   SceneNode,
@@ -544,16 +545,20 @@ export function renderSvg(scene: Scene): string {
   for (const h of scene.headings ?? []) out.push(...texts(h.label, P.text.laneLabel));
   const bp = P.band;
   // A layer in a node's look takes a service node's paint and a node's label colour (specs/decisions, "A layer with no node as one bar").
-  for (const b of scene.bands ?? []) {
+  // A band with nodes lies behind the groups. A bar runs over them, with its name, so that it is whole across the picture
+  // and a group's frame shows above and below it (specs/decisions, "A bar may cross a group").
+  const bandShapes = (b: SceneBand): string[] => {
     const box = b.box === true ? P.node.kinds.service : undefined;
-    out.push(
+    return [
       `<rect${b.bar === true ? ' class="bar"' : ""} ${rectAttrs(b.rect)} rx="${num(box ? P.node.radius : bp.radius)}" fill="${box?.fill ?? bp.fill}" stroke="${box?.stroke ?? bp.stroke}" stroke-width="${num(box ? P.node.strokeWidth : bp.strokeWidth)}"/>`,
       ...(b.label === undefined
         ? []
         : texts(b.label, box ? P.text.nodeLabel : P.text.groupLabelMuted)),
-    );
-  }
+    ];
+  };
+  for (const b of scene.bands ?? []) if (b.bar !== true) out.push(...bandShapes(b));
   for (const g of groups) out.push(...groupShapes(g, P));
+  for (const b of scene.bands ?? []) if (b.bar === true) out.push(...bandShapes(b));
   // A wall is space (specs/decisions, "Walls as space"); a labelled one draws a dashed edge over the groups, under the edges.
   for (const wl of scene.walls ?? []) {
     if (wl.line !== undefined) {
@@ -602,15 +607,16 @@ export function renderSvg(scene: Scene): string {
       (g) =>
         cx >= g.rect.x && cx <= g.rect.x + g.rect.w && cy >= g.rect.y && cy <= g.rect.y + g.rect.h,
     );
-    const inBand = (scene.bands ?? []).find(
-      (b) =>
-        cx >= b.rect.x && cx <= b.rect.x + b.rect.w && cy >= b.rect.y && cy <= b.rect.y + b.rect.h,
-    );
+    const onBand = (b: SceneBand) =>
+      cx >= b.rect.x && cx <= b.rect.x + b.rect.w && cy >= b.rect.y && cy <= b.rect.y + b.rect.h;
+    // A bar is drawn over the groups, so it is what lies behind a point on it.
+    const onBar = (scene.bands ?? []).find((b) => b.bar === true && onBand(b));
+    const inBand = onBar ?? (scene.bands ?? []).find(onBand);
     const inLane = lanes.findLast(
       (x) =>
         cx >= x.rect.x && cx <= x.rect.x + x.rect.w && cy >= x.rect.y && cy <= x.rect.y + x.rect.h,
     );
-    return inGroup
+    return inGroup && onBar === undefined
       ? (inGroup.look?.fill ?? groupFill(inGroup, P))
       : inBand
         ? inBand.box === true

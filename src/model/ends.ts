@@ -4,9 +4,9 @@
 // The rules here are facts, decided from layers and order alone, so they are
 // operation errors:
 // - an end must exist, and a group or lane end must hold at least one node. A layer
-//   with no node may be an end, drawn as a bar, when the other end holds one, and
-//   it may not lie between the first and last layers of a group. Neither may a layer with
-//   no node and a look, which is drawn as a bar too;
+//   with no node may be an end, drawn as a bar, when the other end holds one. A bar may
+//   cross a group's frame (specs/decisions, "A bar may cross a group"); the layout's check
+//   refuses one that would cover the group's title;
 // - an edge passes a bar between its ends only when it says it may;
 // - neither end may lie inside the other, and a layer may not cross a column lane;
 // - two lanes are never the ends of one edge: neighbouring lanes share a border;
@@ -14,7 +14,6 @@
 //   stand between them in that layer.
 
 import type { Facts, OpError } from "../errors.ts";
-import { addedLayer } from "../layout/steps.ts";
 import { groupNodes } from "./groups.ts";
 import { laneNodes, laneRun } from "./lanes.ts";
 import { everyNode } from "./steps.ts";
@@ -203,26 +202,6 @@ export function checkEnds(d: Diagram, index: number): OpError[] {
       });
       return;
     }
-    for (const end of ["from", "to"] as const) {
-      if (!isBar(d, e[end])) continue;
-      const across = groupAcross(d, e[end]);
-      if (across !== undefined) {
-        errors.push({
-          code: "bar-in-group",
-          index,
-          field: `edges[${ei}].${end}`,
-          found: e[end],
-          facts: {
-            layer: e[end],
-            group: across.group,
-            edge: e.id,
-            top: across.top,
-            bottom: across.bottom,
-          },
-        });
-        return;
-      }
-    }
     if (fromKind === "lane" && toKind === "lane") {
       errors.push({
         code: "lane-to-lane",
@@ -271,45 +250,5 @@ export function checkEnds(d: Diagram, index: number): OpError[] {
       });
     }
   });
-  // A bar that no edge ends at is drawn for its look, and a group's border may not stretch over it either. Layers the
-  // engine adds for nodes placed by steps are not in the file, so the field counts the file's layers only.
-  const ended = new Set(d.edges.flatMap((e) => [e.from, e.to]));
-  d.layers
-    .filter((l) => !addedLayer(l.id))
-    .forEach((l, li) => {
-      if (!bars.has(l.id) || ended.has(l.id)) return;
-      const across = groupAcross(d, l.id);
-      if (across === undefined) return;
-      errors.push({
-        code: "bar-in-group",
-        index,
-        field: `layers[${li}].look`,
-        found: l.id,
-        facts: { layer: l.id, group: across.group, top: across.top, bottom: across.bottom },
-      });
-    });
   return errors;
-}
-
-/**
- * The group whose node stretches over a layer, one with layers above it and below it, and the first and last layers its node
- * covers, from its top member's to its bottom member's: a refusal names both, so that the layer is seen to lie between
- * them (specs/decisions, "Refusals say what happened and which commands can change it"). A layer the engine adds for nodes
- * placed by steps is not in the file, and is named "-", as show --drawn names it.
- */
-function groupAcross(
-  d: Diagram,
-  layerId: string,
-): { group: string; top: string; bottom: string } | undefined {
-  const r = d.layers.findIndex((l) => l.id === layerId);
-  const name = (k: number) => {
-    const id = d.layers[k]?.id ?? "";
-    return addedLayer(id) ? "-" : id;
-  };
-  for (const g of d.groups ?? []) {
-    const span = endLayers(d, g.id);
-    if (span !== undefined && span[0] < r && r < span[1])
-      return { group: g.id, top: name(span[0]), bottom: name(span[1]) };
-  }
-  return undefined;
 }

@@ -10,10 +10,12 @@ import { layout } from "../../src/layout/index.ts";
 import {
   applyOps,
   type Diagram,
+  type Op,
   readDiagram,
   validateDiagram,
   writeDiagram,
 } from "../../src/model/index.ts";
+import { renderSvg } from "../../src/render/index.ts";
 import type { Point } from "../../src/scene.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import type { Measurer } from "../../src/text/types.ts";
@@ -210,6 +212,87 @@ ${edges}
       named("  - {id: rider-gateway, from: rider, to: gateway}", ", labelAt: 0"),
     );
     expect(t.x).toBeLessThan(b.rect.x + 24);
+  });
+});
+
+describe('a bar across a group (specs/decisions, "A bar may cross a group")', () => {
+  const across = (bar: string, edges: string) =>
+    fromYaml(`grafical: 1
+title: across
+layers:
+  - {id: apps, label: Apps, nodes: [${node("api", "actor")}, ${node("web", "actor")}]}
+  - {id: bus, label: Event bus${bar}, nodes: []}
+  - {id: work, label: Work, nodes: [${node("worker")}, ${node("mail")}]}
+groups:
+  - {id: team, label: Orders team}
+${edges}
+`) as Diagram;
+  const grouped = (d: Diagram): Diagram => {
+    const r = applyOps(d, [
+      { op: "node.set", ids: ["api"], group: "team" },
+      { op: "node.set", ids: ["worker"], group: "team" },
+    ]);
+    if ("errors" in r) throw new Error(JSON.stringify(r.errors));
+    return r.diagram;
+  };
+  const ended = grouped(
+    across(
+      "",
+      `edges:
+  - {id: api-bus, from: api, to: bus}
+  - {id: bus-worker, from: bus, to: worker}`,
+    ),
+  );
+  const looked = grouped(
+    across(
+      ", look: box",
+      `edges:
+  - {id: api-worker, from: api, to: worker, pass: true}`,
+    ),
+  );
+
+  it("is accepted and drawn with no defect, whether an edge ends at it or it has a look", () => {
+    for (const d of [ended, looked]) {
+      const s = layout(d, m);
+      expect(check(d, s, m)).toEqual([]);
+      const g = s.groups?.find((x) => x.id === "team");
+      const b = s.bands?.find((x) => x.id === "bus");
+      if (g === undefined || b === undefined) throw new Error("no group or bar");
+      // The group's frame reaches above and below the bar, which is whole across the picture.
+      expect(g.rect.y).toBeLessThan(b.rect.y);
+      expect(g.rect.y + g.rect.h).toBeGreaterThan(b.rect.y + b.rect.h);
+      expect(b.rect.x).toBeLessThan(g.rect.x);
+      expect(b.rect.x + b.rect.w).toBeGreaterThan(g.rect.x + g.rect.w);
+    }
+  });
+
+  it("is drawn after the group's frame, with its name", () => {
+    const svg = renderSvg(layout(ended, m));
+    const frame = svg.search(/<rect x="[^"]*" y="[^"]*" width="[^"]*" height="[^"]*" rx="8"/);
+    const bar = svg.indexOf('class="bar"');
+    const name = svg.indexOf(">Event bus<");
+    expect(frame).toBeGreaterThan(-1);
+    expect(bar).toBeGreaterThan(frame);
+    expect(name).toBeGreaterThan(bar);
+  });
+
+  it("is refused where it would cover the group's title, which runs down a side strip", () => {
+    const strip = (at: string) => {
+      const r = applyOps(ended, [
+        { op: "label.set", ids: ["team"], at, side: "left", place: "inside" } as Op,
+      ]);
+      if ("errors" in r) throw new Error(JSON.stringify(r.errors));
+      return check(r.diagram, layout(r.diagram, m), m).filter((x) => x.code === "bar-in-group");
+    };
+    expect(strip("0.5")).toEqual([
+      {
+        code: "bar-in-group",
+        owner: "agent",
+        elements: ["bus", "team"],
+        facts: { layer: "bus", group: "team" },
+      },
+    ]);
+    expect(strip("0")).toEqual([]);
   });
 });
 

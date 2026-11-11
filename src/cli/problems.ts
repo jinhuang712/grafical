@@ -47,8 +47,7 @@ export const DESCRIPTIONS: Record<Code, string> = {
   "bad-type": "A field holds a value of another type than the one it takes.",
   "bad-value": "A field holds a value that it does not take.",
   "bar-crossed": "An edge passes a layer with no nodes, drawn as a bar, without ending at it.",
-  "bar-in-group":
-    "A layer with no nodes, drawn as a bar, lies inside a group's border, which covers every layer from its top layer to its bottom one.",
+  "bar-in-group": "A bar crosses a group where it would cover the group's title.",
   "bar-to-bar": "An edge joins two layers with no nodes, and a bar is met straight past a node.",
   "bent-edge": "An edge bends more than twice, mostly because it skips layers.",
   "both-on-link": "A link has no direction, so it takes no arrowheads.",
@@ -194,10 +193,7 @@ export const NEXT: Record<Code, Next | Readonly<Record<string, Next>>> = {
   "bad-type": [],
   "bad-value": [],
   "bar-crossed": ["layer move", "node move", "edge set", "edge remove"],
-  "bar-in-group": {
-    edge: ["layer move", "node set", "node move", "edge remove"],
-    look: ["layer set", "layer move", "node set", "node move"],
-  },
+  "bar-in-group": ["layer move", "node move", "label set"],
   "bar-to-bar": ["edge set", "edge remove"],
   "bent-edge": ["layer move", "node move"],
   "both-on-link": ["edge set"],
@@ -361,9 +357,6 @@ export function variantOf(
   of?: string,
 ): string {
   switch (code) {
-    case "bar-in-group":
-      // A bar an edge ends at, or one drawn for its look alone.
-      return facts.edge === undefined ? "look" : "edge";
     case "placed-elsewhere":
       return facts.node !== undefined ? "node" : facts.layer !== undefined ? "layer" : "column";
     case "title-blocked":

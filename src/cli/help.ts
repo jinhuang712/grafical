@@ -237,6 +237,8 @@ Good to know:
     ends, such as a gateway or a bundle.
   - Bars in neighbouring layers stack, such as one bar for each topic of a
     message bus.
+  - A bar may cross a group, drawn over its border. It is refused only where it
+    would cover the group's title (bar-in-group).
   - --label names a layer by what it holds ("Entry", "Stores"). The name shows
     only when the layer is drawn; a layer drawn with no name shows none.
   - Layers and nodes share one set of ids: give layers ids like row-users.
@@ -417,6 +419,9 @@ Limits:
   - A node is in one group at most. Groups nest at most ${MAX_GROUP_DEPTH} deep.
   - A group covers every layer from its top member to its bottom one; other
     nodes in those layers sit beside it.
+  - A bar (a layer with no nodes that edges end at or that has a look) may cross
+    a group: it is drawn over the border, whole across the picture. A bar that
+    would cover the group's title is refused (bar-in-group): move the title.
 
 See also: node set, label set, lane set
 

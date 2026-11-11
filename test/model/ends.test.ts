@@ -240,17 +240,14 @@ describe('a layer with no node as one bar (specs/decisions, "A layer with no nod
     });
   });
 
-  it("refuses a bar between the first and last layers of a group", () => {
-    const errors = fail(base, [
+  // A bar may cross a group's frame (specs/decisions, "A bar may cross a group"); only what it would cover is refused, by
+  // the layout's check.
+  it("accepts a bar between the first and last layers of a group", () => {
+    const d = ok(base, [
       { op: "layer.set", ids: ["mid"], label: "Mid", after: "core" },
       { op: "edge.set", ids: ["rider-mid"], from: "rider", to: "mid" },
     ]);
-    // The group's node covers every layer from its top layer to its bottom one, and the record names both
-    // (specs/decisions, "Refusals say what happened and which commands can change it").
-    expect(errors[0]).toMatchObject({
-      code: "bar-in-group",
-      facts: { layer: "mid", group: "sys", edge: "rider-mid", top: "core", bottom: "stores" },
-    });
+    expect(d.edges.map((e) => e.id)).toContain("rider-mid");
   });
 
   it("refuses an edge that passes a bar unless it may", () => {
@@ -337,26 +334,18 @@ describe('a layer with no node as one bar (specs/decisions, "A layer with no nod
     expect(ok(passing, [{ op: "layer.set", ids: ["core"], look: "band" }]).layers[2]?.look).toBe(
       "band",
     );
-    const inGroup = fail(base, [
+    const inGroup = ok(base, [
       { op: "layer.set", ids: ["mid"], label: "Mid", after: "core" },
       { op: "layer.set", ids: ["mid"], look: "band" },
     ]);
-    expect(inGroup).toEqual([
-      expect.objectContaining({
-        code: "bar-in-group",
-        field: "layers[3].look",
-        found: "mid",
-        // No edge ends at the bar: the record names the layer, the group and the layers its frame covers.
-        facts: { layer: "mid", group: "sys", top: "core", bottom: "stores" },
-      }),
-    ]);
+    expect(inGroup.layers.find((l) => l.id === "mid")?.look).toBe("band");
     // A node placed by steps above the first layer adds a layer the file does not hold.
-    const above = fail(base, [
+    const above = ok(base, [
       { op: "node.set", ids: ["boss"], label: "boss", from: "rider", up: "1" },
       { op: "layer.set", ids: ["mid"], label: "Mid", after: "core" },
       { op: "layer.set", ids: ["mid"], look: "band" },
     ]);
-    expect(above[0]).toMatchObject({ code: "bar-in-group", field: "layers[3].look" });
+    expect(above.layers.find((l) => l.id === "mid")?.look).toBe("band");
   });
 
   it("diffs a look on a layer no edge ends at, with the edges that pass it", () => {

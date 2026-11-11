@@ -25,6 +25,7 @@ The defects the agent owns:
 - `title-blocked`: a group's label or a column's heading that an edge comes near.
 - `side-blocked`: a stated side that no route takes.
 - `label-blocked`: a text with no clear place: an edge's label · a step's badge · a wall's label · a note's card.
+- `bar-in-group`: a bar that crosses a group where it would cover the group's title.
 
 The defects the engine owns:
 

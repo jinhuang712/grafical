@@ -129,6 +129,7 @@ A layer is not drawn, unless an edge ends at it or it has a look. Then it is dra
   - Its head is 32 px high with a label and 16 px without, with 16 px of padding below.
 - A layer with no node is a bar 40 px high, with no head and no padding.
   - Its layer takes the bar's height.
+  - It may lie inside a group's span, and the group's frame runs behind it.
 
 A wall is space between its two sides. A wall across adds 48 px below the upper side's lowest layer, after that gutter's tracks. A wall up and down keeps its two sides apart in the wall's layers and takes `max(48, label width + 16)` px across. No edge runs through a wall's space in its layers, and the wall reaches 16 px past its outermost nodes.
 

@@ -34,6 +34,10 @@ The writer adds the marks of a route as it draws it, so the routes, the checks a
   - It is never less round than the theme's corner radius, or half of each run when that is smaller.
   - The corner radius is 6 px in `default` and `dark`, and 4 px in `print`.
 
+## The order of drawing
+
+Bands with nodes are drawn first, then the groups with their titles, then the bars with their names, so that a bar crossing a group is whole and the group's frame shows above and below it. A label or a badge on a bar takes the bar's fill behind it.
+
 ## Styles
 
 What an object sets itself goes over what its styles set, and that goes over what its type sets. A fill, a border and its width are drawn on a node, a group, a lane and an edge's label. A color is the text of a node with its sublabel, of a group's title with its sublabel, of a lane's label and of an edge's label, and an edge's line with its arrowhead. A step's badge keeps the color of its edge's type. A group of the type `boundary` draws its frame with the stylesheet's dash, as an edge of a dashed type draws its line.

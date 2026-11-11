@@ -807,6 +807,26 @@ function checkTitles(
   }
 }
 
+/**
+ * A bar runs over the groups it crosses, and covers no title: a group's title in a side strip runs the whole height of
+ * the group, so a bar between its layers can meet it, and no title moves for a bar. The agent places the title elsewhere
+ * or moves the layer (specs/decisions, "A bar may cross a group").
+ */
+function checkBarsAcross(scene: Scene, out: Found[]): void {
+  for (const b of scene.bands ?? []) {
+    if (b.bar !== true) continue;
+    for (const g of scene.groups ?? []) {
+      const titles = [g.label, ...(g.sublabel ? [g.sublabel] : [])];
+      if (!titles.some((t) => rectsOverlap(t.bbox, b.rect))) continue;
+      out.push({
+        code: "bar-in-group",
+        elements: [b.id, g.id],
+        facts: { layer: b.id, group: g.id },
+      });
+    }
+  }
+}
+
 function compare(a: string, b: string): number {
   return a < b ? -1 : a > b ? 1 : 0;
 }
@@ -838,6 +858,7 @@ export function check(facts: Diagram, scene: Scene, measurer: Measurer, places =
   checkLaneStray(diagram, scene, out);
   checkWalls(diagram, scene, out);
   checkTitles(facts, scene, measurer, places, out);
+  checkBarsAcross(scene, out);
   checkNotes(diagram, measurer, out);
   checkMissingGlyphs(diagram, measurer, out);
   const order = (d: Found): number => DEFECT_CODES.indexOf(d.code);

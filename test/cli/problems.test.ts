@@ -37,21 +37,11 @@ describe("problems", () => {
     }
   });
 
-  it("a bar in a group's layers names the commands that change the layers, the group or the frame", () => {
-    // Round p1g: two agents could not tell from the record why a bar there was refused. A bar an edge ends at can lose
-    // the edge; one drawn for its look alone, the look.
-    const bar = { layer: "mid", group: "sys", top: "core", bottom: "stores" };
-    expect(nextOf("bar-in-group", { ...bar, edge: "rider-mid" })).toEqual([
+  it("a bar that would cover a group's title names the commands that move the title or the layer", () => {
+    expect(nextOf("bar-in-group", { layer: "mid", group: "sys" })).toEqual([
       "layer --move",
-      "node --set",
       "node --move",
-      "edge --remove",
-    ]);
-    expect(nextOf("bar-in-group", bar)).toEqual([
-      "layer --set",
-      "layer --move",
-      "node --set",
-      "node --move",
+      "label --set",
     ]);
   });
 

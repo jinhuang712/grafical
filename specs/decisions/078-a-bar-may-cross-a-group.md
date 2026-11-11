@@ -19,4 +19,11 @@ A bar may cross a group's frame. It may not overlap a node or a label, and a wri
 
 ## Consequences
 
-A group is no longer one unbroken frame where a bar crosses it, and how the two are drawn together is chosen when it is built. Where a bar's own label sits among a group's nodes needs a look at real pictures.
+A group is no longer one unbroken frame where a bar crosses it.
+
+Built on 2026-11-11, after the owner compared three drawings side by side:
+
+- The bar is drawn over the group's frame, so it is whole across the picture and the frame shows above and below it.
+- Its name sits as "A bar's name sits in its middle unless an edge passes there" says, inside the group or not.
+- A title on the group's side that the bar would cover refuses the write as `bar-in-group`, the only overlap a bar inside a group can make.
+- The other drawings were the group's outline drawn again over the bar, and the name moved outside the group.
