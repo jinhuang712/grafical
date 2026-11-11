@@ -159,6 +159,7 @@ describe("readDiagram and writeDiagram", () => {
   it("refuses a newer format version", () => {
     const r = readDiagram(`<diagram> {\n  format: ${FORMAT_VERSION + 1}\n  title: "T"\n}\n`);
     expect(Array.isArray(r)).toBe(true);
-    expect((r as { code: string }[])[0]?.code).toBe("newer-format");
+    // The refusal names the field as the file writes it.
+    expect(r).toMatchObject([{ code: "newer-format", field: "format" }]);
   });
 });

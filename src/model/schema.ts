@@ -113,7 +113,8 @@ export function validateDiagram(raw: unknown): Diagram | OpError[] {
       {
         code: "newer-format",
         index: 0,
-        field: "grafical",
+        // The file names the version `format` (specs/grafical-file.md).
+        field: "format",
         found: String(version),
         facts: { max: FORMAT_VERSION },
       },
