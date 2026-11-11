@@ -26,7 +26,7 @@ grafical has not been released; the first release will be 0.1.0, and it holds wh
   - Lanes say who owns what.
   - Walls keep edges apart.
   - Notes sit on a node, an edge or a group.
-- A text puts words of the picture's own in a cell, at a side of the picture or at its foot, such as "All times are UTC".
+- A text such as "All times are UTC" puts words of the picture's own in a cell, at a side of the picture or at its foot.
 - An edge may take: a side · a weight · a step's number · arrowheads at both ends · a label that sits on it.
 - A column may carry a heading above the first layer, such as a quarter.
 - A layer with no node is drawn as a bar such as a gateway.
@@ -46,9 +46,11 @@ grafical has not been released; the first release will be 0.1.0, and it holds wh
 - The built-in style `emphasis` makes any number of nodes stand out.
 - A color, a border or a margin means the same on every object: `color` is the text of a box and the line of an edge.
 - A margin is room outside an object's own box on any side, and the diagram sets the room between layers and between nodes as CSS does.
-- A legend says in the agent's words what a style's color, a type's shape or line, a width and a mark mean.
-  - It runs as a grid with one row for each kind, in the order the agent gave, beside the title.
-  - The agent may run it across or down, put it under the title or under the picture, and frame it.
+- A legend says in the agent's words what the colors and the shapes of a picture mean.
+  - It explains its lines, widths and marks as before.
+  - It runs beside the title as a grid with one row for each kind, in the order the agent gave.
+  - The agent may run it across or down and put it under the title or the picture.
+  - The agent may draw a frame round it.
 - A border width of 0 draws no border.
 
 ### What the agent reads back

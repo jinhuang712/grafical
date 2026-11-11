@@ -17,7 +17,7 @@ The verbs work the same on every noun that takes them:
 - `<ids>` is a comma-separated list, and every flag applies to each object.
 - `-` gives a flag's attribute back its default, and a switch takes `on` or `off`.
 - `--style <styles>` marks styles in four forms: `a,b` marks exactly these · `+a` adds one · `-a` takes one away · `-` clears them.
-- Every flag of `style --set` is also a flag of `--set` on each noun it fits, such as `node --set api --fill "#fdd"`, and a value set on the object beats its styles:
+- Every flag of `style --set` such as `--fill` is also a flag of `--set` on each noun it fits, and a value set on the object beats its styles:
   - `node` · `group` · `lane` · `label`: `--fill` · `--border` · `--border-width` · `--color`.
   - `edge`: `--color`.
   - ⬜ `legend`: `--fill` · `--border` · `--border-width` · `--color`.

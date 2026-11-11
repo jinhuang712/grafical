@@ -4,7 +4,12 @@
 
 ### [P2][ISSUE] An edge meets a bar off the line of its other end
 
-- description: Decision 038 says each edge meets a bar straight past its other end, and two edges in the fixture order-bus do not. With the consumers in the order Mailer · Analytics · Ledger, the edge from Payments meets the lower bar 32 px right of its port. The edge from the upper bar leaves it 48 px right of its port on Analytics. The two jog in the gutter between the bars and cross, where two straight edges would not. The order Mailer · Ledger · Analytics draws every edge straight.
+- description:
+  - Decision 038 says each edge meets a bar straight past its other end, and two edges in the fixture order-bus do not.
+  - With the consumers in the order Mailer · Analytics · Ledger, the edge from Payments meets the lower bar 32 px right of its port.
+  - The edge from the upper bar leaves it 48 px right of its port on Analytics.
+  - The two jog in the gutter between the bars and cross, where two straight edges would not.
+  - The order Mailer · Ledger · Analytics draws every edge straight.
 - created: 2026-11-11
 - status: OPEN
 - found: trying stacked bars for CP2.6: Regions, 2026-11-11.
@@ -34,7 +39,11 @@
 
 ### [P2][DISCUSSION] Whether a person may drag on a canvas
 
-- description: A magical need the owner named on 2026-11-11: after the agent draws, a person adjusts the picture by simple drags on a canvas. Today a person steers a diagram only by telling the agent, and loses the feel of holding it. It conflicts with PHILOSOPHY "Who draws?" · PROPOSAL "A canvas where people drag nodes" · FEATURES *Not planned* "A board where people edit the diagram". A drag that only states facts, such as moving a node to another layer as `node --move` does, might keep "Places are facts".
+- description:
+  - A magical need the owner named on 2026-11-11: after the agent draws, a person adjusts the picture by simple drags on a canvas.
+  - Today a person steers a diagram only by telling the agent, and loses the feel of holding it.
+  - It conflicts with PHILOSOPHY "Who draws?" · PROPOSAL "A canvas where people drag nodes" · FEATURES *Not planned* "A board where people edit the diagram".
+  - A drag that only states facts such as moving a node to another layer as `node --move` does might keep "Places are facts".
 - created: 2026-11-11
 - status: HALT
 - found: the owner sorting the requirements before CP3.
@@ -42,7 +51,10 @@
 
 ### [P2][DISCUSSION] Whether an SVG a model tunes by the pixel fits the philosophy
 
-- description: An exported SVG with IDs and groups would let a model tune a picture by the pixel after grafical stops. PHILOSOPHY says "Nobody places anything by the pixel", and only the owner can say how the two sit together. On 2026-11-11 the owner named the same need a magical "custom mode": a picture that is nearly right gets its last details by the pixel, much later.
+- description:
+  - An exported SVG with IDs and groups would let a model tune a picture by the pixel after grafical stops.
+  - PHILOSOPHY says "Nobody places anything by the pixel", and only the owner can say how the two sit together.
+  - On 2026-11-11 the owner named the same need a magical "custom mode": a picture that is nearly right gets its last details by the pixel, much later.
 - created: 2026-11-11
 - status: HALT
 - found: the owner asking for an SVG a model can tune.
@@ -51,9 +63,13 @@
 
 ### [P2][DISCUSSION] How fast one operation must be once a write lays out the diagram twice
 
-- description: T2: Speed asks 50 ms an operation at 50 nodes, and one now takes up to 87.3 ms, since a write lays out the diagram as it was before to tell new warnings from old. A command takes 206 to 211 ms against its 400 ms.
+- description:
+  - T2: Speed asks 50 ms an operation at 50 nodes, and one took up to 90.5 ms on 2026-11-11.
+  - A write lays out the diagram as it was before to tell new warnings from old.
+  - A command took a median of 253 to 277 ms against its 400 ms.
 - created: 2026-11-10
+- updated: 2026-11-11
 - status: HALT
-- found: `pnpm bench speed` on the branch that built decision 108, against main: median 11.0 to 19.8 ms, worst 43.9 to 87.3 ms.
-- next: the owner takes it up later, with options such as a target that counts both layouts or laying out the old diagram only when a warning could change.
-- related: T2: Speed
+- found: `pnpm bench speed` on the branch that built decision 108 against main: median 11.0 to 19.8 ms and worst 43.9 to 87.3 ms.
+- next: take it up when CP6.1: Speed starts, with options such as a target that counts both layouts or laying out the old diagram only when a warning could change.
+- related: [T2: Speed](GOALS.md#t2-speed)
