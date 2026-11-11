@@ -770,6 +770,8 @@ Once the work of CP2 is done, its code is made easy to keep and to extend, which
   - The owner then chose a tree of the code with one file for each sort of object in each part, and each shape of a node in a file of its own.
   - The router, the diff and the column grid split into `route/` · `diff/` with one file for each sort of object · `grid/`, and each shape of a node took a file in `src/theme/shapes/`.
   - `bench diff` over that series with 200 fuzz seeds changed 0 of 19 fixtures and 0 of 200 seeds.
+  - The code then moved to that tree: the model in `objects/` · `apply/` · `diff/` with one file for each sort, the renderer and the command line with one file for each object, and badges, the legend, notes and texts in `layout/seat/`.
+  - `bench diff` over that series with 200 fuzz seeds again changed 0 of 19 fixtures and 0 of 200 seeds.
   - Related: decision 133 "Each part of the code keeps one file for each sort of object".
 
 **Exit criteria:**
