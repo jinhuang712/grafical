@@ -20,6 +20,7 @@ The words grafical uses, one name for each thing. Each entry gives the meaning, 
   - Lost names: *line*, *connection*.
 - **Group:** a system drawn as one frame around its members.
   - Its members may sit in several layers, and groups may nest.
+- **Boundary:** a group of the built-in type `boundary`, drawn with a dashed frame, such as a C4 system boundary.
 - **Lane:** a labelled band that says who owns what.
   - All lanes of a diagram run one way, as layers or as columns.
   - Lost name: *swimlane*.

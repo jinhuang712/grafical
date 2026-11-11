@@ -51,6 +51,10 @@
   sublabel-weight: 400
 }
 
+<type> boundary {
+  dash: "6 4"
+}
+
 <type> band {
   fill: #fafbfc
   border: #dfe3e8

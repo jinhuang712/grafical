@@ -199,6 +199,7 @@ const SPECS = {
   "group.set": many(ID, {
     label: TEXT,
     sublabel: resettable(text),
+    type: resettable(nodeId),
     in: resettable(nodeId),
     style: STYLE,
     like: LIKE_NODE,

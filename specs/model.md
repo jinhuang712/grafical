@@ -61,7 +61,7 @@ Nothing in the model reorders a layer on its own. Only lanes and columns move no
 
 Every id in the copy follows one rule. The copy is the id the agent names. Every inner group, node and edge gets its original's id with the suffix.
 
-The copied group keeps the original's sublabel, its title's place and the group it sits in. Each copied node keeps everything its original has, and its group, alignment and steps point to the copies where they pointed inside. Each copied node joins its original's layer, before the first or after the last node of the group named as the place. Nodes placed by steps are copied too, while notes and walls are not.
+The copied group keeps the original's sublabel, its type, its title's place and the group it sits in. Each copied node keeps everything its original has, and its group, alignment and steps point to the copies where they pointed inside. Each copied node joins its original's layer, before the first or after the last node of the group named as the place. Nodes placed by steps are copied too, while notes and walls are not.
 
 The copy is refused rather than changed, so that what it makes is always what the agent asked for:
 

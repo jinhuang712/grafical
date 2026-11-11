@@ -483,8 +483,11 @@ function groupFill(g: SceneGroup, P: Paint): string {
 
 function groupShapes(g: SceneGroup, P: Paint): string[] {
   const p = P.group;
+  // A boundary's frame is dashed by its type, as an edge's line is (specs/decisions, "A group takes a type, and
+  // `boundary` draws a dashed frame").
+  const dash = dashAttr(g.kind === "boundary" ? P.boundary.dash : undefined);
   const out = [
-    `<rect ${rectAttrs(g.rect)} rx="${num(p.radius)}" fill="${g.look?.fill ?? groupFill(g, P)}" stroke="${g.look?.border ?? p.stroke}" stroke-width="${num(g.look?.borderWidth ?? p.strokeWidth)}"/>`,
+    `<rect ${rectAttrs(g.rect)} rx="${num(p.radius)}" fill="${g.look?.fill ?? groupFill(g, P)}" stroke="${g.look?.border ?? p.stroke}" stroke-width="${num(g.look?.borderWidth ?? p.strokeWidth)}"${dash}/>`,
   ];
   // A group's ink, where it has one, is every text of its title (specs/decisions, "Every attribute of a style may be
   // set on the object itself"); the quieter parts stay quieter by their face.

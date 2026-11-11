@@ -56,3 +56,92 @@ describe("a type of one's own", () => {
     expect(Array.isArray(again)).toBe(false);
   });
 });
+
+describe('a group\'s type (specs/decisions, "A group takes a type, and `boundary` draws a dashed frame")', () => {
+  const grouped = go(
+    BASE,
+    { op: "group.set", ids: ["sys"], label: "System" },
+    { op: "node.set", ids: ["a"], group: "sys" },
+  );
+  const sys = (d: Diagram) => d.groups?.find((g) => g.id === "sys");
+
+  it("is group unless stated, and a group of the built-in type writes none", () => {
+    expect(sys(grouped)?.kind).toBeUndefined();
+    expect(writeGrafical(grouped)).not.toMatch(/<group> sys \{\n {2}type:/);
+    const d = go(grouped, { op: "group.set", ids: ["sys"], type: "boundary" });
+    expect(sys(d)?.kind).toBe("boundary");
+    expect(writeGrafical(d)).toMatch(/<group> sys \{\n {2}type: @boundary\n/);
+    expect(sys(go(d, { op: "group.set", ids: ["sys"], type: "group" }))?.kind).toBeUndefined();
+  });
+
+  it("reads back from the file as it was written", () => {
+    const d = go(
+      grouped,
+      { op: "type.set", ids: ["zone"], base: "boundary", border: "#9aa1ab" },
+      { op: "group.set", ids: ["sys"], type: "zone" },
+    );
+    const text = writeGrafical(d);
+    const again = readDiagram(text);
+    if (Array.isArray(again)) throw new Error(JSON.stringify(again));
+    expect(sys(again)).toMatchObject({ kind: "boundary", type: "zone" });
+    expect(writeGrafical(again)).toBe(text);
+  });
+
+  it("may be one of the diagram's own, which reaches every group of it", () => {
+    const d = go(
+      grouped,
+      { op: "type.set", ids: ["zone"], base: "group" },
+      { op: "group.set", ids: ["sys"], type: "zone" },
+    );
+    expect(sys(d)).toMatchObject({ type: "zone" });
+    expect(sys(d)?.kind).toBeUndefined();
+    // A change to the type reaches the group, and so does taking the type away.
+    const dashed = go(d, { op: "type.set", ids: ["zone"], base: "boundary" });
+    expect(sys(dashed)?.kind).toBe("boundary");
+    const gone = go(dashed, { op: "type.remove", ids: ["zone"] });
+    expect(sys(gone)?.type).toBeUndefined();
+    expect(sys(gone)?.kind).toBe("boundary");
+  });
+
+  it("refuses a type of another sort, and names the group's", () => {
+    const own = go(grouped, { op: "type.set", ids: ["zone"], base: "boundary" });
+    expect(refused(own, { op: "group.set", ids: ["sys"], type: "db" })[0]).toMatchObject({
+      code: "unknown-type",
+      found: "db",
+      facts: { allowed: ["group", "boundary", "zone"] },
+    });
+    expect(refused(own, { op: "group.set", ids: ["sys"], type: "dashed" })[0]).toMatchObject({
+      code: "unknown-type",
+      facts: { likely: ["boundary"] },
+    });
+    expect(refused(own, { op: "node.set", ids: ["a"], type: "zone" })[0]?.code).toBe(
+      "unknown-type",
+    );
+    expect(refused(own, { op: "type.set", ids: ["zone"], base: "store" })[0]?.code).toBe(
+      "unknown-type",
+    );
+    expect(refused(own, { op: "type.set", ids: ["zone"], shape: "pill" })[0]?.code).toBe(
+      "unknown-field",
+    );
+  });
+
+  it("goes back to the kind that draws it with -", () => {
+    const d = go(
+      grouped,
+      { op: "type.set", ids: ["zone"], base: "boundary" },
+      { op: "group.set", ids: ["sys"], type: "zone" },
+      { op: "group.set", ids: ["sys"], type: "-" },
+    );
+    expect(sys(d)?.type).toBeUndefined();
+    expect(sys(d)?.kind).toBe("boundary");
+  });
+
+  it("stays with a copy of the group", () => {
+    const d = go(
+      grouped,
+      { op: "group.set", ids: ["sys"], type: "boundary" },
+      { op: "group.copy", id: "sys", into: "sys2", label: "System 2", suffix: "-2", after: "sys" },
+    );
+    expect(d.groups?.find((g) => g.id === "sys2")?.kind).toBe("boundary");
+  });
+});

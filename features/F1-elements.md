@@ -481,7 +481,7 @@ A second zone, region or shard in one operation.
 - **Commands:** [`group`](../CLI.md#group)
 
 - The copy holds the group's inner groups, its nodes and the edges between them.
-  - It sits in the group the original sits in.
+  - It sits in the group the original sits in, and keeps its type.
   - Every id it makes is its original's with the suffix, except `<into>`.
 - The agent may also copy the edges between the group and everything outside it, with their inside end moved to the copy.
 - Each copied node sits in its original's layer.
@@ -582,8 +582,11 @@ A group may be drawn with a dashed frame, as a boundary such as a C4 system boun
   - [`type`](../CLI.md#type)
 
 - A group takes a type as a node and an edge do, and the built-in type `boundary` draws its frame dashed.
-- A group with no type is a `group` and draws as today.
-- A group type of the diagram's own starts from `group` or `boundary`.
+- A group with no type is a `group` and draws a solid frame.
+- A group type of the diagram's own starts from `group` or `boundary`, and its colors reach every group of it.
+  - A type keeps the sort of object it was made for, so a node's type on a group is refused as `unknown-type`.
+- `group --set --type -` takes away a type of the diagram's own and keeps the frame it drew.
+- A stylesheet sets the dash in `<type> boundary`.
 
 - **Design:** [11. Looks are free, while shape and dash follow the type](../DESIGNS.md#11-looks-are-free-while-shape-and-dash-follow-the-type)
 - **Why:** [119. A group takes a type, and `boundary` draws a dashed frame](../specs/decisions/119-a-group-takes-a-type-and-boundary-draws-a-dashed-frame.md)

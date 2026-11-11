@@ -71,8 +71,8 @@ order  node  edge  label  mark  note  legend
 
 A type says what a sort of thing looks like, and an object says which one it is and where it sits.
 
-- A type may inherit from another with `base`.
-- A built-in type is named as any other, such as `@service` or `@call`.
+- A type may inherit from another with `base`, and a type is for one sort of object: a node, an edge or a group.
+- A built-in type is named as any other, such as `@service`, `@call` or `@boundary`.
 - A change to a type changes every object of that type.
 - An object may override what its type holds, except its shape.
 
@@ -101,6 +101,13 @@ The built-in edge types:
 | `async` | a message through a queue | dashed with an arrowhead |
 | `optional` | a call that happens only sometimes | dotted with an arrowhead |
 | `link` | related with no direction | plain |
+
+The built-in group types:
+
+| Type | Drawn as |
+|---|---|
+| `group` | a frame, written nowhere since it is the default |
+| `boundary` | a dashed frame |
 
 The shapes:
 
@@ -189,6 +196,7 @@ A style holds any look grafical can draw, the room around what marks it and a no
 
 | Attribute | Value |
 |---|---|
+| `type` | a type |
 | `in` | a group |
 | `like` | a group |
 | `style` | styles |

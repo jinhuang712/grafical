@@ -404,6 +404,11 @@ Example:
 team. Its members may sit in several layers; the border spans them all. A node joins
 a group with node set --group, and a group sits inside another with --in.`,
     after: `
+Types:
+  group      one system, drawn as one border (default)
+  boundary   the edge of a system, as C4 draws it: a dashed border
+  A type of your own starts from either: type set --base boundary.
+
 When to use:
   - Around the parts one team owns or one service deploys together.
   - To show who does each step of a process, use lanes (lane set --help).
@@ -636,6 +641,7 @@ Its blocks:
   <type> group            fill · border · border-width · radius · color ·
                           nesting · text-size · text-weight · sublabel-size ·
                           sublabel-weight
+  <type> boundary         dash
   <type> band, lane       fill · border · border-width · radius · text-size ·
                           text-weight; a lane also head-fill · color
   <type> node             radius · border-width · color · sublabel-color ·

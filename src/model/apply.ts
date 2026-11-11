@@ -62,6 +62,7 @@ import {
   type EdgeSide,
   type EdgeStretch,
   FORMAT_VERSION,
+  GROUP_KINDS,
   type Group,
   type LabelAlign,
   type Lane,
@@ -430,8 +431,12 @@ function unknownType(
   kinds: readonly string[] = [],
   field = "type",
 ): OpError {
-  const own = (d.types ?? []).map((x) => x.id);
-  const likely = likelyType(id, kinds, own, kinds === EDGE_KINDS);
+  // The diagram's own types of the sort asked for, or all of them when no sort is.
+  const own = (d.types ?? [])
+    .map((x) => x.id)
+    .filter((x) => kinds.length === 0 || kinds.includes(drawnKind(d, x)));
+  const sort = kinds === EDGE_KINDS ? "edge" : kinds === GROUP_KINDS ? "group" : "node";
+  const likely = likelyType(id, kinds, own, sort);
   return {
     code: "unknown-type",
     index: i,
@@ -2045,6 +2050,8 @@ function copyGroup(s: State, op: OpOf<"group.copy">, i: number): OpError[] {
   if (g.sublabel !== undefined) top.sublabel = g.sublabel;
   if (g.in !== undefined) top.in = g.in;
   if (g.titleAt !== undefined) top.titleAt = g.titleAt;
+  if (g.kind !== undefined) top.kind = g.kind;
+  if (g.type !== undefined) top.type = g.type;
   const nested = inner.map((x) => ({ ...x, id: mapped(x.id), in: mapped(x.in as string) }));
   d.groups = [...groups, top, ...nested];
   d.edges.push(...copies);
@@ -2587,6 +2594,34 @@ function steering(s: State, e: Edge, op: OpOf<"edge.set">, i: number): OpError[]
   return [];
 }
 
+/** Sets the kind that draws a group: `group` is its default and is never written. */
+function setGroupKind(g: Group, kind: string): void {
+  if (kind === "group") delete g.kind;
+  else g.kind = kind as NonNullable<Group["kind"]>;
+}
+
+/**
+ * A group's type (specs/decisions, "A group takes a type, and `boundary` draws a dashed frame"): a built-in one, one of
+ * the diagram's own group types, or `-` for the built-in type that draws it.
+ */
+function groupType(s: State, g: Group, id: string, raw: string, i: number): OpError[] {
+  const d = s.d;
+  if (raw === RESET) delete g.type;
+  else if ((GROUP_KINDS as readonly string[]).includes(raw)) {
+    delete g.type;
+    setGroupKind(g, raw);
+  } else {
+    const kind = (d.types ?? []).some((x) => x.id === raw) ? drawnKind(d, raw) : undefined;
+    if (kind === undefined || !(GROUP_KINDS as readonly string[]).includes(kind)) {
+      return [unknownType(d, raw, i, GROUP_KINDS)];
+    }
+    g.type = raw;
+    setGroupKind(g, kind);
+  }
+  touch(s, id);
+  return [];
+}
+
 const groupSet: Run<"group.set"> = (s, op, i) => {
   const d = s.d;
   for (const id of op.ids) {
@@ -2623,6 +2658,10 @@ const groupSet: Run<"group.set"> = (s, op, i) => {
       }
     }
     const group = d.groups?.find((x) => x.id === id) as Group;
+    if (op.type !== undefined) {
+      const errors = groupType(s, group, id, op.type, i);
+      if (errors.length > 0) return errors;
+    }
     if (op.style !== undefined) {
       const errors = styleOf(s, group, id, op.style, i);
       if (errors.length > 0) return errors;
@@ -3007,15 +3046,19 @@ function merged(
   return out;
 }
 
+/** The kinds of each sort of object a type may be made for. */
+const KINDS_OF = { node: NODE_KINDS, edge: EDGE_KINDS, group: GROUP_KINDS } as const;
+
 /** The sort of object a built-in kind draws, or undefined for a name that is no kind. */
-function sortOfKind(kind: string): "node" | "edge" | undefined {
-  if ((NODE_KINDS as readonly string[]).includes(kind)) return "node";
-  if ((EDGE_KINDS as readonly string[]).includes(kind)) return "edge";
+function sortOfKind(kind: string): keyof typeof KINDS_OF | undefined {
+  for (const [sort, kinds] of Object.entries(KINDS_OF)) {
+    if ((kinds as readonly string[]).includes(kind)) return sort as keyof typeof KINDS_OF;
+  }
   return undefined;
 }
 
 /**
- * Sorts of node or edge of the diagram's own: a change reaches every object of the sort. A type keeps the sort of
+ * Sorts of node, edge or group of the diagram's own: a change reaches every object of the sort. A type keeps the sort of
  * object it was made for, and only a node's type chooses a shape, so that no object ever changes its sort.
  */
 const typeSet: Run<"type.set"> = (s, op, i) => {
@@ -3039,7 +3082,7 @@ const typeSet: Run<"type.set"> = (s, op, i) => {
     }
     const was = now === undefined ? undefined : sortOfKind(chainOf(now.base).at(-1) as string);
     if (was !== undefined && was !== sort) {
-      return [unknownType(d, type.base, i, was === "node" ? NODE_KINDS : EDGE_KINDS, "base")];
+      return [unknownType(d, type.base, i, KINDS_OF[was], "base")];
     }
     if (type.shape !== undefined && sort !== "node") {
       return [{ code: "unknown-field", index: i, field: "shape", found: "shape", facts: {} }];
@@ -3051,6 +3094,7 @@ const typeSet: Run<"type.set"> = (s, op, i) => {
     for (const o of [...everyNode(d), ...d.edges]) {
       if (o.type !== undefined) (o as { kind: string }).kind = drawnKind(d, o.type);
     }
+    for (const g of d.groups ?? []) if (g.type !== undefined) setGroupKind(g, drawnKind(d, g.type));
     touch(s, id);
   }
   return [];
@@ -3064,7 +3108,9 @@ const typeRemove: Run<"type.remove"> = (s, op, i) => {
     if (left.some((x) => x.base === id)) return [unknownType(d, id, i, [], "id")];
     if (left.length > 0) d.types = left;
     else delete d.types;
-    for (const o of [...everyNode(d), ...d.edges]) if (o.type === id) delete o.type;
+    for (const o of [...everyNode(d), ...d.edges, ...(d.groups ?? [])]) {
+      if (o.type === id) delete o.type;
+    }
     touch(s, id);
   }
   return [];

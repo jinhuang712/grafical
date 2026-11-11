@@ -27,6 +27,7 @@ import {
   EDGE_STYLES,
   type Edge,
   FORMAT_VERSION,
+  GROUP_KINDS,
   type Group,
   LABEL_ALIGNS,
   LABEL_PLACES,
@@ -235,6 +236,8 @@ const groupSchema = z.strictObject({
   sublabel: text.optional(),
   in: nodeId.optional(),
   titleAt: groupTitle.optional(),
+  kind: z.enum(GROUP_KINDS).optional(),
+  type: nodeId.optional(),
   ...ownFields("group"),
   like: nodeId.optional(),
   style: styleNames,
@@ -505,6 +508,8 @@ function build(p: Parsed): Diagram {
       if (g.sublabel !== undefined) group.sublabel = g.sublabel;
       if (g.in !== undefined) group.in = g.in;
       if (g.titleAt !== undefined) group.titleAt = g.titleAt;
+      if (g.kind !== undefined && g.kind !== "group") group.kind = g.kind;
+      if (g.type !== undefined) group.type = g.type;
       copyOwn("group", g, group);
       if (g.like !== undefined) group.like = g.like;
       if (g.style !== undefined) group.style = [...g.style];

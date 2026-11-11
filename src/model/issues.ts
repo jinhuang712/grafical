@@ -231,14 +231,26 @@ const EDGE_GUESS: Record<string, string> = {
   plain: "link",
 };
 
+// How a group is drawn, given as the look.
+const GROUP_GUESS: Record<string, string> = {
+  dashed: "boundary",
+  solid: "group",
+};
+
+const GUESSES: Record<"node" | "edge" | "group", Record<string, string | string[]>> = {
+  node: NODE_GUESS,
+  edge: EDGE_GUESS,
+  group: GROUP_GUESS,
+};
+
 /** What an unknown type likely meant: a guess agents make, or a built-in or own name a few letters off. */
 export function likelyType(
   found: string,
   kinds: readonly string[],
   own: string[],
-  edge: boolean,
+  sort: "node" | "edge" | "group",
 ): string[] {
-  const guess = (edge ? EDGE_GUESS : NODE_GUESS)[found.toLowerCase()];
+  const guess = GUESSES[sort][found.toLowerCase()];
   if (guess !== undefined) return typeof guess === "string" ? [guess] : guess;
   return closest(found, [...kinds, ...own], 1);
 }
@@ -250,9 +262,11 @@ function guessedKind(
   values: string[],
 ): Facts {
   const op = getPath(raw, ["op"]);
-  const onEdge = (typeof op === "string" && op.startsWith("edge.")) || path.includes("edges");
+  const on = (sort: string) =>
+    (typeof op === "string" && op.startsWith(`${sort}.`)) || path.includes(`${sort}s`);
   const key = typeof found === "string" ? found.toLowerCase() : undefined;
-  const guess = key === undefined ? undefined : onEdge ? EDGE_GUESS[key] : NODE_GUESS[key];
+  const guesses = on("edge") ? EDGE_GUESS : on("group") ? GROUP_GUESS : NODE_GUESS;
+  const guess = key === undefined ? undefined : guesses[key];
   if (guess === undefined) return { allowed: values };
   return { allowed: values, likely: typeof guess === "string" ? [guess] : guess };
 }

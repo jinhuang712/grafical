@@ -223,6 +223,7 @@ const VERBS: Verb[] = [
     flags: [
       ["--label <text>", "the name, short, as a reader would say it"],
       ["--sublabel <text>", "a second, quieter part of the label; - clears it"],
+      ["--type <type>", "group, boundary or one of your own; - its built-in type"],
       ["--in <group>", "the group it sits inside; - none"],
       STYLE,
       like("group"),
@@ -400,11 +401,14 @@ const VERBS: Verb[] = [
     noun: "type",
     verb: "set",
     about:
-      "make sorts of node or edge of your own, or change them; a change reaches every object of it",
+      "make sorts of node, edge or group of your own, or change them; a change reaches every object of it",
     args: [IDS("the types, comma-separated")],
     flags: [
-      ["--base <base>", "a built-in type or one of your own; a new type needs one"],
-      ["--shape <shape>", "box, round, pill, cylinder, diamond, small-diamond, dot or ring"],
+      ["--base <base>", "a built-in type or one of your own, of one sort; a new type needs one"],
+      [
+        "--shape <shape>",
+        "a node's: box, round, pill, cylinder, diamond, small-diamond, dot or ring",
+      ],
       ["--fill <color>", "#rrggbb; - its base's"],
       ["--border <color>", "#rrggbb; - its base's"],
       ["--border-width <n>", "0 to 8, and 0 draws none; - its base's"],
@@ -472,7 +476,7 @@ const NOUN_ABOUT: Record<string, string> = {
   label: "how a label looks and where it sits",
   mark: "small marks on a node",
   legend: "the key in the top right",
-  type: "sorts of node or edge of your own",
+  type: "sorts of node, edge or group of your own",
   style: "named looks that objects mark, and spacing",
 };
 

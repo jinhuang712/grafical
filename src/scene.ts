@@ -3,7 +3,15 @@
 // Coordinates are px, origin top left, y down.
 
 import type { SteerCode } from "./layout/steer.ts";
-import type { EdgeKind, EdgeStyleName, Look, Mark, MarkSlot, NodeKind } from "./model/types.ts";
+import type {
+  EdgeKind,
+  EdgeStyleName,
+  Group,
+  Look,
+  Mark,
+  MarkSlot,
+  NodeKind,
+} from "./model/types.ts";
 import type { FontFace } from "./text/types.ts";
 import type { Paint } from "./theme/paint.ts";
 
@@ -65,6 +73,8 @@ export interface SceneGroup {
   rect: Rect;
   /** What its styles set. */
   look?: Look;
+  /** The kind that draws its frame (specs/decisions, "A group takes a type, and `boundary` draws a dashed frame"). Absent: a solid frame. */
+  kind?: Group["kind"];
   label: PlacedText;
   /** Ids of the member nodes, the nodes of its inner groups included. */
   members: string[];

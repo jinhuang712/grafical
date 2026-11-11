@@ -140,6 +140,23 @@ describe('diff as operations (specs/decisions, "Git as the history")', () => {
     replays(null, looked);
   });
 
+  it('gives a group its type, built-in or its own (specs/decisions, "A group takes a type, and `boundary` draws a dashed frame")', () => {
+    const [first, second] = (nested.groups ?? []).map((g) => g.id);
+    if (first === undefined || second === undefined) throw new Error("nested has two groups");
+    const typed = edited(nested, [
+      { op: "type.set", ids: ["zone"], base: "boundary", border: "#9aa1ab" },
+      { op: "group.set", ids: [first], type: "boundary" },
+      { op: "group.set", ids: [second], type: "zone" },
+    ]);
+    const untyped = edited(typed, [{ op: "group.set", ids: [first], type: "group" }]);
+    for (const b of [typed, untyped]) {
+      replays(nested, b);
+      replays(b, nested);
+      replays(null, b);
+    }
+    replays(typed, untyped);
+  });
+
   // Each line of a diff is a write of its own, and every one leaves a diagram a write accepts (specs/decisions, "One
   // command is one write, and running it twice changes nothing").
   it(

@@ -88,7 +88,7 @@ Roadmap
 │   ├── 🟨 CP2.6: Regions — every region carries its label, a bar runs across a group and a group may be dashed
 │   │   ├── ⬜ Column headings
 │   │   ├── ⬜ Bars across groups
-│   │   ├── ⬜ Dashed group frames
+│   │   ├── ✅ Dashed group frames
 │   │   └── ✅ Stacked bars
 │   ├── 🟨 CP2.7: The legend — a key the agent lays out as a small diagram
 │   │   ├── ✅ The richer legend
@@ -593,8 +593,10 @@ Every region carries its label, bars run across a group and stack, and a group m
 
 - ⬜ Column headings: A column carries a heading above its first layer.
 - ⬜ Bars across groups: A bar crosses a group's node and overlaps no node or label.
-- ⬜ Dashed group frames: A group may be drawn as a boundary with a dashed frame, as a C4 system boundary is.
-  - A group takes `--type`, and the built-in `boundary` draws a dashed frame (2026-11-11).
+- ✅ Dashed group frames: A group may be drawn as a boundary with a dashed frame, as a C4 system boundary is (2026-11-11).
+  - `group --set --type boundary` dashes the frame, and a group type of the diagram's own starts from `group` or `boundary`.
+  - A type now keeps the sort of object it was made for, where a node type could be rebased onto an edge and break the file.
+  - Only the drawing of a typed group changed, so no fixture and no fuzz seed moved.
   - Related: decision 119 "A group takes a type, and `boundary` draws a dashed frame".
 - ✅ Stacked bars: Bars in neighbouring layers stack one above another, such as one bar for each topic of a message bus (2026-11-11).
   - Two reflections of agents asked for it, and bars in neighbouring layers already drew it, so only the help gained a line.

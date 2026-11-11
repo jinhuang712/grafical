@@ -189,7 +189,7 @@ Each `--set` below lists its flags, and those a new object needs are marked as r
 | `--in <group>` | the group it sits inside | — |
 | `--style <styles>` | the styles it marks | — |
 | `--like <group>` | follow another group's look | — |
-| `--type <type>` | ⬜ a built-in type such as `boundary`, or one of the diagram's own | `group` |
+| `--type <type>` | `group` · `boundary`, a dashed frame · or one of the diagram's own | `group` |
 
 A node joins a group with `node --set --group`.
 
@@ -450,8 +450,8 @@ An entry is named `style:<line>` for `solid` · `dashed` · `dotted` · `plain`,
 
 | Flag | Means | Default |
 |---|---|---|
-| `--base <base>` | the type it starts from, required for a new type | — |
-| `--shape <shape>` | `box` · `round` · `pill` · `cylinder` · `diamond` · `small-diamond` · `dot` · `ring` | — |
+| `--base <base>` | the type it starts from, which fixes the sort of object it is for, required for a new type | — |
+| `--shape <shape>` | a node type's: `box` · `round` · `pill` · `cylinder` · `diamond` · `small-diamond` · `dot` · `ring` | — |
 | `--fill <color>` · `--border <color>` · `--border-width <n>` · `--color <color>` | its look | its base's |
 
 **Called by:** both

@@ -129,6 +129,7 @@ export function writeGrafical(d: Diagram): string {
   for (const g of d.groups ?? [])
     blocks.push(
       block("group", g.id, [
+        ["type", opt(g.type ?? g.kind)],
         ["in", opt(g.in)],
         ...own("group", g),
         ["like", opt(g.like)],
@@ -351,7 +352,7 @@ const ATTRS: Record<string, readonly string[]> = {
     "height",
   ]),
   layer: ["lane", "look", "style", ...ownAttrs("layer")],
-  group: ["in", "like", "style", ...ownAttrs("group")],
+  group: ["type", "in", "like", "style", ...ownAttrs("group")],
   lane: ["like", "style", ...ownAttrs("lane")],
   column: ["style", ...ownAttrs("column")],
   wall: ["between", "and", "allow"],
@@ -676,6 +677,7 @@ export function parseGrafical(text: string): Record<string, unknown> | OpError[]
   if (placed.length > 0) out.nodes = placed.map(node);
   out.groups = of("group").map((b) => {
     const o: Record<string, unknown> = { id: b.id };
+    typed(b, types, o);
     take(b, { in: "in", like: "like" }, o);
     takeOwn(b, "group", o);
     styles(b, o);

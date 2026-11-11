@@ -21,7 +21,7 @@ grafical has not been released; the first release will be 0.1.0, and it holds wh
 - grafical places every node, routes every edge through the gaps and draws the picture again after every change.
 - A change keeps every fact it does not name.
 - Containers gather nodes:
-  - Groups nest.
+  - Groups nest, and a group of the type `boundary` draws a dashed frame, as a C4 system boundary does.
   - Lanes say who owns what.
   - Walls keep edges apart.
   - Notes sit on a node, an edge or a group.

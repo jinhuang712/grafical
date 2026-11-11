@@ -1548,6 +1548,8 @@ function compute(facts: Diagram, m: Measurer, withText: boolean): { scene: Scene
       : empty("group-label", lx, ly);
     const out: SceneGroup = { id: g.id, rect, label, members: g.members };
     if (groupLook !== undefined) out.look = groupLook;
+    const kind = d.groups?.find((x) => x.id === g.id)?.kind;
+    if (kind !== undefined) out.kind = kind;
     if (depthOf(g) > 1) out.depth = depthOf(g);
     const sub = d.groups?.find((x) => x.id === g.id)?.sublabel;
     if (sub !== undefined && withText) {
@@ -2205,6 +2207,7 @@ function roundScene(s: Scene): Scene {
       ...(g.sublabel === undefined ? {} : { sublabel: roundText(g.sublabel) }),
       ...(g.depth === undefined ? {} : { depth: g.depth }),
       ...(g.look === undefined ? {} : { look: g.look }),
+      ...(g.kind === undefined ? {} : { kind: g.kind }),
     }));
   }
   if (s.bands !== undefined) {

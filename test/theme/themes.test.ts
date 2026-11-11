@@ -51,6 +51,23 @@ describe('stylesheets (specs/decisions, "Themes and stylesheets")', () => {
     expect(t.type.title.weight).toBe(600);
   });
 
+  it('dash a boundary in every built-in theme, and let a stylesheet change its dash (specs/decisions, "A group takes a type, and `boundary` draws a dashed frame")', () => {
+    for (const name of ["default", "dark", "print"]) {
+      expect(THEMES[name]?.paint.boundary.dash, name).toBe(PAINT.boundary.dash);
+    }
+    expect(PAINT.boundary.dash).toBeTruthy();
+    const t = parseStylesheet(
+      `<stylesheet> {\n  format: 1\n}\n\n<type> boundary {\n  dash: "2 2"\n}\n`,
+      "x.grafical",
+    ) as Theme;
+    expect(t.paint.boundary.dash).toBe("2 2");
+    const fill = parseStylesheet(
+      `<stylesheet> {\n  format: 1\n}\n\n<type> boundary {\n  fill: #000000\n}\n`,
+      "x.grafical",
+    );
+    expect(Array.isArray(fill)).toBe(true);
+  });
+
   it("start from default when they name no base", () => {
     const t = parseStylesheet("<stylesheet> {\n  format: 1\n}\n", "x.grafical") as Theme;
     expect(t.paint).toEqual(THEMES.default?.paint);

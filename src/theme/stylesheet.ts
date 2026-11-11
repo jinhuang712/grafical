@@ -93,6 +93,8 @@ export function attrsOf(sort: string, id: string | undefined): Record<string, At
         ...text("group-sublabel", "sublabel"),
       };
     }
+    // A boundary is a group whose frame its type dashes (DESIGNS.md, "Looks are free, while shape and dash follow the type").
+    if (id === "boundary") return { dash: a("dash", "paint", "boundary", "dash") };
     if (id === "band") return { ...box("band"), ...text("layer-label") };
     if (id === "lane") {
       return {

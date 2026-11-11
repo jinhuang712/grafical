@@ -773,6 +773,7 @@ function diffOps(before: Diagram | null, after: Diagram): Op[] {
         ids: [g.id],
         label: g.label,
         ...(g.sublabel === undefined ? {} : { sublabel: g.sublabel }),
+        ...((g.type ?? g.kind) === undefined ? {} : { type: g.type ?? g.kind }),
         ...styleFlag(g.style),
         ...ownFlags("group", undefined, g),
       });
@@ -782,6 +783,8 @@ function diffOps(before: Diagram | null, after: Diagram): Op[] {
     if (g.label !== was.label) ops.push({ op: "group.set", ids: [g.id], label: g.label });
     if (g.sublabel !== was.sublabel)
       ops.push({ op: "group.set", ids: [g.id], sublabel: str(g.sublabel) });
+    if (g.kind !== was.kind || g.type !== was.type)
+      ops.push({ op: "group.set", ids: [g.id], type: g.type ?? g.kind ?? "group" });
     if (JSON.stringify(g.titleAt) !== JSON.stringify(was.titleAt)) ops.push(titleAt());
   }
   for (const x of aLanes) {

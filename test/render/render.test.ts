@@ -61,6 +61,23 @@ describe('frames inside frames (specs/decisions, "Every layered diagram type")',
       "#e0e3e7",
     ]);
   });
+
+  it('dashes the frame of a boundary only (specs/decisions, "A group takes a type, and `boundary` draws a dashed frame")', () => {
+    const scene = layout(nested, createStubMeasurer());
+    const frames = (svg: string) =>
+      [...svg.matchAll(/<rect [^>]*rx="8" [^>]*stroke="#d5d9df"[^>]*\/>/g)].map((x) =>
+        x[0].includes(`stroke-dasharray="${PAINT.boundary.dash}"`),
+      );
+    expect(frames(renderSvg(scene))).toEqual([false, false, false, false]);
+    const first = scene.groups?.[0]?.id;
+    const dashed = {
+      ...scene,
+      groups: (scene.groups ?? []).map((g) =>
+        g.id === first ? { ...g, kind: "boundary" as const } : g,
+      ),
+    };
+    expect(frames(renderSvg(dashed))).toEqual([true, false, false, false]);
+  });
 });
 
 describe('crossings and joins (specs/decisions, "Edges meet any side")', () => {

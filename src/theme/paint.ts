@@ -52,6 +52,8 @@ export interface Paint {
    * colour, which is darker on a light theme.
    */
   nesting: "alternate" | "shade";
+  /** A group of the type `boundary` (specs/decisions, "A group takes a type, and `boundary` draws a dashed frame"): its frame's dash. */
+  boundary: { dash?: string };
   /** A layer an edge ends at, drawn behind its groups: lighter than a group (specs/decisions, "Edges that end at containers"). */
   band: BoxPaint;
   /** A lane, drawn behind everything else (specs/decisions, "Lanes run one way"). Lanes side by side share a border. */

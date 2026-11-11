@@ -29,7 +29,7 @@ Features
 │   │   ├── 🚧 F1.2.5: Ends at a group, a layer or a lane [better to have] — one arrow to a whole system (bars across groups not built)
 │   │   ├── ✅ F1.2.6: Edge looks [better to have] — a color set on an edge or in its styles
 │   │   └── ⬜ F1.2.7: Badge looks [better to have] — a step's badge in a look of its own
-│   └── 🚧 F1.3: Containers [must have] — what gathers nodes (not built: deeper nesting · lanes both ways · notes anywhere · dashed frames · group marks)
+│   └── 🚧 F1.3: Containers [must have] — what gathers nodes (not built: deeper nesting · lanes both ways · notes anywhere · group marks)
 │       ├── ✅ F1.3.1: Groups [must have] — a system drawn as one frame
 │       ├── ✅ F1.3.2: Copying a group [better to have] — a second zone in one operation
 │       ├── ⬜ F1.3.3: Deeper nesting [better to have] — up to five levels
@@ -38,7 +38,7 @@ Features
 │       ├── ✅ F1.3.6: Walls [better to have] — space that edges cross only where allowed
 │       ├── 🚧 F1.3.7: Notes [better to have] — a short text on a node, an edge or a group (notes anywhere not built)
 │       ├── ✅ F1.3.8: Container looks [better to have] — colors set on a group or a lane or in its styles
-│       ├── ⬜ F1.3.9: Dashed frames [better to have] — a group drawn as a boundary
+│       ├── ✅ F1.3.9: Dashed frames [better to have] — a group drawn as a boundary
 │       └── ⬜ F1.3.10: Group marks [better to have] — a small mark on a group
 ├── 🚧 F2: Layout — where everything goes (edges moving apart for labels, clean edges and flow direction not built)
 │   ├── ✅ F2.1: Placing every node [must have] — grafical gives every node its place

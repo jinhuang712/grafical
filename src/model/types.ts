@@ -21,6 +21,10 @@ export type NodeKind = (typeof NODE_KINDS)[number];
 export const EDGE_KINDS = ["call", "async", "data", "link", "optional"] as const;
 export type EdgeKind = (typeof EDGE_KINDS)[number];
 
+/** The built-in types of a group (specs/decisions, "A group takes a type, and `boundary` draws a dashed frame"). */
+export const GROUP_KINDS = ["group", "boundary"] as const;
+export type GroupKind = (typeof GROUP_KINDS)[number];
+
 export const SIZE_STEPS = ["s", "m", "l"] as const;
 export type SizeStep = (typeof SIZE_STEPS)[number];
 
@@ -206,6 +210,10 @@ export interface Group extends Own<"group"> {
   in?: string;
   /** Where its label sits. Absent: the engine seats it in the head. */
   titleAt?: GroupTitle;
+  /** The kind that draws it. Absent: `group`, a solid frame. */
+  kind?: Exclude<GroupKind, "group">;
+  /** The type it is, when an agent defined it. `kind` then holds the kind that draws it. */
+  type?: string;
   /** The object of its own sort whose look it follows (specs/decisions, "`like` follows an object's look and nothing else"). */
   like?: string;
   /** The styles it marks. */
@@ -401,7 +409,7 @@ export const SHAPE_KINDS = {
 } as const;
 export type Shape = keyof typeof SHAPE_KINDS;
 
-/** A sort of node or edge an agent defines (specs/decisions, "A type holds attributes"). */
+/** A sort of node, edge or group an agent defines (specs/decisions, "A type holds attributes"). */
 export interface TypeDef {
   id: string;
   /** A built-in kind or another type. */
