@@ -32,14 +32,6 @@ import { edgeStyle, hasHead, strokeLook } from "../theme/paint.ts";
 import { textInside } from "../theme/shapes/index.ts";
 import { PAINT, themeOf } from "../theme/themes.ts";
 
-/** Text must stay this far inside its node's rect, left and right. */
-export const NODE_PADDING = 8;
-/**
- * Text must stay this far inside its node's rect, top and bottom. It is smaller
- * than the side padding because a text bbox is a line box: it already includes
- * the fonts' ascent and descent, which reach well beyond the visible letters.
- */
-export const NODE_PADDING_Y = 4;
 /** An edge may graze a node's rect by this much, at its ports. */
 export const PORT_TOLERANCE = 4;
 /** How far a text's box may reach under a corner mark before the mark covers it (specs/decisions, "Marks of any kind"). */

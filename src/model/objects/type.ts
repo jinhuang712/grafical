@@ -93,12 +93,6 @@ export function typeNames(d: Pick<Diagram, "types">): string[] {
   );
 }
 
-/** The sort of object a type, built in or of the diagram's own, is for; undefined for a name that is no type. */
-export function sortOfType(d: Pick<Diagram, "types">, id: string): TypeSort | undefined {
-  if (!typeNames(d).includes(id)) return undefined;
-  return sortOfKind(baseKind(d, id));
-}
-
 /**
  * The types an object has: its own type and the types it is based on, down to the built-in kind; an object with no
  * type of its own has its kind (a group's absent kind is `group`).

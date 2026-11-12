@@ -127,8 +127,6 @@ export type SizeStep = (typeof SIZE_STEPS)[number];
 export const SIZE_MULTIPLES = [0.75, 1.25, 1.5, 2] as const;
 export type SizeMultiple = (typeof SIZE_MULTIPLES)[number];
 
-export const DEFAULT_SIZE: SizeStep = "m";
-
 const COLOR = /^#[0-9a-fA-F]{3,8}$/;
 
 /** A style's values (specs/decisions, "An object names the styles it uses"). */
