@@ -157,7 +157,8 @@ Roadmap
 │   │   ├── ⬜ Return edges off a self-loop
 │   │   ├── ⬜ Even ports
 │   │   ├── ⬜ The canvas grows for every route
-│   │   └── ⬜ An edge to a bar straight past its other end
+│   │   ├── ⬜ An edge to a bar straight past its other end
+│   │   └── ⬜ A card off a bar
 │   ├── 🟨 CP5.3: Steering an edge — passage · trunk · shape
 │   │   ├── ✅ Edge shapes
 │   │   ├── ✅ `--with`
@@ -1087,6 +1088,15 @@ The engine draws clean edges and labels for the places the agent gives. Drawing 
   - The order Mailer · Ledger · Analytics draws every edge straight.
   - Evidence: `plan/evidence/bar-end-off-line.png`, drawn from the fixture order-bus after `node --move mail,stats,ledger --first`.
   - Related: decision 038 "A layer with no node as one bar".
+- ⬜ A card off a bar: A note's card keeps clear of a bar, as decision 030 asks of everything drawn.
+  - A card counts a bar as a band and lies wholly inside or outside it, so a card wholly inside a bar passes.
+  - With a row gap of 32 px and no room beside or above its node, the card of a note on a node above a bar is drawn inside the bar.
+  - Neither the write nor `check` says so.
+  - Over fuzz seeds 1 to 700 no card met a bar, among 264 cards and 39 diagrams with a bar and a card.
+  - Evidence: `plan/evidence/note-on-bar.png`.
+    - Three nodes over three nodes over a bar, with an edge down each column and one from the last node to the bar.
+    - A style with `--row-gap 32` on the diagram, and a note on the first node above the bar.
+  - Related: decision 030 "Notes as callouts or footnotes" · decision 038 "A layer with no node as one bar".
 
 **Delivers:**
 

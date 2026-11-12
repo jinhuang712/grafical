@@ -2,23 +2,6 @@
 
 ## ongoing
 
-### [P2][ISSUE] A note's card may lie on a bar
-
-- description:
-  - A card lies wholly inside or wholly outside each group, lane and band, and a bar counts as a band there, so a card wholly inside a bar is clear.
-  - The decision on bars says a bar is one thing across the picture, as a node is, and since 2026-11-12 no label lies on one.
-  - With a row gap of 32 px and no room beside or above its node, the card of a note on a node above a bar is drawn inside the bar.
-  - Neither the write nor `check` says so.
-  - Over fuzz seeds 1 to 700 no card met a bar, among 264 cards and 39 diagrams with a bar and a card.
-- created: 2026-11-12
-- status: OPEN
-- found: checking a note after the label on a bar was fixed, 2026-11-12.
-- evidence: [note-on-bar.png](evidence/note-on-bar.png): three nodes over three nodes over a bar, an edge down each column and one from the last node to the bar, a style with `--row-gap 32` on the diagram, and a note on the first node above the bar.
-- next: the owner says whether a card keeps off a bar as a label does, since that changes pictures.
-- related:
-  - [038. A layer with no node as one bar](../specs/decisions/038-a-layer-with-no-node-as-one-bar.md)
-  - [030. Notes as callouts or footnotes](../specs/decisions/030-notes-as-callouts-or-footnotes.md)
-
 ### [P2][ISSUE] A diagram cannot be without a title
 
 - description:
