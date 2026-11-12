@@ -1,0 +1,11 @@
+The six hues the owner kept on 2026-11-12, drawn in hues.png.
+Each stylesheet gives a hue three shades: soft for a fill, middle for a border, strong for a text or a line.
+
+hue      default                        dark                           print
+         soft     middle   strong       soft     middle   strong       soft     middle   strong
+red      #fef3f2  #fda29b  #b42318      #3a1513  #b42318  #fda29b      #fef3f2  #d92d20  #912018
+amber    #fffaeb  #fedf89  #b54708      #33250a  #b54708  #fec84b      #fffaeb  #dc6803  #93370d
+green    #ecfdf3  #abefc6  #067647      #0e2a1b  #067647  #75e0a7      #ecfdf3  #079455  #074d31
+blue     #eff8ff  #b2ddff  #175cd3      #0f2540  #1570ef  #84caff      #eff8ff  #1570ef  #194185
+purple   #f4f3ff  #d9d6fe  #5925dc      #221a48  #6941c6  #bdb4fe      #f4f3ff  #7a5af8  #4a1fb8
+gray     #eaecf0  #98a2b3  #344054      #2a303b  #667085  #e4e7ec      #eaecf0  #475467  #101828

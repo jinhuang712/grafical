@@ -850,8 +850,10 @@ The default stylesheet draws a picture worth keeping from facts alone. The owner
   - Next: a thin edge's arrowhead grows from 7 px long and 6 px wide to 9 and 8 in `default`, which `dark` and `print` take from it.
 - ⬜ Colors by hue: Every color attribute takes `#red` · `#amber` · `#green` · `#blue` · `#purple` · `#gray`, which each built-in stylesheet draws to read on its own ground.
   - The attribute picks the shade: a fill the soft one · a border the middle one · a text or a line the strong one.
-  - A first sheet of the six hues on `default` · `dark` · `print` went to the owner on 2026-11-12, and `print` keeps them in color with stronger borders.
-  - Next: show the owner each hue on each built-in stylesheet in a picture before its values are kept.
+  - The owner kept the values on 2026-11-12 from a sheet of the six hues on `default` · `dark` · `print`, after a stronger `#gray`.
+  - `print` keeps the hues in color with stronger borders.
+  - Evidence: `plan/evidence/hue-values.txt` holds the 18 values of each stylesheet, and `plan/evidence/hues.png` draws them.
+  - Next: build `#hue` once One declaration for each attribute ends, with one check for every color in place of the three of today.
   - Related: decision 110 "Built-in hues are color values, and each stylesheet draws them its own way".
 
 **Delivers:**
