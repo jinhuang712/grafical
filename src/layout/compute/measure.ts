@@ -171,10 +171,17 @@ export function sides(c: ReturnType<typeof measure>) {
     const heads = headsOf(e);
     return 4 * STEP.r + heads.start + heads.end + 2 * STEP.arrowClear + 2 * STEP.r + STEP.clear;
   };
+  const sideHead = (id: string): number => {
+    const e = factOf.get(id);
+    if (e === undefined) return 0;
+    const heads = headsOf(e);
+    return Math.max(heads.start, heads.end);
+  };
   const placement = placeAcross(d, {
     sideways,
     edgeLabelW: (id) => labelSizes.get(id)?.w,
     sideRoom,
+    sideHead,
     groupLabelW: (id) => groupW.get(id) ?? 0,
     laneEnds,
     wallSpace,

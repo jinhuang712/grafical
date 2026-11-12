@@ -14,7 +14,7 @@ import type { GroupTitle } from "../model/objects/label.ts";
 import { laneRanks, laneRun } from "../model/objects/lane.ts";
 import type { DiagramNode } from "../model/objects/node.ts";
 import { wallRun, wallSplit } from "../model/objects/wall.ts";
-import { BOX, GROUP, LANE, ROUTE, WALL } from "../theme/geometry.ts";
+import { BOX, GROUP, LANE, ROUTE, STEP, WALL } from "../theme/geometry.ts";
 import type { AlignmentProblem } from "./align.ts";
 import { buildGrid, type GroupProblem } from "./grid/index.ts";
 import type { SideSlot } from "./side.ts";
@@ -101,6 +101,8 @@ export interface PlaceText {
   edgeLabelW: (id: string) => number | undefined;
   /** The least room between its neighbours a sideways edge needs past its label's, such as for step badges (specs/decisions, "Step badges ride the edge"). */
   sideRoom?: (id: string) => number;
+  /** How far the longer arrowhead of a sideways edge reaches along it, 0 where it has none: its label keeps clear of the head, at each end. */
+  sideHead?: (id: string) => number;
   /** Width of a group's label. */
   groupLabelW: (id: string) => number;
   /**
@@ -119,6 +121,13 @@ const NO_TEXT: PlaceText = {
 };
 
 const ceil4 = (x: number) => Math.ceil(x / 4 - 1e-9) * 4;
+
+/** What each side of a sideways edge's label keeps from its node: the seat's pad, or more where the longer arrowhead and its clear ask it. The label stands in the middle, so both sides keep it. */
+function labelPad(slot: SideSlot, head: number): number {
+  return slot.label === "on"
+    ? ROUTE.onLabelPad
+    : Math.max(ROUTE.sideLabelPad, head + STEP.arrowClear);
+}
 
 export function placeAcross(d: Diagram, text: PlaceText = NO_TEXT): Placement {
   const sp = spacingOf(d);
@@ -474,7 +483,7 @@ export function placeAcross(d: Diagram, text: PlaceText = NO_TEXT): Placement {
       const b = nodes.get(slot.right);
       const w = text.edgeLabelW(id);
       if (a === undefined || b === undefined || w === undefined) continue;
-      const pad = slot.label === "on" ? ROUTE.onLabelPad : ROUTE.sideLabelPad;
+      const pad = labelPad(slot, text.sideHead?.(id) ?? 0);
       const room = Math.max(w + 2 * pad, text.sideRoom?.(id) ?? 0);
       for (const r of rightTerms(a, b))
         for (const s of leftTerms(b, a)) add(r.col, s.col, r.d + room + s.d);
