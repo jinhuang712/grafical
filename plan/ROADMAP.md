@@ -897,8 +897,8 @@ Once the work of CP3: A good picture with nothing tuned is done, its code is mad
 - ⬜ Keep and extend: Refactor what the checkpoint's work made tangled · delete what it made dead · settle what it left open.
 - 🟨 One declaration for each attribute: An attribute of an object is written once in a table of its sort, and its type · its schema · its file form · its flag come from the table ([139. An attribute is declared once, and its order is its block's](../specs/decisions/139-an-attribute-is-declared-once-and-its-order-is-its-block-s.md)).
   - It comes ahead of the default look and the hues, since each of them adds attributes.
-  - Eight sorts are done, each of their attributes written once: a style · the diagram · a column · a note · a type · a text · a mark · a wall.
-  - Seven sorts of object are still to follow, and so are what a command does · the difference as commands · a flag's help · `show`.
+  - Ten sorts are done, each of their attributes written once: a style · the diagram · a column · a note · a type · a text · a mark · a wall · a lane · a group.
+  - Five sorts of object are still to follow, and so are what a command does · the difference as commands · a flag's help · `show`.
 
 **Exit criteria:**
 

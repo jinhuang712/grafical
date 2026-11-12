@@ -38,8 +38,8 @@ The owner chose on 2026-11-12, after a try on the diagram and on a style.
 
 ## Consequences
 
-An attribute of a style is written once where it was written eight times, and so is each attribute of the diagram after its format and its title, of a column, a note, a type, a text, a text mark and a wall, where it was written seven times. For the diagram, several problems told at once and the keys of `show --json` come in the block's order since 2026-11-12, and nothing else a user sees changed.
+An attribute of a style is written once where it was written eight times, and so is each attribute of the diagram after its format and its title, of a column, a note, a type, a text, a text mark, a wall, a lane and a group, where it was written seven times. For the diagram, several problems told at once and the keys of `show --json` come in the block's order since 2026-11-12, and nothing else a user sees changed.
 
 A file that says `sizing: auto` was read as one that says nothing, while one that says `lines: square` was refused; since 2026-11-12 both are refused.
 
-Seven sorts of object still write each attribute out: an edge · a group · a label · a lane · a layer · the legend · a node. On the others what is required stays written out, and an attribute that lives in a label's block, such as a column's heading, stays written out in its object. So do the four places outside an object's file: what a command does · the difference as commands · a flag's help · `show`. The owner said on 2026-11-12 that the help's list of flags and the line of `show` follow the block's order too, which comes when the table gives them.
+Five sorts of object still write each attribute out: an edge · a label · a layer · the legend · a node. On the others what is required stays written out, and an attribute that lives in a label's block, such as a column's heading, stays written out in its object. So do the four places outside an object's file: what a command does · the difference as commands · a flag's help · `show`. The owner said on 2026-11-12 that the help's list of flags and the line of `show` follow the block's order too, which comes when the table gives them.
