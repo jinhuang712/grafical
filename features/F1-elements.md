@@ -258,7 +258,9 @@ Shapes past the eight `grafical` draws, for diagrams that use them by convention
   - a document, with a wavy foot
   - a double circle, for an end event
 - Each needs an outline and room for text, and says where edges meet it and how it stretches.
+- Each reads apart at a glance from the shapes there are, or it waits.
 
+- **Stance:** [Is `grafical` a new way to draw?](../PHILOSOPHY.md#is-grafical-a-new-way-to-draw)
 - **Why:** [088. A type sets a shape and a dash, and one object cannot change them](../specs/decisions/088-a-type-sets-a-shape-and-a-dash-and-one-object-cannot-change-them.md)
 
 ### F1.1.10: Rich content

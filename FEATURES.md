@@ -43,7 +43,7 @@ Features
 │   │   └── ⬜ F1.3.10: Group marks [better to have · normal] — a small mark on a group
 │   └── ✅ F1.4: Texts [better to have] — words on the picture about no single object
 ├── 🚧 F2: Layout — where everything goes (clean edges and flow direction not built)
-│   ├── ✅ F2.1: Placing every node [must have] — grafical gives every node its place
+│   ├── ✅ F2.1: Placing every node [must have] — grafical works out every node's position
 │   ├── ✅ F2.2: Layers and order [must have] — a node's layer and its place in it
 │   ├── ✅ F2.3: Alignment [better to have] — one node above or below another
 │   ├── 🚧 F2.4: Columns [better to have] — a second placement fact beside layers (dividers not built)
@@ -108,7 +108,7 @@ Features
 │   │   └── ⬜ F6.3.1: Watching it drawn [magical · not urgent] — each step drawn in turn with what it changed
 │   └── 🚧 F6.4: Diff [magical] — a change as command lines (a picture of a change not built)
 │       └── ⬜ F6.4.1: A picture of a change [magical · not urgent] — two versions drawn with what changed marked
-├── 🚧 F7: Help — how an agent learns grafical (the check before stopping not built)
+├── 🚧 F7: Help — where an agent starts and what it may look up (the check before stopping not built)
 │   ├── ✅ F7.1: Help [must have] — the agent's whole reference
 │   └── 🚧 F7.2: Guides [better to have] — how common diagrams are usually drawn (the check before stopping not built)
 │       └── ⬜ F7.2.1: A check before stopping [better to have · normal] — look at the picture and check it against a list

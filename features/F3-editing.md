@@ -189,8 +189,10 @@ One operation for a common edit or a common shape, such as "put a cache between 
   - Several objects keep the order given among themselves.
   - One that cannot move refuses them all.
 - A swap is one move, such as `node --move b --before a`.
-- A move changes only an order, and a member joins or leaves a region with `--set`.
+- A move changes only a place: an order, and for a node its layer too.
+  - A member joins or leaves a group, a lane or a column with `--set`.
 
+- **Stance:** [Why does a diagram get worse as it grows?](../PHILOSOPHY.md#why-does-a-diagram-get-worse-as-it-grows)
 - **Design:** [1. Operations are the only way a diagram changes](../DESIGNS.md#1-operations-are-the-only-way-a-diagram-changes)
 - **Why:**
   - [107. Every noun is changed by `--set`, `--move` and `--remove`](../specs/decisions/107-every-noun-is-changed-by-set-move-and-remove.md)

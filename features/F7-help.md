@@ -7,7 +7,7 @@ F7: Help
     └── F7.2.1: A check before stopping — look at the picture and check it against a list
 ```
 
-How an agent learns `grafical` from the command line alone: help for the tool and guides for common kinds of diagram.
+Where an agent starts and what it may look up, all on the command line: help for the tool and guides for common kinds of diagram. The rest it learns from what `grafical` answers while it draws.
 
 ## F7.1: Help
 
@@ -37,7 +37,7 @@ The entry page and one page per command hold everything an agent needs to use `g
 
 **Stories:**
 
-- An agent learns `grafical` from `--help`, to start without being told how.
+- An agent reads `--help`, to start without being told how.
 
 ## F7.2: Guides
 

@@ -153,6 +153,8 @@
   - The stance takes any kind of diagram that shows structure or workings, and the proposal follows it since 2026-11-12.
   - FEATURES rules three kinds out as not architecture diagrams: Gantt charts · mind maps · overlapping sets.
   - That reason no longer holds, and whether each kind shows structure or workings is not settled.
+  - FEATURES also rules out ports and end labels as of little gain for architecture diagrams.
+  - A planned kind, the entity-relationship diagram, writes a count at each end of an edge by convention.
 - created: 2026-11-12
 - status: OPEN
 - found: writing the stances on what a diagram is and on what makes `grafical` good, 2026-11-12.

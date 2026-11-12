@@ -2,7 +2,7 @@
 
 ```
 F2: Layout
-├── F2.1: Placing every node — grafical gives every node its place
+├── F2.1: Placing every node — grafical works out every node's position
 ├── F2.2: Layers and order — a node's layer and its place in it
 ├── F2.3: Alignment — one node above or below another
 ├── F2.4: Columns — a second placement fact beside layers
@@ -27,7 +27,7 @@ Where everything goes. The agent states places as facts and never as positions, 
 
 ## F2.1: Placing every node
 
-The agent never places a node. `grafical` works out every node's place and size from the facts, and works them out again after every write.
+The agent never computes a position. `grafical` works out every node's position and size from the places the agent states, and works them out again after every write.
 
 - Every node takes a column of one grid that all layers share, so nodes in different layers line up.
 - The layers stack from the top, with a gutter below each as tall as its edges need.
