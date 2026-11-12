@@ -18,7 +18,6 @@ What keeps marks within the principles:
   - Emoji are drawn from the bundled Twemoji images, not from a font.
   - The SVG embeds each picture as a data URI, and the file stores a picture file's SHA-256.
   - So a changed file fails the load instead of drawing differently.
-  - A named color is stored as its hex, so a change to the names never changes an existing file.
 - A picture runs nothing.
   - An SVG with a script or a `foreignObject` or an event handler or an outside reference is refused.
   - So is a path outside the diagram's folder.
@@ -39,4 +38,4 @@ The emoji images come from `@twemoji/svg`: MIT for the package, and CC-BY 4.0 fo
 
 ## Consequences
 
-A mark file that changes fails the load instead of drawing differently, and a named color is stored as its hex, so renaming a color never changes a file.
+A mark file that changes fails the load instead of drawing differently.

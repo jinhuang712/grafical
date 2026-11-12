@@ -144,6 +144,7 @@ A node can carry up to five marks, such as `⚠️` on a node that matters, or `
 - A mark is an emoji, a text of up to 6 characters or an SVG or PNG file inside the diagram's folder.
 - A text mark sits on a plate.
   - Its background, text and border take a color as `#rrggbb` or by name: `red` · `amber` · `green` · `blue` · `purple` · `gray` · `dark`.
+  - The names are planned to go, so that a color takes `#rrggbb` as on every other object.
   - A plate is rounded unless the agent makes it square or a pill.
   - Without a text color, `grafical` picks the light or dark text that reads better.
 - Any mark is 16 px high when small, 20 px when medium and 28 px when large.

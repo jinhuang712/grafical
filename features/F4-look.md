@@ -124,7 +124,7 @@ A diagram takes its whole look from a stylesheet. `grafical` ships three, and a 
 
 ### F4.3.1: Colors by hue
 
-Six built-in styles color any object that has a color: `red` · `amber` · `green` · `blue` · `purple` · `gray`.
+Six built-in styles color any object that marks a style: `red` · `amber` · `green` · `blue` · `purple` · `gray`.
 
 - Each stylesheet draws a hue in colors that read on its own ground, so `dark` keeps it readable.
 - An agent names a hue and never makes up a value.
