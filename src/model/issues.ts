@@ -171,6 +171,20 @@ export function issuesToErrors(
         found: show(found),
         facts: { max: Number(issue.maximum) },
       });
+    } else if (issue.code === "not_multiple_of" && Number.isFinite(Number(found))) {
+      // A margin or a gap off its grid: the two values of the grid beside it, the nearer first.
+      // A flag's value comes as its word, and a file's as a number.
+      const value = Number(found);
+      const step = Number(issue.divisor);
+      const below = Math.floor(value / step) * step;
+      const beside = value - below <= step / 2 ? [below, below + step] : [below + step, below];
+      out.push({
+        code: "bad-value",
+        index,
+        ...base,
+        found: show(found),
+        facts: { likely: beside.map(String), allowed: [`multiples of ${step}`] },
+      });
     } else if (issue.code === "too_small") {
       out.push({ code: "empty-value", index, ...base, found: show(found), facts: { min: 1 } });
     } else {

@@ -206,6 +206,7 @@ How far apart things sit comes from margins and gaps, set on an object or in the
 
 - A style holds a margin for each side, and the diagram's style also holds `row-gap` and `column-gap`.
   - Each is in pixels, a multiple of 4 and never below 0.
+  - A value off the grid is refused as `bad-value` with the two values beside it.
   - A margin counts on all four sides of a node · a group · a layer · a lane · a column · the diagram.
   - It never reaches what lies inside its object.
 - A margin set on an object itself beats the styles it marks, and so do the gaps set on the diagram itself.

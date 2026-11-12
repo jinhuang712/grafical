@@ -62,6 +62,12 @@ describe("a style's attributes on the object itself", () => {
     const odd = run("node", "--set", "x", "--margin-top", "6");
     expect(odd.code).toBe(1);
     expect(odd.out).toContain("field: margin-top");
+    // A margin off the 4 px grid names the two values beside it (DESIGNS.md, "A refusal gives the facts, and the agent writes the fix").
+    expect(odd.out).toContain("  ERROR bad-value\n");
+    expect(odd.out).toContain("likely: 4, 8\n");
+    expect(odd.out).toContain("allowed: multiples of 4\n");
+    const gap = run("diagram", "--set", "--column-gap", "47");
+    expect(gap.out).toContain("likely: 48, 44\n");
   });
 
   it("are named on one line of each page that takes them", () => {
