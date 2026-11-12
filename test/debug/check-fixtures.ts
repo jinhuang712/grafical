@@ -1,47 +1,29 @@
-// Lays out each fixture with the real measurer, runs the real checker and the
+// Lays out every fixture file in test/fixtures with the real measurer, runs the real checker and the
 // layout's own geometry checks, prints the measured rules of the target look, and
-// renders a PNG through the real renderer. Run with:
+// renders a PNG through the real renderer. A fixture's name is its file's, such as lanes-layers. Run with:
 //   node test/debug/check-fixtures.ts <out-dir> [fixture]
 
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { check } from "../../src/check/index.ts";
 import { layout } from "../../src/layout/index.ts";
+import { readDiagram } from "../../src/model/io.ts";
 import { renderPng, renderSvg } from "../../src/render/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
-import {
-  catalogSync,
-  catalogSyncGrouped,
-  dense,
-  edgeLooks,
-  flowchart,
-  lanesColumns,
-  lanesLayers,
-  nested,
-  stateMachine,
-  steps,
-  tiny,
-} from "../fixtures/diagrams.ts";
 import { defects, groupIntruders, mechanical, taste, textCrossings } from "../layout/checks.ts";
 
+const FIXTURES = join(import.meta.dirname, "../fixtures");
 const out = process.argv[2] ?? ".out/check";
 const only = process.argv[3];
 mkdirSync(out, { recursive: true });
 const m = await createMeasurer();
-for (const [name, d] of [
-  ["tiny", tiny],
-  ["catalog-sync-grouped", catalogSyncGrouped],
-  ["catalog-sync", catalogSync],
-  ["dense", dense],
-  ["lanes-rows", lanesLayers],
-  ["lanes-columns", lanesColumns],
-  ["edge-looks", edgeLooks],
-  ["flowchart", flowchart],
-  ["state-machine", stateMachine],
-  ["nested", nested],
-  ["steps", steps],
-] as const) {
+for (const file of readdirSync(FIXTURES)
+  .filter((f) => f.endsWith(".grafical"))
+  .sort()) {
+  const name = file.replace(/\.grafical$/, "");
   if (only !== undefined && only !== name) continue;
+  const d = readDiagram(readFileSync(join(FIXTURES, file), "utf8"));
+  if (Array.isArray(d)) throw new Error(`the fixture ${name} is refused: ${JSON.stringify(d)}`);
   const t0 = performance.now();
   const scene = layout(d, m);
   const t1 = performance.now();
