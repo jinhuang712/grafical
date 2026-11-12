@@ -28,6 +28,8 @@ Blocks of one sort run in the order they were made, and a block never moves. The
   - Moving one node to another layer changed 14 lines, where 2 state the move.
 - Blocks sorted by ID.
   - A sort is one more rule to keep, and a renamed object would move.
+- A node's and an edge's type written even when it is the default.
+  - It would be the one default the file writes, and reading takes a file without it.
 - An attribute with no colon after its name.
   - It saves one character a line and reads less like the YAML an agent already knows.
 

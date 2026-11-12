@@ -205,7 +205,8 @@ Roadmap
 │   │   └── ⬜ A clearer command line
 │   ├── ⬜ CP7.3: A tuned file form — the form settled before the release
 │   │   ├── ⬜ A tuned file form
-│   │   └── ⬜ Blocks that never move
+│   │   ├── ⬜ Blocks that never move
+│   │   └── ⬜ No default type in the file
 │   ├── ⬜ CP7.4: Documents to their guides
 │   │   └── ⬜ What the check of 2026-11-09 left
 │   └── ⬜ CP7.5: Clean up — the code after the engineering
@@ -1404,6 +1405,11 @@ The file form gets its last improvements before the first release, since after i
   - The model holds each layer's nodes as a list, so it has to keep the order their blocks were made in.
   - Lanes and columns were not tried.
   - Related: decision 086 "The file is blocks of attributes, and a reference carries @".
+- ⬜ No default type in the file: A node of the type `service` and an edge of the type `call` write no `type`, as every other default is left out.
+  - The owner chose it on 2026-11-12 over an exception for the two in the spec.
+  - A file without those lines is read and drawn today, and the next write puts them back.
+  - The fixture dispatch holds 32 such lines in its 541.
+  - A group of the default type writes none already.
 
 **Delivers:**
 

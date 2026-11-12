@@ -99,17 +99,6 @@
 - next: the owner says whether such an ID is refused or the blocks of labels and orders lose their IDs.
 - related: [086. The file is blocks of attributes, and a reference carries @](../specs/decisions/086-the-file-is-blocks-of-attributes-and-a-reference-carries.md)
 
-### [P2][ISSUE] The file writes the default type of a node and of an edge
-
-- description:
-  - The file's spec says an attribute that holds its default is left out.
-  - A node of the default type is written with `type: @service` and an edge with `type: @call`, while a group of the default type writes none.
-- created: 2026-11-12
-- status: OPEN
-- found: checking a review of the code against the engine, 2026-11-12.
-- next: the owner says whether the two are left out or the spec names them as always written.
-- related: [The form](../specs/grafical-file.md#the-form)
-
 ### [P2][DISCUSSION] Which of the router's repeated tries go
 
 - description:

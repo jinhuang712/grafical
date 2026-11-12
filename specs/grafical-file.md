@@ -1,6 +1,6 @@
 # The .grafical file
 
-**Status:** built, except for a style's `weight` and for blocks that never move: the blocks of nodes and of layers follow their places today.
+**Status:** built, except for a style's `weight` and for two rules of the form the code does not keep yet. The blocks of nodes and of layers follow their places, and a node and an edge write their default type.
 
 A `.grafical` file holds one diagram as objects with attributes and relations. `grafical` is its only writer, and a model reads it through `show`, so the file is shaped for people in a diff and for git. It sits between pseudocode, a structural language, a script, CSS, YAML, JSON and LaTeX, and it takes no control flow, variables or macros.
 
@@ -36,7 +36,6 @@ A `.grafical` file holds one diagram as objects with attributes and relations. `
 
 ```text
 <node> orders {
-  type: @service
   text: "Orders"
   layer: @app
   style: @danger @highlighted
@@ -47,6 +46,7 @@ A `.grafical` file holds one diagram as objects with attributes and relations. `
 - A block has one attribute on each line, in a fixed order for its sort.
 - An order's items and a wall's sides take one item on each line.
 - An attribute that holds its default is left out, since defaults are the model's edge.
+  - So a node of the type `service` and an edge of the type `call` write no `type`.
 - Length is no concern.
 
 | Value | Written | Example |
@@ -389,7 +389,6 @@ A reference to a type or a style that does not exist refuses the file, as every 
 }
 
 <node> orders {
-  type: @service
   text: "Orders"
   layer: @app
   group: @pay
@@ -407,7 +406,6 @@ A reference to a type or a style that does not exist refuses the file, as every 
 <edge> orders-to-db {
   from: @orders
   to: @orders-db
-  type: @call
   weight: thick
 }
 
