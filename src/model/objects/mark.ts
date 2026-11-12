@@ -2,6 +2,15 @@
 // Its operations run in apply/mark.ts and its difference in diff/mark.ts.
 
 import { z } from "zod";
+import {
+  attribute,
+  attributeFields,
+  attributeNames,
+  attributeWords,
+  type Held,
+  takeAttributes,
+  writeAttributes,
+} from "../attribute.ts";
 import { text } from "../fields.ts";
 import { type Read, take, value } from "../file/read.ts";
 import { type Attr, block, quote, ref } from "../file/write.ts";
@@ -31,18 +40,26 @@ export type MarkSize = (typeof MARK_SIZES)[number];
 export const MARK_SHAPES = ["square", "rounded", "pill"] as const;
 export type MarkShape = (typeof MARK_SHAPES)[number];
 
+const hexColor = z.string().regex(/^#[0-9a-f]{6}$/);
+
 /**
- * What a text mark may set beyond its text (specs/decisions, "Marks of any kind"). Colors are `#rrggbb`, kept as hex.
+ * What a text mark may set beyond its text, in the order of its block (specs/decisions, "Marks of any kind").
+ * Colors are `#rrggbb`, kept as hex.
+ */
+const MARK_FIELDS = {
+  bg: attribute({ value: hexColor, words: resettable(text), write: quote }),
+  border: attribute({ value: hexColor, words: resettable(text), write: quote }),
+  fg: attribute({ value: hexColor, words: resettable(text), write: quote }),
+  shape: attribute({ value: z.enum(MARK_SHAPES), write: quote }),
+  size: attribute({ value: z.enum(MARK_SIZES), write: quote }),
+};
+
+/**
+ * What a text mark may set beyond its text (specs/decisions, "Marks of any kind").
  * Every field is absent when it holds its default: a dark badge, light or dark text
  * that reads on it, no border, a rounded shape, the medium size.
  */
-export interface MarkStyle {
-  bg?: string;
-  border?: string;
-  fg?: string;
-  shape?: MarkShape;
-  size?: MarkSize;
-}
+export interface MarkStyle extends Held<typeof MARK_FIELDS> {}
 
 export const DEFAULT_MARK_SIZE: MarkSize = "m";
 
@@ -125,8 +142,6 @@ const markText1 = z
   .min(1)
   .refine((v) => graphemes(v).length <= MARK_TEXT_MAX, { message: "mark-too-long" });
 
-const hexColor = z.string().regex(/^#[0-9a-f]{6}$/);
-
 const markSchema = z.union([
   markText1,
   z.strictObject({
@@ -136,11 +151,7 @@ const markSchema = z.union([
   }),
   z.strictObject({
     text: markText1,
-    bg: hexColor.optional(),
-    border: hexColor.optional(),
-    fg: hexColor.optional(),
-    shape: z.enum(MARK_SHAPES).optional(),
-    size: z.enum(MARK_SIZES).optional(),
+    ...attributeFields(MARK_FIELDS),
   }),
 ]);
 
@@ -152,18 +163,7 @@ export const iconsSchema = z.strictObject({
   left: markSchema.optional(),
 });
 
-export const MARK_ATTRS = [
-  "on",
-  "slot",
-  "file",
-  "hash",
-  "bg",
-  "border",
-  "fg",
-  "shape",
-  "size",
-  "text",
-];
+export const MARK_ATTRS = ["on", "slot", "file", "hash", ...attributeNames(MARK_FIELDS), "text"];
 
 function markAttrs(m: Mark): Attr[] {
   if (typeof m === "string") return [["text", quote(m)]];
@@ -174,11 +174,7 @@ function markAttrs(m: Mark): Attr[] {
       ["size", m.size],
     ];
   }
-  const o = m as unknown as Record<string, string | undefined>;
-  return ["bg", "border", "fg", "shape", "size", "text"].map((k) => [
-    k,
-    o[k] === undefined ? undefined : quote(o[k] as string),
-  ]);
+  return [...writeAttributes(MARK_FIELDS, m), ["text", quote(m.text)]];
 }
 
 /** The marks of the nodes, each node's in the order of its slots. */
@@ -203,20 +199,9 @@ export function readMarks(r: Read): Map<string, Record<string, unknown>> {
     const on = value(b.attrs.get("on") as string) as string;
     const slot = b.attrs.get("slot") as string;
     const o: Record<string, unknown> = {};
-    take(
-      b,
-      {
-        file: "file",
-        hash: "sha256",
-        bg: "bg",
-        border: "border",
-        fg: "fg",
-        shape: "shape",
-        size: "size",
-        text: "text",
-      },
-      o,
-    );
+    take(b, { file: "file", hash: "sha256" }, o);
+    takeAttributes(b, MARK_FIELDS, o);
+    take(b, { text: "text" }, o);
     const keys = Object.keys(o);
     const onNode = marksOn.get(on) ?? {};
     onNode[slot] = keys.length === 1 && keys[0] === "text" ? o.text : o;
@@ -230,11 +215,7 @@ export const MARK_OPS = {
   "mark.set": many(TEXT, {
     text: TEXT,
     file: TEXT,
-    bg: resettable(text),
-    fg: resettable(text),
-    border: resettable(text),
-    shape: resettable(z.enum(MARK_SHAPES)),
-    size: resettable(z.enum(MARK_SIZES)),
+    ...attributeWords(MARK_FIELDS),
     /** The file's hash, which the command line reads before the operation is applied. */
     sha256: words(z.string().regex(/^[0-9a-f]{64}$/)),
   }),
