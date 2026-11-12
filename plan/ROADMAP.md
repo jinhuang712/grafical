@@ -1,15 +1,15 @@
 # Roadmap
 
-**Current checkpoint:** [CP3: Layout](#cp3-layout). [CP2: Drawing more](#cp2-drawing-more) ended on 2026-11-11 with its clean-up.
+**Current checkpoint:** [CP3: A good picture with nothing tuned](#cp3-a-good-picture-with-nothing-tuned). [CP2: Drawing more](#cp2-drawing-more) ended on 2026-11-11 with its clean-up. On 2026-11-12 the owner put this checkpoint and [CP4: Knowing the picture](#cp4-knowing-the-picture) ahead of [CP5: Layout](#cp5-layout), which stands where its work stopped.
 
 The work comes in groups, and within a group the numbers are the order of the work:
 
 - CP1: Drawing at all, a proof of concept
 - CP2: Drawing more, the must-haves
-- CP3: Layout to CP6: Engineering: the better-to-haves, one big matter each from the most urgent
-- CP7: The hardest pictures, the round of the MVP bar
-- CP8: Release 0.1.0
-- CP9: Later, what has no plan yet
+- CP3: A good picture with nothing tuned to CP7: Engineering: one big matter each from the most urgent
+- CP8: The hardest pictures, the round of the MVP bar
+- CP9: Release 0.1.0
+- CP10: Later, what has no plan yet
 
 Every checkpoint ends with a clean-up that makes the code easy to keep and to extend.
 
@@ -108,8 +108,27 @@ Roadmap
 │   │   └── ✅ Build texts
 │   └── ✅ CP2.9: Clean up — the code after the must-haves
 │       └── ✅ Keep and extend
-├── 🟨 CP3: Layout — routing · overlap · arrangement, better to have and urgent
-│   ├── ✅ CP3.1: The target look — the rules of a hand-drawn target
+├── ⬜ CP3: A good picture with nothing tuned — a picture worth keeping from facts alone
+│   ├── ⬜ CP3.1: The default look — a look that needs no tuning
+│   │   ├── ⬜ Pages for the owner's verdicts
+│   │   ├── ⬜ A default look that needs no tuning
+│   │   └── ⬜ Colors by hue
+│   ├── ⬜ CP3.2: More shapes — the shapes diagrams use by convention
+│   │   └── ⬜ More shapes
+│   └── ⬜ CP3.3: Clean up — the code after the default look and the shapes
+│       └── ⬜ Keep and extend
+├── ⬜ CP4: Knowing the picture — an agent sees its faults and knows what it drew
+│   ├── ⬜ CP4.1: A check before stopping — the agent knows its picture and checks it against a list
+│   │   ├── ⬜ Warnings for the faults a reader meets
+│   │   ├── ⬜ Everything in show
+│   │   └── ⬜ A check before stopping
+│   ├── ⬜ CP4.2: Command use — the commands agents call most, get refused on and never touch
+│   │   ├── ⬜ Count a round's commands
+│   │   └── ⬜ The first numbers
+│   └── ⬜ CP4.3: Clean up — the code after knowing the picture
+│       └── ⬜ Keep and extend
+├── 🟨 CP5: Layout — routing · overlap · arrangement, better to have and urgent
+│   ├── ✅ CP5.1: The target look — the rules of a hand-drawn target
 │   │   ├── ✅ Layers not drawn
 │   │   ├── ✅ Groups as systems
 │   │   ├── ✅ One column grid
@@ -118,7 +137,7 @@ Roadmap
 │   │   ├── ✅ Themes and stylesheets
 │   │   ├── ✅ Bundled fan-outs
 │   │   └── ✅ Room around stores
-│   ├── 🟨 CP3.2: Clean edges and labels — the places given draw clean
+│   ├── 🟨 CP5.2: Clean edges and labels — the places given draw clean
 │   │   ├── ✅ Labels on straight edges
 │   │   ├── ✅ Choice diamonds
 │   │   ├── ✅ Footnote numbers
@@ -136,7 +155,7 @@ Roadmap
 │   │   ├── ⬜ Return edges off a self-loop
 │   │   ├── ⬜ Even ports
 │   │   └── ⬜ The canvas grows for every route
-│   ├── 🟨 CP3.3: Steering an edge — passage · trunk · shape
+│   ├── 🟨 CP5.3: Steering an edge — passage · trunk · shape
 │   │   ├── ✅ Edge shapes
 │   │   ├── ✅ `--with`
 │   │   ├── ✅ `--via`
@@ -144,19 +163,19 @@ Roadmap
 │   │   ├── ⬜ `--straight`
 │   │   ├── ⬜ `--bend`
 │   │   └── ⬜ `--stretch`
-│   ├── 🟨 CP3.4: Rearranging in one command — one move takes `same-layer-pair` from 3 crossings to 0
+│   ├── 🟨 CP5.4: Rearranging in one command — one move takes `same-layer-pair` from 3 crossings to 0
 │   │   ├── ⬜ What a move needs
 │   │   ├── ✅ Moving
 │   │   ├── ✅ A layer's whole order
 │   │   ├── ⬜ How freely an agent adjusts a picture
 │   │   ├── ⬜ A parent off the middle of its children
 │   │   └── ⬜ Offsets
-│   └── ⬜ CP3.5: Clean up — the code after the layout
+│   └── ⬜ CP5.5: Clean up — the code after the layout
 │       ├── ⬜ Keep and extend
 │       ├── ⬜ Type in the code as on the command line
 │       └── ⬜ One context for the layout's stages
-├── 🟨 CP4: Shapes and formats — the look and the shape of every object, better to have and normal
-│   ├── 🟨 CP4.1: Looks — colors and labels of every object
+├── 🟨 CP6: Looks and marks — the look of every object and marks by name, better to have and normal
+│   ├── 🟨 CP6.1: Looks — colors and labels of every object
 │   │   ├── ✅ Node looks
 │   │   ├── ✅ Edge looks
 │   │   ├── ✅ Container looks
@@ -166,43 +185,30 @@ Roadmap
 │   │   ├── ⬜ Bold and monospace
 │   │   ├── ⬜ Looks for every label
 │   │   ├── ⬜ Every look in a style
-│   │   ├── ⬜ Colors by hue
-│   │   ├── ⬜ A default look that needs no tuning
 │   │   ├── ⬜ Badge looks
 │   │   ├── ⬜ Looks of a legend entry
 │   │   └── ⬜ Marks on a group
-│   ├── ⬜ CP4.2: More shapes and marks — shapes · marks by name · column dividers
+│   ├── ⬜ CP6.2: Marks and dividers — marks by name · column dividers
 │   │   ├── ⬜ Marks by name
-│   │   ├── ⬜ More shapes
 │   │   └── ⬜ Column dividers
-│   └── ⬜ CP4.3: Clean up — the code after the shapes and formats
+│   └── ⬜ CP6.3: Clean up — the code after the looks and marks
 │       └── ⬜ Keep and extend
-├── ⬜ CP5: Knowing the picture — an agent knows what it drew, better to have and normal
-│   ├── ⬜ CP5.1: A check before stopping — the agent knows its picture and checks it against a list
-│   │   ├── ⬜ Everything in show
-│   │   ├── ⬜ A check before stopping
-│   │   └── ⬜ Warnings for the faults a reader meets
-│   ├── ⬜ CP5.2: Command use — the commands agents call most, get refused on and never touch
-│   │   ├── ⬜ Count a round's commands
-│   │   └── ⬜ The first numbers
-│   └── ⬜ CP5.3: Clean up — the code after knowing the picture
-│       └── ⬜ Keep and extend
-├── ⬜ CP6: Engineering — speed · a clearer command line · a tuned file form, better to have and normal
-│   ├── ⬜ CP6.1: Speed — an operation and a command within the goals
+├── ⬜ CP7: Engineering — speed · a clearer command line · a tuned file form, better to have and normal
+│   ├── ⬜ CP7.1: Speed — an operation and a command within the goals
 │   │   └── ⬜ Speed
-│   ├── ⬜ CP6.2: A clearer command line — answers, status and the viewer at a glance
+│   ├── ⬜ CP7.2: A clearer command line — answers, status and the viewer at a glance
 │   │   └── ⬜ A clearer command line
-│   ├── ⬜ CP6.3: A tuned file form — the form settled before the release
+│   ├── ⬜ CP7.3: A tuned file form — the form settled before the release
 │   │   └── ⬜ A tuned file form
-│   ├── ⬜ CP6.4: Documents to their guides
+│   ├── ⬜ CP7.4: Documents to their guides
 │   │   └── ⬜ What the check of 2026-11-09 left
-│   └── ⬜ CP6.5: Clean up — the code after the engineering
+│   └── ⬜ CP7.5: Clean up — the code after the engineering
 │       └── ⬜ Keep and extend
-├── 🟨 CP7: The hardest pictures — every kind of diagram measured with a model
-│   ├── ✅ CP7.1: The stage 1 round — Haiku rated 24 of 25 on the public brief
+├── 🟨 CP8: The hardest pictures — every kind of diagram measured with a model
+│   ├── ✅ CP8.1: The stage 1 round — Haiku rated 24 of 25 on the public brief
 │   │   ├── ✅ The first round
 │   │   └── ✅ The rerun
-│   ├── 🟨 CP7.2: Errors and cost — cheaper and faster than drawing directly
+│   ├── 🟨 CP8.2: Errors and cost — cheaper and faster than drawing directly
 │   │   ├── ✅ Fewer blocked labels
 │   │   ├── ⬜ Measure the rate in a round
 │   │   ├── ⬜ Find where Haiku's tokens go
@@ -210,19 +216,18 @@ Roadmap
 │   │   ├── ⬜ What the first report run asked
 │   │   ├── ✅ An edge ID in a shell
 │   │   └── ⬜ A render that hung
-│   ├── ⬜ CP7.3: Copying a picture — someone else's picture redrawn better
+│   ├── ⬜ CP8.3: Copying a picture — someone else's picture redrawn better
 │   │   ├── ⬜ Choose the reference pictures
 │   │   ├── ⬜ Hand an agent a picture
 │   │   └── ⬜ Copy reference pictures
-│   ├── 🟨 CP7.4: The MVP bar — one round says whether grafical succeeds
+│   ├── 🟨 CP8.4: The MVP bar — one round says whether grafical succeeds
 │   │   ├── ✅ Run Opus at xhigh effort
 │   │   ├── ⬜ Measure the context added
 │   │   ├── ⬜ Private reference brief
 │   │   ├── ⬜ The other ways in a round
-│   │   ├── ⬜ Pages for the owner's verdicts
 │   │   ├── ⬜ Set the red line
 │   │   └── ⬜ Taste and the sixteen points
-│   ├── ⬜ CP7.5: Every kind of diagram — each kind in a round
+│   ├── ⬜ CP8.5: Every kind of diagram — each kind in a round
 │   │   ├── ⬜ State machine
 │   │   ├── ⬜ Flowchart
 │   │   ├── ⬜ Dependency graph
@@ -232,52 +237,52 @@ Roadmap
 │   │   ├── ⬜ Event flow
 │   │   ├── ⬜ C4
 │   │   └── ⬜ Infrastructure
-│   ├── ⬜ CP7.6: Size — a clear picture at 50 nodes
+│   ├── ⬜ CP8.6: Size — a clear picture at 50 nodes
 │   │   ├── ⬜ 10 nodes
 │   │   ├── ⬜ 25 nodes
 │   │   └── ⬜ A true 50-node picture
-│   └── ⬜ CP7.7: Clean up — the code after the hardest pictures
+│   └── ⬜ CP8.7: Clean up — the code after the hardest pictures
 │       └── ⬜ Keep and extend
-├── ⬜ CP8: Release 0.1.0 — grafical on npm
-│   ├── ⬜ CP8.1: The npm package
+├── ⬜ CP9: Release 0.1.0 — grafical on npm
+│   ├── ⬜ CP9.1: The npm package
 │   │   ├── ⬜ A package that can be published
 │   │   ├── ⬜ Fix the font name tables
 │   │   ├── ⬜ Credit Twemoji
 │   │   ├── ⬜ Publish 0.1.0
 │   │   ├── ⬜ Install from npm
 │   │   └── ⬜ A skill for agents
-│   └── ⬜ CP8.2: Clean up — the code before the release
+│   └── ⬜ CP9.2: Clean up — the code before the release
 │       └── ⬜ Keep and extend
-└── ⬜ CP9: Later — features with no plan yet
-    ├── ⬜ CP9.1: Diagram types
+└── ⬜ CP10: Later — features with no plan yet
+    ├── ⬜ CP10.1: Diagram types
     │   ├── ⬜ Sequence diagrams
     │   ├── ⬜ Pyramids
     │   ├── ⬜ Entity-relationship and class diagrams
     │   └── ⬜ A name for a diagram's type
-    ├── ⬜ CP9.2: Import
+    ├── ⬜ CP10.2: Import
     │   ├── ⬜ Mermaid files
     │   ├── ⬜ draw.io files
     │   └── ⬜ Excalidraw files
-    ├── ⬜ CP9.3: For teams
+    ├── ⬜ CP10.3: For teams
     │   ├── ⬜ One catalog of systems
     │   ├── ⬜ Brand fonts
     │   └── ⬜ An MCP server
-    ├── ⬜ CP9.4: More combinations of operations
+    ├── ⬜ CP10.4: More combinations of operations
     │   ├── ⬜ Decide the form
     │   └── ⬜ Test the candidates
-    ├── ⬜ CP9.5: Other outputs
+    ├── ⬜ CP10.5: Other outputs
     │   ├── ⬜ An HTML export
     │   └── ⬜ An SVG a model can tune
-    ├── ⬜ CP9.6: Direction and views
+    ├── ⬜ CP10.6: Direction and views
     │   ├── ⬜ Flow direction
     │   ├── ⬜ Views of one file
     │   └── ⬜ Folded groups
-    ├── ⬜ CP9.7: Deeper containers — lanes both ways · deeper nesting
+    ├── ⬜ CP10.7: Deeper containers — lanes both ways · deeper nesting
     │   ├── ⬜ Lanes both ways
     │   └── ⬜ Deeper nesting
-    ├── ⬜ CP9.8: Off the grid
+    ├── ⬜ CP10.8: Off the grid
     │   └── ⬜ The space the router works in
-    └── ⬜ CP9.9: Magical — rich content · watching it drawn · a picture of a change
+    └── ⬜ CP10.9: Magical — rich content · watching it drawn · a picture of a change
         ├── ⬜ Rich content
         ├── ⬜ Watching it drawn
         └── ⬜ A picture of a change
@@ -614,7 +619,7 @@ One command is one write, every noun makes or changes an object with `--set`, an
 
 **Status:** ✅ (2026-10-13 to 2026-11-11)
 
-A node takes a multiple of its size, and any object holds the attributes of a style itself. Checking a corner mark against the edges beside it moved to [CP3.2: Clean edges and labels](#cp32-clean-edges-and-labels) on 2026-11-11, since it draws marks better and lets a picture hold nothing more.
+A node takes a multiple of its size, and any object holds the attributes of a style itself. Checking a corner mark against the edges beside it moved to [CP5.2: Clean edges and labels](#cp52-clean-edges-and-labels) on 2026-11-11, since it draws marks better and lets a picture hold nothing more.
 
 **Tasks:**
 
@@ -663,7 +668,7 @@ Every region carries its label, bars run across a group and stack, and a group m
   - An edge near a heading is `title-blocked`, whose sentence now names a region's title.
   - Notes and step badges keep clear of the headings, and the checker finds any text on one.
   - No fixture and no fuzz seed has a heading, so none moved.
-  - The owner compared four ways to tie a heading to its column and kept the text alone, and the dashed line between columns went to CP4.2: More shapes and marks.
+  - The owner compared four ways to tie a heading to its column and kept the text alone, and the dashed line between columns went to CP6.2: Marks and dividers.
 - ✅ Bars across groups: A bar crosses a group's frame and overlaps no node or label (2026-11-11).
   - The owner picked from three drawings: the bar runs over the group, whole across the picture.
   - A bar that would cover a group's title on its side refuses the write as `bar-in-group`.
@@ -806,7 +811,170 @@ Once the work of CP2: Drawing more is done, its code is made easy to keep and to
   - [R1: Stability](GOALS.md#r1-stability): ✅ 2026-11-11, the stability tests passed.
   - [R2: Mechanical defects](GOALS.md#r2-mechanical-defects): ✅ 2026-11-11, no picture changed and the geometry check had found none in them the same day.
 
-## CP3: Layout
+## CP3: A good picture with nothing tuned
+
+**Status:** ⬜
+
+A diagram whose agent sets no look comes out worth keeping, and a node takes the shape its kind of diagram gives it by convention. The owner made this the most urgent work on 2026-11-12, after ranking two pictures in a tuned look above two in the default look. Neither the default look nor the new shapes are designed, so each starts with its design.
+
+**Exit criteria:**
+
+- **Sub-checkpoints**
+  - [CP3.1: The default look](#cp31-the-default-look) is met.
+  - [CP3.2: More shapes](#cp32-more-shapes) is met.
+  - [CP3.3: Clean up](#cp33-clean-up) is met.
+
+### CP3.1: The default look
+
+**Status:** ⬜
+
+The default stylesheet draws a picture worth keeping from facts alone. The owner judges each candidate on a page that sets pictures side by side.
+
+**Tasks:**
+
+- ⬜ Pages for the owner's verdicts: The pictures of one task stand side by side under blind letters, with the question written above them.
+  - The MVP bar judges its pictures on the same pages.
+- ⬜ A default look that needs no tuning: A diagram whose agent sets no look comes out worth keeping.
+  - The owner ranked two pictures in a tuned look above two in the default look on 2026-11-12.
+  - Which looks become rules of the default is not designed.
+  - Next: show the owner the candidates as rules, each on two or three pictures.
+- ⬜ Colors by hue: Every built-in stylesheet holds `red` · `amber` · `green` · `blue` · `purple` · `gray`, each drawn to read on its own ground.
+  - Next: show the owner each hue on each built-in stylesheet in a picture before its values are kept.
+  - Related: decision 110 "Built-in styles name colors by hue, and each stylesheet draws them its own way".
+
+**Delivers:**
+
+- [F4.3.2: A default look that needs no tuning](../features/F4-look.md#f432-a-default-look-that-needs-no-tuning)
+- [F4.3.1: Colors by hue](../features/F4-look.md#f431-colors-by-hue)
+
+**Exit criteria:**
+
+- **Constraints**
+  - [R1: Stability](GOALS.md#r1-stability)
+  - [R2: Mechanical defects](GOALS.md#r2-mechanical-defects)
+- **Do not hold the release**
+  - [O3: A basic diagram from a weak model](GOALS.md#o3-a-basic-diagram-from-a-weak-model)
+
+### CP3.2: More shapes
+
+**Status:** ⬜
+
+A node takes more of the shapes that diagrams use by convention, each read apart at a glance from the shapes there are.
+
+**Tasks:**
+
+- ⬜ More shapes: Shapes past the eight `grafical` draws such as a parallelogram, a trapezoid and a circle.
+  - Which of them come is chosen when the work is planned.
+
+**Delivers:**
+
+- [F1.1.9: More shapes](../features/F1-elements.md#f119-more-shapes)
+
+**Exit criteria:**
+
+- **Constraints**
+  - [R2: Mechanical defects](GOALS.md#r2-mechanical-defects)
+
+### CP3.3: Clean up
+
+**Status:** ⬜
+
+Once the work of CP3: A good picture with nothing tuned is done, its code is made easy to keep and to extend, which is the only aim of a clean-up.
+
+**Tasks:**
+
+- ⬜ Keep and extend: Refactor what the checkpoint's work made tangled · delete what it made dead · settle what it left open.
+
+**Exit criteria:**
+
+- **Constraints**
+  - [R1: Stability](GOALS.md#r1-stability)
+  - [R2: Mechanical defects](GOALS.md#r2-mechanical-defects)
+
+## CP4: Knowing the picture
+
+**Status:** ⬜
+
+An agent knows its picture from `show` and checks it before it stops, and the harness counts the commands agents use. The warnings for the faults a reader meets come first, since the owner made them urgent on 2026-11-12, and the rest is better to have and normal.
+
+**Exit criteria:**
+
+- **Sub-checkpoints**
+  - [CP4.1: A check before stopping](#cp41-a-check-before-stopping) is met.
+  - [CP4.2: Command use](#cp42-command-use) is met.
+  - [CP4.3: Clean up](#cp43-clean-up) is met.
+
+### CP4.1: A check before stopping
+
+
+**Status:** ⬜
+
+An agent knows its picture from `show` and checks it against the list in `grafical guide composition` before it stops.
+
+**Tasks:**
+
+- ⬜ Warnings for the faults a reader meets: A warning states each of the nine faults of 2026-11-12 that a measure can state.
+  - The owner chose warnings as the first way an agent comes to a good composition, before the guides.
+  - Which measure states each fault is not designed, and some may have none.
+  - Next: a candidate measure for each fault, tried on the owner's reference pictures once they are chosen.
+- ⬜ Everything in show: `show <id>` takes any object and gives what the picture shows of it and as much of the file as it can.
+  - Its place · what it touches · each look with its source · its drawn record · the problems that name it.
+  - The owner set on 2026-11-11 that `show` gives no coordinate and nothing of the engine's inner workings.
+  - A style cannot be shown today, and `show warm` is refused as `unknown-command`.
+  - Next: compare two or three forms of the answer on a real picture before building.
+  - Related: decision 117 "`show` gives what the picture shows and never the engine's inside" · decision 089 "An object names the styles it uses".
+- ⬜ A check before stopping: `grafical guide composition` holds the list, and the entry page points to it as the last step.
+
+**Delivers:**
+
+- [F5.1.1: Everything about one object](../features/F5-checking.md#f511-everything-about-one-object)
+- [F5.3.10: The faults a reader meets](../features/F5-checking.md#f5310-the-faults-a-reader-meets)
+- [F7.2: Guides](../features/F7-help.md#f72-guides)
+- [F7.2.1: A check before stopping](../features/F7-help.md#f721-a-check-before-stopping)
+
+**Exit criteria:**
+
+- **Do not hold the release**
+  - [B3: Verifiability](GOALS.md#b3-verifiability)
+
+### CP4.2: Command use
+
+
+**Status:** ⬜
+
+The harness counts which commands agents call most, which they get refused on and which nobody calls, so that the work goes where agents spend their calls.
+
+**Tasks:**
+
+- ⬜ Count a round's commands: A part of `pnpm bench` counts every `grafical` call in a round's transcripts by command and flag at no cost.
+  - It counts the refusals and the pairs of commands in a row too.
+  - It also lists the commands and flags of the help that no call used.
+- ⬜ The first numbers: The counts of a round drawn with today's commands.
+  - The last full round on 2026-10-18 used the old form: 434 calls led by `apply` with a batch file · `render` · `check` · `try`.
+  - A round with today's commands costs money, so its total goes to the owner first.
+
+**Exit criteria:**
+
+- **Do not hold the release**
+  - [M6: Command use](GOALS.md#m6-command-use)
+
+### CP4.3: Clean up
+
+**Status:** ⬜
+
+Once the work of CP4: Knowing the picture is done, its code is made easy to keep and to extend, which is the only aim of a clean-up.
+
+**Tasks:**
+
+- ⬜ Keep and extend: Refactor what the checkpoint's work made tangled · delete what it made dead · settle what it left open.
+
+**Exit criteria:**
+
+- **Constraints**
+  - [R1: Stability](GOALS.md#r1-stability)
+  - [R2: Mechanical defects](GOALS.md#r2-mechanical-defects)
+
+## CP5: Layout
 
 **Status:** 🟨
 
@@ -815,13 +983,13 @@ Every edge and label is drawn clean, an agent steers an edge with facts, and a p
 **Exit criteria:**
 
 - **Sub-checkpoints**
-  - [CP3.1: The target look](#cp31-the-target-look) is met.
-  - [CP3.2: Clean edges and labels](#cp32-clean-edges-and-labels) is met.
-  - [CP3.3: Steering an edge](#cp33-steering-an-edge) is met.
-  - [CP3.4: Rearranging in one command](#cp34-rearranging-in-one-command) is met.
-  - [CP3.5: Clean up](#cp35-clean-up) is met.
+  - [CP5.1: The target look](#cp51-the-target-look) is met.
+  - [CP5.2: Clean edges and labels](#cp52-clean-edges-and-labels) is met.
+  - [CP5.3: Steering an edge](#cp53-steering-an-edge) is met.
+  - [CP5.4: Rearranging in one command](#cp54-rearranging-in-one-command) is met.
+  - [CP5.5: Clean up](#cp55-clean-up) is met.
 
-### CP3.1: The target look
+### CP5.1: The target look
 
 
 **Status:** ✅ (2026-10-11 to 2026-10-14)
@@ -847,7 +1015,7 @@ The engine was rebuilt toward a hand-drawn target that judges scored 57 of 60, a
 
 **Exit criteria:** none, since it was built before the goals were written on 2026-10-15.
 
-### CP3.2: Clean edges and labels
+### CP5.2: Clean edges and labels
 
 
 **Status:** 🟨 (since 2026-10-30)
@@ -897,7 +1065,7 @@ The engine draws clean edges and labels for the places the agent gives. Drawing 
 - ⬜ Return edges off a self-loop: The edges that leave and enter a node keep clear of its self-loop.
 - ⬜ Even ports: One port sits at the middle of a side and k ports at its k+1 even shares, and a try is parked on the branch `wt-centred-ports`.
   - The parked try of 2026-11-09 stands on a commit that main no longer holds, so it moves onto main before it goes on.
-  - The owner kept it in CP3.2: Clean edges and labels on 2026-11-11, after CP2: Drawing more ends.
+  - The owner kept it in CP5.2: Clean edges and labels on 2026-11-11, after CP2: Drawing more ends.
   - The owner saw arrowheads far from the middle of a side and several on one side spread unevenly, on the dispatch fixture.
   - The code spreads ports evenly first and then pulls each toward the x its edge wants.
   - The features say "spread evenly" today.
@@ -920,7 +1088,7 @@ The engine draws clean edges and labels for the places the agent gives. Drawing 
 - **Do not hold the release**
   - [M5: Routing cases](GOALS.md#m5-routing-cases)
 
-### CP3.3: Steering an edge
+### CP5.3: Steering an edge
 
 **Status:** 🟨 (since 2026-11-06)
 
@@ -956,7 +1124,7 @@ A strong model steers an edge with facts and draws it square or round. Three of 
   - [R1: Stability](GOALS.md#r1-stability)
   - [R2: Mechanical defects](GOALS.md#r2-mechanical-defects)
 
-### CP3.4: Rearranging in one command
+### CP5.4: Rearranging in one command
 
 
 **Status:** 🟨 (since 2026-11-07)
@@ -988,9 +1156,9 @@ The agent fixes a picture by placing nodes, so a move costs one command and show
   - This is placement and not routing, so the cases may need a class and a number of their own.
   - An offset moves one node at a time, which is much work for a whole pyramid.
 - ⬜ Offsets: A node sits a fraction of a cell off the grid, as a placement relative to its cell.
-  - Moved from CP9.8: Off the grid on 2026-11-11.
+  - Moved from CP10.8: Off the grid on 2026-11-11.
   - A spike on 2026-11-07 drew offsets across with no defect, and offsets down ran edges through nodes.
-  - Offsets down wait for the router of CP9.8.
+  - Offsets down wait for the router of CP10.8: Off the grid.
 
 **Delivers:**
 
@@ -1004,11 +1172,11 @@ The agent fixes a picture by placing nodes, so a move costs one command and show
 - **Constraints**
   - [R1: Stability](GOALS.md#r1-stability)
 
-### CP3.5: Clean up
+### CP5.5: Clean up
 
 **Status:** ⬜
 
-Once the work of CP3: Layout is done, its code is made easy to keep and to extend, which is the only aim of a clean-up.
+Once the work of CP5: Layout is done, its code is made easy to keep and to extend, which is the only aim of a clean-up.
 
 **Tasks:**
 
@@ -1026,20 +1194,20 @@ Once the work of CP3: Layout is done, its code is made easy to keep and to exten
   - [R1: Stability](GOALS.md#r1-stability)
   - [R2: Mechanical defects](GOALS.md#r2-mechanical-defects)
 
-## CP4: Shapes and formats
+## CP6: Looks and marks
 
 **Status:** 🟨
 
-Every object and label takes the look and the shape a picture needs. Everything here is better to have and normal, but for two items the owner made urgent on 2026-11-12: a default look that needs no tuning, which is a must-have, and more shapes.
+Every object and label takes a look of its own, a node takes a mark by name and a line parts two columns. Everything here is better to have and normal.
 
 **Exit criteria:**
 
 - **Sub-checkpoints**
-  - [CP4.1: Looks](#cp41-looks) is met.
-  - [CP4.2: More shapes and marks](#cp42-more-shapes-and-marks) is met.
-  - [CP4.3: Clean up](#cp43-clean-up) is met.
+  - [CP6.1: Looks](#cp61-looks) is met.
+  - [CP6.2: Marks and dividers](#cp62-marks-and-dividers) is met.
+  - [CP6.3: Clean up](#cp63-clean-up) is met.
 
-### CP4.1: Looks
+### CP6.1: Looks
 
 
 **Status:** 🟨 (since 2026-11-06)
@@ -1058,16 +1226,9 @@ Every object and every label takes a look of its own.
   - A break in one is refused today as `missing-glyph`, which names no character.
   - Related: decision 067 "An agent sets a label's breaks and its alignment".
 - ⬜ Bold and monospace: Part of a label may be bold or monospace.
-  - The owner wanted it in CP2: Drawing more or CP3: Layout, and it sits here with the rest of a label's look.
+  - The owner wanted it in CP2: Drawing more or CP5: Layout, and it sits here with the rest of a label's look.
 - ⬜ Looks for every label: The label of a node · a group · a lane marks a style as an edge's label does.
 - ⬜ Every look in a style: `<style>` holds fill · border · border-width · color · weight, and grows to every look `grafical` draws.
-- ⬜ Colors by hue: Every built-in stylesheet holds `red` · `amber` · `green` · `blue` · `purple` · `gray`, each drawn to read on its own ground.
-  - Next: show the owner each hue on each built-in stylesheet in a picture before its values are kept.
-  - Related: decision 110 "Built-in styles name colors by hue, and each stylesheet draws them its own way".
-- ⬜ A default look that needs no tuning: A diagram whose agent sets no look comes out worth keeping.
-  - The owner ranked two pictures in a tuned look above two in the default look on 2026-11-12.
-  - Which looks become rules of the default is not designed.
-  - Next: show the owner the candidates as rules, each on two or three pictures.
 - ⬜ Badge looks: A step's badge becomes an object of its own that follows its line's color and width.
   - By default a solid pill in the line's color.
   - `badge --set` changes its shape, hollow and colors.
@@ -1089,8 +1250,6 @@ Every object and every label takes a look of its own.
 - [F1.3.8: Container looks](../features/F1-elements.md#f138-container-looks)
 - [F4.6: Label text](../features/F4-look.md#f46-label-text)
 - [F4.8: Label looks](../features/F4-look.md#f48-label-looks)
-- [F4.3.1: Colors by hue](../features/F4-look.md#f431-colors-by-hue)
-- [F4.3.2: A default look that needs no tuning](../features/F4-look.md#f432-a-default-look-that-needs-no-tuning)
 - [F4.6.1: Bold and monospace](../features/F4-look.md#f461-bold-and-monospace)
 - [F1.3.10: Group marks](../features/F1-elements.md#f1310-group-marks)
 - [F1.2.7: Badge looks](../features/F1-elements.md#f127-badge-looks)
@@ -1102,17 +1261,15 @@ Every object and every label takes a look of its own.
   - [R1: Stability](GOALS.md#r1-stability)
   - [R2: Mechanical defects](GOALS.md#r2-mechanical-defects)
 
-### CP4.2: More shapes and marks
+### CP6.2: Marks and dividers
 
 **Status:** ⬜
 
-More shapes for a node, marks taken by name and a dashed line between columns.
+Marks taken by name and a dashed line between columns.
 
 **Tasks:**
 
 - ⬜ Marks by name: A mark can be taken by name.
-- ⬜ More shapes: Shapes past the eight `grafical` draws such as a parallelogram, a trapezoid and a circle.
-  - Which of them come is chosen when the work is planned.
 - ⬜ Column dividers: A dashed line between neighbouring columns, as an aid to the eye.
   - The owner asked for it on 2026-11-11, after comparing four ways to tie a column's heading to its column.
   - Evidence: `plan/evidence/column-heading-options.png`, where the fourth way draws the dividers.
@@ -1120,7 +1277,6 @@ More shapes for a node, marks taken by name and a dashed line between columns.
 **Delivers:**
 
 - [F1.1.5: Marks by name](../features/F1-elements.md#f115-marks-by-name)
-- [F1.1.9: More shapes](../features/F1-elements.md#f119-more-shapes)
 - [F2.4.2: Column dividers](../features/F2-layout.md#f242-column-dividers)
 
 **Exit criteria:**
@@ -1128,11 +1284,11 @@ More shapes for a node, marks taken by name and a dashed line between columns.
 - **Constraints**
   - [R2: Mechanical defects](GOALS.md#r2-mechanical-defects)
 
-### CP4.3: Clean up
+### CP6.3: Clean up
 
 **Status:** ⬜
 
-Once the work of CP4: Shapes and formats is done, its code is made easy to keep and to extend, which is the only aim of a clean-up.
+Once the work of CP6: Looks and marks is done, its code is made easy to keep and to extend, which is the only aim of a clean-up.
 
 **Tasks:**
 
@@ -1144,90 +1300,7 @@ Once the work of CP4: Shapes and formats is done, its code is made easy to keep 
   - [R1: Stability](GOALS.md#r1-stability)
   - [R2: Mechanical defects](GOALS.md#r2-mechanical-defects)
 
-## CP5: Knowing the picture
-
-**Status:** ⬜
-
-An agent knows its picture from `show` and checks it before it stops, and the harness counts the commands agents use. Everything here is better to have and normal, but for the warnings for the faults a reader meets, which the owner made urgent on 2026-11-12.
-
-**Exit criteria:**
-
-- **Sub-checkpoints**
-  - [CP5.1: A check before stopping](#cp51-a-check-before-stopping) is met.
-  - [CP5.2: Command use](#cp52-command-use) is met.
-  - [CP5.3: Clean up](#cp53-clean-up) is met.
-
-### CP5.1: A check before stopping
-
-
-**Status:** ⬜
-
-An agent knows its picture from `show` and checks it against the list in `grafical guide composition` before it stops.
-
-**Tasks:**
-
-- ⬜ Everything in show: `show <id>` takes any object and gives what the picture shows of it and as much of the file as it can.
-  - Its place · what it touches · each look with its source · its drawn record · the problems that name it.
-  - The owner set on 2026-11-11 that `show` gives no coordinate and nothing of the engine's inner workings.
-  - A style cannot be shown today, and `show warm` is refused as `unknown-command`.
-  - Next: compare two or three forms of the answer on a real picture before building.
-  - Related: decision 117 "`show` gives what the picture shows and never the engine's inside" · decision 089 "An object names the styles it uses".
-- ⬜ A check before stopping: `grafical guide composition` holds the list, and the entry page points to it as the last step.
-- ⬜ Warnings for the faults a reader meets: A warning states each of the nine faults of 2026-11-12 that a measure can state.
-  - The owner chose warnings as the first way an agent comes to a good composition, before the guides.
-  - Which measure states each fault is not designed, and some may have none.
-  - Next: a candidate measure for each fault, tried on the owner's reference pictures once they are chosen.
-
-**Delivers:**
-
-- [F5.1.1: Everything about one object](../features/F5-checking.md#f511-everything-about-one-object)
-- [F5.3.10: The faults a reader meets](../features/F5-checking.md#f5310-the-faults-a-reader-meets)
-- [F7.2: Guides](../features/F7-help.md#f72-guides)
-- [F7.2.1: A check before stopping](../features/F7-help.md#f721-a-check-before-stopping)
-
-**Exit criteria:**
-
-- **Do not hold the release**
-  - [B3: Verifiability](GOALS.md#b3-verifiability)
-
-### CP5.2: Command use
-
-
-**Status:** ⬜
-
-The harness counts which commands agents call most, which they get refused on and which nobody calls, so that the work goes where agents spend their calls.
-
-**Tasks:**
-
-- ⬜ Count a round's commands: A part of `pnpm bench` counts every `grafical` call in a round's transcripts by command and flag at no cost.
-  - It counts the refusals and the pairs of commands in a row too.
-  - It also lists the commands and flags of the help that no call used.
-- ⬜ The first numbers: The counts of a round drawn with today's commands.
-  - The last full round on 2026-10-18 used the old form: 434 calls led by `apply` with a batch file · `render` · `check` · `try`.
-  - A round with today's commands costs money, so its total goes to the owner first.
-
-**Exit criteria:**
-
-- **Do not hold the release**
-  - [M6: Command use](GOALS.md#m6-command-use)
-
-### CP5.3: Clean up
-
-**Status:** ⬜
-
-Once the work of CP5: Knowing the picture is done, its code is made easy to keep and to extend, which is the only aim of a clean-up.
-
-**Tasks:**
-
-- ⬜ Keep and extend: Refactor what the checkpoint's work made tangled · delete what it made dead · settle what it left open.
-
-**Exit criteria:**
-
-- **Constraints**
-  - [R1: Stability](GOALS.md#r1-stability)
-  - [R2: Mechanical defects](GOALS.md#r2-mechanical-defects)
-
-## CP6: Engineering
+## CP7: Engineering
 
 **Status:** ⬜
 
@@ -1236,13 +1309,13 @@ Once the work of CP5: Knowing the picture is done, its code is made easy to keep
 **Exit criteria:**
 
 - **Sub-checkpoints**
-  - [CP6.1: Speed](#cp61-speed) is met.
-  - [CP6.2: A clearer command line](#cp62-a-clearer-command-line) is met.
-  - [CP6.3: A tuned file form](#cp63-a-tuned-file-form) is met.
-  - [CP6.4: Documents to their guides](#cp64-documents-to-their-guides) is met.
-  - [CP6.5: Clean up](#cp65-clean-up) is met.
+  - [CP7.1: Speed](#cp71-speed) is met.
+  - [CP7.2: A clearer command line](#cp72-a-clearer-command-line) is met.
+  - [CP7.3: A tuned file form](#cp73-a-tuned-file-form) is met.
+  - [CP7.4: Documents to their guides](#cp74-documents-to-their-guides) is met.
+  - [CP7.5: Clean up](#cp75-clean-up) is met.
 
-### CP6.1: Speed
+### CP7.1: Speed
 
 **Status:** ⬜
 
@@ -1263,7 +1336,7 @@ Every operation and every command answers fast enough that an agent never waits 
 - **Thresholds**
   - [T2: Speed](GOALS.md#t2-speed)
 
-### CP6.2: A clearer command line
+### CP7.2: A clearer command line
 
 **Status:** ⬜
 
@@ -1280,7 +1353,7 @@ What `grafical` prints, the state of a diagram and the live viewer read at a gla
 
 **Exit criteria:** none yet.
 
-### CP6.3: A tuned file form
+### CP7.3: A tuned file form
 
 **Status:** ⬜
 
@@ -1288,7 +1361,7 @@ The file form gets its last improvements before the first release, since after i
 
 **Tasks:**
 
-- ⬜ A tuned file form: What the form holds and how it reads in a diff are improved before CP8.1: The npm package publishes it.
+- ⬜ A tuned file form: What the form holds and how it reads in a diff are improved before CP9.1: The npm package publishes it.
 
 **Delivers:**
 
@@ -1299,7 +1372,7 @@ The file form gets its last improvements before the first release, since after i
 - **Constraints**
   - [R4: A sound file](GOALS.md#r4-a-sound-file)
 
-### CP6.4: Documents to their guides
+### CP7.4: Documents to their guides
 
 
 **Status:** ⬜
@@ -1314,11 +1387,11 @@ The check of the core documents on 2026-11-09 left points that are not settled. 
 
 **Exit criteria:** none yet.
 
-### CP6.5: Clean up
+### CP7.5: Clean up
 
 **Status:** ⬜
 
-Once the work of CP6: Engineering is done, its code is made easy to keep and to extend, which is the only aim of a clean-up.
+Once the work of CP7: Engineering is done, its code is made easy to keep and to extend, which is the only aim of a clean-up.
 
 **Tasks:**
 
@@ -1330,7 +1403,7 @@ Once the work of CP6: Engineering is done, its code is made easy to keep and to 
   - [R1: Stability](GOALS.md#r1-stability)
   - [R2: Mechanical defects](GOALS.md#r2-mechanical-defects)
 
-## CP7: The hardest pictures
+## CP8: The hardest pictures
 
 
 **Status:** 🟨
@@ -1340,18 +1413,18 @@ Each kind of diagram runs through a model, and every goal not yet settled is che
 **Exit criteria:**
 
 - **Sub-checkpoints**
-  - [CP7.1: The stage 1 round](#cp71-the-stage-1-round) is met.
-  - [CP7.2: Errors and cost](#cp72-errors-and-cost) is met.
-  - [CP7.3: Copying a picture](#cp73-copying-a-picture) is met.
-  - [CP7.4: The MVP bar](#cp74-the-mvp-bar) is met.
-  - [CP7.5: Every kind of diagram](#cp75-every-kind-of-diagram) is met.
-  - [CP7.6: Size](#cp76-size) is met.
-  - [CP7.7: Clean up](#cp77-clean-up) is met.
+  - [CP8.1: The stage 1 round](#cp81-the-stage-1-round) is met.
+  - [CP8.2: Errors and cost](#cp82-errors-and-cost) is met.
+  - [CP8.3: Copying a picture](#cp83-copying-a-picture) is met.
+  - [CP8.4: The MVP bar](#cp84-the-mvp-bar) is met.
+  - [CP8.5: Every kind of diagram](#cp85-every-kind-of-diagram) is met.
+  - [CP8.6: Size](#cp86-size) is met.
+  - [CP8.7: Clean up](#cp87-clean-up) is met.
 - **Do not hold the release**
   - [M2: Cache hit rate](GOALS.md#m2-cache-hit-rate)
   - [M4: Diff size](GOALS.md#m4-diff-size)
 
-### CP7.1: The stage 1 round
+### CP8.1: The stage 1 round
 
 
 **Status:** ✅ (2026-10-12)
@@ -1365,7 +1438,7 @@ The first full benchmark round, and its rerun after the edge work (`bench/result
 
 **Exit criteria:** none, since it was built before the goals were written on 2026-10-15.
 
-### CP7.2: Errors and cost
+### CP8.2: Errors and cost
 
 
 **Status:** 🟨
@@ -1404,7 +1477,7 @@ The refusals of the private reference brief were mostly `title-blocked`. Haiku s
   - [C5: Cost](GOALS.md#c5-cost)
   - [T1: Operation errors](GOALS.md#t1-operation-errors)
 
-### CP7.3: Copying a picture
+### CP8.3: Copying a picture
 
 
 **Status:** ⬜
@@ -1426,7 +1499,7 @@ An agent given someone else's picture redraws it with `grafical`, and the result
 - **Objectives**
   - [O1: Copy a picture, better](GOALS.md#o1-copy-a-picture-better)
 
-### CP7.4: The MVP bar
+### CP8.4: The MVP bar
 
 
 **Status:** 🟨
@@ -1441,7 +1514,6 @@ A round with the owner's approval of its cost first. The owner's budget for stag
 - ⬜ Measure the context added: A scan of the transcripts for the context each diagram adds.
 - ⬜ Private reference brief: The round on the private reference brief.
 - ⬜ The other ways in a round: A round draws each basic task as Mermaid and as SVG written directly, by the same model.
-- ⬜ Pages for the owner's verdicts: The pictures of one task stand side by side under blind letters, with the question written above them.
 - ⬜ Set the red line: The owner sets the multiple once a round has measured it.
 - ⬜ Taste and the sixteen points: The owner says whether symmetry and even space fit the stance on taste.
   - Open: [Whether symmetry and even space fit the stance on taste](TODO.md#p2discussion-whether-symmetry-and-even-space-fit-the-stance-on-taste).
@@ -1470,7 +1542,7 @@ A round with the owner's approval of its cost first. The owner's budget for stag
   - [C6: Beats the strongest model alone](GOALS.md#c6-beats-the-strongest-model-alone)
   - [M3: Better every round](GOALS.md#m3-better-every-round)
 
-### CP7.5: Every kind of diagram
+### CP8.5: Every kind of diagram
 
 
 **Status:** ⬜
@@ -1495,7 +1567,7 @@ Diagrams with no container, diagrams that show what belongs together and who own
   - [B1: Iteration](GOALS.md#b1-iteration)
   - [M3: Better every round](GOALS.md#m3-better-every-round)
 
-### CP7.6: Size
+### CP8.6: Size
 
 
 **Status:** ⬜
@@ -1513,11 +1585,11 @@ A picture of about 50 nodes that a reader can follow.
 - **Do not hold the release**
   - [B2: Scale](GOALS.md#b2-scale)
 
-### CP7.7: Clean up
+### CP8.7: Clean up
 
 **Status:** ⬜
 
-Once the work of CP7: The hardest pictures is done, its code is made easy to keep and to extend, which is the only aim of a clean-up.
+Once the work of CP8: The hardest pictures is done, its code is made easy to keep and to extend, which is the only aim of a clean-up.
 
 **Tasks:**
 
@@ -1529,24 +1601,24 @@ Once the work of CP7: The hardest pictures is done, its code is made easy to kee
   - [R1: Stability](GOALS.md#r1-stability)
   - [R2: Mechanical defects](GOALS.md#r2-mechanical-defects)
 
-## CP8: Release 0.1.0
+## CP9: Release 0.1.0
 
 
 **Status:** ⬜
 
-Publish `grafical` on npm once [CP7.4: The MVP bar](#cp74-the-mvp-bar) is met. A recorded decision may recalibrate any target, and only the owner changes what the MVP bar holds.
+Publish `grafical` on npm once [CP8.4: The MVP bar](#cp84-the-mvp-bar) is met. A recorded decision may recalibrate any target, and only the owner changes what the MVP bar holds.
 
 **Exit criteria:**
 
 - **Sub-checkpoints**
-  - [CP8.1: The npm package](#cp81-the-npm-package) is met.
-  - [CP8.2: Clean up](#cp82-clean-up) is met.
+  - [CP9.1: The npm package](#cp91-the-npm-package) is met.
+  - [CP9.2: Clean up](#cp92-clean-up) is met.
 - **Do not hold the release**
   - [M1: Enough to say](GOALS.md#m1-enough-to-say)
   - [M2: Cache hit rate](GOALS.md#m2-cache-hit-rate)
   - [M4: Diff size](GOALS.md#m4-diff-size)
 
-### CP8.1: The npm package
+### CP9.1: The npm package
 
 
 **Status:** ⬜
@@ -1569,11 +1641,11 @@ Publish `grafical` on npm once [CP7.4: The MVP bar](#cp74-the-mvp-bar) is met. A
 
 **Exit criteria:** none yet.
 
-### CP8.2: Clean up
+### CP9.2: Clean up
 
 **Status:** ⬜
 
-Once the work of CP8: Release 0.1.0 is done, its code is made easy to keep and to extend, which is the only aim of a clean-up.
+Once the work of CP9: Release 0.1.0 is done, its code is made easy to keep and to extend, which is the only aim of a clean-up.
 
 **Tasks:**
 
@@ -1585,7 +1657,7 @@ Once the work of CP8: Release 0.1.0 is done, its code is made easy to keep and t
   - [R1: Stability](GOALS.md#r1-stability)
   - [R2: Mechanical defects](GOALS.md#r2-mechanical-defects)
 
-## CP9: Later
+## CP10: Later
 
 
 **Status:** ⬜
@@ -1594,7 +1666,7 @@ Features with no plan yet wait here, and one moves into a planned checkpoint whe
 
 **Exit criteria:** none, since nothing here is planned.
 
-### CP9.1: Diagram types
+### CP10.1: Diagram types
 
 
 **Status:** ⬜
@@ -1616,7 +1688,7 @@ Diagrams with a layout of their own.
 
 **Exit criteria:** none yet.
 
-### CP9.2: Import
+### CP10.2: Import
 
 
 **Status:** ⬜
@@ -1637,7 +1709,7 @@ A diagram started from an existing file.
 
 **Exit criteria:** none yet.
 
-### CP9.3: For teams
+### CP10.3: For teams
 
 
 **Status:** ⬜
@@ -1658,7 +1730,7 @@ What a team needs past one diagram in one repository.
 
 **Exit criteria:** none yet.
 
-### CP9.4: More combinations of operations
+### CP10.4: More combinations of operations
 
 
 **Status:** ⬜
@@ -1676,7 +1748,7 @@ The form is not decided with the owner yet, such as one operation for a common e
 
 **Exit criteria:** none yet.
 
-### CP9.5: Other outputs
+### CP10.5: Other outputs
 
 
 **Status:** ⬜
@@ -1695,12 +1767,12 @@ Outputs past SVG and PNG that the owner wants.
 
 **Exit criteria:** none yet.
 
-### CP9.6: Direction and views
+### CP10.6: Direction and views
 
 
 **Status:** ⬜
 
-A diagram that reads left to right, and other ways to read one diagram, which build on the nesting of [CP9.7: Deeper containers](#cp97-deeper-containers).
+A diagram that reads left to right, and other ways to read one diagram, which build on the nesting of [CP10.7: Deeper containers](#cp107-deeper-containers).
 
 **Tasks:**
 
@@ -1719,7 +1791,7 @@ A diagram that reads left to right, and other ways to read one diagram, which bu
 
 **Exit criteria:** none yet.
 
-### CP9.7: Deeper containers
+### CP10.7: Deeper containers
 
 **Status:** ⬜
 
@@ -1737,7 +1809,7 @@ Lanes that run both ways and groups nested five deep, once a real picture needs 
 
 **Exit criteria:** none yet.
 
-### CP9.8: Off the grid
+### CP10.8: Off the grid
 
 
 **Status:** ⬜
@@ -1755,7 +1827,8 @@ A router that works outside the layers and the gutters, which offsets down, lane
   - Related: decision 005 "Our own gap router".
 
 **Exit criteria:** none yet.
-### CP9.9: Magical
+
+### CP10.9: Magical
 
 **Status:** ⬜
 

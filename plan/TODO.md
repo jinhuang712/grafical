@@ -133,9 +133,9 @@
 - created: 2026-11-11
 - status: HALT
 - found: writing the sixteen points of a good picture, 2026-11-07 to 2026-11-09.
-- blocks: the task Taste and the sixteen points of CP7.4: The MVP bar.
+- blocks: the task Taste and the sixteen points of CP8.4: The MVP bar.
 - related: [098. A picture is judged by how it reads](../specs/decisions/098-a-picture-is-judged-by-how-it-reads.md)
-- next: take it up when CP7.4: The MVP bar starts.
+- next: take it up when CP8.4: The MVP bar starts.
 
 ### [P2][DISCUSSION] Whether three kinds of diagram stay out now that any kind is in
 
@@ -173,7 +173,7 @@
   - Building the schemas takes about 6 ms of a start, so building them only when a command needs them saves little.
 - created: 2026-11-12
 - found: checking how long a command takes to start, with the median of nine runs on one Mac, 2026-11-12.
-- next: the owner says which of the two the package takes when CP8.1: The npm package starts.
+- next: the owner says which of the two the package takes when CP9.1: The npm package starts.
 - related: [T2: Speed](GOALS.md#t2-speed)
 
 ### [P2][IDEA] An attribute of an object is declared once
@@ -186,7 +186,7 @@
   - It rewrites the fifteen files of `src/model/objects/`, and the type of an operation is inferred from them.
 - created: 2026-11-12
 - found: a review of the code, 2026-11-11 to 2026-11-12.
-- next: the owner says whether it comes before CP6.3: A tuned file form.
+- next: the owner says whether it comes before CP7.3: A tuned file form.
 - related: [133. One file for each sort of object in every part of the code](../specs/decisions/133-one-file-for-each-sort-of-object-in-every-part-of-the-code.md)
 
 ### [P2][IDEA] The model in memory holds objects as the file does
@@ -239,8 +239,8 @@
 - status: HALT
 - found: the rules for clean edges, 2026-11-07.
 - evidence: [false-line.png](evidence/false-line.png)
-- blocks: the task What clean edges leave open of CP3.2: Clean edges and labels.
-- next: take it up when CP3.2: Clean edges and labels starts.
+- blocks: the task What clean edges leave open of CP5.2: Clean edges and labels.
+- next: take it up when CP5.2: Clean edges and labels starts.
 
 ### [P2][DISCUSSION] Whether a person may drag on a canvas
 
@@ -251,7 +251,7 @@
   - A drag that only states facts such as moving a node to another layer as `node --move` does might keep "Places are facts".
 - created: 2026-11-11
 - status: HALT
-- found: the owner sorting the requirements before CP3.
+- found: the owner sorting the requirements before CP5: Layout.
 - next: the owner says whether the stance on who draws changes, before any design.
 
 ### [P2][DISCUSSION] Whether an SVG a model tunes by the pixel fits the philosophy
@@ -263,8 +263,8 @@
 - created: 2026-11-11
 - status: HALT
 - found: the owner asking for an SVG a model can tune.
-- blocks: the task An SVG a model can tune of CP9.5: Other outputs.
-- next: take it up when CP9.5: Other outputs starts.
+- blocks: the task An SVG a model can tune of CP10.5: Other outputs.
+- next: take it up when CP10.5: Other outputs starts.
 
 ### [P2][DISCUSSION] How fast one operation must be once a write lays out the diagram twice
 
@@ -279,5 +279,5 @@
 - updated: 2026-11-12
 - status: HALT
 - found: `pnpm bench speed` on the branch that built decision 108 against main: median 11.0 to 19.8 ms and worst 43.9 to 87.3 ms.
-- next: take it up when CP6.1: Speed starts, with options such as a target that counts both layouts or laying out the old diagram only when a warning could change.
+- next: take it up when CP7.1: Speed starts, with options such as a target that counts both layouts or laying out the old diagram only when a warning could change.
 - related: [T2: Speed](GOALS.md#t2-speed)
