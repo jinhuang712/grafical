@@ -118,3 +118,4 @@ Only decisions in force are kept, and git keeps the rest. A decision that anothe
 ## The code
 
 - [133. One file for each sort of object in every part of the code](133-one-file-for-each-sort-of-object-in-every-part-of-the-code.md) (2026-11-11)
+- [139. An attribute is declared once, and its order is its block's](139-an-attribute-is-declared-once-and-its-order-is-its-block-s.md) (2026-11-12)

@@ -1,0 +1,38 @@
+# 139. An attribute is declared once, and its order is its block's
+
+Decided: 2026-11-12
+
+## The problem
+
+One attribute of an object was written out in many places of the code. Seven stood in the object's own file: its type · its schema · its copy from a parsed file · the name its block may hold · the block as written · the block as read · the operation's field. Four more stood outside it. A new look or a new warning adds attributes, and each had to be written in all of them in step.
+
+The copies had drifted too. The diagram's schema, its copy and its operation each named the same attributes in an order of its own. So the problems of a file, the problems of a command and the keys of `show --json` each came in an order that nobody had chosen.
+
+## The choice
+
+The owner chose on 2026-11-12, after a try on the diagram and on a style.
+
+- An attribute that is one value is declared once, in a table of its sort of object.
+  - The table gives what can be given from it: the type · the schema · the copy · the file form · the operation's field.
+  - What only one attribute does stays code in one place, such as the check that a stylesheet exists.
+- The table's order is the order of the sort's block in the file ("The file is blocks of attributes, and a reference carries @").
+  - Every place that the table gives follows that order.
+- Each sort of object takes two steps.
+  - First its table, with every output the same as before.
+  - Then one order, and one way to say a default.
+  - The second step changes what a user sees, and the owner sees each such change as a list.
+
+## Not chosen
+
+- Each place keeps the order it had, named again beside the table.
+  - Built for the diagram on 2026-11-12: every output stayed the same, an attribute was named five times where it had been named seven, and three orders that nobody chose stayed.
+- A table that also holds what a command does with the attribute.
+  - That differs by attribute, and a table of code is no shorter than the code.
+- Every sort of object in one change.
+  - One sort to a commit lets each be compared with the outputs before it.
+
+## Consequences
+
+An attribute of a style is written once where it was written eight times, and one of the diagram's seven plain attributes twice where it was written seven times: its declaration and its place in the block. For those seven, several problems told at once and the keys of `show --json` come in the block's order since 2026-11-12, and nothing else a user sees changed.
+
+The diagram's other attributes are not in its table yet, so they keep their old place among the seven. Thirteen sorts of object still write each attribute out. So do the four places outside an object's file: what a command does · the difference as commands · a flag's help · `show`. The help's list of flags and the line of `show` keep the order they were written in until the owner says they follow the block too.

@@ -37,15 +37,11 @@ export function attributeFields<T extends Table>(
   };
 }
 
-/** Copies what a parsed object holds of the attributes named, in the order named. */
-export function copyAttributes<T extends Table>(
-  keys: readonly (keyof T & string)[],
-  from: object,
-  to: Held<T>,
-): void {
+/** Copies what a parsed object holds of a table's attributes, in the table's order. */
+export function copyAttributes<T extends Table>(t: T, from: object, to: Held<T>): void {
   const src = from as Record<string, unknown>;
   const dst = to as Record<string, unknown>;
-  for (const k of keys) if (src[k] !== undefined) dst[k] = src[k];
+  for (const k of Object.keys(t)) if (src[k] !== undefined) dst[k] = src[k];
 }
 
 /** The file's names of a table's attributes. */

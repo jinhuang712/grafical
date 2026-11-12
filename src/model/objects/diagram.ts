@@ -64,7 +64,10 @@ export interface DiagramTitle {
 export const SIZINGS = ["auto", "fixed"] as const;
 export type Sizing = (typeof SIZINGS)[number];
 
-/** The diagram's attributes that are one value each, in the order of its block. */
+/**
+ * The diagram's attributes that are one value each, in the order of its block, which is their order wherever they are
+ * told (specs/decisions, "An attribute is declared once, and its order is its block's").
+ */
 export const DIAGRAM_FIELDS = {
   /** One sentence under the title (specs/decisions, "Curation stays with the agent"). */
   subtitle: attribute({ value: text, write: quote }),
@@ -92,9 +95,7 @@ export const DIAGRAM_FIELDS = {
   }),
 };
 
-type Table = typeof DIAGRAM_FIELDS;
-
-export interface Diagram extends Own<"diagram">, Held<Table> {
+export interface Diagram extends Own<"diagram">, Held<typeof DIAGRAM_FIELDS> {
   /** The format version (DESIGNS.md, "What `grafical` cannot fully read, it refuses"). */
   grafical: number;
   title: string;
@@ -130,23 +131,14 @@ export interface Diagram extends Own<"diagram">, Held<Table> {
   edges: Edge[];
 }
 
-const FIELDS = attributeFields(DIAGRAM_FIELDS);
-
-// The order here is the order a file's problems are told in.
 export const diagramSchema = z.strictObject({
   grafical: z.number().int().min(1),
   title: text,
-  subtitle: FIELDS.subtitle,
-  caption: FIELDS.caption,
-  lines: FIELDS.lines,
+  ...attributeFields(DIAGRAM_FIELDS),
   titleAt: z
     .strictObject({ at: z.number().min(0).max(1), side: z.enum(["top", "bottom"]) })
     .optional(),
   sizing: z.enum(SIZINGS).optional(),
-  legendRun: FIELDS.legendRun,
-  legendPlace: FIELDS.legendPlace,
-  legendFrame: FIELDS.legendFrame,
-  stylesheet: FIELDS.stylesheet,
   ...ownFields("diagram"),
   style: styleNames,
   types: z.array(typeSchema).default([]),
@@ -173,11 +165,9 @@ export function build(p: Parsed): Diagram {
     layers: p.layers.map(buildLayer),
     edges: p.edges.map(buildEdge),
   };
-  // The order here is the order of the diagram's keys in `show --json`.
+  copyAttributes(DIAGRAM_FIELDS, p, d);
   if (p.sizing === "fixed") d.sizing = "fixed";
-  copyAttributes<Table>(["lines", "legendRun", "legendPlace", "legendFrame"], p, d);
   if (p.titleAt !== undefined) d.titleAt = p.titleAt;
-  copyAttributes<Table>(["stylesheet"], p, d);
   copyOwn("diagram", p, d);
   if (p.style !== undefined) d.style = [...p.style];
   if (p.types.length > 0) d.types = p.types.map(buildType);
@@ -186,7 +176,6 @@ export function build(p: Parsed): Diagram {
     const legend = buildLegend(p.legend);
     if (legend !== undefined) d.legend = legend;
   }
-  copyAttributes<Table>(["subtitle", "caption"], p, d);
   if (p.groups.length > 0) d.groups = p.groups.map(buildGroup);
   if (p.nodes.length > 0) d.nodes = p.nodes.map(buildNode);
   if (p.lanes.length > 0) d.lanes = p.lanes.map(buildLane);
@@ -261,23 +250,15 @@ export function readDiagramBlock(root: Block, out: Record<string, unknown>): voi
   styles(root, out);
 }
 
-const WORDS = attributeWords(DIAGRAM_FIELDS);
-
-/** The operations on the diagram, by name, as the command line takes them, in the order the help lists the flags. */
+/** The operations on the diagram, by name, as the command line takes them. */
 export const DIAGRAM_OPS = {
   "diagram.set": one({
     title: TEXT,
-    subtitle: WORDS.subtitle,
-    caption: WORDS.caption,
-    stylesheet: WORDS.stylesheet,
+    ...attributeWords(DIAGRAM_FIELDS),
     style: STYLE,
     sizing: resettable(z.enum(SIZINGS)),
-    lines: WORDS.lines,
     titleAt: resettable(z.number().min(0).max(1), true),
     titleSide: resettable(z.enum(["top", "bottom"])),
-    legendRun: WORDS.legendRun,
-    legendPlace: WORDS.legendPlace,
-    legendFrame: WORDS.legendFrame,
     ...ownWords("diagram"),
   }),
 };
