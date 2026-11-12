@@ -152,6 +152,9 @@ export const ownTable = <S extends OwnSort>(sort: S) =>
     [K in (typeof OWN_KEYS)[S][number]]: (typeof STYLE_TABLE)[K];
   };
 
+/** The object of its own sort whose look an object follows (specs/decisions, "`like` follows an object's look and nothing else"). */
+export const LIKE = attribute({ value: nodeId, write: ref });
+
 /** The styles an object marks, a later one over an earlier one, which the file writes as `@a @b`. */
 export const STYLE_MARKS = attribute({
   value: z.array(nodeId).min(1),

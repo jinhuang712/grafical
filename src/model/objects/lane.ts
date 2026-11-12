@@ -3,35 +3,47 @@
 
 import { z } from "zod";
 import type { OpError } from "../../errors.ts";
-import { nodeId, styleNames, text } from "../fields.ts";
-import { type Read, styles, take } from "../file/read.ts";
-import { block, marks, opt } from "../file/write.ts";
+import {
+  attributeFields,
+  attributeNames,
+  attributeWords,
+  copyAttributes,
+  type Held,
+  takeAttributes,
+  writeAttributes,
+} from "../attribute.ts";
+import { nodeId, text } from "../fields.ts";
+import type { Read } from "../file/read.ts";
+import { block } from "../file/write.ts";
 import { closest } from "../suggest.ts";
-import { ID, LIKE_NODE, many, PLACE, STYLE, TEXT } from "../words.ts";
+import { ID, many, PLACE, TEXT } from "../words.ts";
 import type { Diagram } from "./diagram.ts";
 import { inGroup } from "./group.ts";
 import type { LabelAlign } from "./label.ts";
 import { along, LABEL_ALIGNS, named } from "./label.ts";
 import type { Layer } from "./layer.ts";
-import type { Own } from "./style.ts";
-import { copyOwn, own, ownAttrs, ownFields, ownWords, takeOwn } from "./style.ts";
+import { LIKE, ownTable, STYLE_MARKS } from "./style.ts";
+
+/** The lane's attributes after its id, its label and its label's place, in the order of its block (specs/decisions, "An attribute is declared once, and its order is its block's"). */
+const LANE_FIELDS = {
+  ...ownTable("lane"),
+  like: LIKE,
+  /** The styles it marks. */
+  style: STYLE_MARKS,
+};
 
 /**
  * A lane: a labelled band that names who owns what (specs/decisions, "Lanes run one way"). Its members name
  * it: layers, when lanes run as layers, or nodes, when lanes run as columns. All
  * lanes of a diagram run one way.
  */
-export interface Lane extends Own<"lane"> {
+export interface Lane extends Held<typeof LANE_FIELDS> {
   id: string;
   label: string;
   /** Where its label sits, from 0 to 1 along its head (specs/decisions, "A region's label sits at a fraction of a side"). */
   labelAt?: number;
   /** Absent: left in a lane of layers and centred in a lane of columns. */
   labelAlign?: LabelAlign;
-  /** The object of its own sort whose look it follows (specs/decisions, "`like` follows an object's look and nothing else"). */
-  like?: string;
-  /** The styles it marks. */
-  style?: string[];
 }
 
 export const laneSchema = z.strictObject({
@@ -39,9 +51,7 @@ export const laneSchema = z.strictObject({
   label: text,
   labelAt: z.number().min(0).max(1).optional(),
   labelAlign: z.enum(LABEL_ALIGNS).optional(),
-  ...ownFields("lane"),
-  like: nodeId.optional(),
-  style: styleNames,
+  ...attributeFields(LANE_FIELDS),
 });
 
 /** A lane of a parsed file, as the model holds it. */
@@ -52,9 +62,7 @@ export function buildLane(x: z.output<typeof laneSchema>): Lane {
     ...(x.labelAlign === undefined ? {} : { labelAlign: x.labelAlign }),
     ...(x.labelAt === undefined ? {} : { labelAt: x.labelAt }),
   };
-  copyOwn("lane", x, lane);
-  if (x.like !== undefined) lane.like = x.like;
-  if (x.style !== undefined) lane.style = [...x.style];
+  copyAttributes(LANE_FIELDS, x, lane);
   return lane;
 }
 
@@ -208,20 +216,16 @@ function groupsAcross(d: Diagram, index: number): OpError[] {
   return errors;
 }
 
-export const LANE_ATTRS = ["like", "style", ...ownAttrs("lane")];
+export const LANE_ATTRS = attributeNames(LANE_FIELDS);
 
 export function writeLanes(d: Diagram): string[] {
-  return (d.lanes ?? []).map((l) =>
-    block("lane", l.id, [...own("lane", l), ["like", opt(l.like)], ["style", marks(l.style)]]),
-  );
+  return (d.lanes ?? []).map((l) => block("lane", l.id, writeAttributes(LANE_FIELDS, l)));
 }
 
 export function readLanes(r: Read): Record<string, unknown>[] {
   return r.of("lane").map((b) => {
     const o: Record<string, unknown> = { id: b.id };
-    take(b, { like: "like" }, o);
-    takeOwn(b, "lane", o);
-    styles(b, o);
+    takeAttributes(b, LANE_FIELDS, o);
     named(r, b.id as string, o);
     along(r, b.id as string, o);
     return o;
@@ -230,7 +234,7 @@ export function readLanes(r: Read): Record<string, unknown>[] {
 
 /** The operations on a lane, by name, as the command line takes them. */
 export const LANE_OPS = {
-  "lane.set": many(ID, { label: TEXT, style: STYLE, like: LIKE_NODE, ...ownWords("lane") }),
+  "lane.set": many(ID, { label: TEXT, ...attributeWords(LANE_FIELDS) }),
   "lane.move": many(ID, PLACE),
   "lane.remove": many(ID, {}),
 };
