@@ -84,6 +84,25 @@
 - next: the owner says whether such an ID is refused or the blocks of labels and orders lose their IDs.
 - related: [086. The file is blocks of attributes, and a reference carries @](../specs/decisions/086-the-file-is-blocks-of-attributes-and-a-reference-carries.md)
 
+### [P2][ISSUE] The rules for a commit are held by no check the repository carries
+
+- description:
+  - A commit's subject is to take the form `<type>(<scope>): <subject>` in at most 72 characters, with no agent attribution and the noreply address.
+  - The hooks of the owner's machine live in a folder that git does not track, so a new clone has none.
+  - What those hooks check is not known.
+  - 112 commits of 2026-11-11 carry a `Claude-Session` line, six days after the rule against session links came on 2026-11-05.
+  - 76 subjects are longer than 72 characters, 13 of them from 2026-11-12.
+  - All 892 commits carry the noreply address.
+  - The 112 commits are not pushed yet, and rewriting them would rewrite `main` while other windows commit to it.
+- created: 2026-11-12
+- status: OPEN
+- found: asking whether the private hooks should move into the repository, 2026-11-12.
+- next: the owner picks one way.
+  - A check in the repository for the form · the length · attribution · the address, which the private hook calls.
+  - The same check, with the private hooks read and changed by an agent.
+  - The rules in the handbook alone.
+- related: [CONTRIBUTING.md](../CONTRIBUTING.md#commit-messages)
+
 ### [P2][DISCUSSION] Which of the router's repeated tries go
 
 - description:
