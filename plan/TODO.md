@@ -46,6 +46,18 @@
   - The rules in the handbook alone.
 - related: [CONTRIBUTING.md](../CONTRIBUTING.md#commit-messages)
 
+### [P2][ISSUE] `compact` marked on a node gives it more room
+
+- description:
+  - `compact` sets every margin to 24 px, where the default stylesheet gives a diagram 32 px.
+  - A node's margins are 0 unless set, so `compact` marked on a node adds 24 px on every side.
+  - The name says less room, and the node gets more.
+- created: 2026-11-12
+- status: OPEN
+- found: reading what the built-in styles set, 2026-11-12.
+- next: the owner says whether `compact` sets no margin on a node or keeps the meaning a margin has on every object.
+- related: [111. An attribute means the same on every object it fits](../specs/decisions/111-an-attribute-means-the-same-on-every-object-it-fits.md)
+
 ### [P2][DISCUSSION] Which of the router's repeated tries go
 
 - description:
