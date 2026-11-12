@@ -2,11 +2,13 @@
 // under the start of its label's text, which stands off the edge past it. The router
 // gives the slot room for both, as it does for any label, and keeps the badge's end of
 // the slot over a straight part of the edge. A badge that the slot still leaves
-// touching something slides along its edge to the nearest clear place.
+// touching something slides along its edge to the nearest clear place. Where none is
+// clear and one other edge's label alone stands in the way, that label slides along its run.
 
-import { type Segment, segmentsOf, toBorder, toRect, toSegment } from "../../geometry.ts";
-import type { Point, Rect, SceneBadge, SceneEdge } from "../../scene.ts";
+import { inset, type Segment, segmentsOf, toBorder, toRect, toSegment } from "../../geometry.ts";
+import type { PlacedText, Point, Rect, SceneBadge, SceneEdge } from "../../scene.ts";
 import { ROUTE, STEP } from "../../theme/geometry.ts";
+import { alongRun, overlaps, segmentHits } from "../compose.ts";
 
 /** The square a badge takes. */
 export function badgeRect(b: SceneBadge): Rect {
@@ -209,6 +211,11 @@ export interface BadgeRoom {
   borders: { id: string; rect: Rect }[];
   heads: (e: SceneEdge) => Heads;
   inside: (e: SceneEdge) => Inside;
+  /**
+   * Whether an edge's label may stand at r as far as all but edges, labels and badges go:
+   * off nodes, bars and text, wholly inside or outside each group, band and lane, out of a wall.
+   */
+  label: (r: Rect) => boolean;
 }
 
 /** Step between the places a badge tries along its edge. */
@@ -218,7 +225,9 @@ const PAIR = 40;
 
 /**
  * Moves each badge that touches something along its own edge, to the clear place
- * nearest to where its label's slot put it. A badge with no clear place stays.
+ * nearest to where its label's slot put it. Where no place is clear and the label of
+ * one other edge alone is in the way, that label slides along its run to the nearest
+ * place clear of the badge, and the badge takes the place. A badge with no clear place stays.
  */
 export function settleBadges(edges: SceneEdge[], room: BadgeRoom): void {
   const free = (e: SceneEdge, c: Point, r: number): boolean => {
@@ -331,17 +340,55 @@ export function settleBadges(edges: SceneEdge[], room: BadgeRoom): void {
       if (pair) break;
     }
   }
+
+  // Where a label stands clear: of the room, of every edge but its own run, of the other
+  // labels and of every badge, its own edge's p among them.
+  const labelFree = (o: SceneEdge, r: Rect, e: SceneEdge, p: Point): boolean => {
+    const wide = inset(r, -ROUTE.labelClear);
+    if (!room.label(r)) return false;
+    const badges = edges.flatMap((x) => (x === e || x.step === undefined ? [] : [x.step]));
+    if (badges.some((c) => toRect(c, r) < c.r + STEP.clear)) return false;
+    if (toRect(p, r) < STEP.r + STEP.clear) return false;
+    for (const x of edges) {
+      if (x !== o && x.label !== undefined && overlaps(wide, x.label.bbox)) return false;
+      const runs = segmentsOf(x.points);
+      // Its own edge passes through it, along the run it slides on.
+      const others = x === o ? runs.filter((s) => !segmentHits(s.a, s.b, r)) : runs;
+      if (others.some((s) => segmentHits(s.a, s.b, wide))) return false;
+    }
+    return true;
+  };
+  for (const e of stuck) {
+    const b = e.step;
+    if (b === undefined || free(e, b, b.r)) continue;
+    for (const p of spotsOf(e, b)) {
+      const by = edges.filter(
+        (o) => o !== e && o.label !== undefined && toRect(p, o.label.bbox) < b.r + STEP.clear,
+      );
+      const o = by[0];
+      // A label that carries a badge of its own stays by it.
+      if (by.length !== 1 || o?.label === undefined || o.step !== undefined) continue;
+      const was = o.label;
+      const to = alongRun(o.points, was.bbox, (r) => labelFree(o, r, e, p));
+      if (to === undefined) continue;
+      o.label = shifted(was, to.x - was.bbox.x, to.y - was.bbox.y);
+      if (free(e, p, b.r)) {
+        put(e, b, p);
+        break;
+      }
+      o.label = was;
+    }
+  }
+}
+
+function shifted(t: PlacedText, dx: number, dy: number): PlacedText {
+  return {
+    role: t.role,
+    runs: t.runs.map((r) => ({ ...r, x: r.x + dx, y: r.y + dy })),
+    bbox: { ...t.bbox, x: t.bbox.x + dx, y: t.bbox.y + dy },
+  };
 }
 
 function moved(b: SceneBadge, dx: number, dy: number): SceneBadge {
-  return {
-    x: b.x + dx,
-    y: b.y + dy,
-    r: b.r,
-    label: {
-      role: b.label.role,
-      runs: b.label.runs.map((r) => ({ ...r, x: r.x + dx, y: r.y + dy })),
-      bbox: { ...b.label.bbox, x: b.label.bbox.x + dx, y: b.label.bbox.y + dy },
-    },
-  };
+  return { x: b.x + dx, y: b.y + dy, r: b.r, label: shifted(b.label, dx, dy) };
 }

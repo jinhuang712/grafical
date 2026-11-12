@@ -75,7 +75,7 @@ An edge that runs straight across the gap between two neighbours carries its lab
 
 A numbered edge's badge is a ring 18 px across, centred on the run under the start of the label's text, or under its end when the start is off the run. The badge widens the label's seat by 9 px and deepens it by 7 px, so the text stands 7 px further off the edge. Beside a vertical edge, the badge sits on the edge level with the text, which stands 13 px away. A numbered edge with no label gets a seat 18 by 5 px.
 
-Once every label has its seat, a badge that still touches something slides along its own edge, in 2 px steps, to the nearest place with 2 px of room. It keeps clear of nodes, text, walls, labels, other badges, other edges, its own arrowheads, and every border except those of its own ends. Two badges that leave each other no place try their first 40 places together. A badge that still touches something is the engine's defect `step-collision`.
+Once every label has its seat, a badge that still touches something slides along its own edge, in 2 px steps, to the nearest place with 2 px of room. It keeps clear of nodes, text, walls, labels, other badges, other edges, its own arrowheads, and every border except those of its own ends. Two badges that leave each other no place try their first 40 places together. Where a badge still has no place and the label of one other edge alone stands in the way, that label slides along its own run, in 4 px steps, to the nearest place clear of the badge as a label keeps clear, and the badge takes the place it leaves; a label whose edge has a badge of its own stays. A badge that still touches something is the engine's defect `step-collision`.
 
 ## Group titles
 

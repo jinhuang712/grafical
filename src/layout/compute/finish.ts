@@ -1,5 +1,6 @@
+import { inset, rectInside } from "../../geometry.ts";
 import type { Point, Rect, Scene, SceneWall } from "../../scene.ts";
-import { FRAME, STEP, WALL } from "../../theme/geometry.ts";
+import { FRAME, ROUTE, STEP, WALL } from "../../theme/geometry.ts";
 import { hasHead, strokeLook } from "../../theme/paint.ts";
 import { DEFAULT_THEME } from "../../theme/themes.ts";
 import { overlaps, roundScene, segmentHits } from "../compose.ts";
@@ -12,7 +13,6 @@ import type { edges } from "./edges.ts";
 /** The walls and the notes. */
 export function walls(c: ReturnType<typeof edges>) {
   const {
-    theme,
     T,
     d,
     sp,
@@ -39,8 +39,6 @@ export function walls(c: ReturnType<typeof edges>) {
     sceneHeadings,
     factsById,
     sceneNodes,
-    captions,
-    insideOf,
     sceneEdges,
     m,
     withText,
@@ -185,25 +183,7 @@ export function walls(c: ReturnType<typeof edges>) {
   }
 
   // A badge its label's slot left touching something slides along its edge (specs/decisions, "Step badges ride the edge").
-  if (withText) {
-    settleBadges(sceneEdges, {
-      solid: [
-        ...sceneNodes.flatMap((n) => [n.rect, ...(n.marks ?? []).map((x) => x.rect)]),
-        ...captions,
-        ...sceneWalls.flatMap((x) => (x.label ? [x.label.bbox] : [])),
-      ],
-      lines: sceneWalls.flatMap((x) => (x.line ? [{ a: x.line.a, b: x.line.b }] : [])),
-      borders: [
-        ...sceneGroups.map((g) => ({ id: g.id, rect: g.rect })),
-        ...sceneBands.map((b) => ({ id: b.id, rect: b.rect })),
-      ],
-      heads: (e) => {
-        const head = strokeLook(e.width, theme.paint).arrow.length;
-        return { start: e.both === true ? head : 0, end: hasHead(e.kind) ? head : 0 };
-      },
-      inside: (e) => insideOf(e.id),
-    });
-  }
+  if (withText) settle(c, sceneWalls);
 
   // Notes (specs/decisions, "Notes as callouts or footnotes"): a card beside its target, or a footnote where the agent says so.
   const placedNotes = withText
@@ -216,6 +196,8 @@ export function walls(c: ReturnType<typeof edges>) {
           edges: sceneEdges,
           solid: [
             ...labelRects,
+            // A label a badge moved stands where it now is.
+            ...sceneEdges.flatMap((e) => (e.label === undefined ? [] : [e.label.bbox])),
             // A note's dotted line meets its edge, but keeps off the edge's badge.
             ...sceneEdges.flatMap((e) =>
               e.step === undefined ? [] : [badgeRect({ ...e.step, r: e.step.r + STEP.clear })],
@@ -247,6 +229,41 @@ export function walls(c: ReturnType<typeof edges>) {
     : [];
 
   return { ...c, sceneWalls, placedNotes };
+}
+
+/** Settles the badges among what is drawn, walls and all. */
+function settle(c: ReturnType<typeof edges>, sceneWalls: SceneWall[]): void {
+  const { theme, sceneNodes, captions, sceneGroups, sceneBands, sceneLanes, solid } = c;
+  settleBadges(c.sceneEdges, {
+    solid: [
+      ...sceneNodes.flatMap((n) => [n.rect, ...(n.marks ?? []).map((x) => x.rect)]),
+      ...captions,
+      ...sceneWalls.flatMap((x) => (x.label ? [x.label.bbox] : [])),
+    ],
+    lines: sceneWalls.flatMap((x) => (x.line ? [{ a: x.line.a, b: x.line.b }] : [])),
+    borders: [
+      ...sceneGroups.map((g) => ({ id: g.id, rect: g.rect })),
+      ...sceneBands.map((b) => ({ id: b.id, rect: b.rect })),
+    ],
+    heads: (e) => {
+      const head = strokeLook(e.width, theme.paint).arrow.length;
+      return { start: e.both === true ? head : 0, end: hasHead(e.kind) ? head : 0 };
+    },
+    inside: (e) => c.insideOf(e.id),
+    // As an edge's label keeps clear when it moves along its edge: off what is solid, and
+    // wholly inside or outside each group, band and lane.
+    label: (r) => {
+      const wide = inset(r, -ROUTE.labelClear);
+      const off = [
+        ...solid,
+        ...sceneNodes.flatMap((n) => (n.marks ?? []).map((x) => x.rect)),
+        ...sceneWalls.flatMap((x) => [x.rect, ...(x.label ? [x.label.bbox] : [])]),
+      ];
+      if (off.some((s) => overlaps(wide, s))) return false;
+      const areas = [...sceneGroups, ...sceneBands, ...sceneLanes].map((x) => x.rect);
+      return areas.every((b) => !overlaps(wide, b) || rectInside(wide, b));
+    },
+  });
 }
 
 /** The scene, made whole. */

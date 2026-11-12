@@ -235,16 +235,63 @@ export function ontoEdge(
     const lo = Math.min(down ? a.y : a.x, down ? b.y : b.x) + pad;
     const hi = Math.max(down ? a.y : a.x, down ? b.y : b.x) - pad - size;
     if (hi < lo) continue;
-    const mid = (lo + hi) / 2;
-    for (let d = 0; d <= (hi - lo) / 2 + 1e-9; d += 4) {
-      for (const p of d > 0 ? [mid - d, mid + d] : [mid]) {
-        const r = down ? { ...at, x: a.x - at.w / 2, y: p } : { ...at, x: p, y: a.y - at.h / 2 };
-        const others = runs.filter((o) => o.a !== a);
-        if (others.every((o) => !segmentHits(o.a, o.b, r)) && free(r)) return r;
-      }
-    }
+    const others = runs.filter((o) => o.a !== a);
+    const found = nearestAlong(lo, hi, (lo + hi) / 2, (p) => {
+      const r = down ? { ...at, x: a.x - at.w / 2, y: p } : { ...at, x: p, y: a.y - at.h / 2 };
+      return others.every((o) => !segmentHits(o.a, o.b, r)) && free(r) ? r : undefined;
+    });
+    if (found !== undefined) return found;
   }
   return at;
+}
+
+/**
+ * The first place `take` accepts along lo..hi, from `from` outward in 4 px steps, the
+ * nearer side first: where a label moves along its run.
+ */
+export function nearestAlong<T>(
+  lo: number,
+  hi: number,
+  from: number,
+  take: (p: number) => T | undefined,
+): T | undefined {
+  for (let d = 0; d <= Math.max(from - lo, hi - from) + 1e-9; d += 4) {
+    for (const p of d > 0 ? [from - d, from + d] : [from]) {
+      if (p < lo - 1e-9 || p > hi + 1e-9) continue;
+      const got = take(p);
+      if (got !== undefined) return got;
+    }
+  }
+  return undefined;
+}
+
+/**
+ * The places along the run an edge's label sits on, clear of the run's ends as `ontoEdge`
+ * keeps them, nearest first, the first `free` accepts; undefined for a label off its edge.
+ */
+export function alongRun(points: Point[], at: Rect, free: (r: Rect) => boolean): Rect | undefined {
+  const cx = at.x + at.w / 2;
+  const cy = at.y + at.h / 2;
+  for (let i = 1; i < points.length; i++) {
+    const a = points[i - 1] as Point;
+    const b = points[i] as Point;
+    const down = a.x === b.x;
+    if (!down && a.y !== b.y) continue;
+    const [c, along] = down ? [cx, cy] : [cy, cx];
+    const [p, q] = down ? [a.y, b.y] : [a.x, b.x];
+    if (Math.abs((down ? a.x : a.y) - c) > 1 || along < Math.min(p, q) || along > Math.max(p, q))
+      continue;
+    const pad = down ? ROUTE.onArrow : ON_CLEAR;
+    const size = down ? at.h : at.w;
+    const lo = Math.min(p, q) + pad;
+    const hi = Math.max(p, q) - pad - size;
+    if (hi < lo) return undefined;
+    return nearestAlong(lo, hi, down ? at.y : at.x, (v) => {
+      const r = down ? { ...at, y: v } : { ...at, x: v };
+      return free(r) ? r : undefined;
+    });
+  }
+  return undefined;
 }
 
 export const empty = (role: PlacedText["role"], x: number, y: number): PlacedText => ({
