@@ -54,7 +54,7 @@ export function shapeOf(kind: NodeKind): ShapeDef {
   return SHAPES[KIND_SHAPE[kind]];
 }
 
-/** A state machine's start and end are dots, and a choice a small diamond: one size, and their label is not drawn (specs/decisions, "Every layered diagram type", "A choice is a small diamond"). */
+/** A state machine's start and end are dots, and a choice a small diamond: one size, and their label is not drawn (specs/decisions, "Every layered diagram type"; FEATURES.md, "Types and shapes"). */
 export function isDot(kind: NodeKind): boolean {
   return shapeOf(kind).dot;
 }

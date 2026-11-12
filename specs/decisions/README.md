@@ -52,7 +52,6 @@ Only decisions in force are kept, and git keeps the rest. A decision that anothe
 - [038. A layer with no node as one bar](038-a-layer-with-no-node-as-one-bar.md) (2026-10-16)
 - [020. Every layered diagram type](020-every-layered-diagram-type.md) (2026-10-12)
 - [049. An optional type sets the diagram's space](049-an-optional-type-sets-the-diagram-s-space.md) (2026-10-19)
-- [052. A choice is a small diamond](052-a-choice-is-a-small-diamond.md) (2026-10-30)
 
 ## Edges
 

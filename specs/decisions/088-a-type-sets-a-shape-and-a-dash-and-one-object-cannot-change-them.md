@@ -18,6 +18,8 @@ A node's shape came with its built-in type, so an agent that wanted one look had
 
 - A shape on one node.
   - A reader could no longer trust a shape.
+- A shape that follows what a node holds, such as a `decision` that shrinks when its label is empty.
+  - The agent could not tell from the file which shape it would get, so the small diamond is a type of its own: `choice`.
 - A dash any edge or any group may set.
   - A dash says what a line means, and a reader trusts it.
 - A switch for a dashed frame.

@@ -124,7 +124,7 @@ export const stepNodeSchema = nodeSchema.omit({ align: true, lane: true, column:
   right: steps.optional(),
 });
 
-/** The kinds with one size: a state machine's dots and a choice (specs/decisions, "A choice is a small diamond"). */
+/** The kinds with one size: a state machine's dots and a choice (FEATURES.md, "Types and shapes"). */
 export const FIXED_SIZE = new Set<string>(["initial", "final", "choice"]);
 
 /**

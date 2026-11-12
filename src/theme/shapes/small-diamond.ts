@@ -1,11 +1,10 @@
-// A small diamond: a choice, one size, as wide as it is high, and no label drawn (specs/decisions, "A choice is a small
-// diamond").
+// A small diamond: a choice, one size, as wide as it is high, and no label drawn (FEATURES.md, "Types and shapes").
 
 import { lineRoom, textInside, textTop } from "./common.ts";
 import { diamondDraw, diamondMeet, diamondSample } from "./diamond.ts";
 import type { ShapeDef } from "./types.ts";
 
-/** The one size of a choice, a small diamond with no label (specs/decisions, "A choice is a small diamond"). */
+/** The one size of a choice, a small diamond with no label (FEATURES.md, "Types and shapes"). */
 export const CHOICE = 28;
 
 export const smallDiamond: ShapeDef = {

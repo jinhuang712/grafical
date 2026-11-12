@@ -57,8 +57,8 @@ A node is a part of the system: a service, a store, a queue, a person or a step.
   - [014. Nodes sized to their text](../specs/decisions/014-nodes-sized-to-their-text.md)
   - [020. Every layered diagram type](../specs/decisions/020-every-layered-diagram-type.md)
   - [025. Marks of any kind](../specs/decisions/025-marks-of-any-kind.md)
-  - [052. A choice is a small diamond](../specs/decisions/052-a-choice-is-a-small-diamond.md)
   - [077. An edge meets a diamond at a corner](../specs/decisions/077-an-edge-meets-a-diamond-at-a-corner.md)
+  - [088. A type sets a shape and a dash, and one object cannot change them](../specs/decisions/088-a-type-sets-a-shape-and-a-dash-and-one-object-cannot-change-them.md)
   - [109. Every attribute of a style may be set on the object itself](../specs/decisions/109-every-attribute-of-a-style-may-be-set-on-the-object-itself.md)
   - [118. An edge that meets a corner mark refuses the write](../specs/decisions/118-an-edge-that-meets-a-corner-mark-refuses-the-write.md)
 
