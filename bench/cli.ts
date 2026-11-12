@@ -77,7 +77,7 @@ function main(argv: string[]): void {
       }
       if (!args.includes("--approved")) {
         console.error(
-          'Real runs cost money and the owner approves them (AGENTS.md, "Benchmark rounds").\n' +
+          'Real runs cost money and the owner approves them (CONTRIBUTING.md, "Benchmark rounds").\n' +
             "Use --dry-run to see the plan, or --approved once the owner has approved the total.",
         );
         process.exit(2);
@@ -187,7 +187,7 @@ function main(argv: string[]): void {
       }
       if (!args.includes("--approved")) {
         console.error(
-          'Real runs cost money and the owner approves them (AGENTS.md, "Benchmark rounds").\n' +
+          'Real runs cost money and the owner approves them (CONTRIBUTING.md, "Benchmark rounds").\n' +
             "Use --dry-run to see the plan, or --approved once the owner has approved the total.",
         );
         process.exit(2);

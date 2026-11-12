@@ -111,7 +111,8 @@ agent ──────command───────> command line ──records
 - [GLOSSARY.md](GLOSSARY.md): one name for each thing.
 - [INSTALL.md](INSTALL.md): how to install, update and remove it.
 - [CHANGELOG.md](CHANGELOG.md): what changed in each release.
-- [AGENTS.md](AGENTS.md): how agents develop in this repository.
+- [AGENTS.md](AGENTS.md): what an agent must know before it acts here.
+- [CONTRIBUTING.md](CONTRIBUTING.md): how a change is made and checked.
 
 ## License
 

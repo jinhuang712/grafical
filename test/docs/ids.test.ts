@@ -1,4 +1,4 @@
-// An ID is always written with its name (AGENTS.md, "Rules for the documents"), so that a reader need not look it
+// An ID is always written with its name (CONTRIBUTING.md, "The documents"), so that a reader need not look it
 // up and a renumbered ID is seen in every mention. This test fails on a checkpoint, a feature or a goal that prose
 // names by its ID alone or under a name it does not have. `C4` is left out, since it also names a kind of diagram.
 

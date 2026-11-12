@@ -11,7 +11,7 @@ export const GENERATED_MARK =
 
 const EXPECTATION_STUB = `## Expectation
 
-Written before the round runs (AGENTS.md, "Benchmark rounds"): what is expected, and which decision the outcome drives.
+Written before the round runs (CONTRIBUTING.md, "Benchmark rounds"): what is expected, and which decision the outcome drives.
 
 TODO`;
 

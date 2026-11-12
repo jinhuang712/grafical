@@ -9,7 +9,7 @@ export const ROOT = join(import.meta.dirname, "..", "..");
 
 /**
  * Every document that is tracked, by its path from the root. `bench/` is left out: its prompts and briefs are what
- * agents are given, and its results are records (AGENTS.md, "Rules for the documents").
+ * agents are given, and its results are records (CONTRIBUTING.md, "The documents").
  */
 export function documents(): string[] {
   return execFileSync("git", ["ls-files", "*.md"], { cwd: ROOT, encoding: "utf8" })

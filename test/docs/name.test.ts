@@ -1,5 +1,5 @@
 // A document writes the tool's name as `grafical`, in a heading too, so that it stands apart from the words around
-// it (AGENTS.md, "Rules for the documents"). This test fails on a bare name in prose. A code block, inline code, a
+// it (CONTRIBUTING.md, "The documents"). This test fails on a bare name in prose. A code block, inline code, a
 // link's target, an image's alt text, a URL, a path and the `.grafical` file keep their own form.
 
 import { describe, expect, it } from "vitest";

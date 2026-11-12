@@ -1,4 +1,4 @@
-// A link from one document to another names a file and often a heading in it (AGENTS.md, "Rules for the documents"):
+// A link from one document to another names a file and often a heading in it (CONTRIBUTING.md, "The documents"):
 // an ID that is renumbered or a heading that is renamed changes in every link. This test fails on a link whose file
 // is gone or whose heading is no heading of that file.
 

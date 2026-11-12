@@ -1,0 +1,201 @@
+# Contributing
+
+How a change is made in this repository, by a person or by an agent.
+
+## Before you start
+
+The owner decides what `grafical` is, so a change to what it can do starts with the owner. [DESIGNS.md](DESIGNS.md) holds the commitments every change must meet, and a change meets this bar too:
+
+- The repository builds and its tests pass after every commit.
+- One intent per commit.
+  - If the subject needs "and", split it.
+- No abstraction without a second caller.
+- No option without a second value.
+- Do not refactor unrelated code in passing.
+  - Note it and change it in its own step.
+- A function in `src/` holds at most 150 lines of code, which `pnpm lint` checks.
+  - `biome.json` gives each file with a longer function that function's length as its limit.
+  - A limit there only goes down.
+- A runtime dependency is under one of these licenses: MIT · ISC · BSD · MPL-2.0.
+  - `test/docs/licenses.test.ts` checks every installed one.
+  - The fonts are under the SIL Open Font License.
+  - The Twemoji graphics are CC-BY 4.0, which asks for attribution.
+  - LGPL, GPL and EPL libraries are out.
+  - So `libavoid-js` and `elkjs` are out.
+
+## Set up
+
+- Node 24 or later with pnpm.
+  - The toolchain is in `package.json`.
+- macOS is the main development machine.
+  - CI runs on macOS and Linux because output must match on both.
+
+| Command | Does |
+|---|---|
+| `pnpm install` | installs the dependencies |
+| `pnpm typecheck` | type-checks with `tsc --noEmit` |
+| `pnpm lint` | lints and checks the format with Biome |
+| `pnpm test` | runs every test but the fuzz test |
+| `pnpm fuzz` | runs the fuzz test in `test/fuzz/` |
+| `pnpm bench <name>` | runs one part of the benchmark harness |
+
+CI runs `pnpm fuzz` after `pnpm test` so that the other tests report first.
+
+The parts of `pnpm bench`:
+
+- The parts that run agents cost money: `baseline` · `chain` · `report` · `smoke` · `stage1`.
+  - `report`, `smoke` and `stage1` need `--approved`.
+- `report` has one clean session draw one picture and write its report beside it.
+- `gallery` builds the owner's blind rating page of a round.
+- `geometry` checks every picture of a round for mechanical defects.
+- `routes` lays out every routing case in `bench/routes/` and compares it with its saved baseline.
+- `speed` times one operation and one command.
+- `lines` measures a round's lines and how often the agent tried a command with `--try`.
+- `reflections` prints the report each agent writes after its chain.
+- `summary` turns a round's runs into its results file in `bench/results/`.
+- `diff <ref>` lays out every fixture and fuzz seed with the engine at `<ref>` and with the working tree.
+  - It prints key=value records of what changed: bends · crossings · sizes · defects.
+  - The fuzz generator shortens or drops a label with no place, so the fuzz seeds show `label-blocked` near 0 whatever an engine does.
+    - Its `fitted` record counts those labels for each engine by sort, which is the number to quote for labels.
+  - `--seeds <n>` sets the number of fuzz seeds, 2000 by default.
+  - `--render <dir>` writes the PNGs before and after.
+  - Quote its numbers in an engine commit message.
+
+A command added to `package.json` gets a row here in the same change.
+
+## Make a change
+
+1. Change code, a fixture or a benchmark brief.
+2. Render the affected fixture and look at the PNG.
+   - A passing test does not show what the picture looks like.
+3. Run the checks: `pnpm typecheck` · `pnpm lint` · `pnpm test` · `pnpm fuzz`.
+4. Read your own diff before reporting.
+
+### The documents
+
+These rules hold for every document, and `pnpm test test/docs` runs the tests named under them:
+
+- An item another document points to carries an ID that follows the structure.
+  - A new item gets a new number.
+  - When the structure changes, its items are renumbered.
+  - A renumbered ID changes in every link and mention in the same change.
+  - `test/docs/links.test.ts` checks that every link names a file and a heading that exist.
+  - An ID is always written with its name.
+  - `test/docs/ids.test.ts` checks every mention of a checkpoint, a feature and a goal.
+- A feature has one name and one line of words in `FEATURES.md`, in its own file and in the roadmap.
+  - `test/docs/features.test.ts` checks them, and that a feature not yet built has a checkpoint.
+- Code and documents cite an item by its name, such as `GOALS.md, "Speed"`.
+  - `test/docs/citations.test.ts` checks that the name exists.
+  - A decision cites only other decisions.
+- A status mark sits on a `Status:` line and never in a heading.
+- The roadmap's summary states each checkpoint and task as its section does.
+  - `test/docs/roadmap.test.ts` checks each status, each name and the order of the tasks.
+- A document writes the tool's name as `grafical`, in a heading too, so that it stands apart from the words around it.
+  - A path, a link's target and the `.grafical` file keep their own form.
+  - `bench/` stays as it is: its prompts and briefs are what agents are given, and its results are records.
+  - `test/docs/name.test.ts` checks every line of prose.
+
+### Identity
+
+This is a personal and public repository. A company identity never appears in commit metadata.
+
+| Setting | Value |
+|---|---|
+| `user.name` | `jinhuang712` |
+| `user.email` | `36698563+jinhuang712@users.noreply.github.com` |
+
+Set both in the repository so that the global identity stays untouched:
+
+```sh
+git config --local user.name jinhuang712
+git config --local user.email "36698563+jinhuang712@users.noreply.github.com"
+```
+
+- Run `git config user.email` before the first commit in a new clone.
+- A commit with a company email address is a defect.
+- Use plain `git` and no company git tooling.
+
+### Commit messages
+
+```text
+<type>(<scope>): <subject>
+```
+
+| Type | For |
+|---|---|
+| `feat` | a new capability |
+| `fix` | correcting wrong behavior |
+| `refactor` | the same behavior in a new shape |
+| `perf` | the same behavior made faster |
+| `test` | tests and fixtures only |
+| `docs` | documents only |
+| `build` | packaging · dependencies · toolchain |
+| `ci` | CI configuration |
+| `bench` | a benchmark run and its results |
+| `chore` | anything else that deserves its own commit |
+
+- The scope is optional.
+- The scope is the folder or module touched in lowercase, such as `layout`.
+- A breaking change adds `!` after the type or scope.
+  - Its `BREAKING CHANGE:` footer says what callers must do differently.
+- The subject is lowercase except for names and identifiers.
+- The subject has no trailing period and at most 72 characters.
+- The subject says the effect and not the process.
+  - Write `keep layer order on node.remove` and not `fixed some layout stuff`.
+- A change that carries out a decision names it in the body by its title, such as `specs/decisions, "Our own gap router"`.
+- The body explains why, since the diff already shows what.
+- No agent attribution: no `Co-Authored-By`, no `Generated with` and no session links.
+
+### What is tracked
+
+Source, documents, fixtures and the records that tests compare against are tracked. Dependencies, build output, render output and benchmark runs are not, and the patterns live in `.gitignore`. Generated output is never committed, except those records: the pinned hashes and `test/fixtures/counts.txt`.
+
+## Checks
+
+- The diagram file is compared byte for byte.
+  - The same operations give the same file.
+- SVG output is compared byte for byte, by a hash of its text that `test/render/` pins.
+- PNG output is compared as decoded pixels and not as compressed bytes, by a pinned hash too.
+  - The promise is the same pixels and not the same PNG bytes.
+  - A hash that changes says only that a picture changed, and `pnpm bench diff --render` shows the pictures.
+- Stability tests apply one operation and assert what stayed the same.
+- Fixtures live in `test/fixtures/`.
+  - Each fixture diagram is a `.grafical` file.
+- The counts test in `test/layout/counts.test.ts` compares what every fixture's picture measures with `test/fixtures/counts.txt`.
+  - It fails when any number moves and judges none.
+  - Save new records with `UPDATE_COUNTS=1 pnpm test test/layout/counts.test.ts` in the commit that means the change.
+- Public benchmark briefs live in `bench/briefs/`.
+- The fuzz test lays out random diagrams from fixed seeds.
+  - It asserts that none has a defect the engine owns.
+  - CI runs 100 seeds and every seed past them that once failed.
+  - Run more with `FUZZ_SEEDS=5000 pnpm fuzz`.
+  - A failing seed becomes a fixture before it is fixed.
+- The refusal test in `test/check/refusals.test.ts` refuses random changes to the fixtures and to fuzz diagrams.
+  - It asserts that every refusal has its code's description.
+  - It asserts that `next` names only commands that exist in the help's order.
+  - CI runs 12 seeds.
+  - Run more with `REFUSAL_SEEDS=150 pnpm test test/check/refusals.test.ts`.
+- A new refusal code needs its sentence and its commands in `src/cli/problems.ts`.
+  - `test/cli/problems.test.ts` holds that list.
+- A change to layout or routing keeps three tests passing.
+  - The fuzz test.
+  - The stability tests.
+  - The replay of a real agent run in `test/layout/haiku.test.ts`.
+- `node test/debug/check-fixtures.ts <dir>` lays out and renders every fixture with the real engine.
+  - It is for looking at the pictures.
+
+## Benchmark rounds
+
+1. Write the expectation first.
+   - Before a round runs, its results file states what is expected and which decision the outcome drives.
+2. Repeat.
+   - Every cell runs at least three times, reported as the mean and the range.
+3. Call differences honestly.
+   - A difference counts only if the ranges do not overlap.
+   - Otherwise it is "no clear difference": add runs or record it as such.
+4. Measure before spending.
+   - Each round first runs one cell and proposes a total from its real cost.
+   - The owner approves the total before the rest runs.
+   - Each run is capped at $1.
+5. Keep failures.
+   - A run that fails, errors or hits its cap is reported and never dropped or rerun silently.

@@ -1,6 +1,6 @@
 // A feature is stated in three places: the tree of FEATURES.md, the heading and the tree of its own file, and the
 // roadmap's lists of what each checkpoint delivers. This test fails when two of them give a feature different names
-// or words, and when a feature that is not built has no checkpoint (AGENTS.md, "Rules for the documents").
+// or words, and when a feature that is not built has no checkpoint (CONTRIBUTING.md, "The documents").
 
 import { describe, expect, it } from "vitest";
 import { documents, fenced, prose } from "./documents.ts";

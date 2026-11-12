@@ -1,4 +1,4 @@
-// The licenses of the runtime dependencies (AGENTS.md, "Change discipline"): each is one the rule allows.
+// The licenses of the runtime dependencies (CONTRIBUTING.md, "Before you start"): each is one the rule allows.
 // pnpm reads them from the installed packages, the dependencies of dependencies included.
 
 import { execFileSync } from "node:child_process";
