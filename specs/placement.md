@@ -119,7 +119,7 @@ A group's title takes room by the place the agent states for it, and the engine 
 | `left` or `right` and `inside` | a strip inside, as wide as the label plus 4 px |
 | `left` or `right` and `outside` | room past that side only |
 
-A head may lie partly over the tracks of the gutter above when no edge comes near it. A title outside one side reaches out on that side only, so the picture moves off its centre edge rather than mirroring the room on the other side.
+A head may lie partly over the tracks of the gutter above when no edge comes near it. A title outside one side reaches out on that side only, so the picture moves off its centre line rather than mirroring the room on the other side.
 
 ## Bands, bars and walls
 
