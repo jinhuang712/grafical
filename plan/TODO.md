@@ -127,16 +127,6 @@
 - found: the owner asking whether the proposal holds as a pitch, 2026-11-12.
 - next: the owner picks the pictures, and they go in with what each one is.
 
-### [P2][DISCUSSION] Whether symmetry and even space fit the stance on taste
-
-- description: The goal A picture reads at a glance asks the owner to read symmetry and even space from a picture. PHILOSOPHY holds that no score settles a picture for everyone and that `grafical` does not supply the taste. Whether a small model can see these faults is not measured.
-- created: 2026-11-11
-- status: HALT
-- found: writing the sixteen points of a good picture, 2026-11-07 to 2026-11-09.
-- blocks: the task Taste and the sixteen points of CP8.4: The MVP bar.
-- related: [098. A picture is judged by how it reads](../specs/decisions/098-a-picture-is-judged-by-how-it-reads.md)
-- next: take it up when CP8.4: The MVP bar starts.
-
 ### [P2][IDEA] A write says how far the picture moved
 
 - description:

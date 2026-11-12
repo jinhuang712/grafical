@@ -73,8 +73,8 @@ A good picture shows its structure before a reader follows any edge, and everyth
 | 5 | reads fast | What matters stands out | both | the main path seen first | every edge of one weight |
 | 6 | placed well | Places say most of it | agent | `ladder` in one column | two edges swapping sides in a gap |
 | 7 | placed well | Related things sit close | agent | a system's nodes together | long edges between close ideas |
-| 8 | placed well | It keeps symmetry and alignment | both | `pyramid` even left and right | one side entered by a top and the other by a side |
-| 9 | placed well | Space stays even | both | neither too wide nor crowded | 1208 px wide around empty cells |
+| 8 | placed well | It keeps symmetry and alignment | agent | `pyramid` even left and right | one side entered by a top and the other by a side |
+| 9 | placed well | Space stays even | agent | neither too wide nor crowded | 1208 px wide around empty cells |
 | 10 | clean edges | The eye follows an edge end to end | engine | an edge traced in one look | edges knotted in one gap on `ladder` |
 | 11 | clean edges | A simple shape with no jog | engine | a straight edge or one bend | a jog in a gap on `two-layers-skip` |
 | 12 | clean edges | Few and clean crossings | both | a square crossing | edges crowding through one crossing |
@@ -97,8 +97,6 @@ The good and the bad picture of `pyramid` are [the hand drawing](evidence/pyrami
 **Acceptance:** the owner looks at the first drafts of a round, where the agent placed the nodes, and finds each point met or names why it cannot be.
 
 **Status:** ⬜ not run.
-
-**Open:** [Whether symmetry and even space fit the stance on taste](TODO.md#p2discussion-whether-symmetry-and-even-space-fit-the-stance-on-taste)
 
 #### O3: A basic diagram from a weak model
 

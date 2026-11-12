@@ -232,8 +232,7 @@ Roadmap
 │   │   ├── ⬜ Measure the context added
 │   │   ├── ⬜ Private reference brief
 │   │   ├── ⬜ The other ways in a round
-│   │   ├── ⬜ Set the red line
-│   │   └── ⬜ Taste and the sixteen points
+│   │   └── ⬜ Set the red line
 │   ├── ⬜ CP8.5: Every kind of diagram — each kind in a round
 │   │   ├── ⬜ State machine
 │   │   ├── ⬜ Flowchart
@@ -1553,8 +1552,6 @@ A round with the owner's approval of its cost first. The owner's budget for stag
 - ⬜ Private reference brief: The round on the private reference brief.
 - ⬜ The other ways in a round: A round draws each basic task as Mermaid and as SVG written directly, by the same model.
 - ⬜ Set the red line: The owner sets the multiple once a round has measured it.
-- ⬜ Taste and the sixteen points: The owner says whether symmetry and even space fit the stance on taste.
-  - Open: [Whether symmetry and even space fit the stance on taste](TODO.md#p2discussion-whether-symmetry-and-even-space-fit-the-stance-on-taste).
 
 **Exit criteria:**
 

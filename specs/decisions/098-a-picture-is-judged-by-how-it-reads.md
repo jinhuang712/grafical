@@ -23,4 +23,4 @@ A picture is judged by how a reader reads it, on sixteen points. They cover the 
 
 ## Consequences
 
-A change cannot prove itself by script, so each judgement costs the owner a look. The points are no score, and two of them lean toward taste: symmetry and even space.
+A change cannot prove itself by script, so each judgement costs the owner a look. The points are no score. Two of them are taste, as the owner held on 2026-11-12: symmetry and even space. The agent owes those two and the engine owes neither, though the owner still reads them from a picture.
