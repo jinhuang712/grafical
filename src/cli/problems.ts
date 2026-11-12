@@ -107,7 +107,7 @@ export const DESCRIPTIONS: Record<Code, string> = {
   "layer-too-small": "The layer holds fewer than two nodes.",
   "edge-across-group": "An edge runs through the node of a group that holds neither of its ends.",
   "edge-per-member":
-    "Every node of a group has an edge to the same end, or from it, alike in kind, label, weight and arrowheads.",
+    "Every node of a group has an edge to the same end, or from it, alike in type, label, weight and arrowheads.",
   "lonely-node": "No edge reaches a node: none of its own, and none to its group, layer or lane.",
   "mark-covers": "A node's mark covers its text or another node.",
   "mark-file-changed": "A mark's file changed after the mark was set.",

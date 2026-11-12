@@ -52,7 +52,7 @@ line to the whole system), a layer or a lane. Give it an id a shell leaves alone
 such as api-db. A new end on an edge that exists moves that end; its id, type
 and label stay.`,
       after: `
-Kinds:
+Types:
   call       a request (default), solid
   async      a message or an event, dashed
   data       data that moves, solid, labelled with what moves

@@ -14,7 +14,7 @@ export const GUIDES: Record<string, Guide> = {
     about: "services, stores and the systems they make up",
     text: `Architecture: services, stores and the systems they make up
 
-Nodes are things: kind service for what runs, store for where data rests,
+Nodes are things: type service for what runs, store for where data rests,
 queue for a topic or stream, external for what you do not own, actor for a
 person or a caller. Edges are calls, reads and writes.
 
@@ -27,7 +27,7 @@ person or a caller. Edges are calls, reads and writes.
 - Put a store below or between the parts that share it, and nodes that
   talk next to each other.
 - Draw a queue as a node only when it is the story; otherwise draw its
-  events as edges between the services, kind async.
+  events as edges between the services, type async.
 - Label only the edges whose meaning is not obvious ("publish", "persist",
   "failed"); leave plain calls and reads unlabelled.
 - Emphasize the main request path, if there is one.
@@ -38,7 +38,7 @@ person or a caller. Edges are calls, reads and writes.
     about: "a system's containers, its users and the systems around it",
     text: `C4: a system's containers, its users and the systems around it
 
-- People are kind actor, other systems kind external, and each node's
+- People are type actor, other systems type external, and each node's
   technology goes in its sublabel.
 - One group around the system's containers, sublabel "software system".
   People and other systems stay out of it.
@@ -65,7 +65,7 @@ person or a caller. Edges are calls, reads and writes.
 
 - What depends on top, what it needs below.
 - No labels: every edge means "depends on".
-- Kind optional for a dependency that degrades gracefully.
+- Type optional for a dependency that degrades gracefully.
 - Legend: type:call "depends on", type:optional "optional".`,
   },
   "data-flow": {
@@ -74,7 +74,7 @@ person or a caller. Edges are calls, reads and writes.
 
 - Nodes are sources and sinks (often actor or external), processes
   (service) and stores (store).
-- Every edge is kind data, labelled with the data ("card details").
+- Every edge is type data, labelled with the data ("card details").
 - Legend: type:data "data".`,
   },
   "event-flow": {
@@ -82,7 +82,7 @@ person or a caller. Edges are calls, reads and writes.
     text: `Event flow: producers, topics and consumers
 
 - Producers, a queue per topic, consumers, in that order top to bottom.
-- Edges in and out of a topic are kind async; the producer's edge names
+- Edges in and out of a topic are type async; the producer's edge names
   the event.
 - Emphasize the path of the event the diagram is about.
 - Legend: type:async "event".`,
@@ -92,10 +92,10 @@ person or a caller. Edges are calls, reads and writes.
     text: `Flowchart: steps and decisions, in order
 
 - A layer per step, top to bottom.
-- Start and End are kind terminal; a question is kind decision, kept short
+- Start and End are type terminal; a question is type decision, kept short
   ("Within 30 days?"). Not initial and final: they draw no label.
 - Label each answer out of a decision ("yes", "no"), and nothing else.
-- A long question that splits into many answers: kind choice, a small diamond
+- A long question that splits into many answers: type choice, a small diamond
   with no text, and the question as the label of the edge into it.
 - Groups only where the steps fall into clear phases.
 - Legend: type:call "next step".`,
@@ -114,8 +114,8 @@ person or a caller. Edges are calls, reads and writes.
     about: "the states one thing goes through",
     text: `State machine: the states one thing goes through
 
-- Kind initial for the start dot and final for the end ring (neither
-  draws its label), kind state for the rest, named by what the thing is
+- Type initial for the start dot and final for the end ring (neither
+  draws its label), type state for the rest, named by what the thing is
   ("Paid").
 - Label every transition with its event ("pay", "cancel").
 - Emphasize the usual life of the thing.
@@ -139,7 +139,7 @@ A good diagram:
   back.
 - Keep labels short; detail (port, technology, count) goes in the
   sublabel, one line of about 30 characters, or a note.
-- Accent what the story is about. Name in the legend what each edge type,
+- Emphasize what the story is about. Name in the legend what each edge type,
   width, color, shape and mark means. Say what you left out in a note that
   starts "Not shown:".
 

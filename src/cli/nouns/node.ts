@@ -73,7 +73,7 @@ export const node: Noun = {
 none. Or it goes in no layer, some steps from another node: --from with --down,
 --up, --left or --right. A node that exists keeps its place.`,
       after: `
-Kinds:
+Types:
   service    something that runs: an app, an API, a job, a step (default)
   store      where data rests: a database, a bucket, a cache
   queue      a topic or stream; one node may stand for several

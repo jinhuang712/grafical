@@ -256,11 +256,11 @@ describe('guides (specs/decisions, "Help for the tool, guides for best practice"
     expect(r.err).toContain("    detail:\n      found: flowchat\n      likely: flowchart, ");
   });
 
-  it("names only kinds and guides that exist", () => {
+  it("names only types and guides that exist", () => {
     const kinds = new Set<string>([...NODE_KINDS, ...EDGE_KINDS]);
     for (const [name, g] of Object.entries(GUIDES)) {
-      for (const [, k] of g.text.matchAll(/\bkinds? ([a-z]+)/g))
-        expect(kinds, `${name}: kind ${k}`).toContain(k);
+      for (const [, k] of g.text.matchAll(/\b[Tt]ype ([a-z]+)/g))
+        expect(kinds, `${name}: type ${k}`).toContain(k);
       for (const [, other] of g.text.matchAll(/grafical guide ([a-z-]+)/g))
         expect(Object.keys(GUIDES), `${name}: ${other}`).toContain(other);
     }

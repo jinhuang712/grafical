@@ -102,7 +102,7 @@ Place:
   with a node in every layer of the copy, as group --move puts it.
 
 Good to know:
-  - Copied nodes keep their labels, kinds, sizes, marks, lanes and columns.
+  - Copied nodes keep their labels, types, sizes, marks, lanes and columns.
     Rename the ones that differ, such as a standby.
   - Edges to nodes outside the group are copied only with --outside.
   - A copied edge's id is its original's with the suffix: web-db-b.
