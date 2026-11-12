@@ -44,7 +44,7 @@
 - created: 2026-11-12
 - status: OPEN
 - found: the owner reading how the diagram's attributes are declared, 2026-11-12.
-- next: the design of a diagram with no title goes to the owner with its options.
+- next: it comes as the task A diagram with no title of CP6.1: Looks, and its design goes to the owner with its options.
 - related: [139. An attribute is declared once, and its order is its block's](../specs/decisions/139-an-attribute-is-declared-once-and-its-order-is-its-block-s.md)
 
 ### [P2][ISSUE] The name `format` does not say that it is the file form's version
@@ -56,7 +56,7 @@
 - created: 2026-11-12
 - status: OPEN
 - found: the owner reading how the diagram's attributes are declared, 2026-11-12.
-- next: the owner picks the name, such as `format-version`, before the first release fixes it.
+- next: the owner picks the name, such as `format-version`, in CP7.3: A tuned file form, where the owner put it on 2026-11-12.
 - related: [069. One name for each thing, and a name says what it is](../specs/decisions/069-one-name-for-each-thing-and-a-name-says-what-it-is.md)
 
 ### [P2][ISSUE] A mark names its colors `--bg` and `--fg` where every other object says `--fill` and `--color`

@@ -71,8 +71,8 @@ Features
 │   ├── ⬜ F3.6: More combinations of operations [better to have · normal] — one operation for a common edit
 │   ├── ✅ F3.7: Moving [must have] — objects placed in a stated order
 │   └── ⬜ F3.8: Speed [better to have · normal] — every operation and command answers fast
-├── 🚧 F4: Look — how the picture looks (not built: a legend entry's own look · brand fonts · the styles of a hue · a default look that needs no tuning · bold or monospace text)
-│   ├── ✅ F4.1: Title, subtitle and caption [must have] — the words around the picture
+├── 🚧 F4: Look — how the picture looks (not built: a legend entry's own look · brand fonts · the styles of a hue · a default look that needs no tuning · bold or monospace text · a diagram with no title)
+│   ├── 🚧 F4.1: Title, subtitle and caption [must have · normal] — the words around the picture (a diagram cannot be without a title)
 │   ├── 🚧 F4.2: Legend [better to have] — a key for colors, shapes, lines, widths and marks (an entry's own look not built)
 │   │   └── 🚧 F4.2.1: A legend as a small diagram [better to have · normal] — entries, their layout and their samples (an entry's own look not built)
 │   ├── 🚧 F4.3: Built-in stylesheets [must have] — the whole look from one name (colors by hue and a default look that needs no tuning not built)

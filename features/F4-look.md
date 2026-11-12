@@ -24,6 +24,7 @@ The title names the picture, and two more texts tell a reader what they see.
 
 - **Commands:** [`diagram`](../CLI.md#diagram)
 
+- A diagram may leave its title out.
 - The subtitle is one sentence under the title.
 - The caption says what the diagram leaves out, such as "Not shown: Redis name cache".
 

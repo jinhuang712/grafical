@@ -190,7 +190,8 @@ Roadmap
 │   │   ├── ⬜ Every look in a style
 │   │   ├── ⬜ Badge looks
 │   │   ├── ⬜ Looks of a legend entry
-│   │   └── ⬜ Marks on a group
+│   │   ├── ⬜ Marks on a group
+│   │   └── ⬜ A diagram with no title
 │   ├── ⬜ CP6.2: Marks and dividers — marks by name · column dividers
 │   │   ├── ⬜ Marks by name
 │   │   └── ⬜ Column dividers
@@ -1259,6 +1260,9 @@ Every object and every label takes a look of its own.
   - The owner found the samples about right on 2026-11-11 and asked that one can be tuned, such as the pale frame of a boundary.
   - Related: decision 125 "A legend is a grid beside the title unless the agent states otherwise".
 - ⬜ Marks on a group: A group carries a small mark as a node does.
+- ⬜ A diagram with no title: A diagram may leave its title out, as the owner said on 2026-11-12.
+  - Today a file must hold a title, and `diagram --set` makes a file only with `--title`.
+  - What stands at the top then, where the legend sits and which command makes the file are designed first, and the design goes to the owner.
 
 **Delivers:**
 
@@ -1268,6 +1272,7 @@ Every object and every label takes a look of its own.
 - [F4.6: Label text](../features/F4-look.md#f46-label-text)
 - [F4.8: Label looks](../features/F4-look.md#f48-label-looks)
 - [F4.6.1: Bold and monospace](../features/F4-look.md#f461-bold-and-monospace)
+- [F4.1: Title, subtitle and caption](../features/F4-look.md#f41-title-subtitle-and-caption)
 - [F1.3.10: Group marks](../features/F1-elements.md#f1310-group-marks)
 - [F1.2.7: Badge looks](../features/F1-elements.md#f127-badge-looks)
 - [F4.2.1: A legend as a small diagram](../features/F4-look.md#f421-a-legend-as-a-small-diagram)
@@ -1379,6 +1384,8 @@ The file form gets its last improvements before the first release, since after i
 **Tasks:**
 
 - ⬜ A tuned file form: What the form holds and how it reads in a diff are improved before CP9.1: The npm package publishes it.
+  - The name `format` does not say that it is the form's version, and the model calls the same number `grafical`.
+  - The owner put its new name here on 2026-11-12, since nothing needs it before the release.
 
 **Delivers:**
 
