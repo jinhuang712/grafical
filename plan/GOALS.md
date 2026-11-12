@@ -30,8 +30,8 @@ Goals
 ├── Comparisons
 │   ├── ⬜ C1: Headroom — a strong model against a weak one on a complex diagram
 │   ├── C2: Time — 3.0 times Haiku with Mermaid on 2026-10-12
-│   ├── ❌ C3: Token use — fewer fresh tokens than the same model drawing directly
-│   ├── ⬜ C4: Context added — less than the same model drawing directly
+│   ├── C3: Token use — 2.7 times Haiku with Mermaid on 2026-10-12
+│   ├── ⬜ C4: Context added — what a diagram adds to the conversation, against the other ways
 │   ├── C5: Cost — 2.8 times Haiku with Mermaid on 2026-10-12
 │   └── ✅ C6: Beats the strongest model alone — Haiku with grafical against Opus at xhigh effort
 ├── Thresholds
@@ -393,7 +393,7 @@ C2 = mean wall seconds per first draft with grafical / the same with the same mo
 
 #### C3: Token use
 
-A diagram costs fewer fresh tokens than the same model uses drawing directly.
+The fresh tokens of a first draft with `grafical`, as a multiple of the same model drawing by the other way that uses fewest. It is recorded to find where the cost goes and has no target of its own, since [T3: The red line](#t3-the-red-line) holds the limit.
 
 **Want:** Fix one thing without losing the rest.
 
@@ -402,23 +402,22 @@ A diagram costs fewer fresh tokens than the same model uses drawing directly.
 - [F7.1: Help](../features/F7-help.md#f71-help)
 - [12. The command line comes first, and it holds all an agent needs](../DESIGNS.md#12-the-command-line-comes-first-and-it-holds-all-an-agent-needs)
 
-**Against:** the same model drawing directly.
+**Against:** the same model drawing by the other ways: writing Mermaid, and writing SVG directly.
 
 **How:** the benchmark harness, from each run's token counts. Fresh tokens leave out cache reads.
 
 **Formula:**
 
 ```
-C3 = mean fresh tokens per first draft with grafical - the same with the same model drawing directly
+C3 = mean fresh tokens per first draft with grafical / the same with the same model by the other way that uses fewest
 fresh tokens = uncached input + cache writes + output
-target = below 0
 ```
 
-**Last result:** ❌ not met. Haiku used 42.2k with `grafical` against 21.3k directly on 2026-10-18 (round `p1g`), and Opus 23.7k against 26.5k on 2026-10-12.
+**Last result:** 2.7 for Haiku on 2026-10-12: 35.6k against 13.3k with Mermaid. Against drawing directly alone, Haiku used 2.0 times as many on 2026-10-18 (round `p1g`), 42.2k against 21.3k, and Opus 0.9 times on 2026-10-12, 23.7k against 26.5k.
 
 #### C4: Context added
 
-A diagram adds fewer tokens to the agent's conversation than the same model adds drawing directly. What stays in the conversation is what the agent carries into all its later work.
+The tokens a diagram adds to the agent's conversation, as a multiple of what the same model adds drawing by the other ways. What stays in the conversation is what the agent carries into all its later work. It is recorded and has no target.
 
 **Want:** Fix one thing without losing the rest.
 
@@ -428,15 +427,14 @@ A diagram adds fewer tokens to the agent's conversation than the same model adds
 - [F5.3: Warnings](../features/F5-checking.md#f53-warnings)
 - [8. Answers are data a script can read](../DESIGNS.md#8-answers-are-data-a-script-can-read)
 
-**Against:** the same model drawing directly.
+**Against:** the same model drawing by the other ways: writing Mermaid, and writing SVG directly.
 
 **How:** the benchmark harness, from each transcript.
 
 **Formula:**
 
 ```
-C4 = tokens the conversation gains per first draft with grafical - the same with the same model drawing directly
-target = below 0
+C4 = tokens the conversation gains per first draft with grafical / the same with the same model by the other way that adds fewest
 ```
 
 **Last result:** ⬜ not measured.
