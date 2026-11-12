@@ -3,30 +3,27 @@
 
 import { z } from "zod";
 import type { OpError } from "../../errors.ts";
-import { nodeId, styleNames, text } from "../fields.ts";
-import { type Block, type Read, styles, take } from "../file/read.ts";
-import { type Attr, block, marks, num, opt, quote, ref } from "../file/write.ts";
+import {
+  attribute,
+  attributeFields,
+  attributeNames,
+  attributeWords,
+  copyAttributes,
+  type Held,
+  takeAttributes,
+  writeAttributes,
+} from "../attribute.ts";
+import { nodeId, text } from "../fields.ts";
+import { type Block, type Read, take } from "../file/read.ts";
+import { type Attr, block, num, opt, quote, ref } from "../file/write.ts";
 import { closest } from "../suggest.ts";
-import { ID, LIKE_NODE, many, one, PLACE, resettable, STYLE, TEXT, words } from "../words.ts";
+import { ID, many, one, PLACE, resettable, TEXT, words } from "../words.ts";
 import type { Diagram } from "./diagram.ts";
 import type { LabelAlign } from "./label.ts";
 import { LABEL_ALIGNS } from "./label.ts";
 import type { Mark, MarkSlot } from "./mark.ts";
 import { compactMark, iconsSchema, MARK_SLOTS } from "./mark.ts";
-import type { Own } from "./style.ts";
-import {
-  copyOwn,
-  own,
-  ownAttrs,
-  ownFields,
-  ownWords,
-  SIZE_STEPS,
-  type SizeMultiple,
-  type SizeStep,
-  STYLE_WORDS,
-  sizeMultiple,
-  takeOwn,
-} from "./style.ts";
+import { LIKE, ownTable, SIZE_TABLE, STYLE_MARKS } from "./style.ts";
 
 export const NODE_KINDS = [
   "service",
@@ -43,34 +40,18 @@ export const NODE_KINDS = [
 ] as const;
 export type NodeKind = (typeof NODE_KINDS)[number];
 
-export interface DiagramNode extends Own<"node"> {
+export interface DiagramNode extends Held<typeof NODE_FIELDS> {
   id: string;
   label: string;
   /** Absent: centred. */
   labelAlign?: LabelAlign;
   kind: NodeKind;
-  /** Absent: the engine sizes the node to its text, unless the diagram's sizing is fixed (specs/decisions, "Nodes sized to their text"). */
-  size?: SizeStep;
-  /** A multiple of the width the node would otherwise have, over its styles (specs/decisions, "A node's width and height take a multiple of its size"). */
-  width?: SizeMultiple;
-  /** A multiple of the height the node would otherwise have, over its styles. */
-  height?: SizeMultiple;
   /** A second, smaller edge, such as a port or a topic name. */
   sublabel?: string;
-  /** The id of a node in another layer that this node sits directly above or below. */
-  align?: string;
   /** The id of the group (system) this node belongs to (specs/decisions, "Layers unseen, groups as systems"). */
   group?: string;
-  /** The lane this node lies in, when lanes run as columns (specs/decisions, "Lanes run one way"). */
-  lane?: string;
-  /** The column this node follows (specs/decisions, "Columns beside layers"). */
-  column?: string;
   /** The type it is, when an agent defined it. `kind` then holds the kind that draws it. */
   type?: string;
-  /** The object of its own sort whose look it follows (specs/decisions, "`like` follows an object's look and nothing else"). */
-  like?: string;
-  /** The styles it marks, a later one over an earlier one. */
-  style?: string[];
   /** Marks in fixed slots, such as a warning at the top-left (specs/decisions, "Marks of any kind"). */
   marks?: Partial<Record<MarkSlot, Mark>>;
   /** The node a node in no layer is placed from, by the steps below (specs/decisions, "Steps from another node"). */
@@ -92,23 +73,36 @@ export const MAX_STEPS = 10;
 /** The step options, in the order the file writes them. */
 export const STEP_KEYS = ["down", "up", "left", "right"] as const;
 
+/**
+ * The node's attributes after its group and its steps, in the order of its block (specs/decisions, "An attribute is
+ * declared once, and its order is its block's"). Its group and its steps stay out: the steps sit between its group and
+ * its size in the block, and only a node placed by steps holds them.
+ */
+const NODE_FIELDS = {
+  /** The lane this node lies in, when lanes run as columns (specs/decisions, "Lanes run one way"). */
+  lane: attribute({ value: nodeId, write: ref }),
+  /** The column this node follows (specs/decisions, "Columns beside layers"). */
+  column: attribute({ value: nodeId, write: ref }),
+  /** The id of a node in another layer that this node sits directly above or below. */
+  align: attribute({ value: nodeId, write: ref }),
+  // Its size, and its width and height as multiples of those it would otherwise have, over its styles. Absent: the
+  // engine sizes the node to its text, unless the diagram's sizing is fixed (specs/decisions, "Nodes sized to their text").
+  ...SIZE_TABLE,
+  ...ownTable("node"),
+  like: LIKE,
+  /** The styles it marks, a later one over an earlier one. */
+  style: STYLE_MARKS,
+};
+
 export const nodeSchema = z.strictObject({
   id: nodeId,
   label: text,
   kind: z.enum(NODE_KINDS).default(DEFAULT_NODE_KIND),
   sublabel: text.optional(),
   labelAlign: z.enum(LABEL_ALIGNS).optional(),
-  size: z.enum(SIZE_STEPS).optional(),
-  width: sizeMultiple.optional(),
-  height: sizeMultiple.optional(),
-  align: nodeId.optional(),
   group: nodeId.optional(),
-  lane: nodeId.optional(),
-  column: nodeId.optional(),
   type: nodeId.optional(),
-  ...ownFields("node"),
-  like: nodeId.optional(),
-  style: styleNames,
+  ...attributeFields(NODE_FIELDS),
   marks: iconsSchema.optional(),
 });
 
@@ -165,13 +159,7 @@ export function buildNode(
   const node: DiagramNode = { id: n.id, label: n.label, kind: n.kind };
   if (n.sublabel !== undefined) node.sublabel = n.sublabel;
   if (n.labelAlign !== undefined) node.labelAlign = n.labelAlign;
-  if (n.size !== undefined) node.size = n.size;
-  if (n.width !== undefined) node.width = n.width;
-  if (n.height !== undefined) node.height = n.height;
-  if ("align" in n && n.align !== undefined) node.align = n.align;
   if (n.group !== undefined) node.group = n.group;
-  if ("lane" in n && n.lane !== undefined) node.lane = n.lane;
-  if ("column" in n && n.column !== undefined) node.column = n.column;
   if (n.marks !== undefined) {
     const marks: NonNullable<DiagramNode["marks"]> = {};
     for (const slot of MARK_SLOTS) {
@@ -181,9 +169,7 @@ export function buildNode(
     if (Object.keys(marks).length > 0) node.marks = marks;
   }
   if (n.type !== undefined) node.type = n.type;
-  copyOwn("node", n, node);
-  if (n.like !== undefined) node.like = n.like;
-  if (n.style !== undefined) node.style = [...n.style];
+  copyAttributes(NODE_FIELDS, n, node);
   if ("from" in n) {
     node.from = n.from;
     for (const k of STEP_KEYS) if (n[k] !== undefined) node[k] = n[k];
@@ -322,17 +308,9 @@ export const NODE_ATTRS = [
   "text-align",
   "layer",
   "group",
-  "lane",
-  "column",
-  "align",
   "from",
   ...STEP_KEYS,
-  "size",
-  "width",
-  "height",
-  "like",
-  "style",
-  ...ownAttrs("node"),
+  ...attributeNames(NODE_FIELDS),
 ];
 
 /** Every node with the layer it sits in, if any: the layers' nodes in order, then the nodes placed by steps. */
@@ -352,17 +330,9 @@ export function writeNodes(d: Diagram): string[] {
       ["text-align", n.labelAlign],
       ["layer", opt(layer)],
       ["group", opt(n.group)],
-      ["lane", opt(n.lane)],
-      ["column", opt(n.column)],
-      ["align", opt(n.align)],
       ["from", opt(n.from)],
       ...STEP_KEYS.map((k): Attr => [k, num(n[k])]),
-      ["size", n.size],
-      ["width", num(n.width)],
-      ["height", num(n.height)],
-      ...own("node", n),
-      ["like", opt(n.like)],
-      ["style", marks(n.style)],
+      ...writeAttributes(NODE_FIELDS, n),
     ]),
   );
 }
@@ -381,21 +351,13 @@ export function readNode(
       sublabel: "sublabel",
       "text-align": "labelAlign",
       group: "group",
-      lane: "lane",
-      column: "column",
-      align: "align",
       from: "from",
-      size: "size",
-      width: "width",
-      height: "height",
-      like: "like",
       ...Object.fromEntries(STEP_KEYS.map((k) => [k, k])),
     },
     o,
   );
-  takeOwn(b, "node", o);
+  takeAttributes(b, NODE_FIELDS, o);
   r.typed(b, o);
-  styles(b, o);
   const onNode = marksOn.get(b.id as string);
   if (onNode !== undefined) o.marks = onNode;
   return o;
@@ -422,16 +384,8 @@ export const NODE_OPS = {
     label: TEXT,
     sublabel: resettable(text),
     type: resettable(nodeId),
-    size: STYLE_WORDS.size,
-    width: STYLE_WORDS.width,
-    height: STYLE_WORDS.height,
-    align: resettable(nodeId),
     group: resettable(nodeId),
-    lane: resettable(nodeId),
-    column: resettable(nodeId),
-    style: STYLE,
-    like: LIKE_NODE,
-    ...ownWords("node"),
+    ...attributeWords(NODE_FIELDS),
     layer: ID,
     ...PLACE,
     ...STEPS,

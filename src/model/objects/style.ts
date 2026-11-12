@@ -183,6 +183,13 @@ export function ownFields<S extends OwnSort>(
   };
 }
 
+/** A node's size, which a style holds too, as attributes of a table: its step and the multiples of its width and height. */
+export const SIZE_TABLE = {
+  size: STYLE_TABLE.size,
+  width: STYLE_TABLE.width,
+  height: STYLE_TABLE.height,
+};
+
 /** Copies what an object holds of a style's attributes itself, in the table's order. */
 export function copyOwn(sort: OwnSort, from: object, to: object): void {
   const src = from as Record<string, unknown>;
