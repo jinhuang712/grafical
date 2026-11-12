@@ -175,7 +175,8 @@ Roadmap
 │   └── ⬜ CP5.5: Clean up — the code after the layout
 │       ├── ⬜ Keep and extend
 │       ├── ⬜ Type in the code as on the command line
-│       └── ⬜ One context for the layout's stages
+│       ├── ⬜ One context for the layout's stages
+│       └── ⬜ Fewer repeated tries in the router
 ├── 🟨 CP6: Looks and marks — the look of every object and marks by name, better to have and normal
 │   ├── 🟨 CP6.1: Looks — colors and labels of every object
 │   │   ├── ✅ Node looks
@@ -1196,6 +1197,13 @@ Once the work of CP5: Layout is done, its code is made easy to keep and to exten
   - It needs the same context.
   - Left from CP2.9: Clean up, where the stages were split.
   - The owner asked for it on 2026-11-12 ahead of the layout's open work, since it stands in the way of every fix there.
+- ⬜ Fewer repeated tries in the router: Two loops of the router try again until nothing is left to mend, and the owner asked on 2026-11-12 for less of such code.
+  - Each way to take them out changes pictures, as `pnpm bench diff` measured on 20 fixtures and 500 fuzz seeds.
+  - Placing the ports once changed no fixture and 32 seeds, each by one bend more.
+  - Dropping the check that sends an edge back below its layer changed no fixture and 7 seeds, with 12 needless bends more.
+  - Dropping the way above a layer as well changed 2 fixtures and 206 seeds, with 4.5% more crossings.
+  - No picture of the three was looked at.
+  - Open: [Which of the router's repeated tries go](TODO.md#p2discussion-which-of-the-routers-repeated-tries-go).
 
 **Exit criteria:**
 

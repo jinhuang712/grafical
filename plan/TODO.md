@@ -124,6 +124,21 @@
 - next: the owner says whether the two are left out or the spec names them as always written.
 - related: [The form](../specs/grafical-file.md#the-form)
 
+### [P2][DISCUSSION] Which of the router's repeated tries go
+
+- description:
+  - The owner judged on 2026-11-12 that code which tries again until nothing is left to mend is over-designed, and removed the guideline that capped it.
+  - Two loops of the router are such code: one places the ports again after a side exit misses its port, and one sends an edge back below its layer.
+  - Three ways to take them out were measured, and the task holds the numbers.
+  - Dropping the check alone adds needless bends, which the decision on who is punished says the engine must avoid.
+  - The way above a layer is a guess, so the check goes cleanly only when the guess goes too.
+- created: 2026-11-12
+- status: HALT
+- found: the owner removing the guideline on capped searches, 2026-11-12.
+- blocks: the task Fewer repeated tries in the router of CP5.5: Clean up.
+- next: take it up when CP5.5: Clean up starts, with pictures of each way before and after.
+- related: [032. Who chose is punished](../specs/decisions/032-who-chose-is-punished.md)
+
 ### [P2][TASK] The proposal shows no picture
 
 - description:
