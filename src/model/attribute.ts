@@ -20,9 +20,12 @@ interface Lines<V> {
 export interface Attribute<
   V extends z.ZodType = z.ZodType,
   F extends Record<string, Words> | undefined = undefined,
+  N extends string | undefined = undefined,
 > {
   /** The value the model and the file hold, which leaves the default out: a file that holds a default is refused. */
   value: V;
+  /** The name its line and its flag take, where the model holds it under another. */
+  name?: N;
   /** The words its flag takes. Absent: the value's own, and `-` resets it. */
   words?: Words;
   /** Its flag's words read as a number. */
@@ -39,12 +42,20 @@ export interface Attribute<
 export const attribute = <
   V extends z.ZodType,
   const F extends Record<string, Words> | undefined = undefined,
+  const N extends string | undefined = undefined,
 >(
-  a: Attribute<V, F>,
-): Attribute<V, F> => a;
+  a: Attribute<V, F, N>,
+): Attribute<V, F, N> => a;
 
 // biome-ignore lint/suspicious/noExplicitAny: a table holds attributes of any value, and `Attribute<z.ZodType>` would refuse a narrower writer.
-type Table = Record<string, Attribute<any, any>>;
+type Table = Record<string, Attribute<any, any, any>>;
+
+/** The name an attribute's flag takes: the one it names, or its own. */
+type Named<A, K> = A extends { name?: infer N }
+  ? [NonNullable<N>] extends [never]
+    ? K
+    : NonNullable<N>
+  : K;
 
 /** What an object holds of a table's attributes. */
 export type Held<T extends Table> = { -readonly [K in keyof T]?: z.output<T[K]["value"]> };
@@ -54,8 +65,8 @@ type Flags<T extends Table> = {
   [K in keyof T as T[K] extends { flags?: infer F }
     ? F extends Record<string, Words>
       ? never
-      : K
-    : K]: Words;
+      : Named<T[K], K>
+    : Named<T[K], K>]: Words;
 } & All<
   {
     [K in keyof T]: T[K] extends { flags?: infer F }
@@ -91,7 +102,7 @@ export function copyAttributes<T extends Table>(t: T, from: object, to: Held<T>)
 
 /** The file's names of a table's attributes. */
 export const attributeNames = (t: Table): string[] =>
-  Object.entries(t).flatMap(([k, a]) => a.lines?.names ?? [kebab(k)]);
+  Object.entries(t).flatMap(([k, a]) => a.lines?.names ?? [kebab(a.name ?? k)]);
 
 /** A table's attributes as the file writes them, in the table's order. */
 export function writeAttributes<T extends Table>(t: T, o: Held<T>): Attr[] {
@@ -99,14 +110,14 @@ export function writeAttributes<T extends Table>(t: T, o: Held<T>): Attr[] {
   return Object.entries(t).flatMap(([k, a]): Attr[] => {
     const v = held[k];
     if (v === undefined) return [];
-    return a.lines?.write(v) ?? [[kebab(k), a.write?.(v) ?? String(v)]];
+    return a.lines?.write(v) ?? [[kebab(a.name ?? k), a.write?.(v) ?? String(v)]];
   });
 }
 
 /** What a block holds of a table's attributes, as the model names them. */
 export function takeAttributes(b: Block, t: Table, o: Record<string, unknown>): void {
   for (const [k, a] of Object.entries(t)) {
-    if (a.lines === undefined) take(b, { [kebab(k)]: k }, o);
+    if (a.lines === undefined) take(b, { [kebab(a.name ?? k)]: k }, o);
     else {
       const v = a.lines.read(b);
       if (v !== undefined) o[k] = v;
@@ -119,7 +130,7 @@ export const attributeWords = <T extends Table>(t: T) =>
   Object.fromEntries(
     Object.entries(t).flatMap(([k, a]) =>
       a.flags === undefined
-        ? [[k, a.words ?? resettable(a.value, a.number === true)]]
+        ? [[a.name ?? k, a.words ?? resettable(a.value, a.number === true)]]
         : Object.entries(a.flags),
     ),
   ) as Flags<T>;
