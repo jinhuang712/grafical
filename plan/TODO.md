@@ -272,21 +272,6 @@
 - next: the owner says whether a built-in style gives one node room.
 - related: [134. A fact is the agent's and a coordinate is the engine's](../specs/decisions/134-a-fact-is-the-agent-s-and-a-coordinate-is-the-engine-s.md)
 
-### [P2][ISSUE] A group cannot move up or down a layer in one command
-
-- description:
-  - Composing again is to cost as little as adding, and a whole part is to move in one step.
-  - A group moves as one block within the layers it spans, and no command moves it to other layers.
-  - Its members change layer by `node --move --layer`, one command for each layer the group spans.
-  - No feature and no checkpoint names this.
-- created: 2026-11-12
-- status: OPEN
-- found: checking the stance on composing again against the commands, 2026-11-12.
-- next: the owner says whether it becomes a feature.
-- related:
-  - [Why does a diagram get worse as it grows?](../PHILOSOPHY.md#why-does-a-diagram-get-worse-as-it-grows)
-  - [107. Every noun is changed by `--set`, `--move` and `--remove`](../specs/decisions/107-every-noun-is-changed-by-set-move-and-remove.md)
-
 ### [P2][DISCUSSION] Whether edges share a run only when every pair it implies is real
 
 - description: A run that two edges share implies an edge between every start and end it joins, and some of those pairs are not real edges. The rule proposed is that edges share a run only when every pair it implies is real. Whether such false edges count as a hard number is open too.

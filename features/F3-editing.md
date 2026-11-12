@@ -9,6 +9,7 @@ F3: Editing
 ├── F3.5: Merging — several nodes become one
 ├── F3.6: More combinations of operations — one operation for a common edit
 ├── F3.7: Moving — objects placed in a stated order
+│   └── F3.7.1: Moving a group across layers — a group goes up or down some layers in one command
 └── F3.8: Speed — every operation and command answers fast
 ```
 
@@ -200,6 +201,21 @@ One operation for a common edit or a common shape, such as "put a cache between 
 **Stories:**
 
 - An agent moves several nodes in one command, to rearrange a picture in one step.
+
+### F3.7.1: Moving a group across layers
+
+A group goes up or down some layers in one command, with every member it holds.
+
+- Today a group moves as one block within the layers it spans.
+  - To other layers its members go by `node --move --layer`, one command for each layer the group spans.
+- How the command reads is not designed yet.
+
+- **Stance:** [Why does a diagram get worse as it grows?](../PHILOSOPHY.md#why-does-a-diagram-get-worse-as-it-grows)
+- **Design:** [1. Operations are the only way a diagram changes](../DESIGNS.md#1-operations-are-the-only-way-a-diagram-changes)
+
+**Stories:**
+
+- An agent moves a whole system one layer down, to make room for what calls it.
 
 ## F3.8: Speed
 

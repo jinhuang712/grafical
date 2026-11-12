@@ -171,7 +171,8 @@ Roadmap
 │   │   ├── ✅ A layer's whole order
 │   │   ├── ⬜ How freely an agent adjusts a picture
 │   │   ├── ⬜ A parent off the middle of its children
-│   │   └── ⬜ Offsets
+│   │   ├── ⬜ Offsets
+│   │   └── ⬜ Moving a group across layers
 │   └── ⬜ CP5.5: Clean up — the code after the layout
 │       ├── ⬜ Keep and extend
 │       ├── ⬜ Type in the code as on the command line
@@ -1169,6 +1170,10 @@ The agent fixes a picture by placing nodes, so a move costs one command and show
   - Moved from CP10.8: Off the grid on 2026-11-11.
   - A spike on 2026-11-07 drew offsets across with no defect, and offsets down ran edges through nodes.
   - Offsets down wait for the router of CP10.8: Off the grid.
+- ⬜ Moving a group across layers: A group goes up or down some layers in one command.
+  - A group that spans two layers takes two commands today, the lower layer first.
+  - The owner made it a feature on 2026-11-12, since a whole part is to move in one step.
+  - Next: the owner designs how the command reads.
 
 **Delivers:**
 
@@ -1176,6 +1181,7 @@ The agent fixes a picture by placing nodes, so a move costs one command and show
 - [F3.5: Merging](../features/F3-editing.md#f35-merging)
 - [F2.5: Steps from another node](../features/F2-layout.md#f25-steps-from-another-node)
 - [F2.5.1: Offsets](../features/F2-layout.md#f251-offsets)
+- [F3.7.1: Moving a group across layers](../features/F3-editing.md#f371-moving-a-group-across-layers)
 
 **Exit criteria:**
 
