@@ -22,7 +22,7 @@ A `.grafical` file holds one diagram as objects with attributes and relations. g
 |---|---|
 | Easy to search | `show` with an ID gives an object and what refers to it |
 | Easy to parse | a line at a time |
-| Local changes | one change touches few edges |
+| Local changes | one change touches few lines |
 | A good diff | a reader sees what changed |
 | Rich facts | it holds attributes, looks and relations |
 | One spelling | one set of facts gives one set of bytes |
