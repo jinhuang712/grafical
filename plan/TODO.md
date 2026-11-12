@@ -17,6 +17,98 @@
 - next: the owner says whether the router keeps the decision here or the decision changes.
 - related: [038. A layer with no node as one bar](../specs/decisions/038-a-layer-with-no-node-as-one-bar.md)
 
+### [P2][ISSUE] An edge's label sits on a bar that the edge passes
+
+- description:
+  - An edge with `--pass on` runs through a bar, and its label may be seated inside the bar.
+  - In a diagram of seven commands the label's box lies 4 px under the bar's top border, beside the bar's own name.
+  - `check --all` answers `OK` and names no defect.
+  - In a drawing of the fixture dispatch with a bar for its events, such a label covers the bar's lower border.
+- created: 2026-11-12
+- status: OPEN
+- found: checking a review of the code against the engine, 2026-11-12.
+- evidence: [label-on-bar.png](evidence/label-on-bar.png), drawn by seven commands.
+  - `diagram --set --title T` · `layer --set top,bus,low` · `layer --set bus --label events --look box`
+  - `node --set a --label a --layer top` · `node --set b --label b --layer low`
+  - `edge --set a-bus --from a --to bus --label locations` · `edge --set b-a --from b --to a --label "offer trip" --pass on`
+- next: the owner says whether the label keeps clear of the bar or a check names it.
+- related: [038. A layer with no node as one bar](../specs/decisions/038-a-layer-with-no-node-as-one-bar.md)
+
+### [P2][ISSUE] A style on a bar changes nothing and the write answers `WRITTEN`
+
+- description:
+  - `layer --set bus --style warm` answers `WRITTEN` with `CHANGED layer=bus fields=style`, where `warm` sets a fill · a border · a text color.
+  - The SVG holds the same bytes before and after, while the same style on a node changes it.
+  - The help of `style --set` says an option that does not apply is left out, and the answer names none that was.
+  - An agent that styles a bar is told that the bar changed.
+- created: 2026-11-12
+- status: OPEN
+- found: checking a review of the code against the engine, 2026-11-12.
+- next: the owner says whether a bar takes the looks of a style or the answer names what was left out.
+- related: [111. An attribute means the same on every object it fits](../specs/decisions/111-an-attribute-means-the-same-on-every-object-it-fits.md)
+
+### [P2][ISSUE] A legend's sample differs from the edges it explains
+
+- description:
+  - An entry `type:async` draws its sample in the type's own color, `#6f7681` in the default stylesheet.
+  - An edge of that type that marks a style with another color is drawn in the style's color, so the key matches no edge.
+  - An entry of a style that sets only a color draws a solid sample, while the dashed edges that mark it stay dashed.
+  - No warning names either difference.
+- created: 2026-11-12
+- status: OPEN
+- found: checking a review of the code against the engine, 2026-11-12.
+- next: the owner says whether a sample follows what is drawn or a warning names the difference.
+- related: [034. The legend says only what the agent named](../specs/decisions/034-the-legend-says-only-what-the-agent-named.md)
+
+### [P2][ISSUE] A node may take the ID of a label's block or of an order's
+
+- description:
+  - The label of the edge `x-z` is written as the block `<label> x-z-label`, and the order of the layer `a` as `<order> a-order`.
+  - `node --set x-z-label` and `node --set a-order` are accepted, and the file then holds two blocks of one ID.
+  - The file still reads, and `check` answers `OK`.
+- created: 2026-11-12
+- status: OPEN
+- found: checking a review of the code against the engine, 2026-11-12.
+- next: the owner says whether such an ID is refused or the blocks of labels and orders lose their IDs.
+- related: [086. The file is blocks of attributes, and a reference carries @](../specs/decisions/086-the-file-is-blocks-of-attributes-and-a-reference-carries.md)
+
+### [P2][ISSUE] Moving a node moves its block in the file
+
+- description:
+  - The file's spec says blocks of one sort run in the order they were made, and it asks for a stable order.
+  - `node --move y --first` in a layer of two nodes swaps the two `<node>` blocks, beside the change in the layer's `<order>` block.
+  - A new node's block is written at its place in its layer and not after the last node's.
+  - The blocks follow the lists of nodes that each layer holds in memory.
+  - Whether two branches that reorder and edit one layer then conflict in git was not tried.
+- created: 2026-11-12
+- status: OPEN
+- found: checking a review of the code against the engine, 2026-11-12.
+- next: the owner decides it with the item The model in memory holds objects as the file does.
+- related: [The order of the file](../specs/grafical-file.md#the-order-of-the-file)
+
+### [P2][ISSUE] The file writes the default type of a node and of an edge
+
+- description:
+  - The file's spec says an attribute that holds its default is left out.
+  - A node of the default type is written with `type: @service` and an edge with `type: @call`, while a group of the default type writes none.
+- created: 2026-11-12
+- status: OPEN
+- found: checking a review of the code against the engine, 2026-11-12.
+- next: the owner says whether the two are left out or the spec names them as always written.
+- related: [The form](../specs/grafical-file.md#the-form)
+
+### [P2][ISSUE] AGENTS.md names snapshots that the tests do not keep
+
+- description:
+  - AGENTS.md says SVG output is compared as text snapshots · every changed PNG snapshot is reviewed on its own · test snapshots are tracked.
+  - The tests keep no snapshot file, and `test/render/` pins hashes of the SVG and of the PNG.
+  - A hash that changes says that a picture changed and shows neither picture, so the rule on reviewing cannot be followed as written.
+  - `pnpm bench diff --render` writes the PNGs before and after.
+- created: 2026-11-12
+- status: OPEN
+- found: checking a review of the code against the engine, 2026-11-12.
+- next: the owner says whether the rules name `pnpm bench diff --render` or the tests keep the pictures.
+
 ### [P2][DISCUSSION] Whether symmetry and even space fit the stance on taste
 
 - description: The goal A picture reads at a glance asks the owner to read symmetry and even space from a picture. PHILOSOPHY holds that no score settles a picture for everyone and that grafical does not supply the taste. Whether a small model can see these faults is not measured.
