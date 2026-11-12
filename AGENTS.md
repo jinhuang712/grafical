@@ -167,6 +167,8 @@ The parts of `pnpm bench`:
 - `summary` turns a round's runs into its results file in `bench/results/`.
 - `diff <ref>` lays out every fixture and fuzz seed with the engine at `<ref>` and with the working tree.
   - It prints key=value records of what changed: bends · crossings · sizes · defects.
+  - The fuzz generator shortens or drops a label with no place, so the fuzz seeds show `label-blocked` near 0 whatever an engine does.
+    - Its `fitted` record counts those labels for each engine by sort, which is the number to quote for labels.
   - `--seeds <n>` sets the number of fuzz seeds, 2000 by default.
   - `--render <dir>` writes the PNGs before and after.
   - Quote its numbers in an engine commit message.

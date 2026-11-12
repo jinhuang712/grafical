@@ -52,6 +52,13 @@ export interface Generated {
   ops: Op[];
   /** Operations the model rejected, which were dropped. */
   rejected: number;
+  /** How many labels were made: of edges, walls and groups, and each step's badge and each note's card. */
+  labels: number;
+  /**
+   * Those that found no place with this engine, and so were shortened, dropped or made a footnote:
+   * each as its sort and its object's ID, such as `label a-b`.
+   */
+  fitted: string[];
 }
 
 /**
@@ -227,26 +234,33 @@ export function generate(seed: number, m: Measurer): Generated {
   // A stream of its own, so that a seed with no look is the same diagram as before looks drew layers.
   addLayerLooks(d, rng(seed ^ 0x9e3779b9));
   addStepNumbers(d, r);
-  fitLabels(d, m);
+  const labels =
+    d.edges.filter((e) => e.label !== undefined).length +
+    d.edges.filter((e) => e.step !== undefined).length +
+    (d.walls ?? []).filter((w) => w.label !== undefined).length +
+    (d.notes ?? []).filter((x) => x.footnote !== true).length +
+    (d.groups ?? []).length;
+  const fitted = new Set<string>();
+  fitLabels(d, m, fitted);
   const titles = JSON.stringify(d.groups ?? []);
   // A stream of its own, so that a seed with no stated label place is the same diagram as before.
-  addTitles(d, rng(seed ^ 0x27d4eb2f), m);
+  addTitles(d, rng(seed ^ 0x27d4eb2f), m, fitted);
   // A title's place may move a node, and an edge with it.
-  if (JSON.stringify(d.groups ?? []) !== titles) fitLabels(d, m);
+  if (JSON.stringify(d.groups ?? []) !== titles) fitLabels(d, m, fitted);
   // A stream of its own, so that a seed with no text is the same diagram as before texts.
   const made = addTexts(d, rng(seed ^ 0x6a09e667), text);
-  if (made) fitLabels(d, m);
+  if (made) fitLabels(d, m, fitted);
 
-  return { diagram: d, ops, rejected };
+  return { diagram: d, ops, rejected, labels, fitted: [...fitted] };
 }
 
 /**
  * As an agent does after a label-blocked refusal (specs/decisions, "A label moves no node and no edge"): an edge's
  * label that no gutter of its path holds, or a wall's that no place along its wall holds, shortens
  * to its first word, and a word, or a step's badge, that still finds no room is dropped; a note
- * whose card finds no place becomes a footnote.
+ * whose card finds no place becomes a footnote. Each one it changes is named in `fitted`.
  */
-function fitLabels(d: Diagram, m: Measurer): void {
+function fitLabels(d: Diagram, m: Measurer, fitted: Set<string>): void {
   const shorten = (x: { label?: string }) => {
     if (x.label?.includes(" ") === true) x.label = x.label.split(" ")[0] as string;
     else delete x.label;
@@ -260,16 +274,25 @@ function fitLabels(d: Diagram, m: Measurer): void {
     for (const b of edges) {
       const e = d.edges.find((x) => x.id === b.id);
       if (e === undefined) continue;
-      if (e.label !== undefined) shorten(e);
-      else delete e.step;
+      if (e.label !== undefined) {
+        fitted.add(`label ${e.id}`);
+        shorten(e);
+      } else if (e.step !== undefined) {
+        fitted.add(`step ${e.id}`);
+        delete e.step;
+      }
     }
     for (const b of walls) {
       const w = d.walls?.find((x) => x.id === b.id);
-      if (w !== undefined) shorten(w);
+      if (w?.label === undefined) continue;
+      fitted.add(`wall ${w.id}`);
+      shorten(w);
     }
     for (const b of notes) {
       const x = d.notes?.find((y) => y.on === b.on);
-      if (x !== undefined) x.footnote = true;
+      if (x === undefined) continue;
+      fitted.add(`note ${x.on}`);
+      x.footnote = true;
     }
   }
 }
@@ -280,9 +303,9 @@ function fitLabels(d: Diagram, m: Measurer): void {
  * label an edge runs across, stated or seated by the engine, moves to a place no edge comes near
  * (specs/decisions, "A label moves no node and no edge"), the first of the places in a random order, which picks
  * among those the refusal names clear as a random pick would; where none is, its text shortens
- * to one word, then to one letter.
+ * to one word, then to one letter, and the group is named in `fitted`.
  */
-function addTitles(d: Diagram, r: () => number, m: Measurer): void {
+function addTitles(d: Diagram, r: () => number, m: Measurer, fitted: Set<string>): void {
   if (r() >= 0.7) {
     for (const g of d.groups ?? []) {
       g.titleAt = GROUP_TITLES[Math.floor(r() * GROUP_TITLES.length)] as GroupTitle;
@@ -304,6 +327,7 @@ function addTitles(d: Diagram, r: () => number, m: Measurer): void {
       if (clear !== undefined) continue;
       if (was === undefined) delete g.titleAt;
       else g.titleAt = was;
+      fitted.add(`group ${g.id}`);
       g.label = g.label.includes(" ") ? (g.label.split(" ")[0] as string) : g.label.slice(0, 1);
     }
   }

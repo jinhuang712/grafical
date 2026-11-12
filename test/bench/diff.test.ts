@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatSummary, type Measure, summarize } from "../../bench/diff.ts";
+import { formatFitted, formatSummary, type Measure, summarize } from "../../bench/diff.ts";
 
 const one = (id: string, o: Partial<Extract<Measure, { hash: string }>> = {}): Measure => ({
   id,
@@ -46,6 +46,20 @@ describe("bench diff records", () => {
   it("says none when no defect is left", () => {
     expect(formatSummary(summarize("fuzz", [one("s")], [one("s")]))[0]).toContain(
       "defects_before=none defects_after=none",
+    );
+  });
+
+  it("counts by sort the labels each engine's generator fitted", () => {
+    expect(
+      formatFitted({ labels: 40, fitted: ["label", "wall", "label"] }, { labels: 40, fitted: [] }),
+    ).toBe(
+      "fitted corpus=fuzz labels_before=40 labels_after=40 fitted_before=label:2,wall:1 fitted_after=none",
+    );
+  });
+
+  it("says unknown for an engine whose generator does not count", () => {
+    expect(formatFitted(undefined, { labels: 7, fitted: ["note"] })).toBe(
+      "fitted corpus=fuzz labels_before=unknown labels_after=7 fitted_before=unknown fitted_after=note:1",
     );
   });
 });

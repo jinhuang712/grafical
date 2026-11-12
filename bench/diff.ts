@@ -3,8 +3,11 @@
 // prints key=value records (specs/decisions, "Records over prose"). No model calls, no cost.
 //   fixtures  test/fixtures/*.grafical
 //   fuzz      seeds 1..N of test/fuzz/gen.ts (--seeds <n>, default 2000)
+// The generator fits each fuzz diagram to the working tree's engine: a label with no place is
+// shortened or dropped, so `label-blocked` stays near 0 whatever an engine does. What tells two
+// engines apart there is how many labels each one's own generator had to fit, in the `fitted` record.
 
-import { execFileSync } from "node:child_process";
+import { execFile, execFileSync } from "node:child_process";
 import {
   existsSync,
   mkdirSync,
@@ -17,6 +20,7 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
+import { promisify } from "node:util";
 import type { Diagram } from "../src/model/objects/diagram.ts";
 import { renderPng } from "../src/render/index.ts";
 import { createMeasurer } from "../src/text/index.ts";
@@ -178,6 +182,31 @@ export function formatSummary(s: Summary): string[] {
   ];
 }
 
+/** What one engine's generator made of the fuzz seeds, or nothing from a generator that does not count. */
+export interface Fitted {
+  /** The labels made, over all seeds. */
+  labels: number;
+  /** One sort per label that found no place: `label`, `step`, `wall`, `note` or `group`. */
+  fitted: string[];
+}
+
+/** The generator's name of a fitted label, such as `label a-b`, to its sort. */
+export const sortOf = (name: string) => name.slice(0, name.indexOf(" "));
+
+/** How many labels each engine's generator fitted, of how many, by sort. */
+export function formatFitted(before: Fitted | undefined, after: Fitted | undefined): string {
+  const labels = (x: Fitted | undefined) => (x === undefined ? "unknown" : `${x.labels}`);
+  const sorts = (x: Fitted | undefined) =>
+    x === undefined ? "unknown" : listOf(countDefects(x.fitted));
+  return [
+    "fitted corpus=fuzz",
+    `labels_before=${labels(before)}`,
+    `labels_after=${labels(after)}`,
+    `fitted_before=${sorts(before)}`,
+    `fitted_after=${sorts(after)}`,
+  ].join(" ");
+}
+
 /** The main checkout, whose node_modules the engine at <ref> borrows when this is a linked worktree. */
 export function mainCheckout(cwd: string): string {
   const common = execFileSync("git", ["rev-parse", "--path-format=absolute", "--git-common-dir"], {
@@ -187,19 +216,47 @@ export function mainCheckout(cwd: string): string {
   return dirname(common);
 }
 
-async function corpusItems(corpus: Corpus, o: { cwd: string; seeds: number }): Promise<Item[]> {
+/** The corpus' diagrams and, for the fuzz seeds, what the working tree's generator fitted. */
+async function corpusItems(
+  corpus: Corpus,
+  o: { cwd: string; seeds: number },
+): Promise<{ items: Item[]; fitted?: Fitted }> {
   if (corpus === "fixtures") {
     const dir = join(o.cwd, "test", "fixtures");
-    return readdirSync(dir)
+    const items = readdirSync(dir)
       .filter((f) => f.endsWith(".grafical"))
       .sort()
       .map((f) => ({ id: f.replace(/\.grafical$/, ""), file: join(dir, f), render: true }));
+    return { items };
   }
   const m = await createMeasurer();
   const items: Item[] = [];
-  for (let seed = 1; seed <= o.seeds; seed++)
-    items.push({ id: `seed-${seed}`, diagram: generate(seed, m).diagram, render: false });
-  return items;
+  const fitted: Fitted = { labels: 0, fitted: [] };
+  for (let seed = 1; seed <= o.seeds; seed++) {
+    const g = generate(seed, m);
+    items.push({ id: `seed-${seed}`, diagram: g.diagram, render: false });
+    fitted.labels += g.labels;
+    fitted.fitted.push(...g.fitted.map(sortOf));
+  }
+  return { items, fitted };
+}
+
+/**
+ * Runs the generator of the engine under `root` over the seeds, in a child of its own so that it
+ * works while this process generates. A generator from before the count, or one that does not
+ * run, gives nothing.
+ */
+function fittedAt(root: string, seeds: number, tmp: string): Promise<Fitted | undefined> {
+  const out = join(tmp, "fitted.out.json");
+  return promisify(execFile)("node", [
+    join(import.meta.dirname, "diff-fitted.ts"),
+    root,
+    `${seeds}`,
+    out,
+  ]).then(
+    () => (JSON.parse(readFileSync(out, "utf8")) as Fitted | null) ?? undefined,
+    () => undefined,
+  );
 }
 
 /** Runs the measuring child for the engine under `root`. */
@@ -251,13 +308,15 @@ export async function runDiff(o: DiffOptions): Promise<string[]> {
     const lines = [`diff ref=${o.ref} sha=${sha} seeds=${o.seeds}`];
     const render = o.renderDir ? resolve(o.renderDir) : undefined;
     for (const corpus of CORPORA) {
-      const items = await corpusItems(corpus, { cwd: o.cwd, seeds: o.seeds });
+      const fittedBefore = corpus === "fuzz" ? fittedAt(old, o.seeds, tmp) : undefined;
+      const { items, fitted } = await corpusItems(corpus, { cwd: o.cwd, seeds: o.seeds });
       const svgs = (side: string) =>
         render && corpus !== "fuzz" ? join(tmp, `${corpus}-${side}`) : undefined;
       const before = measure(old, items, tmp, `${corpus}-before`, svgs("before"));
       const after = measure(o.cwd, items, tmp, `${corpus}-after`, svgs("after"));
       const s = summarize(corpus, before, after);
       lines.push(...formatSummary(s));
+      if (corpus === "fuzz") lines.push(formatFitted(await fittedBefore, fitted));
       if (render && corpus !== "fuzz") {
         mkdirSync(join(render, corpus), { recursive: true });
         for (const id of s.changedIds) {
