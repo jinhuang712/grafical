@@ -3,40 +3,53 @@
 
 import { z } from "zod";
 import type { OpError } from "../../errors.ts";
-import { EDGE_SIDES, idSuffix, nodeId, styleNames, text } from "../fields.ts";
-import { type Read, styles, take } from "../file/read.ts";
-import { block, marks, opt } from "../file/write.ts";
+import {
+  attribute,
+  attributeFields,
+  attributeNames,
+  attributeWords,
+  copyAttributes,
+  type Held,
+  takeAttributes,
+  writeAttributes,
+} from "../attribute.ts";
+import { EDGE_SIDES, idSuffix, nodeId, text } from "../fields.ts";
+import type { Read } from "../file/read.ts";
+import { block, opt, ref } from "../file/write.ts";
 import { closest } from "../suggest.ts";
-import { ID, LIKE_NODE, many, one, PLACE, resettable, STYLE, TEXT, words } from "../words.ts";
+import { ID, many, one, PLACE, resettable, TEXT, words } from "../words.ts";
 import type { Diagram } from "./diagram.ts";
 import type { GroupTitle } from "./label.ts";
 import { LABEL_PLACES, named } from "./label.ts";
 import type { DiagramNode } from "./node.ts";
-import type { Own } from "./style.ts";
-import { copyOwn, own, ownAttrs, ownFields, ownWords, takeOwn } from "./style.ts";
+import { LIKE, ownTable, STYLE_MARKS } from "./style.ts";
 
 /** The built-in types of a group (specs/decisions, "A type sets a shape and a dash, and one object cannot change them"). */
 export const GROUP_KINDS = ["group", "boundary"] as const;
 export type GroupKind = (typeof GROUP_KINDS)[number];
 
+/** The group's attributes after its type, in the order of its block (specs/decisions, "An attribute is declared once, and its order is its block's"). */
+const GROUP_FIELDS = {
+  /** The group this one sits inside, drawn as a box within its box (specs/decisions, "Every layered diagram type"). */
+  in: attribute({ value: nodeId, write: ref }),
+  ...ownTable("group"),
+  like: LIKE,
+  /** The styles it marks. */
+  style: STYLE_MARKS,
+};
+
 /** A system drawn as one box around its member nodes, which may sit in several layers (specs/decisions, "Layers unseen, groups as systems"). */
-export interface Group extends Own<"group"> {
+export interface Group extends Held<typeof GROUP_FIELDS> {
   id: string;
   label: string;
   /** A second, quieter part of the label, such as "write side". */
   sublabel?: string;
-  /** The group this one sits inside, drawn as a box within its box (specs/decisions, "Every layered diagram type"). */
-  in?: string;
   /** Where its label sits. Absent: the engine seats it in the head. */
   titleAt?: GroupTitle;
   /** The kind that draws it. Absent: `group`, a solid frame. */
   kind?: Exclude<GroupKind, "group">;
   /** The type it is, when an agent defined it. `kind` then holds the kind that draws it. */
   type?: string;
-  /** The object of its own sort whose look it follows (specs/decisions, "`like` follows an object's look and nothing else"). */
-  like?: string;
-  /** The styles it marks. */
-  style?: string[];
 }
 
 /** Where a region's label sits (specs/decisions, "A region's label sits at a fraction of a side"). */
@@ -50,13 +63,10 @@ export const groupSchema = z.strictObject({
   id: nodeId,
   label: text,
   sublabel: text.optional(),
-  in: nodeId.optional(),
   titleAt: groupTitle.optional(),
   kind: z.enum(GROUP_KINDS).optional(),
   type: nodeId.optional(),
-  ...ownFields("group"),
-  like: nodeId.optional(),
-  style: styleNames,
+  ...attributeFields(GROUP_FIELDS),
 });
 
 /**
@@ -122,13 +132,10 @@ export function checkGroups(d: Diagram, index: number): OpError[] {
 export function buildGroup(g: z.output<typeof groupSchema>): Group {
   const group: Group = { id: g.id, label: g.label };
   if (g.sublabel !== undefined) group.sublabel = g.sublabel;
-  if (g.in !== undefined) group.in = g.in;
   if (g.titleAt !== undefined) group.titleAt = g.titleAt;
   if (g.kind !== undefined && g.kind !== "group") group.kind = g.kind;
   if (g.type !== undefined) group.type = g.type;
-  copyOwn("group", g, group);
-  if (g.like !== undefined) group.like = g.like;
-  if (g.style !== undefined) group.style = [...g.style];
+  copyAttributes(GROUP_FIELDS, g, group);
   return group;
 }
 
@@ -169,17 +176,11 @@ export function innerGroups(d: Diagram, id: string): string[] {
   return (d.groups ?? []).filter((g) => g.in === id).map((g) => g.id);
 }
 
-export const GROUP_ATTRS = ["type", "in", "like", "style", ...ownAttrs("group")];
+export const GROUP_ATTRS = ["type", ...attributeNames(GROUP_FIELDS)];
 
 export function writeGroups(d: Diagram): string[] {
   return (d.groups ?? []).map((g) =>
-    block("group", g.id, [
-      ["type", opt(g.type ?? g.kind)],
-      ["in", opt(g.in)],
-      ...own("group", g),
-      ["like", opt(g.like)],
-      ["style", marks(g.style)],
-    ]),
+    block("group", g.id, [["type", opt(g.type ?? g.kind)], ...writeAttributes(GROUP_FIELDS, g)]),
   );
 }
 
@@ -187,9 +188,7 @@ export function readGroups(r: Read): Record<string, unknown>[] {
   return r.of("group").map((b) => {
     const o: Record<string, unknown> = { id: b.id };
     r.typed(b, o);
-    take(b, { in: "in", like: "like" }, o);
-    takeOwn(b, "group", o);
-    styles(b, o);
+    takeAttributes(b, GROUP_FIELDS, o);
     named(r, b.id as string, o);
     const title = r.labels.get(b.id as string)?.attrs;
     if (title?.has("at") === true) {
@@ -209,10 +208,7 @@ export const GROUP_OPS = {
     label: TEXT,
     sublabel: resettable(text),
     type: resettable(nodeId),
-    in: resettable(nodeId),
-    style: STYLE,
-    like: LIKE_NODE,
-    ...ownWords("group"),
+    ...attributeWords(GROUP_FIELDS),
   }),
   "group.move": many(ID, PLACE),
   "group.copy": one(
