@@ -96,18 +96,6 @@
 - next: the count of what the generator shortened or dropped becomes a number that `pnpm bench diff` prints.
 - related: [061. A label moves no node and no edge](../specs/decisions/061-a-label-moves-no-node-and-no-edge.md)
 
-### [P2][ISSUE] AGENTS.md names snapshots that the tests do not keep
-
-- description:
-  - AGENTS.md says SVG output is compared as text snapshots · every changed PNG snapshot is reviewed on its own · test snapshots are tracked.
-  - The tests keep no snapshot file, and `test/render/` pins hashes of the SVG and of the PNG.
-  - A hash that changes says that a picture changed and shows neither picture, so the rule on reviewing cannot be followed as written.
-  - `pnpm bench diff --render` writes the PNGs before and after.
-- created: 2026-11-12
-- status: OPEN
-- found: checking a review of the code against the engine, 2026-11-12.
-- next: the owner says whether the rules name `pnpm bench diff --render` or the tests keep the pictures.
-
 ### [P2][TASK] The proposal shows no picture
 
 - description:

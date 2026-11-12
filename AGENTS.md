@@ -191,7 +191,7 @@ When a picture looks bad, first draw the better picture with `grafical`'s own co
 - At least one affected fixture was rendered and looked at.
 - A change to layout, routing or text measurement meets four more checks.
   - The stability and determinism tests pass.
-  - Every changed PNG snapshot was reviewed on its own.
+  - Every fixture whose picture changed was rendered before and after with `pnpm bench diff --render`, and each pair was looked at.
   - The fixtures and fuzz seeds were laid out before and after with `pnpm bench diff`.
   - The commit states how many changed and the change in bends, crossings and defects by code.
 - A fixture that stays the same shows that nothing broke and not that anything got better.
@@ -203,9 +203,10 @@ When a picture looks bad, first draw the better picture with `grafical`'s own co
 
 - The diagram file is compared byte for byte.
   - The same operations give the same file.
-- SVG output is compared byte for byte as text snapshots.
-- PNG output is compared as decoded pixels and not as compressed bytes.
+- SVG output is compared byte for byte, by a hash of its text that `test/render/` pins.
+- PNG output is compared as decoded pixels and not as compressed bytes, by a pinned hash too.
   - The promise is the same pixels and not the same PNG bytes.
+  - A hash that changes says only that a picture changed, and `pnpm bench diff --render` shows the pictures.
 - Stability tests apply one operation and assert what stayed the same.
 - Fixtures live in `test/fixtures/`.
   - Each fixture diagram is a `.grafical` file.
@@ -340,4 +341,4 @@ git config --local user.email "36698563+jinhuang712@users.noreply.github.com"
 
 ### What is tracked
 
-Source, documents, fixtures and test snapshots are tracked. Dependencies, build output, render output and benchmark runs are not, and the patterns live in `.gitignore`. Generated output is never committed, except the snapshot files that tests compare against.
+Source, documents, fixtures and the records that tests compare against are tracked. Dependencies, build output, render output and benchmark runs are not, and the patterns live in `.gitignore`. Generated output is never committed, except those records: the pinned hashes and `test/fixtures/counts.txt`.
