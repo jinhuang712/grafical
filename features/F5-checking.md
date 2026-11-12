@@ -3,7 +3,7 @@
 ```
 F5: Checking
 ├── F5.1: Show — the diagram as facts
-│   └── F5.1.1: Everything about one object — its place, ties, looks and problems
+│   └── F5.1.1: Everything about one object — `show <id>` gives an object's place, ties, looks and problems
 ├── F5.2: Counts — facts about how the picture is drawn
 ├── F5.3: Warnings — measured conditions a write reports
 │   ├── F5.3.1: Bent edges — `bent-edge`
