@@ -119,3 +119,4 @@ Only decisions in force are kept, and git keeps the rest. A decision that anothe
 
 - [133. One file for each sort of object in every part of the code](133-one-file-for-each-sort-of-object-in-every-part-of-the-code.md) (2026-11-11)
 - [139. An attribute is declared once, and its order is its block's](139-an-attribute-is-declared-once-and-its-order-is-its-block-s.md) (2026-11-12)
+- [140. Speed is held by its goal, and no guideline rules how a search ends](140-speed-is-held-by-its-goal-and-no-guideline-rules-how-a-search-ends.md) (2026-11-12)
