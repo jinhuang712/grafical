@@ -104,6 +104,7 @@ What just happened?
   - A new item gets a new number.
   - When the structure changes, its items are renumbered.
   - A renumbered ID changes in every link and mention in the same change.
+  - `test/docs/links.test.ts` checks that every link names a file and a heading that exist.
   - An ID is always written with its name.
 - Code and documents cite an item by its name, such as `GOALS.md, "Speed"`.
   - `test/docs/citations.test.ts` checks that the name exists.
