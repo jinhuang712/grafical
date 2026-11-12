@@ -6,7 +6,7 @@
 
 You ask your agent how a service works, and it explains it well: the queue, the retry path, the cache, who calls whom. Then you ask it to draw that. Minutes later you get a clean picture that left out the retry path, or a complete one that is a wall of text with lines through the nodes. You ask for one fix, and the whole picture comes back different. After two rounds you keep the picture that is "all right".
 
-**`grafical` lets the agent state the diagram as facts, one small operation at a time, and turns them into a picture: positioned, routed, checked and the same every time.**
+**With `grafical` the agent states the diagram as facts, one small operation at a time: what it holds and where things sit among each other. `grafical` does the coordinates, checks every step and draws the same picture every time, so a fix changes only what was asked.**
 
 ## Why it should exist
 
@@ -14,7 +14,7 @@ An agent can explain a system well and still cannot draw it well. A stronger mod
 
 The usual tools sit on two sides. Mermaid is easy for an agent, but it lays the graph out for its author: it has few shapes, little control over the layout and a plain look. SVG and draw.io can draw anything, but only coordinate by coordinate.
 
-No tool closes the gap. On 2026-10-10 we checked five, and none combines operations that state facts with a layout the engine owns, stability under change and a file that can be reviewed:
+No tool closes the gap. We checked five on 2026-10-10 and a sixth on 2026-11-12, and none combines operations that state facts with places the agent states, stability under change and a file that can be reviewed:
 
 | Tool | Has | Lacks |
 |---|---|---|
@@ -23,8 +23,9 @@ No tool closes the gap. On 2026-10-10 we checked five, and none combines operati
 | `mcp_excalidraw` | atomic operations · browser edits synced back | a layout engine |
 | Lark board CLI | Dagre and flexbox layout | agents only rebuild or append |
 | `diagram-design` skill | a strong visual style | the model computes coordinates · a cap of 9 nodes |
+| `d2` with the `d2mcp` server | a text file · a layout engine · operations on one element | the layout engine chooses where things sit · it lays out everything again |
 
-Sources: [LikeC4's documentation](https://likec4.dev/llms-full.txt), [jgraph/drawio-mcp](https://github.com/jgraph/drawio-mcp), [lgazo/drawio-mcp-server](https://github.com/lgazo/drawio-mcp-server), [yctimlin/mcp_excalidraw](https://github.com/yctimlin/mcp_excalidraw), the `@larksuite/whiteboard-cli` package on npm and the `SKILL.md` of the `diagram-design` skill.
+Sources: [LikeC4's documentation](https://likec4.dev/llms-full.txt), [jgraph/drawio-mcp](https://github.com/jgraph/drawio-mcp), [lgazo/drawio-mcp-server](https://github.com/lgazo/drawio-mcp-server), [yctimlin/mcp_excalidraw](https://github.com/yctimlin/mcp_excalidraw), the `@larksuite/whiteboard-cli` package on npm, the `SKILL.md` of the `diagram-design` skill and [i2y/d2mcp](https://github.com/i2y/d2mcp).
 
 ### Pain points
 
@@ -109,4 +110,3 @@ Coding agents first, and the engineers who ask them for diagrams.
 - **A small model draws what the diagram says badly even when the picture is tidy:** the tool's answers show it what it drew, and the owner reviews each round's pictures.
 - **A strong model draws no better than a weak one:** the tool then holds the model down, so each round sets the two side by side and what the strong one could not say becomes a new fact.
 - **An agent leaves the composing undone:** none of the 328 first drafts saved by 2026-11-12 gives a busy node room, so the tool states what it measures of the whole picture after every change.
-- **One person's eye judges every picture:** the question is written down before each round, and the verdict is recorded with its reasons.
