@@ -208,7 +208,7 @@ Every operation and every command answers fast enough that an agent never waits 
 - An operation and a command answer within the time the goals set for speed.
 - How it is made fast is not designed yet.
 
-- **Design:** [13. Every search the engine runs has a cap](../DESIGNS.md#13-every-search-the-engine-runs-has-a-cap)
+- **Design:** [4. A change keeps every fact it does not name](../DESIGNS.md#4-a-change-keeps-every-fact-it-does-not-name)
 
 **Stories:**
 

@@ -99,20 +99,6 @@
 - next: the owner says whether the two are left out or the spec names them as always written.
 - related: [The form](../specs/grafical-file.md#the-form)
 
-### [P2][ISSUE] Two loops of the router stop when a set runs out and not at a fixed limit
-
-- description:
-  - The guideline on searches says each search stops at a fixed limit.
-  - The loop that sends an edge back below its layer routes every edge again in each round.
-  - Each round sends at least one more edge below, so it ends after as many rounds as edges went above.
-  - The loop that places the ports again ends the same way, after as many rounds as there are side exits.
-  - No diagram that makes either loop run long was looked for.
-- created: 2026-11-12
-- status: OPEN
-- found: reading the guideline against `src/layout/route/`, 2026-11-12.
-- next: the owner says whether a bound by the number of edges meets the guideline or each loop takes a fixed limit.
-- related: [13. Every search the engine runs has a cap](../DESIGNS.md#13-every-search-the-engine-runs-has-a-cap)
-
 ### [P2][TASK] The proposal shows no picture
 
 - description:

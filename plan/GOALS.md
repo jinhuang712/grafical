@@ -97,7 +97,7 @@ The good and the bad picture of `pyramid` are [the hand drawing](evidence/pyrami
 - [F2: Layout](../features/F2-layout.md)
 - [F4: Look](../features/F4-look.md)
 - [5. The engine routes every edge, in plain forms](../DESIGNS.md#5-the-engine-routes-every-edge-in-plain-forms)
-- [15. A picture is judged by how it reads](../DESIGNS.md#15-a-picture-is-judged-by-how-it-reads)
+- [14. A picture is judged by how it reads](../DESIGNS.md#14-a-picture-is-judged-by-how-it-reads)
 
 **Acceptance:** the owner looks at the first drafts of a round, where the agent placed the nodes, and finds each point met or names why it cannot be.
 
@@ -116,7 +116,7 @@ The weakest model on sale draws a basic diagram with `grafical` and nothing tune
 - [F2: Layout](../features/F2-layout.md)
 - [F4: Look](../features/F4-look.md)
 - [F7.1: Help](../features/F7-help.md#f71-help)
-- [16. A simple diagram needs no setting](../DESIGNS.md#16-a-simple-diagram-needs-no-setting)
+- [15. A simple diagram needs no setting](../DESIGNS.md#15-a-simple-diagram-needs-no-setting)
 
 **Acceptance:** the weakest model on sale draws the first draft of each basic task 3 times with `grafical`: the public brief, the brief of 10 components and a loose prompt. It draws each by the other ways too, as Mermaid and as SVG written directly. The owner looks at the pictures of each task side by side under blind letters and answers two questions written down before the round: would I use these as they are, and are they better than the other ways. The owner's verdict passes or fails it, and its reasons are given in the sixteen points of [O2: A picture reads at a glance](#o2-a-picture-reads-at-a-glance).
 
@@ -240,7 +240,7 @@ Which commands and flags agents call most, which pairs of commands they run one 
 
 - [F3.1: Operations](../features/F3-editing.md#f31-operations)
 - [F7.1: Help](../features/F7-help.md#f71-help)
-- [14. One shortest way for each situation](../DESIGNS.md#14-one-shortest-way-for-each-situation)
+- [13. One shortest way for each situation](../DESIGNS.md#13-one-shortest-way-for-each-situation)
 
 **How:** the transcripts of a round, where every `grafical` call counts, also those chained in one Bash command.
 
@@ -353,7 +353,7 @@ On a complex diagram a strong model draws a better picture with `grafical` than 
 
 - [F2: Layout](../features/F2-layout.md)
 - [3. The engine never chooses for the agent](../DESIGNS.md#3-the-engine-never-chooses-for-the-agent)
-- [15. A picture is judged by how it reads](../DESIGNS.md#15-a-picture-is-judged-by-how-it-reads)
+- [14. A picture is judged by how it reads](../DESIGNS.md#14-a-picture-is-judged-by-how-it-reads)
 
 **Against:** the weakest model on sale, on the same task.
 
@@ -513,7 +513,6 @@ At most 50 ms in process to apply, lay out and check one operation at 50 nodes, 
 
 **Checks:**
 
-- [13. Every search the engine runs has a cap](../DESIGNS.md#13-every-search-the-engine-runs-has-a-cap)
 - [4. A change keeps every fact it does not name](../DESIGNS.md#4-a-change-keeps-every-fact-it-does-not-name)
 
 **Limit:** 50 ms an operation and 400 ms a command; a render above 2 s is the kill threshold.

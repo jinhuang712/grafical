@@ -110,7 +110,7 @@ A diagram takes its whole look from a stylesheet. `grafical` ships three, and a 
 
 - **Design:**
   - [11. Looks are free, while shape and dash follow the type](../DESIGNS.md#11-looks-are-free-while-shape-and-dash-follow-the-type)
-  - [16. A simple diagram needs no setting](../DESIGNS.md#16-a-simple-diagram-needs-no-setting)
+  - [15. A simple diagram needs no setting](../DESIGNS.md#15-a-simple-diagram-needs-no-setting)
 - **How it works:** [The theme: stylesheets](../specs/theme.md#stylesheets)
 - **Why:**
   - [104. A stylesheet is a .grafical file, and the built-in ones form a library](../specs/decisions/104-a-stylesheet-is-a-grafical-file-and-the-built-in-ones-form-a-library.md)
@@ -149,7 +149,7 @@ A diagram whose agent sets no look still comes out worth keeping. A weak model s
 - Which of these become rules of the default look is not designed yet.
 
 - **Stance:** [What does a weak model get?](../PHILOSOPHY.md#what-does-a-weak-model-get)
-- **Design:** [16. A simple diagram needs no setting](../DESIGNS.md#16-a-simple-diagram-needs-no-setting)
+- **Design:** [15. A simple diagram needs no setting](../DESIGNS.md#15-a-simple-diagram-needs-no-setting)
 
 **Stories:**
 

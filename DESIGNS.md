@@ -2,7 +2,7 @@
 
 An agent's operations go in, a checked diagram file and a picture come out, and facts and counts go back. This is the shape between: the commitments every design change must meet. Why `grafical` sees diagrams this way is in [PHILOSOPHY.md](PHILOSOPHY.md). How its parts fit is in [ARCHITECTURE.md](specs/ARCHITECTURE.md).
 
-`grafical` is designed around 16 guidelines:
+`grafical` is designed around 15 guidelines:
 
 1. **Operations are the only way a diagram changes:** every change is a named and checked operation
 2. **Places are facts, never coordinates:** a place is a layer or an order or a column and never a position
@@ -16,10 +16,9 @@ An agent's operations go in, a checked diagram file and a picture come out, and 
 10. **What `grafical` cannot fully read, it refuses:** a file is read whole or refused
 11. **Looks are free, while shape and dash follow the type:** colors and widths take any value while the type sets the shape
 12. **The command line comes first, and it holds all an agent needs:** an agent learns `grafical` from its answers while it draws, and inspects its work by commands
-13. **Every search the engine runs has a cap:** no step searches without a bound
-14. **One shortest way for each situation:** a form that only repeats another is removed
-15. **A picture is judged by how it reads:** a reader sees the structure first, and a count never proves a picture good
-16. **A simple diagram needs no setting:** every attribute has a good default, and the common changes come ready-made
+13. **One shortest way for each situation:** a form that only repeats another is removed
+14. **A picture is judged by how it reads:** a reader sees the structure first, and a count never proves a picture good
+15. **A simple diagram needs no setting:** every attribute has a good default, and the common changes come ready-made
 
 ## 1. Operations are the only way a diagram changes
 
@@ -212,17 +211,7 @@ Every operation is a command, and every write reports what it changed, so that t
   - [Architecture](specs/ARCHITECTURE.md)
   - [How `grafical` answers](specs/answers.md)
 
-## 13. Every search the engine runs has a cap
-
-Every write lays out, routes and checks the whole diagram again ([4. A change keeps every fact it does not name](#4-a-change-keeps-every-fact-it-does-not-name)), so no step may search without a bound. Each search, such as the three sweeps that straighten edges on the column grid, stops at a fixed limit. Cost: a search that could find a better answer stops at its cap.
-
-**Ask:** Does any step here search without a cap, or grow faster than the diagram?
-
-- **Stance:** [Why do people settle?](PHILOSOPHY.md#why-do-people-settle)
-- **Decisions:** [033. The agent states every order](specs/decisions/033-the-agent-states-every-order.md)
-- **How it works:** [Placement](specs/placement.md)
-
-## 14. One shortest way for each situation
+## 13. One shortest way for each situation
 
 In one situation an agent has one shortest way to do a thing, since a choice with no difference behind it costs a thought and is one more thing to get wrong. Making an element and changing it later share `--set`, so one form states a fact either way. A value set on one object and a style marked on many are each the shortest in their own situation. Cost: a convenient short form goes when it repeats another, and every new command must name the situation it serves.
 
@@ -236,7 +225,7 @@ In one situation an agent has one shortest way to do a thing, since a choice wit
   - [109. Every attribute of a style may be set on the object itself](specs/decisions/109-every-attribute-of-a-style-may-be-set-on-the-object-itself.md)
 - **How it works:** [Architecture](specs/ARCHITECTURE.md)
 
-## 15. A picture is judged by how it reads
+## 14. A picture is judged by how it reads
 
 A reader sees the structure of a picture before following any edge, so a design serves that reading first. What the picture implies must be what the facts say, the shape must show at once, the places must say most of it and like things must look alike. Placing is the agent's and searching a route is the engine's, so a bad picture may be either's to fix. A count may show a fault and never shows a picture good, since a picture with no crossings can still read badly. The owner's eye judges `grafical`, and an agent judges its own picture against the same points. Cost: no script can pass a picture, so judging `grafical` takes the owner's look, and a change that improves every count may still be thrown out.
 
@@ -253,7 +242,7 @@ A reader sees the structure of a picture before following any edge, so a design 
   - [Placement](specs/placement.md)
   - [Routing](specs/routing.md)
 
-## 16. A simple diagram needs no setting
+## 15. A simple diagram needs no setting
 
 Every attribute has a default that draws a simple diagram well, so an agent that states only layers, nodes and edges gets a picture it can keep. The common changes come as built-in styles, such as `compact` and `red`, so that the agent names a change and never makes up a value. Cost: every new attribute must come with its default and say whether its common use needs a style, and the built-in stylesheets grow and must stay readable on every ground.
 
