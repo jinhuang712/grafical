@@ -99,20 +99,6 @@
 - next: the owner says whether such an ID is refused or the blocks of labels and orders lose their IDs.
 - related: [086. The file is blocks of attributes, and a reference carries @](../specs/decisions/086-the-file-is-blocks-of-attributes-and-a-reference-carries.md)
 
-### [P2][ISSUE] Moving a node moves its block in the file
-
-- description:
-  - The file's spec says blocks of one sort run in the order they were made, and it asks for a stable order.
-  - `node --move y --first` in a layer of two nodes swaps the two `<node>` blocks, beside the change in the layer's `<order>` block.
-  - A new node's block is written at its place in its layer and not after the last node's.
-  - The blocks follow the lists of nodes that each layer holds in memory.
-  - Whether two branches that reorder and edit one layer then conflict in git was not tried.
-- created: 2026-11-12
-- status: OPEN
-- found: checking a review of the code against the engine, 2026-11-12.
-- next: the owner decides it with the item The model in memory holds objects as the file does.
-- related: [The order of the file](../specs/grafical-file.md#the-order-of-the-file)
-
 ### [P2][ISSUE] The file writes the default type of a node and of an edge
 
 - description:

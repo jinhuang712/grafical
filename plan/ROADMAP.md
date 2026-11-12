@@ -204,7 +204,8 @@ Roadmap
 │   ├── ⬜ CP7.2: A clearer command line — answers, status and the viewer at a glance
 │   │   └── ⬜ A clearer command line
 │   ├── ⬜ CP7.3: A tuned file form — the form settled before the release
-│   │   └── ⬜ A tuned file form
+│   │   ├── ⬜ A tuned file form
+│   │   └── ⬜ Blocks that never move
 │   ├── ⬜ CP7.4: Documents to their guides
 │   │   └── ⬜ What the check of 2026-11-09 left
 │   └── ⬜ CP7.5: Clean up — the code after the engineering
@@ -1396,6 +1397,13 @@ The file form gets its last improvements before the first release, since after i
 - ⬜ A tuned file form: What the form holds and how it reads in a diff are improved before CP9.1: The npm package publishes it.
   - The name `format` does not say that it is the form's version, and the model calls the same number `grafical`.
   - The owner put its new name here on 2026-11-12, since nothing needs it before the release.
+- ⬜ Blocks that never move: A block keeps its place in the file, and a new one goes after the last of its sort.
+  - The owner chose it on 2026-11-12 over blocks sorted by ID, since appending needs no rule of order.
+  - The blocks of nodes and of layers follow their places today: moving one node to another layer changes 14 lines, where 2 state the move.
+  - An edge's block stays when its ends change.
+  - The model holds each layer's nodes as a list, so it has to keep the order their blocks were made in.
+  - Lanes and columns were not tried.
+  - Related: decision 086 "The file is blocks of attributes, and a reference carries @".
 
 **Delivers:**
 

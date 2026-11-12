@@ -1,6 +1,6 @@
 # The .grafical file
 
-**Status:** built, except for a style's `weight`.
+**Status:** built, except for a style's `weight` and for blocks that never move: the blocks of nodes and of layers follow their places today.
 
 A `.grafical` file holds one diagram as objects with attributes and relations. `grafical` is its only writer, and a model reads it through `show`, so the file is shaped for people in a diff and for git. It sits between pseudocode, a structural language, a script, CSS, YAML, JSON and LaTeX, and it takes no control flow, variables or macros.
 
@@ -61,7 +61,7 @@ A `.grafical` file holds one diagram as objects with attributes and relations. `
 
 ## The order of the file
 
-Blocks run in this order, and blocks of one sort run in the order they were made:
+Blocks run in this order, and blocks of one sort run in the order they were made. A block never moves: a new object's block goes after the last of its sort, and a move changes attributes and an `<order>` alone.
 
 ```text
 diagram  type  style  layer  group  lane  column  wall
