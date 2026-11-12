@@ -217,17 +217,17 @@
 - blocks: the task What clean edges leave open of CP5.2: Clean edges and labels.
 - next: take it up when CP5.2: Clean edges and labels starts.
 
-### [P2][DISCUSSION] Whether a person may drag on a canvas
+### [P2][IDEA] A person adjusts a picture by drags that state facts
 
 - description:
   - A magical need the owner named on 2026-11-11: after the agent draws, a person adjusts the picture by simple drags on a canvas.
   - Today a person steers a diagram only by telling the agent, and loses the feel of holding it.
-  - It conflicts with PHILOSOPHY "Who draws?" · PROPOSAL "A canvas where people drag nodes" · FEATURES *Not planned* "A board where people edit the diagram".
-  - A drag that only states facts such as moving a node to another layer as `node --move` does might keep "Places are facts".
+  - PHILOSOPHY "Who draws?" · PROPOSAL "A canvas where people drag nodes" · FEATURES *Not planned* "A board where people edit the diagram" all rule it out.
+  - The owner held on 2026-11-12 that the philosophy stays and nothing is built now, and kept the need as an idea.
+  - A drag that only states facts such as moving a node to another layer as `node --move` does might keep "Places are facts", and nobody has tried one.
 - created: 2026-11-11
-- status: HALT
+- updated: 2026-11-12
 - found: the owner sorting the requirements before CP5: Layout.
-- next: the owner says whether the stance on who draws changes, before any design.
 
 ### [P2][DISCUSSION] Whether an SVG a model tunes by the pixel fits the philosophy
 
