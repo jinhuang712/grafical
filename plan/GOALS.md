@@ -4,6 +4,8 @@ Each goal is a check with a number or a test, listed by its kind with the want o
 
 The constraints must always hold. A goal is a check and decides nothing by itself: a checkpoint's exit criteria say which goals must pass.
 
+The owner judges how good a picture is, and no count passes one. A goal on a picture's quality fixes what the owner is shown and asked: the pictures under blind letters, the question written down before the round and what a picture is held against on the same page. The owner's verdict passes or fails it, recorded with its reasons and its date.
+
 A status is ✅ met, ❌ not met, or ⬜ not measured, always with the date of the measurement.
 
 ## Summary
@@ -11,8 +13,9 @@ A status is ✅ met, ❌ not met, or ⬜ not measured, always with the date of t
 ```
 Goals
 ├── Objectives
-│   ├── ⬜ O1: Copy a picture, better — an agent redraws someone's picture and it looks better
-│   └── ⬜ O2: A picture reads at a glance — 16 points the owner reads from the picture
+│   ├── ⬜ O1: Copy a picture, better — a strong model redraws a reference picture as well or better
+│   ├── ⬜ O2: A picture reads at a glance — 16 points the owner reads from the picture
+│   └── ⬜ O3: A basic diagram from a weak model — the owner would use it as it is
 ├── Measures
 │   ├── ⬜ M1: Enough to say — what an agent wanted to state and no operation could
 │   ├── M2: Cache hit rate — 90.2% of input read from the cache on 2026-10-18
@@ -25,15 +28,16 @@ Goals
 │   ├── ⬜ B2: Scale — a clear picture at 50 nodes
 │   └── ❌ B3: Verifiability — an agent looks at its picture before it stops
 ├── Comparisons
-│   ├── ✅ C1: Model gap — Opus against Haiku
-│   ├── ❌ C2: Time — less than the same model drawing directly
+│   ├── ⬜ C1: Headroom — a strong model against a weak one on a complex diagram
+│   ├── C2: Time — 3.0 times Haiku with Mermaid on 2026-10-12
 │   ├── ❌ C3: Token use — fewer fresh tokens than the same model drawing directly
 │   ├── ⬜ C4: Context added — less than the same model drawing directly
-│   ├── ❌ C5: Cost — less than the same model drawing directly
+│   ├── C5: Cost — 2.8 times Haiku with Mermaid on 2026-10-12
 │   └── ✅ C6: Beats the strongest model alone — Haiku with grafical against Opus at xhigh effort
 ├── Thresholds
 │   ├── ❌ T1: Operation errors — at most 5% of operations refused
-│   └── ❌ T2: Speed — 50 ms an operation, 400 ms a command
+│   ├── ❌ T2: Speed — 50 ms an operation, 400 ms a command
+│   └── ⬜ T3: The red line — cost and time within a multiple of the other ways
 └── Constraints
     ├── ✅ R1: Stability — no fact changes that no operation named
     ├── ✅ R2: Mechanical defects — no overflow, overlap, edge through a node or label collision
@@ -47,7 +51,7 @@ Goals
 
 #### O1: Copy a picture, better
 
-Given a picture someone else drew, an agent redraws it with `grafical`, shows the same content and looks better than the original.
+Given a picture someone else drew, an agent redraws it with `grafical`, shows the same content and looks better than the original. This is the test of the ceiling: a redrawing that falls short shows what the tool cannot say.
 
 **Want:** Copy a picture and beat it.
 
@@ -57,7 +61,7 @@ Given a picture someone else drew, an agent redraws it with `grafical`, shows th
 - [F4: Look](../features/F4-look.md)
 - [2. Places are facts, never coordinates](../DESIGNS.md#2-places-are-facts-never-coordinates)
 
-**Acceptance:** on a fixed set of reference pictures, Opus redraws each one with the same content, and the owner rates the redrawing above the original. The time each takes is recorded with no limit. The pictures stay outside the repository and only scores are committed, since their licenses are not known.
+**Acceptance:** on a fixed set of reference pictures the owner chose, the strongest model on sale redraws each one with the same content. The owner looks at each redrawing beside its original and answers a question written down before the round: is this redrawing as good as its original or better. The owner's verdict passes or fails it. For a picture that falls short, what no fact could say is named and goes to the open items. The time each takes is recorded with no limit. The pictures stay outside the repository and only the verdicts are committed, since their licenses are not known.
 
 **Status:** ⬜ not run.
 
@@ -100,6 +104,23 @@ The good and the bad picture of `pyramid` are [the hand drawing](evidence/pyrami
 **Status:** ⬜ not run.
 
 **Open:** [Whether symmetry and even space fit the stance on taste](TODO.md#p2discussion-whether-symmetry-and-even-space-fit-the-stance-on-taste)
+
+#### O3: A basic diagram from a weak model
+
+The weakest model on sale draws a basic diagram with `grafical` and nothing tuned, and the picture is right and good enough to use as it is. This is the test of the floor.
+
+**Want:** Get a good picture from a small model.
+
+**Checks:**
+
+- [F2: Layout](../features/F2-layout.md)
+- [F4: Look](../features/F4-look.md)
+- [F7.1: Help](../features/F7-help.md#f71-help)
+- [16. A simple diagram needs no setting](../DESIGNS.md#16-a-simple-diagram-needs-no-setting)
+
+**Acceptance:** the weakest model on sale draws the first draft of each basic task 3 times with `grafical`: the public brief, the brief of 10 components and a loose prompt. It draws each by the other ways too, as Mermaid and as SVG written directly. The owner looks at the pictures of each task side by side under blind letters and answers two questions written down before the round: would I use these as they are, and are they better than the other ways. The owner's verdict passes or fails it, and its reasons are given in the sixteen points of [O2: A picture reads at a glance](#o2-a-picture-reads-at-a-glance).
+
+**Status:** ⬜ not run. On 2026-10-12 the owner rated Haiku's drafts of the public brief 24 of 25 with `grafical` and marked its Mermaid drafts and its drafts drawn directly too bad to rate, before the command line was rebuilt on 2026-11-10.
 
 ### Measures
 
@@ -310,7 +331,7 @@ kill = an agent stops with no look at its picture
 
 ### Comparisons
 
-The checks in this section are comparative. A number such as 35.6k tokens means nothing alone, so `grafical` is held against a model drawing directly with no tool. [C1: Model gap](#c1-model-gap) compares two models with `grafical` instead. The first drafts of the stage 1 round on the public brief, 2026-10-12, 3 runs each, mean per draft:
+The checks in this section are comparative. A number such as 35.6k tokens means nothing alone, so `grafical` is held against a model drawing by the other ways. [C1: Headroom](#c1-headroom) compares two models with `grafical` instead. The first drafts of the stage 1 round on the public brief, 2026-10-12, 3 runs each, mean per draft:
 
 | Arm | Owner's rating (of 25) | Cost | Time | Fresh tokens | From the cache |
 |---|---|---|---|---|---|
@@ -322,34 +343,34 @@ The checks in this section are comparative. A number such as 35.6k tokens means 
 
 The owner marked every draft without `grafical`, and every Mermaid draft, too bad to rate. Opus ran at its default thinking budget, and [C6: Beats the strongest model alone](#c6-beats-the-strongest-model-alone) holds the run at xhigh effort.
 
-#### C1: Model gap
+#### C1: Headroom
 
-Opus's score minus Haiku's on the same task is at most 4.
+On a complex diagram a strong model draws a better picture with `grafical` than a weak one. A picture that gets no better with a stronger model shows that the tool holds the model down.
 
-**Want:** Get a good picture from a small model.
+**Want:** A picture that is complete and clear at once.
 
 **Checks:**
 
-- [F7.1: Help](../features/F7-help.md#f71-help)
-- [12. The command line comes first, and it holds all an agent needs](../DESIGNS.md#12-the-command-line-comes-first-and-it-holds-all-an-agent-needs)
+- [F2: Layout](../features/F2-layout.md)
+- [3. The engine never chooses for the agent](../DESIGNS.md#3-the-engine-never-chooses-for-the-agent)
+- [15. A picture is judged by how it reads](../DESIGNS.md#15-a-picture-is-judged-by-how-it-reads)
 
-**Against:** Opus, on the same brief.
+**Against:** the weakest model on sale, on the same task.
 
-**How:** Opus and Haiku draw the same brief, 3 runs each, rated blind by the owner.
+**How:** the weakest and the strongest model on sale each draw the first draft of each complex task 3 times: the private reference brief and the brief of 50 components. The owner looks at the pictures of each task mixed under blind letters and answers a question written down before the round: are the strong model's pictures better, and in what.
 
 **Formula:**
 
 ```
-C1 = mean owner rating of Opus (of 25) - mean owner rating of Haiku (of 25)
-target = at most 4
-kill = as large as the gap with no tool
+C1 = the owner's verdict on each complex task: the strong model's pictures are better, or they are not
+target = better on every complex task, with what the strong model did that the weak one did not
 ```
 
-**Last result:** ✅ a gap of 0 on 2026-10-12: both 24 of 25.
+**Last result:** ⬜ not run. On 2026-10-12 both models scored 24 of 25 on the public brief, which is a basic task and shows no headroom.
 
 #### C2: Time
 
-A diagram takes less wall time than the same model takes drawing directly.
+The wall time of a first draft with `grafical`, as a multiple of the same model drawing by the fastest other way. It has no target of its own, since [T3: The red line](#t3-the-red-line) holds the limit.
 
 **Want:** Fix one thing without losing the rest.
 
@@ -358,18 +379,17 @@ A diagram takes less wall time than the same model takes drawing directly.
 - [F7.1: Help](../features/F7-help.md#f71-help)
 - [12. The command line comes first, and it holds all an agent needs](../DESIGNS.md#12-the-command-line-comes-first-and-it-holds-all-an-agent-needs)
 
-**Against:** the same model drawing directly.
+**Against:** the same model drawing by the other ways: writing Mermaid, and writing SVG directly.
 
 **How:** the benchmark harness, from each run's wall time.
 
 **Formula:**
 
 ```
-C2 = mean wall seconds per first draft with grafical - the same with the same model drawing directly
-target = below 0
+C2 = mean wall seconds per first draft with grafical / the same with the same model by the fastest other way
 ```
 
-**Last result:** ❌ not met. Haiku took 36.3 s with `grafical` against 27.8 s directly on 2026-10-18 (round `p1g`), and Opus 39 s against 54 s on 2026-10-12.
+**Last result:** 3.0 for Haiku on 2026-10-12: 48 s against 16 s with Mermaid. Against drawing directly alone, Haiku took 1.3 times as long on 2026-10-18 (round `p1g`), 36.3 s against 27.8 s, and Opus 0.7 times on 2026-10-12, 39 s against 54 s.
 
 #### C3: Token use
 
@@ -423,7 +443,7 @@ target = below 0
 
 #### C5: Cost
 
-A diagram costs less money than the same model pays drawing directly.
+The money a first draft costs with `grafical`, as a multiple of the same model drawing by the cheapest other way. It has no target of its own, since [T3: The red line](#t3-the-red-line) holds the limit.
 
 **Want:** Fix one thing without losing the rest.
 
@@ -432,18 +452,17 @@ A diagram costs less money than the same model pays drawing directly.
 - [F7.1: Help](../features/F7-help.md#f71-help)
 - [12. The command line comes first, and it holds all an agent needs](../DESIGNS.md#12-the-command-line-comes-first-and-it-holds-all-an-agent-needs)
 
-**Against:** the same model drawing directly.
+**Against:** the same model drawing by the other ways: writing Mermaid, and writing SVG directly.
 
 **How:** the benchmark harness, from each run's cost.
 
 **Formula:**
 
 ```
-C5 = mean total_cost_usd per first draft with grafical - the same with the same model drawing directly
-target = below 0
+C5 = mean total_cost_usd per first draft with grafical / the same with the same model by the cheapest other way
 ```
 
-**Last result:** ❌ not met. Haiku cost $0.015 with `grafical` against $0.008 directly on 2026-10-18 (round `p1g`), and Opus $0.259 against $0.312 on 2026-10-12.
+**Last result:** 2.8 for Haiku on 2026-10-12: $0.011 against $0.004 with Mermaid. Against drawing directly alone, Haiku cost 1.9 times as much on 2026-10-18 (round `p1g`), $0.015 against $0.008, and Opus 0.8 times on 2026-10-12, $0.259 against $0.312.
 
 #### C6: Beats the strongest model alone
 
@@ -506,6 +525,23 @@ At most 50 ms in process to apply, lay out and check one operation at 50 nodes, 
 **Status:** ❌ not met on 2026-11-11. One operation took a median of 23.4 ms and at most 90.5 ms, since a write lays out the diagram as it was before to tell new warnings from old. A command took a median of 253 to 277 ms, and a render 473 ms.
 
 **Open:** [How fast one operation must be once a write lays out the diagram twice](TODO.md#p2discussion-how-fast-one-operation-must-be-once-a-write-lays-out-the-diagram-twice)
+
+#### T3: The red line
+
+A first draft with `grafical` costs and takes at most a multiple of the same model drawing by the other ways. The picture comes first, and cost and time give way to it up to this line.
+
+**Want:** the risk that many small operations cost more round trips than one rewrite.
+
+**Checks:**
+
+- [F7.1: Help](../features/F7-help.md#f71-help)
+- [12. The command line comes first, and it holds all an agent needs](../DESIGNS.md#12-the-command-line-comes-first-and-it-holds-all-an-agent-needs)
+
+**Limit:** open. The owner sets the multiple once a round has measured it and before release, and until then the threshold is not met.
+
+**How:** the benchmark harness, from [C2: Time](#c2-time) and [C5: Cost](#c5-cost) of a round's first drafts.
+
+**Status:** ⬜ no limit set. The largest multiple measured is 3.0, Haiku's time against Mermaid on 2026-10-12.
 
 ### Constraints
 

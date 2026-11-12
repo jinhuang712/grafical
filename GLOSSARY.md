@@ -129,11 +129,19 @@ Checked against `src/layout/` and `src/render/` on 2026-11-04.
   - A public brief is fictional, and a private brief describes a real system.
 - **Arm:** what an agent draws with in a benchmark, such as `grafical` or nothing.
   - **Drawing directly** is the arm with no tool.
+  - **The other ways** are the arms without `grafical`: Mermaid and drawing directly.
 - **Chain:** one agent session, from a first draft through its change requests.
 - **Round:** a set of chains run and reported together.
 - **Fresh tokens:** uncached input plus cache writes plus output.
 - **Stage 1:** everything an agent needs to draw with `grafical` alone.
+- **Basic task:** a task a weak model is to draw well: the public brief · the brief of 10 components · a loose prompt.
+- **Complex task:** a task that takes a stronger model: the private reference brief · the brief of 50 components.
 - **MVP bar:** what the checkpoint that says whether `grafical` succeeds must meet.
+  - **Floor:** what the weakest model on sale draws of a basic task.
+  - **Headroom:** how much better a strong model draws a complex task than a weak one.
+  - **Ceiling:** the best picture a strong model reaches with `grafical`.
+  - **Red line:** the multiple of the other ways' cost and time that a first draft may not pass.
+- **Verdict:** the owner's answer to a question written down before a round, with its reasons and its date.
 
 ## What `grafical` answers
 

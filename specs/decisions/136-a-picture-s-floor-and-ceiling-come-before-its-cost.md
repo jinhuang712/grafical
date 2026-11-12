@@ -4,7 +4,7 @@ Decided: 2026-11-12
 
 ## The problem
 
-"Success rests on cost, time, model gap and copying" put success in four things, and one of them was no need for a strong model. On 2026-11-12 the owner named what `grafical` is for: it lifts the floor of diagrams a long way, and a strong model lifts their ceiling with it. Nothing said how that stands beside cost and time.
+The MVP bar of 2026-11-05 put success in four things, and one of them was no need for a strong model. On 2026-11-12 the owner named what `grafical` is for: it lifts the floor of diagrams a long way, and a strong model lifts their ceiling with it. Nothing said how that stands beside cost and time.
 
 ## The choice
 
@@ -33,4 +33,4 @@ Decided: 2026-11-12
 
 ## Consequences
 
-The MVP bar still rests on the four goals of "Success rests on cost, time, model gap and copying", and three of them pull against this choice until the goals are written again. No round has yet shown a strong model drawing a complex diagram better with `grafical` than a weak one, since both scored 24 of 25 on 2026-10-12. What counts as a complex diagram has no definition. A strong model that fails to copy a picture points to what the tool cannot say, and not to a model's limit.
+The MVP bar follows this choice ("The MVP bar is five claims, and the owner judges the pictures"). No round has yet shown a strong model drawing a complex diagram better with `grafical` than a weak one, since both scored 24 of 25 on 2026-10-12. A complex diagram is named by two tasks and has no wider definition. A strong model that fails to copy a picture points to what the tool cannot say, and not to a model's limit.

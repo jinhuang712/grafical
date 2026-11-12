@@ -74,7 +74,7 @@ A report run is how a test picture gets made. One clean session draws one pictur
 
 ## The owner's ratings
 
-`pnpm bench gallery` puts each round's pictures on one page under blind letters, and the owner rates them and writes notes that are read back. Since 2026-11-05 the rating is out of 25 again, because the goals rest on it. No model judges a picture.
+`pnpm bench gallery` puts each round's pictures on one page under blind letters, and the owner rates them and writes notes that are read back. Since 2026-11-05 the rating is out of 25 again, and the goal Better every round tracks it. No model judges a picture.
 
 ## Running a part
 
@@ -86,4 +86,4 @@ A report run is how a test picture gets made. One clean session draws one pictur
 
 ## Decisions
 
-- [053. Success rests on cost, time, model gap and copying](decisions/053-success-rests-on-cost-time-model-gap-and-copying.md)
+- [138. The MVP bar is five claims, and the owner judges the pictures](decisions/138-the-mvp-bar-is-five-claims-and-the-owner-judges-the-pictures.md)

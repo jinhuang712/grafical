@@ -216,6 +216,9 @@ Roadmap
 │   │   ├── ✅ Run Opus at xhigh effort
 │   │   ├── ⬜ Measure the context added
 │   │   ├── ⬜ Private reference brief
+│   │   ├── ⬜ The other ways in a round
+│   │   ├── ⬜ Pages for the owner's verdicts
+│   │   ├── ⬜ Set the red line
 │   │   └── ⬜ Taste and the sixteen points
 │   ├── ⬜ CP7.5: Every kind of diagram — each kind in a round
 │   │   ├── ⬜ State machine
@@ -1355,7 +1358,7 @@ The first full benchmark round, and its rerun after the edge work (`bench/result
 
 **Status:** 🟨
 
-The refusals of the private reference brief were mostly `title-blocked`. Haiku spends more with `grafical` than drawing directly: on 2026-10-18 its first draft took 36.3 s against 27.8 s, 42.2k fresh tokens against 21.3k and $0.015 against $0.008. The owner wants `grafical` to win these, so `grafical` gets cheaper until it does.
+The refusals of the private reference brief were mostly `title-blocked`. Haiku spends more with `grafical` than drawing directly: on 2026-10-18 its first draft took 36.3 s against 27.8 s, 42.2k fresh tokens against 21.3k and $0.015 against $0.008. The owner ranks the picture first and holds cost and time to a red line, so `grafical` gets cheaper until it stands inside that line.
 
 **Tasks:**
 
@@ -1380,11 +1383,12 @@ The refusals of the private reference brief were mostly `title-blocked`. Haiku s
 
 **Exit criteria:**
 
-- **Comparisons**
-  - [C2: Time](GOALS.md#c2-time)
-  - [C5: Cost](GOALS.md#c5-cost)
+- **Thresholds**
+  - [T3: The red line](GOALS.md#t3-the-red-line)
 - **Do not hold the release**
+  - [C2: Time](GOALS.md#c2-time)
   - [C3: Token use](GOALS.md#c3-token-use)
+  - [C5: Cost](GOALS.md#c5-cost)
   - [T1: Operation errors](GOALS.md#t1-operation-errors)
 
 ### CP7.3: Copying a picture
@@ -1398,7 +1402,7 @@ An agent given someone else's picture redraws it with `grafical`, and the result
 
 - ⬜ Choose the reference pictures: The owner picks a fixed set of pictures drawn by others.
 - ⬜ Hand an agent a picture: The benchmark harness gives an agent a picture to copy.
-- ⬜ Copy reference pictures: Opus redraws each reference picture.
+- ⬜ Copy reference pictures: The strongest model on sale redraws each reference picture.
 
 **Delivers:**
 
@@ -1414,15 +1418,18 @@ An agent given someone else's picture redraws it with `grafical`, and the result
 
 **Status:** 🟨
 
-The MVP bar says whether `grafical` succeeds. The owner set it on 2026-10-13, changed it on 2026-11-05 and alone changes it. An agent uses only the command line and its help and draws with zero mechanical defects. The goals below pass in one round that includes the private reference brief, with Haiku holding the floor and a strong model reaching for the top, and the round has no engine-owned defect. It was not met on 2026-10-18: in round `p1g` [C2: Time](GOALS.md#c2-time) and [C5: Cost](GOALS.md#c5-cost) were not met and one draft had an engine-owned defect.
+The MVP bar says whether `grafical` succeeds. The owner set it on 2026-10-13, changed it on 2026-11-05 and on 2026-11-12, and alone changes it. An agent uses only the command line and its help and draws with zero mechanical defects. The goals below pass in one round that includes the private reference brief, with the weakest model on sale holding the floor and the strongest reaching for the top, and the round has no engine-owned defect. The owner judges how good the pictures are: each goal on quality fixes the page the owner is shown and the question it answers, and the owner's verdict passes or fails it. The bar of 2026-11-05 was not met on 2026-10-18: in round `p1g` a first draft took more time and money than drawing directly, and one draft had an engine-owned defect.
 
-A round with the owner's approval of its cost first. The owner's budget for stage 1 is $20, mostly on Haiku. Opus runs only for the baselines, the gap between models and the copied pictures, and both get the same prompt, word for word. The private reference brief's runs stay on the owner's machine, and only numbers are committed.
+A round with the owner's approval of its cost first. The owner's budget for stage 1 is $20, mostly on Haiku. The strongest model runs only for the complex tasks and the copied pictures, and both models get the same prompt, word for word. The private reference brief's runs stay on the owner's machine, and only numbers are committed.
 
 **Tasks:**
 
 - ✅ Run Opus at xhigh effort: A run of Opus at xhigh effort drawing directly, rated blind by the owner. (reported on 2026-11-05)
 - ⬜ Measure the context added: A scan of the transcripts for the context each diagram adds.
 - ⬜ Private reference brief: The round on the private reference brief.
+- ⬜ The other ways in a round: A round draws each basic task as Mermaid and as SVG written directly, by the same model.
+- ⬜ Pages for the owner's verdicts: The pictures of one task stand side by side under blind letters, with the question written above them.
+- ⬜ Set the red line: The owner sets the multiple once a round has measured it.
 - ⬜ Taste and the sixteen points: The owner says whether symmetry and even space fit the stance on taste.
   - Open: [Whether symmetry and even space fit the stance on taste](TODO.md#p2discussion-whether-symmetry-and-even-space-fit-the-stance-on-taste).
 
@@ -1430,18 +1437,23 @@ A round with the owner's approval of its cost first. The owner's budget for stag
 
 - **Objectives**
   - [O1: Copy a picture, better](GOALS.md#o1-copy-a-picture-better)
-  - [O2: A picture reads at a glance](GOALS.md#o2-a-picture-reads-at-a-glance)
+  - [O3: A basic diagram from a weak model](GOALS.md#o3-a-basic-diagram-from-a-weak-model)
+- **Benchmarks**
+  - [B1: Iteration](GOALS.md#b1-iteration)
 - **Comparisons**
-  - [C1: Model gap](GOALS.md#c1-model-gap)
-  - [C2: Time](GOALS.md#c2-time)
-  - [C5: Cost](GOALS.md#c5-cost)
+  - [C1: Headroom](GOALS.md#c1-headroom)
+- **Thresholds**
+  - [T3: The red line](GOALS.md#t3-the-red-line)
 - **Constraints**
   - [R1: Stability](GOALS.md#r1-stability)
   - [R2: Mechanical defects](GOALS.md#r2-mechanical-defects)
   - [R3: Determinism](GOALS.md#r3-determinism)
   - [R4: A sound file](GOALS.md#r4-a-sound-file)
 - **Do not hold the release**
+  - [O2: A picture reads at a glance](GOALS.md#o2-a-picture-reads-at-a-glance)
+  - [C2: Time](GOALS.md#c2-time)
   - [C4: Context added](GOALS.md#c4-context-added)
+  - [C5: Cost](GOALS.md#c5-cost)
   - [C6: Beats the strongest model alone](GOALS.md#c6-beats-the-strongest-model-alone)
   - [M3: Better every round](GOALS.md#m3-better-every-round)
 

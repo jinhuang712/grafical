@@ -119,28 +119,6 @@
 - related: [098. A picture is judged by how it reads](../specs/decisions/098-a-picture-is-judged-by-how-it-reads.md)
 - next: take it up when CP7.4: The MVP bar starts.
 
-### [P1][TASK] Write the goals again from the stance on floor and ceiling
-
-- description:
-  - The stance now puts a picture's floor and ceiling before its cost and time.
-  - The MVP bar still rests on four goals: cost · time · a small gap between models · copying.
-  - C1: Model gap asks for a gap of at most 4, so a strong model that draws a complex diagram better would fail it.
-  - C2: Time and C5: Cost ask for less than drawing directly, where the stance asks only for a red line against the other ways to draw.
-  - The red line has no number: the owner wants the multiples measured in every round first and sets it before release.
-  - What counts as a complex diagram has no definition.
-  - Neither objective on how good a picture is has run, and the owner's reference pictures are not chosen.
-  - The work takes in three things: the goals · how a round measures them · what the tests hold on every commit.
-- created: 2026-11-12
-- status: HALT
-- found: the owner naming what `grafical` is for, 2026-11-12.
-- blocks: CP7.4: The MVP bar.
-- next: start once the talk on PHILOSOPHY and DESIGNS ends.
-- related:
-  - [C1: Model gap](GOALS.md#c1-model-gap)
-  - [C2: Time](GOALS.md#c2-time)
-  - [C5: Cost](GOALS.md#c5-cost)
-  - [136. A picture's floor and ceiling come before its cost](../specs/decisions/136-a-picture-s-floor-and-ceiling-come-before-its-cost.md)
-
 ### [P2][DISCUSSION] Whether the proposal and the features not planned follow the new stances
 
 - description:
