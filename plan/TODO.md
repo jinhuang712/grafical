@@ -161,7 +161,7 @@
   - A table of objects by ID with the order of each region would be the file's form, and the nodes of each layer a view of it.
 - created: 2026-11-12
 - found: a review of the code, 2026-11-11 to 2026-11-12.
-- next: the owner says whether it goes with the item An attribute of an object is declared once.
+- next: take it up once the item An attribute of an object is declared once ends, since that item is under way with every output kept the same.
 - related: [085. A diagram is objects with attributes and relations](../specs/decisions/085-a-diagram-is-objects-with-attributes-and-relations.md)
 
 ### [P2][DISCUSSION] How an agent comes to give a busy node its room
