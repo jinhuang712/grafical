@@ -220,21 +220,6 @@
 - next: the owner says whether the warning becomes a feature and whether a built-in style gives one node room.
 - related: [134. A fact is the agent's and a coordinate is the engine's](../specs/decisions/134-a-fact-is-the-agent-s-and-a-coordinate-is-the-engine-s.md)
 
-### [P2][DISCUSSION] Whether two stances need a guideline of their own
-
-- description:
-  - A new design is checked against the guidelines, and two stances that rule on new designs have none.
-  - Few kinds of mark, each made well: nothing asks of a new shape or mark whether a picture needs one more kind.
-  - Composing again costs as little as adding: nothing asks of a new object whether a whole part of it moves in one step.
-  - Three stances have no guideline and need none now: what a diagram is · who draws · what a better picture may cost.
-- created: 2026-11-12
-- status: OPEN
-- found: going through the guidelines of DESIGNS against the stances, 2026-11-12.
-- next: the owner says whether either becomes a guideline.
-- related:
-  - [Is grafical a new way to draw?](../PHILOSOPHY.md#is-grafical-a-new-way-to-draw)
-  - [Why does a diagram get worse as it grows?](../PHILOSOPHY.md#why-does-a-diagram-get-worse-as-it-grows)
-
 ### [P2][DISCUSSION] Whether edges share a run only when every pair it implies is real
 
 - description: A run that two edges share implies an edge between every start and end it joins, and some of those pairs are not real edges. The rule proposed is that edges share a run only when every pair it implies is real. Whether such false edges count as a hard number is open too.
