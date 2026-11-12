@@ -20,10 +20,10 @@ person or a caller. Edges are calls, reads and writes.
 
 - Layers follow a request top to bottom: who calls, the way in, the inside,
   shared stores, outside services.
-- Node each system as a group, the groups side by side, each with its entry
+- Draw each system as a group, the groups side by side, each with its entry
   above its stores. Callers and outside services stay out of groups.
-- What every request passes, a gateway or a bundle, can be a layer with no
-  nodes that edges end at, drawn as one bar.
+- What every request passes, a gateway or a message bus, can be a layer with
+  no nodes that edges end at, drawn as one bar.
 - Put a store below or between the parts that share it, and nodes that
   talk next to each other.
 - Draw a queue as a node only when it is the story; otherwise draw its
