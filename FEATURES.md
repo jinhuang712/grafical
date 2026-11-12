@@ -127,7 +127,7 @@ Features
 │   ├── ⬜ F10.1: Views of one file [better to have · not urgent] — several pictures of parts of one file
 │   ├── ⬜ F10.2: Folded groups [better to have · not urgent] — a group drawn as one node
 │   └── ⬜ F10.3: One catalog of systems [better to have · not urgent] — one list many diagrams share
-└── ⬜ F11: Getting grafical — how grafical reaches an agent
+└── ⬜ F11: Getting `grafical` — how grafical reaches an agent
     ├── ⬜ F11.1: The npm package [must have · not urgent] — install with one command
     ├── ⬜ F11.2: An MCP server [better to have · not urgent] — operations without a shell
     └── ⬜ F11.3: A skill for agents [must have · not urgent] — an agent finds grafical and knows when to use it

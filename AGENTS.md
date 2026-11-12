@@ -106,6 +106,9 @@ What just happened?
   - A renumbered ID changes in every link and mention in the same change.
   - `test/docs/links.test.ts` checks that every link names a file and a heading that exist.
   - An ID is always written with its name.
+  - `test/docs/ids.test.ts` checks every mention of a checkpoint, a feature and a goal.
+- A feature has one name and one line of words in `FEATURES.md`, in its own file and in the roadmap.
+  - `test/docs/features.test.ts` checks them, and that a feature not yet built has a checkpoint.
 - Code and documents cite an item by its name, such as `GOALS.md, "Speed"`.
   - `test/docs/citations.test.ts` checks that the name exists.
   - A decision cites only other decisions.
@@ -115,6 +118,7 @@ What just happened?
 - A document writes the tool's name as `grafical`, in a heading too, so that it stands apart from the words around it.
   - A path, a link's target and the `.grafical` file keep their own form.
   - `bench/` stays as it is: its prompts and briefs are what agents are given, and its results are records.
+  - `test/docs/name.test.ts` checks every line of prose.
 - Only the owner changes the philosophy.
 - Only the owner changes the MVP bar, which is the exit criteria of its checkpoint.
 - A change that conflicts with the philosophy stops until the owner decides.

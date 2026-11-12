@@ -131,10 +131,10 @@
 - description:
   - M3: Better every round rests on the rating of 25, which reached 24 and no longer tells pictures apart.
   - T1: Operation errors caps refused operations at 5%, while the stance has an agent learn from refusals.
-  - T1 holds a second half that is not measured: each refusal recovered within 1 retry.
+  - That goal holds a second half that is not measured: each refusal recovered within 1 retry.
   - B2: Scale asks for a picture of 50 nodes, and Haiku merged that brief into 15 to 19 nodes with a clarity of 5, 5 and 4.
   - The stance holds that choosing what to show is the work, so the goal counts as not shown what the stance wants.
-  - What was proposed: pictures of two rounds side by side for M3 · the share of refusals mended in one step for T1 · a fixed file of 50 nodes for B2.
+  - What was proposed for the three in turn: pictures of two rounds side by side · the share of refusals mended in one step · a fixed file of 50 nodes.
 - created: 2026-11-12
 - status: OPEN
 - found: going through the goals against the stances of 2026-11-12.

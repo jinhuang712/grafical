@@ -1,7 +1,7 @@
 # F11: Getting `grafical`
 
 ```
-F11: Getting grafical
+F11: Getting `grafical`
 ├── F11.1: The npm package — install with one command
 ├── F11.2: An MCP server — operations without a shell
 └── F11.3: A skill for agents — an agent finds grafical and knows when to use it
