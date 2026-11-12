@@ -40,7 +40,7 @@ Bands with nodes are drawn first, then the groups with their titles, then the ba
 
 ## Styles
 
-What an object sets itself goes over what its styles set, and that goes over what its type sets. A fill, a border and its width are drawn on a node, a group, a lane, a layer that is drawn and an edge's label. A color is the text of a node with its sublabel, of a group's title with its sublabel, of a lane's label, of a layer's label and of an edge's label, and an edge's line with its arrowhead. A step's badge keeps the color of its edge's type. A group of the type `boundary` draws its frame with the stylesheet's dash, as an edge of a dashed type draws its line.
+What an object sets itself goes over what its styles set, and that goes over what its type sets. A fill, a border and its width are drawn on a node, a group, a lane, a layer that is drawn, an edge's label and a text. A color is the text of a node with its sublabel, of a group's title with its sublabel, of a lane's label, of a layer's label and of an edge's label, and an edge's line with its arrowhead. A step's badge keeps the color of its edge's type. A group of the type `boundary` draws its frame with the stylesheet's dash, as an edge of a dashed type draws its line.
 
 ## Marks
 
@@ -56,7 +56,7 @@ A mark is one of three things:
 
 A mark's size step `s`, `m` or `l` is 16, 20 or 28 px high, and a picture is square at that size. A plate is as wide as its text plus padding and never narrower than it is high.
 
-A plate's colors take a name (`red`, `amber`, `green`, `blue`, `purple`, `gray` or `dark`) or a hex, and the file stores a name as its hex in lowercase. Without `--fg`, the text color is the one that reads better on the badge. An emoji or a file takes only a size: a plate's colors or shape on one are refused as `mark-style-on-picture`.
+A plate's colors take a name (`red`, `amber`, `green`, `blue`, `purple`, `gray` or `dark`) or a hex, and the file stores a name as its hex in lowercase. Without `--fg`, the text color is the one that reads better on the plate. An emoji or a file takes only a size: a plate's colors or shape on one are refused as `mark-style-on-picture`.
 
 The command line reads a mark's file and gives its bytes to the renderer. It reads the file when the operation names it, and the diagram file stores its SHA-256. Every later load reads it again:
 

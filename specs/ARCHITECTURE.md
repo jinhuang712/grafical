@@ -50,7 +50,7 @@ Folder: `src/cli/`.
 
 ## The model
 
-Defines the diagram: layers, nodes, edges, groups, lanes, columns, walls, notes and marks. Turns an operation into a change of the facts, validates every file it loads, and compares two files as operations. How it works is in [the model](model.md), and how the file is laid out in [the .grafical file](grafical-file.md).
+Defines the diagram: layers, nodes, edges, groups, lanes, columns, walls, notes, marks, texts and the legend, with the types and styles they name. Turns an operation into a change of the facts, validates every file it loads, and compares two files as operations. How it works is in [the model](model.md), and how the file is laid out in [the .grafical file](grafical-file.md).
 
 Folder: `src/model/`.
 
@@ -68,7 +68,7 @@ Folder: `src/layout/`.
 
 ## Text placement
 
-Seats every text outside a node: the labels of edges, step badges, group titles, notes, the labels of walls, bands, bars and lanes, and the legend. How it works is in [text placement](labels.md).
+Seats every text outside a node: the labels of edges, step badges, group titles, column headings, notes, texts, the labels of walls, bands, bars and lanes, and the legend. How it works is in [text placement](labels.md).
 
 Folder: `src/layout/`.
 

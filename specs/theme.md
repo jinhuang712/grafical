@@ -1,6 +1,6 @@
 # The theme
 
-The theme holds every value of the look by role, read from a stylesheet. It also holds the fixed sizes the layout works with and the outline of each kind of node, so that the layout, the checker and the renderer ask one place and agree. It lives in `src/theme/`.
+The theme holds every value of the look by role, read from a stylesheet. It also holds the fixed sizes the layout works with and the outline of each type of node, so that the layout, the checker and the renderer ask one place and agree. It lives in `src/theme/`.
 
 ```text
 presets/default.grafical ──> dark.grafical, print.grafical (each a base and what it changes)
@@ -14,7 +14,7 @@ fixed sizes and node outlines ──> layout, checker, renderer
 
 ## Stylesheets
 
-A stylesheet is a `.grafical` file. It opens with one `<stylesheet>` block that holds `format`, an optional `base` and, for a built-in one, `about`. Each block after it sets values of the look: `<type>` blocks for the diagram, the title and other texts, groups, the dash of a boundary, bands, lanes, nodes and each type of node, edges and each type of edge, `<style>` blocks a diagram may mark, and `<weight>` blocks for `thin`, `thick` and any other level. `<type> diagram` also holds the diagram's four margins, `row-gap` and `column-gap`. A table in `src/theme/stylesheet.ts` maps each attribute to the value it sets, and nothing else is accepted: an unknown block, an unknown attribute or a wrong value is refused as `bad-stylesheet`.
+A stylesheet is a `.grafical` file. It opens with one `<stylesheet>` block that holds `format`, an optional `base` and, for a built-in one, `about`. Each block after it sets values of the look: `<type>` blocks for the diagram, the title and other texts, groups, the dash of a boundary, bands, lanes, nodes and each type of node, edges and each type of edge, `<style>` blocks a diagram may mark, and `<weight>` blocks for `thin`, `thick`, `heavy` and any other level. `<type> diagram` also holds the diagram's four margins, `row-gap` and `column-gap`. A table in `src/theme/stylesheet.ts` maps each attribute to the value it sets, and nothing else is accepted: an unknown block, an unknown attribute or a wrong value is refused as `bad-stylesheet`.
 
 The built-in stylesheets live in `src/theme/presets/` and ship with the package. `default` says every value and no value of a look is written in the code. Its styles `compact` and `airy` make a diagram tighter or roomier, its style `emphasis` makes an object stand out, and a stylesheet's styles come before the diagram's own. Its styles `red` · `amber` · `green` · `blue` · `purple` · `gray` will color an object by hue, and `dark` and `print` will draw each hue in colors that read on their own ground. `dark` and `print` name `default` as their base and say what differs. A stylesheet of the agent's starts from `default`, or from the built-in one it names, and says only what it changes.
 
@@ -28,7 +28,7 @@ A node's type decides the outline drawn inside its node: how much room its text 
 
 ## Edge weights
 
-An edge's weight is a level or a width from 0.5 to 8 px. `thin` and `thick` are the stylesheet's `<weight> thin` and `<weight> thick`, each with its arrowhead, and any other level is a `<weight>` block a stylesheet may add. A level the stylesheet lacks is refused as `unknown-weight`, once the stylesheet is loaded.
+An edge's weight is a level or a width from 0.5 to 8 px. `thin`, `thick` and `heavy` are the `<weight>` blocks of `default`, each with its arrowhead, and any other level is a `<weight>` block a stylesheet may add. A level the stylesheet lacks is refused as `unknown-weight`, once the stylesheet is loaded.
 
 The arrowhead grows with the width, from the thin edge's size to the main path's. An edge thinner than thin keeps the thin arrowhead.
 

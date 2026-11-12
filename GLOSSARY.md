@@ -142,6 +142,7 @@ The words `grafical` uses, one name for each thing. Each entry gives the meaning
   - A public brief is fictional, and a private brief describes a real system.
 - **Arm:** what an agent draws with in a benchmark, such as `grafical` or nothing.
   - **Drawing directly** is the arm with no tool.
+    - In code: `raw`.
   - **The other ways** are the arms without `grafical`: Mermaid and drawing directly.
 - **Chain:** one agent session, from a first draft through its change requests.
 - **Round:** a set of chains run and reported together.

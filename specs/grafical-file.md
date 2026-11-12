@@ -134,7 +134,7 @@ The most specific wins, and `show` gives each value's source. An object may hold
 
 An object with `like` takes the look of another of its sort and changes with it. It takes no members, no place and no shape. A follower may be followed, and a cycle is refused.
 
-## Position as a relation
+## A place as a relation
 
 A place is a relation between objects, so every place is a reference. A node names its layer or the node it steps from, and an `<order>` says the order inside a region. An `<order>` names every member of its region and nothing else, or the file is refused.
 
@@ -243,7 +243,7 @@ A style holds any look `grafical` can draw, the room around what marks it and a 
 | `column` | a column |
 | `align` | a node |
 | `from` | a node |
-| `up` `down` `left` `right` | a whole number of steps |
+| `down` `up` `left` `right` | a whole number of steps |
 | `size` | `s`, `m` or `l` |
 | `width` `height` | `0.75` · `1.25` · `1.5` · `2` |
 | `like` | a node |
@@ -307,8 +307,8 @@ A label is a text on an edge or a region. A node's name is its `text`, since a n
 |---|---|
 | `on` | a node, an edge or a group |
 | `text` | text |
-| `footnote` | `true` |
 | `align` | `left`, `center` or `right` |
+| `footnote` | `true` |
 
 ### `<text>`
 

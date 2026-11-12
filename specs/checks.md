@@ -59,11 +59,11 @@ Where drawing would hide something a reader needs, the write is refused as a def
   - It names the target and the edges and nodes in the way.
   - Its `next` is `node --move` · `note --set` · `note --remove`.
 - A group's label that an edge comes near is `title-blocked`, naming the group and the edges.
+  - Its `next` is `node --move` · `edge --remove` · `label --set`.
   - A column's heading is too, and the refusal names the column and the edges.
-  - Its `next` is `node --move` · `edge --remove` · `column --set` · `label --set`.
+  - A heading's `next` is `node --move` · `edge --remove` · `column --set` · `label --set`.
   - It also lists as `clear` the other places where no edge would come near, each found by laying the diagram out again.
   - Checking whether the file already had the problem leaves `clear` out, since each place takes a layout.
-  - Its `next` is `node --move` · `edge --remove` · `label --set`.
 
 Where drawing only costs, the picture is drawn and every write reports it. An edge with more than two bends is the one such case today: it is a `bent-edge` warning and counts in `bent`.
 

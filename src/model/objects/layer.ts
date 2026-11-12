@@ -37,7 +37,7 @@ export interface Layer extends Own<"layer"> {
   nodes: DiagramNode[];
   /**
    * The ids of its members in order across, nodes and texts both, kept only while a text sits in the layer (specs/decisions, "A text is the picture's own words, and a note is words about one object",
-   * specs/grafical-file.md, "Position as a relation"). Its nodes run in the order of `nodes`.
+   * specs/grafical-file.md, "A place as a relation"). Its nodes run in the order of `nodes`.
    */
   order?: string[];
 }
@@ -203,7 +203,7 @@ export function readLayers(
 export function badOrder(r: Read, orders: Map<string, string[]>): number | undefined {
   const byId = new Map(r.of("node").map((b) => [b.id as string, b]));
   const textBlocks = new Map(r.of("text").map((b) => [b.id as string, b]));
-  // An order names every member of its region and nothing else (specs/grafical-file.md, "Position as a relation").
+  // An order names every member of its region and nothing else (specs/grafical-file.md, "A place as a relation").
   for (const b of [...r.of("node"), ...textBlocks.values()]) {
     const layer = b.attrs.get("layer");
     if (typeof layer !== "string") continue;

@@ -145,7 +145,7 @@ export function buildText(x: z.output<typeof textSchema>): DiagramText {
 
 // Texts (specs/decisions, "A text is the picture's own words, and a note is words about one object"): words of the
 // picture's own with an ID of their own. A text in a cell is a member of its layer's order, which lists it with the
-// nodes (specs/grafical-file.md, "Position as a relation"); a text at a side or at the foot belongs to no layer.
+// nodes (specs/grafical-file.md, "A place as a relation"); a text at a side or at the foot belongs to no layer.
 
 /** The texts that sit in a layer's cells, in creation order. */
 export function cellTexts(d: Diagram, layer: string): DiagramText[] {

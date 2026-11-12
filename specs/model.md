@@ -40,6 +40,8 @@ An operation can only check what it touches. Some problems can only be seen in t
 3. Groups: every group can be boxed without a node inside it that is not a member.
 4. Steps: no node placed by steps lands on a cell that another fact keeps.
 
+The model asks placement for the last three, since only the column grid can say whether an alignment, a group or a step can hold. It gets back each problem with the nodes in the way, and no position.
+
 On the write path a fifth check follows them: every weight an edge names is a level the stylesheet knows. Each error from these checks carries the number of the check that found it. A diagram refused by a later check has passed the earlier ones, and telling whether the file already had a problem relies on that.
 
 The new diagram then goes to the layout and the checker. A defect the agent owns refuses the write. Otherwise the file is written to a temporary file beside it and renamed over it, so that a reader never sees half a file. `--try` takes the same path without the last step.
