@@ -645,7 +645,7 @@ A node takes a multiple of its size, and any object holds the attributes of a st
 - ✅ Emphasis as a style: `--emphasis` and its cap of two nodes went, and any number of nodes mark the built-in style `emphasis` (2026-11-11).
   - An emphasized node draws the same SVG on every built-in stylesheet.
   - 17 fixtures and 300 fuzz seeds kept their bends, crossings and sizes.
-  - Related: decision 110 "Built-in styles name colors by hue, and each stylesheet draws them its own way".
+  - Related: decision 110 "Built-in hues are color values, and each stylesheet draws them its own way".
 
 **Delivers:**
 
@@ -845,11 +845,13 @@ The default stylesheet draws a picture worth keeping from facts alone. The owner
   - The MVP bar judges its pictures on the same pages.
 - ⬜ A default look that needs no tuning: A diagram whose agent sets no look comes out worth keeping.
   - The owner ranked two pictures in a tuned look above two in the default look on 2026-11-12.
-  - Which looks become rules of the default is not designed.
-  - Next: show the owner the candidates as rules, each on two or three pictures.
-- ⬜ Colors by hue: Every built-in stylesheet holds `red` · `amber` · `green` · `blue` · `purple` · `gray`, each drawn to read on its own ground.
+  - The owner saw six candidate rules on one sheet on 2026-11-12, each on and off on one small diagram: a larger title · edges colored by type · larger arrowheads · darker node borders · labels on plates · all five.
+  - The owner kept only the larger arrowheads and left the other looks to the agent, with the hues ready-made.
+  - Next: a thin edge's arrowhead grows from 7 px long and 6 px wide to 9 and 8 in `default`, which `dark` and `print` take from it.
+- ⬜ Colors by hue: Every color attribute takes `#red` · `#amber` · `#green` · `#blue` · `#purple` · `#gray`, which each built-in stylesheet draws to read on its own ground.
+  - The attribute picks the shade: a fill the pale one · a border the middle one · a text or a line the deep one.
   - Next: show the owner each hue on each built-in stylesheet in a picture before its values are kept.
-  - Related: decision 110 "Built-in styles name colors by hue, and each stylesheet draws them its own way".
+  - Related: decision 110 "Built-in hues are color values, and each stylesheet draws them its own way".
 
 **Delivers:**
 
@@ -894,7 +896,7 @@ Once the work of CP3: A good picture with nothing tuned is done, its code is mad
 
 - ⬜ Keep and extend: Refactor what the checkpoint's work made tangled · delete what it made dead · settle what it left open.
 - 🟨 One declaration for each attribute: An attribute of an object is written once in a table of its sort, and its type · its schema · its file form · its flag come from the table ([139. An attribute is declared once, and its order is its block's](../specs/decisions/139-an-attribute-is-declared-once-and-its-order-is-its-block-s.md)).
-  - It comes ahead of the default look and the hues, since each of them adds attributes.
+  - It comes ahead of the hues, since they change what every color attribute takes.
   - Thirteen sorts are done, each of their attributes written once: a style · the diagram · a column · a note · a type · a text · a mark · a wall · a lane · a group · a layer · an edge · a node.
   - Two sorts of object are still to follow, and so are what a command does · the difference as commands · a flag's help · `show`.
 
@@ -1278,7 +1280,7 @@ Every object and every label takes a look of its own.
   - A badge of two digits is wider, so the label beside it makes room.
   - A mark's `square` and `rounded` become `box` and `round`.
   - A mark's `--bg` and `--fg` become `--fill` and `--color`, as the owner chose on 2026-11-12.
-  - A mark's colors take `#rrggbb` only and the names `red` · `amber` · `green` · `blue` · `purple` · `gray` · `dark` go, as the owner chose the same day.
+  - A mark's colors take `#rrggbb` or a hue such as `#green` as every object's do, and the names `red` · `amber` · `green` · `blue` · `purple` · `gray` · `dark` go, as the owner chose the same day.
   - The colored back of a text mark is called a plate in the help as in the documents.
   - Related: decision 039 "Step badges ride the edge" · decision 111 "An attribute means the same on every object it fits".
 - ⬜ Looks of a legend entry: A legend entry takes a fill, a border and a color of its own.

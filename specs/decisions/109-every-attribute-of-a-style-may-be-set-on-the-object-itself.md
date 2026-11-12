@@ -31,4 +31,4 @@ A node's colors came with its type, which also sets its shape, so a "fixed" node
 
 ## Consequences
 
-Every noun's `--set` takes the flags of the style attributes that fit it, so its help grows. A color written as a hex value stays when the stylesheet changes, so `dark` may leave it wrong ("Built-in styles name colors by hue, and each stylesheet draws them its own way"). A dark fill can hide dark text and a fill under a node can hide what the node's colors say, and `grafical` does not judge that.
+Every noun's `--set` takes the flags of the style attributes that fit it, so its help grows. A color written as a hex value stays when the stylesheet changes, so `dark` may leave it wrong ("Built-in hues are color values, and each stylesheet draws them its own way"). A dark fill can hide dark text and a fill under a node can hide what the node's colors say, and `grafical` does not judge that.

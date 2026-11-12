@@ -245,7 +245,7 @@ A reader sees the structure of a picture before following any edge, so a design 
 
 ## 15. A simple diagram needs no setting
 
-Every attribute has a default that draws a simple diagram well, so an agent that states only layers, nodes and edges gets a picture it can keep. The common changes come as built-in styles, such as `compact` and `red`, so that the agent names a change and never makes up a value. Cost: every new attribute must come with its default and say whether its common use needs a style, and the built-in stylesheets grow and must stay readable on every ground.
+Every attribute has a default that draws a simple diagram well, so an agent that states only layers, nodes and edges gets a picture it can keep. The common changes come ready-made, such as the style `compact` and the hue `#red`, so that the agent names a change and never makes up a value. Cost: every new attribute must come with its default and say whether its common use needs a style, and the built-in stylesheets grow and must stay readable on every ground.
 
 **Ask:** Does a simple diagram draw well with this left unset, and does its common use come ready-made?
 
@@ -254,7 +254,7 @@ Every attribute has a default that draws a simple diagram well, so an agent that
   - [136. A picture's floor and ceiling come before its cost](specs/decisions/136-a-picture-s-floor-and-ceiling-come-before-its-cost.md)
   - [014. Nodes sized to their text](specs/decisions/014-nodes-sized-to-their-text.md)
   - [106. Styles set spacing as CSS does, and a later style wins](specs/decisions/106-styles-set-spacing-as-css-does-and-a-later-style-wins.md)
-  - [110. Built-in styles name colors by hue, and each stylesheet draws them its own way](specs/decisions/110-built-in-styles-name-colors-by-hue-and-each-stylesheet-draws-them-its-own-way.md)
+  - [110. Built-in hues are color values, and each stylesheet draws them its own way](specs/decisions/110-built-in-hues-are-color-values-and-each-stylesheet-draws-them-its-own-way.md)
 - **How it works:** [The theme](specs/theme.md)
 
 Every other decision, such as how a layer without a node is drawn, is in [specs/decisions](specs/decisions/README.md).

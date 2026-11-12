@@ -62,6 +62,9 @@ The words `grafical` uses, one name for each thing. Each entry gives the meaning
 - **Style:** a named set of looks, spacing and sizes that an object marks.
   - Where two styles say the same thing, the one defined later in the file wins.
   - Each of its attributes may also be set on the object itself, which beats its styles.
+- **Hue:** one of six colors a color attribute takes by name: `#red` · `#amber` · `#green` · `#blue` · `#purple` · `#gray`.
+  - Each stylesheet draws it in a pale shade for a fill, a middle one for a border and a deep one for a text or a line.
+  - A hex value is drawn as written and has no shades.
 - **Like:** one object follows the look of another of its sort.
 - **Region:** a diagram · a group · a layer · a lane · a column.
 - **Margin:** room in pixels outside an object's own box on one side, set on the object or in a style it marks.

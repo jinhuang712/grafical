@@ -89,7 +89,7 @@ Only decisions in force are kept, and git keeps the rest. A decision that anothe
 - [088. A type sets a shape and a dash, and one object cannot change them](088-a-type-sets-a-shape-and-a-dash-and-one-object-cannot-change-them.md) (2026-11-06)
 - [092. `like` follows an object's look and nothing else](092-like-follows-an-object-s-look-and-nothing-else.md) (2026-11-06)
 - [104. A stylesheet is a .grafical file, and the built-in ones form a library](104-a-stylesheet-is-a-grafical-file-and-the-built-in-ones-form-a-library.md) (2026-11-09)
-- [110. Built-in styles name colors by hue, and each stylesheet draws them its own way](110-built-in-styles-name-colors-by-hue-and-each-stylesheet-draws-them-its-own-way.md) (2026-11-10)
+- [110. Built-in hues are color values, and each stylesheet draws them its own way](110-built-in-hues-are-color-values-and-each-stylesheet-draws-them-its-own-way.md) (2026-11-10)
 - [025. Marks of any kind](025-marks-of-any-kind.md) (2026-10-13)
 - [026. Edge weights](026-edge-weights.md) (2026-10-13)
 - [034. The legend says only what the agent named](034-the-legend-says-only-what-the-agent-named.md) (2026-10-15)

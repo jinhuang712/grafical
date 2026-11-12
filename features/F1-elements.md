@@ -144,7 +144,7 @@ A node can carry up to five marks, such as `⚠️` on a node that matters, or `
 - A mark is an emoji, a text of up to 6 characters or an SVG or PNG file inside the diagram's folder.
 - A text mark sits on a plate.
   - Its background, text and border take a color as `#rrggbb` or by name: `red` · `amber` · `green` · `blue` · `purple` · `gray` · `dark`.
-  - The names are planned to go, so that a color takes `#rrggbb` as on every other object.
+  - The names are planned to go, so that a color takes `#rrggbb` or a hue such as `#green` as on every other object.
   - A plate is rounded unless the agent makes it square or a pill.
   - Without a text color, `grafical` picks the light or dark text that reads better.
 - Any mark is 16 px high when small, 20 px when medium and 28 px when large.
@@ -181,7 +181,7 @@ A node stands out by marking the built-in style `emphasis`, as what a reader sho
 - Any number of nodes may mark it, and how many stand out is the agent's choice.
 - Each built-in stylesheet draws it in colors of its own.
 
-- **Why:** [110. Built-in styles name colors by hue, and each stylesheet draws them its own way](../specs/decisions/110-built-in-styles-name-colors-by-hue-and-each-stylesheet-draws-them-its-own-way.md)
+- **Why:** [110. Built-in hues are color values, and each stylesheet draws them its own way](../specs/decisions/110-built-in-hues-are-color-values-and-each-stylesheet-draws-them-its-own-way.md)
 
 ### F1.1.7: Node looks
 

@@ -107,10 +107,10 @@ A diagram takes its whole look from a stylesheet. `grafical` ships three, and a 
 - `print` draws greys with stronger edges, for paper.
 - `grafical library` lists them, and `grafical library <word>` finds those whose name or look holds the word.
 - They come with `grafical` wherever it is installed.
-- Each holds ready styles, so a simple diagram needs no value of its own:
+- Each holds ready styles and hues, so a simple diagram needs no value of its own:
   - `compact` makes the whole diagram tighter and `airy` roomier.
   - `emphasis` makes a node stand out.
-  - Six hues are planned in [F4.3.1: Colors by hue](#f431-colors-by-hue).
+  - Six hues such as `#red` are planned in [F4.3.1: Colors by hue](#f431-colors-by-hue).
 
 - **Design:**
   - [11. Looks are free, while shape and dash follow the type](../DESIGNS.md#11-looks-are-free-while-shape-and-dash-follow-the-type)
@@ -118,25 +118,27 @@ A diagram takes its whole look from a stylesheet. `grafical` ships three, and a 
 - **How it works:** [The theme: stylesheets](../specs/theme.md#stylesheets)
 - **Why:**
   - [104. A stylesheet is a .grafical file, and the built-in ones form a library](../specs/decisions/104-a-stylesheet-is-a-grafical-file-and-the-built-in-ones-form-a-library.md)
-  - [110. Built-in styles name colors by hue, and each stylesheet draws them its own way](../specs/decisions/110-built-in-styles-name-colors-by-hue-and-each-stylesheet-draws-them-its-own-way.md)
+  - [110. Built-in hues are color values, and each stylesheet draws them its own way](../specs/decisions/110-built-in-hues-are-color-values-and-each-stylesheet-draws-them-its-own-way.md)
 
 **Stories:**
 
 - An agent picks a built-in stylesheet, to give a diagram the look the user asks for in one word.
-- An agent marks a node `red`, to show a status without choosing a color value.
+- An agent fills a node with `#red`, to show a status without choosing a color value.
 
 ### F4.3.1: Colors by hue
 
-Six built-in styles color any object that marks a style: `red` · `amber` · `green` · `blue` · `purple` · `gray`.
+Every color of every object takes one of six hues in place of a hex value: `#red` · `#amber` · `#green` · `#blue` · `#purple` · `#gray`.
 
-- Each stylesheet draws a hue in colors that read on its own ground, so `dark` keeps it readable.
+- Each stylesheet draws a hue in shades that read on its own ground, so `dark` keeps it readable.
+- The attribute picks the shade: a fill takes the pale one · a border the middle one · a text or a line the deep one.
+- A hex value is drawn as written and takes no shades.
 - An agent names a hue and never makes up a value.
 
-- **Why:** [110. Built-in styles name colors by hue, and each stylesheet draws them its own way](../specs/decisions/110-built-in-styles-name-colors-by-hue-and-each-stylesheet-draws-them-its-own-way.md)
+- **Why:** [110. Built-in hues are color values, and each stylesheet draws them its own way](../specs/decisions/110-built-in-hues-are-color-values-and-each-stylesheet-draws-them-its-own-way.md)
 
 **Stories:**
 
-- An agent marks a broken service `red`, to show its state on any stylesheet.
+- An agent fills a broken service with `#red`, to show its state on any stylesheet.
 
 ### F4.3.2: A default look that needs no tuning
 
@@ -150,7 +152,8 @@ A diagram whose agent sets no look still comes out worth keeping. A weak model s
   - the one node every request passes in a dark fill
   - each label on a plate
   - a larger title
-- Which of these become rules of the default look is not designed yet.
+- The owner held on 2026-11-12 that these stay the agent's to set, with the hues of [F4.3.1: Colors by hue](#f431-colors-by-hue) ready-made.
+- The default changes only the arrowhead of a thin edge, from 7 px long and 6 px wide to 9 and 8, which the owner chose from a sheet of six rules.
 
 - **Stance:** [What does a weak model get?](../PHILOSOPHY.md#what-does-a-weak-model-get)
 - **Design:** [15. A simple diagram needs no setting](../DESIGNS.md#15-a-simple-diagram-needs-no-setting)

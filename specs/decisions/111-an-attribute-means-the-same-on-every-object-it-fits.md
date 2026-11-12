@@ -12,7 +12,7 @@ Once every attribute of a style could be set on the object itself, each object h
 - `color` is the object's ink: the text of a node · of a group's title · of a lane's label · of a layer's label · of an edge's label, and an edge's line.
   - A node's sublabel and a group's sublabel follow it, so light text reads on a dark fill.
 - A text mark takes `fill` and `border` for its plate and `color` for its text in place of `bg` and `fg`, as the owner chose on 2026-11-12.
-  - Its colors take a hex value as every other object's do and no name, as the owner chose the same day.
+  - Its colors take a hex value or a hue such as `#green` as every other object's do, and no bare name, as the owner chose the same day.
 - A margin is room outside the object's own box on that side, added to what separates it from its neighbour there.
   - Every node and region takes all four sides.
   - The side of the canvas is a neighbour, and so is the header of lanes that run as layers.
@@ -35,12 +35,10 @@ Once every attribute of a style could be set on the object itself, each object h
 - A mark's own words for its shapes and its colors: `square` · `rounded` · `bg` · `fg`.
   - An agent would learn which object takes which word.
 - Color names on a mark alone, such as `red` and `dark`.
-  - `red` would be a fixed hex on a mark and a style drawn by its stylesheet on every other object.
-- A mark that marks the hue styles.
-  - A mark takes no style, and the owner chose a hex value over one on 2026-11-12.
+  - `red` would be a fixed hex on a mark, where `#red` follows the stylesheet on every object.
 - A word such as `none` for a border's color.
   - It adds a value to every color where a width already says it.
 
 ## Consequences
 
-The columns are shared by every layer, so a layer's left margin moves its first column in every layer, as a node's margin widens its column, and one layer cannot be indented alone until a node may sit off its cell. At the canvas side a margin is room beyond the diagram's own, and content already further in has that room already. A mark's color stays as written when the stylesheet changes, as any hex value does.
+The columns are shared by every layer, so a layer's left margin moves its first column in every layer, as a node's margin widens its column, and one layer cannot be indented alone until a node may sit off its cell. At the canvas side a margin is room beyond the diagram's own, and content already further in has that room already. A mark's hex color stays as written when the stylesheet changes and a hue follows it, as on every object.

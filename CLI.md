@@ -29,6 +29,10 @@ The verbs work the same on every noun that takes them:
   - `badge`: ⬜ `--fill` · `--border` · `--border-width` · `--color` · `--shape` · `--hollow`.
   - `diagram`: `--row-gap` · `--column-gap`.
   - A label takes them only when it is an edge's label.
+- A color is `#rrggbb`, and ⬜ a hue: `#red` · `#amber` · `#green` · `#blue` · `#purple` · `#gray`.
+  - Each stylesheet draws a hue in its own shades: `--fill` takes the pale one · `--border` the middle one · `--color` the deep one.
+  - A hex value is drawn as written.
+  - A shell drops an unquoted `#` and the rest of its line, so a color is quoted, such as `--fill "#green"`.
 
 Each `--set` below lists its flags, and those a new object needs are marked as required.
 
@@ -445,7 +449,7 @@ A mark is named by its node and slot, such as `api:top-left`.
 - ⬜ `--set` with a `<set>:<name>` mark.
 - ⬜ `--shape` takes `round` · `box` in place of `rounded` · `square`.
 - ⬜ `--fill` · `--color` in place of `--bg` · `--fg`.
-- ⬜ A color takes `#rrggbb` only, and no name.
+- ⬜ A color takes `#rrggbb` or a hue as on every object, and no bare name such as `red`.
 
 **Called by:** both
 
@@ -532,7 +536,7 @@ The legend as a whole is set on `diagram --set`: `--legend-run` · `--legend-pla
 | `--shape <shape>` | ⬜ `pill` · `round` · `box`, for a badge | — |
 | `--hollow <on\|off>` | ⬜ a hollow badge | — |
 
-Every built-in stylesheet holds the styles `compact` · `airy` · `emphasis`, and ⬜ `red` · `amber` · `green` · `blue` · `purple` · `gray`.
+Every built-in stylesheet holds the styles `compact` · `airy` · `emphasis`.
 
 **Called by:** both
 
