@@ -90,14 +90,15 @@
 
 - description:
   - A busy node gets its room from the agent, and no saved first draft shows an agent giving it.
-  - No warning names a busy node, and room is set as a number of pixels.
-  - Three ways were named and none is agreed as a feature: a warning that names the node · a word for room in place of pixels · a guide that teaches it.
+  - No warning names a busy node.
+  - Two ways are named and neither is agreed as a feature: a warning that names the node · a guide that teaches it.
   - The stance on how an agent learns ranks them: what the tool says and lets the agent inspect comes before a guide.
-  - Two guidelines pull against room in pixels: a node's size may never be in pixels, and a common change comes ready-made so that the agent makes up no value.
+  - Room stays in pixels, and no built-in style gives one node room.
+  - `compact` and `airy` are made for a whole diagram: marked on one node each adds room on every side, 24 px for `compact` too.
 - created: 2026-11-12
 - status: OPEN
 - found: the owner settling where the engine's work ends, 2026-11-12.
-- next: the owner says whether the warning and the word become features.
+- next: the owner says whether the warning becomes a feature and whether a built-in style gives one node room.
 - related: [134. A fact is the agent's and a coordinate is the engine's](../specs/decisions/134-a-fact-is-the-agent-s-and-a-coordinate-is-the-engine-s.md)
 
 ### [P2][DISCUSSION] Whether two stances need a guideline of their own

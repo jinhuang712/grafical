@@ -27,6 +27,8 @@ A density set all spacing in three levels, a gap took a multiple only between tw
   - It is a density under another name.
 - One margin for all four sides.
   - One fact would have two spellings.
+- Named levels of room beside the pixels.
+  - The owner chose on 2026-11-12 that pixels stay, since a word and a number would say one thing twice.
 - The order of marking decides.
   - Adding one style would need a place in each list.
 
