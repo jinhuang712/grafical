@@ -6,7 +6,8 @@ F4: Look
 ├── F4.2: Legend — a key for colors, shapes, lines, widths and marks
 │   └── F4.2.1: A legend as a small diagram — entries, their layout and their samples
 ├── F4.3: Built-in stylesheets — the whole look from one name
-│   └── F4.3.1: Colors by hue — six hues drawn to read on each stylesheet
+│   ├── F4.3.1: Colors by hue — six hues drawn to read on each stylesheet
+│   └── F4.3.2: A default look that needs no tuning — a picture worth keeping from an agent that sets no look
 ├── F4.4: A stylesheet of your own — colors, widths and type sizes
 ├── F4.5: Brand fonts — a team's own typeface
 ├── F4.6: Label text — breaks and alignment
@@ -132,6 +133,27 @@ Six built-in styles color any object that has a color: `red` · `amber` · `gree
 **Stories:**
 
 - An agent marks a broken service `red`, to show its state on any stylesheet.
+
+### F4.3.2: A default look that needs no tuning
+
+A diagram whose agent sets no look still comes out worth keeping. A weak model sets none, so its picture looks as the defaults do.
+
+- Today `default` draws every edge in one grey and every group in one fill, so nothing stands apart until the agent colors it.
+- On 2026-11-12 the owner looked at four pictures of one diagram without knowing which was which, and ranked the two in a tuned look above the two in the default look.
+- The tuned look differed in these:
+  - each group in a hue of its own, with its stores a shade deeper
+  - the edges of one type in a color of their own, with the edges to stores quieter
+  - the one node every request passes in a dark fill
+  - each label on a plate
+  - a larger title
+- Which of these become rules of the default look is not designed yet.
+
+- **Stance:** [What does a weak model get?](../PHILOSOPHY.md#what-does-a-weak-model-get)
+- **Design:** [16. A simple diagram needs no setting](../DESIGNS.md#16-a-simple-diagram-needs-no-setting)
+
+**Stories:**
+
+- A weak model states only nodes and edges, to get a picture a reader would keep.
 
 ## F4.4: A stylesheet of your own
 

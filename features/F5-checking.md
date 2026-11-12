@@ -14,7 +14,8 @@ F5: Checking
 │   ├── F5.3.6: Lonely nodes — `lonely-node`
 │   ├── F5.3.7: An edge per member — `edge-per-member`
 │   ├── F5.3.8: Crossings — `crossing`
-│   └── F5.3.9: Nodes aside — `node-aside`
+│   ├── F5.3.9: Nodes aside — `node-aside`
+│   └── F5.3.10: The faults a reader meets — a warning for each fault the owner's eye found
 ├── F5.4: Check — defects, warnings and counts on demand
 └── F5.5: A clearer command line — answers, status and the viewer read at a glance
 ```
@@ -174,6 +175,34 @@ A write prints a warning block for each measured condition the picture now holds
 - Detail: `node` · `nodes`.
 
 - **Why:** [032. Who chose is punished](../specs/decisions/032-who-chose-is-punished.md)
+
+### F5.3.10: The faults a reader meets
+
+A warning for each fault the owner's eye finds in a picture and a measure can state, so that an agent sees what it did not take for a fault.
+
+- On 2026-11-12 the owner named nine faults in four pictures of one diagram, and no warning states any of them:
+  - a busy node with its edges crowded round it
+  - too many edges
+  - layers that do not show
+  - no order to read in
+  - nothing that stands out
+  - shapes that are all alike
+  - too little text that explains
+  - too few labels
+  - edges that are only straight or bent
+- A fault gets a warning only where a measure can state it, since a warning judges nothing.
+- A warning that sounds on a picture with nothing to mend is not kept.
+- Which measure states each fault is not designed yet.
+
+- **Stance:** [How does it learn what a good picture is?](../PHILOSOPHY.md#how-does-it-learn-what-a-good-picture-is)
+- **Design:** [6. Every write is checked, and each defect has an owner](../DESIGNS.md#6-every-write-is-checked-and-each-defect-has-an-owner)
+- **Why:**
+  - [121. A warning states a measured condition and judges nothing](../specs/decisions/121-a-warning-states-a-measured-condition-and-judges-nothing.md)
+  - [137. An agent learns from the tool's answers and its own looking, before the help and the guides](../specs/decisions/137-an-agent-learns-from-the-tool-s-answers-and-its-own-looking-before-the-help-and-the-guides.md)
+
+**Stories:**
+
+- An agent that drew seven edges into one side of a node reads a warning that names the node, to give it room.
 
 ## F5.4: Check
 

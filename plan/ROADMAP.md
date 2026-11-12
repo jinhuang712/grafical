@@ -167,6 +167,7 @@ Roadmap
 │   │   ├── ⬜ Looks for every label
 │   │   ├── ⬜ Every look in a style
 │   │   ├── ⬜ Colors by hue
+│   │   ├── ⬜ A default look that needs no tuning
 │   │   ├── ⬜ Badge looks
 │   │   ├── ⬜ Looks of a legend entry
 │   │   └── ⬜ Marks on a group
@@ -179,7 +180,8 @@ Roadmap
 ├── ⬜ CP5: Knowing the picture — an agent knows what it drew, better to have and normal
 │   ├── ⬜ CP5.1: A check before stopping — the agent knows its picture and checks it against a list
 │   │   ├── ⬜ Everything in show
-│   │   └── ⬜ A check before stopping
+│   │   ├── ⬜ A check before stopping
+│   │   └── ⬜ Warnings for the faults a reader meets
 │   ├── ⬜ CP5.2: Command use — the commands agents call most, get refused on and never touch
 │   │   ├── ⬜ Count a round's commands
 │   │   └── ⬜ The first numbers
@@ -1028,7 +1030,7 @@ Once the work of CP3: Layout is done, its code is made easy to keep and to exten
 
 **Status:** 🟨
 
-Every object and label takes the look and the shape a picture needs. Everything here is better to have and normal.
+Every object and label takes the look and the shape a picture needs. Everything here is better to have and normal, but for two items the owner made urgent on 2026-11-12: a default look that needs no tuning, which is a must-have, and more shapes.
 
 **Exit criteria:**
 
@@ -1062,6 +1064,10 @@ Every object and every label takes a look of its own.
 - ⬜ Colors by hue: Every built-in stylesheet holds `red` · `amber` · `green` · `blue` · `purple` · `gray`, each drawn to read on its own ground.
   - Next: show the owner each hue on each built-in stylesheet in a picture before its values are kept.
   - Related: decision 110 "Built-in styles name colors by hue, and each stylesheet draws them its own way".
+- ⬜ A default look that needs no tuning: A diagram whose agent sets no look comes out worth keeping.
+  - The owner ranked two pictures in a tuned look above two in the default look on 2026-11-12.
+  - Which looks become rules of the default is not designed.
+  - Next: show the owner the candidates as rules, each on two or three pictures.
 - ⬜ Badge looks: A step's badge becomes an object of its own that follows its line's color and width.
   - By default a solid pill in the line's color.
   - `badge --set` changes its shape, hollow and colors.
@@ -1084,6 +1090,7 @@ Every object and every label takes a look of its own.
 - [F4.6: Label text](../features/F4-look.md#f46-label-text)
 - [F4.8: Label looks](../features/F4-look.md#f48-label-looks)
 - [F4.3.1: Colors by hue](../features/F4-look.md#f431-colors-by-hue)
+- [F4.3.2: A default look that needs no tuning](../features/F4-look.md#f432-a-default-look-that-needs-no-tuning)
 - [F4.6.1: Bold and monospace](../features/F4-look.md#f461-bold-and-monospace)
 - [F1.3.10: Group marks](../features/F1-elements.md#f1310-group-marks)
 - [F1.2.7: Badge looks](../features/F1-elements.md#f127-badge-looks)
@@ -1141,7 +1148,7 @@ Once the work of CP4: Shapes and formats is done, its code is made easy to keep 
 
 **Status:** ⬜
 
-An agent knows its picture from `show` and checks it before it stops, and the harness counts the commands agents use. Everything here is better to have and normal.
+An agent knows its picture from `show` and checks it before it stops, and the harness counts the commands agents use. Everything here is better to have and normal, but for the warnings for the faults a reader meets, which the owner made urgent on 2026-11-12.
 
 **Exit criteria:**
 
@@ -1166,10 +1173,15 @@ An agent knows its picture from `show` and checks it against the list in `grafic
   - Next: compare two or three forms of the answer on a real picture before building.
   - Related: decision 117 "`show` gives what the picture shows and never the engine's inside" · decision 089 "An object names the styles it uses".
 - ⬜ A check before stopping: `grafical guide composition` holds the list, and the entry page points to it as the last step.
+- ⬜ Warnings for the faults a reader meets: A warning states each of the nine faults of 2026-11-12 that a measure can state.
+  - The owner chose warnings as the first way an agent comes to a good composition, before the guides.
+  - Which measure states each fault is not designed, and some may have none.
+  - Next: a candidate measure for each fault, tried on the owner's reference pictures once they are chosen.
 
 **Delivers:**
 
 - [F5.1.1: Everything about one object](../features/F5-checking.md#f511-everything-about-one-object)
+- [F5.3.10: The faults a reader meets](../features/F5-checking.md#f5310-the-faults-a-reader-meets)
 - [F7.2: Guides](../features/F7-help.md#f72-guides)
 - [F7.2.1: A check before stopping](../features/F7-help.md#f721-a-check-before-stopping)
 

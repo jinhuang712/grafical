@@ -20,7 +20,7 @@ Features
 │   │   ├── ✅ F1.1.6: Emphasis [better to have] — a built-in style makes a node stand out
 │   │   ├── ✅ F1.1.7: Node looks [better to have] — colors set on a node or in its styles
 │   │   ├── ✅ F1.1.8: Size multiples [better to have] — a multiple of a node's width or height
-│   │   ├── ⬜ F1.1.9: More shapes [better to have · normal] — a parallelogram, a trapezoid, a circle and others
+│   │   ├── ⬜ F1.1.9: More shapes [better to have · urgent] — a parallelogram, a trapezoid, a circle and others
 │   │   └── ⬜ F1.1.10: Rich content [magical · normal] — a list of text or a small key inside a node
 │   ├── 🚧 F1.2: Edges [must have] — what connects to what (not built: badge looks)
 │   │   ├── ✅ F1.2.1: Types [must have] — an edge's type sets its style
@@ -71,23 +71,24 @@ Features
 │   ├── ⬜ F3.6: More combinations of operations [better to have · normal] — one operation for a common edit
 │   ├── ✅ F3.7: Moving [must have] — objects placed in a stated order
 │   └── ⬜ F3.8: Speed [better to have · normal] — every operation and command answers fast
-├── 🚧 F4: Look — how the picture looks (not built: a legend entry's own look · brand fonts · the styles of a hue · bold or monospace text)
+├── 🚧 F4: Look — how the picture looks (not built: a legend entry's own look · brand fonts · the styles of a hue · a default look that needs no tuning · bold or monospace text)
 │   ├── ✅ F4.1: Title, subtitle and caption [must have] — the words around the picture
 │   ├── 🚧 F4.2: Legend [better to have] — a key for colors, shapes, lines, widths and marks (an entry's own look not built)
 │   │   └── 🚧 F4.2.1: A legend as a small diagram [better to have · normal] — entries, their layout and their samples (an entry's own look not built)
-│   ├── 🚧 F4.3: Built-in stylesheets [must have] — the whole look from one name (colors by hue not built)
-│   │   └── ⬜ F4.3.1: Colors by hue [better to have · normal] — six hues drawn to read on each stylesheet
+│   ├── 🚧 F4.3: Built-in stylesheets [must have] — the whole look from one name (colors by hue and a default look that needs no tuning not built)
+│   │   ├── ⬜ F4.3.1: Colors by hue [better to have · normal] — six hues drawn to read on each stylesheet
+│   │   └── ⬜ F4.3.2: A default look that needs no tuning [must have · urgent] — a picture worth keeping from an agent that sets no look
 │   ├── ✅ F4.4: A stylesheet of your own [better to have] — colors, widths and type sizes
 │   ├── ⬜ F4.5: Brand fonts [better to have · not urgent] — a team's own typeface
 │   ├── 🚧 F4.6: Label text [better to have · normal] — breaks and alignment (titles of regions one line, and bold or monospace text not built)
 │   │   └── ⬜ F4.6.1: Bold and monospace [better to have · normal] — part of a label set apart
 │   ├── ✅ F4.7: Region labels [better to have] — where any region's label sits
 │   └── 🚧 F4.8: Label looks [better to have · normal] — a label's background, border and color (an edge's label only)
-├── 🚧 F5: Checking — how an agent knows it came out right (everything about one object and a clearer command line not built)
+├── 🚧 F5: Checking — how an agent knows it came out right (not built: everything about one object · warnings for the faults a reader meets · a clearer command line)
 │   ├── 🚧 F5.1: Show [must have] — the diagram as facts (everything about one object not built)
 │   │   └── ⬜ F5.1.1: Everything about one object [better to have · normal] — `show <id>` gives an object's place, ties, looks and problems
 │   ├── ✅ F5.2: Counts [must have] — facts about how the picture is drawn
-│   ├── ✅ F5.3: Warnings [better to have] — measured conditions a write reports
+│   ├── 🚧 F5.3: Warnings [better to have] — measured conditions a write reports (warnings for the faults a reader meets not built)
 │   │   ├── ✅ F5.3.1: Bent edges [better to have] — `bent-edge`
 │   │   ├── ✅ F5.3.2: Edges passing a layer [better to have] — `passing-layer`
 │   │   ├── ✅ F5.3.3: Edges across a group [better to have] — `edge-across-group`
@@ -96,7 +97,8 @@ Features
 │   │   ├── ✅ F5.3.6: Lonely nodes [better to have] — `lonely-node`
 │   │   ├── ✅ F5.3.7: An edge per member [better to have] — `edge-per-member`
 │   │   ├── ✅ F5.3.8: Crossings [better to have] — `crossing`
-│   │   └── ✅ F5.3.9: Nodes aside [better to have] — `node-aside`
+│   │   ├── ✅ F5.3.9: Nodes aside [better to have] — `node-aside`
+│   │   └── ⬜ F5.3.10: The faults a reader meets [better to have · urgent] — a warning for each fault the owner's eye found
 │   ├── ✅ F5.4: Check [must have] — defects, warnings and counts on demand
 │   └── ⬜ F5.5: A clearer command line [better to have · normal] — answers, status and the viewer read at a glance
 ├── 🚧 F6: Output — what a diagram leaves behind (a tuned file form, watching it drawn and a picture of a change not built)
