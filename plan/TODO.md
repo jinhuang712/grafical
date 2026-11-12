@@ -184,7 +184,7 @@
   - A new sort of object takes about six files of its own and a line in about ten lists, as the decision on one file for each sort of object counts.
   - One attribute is written out in many of them: the alignment of a label stands in 19 files of `src/`.
   - `OWN_KEYS` in `src/model/objects/style.ts` declares an object's looks once, and six helpers read the schema · the file form · an operation's fields from it.
-  - Since 2026-11-12 `src/model/attribute.ts` does the same for any attribute, and a style, the diagram, a column and a note are declared in such a table, each attribute once.
+  - Since 2026-11-12 `src/model/attribute.ts` does the same for any attribute, and eight sorts are declared in such a table, each attribute once: a style · the diagram · a column · a note · a type · a text · a mark · a wall.
     - The type · the schema · the file form · an operation's fields come from the table.
     - A style's outputs are the same bytes as before.
     - The diagram's come in the order of its block wherever they are told, where its schema, its copy from a file and its operation each had an order of its own.
@@ -192,7 +192,8 @@
   - What a command does · the difference as commands · a flag's help · `show` still write each attribute out.
     - They differ by attribute: a difference resets `lines` with `square`, `sizing` with `auto` and the legend's run with `-`.
   - The same table would also give the tables of CLI.md and of the file's spec.
-  - Eleven of the fifteen files of `src/model/objects/` are still to follow.
+  - Seven of the fifteen files of `src/model/objects/` are still to follow: an edge · a group · a label · a lane · a layer · the legend · a node.
+  - A mark's block still takes its default shape `rounded` and its default size `m`, which the file never writes, and a picture's size is written without quotes where a text mark's is quoted.
   - An attribute that lives in a label's block, such as a column's heading and its place, is still written out in its object.
 - created: 2026-11-12
 - updated: 2026-11-12
