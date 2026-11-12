@@ -156,7 +156,8 @@ Roadmap
 │   │   ├── ⬜ Corner marks checked
 │   │   ├── ⬜ Return edges off a self-loop
 │   │   ├── ⬜ Even ports
-│   │   └── ⬜ The canvas grows for every route
+│   │   ├── ⬜ The canvas grows for every route
+│   │   └── ⬜ An edge to a bar straight past its other end
 │   ├── 🟨 CP5.3: Steering an edge — passage · trunk · shape
 │   │   ├── ✅ Edge shapes
 │   │   ├── ✅ `--with`
@@ -1079,6 +1080,13 @@ The engine draws clean edges and labels for the places the agent gives. Drawing 
   - The code spreads ports evenly first and then pulls each toward the x its edge wants.
   - The features say "spread evenly" today.
 - ⬜ The canvas grows for every route: A step after routing grows the canvas as layout does.
+- ⬜ An edge to a bar straight past its other end: Each edge meets a bar straight past its other end, as decision 038 says, and two edges of the fixture order-bus do not.
+  - With the consumers in the order Mailer · Analytics · Ledger, the edge from Payments meets the lower bar 32 px right of its port.
+  - The edge from the upper bar leaves it 48 px right of its port on Analytics.
+  - The two jog in the gutter between the bars and cross, where two straight edges would not.
+  - The order Mailer · Ledger · Analytics draws every edge straight.
+  - Evidence: `plan/evidence/bar-end-off-line.png`, drawn from the fixture order-bus after `node --move mail,stats,ledger --first`.
+  - Related: decision 038 "A layer with no node as one bar".
 
 **Delivers:**
 
