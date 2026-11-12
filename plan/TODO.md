@@ -275,8 +275,11 @@
   - T2: Speed asks 50 ms an operation at 50 nodes, and one took up to 90.5 ms on 2026-11-11.
   - A write lays out the diagram as it was before to tell new warnings from old.
   - A command took a median of 253 to 277 ms against its 400 ms.
+  - The slowest diagram of `pnpm bench speed` is fuzz seed 31 with 65 edges: one layout takes 39 ms, so its two take the 83 ms of an operation.
+  - A CPU profile of that layout puts 79% of its time in `src/layout/gutter.ts`, where each label weighs its seats in a gutter.
+  - A layout without text is no faster: 36.6 ms against 37.1 ms on that diagram.
 - created: 2026-11-10
-- updated: 2026-11-11
+- updated: 2026-11-12
 - status: HALT
 - found: `pnpm bench speed` on the branch that built decision 108 against main: median 11.0 to 19.8 ms and worst 43.9 to 87.3 ms.
 - next: take it up when CP6.1: Speed starts, with options such as a target that counts both layouts or laying out the old diagram only when a warning could change.
