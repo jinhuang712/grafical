@@ -123,7 +123,7 @@ Roadmap
 │   │   ├── ✅ Choice diamonds
 │   │   ├── ✅ Footnote numbers
 │   │   ├── ✅ Routing cases
-│   │   ├── 🟨 Labels on edges
+│   │   ├── ✅ Labels on edges
 │   │   ├── 🟨 Clean edges
 │   │   ├── ⬜ What clean edges leave open
 │   │   ├── ⬜ Labels in a crowded gutter
