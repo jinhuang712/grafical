@@ -3,15 +3,36 @@
 
 import { z } from "zod";
 import type { OpError } from "../../errors.ts";
+import {
+  attribute,
+  attributeFields,
+  attributeNames,
+  attributeWords,
+  copyAttributes,
+  type Held,
+  takeAttributes,
+  writeAttributes,
+} from "../attribute.ts";
 import { barLayers } from "../ends.ts";
-import { EDGE_SIDES, type EdgeSide, nodeId, text } from "../fields.ts";
+import { EDGE_SIDES, nodeId, text } from "../fields.ts";
 import { type Read, take } from "../file/read.ts";
-import { block, flag, num, opt, quote } from "../file/write.ts";
+import { block, quote, ref } from "../file/write.ts";
 import { closest } from "../suggest.ts";
-import { ID, many, ON_OFF, PLACE, TEXT, words } from "../words.ts";
+import { ID, many, ON_OFF, PLACE, TEXT } from "../words.ts";
 import type { Diagram } from "./diagram.ts";
-import type { Own } from "./style.ts";
-import { copyOwn, own, ownAttrs, ownFields, ownWords, takeOwn } from "./style.ts";
+import { ownTable } from "./style.ts";
+
+/** The text's attributes after its id and its words, in the order of its block (specs/decisions, "An attribute is declared once, and its order is its block's"). */
+const TEXT_FIELDS = {
+  /** The layer whose order lists it. */
+  layer: attribute({ value: nodeId, reset: false, write: ref }),
+  /** The side of the picture it sits at, and from 0 to 1 along it where its own point meets the side's. */
+  side: attribute({ value: z.enum(EDGE_SIDES), reset: false }),
+  at: attribute({ value: z.number().min(0).max(1), number: true, reset: false }),
+  /** true: a line below the picture, in the order the texts were made. */
+  foot: attribute({ value: z.literal(true), words: ON_OFF, write: () => "true" }),
+  ...ownTable("text"),
+};
 
 /**
  * A text (specs/decisions, "A text is the picture's own words, and a note is words about one object"): words of the picture's own about
@@ -19,16 +40,9 @@ import { copyOwn, own, ownAttrs, ownFields, ownWords, takeOwn } from "./style.ts
  * a note is words about one object"): in a cell of a layer, at a side of the picture or at its foot. A text has one place: `layer` (the layer's `order`
  * says where), `side` with `at`, or `foot`.
  */
-export interface DiagramText extends Own<"text"> {
+export interface DiagramText extends Held<typeof TEXT_FIELDS> {
   id: string;
   text: string;
-  /** The layer whose order lists it. */
-  layer?: string;
-  /** The side of the picture it sits at, and from 0 to 1 along it where its own point meets the side's. */
-  side?: EdgeSide;
-  at?: number;
-  /** true: a line below the picture, in the order the texts were made. */
-  foot?: true;
 }
 
 export const TEXT_PLACES = ["cell", "side", "foot"] as const;
@@ -43,11 +57,7 @@ export function textPlace(t: DiagramText): TextPlace {
 export const textSchema = z.strictObject({
   id: nodeId,
   text,
-  layer: nodeId.optional(),
-  side: z.enum(EDGE_SIDES).optional(),
-  at: z.number().min(0).max(1).optional(),
-  foot: z.literal(true).optional(),
-  ...ownFields("text"),
+  ...attributeFields(TEXT_FIELDS),
 });
 
 /**
@@ -135,11 +145,7 @@ export function checkTexts(d: Diagram, index: number): OpError[] {
 /** A text of a parsed file, as the model holds it. */
 export function buildText(x: z.output<typeof textSchema>): DiagramText {
   const t: DiagramText = { id: x.id, text: x.text };
-  if (x.layer !== undefined) t.layer = x.layer;
-  if (x.side !== undefined) t.side = x.side;
-  if (x.at !== undefined) t.at = x.at;
-  if (x.foot === true) t.foot = true;
-  copyOwn("text", x, t);
+  copyAttributes(TEXT_FIELDS, x, t);
   return t;
 }
 
@@ -157,47 +163,28 @@ export function footTexts(d: Diagram): DiagramText[] {
   return (d.texts ?? []).filter((t) => t.foot === true);
 }
 
-export const TEXT_ATTRS = ["text", "layer", "side", "at", "foot", ...ownAttrs("text")];
+export const TEXT_ATTRS = ["text", ...attributeNames(TEXT_FIELDS)];
 
 export function writeTexts(d: Diagram): string[] {
   return (d.texts ?? []).map((t) =>
-    block("text", t.id, [
-      ["text", quote(t.text)],
-      ["layer", opt(t.layer)],
-      ["side", t.side],
-      ["at", num(t.at)],
-      ["foot", flag(t.foot)],
-      ...own("text", t),
-    ]),
+    block("text", t.id, [["text", quote(t.text)], ...writeAttributes(TEXT_FIELDS, t)]),
   );
 }
 
 export function readTexts(r: Read): Record<string, unknown>[] {
   return r.of("text").map((b) => {
     const o: Record<string, unknown> = { id: b.id };
-    take(b, { text: "text", layer: "layer", side: "side", at: "at", foot: "foot" }, o);
-    takeOwn(b, "text", o);
+    take(b, { text: "text" }, o);
+    takeAttributes(b, TEXT_FIELDS, o);
     return o;
   });
 }
 
+const { layer, side, at, foot, ...own } = attributeWords(TEXT_FIELDS);
+
 /** The operations on a text, by name, as the command line takes them. */
 export const TEXT_OPS = {
-  "text.set": many(ID, {
-    text: TEXT,
-    layer: ID,
-    ...PLACE,
-    side: words(z.enum(EDGE_SIDES)),
-    at: words(z.number().min(0).max(1), { number: true }),
-    foot: ON_OFF,
-    ...ownWords("text"),
-  }),
-  "text.move": many(ID, {
-    layer: ID,
-    ...PLACE,
-    side: words(z.enum(EDGE_SIDES)),
-    at: words(z.number().min(0).max(1), { number: true }),
-    foot: ON_OFF,
-  }),
+  "text.set": many(ID, { text: TEXT, layer, ...PLACE, side, at, foot, ...own }),
+  "text.move": many(ID, { layer, ...PLACE, side, at, foot }),
   "text.remove": many(ID, {}),
 };
