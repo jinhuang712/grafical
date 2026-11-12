@@ -1,5 +1,5 @@
 // Every list of commands in the help starts its descriptions at one column, as commander lays them out, though the
-// help rewrites each term into the form it is typed in.
+// help names each term in the form it is typed in.
 
 import { spawnSync } from "node:child_process";
 import { resolve } from "node:path";

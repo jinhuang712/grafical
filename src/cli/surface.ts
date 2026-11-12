@@ -1,8 +1,10 @@
 // The command line a caller meets (specs/decisions, "Every noun is changed by `--set`, `--move` and `--remove`", "One
 // name for each thing, and a name says what it is"): `grafical -f <file> edge --look <id>`. Inside, each verb stays a
 // subcommand of its noun that takes the file first, so that commander parses its arguments, options and help. This file
-// turns the words one way on the way in, and on the way out the usage lines and the lists of verbs that the parser
-// prints. The words of a help page are written as a caller types them and pass unchanged.
+// turns the words one way on the way in, and tells commander how to print a usage line and a list of verbs on the way
+// out. The words of a help page are written as a caller types them.
+
+import { type Command, Help, type HelpConfiguration } from "commander";
 
 /** The nouns that hold verbs. */
 export const NOUNS = [
@@ -81,16 +83,6 @@ export function inward(args: readonly string[]): string[] | Unread {
   return words;
 }
 
-const NOUN_WORDS = NOUNS.join("|");
-const USAGE_VERB = new RegExp(
-  `^Usage: grafical (${NOUN_WORDS}) ([a-z-]+)(?:\\|[a-z-]+)? \\[options\\] <file>(.*)$`,
-  "gm",
-);
-const USAGE_NOUN = new RegExp(
-  `^Usage: grafical (${NOUN_WORDS}) \\[options\\] \\[command\\]$`,
-  "gm",
-);
-
 /** Every verb a noun has, by its subcommand's name. */
 const known = new Map<string, Set<string>>();
 
@@ -103,33 +95,46 @@ export function learn(names: readonly string[]): void {
   }
 }
 
+/** The parser's own help, which names a command by its subcommands. */
+const inner = new Help();
+
+/** Whether a command sits on the program itself: a noun, or a command of a file. */
+const atTop = (c: Command): boolean => c.parent !== null && c.parent.parent === null;
+
+/** The noun of a verb, or undefined for a command that is no verb. */
+const nounOf = (c: Command): string | undefined =>
+  c.parent !== null && atTop(c.parent) && NOUNS.includes(c.parent.name())
+    ? c.parent.name()
+    : undefined;
+
+/** The words a command takes after its file as the parser's usage writes them, such as ` <ids>`. */
+const afterFile = (c: Command): string => c.usage().split("<file>")[1] ?? "";
+
 /**
- * The parser's help as a caller reads it: the usage line and the list of verbs in the form a command is typed. The
- * pages' own words are written in that form already, so only what the parser prints is turned.
+ * The parser's help in the form a command is typed: its usage line and its list of verbs. The pages' own words are
+ * written in that form already. The program takes it before any command is added, since a command takes its parent's
+ * help as it is made.
  */
-export function surfaceText(text: string): string {
-  return text
-    .replace(
-      USAGE_VERB,
-      (_, noun: string, verb: string, more: string) =>
-        `Usage: grafical -f <file> ${noun} --${verb}${more} [options]`,
-    )
-    .replace(
-      /^Usage: grafical (show|diff|check|render|view) \[options\] <file>(.*)$/gm,
-      (_, command: string, more: string) => `Usage: grafical -f <file> ${command}${more} [options]`,
-    )
-    .replace(USAGE_NOUN, "Usage: grafical -f <file> $1 --<verb> [options]")
-    .replace(
-      /^ {2}([a-z-]+)(\|?[a-z-]* \[options\] <file>)(.*)$/gm,
-      (_, verb: string, cut: string, more: string) => {
-        const head = FILE_COMMANDS.includes(verb) ? verb : `--${verb}`;
-        // The description stays in the column the list's other lines use: the width cut from the term comes back
-        // as spaces before it.
-        const split = /^((?: [<[][^ ]+)*)( +)(\S.*)$/.exec(more);
-        if (split === null) return `  ${head}${more}`;
-        const [, args, gap, text] = split as unknown as [string, string, string, string];
-        const width = gap.length + cut.length - (head.length - verb.length);
-        return `  ${head}${args}${" ".repeat(Math.max(2, width))}${text}`;
-      },
+export const SURFACE_HELP: HelpConfiguration = {
+  commandUsage(c) {
+    const name = c.name();
+    const noun = nounOf(c);
+    if (noun !== undefined) return `grafical -f <file> ${noun} --${name}${afterFile(c)} [options]`;
+    if (atTop(c) && NOUNS.includes(name)) return `grafical -f <file> ${name} --<verb> [options]`;
+    if (atTop(c) && FILE_COMMANDS.includes(name))
+      return `grafical -f <file> ${name}${afterFile(c)} [options]`;
+    return inner.commandUsage(c);
+  },
+  subcommandTerm(c) {
+    if (nounOf(c) !== undefined) return `--${c.name()}${afterFile(c)}`;
+    if (atTop(c) && FILE_COMMANDS.includes(c.name())) return `${c.name()}${afterFile(c)}`;
+    return inner.subcommandTerm(c);
+  },
+  // A list's descriptions keep the column that the parser's own terms give them, which name the options and the file.
+  longestSubcommandTermLength(c, helper) {
+    return Math.max(
+      0,
+      ...helper.visibleCommands(c).map((x) => helper.displayWidth(inner.subcommandTerm(x))),
     );
-}
+  },
+};

@@ -37,7 +37,7 @@ import {
 import { type Block, kindsOf, usageBlock } from "./problems.ts";
 import { showDiagram, showObject } from "./show.ts";
 import { commandLine, type Origin } from "./source.ts";
-import { inward, learn, surfaceName, surfaceText } from "./surface.ts";
+import { inward, learn, SURFACE_HELP, surfaceName } from "./surface.ts";
 import { openWindow, startViewer, windowSize } from "./view.ts";
 
 type Opts = Record<string, unknown>;
@@ -93,11 +93,8 @@ function renderName(file: string): string {
   return join(dirname(file), base);
 }
 
-/**
- * A page's paragraph as the agent reads it: its words in the command line's form, one line a paragraph, so that the
- * help wraps it at 80 columns as it prints it.
- */
-const paragraph = (text: string) => surfaceText(text.replace(/(\S)\n(?=\S)/g, "$1 "));
+/** A page's paragraph as the agent reads it: one line a paragraph, so that the help wraps it at 80 columns as it prints it. */
+const paragraph = (text: string) => text.replace(/(\S)\n(?=\S)/g, "$1 ");
 
 /**
  * Gives each command its help page (specs/decisions, "Help for the tool, guides for best practice"): the one-line description
@@ -115,11 +112,11 @@ function attachHelp(parent: Command, path: string[] = []): void {
 
 /** The command line, every command and its help; the tests read it too. */
 export function build(): Command {
-  const program = new Command("grafical");
+  const program = new Command("grafical").configureHelp(SURFACE_HELP);
   program
     .exitOverride()
     .configureOutput({
-      writeOut: (s) => process.stdout.write(surfaceText(s)),
+      writeOut: (s) => process.stdout.write(s),
       writeErr: (s) => process.stderr.write(s),
       // The same help on every terminal, so that it is the same text for every agent.
       getOutHelpWidth: () => 80,

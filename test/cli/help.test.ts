@@ -8,7 +8,7 @@ import { opCommands } from "../../src/cli/diff.ts";
 import { GUIDES } from "../../src/cli/guides.ts";
 import { PAGES } from "../../src/cli/help.ts";
 import { build, wrongCommand } from "../../src/cli/main.ts";
-import { FILE_COMMANDS, NOUNS, surfaceText } from "../../src/cli/surface.ts";
+import { FILE_COMMANDS, NOUNS } from "../../src/cli/surface.ts";
 import { DEFECT_CODES, ERROR_CODES, WARNING_CODES } from "../../src/errors.ts";
 import { writeDiagram } from "../../src/model/io.ts";
 import { OP_KEYS } from "../../src/model/issues.ts";
@@ -63,9 +63,8 @@ describe('help pages (specs/decisions, "Help for the tool, guides for best pract
       // The paragraph may be wrapped anew; its words and the sections are shown as written.
       const words = (s: string) => s.replace(/\s+/g, " ");
       const page = PAGES[path];
-      if (page?.about !== undefined)
-        expect(words(r.out), path).toContain(words(surfaceText(words(page.about))));
-      if (page?.after !== undefined) expect(r.out, path).toContain(surfaceText(page.after.trim()));
+      if (page?.about !== undefined) expect(words(r.out), path).toContain(words(page.about));
+      if (page?.after !== undefined) expect(r.out, path).toContain(page.after.trim());
       // Commands in an example may run long; the rest wraps at 80.
       const prose = r.out.split(/^Example/m)[0] ?? "";
       for (const line of prose.split("\n"))
