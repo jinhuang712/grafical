@@ -29,4 +29,4 @@ A group's label sat in its head where placement had made room, and in one C4 dia
 
 ## Consequences
 
-A fraction is a position, which is an exception to places as facts. It holds only for a text along its own region, and it moves no node and no edge. A label inside a region can make the region taller. A title takes `top` or `bottom`, and the label of a layer, a lane or a column takes a fraction along its head and no side.
+A fraction is stated against the label's own region, so it holds when the region moves or grows, and it is a fact as a layer or an order is. It moves no node and no edge. A label inside a region can make the region taller. A title takes `top` or `bottom`, and the label of a layer, a lane or a column takes a fraction along its head and no side.

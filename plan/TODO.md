@@ -100,21 +100,6 @@
 - next: the owner says whether the warning and the word become features.
 - related: [134. A fact is the agent's and a coordinate is the engine's](../specs/decisions/134-a-fact-is-the-agent-s-and-a-coordinate-is-the-engine-s.md)
 
-### [P2][DISCUSSION] Whether a label's fraction is a fact or an exception to places as facts
-
-- description:
-  - A guideline is never traded, and the decision on a region's label calls its fraction a position and an exception to places as facts.
-  - Two other fractions count as facts already: a node off its cell and the point where an edge turns, each one of 0.25 · 0.5 · 0.75.
-  - A label's fraction takes any number from 0 to 1, so it is the one place stated on a continuous scale.
-  - Two lines could be drawn: a place is a fact when it is stated against something the diagram names, or only when it takes one of a few values.
-- created: 2026-11-12
-- status: OPEN
-- found: going through the guidelines of DESIGNS against their decisions, 2026-11-12.
-- next: the owner says where the line runs, and the guideline or the decision then changes its words.
-- related:
-  - [Places are facts, never coordinates](../DESIGNS.md#2-places-are-facts-never-coordinates)
-  - [084. A region's label sits at a fraction of a side](../specs/decisions/084-a-region-s-label-sits-at-a-fraction-of-a-side.md)
-
 ### [P2][DISCUSSION] Whether two stances need a guideline of their own
 
 - description:

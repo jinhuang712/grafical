@@ -36,9 +36,9 @@ Every change is a named operation, such as `node --set`, applied to a diagram fi
 
 ## 2. Places are facts, never coordinates
 
-A node's place is its layer, its order in the layer, its group, its column, an alignment, a number of steps from another node, or a fraction of a cell off its cell. Coordinates are the work models get wrong, and they go stale when anything around them moves. How far apart things sit comes from margins and gaps in pixels on the 4 px grid, set on an object or in the styles it marks, and never as a position. A node's size is a step or a multiple of it. Cost: an agent moves one node only by a stated fraction of the grid, and every new need for placement becomes a new fact.
+A node's place is its layer, its order in the layer, its group, its column, an alignment, a number of steps from another node, or a fraction of a cell off its cell. Coordinates are the work models get wrong, and they go stale when anything around them moves. A place is a fact when it is stated against something the diagram names, so it holds when that thing moves or grows: a label's fraction along its region's side is a fact, and a position on the canvas is not. How far apart things sit comes from margins and gaps in pixels on the 4 px grid, set on an object or in the styles it marks, and never as a position. A node's size is a step or a multiple of it. Cost: an agent moves one node only by a stated fraction of the grid, and every new need for placement becomes a new fact.
 
-**Ask:** Does this ask the agent for a position, a node's size in pixels or a bend point?
+**Ask:** Does this ask the agent for a position on the canvas, a node's size in pixels or a bend point?
 
 - **Stance:** [What may the agent set?](PHILOSOPHY.md#what-may-the-agent-set)
 - **Decisions:**
@@ -49,6 +49,7 @@ A node's place is its layer, its order in the layer, its group, its column, an a
   - [106. Styles set spacing as CSS does, and a later style wins](specs/decisions/106-styles-set-spacing-as-css-does-and-a-later-style-wins.md)
   - [080. A node's width and height take a multiple of its size](specs/decisions/080-a-node-s-width-and-height-take-a-multiple-of-its-size.md)
   - [093. A node may sit off its cell by a fraction](specs/decisions/093-a-node-may-sit-off-its-cell-by-a-fraction.md)
+  - [084. A region's label sits at a fraction of a side](specs/decisions/084-a-region-s-label-sits-at-a-fraction-of-a-side.md)
 - **How it works:** [Placement](specs/placement.md)
 
 ## 3. The engine never chooses for the agent
