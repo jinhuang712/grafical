@@ -127,24 +127,6 @@
 - found: the owner asking whether the proposal holds as a pitch, 2026-11-12.
 - next: the owner picks the pictures, and they go in with what each one is.
 
-### [P2][DISCUSSION] Whether three goals still measure what the stances want
-
-- description:
-  - M3: Better every round rests on the rating of 25, which reached 24 and no longer tells pictures apart.
-  - T1: Operation errors caps refused operations at 5%, while the stance has an agent learn from refusals.
-  - That goal holds a second half that is not measured: each refusal recovered within 1 retry.
-  - B2: Scale asks for a picture of 50 nodes, and Haiku merged that brief into 15 to 19 nodes with a clarity of 5, 5 and 4.
-  - The stance holds that choosing what to show is the work, so the goal counts as not shown what the stance wants.
-  - What was proposed for the three in turn: pictures of two rounds side by side · the share of refusals mended in one step · a fixed file of 50 nodes.
-- created: 2026-11-12
-- status: OPEN
-- found: going through the goals against the stances of 2026-11-12.
-- next: the owner says which of the three change.
-- related:
-  - [M3: Better every round](GOALS.md#m3-better-every-round)
-  - [T1: Operation errors](GOALS.md#t1-operation-errors)
-  - [B2: Scale](GOALS.md#b2-scale)
-
 ### [P2][DISCUSSION] Whether symmetry and even space fit the stance on taste
 
 - description: The goal A picture reads at a glance asks the owner to read symmetry and even space from a picture. PHILOSOPHY holds that no score settles a picture for everyone and that `grafical` does not supply the taste. Whether a small model can see these faults is not measured.
@@ -176,7 +158,7 @@
 - created: 2026-11-12
 - found: checking how long a command takes to start, with the median of nine runs on one Mac, 2026-11-12.
 - next: the owner says which of the two the package takes when CP9.1: The npm package starts.
-- related: [T2: Speed](GOALS.md#t2-speed)
+- related: [T1: Speed](GOALS.md#t1-speed)
 
 ### [P2][IDEA] An attribute of an object is declared once
 
@@ -271,7 +253,7 @@
 ### [P2][DISCUSSION] How fast one operation must be once a write lays out the diagram twice
 
 - description:
-  - T2: Speed asks 50 ms an operation at 50 nodes, and one took up to 90.5 ms on 2026-11-11.
+  - T1: Speed asks 50 ms an operation at 50 nodes, and one took up to 90.5 ms on 2026-11-11.
   - A write lays out the diagram as it was before to tell new warnings from old.
   - A command took a median of 253 to 277 ms against its 400 ms.
   - The slowest diagram of `pnpm bench speed` is fuzz seed 31 with 65 edges: one layout takes 39 ms, so its two take the 83 ms of an operation.
@@ -282,4 +264,4 @@
 - status: HALT
 - found: `pnpm bench speed` on the branch that built decision 108 against main: median 11.0 to 19.8 ms and worst 43.9 to 87.3 ms.
 - next: take it up when CP7.1: Speed starts, with options such as a target that counts both layouts or laying out the old diagram only when a warning could change.
-- related: [T2: Speed](GOALS.md#t2-speed)
+- related: [T1: Speed](GOALS.md#t1-speed)

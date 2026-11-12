@@ -76,7 +76,7 @@ A report run is how a test picture gets made. One clean session draws one pictur
 
 ## The owner's ratings
 
-`pnpm bench gallery` puts each round's pictures on one page under blind letters, and the owner rates them and writes notes that are read back. Since 2026-11-05 the rating is out of 25 again, and the goal Better every round tracks it. No model judges a picture.
+`pnpm bench gallery` puts each round's pictures on one page under blind letters, and the owner rates them and writes notes that are read back. Since 2026-11-05 the rating is out of 25 again. No model judges a picture.
 
 ## Running a part
 

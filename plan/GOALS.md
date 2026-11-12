@@ -18,26 +18,21 @@ Goals
 │   └── ⬜ O3: A basic diagram from a weak model — the owner would use it as it is
 ├── Measures
 │   ├── ⬜ M1: Enough to say — what an agent wanted to state and no operation could
-│   ├── M2: Cache hit rate — 90.2% of input read from the cache on 2026-10-18
-│   ├── M3: Better every round — the owner's blind rating, 24 of 25 on 2026-10-12
-│   ├── M4: Diff size — 17.3 changed lines and 231 characters a change step on 2026-11-06
-│   ├── M5: Routing cases — 16 crossings and 125 bends over 29 cases on 2026-11-11
-│   └── ⬜ M6: Command use — the commands agents call most, get refused on and never touch
+│   ├── M2: Diff size — 17.3 changed lines and 231 characters a change step on 2026-11-06
+│   ├── M3: Routing cases — 16 crossings and 125 bends over 29 cases on 2026-11-11
+│   ├── ⬜ M4: Command use — the commands agents call most, get refused on and never touch
+│   └── M5: Operation errors — 0% to 55% of operations refused by task on 2026-10-18
 ├── Benchmarks
-│   ├── ✅ B1: Iteration — a change request done right, fast and cheap
-│   ├── ⬜ B2: Scale — a clear picture at 50 nodes
-│   └── ❌ B3: Verifiability — an agent looks at its picture before it stops
+│   └── ✅ B1: Iteration — a change request done right, fast and cheap
 ├── Comparisons
 │   ├── ⬜ C1: Headroom — a strong model against a weak one on a complex diagram
 │   ├── C2: Time — 3.0 times Haiku with Mermaid on 2026-10-12
-│   ├── C3: Token use — 2.7 times Haiku with Mermaid on 2026-10-12
-│   ├── ⬜ C4: Context added — what a diagram adds to the conversation, against the other ways
-│   ├── C5: Cost — 2.8 times Haiku with Mermaid on 2026-10-12
-│   └── ✅ C6: Beats the strongest model alone — Haiku with grafical against Opus at xhigh effort
+│   ├── ⬜ C3: Context added — what a diagram adds to the conversation, against the other ways
+│   ├── C4: Cost — 2.8 times Haiku with Mermaid on 2026-10-12
+│   └── ✅ C5: Beats the strongest model alone — Haiku with grafical against Opus at xhigh effort
 ├── Thresholds
-│   ├── ❌ T1: Operation errors — at most 5% of operations refused
-│   ├── ❌ T2: Speed — 50 ms an operation, 400 ms a command
-│   └── ⬜ T3: The red line — cost and time within a multiple of the other ways
+│   ├── ❌ T1: Speed — 50 ms an operation, 400 ms a command
+│   └── ⬜ T2: The red line — cost and time within a multiple of the other ways
 └── Constraints
     ├── ✅ R1: Stability — no fact changes that no operation named
     ├── ✅ R2: Mechanical defects — no overflow, overlap, edge through a node or label collision
@@ -146,49 +141,7 @@ M1 = times an agent wanted to state something no operation could express
 
 **Last value:** not measured.
 
-#### M2: Cache hit rate
-
-The share of input an agent reads from the cache. A higher share is no aim in itself, since [C5: Cost](#c5-cost) already holds what it saves.
-
-**Want:** Fix one thing without losing the rest.
-
-**Checks:**
-
-- [F7.1: Help](../features/F7-help.md#f71-help)
-- [12. The command line comes first, and it holds all an agent needs](../DESIGNS.md#12-the-command-line-comes-first-and-it-holds-all-an-agent-needs)
-
-**How:** the benchmark harness, per run.
-
-**Formula:**
-
-```
-M2 = cache reads / (uncached input + cache writes + cache reads)
-```
-
-**Last value:** 90.2% for Haiku with `grafical` on 2026-10-18 (round `p1g`), the mean of 3 first drafts of the public brief.
-
-#### M3: Better every round
-
-The pictures keep getting better, compared with the round before and not with another tool.
-
-**Want:** A picture that is complete and clear at once.
-
-**Checks:**
-
-- [F4: Look](../features/F4-look.md)
-- [F2.7: How edges are drawn](../features/F2-layout.md#f27-how-edges-are-drawn)
-
-**How:** the owner rates each round's first drafts of the public brief blind, on the page `pnpm bench gallery` makes.
-
-**Formula:**
-
-```
-M3 = mean owner rating of Haiku's first drafts of the public brief (of 25), per round
-```
-
-**Last value:** 24 of 25 on 2026-10-12.
-
-#### M4: Diff size
+#### M2: Diff size
 
 How much a change touches in the `.grafical` file. It is measured in every round, and a smaller number is no aim in itself, since the file also serves strictness and plain objects.
 
@@ -203,12 +156,12 @@ How much a change touches in the `.grafical` file. It is measured in every round
 **Formula:**
 
 ```
-M4 = mean changed lines, and mean changed characters, per change step
+M2 = mean changed lines, and mean changed characters, per change step
 ```
 
 **Last value:** 17.3 changed lines and 231 changed characters a change step in a file of 417 lines, over the 24 change steps of round `p1g` on 2026-11-06.
 
-#### M5: Routing cases
+#### M3: Routing cases
 
 What the router does on small cases that each test one standard of a good route. It finds causes and decides nothing, and four of the seven standards have no number, so the owner's eye reads those.
 
@@ -224,13 +177,13 @@ What the router does on small cases that each test one standard of a good route.
 **Formula:**
 
 ```
-M5 = total crossings and total bends over the cases
+M3 = total crossings and total bends over the cases
      with the cases better and worse than the saved baseline
 ```
 
 **Last value:** 16 crossings and 125 bends over 29 cases on 2026-11-11 with 0 defects, as on 2026-11-07.
 
-#### M6: Command use
+#### M4: Command use
 
 Which commands and flags agents call most, which pairs of commands they run one after another, which are refused most and which nobody calls. It shows where the work matters and what nobody wants, and decides nothing by itself.
 
@@ -247,12 +200,33 @@ Which commands and flags agents call most, which pairs of commands they run one 
 **Formula:**
 
 ```
-M6 = for each command and flag: calls, and refused calls / calls
+M4 = for each command and flag: calls, and refused calls / calls
      for each pair of commands in a row: how often it occurs
      the commands and flags of the help that no call used
 ```
 
 **Last value:** not measured.
+
+#### M5: Operation errors
+
+The share of operations that are refused. It is recorded and has no limit, since an agent learns `grafical` from its refusals.
+
+**Want:** Never place a node by hand · Get a good picture from a small model.
+
+**Checks:**
+
+- [F3.4: Refusals](../features/F3-editing.md#f34-refusals)
+- [7. A refusal gives the facts, and the agent writes the fix](../DESIGNS.md#7-a-refusal-gives-the-facts-and-the-agent-writes-the-fix)
+
+**How:** the benchmark harness counts refused calls in each round.
+
+**Formula:**
+
+```
+M5 = refused operations / all operations, for each task of a round
+```
+
+**Last value:** on 2026-10-18 (round `p1g`): 0% for the public brief's drafts and 21% for its changes, nearly all in one grouping step; 19% to 26% for the scale drafts, 12% for the loose prompts, and 55% for two drafts of the private reference brief, mostly `title-blocked`.
 
 ### Benchmarks
 
@@ -281,54 +255,6 @@ kill = slower or costlier per change than redrawing with no tool
 
 **Last score:** ✅ met on the means on 2026-10-18 (round `p1g`): 23 of 24 change steps made the change (96%). Per step, time averaged 7 to 29 s and fresh tokens 1.4k to 12k; one run of grouping took 60 s and 24k, refused by `title-blocked`.
 
-#### B2: Scale
-
-A picture of 50 nodes has no defect and a clarity of at least 3 of 5.
-
-**Want:** A picture that is complete and clear at once.
-
-**Checks:**
-
-- [F2.7: How edges are drawn](../features/F2-layout.md#f27-how-edges-are-drawn)
-- [6. Every write is checked, and each defect has an owner](../DESIGNS.md#6-every-write-is-checked-and-each-defect-has-an-owner)
-
-**Problem set:** fictional briefs of 10, 25 and 50 components, 3 runs each, rated blind by the owner.
-
-**Formula:**
-
-```
-B2 = owner's clarity rating (1 to 5) of a picture of 50 nodes, with defects counted by the geometry check
-target = no defect, clarity >= 3
-kill = a defect at 25 nodes
-```
-
-**Last score:** ⬜ not shown at 50 nodes. On 2026-10-12 all 9 drafts had no defect, and the 50-component drafts scored a clarity of 5, 5 and 4. But Haiku merged that brief into 15 to 19 nodes, so no picture of 50 nodes was judged. On 2026-10-18 one draft drew 51 nodes, with 174 crossings and an engine-owned defect; its clarity was not rated.
-
-#### B3: Verifiability
-
-The agent knows it is done from `grafical`'s text output and its own check against the list in `grafical guide composition`, with at least 1 look at the picture per first draft and per change.
-
-**Want:** Fix one thing without losing the rest.
-
-**Checks:**
-
-- [F5.2: Counts](../features/F5-checking.md#f52-counts)
-- [F5.3: Warnings](../features/F5-checking.md#f53-warnings)
-- [8. Answers are data a script can read](../DESIGNS.md#8-answers-are-data-a-script-can-read)
-
-**Problem set:** the runs of a round; the benchmark harness counts the images each agent opens.
-
-**Formula:**
-
-```
-looks per draft  = image reads in a first-draft run
-looks per change = image reads in a change step, averaged over the steps
-target           = looks per draft >= 1, looks per change >= 1
-kill = an agent stops with no look at its picture
-```
-
-**Last score:** ❌ not met on the numbers of 2026-10-18 (round `p1g`), against the target changed on 2026-11-08: drafts looked once, and changes 0 to 0.3 times per step on average.
-
 ### Comparisons
 
 The checks in this section are comparative. A number such as 35.6k tokens means nothing alone, so `grafical` is held against a model drawing by the other ways. [C1: Headroom](#c1-headroom) compares two models with `grafical` instead. The first drafts of the stage 1 round on the public brief, 2026-10-12, 3 runs each, mean per draft:
@@ -341,7 +267,7 @@ The checks in this section are comparative. A number such as 35.6k tokens means 
 | Haiku without `grafical` | 5 | $0.007 | 47 s | 20.5k | 88.7% |
 | Haiku with Mermaid | 5 | $0.004 | 16 s | 13.3k | 83.1% |
 
-The owner marked every draft without `grafical`, and every Mermaid draft, too bad to rate. Opus ran at its default thinking budget, and [C6: Beats the strongest model alone](#c6-beats-the-strongest-model-alone) holds the run at xhigh effort.
+The owner marked every draft without `grafical`, and every Mermaid draft, too bad to rate. Opus ran at its default thinking budget, and [C5: Beats the strongest model alone](#c5-beats-the-strongest-model-alone) holds the run at xhigh effort.
 
 #### C1: Headroom
 
@@ -370,7 +296,7 @@ target = better on every complex task, with what the strong model did that the w
 
 #### C2: Time
 
-The wall time of a first draft with `grafical`, as a multiple of the same model drawing by the fastest other way. It has no target of its own, since [T3: The red line](#t3-the-red-line) holds the limit.
+The wall time of a first draft with `grafical`, as a multiple of the same model drawing by the fastest other way. It has no target of its own, since [T2: The red line](#t2-the-red-line) holds the limit.
 
 **Want:** Fix one thing without losing the rest.
 
@@ -391,31 +317,7 @@ C2 = mean wall seconds per first draft with grafical / the same with the same mo
 
 **Last result:** 3.0 for Haiku on 2026-10-12: 48 s against 16 s with Mermaid. Against drawing directly alone, Haiku took 1.3 times as long on 2026-10-18 (round `p1g`), 36.3 s against 27.8 s, and Opus 0.7 times on 2026-10-12, 39 s against 54 s.
 
-#### C3: Token use
-
-The fresh tokens of a first draft with `grafical`, as a multiple of the same model drawing by the other way that uses fewest. It is recorded to find where the cost goes and has no target of its own, since [T3: The red line](#t3-the-red-line) holds the limit.
-
-**Want:** Fix one thing without losing the rest.
-
-**Checks:**
-
-- [F7.1: Help](../features/F7-help.md#f71-help)
-- [12. The command line comes first, and it holds all an agent needs](../DESIGNS.md#12-the-command-line-comes-first-and-it-holds-all-an-agent-needs)
-
-**Against:** the same model drawing by the other ways: writing Mermaid, and writing SVG directly.
-
-**How:** the benchmark harness, from each run's token counts. Fresh tokens leave out cache reads.
-
-**Formula:**
-
-```
-C3 = mean fresh tokens per first draft with grafical / the same with the same model by the other way that uses fewest
-fresh tokens = uncached input + cache writes + output
-```
-
-**Last result:** 2.7 for Haiku on 2026-10-12: 35.6k against 13.3k with Mermaid. Against drawing directly alone, Haiku used 2.0 times as many on 2026-10-18 (round `p1g`), 42.2k against 21.3k, and Opus 0.9 times on 2026-10-12, 23.7k against 26.5k.
-
-#### C4: Context added
+#### C3: Context added
 
 The tokens a diagram adds to the agent's conversation, as a multiple of what the same model adds drawing by the other ways. What stays in the conversation is what the agent carries into all its later work. It is recorded and has no target.
 
@@ -434,14 +336,14 @@ The tokens a diagram adds to the agent's conversation, as a multiple of what the
 **Formula:**
 
 ```
-C4 = tokens the conversation gains per first draft with grafical / the same with the same model by the other way that adds fewest
+C3 = tokens the conversation gains per first draft with grafical / the same with the same model by the other way that adds fewest
 ```
 
 **Last result:** ⬜ not measured.
 
-#### C5: Cost
+#### C4: Cost
 
-The money a first draft costs with `grafical`, as a multiple of the same model drawing by the cheapest other way. It has no target of its own, since [T3: The red line](#t3-the-red-line) holds the limit.
+The money a first draft costs with `grafical`, as a multiple of the same model drawing by the cheapest other way. It has no target of its own, since [T2: The red line](#t2-the-red-line) holds the limit.
 
 **Want:** Fix one thing without losing the rest.
 
@@ -457,12 +359,12 @@ The money a first draft costs with `grafical`, as a multiple of the same model d
 **Formula:**
 
 ```
-C5 = mean total_cost_usd per first draft with grafical / the same with the same model by the cheapest other way
+C4 = mean total_cost_usd per first draft with grafical / the same with the same model by the cheapest other way
 ```
 
 **Last result:** 2.8 for Haiku on 2026-10-12: $0.011 against $0.004 with Mermaid. Against drawing directly alone, Haiku cost 1.9 times as much on 2026-10-18 (round `p1g`), $0.015 against $0.008, and Opus 0.8 times on 2026-10-12, $0.259 against $0.312.
 
-#### C6: Beats the strongest model alone
+#### C5: Beats the strongest model alone
 
 Haiku with `grafical` is rated above Opus at xhigh effort drawing directly, on the same brief.
 
@@ -480,7 +382,7 @@ Haiku with `grafical` is rated above Opus at xhigh effort drawing directly, on t
 **Formula:**
 
 ```
-C6 = mean owner rating of Haiku with grafical (of 25) - mean owner rating of Opus at xhigh drawing directly (of 25)
+C5 = mean owner rating of Haiku with grafical (of 25) - mean owner rating of Opus at xhigh drawing directly (of 25)
 target = above 0
 ```
 
@@ -488,24 +390,7 @@ target = above 0
 
 ### Thresholds
 
-#### T1: Operation errors
-
-At most 5% of operations are refused, each recovered within 1 retry.
-
-**Want:** Never place a node by hand · Get a good picture from a small model.
-
-**Checks:**
-
-- [F3.4: Refusals](../features/F3-editing.md#f34-refusals)
-- [7. A refusal gives the facts, and the agent writes the fix](../DESIGNS.md#7-a-refusal-gives-the-facts-and-the-agent-writes-the-fix)
-
-**Limit:** 5%; above 20% is the kill threshold.
-
-**How:** the benchmark harness counts refused calls in each round.
-
-**Status:** ❌ not met on 2026-10-18 (round `p1g`). The public brief's drafts were refused 0% of their calls and its changes 21%, nearly all in one grouping step; the scale drafts 19% to 26%, the loose prompts 12%, and two drafts of the private reference brief 55%, mostly `title-blocked`.
-
-#### T2: Speed
+#### T1: Speed
 
 At most 50 ms in process to apply, lay out and check one operation at 50 nodes, and at most 400 ms for one command.
 
@@ -523,7 +408,7 @@ At most 50 ms in process to apply, lay out and check one operation at 50 nodes, 
 
 **Open:** [How fast one operation must be once a write lays out the diagram twice](TODO.md#p2discussion-how-fast-one-operation-must-be-once-a-write-lays-out-the-diagram-twice)
 
-#### T3: The red line
+#### T2: The red line
 
 A first draft with `grafical` costs and takes at most a multiple of the same model drawing by the other ways. The picture comes first, and cost and time give way to it up to this line.
 
@@ -536,7 +421,7 @@ A first draft with `grafical` costs and takes at most a multiple of the same mod
 
 **Limit:** open. The owner sets the multiple once a round has measured it and before release, and until then the threshold is not met.
 
-**How:** the benchmark harness, from [C2: Time](#c2-time) and [C5: Cost](#c5-cost) of a round's first drafts.
+**How:** the benchmark harness, from [C2: Time](#c2-time) and [C4: Cost](#c4-cost) of a round's first drafts.
 
 **Status:** ⬜ no limit set. The largest multiple measured is 3.0, Haiku's time against Mermaid on 2026-10-12.
 

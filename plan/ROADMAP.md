@@ -244,11 +244,7 @@ Roadmap
 │   │   ├── ⬜ Event flow
 │   │   ├── ⬜ C4
 │   │   └── ⬜ Infrastructure
-│   ├── ⬜ CP8.6: Size — a clear picture at 50 nodes
-│   │   ├── ⬜ 10 nodes
-│   │   ├── ⬜ 25 nodes
-│   │   └── ⬜ A true 50-node picture
-│   └── ⬜ CP8.7: Clean up — the code after the hardest pictures
+│   └── ⬜ CP8.6: Clean up — the code after the hardest pictures
 │       └── ⬜ Keep and extend
 ├── ⬜ CP9: Release 0.1.0 — grafical on npm
 │   ├── ⬜ CP9.1: The npm package
@@ -437,7 +433,7 @@ Adding a node without a position took up to 189.7 ms at 50 nodes, against 50 ms.
 **Exit criteria:**
 
 - **Thresholds**
-  - [T2: Speed](GOALS.md#t2-speed): ✅ 2026-10-15, the worst operation took 18.6 ms.
+  - [T1: Speed](GOALS.md#t1-speed): ✅ 2026-10-15, the worst operation took 18.6 ms.
 
 ### CP1.6: One form for the command line
 
@@ -488,7 +484,7 @@ A diagram is objects with types and styles, in a form of its own, before the fir
   - [R3: Determinism](GOALS.md#r3-determinism): ✅ 2026-11-09, CI run 42601744905 drew the same pixels on macOS and Linux.
   - [R4: A sound file](GOALS.md#r4-a-sound-file): ✅ 2026-11-09, the 9 tests of the file form passed.
 - **Do not hold the release**
-  - [M4: Diff size](GOALS.md#m4-diff-size): 17.3 changed lines a change step on 2026-11-06.
+  - [M2: Diff size](GOALS.md#m2-diff-size): 17.3 changed lines a change step on 2026-11-06.
 
 ## CP2: Drawing more
 
@@ -606,7 +602,7 @@ One command is one write, every noun makes or changes an object with `--set`, an
 - ✅ `--set` on every noun: Every noun takes `--set` · `--move` · `--remove`, and the model's operations are the commands (2026-11-10).
 - ✅ Answers that say what happened: Every answer starts with a keyword and gives its records in tagged sections (2026-11-10).
   - A write names what it made, changed and removed and only the warnings it brought or cleared.
-  - A write now lays out the diagram as it was before, and one operation at 50 nodes takes up to 87.3 ms against the 50 ms of T2: Speed.
+  - A write now lays out the diagram as it was before, and one operation at 50 nodes takes up to 87.3 ms against the 50 ms of T1: Speed.
   - Related: decision 108 "An answer says what happened, and a write reports only what it changed".
 - ✅ Styles set spacing: a margin on each side · `row-gap` · `column-gap` · `--style` in four forms · `--stylesheet`, and density and `gap` went (2026-11-10).
   - The default stylesheet and `compact` draw every fixture and fuzz seed as before, and `airy` draws 243 of 2000 seeds shorter.
@@ -947,10 +943,7 @@ An agent knows its picture from `show` and checks it against the list in `grafic
 - [F7.2: Guides](../features/F7-help.md#f72-guides)
 - [F7.2.1: A check before stopping](../features/F7-help.md#f721-a-check-before-stopping)
 
-**Exit criteria:**
-
-- **Do not hold the release**
-  - [B3: Verifiability](GOALS.md#b3-verifiability)
+**Exit criteria:** none yet.
 
 ### CP4.2: Command use
 
@@ -971,7 +964,7 @@ The harness counts which commands agents call most, which they get refused on an
 **Exit criteria:**
 
 - **Do not hold the release**
-  - [M6: Command use](GOALS.md#m6-command-use)
+  - [M4: Command use](GOALS.md#m4-command-use)
 
 ### CP4.3: Clean up
 
@@ -1103,7 +1096,7 @@ The engine draws clean edges and labels for the places the agent gives. Drawing 
 - **Constraints**
   - [R2: Mechanical defects](GOALS.md#r2-mechanical-defects)
 - **Do not hold the release**
-  - [M5: Routing cases](GOALS.md#m5-routing-cases)
+  - [M3: Routing cases](GOALS.md#m3-routing-cases)
 
 ### CP5.3: Steering an edge
 
@@ -1368,7 +1361,7 @@ Every operation and every command answers fast enough that an agent never waits 
 **Exit criteria:**
 
 - **Thresholds**
-  - [T2: Speed](GOALS.md#t2-speed)
+  - [T1: Speed](GOALS.md#t1-speed)
 
 ### CP7.2: A clearer command line
 
@@ -1456,7 +1449,7 @@ Once the work of CP7: Engineering is done, its code is made easy to keep and to 
 
 **Status:** 🟨
 
-Each kind of diagram runs through a model, and every goal not yet settled is checked here. Round `p1g` on 2026-10-18 met [B1: Iteration](GOALS.md#b1-iteration) (23 of 24 changes made) and missed [T1: Operation errors](GOALS.md#t1-operation-errors) (19% to 26% of calls refused on large diagrams, 55% on the private reference brief). Every round measures the cache and the size of each change.
+Each kind of diagram runs through a model, and every goal not yet settled is checked here. Round `p1g` on 2026-10-18 met [B1: Iteration](GOALS.md#b1-iteration) (23 of 24 changes made) and saw 19% to 26% of calls refused on large diagrams and 55% on the private reference brief ([M5: Operation errors](GOALS.md#m5-operation-errors)). Every round measures the cache and the size of each change.
 
 **Exit criteria:**
 
@@ -1466,11 +1459,9 @@ Each kind of diagram runs through a model, and every goal not yet settled is che
   - [CP8.3: Copying a picture](#cp83-copying-a-picture) is met.
   - [CP8.4: The MVP bar](#cp84-the-mvp-bar) is met.
   - [CP8.5: Every kind of diagram](#cp85-every-kind-of-diagram) is met.
-  - [CP8.6: Size](#cp86-size) is met.
-  - [CP8.7: Clean up](#cp87-clean-up) is met.
+  - [CP8.6: Clean up](#cp86-clean-up) is met.
 - **Do not hold the release**
-  - [M2: Cache hit rate](GOALS.md#m2-cache-hit-rate)
-  - [M4: Diff size](GOALS.md#m4-diff-size)
+  - [M2: Diff size](GOALS.md#m2-diff-size)
 
 ### CP8.1: The stage 1 round
 
@@ -1497,7 +1488,7 @@ The refusals of the private reference brief were mostly `title-blocked`. Haiku s
 
 - ✅ Fewer blocked labels: Labels sit on straight vertical edges, and over 2,000 fuzz seeds 62 labels and 3 titles that were blocked before found a place.
   - The fuzz generator shortens or drops what finds no place, so these seeds cannot count what is still blocked.
-- ⬜ Measure the rate in a round: Only a round shows whether Haiku's refused calls fall below 5%.
+- ⬜ Measure the rate in a round: A round records the share of Haiku's calls that are refused.
 - ⬜ Find where Haiku's tokens go: Split a first draft's fresh tokens by what spent them.
 - ⬜ Cut the cost of a first draft: Spend less on what that split shows.
 - ⬜ What the first report run asked: What the two sessions of 2026-11-06 ran into.
@@ -1518,12 +1509,11 @@ The refusals of the private reference brief were mostly `title-blocked`. Haiku s
 **Exit criteria:**
 
 - **Thresholds**
-  - [T3: The red line](GOALS.md#t3-the-red-line)
+  - [T2: The red line](GOALS.md#t2-the-red-line)
 - **Do not hold the release**
   - [C2: Time](GOALS.md#c2-time)
-  - [C3: Token use](GOALS.md#c3-token-use)
-  - [C5: Cost](GOALS.md#c5-cost)
-  - [T1: Operation errors](GOALS.md#t1-operation-errors)
+  - [C4: Cost](GOALS.md#c4-cost)
+  - [M5: Operation errors](GOALS.md#m5-operation-errors)
 
 ### CP8.3: Copying a picture
 
@@ -1576,7 +1566,7 @@ A round with the owner's approval of its cost first. The owner's budget for stag
 - **Comparisons**
   - [C1: Headroom](GOALS.md#c1-headroom)
 - **Thresholds**
-  - [T3: The red line](GOALS.md#t3-the-red-line)
+  - [T2: The red line](GOALS.md#t2-the-red-line)
 - **Constraints**
   - [R1: Stability](GOALS.md#r1-stability)
   - [R2: Mechanical defects](GOALS.md#r2-mechanical-defects)
@@ -1585,10 +1575,9 @@ A round with the owner's approval of its cost first. The owner's budget for stag
 - **Do not hold the release**
   - [O2: A picture reads at a glance](GOALS.md#o2-a-picture-reads-at-a-glance)
   - [C2: Time](GOALS.md#c2-time)
-  - [C4: Context added](GOALS.md#c4-context-added)
-  - [C5: Cost](GOALS.md#c5-cost)
-  - [C6: Beats the strongest model alone](GOALS.md#c6-beats-the-strongest-model-alone)
-  - [M3: Better every round](GOALS.md#m3-better-every-round)
+  - [C3: Context added](GOALS.md#c3-context-added)
+  - [C4: Cost](GOALS.md#c4-cost)
+  - [C5: Beats the strongest model alone](GOALS.md#c5-beats-the-strongest-model-alone)
 
 ### CP8.5: Every kind of diagram
 
@@ -1613,27 +1602,8 @@ Diagrams with no container, diagrams that show what belongs together and who own
 
 - **Do not hold the release**
   - [B1: Iteration](GOALS.md#b1-iteration)
-  - [M3: Better every round](GOALS.md#m3-better-every-round)
 
-### CP8.6: Size
-
-
-**Status:** ⬜
-
-A picture of about 50 nodes that a reader can follow.
-
-**Tasks:**
-
-- ⬜ 10 nodes: The 10-component brief in a round.
-- ⬜ 25 nodes: The 25-component brief in a round.
-- ⬜ A true 50-node picture: Haiku draws the 50-component brief without merging it down.
-
-**Exit criteria:**
-
-- **Do not hold the release**
-  - [B2: Scale](GOALS.md#b2-scale)
-
-### CP8.7: Clean up
+### CP8.6: Clean up
 
 **Status:** ⬜
 
@@ -1663,8 +1633,7 @@ Publish `grafical` on npm once [CP8.4: The MVP bar](#cp84-the-mvp-bar) is met. A
   - [CP9.2: Clean up](#cp92-clean-up) is met.
 - **Do not hold the release**
   - [M1: Enough to say](GOALS.md#m1-enough-to-say)
-  - [M2: Cache hit rate](GOALS.md#m2-cache-hit-rate)
-  - [M4: Diff size](GOALS.md#m4-diff-size)
+  - [M2: Diff size](GOALS.md#m2-diff-size)
 
 ### CP9.1: The npm package
 

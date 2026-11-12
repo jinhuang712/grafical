@@ -23,6 +23,8 @@ The MVP bar rested on four goals since 2026-11-05: cost and time below the same 
 - **The models are named by their place:** the weakest and the strongest on sale when the round runs.
 - **The constraints must always hold:** stability · mechanical defects · determinism · a sound file.
 - **Every other goal is recorded to find causes**, and it holds no release.
+  - A goal that finds no cause goes, and the owner removed five such on 2026-11-12.
+  - The share of refused operations is recorded with no limit, since an agent learns `grafical` from its refusals.
 
 ## Not chosen
 
@@ -34,6 +36,12 @@ The MVP bar rested on four goals since 2026-11-05: cost and time below the same 
   - Both models reached 24, so it no longer tells pictures apart.
 - The headroom recorded and kept out of the bar.
   - It is the claim that pictures get better as models do, and a bar without it never tests that.
+- A limit of 5% on refused operations.
+  - It counts against the tool a refusal that teaches the agent.
+- The owner's rating of each round's pictures.
+  - Rating tires the owner, and the verdict on a round already shows pictures that got worse.
+- A picture of 50 nodes as a goal.
+  - The number of its parts does not say that a picture is drawn well.
 - Every goal holds the release.
   - A release would wait on causes and on checks nobody can score.
 - A checklist per brief with a script for faithfulness.
