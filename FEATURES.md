@@ -22,14 +22,15 @@ Features
 │   │   ├── ✅ F1.1.8: Size multiples [better to have] — a multiple of a node's width or height
 │   │   ├── ⬜ F1.1.9: More shapes [better to have · urgent] — a parallelogram, a trapezoid, a circle and others
 │   │   └── ⬜ F1.1.10: Rich content [magical · normal] — a list of text or a small key inside a node
-│   ├── 🚧 F1.2: Edges [must have] — what connects to what (not built: badge looks)
+│   ├── 🚧 F1.2: Edges [must have] — what connects to what (not built: badge looks · end labels)
 │   │   ├── ✅ F1.2.1: Types [must have] — an edge's type sets its style
 │   │   ├── ✅ F1.2.2: Arrowheads at both ends [better to have] — two-way edges
 │   │   ├── ✅ F1.2.3: Weight [better to have] — thicker edges for what matters more
 │   │   ├── ✅ F1.2.4: Numbered steps [better to have] — a number on an edge
 │   │   ├── ✅ F1.2.5: Ends at a group, a layer or a lane [better to have] — one arrow to a whole system
 │   │   ├── ✅ F1.2.6: Edge looks [better to have] — a color set on an edge or in its styles
-│   │   └── ⬜ F1.2.7: Badge looks [better to have · normal] — a step's badge in a look of its own
+│   │   ├── ⬜ F1.2.7: Badge looks [better to have · normal] — a step's badge in a look of its own
+│   │   └── ⬜ F1.2.8: End labels [better to have · not urgent] — a short text at either end of an edge
 │   ├── 🚧 F1.3: Containers [must have] — what gathers nodes (not built: deeper nesting · lanes both ways · group marks)
 │   │   ├── ✅ F1.3.1: Groups [must have] — a system drawn as one frame
 │   │   ├── ✅ F1.3.2: Copying a group [better to have] — a second zone in one operation
@@ -162,6 +163,6 @@ Features
 - **A layer reordered by the engine to tidy it:** the engine does not choose an order, and the agent compares orders with `--try` ([033. The agent states every order](specs/decisions/033-the-agent-states-every-order.md)).
 - **Docking to an edge or placement such as "beside" and "between":** columns and steps cover them, and a second way to say one thing is one more choice.
 - **Zones:** walls and groups cover them.
-- **Ports and end labels and tags:** they add choices with little gain for architecture diagrams, and a sublabel holds a port.
+- **Ports and tags:** they add choices with little gain, and a sublabel holds a port.
 - **Rules a diagram sets itself:** an agent reads its own picture through `show`, and the owner judged them invalid ([120. A feature is weighed by its class and not by a measure](specs/decisions/120-a-feature-is-weighed-by-its-class-and-not-by-a-measure.md)).
 - **Patterns as one operation for a common structure:** the help's examples teach the structures, and the idea lives on in [F3.6: More combinations of operations](features/F3-editing.md#f36-more-combinations-of-operations).

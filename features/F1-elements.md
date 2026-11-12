@@ -20,7 +20,8 @@ F1: Elements
 │   ├── F1.2.4: Numbered steps — a number on an edge
 │   ├── F1.2.5: Ends at a group, a layer or a lane — one arrow to a whole system
 │   ├── F1.2.6: Edge looks — a color set on an edge or in its styles
-│   └── F1.2.7: Badge looks — a step's badge in a look of its own
+│   ├── F1.2.7: Badge looks — a step's badge in a look of its own
+│   └── F1.2.8: End labels — a short text at either end of an edge
 ├── F1.3: Containers — what gathers nodes
 │   ├── F1.3.1: Groups — a system drawn as one frame
 │   ├── F1.3.2: Copying a group — a second zone in one operation
@@ -418,6 +419,19 @@ A step's badge takes the color and width of its line, and a look of its own over
 - **Why:**
   - [039. Step badges ride the edge](../specs/decisions/039-step-badges-ride-the-edge.md)
   - [111. An attribute means the same on every object it fits](../specs/decisions/111-an-attribute-means-the-same-on-every-object-it-fits.md)
+
+### F1.2.8: End labels
+
+An edge carries a short text at either end, apart from the label on it.
+
+- An entity-relationship diagram writes a count at each end by convention, such as `1` and `*`.
+- How an agent states one is not designed yet.
+
+- **Design:** [2. Places are facts, never coordinates](../DESIGNS.md#2-places-are-facts-never-coordinates)
+
+**Stories:**
+
+- An agent writes `1` and `*` at the ends of an edge, to say that one order holds many items.
 
 ## F1.3: Containers
 

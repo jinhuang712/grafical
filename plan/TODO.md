@@ -180,20 +180,6 @@
 - related: [098. A picture is judged by how it reads](../specs/decisions/098-a-picture-is-judged-by-how-it-reads.md)
 - next: take it up when CP8.4: The MVP bar starts.
 
-### [P2][DISCUSSION] Whether ports and end labels stay out now that any kind is in
-
-- description:
-  - The stance takes any kind of diagram that shows structure or workings, and the proposal follows it since 2026-11-12.
-  - FEATURES rules out ports and end labels as of little gain for architecture diagrams.
-  - A planned kind, the entity-relationship diagram, writes a count at each end of an edge by convention.
-- created: 2026-11-12
-- status: OPEN
-- found: writing the stances on what a diagram is and on what makes `grafical` good, 2026-11-12.
-- next: the owner says whether they stay out and why.
-- related:
-  - [135. `grafical` draws structure and workings and never a likeness](../specs/decisions/135-grafical-draws-structure-and-workings-and-never-a-likeness.md)
-  - [136. A picture's floor and ceiling come before its cost](../specs/decisions/136-a-picture-s-floor-and-ceiling-come-before-its-cost.md)
-
 ### [P2][IDEA] A write says how far the picture moved
 
 - description:

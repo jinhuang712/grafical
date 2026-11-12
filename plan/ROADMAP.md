@@ -263,6 +263,7 @@ Roadmap
     │   ├── ⬜ Sequence diagrams
     │   ├── ⬜ Pyramids
     │   ├── ⬜ Entity-relationship and class diagrams
+    │   ├── ⬜ End labels
     │   ├── ⬜ Gantt charts
     │   ├── ⬜ Mind maps
     │   ├── ⬜ Overlapping sets
@@ -1711,6 +1712,7 @@ Diagrams with a layout of their own.
 - ⬜ Sequence diagrams: Messages in time order.
 - ⬜ Pyramids: Layers of a whole.
 - ⬜ Entity-relationship and class diagrams: Tables and classes.
+- ⬜ End labels: A short text at either end of an edge, as an entity-relationship diagram writes its counts.
 - ⬜ Gantt charts: Items on one axis of time, each placed and sized by its dates.
 - ⬜ Mind maps: Ideas that branch from a centre, with depth as the distance from it.
 - ⬜ Overlapping sets: Sets drawn so that what two of them share lies where they overlap.
@@ -1721,6 +1723,7 @@ Diagrams with a layout of their own.
 - [F8.1: Sequence diagrams](../features/F8-diagram-types.md#f81-sequence-diagrams)
 - [F8.2: Pyramids](../features/F8-diagram-types.md#f82-pyramids)
 - [F8.3: Entity-relationship and class diagrams](../features/F8-diagram-types.md#f83-entity-relationship-and-class-diagrams)
+- [F1.2.8: End labels](../features/F1-elements.md#f128-end-labels)
 - [F8.4: Gantt charts](../features/F8-diagram-types.md#f84-gantt-charts)
 - [F8.5: Mind maps](../features/F8-diagram-types.md#f85-mind-maps)
 - [F8.6: Overlapping sets](../features/F8-diagram-types.md#f86-overlapping-sets)
