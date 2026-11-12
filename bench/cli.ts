@@ -17,6 +17,9 @@
 //                                             what the working tree's engine changes against <ref>, over the fixtures and fuzz seeds; costs nothing
 //   routes [--write] [--render <dir>]         every routing case against its baseline; costs nothing
 //   speed                                     speed: time one operation and one command
+//   sheet --out <png> [--title <text>] [--blind] --row [<title>] [--note <text>] [--crop x,y,w,h] <label>=<file> ...
+//                                             pictures side by side on one sheet, a row each; a .grafical is rendered first;
+//                                             --blind shuffles the cells and writes <name>.key.txt beside it; costs nothing
 //   stage1 --part <e1e2|opus|scale|intent|mvp|hints|nohints|hints2|hints3|hints4|help|brief|help2|help3|records|reflect> --dry-run | --approved [--only <chain>] [--round <name>]
 //                                             the end of stage 1, one part at a time; --round runs it again into a new round
 
@@ -37,6 +40,7 @@ import {
   runChain,
   runStep,
 } from "./run.ts";
+import { runSheet, SheetError } from "./sheet.ts";
 import { formatPlan, planSmoke } from "./smoke.ts";
 import { measureSpeed } from "./speed.ts";
 import { formatPart, PARTS, type Part, planPart } from "./stage1.ts";
@@ -239,6 +243,14 @@ function main(argv: string[]): void {
       measureSpeed().then((lines) => console.log(lines.join("\n")));
       return;
     }
+    case "sheet": {
+      runSheet(args).then(console.log, (e: unknown) => {
+        if (!(e instanceof SheetError)) throw e;
+        console.error(e.message);
+        process.exit(e.code);
+      });
+      return;
+    }
     case "summary": {
       const out = writeSummary(round);
       mkdirSync(dirname(out.path), { recursive: true });
@@ -248,7 +260,7 @@ function main(argv: string[]): void {
     }
     default:
       console.error(
-        "usage: pnpm bench <baseline|smoke|chain|gallery|geometry|lines|speed|stage1|summary> [options]",
+        "usage: pnpm bench <baseline|smoke|chain|gallery|geometry|lines|speed|sheet|stage1|summary> [options]",
       );
       process.exit(2);
   }

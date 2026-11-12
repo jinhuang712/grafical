@@ -78,6 +78,10 @@ A report run is how a test picture gets made. One clean session draws one pictur
 
 `pnpm bench gallery` puts each round's pictures on one page under blind letters, and the owner rates them and writes notes that are read back. Since 2026-11-05 the rating is out of 25 again. No model judges a picture.
 
+## Sheets
+
+`pnpm bench sheet` sets pictures side by side on one PNG for the owner to look at, at no cost. Each `--row` holds cells of the form `<label>=<file>`, with an optional title, `--note` and `--crop x,y,w,h`. A `.png` is taken as drawn at scale 2, and a `.grafical` is rendered first with the working tree's engine. A crop cuts the same box out of every cell of its row, in the picture's own units, and a row's cells share one scale of at most 2, so a small change can be seen. `--title` writes the question above the pictures. `--blind` shuffles every cell into rows of two under the letters A, B and on, and writes which letter is which file beside the sheet in `<name>.key.txt`.
+
 ## Running a part
 
 `pnpm bench chain --arm <arm>` runs one chain and prints each step's cost. `pnpm bench stage1 --part <part>` runs one part of a round, `--dry-run` lists its chains and calls, and `--only <chain>` runs one chain to measure its cost first. `--round <name>` runs a part again into a new round, since a round's directory is never reused.

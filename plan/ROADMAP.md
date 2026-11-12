@@ -843,6 +843,8 @@ The default stylesheet draws a picture worth keeping from facts alone. The owner
 
 - ⬜ Pages for the owner's verdicts: The pictures of one task stand side by side under blind letters, with the question written above them.
   - The MVP bar judges its pictures on the same pages.
+  - `pnpm bench sheet` sets any pictures or diagrams side by side since 2026-11-12, blind with the question above when asked.
+  - The rating page of `pnpm bench gallery` still scores a round out of 25 and asks no question written down before it.
 - ✅ A default look that needs no tuning: A diagram whose agent sets no look comes out worth keeping (2026-11-12).
   - The owner ranked two pictures in a tuned look above two in the default look on 2026-11-12.
   - The owner saw six candidate rules on one sheet on 2026-11-12, each on and off on one small diagram: a larger title · edges colored by type · larger arrowheads · darker node borders · labels on plates · all five.
