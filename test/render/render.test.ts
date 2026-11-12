@@ -16,16 +16,16 @@ const pixels = (png: Uint8Array): string => sha(PNG.sync.read(Buffer.from(png)).
 // Pinned hashes. If the paint or the writer changes on purpose, update them.
 const EXPECTED = {
   mixed: {
-    svg: "ddf24026752c81c28c351529cc4cd7f133c2875032cc2e35391bb3cf78e70bf6",
-    png: "c65fc21dc86c257554aeebbc7c5cec489d9377e01b442d82b12f73b86a69f453",
+    svg: "4265e2b22b08b1919c69ef3c36bad24c76c9e60c74f874b0d395cd83f4306926",
+    png: "d5e9681780929d6ff1e9f8557c7c7d442deadc5e1704a4aabfefbe16d54fc263",
   },
   tiny: {
     svg: "d94079fdb03a36c371ffd7ec591b3c9f0913cd4a3b4675ce6a6113c61818707c",
     png: "fc6b4be4333c56e0a9850b48aa28016e984a512f5522508f523d6e17bcf75798",
   },
   grouped: {
-    svg: "00725e911a9628690b59d4f8e0cf5c1d2e9068cf1c6913926205301f42273de5",
-    png: "d44afc233b85ea5356c0e5bbf12e98adf70062ad5da66c8e3ccc044dcd93df31",
+    svg: "60f175af8cb84953e2d62f12099fc12a1a289b72e9f61b3ec0844cbad9c944ef",
+    png: "dd549ddde1f7e22761aa8a59ccec3bca98c1414759e047d60c573df55d5c4f89",
   },
   escape: {
     svg: "8fd21fe8b59a88bb37c573a42527d6a241ddda5ba0875a04f711390a35c59f12",
@@ -291,7 +291,7 @@ describe("the target look", () => {
     expect(svg).toContain(">Kafka message</text>");
     expect(svg).toContain(">Not shown: retries, metrics.</text>");
     expect(svg).toContain(
-      '<path d="M796 36L809 36" fill="none" stroke="#6f7681" stroke-width="1.25" stroke-dasharray="5 3"/>',
+      '<path d="M796 36L807 36" fill="none" stroke="#6f7681" stroke-width="1.25" stroke-dasharray="5 3"/>',
     );
   });
 
@@ -324,10 +324,10 @@ describe("the target look", () => {
     expect(as("data")).not.toContain('stroke-width="2.5"');
   });
 
-  it("rounds corners and puts the arrowhead 7px long at the end", () => {
-    expect(svg).toContain('<path d="M900 152L900 342Q900 348 894 348L807 348"');
+  it("rounds corners and puts the arrowhead 9px long at the end", () => {
+    expect(svg).toContain('<path d="M900 152L900 342Q900 348 894 348L809 348"');
     expect(svg).toContain(
-      `<path d="M800 348L807 345L807 351Z" fill="${PAINT.edge.kinds.call.stroke}"/>`,
+      `<path d="M800 348L809 344L809 352Z" fill="${PAINT.edge.kinds.call.stroke}"/>`,
     );
   });
 

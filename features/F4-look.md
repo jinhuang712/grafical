@@ -155,7 +155,7 @@ A diagram whose agent sets no look still comes out worth keeping. A weak model s
   - each label on a plate
   - a larger title
 - The owner held on 2026-11-12 that these stay the agent's to set, with the hues of [F4.3.1: Colors by hue](#f431-colors-by-hue) ready-made.
-- The default changes only the arrowhead of a thin edge, from 7 px long and 6 px wide to 9 and 8, which the owner chose from a sheet of six rules.
+- The default changes only its arrowheads, which the owner chose from a sheet of six rules: a thin edge's is 9 px long and 8 px wide in place of 7 and 6, and a thick edge's 11 and 10 in place of 9 and 8.
 
 - **Stance:** [What does a weak model get?](../PHILOSOPHY.md#what-does-a-weak-model-get)
 - **Design:** [15. A simple diagram needs no setting](../DESIGNS.md#15-a-simple-diagram-needs-no-setting)

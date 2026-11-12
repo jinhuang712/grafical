@@ -192,14 +192,14 @@
 
 <weight> thin {
   width: 1.25
-  arrow-length: 7
-  arrow-width: 6
+  arrow-length: 9
+  arrow-width: 8
 }
 
 <weight> thick {
   width: 2.5
-  arrow-length: 9
-  arrow-width: 8
+  arrow-length: 11
+  arrow-width: 10
 }
 
 <weight> heavy {

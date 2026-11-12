@@ -74,13 +74,13 @@ Features
 │   ├── 🚧 F3.7: Moving [must have] — objects placed in a stated order (moving a group across layers not built)
 │   │   └── ⬜ F3.7.1: Moving a group across layers [better to have · urgent] — a group goes up or down some layers in one command
 │   └── ⬜ F3.8: Speed [better to have · normal] — every operation and command answers fast
-├── 🚧 F4: Look — how the picture looks (not built: a legend entry's own look · brand fonts · hues · a default look that needs no tuning · bold or monospace text · a diagram with no title)
+├── 🚧 F4: Look — how the picture looks (not built: a legend entry's own look · brand fonts · hues · bold or monospace text · a diagram with no title)
 │   ├── 🚧 F4.1: Title, subtitle and caption [must have · normal] — the words around the picture (a diagram cannot be without a title)
 │   ├── 🚧 F4.2: Legend [better to have] — a key for colors, shapes, lines, widths and marks (an entry's own look not built)
 │   │   └── 🚧 F4.2.1: A legend as a small diagram [better to have · normal] — entries, their layout and their samples (an entry's own look not built)
-│   ├── 🚧 F4.3: Built-in stylesheets [must have] — the whole look from one name (colors by hue and a default look that needs no tuning not built)
+│   ├── 🚧 F4.3: Built-in stylesheets [must have] — the whole look from one name (colors by hue not built)
 │   │   ├── ⬜ F4.3.1: Colors by hue [better to have · normal] — six hues drawn to read on each stylesheet
-│   │   └── ⬜ F4.3.2: A default look that needs no tuning [must have · urgent] — a picture worth keeping from an agent that sets no look
+│   │   └── ✅ F4.3.2: A default look that needs no tuning [must have] — a picture worth keeping from an agent that sets no look
 │   ├── ✅ F4.4: A stylesheet of your own [better to have] — colors, widths and type sizes
 │   ├── ⬜ F4.5: Brand fonts [better to have · not urgent] — a team's own typeface
 │   ├── 🚧 F4.6: Label text [better to have · normal] — breaks and alignment (titles of regions one line, and bold or monospace text not built)

@@ -109,9 +109,9 @@ Roadmap
 │   └── ✅ CP2.9: Clean up — the code after the must-haves
 │       └── ✅ Keep and extend
 ├── 🟨 CP3: A good picture with nothing tuned — a picture worth keeping from facts alone
-│   ├── ⬜ CP3.1: The default look — a look that needs no tuning
+│   ├── 🟨 CP3.1: The default look — a look that needs no tuning
 │   │   ├── ⬜ Pages for the owner's verdicts
-│   │   ├── ⬜ A default look that needs no tuning
+│   │   ├── ✅ A default look that needs no tuning
 │   │   └── ⬜ Colors by hue
 │   ├── ⬜ CP3.2: More shapes — the shapes diagrams use by convention
 │   │   └── ⬜ More shapes
@@ -835,7 +835,7 @@ A diagram whose agent sets no look comes out worth keeping, and a node takes the
 
 ### CP3.1: The default look
 
-**Status:** ⬜
+**Status:** 🟨
 
 The default stylesheet draws a picture worth keeping from facts alone. The owner judges each candidate on a page that sets pictures side by side.
 
@@ -843,11 +843,13 @@ The default stylesheet draws a picture worth keeping from facts alone. The owner
 
 - ⬜ Pages for the owner's verdicts: The pictures of one task stand side by side under blind letters, with the question written above them.
   - The MVP bar judges its pictures on the same pages.
-- ⬜ A default look that needs no tuning: A diagram whose agent sets no look comes out worth keeping.
+- ✅ A default look that needs no tuning: A diagram whose agent sets no look comes out worth keeping (2026-11-12).
   - The owner ranked two pictures in a tuned look above two in the default look on 2026-11-12.
   - The owner saw six candidate rules on one sheet on 2026-11-12, each on and off on one small diagram: a larger title · edges colored by type · larger arrowheads · darker node borders · labels on plates · all five.
   - The owner kept only the larger arrowheads and left the other looks to the agent, with the hues ready-made.
-  - Next: a thin edge's arrowhead grows from 7 px long and 6 px wide to 9 and 8 in `default`, which `dark` and `print` take from it.
+  - A thin edge's arrowhead grew from 7 px long and 6 px wide to 9 and 8 in `default`, and a thick edge's from 9 and 8 to 11 and 10 so that it stays a step larger, and `dark` and `print` take both from it.
+  - A sideways label first came to keep clear of the real heads, and a label now makes way for a step badge with no other place, so that the larger heads bring no defect.
+  - `bench diff` changed 0 of 20 fixtures and 89 of 2000 fuzz seeds: bends +8 · crossings -11 · width +360 px · height +224 px over all of them, and the defects are the same.
 - ⬜ Colors by hue: Every color attribute takes `#red` · `#amber` · `#green` · `#blue` · `#purple` · `#gray`, which each built-in stylesheet draws to read on its own ground.
   - The attribute picks the shade: a fill the soft one · a border the middle one · a text or a line the strong one.
   - The owner kept the values on 2026-11-12 from a sheet of the six hues on `default` · `dark` · `print`, after a stronger `#gray`.

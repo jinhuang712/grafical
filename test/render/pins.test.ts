@@ -27,38 +27,38 @@ const pixels = (png: Uint8Array): string => sha(PNG.sync.read(Buffer.from(png)).
 const PINS: Record<string, { diagram: Diagram; svg: string; png: string }> = {
   grouped: {
     diagram: catalogSyncGrouped,
-    svg: "60c78bb93cf341f44364df953c71de93699cabb1e07c026f53c530537cbd9a80",
-    png: "202505c50246f1134f39db43a096d298a40ce439c0cfe84d6428c7f9f77a5ad5",
+    svg: "f72cb8b48aef920dbc63429d56f05739ac047334ce42ab62564b3f7b1348fc9c",
+    png: "b89cccdab646558a7c0361afb62ae07824e4b91384af0d1043fc41fd61bb10c0",
   },
   lanesRows: {
     diagram: lanesLayers,
-    svg: "c1114353f7299c58e1711c27404a58c8bb1adeb7667935db9b26f7791cf220f3",
-    png: "fcc3174fbfa7c9f869ee3a0de6d0a636e0c06e4810cbe56941a2ee8acb18e890",
+    svg: "7556a19d80d80d986371afe3e30131c3c2d1c2d077484bc92a25bf4f39d2b0be",
+    png: "f2026f1a1bada22f3de2c0e04f5248eb20c661ea8ca488845dc29ce296bca090",
   },
   flowchart: {
     diagram: flowchart,
-    svg: "6ecc548fee582a3122f0ef31ed30a8ca5bd194729ddbca52f18bd7f53169328c",
-    png: "7ec75f05f627b4e93b2453f290be975dff09049b25b08a909bab010afdd07a77",
+    svg: "52ba1cd0560a295e2cc08aa3ff9b6294287ed49948676dee7021308ef33796df",
+    png: "980b1b527c8800a68ff24cec8a3802d73cf107f3b1e3684b962744fbc568fd35",
   },
   stateMachine: {
     diagram: stateMachine,
-    svg: "78a796ef429ca0fa339e9eead10a45186b0ae1d173f41202f2f3cead83e7e1e1",
-    png: "4d76758751afddbc4734dc36079d16302f58e6af93afafac31e5c93a11eec4fd",
+    svg: "30a9a3d38f5dfba5ca55a12595e275d3b454ed1a4554a8cada9f8b9230c56516",
+    png: "492efcd8f1ab9b5233d625789ed25a74af5810303867940dacadfa448339b2bd",
   },
   nested: {
     diagram: nested,
-    svg: "1736a84d79a10a32afe31be9868303d38bc54edf47cbcdd1a33ecf0ea52237b7",
-    png: "3bedd4a08581bc07d689a8adba21c78df4c3b1c7e22e9d87ffcfeec93adf6cd0",
+    svg: "bc4141d966b1172aec62835b5d3954ddf0e20374b0a9260d7f60f3b3e14f55e0",
+    png: "40acbe0ba429adbce64dfee9765d80e31ebe8827f2f5a2fd26049622dfd9a49e",
   },
   lanesColumns: {
     diagram: lanesColumns,
-    svg: "3c4291f9a239a20fddb48121e4ca64ea457e022a55ee207d0c38f0faf7969b66",
-    png: "3820f704f44cf53e2d2ac9a51b91476ebeb1f8c2c83a1e236f2a0d4a3d1404cc",
+    svg: "38eb9316d23a4f3dfb029b137511660787570533a63eb8c595c829436ca84200",
+    png: "6e9a9b466212b2ef3437d9f54aa8660cf76cebb7bca164d82b534ae254c412c0",
   },
   steps: {
     diagram: steps,
-    svg: "09258f9b924db8af8dd29c67f1bc96242208150544aa38aa56ae8fa9bd7b3768",
-    png: "f9fdbabe7804115dc13320b78ec1a3bb68d498b42b1fe991303d7577df822327",
+    svg: "921b539f57a756460bae79f45d1717f1165ef90ddf9ae5d12e7d767376bceebf",
+    png: "8bd7ed56051174fe36bd441b86cc4e4dd5014e050ef5d829622ab75da1dd6c12",
   },
 };
 
