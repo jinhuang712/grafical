@@ -3,35 +3,47 @@
 
 import { z } from "zod";
 import type { OpError } from "../../errors.ts";
-import { nodeId, styleNames, text } from "../fields.ts";
-import { type Read, styles } from "../file/read.ts";
-import { block, marks } from "../file/write.ts";
+import {
+  attributeFields,
+  attributeNames,
+  attributeWords,
+  copyAttributes,
+  type Held,
+  takeAttributes,
+  writeAttributes,
+} from "../attribute.ts";
+import { nodeId, text } from "../fields.ts";
+import type { Read } from "../file/read.ts";
+import { block } from "../file/write.ts";
 import { closest } from "../suggest.ts";
-import { ID, many, PLACE, resettable, STYLE } from "../words.ts";
+import { ID, many, PLACE, resettable } from "../words.ts";
 import type { Diagram } from "./diagram.ts";
 import { along, named } from "./label.ts";
 import { laneRun } from "./lane.ts";
 import type { DiagramNode } from "./node.ts";
-import type { Own } from "./style.ts";
-import { copyOwn, own, ownAttrs, ownFields, ownWords, takeOwn } from "./style.ts";
+import { ownTable, STYLE_MARKS } from "./style.ts";
+
+/** The column's attributes after its id, its heading and its heading's place, in the order of its block (specs/decisions, "An attribute is declared once, and its order is its block's"). */
+const COLUMN_FIELDS = {
+  ...ownTable("column"),
+  /** The styles it marks (specs/decisions, "Styles set spacing as CSS does, and a later style wins"). */
+  style: STYLE_MARKS,
+};
 
 /** A column (specs/decisions, "Columns beside layers"): a guide that its nodes follow, left of the next column's in every layer. */
-export interface Column extends Own<"column"> {
+export interface Column extends Held<typeof COLUMN_FIELDS> {
   id: string;
   /** A heading above the first layer (specs/decisions, "Columns beside layers"). */
   label?: string;
   /** Where its heading sits, from 0 to 1 along the column's span. Absent: centred. */
   labelAt?: number;
-  /** The styles it marks (specs/decisions, "Styles set spacing as CSS does, and a later style wins"). */
-  style?: string[];
 }
 
 export const columnSchema = z.strictObject({
   id: nodeId,
   label: text.optional(),
   labelAt: z.number().min(0).max(1).optional(),
-  ...ownFields("column"),
-  style: styleNames,
+  ...attributeFields(COLUMN_FIELDS),
 });
 
 /** A column of a parsed file, as the model holds it. */
@@ -39,8 +51,7 @@ export function buildColumn(x: z.output<typeof columnSchema>): Column {
   const column: Column = { id: x.id };
   if (x.label !== undefined) column.label = x.label;
   if (x.labelAt !== undefined) column.labelAt = x.labelAt;
-  copyOwn("column", x, column);
-  if (x.style !== undefined) column.style = [...x.style];
+  copyAttributes(COLUMN_FIELDS, x, column);
   return column;
 }
 
@@ -129,19 +140,16 @@ export function checkColumns(d: Diagram, index: number): OpError[] {
   return errors;
 }
 
-export const COLUMN_ATTRS = ["style", ...ownAttrs("column")];
+export const COLUMN_ATTRS = attributeNames(COLUMN_FIELDS);
 
 export function writeColumns(d: Diagram): string[] {
-  return (d.columns ?? []).map((c) =>
-    block("column", c.id, [...own("column", c), ["style", marks(c.style)]]),
-  );
+  return (d.columns ?? []).map((c) => block("column", c.id, writeAttributes(COLUMN_FIELDS, c)));
 }
 
 export function readColumns(r: Read): Record<string, unknown>[] {
   return r.of("column").map((b) => {
     const o: Record<string, unknown> = { id: b.id };
-    takeOwn(b, "column", o);
-    styles(b, o);
+    takeAttributes(b, COLUMN_FIELDS, o);
     named(r, b.id as string, o);
     along(r, b.id as string, o);
     return o;
@@ -152,8 +160,7 @@ export function readColumns(r: Read): Record<string, unknown>[] {
 export const COLUMN_OPS = {
   "column.set": many(ID, {
     label: resettable(text),
-    style: STYLE,
-    ...ownWords("column"),
+    ...attributeWords(COLUMN_FIELDS),
     ...PLACE,
   }),
   "column.move": many(ID, PLACE),
