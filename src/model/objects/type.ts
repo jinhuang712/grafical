@@ -2,15 +2,25 @@
 // Its operations run in apply/type.ts and its difference in diff/type.ts.
 
 import { z } from "zod";
+import {
+  attribute,
+  attributeFields,
+  attributeNames,
+  attributeWords,
+  copyAttributes,
+  type Held,
+  takeAttributes,
+  writeAttributes,
+} from "../attribute.ts";
 import { nodeId } from "../fields.ts";
 import { type Block, type Read, take, value } from "../file/read.ts";
-import { block, num, ref } from "../file/write.ts";
-import { ID, many, resettable } from "../words.ts";
+import { block, ref } from "../file/write.ts";
+import { ID, many } from "../words.ts";
 import type { Diagram } from "./diagram.ts";
 import { EDGE_KINDS } from "./edge.ts";
 import { GROUP_KINDS } from "./group.ts";
 import { NODE_KINDS } from "./node.ts";
-import { lookFields } from "./style.ts";
+import { LOOK_TABLE } from "./style.ts";
 
 /** The shapes a type may choose (specs/decisions, "A type sets a shape and a dash, and one object cannot change them"), with the kind that draws each. */
 export const SHAPE_KINDS = {
@@ -25,32 +35,30 @@ export const SHAPE_KINDS = {
 } as const;
 export type Shape = keyof typeof SHAPE_KINDS;
 
+/** The type's attributes after its base, in the order of its block: its shape, then the values a style holds too. */
+const TYPE_FIELDS = {
+  shape: attribute({ value: z.enum(Object.keys(SHAPE_KINDS) as [Shape, ...Shape[]]) }),
+  ...LOOK_TABLE,
+};
+
 /** A sort of node, edge or group an agent defines (specs/decisions, "A type holds attributes"). */
-export interface TypeDef {
+export interface TypeDef extends Held<typeof TYPE_FIELDS> {
   id: string;
   /** A built-in kind or another type. */
   base: string;
-  shape?: Shape;
-  fill?: string;
-  border?: string;
-  borderWidth?: number;
-  color?: string;
 }
-
-export const shapeField = z.enum(Object.keys(SHAPE_KINDS) as [Shape, ...Shape[]]).optional();
 
 export const typeSchema = z.strictObject({
   id: nodeId,
   base: nodeId,
-  shape: shapeField,
-  ...lookFields,
+  ...attributeFields(TYPE_FIELDS),
 });
 
 /** A type of a parsed file, as the model holds it. */
 export function buildType(s: z.output<typeof typeSchema>): TypeDef {
-  return Object.fromEntries(
-    Object.entries(s).filter(([, v]) => v !== undefined),
-  ) as unknown as TypeDef;
+  const t: TypeDef = { id: s.id, base: s.base };
+  copyAttributes(TYPE_FIELDS, s, t);
+  return t;
 }
 
 // What a type is drawn as (specs/decisions, "A type holds attributes", "A type sets a shape and a dash, and one object cannot change them"): the kind that
@@ -110,36 +118,19 @@ export function typesOf(d: Pick<Diagram, "types">, o: { type?: string; kind?: st
   return out;
 }
 
-export const TYPE_ATTRS = ["base", "shape", "fill", "border", "border-width", "color"];
+export const TYPE_ATTRS = ["base", ...attributeNames(TYPE_FIELDS)];
 
 export function writeTypes(d: Diagram): string[] {
   return (d.types ?? []).map((s) =>
-    block("type", s.id, [
-      ["base", ref(s.base)],
-      ["shape", s.shape],
-      ["fill", s.fill],
-      ["border", s.border],
-      ["border-width", num(s.borderWidth)],
-      ["color", s.color],
-    ]),
+    block("type", s.id, [["base", ref(s.base)], ...writeAttributes(TYPE_FIELDS, s)]),
   );
 }
 
 export function readTypes(r: Read): Record<string, unknown>[] {
   return r.types.map((b) => {
     const o: Record<string, unknown> = { id: b.id };
-    take(
-      b,
-      {
-        base: "base",
-        shape: "shape",
-        fill: "fill",
-        border: "border",
-        "border-width": "borderWidth",
-        color: "color",
-      },
-      o,
-    );
+    take(b, { base: "base" }, o);
+    takeAttributes(b, TYPE_FIELDS, o);
     return o;
   });
 }
@@ -169,13 +160,6 @@ export function typed(b: Block, types: Block[], o: Record<string, unknown>): voi
 
 /** The operations on a type, by name, as the command line takes them. */
 export const TYPE_OPS = {
-  "type.set": many(ID, {
-    base: ID,
-    shape: resettable(shapeField),
-    fill: resettable(lookFields.fill),
-    border: resettable(lookFields.border),
-    borderWidth: resettable(lookFields.borderWidth, true),
-    color: resettable(lookFields.color),
-  }),
+  "type.set": many(ID, { base: ID, ...attributeWords(TYPE_FIELDS) }),
   "type.remove": many(ID, {}),
 };

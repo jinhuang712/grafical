@@ -163,12 +163,12 @@ export const STYLE_MARKS = attribute({
 /** Every attribute of a style, checked as `style --set` checks it. */
 export const styleFields = attributeFields(STYLE_TABLE);
 
-/** A style's values (specs/decisions, "An object names the styles it uses"), which a type holds too. */
-export const lookFields = {
-  fill: styleFields.fill,
-  border: styleFields.border,
-  borderWidth: styleFields.borderWidth,
-  color: styleFields.color,
+/** A style's values (specs/decisions, "An object names the styles it uses"), which a type holds too, as attributes of a table. */
+export const LOOK_TABLE = {
+  fill: STYLE_TABLE.fill,
+  border: STYLE_TABLE.border,
+  borderWidth: STYLE_TABLE.borderWidth,
+  color: STYLE_TABLE.color,
 };
 
 /** The schema of what a sort holds of a style's attributes itself (specs/decisions, "Every attribute of a style may be set on the object itself"). */
