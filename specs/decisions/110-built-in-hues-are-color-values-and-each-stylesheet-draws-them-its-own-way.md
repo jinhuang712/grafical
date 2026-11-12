@@ -12,7 +12,8 @@ A simple diagram should need no setting, and its common changes should come read
   - It fits every object that takes a color, a mark included.
 - Each built-in stylesheet draws a hue in shades that read on its own ground.
 - The attribute decides the shade, so one name reads well wherever it goes.
-  - `fill` takes the pale shade · `border` the middle one · `color` the deep one.
+  - `fill` takes the soft shade · `border` the middle one · `color` the strong one, each set against the ground.
+- `print` draws the hues in color too, with borders a step stronger than `default`'s, as the owner chose on 2026-11-12.
 - A hex value is drawn as written in every attribute and takes no shades.
 - `emphasis` is a built-in style, marked as any other and by any number of objects.
 
@@ -23,6 +24,8 @@ A simple diagram should need no setting, and its common changes should come read
   - A style sets the fill, the border and the color at once, so a green fill could not go with a grey border.
 - One color for each hue, with more names for its shades, such as `#green-light`.
   - Six names would grow to eighteen, and the agent would learn which shade suits which attribute.
+- A grey for each hue on `print`.
+  - Six greys cannot be told apart, so a legend that names a hue would not match the picture.
 - Names by meaning, such as `good` · `warn` · `bad`.
   - `grafical` would decide what a color means, and that is the agent's to say in the legend.
 - No color presets.

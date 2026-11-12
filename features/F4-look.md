@@ -130,7 +130,9 @@ A diagram takes its whole look from a stylesheet. `grafical` ships three, and a 
 Every color of every object takes one of six hues in place of a hex value: `#red` · `#amber` · `#green` · `#blue` · `#purple` · `#gray`.
 
 - Each stylesheet draws a hue in shades that read on its own ground, so `dark` keeps it readable.
-- The attribute picks the shade: a fill takes the pale one · a border the middle one · a text or a line the deep one.
+- The attribute picks the shade: a fill takes the soft one · a border the middle one · a text or a line the strong one.
+  - Soft and strong are set against the ground, so on `dark` a soft fill is a dark tint and a strong text is light.
+- `print` draws the hues in color too, with borders a step stronger than `default`'s.
 - A hex value is drawn as written and takes no shades.
 - An agent names a hue and never makes up a value.
 

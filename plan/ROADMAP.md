@@ -849,7 +849,8 @@ The default stylesheet draws a picture worth keeping from facts alone. The owner
   - The owner kept only the larger arrowheads and left the other looks to the agent, with the hues ready-made.
   - Next: a thin edge's arrowhead grows from 7 px long and 6 px wide to 9 and 8 in `default`, which `dark` and `print` take from it.
 - ⬜ Colors by hue: Every color attribute takes `#red` · `#amber` · `#green` · `#blue` · `#purple` · `#gray`, which each built-in stylesheet draws to read on its own ground.
-  - The attribute picks the shade: a fill the pale one · a border the middle one · a text or a line the deep one.
+  - The attribute picks the shade: a fill the soft one · a border the middle one · a text or a line the strong one.
+  - A first sheet of the six hues on `default` · `dark` · `print` went to the owner on 2026-11-12, and `print` keeps them in color with stronger borders.
   - Next: show the owner each hue on each built-in stylesheet in a picture before its values are kept.
   - Related: decision 110 "Built-in hues are color values, and each stylesheet draws them its own way".
 

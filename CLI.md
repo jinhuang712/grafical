@@ -30,7 +30,7 @@ The verbs work the same on every noun that takes them:
   - `diagram`: `--row-gap` · `--column-gap`.
   - A label takes them only when it is an edge's label.
 - A color is `#rrggbb`, and ⬜ a hue: `#red` · `#amber` · `#green` · `#blue` · `#purple` · `#gray`.
-  - Each stylesheet draws a hue in its own shades: `--fill` takes the pale one · `--border` the middle one · `--color` the deep one.
+  - Each stylesheet draws a hue in its own shades: `--fill` takes the soft one · `--border` the middle one · `--color` the strong one, set against the stylesheet's ground.
   - A hex value is drawn as written.
   - A shell drops an unquoted `#` and the rest of its line, so a color is quoted, such as `--fill "#green"`.
 
