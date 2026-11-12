@@ -1282,6 +1282,7 @@ Every object and every label takes a look of its own.
 - ⬜ Looks of a legend entry: A legend entry takes a fill, a border and a color of its own.
   - The file holds one block for each entry.
   - The owner found the samples about right on 2026-11-11 and asked that one can be tuned, such as the pale frame of a boundary.
+  - A sample draws only what its entry explains, so an entry's own look is how an agent makes it match what is drawn.
   - Related: decision 125 "A legend is a grid beside the title unless the agent states otherwise".
 - ⬜ Marks on a group: A group carries a small mark as a node does.
 - ⬜ A diagram with no title: A diagram may leave its title out, as the owner said on 2026-11-12.

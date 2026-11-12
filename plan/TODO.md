@@ -27,19 +27,6 @@
 - next: the owner picks the name, such as `format-version`, in CP7.3: A tuned file form, where the owner put it on 2026-11-12.
 - related: [069. One name for each thing, and a name says what it is](../specs/decisions/069-one-name-for-each-thing-and-a-name-says-what-it-is.md)
 
-### [P2][ISSUE] A legend's sample differs from the edges it explains
-
-- description:
-  - An entry `type:async` draws its sample in the type's own color, `#6f7681` in the default stylesheet.
-  - An edge of that type that marks a style with another color is drawn in the style's color, so the key matches no edge.
-  - An entry of a style that sets only a color draws a solid sample, while the dashed edges that mark it stay dashed.
-  - No warning names either difference.
-- created: 2026-11-12
-- status: OPEN
-- found: checking a review of the code against the engine, 2026-11-12.
-- next: the owner says whether a sample follows what is drawn or a warning names the difference.
-- related: [034. The legend says only what the agent named](../specs/decisions/034-the-legend-says-only-what-the-agent-named.md)
-
 ### [P2][ISSUE] A node may take the ID of a label's block or of an order's
 
 - description:

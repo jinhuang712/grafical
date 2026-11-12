@@ -81,6 +81,9 @@ A legend is a small diagram of its own, and a picture may have one or none.
   - a color as a swatch in the style's fill and border
   - a shape or a frame as the type's outline
   - a line as a short edge
+- A sample shows only what its entry explains and never takes the look of the objects drawn.
+  - A type's sample keeps the type's color when a style recolors its edges.
+  - An entry's own look makes a sample match what is drawn.
 - It sits beside the title with no frame, unless the agent chooses otherwise:
   - under the title and the subtitle, above the picture
   - under the picture, as a key after it
