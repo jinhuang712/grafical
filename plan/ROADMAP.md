@@ -108,15 +108,16 @@ Roadmap
 │   │   └── ✅ Build texts
 │   └── ✅ CP2.9: Clean up — the code after the must-haves
 │       └── ✅ Keep and extend
-├── ⬜ CP3: A good picture with nothing tuned — a picture worth keeping from facts alone
+├── 🟨 CP3: A good picture with nothing tuned — a picture worth keeping from facts alone
 │   ├── ⬜ CP3.1: The default look — a look that needs no tuning
 │   │   ├── ⬜ Pages for the owner's verdicts
 │   │   ├── ⬜ A default look that needs no tuning
 │   │   └── ⬜ Colors by hue
 │   ├── ⬜ CP3.2: More shapes — the shapes diagrams use by convention
 │   │   └── ⬜ More shapes
-│   └── ⬜ CP3.3: Clean up — the code after the default look and the shapes
-│       └── ⬜ Keep and extend
+│   └── 🟨 CP3.3: Clean up — the code after the default look and the shapes
+│       ├── ⬜ Keep and extend
+│       └── 🟨 One declaration for each attribute
 ├── ⬜ CP4: Knowing the picture — an agent sees its faults and knows what it drew
 │   ├── ⬜ CP4.1: A check before stopping — the agent knows its picture and checks it against a list
 │   │   ├── ⬜ Warnings for the faults a reader meets
@@ -126,7 +127,8 @@ Roadmap
 │   │   ├── ⬜ Count a round's commands
 │   │   └── ⬜ The first numbers
 │   └── ⬜ CP4.3: Clean up — the code after knowing the picture
-│       └── ⬜ Keep and extend
+│       ├── ⬜ Keep and extend
+│       └── ⬜ One function for each sort of fact of the drawing
 ├── 🟨 CP5: Layout — routing · overlap · arrangement, better to have and urgent
 │   ├── ✅ CP5.1: The target look — the rules of a hand-drawn target
 │   │   ├── ✅ Layers not drawn
@@ -813,7 +815,7 @@ Once the work of CP2: Drawing more is done, its code is made easy to keep and to
 
 ## CP3: A good picture with nothing tuned
 
-**Status:** ⬜
+**Status:** 🟨
 
 A diagram whose agent sets no look comes out worth keeping, and a node takes the shape its kind of diagram gives it by convention. The owner made this the most urgent work on 2026-11-12, after ranking two pictures in a tuned look above two in the default look. Neither the default look nor the new shapes are designed, so each starts with its design.
 
@@ -877,13 +879,17 @@ A node takes more of the shapes that diagrams use by convention, each read apart
 
 ### CP3.3: Clean up
 
-**Status:** ⬜
+**Status:** 🟨
 
-Once the work of CP3: A good picture with nothing tuned is done, its code is made easy to keep and to extend, which is the only aim of a clean-up.
+Once the work of CP3: A good picture with nothing tuned is done, its code is made easy to keep and to extend, which is the only aim of a clean-up. One task began ahead of that work on 2026-11-12, when the owner found that the code's design stood in the way of every fix.
 
 **Tasks:**
 
 - ⬜ Keep and extend: Refactor what the checkpoint's work made tangled · delete what it made dead · settle what it left open.
+- 🟨 One declaration for each attribute: An attribute of an object is written once in a table of its sort, and its type · its schema · its file form · its flag come from the table ([139. An attribute is declared once, and its order is its block's](../specs/decisions/139-an-attribute-is-declared-once-and-its-order-is-its-block-s.md)).
+  - It comes ahead of the default look and the hues, since each of them adds attributes.
+  - A style's thirteen attributes and seven of the diagram's are done.
+  - Thirteen sorts of object are still to follow, and so are what a command does · the difference as commands · a flag's help · `show`.
 
 **Exit criteria:**
 
@@ -967,6 +973,8 @@ Once the work of CP4: Knowing the picture is done, its code is made easy to keep
 **Tasks:**
 
 - ⬜ Keep and extend: Refactor what the checkpoint's work made tangled · delete what it made dead · settle what it left open.
+- ⬜ One function for each sort of fact of the drawing: `drawing` in `src/check/drawing.ts` gathers the facts of the nodes · the edges · the legend · the totals in one function of 216 lines.
+  - The owner asked for it on 2026-11-12 ahead of the checkpoint's work, since the warnings for a reader's faults add their facts there.
 
 **Exit criteria:**
 
@@ -1187,6 +1195,7 @@ Once the work of CP5: Layout is done, its code is made easy to keep and to exten
   - The column grid's builder is still one function of about 700 lines, since its closures write state they share.
   - It needs the same context.
   - Left from CP2.9: Clean up, where the stages were split.
+  - The owner asked for it on 2026-11-12 ahead of the layout's open work, since it stands in the way of every fix there.
 
 **Exit criteria:**
 
