@@ -55,7 +55,8 @@ Ways to draw, by the story each tells:
   say                     the picture's own; legend --set; the subtitle and
                           the caption (diagram --set)
   how far apart           style --set --row-gap, --column-gap or a margin, and
-                          --style on the diagram or on what it spaces
+                          --style on the diagram or on what it spaces; one
+                          node's room is node --set --margin-left and the like
 
 How common kinds of diagram are usually drawn, if you want it: grafical guide.
 `;
