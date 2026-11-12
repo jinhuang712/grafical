@@ -1,32 +1,79 @@
-// An attribute declared once. A table names each attribute of a sort of object that is one value: what the model and
-// the file hold, the words its flag takes and how the file writes it. The object's type, its schema, its copy from a
-// parsed file, its names in the file, its attributes as written, its reading and its flags all come from the table,
-// as an object's part of a style's attributes comes from `OWN_KEYS` (objects/style.ts).
+// An attribute declared once (specs/decisions, "An attribute is declared once, and its order is its block's"). A table
+// names each attribute of a sort of object in the order of its block: what the model and the file hold, the words its
+// flag takes and how the file writes it. The object's type, its schema, its copy from a parsed file, its names in the
+// file, its block as written, its reading and its flags all come from the table.
 
 import type { z } from "zod";
 import { type Block, take } from "./file/read.ts";
 import { type Attr, kebab } from "./file/write.ts";
 import { resettable, type Words } from "./words.ts";
 
-export interface Attribute<V extends z.ZodType = z.ZodType> {
+/** An attribute's form in the file where it is not one line under its own name. */
+interface Lines<V> {
+  /** The names its lines take. */
+  names: readonly string[];
+  write: (v: V) => Attr[];
+  /** The value a block holds, or nothing where the block does not hold it. */
+  read: (b: Block) => unknown;
+}
+
+export interface Attribute<
+  V extends z.ZodType = z.ZodType,
+  F extends Record<string, Words> | undefined = undefined,
+> {
   /** The value the model and the file hold. */
   value: V;
   /** The words its flag takes. Absent: the value's own, and `-` resets it. */
   words?: Words;
   /** Its flag's words read as a number. */
   number?: true;
+  /** Its flags, where they are not one flag under its own name. */
+  flags?: F;
   /** The value as the file writes it. Absent: as it is. */
   write?: (v: z.output<V>) => string;
+  /** Its lines in the file, where they are not one line under its own name. */
+  lines?: Lines<z.output<V>>;
 }
 
-/** One attribute, which keeps the type of its value. */
-export const attribute = <V extends z.ZodType>(a: Attribute<V>): Attribute<V> => a;
+/** One attribute, which keeps the type of its value and the names of its flags. */
+export const attribute = <
+  V extends z.ZodType,
+  const F extends Record<string, Words> | undefined = undefined,
+>(
+  a: Attribute<V, F>,
+): Attribute<V, F> => a;
 
 // biome-ignore lint/suspicious/noExplicitAny: a table holds attributes of any value, and `Attribute<z.ZodType>` would refuse a narrower writer.
-type Table = Record<string, Attribute<any>>;
+type Table = Record<string, Attribute<any, any>>;
 
-/** What an object holds of a table's attributes. */
-export type Held<T extends Table> = { -readonly [K in keyof T]?: z.output<T[K]["value"]> };
+/** What an object holds of a table's attributes: each is there or absent, and never there as nothing. */
+export type Held<T extends Table> = {
+  -readonly [K in keyof T]?: Exclude<z.output<T[K]["value"]>, undefined>;
+};
+
+/** The flags of a table: one under each attribute's name, or the flags an attribute names itself. */
+type Flags<T extends Table> = {
+  [K in keyof T as T[K] extends { flags?: infer F }
+    ? F extends Record<string, Words>
+      ? never
+      : K
+    : K]: Words;
+} & All<
+  {
+    [K in keyof T]: T[K] extends { flags?: infer F }
+      ? F extends Record<string, Words>
+        ? F
+        : never
+      : never;
+  }[keyof T]
+>;
+
+/** Every member of a union as one object, and nothing more of no member. */
+type All<U> = [U] extends [never]
+  ? unknown
+  : (U extends unknown ? (x: U) => void : never) extends (x: infer I) => void
+    ? I
+    : never;
 
 /** The schema of each attribute, which a file may leave out. */
 export function attributeFields<T extends Table>(
@@ -45,26 +92,36 @@ export function copyAttributes<T extends Table>(t: T, from: object, to: Held<T>)
 }
 
 /** The file's names of a table's attributes. */
-export const attributeNames = (t: Table): string[] => Object.keys(t).map(kebab);
+export const attributeNames = (t: Table): string[] =>
+  Object.entries(t).flatMap(([k, a]) => a.lines?.names ?? [kebab(k)]);
 
-/** Each attribute of a table as the file writes it, for the block to put in its order. */
-export function writtenAttributes<T extends Table>(t: T, o: Held<T>): { [K in keyof T]: Attr } {
+/** A table's attributes as the file writes them, in the table's order. */
+export function writeAttributes<T extends Table>(t: T, o: Held<T>): Attr[] {
   const held = o as Record<string, unknown>;
-  return Object.fromEntries(
-    Object.entries(t).map(([k, a]): [string, Attr] => {
-      const v = held[k];
-      return [k, [kebab(k), v === undefined ? undefined : (a.write?.(v) ?? String(v))]];
-    }),
-  ) as { [K in keyof T]: Attr };
+  return Object.entries(t).flatMap(([k, a]): Attr[] => {
+    const v = held[k];
+    if (v === undefined) return [];
+    return a.lines?.write(v) ?? [[kebab(k), a.write?.(v) ?? String(v)]];
+  });
 }
 
 /** What a block holds of a table's attributes, as the model names them. */
 export function takeAttributes(b: Block, t: Table, o: Record<string, unknown>): void {
-  take(b, Object.fromEntries(Object.keys(t).map((k) => [kebab(k), k])), o);
+  for (const [k, a] of Object.entries(t)) {
+    if (a.lines === undefined) take(b, { [kebab(k)]: k }, o);
+    else {
+      const v = a.lines.read(b);
+      if (v !== undefined) o[k] = v;
+    }
+  }
 }
 
-/** The flags of a table's attributes. */
+/** The flags of a table's attributes, in the table's order. */
 export const attributeWords = <T extends Table>(t: T) =>
   Object.fromEntries(
-    Object.entries(t).map(([k, a]) => [k, a.words ?? resettable(a.value, a.number === true)]),
-  ) as { [K in keyof T]: Words };
+    Object.entries(t).flatMap(([k, a]) =>
+      a.flags === undefined
+        ? [[k, a.words ?? resettable(a.value, a.number === true)]]
+        : Object.entries(a.flags),
+    ),
+  ) as Flags<T>;

@@ -9,12 +9,12 @@ import {
   attributeWords,
   type Held,
   takeAttributes,
-  writtenAttributes,
+  writeAttributes,
 } from "../attribute.ts";
 import { nodeId } from "../fields.ts";
 import { type Block, type Read, take } from "../file/read.ts";
-import { type Attr, block, kebab } from "../file/write.ts";
-import { ID, many, type Words } from "../words.ts";
+import { type Attr, block, kebab, ref } from "../file/write.ts";
+import { ID, many, STYLE, type Words } from "../words.ts";
 import type { Diagram } from "./diagram.ts";
 
 export const SIZE_STEPS = ["s", "m", "l"] as const;
@@ -146,6 +146,26 @@ export type OwnSort = keyof typeof OWN_KEYS;
 /** What an object of a sort holds of a style's attributes itself. */
 export type Own<S extends OwnSort> = Pick<Look, (typeof OWN_KEYS)[S][number]>;
 
+/** What a sort holds of a style's attributes itself, as attributes of the sort's own table. */
+export const ownTable = <S extends OwnSort>(sort: S) =>
+  Object.fromEntries(OWN_KEYS[sort].map((k) => [k, STYLE_TABLE[k]])) as {
+    [K in (typeof OWN_KEYS)[S][number]]: (typeof STYLE_TABLE)[K];
+  };
+
+/** The styles an object marks, a later one over an earlier one, which the file writes as `@a @b`. */
+export const STYLE_MARKS = attribute({
+  value: z.array(nodeId).min(1),
+  words: STYLE,
+  lines: {
+    names: ["style"],
+    write: (v) => [["style", v.map(ref).join(" ")]],
+    read: (b) => {
+      const v = b.attrs.get("style");
+      return typeof v === "string" ? v.split(" ").map((x) => x.slice(1)) : undefined;
+    },
+  },
+});
+
 /** Every attribute of a style, checked as `style --set` checks it. */
 export const styleFields = attributeFields(STYLE_TABLE);
 
@@ -185,9 +205,7 @@ export function buildStyle(s: z.output<typeof styleSchema>): Style {
 export const STYLE_ATTRS = attributeNames(STYLE_TABLE);
 
 export function writeStyles(d: Diagram): string[] {
-  return (d.styles ?? []).map((s) =>
-    block("style", s.id, Object.values(writtenAttributes(STYLE_TABLE, s))),
-  );
+  return (d.styles ?? []).map((s) => block("style", s.id, writeAttributes(STYLE_TABLE, s)));
 }
 
 export function readStyles(r: Read): Record<string, unknown>[] {

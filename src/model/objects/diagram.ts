@@ -12,12 +12,12 @@ import {
   copyAttributes,
   type Held,
   takeAttributes,
-  writtenAttributes,
+  writeAttributes,
 } from "../attribute.ts";
-import { styleNames, text } from "../fields.ts";
-import { type Block, styles, take } from "../file/read.ts";
-import { block, marks, quote } from "../file/write.ts";
-import { one, resettable, STYLE, TEXT } from "../words.ts";
+import { text } from "../fields.ts";
+import { type Block, take } from "../file/read.ts";
+import { block, quote } from "../file/write.ts";
+import { one, resettable, TEXT } from "../words.ts";
 import type { Column } from "./column.ts";
 import { buildColumn, columnSchema } from "./column.ts";
 import type { Edge } from "./edge.ts";
@@ -34,17 +34,8 @@ import type { DiagramNode } from "./node.ts";
 import { buildNode, stepNodeSchema } from "./node.ts";
 import type { Note } from "./note.ts";
 import { buildNote, noteSchema } from "./note.ts";
-import type { Own, Style } from "./style.ts";
-import {
-  buildStyle,
-  copyOwn,
-  own,
-  ownAttrs,
-  ownFields,
-  ownWords,
-  styleSchema,
-  takeOwn,
-} from "./style.ts";
+import type { Style } from "./style.ts";
+import { buildStyle, ownTable, STYLE_MARKS, styleSchema } from "./style.ts";
 import type { DiagramText } from "./text.ts";
 import { buildText, textSchema } from "./text.ts";
 import type { TypeDef } from "./type.ts";
@@ -54,19 +45,13 @@ import { buildWall, wallSchema } from "./wall.ts";
 
 export const FORMAT_VERSION = 1;
 
-export interface DiagramTitle {
-  /** From 0 to 1 across the picture: the title's own point at this fraction meets the width's. */
-  at: number;
-  side: "top" | "bottom";
-}
-
 /** How the engine sizes a node that has no size (specs/decisions, "Nodes sized to their text"). */
 export const SIZINGS = ["auto", "fixed"] as const;
 export type Sizing = (typeof SIZINGS)[number];
 
 /**
- * The diagram's attributes that are one value each, in the order of its block, which is their order wherever they are
- * told (specs/decisions, "An attribute is declared once, and its order is its block's").
+ * The diagram's attributes after its format and its title, in the order of its block, which is their order wherever
+ * they are told (specs/decisions, "An attribute is declared once, and its order is its block's").
  */
 export const DIAGRAM_FIELDS = {
   /** One sentence under the title (specs/decisions, "Curation stays with the agent"). */
@@ -75,8 +60,33 @@ export const DIAGRAM_FIELDS = {
   caption: attribute({ value: text, write: quote }),
   /** A built-in stylesheet's name, or a stylesheet's path relative to the file (specs/decisions, "A stylesheet is a .grafical file, and the built-in ones form a library"). Absent: the default. */
   stylesheet: attribute({ value: text, write: quote }),
+  ...ownTable("diagram"),
+  /** The styles the diagram marks, such as its spacing (specs/decisions, "Styles set spacing as CSS does, and a later style wins"). */
+  style: STYLE_MARKS,
   /** How edges are drawn. Absent: square corners, or the stylesheet's (specs/decisions, "Edges may be drawn square or round"). */
   lines: attribute({ value: z.enum(["round"]), words: resettable(z.enum(["square", "round"])) }),
+  /**
+   * Where the title sits (specs/decisions, "A region's label sits at a fraction of a side"): `at` runs from 0 to 1
+   * across the picture, and the title's own point at this fraction meets the width's. Absent: top left.
+   */
+  titleAt: attribute({
+    value: z.strictObject({ at: z.number().min(0).max(1), side: z.enum(["top", "bottom"]) }),
+    flags: {
+      titleAt: resettable(z.number().min(0).max(1), true),
+      titleSide: resettable(z.enum(["top", "bottom"])),
+    },
+    lines: {
+      names: ["title-at", "title-side"],
+      write: (v) => [
+        ["title-at", String(v.at)],
+        ["title-side", v.side],
+      ],
+      read: (b) =>
+        b.attrs.has("title-at")
+          ? { at: Number(b.attrs.get("title-at")), side: b.attrs.get("title-side") }
+          : undefined,
+    },
+  }),
   /** How the legend runs. Absent: a grid by kind (specs/decisions, "A legend is a grid beside the title unless the agent states otherwise"). */
   legendRun: attribute({
     value: z.enum(["across", "down"]),
@@ -93,18 +103,22 @@ export const DIAGRAM_FIELDS = {
     words: resettable(z.enum(["on", "off"])),
     write: () => "true",
   }),
+  /**
+   * "fixed": a node with no size is a medium box, whatever its text. Absent: auto (specs/decisions, "Nodes sized to
+   * their text"). A file may say `auto`, which the model holds as absent.
+   */
+  sizing: attribute({
+    value: z.enum(SIZINGS).transform((v) => (v === "fixed" ? v : undefined)),
+    words: resettable(z.enum(SIZINGS)),
+  }),
 };
 
-export interface Diagram extends Own<"diagram">, Held<typeof DIAGRAM_FIELDS> {
+export type DiagramTitle = NonNullable<Diagram["titleAt"]>;
+
+export interface Diagram extends Held<typeof DIAGRAM_FIELDS> {
   /** The format version (DESIGNS.md, "What `grafical` cannot fully read, it refuses"). */
   grafical: number;
   title: string;
-  /** Where the title sits (specs/decisions, "A region's label sits at a fraction of a side"). Absent: top left. */
-  titleAt?: DiagramTitle;
-  /** "fixed": a node with no size is a medium box, whatever its text. Absent: auto (specs/decisions, "Nodes sized to their text"). */
-  sizing?: "fixed";
-  /** The styles the diagram marks, such as its spacing (specs/decisions, "Styles set spacing as CSS does, and a later style wins"). */
-  style?: string[];
   /** Types an agent defined, in creation order. Absent: none. */
   types?: TypeDef[];
   /** Named looks, in creation order. Absent: none. */
@@ -135,12 +149,6 @@ export const diagramSchema = z.strictObject({
   grafical: z.number().int().min(1),
   title: text,
   ...attributeFields(DIAGRAM_FIELDS),
-  titleAt: z
-    .strictObject({ at: z.number().min(0).max(1), side: z.enum(["top", "bottom"]) })
-    .optional(),
-  sizing: z.enum(SIZINGS).optional(),
-  ...ownFields("diagram"),
-  style: styleNames,
   types: z.array(typeSchema).default([]),
   styles: z.array(styleSchema).default([]),
   legend: legendSchema.optional(),
@@ -166,10 +174,6 @@ export function build(p: Parsed): Diagram {
     edges: p.edges.map(buildEdge),
   };
   copyAttributes(DIAGRAM_FIELDS, p, d);
-  if (p.sizing === "fixed") d.sizing = "fixed";
-  if (p.titleAt !== undefined) d.titleAt = p.titleAt;
-  copyOwn("diagram", p, d);
-  if (p.style !== undefined) d.style = [...p.style];
   if (p.types.length > 0) d.types = p.types.map(buildType);
   if (p.styles.length > 0) d.styles = p.styles.map(buildStyle);
   if (p.legend !== undefined) {
@@ -205,60 +209,26 @@ export function checkStylesheet(d: Diagram, index: number): OpError[] {
 }
 
 /** The attributes the diagram's block may hold: anything else is refused (DESIGNS.md, "What `grafical` cannot fully read, it refuses"). */
-export const DIAGRAM_ATTRS = [
-  "format",
-  "title",
-  ...attributeNames(DIAGRAM_FIELDS),
-  "style",
-  "title-at",
-  "title-side",
-  "sizing",
-  ...ownAttrs("diagram"),
-];
+export const DIAGRAM_ATTRS = ["format", "title", ...attributeNames(DIAGRAM_FIELDS)];
 
 /** The diagram's own block. */
 export function writeDiagramBlock(d: Diagram): string[] {
-  const held = writtenAttributes(DIAGRAM_FIELDS, d);
   return [
     block("diagram", undefined, [
       ["format", String(d.grafical)],
       ["title", quote(d.title)],
-      held.subtitle,
-      held.caption,
-      held.stylesheet,
-      ...own("diagram", d),
-      ["style", marks(d.style)],
-      held.lines,
-      ["title-at", d.titleAt === undefined ? undefined : String(d.titleAt.at)],
-      ["title-side", d.titleAt?.side],
-      held.legendRun,
-      held.legendPlace,
-      held.legendFrame,
-      ["sizing", d.sizing === "fixed" ? "fixed" : undefined],
+      ...writeAttributes(DIAGRAM_FIELDS, d),
     ]),
   ];
 }
 
 /** The diagram's block as the first fields of the plain object. */
 export function readDiagramBlock(root: Block, out: Record<string, unknown>): void {
-  if (root.attrs.has("title-at")) {
-    out.titleAt = { at: Number(root.attrs.get("title-at")), side: root.attrs.get("title-side") };
-  }
-  take(root, { format: "grafical", title: "title", sizing: "sizing" }, out);
+  take(root, { format: "grafical", title: "title" }, out);
   takeAttributes(root, DIAGRAM_FIELDS, out);
-  takeOwn(root, "diagram", out);
-  styles(root, out);
 }
 
 /** The operations on the diagram, by name, as the command line takes them. */
 export const DIAGRAM_OPS = {
-  "diagram.set": one({
-    title: TEXT,
-    ...attributeWords(DIAGRAM_FIELDS),
-    style: STYLE,
-    sizing: resettable(z.enum(SIZINGS)),
-    titleAt: resettable(z.number().min(0).max(1), true),
-    titleSide: resettable(z.enum(["top", "bottom"])),
-    ...ownWords("diagram"),
-  }),
+  "diagram.set": one({ title: TEXT, ...attributeWords(DIAGRAM_FIELDS) }),
 };

@@ -12,8 +12,12 @@ The copies had drifted too. The diagram's schema, its copy and its operation eac
 
 The owner chose on 2026-11-12, after a try on the diagram and on a style.
 
-- An attribute that is one value is declared once, in a table of its sort of object.
+- An attribute is declared once, in a table of its sort of object.
   - The table gives what can be given from it: the type · the schema · the copy · the file form · the operation's field.
+  - An attribute that is not one line and one flag says so in its own entry.
+    - The title's place is one value, two lines of the file and two flags.
+    - The styles an object marks are written as `@a @b`.
+    - A file may say `sizing: auto`, which the model holds as absent.
   - What only one attribute does stays code in one place, such as the check that a stylesheet exists.
 - The table's order is the order of the sort's block in the file ("The file is blocks of attributes, and a reference carries @").
   - Every place that the table gives follows that order.
@@ -33,6 +37,6 @@ The owner chose on 2026-11-12, after a try on the diagram and on a style.
 
 ## Consequences
 
-An attribute of a style is written once where it was written eight times, and one of the diagram's seven plain attributes twice where it was written seven times: its declaration and its place in the block. For those seven, several problems told at once and the keys of `show --json` come in the block's order since 2026-11-12, and nothing else a user sees changed.
+An attribute of a style is written once where it was written eight times, and so is each attribute of the diagram after its format and its title, where it was written seven times. For the diagram, several problems told at once and the keys of `show --json` come in the block's order since 2026-11-12, and nothing else a user sees changed.
 
-The diagram's other attributes are not in its table yet, so they keep their old place among the seven. Thirteen sorts of object still write each attribute out. So do the four places outside an object's file: what a command does · the difference as commands · a flag's help · `show`. The help's list of flags and the line of `show` keep the order they were written in until the owner says they follow the block too.
+Thirteen sorts of object still write each attribute out. So do the four places outside an object's file: what a command does · the difference as commands · a flag's help · `show`. The help's list of flags and the line of `show` keep the order they were written in until the owner says they follow the block too.
