@@ -8,6 +8,20 @@ The words `grafical` uses, one name for each thing. Each entry gives the meaning
 - **Engine:** the part of `grafical` that does the dirty work of placing and routing and checking and drawing.
 - **Owner:** the person who decides what `grafical` is.
 
+## What an agent states
+
+- **Fact:** something an agent states about a diagram, which the file holds: what the diagram holds · what each thing is called · where a thing sits among the others · how big it is · how much room it gets · how it looks.
+  - A change keeps every fact it does not name.
+- **Place:** where a thing sits, stated against something the diagram names, such as a node's layer, its order in the layer or its column.
+  - It holds when that thing moves or grows.
+- **Position:** a coordinate on the canvas, which the engine works out from the facts.
+  - No agent states one and no file holds one.
+- **Object:** one thing a diagram holds, written as one block of its file.
+  - Its sort says which thing it is, such as a node or an edge, and its type says how it is drawn.
+- **Look:** how an object is drawn apart from its shape and its dash, such as its fill, its border and the color of its text.
+- **Attribute:** one named value of an object or a style, such as `fill` or `margin-top`.
+- **Cell:** the place where a layer and a column meet, which a node or a text takes.
+
 ## The picture
 
 - **Layer:** a region of nodes with an order.
@@ -44,6 +58,7 @@ The words `grafical` uses, one name for each thing. Each entry gives the meaning
 
 - **Type:** says what a node, an edge or a group is and decides how it is drawn.
   - Lost name: *kind*.
+  - In code: `kind`, for the type and for the shape it draws.
 - **Style:** a named set of looks, spacing and sizes that an object marks.
   - Where two styles say the same thing, the one defined later in the file wins.
   - Each of its attributes may also be set on the object itself, which beats its styles.
@@ -55,9 +70,9 @@ The words `grafical` uses, one name for each thing. Each entry gives the meaning
 - **Mark:** a small image on a node: an emoji or a short text or a file.
   - At most five, one in each slot.
   - Lost name: *icon*.
+- **Plate:** the colored back that a text mark sits on.
 - **Badge:** the small shape on an edge that shows its step number.
   - Its number is the edge's, and it takes the line's color and width unless it sets its own.
-  - The colored back of a text mark is its plate.
 - **Slot:** one of the five places a mark takes on a node: a corner or `left`.
 - **Weight:** how thick an edge is, a level or a width in pixels.
 - **Emphasis:** the built-in style `emphasis`, which makes what marks it stand out.
@@ -66,8 +81,6 @@ The words `grafical` uses, one name for each thing. Each entry gives the meaning
   - It says only what the agent named.
 
 ## How edges are drawn
-
-Checked against `src/layout/` and `src/render/` on 2026-11-04.
 
 - **Gutter:** the space between two neighbouring layers, where edges run across.
   - It is at least the diagram's `row-gap` high.
