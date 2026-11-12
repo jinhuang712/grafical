@@ -2,7 +2,7 @@
 
 ![How grafical works: a coding agent sends operations to grafical, which validates and applies them, writes the diagram file, lays out and routes the picture, renders SVG and PNG, and checks it, sending facts and counts back to the agent.](docs/images/pipeline.png)
 
-> Architecture diagrams that coding agents build in small, checked steps.
+> Diagrams that coding agents build in small, checked steps.
 
 [![CI](https://github.com/jinhuang712/grafical/actions/workflows/ci.yml/badge.svg)](https://github.com/jinhuang712/grafical/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)

@@ -1,18 +1,18 @@
 # `grafical` — Proposal
 
-> Architecture diagrams that coding agents build in small, checked steps.
+> Diagrams that coding agents build in small, checked steps.
 
 ## In short
 
 You ask your agent how a service works, and it explains it well: the queue, the retry path, the cache, who calls whom. Then you ask it to draw that. Minutes later you get a clean picture that left out the retry path, or a complete one that is a wall of text with lines through the nodes. You ask for one fix, and the whole picture comes back different. After two rounds you keep the picture that is "all right".
 
-**`grafical` lets the agent state what the diagram says, one small operation at a time, and draws it for the agent: placed, spaced, routed and the same every time.**
+**`grafical` lets the agent state the diagram as facts, one small operation at a time, and turns them into a picture: positioned, routed, checked and the same every time.**
 
 ## Why it should exist
 
-An agent can explain a system well and still cannot draw it well. A stronger model does not close that gap. Every improvement to the picture is expensive, so people and agents both settle for a diagram that is only "all right". The pains below are the moments that show it.
+An agent can explain a system well and still cannot draw it well. A stronger model does not close that gap, since drawing by hand comes down to coordinates and coordinates are the work models get wrong. So every improvement to the picture is expensive, and people and agents both settle for a diagram that is only "all right". The pains below are the moments that show it.
 
-The usual tools sit on two sides. Mermaid is easy for an agent, but it has few shapes, little control over the layout and a plain look. SVG and draw.io can draw anything, but only coordinate by coordinate.
+The usual tools sit on two sides. Mermaid is easy for an agent, but it lays the graph out for its author: it has few shapes, little control over the layout and a plain look. SVG and draw.io can draw anything, but only coordinate by coordinate.
 
 No tool closes the gap. On 2026-10-10 we checked five, and none combines operations that state facts with a layout the engine owns, stability under change and a file that can be reviewed:
 
@@ -30,7 +30,7 @@ Sources: [LikeC4's documentation](https://likec4.dev/llms-full.txt), [jgraph/dra
 
 #### Even the strongest model draws badly
 
-A better model does not fix the picture. On 2026-10-12 the owner rated Opus's drafts with no tool 5 of 25, at $0.312 each. The owner reports the same from Opus 5.5 at xhigh effort.
+A better model does not fix the picture. On 2026-10-12 the owner rated Opus's drafts with no tool 5 of 25, at $0.312 each. The owner reports the same from Opus 5.5 at xhigh effort, and on 2026-11-12 from Fable 5.2 unless a long fine tuning follows.
 
 The agent ends up computing coordinates: where each node goes, how wide it is and where each edge bends. In a test on 2026-10-10, four agents drew the same two services, and each wrote its own script to compute positions. The results had overlapping nodes, clipped text and lines through nodes, and they get worse as the diagram grows.
 
@@ -55,36 +55,40 @@ Diagram tools were built for a person with a mouse. The one who draws now is oft
 | Before | Now |
 |---|---|
 | a person drags, resizes and routes by hand | an agent describes a system in seconds |
-| tools built for hands: a canvas and handles | the one who draws thinks in sentences and calls tools |
+| tools built for hands: a canvas and handles | the one who draws speaks in facts and calls tools |
 | a diagram drawn once that goes stale | a diagram that could change with every change to the code |
 
 ## The idea
 
-**The agent states facts, and the engine does the drawing.**
+**The agent states facts, and the engine turns them into a picture.**
 
-The agent says what the diagram holds: this node is in that layer, after that one, connected to this one, colored like this. The engine decides where everything goes, and lays the picture out again after every change, like a typesetter after an edit. Deciding what the diagram says is the agent's work. Placing pixels is the engine's.
+The agent says everything a fact can say: what the diagram holds, where each node sits among the others, how much room it gets and how it looks. The engine does what only coordinates can do: it gives every node its position, searches every route and seats every text, and it lays the picture out again after every change, like a typesetter after an edit. Each step is checked as it arrives, and a step that would draw wrong is refused with the facts that explain it. A better composition is the agent's to make, and that sets `grafical` apart from a tool that lays a graph out for its author.
 
-The idea rests on three bets, each of which a test can settle:
+The idea rests on four bets, each of which a test can settle:
 
-- **Discrete facts are enough:** a few kinds of fact describe an architecture diagram, such as a layer or a group.
-- **Small named operations make weak models good:** a model that only has to choose well can match a strong one.
+- **Discrete facts are enough:** a few kinds of fact say a diagram, such as a layer or a group.
+- **A weak model gets a floor:** a model that only has to choose well draws a basic diagram worth keeping.
+- **A strong model gets a ceiling that rises with it:** a model that understands space and abstraction draws a complex diagram better.
 - **Stability can be built in:** a layout computed again from facts keeps the structure a reader already knows.
 
 ## What we want
 
-- **Fix one thing without losing the rest:** an operation changes only the facts it names, so a first draft and each change cost few turns and few tokens.
-- **Never place a node by hand:** the agent states facts such as an order or a connection, and the engine places and routes everything.
+- **Fix one thing without losing the rest:** an operation changes only the facts it names, so a change costs few turns and few tokens.
+- **Never place a node by hand:** the agent states facts such as an order or a connection, and the engine gives every node its position and every edge its route.
 - **A picture that is complete and clear at once:** a large diagram draws without a defect and without hiding anything, and what to cut stays the agent's choice.
-- **Get a good picture from a small model:** Haiku with `grafical` draws better than Opus without it, because the tool does the work a model would get wrong.
-- **Copy a picture and beat it:** an agent given someone else's diagram redraws the same content quickly, and the result looks better.
+- **Get a good picture from a small model:** a weak model draws a basic diagram that is right and good enough to use, because the tool does the work a model would get wrong.
+- **Get a better picture from a better model:** a model that understands space and abstraction says what it sees in facts, so the pictures get better as the models do.
+- **Copy a picture and beat it:** an agent given someone else's diagram redraws the same content, and the result looks better.
 - **Keep the diagram beside the code:** one `.grafical` file in git gives the same picture on any machine, and a change reads as operations in a diff.
 
 ## What we don't want
 
 - **A canvas where people drag nodes:** agents draw diagrams worth keeping with `grafical`, and a person who wants a change asks for it in words.
 - **Placement by coordinates for anyone:** coordinates are the work models fail at, and a free position would break the promise that a change keeps every fact it does not name.
-- **`grafical` judging the picture:** readers prefer different things, so `grafical` reports counts and the agent decides whether the diagram reads well.
-- **The engine deciding content:** `grafical` never changes what the diagram says to make a picture tidier, since that belongs to the agent.
+- **`grafical` judging the picture:** readers prefer different things, so `grafical` states what it measures and the agent decides whether the diagram reads well.
+- **The engine choosing for the agent:** `grafical` never changes what the agent stated to make a picture tidier, since every fact belongs to the agent.
+- **A picture of how a thing looks:** a likeness and a technical drawing are other crafts, so `grafical` draws structure and workings in any kind of diagram.
+- **The cheapest way to draw:** the picture comes first, so cost and time give way to it up to a line against the other ways to draw.
 - **A new language to draw in:** drawing has always been arranging elements, so an agent states facts through operations and never writes the file.
 
 ## Who it is for
@@ -92,7 +96,7 @@ The idea rests on three bets, each of which a test can settle:
 Coding agents first, and the engineers who ask them for diagrams.
 
 - **The agent** gets a tool it can learn from the command line, which draws what it states and tells it facts back.
-- **The engineer** gets an architecture diagram of the system they work on, kept in the repository beside the code and changed with one sentence to the agent.
+- **The engineer** gets a diagram of the system they work on, kept in the repository beside the code and changed with one sentence to the agent.
 
 ## Risks
 
@@ -101,5 +105,8 @@ Coding agents first, and the engineers who ask them for diagrams.
   - A better-to-have feature waits behind them.
   - An invalid or a better-not-to-have feature goes.
 - **Routing through the gaps is not enough for dense diagrams:** the edges were the main complaint of the first full benchmark round, so the agent fixes a bad route by placing nodes and a geometry check counts every defect.
-- **Many small operations cost more round trips than one rewrite:** a shell chains many commands in one call, and the round trips are measured in time and cost.
-- **A small model draws what the diagram says badly even when the picture is tidy:** the help teaches choosing what to draw, and the owner reviews each round's pictures.
+- **Many small operations cost more round trips than one rewrite:** a shell chains many commands in one call, and each round measures cost and time against the other ways to draw.
+- **A small model draws what the diagram says badly even when the picture is tidy:** the tool's answers show it what it drew, and the owner reviews each round's pictures.
+- **A strong model draws no better than a weak one:** the tool then holds the model down, so each round sets the two side by side and what the strong one could not say becomes a new fact.
+- **An agent leaves the composing undone:** none of the 328 first drafts saved by 2026-11-12 gives a busy node room, so the tool states what it measures of the whole picture after every change.
+- **One person's eye judges every picture:** the question is written down before each round, and the verdict is recorded with its reasons.

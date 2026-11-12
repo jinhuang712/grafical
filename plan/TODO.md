@@ -116,17 +116,16 @@
 - related: [098. A picture is judged by how it reads](../specs/decisions/098-a-picture-is-judged-by-how-it-reads.md)
 - next: take it up when CP7.4: The MVP bar starts.
 
-### [P2][DISCUSSION] Whether the proposal and the features not planned follow the new stances
+### [P2][DISCUSSION] Whether three kinds of diagram stay out now that any kind is in
 
 - description:
-  - The proposal's first line names architecture diagrams, and the stance now takes any kind of diagram that shows structure or workings.
-  - The proposal's second bet says a weak model can match a strong one, and the stance now gives a strong model a higher ceiling.
-  - The proposal says the one who draws thinks in sentences, and the stance now says it speaks in facts and can think about space.
+  - The stance takes any kind of diagram that shows structure or workings, and the proposal follows it since 2026-11-12.
   - FEATURES rules three kinds out as not architecture diagrams: Gantt charts · mind maps · overlapping sets.
+  - That reason no longer holds, and whether each kind shows structure or workings is not settled.
 - created: 2026-11-12
 - status: OPEN
 - found: writing the stances on what a diagram is and on what makes `grafical` good, 2026-11-12.
-- next: the owner says which of the four change.
+- next: the owner says which of the three stay out and why.
 - related:
   - [135. `grafical` draws structure and workings and never a likeness](../specs/decisions/135-grafical-draws-structure-and-workings-and-never-a-likeness.md)
   - [136. A picture's floor and ceiling come before its cost](../specs/decisions/136-a-picture-s-floor-and-ceiling-come-before-its-cost.md)

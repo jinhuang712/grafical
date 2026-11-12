@@ -347,7 +347,7 @@ The owner marked every draft without `grafical`, and every Mermaid draft, too ba
 
 On a complex diagram a strong model draws a better picture with `grafical` than a weak one. A picture that gets no better with a stronger model shows that the tool holds the model down.
 
-**Want:** A picture that is complete and clear at once.
+**Want:** Get a better picture from a better model.
 
 **Checks:**
 

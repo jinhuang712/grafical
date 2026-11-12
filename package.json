@@ -2,7 +2,7 @@
   "name": "grafical",
   "version": "0.0.0",
   "private": true,
-  "description": "Architecture diagrams that coding agents build in small, checked steps",
+  "description": "Diagrams that coding agents build in small, checked steps",
   "license": "MIT",
   "repository": {
     "type": "git",
