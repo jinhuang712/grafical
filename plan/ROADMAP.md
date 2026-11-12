@@ -855,7 +855,7 @@ The engine draws clean edges and labels for the places the agent gives. Drawing 
 - ✅ Choice diamonds: `choice` is a small diamond for an edge that splits.
 - ✅ Footnote numbers: A footnote's number stays wholly inside or outside a container.
 - ✅ Routing cases: `pnpm bench routes` compares 29 small cases with a saved baseline.
-- 🟨 Labels on edges: An edge carries its label by default, and edges do not yet move apart for one.
+- ✅ Labels on edges: An edge carries its label by default.
 - 🟨 Clean edges: Edges meet the rules set on 2026-11-07, built on the router as it is.
   - ✅ An edge runs at least 16 px from a node to the first track of a gutter (2026-11-08).
   - ⬜ The end run beside a gap · the level swap · a side to a side across layers · a way round the outside.
@@ -874,7 +874,6 @@ The engine draws clean edges and labels for the places the agent gives. Drawing 
   - Next: look again now that labels sit on their edges.
   - Related: decision 066 "An edge's label sits on its edge".
 - ⬜ Seven labels off their edges: 7 of the 54 labels of the fixtures stay off their edges.
-  - F2.7.3: Labels on edges still lists edges that move apart for a label.
   - Classifying the seven costs nothing and comes before any change to the router.
 - ⬜ A label on a short run: The `resync` label of the catalog-sync-grouped fixture takes most of its run.
   - The edge shows only two short pieces past the label, and the owner finds it less natural than the others.

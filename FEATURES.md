@@ -42,7 +42,7 @@ Features
 │   │   ├── ✅ F1.3.9: Dashed frames [better to have] — a group drawn as a boundary
 │   │   └── ⬜ F1.3.10: Group marks [better to have · normal] — a small mark on a group
 │   └── ✅ F1.4: Texts [better to have] — words on the picture about no single object
-├── 🚧 F2: Layout — where everything goes (edges moving apart for labels, clean edges and flow direction not built)
+├── 🚧 F2: Layout — where everything goes (clean edges and flow direction not built)
 │   ├── ✅ F2.1: Placing every node [must have] — grafical gives every node its place
 │   ├── ✅ F2.2: Layers and order [must have] — a node's layer and its place in it
 │   ├── ✅ F2.3: Alignment [better to have] — one node above or below another
@@ -52,10 +52,10 @@ Features
 │   ├── 🚧 F2.5: Steps from another node [better to have] — a node some cells from another (offsets not built)
 │   │   └── ⬜ F2.5.1: Offsets [better to have · urgent] — a node a fraction of a cell off the grid
 │   ├── ✅ F2.6: Spacing [better to have] — margins and gaps set on an object or in its styles
-│   ├── 🚧 F2.7: How edges are drawn [must have] — grafical routes every edge (edges do not move apart for labels, and most rules for clean edges are not built)
+│   ├── 🚧 F2.7: How edges are drawn [must have] — grafical routes every edge (most rules for clean edges are not built)
 │   │   ├── ✅ F2.7.1: Edge sides [better to have] — the side an edge leaves or enters by
 │   │   ├── ✅ F2.7.2: Edge shapes [better to have] — square or round
-│   │   ├── 🚧 F2.7.3: Labels on edges [better to have · urgent] — an edge carries its label (edges do not move apart for one)
+│   │   ├── ✅ F2.7.3: Labels on edges [better to have · urgent] — an edge carries its label
 │   │   ├── 🚧 F2.7.4: Steering an edge [better to have · urgent] — where an edge passes and turns, as facts (a detour cannot grow the canvas)
 │   │   ├── 🚧 F2.7.5: Clean edges [better to have · urgent] — the rules set on 2026-11-07 (only the end run in a gutter is built)
 │   │   ├── 🚧 F2.7.6: Straight edges [better to have · urgent] — an edge with no bend (no picture shows it helps yet)

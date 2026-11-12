@@ -17,20 +17,6 @@
 - next: the owner says whether the router keeps the decision here or the decision changes.
 - related: [038. A layer with no node as one bar](../specs/decisions/038-a-layer-with-no-node-as-one-bar.md)
 
-### [P2][ISSUE] No edge moves apart for its label, and the decision says it does
-
-- description:
-  - The decision on labels that sit on their edges says a label wraps first and the edges then move apart for it, and it rejects keeping the refusal.
-  - The spec of text placement says a label moves no edge, and a label with no clear seat still refuses the write as `label-blocked`.
-  - Over 2,000 fuzz seeds the refusal fell from 50 to 0 once labels sat on their edges, so the gap shows only in crowded gutters.
-- created: 2026-11-12
-- status: OPEN
-- found: cleaning up the decisions, 2026-11-12.
-- next: the owner says whether the edges are to move apart or the decision drops that step.
-- related:
-  - [066. An edge's label sits on its edge](../specs/decisions/066-an-edge-s-label-sits-on-its-edge.md)
-  - [061. A label moves no node and no edge](../specs/decisions/061-a-label-moves-no-node-and-no-edge.md)
-
 ### [P2][DISCUSSION] Whether symmetry and even space fit the stance on taste
 
 - description: The goal A picture reads at a glance asks the owner to read symmetry and even space from a picture. PHILOSOPHY holds that no score settles a picture for everyone and that grafical does not supply the taste. Whether a small model can see these faults is not measured.
