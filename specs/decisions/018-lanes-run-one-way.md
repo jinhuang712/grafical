@@ -21,4 +21,4 @@ A lane names who owns what. A diagram's lanes all run one way, as layers or as c
 
 ## Consequences
 
-Lanes that run as columns keep every layer in lane order on every write, so that each lane takes a block of the grid. A node outside its lane is a defect the engine owns, `lane-stray`.
+Lanes that run as columns keep every layer in lane order on every write, so that each lane takes a block of the grid. A node outside its lane is a defect the engine owns, `lane-stray`. An edge to such a lane leaves its source by no side, since the lane's border would cut a side exit to a stub.

@@ -18,8 +18,8 @@ Coordinate operations, as offered by the draw.io and Excalidraw MCP servers. The
   - They make every diagram look different and give a weak model too many ways to be wrong.
 - A general graph layout over a plain node and edge list, such as ELK layered or dagre.
   - Those compute positions globally, so adding one node can reorder others.
-- Nodes that grow with their text.
-  - A longer label would push every layer below it down.
+- Nodes that take any size their text needs.
+  - Nodes of many sizes look uneven in one layer, so a node takes one of a few steps ("Nodes sized to their text").
 
 ## Consequences
 
