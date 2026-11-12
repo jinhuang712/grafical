@@ -22,7 +22,7 @@ An agent's operations go in, a checked diagram file and a picture come out, and 
 
 ## 1. Operations are the only way a diagram changes
 
-Every change is a named operation, such as `node --set`, applied to a diagram file that nobody edits by hand. A file written whole again changes parts nobody asked about, while an operation changes the facts it names and is checked before anything is written. One command is one operation and writes on its own, and the caller picks every ID, which never changes. A file changed any other way, by hand or by a merge, is read under the same checks and refused when it fails them. Cost: every new ability needs an operation, a chain of commands that stops halfway leaves the changes it made, and the agent must invent unique names.
+Every change is a named operation, such as `node --set`, applied to a diagram file that nobody edits by hand. A file written whole again changes parts nobody asked about, while an operation changes the facts it names and is checked before anything is written. One command is one operation and writes on its own. An object takes the ID the caller gives and otherwise one the engine makes, no two objects share one, and an ID never changes. A file changed any other way, by hand or by a merge, is read under the same checks and refused when it fails them. Cost: every new ability needs an operation, a chain of commands that stops halfway leaves the changes it made, and a command with no ID run twice makes two objects.
 
 **Ask:** Does this change go through a named operation that is checked before anything is written?
 
@@ -31,6 +31,7 @@ Every change is a named operation, such as `node --set`, applied to a diagram fi
   - [001. Operations over whole-file rewrites](specs/decisions/001-operations-over-whole-file-rewrites.md)
   - [009. Git as the history](specs/decisions/009-git-as-the-history.md)
   - [105. One command is one write, and running it twice changes nothing](specs/decisions/105-one-command-is-one-write-and-running-it-twice-changes-nothing.md)
+  - [141. An object takes the agent's ID and otherwise one the engine makes](specs/decisions/141-an-object-takes-the-agent-s-id-and-otherwise-one-the-engine-makes.md)
 - **How it works:** [The model](specs/model.md)
 
 ## 2. Places are facts, never coordinates

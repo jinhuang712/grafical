@@ -11,6 +11,7 @@ A batch was a YAML list beside the commands, a second form to learn where a shel
 - Every command writes on its own, and `apply` and batch files are gone.
 - `--set` makes an object when its ID is new and otherwise changes only the attributes it names.
 - A command run twice changes nothing the second time.
+  - This holds for a command that gives its object's ID, since `--set` without one makes a new object each time ("An object takes the agent's ID and otherwise one the engine makes").
 - `--try` on a write shows the counts before and after and writes nothing.
 - `diff` prints command lines that a shell replays.
 

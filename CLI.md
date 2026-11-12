@@ -12,6 +12,7 @@ The verbs work the same on every noun that takes them:
   - The same command run twice changes nothing the second time.
   - A new object takes its place from the same flags `--move` takes.
   - A place given to an object that exists must already hold, or it is refused as `placed-elsewhere`.
+  - ⬜ `--set` takes its IDs from `--id` and without it makes a new object each time, whose ID the engine makes and the answer prints.
 - `--move <ids>` places the objects in the order given.
 - `--remove <ids>` removes them.
 - `<ids>` is a comma-separated list, and every flag applies to each object.
@@ -81,7 +82,7 @@ Each `--set` below lists its flags, and those a new object needs are marked as r
 
 | Flag | Means | Default |
 |---|---|---|
-| `--label <text>` | its name, drawn only when the layer is drawn | — |
+| `--label <text>` | its text, drawn only when the layer is drawn | — |
 | `--look <look>` | `box` · `band`, drawn though no edge ends at it | not drawn |
 | `--lane <lane>` | the lane it lies in, when lanes run as layers | — |
 | `--style <styles>` | the styles it marks | — |
@@ -112,7 +113,7 @@ Each `--set` below lists its flags, and those a new object needs are marked as r
 
 | Flag | Means | Default |
 |---|---|---|
-| `--label <text>` | the name, required for a new node | — |
+| `--label <text>` | its text, required for a new node | — |
 | `--sublabel <text>` | a second, smaller line | — |
 | `--type <type>` | a built-in type or one of the diagram's own | `service` |
 | `--size <size>` | `s` · `m` · `l` | sized to its text |
@@ -190,7 +191,7 @@ Each `--set` below lists its flags, and those a new object needs are marked as r
 
 | Flag | Means | Default |
 |---|---|---|
-| `--label <text>` | the name, required for a new group | — |
+| `--label <text>` | its text, required for a new group | — |
 | `--sublabel <text>` | a second, quieter part of the label | — |
 | `--in <group>` | the group it sits inside | — |
 | `--style <styles>` | the styles it marks | — |

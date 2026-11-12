@@ -27,18 +27,6 @@
 - next: the owner picks the name, such as `format-version`, in CP7.3: A tuned file form, where the owner put it on 2026-11-12.
 - related: [069. One name for each thing, and a name says what it is](../specs/decisions/069-one-name-for-each-thing-and-a-name-says-what-it-is.md)
 
-### [P2][ISSUE] A node may take the ID of a label's block or of an order's
-
-- description:
-  - The label of the edge `x-z` is written as the block `<label> x-z-label`, and the order of the layer `a` as `<order> a-order`.
-  - `node --set x-z-label` and `node --set a-order` are accepted, and the file then holds two blocks of one ID.
-  - The file still reads, and `check` answers `OK`.
-- created: 2026-11-12
-- status: OPEN
-- found: checking a review of the code against the engine, 2026-11-12.
-- next: the owner says whether such an ID is refused or the blocks of labels and orders lose their IDs.
-- related: [086. The file is blocks of attributes, and a reference carries @](../specs/decisions/086-the-file-is-blocks-of-attributes-and-a-reference-carries.md)
-
 ### [P2][ISSUE] The rules for a commit are held by no check the repository carries
 
 - description:

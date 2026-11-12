@@ -30,6 +30,7 @@ Only decisions in force are kept, and git keeps the rest. A decision that anothe
 
 - [001. Operations over whole-file rewrites](001-operations-over-whole-file-rewrites.md) (2026-10-11)
 - [105. One command is one write, and running it twice changes nothing](105-one-command-is-one-write-and-running-it-twice-changes-nothing.md) (2026-11-10)
+- [141. An object takes the agent's ID and otherwise one the engine makes](141-an-object-takes-the-agent-s-id-and-otherwise-one-the-engine-makes.md) (2026-11-12)
 - [009. Git as the history](009-git-as-the-history.md) (2026-10-11)
 - [004. Layout computed again on every change](004-layout-computed-again-on-every-change.md) (2026-10-11)
 - [072. A change keeps the structure and positions may shift](072-a-change-keeps-the-structure-and-positions-may-shift.md) (2026-11-06)

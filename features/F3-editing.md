@@ -5,6 +5,7 @@ F3: Editing
 ├── F3.1: Operations — one named command per change
 ├── F3.2: Trying a change — see counts before writing
 ├── F3.3: IDs — the caller names every element
+│   └── F3.3.1: IDs from the engine — an object given no ID takes one the engine makes
 ├── F3.4: Refusals — a wrong operation is refused with facts
 ├── F3.5: Merging — several nodes become one
 ├── F3.6: More combinations of operations — one operation for a common edit
@@ -103,6 +104,17 @@ The caller names every layer, group, lane, column, wall, node, edge and text, an
 **Stories:**
 
 - An agent names every element, to refer to it later without it ever changing.
+
+### F3.3.1: IDs from the engine
+
+An object the agent gives no ID takes one the engine makes, so the agent names only what it will refer to.
+
+- `--set` with `--id` makes the object when the ID is new and changes it otherwise.
+- `--set` without `--id` makes a new object each time, and the answer gives its ID.
+- No two objects share an ID, and an ID the agent gives that the engine already made is refused as `duplicate-id`.
+- The blocks of marks · edges' labels · orders take their IDs this way too, so no node can take one of them.
+
+- **Why:** [141. An object takes the agent's ID and otherwise one the engine makes](../specs/decisions/141-an-object-takes-the-agent-s-id-and-otherwise-one-the-engine-makes.md)
 
 ## F3.4: Refusals
 

@@ -63,10 +63,11 @@ Features
 │   │   ├── 🚧 F2.7.7: Bends [better to have · urgent] — where an edge turns (no picture shows it helps yet)
 │   │   └── 🚧 F2.7.8: Stretches [better to have · urgent] — how far a detour reaches (no picture shows it helps yet)
 │   └── ⬜ F2.8: Flow direction [better to have · normal] — a diagram that reads left to right
-├── 🚧 F3: Editing — how a diagram changes (more combinations, moving a group across layers and speed not built)
+├── 🚧 F3: Editing — how a diagram changes (more combinations, moving a group across layers, IDs from the engine and speed not built)
 │   ├── ✅ F3.1: Operations [must have] — one named command per change
 │   ├── ✅ F3.2: Trying a change [magical] — see counts before writing
-│   ├── ✅ F3.3: IDs [must have] — the caller names every element
+│   ├── 🚧 F3.3: IDs [must have] — the caller names every element (IDs from the engine not built)
+│   │   └── ⬜ F3.3.1: IDs from the engine [must have · not urgent] — an object given no ID takes one the engine makes
 │   ├── ✅ F3.4: Refusals [must have] — a wrong operation is refused with facts
 │   ├── ✅ F3.5: Merging [better to have] — several nodes become one
 │   ├── ⬜ F3.6: More combinations of operations [better to have · normal] — one operation for a common edit

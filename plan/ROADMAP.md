@@ -208,7 +208,8 @@ Roadmap
 │   ├── ⬜ CP7.3: A tuned file form — the form settled before the release
 │   │   ├── ⬜ A tuned file form
 │   │   ├── ⬜ Blocks that never move
-│   │   └── ⬜ No default type in the file
+│   │   ├── ⬜ No default type in the file
+│   │   └── ⬜ IDs from the engine
 │   ├── ⬜ CP7.4: Documents to their guides
 │   │   └── ⬜ What the check of 2026-11-09 left
 │   └── ⬜ CP7.5: Clean up — the code after the engineering
@@ -1423,10 +1424,20 @@ The file form gets its last improvements before the first release, since after i
   - A file without those lines is read and drawn today, and the next write puts them back.
   - The fixture dispatch holds 32 such lines in its 541.
   - A group of the default type writes none already.
+- ⬜ IDs from the engine: An object takes the ID the agent gives with `--id` and otherwise one the engine makes, and no two objects share an ID.
+  - The owner chose it on 2026-11-12, so that one rule covers every object.
+  - `--set` with `--id` makes or changes that object, and running it twice changes nothing.
+  - `--set` without `--id` makes a new object each time, and the answer gives its ID.
+  - The engine makes the IDs of the blocks of marks · edges' labels · orders today: `api-top-left` · `x-z-label` · `a-order`.
+    - A node may take the same ID: `node --set api-top-left` and `node --set a-order` are written beside those blocks, and `check` answers `OK`.
+  - The help calls the text of `--label` its name in four flags, and the refusal `unknown-type` calls a type's ID its name.
+  - How the engine makes an ID and how a mark is named on the command line are designed first.
+  - Related: decision 141 "An object takes the agent's ID and otherwise one the engine makes".
 
 **Delivers:**
 
 - [F6.1.2: A tuned file form](../features/F6-output.md#f612-a-tuned-file-form)
+- [F3.3.1: IDs from the engine](../features/F3-editing.md#f331-ids-from-the-engine)
 
 **Exit criteria:**
 
