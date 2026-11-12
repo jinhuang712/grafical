@@ -81,10 +81,37 @@
   - Node's compile cache took `--help` from 154 ms to 85 ms, with no build step and no new dependency.
   - One bundled file took `--help` to 69 ms and `show` on the fixture dispatch from 161 ms to 75 ms, with the same output.
   - The cache writes files to the user's temporary folder, while a bundle needs a build step and a bundler.
+  - Building the schemas takes about 6 ms of a start, so building them only when a command needs them saves little.
 - created: 2026-11-12
 - found: checking how long a command takes to start, with the median of nine runs on one Mac, 2026-11-12.
 - next: the owner says which of the two the package takes when CP8.1: The npm package starts.
 - related: [T2: Speed](GOALS.md#t2-speed)
+
+### [P2][IDEA] An attribute of an object is declared once
+
+- description:
+  - A new sort of object takes about six files of its own and a line in about ten lists, as the decision on one file for each sort of object counts.
+  - One attribute is written out in many of them: the alignment of a label stands in 19 files of `src/`.
+  - `OWN_KEYS` in `src/model/objects/style.ts` declares an object's looks once, and six helpers read the schema · the file form · an operation's fields from it.
+  - The same table for every attribute would also give the flags and the tables of CLI.md and of the file's spec.
+  - It rewrites the fifteen files of `src/model/objects/`, and the type of an operation is inferred from them.
+- created: 2026-11-12
+- found: a review of the code, 2026-11-11 to 2026-11-12.
+- next: the owner says whether it comes before CP6.3: A tuned file form.
+- related: [133. Each part of the code keeps one file for each sort of object](../specs/decisions/133-each-part-of-the-code-keeps-one-file-for-each-sort-of-object.md)
+
+### [P2][IDEA] The model in memory holds objects as the file does
+
+- description:
+  - The file is a flat list of objects: a node names its layer, an order is a block of its own and so is an edge's label.
+  - In memory a node sits in its layer's list, a node placed by steps sits in a second list and an edge carries its label in five fields.
+  - The file calls its version `format` and the model calls it `grafical`.
+  - So reading a file builds the nested object back and writing takes it apart, with code for each sort of object.
+  - A table of objects by ID with the order of each region would be the file's form, and the nodes of each layer a view of it.
+- created: 2026-11-12
+- found: a review of the code, 2026-11-11 to 2026-11-12.
+- next: the owner says whether it goes with the item An attribute of an object is declared once.
+- related: [085. A diagram is objects with attributes and relations](../specs/decisions/085-a-diagram-is-objects-with-attributes-and-relations.md)
 
 ### [P2][DISCUSSION] How an agent comes to give a busy node its room
 
