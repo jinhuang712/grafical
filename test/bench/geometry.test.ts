@@ -86,7 +86,7 @@ describe('the separate geometry check (GOALS.md, "Mechanical defects")', () => {
       ["catalog-sync", catalogSync],
       ["catalog-sync-grouped", catalogSyncGrouped],
       ["dense", dense],
-      ["lanes-rows", lanesLayers],
+      ["lanes-layers", lanesLayers],
       ["lanes-columns", lanesColumns],
       ["dark", { ...catalogSyncGrouped, stylesheet: "dark" }],
       ["edge-looks", edgeLooks],
