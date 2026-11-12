@@ -12,7 +12,7 @@ import type { Rect, Scene, SceneText } from "../../src/scene.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import type { Measurer } from "../../src/text/types.ts";
 import { TEXT } from "../../src/theme/geometry.ts";
-import { THEMES } from "../../src/theme/themes.ts";
+import { PAINT, THEMES } from "../../src/theme/themes.ts";
 import { catalogSync, catalogSyncGrouped, nested } from "../fixtures/diagrams.ts";
 import { d10 } from "./stability.ts";
 
@@ -103,7 +103,7 @@ describe("a text in a cell", () => {
     expect(new Set(firsts).size).toBe(1);
     const svg = renderSvg(s);
     expect(svg).toContain('font-size="12"');
-    expect(svg).toContain('fill="#4b525c"');
+    expect(svg).toContain(`fill="${PAINT.text.text}"`);
     expect(svg).not.toContain(`rx="${TEXT.radius}"`);
   });
 

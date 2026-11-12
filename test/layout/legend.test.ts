@@ -18,6 +18,7 @@ import {
 import { renderSvg } from "../../src/render/svg.ts";
 import type { Rect, Scene } from "../../src/scene.ts";
 import { createStubMeasurer } from "../../src/text/stub.ts";
+import { PAINT } from "../../src/theme/themes.ts";
 import { catalogSyncGrouped } from "../fixtures/diagrams.ts";
 
 const m = createStubMeasurer();
@@ -428,8 +429,9 @@ describe("where the legend sits, how it runs and its frame", () => {
       if (place !== "beside-title")
         expect(framed.height).toBeGreaterThanOrEqual(bare.height + 24 - 4);
       const svg = renderSvg(framed);
-      expect(svg).toContain('rx="8" fill="#fafbfc" stroke="#e3e6ea"');
-      expect(renderSvg(bare)).not.toContain("#fafbfc");
+      const frame = `rx="8" fill="${PAINT.legend.fill}" stroke="${PAINT.legend.stroke}"`;
+      expect(svg).toContain(frame);
+      expect(renderSvg(bare)).not.toContain(frame);
     }
     // Beside the title the right side of the frame is at the right margin.
     const b = layout(set(withSub, "grid", "beside-title", true), m);
