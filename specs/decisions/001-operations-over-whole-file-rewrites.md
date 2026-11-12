@@ -8,11 +8,12 @@ An agent that changes a diagram by writing the whole file again changes parts no
 
 ## The choice
 
-Every change is a named operation: `node.set`, `edge.set`, `node.move`, `layer.remove`. grafical applies it to the diagram file. Agents never write the file directly. grafical validates the file on every load, and refuses a file that fails with the same errors an operation would get.
+Every change is a named operation, such as `node.set` or `layer.remove`, that grafical applies to the diagram file. Agents never write the file directly.
 
 ## Not chosen
 
-Agents writing the whole file. That is the one-shot pattern this project exists to replace. Each rewrite can change parts nobody asked about, and a weak model rewrites more than it should.
+- Agents writing the whole file.
+  - That is the one-shot pattern this project exists to replace.
 
 ## Consequences
 

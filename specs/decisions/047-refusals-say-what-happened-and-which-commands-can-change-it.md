@@ -13,10 +13,6 @@ grafical reports what happened and never teaches. A refusal gives the facts and 
 - **One block per problem**, with its kind · its code · its description · its source · its detail · its next.
 - **Three kinds.** An `ERROR` could not be read or applied, a `DEFECT` would draw wrong and a `WARNING` is written and states a measured condition.
 - **A description per code.** One fixed sentence says what happened and not what to do, and it is never made for the case at hand.
-- **The source** says what caused the problem: the command or `already in the file`.
-- **The detail** gives one fact per line, and carries what the agent needs to find the change itself.
-- **Next** names the commands that can change it and never IDs, values or options.
-- **`likely` is a value.** A word grafical does not know is answered with the word it most likely means, and never with a command line.
 - **The help states no rule for a refusal.** A second copy of what the block says goes stale, and it is a rule in words before any mistake.
 
 ## Not chosen

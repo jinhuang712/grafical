@@ -9,7 +9,6 @@ Decided on 2026-10-13 by the owner, asked whether two agents that state the same
 ## The choice
 
 - **The same file, the exact same picture.** This commitment stands as it is.
-  - The same diagram file and stylesheet give the same SVG bytes and PNG pixels on any machine.
 - **The same facts, mostly the same picture.** The file keeps the order of each layer's nodes as the agent stated it ("The agent states every order").
   - Two agents that add the same nodes at other places get another order in a layer. grafical does not reorder a diagram to one canonical form.
 

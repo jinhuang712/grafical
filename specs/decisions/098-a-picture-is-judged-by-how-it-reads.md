@@ -8,9 +8,7 @@ The goals rated a whole picture only by the owner's score, and counts stood in f
 
 ## The choice
 
-A picture is judged by how a reader reads it, on sixteen points. The owner's eye reads them to judge grafical, and an agent reads them for its own picture ("An agent checks its own picture against a list"). The points cover the truth of what it says, how fast it reads, how it is placed, how clean its edges are and what it leaves out. The checks of a route are among them, so one list judges the whole picture. Counts can show a fault and never show a picture good.
-
-The points bind the engine and the agent alike, since placement is the agent's and routing is the engine's.
+A picture is judged by how a reader reads it, on sixteen points. They cover the truth of what it says, how fast it reads, how it is placed, how clean its edges are and what it leaves out. The checks of a route are among them, so one list judges the whole picture. An agent reads the same points for its own picture ("An agent checks its own picture against a list").
 
 ## Not chosen
 

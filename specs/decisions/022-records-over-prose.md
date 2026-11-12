@@ -8,9 +8,6 @@ grafical had begun to judge and advise in prose: warnings that a diagram has too
 
 ## The choice
 
-- **What the diagram is:** `show` gives the facts of the file.
-- **How it is drawn:** a record of each node · each edge · the totals.
-  - The agent judges the drawing from numbers as well as by looking.
 - **What a change would do:** `--try` measures a command without writing it.
   - The agent decides what to try, and grafical measures.
 - **Counts carry no threshold and no advice.**
