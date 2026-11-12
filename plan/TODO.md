@@ -139,21 +139,6 @@
 - next: take it up once the item An attribute of an object is declared once ends, since that item is under way with every output kept the same.
 - related: [085. A diagram is objects with attributes and relations](../specs/decisions/085-a-diagram-is-objects-with-attributes-and-relations.md)
 
-### [P2][DISCUSSION] How an agent comes to give a busy node its room
-
-- description:
-  - A busy node gets its room from the agent, and no saved first draft shows an agent giving it.
-  - No warning names a busy node.
-  - A warning that names the node is planned since 2026-11-12, and a guide that teaches it is not agreed.
-  - The stance on how an agent learns ranks them: what the tool says and lets the agent inspect comes before a guide.
-  - Room stays in pixels, and no built-in style gives one node room.
-  - `compact` and `airy` are made for a whole diagram: marked on one node each adds room on every side, 24 px for `compact` too.
-- created: 2026-11-12
-- status: OPEN
-- found: the owner settling where the engine's work ends, 2026-11-12.
-- next: the owner says whether a built-in style gives one node room.
-- related: [134. A fact is the agent's and a coordinate is the engine's](../specs/decisions/134-a-fact-is-the-agent-s-and-a-coordinate-is-the-engine-s.md)
-
 ### [P2][DISCUSSION] Whether edges share a run only when every pair it implies is real
 
 - description: A run that two edges share implies an edge between every start and end it joins, and some of those pairs are not real edges. The rule proposed is that edges share a run only when every pair it implies is real. Whether such false edges count as a hard number is open too.

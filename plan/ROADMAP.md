@@ -928,6 +928,7 @@ An agent knows its picture from `show` and checks it against the list in `grafic
 
 - ⬜ Warnings for the faults a reader meets: A warning states each of the nine faults of 2026-11-12 that a measure can state.
   - The owner chose warnings as the first way an agent comes to a good composition, before the guides.
+  - The agent can already give a busy node room with a style it marks or with its margins, as the owner held on 2026-11-12.
   - Which measure states each fault is not designed, and some may have none.
   - Next: a candidate measure for each fault, tried on the owner's reference pictures once they are chosen.
 - ⬜ Everything in show: `show <id>` takes any object and gives what the picture shows of it and as much of the file as it can.
