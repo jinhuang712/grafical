@@ -263,6 +263,9 @@ Roadmap
     │   ├── ⬜ Sequence diagrams
     │   ├── ⬜ Pyramids
     │   ├── ⬜ Entity-relationship and class diagrams
+    │   ├── ⬜ Gantt charts
+    │   ├── ⬜ Mind maps
+    │   ├── ⬜ Overlapping sets
     │   └── ⬜ A name for a diagram's type
     ├── ⬜ CP10.2: Import
     │   ├── ⬜ Mermaid files
@@ -1708,6 +1711,9 @@ Diagrams with a layout of their own.
 - ⬜ Sequence diagrams: Messages in time order.
 - ⬜ Pyramids: Layers of a whole.
 - ⬜ Entity-relationship and class diagrams: Tables and classes.
+- ⬜ Gantt charts: Items on one axis of time, each placed and sized by its dates.
+- ⬜ Mind maps: Ideas that branch from a centre, with depth as the distance from it.
+- ⬜ Overlapping sets: Sets drawn so that what two of them share lies where they overlap.
 - ⬜ A name for a diagram's type: A diagram's optional type and a node's `type` share a word, and the first needs a name of its own.
 
 **Delivers:**
@@ -1715,6 +1721,9 @@ Diagrams with a layout of their own.
 - [F8.1: Sequence diagrams](../features/F8-diagram-types.md#f81-sequence-diagrams)
 - [F8.2: Pyramids](../features/F8-diagram-types.md#f82-pyramids)
 - [F8.3: Entity-relationship and class diagrams](../features/F8-diagram-types.md#f83-entity-relationship-and-class-diagrams)
+- [F8.4: Gantt charts](../features/F8-diagram-types.md#f84-gantt-charts)
+- [F8.5: Mind maps](../features/F8-diagram-types.md#f85-mind-maps)
+- [F8.6: Overlapping sets](../features/F8-diagram-types.md#f86-overlapping-sets)
 
 **Exit criteria:** none yet.
 

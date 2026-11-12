@@ -118,7 +118,10 @@ Features
 ├── ⬜ F8: Diagram types — diagrams with a layout of their own
 │   ├── ⬜ F8.1: Sequence diagrams [better to have · not urgent] — messages in time order
 │   ├── ⬜ F8.2: Pyramids [better to have · not urgent] — layers of a whole
-│   └── ⬜ F8.3: Entity-relationship and class diagrams [better to have · not urgent] — tables and classes
+│   ├── ⬜ F8.3: Entity-relationship and class diagrams [better to have · not urgent] — tables and classes
+│   ├── ⬜ F8.4: Gantt charts [better to have · not urgent] — items placed and sized by their dates
+│   ├── ⬜ F8.5: Mind maps [better to have · not urgent] — ideas that branch from a centre
+│   └── ⬜ F8.6: Overlapping sets [better to have · not urgent] — sets drawn with what they share
 ├── ⬜ F9: Import — a diagram started from an existing file
 │   ├── ⬜ F9.1: Mermaid files [better to have · not urgent] — start from a Mermaid file
 │   ├── ⬜ F9.2: draw.io files [better to have · not urgent] — start from a draw.io file
@@ -160,6 +163,5 @@ Features
 - **Docking to an edge or placement such as "beside" and "between":** columns and steps cover them, and a second way to say one thing is one more choice.
 - **Zones:** walls and groups cover them.
 - **Ports and end labels and tags:** they add choices with little gain for architecture diagrams, and a sublabel holds a port.
-- **Gantt charts, mind maps and overlapping sets:** they are not architecture diagrams, and the owner judged them invalid ([120. A feature is weighed by its class and not by a measure](specs/decisions/120-a-feature-is-weighed-by-its-class-and-not-by-a-measure.md)).
 - **Rules a diagram sets itself:** an agent reads its own picture through `show`, and the owner judged them invalid ([120. A feature is weighed by its class and not by a measure](specs/decisions/120-a-feature-is-weighed-by-its-class-and-not-by-a-measure.md)).
 - **Patterns as one operation for a common structure:** the help's examples teach the structures, and the idea lives on in [F3.6: More combinations of operations](features/F3-editing.md#f36-more-combinations-of-operations).
