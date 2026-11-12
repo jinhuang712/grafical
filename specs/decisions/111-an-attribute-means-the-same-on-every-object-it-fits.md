@@ -8,8 +8,8 @@ Once every attribute of a style could be set on the object itself, each object h
 
 ## The choice
 
-- `fill` · `border` · `border-width` are the inside and the outline of a node · a group · a lane · an edge's label.
-- `color` is the object's ink: the text of a node · of a group's title · of a lane's label · of an edge's label, and an edge's line.
+- `fill` · `border` · `border-width` are the inside and the outline of a node · a group · a lane · a layer that is drawn · an edge's label.
+- `color` is the object's ink: the text of a node · of a group's title · of a lane's label · of a layer's label · of an edge's label, and an edge's line.
   - A node's sublabel and a group's sublabel follow it, so light text reads on a dark fill.
 - A margin is room outside the object's own box on that side, added to what separates it from its neighbour there.
   - Every node and region takes all four sides.

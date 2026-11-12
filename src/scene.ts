@@ -93,6 +93,8 @@ export interface SceneBand {
   bar?: true;
   /** Drawn with a box's paint and a dark label, not the band's (specs/decisions, "A layer with no node as one bar"). */
   box?: true;
+  /** What the layer holds itself and what its styles set. Absent: the paint of its box or band alone. */
+  look?: Look;
   /** true: an edge runs through the place the agent stated for the bar's label, and the write is refused. */
   blocked?: true;
 }

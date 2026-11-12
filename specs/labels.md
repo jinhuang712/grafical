@@ -179,7 +179,7 @@ A sample is drawn as what it explains:
 |---|---|
 | a type of edge | a short edge with its arrowhead in the type's dash and color |
 | a width | a short edge of that width |
-| a style marked by a node, a group or a lane | a swatch in the style's fill and border |
+| a style marked by a node, a group, a lane or a layer | a swatch in the style's fill and border |
 | a style marked only by edges | a short edge in the style's color |
 | a type of node | the type's shape in its own fill and border |
 | a type of group | a small frame in the group's look with the type's dash |

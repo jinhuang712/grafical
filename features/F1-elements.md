@@ -29,7 +29,7 @@ F1: Elements
 │   ├── F1.3.5: Lanes both ways — a grid of lanes and phases
 │   ├── F1.3.6: Walls — space that edges cross only where allowed
 │   ├── F1.3.7: Notes — a short text on a node, an edge or a group
-│   ├── F1.3.8: Container looks — colors set on a group or a lane or in its styles
+│   ├── F1.3.8: Container looks — colors set on a group, a lane or a drawn layer or in its styles
 │   ├── F1.3.9: Dashed frames — a group drawn as a boundary
 │   └── F1.3.10: Group marks — a small mark on a group
 └── F1.4: Texts — words on the picture about no single object
@@ -568,17 +568,22 @@ A short text attached to a node, an edge or a group, to keep detail out of extra
 
 ### F1.3.8: Container looks
 
-A group or a lane takes its colors from itself or from the styles it marks, so that color tells one system from another.
+A group, a lane or a layer that is drawn takes its colors from itself or from the styles it marks, so that color tells one system from another.
 
 - **Commands:**
   - [`group`](../CLI.md#group)
   - [`lane`](../CLI.md#lane)
+  - [`layer`](../CLI.md#layer)
 
 - Colors and a border width set on the group or the lane itself beat every style it marks.
   - The text color is its label's, and a group's sublabel follows it.
 - `like` follows another of its sort by the same rules as a node's.
+- A layer draws them over its box's or its band's paint, as a bar and as a band alike.
+  - A gateway and a message bus in one picture may so differ in color.
+  - A layer that is not drawn holds them and shows nothing.
 
 - **Why:**
+  - [038. A layer with no node as one bar](../specs/decisions/038-a-layer-with-no-node-as-one-bar.md)
   - [109. Every attribute of a style may be set on the object itself](../specs/decisions/109-every-attribute-of-a-style-may-be-set-on-the-object-itself.md)
   - [092. `like` follows an object's look and nothing else](../specs/decisions/092-like-follows-an-object-s-look-and-nothing-else.md)
   - [111. An attribute means the same on every object it fits](../specs/decisions/111-an-attribute-means-the-same-on-every-object-it-fits.md)

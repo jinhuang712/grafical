@@ -55,7 +55,7 @@ describe("a style's attributes on the object itself", () => {
   });
 
   it("refuse what a noun does not draw as a usage error, and a value style --set refuses", () => {
-    const fill = run("layer", "--set", "l", "--fill", "#000000");
+    const fill = run("column", "--set", "c", "--fill", "#000000");
     expect(fill.code).toBe(2);
     expect(fill.out).toContain("unknown-option");
     expect(run("label", "--set", "x", "--margin-left", "8").code).toBe(2);

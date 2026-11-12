@@ -79,7 +79,16 @@ export const SIZE_KEYS = ["size", "width", "height"] as const;
  */
 export const OWN_KEYS = {
   diagram: ["marginTop", "marginRight", "marginBottom", "marginLeft", "rowGap", "columnGap"],
-  layer: ["marginTop", "marginRight", "marginBottom", "marginLeft"],
+  layer: [
+    "fill",
+    "border",
+    "borderWidth",
+    "color",
+    "marginTop",
+    "marginRight",
+    "marginBottom",
+    "marginLeft",
+  ],
   node: [
     "fill",
     "border",

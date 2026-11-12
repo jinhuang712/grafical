@@ -44,6 +44,7 @@ What changed in each release of `grafical`, from the side of the agent that draw
 - Any object may mark named styles, and where two say the same thing the later one in the file wins.
 - An object may also set any attribute of a style itself, and its own value beats its styles.
 - The built-in style `emphasis` makes any number of nodes stand out.
+- A bar or a band takes a fill, a border and a text color as a node does, so a gateway and a message bus may differ.
 - A color, a border or a margin means the same on every object: `color` is the text of a box and the line of an edge.
 - A margin is room outside an object's own box on any side, and the diagram sets the room between layers and between nodes as CSS does.
 - A legend says in the agent's words what the colors and the shapes of a picture mean.

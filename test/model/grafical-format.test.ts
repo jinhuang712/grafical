@@ -71,7 +71,7 @@ describe("the .grafical file", () => {
       { code: "unknown-field", field: "node", found: "colour" },
     ]);
     expect(
-      Array.isArray(parseGrafical(FILE.replace("<layer> a {\n", "<layer> a {\n  fill: #fff\n"))),
+      Array.isArray(parseGrafical(FILE.replace("<layer> a {\n", "<layer> a {\n  row-gap: 8\n"))),
     ).toBe(true);
   });
 

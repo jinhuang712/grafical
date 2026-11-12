@@ -18,7 +18,8 @@ The verbs work the same on every noun that takes them:
 - `-` gives a flag's attribute back its default, and a switch takes `on` or `off`.
 - `--style <styles>` marks styles in four forms: `a,b` marks exactly these · `+a` adds one · `-a` takes one away · `-` clears them.
 - Every flag of `style --set` such as `--fill` is also a flag of `--set` on each noun it fits, and a value set on the object beats its styles:
-  - `node` · `group` · `lane` · `label`: `--fill` · `--border` · `--border-width` · `--color`.
+  - `node` · `group` · `lane` · `layer` · `label`: `--fill` · `--border` · `--border-width` · `--color`.
+    - A layer draws them when it is drawn, as a bar or as a band.
   - `edge`: `--color`.
   - ⬜ `legend`: `--fill` · `--border` · `--border-width` · `--color`.
   - `text`: `--fill` · `--border` · `--border-width` · `--color`.

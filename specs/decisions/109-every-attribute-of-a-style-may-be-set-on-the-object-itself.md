@@ -9,7 +9,7 @@ A node's colors came with its type, which also sets its shape, so a "fixed" node
 ## The choice
 
 - Every attribute a style holds may also be set on an object it fits, with a flag of the same name ("An attribute means the same on every object it fits").
-  - That holds for a node · an edge · a group · a lane · a label · a badge · a text · a legend entry.
+  - That holds for a node · an edge · a group · a lane · a layer · a label · a badge · a text · a legend entry.
 - A look comes from the first of these that holds it: the object · its styles · what it follows with `like` · its type · the stylesheet.
 - `-` gives the attribute back to the styles.
 - Each way serves its own situation ("One shortest way for each situation"):

@@ -38,7 +38,7 @@ Features
 │   │   ├── ⬜ F1.3.5: Lanes both ways [better to have · not urgent] — a grid of lanes and phases
 │   │   ├── ✅ F1.3.6: Walls [better to have] — space that edges cross only where allowed
 │   │   ├── ✅ F1.3.7: Notes [better to have] — a short text on a node, an edge or a group
-│   │   ├── ✅ F1.3.8: Container looks [better to have] — colors set on a group or a lane or in its styles
+│   │   ├── ✅ F1.3.8: Container looks [better to have] — colors set on a group, a lane or a drawn layer or in its styles
 │   │   ├── ✅ F1.3.9: Dashed frames [better to have] — a group drawn as a boundary
 │   │   └── ⬜ F1.3.10: Group marks [better to have · normal] — a small mark on a group
 │   └── ✅ F1.4: Texts [better to have] — words on the picture about no single object
@@ -158,7 +158,6 @@ Features
 - **A layer reordered by the engine to tidy it:** the engine does not choose an order, and the agent compares orders with `--try` ([033. The agent states every order](specs/decisions/033-the-agent-states-every-order.md)).
 - **Docking to an edge or placement such as "beside" and "between":** columns and steps cover them, and a second way to say one thing is one more choice.
 - **Zones:** walls and groups cover them.
-- **A colored band or bar:** a group around the same nodes takes any color.
 - **Ports and end labels and tags:** they add choices with little gain for architecture diagrams, and a sublabel holds a port.
 - **Gantt charts, mind maps and overlapping sets:** they are not architecture diagrams, and the owner judged them invalid ([120. A feature is weighed by its class and not by a measure](specs/decisions/120-a-feature-is-weighed-by-its-class-and-not-by-a-measure.md)).
 - **Rules a diagram sets itself:** an agent reads its own picture through `show`, and the owner judged them invalid ([120. A feature is weighed by its class and not by a measure](specs/decisions/120-a-feature-is-weighed-by-its-class-and-not-by-a-measure.md)).

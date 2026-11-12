@@ -329,6 +329,7 @@ export function roundScene(s: Scene): Scene {
       ...(b.label === undefined ? {} : { label: roundText(b.label) }),
       ...(b.bar === true ? { bar: true as const } : {}),
       ...(b.box === true ? { box: true as const } : {}),
+      ...(b.look === undefined ? {} : { look: b.look }),
       ...(b.blocked === true ? { blocked: true as const } : {}),
     }));
   }

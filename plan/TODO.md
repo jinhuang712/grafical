@@ -32,19 +32,6 @@
   - [069. One name for each thing, and a name says what it is](../specs/decisions/069-one-name-for-each-thing-and-a-name-says-what-it-is.md)
   - [111. An attribute means the same on every object it fits](../specs/decisions/111-an-attribute-means-the-same-on-every-object-it-fits.md)
 
-### [P2][ISSUE] A style on a bar changes nothing and the write answers `WRITTEN`
-
-- description:
-  - `layer --set bus --style warm` answers `WRITTEN` with `CHANGED layer=bus fields=style`, where `warm` sets a fill · a border · a text color.
-  - The SVG holds the same bytes before and after, while the same style on a node changes it.
-  - The help of `style --set` says an option that does not apply is left out, and the answer names none that was.
-  - An agent that styles a bar is told that the bar changed.
-- created: 2026-11-12
-- status: OPEN
-- found: checking a review of the code against the engine, 2026-11-12.
-- next: the owner says whether a bar takes the looks of a style or the answer names what was left out.
-- related: [111. An attribute means the same on every object it fits](../specs/decisions/111-an-attribute-means-the-same-on-every-object-it-fits.md)
-
 ### [P2][ISSUE] A legend's sample differs from the edges it explains
 
 - description:

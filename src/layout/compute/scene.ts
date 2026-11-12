@@ -1,5 +1,7 @@
 import { segmentCrossesRect, segmentsOf } from "../../geometry.ts";
+import type { Diagram } from "../../model/objects/diagram.ts";
 import type { LabelAlign } from "../../model/objects/label.ts";
+import type { Layer } from "../../model/objects/layer.ts";
 import type { DiagramText } from "../../model/objects/text.ts";
 import type {
   PlacedText,
@@ -22,6 +24,21 @@ import { leftInset, markRects, nodeLines } from "../size.ts";
 import { lookOf } from "../space.ts";
 import { alignedIn, lineHeight, placeLine, placeLines } from "../text.ts";
 import type { frame } from "./frame.ts";
+
+/**
+ * How a drawn layer is painted. Its look is the agent's: without one, a bar is a box and a band a band. Over that
+ * paint lies what the layer's styles set and what it holds itself, as on a node (specs/decisions, "A layer with no
+ * node as one bar", "An attribute means the same on every object it fits").
+ */
+function drawnAs(
+  d: Diagram,
+  layer: Layer | undefined,
+  bar: boolean,
+): Pick<SceneBand, "box" | "look"> {
+  const box = (layer?.look ?? (bar ? "box" : "band")) === "box" ? { box: true as const } : {};
+  const look = lookOf(d, layer);
+  return look === undefined ? box : { ...box, look };
+}
 
 /** The scene's layers, groups, bands, lanes and headings. */
 export function regions(c: ReturnType<typeof frame>) {
@@ -173,9 +190,7 @@ export function regions(c: ReturnType<typeof frame>) {
   });
 
   const sceneBands: SceneBand[] = [...bandLayers].map(([i, b]): SceneBand => {
-    // A layer's look is the agent's; without one, a bar is a box and a band a band.
-    const box =
-      (d.layers[i]?.look ?? (b.bar ? "box" : "band")) === "box" ? { box: true as const } : {};
+    const box = drawnAs(d, d.layers[i], b.bar);
     if (b.bar) {
       const y0 = layerTops[i] ?? 0;
       const rect: Rect = {

@@ -11,7 +11,7 @@ A simple diagram should need no setting, and its common changes should come read
 - Every built-in stylesheet holds six styles named by hue: `red` · `amber` · `green` · `blue` · `purple` · `gray`.
   - They are the names a mark's colors take.
   - Each stylesheet draws them in colors that read on its own ground.
-- A node · a group · a lane · an edge · a label may mark them as any other style.
+- A node · a group · a lane · a layer · an edge · a label may mark them as any other style.
 - `emphasis` is one more built-in style, marked as any other and by any number of objects.
 
 ## Not chosen

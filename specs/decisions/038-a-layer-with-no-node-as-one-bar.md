@@ -11,6 +11,7 @@ Redrawing a dispatch diagram, the owner said "gateway becomes a horizontal long 
 - A layer with no node that is drawn is one bar across the content, with its name in it.
   - It is drawn when an edge ends at it or the agent gives it a look ("Layers unseen, groups as systems").
   - Its look is the agent's: a box's paint for a gateway that is a thing itself, or a band's.
+  - Its styles and its own `fill` · `border` · `border-width` · `color` lie over that paint, as on a node.
 - Edges meet it straight past their other ends, and the engine adds no node.
 - An edge that passes a bar says so, or the write is refused as `bar-crossed`.
   - A reader takes an edge drawn over a gateway for an edge through it.

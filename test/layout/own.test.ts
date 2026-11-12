@@ -91,11 +91,51 @@ describe("a look an object holds itself", () => {
     expect(errors[0]?.code).toBe("bad-value");
   });
 
-  it("is a field only where it means something: an edge has no inside, a layer no look", () => {
+  it("is a field only where it means something: an edge has no inside, a column no look", () => {
     expect(Array.isArray(parseOp({ op: "edge.set", ids: ["x-y"], fill: "#000000" }, 0))).toBe(true);
-    expect(Array.isArray(parseOp({ op: "layer.set", ids: ["a"], color: "#000000" }, 0))).toBe(true);
+    expect(Array.isArray(parseOp({ op: "column.set", ids: ["c"], color: "#000000" }, 0))).toBe(
+      true,
+    );
     const bad = parseOp({ op: "node.set", ids: ["x"], marginTop: "6" }, 0);
     expect(Array.isArray(bad) && bad[0]?.field).toBe("margin-top");
+  });
+
+  it('is drawn on a layer that is drawn, a bar as a band (specs/decisions, "A layer with no node as one bar")', () => {
+    const svg = (d: Diagram) => renderSvg(scene(d));
+    const bar = go(
+      BASE,
+      { op: "layer.set", ids: ["bus"], label: "events" },
+      { op: "edge.set", ids: ["y-bus"], from: "y", to: "bus" },
+    );
+    const plain = svg(bar);
+    const own = go(bar, {
+      op: "layer.set",
+      ids: ["bus"],
+      fill: "#101828",
+      border: "#aa0000",
+      borderWidth: "2",
+      color: "#ffffff",
+    });
+    const text = svg(own);
+    expect(text).not.toBe(plain);
+    expect(text).toMatch(/<rect class="bar" [^>]*fill="#101828" stroke="#aa0000" stroke-width="2"/);
+    expect(text).toMatch(/fill="#ffffff"[^>]*>events</);
+    // A style the bar marks draws the same, and the file holds what the layer holds itself.
+    const styled = go(
+      bar,
+      { op: "style.set", ids: ["dark"], fill: "#101828", border: "#aa0000", borderWidth: "2" },
+      { op: "style.set", ids: ["ink"], color: "#ffffff" },
+      { op: "layer.set", ids: ["bus"], style: "dark,ink" },
+    );
+    expect(svg(styled)).toBe(text);
+    expect(readDiagram(writeGrafical(own))).toEqual(own);
+    // A band, a layer with nodes that an edge ends at, takes the same looks.
+    const band = go(
+      BASE,
+      { op: "edge.set", ids: ["y-a"], from: "y", to: "a" },
+      { op: "layer.set", ids: ["a"], fill: "#eef4ff" },
+    );
+    expect(svg(band)).toMatch(/<rect [^>]*fill="#eef4ff"/);
   });
 
   it("means one thing on every object: fill, border and width the inside and outline, color the ink", () => {
