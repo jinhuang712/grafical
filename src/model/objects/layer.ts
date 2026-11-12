@@ -2,16 +2,25 @@
 // Its operations run in apply/layer.ts and its difference in diff/layer.ts.
 
 import { z } from "zod";
-import { nodeId, styleNames, text } from "../fields.ts";
-import { list, type Read, styles, take, value } from "../file/read.ts";
-import { block, marks, opt, ref } from "../file/write.ts";
-import { ID, many, one, PLACE, resettable, STYLE, TEXT } from "../words.ts";
+import {
+  attribute,
+  attributeFields,
+  attributeNames,
+  attributeWords,
+  copyAttributes,
+  type Held,
+  takeAttributes,
+  writeAttributes,
+} from "../attribute.ts";
+import { nodeId, text } from "../fields.ts";
+import { list, type Read, value } from "../file/read.ts";
+import { block, ref } from "../file/write.ts";
+import { ID, many, one, PLACE, resettable, TEXT } from "../words.ts";
 import type { Diagram } from "./diagram.ts";
 import { along, named } from "./label.ts";
 import type { DiagramNode } from "./node.ts";
 import { buildNode, nodeSchema, readNode } from "./node.ts";
-import type { Own } from "./style.ts";
-import { copyOwn, own, ownAttrs, ownFields, ownWords, takeOwn } from "./style.ts";
+import { ownTable, STYLE_MARKS } from "./style.ts";
 import { cellTexts } from "./text.ts";
 
 /**
@@ -21,18 +30,23 @@ import { cellTexts } from "./text.ts";
 export const LAYER_LOOKS = ["box", "band"] as const;
 export type LayerLook = (typeof LAYER_LOOKS)[number];
 
-export interface Layer extends Own<"layer"> {
+/** The layer's attributes after its id, its label and its label's place, in the order of its block (specs/decisions, "An attribute is declared once, and its order is its block's"). */
+const LAYER_FIELDS = {
+  /** The lane this layer lies in, when lanes run as layers (specs/decisions, "Lanes run one way"). */
+  lane: attribute({ value: nodeId, write: ref }),
+  /** How the layer is drawn; a layer with a look is drawn though no edge ends at it. Absent: the layer is drawn only once an edge ends at it, a box with no node in it and a band with nodes (specs/decisions, "A layer with no node as one bar", "Layers unseen, groups as systems"). */
+  look: attribute({ value: z.enum(LAYER_LOOKS) }),
+  ...ownTable("layer"),
+  /** The styles it marks (specs/decisions, "Styles set spacing as CSS does, and a later style wins"). */
+  style: STYLE_MARKS,
+};
+
+export interface Layer extends Held<typeof LAYER_FIELDS> {
   id: string;
   /** Where its label sits, from 0 to 1 along its head (specs/decisions, "A region's label sits at a fraction of a side"). */
   labelAt?: number;
   /** Its name, drawn only when the layer is drawn (specs/decisions, "Layers unseen, groups as systems"). */
   label?: string;
-  /** The lane this layer lies in, when lanes run as layers (specs/decisions, "Lanes run one way"). */
-  lane?: string;
-  /** How the layer is drawn; a layer with a look is drawn though no edge ends at it. Absent: the layer is drawn only once an edge ends at it, a box with no node in it and a band with nodes (specs/decisions, "A layer with no node as one bar", "Layers unseen, groups as systems"). */
-  look?: LayerLook;
-  /** The styles it marks (specs/decisions, "Styles set spacing as CSS does, and a later style wins"). */
-  style?: string[];
   /** Ordered: list order is the order within the layer. */
   nodes: DiagramNode[];
   /**
@@ -46,10 +60,7 @@ export const layerSchema = z.strictObject({
   id: nodeId,
   label: text.optional(),
   labelAt: z.number().min(0).max(1).optional(),
-  lane: nodeId.optional(),
-  look: z.enum(LAYER_LOOKS).optional(),
-  ...ownFields("layer"),
-  style: styleNames,
+  ...attributeFields(LAYER_FIELDS),
   nodes: z.array(nodeSchema).default([]),
   order: z.array(nodeId).optional(),
 });
@@ -59,13 +70,10 @@ export function buildLayer(l: z.output<typeof layerSchema>): Layer {
   const layer: Layer = {
     id: l.id,
     ...(l.label === undefined ? {} : { label: l.label }),
-    ...(l.lane === undefined ? {} : { lane: l.lane }),
-    ...(l.look === undefined ? {} : { look: l.look }),
     ...(l.labelAt === undefined ? {} : { labelAt: l.labelAt }),
     nodes: [],
   };
-  copyOwn("layer", l, layer);
-  if (l.style !== undefined) layer.style = [...l.style];
+  copyAttributes(LAYER_FIELDS, l, layer);
   layer.nodes = l.nodes.map(buildNode);
   if (l.order !== undefined) layer.order = [...l.order];
   return layer;
@@ -116,20 +124,13 @@ export function insertMember(d: Diagram, l: Layer, node: Layer["nodes"][number],
   if (cellTexts(d, l.id).length > 0) l.order = ids;
 }
 
-export const LAYER_ATTRS = ["lane", "look", "style", ...ownAttrs("layer")];
+export const LAYER_ATTRS = attributeNames(LAYER_FIELDS);
 
 /** The `<order>` blocks' attributes: the layers top to bottom, and the members of each layer across. */
 export const ORDER_ATTRS = ["of", "axis", "items"];
 
 export function writeLayers(d: Diagram): string[] {
-  return d.layers.map((l) =>
-    block("layer", l.id, [
-      ["lane", opt(l.lane)],
-      ["look", l.look],
-      ...own("layer", l),
-      ["style", marks(l.style)],
-    ]),
-  );
+  return d.layers.map((l) => block("layer", l.id, writeAttributes(LAYER_FIELDS, l)));
 }
 
 /** The order of the layers, then the order of each layer's members. */
@@ -180,9 +181,7 @@ export function readLayers(
     const b = layerBlocks.get(id);
     const o: Record<string, unknown> = { id };
     if (b !== undefined) {
-      take(b, { lane: "lane", look: "look" }, o);
-      takeOwn(b, "layer", o);
-      styles(b, o);
+      takeAttributes(b, LAYER_FIELDS, o);
     }
     named(r, id, o);
     along(r, id, o);
@@ -225,10 +224,7 @@ export function badOrder(r: Read, orders: Map<string, string[]>): number | undef
 export const LAYER_OPS = {
   "layer.set": many(ID, {
     label: resettable(text),
-    look: resettable(z.enum(LAYER_LOOKS)),
-    lane: resettable(nodeId),
-    style: STYLE,
-    ...ownWords("layer"),
+    ...attributeWords(LAYER_FIELDS),
     ...PLACE,
   }),
   "layer.move": many(ID, PLACE),
