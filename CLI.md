@@ -443,6 +443,7 @@ A mark is named by its node and slot, such as `api:top-left`.
 
 - ⬜ `--set` with a `<set>:<name>` mark.
 - ⬜ `--shape` takes `round` · `box` in place of `rounded` · `square`.
+- ⬜ `--fill` · `--color` in place of `--bg` · `--fg`.
 
 **Called by:** both
 

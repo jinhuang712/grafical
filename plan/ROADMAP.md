@@ -1257,6 +1257,7 @@ Every object and every label takes a look of its own.
   - The number sits optically centred, and tabular figures cannot do it since resvg ignores them.
   - A badge of two digits is wider, so the label beside it makes room.
   - A mark's `square` and `rounded` become `box` and `round`.
+  - A mark's `--bg` and `--fg` become `--fill` and `--color`, as the owner chose on 2026-11-12.
   - The colored back of a text mark is called a plate in the help as in the documents.
   - Related: decision 039 "Step badges ride the edge" · decision 111 "An attribute means the same on every object it fits".
 - ⬜ Looks of a legend entry: A legend entry takes a fill, a border and a color of its own.

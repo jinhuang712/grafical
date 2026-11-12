@@ -11,6 +11,7 @@ Once every attribute of a style could be set on the object itself, each object h
 - `fill` · `border` · `border-width` are the inside and the outline of a node · a group · a lane · a layer that is drawn · an edge's label.
 - `color` is the object's ink: the text of a node · of a group's title · of a lane's label · of a layer's label · of an edge's label, and an edge's line.
   - A node's sublabel and a group's sublabel follow it, so light text reads on a dark fill.
+- A text mark takes `fill` and `border` for its plate and `color` for its text in place of `bg` and `fg`, as the owner chose on 2026-11-12.
 - A margin is room outside the object's own box on that side, added to what separates it from its neighbour there.
   - Every node and region takes all four sides.
   - The side of the canvas is a neighbour, and so is the header of lanes that run as layers.
@@ -30,7 +31,7 @@ Once every attribute of a style could be set on the object itself, each object h
   - Those sides would be exceptions of their own.
 - A sublabel that keeps its type's grey.
   - It cannot be read on a dark fill.
-- A mark's own words for its shapes, `square` and `rounded`.
+- A mark's own words for its shapes and its colors: `square` · `rounded` · `bg` · `fg`.
   - An agent would learn which object takes which word.
 - A word such as `none` for a border's color.
   - It adds a value to every color where a width already says it.
