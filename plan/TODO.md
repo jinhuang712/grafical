@@ -34,6 +34,31 @@
   - [038. A layer with no node as one bar](../specs/decisions/038-a-layer-with-no-node-as-one-bar.md)
   - [030. Notes as callouts or footnotes](../specs/decisions/030-notes-as-callouts-or-footnotes.md)
 
+### [P2][ISSUE] A diagram cannot be without a title
+
+- description:
+  - The owner said on 2026-11-12 that a diagram's title is to be optional.
+  - Today a file's `<diagram>` block must hold a `title`, and `diagram --set` makes a file only with `--title`.
+  - The layout seats the title at the top and the legend beside it, and the SVG takes its name from it.
+  - What stands at the top with no title, where the legend sits then and which command makes the file are not designed.
+- created: 2026-11-12
+- status: OPEN
+- found: the owner reading how the diagram's attributes are declared, 2026-11-12.
+- next: the design of a diagram with no title goes to the owner with its options.
+- related: [139. An attribute is declared once, and its order is its block's](../specs/decisions/139-an-attribute-is-declared-once-and-its-order-is-its-block-s.md)
+
+### [P2][ISSUE] The name `format` does not say that it is the file form's version
+
+- description:
+  - A file's first line of its `<diagram>` block is `format: 1`, the version of the file's form, which lets a `grafical` refuse a file written by a newer one.
+  - The owner could not tell from the name what it is, on 2026-11-12.
+  - The model holds the same number as `grafical`, a second name for one thing.
+- created: 2026-11-12
+- status: OPEN
+- found: the owner reading how the diagram's attributes are declared, 2026-11-12.
+- next: the owner picks the name, such as `format-version`, before the first release fixes it.
+- related: [069. One name for each thing, and a name says what it is](../specs/decisions/069-one-name-for-each-thing-and-a-name-says-what-it-is.md)
+
 ### [P2][ISSUE] A mark names its colors `--bg` and `--fg` where every other object says `--fill` and `--color`
 
 - description:
@@ -199,7 +224,7 @@
 - found: a review of the code, 2026-11-11 to 2026-11-12.
 - next:
   - The other sorts follow one by one: first the table with every output the same, then one order and one word for a default, which the owner sees as a list.
-  - The owner says whether the help's list of flags and the line of `show` follow the block's order too.
+  - The help's list of flags and the line of `show` follow the block's order too, as the owner said on 2026-11-12, once the table gives them.
 - related:
   - [139. An attribute is declared once, and its order is its block's](../specs/decisions/139-an-attribute-is-declared-once-and-its-order-is-its-block-s.md)
   - [133. One file for each sort of object in every part of the code](../specs/decisions/133-one-file-for-each-sort-of-object-in-every-part-of-the-code.md)

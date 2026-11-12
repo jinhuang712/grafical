@@ -35,7 +35,19 @@ describe("file validation", () => {
   it("rejects an unknown sizing", () => {
     const [e] = errorsOf(`${head}sizing: tight\n`);
     expect(e).toMatchObject({ code: "bad-value", field: "sizing", found: "tight" });
-    expect(e?.facts?.allowed).toEqual(["auto", "fixed"]);
+    expect(e?.facts?.allowed).toEqual(["fixed"]);
+  });
+
+  it("rejects a default written in the diagram's block, which the file leaves out", () => {
+    for (const [line, field] of [
+      ["sizing: auto", "sizing"],
+      ["lines: square", "lines"],
+      ["legendRun: grid", "legendRun"],
+      ["legendPlace: beside-title", "legendPlace"],
+    ] as const) {
+      const [e] = errorsOf(`${head}${line}\n`);
+      expect(e, line).toMatchObject({ code: "bad-value", field });
+    }
   });
 
   it("rejects a bad id", () => {

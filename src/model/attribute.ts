@@ -21,7 +21,7 @@ export interface Attribute<
   V extends z.ZodType = z.ZodType,
   F extends Record<string, Words> | undefined = undefined,
 > {
-  /** The value the model and the file hold. */
+  /** The value the model and the file hold, which leaves the default out: a file that holds a default is refused. */
   value: V;
   /** The words its flag takes. Absent: the value's own, and `-` resets it. */
   words?: Words;
@@ -46,10 +46,8 @@ export const attribute = <
 // biome-ignore lint/suspicious/noExplicitAny: a table holds attributes of any value, and `Attribute<z.ZodType>` would refuse a narrower writer.
 type Table = Record<string, Attribute<any, any>>;
 
-/** What an object holds of a table's attributes: each is there or absent, and never there as nothing. */
-export type Held<T extends Table> = {
-  -readonly [K in keyof T]?: Exclude<z.output<T[K]["value"]>, undefined>;
-};
+/** What an object holds of a table's attributes. */
+export type Held<T extends Table> = { -readonly [K in keyof T]?: z.output<T[K]["value"]> };
 
 /** The flags of a table: one under each attribute's name, or the flags an attribute names itself. */
 type Flags<T extends Table> = {

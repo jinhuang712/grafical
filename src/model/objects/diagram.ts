@@ -103,14 +103,8 @@ export const DIAGRAM_FIELDS = {
     words: resettable(z.enum(["on", "off"])),
     write: () => "true",
   }),
-  /**
-   * "fixed": a node with no size is a medium box, whatever its text. Absent: auto (specs/decisions, "Nodes sized to
-   * their text"). A file may say `auto`, which the model holds as absent.
-   */
-  sizing: attribute({
-    value: z.enum(SIZINGS).transform((v) => (v === "fixed" ? v : undefined)),
-    words: resettable(z.enum(SIZINGS)),
-  }),
+  /** "fixed": a node with no size is a medium box, whatever its text. Absent: auto (specs/decisions, "Nodes sized to their text"). */
+  sizing: attribute({ value: z.enum(["fixed"]), words: resettable(z.enum(SIZINGS)) }),
 };
 
 export type DiagramTitle = NonNullable<Diagram["titleAt"]>;

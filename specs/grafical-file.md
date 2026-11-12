@@ -154,13 +154,15 @@ The root has no ID, and a file has exactly one.
 | `caption` | text |
 | `stylesheet` | text, a built-in stylesheet or the path of a stylesheet |
 | `style` | styles |
-| `lines` | `square` or `round` |
+| `lines` | `round` |
 | `title-at` | a fraction from 0 to 1 |
 | `title-side` | `top` or `bottom` |
 | `legend-run` | `across` or `down` |
 | `legend-place` | `under-title` or `under-picture` |
 | `legend-frame` | `true` |
-| `sizing` | `auto` or `fixed` |
+| `sizing` | `fixed` |
+
+A default is left out here as everywhere, and a file that holds one is refused: `square` lines, `auto` sizing, a legend that runs as a `grid` or sits `beside-title`.
 
 ### `<type>`
 
