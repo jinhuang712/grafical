@@ -21,4 +21,4 @@ The writer places each label's text itself, one font at a time, because resvg-js
 
 ## Consequences
 
-grafical maintains its own SVG writer, and every label is written as runs that each use one font.
+`grafical` maintains its own SVG writer, and every label is written as runs that each use one font.

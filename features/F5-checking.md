@@ -42,7 +42,7 @@ The agent's view of a diagram, in place of reading the file.
 - **Design:**
   - [8. Answers are data a script can read](../DESIGNS.md#8-answers-are-data-a-script-can-read)
   - [12. The command line comes first, and it holds all an agent needs](../DESIGNS.md#12-the-command-line-comes-first-and-it-holds-all-an-agent-needs)
-- **How it works:** [How grafical answers](../specs/answers.md)
+- **How it works:** [How `grafical` answers](../specs/answers.md)
 - **Why:**
   - [043. Help for the tool, guides for best practice](../specs/decisions/043-help-for-the-tool-guides-for-best-practice.md)
   - [022. Records over prose](../specs/decisions/022-records-over-prose.md)
@@ -71,7 +71,7 @@ The agent's view of a diagram, in place of reading the file.
 
 ## F5.2: Counts
 
-After `check` and `render`, grafical prints the drawing's counts, such as crossings, bends and the canvas's size. They are facts, with no threshold and no advice: what they mean is the agent's to judge.
+After `check` and `render`, `grafical` prints the drawing's counts, such as crossings, bends and the canvas's size. They are facts, with no threshold and no advice: what they mean is the agent's to judge.
 
 - **Commands:** [Output formats](../CLI.md#output-formats)
 
@@ -191,7 +191,7 @@ A write prints a warning block for each measured condition the picture now holds
 
 ## F5.5: A clearer command line
 
-What grafical prints, the state of a diagram and the live viewer read at a glance, for an agent and for the person who watches.
+What `grafical` prints, the state of a diagram and the live viewer read at a glance, for an agent and for the person who watches.
 
 - How each answer and view gets clearer is not designed yet.
 

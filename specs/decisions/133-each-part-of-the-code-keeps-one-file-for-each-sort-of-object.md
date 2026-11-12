@@ -4,7 +4,7 @@ Decided: 2026-11-11
 
 ## The problem
 
-Adding texts touched 27 files, since what grafical knows about one sort of object lay spread across large files of every part: its fields, its check, its file form, its operations, its diff, how it is drawn and how the command line names it. A clean-up whose only aim is code that is easy to keep and to extend needs each sort of object in one place within each part.
+Adding texts touched 27 files, since what `grafical` knows about one sort of object lay spread across large files of every part: its fields, its check, its file form, its operations, its diff, how it is drawn and how the command line names it. A clean-up whose only aim is code that is easy to keep and to extend needs each sort of object in one place within each part.
 
 ## The choice
 

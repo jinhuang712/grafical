@@ -4,7 +4,7 @@ Decided: 2026-10-11
 
 ## The problem
 
-A diagram's changes must be reviewable and undoable, without grafical keeping a history of its own.
+A diagram's changes must be reviewable and undoable, without `grafical` keeping a history of its own.
 
 ## The choice
 

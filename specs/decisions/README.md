@@ -1,12 +1,12 @@
 # Decisions
 
-The forks grafical took: what was chosen, what was not, and why. One decision is one file, and a decision keeps its number for as long as it is in force. Code and documents cite a decision by its title, such as `specs/decisions, "Our own gap router"`, and `test/docs/citations.test.ts` checks that the title exists. The commitments the whole design must meet are in `DESIGNS.md`.
+The forks `grafical` took: what was chosen, what was not, and why. One decision is one file, and a decision keeps its number for as long as it is in force. Code and documents cite a decision by its title, such as `specs/decisions, "Our own gap router"`, and `test/docs/citations.test.ts` checks that the title exists. The commitments the whole design must meet are in `DESIGNS.md`.
 
 Only decisions in force are kept, and git keeps the rest. A decision that another one takes in is deleted, so the numbers have gaps.
 
-## What grafical is for
+## What `grafical` is for
 
-- [135. grafical draws structure and workings and never a likeness](135-grafical-draws-structure-and-workings-and-never-a-likeness.md) (2026-11-12)
+- [135. `grafical` draws structure and workings and never a likeness](135-grafical-draws-structure-and-workings-and-never-a-likeness.md) (2026-11-12)
 - [136. A picture's floor and ceiling come before its cost](136-a-picture-s-floor-and-ceiling-come-before-its-cost.md) (2026-11-12)
 - [053. Success rests on cost, time, model gap and copying](053-success-rests-on-cost-time-model-gap-and-copying.md) (2026-11-05)
 - [098. A picture is judged by how it reads](098-a-picture-is-judged-by-how-it-reads.md) (2026-11-08)

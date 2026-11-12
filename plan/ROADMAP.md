@@ -283,7 +283,7 @@ Roadmap
 
 **Status:** ✅ (2026-10-11 to 2026-11-09)
 
-What an agent needs to draw with grafical alone. Most of it was built before the goals were written down on 2026-10-15, so only some of its parts end on a goal.
+What an agent needs to draw with `grafical` alone. Most of it was built before the goals were written down on 2026-10-15, so only some of its parts end on a goal.
 
 **Exit criteria:**
 
@@ -382,7 +382,7 @@ Every reply is records or a block that names the commands that can change it.
 
 **Tasks:**
 
-- ✅ The help: The help teaches the agent grafical.
+- ✅ The help: The help teaches the agent `grafical`.
 - ✅ The help as the reference: The help holds everything the tool does, and `grafical guide` holds only best practice.
 - ✅ Records: Records replace prose in every reply.
 - ✅ Every order stated: The agent states every order and the engine picks no slot.
@@ -447,12 +447,12 @@ A diagram is objects with types and styles, in a form of its own, before the fir
 **Tasks:**
 
 - ✅ Design the model and its form: The owner designed them on 2026-11-06.
-- ✅ Build the model: grafical reads and writes the form · styles · types · `like`.
+- ✅ Build the model: `grafical` reads and writes the form · styles · types · `like`.
 - ✅ Stylesheets as .grafical files: The built-in stylesheets are `.grafical` files that `grafical library` lists (2026-11-09).
   - A stylesheet of one's own starts from one, and no value of a look is written in the code.
 - ✅ The colon after an attribute: The owner kept it on 2026-11-09, since only a change to what the file already holds must come before the release.
 - ✅ The README's pictures in the file form: Both pictures are drawn from `.grafical` files (2026-11-09).
-- ✅ No YAML diagram: grafical reads and writes a diagram only in the file form (2026-11-09).
+- ✅ No YAML diagram: `grafical` reads and writes a diagram only in the file form (2026-11-09).
   - Every alias kept for old saved runs went, and `bench diff` lays out the fixtures and the fuzz seeds.
 
 **Delivers:**
@@ -847,7 +847,7 @@ The engine was rebuilt toward a hand-drawn target that judges scored 57 of 60, a
 
 **Status:** 🟨 (since 2026-10-30)
 
-The engine draws clean edges and labels for the places the agent gives. Drawing reference diagrams with grafical's own commands showed where a picture still looks wrong though no check fails, and the owner's notes on each round's pictures decide what comes next.
+The engine draws clean edges and labels for the places the agent gives. Drawing reference diagrams with `grafical`'s own commands showed where a picture still looks wrong though no check fails, and the owner's notes on each round's pictures decide what comes next.
 
 **Tasks:**
 
@@ -964,7 +964,7 @@ The agent fixes a picture by placing nodes, so a move costs one command and show
   - Placement alone took `same-layer-pair` · `swapped-pair` · `crowded-gutter` · `ladder` to no crossing with no change to the router.
   - A Haiku session spent its fixes on the order of a layer and could not state the whole order at once.
   - Swap · spacing · order take many nodes in one command and never pair by pair.
-  - Next: redraw `pair-both-ways` · `ladder` · `two-layers-skip` with grafical's own commands, and draw as a target only what the commands cannot reach.
+  - Next: redraw `pair-both-ways` · `ladder` · `two-layers-skip` with `grafical`'s own commands, and draw as a target only what the commands cannot reach.
   - The owner judged on 2026-11-11 that the earlier drawings of these cases by the engine and by hand all read badly.
   - Evidence: `plan/evidence/ladder-options.png` · `plan/evidence/two-layers-skip-outside.png`.
   - Related: decision 033 "The agent states every order".
@@ -1055,7 +1055,7 @@ Every object and every label takes a look of its own.
 - ⬜ Bold and monospace: Part of a label may be bold or monospace.
   - The owner wanted it in CP2: Drawing more or CP3: Layout, and it sits here with the rest of a label's look.
 - ⬜ Looks for every label: The label of a node · a group · a lane marks a style as an edge's label does.
-- ⬜ Every look in a style: `<style>` holds fill · border · border-width · color · weight, and grows to every look grafical draws.
+- ⬜ Every look in a style: `<style>` holds fill · border · border-width · color · weight, and grows to every look `grafical` draws.
 - ⬜ Colors by hue: Every built-in stylesheet holds `red` · `amber` · `green` · `blue` · `purple` · `gray`, each drawn to read on its own ground.
   - Next: show the owner each hue on each built-in stylesheet in a picture before its values are kept.
   - Related: decision 110 "Built-in styles name colors by hue, and each stylesheet draws them its own way".
@@ -1101,7 +1101,7 @@ More shapes for a node, marks taken by name and a dashed line between columns.
 **Tasks:**
 
 - ⬜ Marks by name: A mark can be taken by name.
-- ⬜ More shapes: Shapes past the eight grafical draws such as a parallelogram, a trapezoid and a circle.
+- ⬜ More shapes: Shapes past the eight `grafical` draws such as a parallelogram, a trapezoid and a circle.
   - Which of them come is chosen when the work is planned.
 - ⬜ Column dividers: A dashed line between neighbouring columns, as an aid to the eye.
   - The owner asked for it on 2026-11-11, after comparing four ways to tie a column's heading to its column.
@@ -1216,7 +1216,7 @@ Once the work of CP5: Knowing the picture is done, its code is made easy to keep
 
 **Status:** ⬜
 
-grafical answers fast, prints clearly and settles its file form before the release. Everything here is better to have and normal.
+`grafical` answers fast, prints clearly and settles its file form before the release. Everything here is better to have and normal.
 
 **Exit criteria:**
 
@@ -1231,7 +1231,7 @@ grafical answers fast, prints clearly and settles its file form before the relea
 
 **Status:** ⬜
 
-Every operation and every command answers fast enough that an agent never waits on grafical.
+Every operation and every command answers fast enough that an agent never waits on `grafical`.
 
 **Tasks:**
 
@@ -1252,7 +1252,7 @@ Every operation and every command answers fast enough that an agent never waits 
 
 **Status:** ⬜
 
-What grafical prints, the state of a diagram and the live viewer read at a glance.
+What `grafical` prints, the state of a diagram and the live viewer read at a glance.
 
 **Tasks:**
 
@@ -1355,7 +1355,7 @@ The first full benchmark round, and its rerun after the edge work (`bench/result
 
 **Status:** 🟨
 
-The refusals of the private reference brief were mostly `title-blocked`. Haiku spends more with grafical than drawing directly: on 2026-10-18 its first draft took 36.3 s against 27.8 s, 42.2k fresh tokens against 21.3k and $0.015 against $0.008. The owner wants grafical to win these, so grafical gets cheaper until it does.
+The refusals of the private reference brief were mostly `title-blocked`. Haiku spends more with `grafical` than drawing directly: on 2026-10-18 its first draft took 36.3 s against 27.8 s, 42.2k fresh tokens against 21.3k and $0.015 against $0.008. The owner wants `grafical` to win these, so `grafical` gets cheaper until it does.
 
 **Tasks:**
 
@@ -1392,7 +1392,7 @@ The refusals of the private reference brief were mostly `title-blocked`. Haiku s
 
 **Status:** ⬜
 
-An agent given someone else's picture redraws it with grafical, and the result looks better.
+An agent given someone else's picture redraws it with `grafical`, and the result looks better.
 
 **Tasks:**
 
@@ -1414,7 +1414,7 @@ An agent given someone else's picture redraws it with grafical, and the result l
 
 **Status:** 🟨
 
-The MVP bar says whether grafical succeeds. The owner set it on 2026-10-13, changed it on 2026-11-05 and alone changes it. An agent uses only the command line and its help and draws with zero mechanical defects. The goals below pass in one round that includes the private reference brief, with Haiku holding the floor and a strong model reaching for the top, and the round has no engine-owned defect. It was not met on 2026-10-18: in round `p1g` [C2: Time](GOALS.md#c2-time) and [C5: Cost](GOALS.md#c5-cost) were not met and one draft had an engine-owned defect.
+The MVP bar says whether `grafical` succeeds. The owner set it on 2026-10-13, changed it on 2026-11-05 and alone changes it. An agent uses only the command line and its help and draws with zero mechanical defects. The goals below pass in one round that includes the private reference brief, with Haiku holding the floor and a strong model reaching for the top, and the round has no engine-owned defect. It was not met on 2026-10-18: in round `p1g` [C2: Time](GOALS.md#c2-time) and [C5: Cost](GOALS.md#c5-cost) were not met and one draft had an engine-owned defect.
 
 A round with the owner's approval of its cost first. The owner's budget for stage 1 is $20, mostly on Haiku. Opus runs only for the baselines, the gap between models and the copied pictures, and both get the same prompt, word for word. The private reference brief's runs stay on the owner's machine, and only numbers are committed.
 
@@ -1526,7 +1526,7 @@ Publish `grafical` on npm once [CP7.4: The MVP bar](#cp74-the-mvp-bar) is met. A
 
 **Status:** ⬜
 
-grafical installed from npm.
+`grafical` installed from npm.
 
 **Tasks:**
 
@@ -1535,7 +1535,7 @@ grafical installed from npm.
 - ⬜ Credit Twemoji: CC-BY 4.0 asks for attribution of its graphics and `LICENSE` does not name it.
 - ⬜ Publish 0.1.0: The first version on npm.
 - ⬜ Install from npm: The install steps use npm in place of a clone.
-- ⬜ A skill for agents: An agent that has grafical finds it and knows when a picture calls for it.
+- ⬜ A skill for agents: An agent that has `grafical` finds it and knows when a picture calls for it.
 
 **Delivers:**
 
@@ -1662,7 +1662,7 @@ Outputs past SVG and PNG that the owner wants.
 
 - ⬜ An HTML export: A diagram exported as HTML.
   - The owner wants it.
-- ⬜ An SVG a model can tune: An exported SVG with IDs and groups that a model may tune by the pixel after grafical stops.
+- ⬜ An SVG a model can tune: An exported SVG with IDs and groups that a model may tune by the pixel after `grafical` stops.
   - `render --svg` writes no ID on any element and no group, so a model cannot tell one path from another.
   - Its text names the font `Inter`, so another machine may draw it differently.
   - A tuned SVG is lost at the next `render`, since the file stores no position.

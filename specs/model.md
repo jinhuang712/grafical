@@ -23,7 +23,7 @@ lay out and check the picture ── a defect the agent owns refuses the write
 write the file: a temporary file, then a rename
 ```
 
-Loading reads a `.grafical` file in its own form, and nothing else, and validates it against the schema. It then reads the files of the marks, the stylesheet the diagram names and the weight levels that stylesheet knows. A file that fails any of these is refused as a whole, with `already in the file` as its source, so that grafical never draws from a file it read only in part. A file that cannot be found or read is refused with the command as its source.
+Loading reads a `.grafical` file in its own form, and nothing else, and validates it against the schema. It then reads the files of the marks, the stylesheet the diagram names and the weight levels that stylesheet knows. A file that fails any of these is refused as a whole, with `already in the file` as its source, so that `grafical` never draws from a file it read only in part. A file that cannot be found or read is refused with the command as its source.
 
 The operation works on a copy of the loaded diagram, so a refused write leaves nothing changed. It either returns errors or changes the copy. After it, walls forget the nodes, groups and edges it removed, a wall left with an empty side goes, and notes go with their targets. Then each layer is put in lane order and then in column order.
 

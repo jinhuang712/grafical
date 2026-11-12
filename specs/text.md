@@ -1,6 +1,6 @@
 # The text measurer
 
-The text measurer tells the layout how much room each piece of text takes and whether a node's text fits. It measures from four font files that ship with grafical and never from the system, so the same text has the same size on any machine. It lives in `src/text/`.
+The text measurer tells the layout how much room each piece of text takes and whether a node's text fits. It measures from four font files that ship with `grafical` and never from the system, so the same text has the same size on any machine. It lives in `src/text/`.
 
 ```text
 label text ──> break points ──> greedy wrap ──> lines, each with its width and height
@@ -10,7 +10,7 @@ label text ──> break points ──> greedy wrap ──> lines, each with its
 
 ## Fonts
 
-grafical ships four font files: Inter for Latin text and Noto Sans SC for Chinese text, each in Regular (400) and SemiBold (600). The Noto files are a subset of the Chinese font, as decision [006: Bundled fonts](decisions/006-bundled-fonts.md) records.
+`grafical` ships four font files: Inter for Latin text and Noto Sans SC for Chinese text, each in Regular (400) and SemiBold (600). The Noto files are a subset of the Chinese font, as decision [006: Bundled fonts](decisions/006-bundled-fonts.md) records.
 
 Each character is measured in Inter when Inter has a glyph for it, and in Noto Sans SC otherwise. A character neither font can draw is still measured and drawn in Noto, and the checker reports it as `missing-glyph` with the characters. Characters that shape to nothing, such as zero-width ones, do not count.
 

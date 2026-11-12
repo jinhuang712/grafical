@@ -55,7 +55,7 @@ export const SIZINGS = ["auto", "fixed"] as const;
 export type Sizing = (typeof SIZINGS)[number];
 
 export interface Diagram extends Own<"diagram"> {
-  /** The format version (DESIGNS.md, "What grafical cannot fully read, it refuses"). */
+  /** The format version (DESIGNS.md, "What `grafical` cannot fully read, it refuses"). */
   grafical: number;
   title: string;
   /** One sentence under the title (specs/decisions, "Curation stays with the agent"). */
@@ -189,7 +189,7 @@ export function checkStylesheet(d: Diagram, index: number): OpError[] {
   return errors;
 }
 
-/** The attributes the diagram's block may hold: anything else is refused (DESIGNS.md, "What grafical cannot fully read, it refuses"). */
+/** The attributes the diagram's block may hold: anything else is refused (DESIGNS.md, "What `grafical` cannot fully read, it refuses"). */
 export const DIAGRAM_ATTRS = [
   "format",
   "title",

@@ -111,7 +111,7 @@
 
 ### [P2][DISCUSSION] Whether symmetry and even space fit the stance on taste
 
-- description: The goal A picture reads at a glance asks the owner to read symmetry and even space from a picture. PHILOSOPHY holds that no score settles a picture for everyone and that grafical does not supply the taste. Whether a small model can see these faults is not measured.
+- description: The goal A picture reads at a glance asks the owner to read symmetry and even space from a picture. PHILOSOPHY holds that no score settles a picture for everyone and that `grafical` does not supply the taste. Whether a small model can see these faults is not measured.
 - created: 2026-11-11
 - status: HALT
 - found: writing the sixteen points of a good picture, 2026-11-07 to 2026-11-09.
@@ -132,7 +132,7 @@
   - The work takes in three things: the goals · how a round measures them · what the tests hold on every commit.
 - created: 2026-11-12
 - status: HALT
-- found: the owner naming what grafical is for, 2026-11-12.
+- found: the owner naming what `grafical` is for, 2026-11-12.
 - blocks: CP7.4: The MVP bar.
 - next: start once the talk on PHILOSOPHY and DESIGNS ends.
 - related:
@@ -150,10 +150,10 @@
   - FEATURES rules three kinds out as not architecture diagrams: Gantt charts · mind maps · overlapping sets.
 - created: 2026-11-12
 - status: OPEN
-- found: writing the stances on what a diagram is and on what makes grafical good, 2026-11-12.
+- found: writing the stances on what a diagram is and on what makes `grafical` good, 2026-11-12.
 - next: the owner says which of the four change.
 - related:
-  - [135. grafical draws structure and workings and never a likeness](../specs/decisions/135-grafical-draws-structure-and-workings-and-never-a-likeness.md)
+  - [135. `grafical` draws structure and workings and never a likeness](../specs/decisions/135-grafical-draws-structure-and-workings-and-never-a-likeness.md)
   - [136. A picture's floor and ceiling come before its cost](../specs/decisions/136-a-picture-s-floor-and-ceiling-come-before-its-cost.md)
 
 ### [P2][IDEA] A write says how far the picture moved
@@ -260,7 +260,7 @@
 ### [P2][DISCUSSION] Whether an SVG a model tunes by the pixel fits the philosophy
 
 - description:
-  - An exported SVG with IDs and groups would let a model tune a picture by the pixel after grafical stops.
+  - An exported SVG with IDs and groups would let a model tune a picture by the pixel after `grafical` stops.
   - PHILOSOPHY says "Nobody places anything by the pixel", and only the owner can say how the two sit together.
   - On 2026-11-11 the owner named the same need a magical "custom mode": a picture that is nearly right gets its last details by the pixel, much later.
 - created: 2026-11-11

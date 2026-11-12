@@ -1,4 +1,4 @@
-# grafical — Proposal
+# `grafical` — Proposal
 
 > Architecture diagrams that coding agents build in small, checked steps.
 
@@ -6,7 +6,7 @@
 
 You ask your agent how a service works, and it explains it well: the queue, the retry path, the cache, who calls whom. Then you ask it to draw that. Minutes later you get a clean picture that left out the retry path, or a complete one that is a wall of text with lines through the nodes. You ask for one fix, and the whole picture comes back different. After two rounds you keep the picture that is "all right".
 
-**grafical lets the agent state what the diagram says, one small operation at a time, and draws it for the agent: placed, spaced, routed and the same every time.**
+**`grafical` lets the agent state what the diagram says, one small operation at a time, and draws it for the agent: placed, spaced, routed and the same every time.**
 
 ## Why it should exist
 
@@ -75,16 +75,16 @@ The idea rests on three bets, each of which a test can settle:
 - **Fix one thing without losing the rest:** an operation changes only the facts it names, so a first draft and each change cost few turns and few tokens.
 - **Never place a node by hand:** the agent states facts such as an order or a connection, and the engine places and routes everything.
 - **A picture that is complete and clear at once:** a large diagram draws without a defect and without hiding anything, and what to cut stays the agent's choice.
-- **Get a good picture from a small model:** Haiku with grafical draws better than Opus without it, because the tool does the work a model would get wrong.
+- **Get a good picture from a small model:** Haiku with `grafical` draws better than Opus without it, because the tool does the work a model would get wrong.
 - **Copy a picture and beat it:** an agent given someone else's diagram redraws the same content quickly, and the result looks better.
 - **Keep the diagram beside the code:** one `.grafical` file in git gives the same picture on any machine, and a change reads as operations in a diff.
 
 ## What we don't want
 
-- **A canvas where people drag nodes:** agents draw diagrams worth keeping with grafical, and a person who wants a change asks for it in words.
+- **A canvas where people drag nodes:** agents draw diagrams worth keeping with `grafical`, and a person who wants a change asks for it in words.
 - **Placement by coordinates for anyone:** coordinates are the work models fail at, and a free position would break the promise that a change keeps every fact it does not name.
-- **grafical judging the picture:** readers prefer different things, so grafical reports counts and the agent decides whether the diagram reads well.
-- **The engine deciding content:** grafical never changes what the diagram says to make a picture tidier, since that belongs to the agent.
+- **`grafical` judging the picture:** readers prefer different things, so `grafical` reports counts and the agent decides whether the diagram reads well.
+- **The engine deciding content:** `grafical` never changes what the diagram says to make a picture tidier, since that belongs to the agent.
 - **A new language to draw in:** drawing has always been arranging elements, so an agent states facts through operations and never writes the file.
 
 ## Who it is for

@@ -4,7 +4,7 @@ Decided: 2026-11-11
 
 ## The problem
 
-The stance says grafical never judges a diagram, and answers never say what looks wrong. Yet a warning was called what the picture draws poorly, and `crowded-label` reads like a verdict. A reader could not tell whether grafical judges.
+The stance says `grafical` never judges a diagram, and answers never say what looks wrong. Yet a warning was called what the picture draws poorly, and `crowded-label` reads like a verdict. A reader could not tell whether `grafical` judges.
 
 ## The choice
 
@@ -13,7 +13,7 @@ A warning states a condition that can be measured, such as a label with under 8 
 ## Not chosen
 
 - A warning as a judgement, with the stance changed to allow it.
-  - The agent would take grafical's taste for its own.
+  - The agent would take `grafical`'s taste for its own.
 - No warnings, with the counts alone left.
   - The agent would lose where each condition sits.
 

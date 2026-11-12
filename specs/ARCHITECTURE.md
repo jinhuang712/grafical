@@ -1,6 +1,6 @@
 # Architecture
 
-grafical takes operations from a coding agent, one command at a time, and keeps a `.grafical` file that holds the facts they state. After every write it lays the diagram out again from those facts, checks it, and answers with records: what changed, any refusal with what happened and the commands that can change it, and counts of how the picture is drawn. `render` turns the same file into SVG and PNG.
+`grafical` takes operations from a coding agent, one command at a time, and keeps a `.grafical` file that holds the facts they state. After every write it lays the diagram out again from those facts, checks it, and answers with records: what changed, any refusal with what happened and the commands that can change it, and counts of how the picture is drawn. `render` turns the same file into SVG and PNG.
 
 ```text
 agent ──────command───────> command line ──records──> agent
@@ -44,7 +44,7 @@ The text measurer gives every part the size of its text. The theme gives the lay
 
 ## The command line
 
-Reads a command, runs the write through the parts, and prints the answer as records. It also holds the help, the guides, the refusal texts, the live viewer, `show`, `diff` and `--try`, and reads the files of marks and stylesheets. How it answers is in [how grafical answers](answers.md).
+Reads a command, runs the write through the parts, and prints the answer as records. It also holds the help, the guides, the refusal texts, the live viewer, `show`, `diff` and `--try`, and reads the files of marks and stylesheets. How it answers is in [how `grafical` answers](answers.md).
 
 Folder: `src/cli/`.
 
@@ -98,7 +98,7 @@ Folder: `src/render/`.
 
 ## The shared records
 
-What the parts pass to each other and back to the caller: the scene the layout computes, the checker reads and the renderer draws; the problems, with their codes and facts; and the records grafical prints. The small geometry helpers that the layout and the checker share sit here, and so does the library entry point that the command line is built on.
+What the parts pass to each other and back to the caller: the scene the layout computes, the checker reads and the renderer draws; the problems, with their codes and facts; and the records `grafical` prints. The small geometry helpers that the layout and the checker share sit here, and so does the library entry point that the command line is built on.
 
 Folder: the files at the top of `src/`.
 

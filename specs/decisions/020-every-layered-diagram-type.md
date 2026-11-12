@@ -4,7 +4,7 @@ Decided: 2026-10-12
 
 ## The problem
 
-grafical began with layered architecture diagrams. The owner asked on 2026-10-12 for every kind that layers can draw: C4 context and container diagrams, cloud and infrastructure, event flow, flowcharts, state machines, lane processes, dependency graphs, data flow and deployment.
+`grafical` began with layered architecture diagrams. The owner asked on 2026-10-12 for every kind that layers can draw: C4 context and container diagrams, cloud and infrastructure, event flow, flowcharts, state machines, lane processes, dependency graphs, data flow and deployment.
 
 ## The choice
 
@@ -22,4 +22,4 @@ grafical began with layered architecture diagrams. The owner asked on 2026-10-12
 
 ## Consequences
 
-Each new kind that layers can draw costs only shapes, kept in one module. A kind with a layout of its own waits for that layout, and is not ruled out ("grafical draws structure and workings and never a likeness").
+Each new kind that layers can draw costs only shapes, kept in one module. A kind with a layout of its own waits for that layout, and is not ruled out ("`grafical` draws structure and workings and never a likeness").

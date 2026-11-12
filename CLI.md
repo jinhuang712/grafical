@@ -1,6 +1,6 @@
 # CLI
 
-Agents call grafical, and scripts read what it prints. A person calls `view` and reads the help.
+Agents call `grafical`, and scripts read what it prints. A person calls `view` and reads the help.
 
 Status: ✅ built · ⬜ planned
 
@@ -763,4 +763,4 @@ The detail starts with `field` and `found`, or `owner` for a defect, and the oth
 
 ## Environment
 
-grafical reads no environment variable of its own.
+`grafical` reads no environment variable of its own.

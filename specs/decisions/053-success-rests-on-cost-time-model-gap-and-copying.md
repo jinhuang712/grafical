@@ -24,7 +24,7 @@ Twenty goals stood side by side, and a release waited on all of them. Some could
 - Beating Opus at xhigh effort as the bar.
   - The owner's blind rating already shows it, and the next pictures should beat the last ones.
 - A checklist per brief with a script for faithfulness.
-  - The content is the agent's, so the check measures the model and not grafical.
+  - The content is the agent's, so the check measures the model and not `grafical`.
 
 ## Consequences
 

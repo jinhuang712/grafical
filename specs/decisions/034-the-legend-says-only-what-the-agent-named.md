@@ -43,4 +43,4 @@ A legend that the engine fills states meanings nobody gave it. It printed "call"
 
 ## Consequences
 
-Two types drawn with the same dash take two entries with the same sample. A legend may hold many entries, so its form matters ("A legend is a grid beside the title unless the agent states otherwise"). A look the agent leaves unnamed stays unexplained, and grafical does not judge that.
+Two types drawn with the same dash take two entries with the same sample. A legend may hold many entries, so its form matters ("A legend is a grid beside the title unless the agent states otherwise"). A look the agent leaves unnamed stays unexplained, and `grafical` does not judge that.

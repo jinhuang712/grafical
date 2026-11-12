@@ -1,6 +1,6 @@
-# How grafical answers
+# How `grafical` answers
 
-The reader of grafical's answers is an agent, and often a script around it. So everything grafical prints about a diagram is a record a script can read: an outcome keyword, sections of records in tags, and a block for each problem. The only sentences are each code's fixed description, and the help, which is documentation. The answer says what happened and which commands can change it, and leaves the change to the agent. The command line builds every answer, from the records the other parts return. It lives in `src/cli/`.
+The reader of `grafical`'s answers is an agent, and often a script around it. So everything `grafical` prints about a diagram is a record a script can read: an outcome keyword, sections of records in tags, and a block for each problem. The only sentences are each code's fixed description, and the help, which is documentation. The answer says what happened and which commands can change it, and leaves the change to the agent. The command line builds every answer, from the records the other parts return. It lives in `src/cli/`.
 
 ## What it prints
 
@@ -8,7 +8,7 @@ Every command builds its answer from the same parts in one order: the outcome ke
 
 No block writes the change for the agent: there is no fix, and `next` names commands without ids or values. The detail carries what the agent needs to find the change itself, such as the first and last layers a group's frame covers.
 
-A word grafical does not know is answered with the word it most likely means, as a value. `grafical help node` gives `found: help` and `likely: --help`. `grafical "node set" --help` and `grafical node.set --help` give `likely: node --set`, and `grafical nodee set --help` gives `found: nodee` and `likely: node`. A word is near a name when at most a third of its letters differ, or one.
+A word `grafical` does not know is answered with the word it most likely means, as a value. `grafical help node` gives `found: help` and `likely: --help`. `grafical "node set" --help` and `grafical node.set --help` give `likely: node --set`, and `grafical nodee set --help` gives `found: nodee` and `likely: node`. A word is near a name when at most a third of its letters differ, or one.
 
 ## Where a problem comes from
 

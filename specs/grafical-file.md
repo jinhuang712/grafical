@@ -2,7 +2,7 @@
 
 **Status:** built, except for a style's `weight`.
 
-A `.grafical` file holds one diagram as objects with attributes and relations. grafical is its only writer, and a model reads it through `show`, so the file is shaped for people in a diff and for git. It sits between pseudocode, a structural language, a script, CSS, YAML, JSON and LaTeX, and it takes no control flow, variables or macros.
+A `.grafical` file holds one diagram as objects with attributes and relations. `grafical` is its only writer, and a model reads it through `show`, so the file is shaped for people in a diff and for git. It sits between pseudocode, a structural language, a script, CSS, YAML, JSON and LaTeX, and it takes no control flow, variables or macros.
 
 ```text
 <diagram>                      the root: title, global looks
@@ -175,7 +175,7 @@ The root has no ID, and a file has exactly one.
 
 ### `<style>`
 
-A style holds any look grafical can draw, the room around what marks it and a node's size, and says nothing of who uses it. An object names it with `style`, and where two styles say the same thing the one defined later in the file wins. A margin or a gap is in pixels, a multiple of 4, and an attribute that does not fit what marks it is left out, such as a size on a region.
+A style holds any look `grafical` can draw, the room around what marks it and a node's size, and says nothing of who uses it. An object names it with `style`, and where two styles say the same thing the one defined later in the file wins. A margin or a gap is in pixels, a multiple of 4, and an attribute that does not fit what marks it is left out, such as a size on a region.
 
 | Attribute | Value |
 |---|---|

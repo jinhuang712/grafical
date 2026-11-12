@@ -42,7 +42,7 @@ A diagram started from an Excalidraw file.
 
 ## F9.4: Someone else's picture
 
-An agent given a picture someone else drew redraws the same content with grafical's operations, and grafical reads no image.
+An agent given a picture someone else drew redraws the same content with `grafical`'s operations, and `grafical` reads no image.
 
 - **Design:** [2. Places are facts, never coordinates](../DESIGNS.md#2-places-are-facts-never-coordinates)
 

@@ -8,7 +8,7 @@ Edges must stay clear of nodes and text, and a change must move only the edges i
 
 ## The choice
 
-Edges run as horizontal and vertical runs through the gutters between layers and the gaps between neighbouring nodes, and never through a node. grafical routes them with its own gap router, in three passes:
+Edges run as horizontal and vertical runs through the gutters between layers and the gaps between neighbouring nodes, and never through a node. `grafical` routes them with its own gap router, in three passes:
 
 1. **Path:** each edge's path through the gutters and gaps depends only on the placement and the edge itself.
 2. **Channels:** each gutter and gap assigns ports and tracks from the edges inside it alone.
@@ -43,4 +43,4 @@ A spike compared it with `libavoid-js` on the public brief of 30 nodes and 41 ed
 
 ## Consequences
 
-grafical owns its router and maintains it. `libavoid-js` crossed less on the public brief, 40 against 68, and the router had to earn that back from node order and rules of its own. The fuzz test keeps looking for a defect the engine owns ("Defects owned by who can fix them").
+`grafical` owns its router and maintains it. `libavoid-js` crossed less on the public brief, 40 against 68, and the router had to earn that back from node order and rules of its own. The fuzz test keeps looking for a defect the engine owns ("Defects owned by who can fix them").

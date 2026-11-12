@@ -8,12 +8,12 @@ In a real setup an agent knows only that a `grafical` command exists, and `--hel
 
 ## The choice
 
-- **The help is the reference for the tool.** `grafical --help` and each command's `--help` say how to use grafical.
-  - The entry page is enough for a first draft: what grafical is · how to work · every way to draw by the story it tells · what it does not draw.
+- **The help is the reference for the tool.** `grafical --help` and each command's `--help` say how to use `grafical`.
+  - The entry page is enough for a first draft: what `grafical` is · how to work · every way to draw by the story it tells · what it does not draw.
   - A command's page is read when the command is used: its usage · its options · its own sections.
   - Every page is at most two hops from the entry page.
   - `--help` is the one way to a page, and a wrong command is refused with the one it most likely means.
-- **The help gives direction and no numbers.** Advice leaves the call to the model, and a number appears only for a limit grafical enforces.
+- **The help gives direction and no numbers.** Advice leaves the call to the model, and a number appears only for a limit `grafical` enforces.
 - **The help states no rule for a refusal.** A refusal explains itself ("Refusals say what happened and which commands can change it").
 - **The guides hold best practice**, kept apart for an agent that wants it.
   - There is one guide per common kind of diagram, and one on composition for any kind.
@@ -33,7 +33,7 @@ In a real setup an agent knows only that a `grafical` command exists, and `--hel
 - The guides in the help.
   - Every agent reads them before it draws and draws alike.
 - Rules every diagram of a kind must follow.
-  - grafical refuses only what would draw wrong.
+  - `grafical` refuses only what would draw wrong.
 - A `help <command>` command beside `--help`.
   - Two ways to one page are two forms an agent tries.
 

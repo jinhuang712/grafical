@@ -7,17 +7,17 @@ F7: Help
     └── F7.2.1: A check before stopping — look at the picture and check it against a list
 ```
 
-How an agent learns grafical from the command line alone: help for the tool and guides for common kinds of diagram.
+How an agent learns `grafical` from the command line alone: help for the tool and guides for common kinds of diagram.
 
 ## F7.1: Help
 
-How to use grafical: the agent's whole reference for the tool.
+How to use `grafical`: the agent's whole reference for the tool.
 
 - **Commands:** [Global flags](../CLI.md#global-flags)
 
-The entry page and one page per command hold everything an agent needs to use grafical.
+The entry page and one page per command hold everything an agent needs to use `grafical`.
 
-- `--help` says what grafical is and what it does not draw.
+- `--help` says what `grafical` is and what it does not draw.
 - It says how to work and lists every way to draw, one line each by the story it tells.
   - Examples: a node beside a node · one path in order · two parts kept apart.
 - Each command's help adds: its options · when to use it · what it draws · common mistakes · limits · an example.
@@ -25,19 +25,19 @@ The entry page and one page per command hold everything an agent needs to use gr
 - No page says what a refusal means, since the refusal's block says it.
 - The help does not say how a kind of diagram is drawn, since the guides do.
 - `--help` is the one way to a page, and there is no `grafical help <command>`.
-- A command grafical does not have is refused with the word it most likely means.
+- A command `grafical` does not have is refused with the word it most likely means.
   - `grafical help node` gives `ERROR unknown-command` with `found: help` and `likely: --help`.
   - `grafical node.set --help` gives `found: node.set` and `likely: node --set`.
 
-- **Stance:** [How does an agent learn grafical?](../PHILOSOPHY.md#how-does-an-agent-learn-grafical)
+- **Stance:** [How does an agent learn `grafical`?](../PHILOSOPHY.md#how-does-an-agent-learn-grafical)
 - **Design:** [12. The command line comes first, and it holds all an agent needs](../DESIGNS.md#12-the-command-line-comes-first-and-it-holds-all-an-agent-needs)
-- **How it works:** [How grafical answers](../specs/answers.md)
+- **How it works:** [How `grafical` answers](../specs/answers.md)
 - **Why:**
   - [043. Help for the tool, guides for best practice](../specs/decisions/043-help-for-the-tool-guides-for-best-practice.md)
 
 **Stories:**
 
-- An agent learns grafical from `--help`, to start without being told how.
+- An agent learns `grafical` from `--help`, to start without being told how.
 
 ## F7.2: Guides
 
@@ -62,7 +62,7 @@ How common kinds of diagram are usually drawn: best practice, for an agent that 
 - The entry page names `grafical guide` once, and no command page names it.
 
 - **Design:** [12. The command line comes first, and it holds all an agent needs](../DESIGNS.md#12-the-command-line-comes-first-and-it-holds-all-an-agent-needs)
-- **How it works:** [How grafical answers](../specs/answers.md)
+- **How it works:** [How `grafical` answers](../specs/answers.md)
 - **Why:**
   - [043. Help for the tool, guides for best practice](../specs/decisions/043-help-for-the-tool-guides-for-best-practice.md)
 

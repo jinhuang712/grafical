@@ -9,7 +9,7 @@ A good diagram leaves things out, and only the agent knows what can go.
 ## The choice
 
 - The agent decides what a diagram holds: what to merge · what to leave out · the order of the layers · how to split a wide layer.
-- grafical helps in three ways and never changes what the agent stated:
+- `grafical` helps in three ways and never changes what the agent stated:
   - **Counts.** It reports how many nodes a diagram has and states measured conditions, and it never asks for a merge.
   - **Coaching.** The guide on composition says to keep a diagram to one story and to merge only nodes with the same edges ("Help for the tool, guides for best practice").
   - **Honesty.** A diagram may carry a subtitle and a line that names what it leaves out, and both are facts in the file.

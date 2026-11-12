@@ -1,4 +1,4 @@
-// Validation of a diagram file (DESIGNS.md, "Every write is checked, and each defect has an owner", "What grafical cannot fully read, it refuses", specs/decisions, "Operations over whole-file rewrites").
+// Validation of a diagram file (DESIGNS.md, "Every write is checked, and each defect has an owner", "What `grafical` cannot fully read, it refuses", specs/decisions, "Operations over whole-file rewrites").
 
 import type { OpError } from "../errors.ts";
 import { placeSteps } from "../layout/steps.ts";

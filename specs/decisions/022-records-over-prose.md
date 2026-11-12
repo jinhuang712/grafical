@@ -4,12 +4,12 @@ Decided: 2026-10-13
 
 ## The problem
 
-grafical had begun to judge and advise in prose: warnings that a diagram has too many nodes "for one story", hints that picked moves by grafical's own idea of better, refusals that explained in sentences. Understanding a diagram is the agent's job, and grafical gives it the facts to do it.
+`grafical` had begun to judge and advise in prose: warnings that a diagram has too many nodes "for one story", hints that picked moves by `grafical`'s own idea of better, refusals that explained in sentences. Understanding a diagram is the agent's job, and `grafical` gives it the facts to do it.
 
 ## The choice
 
 - **What a change would do:** `--try` measures a command without writing it.
-  - The agent decides what to try, and grafical measures.
+  - The agent decides what to try, and `grafical` measures.
 - **Counts carry no threshold and no advice.**
 - **The form is records:** one line of `key=value` fields in the logfmt style, under the names the JSON uses.
 - **The help is documentation and not output about a diagram**, so its principles and examples stay.
@@ -27,4 +27,4 @@ grafical had begun to judge and advise in prose: warnings that a diagram has too
 
 ## Consequences
 
-Counts, `show --drawn` and `--try` are records, while a refusal, a defect and a warning are blocks with one fixed sentence per code ("Refusals say what happened and which commands can change it"). grafical never says what looks wrong, so a record must carry what an agent needs to see it, such as an edge's length beside the shortest it could be and which edges leave as one bundle.
+Counts, `show --drawn` and `--try` are records, while a refusal, a defect and a warning are blocks with one fixed sentence per code ("Refusals say what happened and which commands can change it"). `grafical` never says what looks wrong, so a record must carry what an agent needs to see it, such as an edge's length beside the shortest it could be and which edges leave as one bundle.

@@ -35,11 +35,11 @@ F1: Elements
 └── F1.4: Texts — words on the picture about no single object
 ```
 
-What a diagram is made of. A node is a part of the system, an edge says that two things connect and how, and a container gathers nodes into systems, lanes and parts that edges keep apart. The agent says what each one is, and grafical gives it its shape.
+What a diagram is made of. A node is a part of the system, an edge says that two things connect and how, and a container gathers nodes into systems, lanes and parts that edges keep apart. The agent says what each one is, and `grafical` gives it its shape.
 
 ## F1.1: Nodes
 
-A node is a part of the system: a service, a store, a queue, a person or a step. The agent says what type it is and what it is called, and grafical gives it its shape and its size. The agent can mark a node or make it stand out.
+A node is a part of the system: a service, a store, a queue, a person or a step. The agent says what type it is and what it is called, and `grafical` gives it its shape and its size. The agent can mark a node or make it stand out.
 
 - **Design:**
   - [2. Places are facts, never coordinates](../DESIGNS.md#2-places-are-facts-never-coordinates)
@@ -66,7 +66,7 @@ A node is a part of the system: a service, a store, a queue, a person or a step.
 
 - An agent says what a node is, to get the shape a reader expects.
 - An agent names a node and adds a port or a topic, to say more without another node.
-- An agent leaves sizes to grafical or picks a step, to keep text inside its node.
+- An agent leaves sizes to `grafical` or picks a step, to keep text inside its node.
 - An agent makes one node or many a little wider or taller, to tune a picture without a pixel.
 - An agent marks a node that matters, to draw the reader's eye to it.
 - An agent names a mark, to avoid finding a file for every node.
@@ -144,7 +144,7 @@ A node can carry up to five marks, such as `⚠️` on a node that matters, or `
 - A text mark sits on a plate.
   - Its background, text and border take a color as `#rrggbb` or by name: `red` · `amber` · `green` · `blue` · `purple` · `gray` · `dark`.
   - A plate is rounded unless the agent makes it square or a pill.
-  - Without a text color, grafical picks the light or dark text that reads better.
+  - Without a text color, `grafical` picks the light or dark text that reads better.
 - Any mark is 16 px high when small, 20 px when medium and 28 px when large.
   - Medium is the default.
 - A corner mark sits centred on its corner and moves nothing else.
@@ -159,7 +159,7 @@ A node can carry up to five marks, such as `⚠️` on a node that matters, or `
 
 ### F1.1.5: Marks by name
 
-A mark taken by name from one mark set that grafical bundles, so that an agent need not find a file for every node.
+A mark taken by name from one mark set that `grafical` bundles, so that an agent need not find a file for every node.
 
 - **Commands:** [`mark`](../CLI.md#mark)
 
@@ -248,7 +248,7 @@ A node may be wider or taller than its size by a multiple, such as 1.5, to tune 
 
 ### F1.1.9: More shapes
 
-Shapes past the eight grafical draws, for diagrams that use them by convention.
+Shapes past the eight `grafical` draws, for diagrams that use them by convention.
 
 - The candidates:
   - a parallelogram, for input and output
@@ -265,7 +265,7 @@ Shapes past the eight grafical draws, for diagrams that use them by convention.
 
 A node of a complex architecture holds more than a label: a list of what it does, or a small key of its own parts.
 
-- The agent states the content, and grafical sizes the node to it as it does to a label.
+- The agent states the content, and `grafical` sizes the node to it as it does to a label.
 - How the content is stated and drawn is not designed yet.
 
 **Stories:**
@@ -347,8 +347,8 @@ A number on an edge, so that a reader can follow a request or a process in order
 - **Commands:** [`edge`](../CLI.md#edge)
 
 - The agent states each number, a whole number from 1 to 99.
-  - grafical draws it as a small ring on the edge, under the start of its label.
-  - grafical never numbers or renumbers: edges may share a number and numbers may skip.
+  - `grafical` draws it as a small ring on the edge, under the start of its label.
+  - `grafical` never numbers or renumbers: edges may share a number and numbers may skip.
 - A numbered edge keeps its own port as a labelled one does.
   - It never joins a bundle.
 

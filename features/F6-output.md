@@ -18,14 +18,14 @@ What a diagram leaves behind: one file in git, the pictures drawn from it, a win
 
 One file, `<name>.grafical`, holds the whole diagram as facts. The picture on the front page of the README is drawn from [docs/images/pipeline.grafical](../docs/images/pipeline.grafical).
 
-- grafical writes it in a fixed key order, so the same facts give the same bytes and a change reads as a small diff in git.
+- `grafical` writes it in a fixed key order, so the same facts give the same bytes and a change reads as a small diff in git.
 - It holds no coordinate.
   - A field that holds its default is left out.
-- A file of a newer format or with a field grafical does not know is refused, never half read.
+- A file of a newer format or with a field `grafical` does not know is refused, never half read.
 
 - **Design:**
   - [9. The same file gives the same picture on any machine](../DESIGNS.md#9-the-same-file-gives-the-same-picture-on-any-machine)
-  - [10. What grafical cannot fully read, it refuses](../DESIGNS.md#10-what-grafical-cannot-fully-read-it-refuses)
+  - [10. What `grafical` cannot fully read, it refuses](../DESIGNS.md#10-what-grafical-cannot-fully-read-it-refuses)
 - **How it works:**
   - [The model](../specs/model.md)
   - [The .grafical file](../specs/grafical-file.md)
@@ -53,7 +53,7 @@ The file form gets its last improvements before the first release, since after i
 
 - What changes is not designed yet.
 
-- **Design:** [10. What grafical cannot fully read, it refuses](../DESIGNS.md#10-what-grafical-cannot-fully-read-it-refuses)
+- **Design:** [10. What `grafical` cannot fully read, it refuses](../DESIGNS.md#10-what-grafical-cannot-fully-read-it-refuses)
 
 **Stories:**
 

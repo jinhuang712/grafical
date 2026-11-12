@@ -34,4 +34,4 @@ Every diagram was drawn in one space: layers from top to bottom with an order in
 
 ## Consequences
 
-Each space needs a layout, checks and help of its own, and none but the first is built. Some kinds need no space of their own: time in order only is columns and lanes, and concentric layers are nested groups. A type that checks its conventions stays out, since grafical would be judging content.
+Each space needs a layout, checks and help of its own, and none but the first is built. Some kinds need no space of their own: time in order only is columns and lanes, and concentric layers are nested groups. A type that checks its conventions stays out, since `grafical` would be judging content.

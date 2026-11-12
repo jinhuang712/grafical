@@ -10,7 +10,7 @@ Words run in a line, one after another. Relationships do not: a system has parts
 >
 > — Edward R. Tufte, *Envisioning Information*, 1990
 
-These are the questions grafical takes a stance on, and its answers. Commands, formats and code will change. A change to an answer is a deliberate decision of the owner, recorded here.
+These are the questions `grafical` takes a stance on, and its answers. Commands, formats and code will change. A change to an answer is a deliberate decision of the owner, recorded here.
 
 ## What is a diagram?
 
@@ -28,13 +28,13 @@ A dictionary gives a diagram three things to show, and sets it against its neigh
 >
 > — *New Oxford American Dictionary*
 
-Of the three things a diagram may show, grafical takes two: structure and workings. How a thing looks is another craft, and so is the technical drawing, which is precise and detailed where a diagram is simplified. The test is whether facts about parts and their relations can say the picture.
+Of the three things a diagram may show, `grafical` takes two: structure and workings. How a thing looks is another craft, and so is the technical drawing, which is precise and detailed where a diagram is simplified. The test is whether facts about parts and their relations can say the picture.
 
 ### Why does a diagram leave things out?
 
 **Choosing what to show is the work.**
 
-A diagram that draws every part, every connection and every word becomes noise. One that abstracts, groups and cuts becomes the fastest way to explain a system. Software makes the cut unavoidable: a system is several graphs at once, and one picture can show only some of them. Brooks goes further: "Software is invisible and unvisualizable", and "The reality of software is not inherently embedded in space." So every architecture diagram is already a choice of which graph to show. grafical cannot make that choice, but it can make the chosen graph cheap to draw well. It never adds a fact the agent did not state, and never drops one to make a picture tidier.
+A diagram that draws every part, every connection and every word becomes noise. One that abstracts, groups and cuts becomes the fastest way to explain a system. Software makes the cut unavoidable: a system is several graphs at once, and one picture can show only some of them. Brooks goes further: "Software is invisible and unvisualizable", and "The reality of software is not inherently embedded in space." So every architecture diagram is already a choice of which graph to show. `grafical` cannot make that choice, but it can make the chosen graph cheap to draw well. It never adds a fact the agent did not state, and never drops one to make a picture tidier.
 
 > As soon as we attempt to diagram software structure, we find it to constitute not one, but several, general directed graphs, superimposed one upon another. The several graphs may represent the flow of control, the flow of data, patterns of dependency, time sequence, name-space relationships. … Indeed, one of the ways of establishing conceptual control over such structure is to enforce link cutting until one or more of the graphs becomes hierarchical.
 >
@@ -50,31 +50,31 @@ A diagram that draws every part, every connection and every word becomes noise. 
 
 **A diagram is read as a whole and made in parts. Make each part cheap, and keep the whole in sight.**
 
-A reader takes a diagram in at once, and whoever draws it adds a node here and mends an edge there. Each step is small and sound, and whether the picture is good shows only in the whole. Four things follow, and grafical answers each.
+A reader takes a diagram in at once, and whoever draws it adds a node here and mends an edge there. Each step is small and sound, and whether the picture is good shows only in the whole. Four things follow, and `grafical` answers each.
 
 ### Why does a local fault turn out global?
 
 **The fault sits in the whole, and a hand reaches only a part.**
 
-A crowded corner is seldom mended in that corner. Its cause is where a busy node sits among all the others, and moving it shifts every edge that meets it. So grafical never asks for a mend in place: the agent states one fact, and the engine lays the whole picture out again and works out what that fact means everywhere. The engine holds the whole of the geometry. What the whole says stays the agent's to hold.
+A crowded corner is seldom mended in that corner. Its cause is where a busy node sits among all the others, and moving it shifts every edge that meets it. So `grafical` never asks for a mend in place: the agent states one fact, and the engine lays the whole picture out again and works out what that fact means everywhere. The engine holds the whole of the geometry. What the whole says stays the agent's to hold.
 
 ### Why does a diagram get worse as it grows?
 
 **Each addition is small and sound, and the sum is a tangle.**
 
-A system grows, and its diagram grows by one more node at a time. Adding is cheap and composing again is dear, so a diagram gets patched where it should be recomposed, and the day comes when nobody dares to touch it. So grafical makes composing again as cheap as adding: a whole part moves in one step, and no fact that was not named is lost on the way.
+A system grows, and its diagram grows by one more node at a time. Adding is cheap and composing again is dear, so a diagram gets patched where it should be recomposed, and the day comes when nobody dares to touch it. So `grafical` makes composing again as cheap as adding: a whole part moves in one step, and no fact that was not named is lost on the way.
 
 ### Why does cutting take awareness?
 
 **Whoever draws knows too much, and nothing says the picture is only middling.**
 
-A wrong picture gets corrected. A middling one gets accepted, since no error marks it. To abstract, to group and to cut, someone has to keep the whole in mind and ask what a reader can do without, and that someone knows the system too well to let a part go easily. This awareness is the agent's, and grafical never cuts for it. What grafical gives is sight of the whole: after every change it states what it measures of the whole picture, and it judges none of it.
+A wrong picture gets corrected. A middling one gets accepted, since no error marks it. To abstract, to group and to cut, someone has to keep the whole in mind and ask what a reader can do without, and that someone knows the system too well to let a part go easily. This awareness is the agent's, and `grafical` never cuts for it. What `grafical` gives is sight of the whole: after every change it states what it measures of the whole picture, and it judges none of it.
 
 ### Why do people settle?
 
 **Drawing is tiring, so people settle for "all right".**
 
-By hand, every improvement costs dragging, resizing and re-routing, and after a few rounds the person stops at a diagram that is good enough. Agents do not tire, but they settle too: they stop when the next fix costs too many turns, tokens or minutes. So grafical makes every change a small step that costs little, that is checked when it arrives, and that never asks for the picture to be drawn again. A diagram is built in steps, and nothing is regenerated to change one thing. A cheap step cuts both ways, though: one more node costs as little as one mend, so cheapness alone makes no picture better. For a simple diagram, quality depends less on how smart the drawer is than on what one more improvement costs.
+By hand, every improvement costs dragging, resizing and re-routing, and after a few rounds the person stops at a diagram that is good enough. Agents do not tire, but they settle too: they stop when the next fix costs too many turns, tokens or minutes. So `grafical` makes every change a small step that costs little, that is checked when it arrives, and that never asks for the picture to be drawn again. A diagram is built in steps, and nothing is regenerated to change one thing. A cheap step cuts both ways, though: one more node costs as little as one mend, so cheapness alone makes no picture better. For a simple diagram, quality depends less on how smart the drawer is than on what one more improvement costs.
 
 > Organisms adapt well enough to "satisfice"; they do not, in general, "optimize".
 >
@@ -84,7 +84,7 @@ By hand, every improvement costs dragging, resizing and re-routing, and after a 
 
 **The author speaks in facts, the reader sees in places, and the engine translates.**
 
-The reader's eye finds relationships by where things sit. The agent that draws can look at a picture and can think about space, and a stronger one does both better. What it cannot do reliably is say a place as a coordinate: it gets the numbers wrong. Tools made for people's hands, such as a canvas, an SVG file or coordinates, ask the agent to speak in the reader's medium, which is where models fail. Tools that stay in text give the author too little say over what the reader sees. The agent that draws speaks in sentences and makes a diagrammatic thing, and this is the deepest reason coordinates are the wrong interface for it. grafical lets the agent state facts, and turns them into places. A diagram is not good because it is a diagram, so the thinking stays with whoever draws.
+The reader's eye finds relationships by where things sit. The agent that draws can look at a picture and can think about space, and a stronger one does both better. What it cannot do reliably is say a place as a coordinate: it gets the numbers wrong. Tools made for people's hands, such as a canvas, an SVG file or coordinates, ask the agent to speak in the reader's medium, which is where models fail. Tools that stay in text give the author too little say over what the reader sees. The agent that draws speaks in sentences and makes a diagrammatic thing, and this is the deepest reason coordinates are the wrong interface for it. `grafical` lets the agent state facts, and turns them into places. A diagram is not good because it is a diagram, so the thinking stays with whoever draws.
 
 > Diagrams can group together all information that is used together, thus avoiding large amounts of search for the elements needed to make a problem-solving inference. … Diagrams automatically support a large number of perceptual inferences, which are extremely easy for humans.
 >
@@ -100,9 +100,9 @@ The reader's eye finds relationships by where things sit. The agent that draws c
 
 **What a fact can say is the agent's. What only a coordinate can give is the engine's.**
 
-The agent decides everything a fact can state: what to include and how much, what to merge, what each node and line is called, where a thing sits among the others, how big it is, how much room it gets and how it looks. Whether the facts are correct and whether the story reads well are the agent's too, so the taste and the truth are. The engine does the dirty work that takes a coordinate: it measures text, turns the facts into positions, routes lines, seats text and redraws the picture after every change, so that it is always aligned and tidy. grafical tells the agent facts and counts about what it drew, and never judges the diagram or advises in prose. A refusal states which input is wrong and what is allowed.
+The agent decides everything a fact can state: what to include and how much, what to merge, what each node and line is called, where a thing sits among the others, how big it is, how much room it gets and how it looks. Whether the facts are correct and whether the story reads well are the agent's too, so the taste and the truth are. The engine does the dirty work that takes a coordinate: it measures text, turns the facts into positions, routes lines, seats text and redraws the picture after every change, so that it is always aligned and tidy. `grafical` tells the agent facts and counts about what it drew, and never judges the diagram or advises in prose. A refusal states which input is wrong and what is allowed.
 
-> grafical is not responsible for taste, graph correctness and clearness. grafical is a engine only to do the dirty work.
+> `grafical` is not responsible for taste, graph correctness and clearness. `grafical` is a engine only to do the dirty work.
 >
 > — the owner, 2026-10-14
 
@@ -110,7 +110,7 @@ The agent decides everything a fact can state: what to include and how much, wha
 >
 > — Brooks, "No Silver Bullet", 1986
 
-A tool that lays a graph out for its author takes the structure and the room as well, and a canvas hands the author the coordinates. grafical draws the line between the two: everything up to the coordinate is the agent's to say.
+A tool that lays a graph out for its author takes the structure and the room as well, and a canvas hands the author the coordinates. `grafical` draws the line between the two: everything up to the coordinate is the agent's to say.
 
 > … every move that makes a picture look better is the agents' to make. That is our biggest difference from the diagrams of Mermaid.
 >
@@ -136,11 +136,11 @@ The engine searches every route, and it keeps an edge whole when the nodes aroun
 >
 > — the owner, 2026-11-12, translated
 
-## How does an agent learn grafical?
+## How does an agent learn `grafical`?
 
 **An agent learns by drawing. The tool answers every step, and hands it the means to look for itself.**
 
-A fish feeds an agent for one picture, and knowing how to fish serves it in every picture after. So grafical does not tell an agent how to draw before it draws. It answers while the agent works, and it never writes the answer for it.
+A fish feeds an agent for one picture, and knowing how to fish serves it in every picture after. So `grafical` does not tell an agent how to draw before it draws. It answers while the agent works, and it never writes the answer for it.
 
 ### How does it learn the tool?
 
@@ -172,7 +172,7 @@ The help gets an agent started, and a guide is there for the agent that wants on
 
 **A choice with no difference behind it is a cost.**
 
-Two ways to do one thing look generous, and they cost a choice with no difference behind it. An agent has to weigh them, a reader of its work has to know both, and a model that picks the wrong one learns nothing from it. So grafical offers one shortest way for each situation, and a form that only repeats another goes, however convenient it looks. The same holds past commands. A warning that sounds on a good picture asks the agent to choose where nothing differs, and an agent that learns to pass it by passes the next one by too.
+Two ways to do one thing look generous, and they cost a choice with no difference behind it. An agent has to weigh them, a reader of its work has to know both, and a model that picks the wrong one learns nothing from it. So `grafical` offers one shortest way for each situation, and a form that only repeats another goes, however convenient it looks. The same holds past commands. A warning that sounds on a good picture asks the agent to choose where nothing differs, and an agent that learns to pass it by passes the next one by too.
 
 ## What may the agent set?
 
@@ -200,11 +200,11 @@ A reader who learned the structure of a diagram should never have to learn it ag
 >
 > — Ludwig Wittgenstein, *Tractatus Logico-Philosophicus*, 1.1, 1921
 
-## Is grafical a new way to draw?
+## Is `grafical` a new way to draw?
 
-**No. Drawing has always been arranging elements, and grafical builds the best abstraction of it for agents.**
+**No. Drawing has always been arranging elements, and `grafical` builds the best abstraction of it for agents.**
 
-People have always drawn by placing things, grouping them, ordering them, connecting them and moving them. grafical turns those moves into operations an agent can call. A visual language has always been a small alphabet that writes many words, so grafical grows by adding operations, not by adding free positions. What is new is who draws: nobody had built this abstraction for agents before. Moody's principles pull against each other, since more symbols say more and are harder to tell apart. Bertin found that a picture has only a handful of visual variables, such as position, size, shape, value, hue, orientation and texture, and that their combinations carry everything. grafical answers both with many discrete operations over kinds of mark that each mean one thing, read apart at a glance and are made well. A kind that convention already gives a meaning costs the reader nothing to learn, and a kind that looks like another costs every reader a second look.
+People have always drawn by placing things, grouping them, ordering them, connecting them and moving them. `grafical` turns those moves into operations an agent can call. A visual language has always been a small alphabet that writes many words, so `grafical` grows by adding operations, not by adding free positions. What is new is who draws: nobody had built this abstraction for agents before. Moody's principles pull against each other, since more symbols say more and are harder to tell apart. Bertin found that a picture has only a handful of visual variables, such as position, size, shape, value, hue, orientation and texture, and that their combinations carry everything. `grafical` answers both with many discrete operations over kinds of mark that each mean one thing, read apart at a glance and are made well. A kind that convention already gives a meaning costs the reader nothing to learn, and a kind that looks like another costs every reader a second look.
 
 > Both use space and arrays of elements, depictive and nondepictive, to convey ideas, concrete and abstract, clear and sketchy. The arrays and the non-depictive elements like boxes and arrows serve to show relationships and organizations, thematic, categorical, and more.
 >
@@ -214,11 +214,11 @@ People have always drawn by placing things, grouping them, ordering them, connec
 >
 > — Daniel L. Moody, "The 'Physics' of Notations", 2009
 
-## What makes grafical good?
+## What makes `grafical` good?
 
-**grafical lifts the floor of diagrams a long way. A strong model lifts their ceiling a long way with it.**
+**`grafical` lifts the floor of diagrams a long way. A strong model lifts their ceiling a long way with it.**
 
-Readers prefer different things, and so do the agents that draw: one draws every dependency as its own edge, another one edge to a group of them. No score settles that for everyone. So grafical is judged at two ends and not by one number: what the weakest drawer gets, and how far the strongest can go.
+Readers prefer different things, and so do the agents that draw: one draws every dependency as its own edge, another one edge to a group of them. No score settles that for everyone. So `grafical` is judged at two ends and not by one number: what the weakest drawer gets, and how far the strongest can go.
 
 ### What does a weak model get?
 
@@ -230,23 +230,23 @@ Drawing by hand, even the strongest model does not get a good picture without a 
 
 **A higher ceiling, reached by understanding and not by pixels.**
 
-A complex diagram takes a stronger model. Its strength is how well it understands space, the routes its places will give and what to abstract. grafical turns that understanding into facts, so the pictures drawn with it get better as the models do.
+A complex diagram takes a stronger model. Its strength is how well it understands space, the routes its places will give and what to abstract. `grafical` turns that understanding into facts, so the pictures drawn with it get better as the models do.
 
 > … what is strong here is not whether I can draw an especially good diagram by writing code or by tuning an SVG by the pixel, but whether an understanding of spatial layout, of routing and of abstraction raises the ceiling of the diagrams drawn with our tool.
 >
 > — the owner, 2026-11-12, translated
 
-### What does grafical owe the model?
+### What does `grafical` owe the model?
 
 **Whatever a model understands of a picture needs a fact to say it.**
 
-grafical does not supply the taste. It owes the model the means to say what it wants, since the ceiling is the lower of what the model understands and what the facts can say. A strong model that cannot draw what it sees has met the tool's limit and not its own.
+`grafical` does not supply the taste. It owes the model the means to say what it wants, since the ceiling is the lower of what the model understands and what the facts can say. A strong model that cannot draw what it sees has met the tool's limit and not its own.
 
 ### What may a better picture cost?
 
 **The picture comes first. Cost and time give way to it, up to a line.**
 
-Cost and time matter, and they are measured and tuned for as long as grafical lives. They come second: a better floor or a higher ceiling may cost more. The line is the other ways to draw, since a tool that takes far more money or time than they do has lost its sense, however good its pictures.
+Cost and time matter, and they are measured and tuned for as long as `grafical` lives. They come second: a better floor or a higher ceiling may cost more. The line is the other ways to draw, since a tool that takes far more money or time than they do has lost its sense, however good its pictures.
 
 > … if we needed a cost and a time far beyond the other ways, the ways of our competitors, we would look rather stupid.
 >
@@ -256,9 +256,9 @@ Cost and time matter, and they are measured and tuned for as long as grafical li
 
 **Agents draw. People say what they want, and read the result.**
 
-With grafical, an agent draws a diagram worth keeping. A person who wants it changed says so in words, and the agent makes the change as operations. No person needs a canvas to drag nodes into place. What grafical lacks is not a second pair of hands but more ways to combine its operations, so that an agent can say more, in fewer steps.
+With `grafical`, an agent draws a diagram worth keeping. A person who wants it changed says so in words, and the agent makes the change as operations. No person needs a canvas to drag nodes into place. What `grafical` lacks is not a second pair of hands but more ways to combine its operations, so that an agent can say more, in fewer steps.
 
-When two answers collide, the facts the agent named win. grafical never changes what a diagram says to make it tidier, and never moves what nobody named to make it prettier.
+When two answers collide, the facts the agent named win. `grafical` never changes what a diagram says to make it tidier, and never moves what nobody named to make it prettier.
 
 ## Sources
 

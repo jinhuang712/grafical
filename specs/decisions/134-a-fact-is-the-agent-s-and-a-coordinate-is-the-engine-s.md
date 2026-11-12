@@ -26,7 +26,7 @@ Nothing said where the engine's work ends. The stance gave the engine the dirty 
   - Room and looks are craft, and a fact can state both.
 - The engine widens the room round a node by the edges it holds.
   - The owner holds it to lie outside the engine's work, and wants the agent to grow the habit of giving room.
-  - A tool that lays a graph out for its author does this, which is what grafical sets itself apart from.
+  - A tool that lays a graph out for its author does this, which is what `grafical` sets itself apart from.
 
 ## Consequences
 

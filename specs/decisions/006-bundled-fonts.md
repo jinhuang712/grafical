@@ -8,7 +8,7 @@ Text measured from the fonts of the machine it runs on differs from one machine 
 
 ## The choice
 
-grafical ships its own fonts, both under the SIL Open Font License, in Regular (400) and SemiBold (600):
+`grafical` ships its own fonts, both under the SIL Open Font License, in Regular (400) and SemiBold (600):
 - Inter 4.1 for Latin text;
 - Noto Sans SC 2.004 for Chinese text.
   - It is subset to the Table of General Standard Chinese Characters (8,105 characters) plus ASCII and common punctuation.
@@ -22,7 +22,7 @@ The phase 0 text spike measured 160 labels at 12 and 14 px. Widths from `harfbuz
 
 - System fonts, because they differ between machines.
   - The same file would give a different picture.
-- Measuring in a browser, because grafical runs without one.
+- Measuring in a browser, because `grafical` runs without one.
 - `fontkit`.
   - It was just as accurate, but it is about 10 times slower and has had one npm release in two years.
   - `harfbuzzjs` uses the same shaping engine that resvg ports.

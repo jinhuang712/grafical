@@ -17,7 +17,7 @@ A simple diagram should need no setting, and its common changes should come read
 ## Not chosen
 
 - Names by meaning, such as `good` · `warn` · `bad`.
-  - grafical would decide what a color means, and that is the agent's to say in the legend.
+  - `grafical` would decide what a color means, and that is the agent's to say in the legend.
 - No color presets.
   - An agent would make up a hex value for every status.
 - `dark` as a seventh style.

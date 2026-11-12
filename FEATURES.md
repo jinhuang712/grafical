@@ -1,6 +1,6 @@
 # Features
 
-What grafical does, from the side of the agent that draws and the person who asks. Why each one works the way it does is in [DESIGNS.md](DESIGNS.md) and in the decisions in [specs/decisions](specs/decisions/README.md). [CLI.md](CLI.md) holds every command and flag.
+What `grafical` does, from the side of the agent that draws and the person who asks. Why each one works the way it does is in [DESIGNS.md](DESIGNS.md) and in the decisions in [specs/decisions](specs/decisions/README.md). [CLI.md](CLI.md) holds every command and flag.
 
 ✅ built · 🚧 built, with a gap named beside it · ❔ claimed and not yet run · ⬜ planned
 
@@ -143,14 +143,14 @@ Features
 - [F8: Diagram types](features/F8-diagram-types.md)
 - [F9: Import](features/F9-import.md)
 - [F10: Many views](features/F10-many-views.md)
-- [F11: Getting grafical](features/F11-getting-grafical.md)
+- [F11: Getting `grafical`](features/F11-getting-grafical.md)
 
 ## Not planned
 
-- **A board where people edit the diagram:** agents draw diagrams worth keeping with grafical, and a person asks for a change in words ([Who draws?](PHILOSOPHY.md#who-draws)).
+- **A board where people edit the diagram:** agents draw diagrams worth keeping with `grafical`, and a person asks for a change in words ([Who draws?](PHILOSOPHY.md#who-draws)).
 - **Placement by coordinates for anyone:** a free position would break the promise that a change keeps every fact it does not name ([What may the agent set?](PHILOSOPHY.md#what-may-the-agent-set)).
-- **A score of how readable a picture is:** readers differ ([What makes grafical good?](PHILOSOPHY.md#what-makes-grafical-good)).
-- **A declared diagram type that checks its conventions:** grafical would be judging content ([049. An optional type sets the diagram's space](specs/decisions/049-an-optional-type-sets-the-diagram-s-space.md)).
+- **A score of how readable a picture is:** readers differ ([What makes `grafical` good?](PHILOSOPHY.md#what-makes-grafical-good)).
+- **A declared diagram type that checks its conventions:** `grafical` would be judging content ([049. An optional type sets the diagram's space](specs/decisions/049-an-optional-type-sets-the-diagram-s-space.md)).
 - **Real-time collaboration or accounts or a hosted service:** git already shares the file and keeps its history ([009. Git as the history](specs/decisions/009-git-as-the-history.md)).
 - **The same facts always giving the same picture whatever order they arrived in:** the file fixes the picture ([024. Same file exact, same facts mostly](specs/decisions/024-same-file-exact-same-facts-mostly.md)).
 - **A layer reordered by the engine to tidy it:** the engine does not choose an order, and the agent compares orders with `--try` ([033. The agent states every order](specs/decisions/033-the-agent-states-every-order.md)).

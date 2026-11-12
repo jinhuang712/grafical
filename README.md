@@ -1,4 +1,4 @@
-# grafical
+# `grafical`
 
 ![How grafical works: a coding agent sends operations to grafical, which validates and applies them, writes the diagram file, lays out and routes the picture, renders SVG and PNG, and checks it, sending facts and counts back to the agent.](docs/images/pipeline.png)
 
@@ -7,9 +7,9 @@
 [![CI](https://github.com/jinhuang712/grafical/actions/workflows/ci.yml/badge.svg)](https://github.com/jinhuang712/grafical/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-An agent states what a diagram says, one operation at a time: this node is in that layer, connected to that one, colored like this. grafical decides where everything goes and lays the picture out again after every change. **The agent never gives a coordinate**, so only what it named changes and the picture always looks finished.
+An agent states what a diagram says, one operation at a time: this node is in that layer, connected to that one, colored like this. `grafical` decides where everything goes and lays the picture out again after every change. **The agent never gives a coordinate**, so only what it named changes and the picture always looks finished.
 
-grafical drew the picture above itself, from [docs/images/pipeline.grafical](docs/images/pipeline.grafical).
+`grafical` drew the picture above itself, from [docs/images/pipeline.grafical](docs/images/pipeline.grafical).
 
 ## What it does
 
@@ -24,7 +24,7 @@ grafical drew the picture above itself, from [docs/images/pipeline.grafical](doc
 - 📁 **A file in git:** the diagram is one `.grafical` file.
   - The same file gives the same SVG and PNG on any machine.
   - `grafical diff` shows a change as operations.
-- 🤖 **Made for agents:** an agent learns grafical from `grafical --help`.
+- 🤖 **Made for agents:** an agent learns `grafical` from `grafical --help`.
   - Every reply is facts and counts, never advice.
 
 ## Install
@@ -87,8 +87,8 @@ agent ──────command───────> command line ──records
 
 ## Docs
 
-- [PROPOSAL.md](PROPOSAL.md): why grafical exists and what it won't do.
-- [PHILOSOPHY.md](PHILOSOPHY.md): the questions grafical takes a stance on.
+- [PROPOSAL.md](PROPOSAL.md): why `grafical` exists and what it won't do.
+- [PHILOSOPHY.md](PHILOSOPHY.md): the questions `grafical` takes a stance on.
 - [DESIGNS.md](DESIGNS.md): what every design change must meet.
 - [FEATURES.md](FEATURES.md): what it does and will and won't do.
 - [CLI.md](CLI.md): every command, what it prints and how it fails.
@@ -105,7 +105,7 @@ agent ──────command───────> command line ──records
   - [specs/theme.md](specs/theme.md): the theme.
   - [specs/checks.md](specs/checks.md): the checker.
   - [specs/rendering.md](specs/rendering.md): the renderer.
-  - [specs/answers.md](specs/answers.md): how grafical answers.
+  - [specs/answers.md](specs/answers.md): how `grafical` answers.
   - [specs/benchmark.md](specs/benchmark.md): how the benchmarks run.
 - [specs/decisions](specs/decisions/README.md): each fork taken and what was not chosen.
 - [GLOSSARY.md](GLOSSARY.md): one name for each thing.

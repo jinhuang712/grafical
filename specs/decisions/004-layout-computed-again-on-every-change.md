@@ -8,7 +8,7 @@ Every write must leave a tidy picture, and a reader who knew the picture before 
 
 ## The choice
 
-- After every operation grafical lays out the whole diagram again from the facts, the way LaTeX typesets a document again after every edit.
+- After every operation `grafical` lays out the whole diagram again from the facts, the way LaTeX typesets a document again after every edit.
   - Positions are never stored.
   - Layout must be fast enough to feel instant.
 - Every node sits in a column of one grid shared by all layers, chosen so that edges between layers run straight and every group's members stay together.

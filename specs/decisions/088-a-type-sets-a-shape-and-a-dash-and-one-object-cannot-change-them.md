@@ -8,7 +8,7 @@ A node's shape came with its built-in type, so an agent that wanted one look had
 
 ## The choice
 
-- `shape` is an attribute of a type, chosen from the shapes grafical draws.
+- `shape` is an attribute of a type, chosen from the shapes `grafical` draws.
   - The built-in types keep their shapes, and a type of the diagram's own may choose another.
 - Whether a line is solid or dashed follows the type, for an edge and for a group's frame.
   - A group takes a type as a node and an edge do, and the built-in `boundary` draws its frame dashed.

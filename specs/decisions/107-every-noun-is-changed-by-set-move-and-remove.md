@@ -25,7 +25,7 @@ A command ran three levels deep with the file in its middle, as in `grafical edg
 
 ## Not chosen
 
-- The file after the command, or a file that grafical remembers.
+- The file after the command, or a file that `grafical` remembers.
   - The first reads badly, and the second needs a hidden state that could send a line into the wrong diagram.
 - A verb for each attribute.
   - Every new attribute needed a verb of its own.

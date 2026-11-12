@@ -23,11 +23,11 @@ F2: Layout
 └── F2.8: Flow direction — a diagram that reads left to right
 ```
 
-Where everything goes. The agent states places as facts and never as positions, and grafical turns those facts into a picture with every node placed and every edge drawn, again after every change.
+Where everything goes. The agent states places as facts and never as positions, and `grafical` turns those facts into a picture with every node placed and every edge drawn, again after every change.
 
 ## F2.1: Placing every node
 
-The agent never places a node. grafical works out every node's place and size from the facts, and works them out again after every write.
+The agent never places a node. `grafical` works out every node's place and size from the facts, and works them out again after every write.
 
 - Every node takes a column of one grid that all layers share, so nodes in different layers line up.
 - The layers stack from the top, with a gutter below each as tall as its edges need.
@@ -165,7 +165,7 @@ A node in no layer, placed some cells of the grid from another node.
 - Each step is a whole number from 1 to 10, and at least one is given.
   - A step is one cell of the grid: a layer down or up, a column left or right.
 - The node moves with the node it steps from, which may itself be placed by steps.
-- Past the first or last layer, the node lands in a layer grafical adds.
+- Past the first or last layer, the node lands in a layer `grafical` adds.
   - `show --drawn` names that layer `-`.
   - The nodes of a layer it lands in stand aside.
 - A cell another fact keeps is refused as `step-blocked`, a node that steps from itself as `step-cycle`.
@@ -234,7 +234,7 @@ How far apart things sit comes from margins and gaps, set on an object or in the
 
 ## F2.7: How edges are drawn
 
-The agent says what connects. grafical draws every edge.
+The agent says what connects. `grafical` draws every edge.
 
 - An edge is made of horizontal and vertical runs through the gaps between layers and nodes, never through a node or across text.
 - An edge may leave or enter a node on any side.
@@ -248,9 +248,9 @@ The agent says what connects. grafical draws every edge.
   - Where no gap on its way has room, no edge moves for it and the write is refused as `label-blocked` ([061. A label moves no node and no edge](../specs/decisions/061-a-label-moves-no-node-and-no-edge.md)).
   - The refusal names the edge, the edges across the label and the gaps it tried.
   - `node --size` is among the commands that can change it.
-  - grafical never widens a node for its edges.
+  - `grafical` never widens a node for its edges.
   - A step's number is refused the same way.
-- grafical never widens the room between columns for an edge: the agent does it with a style's margin or the diagram's `column-gap`.
+- `grafical` never widens the room between columns for an edge: the agent does it with a style's margin or the diagram's `column-gap`.
 
 - **Design:** [5. The engine routes every edge, in plain forms](../DESIGNS.md#5-the-engine-routes-every-edge-in-plain-forms)
 - **How it works:**
@@ -271,7 +271,7 @@ The agent says what connects. grafical draws every edge.
 
 ### F2.7.1: Edge sides
 
-An agent may state the side an edge leaves by or enters by. A side left unstated stays grafical's.
+An agent may state the side an edge leaves by or enters by. A side left unstated stays `grafical`'s.
 
 - **Commands:** [`edge`](../CLI.md#edge)
 

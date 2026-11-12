@@ -94,7 +94,7 @@ A lane's side keeps edges 8 px off on either side.
 
 A node placed by steps has no layer of its own. It lands in the cell its steps name from its anchor: its anchor's layer plus the steps down, and its anchor's column plus the steps across. So it moves with its anchor, which may itself be placed by steps.
 
-- Past the first or last layer, the node lands in a layer grafical adds.
+- Past the first or last layer, the node lands in a layer `grafical` adds.
   - `show --drawn` names that layer `-`.
   - An added layer on the way stays empty and is 56 px high, a medium node's height.
 - Each step across keeps the two nodes' centres at least a medium node and the `column-gap` apart, so two steps never look like one.

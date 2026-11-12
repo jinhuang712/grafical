@@ -47,7 +47,7 @@ Goals
 
 #### O1: Copy a picture, better
 
-Given a picture someone else drew, an agent redraws it with grafical, shows the same content and looks better than the original.
+Given a picture someone else drew, an agent redraws it with `grafical`, shows the same content and looks better than the original.
 
 **Want:** Copy a picture and beat it.
 
@@ -144,7 +144,7 @@ The share of input an agent reads from the cache. A higher share is no aim in it
 M2 = cache reads / (uncached input + cache writes + cache reads)
 ```
 
-**Last value:** 90.2% for Haiku with grafical on 2026-10-18 (round `p1g`), the mean of 3 first drafts of the public brief.
+**Last value:** 90.2% for Haiku with `grafical` on 2026-10-18 (round `p1g`), the mean of 3 first drafts of the public brief.
 
 #### M3: Better every round
 
@@ -285,7 +285,7 @@ kill = a defect at 25 nodes
 
 #### B3: Verifiability
 
-The agent knows it is done from grafical's text output and its own check against the list in `grafical guide composition`, with at least 1 look at the picture per first draft and per change.
+The agent knows it is done from `grafical`'s text output and its own check against the list in `grafical guide composition`, with at least 1 look at the picture per first draft and per change.
 
 **Want:** Fix one thing without losing the rest.
 
@@ -310,17 +310,17 @@ kill = an agent stops with no look at its picture
 
 ### Comparisons
 
-The checks in this section are comparative. A number such as 35.6k tokens means nothing alone, so grafical is held against a model drawing directly with no tool. [C1: Model gap](#c1-model-gap) compares two models with grafical instead. The first drafts of the stage 1 round on the public brief, 2026-10-12, 3 runs each, mean per draft:
+The checks in this section are comparative. A number such as 35.6k tokens means nothing alone, so `grafical` is held against a model drawing directly with no tool. [C1: Model gap](#c1-model-gap) compares two models with `grafical` instead. The first drafts of the stage 1 round on the public brief, 2026-10-12, 3 runs each, mean per draft:
 
 | Arm | Owner's rating (of 25) | Cost | Time | Fresh tokens | From the cache |
 |---|---|---|---|---|---|
-| Haiku with grafical | 24 | $0.011 | 48 s | 35.6k | 83.2% |
-| Opus with grafical | 24 | $0.259 | 39 s | 23.7k | 84.6% |
-| Opus without grafical | 5 | $0.312 | 54 s | 26.5k | 87.1% |
-| Haiku without grafical | 5 | $0.007 | 47 s | 20.5k | 88.7% |
+| Haiku with `grafical` | 24 | $0.011 | 48 s | 35.6k | 83.2% |
+| Opus with `grafical` | 24 | $0.259 | 39 s | 23.7k | 84.6% |
+| Opus without `grafical` | 5 | $0.312 | 54 s | 26.5k | 87.1% |
+| Haiku without `grafical` | 5 | $0.007 | 47 s | 20.5k | 88.7% |
 | Haiku with Mermaid | 5 | $0.004 | 16 s | 13.3k | 83.1% |
 
-The owner marked every draft without grafical, and every Mermaid draft, too bad to rate. Opus ran at its default thinking budget, and [C6: Beats the strongest model alone](#c6-beats-the-strongest-model-alone) holds the run at xhigh effort.
+The owner marked every draft without `grafical`, and every Mermaid draft, too bad to rate. Opus ran at its default thinking budget, and [C6: Beats the strongest model alone](#c6-beats-the-strongest-model-alone) holds the run at xhigh effort.
 
 #### C1: Model gap
 
@@ -369,7 +369,7 @@ C2 = mean wall seconds per first draft with grafical - the same with the same mo
 target = below 0
 ```
 
-**Last result:** ❌ not met. Haiku took 36.3 s with grafical against 27.8 s directly on 2026-10-18 (round `p1g`), and Opus 39 s against 54 s on 2026-10-12.
+**Last result:** ❌ not met. Haiku took 36.3 s with `grafical` against 27.8 s directly on 2026-10-18 (round `p1g`), and Opus 39 s against 54 s on 2026-10-12.
 
 #### C3: Token use
 
@@ -394,7 +394,7 @@ fresh tokens = uncached input + cache writes + output
 target = below 0
 ```
 
-**Last result:** ❌ not met. Haiku used 42.2k with grafical against 21.3k directly on 2026-10-18 (round `p1g`), and Opus 23.7k against 26.5k on 2026-10-12.
+**Last result:** ❌ not met. Haiku used 42.2k with `grafical` against 21.3k directly on 2026-10-18 (round `p1g`), and Opus 23.7k against 26.5k on 2026-10-12.
 
 #### C4: Context added
 
@@ -443,11 +443,11 @@ C5 = mean total_cost_usd per first draft with grafical - the same with the same 
 target = below 0
 ```
 
-**Last result:** ❌ not met. Haiku cost $0.015 with grafical against $0.008 directly on 2026-10-18 (round `p1g`), and Opus $0.259 against $0.312 on 2026-10-12.
+**Last result:** ❌ not met. Haiku cost $0.015 with `grafical` against $0.008 directly on 2026-10-18 (round `p1g`), and Opus $0.259 against $0.312 on 2026-10-12.
 
 #### C6: Beats the strongest model alone
 
-Haiku with grafical is rated above Opus at xhigh effort drawing directly, on the same brief.
+Haiku with `grafical` is rated above Opus at xhigh effort drawing directly, on the same brief.
 
 **Want:** Get a good picture from a small model.
 
@@ -467,7 +467,7 @@ C6 = mean owner rating of Haiku with grafical (of 25) - mean owner rating of Opu
 target = above 0
 ```
 
-**Last result:** ✅ met by the owner's report on 2026-11-05: in a blind rating Haiku with grafical was far above Opus at xhigh effort drawing directly. The scores were not recorded. On 2026-10-12 at the default thinking budget: 24 against 5 of 25.
+**Last result:** ✅ met by the owner's report on 2026-11-05: in a blind rating Haiku with `grafical` was far above Opus at xhigh effort drawing directly. The scores were not recorded. On 2026-10-12 at the default thinking budget: 24 against 5 of 25.
 
 ### Thresholds
 
@@ -539,7 +539,7 @@ No overflow, overlap, edge through a node or label collision.
 
 **Condition:** no rendered picture has any of the four. Any defect in an output is a bug.
 
-**How:** `pnpm bench geometry` checks every rendered SVG of a round with a geometry check of its own. It does not use grafical's checker, which refuses every write it flags and so would always report zero.
+**How:** `pnpm bench geometry` checks every rendered SVG of a round with a geometry check of its own. It does not use `grafical`'s checker, which refuses every write it flags and so would always report zero.
 
 **Status:** ✅ met on 2026-11-11: the geometry check found none in the 19 fixtures and in 6 pictures of the legend. On 2026-10-18 (round `p1g`) it found none in 46 pictures.
 
@@ -576,7 +576,7 @@ The `.grafical` file does what a plain data file cannot promise:
 **Checks:**
 
 - [F6.1.1: The object model](../features/F6-output.md#f611-the-object-model)
-- [10. What grafical cannot fully read, it refuses](../DESIGNS.md#10-what-grafical-cannot-fully-read-it-refuses)
+- [10. What `grafical` cannot fully read, it refuses](../DESIGNS.md#10-what-grafical-cannot-fully-read-it-refuses)
 
 **Condition:** any of these that does not hold is a failure.
 

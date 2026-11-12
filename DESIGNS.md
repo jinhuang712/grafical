@@ -1,8 +1,8 @@
 # Designs
 
-An agent's operations go in, a checked diagram file and a picture come out, and facts and counts go back. This is the shape between: the commitments every design change must meet. Why grafical sees diagrams this way is in [PHILOSOPHY.md](PHILOSOPHY.md). How its parts fit is in [ARCHITECTURE.md](specs/ARCHITECTURE.md).
+An agent's operations go in, a checked diagram file and a picture come out, and facts and counts go back. This is the shape between: the commitments every design change must meet. Why `grafical` sees diagrams this way is in [PHILOSOPHY.md](PHILOSOPHY.md). How its parts fit is in [ARCHITECTURE.md](specs/ARCHITECTURE.md).
 
-grafical is designed around 16 guidelines:
+`grafical` is designed around 16 guidelines:
 
 1. **Operations are the only way a diagram changes:** every change is a named and checked operation
 2. **Places are facts, never coordinates:** a place is a layer or an order or a column and never a position
@@ -10,12 +10,12 @@ grafical is designed around 16 guidelines:
 4. **A change keeps every fact it does not name:** the layout is computed again and positions may shift
 5. **The engine routes every edge, in plain forms:** edges run through the gaps in a few plain forms the eye can follow
 6. **Every write is checked, and each defect has an owner:** a defect fails the write when the agent can fix it
-7. **A refusal gives the facts, and the agent writes the fix:** grafical states what went wrong and never writes the fix
+7. **A refusal gives the facts, and the agent writes the fix:** `grafical` states what went wrong and never writes the fix
 8. **Answers are data a script can read:** every answer is records in one grammar, and never advice
 9. **The same file gives the same picture on any machine:** nothing depends on the host
-10. **What grafical cannot fully read, it refuses:** a file is read whole or refused
+10. **What `grafical` cannot fully read, it refuses:** a file is read whole or refused
 11. **Looks are free, while shape and dash follow the type:** colors and widths take any value while the type sets the shape
-12. **The command line comes first, and it holds all an agent needs:** an agent learns grafical from its answers while it draws, and inspects its work by commands
+12. **The command line comes first, and it holds all an agent needs:** an agent learns `grafical` from its answers while it draws, and inspects its work by commands
 13. **Every search the engine runs has a cap:** no step searches without a bound
 14. **One shortest way for each situation:** a form that only repeats another is removed
 15. **A picture is judged by how it reads:** a reader sees the structure first, and a count never proves a picture good
@@ -54,7 +54,7 @@ A node's place is its layer, its order in the layer, its group, its column, an a
 
 ## 3. The engine never chooses for the agent
 
-The engine never adds, drops, merges or reorders what the agent stated, and never picks a fact for it: every layer, order, group and place is stated. Whatever a fact can say is the agent's, down to a node's size and the room around it, and what the agent leaves unsaid there takes a default that the engine does not improve on. The engine does the dirty work that takes a coordinate, which is positions, routes and the seats of text, and reports facts. Cost: a diagram stays as cluttered and as crowded as the agent made it, and grafical only reports counts.
+The engine never adds, drops, merges or reorders what the agent stated, and never picks a fact for it: every layer, order, group and place is stated. Whatever a fact can say is the agent's, down to a node's size and the room around it, and what the agent leaves unsaid there takes a default that the engine does not improve on. The engine does the dirty work that takes a coordinate, which is positions, routes and the seats of text, and reports facts. Cost: a diagram stays as cluttered and as crowded as the agent made it, and `grafical` only reports counts.
 
 **Ask:** Does the engine pick, default or repair a structural choice the agent did not state, or add room that no fact asked for?
 
@@ -122,31 +122,31 @@ A defect the agent can fix fails the write and changes nothing. A defect only th
 
 ## 7. A refusal gives the facts, and the agent writes the fix
 
-When grafical refuses a write, it says what went wrong, what caused it and which commands could change it. It never writes the fixed command for the agent, because choosing the fix is the agent's work. Cost: the agent spends a step working out the fix from the facts.
+When `grafical` refuses a write, it says what went wrong, what caused it and which commands could change it. It never writes the fixed command for the agent, because choosing the fix is the agent's work. Cost: the agent spends a step working out the fix from the facts.
 
-**Ask:** Can the agent find the fix from this refusal alone, without grafical writing it?
+**Ask:** Can the agent find the fix from this refusal alone, without `grafical` writing it?
 
 - **Stance:** [How does it learn the tool?](PHILOSOPHY.md#how-does-it-learn-the-tool)
 - **Decisions:**
   - [047. Refusals say what happened and which commands can change it](specs/decisions/047-refusals-say-what-happened-and-which-commands-can-change-it.md)
   - [043. Help for the tool, guides for best practice](specs/decisions/043-help-for-the-tool-guides-for-best-practice.md)
-- **How it works:** [How grafical answers](specs/answers.md)
+- **How it works:** [How `grafical` answers](specs/answers.md)
 
 ## 8. Answers are data a script can read
 
-grafical answers in one grammar: an outcome word, records of fixed keys and values, and a block for each problem. It never answers in sentences of advice, since an agent would have to parse English to find a number, and advice decides what is the agent's to decide. The one sentence it prints is the fixed description of a problem's code. Cost: grafical never says what looks wrong, so the agent judges the picture itself, from the records and by looking.
+`grafical` answers in one grammar: an outcome word, records of fixed keys and values, and a block for each problem. It never answers in sentences of advice, since an agent would have to parse English to find a number, and advice decides what is the agent's to decide. The one sentence it prints is the fixed description of a problem's code. Cost: `grafical` never says what looks wrong, so the agent judges the picture itself, from the records and by looking.
 
 **Ask:** Could a script read this answer without parsing English?
 
-- **Stance:** [How does an agent learn grafical?](PHILOSOPHY.md#how-does-an-agent-learn-grafical)
+- **Stance:** [How does an agent learn `grafical`?](PHILOSOPHY.md#how-does-an-agent-learn-grafical)
 - **Decisions:**
   - [022. Records over prose](specs/decisions/022-records-over-prose.md)
   - [099. An agent checks its own picture against a list](specs/decisions/099-an-agent-checks-its-own-picture-against-a-list.md)
-- **How it works:** [How grafical answers](specs/answers.md)
+- **How it works:** [How `grafical` answers](specs/answers.md)
 
 ## 9. The same file gives the same picture on any machine
 
-Under one version of grafical, the same file and stylesheet give the same SVG bytes and PNG pixels, so a picture can be reviewed, compared and trusted to come back the same. Nothing depends on the host: not its fonts, locale, clock or the order of an unordered collection. Text is measured from bundled fonts, never from the system. Cost: the fonts are bundled, about 2.75 MB per weight for the Chinese subset, every list keeps a fixed order, and a character outside the subset is a defect the agent must fix.
+Under one version of `grafical`, the same file and stylesheet give the same SVG bytes and PNG pixels, so a picture can be reviewed, compared and trusted to come back the same. Nothing depends on the host: not its fonts, locale, clock or the order of an unordered collection. Text is measured from bundled fonts, never from the system. Cost: the fonts are bundled, about 2.75 MB per weight for the Chinese subset, every list keeps a fixed order, and a character outside the subset is a defect the agent must fix.
 
 **Ask:** Does anything here depend on the machine it runs on?
 
@@ -159,9 +159,9 @@ Under one version of grafical, the same file and stylesheet give the same SVG by
   - [The text measurer](specs/text.md)
   - [The renderer](specs/rendering.md)
 
-## 10. What grafical cannot fully read, it refuses
+## 10. What `grafical` cannot fully read, it refuses
 
-A file of a newer format, a field the schema does not know, a mark file that changed and a missing stylesheet all fail the load. Nothing is half read, since a picture drawn from part of a file says something its facts do not. The file records its format version, and after the first release the format only grows: a field may be added, but changing or removing one needs a new major version. Cost: an older grafical cannot open a newer file, and old fields keep their meaning forever.
+A file of a newer format, a field the schema does not know, a mark file that changed and a missing stylesheet all fail the load. Nothing is half read, since a picture drawn from part of a file says something its facts do not. The file records its format version, and after the first release the format only grows: a field may be added, but changing or removing one needs a new major version. Cost: an older `grafical` cannot open a newer file, and old fields keep their meaning forever.
 
 **Ask:** Does an old file keep its meaning, and does an unreadable file fail loudly instead of being guessed at?
 
@@ -198,11 +198,11 @@ Any object may take any color, a mark may be any emoji, text or file, and an edg
 
 ## 12. The command line comes first, and it holds all an agent needs
 
-Every operation is a command, and every write reports what it changed, so that the agent need not read the diagram again. An agent learns grafical while it draws: each answer says what its step did, and commands let it inspect the picture, its facts and what a change would do before it is made. The help gets it started and the guides are there when it wants one, and it needs nothing outside the command line. It reads a diagram through `show`, never the file. `show` gives whatever the picture shows and as much of the rest of the file as it can, and never a coordinate or the engine's inner workings. An MCP server may wrap the same operations later. Cost: every command pays for a process start of its own, `show` grows with everything grafical draws, and each new thing an agent may want to see needs a command that shows it.
+Every operation is a command, and every write reports what it changed, so that the agent need not read the diagram again. An agent learns `grafical` while it draws: each answer says what its step did, and commands let it inspect the picture, its facts and what a change would do before it is made. The help gets it started and the guides are there when it wants one, and it needs nothing outside the command line. It reads a diagram through `show`, never the file. `show` gives whatever the picture shows and as much of the rest of the file as it can, and never a coordinate or the engine's inner workings. An MCP server may wrap the same operations later. Cost: every command pays for a process start of its own, `show` grows with everything `grafical` draws, and each new thing an agent may want to see needs a command that shows it.
 
 **Ask:** Can an agent do this, learn how and see the result from the command line alone?
 
-- **Stance:** [How does an agent learn grafical?](PHILOSOPHY.md#how-does-an-agent-learn-grafical)
+- **Stance:** [How does an agent learn `grafical`?](PHILOSOPHY.md#how-does-an-agent-learn-grafical)
 - **Decisions:**
   - [137. An agent learns from the tool's answers and its own looking, before the help and the guides](specs/decisions/137-an-agent-learns-from-the-tool-s-answers-and-its-own-looking-before-the-help-and-the-guides.md)
   - [043. Help for the tool, guides for best practice](specs/decisions/043-help-for-the-tool-guides-for-best-practice.md)
@@ -210,7 +210,7 @@ Every operation is a command, and every write reports what it changed, so that t
   - [117. `show` gives what the picture shows and never the engine's inside](specs/decisions/117-show-gives-what-the-picture-shows-and-never-the-engine-s-inside.md)
 - **How it works:**
   - [Architecture](specs/ARCHITECTURE.md)
-  - [How grafical answers](specs/answers.md)
+  - [How `grafical` answers](specs/answers.md)
 
 ## 13. Every search the engine runs has a cap
 
@@ -238,7 +238,7 @@ In one situation an agent has one shortest way to do a thing, since a choice wit
 
 ## 15. A picture is judged by how it reads
 
-A reader sees the structure of a picture before following any edge, so a design serves that reading first. What the picture implies must be what the facts say, the shape must show at once, the places must say most of it and like things must look alike. Placing is the agent's and searching a route is the engine's, so a bad picture may be either's to fix. A count may show a fault and never shows a picture good, since a picture with no crossings can still read badly. The owner's eye judges grafical, and an agent judges its own picture against the same points. Cost: no script can pass a picture, so judging grafical takes the owner's look, and a change that improves every count may still be thrown out.
+A reader sees the structure of a picture before following any edge, so a design serves that reading first. What the picture implies must be what the facts say, the shape must show at once, the places must say most of it and like things must look alike. Placing is the agent's and searching a route is the engine's, so a bad picture may be either's to fix. A count may show a fault and never shows a picture good, since a picture with no crossings can still read badly. The owner's eye judges `grafical`, and an agent judges its own picture against the same points. Cost: no script can pass a picture, so judging `grafical` takes the owner's look, and a change that improves every count may still be thrown out.
 
 **Ask:** Can a reader see the structure before following an edge, and does the picture imply only what the facts say?
 

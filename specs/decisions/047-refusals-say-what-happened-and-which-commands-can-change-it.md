@@ -8,7 +8,7 @@ Agents got stuck where a refusal did not say clearly what had happened or which 
 
 ## The choice
 
-grafical reports what happened and never teaches. A refusal gives the facts and the names of the commands that can change them, and never a command line with IDs or values filled in.
+`grafical` reports what happened and never teaches. A refusal gives the facts and the names of the commands that can change them, and never a command line with IDs or values filled in.
 
 - **One block per problem**, with its kind · its code · its description · its source · its detail · its next.
 - **Three kinds.** An `ERROR` could not be read or applied, a `DEFECT` would draw wrong and a `WARNING` is written and states a measured condition.

@@ -4,7 +4,7 @@ Decided: 2026-10-12
 
 ## The problem
 
-In the stage 1 round every comment on grafical's pictures named the edges. The owner's view was that the agent lacked the means to make a picture clear, and not only that the router drew edges badly. Every edge then left a node by its bottom and entered one by its top, and an edge could say little about what it means.
+In the stage 1 round every comment on `grafical`'s pictures named the edges. The owner's view was that the agent lacked the means to make a picture clear, and not only that the router drew edges badly. Every edge then left a node by its bottom and entered one by its top, and an edge could say little about what it means.
 
 ## The choice
 

@@ -1,12 +1,12 @@
 # Glossary
 
-The words grafical uses, one name for each thing. Each entry gives the meaning, the names that lost (so a search still finds them), and the name in code or on the command line when it differs.
+The words `grafical` uses, one name for each thing. Each entry gives the meaning, the names that lost (so a search still finds them), and the name in code or on the command line when it differs.
 
 ## Who does what
 
-- **Agent:** the coding agent that draws with grafical.
-- **Engine:** the part of grafical that does the dirty work of placing and routing and checking and drawing.
-- **Owner:** the person who decides what grafical is.
+- **Agent:** the coding agent that draws with `grafical`.
+- **Engine:** the part of `grafical` that does the dirty work of placing and routing and checking and drawing.
+- **Owner:** the person who decides what `grafical` is.
 
 ## The picture
 
@@ -127,19 +127,19 @@ Checked against `src/layout/` and `src/render/` on 2026-11-04.
 - **Routing case:** a small diagram in `bench/routes/` that tests one standard of a good route.
 - **Brief:** a description of a system that an agent draws from.
   - A public brief is fictional, and a private brief describes a real system.
-- **Arm:** what an agent draws with in a benchmark, such as grafical or nothing.
+- **Arm:** what an agent draws with in a benchmark, such as `grafical` or nothing.
   - **Drawing directly** is the arm with no tool.
 - **Chain:** one agent session, from a first draft through its change requests.
 - **Round:** a set of chains run and reported together.
 - **Fresh tokens:** uncached input plus cache writes plus output.
-- **Stage 1:** everything an agent needs to draw with grafical alone.
-- **MVP bar:** what the checkpoint that says whether grafical succeeds must meet.
+- **Stage 1:** everything an agent needs to draw with `grafical` alone.
+- **MVP bar:** what the checkpoint that says whether `grafical` succeeds must meet.
 
-## What grafical answers
+## What `grafical` answers
 
 - **Answer:** what a command prints: its outcome, then sections of records in tags.
 - **Outcome:** the keyword an answer starts with: `WRITTEN` · `UNCHANGED` · `TRIED` · `REFUSED` · `OK`.
-- **Refusal:** an operation that grafical will not apply.
+- **Refusal:** an operation that `grafical` will not apply.
   - Nothing is written, and the answer says what happened and which commands can change it.
 - **Defect:** a problem that would draw wrong.
   - The write is refused.

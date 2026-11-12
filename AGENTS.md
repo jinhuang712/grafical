@@ -1,6 +1,6 @@
 # AGENTS.md
 
-How agents develop in this repository. Every window loads this file. What grafical is and why it exists are in the documents of the read order.
+How agents develop in this repository. Every window loads this file. What `grafical` is and why it exists are in the documents of the read order.
 
 ## Read order
 
@@ -43,7 +43,7 @@ Then it scans `plan/TODO.md`.
 - [NO]    check the goals for a small change.
 - [NO]    keep an old form for compatibility before the first release, in code or in documents.
 - [WHEN]  a change needs no choice of the owner: make it, land it and report it after.
-  - A change to what grafical can do or one with a lasting effect still goes to the owner first.
+  - A change to what `grafical` can do or one with a lasting effect still goes to the owner first.
   - This replaces the skill's rule to show every change before it is committed.
 - [WHEN]  you are about to change something: read the document that owns it first.
 - [WHEN]  you are about to change a part: read its spec in `specs/` first.
@@ -110,6 +110,9 @@ What just happened?
   - A decision cites only other decisions.
 - A status mark sits on a `Status:` line and never in a heading.
 - `CLI.md` lists flags and exit codes in bullets, where the skill's guide writes tables.
+- A document writes the tool's name as `grafical`, in a heading too, so that it stands apart from the words around it.
+  - A path, a link's target and the `.grafical` file keep their own form.
+  - `bench/` stays as it is: its prompts and briefs are what agents are given, and its results are records.
 - Only the owner changes the philosophy.
 - Only the owner changes the MVP bar, which is the exit criteria of its checkpoint.
 - A change that conflicts with the philosophy stops until the owner decides.
@@ -178,7 +181,7 @@ A command added to `package.json` gets a row here in the same change.
 
 A change an agent meets is tried with `pnpm bench report`, since a picture drawn by hand in the working session shows no cost and no discomfort. Its report goes to the owner with its cost and its picture.
 
-When a picture looks bad, first draw the better picture with grafical's own commands as an agent would. Use rows, order, groups, alignment and what to cut. Only what the commands cannot reach is engine work. On 2026-10-16 the owner's composition took a dispatch draft from 21 crossings to 1, where a day of router fixes had moved the agents' drafts by 3.
+When a picture looks bad, first draw the better picture with `grafical`'s own commands as an agent would. Use rows, order, groups, alignment and what to cut. Only what the commands cannot reach is engine work. On 2026-10-16 the owner's composition took a dispatch draft from 21 crossings to 1, where a day of router fixes had moved the agents' drafts by 3.
 
 ## Definition of done
 

@@ -1,6 +1,6 @@
 # The benchmark harness
 
-The harness puts a real agent in front of a real task and records what it cost and what it drew. grafical's goals are about agents, and a unit test cannot show how many tokens an agent spends or what picture it ends with, so a round of agent runs is the only way to measure them. The code is in `bench/`, and `pnpm bench` runs each part.
+The harness puts a real agent in front of a real task and records what it cost and what it drew. `grafical`'s goals are about agents, and a unit test cannot show how many tokens an agent spends or what picture it ends with, so a round of agent runs is the only way to measure them. The code is in `bench/`, and `pnpm bench` runs each part.
 
 ## A round
 
@@ -20,19 +20,19 @@ brief ──> first draft ──> change 1 ──> ... ──> change 8 ──> 
 
 The runner is headless Claude Code: `claude -p --output-format stream-json --verbose --safe-mode --model <model> --max-budget-usd 1`. `--safe-mode` turns off the host's own customizations, so every run sees the same setup. A first draft starts a session and each change request resumes it.
 
-Each chain gets a new, empty working directory that holds only the brief and, for the grafical arm, a `grafical` command. Every arm gets the same tools: Bash, Read, Write and Edit. A first measuring run had allowed the grafical arm only `grafical *` commands, and Claude Code then blocked a chain such as `grafical … ; echo`, so the agent fell back to one command per call. The prompt alone now tells the arm to draw with grafical, and the `offTool` metric counts any Bash command that draws another way.
+Each chain gets a new, empty working directory that holds only the brief and, for the `grafical` arm, a `grafical` command. Every arm gets the same tools: Bash, Read, Write and Edit. A first measuring run had allowed the `grafical` arm only `grafical *` commands, and Claude Code then blocked a chain such as `grafical … ; echo`, so the agent fell back to one command per call. The prompt alone now tells the arm to draw with `grafical`, and the `offTool` metric counts any Bash command that draws another way.
 
 A run's prompt depends on its arm and step only, never on the model, so Haiku and Opus get it word for word. A test pins this.
 
 ## Arms
 
-The grafical arm draws with grafical. The direct arm draws with no tool, and it is what the comparisons in the goals are held against. The harness also keeps a Mermaid arm, which draws with `mmdc` (mermaid-cli) installed outside the repository in `~/.cache/grafical-bench/mermaid` or at `GRAFICAL_BENCH_MMDC`, and keeps its diagram in `diagram.mmd`.
+The `grafical` arm draws with `grafical`. The direct arm draws with no tool, and it is what the comparisons in the goals are held against. The harness also keeps a Mermaid arm, which draws with `mmdc` (mermaid-cli) installed outside the repository in `~/.cache/grafical-bench/mermaid` or at `GRAFICAL_BENCH_MMDC`, and keeps its diagram in `diagram.mmd`.
 
 ## Inputs
 
 Public briefs live in `bench/briefs/`. They describe fictional systems and drive fixtures, tests, CI and tuning. The first is `catalog-sync.md`, and `scale-10.md`, `scale-25.md` and `scale-50.md` hold fictional systems of those sizes.
 
-Private briefs describe real systems and never enter this repository. The private reference brief is the one from the test of 2026-10-10, and it is used only to check the MVP bar. Its runs happen outside the repository in `.local/grafical-private/runs/`, and only their numbers are committed. grafical is tuned on public briefs only, so the MVP bar measures what it has learned and not what it has memorized.
+Private briefs describe real systems and never enter this repository. The private reference brief is the one from the test of 2026-10-10, and it is used only to check the MVP bar. Its runs happen outside the repository in `.local/grafical-private/runs/`, and only their numbers are committed. `grafical` is tuned on public briefs only, so the MVP bar measures what it has learned and not what it has memorized.
 
 Loose prompts of about three sentences live in `bench/prompts/`: `intent.yaml` and, one for each diagram type, `types.yaml`. The agent gets the prompt and no brief.
 
@@ -40,7 +40,7 @@ The change script is `bench/changes/catalog-sync.yaml`, 8 requests sent one afte
 
 ## What each step records
 
-Each step records the metrics below, the transcript, the final diagram file and picture, and their hashes. It also records whether a new picture exists, whether a change step changed the diagram file at all, and the engine-owned defects that `grafical check --all` finds. One measured step answered a move request with a single `show` call and still reported success, which is why a change to the file is recorded. Raw runs go to `bench/runs/`, which is not tracked. Each result records the Claude Code version, the model IDs and grafical's commit, and summary tables are committed under `bench/results/`.
+Each step records the metrics below, the transcript, the final diagram file and picture, and their hashes. It also records whether a new picture exists, whether a change step changed the diagram file at all, and the engine-owned defects that `grafical check --all` finds. One measured step answered a move request with a single `show` call and still reported success, which is why a change to the file is recorded. Raw runs go to `bench/runs/`, which is not tracked. Each result records the Claude Code version, the model IDs and `grafical`'s commit, and summary tables are committed under `bench/results/`.
 
 | Metric | What it counts | Source |
 |---|---|---|
@@ -54,11 +54,11 @@ Each step records the metrics below, the transcript, the final diagram file and 
 | Read before a write | `--help` commands · `grafical guide` commands · calls refused as `unknown-command`, up to the first command that tries to change a file | the transcript |
 | Regenerations | changes answered by redrawing everything | the transcript · the operation log |
 | Unnamed fact changes | facts changed that no operation named | `grafical diff` |
-| Operation errors | refused ÷ all operations · retries | grafical's JSON output |
+| Operation errors | refused ÷ all operations · retries | `grafical`'s JSON output |
 | Command use | calls by command and flag · refused calls · pairs of commands in a row · commands and flags never called | the transcript |
 | Mechanical defects | overflow · overlap · edges through nodes · label collisions · shared runs | `pnpm bench geometry` |
 
-The geometry check reads the rendered SVG and does not use grafical's checker. It reads shapes only, and it treats edges of one style that leave or reach one point as a bus or a fan-in.
+The geometry check reads the rendered SVG and does not use `grafical`'s checker. It reads shapes only, and it treats edges of one style that leave or reach one point as a bus or a fan-in.
 
 Every headless run carries Claude Code's own system prompt, so each round starts with one empty run per model and reports results both as measured and minus that baseline. An empty run on Haiku with `--safe-mode` took 4,265 cache writes, 13,129 cache reads, $0.0010 and 2.1 s on 2026-10-11.
 

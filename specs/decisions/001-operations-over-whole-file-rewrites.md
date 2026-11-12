@@ -8,7 +8,7 @@ An agent that changes a diagram by writing the whole file again changes parts no
 
 ## The choice
 
-Every change is a named operation, such as `node.set` or `layer.remove`, that grafical applies to the diagram file. Agents never write the file directly.
+Every change is a named operation, such as `node.set` or `layer.remove`, that `grafical` applies to the diagram file. Agents never write the file directly.
 
 ## Not chosen
 

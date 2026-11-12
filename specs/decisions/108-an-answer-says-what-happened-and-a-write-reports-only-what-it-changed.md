@@ -12,7 +12,7 @@ An answer meets seven conditions:
 
 - It says what happened to each object: made · changed · removed · nothing.
 - It says whether the file was written.
-- It names what grafical changed as a consequence and what caused it.
+- It names what `grafical` changed as a consequence and what caused it.
 - It tells a problem this command caused from one the file already had.
 - Its length follows what changed and not the size of the diagram.
 - Every command answers in one grammar, in one fixed order.

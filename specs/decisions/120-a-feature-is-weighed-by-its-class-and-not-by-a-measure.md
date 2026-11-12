@@ -10,7 +10,7 @@ The proposal said each new fact stays only if it measurably helps. Dashed frames
 
 - Every feature and sub-feature carries one of five classes, and the owner gives it:
   - **must have:** the basic needs to draw at all.
-  - **magical:** it changes what grafical can be.
+  - **magical:** it changes what `grafical` can be.
   - **better to have:** it draws better, more or more finely.
   - **invalid:** having it or not makes no difference.
   - **better not to have:** having it makes the product worse.

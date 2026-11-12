@@ -1,14 +1,14 @@
-# 135. grafical draws structure and workings and never a likeness
+# 135. `grafical` draws structure and workings and never a likeness
 
 Decided: 2026-11-12
 
 ## The problem
 
-Nothing said which pictures grafical means by a diagram. The proposal names architecture diagrams, and on 2026-11-11 the owner set the floor at nearly any diagram. A dictionary gives a diagram three things to show: appearance · structure · workings.
+Nothing said which pictures `grafical` means by a diagram. The proposal names architecture diagrams, and on 2026-11-11 the owner set the floor at nearly any diagram. A dictionary gives a diagram three things to show: appearance · structure · workings.
 
 ## The choice
 
-- grafical draws structure and workings, in any kind of diagram.
+- `grafical` draws structure and workings, in any kind of diagram.
 - It draws no likeness: a floor plan · a technical drawing · an illustration.
 - What decides is whether facts about parts and their relations can say the picture.
 

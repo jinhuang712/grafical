@@ -57,7 +57,7 @@ export function writeGrafical(d: Diagram): string {
   return `${blocks.join("\n\n")}\n`;
 }
 
-/** The attributes each sort may hold: anything else is refused (DESIGNS.md, "What grafical cannot fully read, it refuses"). */
+/** The attributes each sort may hold: anything else is refused (DESIGNS.md, "What `grafical` cannot fully read, it refuses"). */
 const ATTRS: Record<string, readonly string[]> = {
   diagram: DIAGRAM_ATTRS,
   type: TYPE_ATTRS,
@@ -104,7 +104,7 @@ export function parseGrafical(text: string): Record<string, unknown> | OpError[]
   }
   const second = r.of("diagram")[1];
   if (second !== undefined) return [bad(text, second.line)];
-  // A label or a mark that names nothing would be dropped (DESIGNS.md, "What grafical cannot fully read, it refuses").
+  // A label or a mark that names nothing would be dropped (DESIGNS.md, "What `grafical` cannot fully read, it refuses").
   const everyId = new Set(blocks.map((b) => b.id));
   for (const b of [...r.of("label"), ...r.of("mark")]) {
     const on = b.attrs.get("on");

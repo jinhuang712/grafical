@@ -91,7 +91,7 @@ A legend is a small diagram of its own, and a picture may have one or none.
 
 ## F4.3: Built-in stylesheets
 
-A diagram takes its whole look from a stylesheet. grafical ships three, and a diagram that names none takes `default`.
+A diagram takes its whole look from a stylesheet. `grafical` ships three, and a diagram that names none takes `default`.
 
 - **Commands:**
   - [`diagram`](../CLI.md#diagram)
@@ -101,7 +101,7 @@ A diagram takes its whole look from a stylesheet. grafical ships three, and a di
 - `dark` draws light lines on a dark ground.
 - `print` draws greys with stronger edges, for paper.
 - `grafical library` lists them, and `grafical library <word>` finds those whose name or look holds the word.
-- They come with grafical wherever it is installed.
+- They come with `grafical` wherever it is installed.
 - Each holds ready styles, so a simple diagram needs no value of its own:
   - `compact` makes the whole diagram tighter and `airy` roomier.
   - `emphasis` makes a node stand out.
@@ -153,7 +153,7 @@ A stylesheet of one's own is a `.grafical` file that starts from a built-in one 
 - `library --help` lists every block and attribute with an example.
 
 - **Design:**
-  - [10. What grafical cannot fully read, it refuses](../DESIGNS.md#10-what-grafical-cannot-fully-read-it-refuses)
+  - [10. What `grafical` cannot fully read, it refuses](../DESIGNS.md#10-what-grafical-cannot-fully-read-it-refuses)
   - [11. Looks are free, while shape and dash follow the type](../DESIGNS.md#11-looks-are-free-while-shape-and-dash-follow-the-type)
 - **How it works:**
   - [The theme: stylesheets](../specs/theme.md#stylesheets)
@@ -178,14 +178,14 @@ A team's own typeface in the picture.
 
 ## F4.6: Label text
 
-An agent may set where a text breaks and how its lines line up. A text the agent leaves alone wraps where grafical wraps it and keeps the alignment of its kind.
+An agent may set where a text breaks and how its lines line up. A text the agent leaves alone wraps where `grafical` wraps it and keeps the alignment of its kind.
 
 - **Commands:**
   - [`label`](../CLI.md#label)
   - [`note`](../CLI.md#note)
 
 - These may hold a line break: the label of a node · an edge · a lane · a sublabel · a note · a subtitle.
-- A break is a real line break or `\n`, and grafical keeps it.
+- A break is a real line break or `\n`, and `grafical` keeps it.
 - These are one line: a diagram's title · the label of a group · a layer · a wall.
   - A break in one is refused as `missing-glyph`.
 - `label --set --align` takes the ID of one of these: a node · an edge · a wall · a lane.

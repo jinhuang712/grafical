@@ -12,7 +12,7 @@ F3: Editing
 └── F3.8: Speed — every operation and command answers fast
 ```
 
-An agent changes a diagram only through named operations, and grafical checks each one before it writes anything. The agent sends one command at a time, can try a change before making it, and names every element itself. When something is wrong, the write is refused, the file stays as it was, and the refusal says what happened and which commands can change it.
+An agent changes a diagram only through named operations, and `grafical` checks each one before it writes anything. The agent sends one command at a time, can try a change before making it, and names every element itself. When something is wrong, the write is refused, the file stays as it was, and the refusal says what happened and which commands can change it.
 
 Every failure leaves the file as it was and says what happened, in the block described under [F3.4: Refusals](#f34-refusals).
 
@@ -24,9 +24,9 @@ Every failure leaves the file as it was and says what happened, in the block des
   - `title-blocked` for a group's label ([F1.3.1: Groups](F1-elements.md#f131-groups)).
 - **The picture holds a measured condition:** written, and reported as a warning ([F5.3: Warnings](F5-checking.md#f53-warnings)).
 - **A file cannot be read:** nothing is drawn from it.
-  - A line grafical cannot read is `bad-line` with its number.
+  - A line `grafical` cannot read is `bad-line` with its number.
   - A missing stylesheet fails every command that reads the diagram ([F4.4: A stylesheet of your own](F4-look.md#f44-a-stylesheet-of-your-own)).
-  - A file written by a newer grafical is refused rather than guessed at ([F6.1: The diagram file](F6-output.md#f61-the-diagram-file)).
+  - A file written by a newer `grafical` is refused rather than guessed at ([F6.1: The diagram file](F6-output.md#f61-the-diagram-file)).
 - **A command line is wrong:** a usage error prints a block, and a command that does not exist is refused with the one it most likely means ([F7.1: Help](F7-help.md#f71-help)).
 
 ## F3.1: Operations
@@ -68,14 +68,14 @@ See what a command would do before making it.
 
 - **Commands:** [Global flags](../CLI.md#global-flags)
 
-Every command that writes takes `--try`, which writes nothing. It shows the changes the write would make with the drawing's counts before and after it. The agent decides what to try, and grafical measures.
+Every command that writes takes `--try`, which writes nothing. It shows the changes the write would make with the drawing's counts before and after it. The agent decides what to try, and `grafical` measures.
 
 - A command that the write would refuse is refused the same way.
 
 - **Design:**
   - [3. The engine never chooses for the agent](../DESIGNS.md#3-the-engine-never-chooses-for-the-agent)
   - [8. Answers are data a script can read](../DESIGNS.md#8-answers-are-data-a-script-can-read)
-- **How it works:** [How grafical answers](../specs/answers.md)
+- **How it works:** [How `grafical` answers](../specs/answers.md)
 - **Why:**
   - [022. Records over prose](../specs/decisions/022-records-over-prose.md)
   - [033. The agent states every order](../specs/decisions/033-the-agent-states-every-order.md)
@@ -131,7 +131,7 @@ REFUSED
 - A typo gets the closest IDs and the value it most likely meant.
 
 - **Design:** [7. A refusal gives the facts, and the agent writes the fix](../DESIGNS.md#7-a-refusal-gives-the-facts-and-the-agent-writes-the-fix)
-- **How it works:** [How grafical answers](../specs/answers.md)
+- **How it works:** [How `grafical` answers](../specs/answers.md)
 - **Why:**
   - [043. Help for the tool, guides for best practice](../specs/decisions/043-help-for-the-tool-guides-for-best-practice.md)
   - [047. Refusals say what happened and which commands can change it](../specs/decisions/047-refusals-say-what-happened-and-which-commands-can-change-it.md)
@@ -201,7 +201,7 @@ One operation for a common edit or a common shape, such as "put a cache between 
 
 ## F3.8: Speed
 
-Every operation and every command answers fast enough that an agent never waits on grafical, at any size of picture it draws.
+Every operation and every command answers fast enough that an agent never waits on `grafical`, at any size of picture it draws.
 
 - An operation and a command answer within the time the goals set for speed.
 - How it is made fast is not designed yet.

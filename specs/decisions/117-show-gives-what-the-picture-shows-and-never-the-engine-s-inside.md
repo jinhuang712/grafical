@@ -25,4 +25,4 @@ An agent reads a diagram through `show` and never the file, yet `show` gave litt
 
 ## Consequences
 
-`show` grows with everything grafical learns to draw, and each new object comes with what `show` says of it. A fact that only the engine needs stays out, even when a test or a benchmark reads it.
+`show` grows with everything `grafical` learns to draw, and each new object comes with what `show` says of it. A fact that only the engine needs stays out, even when a test or a benchmark reads it.

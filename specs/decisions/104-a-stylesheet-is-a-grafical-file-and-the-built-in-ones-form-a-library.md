@@ -9,7 +9,7 @@ A look must be shared by many diagrams and changed in one place. The look many d
 ## The choice
 
 - A stylesheet is a `.grafical` file of `<type>`, `<style>` and `<weight>` blocks that says every value of a look.
-- The built-in stylesheets `default` · `dark` · `print` are files of that form, and together they are the library grafical ships.
+- The built-in stylesheets `default` · `dark` · `print` are files of that form, and together they are the library `grafical` ships.
 - A diagram names its stylesheet in its own file, and takes `default` when it names none.
   - Changing a stylesheet changes every diagram that names it, which is how a team keeps one look.
 - A stylesheet of the user's own starts from a built-in one and says only what it changes.

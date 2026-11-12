@@ -8,7 +8,7 @@ Some defects only the agent can fix and others only the engine can avoid. A writ
 
 ## The choice
 
-After each operation, grafical lays out the diagram and checks it. Each defect has an owner: whoever can fix it.
+After each operation, `grafical` lays out the diagram and checks it. Each defect has an owner: whoever can fix it.
 
 - **The agent owns** a defect caused by a fact it stated such as text too long for its node, and the write fails.
 - **The engine owns** a defect where a plain form was there and it drew wrong ("Unreadable is refused and costly is reported"), and the write goes ahead.

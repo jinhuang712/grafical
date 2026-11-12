@@ -4,7 +4,7 @@ Decided: 2026-10-11
 
 ## The problem
 
-An agent should not size nodes in pixels, yet every label must fit its node. Text overflow was the most common reason grafical refused a weak model's first draft, and the fix it suggested was to remove the node and add it again larger.
+An agent should not size nodes in pixels, yet every label must fit its node. Text overflow was the most common reason `grafical` refused a weak model's first draft, and the fix it suggested was to remove the node and add it again larger.
 
 ## The choice
 

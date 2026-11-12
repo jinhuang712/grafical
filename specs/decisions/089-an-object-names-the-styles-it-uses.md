@@ -8,7 +8,7 @@ An agent wants one look on objects of many sorts. A style that picks its own obj
 
 ## The choice
 
-A `<style>` holds any look grafical can draw, the room around an object and a node's size, and says nothing of who uses it. An object that wants it names it with `style`. It may name several, and where two say the same thing the one defined later in the file wins ("Styles set spacing as CSS does, and a later style wins"). `show` gives each value's source.
+A `<style>` holds any look `grafical` can draw, the room around an object and a node's size, and says nothing of who uses it. An object that wants it names it with `style`. It may name several, and where two say the same thing the one defined later in the file wins ("Styles set spacing as CSS does, and a later style wins"). `show` gives each value's source.
 
 Every object with a look marks styles this way: a node · an edge · a region · a label · a badge. A label that marks a style takes the style's `fill` and `border` on its patch and its `color` on its text.
 

@@ -1,10 +1,10 @@
 # Changelog
 
-What changed in each release of grafical, from the side of the agent that draws and the person who asks.
+What changed in each release of `grafical`, from the side of the agent that draws and the person who asks.
 
 ## Unreleased
 
-grafical has not been released; the first release will be 0.1.0, and it holds what follows.
+`grafical` has not been released; the first release will be 0.1.0, and it holds what follows.
 
 ### The command line
 
@@ -18,7 +18,7 @@ grafical has not been released; the first release will be 0.1.0, and it holds wh
 ### Drawing
 
 - An agent states facts and never a coordinate: a node's layer and order · an alignment · a column · steps from another node · a group · a lane.
-- grafical places every node, routes every edge through the gaps and draws the picture again after every change.
+- `grafical` places every node, routes every edge through the gaps and draws the picture again after every change.
 - A change keeps every fact it does not name.
 - Containers gather nodes:
   - Groups nest.
@@ -39,7 +39,7 @@ grafical has not been released; the first release will be 0.1.0, and it holds wh
 
 ### Looks
 
-- Three built-in stylesheets come with grafical, and `grafical library` lists them.
+- Three built-in stylesheets come with `grafical`, and `grafical library` lists them.
 - A stylesheet of your own is a `.grafical` file that starts from a built-in one and changes any color, width or type size.
 - Any object may mark named styles, and where two say the same thing the later one in the file wins.
 - An object may also set any attribute of a style itself, and its own value beats its styles.
