@@ -207,6 +207,15 @@ describe("label-collision", () => {
     expect(codes(d)).toEqual(["label-collision"]);
     expect(d[0]?.elements).toEqual(["a-b", "a"]);
   });
+  it('fails a label on a bar, and passes it on a band (specs/decisions, "A layer with no node as one bar")', () => {
+    const a = e1();
+    a.label = label(110, 150);
+    const across = { id: "bus", rect: { x: 20, y: 140, w: 420, h: 40 } };
+    const d = run({ ...scene(nodes, [a, e2()]), bands: [{ ...across, bar: true }] });
+    expect(codes(d)).toEqual(["label-collision"]);
+    expect(d[0]).toMatchObject({ elements: ["a-b", "bus"], facts: { is: "bar" } });
+    expect(codes(run({ ...scene(nodes, [a, e2()]), bands: [across] }))).toEqual([]);
+  });
   it("fails a label on another edge's run", () => {
     const a = e1();
     a.label = label(340, 150);

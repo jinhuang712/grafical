@@ -102,6 +102,27 @@ edges:
     expect(layout(bar(", look: band"), m).bands?.[0]?.box).toBeUndefined();
   });
 
+  // Found on 2026-11-12: the label of an edge that passes a bar moved to the middle of its run, which lay in the
+  // bar, beside the bar's own name.
+  it("keeps the label of an edge that passes the bar off the bar", () => {
+    const d = fromYaml(`grafical: 1
+title: passing
+layers:
+  - {id: top, nodes: [${node("a")}]}
+  - {id: bus, label: events, look: box, nodes: []}
+  - {id: low, nodes: [${node("b")}]}
+edges:
+  - {id: a-bus, from: a, to: bus, label: locations}
+  - {id: b-a, from: b, to: a, label: offer trip, pass: true}
+`) as Diagram;
+    const s = layout(d, m);
+    expect(check(d, s, m).filter((x) => x.owner === "engine")).toEqual([]);
+    const r = s.bands?.[0]?.rect;
+    const t = s.edges.find((e) => e.id === "b-a")?.label?.bbox;
+    if (r === undefined || t === undefined) throw new Error("no bar or no label");
+    expect(t.y + t.h <= r.y || t.y >= r.y + r.h).toBe(true);
+  });
+
   it("meets each edge straight past its other end, at the bar's top or bottom", () => {
     const d = bar();
     const s = layout(d, m);

@@ -1,4 +1,4 @@
-import type { Point, Rect, SceneEdge } from "../../scene.ts";
+import type { Point, Rect, SceneBand, SceneEdge } from "../../scene.ts";
 import { ROUTE, STEP, WALL } from "../../theme/geometry.ts";
 import { edgeWidth, hasHead, strokeLook } from "../../theme/paint.ts";
 import { besideRoute, centred, ontoEdge, overlaps, segmentHits } from "../compose.ts";
@@ -8,6 +8,13 @@ import { numberBadge } from "../seat/note.ts";
 import { lookOf } from "../space.ts";
 import { alignedIn, placeLine, placeLines } from "../text.ts";
 import type { nodes } from "./scene.ts";
+
+/**
+ * The bars among the bands. A bar is one thing across the picture, as a node is: no label lies on it, though an edge
+ * may pass it (specs/decisions, "A layer with no node as one bar").
+ */
+const barRects = (bands: SceneBand[]): Rect[] =>
+  bands.filter((b) => b.bar === true).map((b) => b.rect);
 
 /** The scene's edges, their labels and badges. */
 export function edges(c: ReturnType<typeof nodes>) {
@@ -45,7 +52,7 @@ export function edges(c: ReturnType<typeof nodes>) {
     ...sceneHeadings.map((h) => h.label.bbox),
     ...sceneTexts.map((x) => x.rect),
   ];
-  const solid: Rect[] = [...sceneNodes.map((n) => n.rect), ...captions];
+  const solid: Rect[] = [...sceneNodes.map((n) => n.rect), ...barRects(sceneBands), ...captions];
   const clearOf = (id: string) => (r: Rect) => {
     const pad = ROUTE.labelClear / 2;
     const wide = { x: r.x - pad, y: r.y - pad, w: r.w + 2 * pad, h: r.h + 2 * pad };

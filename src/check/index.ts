@@ -175,6 +175,12 @@ function checkLabelCollision(scene: Scene, out: Found[]): void {
         out.push({ code: "label-collision", elements: [e.id, x.id], facts: { is: "text" } });
       }
     }
+    // A bar may not overlap a label (specs/decisions, "A layer with no node as one bar"), though the edge may pass it.
+    for (const b of scene.bands ?? []) {
+      if (b.bar === true && rectsOverlap(box, b.rect)) {
+        out.push({ code: "label-collision", elements: [e.id, b.id], facts: { is: "bar" } });
+      }
+    }
     for (const o of scene.edges) {
       if (o.id === e.id) continue;
       if (segmentsOf(o.points).some((s) => segmentCrossesRect(s, box))) {

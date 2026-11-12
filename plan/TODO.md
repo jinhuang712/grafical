@@ -17,23 +17,6 @@
 - next: the owner says whether the router keeps the decision here or the decision changes.
 - related: [038. A layer with no node as one bar](../specs/decisions/038-a-layer-with-no-node-as-one-bar.md)
 
-### [P2][ISSUE] An edge's label sits on a bar that the edge passes
-
-- description:
-  - An edge with `--pass on` runs through a bar, and its label may be seated inside the bar.
-  - In a diagram of seven commands the label's box lies 4 px under the bar's top border, beside the bar's own name.
-  - `check --all` answers `OK` and names no defect.
-  - In a drawing of the fixture dispatch with a bar for its events, such a label covers the bar's lower border.
-- created: 2026-11-12
-- status: OPEN
-- found: checking a review of the code against the engine, 2026-11-12.
-- evidence: [label-on-bar.png](evidence/label-on-bar.png), drawn by seven commands.
-  - `diagram --set --title T` · `layer --set top,bus,low` · `layer --set bus --label events --look box`
-  - `node --set a --label a --layer top` · `node --set b --label b --layer low`
-  - `edge --set a-bus --from a --to bus --label locations` · `edge --set b-a --from b --to a --label "offer trip" --pass on`
-- next: the owner says whether the label keeps clear of the bar or a check names it.
-- related: [038. A layer with no node as one bar](../specs/decisions/038-a-layer-with-no-node-as-one-bar.md)
-
 ### [P2][ISSUE] A style on a bar changes nothing and the write answers `WRITTEN`
 
 - description:

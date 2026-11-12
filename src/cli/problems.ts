@@ -96,7 +96,8 @@ export const DESCRIPTIONS: Record<Code, string> = {
     "No route leaves or enters by the stated side, and no edge takes another side unasked.",
   "label-blocked":
     "A text has no place clear of the edges and nodes around it, and no edge moves for a text.",
-  "label-collision": "A label or a heading lies on a node, a text, an edge or another label.",
+  "label-collision":
+    "A label or a heading lies on a node, a bar, a text, an edge or another label.",
   "lane-gap":
     "A layer of no lane lies between layers of one lane, and a lane's layers are neighbours.",
   "lane-mixed": "The lanes hold layers and nodes, and lanes run one way: as layers or as columns.",

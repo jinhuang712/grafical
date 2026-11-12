@@ -33,6 +33,7 @@ The defects the engine owns:
 - `edge-through-node`: an edge through a node.
 - `group-intruder`: a node inside a group it is not in.
 - `label-collision`: text that touches other text, a column's heading included.
+  - An edge's label that lies on a node or on a bar is one too.
 - `step-collision`: a badge that touches anything.
 - `text-crossing`: an edge across text.
 - `edge-overlap`: two edges that share a run of 8 px or more, so a reader cannot tell them apart.
