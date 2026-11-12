@@ -14,6 +14,8 @@ An agent can explain a system well and still cannot draw it well. A stronger mod
 
 The usual tools sit on two sides. Mermaid is easy for an agent, but it lays the graph out for its author: it has few shapes, little control over the layout and a plain look. SVG and draw.io can draw anything, but only coordinate by coordinate.
 
+<!-- Pictures to come: one set of facts drawn by Mermaid and by `grafical`, side by side. -->
+
 No tool closes the gap. We checked five on 2026-10-10 and a sixth on 2026-11-12, and none combines operations that state facts with places the agent states, stability under change and a file that can be reviewed:
 
 | Tool | Has | Lacks |

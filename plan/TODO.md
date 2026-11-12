@@ -106,6 +106,37 @@
 - found: checking a review of the code against the engine, 2026-11-12.
 - next: the owner says whether the rules name `pnpm bench diff --render` or the tests keep the pictures.
 
+### [P2][TASK] The proposal shows no picture
+
+- description:
+  - The proposal is read outside the project too, and a case for a tool that draws shows no picture.
+  - A comment in the proposal marks the place: after the paragraph on the two sides the usual tools sit on.
+  - One pair was looked at on 2026-11-12: the facts of the fixture dispatch drawn by Mermaid and by `grafical`.
+  - That pair was made in a review: the `grafical` picture uses a stylesheet of its own, and no agent of a round composed it.
+  - A drawing by hand of the same facts looks tidy at a glance, so it does not show that a strong model draws badly.
+- created: 2026-11-12
+- status: HALT
+- found: the owner asking whether the proposal holds as a pitch, 2026-11-12.
+- next: the owner picks the pictures, and they go in with what each one is.
+
+### [P2][DISCUSSION] Whether three goals still measure what the stances want
+
+- description:
+  - M3: Better every round rests on the rating of 25, which reached 24 and no longer tells pictures apart.
+  - T1: Operation errors caps refused operations at 5%, while the stance has an agent learn from refusals.
+  - T1 holds a second half that is not measured: each refusal recovered within 1 retry.
+  - B2: Scale asks for a picture of 50 nodes, and Haiku merged that brief into 15 to 19 nodes with a clarity of 5, 5 and 4.
+  - The stance holds that choosing what to show is the work, so the goal counts as not shown what the stance wants.
+  - What was proposed: pictures of two rounds side by side for M3 · the share of refusals mended in one step for T1 · a fixed file of 50 nodes for B2.
+- created: 2026-11-12
+- status: OPEN
+- found: going through the goals against the stances of 2026-11-12.
+- next: the owner says which of the three change.
+- related:
+  - [M3: Better every round](GOALS.md#m3-better-every-round)
+  - [T1: Operation errors](GOALS.md#t1-operation-errors)
+  - [B2: Scale](GOALS.md#b2-scale)
+
 ### [P2][DISCUSSION] Whether symmetry and even space fit the stance on taste
 
 - description: The goal A picture reads at a glance asks the owner to read symmetry and even space from a picture. PHILOSOPHY holds that no score settles a picture for everyone and that `grafical` does not supply the taste. Whether a small model can see these faults is not measured.
