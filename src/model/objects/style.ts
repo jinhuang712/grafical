@@ -2,37 +2,68 @@
 // Its operations run in apply/style.ts and its difference in diff/style.ts.
 
 import { z } from "zod";
+import {
+  attribute,
+  attributeFields,
+  attributeNames,
+  attributeWords,
+  type Held,
+  takeAttributes,
+  writtenAttributes,
+} from "../attribute.ts";
 import { nodeId } from "../fields.ts";
 import { type Block, type Read, take } from "../file/read.ts";
-import { type Attr, block, kebab, num } from "../file/write.ts";
-import { ID, many, resettable, type Words } from "../words.ts";
+import { type Attr, block, kebab } from "../file/write.ts";
+import { ID, many, type Words } from "../words.ts";
 import type { Diagram } from "./diagram.ts";
+
+export const SIZE_STEPS = ["s", "m", "l"] as const;
+export type SizeStep = (typeof SIZE_STEPS)[number];
+
+/** The multiples a node's width or height may take of the size it would otherwise have (specs/decisions, "A node's width and height take a multiple of its size"). */
+export const SIZE_MULTIPLES = [0.75, 1.25, 1.5, 2] as const;
+export type SizeMultiple = (typeof SIZE_MULTIPLES)[number];
+
+const color = z.string().regex(/^#[0-9a-fA-F]{3,8}$/);
+
+/** A margin or a gap: pixels on the 4 px grid, never negative (specs/decisions, "Styles set spacing as CSS does, and a later style wins"). */
+export const space = z.number().int().min(0).max(400).multipleOf(4);
+
+/** A multiple of a node's width or height (specs/decisions, "A node's width and height take a multiple of its size"). */
+export const sizeMultiple = z.literal(SIZE_MULTIPLES);
+
+/**
+ * A style's attributes, in the order of the file's `<style>` table: each is checked here as `style --set` checks it,
+ * and its flag takes `-` to take it away.
+ */
+const STYLE_TABLE = {
+  fill: attribute({ value: color }),
+  border: attribute({ value: color }),
+  borderWidth: attribute({ value: z.number().min(0).max(8), number: true }),
+  color: attribute({ value: color }),
+  marginTop: attribute({ value: space, number: true }),
+  marginRight: attribute({ value: space, number: true }),
+  marginBottom: attribute({ value: space, number: true }),
+  marginLeft: attribute({ value: space, number: true }),
+  /** The diagram's space between two layers. */
+  rowGap: attribute({ value: space, number: true }),
+  /** The diagram's space between two neighbouring nodes of a layer. */
+  columnGap: attribute({ value: space, number: true }),
+  /** A node's size step (specs/decisions, "A node's width and height take a multiple of its size"). */
+  size: attribute({ value: z.enum(SIZE_STEPS) }),
+  /** A multiple of a node's width. */
+  width: attribute({ value: sizeMultiple, number: true }),
+  /** A multiple of a node's height. */
+  height: attribute({ value: sizeMultiple, number: true }),
+};
 
 /**
  * A named look that objects mark (specs/decisions, "An object names the styles it uses", "Styles set spacing as CSS
  * does, and a later style wins"). Spacing is in pixels on the 4 px grid. An attribute that does not apply to the
  * object marking it is left out, as in CSS.
  */
-export interface Style {
+export interface Style extends Held<typeof STYLE_TABLE> {
   id: string;
-  fill?: string;
-  border?: string;
-  borderWidth?: number;
-  color?: string;
-  marginTop?: number;
-  marginRight?: number;
-  marginBottom?: number;
-  marginLeft?: number;
-  /** The diagram's space between two layers. */
-  rowGap?: number;
-  /** The diagram's space between two neighbouring nodes of a layer. */
-  columnGap?: number;
-  /** A node's size step (specs/decisions, "A node's width and height take a multiple of its size"). */
-  size?: SizeStep;
-  /** A multiple of a node's width. */
-  width?: SizeMultiple;
-  /** A multiple of a node's height. */
-  height?: SizeMultiple;
 }
 
 /** A style's spacing attributes, as the file and the command line write them. */
@@ -50,22 +81,8 @@ export type SpacingKey = (typeof SPACING_KEYS)[number];
 export type Look = Omit<Style, "id">;
 
 /** A style's attributes, in the order of the file's `<style>` table. */
-export const STYLE_KEYS = [
-  "fill",
-  "border",
-  "borderWidth",
-  "color",
-  "marginTop",
-  "marginRight",
-  "marginBottom",
-  "marginLeft",
-  "rowGap",
-  "columnGap",
-  "size",
-  "width",
-  "height",
-] as const;
-export type StyleKey = (typeof STYLE_KEYS)[number];
+export type StyleKey = keyof typeof STYLE_TABLE;
+export const STYLE_KEYS = Object.keys(STYLE_TABLE) as StyleKey[];
 
 /** A node's size attributes, which a node writes at its own place in its block and a style after its gaps. */
 export const SIZE_KEYS = ["size", "width", "height"] as const;
@@ -129,47 +146,16 @@ export type OwnSort = keyof typeof OWN_KEYS;
 /** What an object of a sort holds of a style's attributes itself. */
 export type Own<S extends OwnSort> = Pick<Look, (typeof OWN_KEYS)[S][number]>;
 
-export const SIZE_STEPS = ["s", "m", "l"] as const;
-export type SizeStep = (typeof SIZE_STEPS)[number];
-
-/** The multiples a node's width or height may take of the size it would otherwise have (specs/decisions, "A node's width and height take a multiple of its size"). */
-export const SIZE_MULTIPLES = [0.75, 1.25, 1.5, 2] as const;
-export type SizeMultiple = (typeof SIZE_MULTIPLES)[number];
-
-const COLOR = /^#[0-9a-fA-F]{3,8}$/;
-
-/** A style's values (specs/decisions, "An object names the styles it uses"). */
-export const lookFields = {
-  fill: z.string().regex(COLOR).optional(),
-  border: z.string().regex(COLOR).optional(),
-  borderWidth: z.number().min(0).max(8).optional(),
-  color: z.string().regex(COLOR).optional(),
-};
-
-/** A margin or a gap: pixels on the 4 px grid, never negative (specs/decisions, "Styles set spacing as CSS does, and a later style wins"). */
-export const space = z.number().int().min(0).max(400).multipleOf(4);
-
-export const spaceFields = {
-  marginTop: space.optional(),
-  marginRight: space.optional(),
-  marginBottom: space.optional(),
-  marginLeft: space.optional(),
-  rowGap: space.optional(),
-  columnGap: space.optional(),
-};
-
-/** A multiple of a node's width or height (specs/decisions, "A node's width and height take a multiple of its size"). */
-export const sizeMultiple = z.literal(SIZE_MULTIPLES);
-
-/** A node's size: its step and the multiples of its width and height. */
-export const sizeFields = {
-  size: z.enum(SIZE_STEPS).optional(),
-  width: sizeMultiple.optional(),
-  height: sizeMultiple.optional(),
-};
-
 /** Every attribute of a style, checked as `style --set` checks it. */
-export const styleFields = { ...lookFields, ...spaceFields, ...sizeFields };
+export const styleFields = attributeFields(STYLE_TABLE);
+
+/** A style's values (specs/decisions, "An object names the styles it uses"), which a type holds too. */
+export const lookFields = {
+  fill: styleFields.fill,
+  border: styleFields.border,
+  borderWidth: styleFields.borderWidth,
+  color: styleFields.color,
+};
 
 /** The schema of what a sort holds of a style's attributes itself (specs/decisions, "Every attribute of a style may be set on the object itself"). */
 export function ownFields<S extends OwnSort>(
@@ -187,12 +173,7 @@ export function copyOwn(sort: OwnSort, from: object, to: object): void {
   for (const k of OWN_KEYS[sort]) if (src[k] !== undefined) dst[k] = src[k];
 }
 
-export const styleSchema = z.strictObject({
-  id: nodeId,
-  ...lookFields,
-  ...spaceFields,
-  ...sizeFields,
-});
+export const styleSchema = z.strictObject({ id: nodeId, ...styleFields });
 
 /** A style of a parsed file, as the model holds it. */
 export function buildStyle(s: z.output<typeof styleSchema>): Style {
@@ -201,64 +182,18 @@ export function buildStyle(s: z.output<typeof styleSchema>): Style {
   ) as unknown as Style;
 }
 
-export const STYLE_ATTRS = [
-  "fill",
-  "border",
-  "border-width",
-  "color",
-  "margin-top",
-  "margin-right",
-  "margin-bottom",
-  "margin-left",
-  "row-gap",
-  "column-gap",
-  "size",
-  "width",
-  "height",
-];
+export const STYLE_ATTRS = attributeNames(STYLE_TABLE);
 
 export function writeStyles(d: Diagram): string[] {
   return (d.styles ?? []).map((s) =>
-    block("style", s.id, [
-      ["fill", s.fill],
-      ["border", s.border],
-      ["border-width", num(s.borderWidth)],
-      ["color", s.color],
-      ["margin-top", num(s.marginTop)],
-      ["margin-right", num(s.marginRight)],
-      ["margin-bottom", num(s.marginBottom)],
-      ["margin-left", num(s.marginLeft)],
-      ["row-gap", num(s.rowGap)],
-      ["column-gap", num(s.columnGap)],
-      ["size", s.size],
-      ["width", num(s.width)],
-      ["height", num(s.height)],
-    ]),
+    block("style", s.id, Object.values(writtenAttributes(STYLE_TABLE, s))),
   );
 }
 
 export function readStyles(r: Read): Record<string, unknown>[] {
   return r.of("style").map((b) => {
     const o: Record<string, unknown> = { id: b.id };
-    take(
-      b,
-      {
-        fill: "fill",
-        border: "border",
-        "border-width": "borderWidth",
-        color: "color",
-        "margin-top": "marginTop",
-        "margin-right": "marginRight",
-        "margin-bottom": "marginBottom",
-        "margin-left": "marginLeft",
-        "row-gap": "rowGap",
-        "column-gap": "columnGap",
-        size: "size",
-        width: "width",
-        height: "height",
-      },
-      o,
-    );
+    takeAttributes(b, STYLE_TABLE, o);
     return o;
   });
 }
@@ -281,21 +216,7 @@ export function takeOwn(b: Block, sort: OwnSort, o: Record<string, unknown>): vo
 }
 
 /** A style's attributes as flags, checked as the file's are; `-` takes one away. */
-export const STYLE_WORDS: Record<StyleKey, Words> = {
-  fill: resettable(lookFields.fill),
-  border: resettable(lookFields.border),
-  borderWidth: resettable(lookFields.borderWidth, true),
-  color: resettable(lookFields.color),
-  marginTop: resettable(space, true),
-  marginRight: resettable(space, true),
-  marginBottom: resettable(space, true),
-  marginLeft: resettable(space, true),
-  rowGap: resettable(space, true),
-  columnGap: resettable(space, true),
-  size: resettable(z.enum(SIZE_STEPS)),
-  width: resettable(sizeMultiple, true),
-  height: resettable(sizeMultiple, true),
-};
+export const STYLE_WORDS: Record<StyleKey, Words> = attributeWords(STYLE_TABLE);
 
 /**
  * The flags of a style's attributes that a sort holds itself (specs/decisions, "Every attribute of a style may be set

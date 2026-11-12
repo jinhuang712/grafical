@@ -199,11 +199,17 @@
   - A new sort of object takes about six files of its own and a line in about ten lists, as the decision on one file for each sort of object counts.
   - One attribute is written out in many of them: the alignment of a label stands in 19 files of `src/`.
   - `OWN_KEYS` in `src/model/objects/style.ts` declares an object's looks once, and six helpers read the schema · the file form · an operation's fields from it.
-  - The same table for every attribute would also give the flags and the tables of CLI.md and of the file's spec.
-  - It rewrites the fifteen files of `src/model/objects/`, and the type of an operation is inferred from them.
+  - Since 2026-11-12 `src/model/attribute.ts` does the same for any attribute that is one value, and a style and seven attributes of the diagram are declared in such a table.
+    - The type · the schema · the file form · an operation's fields come from the table, and every output is the same bytes as before.
+    - The diagram's schema, its copy from a file and its operation each had an order of its own, and each still names the attributes in it.
+  - What a command does · the difference as commands · a flag's help · `show` still write each attribute out.
+    - They differ by attribute: a difference resets `lines` with `square`, `sizing` with `auto` and the legend's run with `-`.
+  - The same table would also give the tables of CLI.md and of the file's spec.
+  - Thirteen of the fifteen files of `src/model/objects/` are still to follow.
 - created: 2026-11-12
+- updated: 2026-11-12
 - found: a review of the code, 2026-11-11 to 2026-11-12.
-- next: the owner says whether it comes before CP7.3: A tuned file form.
+- next: the other sorts follow one by one with every output the same, and then the owner sees as one list what a single order and a single word for a default change.
 - related: [133. One file for each sort of object in every part of the code](../specs/decisions/133-one-file-for-each-sort-of-object-in-every-part-of-the-code.md)
 
 ### [P2][IDEA] The model in memory holds objects as the file does
