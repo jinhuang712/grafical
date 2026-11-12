@@ -110,6 +110,8 @@ What just happened?
   - `test/docs/citations.test.ts` checks that the name exists.
   - A decision cites only other decisions.
 - A status mark sits on a `Status:` line and never in a heading.
+- The roadmap's summary states each checkpoint and task as its section does.
+  - `test/docs/roadmap.test.ts` checks each status, each name and the order of the tasks.
 - `CLI.md` lists flags and exit codes in bullets, where the skill's guide writes tables.
 - A document writes the tool's name as `grafical`, in a heading too, so that it stands apart from the words around it.
   - A path, a link's target and the `.grafical` file keep their own form.
