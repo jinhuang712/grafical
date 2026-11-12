@@ -6,7 +6,7 @@
 import type { z } from "zod";
 import { type Block, take } from "./file/read.ts";
 import { type Attr, kebab } from "./file/write.ts";
-import { resettable, type Words } from "./words.ts";
+import { type Words, words } from "./words.ts";
 
 /** An attribute's form in the file where it is not one line under its own name. */
 interface Lines<V> {
@@ -26,14 +26,18 @@ export interface Attribute<
   value: V;
   /** The name its line and its flag take, where the model holds it under another. */
   name?: N;
-  /** The words its flag takes. Absent: the value's own, and `-` resets it. */
+  /** The words its flag takes. Absent: the value's own. */
   words?: Words;
   /** Its flag's words read as a number. */
   number?: true;
+  /** false: its flag takes no `-`, since the attribute is never taken back by itself. Absent: `-` resets it. */
+  reset?: false;
   /** Its flags, where they are not one flag under its own name. */
   flags?: F;
-  /** The value as the file writes it. Absent: as it is. */
-  write?: (v: z.output<V>) => string;
+  /** The value as the file writes it, a list with one item on each line. Absent: as it is. */
+  write?: (v: z.output<V>) => string | string[];
+  /** The value of what the file wrote, or nothing where that is no value. Absent: read as any value is. */
+  read?: (raw: string | string[]) => unknown;
   /** Its lines in the file, where they are not one line under its own name. */
   lines?: Lines<z.output<V>>;
 }
@@ -117,9 +121,14 @@ export function writeAttributes<T extends Table>(t: T, o: Held<T>): Attr[] {
 /** What a block holds of a table's attributes, as the model names them. */
 export function takeAttributes(b: Block, t: Table, o: Record<string, unknown>): void {
   for (const [k, a] of Object.entries(t)) {
-    if (a.lines === undefined) take(b, { [kebab(a.name ?? k)]: k }, o);
-    else {
+    const name = kebab(a.name ?? k);
+    const raw = b.attrs.get(name);
+    if (a.lines !== undefined) {
       const v = a.lines.read(b);
+      if (v !== undefined) o[k] = v;
+    } else if (a.read === undefined) take(b, { [name]: k }, o);
+    else if (raw !== undefined) {
+      const v = a.read(raw);
       if (v !== undefined) o[k] = v;
     }
   }
@@ -130,7 +139,12 @@ export const attributeWords = <T extends Table>(t: T) =>
   Object.fromEntries(
     Object.entries(t).flatMap(([k, a]) =>
       a.flags === undefined
-        ? [[a.name ?? k, a.words ?? resettable(a.value, a.number === true)]]
+        ? [
+            [
+              a.name ?? k,
+              a.words ?? words(a.value, { reset: a.reset !== false, number: a.number === true }),
+            ],
+          ]
         : Object.entries(a.flags),
     ),
   ) as Flags<T>;

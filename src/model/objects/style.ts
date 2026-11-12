@@ -156,14 +156,8 @@ export const ownTable = <S extends OwnSort>(sort: S) =>
 export const STYLE_MARKS = attribute({
   value: z.array(nodeId).min(1),
   words: STYLE,
-  lines: {
-    names: ["style"],
-    write: (v) => [["style", v.map(ref).join(" ")]],
-    read: (b) => {
-      const v = b.attrs.get("style");
-      return typeof v === "string" ? v.split(" ").map((x) => x.slice(1)) : undefined;
-    },
-  },
+  write: (v) => v.map(ref).join(" "),
+  read: (raw) => (typeof raw === "string" ? raw.split(" ").map((x) => x.slice(1)) : undefined),
 });
 
 /** Every attribute of a style, checked as `style --set` checks it. */
