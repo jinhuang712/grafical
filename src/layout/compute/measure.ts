@@ -101,7 +101,6 @@ export function measure(c: StageInput) {
     labelH,
     labelSizes,
     headsOf,
-    groupStyle,
     groupSubStyle,
     labelW,
   };
@@ -205,15 +204,9 @@ export function sides(c: ReturnType<typeof measure>) {
   const refined = refineEnds(sized, ends, nodes);
   return {
     ...c,
-    groupW,
     sideways,
-    laneEnds,
-    wallStyle,
     wallLines,
-    wallSpace,
     numbered,
-    factOf,
-    sideRoom,
     placement,
     layers,
     nodes,

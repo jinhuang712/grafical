@@ -45,7 +45,6 @@ export function walls(c: ReturnType<typeof edges>) {
     m,
     withText,
   } = c;
-  const { y } = c;
   // Walls (specs/decisions, "Walls as space"): each as long as the nodes of its sides. A labelled one draws a dashed
   // line through its middle, and its label above the line at the first place along
   // it that no crossing edge comes near.
@@ -247,7 +246,7 @@ export function walls(c: ReturnType<typeof edges>) {
       )
     : [];
 
-  return { ...c, nodeRects, sceneWalls, boxRects, stacked, labelRects, placedNotes, y };
+  return { ...c, sceneWalls, placedNotes };
 }
 
 /** The scene, made whole. */

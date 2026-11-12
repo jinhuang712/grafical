@@ -128,7 +128,7 @@ export function bands(c: ReturnType<typeof bars>) {
     bandLayers.set(i, { id: l.id, label, labelX, labelW, bar: false });
   });
 
-  return { ...c, contentLeft, contentRight, bandStyle, headX, bandLayers };
+  return { ...c, contentLeft, contentRight, headX, bandLayers };
 }
 
 /** Where no edge may pass, and the routing of the edges across. */
@@ -256,16 +256,5 @@ export function forbidden(c: ReturnType<typeof bands>) {
     ]),
   });
 
-  return {
-    ...c,
-    forbidTop,
-    run,
-    colLanes,
-    laneSides,
-    acrossWalls,
-    closedAbove,
-    close,
-    forbidGap,
-    routing,
-  };
+  return { ...c, run, colLanes, acrossWalls, routing };
 }

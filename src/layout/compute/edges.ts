@@ -258,19 +258,5 @@ export function edges(c: ReturnType<typeof nodes>) {
     sceneEdges.push(edge);
   }
 
-  return {
-    ...c,
-    labelAt,
-    captions,
-    solid,
-    clearOf,
-    routes,
-    edgeClear,
-    insideOf,
-    gutterNames,
-    planOf,
-    holds,
-    inWall,
-    sceneEdges,
-  };
+  return { ...c, captions, solid, insideOf, sceneEdges };
 }

@@ -87,7 +87,7 @@
             "noExcessiveLinesPerFunction": {
               "level": "error",
               "options": {
-                "maxLines": 253
+                "maxLines": 242
               }
             }
           }
@@ -102,7 +102,7 @@
             "noExcessiveLinesPerFunction": {
               "level": "error",
               "options": {
-                "maxLines": 234
+                "maxLines": 221
               }
             }
           }
@@ -117,7 +117,7 @@
             "noExcessiveLinesPerFunction": {
               "level": "error",
               "options": {
-                "maxLines": 217
+                "maxLines": 216
               }
             }
           }
@@ -132,7 +132,7 @@
             "noExcessiveLinesPerFunction": {
               "level": "error",
               "options": {
-                "maxLines": 438
+                "maxLines": 402
               }
             }
           }
@@ -147,7 +147,7 @@
             "noExcessiveLinesPerFunction": {
               "level": "error",
               "options": {
-                "maxLines": 243
+                "maxLines": 237
               }
             }
           }

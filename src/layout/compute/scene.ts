@@ -280,19 +280,13 @@ export function regions(c: ReturnType<typeof frame>) {
   return {
     ...c,
     height,
-    layerH,
     nodeTop,
     assembled,
-    layerLabelStyle,
     sceneLayers,
-    depthOf,
-    outerFirst,
-    middleOf,
     seat,
     sceneGroups,
     sceneBands,
     sceneLanes,
-    laneLabel,
     sceneHeadings,
   };
 }
@@ -369,5 +363,5 @@ export function nodes(c: ReturnType<typeof regions>) {
     }
   }
 
-  return { ...c, boxOf, factsById, nodeLh, subLh, sceneNodes };
+  return { ...c, boxOf, factsById, sceneNodes };
 }
