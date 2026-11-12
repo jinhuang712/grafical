@@ -28,5 +28,3 @@ Decided: 2026-11-08
 ## Consequences
 
 One line of the help is close to a rule in words: it says when to check, and the rules stay in the guide ("Help for the tool, guides for best practice"). Whether a small model can see these faults is not measured. An agent looks at least once in a draft and in a change, with no upper limit, so the cost of looking shows in time and tokens and not in a limit on looks.
-
-The last step of the help is not built: it still names the guide as there if wanted, and does not tell the agent to check its picture before it stops.
