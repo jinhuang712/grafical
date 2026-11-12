@@ -97,6 +97,20 @@
 - next: the owner says whether the two are left out or the spec names them as always written.
 - related: [The form](../specs/grafical-file.md#the-form)
 
+### [P2][ISSUE] `pnpm bench diff` cannot count the labels that are still blocked
+
+- description:
+  - The fuzz generator fits its diagrams with the working tree's engine: a label or a title with no place is shortened or dropped.
+  - So over the fuzz seeds the working tree always shows `label-blocked` near 0, whatever the engine does.
+  - Two changes quoted that 0 as a result: 62 to 0 on 2026-10-30 and 50 to 0 on 2026-11-06.
+  - Counting the labels the generator shortened or dropped gives 805 of 36,057 on 2026-11-12, in 360 of 2,000 diagrams.
+  - AGENTS.md asks an engine commit to quote the change in defects by code, and this code misleads there.
+- created: 2026-11-12
+- status: OPEN
+- found: the owner settling that an edge moves for no label, 2026-11-12.
+- next: the count of what the generator shortened or dropped becomes a number that `pnpm bench diff` prints.
+- related: [061. A label moves no node and no edge](../specs/decisions/061-a-label-moves-no-node-and-no-edge.md)
+
 ### [P2][ISSUE] AGENTS.md names snapshots that the tests do not keep
 
 - description:

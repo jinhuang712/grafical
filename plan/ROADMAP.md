@@ -1362,7 +1362,8 @@ The refusals of the private reference brief were mostly `title-blocked`. Haiku s
 
 **Tasks:**
 
-- ✅ Fewer blocked labels: Labels sit on straight vertical edges, and over 2,000 fuzz seeds `label-blocked` fell from 62 to 0 and `title-blocked` from 4 to 1.
+- ✅ Fewer blocked labels: Labels sit on straight vertical edges, and over 2,000 fuzz seeds 62 labels and 3 titles that were blocked before found a place.
+  - The fuzz generator shortens or drops what finds no place, so these seeds cannot count what is still blocked.
 - ⬜ Measure the rate in a round: Only a round shows whether Haiku's refused calls fall below 5%.
 - ⬜ Find where Haiku's tokens go: Split a first draft's fresh tokens by what spent them.
 - ⬜ Cut the cost of a first draft: Spend less on what that split shows.
