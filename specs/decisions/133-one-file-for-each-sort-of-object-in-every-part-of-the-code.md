@@ -1,4 +1,4 @@
-# 133. Each part of the code keeps one file for each sort of object
+# 133. One file for each sort of object in every part of the code
 
 Decided: 2026-11-11
 

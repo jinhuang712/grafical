@@ -793,7 +793,7 @@ Once the work of CP2: Drawing more is done, its code is made easy to keep and to
     - The renderer and the command line keep one file for each object.
     - The objects that seat their own text went to `layout/seat/`: badges · the legend · notes · texts.
   - `bench diff` over that series with 200 fuzz seeds again changed 0 of 19 fixtures and 0 of 200 seeds.
-  - Related: decision 133 "Each part of the code keeps one file for each sort of object".
+  - Related: decision 133 "One file for each sort of object in every part of the code".
 
 **Exit criteria:**
 

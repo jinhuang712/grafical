@@ -190,7 +190,7 @@
 - created: 2026-11-12
 - found: a review of the code, 2026-11-11 to 2026-11-12.
 - next: the owner says whether it comes before CP6.3: A tuned file form.
-- related: [133. Each part of the code keeps one file for each sort of object](../specs/decisions/133-each-part-of-the-code-keeps-one-file-for-each-sort-of-object.md)
+- related: [133. One file for each sort of object in every part of the code](../specs/decisions/133-one-file-for-each-sort-of-object-in-every-part-of-the-code.md)
 
 ### [P2][IDEA] The model in memory holds objects as the file does
 

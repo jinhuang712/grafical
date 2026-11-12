@@ -117,4 +117,4 @@ Only decisions in force are kept, and git keeps the rest. A decision that anothe
 
 ## The code
 
-- [133. Each part of the code keeps one file for each sort of object](133-each-part-of-the-code-keeps-one-file-for-each-sort-of-object.md) (2026-11-11)
+- [133. One file for each sort of object in every part of the code](133-one-file-for-each-sort-of-object-in-every-part-of-the-code.md) (2026-11-11)
