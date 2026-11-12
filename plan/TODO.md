@@ -17,6 +17,21 @@
 - next: the owner says whether the router keeps the decision here or the decision changes.
 - related: [038. A layer with no node as one bar](../specs/decisions/038-a-layer-with-no-node-as-one-bar.md)
 
+### [P2][ISSUE] A mark names its colors `--bg` and `--fg` where every other object says `--fill` and `--color`
+
+- description:
+  - `mark --set` takes `--bg` · `--fg` · `--border` for a text mark's plate, text and outline.
+  - A node, a group, a lane, a label, a text and a type take `--fill` · `--color` · `--border` for the same three.
+  - One name for each thing asks for one word, and an attribute is to mean the same on every object it fits.
+  - The planned change to a mark renames its shapes only.
+- created: 2026-11-12
+- status: OPEN
+- found: reading the command reference against the program, 2026-11-12.
+- next: the owner says whether a mark takes `--fill` and `--color` before the first release fixes the names.
+- related:
+  - [069. One name for each thing, and a name says what it is](../specs/decisions/069-one-name-for-each-thing-and-a-name-says-what-it-is.md)
+  - [111. An attribute means the same on every object it fits](../specs/decisions/111-an-attribute-means-the-same-on-every-object-it-fits.md)
+
 ### [P2][ISSUE] A style on a bar changes nothing and the write answers `WRITTEN`
 
 - description:

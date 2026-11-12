@@ -151,7 +151,7 @@ Each `--set` below lists its flags, and those a new object needs are marked as r
 | `--from <end>` · `--to <end>` | a node · a group · a layer · a lane, both required for a new edge | — |
 | `--label <text>` | the words on it | — |
 | `--type <type>` | a built-in type or one of the diagram's own | `call` |
-| `--weight <weight>` | a level such as `thick` or a width from 0.5 to 8 | `thin` |
+| `--weight <weight>` | `thin` · `thick` · `heavy` · a level of the stylesheet's own · a width from 0.5 to 8 | `thin` |
 | `--both <on\|off>` | arrowheads at both ends | — |
 | `--pass <on\|off>` | may pass the bars between its ends | — |
 | `--out <side>` · `--in <side>` | the side it leaves or enters by | the engine's |
