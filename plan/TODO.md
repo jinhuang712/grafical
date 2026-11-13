@@ -106,7 +106,6 @@
   - Whether the documents of `bench/` are checked for the tool's name too.
   - A finished picture and a comparison with Mermaid and `d2` in the README.
   - A sentence in PHILOSOPHY's "Where do the help and the guides stand?" that a guide guides and is no manual.
-  - The class of F7.3: What comes next, proposed as better to have · normal and not yet confirmed.
 - created: 2026-11-13
 - status: OPEN
 - found: moving report/ into the documents, 2026-11-13.
