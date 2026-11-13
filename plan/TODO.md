@@ -5,8 +5,7 @@
 ### [P2][DISCUSSION] How the evaluation fits together as one design
 
 - description: The owner asked on 2026-11-13 to design the evaluation as a whole in four steps, since it was being settled piece by piece.
-  - Steps 1 and 2 are settled in [144. The evaluation answers five questions, and the owner judges how good a picture is](../specs/decisions/144-the-evaluation-answers-five-questions-and-the-owner-judges-how-good-a-picture-is.md).
-  - Step 3, open: the material each question uses, such as briefs · reference pictures · a frozen set · fixtures · fuzz seeds.
+  - Steps 1 to 3 are settled in [144. The evaluation answers five questions, and the owner judges how good a picture is](../specs/decisions/144-the-evaluation-answers-five-questions-and-the-owner-judges-how-good-a-picture-is.md).
   - Step 4, open: one pipeline from the steps before, with the issues of evaluation planned again around it.
   - What the design may plan again: 29 issues of evaluation in seven sub-checkpoints.
     - CP3.1: The default look
@@ -22,7 +21,6 @@
     - CI renders the fixtures before and after, side by side.
     - A gate on speed in CI.
     - One or two agent runs of each round kept as replay tests.
-    - A frozen set of 30 to 50 diagrams that every change draws again.
     - Refusals counted apart as friction and as protection.
     - `pnpm bench diff` prints a paragraph to paste into a commit.
     - The best picture of the last round among the blind pictures, as a ruler.
@@ -31,7 +29,7 @@
 - updated: 2026-11-13
 - status: OPEN
 - found: the owner, talking through the review's suggestions on evaluation, 2026-11-13.
-- next: step 3, the material each question uses.
+- next: step 4, one pipeline from the steps before.
 
 ### [P2][DISCUSSION] How the model's screening works
 

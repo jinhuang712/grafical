@@ -130,8 +130,6 @@ Roadmap
 │   │   ├── ⬜ Warnings for the faults a reader meets
 │   │   ├── ⬜ Everything in show
 │   │   ├── ⬜ What comes next
-│   │   ├── ⬜ Choose the reference pictures
-│   │   ├── ⬜ The sixteen points as a rubric a reader applies by looking
 │   │   ├── ⬜ Guides that guide
 │   │   ├── ⬜ A check before stopping
 │   │   └── ⬜ Layer labels the help's example never draws
@@ -247,14 +245,17 @@ Roadmap
 │   │   ├── ✅ An edge ID in a shell
 │   │   └── ⬜ A render that hung
 │   ├── ⬜ CP8.3: Copying a picture — someone else's picture redrawn better
+│   │   ├── ⬜ Choose the reference pictures
 │   │   ├── ⬜ Hand an agent a picture
 │   │   └── ⬜ Copy reference pictures
 │   ├── 🟨 CP8.4: The MVP bar — one round says whether grafical succeeds
 │   │   ├── ✅ Run Opus at xhigh effort
 │   │   ├── ⬜ Measure the context added
+│   │   ├── ⬜ The sixteen points as a rubric a reader applies by looking
 │   │   ├── ⬜ The owner's choices kept in pairs
 │   │   ├── ⬜ A model judges pairs by the rubric
 │   │   ├── ⬜ The model's agreement with the owner
+│   │   ├── ⬜ A frozen set of diagrams that every change draws again
 │   │   ├── ⬜ Private reference brief
 │   │   ├── ⬜ The other ways in a round
 │   │   └── ⬜ Set the red line
@@ -972,8 +973,6 @@ An agent knows its picture from `show` and checks it against the list in `grafic
   - Open: [Which measure states each of the nine faults](TODO.md#p2discussion-which-measure-states-each-of-the-nine-faults).
 - ⬜ Everything in show: `show <id>` takes any object and gives what the picture shows of it and as much of the file as it can.
 - ⬜ What comes next: Every answer names the commands and pages that can follow it.
-- ⬜ Choose the reference pictures: [I34: Choose the reference pictures](ISSUES.md#i34-choose-the-reference-pictures)
-- ⬜ The sixteen points as a rubric a reader applies by looking: [I69: The sixteen points as a rubric a reader applies by looking](ISSUES.md#i69-the-sixteen-points-as-a-rubric-a-reader-applies-by-looking)
 - ⬜ Guides that guide: `grafical guide` gives the general guidance, and the guide of each kind says how it can be drawn.
 - ⬜ A check before stopping: `grafical guide` holds the list, and the entry page points to it as the last step.
 - ⬜ Layer labels the help's example never draws: [I59: Layer labels the help's example never draws](ISSUES.md#i59-layer-labels-the-helps-example-never-draws)
@@ -985,9 +984,7 @@ An agent knows its picture from `show` and checks it against the list in `grafic
 - [F7.2: Guides](../features/F7-help.md#f72-guides)
 - [F7.2.1: A check before stopping](../features/F7-help.md#f721-a-check-before-stopping)
 - [F7.3: What comes next](../features/F7-help.md#f73-what-comes-next)
-- [I34: Choose the reference pictures](ISSUES.md#i34-choose-the-reference-pictures)
 - [I59: Layer labels the help's example never draws](ISSUES.md#i59-layer-labels-the-helps-example-never-draws)
-- [I69: The sixteen points as a rubric a reader applies by looking](ISSUES.md#i69-the-sixteen-points-as-a-rubric-a-reader-applies-by-looking)
 
 **Exit criteria:** none yet.
 
@@ -1547,12 +1544,14 @@ An agent given someone else's picture redraws it with `grafical`, and the result
 
 **Tasks:**
 
+- ⬜ Choose the reference pictures: [I34: Choose the reference pictures](ISSUES.md#i34-choose-the-reference-pictures)
 - ⬜ Hand an agent a picture: [I35: Hand an agent a picture](ISSUES.md#i35-hand-an-agent-a-picture)
 - ⬜ Copy reference pictures: [I36: Copy reference pictures](ISSUES.md#i36-copy-reference-pictures)
 
 **Delivers:**
 
 - [F9.4: Someone else's picture](../features/F9-import.md#f94-someone-elses-picture)
+- [I34: Choose the reference pictures](ISSUES.md#i34-choose-the-reference-pictures)
 - [I35: Hand an agent a picture](ISSUES.md#i35-hand-an-agent-a-picture)
 - [I36: Copy reference pictures](ISSUES.md#i36-copy-reference-pictures)
 
@@ -1574,9 +1573,11 @@ A round with the owner's approval of its cost first. The owner's budget for stag
 
 - ✅ Run Opus at xhigh effort: A run of Opus at xhigh effort drawing directly, rated blind by the owner. (reported on 2026-11-05)
 - ⬜ Measure the context added: [I37: Measure the context added](ISSUES.md#i37-measure-the-context-added)
+- ⬜ The sixteen points as a rubric a reader applies by looking: [I69: The sixteen points as a rubric a reader applies by looking](ISSUES.md#i69-the-sixteen-points-as-a-rubric-a-reader-applies-by-looking)
 - ⬜ The owner's choices kept in pairs: [I70: The owner's choices kept in pairs](ISSUES.md#i70-the-owners-choices-kept-in-pairs)
 - ⬜ A model judges pairs by the rubric: [I71: A model judges pairs by the rubric](ISSUES.md#i71-a-model-judges-pairs-by-the-rubric)
 - ⬜ The model's agreement with the owner: [I72: The model's agreement with the owner](ISSUES.md#i72-the-models-agreement-with-the-owner)
+- ⬜ A frozen set of diagrams that every change draws again: [I76: A frozen set of diagrams that every change draws again](ISSUES.md#i76-a-frozen-set-of-diagrams-that-every-change-draws-again)
 - ⬜ Private reference brief: [I38: Private reference brief](ISSUES.md#i38-private-reference-brief)
 - ⬜ The other ways in a round: [I39: The other ways in a round](ISSUES.md#i39-the-other-ways-in-a-round)
 - ⬜ Set the red line: [I40: Set the red line](ISSUES.md#i40-set-the-red-line)
@@ -1587,9 +1588,11 @@ A round with the owner's approval of its cost first. The owner's budget for stag
 - [I38: Private reference brief](ISSUES.md#i38-private-reference-brief)
 - [I39: The other ways in a round](ISSUES.md#i39-the-other-ways-in-a-round)
 - [I40: Set the red line](ISSUES.md#i40-set-the-red-line)
+- [I69: The sixteen points as a rubric a reader applies by looking](ISSUES.md#i69-the-sixteen-points-as-a-rubric-a-reader-applies-by-looking)
 - [I70: The owner's choices kept in pairs](ISSUES.md#i70-the-owners-choices-kept-in-pairs)
 - [I71: A model judges pairs by the rubric](ISSUES.md#i71-a-model-judges-pairs-by-the-rubric)
 - [I72: The model's agreement with the owner](ISSUES.md#i72-the-models-agreement-with-the-owner)
+- [I76: A frozen set of diagrams that every change draws again](ISSUES.md#i76-a-frozen-set-of-diagrams-that-every-change-draws-again)
 
 **Exit criteria:**
 

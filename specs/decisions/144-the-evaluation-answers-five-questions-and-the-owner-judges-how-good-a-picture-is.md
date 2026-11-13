@@ -23,13 +23,16 @@ The evaluation answers five questions:
 - A model may rank a round's pictures and fill the whole rubric, and it screens the pairs of before and after so that the owner looks at those it is unsure of.
 - The owner checks a sample of what a model tags or scores.
 - No count and no score of a model passes a picture.
+- The material that only a tuned `grafical` can be judged on is made when CP8: The hardest pictures starts: the reference pictures · the rubric's pictures · a frozen set of diagrams agents drew.
+- Each piece of that material is a challenge a tuned `grafical` can meet with effort, and no bar out of reach.
 
 ## Not chosen
 
 - Counts deciding whether a change made the pictures better: they did not predict the owner's ranking on 2026-11-12.
 - A model's score passing a picture: how good a picture is stays the owner's to say ("A picture is judged by how it reads").
 - The owner filling the whole rubric for every picture: a round of a dozen pictures asks over two hundred judgements, and a tired eye scores unevenly.
+- The material made now: it would measure a tool not yet tuned, and a bar it cannot reach says nothing.
 
 ## Consequences
 
-Every question but the cost needs a round with today's commands. The owner's time is the scarce part, so a model screens before the owner looks, and its agreement with the owner is measured before a round leans on it. What each question uses as material and how the pieces join into one pipeline are still to design.
+Every question but the cost needs a round with today's commands. The owner's time is the scarce part, so a model screens before the owner looks, and its agreement with the owner is measured before a round leans on it. How the pieces join into one pipeline is still to design.

@@ -82,7 +82,8 @@ Issues
 │   ├── I71: A model judges pairs by the rubric
 │   ├── I72: The model's agreement with the owner
 │   ├── I74: A reflection that tells more
-│   └── I75: The reflections counted by nine tags
+│   ├── I75: The reflections counted by nine tags
+│   └── I76: A frozen set of diagrams that every change draws again
 └── chore
     ├── I34: Choose the reference pictures
     ├── I54: A check for the rules of a commit
@@ -392,6 +393,8 @@ Issues
 
 - type: chore
 - why: The owner picks a fixed set of pictures drawn by others.
+  - The owner chose on 2026-11-13 that they come once `grafical` is tuned, as a challenge it can meet with effort.
+  - A picture beyond what facts can say is no challenge but a bar out of reach.
 
 ## I35: Hand an agent a picture
 
@@ -710,3 +713,14 @@ Issues
   - Its kind is one of these: no way to say it · not found · not understood · drawn wrong · reads badly · slow or costly.
   - The 49 reflections of the rounds before 2026-11-10 test the tagging and give no number, since they speak of a tool that has changed and of a reflection that will change.
 - found: the review of 2026-11-12, agreed by the owner on 2026-11-13
+
+## I76: A frozen set of diagrams that every change draws again
+
+- type: bench
+- why: Whether a change made the pictures better is asked at each change, and only counts answer it today.
+  - The 20 fixtures are small and made by hand, and the 2000 fuzz seeds are counted and never looked at.
+  - Diagrams that agents drew would show a change as a reader meets it.
+  - A model screens the pairs of before and after first, and the owner looks at the pairs it is unsure of.
+  - The owner chose on 2026-11-13 that it is made once `grafical` is tuned, as a challenge and no bar out of reach.
+- found: the review of 2026-11-12, talked through on 2026-11-13
+- touches: [14. A picture is judged by how it reads](../DESIGNS.md#14-a-picture-is-judged-by-how-it-reads)
