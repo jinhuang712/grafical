@@ -33,7 +33,7 @@
 
 - description: The review left suggestions the owner never agreed to, and they go through in batches of about ten.
   - The owner chose on 2026-11-13 that each batch comes sorted into an idea to keep or a suggestion to drop, and the owner answers once a batch.
-  - The details of each are in the owner's local `report/46-migration-inventory.md`, which git does not track.
+  - The details of each are in the owner's local `_archive/report/46-migration-inventory.md`, which git does not track.
   - Code and the command line, still to talk through one by one:
     - Our own parser of the command line in place of commander, proposed to drop.
     - The prompt of a first draft says "layered architecture diagram", proposed to drop.
@@ -41,6 +41,7 @@
     - A write that changes nothing drawn says so: a style that sets only `size` marked on an edge answers `CHANGED edge=e fields=style`, proposed to keep as an idea.
     - Answers that leave out what did not change: a write still prints `new=0 cleared=0 total=1` · `check` lists every warning in full, proposed to keep for F5.5: A clearer command line.
     - `library` folded into the help and `--sizing` · `--split` · `--merge` · `--copy` kept only if agents use them, proposed to drop since M4: Command use counts what nobody calls.
+    - `--straight` · `--bend-at` · `--stretch` removed before the form is frozen if no round uses them, proposed to keep for CP5.3: Steering an edge.
   - Drawing more:
     - What the review could not say: a node across columns · groups clear of other layers · shadows · letter spacing · a title's size by command.
     - A column grid in half columns, so that a parent sits between its children.
@@ -63,6 +64,7 @@
     - Refusals counted apart as friction and as protection.
     - `pnpm bench diff` prints a paragraph to paste into a commit.
     - The best picture of the last round among the blind pictures, as a ruler.
+    - A fine picture written as statements drawn from the reference pictures once they are chosen, proposed to drop since O2: A picture reads at a glance already gives each point a good example.
   - Documents and the file form:
     - The philosophy read again at each big change of phase.
     - The tables of CLI.md and of the file's spec made from the attribute tables.
