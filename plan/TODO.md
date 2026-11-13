@@ -4,8 +4,27 @@
 
 ### [P2][DISCUSSION] How the evaluation fits together as one design
 
-- description: The owner asked on 2026-11-13 to design the evaluation as a whole, since it was being settled piece by piece.
-  - 29 issues of evaluation sit in seven sub-checkpoints:
+- description: The owner asked on 2026-11-13 to design the evaluation as a whole in four steps, since it was being settled piece by piece.
+  - Step 1, settled on 2026-11-13: the evaluation answers five questions.
+    - Is `grafical` good enough: its floor · its ceiling · its red line, asked at each big checkpoint.
+    - Did a change make the pictures better or worse, asked at each change.
+    - What do agents lack, asked at each round.
+    - What does a picture cost in money and time, asked at each round.
+    - How does one picture do on each point of the rubric, asked only when wanted since each answer costs money.
+  - Step 2, settled on 2026-11-13: who answers each question.
+    - Good enough: the owner answers the question written before the round on its blind pages, with reasons from the points of the rubric that bear on it.
+      - Machines check the mechanical defects first.
+      - A model may rank the pictures first and fill the whole rubric.
+    - Better or worse: machines stop any count or defect that gets worse, and the owner decides whether the pictures got better.
+      - A model screens the pairs of before and after of a frozen set first, and the owner looks at the pairs it is unsure of.
+    - What agents lack: the agents' reflections, tagged by a model and counted by a script.
+      - The owner checks a sample of the tags.
+    - What a picture costs: the numbers a script records.
+    - The rubric of one picture: a model when asked, and the owner checks a sample.
+      - Its score passes no picture, since the owner decides how good a picture is.
+  - Step 3, open: the material each question uses, such as briefs · reference pictures · a frozen set · fixtures · fuzz seeds.
+  - Step 4, open: one pipeline from the steps before, with the issues of evaluation planned again around it.
+  - What the design may plan again: 29 issues of evaluation in seven sub-checkpoints.
     - CP3.1: The default look
     - CP4.1: A check before stopping
     - CP4.2: Command use
@@ -15,13 +34,6 @@
     - CP8.5: Every kind of diagram
   - No agent has run since the command line was rebuilt on 2026-11-10: the last runs are of 2026-11-06, and the last full round of 2026-10-18.
   - The talks on how the model's screening works and on which measure states each fault are parts of it.
-  - The owner settled its first step on 2026-11-13: the evaluation answers five questions.
-    - Is `grafical` good enough: its floor · its ceiling · its red line, at each big checkpoint.
-    - Did a change make the pictures better or worse, at each change.
-    - What do agents lack, at each round.
-    - What does a picture cost in money and time, at each round.
-    - How does one picture do on each point of the rubric, only when asked since each answer costs money.
-  - Its next steps: who answers each question · what material it uses · one pipeline with the issues planned again around it.
   - The review's suggestions still open on evaluation, tests and CI:
     - CI renders the fixtures before and after, side by side.
     - A gate on speed in CI.
@@ -32,8 +44,10 @@
     - The best picture of the last round among the blind pictures, as a ruler.
     - A fine picture written as statements drawn from the reference pictures once they are chosen, proposed to drop since O2: A picture reads at a glance already gives each point a good example.
 - created: 2026-11-13
+- updated: 2026-11-13
 - status: OPEN
 - found: the owner, talking through the review's suggestions on evaluation, 2026-11-13.
+- next: step 3, the material each question uses.
 
 ### [P2][DISCUSSION] How the model's screening works
 
