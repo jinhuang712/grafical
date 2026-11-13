@@ -98,6 +98,8 @@ The good and the bad picture of `pyramid` are [the hand drawing](evidence/pyrami
 
 **Status:** ⬜ not run.
 
+**Open:** [I69: The sixteen points as a rubric a reader applies by looking](ISSUES.md#i69-the-sixteen-points-as-a-rubric-a-reader-applies-by-looking)
+
 #### O3: A basic diagram from a weak model
 
 The weakest model on sale draws a basic diagram with `grafical` and nothing tuned, and the picture is right and good enough to use as it is. This is the test of the floor.

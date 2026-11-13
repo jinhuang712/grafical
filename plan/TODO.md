@@ -2,6 +2,18 @@
 
 ## ongoing
 
+### [P2][DISCUSSION] How the model's screening works
+
+- description: The owner agreed on 2026-11-13 to a pipeline in which a model judges pictures by the rubric, and how it judges is not settled.
+  - Pairs or scores: the review of 2026-11-12 proposed that the model picks the better of two pictures as the owner does and gives no score.
+  - Calibration: the review proposed measuring its agreement with the owner once about 100 of the owner's pairs exist.
+  - Its weight: whether the model only screens a round for the owner or may pass a picture, while GOALS says the owner's verdict passes or fails every goal on quality.
+  - Each point or the whole: whether it judges a pair on each point of the rubric or once.
+- created: 2026-11-13
+- status: OPEN
+- found: the owner, talking through a vision model as a first screen, 2026-11-13.
+- blocks: I71: A model judges pairs by the rubric · I72: The model's agreement with the owner.
+
 ### [P1][DISCUSSION] Which crossings the counts count
 
 - description: The code counts crossings in three places and two ways, and the two give different numbers.
@@ -94,7 +106,6 @@
   - One process reads many commands from standard input, which decision 105 took away.
   - Commands for a stylesheet of one's own, which today is written by hand.
   - 0.1.0 makes no promise that the file form is stable.
-  - A vision model screens pictures in pairs, calibrated on the owner's choices.
   - Goals the review found missing: a win rate against `d2` and Mermaid · the default look · how much can be said · balance · a gate on quality for each commit.
   - A review by another window at the end of each checkpoint.
   - The raw records of the rounds kept somewhere private: `bench/runs/` holds 477 MB and 49 reflections that git does not track.

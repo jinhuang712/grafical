@@ -50,7 +50,8 @@ Issues
 │   ├── I52: Credit Twemoji
 │   ├── I53: Pictures in the proposal
 │   ├── I56: Install from npm
-│   └── I68: An issue for the alarms of each part of the code
+│   ├── I68: An issue for the alarms of each part of the code
+│   └── I69: The sixteen points as a rubric a reader applies by looking
 ├── build
 │   ├── I50: A package that can be published
 │   ├── I51: Fix the font name tables
@@ -74,7 +75,10 @@ Issues
 │   ├── I46: A data flow in a round
 │   ├── I47: An event flow in a round
 │   ├── I48: A C4 diagram in a round
-│   └── I49: Infrastructure in a round
+│   ├── I49: Infrastructure in a round
+│   ├── I70: The owner's choices kept in pairs
+│   ├── I71: A model judges pairs by the rubric
+│   └── I72: The model's agreement with the owner
 └── chore
     ├── I34: Choose the reference pictures
     ├── I54: A check for the rules of a commit
@@ -621,3 +625,46 @@ Issues
   - `test/code/alarms.txt` lists them since 2026-11-13: 27 functions over 100 lines · 7 files over 500 lines · 52 files with bare numbers.
   - An issue that already covers an alarm takes it, such as I64: The column grid's builder in parts.
 - found: the owner, 2026-11-13
+
+## I69: The sixteen points as a rubric a reader applies by looking
+
+- type: docs
+- why: The sixteen points of O2: A picture reads at a glance give each point a name and a good and a bad case in words, and two readers cannot apply them the same way.
+  - The owner asked on 2026-11-13 for a rubric clear enough that a model knows how to judge a picture.
+  - The same points serve the owner's verdicts, the agent's check before stopping and the general guide.
+  - Each point lacks a question answered by looking · where met ends and not met begins · a good and a bad picture.
+  - Only point 3 has a pair of pictures today: the hand drawing and the render of `pyramid`.
+  - Each of the nine faults the owner named on 2026-11-12 belongs to one point, and no list says which.
+- found: the owner, talking through a vision model as a first screen, 2026-11-13
+- touches:
+  - [14. A picture is judged by how it reads](../DESIGNS.md#14-a-picture-is-judged-by-how-it-reads)
+  - [F7.2: Guides](../features/F7-help.md#f72-guides)
+  - [F7.2.1: A check before stopping](../features/F7-help.md#f721-a-check-before-stopping)
+  - [F5.3.10: The faults a reader meets](../features/F5-checking.md#f5310-the-faults-a-reader-meets)
+
+## I70: The owner's choices kept in pairs
+
+- type: bench
+- why: A model is measured against the owner's choices between two pictures, and no choice is kept as a pair today.
+  - The pages of I1: Pages for the owner's verdicts set pictures side by side under blind letters.
+  - The review of 2026-11-12 asked for about 100 pairs before an agreement means anything.
+- found: the owner, talking through a vision model as a first screen, 2026-11-13
+- touches: [14. A picture is judged by how it reads](../DESIGNS.md#14-a-picture-is-judged-by-how-it-reads)
+
+## I71: A model judges pairs by the rubric
+
+- type: bench
+- why: A vision model judges the pairs the owner judged by the rubric, so that a round's pictures can be screened before the owner looks.
+  - The review of 2026-11-12 cited agreement between people and vision models of 0.4 to 0.6 from summaries it did not read in full.
+  - It also found that models mix up whether a picture is right with whether it looks good.
+- found: the owner, talking through a vision model as a first screen, 2026-11-13
+- touches: [14. A picture is judged by how it reads](../DESIGNS.md#14-a-picture-is-judged-by-how-it-reads)
+- next: [How the model's screening works](TODO.md#p2discussion-how-the-models-screening-works), a discussion in TODO
+
+## I72: The model's agreement with the owner
+
+- type: bench
+- why: A round leans on the model's screening only as far as the model agrees with the owner, so its agreement is measured on the owner's pairs.
+- found: the owner, talking through a vision model as a first screen, 2026-11-13
+- touches: [14. A picture is judged by how it reads](../DESIGNS.md#14-a-picture-is-judged-by-how-it-reads)
+- next: [How the model's screening works](TODO.md#p2discussion-how-the-models-screening-works), a discussion in TODO
