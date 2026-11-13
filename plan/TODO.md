@@ -106,7 +106,6 @@
   - One process reads many commands from standard input, which decision 105 took away.
   - Commands for a stylesheet of one's own, which today is written by hand.
   - 0.1.0 makes no promise that the file form is stable.
-  - Goals the review found missing: a win rate against `d2` and Mermaid · the default look · how much can be said · balance · a gate on quality for each commit.
   - A review by another window at the end of each checkpoint.
   - The raw records of the rounds kept somewhere private: `bench/runs/` holds 477 MB and 49 reflections that git does not track.
   - Doors for people outside: a gallery in the README · a preview on npm · a public site · templates for issues · SECURITY.md · a code of conduct.
@@ -131,6 +130,18 @@
 - created: 2026-11-13
 - status: OPEN
 - found: moving the roadmap's work into plan/ISSUES.md on 2026-11-13, and two more on cutting build steps from it the same day.
+
+### [P2][DISCUSSION] Whether `d2` joins the other ways
+
+- description: The other ways that the goals set `grafical` against are Mermaid and SVG written directly, and `d2` is not among them.
+  - With its server `d2mcp` it is the tool most like `grafical` in the proposal's table: a text file · a layout engine · operations on one element.
+  - The owner said on 2026-11-12 that the line is the cost and time of the other ways, the ways of the competitors.
+  - The review of 2026-11-12 asked for a win rate against `d2` and Mermaid of at least 80%, and the goals set no such number on a picture.
+  - The review's six other missing goals were dropped on 2026-11-13, since a goal or a suggestion already holds each.
+- created: 2026-11-13
+- status: HALT
+- found: the review of 2026-11-12, talked through on 2026-11-13.
+- next: take it up when CP8.4: The MVP bar starts.
 
 ### [P2][DISCUSSION] Whether `compact` sets no margin on a node
 
