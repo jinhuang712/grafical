@@ -105,7 +105,6 @@
   - Three kinds of fraction: a label's place takes any value from 0 to 1, and `--bend-at` and offsets take three.
   - Whether the documents of `bench/` are checked for the tool's name too.
   - A finished picture and a comparison with Mermaid and `d2` in the README.
-  - A sentence in PHILOSOPHY's "Where do the help and the guides stand?" that a guide guides and is no manual.
 - created: 2026-11-13
 - status: OPEN
 - found: moving report/ into the documents, 2026-11-13.

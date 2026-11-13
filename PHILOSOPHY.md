@@ -166,7 +166,11 @@ A middling picture is no mistake, so no refusal can teach it. What can is the pi
 
 **They are useful, and they are not the best way.**
 
-The help gets an agent started, and a guide is there for the agent that wants one. Neither is pressed on an agent before it draws: guidance given to every agent ahead of time makes every diagram alike, and it holds a strong model down to the level of whoever wrote it.
+The help gets an agent started, and a guide is there for the agent that wants one. Neither is pressed on an agent before it draws: guidance given to every agent ahead of time makes every diagram alike, and it holds a strong model down to the level of whoever wrote it. A guide guides and is no manual: general rules say what any reader looks for, and a guide for each kind of diagram says how it can be drawn, while the choice stays the agent's.
+
+> I think a guide is guidance, not a manual the model follows.
+>
+> — the owner, 2026-11-13, translated
 
 ## What does a choice cost an agent?
 
