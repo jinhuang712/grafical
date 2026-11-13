@@ -176,3 +176,6 @@ The words `grafical` uses, one name for each thing. Each entry gives the meaning
   - It is reported and never refused.
 - **Counts:** one record of facts about how the picture is drawn, such as crossings and bends.
   - Counts carry no threshold and no advice.
+- **What comes next:** the end of an answer, which names the commands and pages that can follow it.
+  - It names them and never chooses one for the agent.
+  - Lost name: *advice*, a word the documents keep for a sentence that decides what is the agent's to decide.
