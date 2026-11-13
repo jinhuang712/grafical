@@ -44,6 +44,8 @@ Issues
 │   └── I66: The router's steps load one another
 ├── perf
 │   └── I31: Cut the cost of a first draft
+├── test
+│   └── I73: A test that each built-in stylesheet reads on its ground
 ├── docs
 │   ├── I28: What the check of 2026-11-09 left
 │   ├── I40: Set the red line
@@ -668,3 +670,16 @@ Issues
 - found: the owner, talking through a vision model as a first screen, 2026-11-13
 - touches: [14. A picture is judged by how it reads](../DESIGNS.md#14-a-picture-is-judged-by-how-it-reads)
 - next: [How the model's screening works](TODO.md#p2discussion-how-the-models-screening-works), a discussion in TODO
+
+## I73: A test that each built-in stylesheet reads on its ground
+
+- type: test
+- why: DESIGNS 15 says the built-in stylesheets must stay readable on every ground, and no test checks a color against its ground.
+  - Six hues take three shades on each of three stylesheets: 54 values in `plan/evidence/hue-values.txt`, which the owner chose by eye on 2026-11-12.
+  - A value changed later could leave a text unreadable on `dark`, and no test would fail.
+  - On 2026-11-13 no file of `src/` or `test/` checks the contrast of two colors.
+- found: the review of 2026-11-12, agreed by the owner on 2026-11-13
+- touches:
+  - [15. A simple diagram needs no setting](../DESIGNS.md#15-a-simple-diagram-needs-no-setting)
+  - [F4.3: Built-in stylesheets](../features/F4-look.md#f43-built-in-stylesheets)
+  - [F4.3.1: Colors by hue](../features/F4-look.md#f431-colors-by-hue)

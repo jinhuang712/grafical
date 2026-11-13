@@ -113,6 +113,7 @@ Roadmap
 │   │   ├── ⬜ Pages for the owner's verdicts
 │   │   ├── ✅ A default look that needs no tuning
 │   │   ├── ⬜ Colors by hue
+│   │   ├── ⬜ A test that each built-in stylesheet reads on its ground
 │   │   ├── ⬜ `compact` gives a node more room
 │   │   └── ⬜ A heavy arrowhead hardly larger than a thick one
 │   ├── ⬜ CP3.2: More shapes — the shapes diagrams use by convention
@@ -873,6 +874,7 @@ The default stylesheet draws a picture worth keeping from facts alone. The owner
 - ⬜ Colors by hue: Every color attribute takes `#red` · `#amber` · `#green` · `#blue` · `#purple` · `#gray`, which each built-in stylesheet draws to read on its own ground.
   - The owner kept the values on 2026-11-12: `plan/evidence/hue-values.txt` holds the 18 of each stylesheet, and `plan/evidence/hues.png` draws them.
   - It waits on [I3: One declaration for each attribute](ISSUES.md#i3-one-declaration-for-each-attribute), since the hues change what every color attribute takes.
+- ⬜ A test that each built-in stylesheet reads on its ground: [I73: A test that each built-in stylesheet reads on its ground](ISSUES.md#i73-a-test-that-each-built-in-stylesheet-reads-on-its-ground)
 - ⬜ `compact` gives a node more room: [I2: `compact` gives a node more room](ISSUES.md#i2-compact-gives-a-node-more-room)
 - ⬜ A heavy arrowhead hardly larger than a thick one: [I61: A heavy arrowhead hardly larger than a thick one](ISSUES.md#i61-a-heavy-arrowhead-hardly-larger-than-a-thick-one)
 
@@ -883,6 +885,7 @@ The default stylesheet draws a picture worth keeping from facts alone. The owner
 - [I1: Pages for the owner's verdicts](ISSUES.md#i1-pages-for-the-owners-verdicts)
 - [I2: `compact` gives a node more room](ISSUES.md#i2-compact-gives-a-node-more-room)
 - [I61: A heavy arrowhead hardly larger than a thick one](ISSUES.md#i61-a-heavy-arrowhead-hardly-larger-than-a-thick-one)
+- [I73: A test that each built-in stylesheet reads on its ground](ISSUES.md#i73-a-test-that-each-built-in-stylesheet-reads-on-its-ground)
 
 **Exit criteria:**
 
