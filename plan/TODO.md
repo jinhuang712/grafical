@@ -15,6 +15,13 @@
     - CP8.5: Every kind of diagram
   - No agent has run since the command line was rebuilt on 2026-11-10: the last runs are of 2026-11-06, and the last full round of 2026-10-18.
   - The talks on how the model's screening works and on which measure states each fault are parts of it.
+  - The owner settled its first step on 2026-11-13: the evaluation answers five questions.
+    - Is `grafical` good enough: its floor · its ceiling · its red line, at each big checkpoint.
+    - Did a change make the pictures better or worse, at each change.
+    - What do agents lack, at each round.
+    - What does a picture cost in money and time, at each round.
+    - How does one picture do on each point of the rubric, only when asked since each answer costs money.
+  - Its next steps: who answers each question · what material it uses · one pipeline with the issues planned again around it.
   - The review's suggestions still open on evaluation, tests and CI:
     - CI renders the fixtures before and after, side by side.
     - A gate on speed in CI.
