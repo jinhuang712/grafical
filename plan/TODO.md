@@ -66,7 +66,6 @@
     - A stylesheet drawn by hand, and a page to try `grafical` in a browser.
   - Evaluation, tests and CI:
     - CI renders the fixtures before and after, side by side.
-    - New measures: the share of white space · the largest hole · the balance of left and right.
     - A gate on speed in CI.
     - One or two agent runs of each round kept as replay tests.
     - A frozen set of 30 to 50 diagrams that every change draws again.
@@ -127,6 +126,19 @@
 - created: 2026-11-13
 - status: OPEN
 - found: moving the roadmap's work into plan/ISSUES.md on 2026-11-13, and two more on cutting build steps from it the same day.
+
+### [P2][DISCUSSION] Which measure states each of the nine faults
+
+- description: Each of the nine faults the owner named on 2026-11-12 gets a warning only where a measure can state it, and no measure is chosen.
+  - The review of 2026-11-12 offered three for even space and balance: the share of white space · the largest hole · the balance of left and right.
+  - A warning judges nothing, and one that sounds on a picture with nothing to mend is not kept.
+  - The rubric of I69: The sixteen points as a rubric a reader applies by looking says which point each fault belongs to.
+- created: 2026-11-13
+- status: HALT
+- found: the review of 2026-11-12, talked through on 2026-11-13.
+- blocks: the task Warnings for the faults a reader meets of CP4.1: A check before stopping.
+- next: take it up when CP4.1: A check before stopping starts.
+- related: [F5.3.10: The faults a reader meets](../features/F5-checking.md#f5310-the-faults-a-reader-meets)
 
 ### [P2][DISCUSSION] Whether `d2` joins the other ways
 

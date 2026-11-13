@@ -967,6 +967,7 @@ An agent knows its picture from `show` and checks it against the list in `grafic
 **Tasks:**
 
 - ⬜ Warnings for the faults a reader meets: A warning states each of the nine faults of 2026-11-12 that a measure can state.
+  - Open: [Which measure states each of the nine faults](TODO.md#p2discussion-which-measure-states-each-of-the-nine-faults).
 - ⬜ Everything in show: `show <id>` takes any object and gives what the picture shows of it and as much of the file as it can.
 - ⬜ What comes next: Every answer names the commands and pages that can follow it.
 - ⬜ Choose the reference pictures: [I34: Choose the reference pictures](ISSUES.md#i34-choose-the-reference-pictures)
