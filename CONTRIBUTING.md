@@ -13,9 +13,20 @@ The owner decides what `grafical` is, so a change to what it can do starts with 
 - No option without a second value.
 - Do not refactor unrelated code in passing.
   - Note it and change it in its own step.
-- A function in `src/` holds at most 150 lines of code, which `pnpm lint` checks.
-  - `biome.json` gives each file with a longer function that function's length as its limit.
-  - A limit there only goes down.
+- Code in `src/` meets a bar of two levels, which the owner set on 2026-11-13, with lines as Biome counts them:
+
+  | Smell | Warning | Alarm |
+  |---|---|---|
+  | a function | over 50 lines | over 100 lines |
+  | a file | over 300 lines | over 500 lines |
+  | a number | a named number with no reason given | a bare number, as Biome's `noMagicNumbers` finds it |
+
+  - An alarm fails `pnpm test`, through `test/code/alarms.test.ts` and `biome.alarm.json`.
+    - `test/code/alarms.txt` holds the alarms of 2026-11-13, and each may only go down.
+    - Save the shorter list with `UPDATE_ALARMS=1 pnpm test test/code/alarms.test.ts` in the commit that clears an alarm.
+  - A warning prints on `pnpm lint` through `biome.warn.json`, and it fails nothing.
+    - Each checkpoint's clean-up lowers the count of warnings, and no change raises it.
+  - A named number says what it holds and why it has its value, which a reader checks since no tool can.
 - A runtime dependency is under one of these licenses: MIT · ISC · BSD · MPL-2.0.
   - `test/docs/licenses.test.ts` checks every installed one.
   - The fonts are under the SIL Open Font License.
@@ -34,7 +45,7 @@ The owner decides what `grafical` is, so a change to what it can do starts with 
 |---|---|
 | `pnpm install` | installs the dependencies |
 | `pnpm typecheck` | type-checks with `tsc --noEmit` |
-| `pnpm lint` | lints and checks the format with Biome |
+| `pnpm lint` | lints, checks the format and prints the warnings of the bar with Biome |
 | `pnpm test` | runs every test but the fuzz test |
 | `pnpm fuzz` | runs the fuzz test in `test/fuzz/` |
 | `pnpm bench <name>` | runs one part of the benchmark harness |
