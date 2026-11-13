@@ -107,7 +107,6 @@
   - Commands for a stylesheet of one's own, which today is written by hand.
   - 0.1.0 makes no promise that the file form is stable.
   - A review by another window at the end of each checkpoint.
-  - The raw records of the rounds kept somewhere private: `bench/runs/` holds 477 MB and 49 reflections that git does not track.
   - Doors for people outside: a gallery in the README · a preview on npm · a public site · templates for issues · SECURITY.md · a code of conduct.
   - A picture of a change, moved ahead of CP10.9: Magical.
   - Small labels on cards: the owner missed them on 2026-11-12, and FEATURES rules out ports and tags under *Not planned*.
