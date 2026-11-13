@@ -2,89 +2,46 @@
 
 ## ongoing
 
-### [P2][ISSUE] A diagram cannot be without a title
+### [P2][DISCUSSION] Whether `compact` sets no margin on a node
 
 - description:
-  - The owner said on 2026-11-12 that a diagram's title is to be optional.
-  - Today a file's `<diagram>` block must hold a `title`, and `diagram --set` makes a file only with `--title`.
-  - The layout seats the title at the top and the legend beside it, and the SVG takes its name from it.
-  - What stands at the top with no title, where the legend sits then and which command makes the file are not designed.
+  - `compact` sets every margin to 24 px, and a node's margins are 0 unless set, so `compact` marked on a node gives it more room.
+  - One way: `compact` sets no margin on a node.
+  - The other: a margin means on a node what it means on every object, and the issue is settled another way.
 - created: 2026-11-12
+- updated: 2026-11-13
 - status: OPEN
-- found: the owner reading how the diagram's attributes are declared, 2026-11-12.
-- next: it comes as the task A diagram with no title of CP6.1: Looks, and its design goes to the owner with its options.
-- related: [139. An attribute is declared once, and its order is its block's](../specs/decisions/139-an-attribute-is-declared-once-and-its-order-is-its-block-s.md)
+- found: reading what the built-in styles set, 2026-11-12.
+- blocks: I2: `compact` gives a node more room.
+- related: [111. An attribute means the same on every object it fits](../specs/decisions/111-an-attribute-means-the-same-on-every-object-it-fits.md)
 
-### [P2][ISSUE] The name `format` does not say that it is the file form's version
+### [P2][DISCUSSION] Which way the rules for a commit are checked
 
-- description:
-  - A file's first line of its `<diagram>` block is `format: 1`, the version of the file's form, which lets a `grafical` refuse a file written by a newer one.
-  - The owner could not tell from the name what it is, on 2026-11-12.
-  - The model holds the same number as `grafical`, a second name for one thing.
-- created: 2026-11-12
-- status: OPEN
-- found: the owner reading how the diagram's attributes are declared, 2026-11-12.
-- next: the owner picks the name, such as `format-version`, in CP7.3: A tuned file form, where the owner put it on 2026-11-12.
-- related: [069. One name for each thing, and a name says what it is](../specs/decisions/069-one-name-for-each-thing-and-a-name-says-what-it-is.md)
-
-### [P2][ISSUE] The rules for a commit are held by no check the repository carries
-
-- description:
-  - A commit's subject is to take the form `<type>(<scope>): <subject>` in at most 72 characters, with no agent attribution and the noreply address.
-  - The hooks of the owner's machine live in a folder that git does not track, so a new clone has none.
-  - What those hooks check is not known.
-  - 112 commits of 2026-11-11 carry a `Claude-Session` line, six days after the rule against session links came on 2026-11-05.
-  - 76 subjects are longer than 72 characters, 13 of them from 2026-11-12.
-  - All 892 commits carry the noreply address.
-  - The 112 commits are not pushed yet, and rewriting them would rewrite `main` while other windows commit to it.
-- created: 2026-11-12
-- status: OPEN
-- found: asking whether the private hooks should move into the repository, 2026-11-12.
-- next: the owner picks one way.
+- description: No check in the repository holds the form of a commit, and three ways hold up:
   - A check in the repository for the form · the length · attribution · the address, which the private hook calls.
   - The same check, with the private hooks read and changed by an agent.
   - The rules in the handbook alone.
-- related: [CONTRIBUTING.md](../CONTRIBUTING.md#commit-messages)
-
-### [P2][ISSUE] `compact` marked on a node gives it more room
-
-- description:
-  - `compact` sets every margin to 24 px, where the default stylesheet gives a diagram 32 px.
-  - A node's margins are 0 unless set, so `compact` marked on a node adds 24 px on every side.
-  - The name says less room, and the node gets more.
 - created: 2026-11-12
+- updated: 2026-11-13
 - status: OPEN
-- found: reading what the built-in styles set, 2026-11-12.
-- next: the owner says whether `compact` sets no margin on a node or keeps the meaning a margin has on every object.
-- related: [111. An attribute means the same on every object it fits](../specs/decisions/111-an-attribute-means-the-same-on-every-object-it-fits.md)
+- found: asking whether the private hooks should move into the repository, 2026-11-12.
+- blocks: I54: A check for the rules of a commit.
+- related: [CONTRIBUTING.md](../CONTRIBUTING.md#commit-messages)
 
 ### [P2][DISCUSSION] Which of the router's repeated tries go
 
 - description:
   - The owner judged on 2026-11-12 that code which tries again until nothing is left to mend is over-designed, and removed the guideline that capped it.
   - Two loops of the router are such code: one places the ports again after a side exit misses its port, and one sends an edge back below its layer.
-  - Three ways to take them out were measured, and the task holds the numbers.
+  - Three ways to take them out were measured, and the issue holds the numbers.
   - Dropping the check alone adds needless bends, which the decision on who is punished says the engine must avoid.
   - The way above a layer is a guess, so the check goes cleanly only when the guess goes too.
 - created: 2026-11-12
 - status: HALT
 - found: the owner removing the guideline on capped searches, 2026-11-12.
-- blocks: the task Fewer repeated tries in the router of CP5.5: Clean up.
+- blocks: I23: Fewer repeated tries in the router.
 - next: take it up when CP5.5: Clean up starts, with pictures of each way before and after.
 - related: [032. Who chose is punished](../specs/decisions/032-who-chose-is-punished.md)
-
-### [P2][TASK] The proposal shows no picture
-
-- description:
-  - The proposal is read outside the project too, and a case for a tool that draws shows no picture.
-  - A comment in the proposal marks the place: after the paragraph on the two sides the usual tools sit on.
-  - One pair was looked at on 2026-11-12: the facts of the fixture dispatch drawn by Mermaid and by `grafical`.
-  - That pair was made in a review: the `grafical` picture uses a stylesheet of its own, and no agent of a round composed it.
-  - A drawing by hand of the same facts looks tidy at a glance, so it does not show that a strong model draws badly.
-- created: 2026-11-12
-- status: HALT
-- found: the owner asking whether the proposal holds as a pitch, 2026-11-12.
-- next: the owner picks the pictures, and they go in with what each one is.
 
 ### [P2][IDEA] A write says how far the picture moved
 
@@ -109,48 +66,6 @@
 - next: the owner says which of the two the package takes when CP9.1: The npm package starts.
 - related: [T1: Speed](GOALS.md#t1-speed)
 
-### [P2][IDEA] An attribute of an object is declared once
-
-- description:
-  - A new sort of object takes about six files of its own and a line in about ten lists, as the decision on one file for each sort of object counts.
-  - One attribute is written out in many of them: the alignment of a label stands in 19 files of `src/`.
-  - `OWN_KEYS` in `src/model/objects/style.ts` declares an object's looks once, and six helpers read the schema · the file form · an operation's fields from it.
-  - Since 2026-11-12 `src/model/attribute.ts` does the same for any attribute, and thirteen sorts are declared in such a table, each attribute once: a style · the diagram · a column · a note · a type · a text · a mark · a wall · a lane · a group · a layer · an edge · a node.
-    - The type · the schema · the file form · an operation's fields come from the table.
-    - A style's outputs are the same bytes as before.
-    - The diagram's come in the order of its block wherever they are told, where its schema, its copy from a file and its operation each had an order of its own.
-    - Its format and its title head the block and are still written out.
-  - What a command does · the difference as commands · a flag's help · `show` still write each attribute out.
-    - They differ by attribute: a difference resets `lines` with `square`, `sizing` with `auto` and the legend's run with `-`.
-  - The same table would also give the tables of CLI.md and of the file's spec.
-  - Two of the fifteen files of `src/model/objects/` are still to follow: a label · the legend.
-  - A node's group and its steps from another node are still written out, since the steps sit between the group and the size in the block and only a node placed by steps holds them.
-  - A group's, an edge's and a node's type are still written out, since the file holds one `type` line that the model keeps as a kind and a type.
-  - A mark's block still takes its default shape `rounded` and its default size `m`, which the file never writes, and a picture's size is written without quotes where a text mark's is quoted.
-  - An attribute that lives in a label's block, such as a column's heading and its place, is still written out in its object.
-- created: 2026-11-12
-- updated: 2026-11-12
-- found: a review of the code, 2026-11-11 to 2026-11-12.
-- next:
-  - The other sorts follow one by one: first the table with every output the same, then one order and one word for a default, which the owner sees as a list.
-  - The help's list of flags and the line of `show` follow the block's order too, as the owner said on 2026-11-12, once the table gives them.
-- related:
-  - [139. An attribute is declared once, and its order is its block's](../specs/decisions/139-an-attribute-is-declared-once-and-its-order-is-its-block-s.md)
-  - [133. One file for each sort of object in every part of the code](../specs/decisions/133-one-file-for-each-sort-of-object-in-every-part-of-the-code.md)
-
-### [P2][IDEA] The model in memory holds objects as the file does
-
-- description:
-  - The file is a flat list of objects: a node names its layer, an order is a block of its own and so is an edge's label.
-  - In memory a node sits in its layer's list, a node placed by steps sits in a second list and an edge carries its label in five fields.
-  - The file calls its version `format` and the model calls it `grafical`.
-  - So reading a file builds the nested object back and writing takes it apart, with code for each sort of object.
-  - A table of objects by ID with the order of each region would be the file's form, and the nodes of each layer a view of it.
-- created: 2026-11-12
-- found: a review of the code, 2026-11-11 to 2026-11-12.
-- next: take it up once the item An attribute of an object is declared once ends, since that item is under way with every output kept the same.
-- related: [085. A diagram is objects with attributes and relations](../specs/decisions/085-a-diagram-is-objects-with-attributes-and-relations.md)
-
 ### [P2][DISCUSSION] Whether edges share a run only when every pair it implies is real
 
 - description: A run that two edges share implies an edge between every start and end it joins, and some of those pairs are not real edges. The rule proposed is that edges share a run only when every pair it implies is real. Whether such false edges count as a hard number is open too.
@@ -158,7 +73,7 @@
 - status: HALT
 - found: the rules for clean edges, 2026-11-07.
 - evidence: [false-line.png](evidence/false-line.png)
-- blocks: the task What clean edges leave open of CP5.2: Clean edges and labels.
+- blocks: I7: What clean edges leave open.
 - next: take it up when CP5.2: Clean edges and labels starts.
 
 ### [P2][IDEA] A person adjusts a picture by drags that state facts

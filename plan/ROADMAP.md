@@ -112,7 +112,8 @@ Roadmap
 │   ├── 🟨 CP3.1: The default look — a look that needs no tuning
 │   │   ├── ⬜ Pages for the owner's verdicts
 │   │   ├── ✅ A default look that needs no tuning
-│   │   └── ⬜ Colors by hue
+│   │   ├── ⬜ Colors by hue
+│   │   └── ⬜ `compact` gives a node more room
 │   ├── ⬜ CP3.2: More shapes — the shapes diagrams use by convention
 │   │   └── ⬜ More shapes
 │   └── 🟨 CP3.3: Clean up — the code after the default look and the shapes
@@ -207,6 +208,8 @@ Roadmap
 │   │   └── ⬜ A clearer command line
 │   ├── ⬜ CP7.3: A tuned file form — the form settled before the release
 │   │   ├── ⬜ A tuned file form
+│   │   ├── ⬜ A name for the form's version
+│   │   ├── ⬜ The model in memory holds objects as the file does
 │   │   ├── ⬜ Blocks that never move
 │   │   ├── ⬜ No default type in the file
 │   │   └── ⬜ IDs from the engine
@@ -253,6 +256,8 @@ Roadmap
 │   │   ├── ⬜ A package that can be published
 │   │   ├── ⬜ Fix the font name tables
 │   │   ├── ⬜ Credit Twemoji
+│   │   ├── ⬜ Pictures in the proposal
+│   │   ├── ⬜ A check for the rules of a commit
 │   │   ├── ⬜ Publish 0.1.0
 │   │   ├── ⬜ Install from npm
 │   │   └── ⬜ A skill for agents
@@ -841,10 +846,7 @@ The default stylesheet draws a picture worth keeping from facts alone. The owner
 
 **Tasks:**
 
-- ⬜ Pages for the owner's verdicts: The pictures of one task stand side by side under blind letters, with the question written above them.
-  - The MVP bar judges its pictures on the same pages.
-  - `pnpm bench sheet` sets any pictures or diagrams side by side since 2026-11-12, blind with the question above when asked.
-  - The rating page of `pnpm bench gallery` still scores a round out of 25 and asks no question written down before it.
+- ⬜ Pages for the owner's verdicts: [I1: Pages for the owner's verdicts](ISSUES.md#i1-pages-for-the-owners-verdicts)
 - ✅ A default look that needs no tuning: A diagram whose agent sets no look comes out worth keeping (2026-11-12).
   - The owner ranked two pictures in a tuned look above two in the default look on 2026-11-12.
   - The owner saw six candidate rules on one sheet on 2026-11-12, each on and off on one small diagram: a larger title · edges colored by type · larger arrowheads · darker node borders · labels on plates · all five.
@@ -859,11 +861,14 @@ The default stylesheet draws a picture worth keeping from facts alone. The owner
   - Evidence: `plan/evidence/hue-values.txt` holds the 18 values of each stylesheet, and `plan/evidence/hues.png` draws them.
   - Next: build `#hue` once One declaration for each attribute ends, with one check for every color in place of the three of today.
   - Related: decision 110 "Built-in hues are color values, and each stylesheet draws them its own way".
+- ⬜ `compact` gives a node more room: [I2: `compact` gives a node more room](ISSUES.md#i2-compact-gives-a-node-more-room)
 
 **Delivers:**
 
 - [F4.3.2: A default look that needs no tuning](../features/F4-look.md#f432-a-default-look-that-needs-no-tuning)
 - [F4.3.1: Colors by hue](../features/F4-look.md#f431-colors-by-hue)
+- [I1: Pages for the owner's verdicts](ISSUES.md#i1-pages-for-the-owners-verdicts)
+- [I2: `compact` gives a node more room](ISSUES.md#i2-compact-gives-a-node-more-room)
 
 **Exit criteria:**
 
@@ -902,10 +907,11 @@ Once the work of CP3: A good picture with nothing tuned is done, its code is mad
 **Tasks:**
 
 - ⬜ Keep and extend: Refactor what the checkpoint's work made tangled · delete what it made dead · settle what it left open.
-- 🟨 One declaration for each attribute: An attribute of an object is written once in a table of its sort, and its type · its schema · its file form · its flag come from the table ([139. An attribute is declared once, and its order is its block's](../specs/decisions/139-an-attribute-is-declared-once-and-its-order-is-its-block-s.md)).
-  - It comes ahead of the hues, since they change what every color attribute takes.
-  - Thirteen sorts are done, each of their attributes written once: a style · the diagram · a column · a note · a type · a text · a mark · a wall · a lane · a group · a layer · an edge · a node.
-  - Two sorts of object are still to follow, and so are what a command does · the difference as commands · a flag's help · `show`.
+- 🟨 One declaration for each attribute: [I3: One declaration for each attribute](ISSUES.md#i3-one-declaration-for-each-attribute)
+
+**Delivers:**
+
+- [I3: One declaration for each attribute](ISSUES.md#i3-one-declaration-for-each-attribute)
 
 **Exit criteria:**
 
@@ -966,12 +972,13 @@ The harness counts which commands agents call most, which they get refused on an
 
 **Tasks:**
 
-- ⬜ Count a round's commands: A part of `pnpm bench` counts every `grafical` call in a round's transcripts by command and flag at no cost.
-  - It counts the refusals and the pairs of commands in a row too.
-  - It also lists the commands and flags of the help that no call used.
-- ⬜ The first numbers: The counts of a round drawn with today's commands.
-  - The last full round on 2026-10-18 used the old form: 434 calls led by `apply` with a batch file · `render` · `check` · `try`.
-  - A round with today's commands costs money, so its total goes to the owner first.
+- ⬜ Count a round's commands: [I4: Count a round's commands](ISSUES.md#i4-count-a-rounds-commands)
+- ⬜ The first numbers: [I5: The first numbers](ISSUES.md#i5-the-first-numbers)
+
+**Delivers:**
+
+- [I4: Count a round's commands](ISSUES.md#i4-count-a-rounds-commands)
+- [I5: The first numbers](ISSUES.md#i5-the-first-numbers)
 
 **Exit criteria:**
 
@@ -987,8 +994,11 @@ Once the work of CP4: Knowing the picture is done, its code is made easy to keep
 **Tasks:**
 
 - ⬜ Keep and extend: Refactor what the checkpoint's work made tangled · delete what it made dead · settle what it left open.
-- ⬜ One function for each sort of fact of the drawing: `drawing` in `src/check/drawing.ts` gathers the facts of the nodes · the edges · the legend · the totals in one function of 216 lines.
-  - The owner asked for it on 2026-11-12 ahead of the checkpoint's work, since the warnings for a reader's faults add their facts there.
+- ⬜ One function for each sort of fact of the drawing: [I6: One function for each sort of fact of the drawing](ISSUES.md#i6-one-function-for-each-sort-of-fact-of-the-drawing)
+
+**Delivers:**
+
+- [I6: One function for each sort of fact of the drawing](ISSUES.md#i6-one-function-for-each-sort-of-fact-of-the-drawing)
 
 **Exit criteria:**
 
@@ -1054,60 +1064,19 @@ The engine draws clean edges and labels for the places the agent gives. Drawing 
 - 🟨 Clean edges: Edges meet the rules set on 2026-11-07, built on the router as it is.
   - ✅ An edge runs at least 16 px from a node to the first track of a gutter (2026-11-08).
   - ⬜ The end run beside a gap · the level swap · a side to a side across layers · a way round the outside.
-- ⬜ What clean edges leave open: A shared run that implies a false edge · a narrow gap where another route reads.
-  - Placement widens a gap for an edge through an empty column, while decision 097 says the router never widens a gap.
-  - A stated top in the first layer and a side `via` on a tight layer are refused by how the router is built.
-  - Open: [Whether edges share a run only when every pair it implies is real](TODO.md#p2discussion-whether-edges-share-a-run-only-when-every-pair-it-implies-is-real).
-  - Evidence: `plan/evidence/end-runs.png` · `plan/evidence/two-layers-skip-jogs.png` · `plan/evidence/false-line.png`.
-  - Related: decision 095 "A good route is one the eye can follow".
-- ⬜ Labels in a crowded gutter: Labels sit 4 px from the next edge, and two attempts at 8 px made pictures larger or added crossings.
-  - Four labelled edges out of one node run side by side in one gutter, and the picture reads crowded though no warning fires.
-  - Asking for 8 px everywhere made 421 of 500 fuzz diagrams 5.5% taller and the dispatch fixture 2 crossings worse.
-  - Asking for 8 px only where a label finds room left the dispatch fixture 4 crossings worse.
-  - An empty layer between the two layers only lengthened the edges.
-  - Neither try was landed.
-  - Next: look again now that labels sit on their edges.
-  - Related: decision 066 "An edge's label sits on its edge".
-- ⬜ Seven labels off their edges: 7 of the 54 labels of the fixtures stay off their edges.
-  - Classifying the seven costs nothing and comes before any change to the router.
-- ⬜ A label on a short run: The `resync` label of the catalog-sync-grouped fixture takes most of its run.
-  - The edge shows only two short pieces past the label, and the owner finds it less natural than the others.
-  - A seat on a run keeps 8 px from each corner today.
-  - Next: try a larger clearance, and a label with a fill now that labels mark styles.
-- ⬜ A hidden arrowhead: The dashed edge at the far left of the dispatch fixture barely shows its arrowhead.
-  - The edge runs from `push-provider` up the picture's edge and turns into the left side of `rider-app` at the very end.
-  - The cause is not known.
-  - Next: render it with square edges to see whether the route hides the arrowhead.
-- ⬜ A diamond's slanted edges: An edge meets a diamond only at a corner, measured with `pnpm bench diff` before it lands.
-- ⬜ Badges off a lane's side: A step's badge keeps off a lane's side, and `step-collision` counts one that touches it.
-- ⬜ Corner marks checked: A corner mark is checked against the edges that leave its node near it.
-  - Moved from CP2.5: Nodes on 2026-11-11.
-  - The owner chose on 2026-11-11 that an edge meeting a corner mark refuses the write as `mark-covers`, and the agent moves the mark or the edge's side.
-  - Related: decision 118 "An edge that meets a corner mark refuses the write".
-- ⬜ Return edges off a self-loop: The edges that leave and enter a node keep clear of its self-loop.
-- ⬜ Even ports: One port sits at the middle of a side and k ports at its k+1 even shares, and a try is parked on the branch `wt-centred-ports`.
-  - The parked try of 2026-11-09 stands on a commit that main no longer holds, so it moves onto main before it goes on.
-  - The owner kept it in CP5.2: Clean edges and labels on 2026-11-11, after CP2: Drawing more ends.
-  - The owner saw arrowheads far from the middle of a side and several on one side spread unevenly, on the dispatch fixture.
-  - The code spreads ports evenly first and then pulls each toward the x its edge wants.
-  - The features say "spread evenly" today.
-- ⬜ The canvas grows for every route: A step after routing grows the canvas as layout does.
-- ⬜ An edge to a bar straight past its other end: Each edge meets a bar straight past its other end, as decision 038 says, and two edges of the fixture order-bus do not.
-  - With the consumers in the order Mailer · Analytics · Ledger, the edge from Payments meets the lower bar 32 px right of its port.
-  - The edge from the upper bar leaves it 48 px right of its port on Analytics.
-  - The two jog in the gutter between the bars and cross, where two straight edges would not.
-  - The order Mailer · Ledger · Analytics draws every edge straight.
-  - Evidence: `plan/evidence/bar-end-off-line.png`, drawn from the fixture order-bus after `node --move mail,stats,ledger --first`.
-  - Related: decision 038 "A layer with no node as one bar".
-- ⬜ A card off a bar: A note's card keeps clear of a bar, as decision 030 asks of everything drawn.
-  - A card counts a bar as a band and lies wholly inside or outside it, so a card wholly inside a bar passes.
-  - With a row gap of 32 px and no room beside or above its node, the card of a note on a node above a bar is drawn inside the bar.
-  - Neither the write nor `check` says so.
-  - Over fuzz seeds 1 to 700 no card met a bar, among 264 cards and 39 diagrams with a bar and a card.
-  - Evidence: `plan/evidence/note-on-bar.png`.
-    - Three nodes over three nodes over a bar, with an edge down each column and one from the last node to the bar.
-    - A style with `--row-gap 32` on the diagram, and a note on the first node above the bar.
-  - Related: decision 030 "Notes as callouts or footnotes" · decision 038 "A layer with no node as one bar".
+- ⬜ What clean edges leave open: [I7: What clean edges leave open](ISSUES.md#i7-what-clean-edges-leave-open)
+- ⬜ Labels in a crowded gutter: [I8: Labels in a crowded gutter](ISSUES.md#i8-labels-in-a-crowded-gutter)
+- ⬜ Seven labels off their edges: [I9: Seven labels off their edges](ISSUES.md#i9-seven-labels-off-their-edges)
+- ⬜ A label on a short run: [I10: A label on a short run](ISSUES.md#i10-a-label-on-a-short-run)
+- ⬜ A hidden arrowhead: [I11: A hidden arrowhead](ISSUES.md#i11-a-hidden-arrowhead)
+- ⬜ A diamond's slanted edges: [I12: A diamond's slanted edges](ISSUES.md#i12-a-diamonds-slanted-edges)
+- ⬜ Badges off a lane's side: [I13: Badges off a lane's side](ISSUES.md#i13-badges-off-a-lanes-side)
+- ⬜ Corner marks checked: [I14: Corner marks checked](ISSUES.md#i14-corner-marks-checked)
+- ⬜ Return edges off a self-loop: [I15: Return edges off a self-loop](ISSUES.md#i15-return-edges-off-a-self-loop)
+- ⬜ Even ports: [I16: Even ports](ISSUES.md#i16-even-ports)
+- ⬜ The canvas grows for every route: [I17: The canvas grows for every route](ISSUES.md#i17-the-canvas-grows-for-every-route)
+- ⬜ An edge to a bar straight past its other end: [I18: An edge to a bar straight past its other end](ISSUES.md#i18-an-edge-to-a-bar-straight-past-its-other-end)
+- ⬜ A card off a bar: [I19: A card off a bar](ISSUES.md#i19-a-card-off-a-bar)
 
 **Delivers:**
 
@@ -1116,6 +1085,19 @@ The engine draws clean edges and labels for the places the agent gives. Drawing 
 - [F2.7.5: Clean edges](../features/F2-layout.md#f275-clean-edges)
 - [F1.1.1: Types and shapes](../features/F1-elements.md#f111-types-and-shapes)
 - [F1.1.4: Marks](../features/F1-elements.md#f114-marks)
+- [I7: What clean edges leave open](ISSUES.md#i7-what-clean-edges-leave-open)
+- [I8: Labels in a crowded gutter](ISSUES.md#i8-labels-in-a-crowded-gutter)
+- [I9: Seven labels off their edges](ISSUES.md#i9-seven-labels-off-their-edges)
+- [I10: A label on a short run](ISSUES.md#i10-a-label-on-a-short-run)
+- [I11: A hidden arrowhead](ISSUES.md#i11-a-hidden-arrowhead)
+- [I12: A diamond's slanted edges](ISSUES.md#i12-a-diamonds-slanted-edges)
+- [I13: Badges off a lane's side](ISSUES.md#i13-badges-off-a-lanes-side)
+- [I14: Corner marks checked](ISSUES.md#i14-corner-marks-checked)
+- [I15: Return edges off a self-loop](ISSUES.md#i15-return-edges-off-a-self-loop)
+- [I16: Even ports](ISSUES.md#i16-even-ports)
+- [I17: The canvas grows for every route](ISSUES.md#i17-the-canvas-grows-for-every-route)
+- [I18: An edge to a bar straight past its other end](ISSUES.md#i18-an-edge-to-a-bar-straight-past-its-other-end)
+- [I19: A card off a bar](ISSUES.md#i19-a-card-off-a-bar)
 
 **Exit criteria:**
 
@@ -1188,11 +1170,7 @@ The agent fixes a picture by placing nodes, so a move costs one command and show
   - The owner takes this one dimension at a time, and each decided one is a decision.
   - Next: the owner names the next dimension when a real picture shows a gap.
   - Related: decision 136 "A picture's floor and ceiling come before its cost".
-- ⬜ A parent off the middle of its children: `tree` and `pyramid` read wrong because the grid packs nodes to the left.
-  - The cases draw well by their counts and read wrong.
-  - Target: `plan/evidence/pyramid-hand-drawing.png`, the one drawing the owner judged good on 2026-11-11.
-  - This is placement and not routing, so the cases may need a class and a number of their own.
-  - An offset moves one node at a time, which is much work for a whole pyramid.
+- ⬜ A parent off the middle of its children: [I20: A parent off the middle of its children](ISSUES.md#i20-a-parent-off-the-middle-of-its-children)
 - ⬜ Offsets: A node sits a fraction of a cell off the grid, as a placement relative to its cell.
   - Moved from CP10.8: Off the grid on 2026-11-11.
   - A spike on 2026-11-07 drew offsets across with no defect, and offsets down ran edges through nodes.
@@ -1209,6 +1187,7 @@ The agent fixes a picture by placing nodes, so a move costs one command and show
 - [F2.5: Steps from another node](../features/F2-layout.md#f25-steps-from-another-node)
 - [F2.5.1: Offsets](../features/F2-layout.md#f251-offsets)
 - [F3.7.1: Moving a group across layers](../features/F3-editing.md#f371-moving-a-group-across-layers)
+- [I20: A parent off the middle of its children](ISSUES.md#i20-a-parent-off-the-middle-of-its-children)
 
 **Exit criteria:**
 
@@ -1224,20 +1203,15 @@ Once the work of CP5: Layout is done, its code is made easy to keep and to exten
 **Tasks:**
 
 - ⬜ Keep and extend: Refactor what the checkpoint's work made tangled · delete what it made dead · settle what it left open.
-- ⬜ Type in the code as on the command line: The code says `kind` where the command line says type, in two senses: the shape a type draws and the type itself.
-  - Left from CP2.9: Clean up, since it reaches many files and is safer once they are small.
-- ⬜ One context for the layout's stages: Each stage hands the next all it holds, so a value one stage writes late can go stale in the next.
-  - The column grid's builder is still one function of about 700 lines, since its closures write state they share.
-  - It needs the same context.
-  - Left from CP2.9: Clean up, where the stages were split.
-  - The owner asked for it on 2026-11-12 ahead of the layout's open work, since it stands in the way of every fix there.
-- ⬜ Fewer repeated tries in the router: Two loops of the router try again until nothing is left to mend, and the owner asked on 2026-11-12 for less of such code.
-  - Each way to take them out changes pictures, as `pnpm bench diff` measured on 20 fixtures and 500 fuzz seeds.
-  - Placing the ports once changed no fixture and 32 seeds, each by one bend more.
-  - Dropping the check that sends an edge back below its layer changed no fixture and 7 seeds, with 12 needless bends more.
-  - Dropping the way above a layer as well changed 2 fixtures and 206 seeds, with 4.5% more crossings.
-  - No picture of the three was looked at.
-  - Open: [Which of the router's repeated tries go](TODO.md#p2discussion-which-of-the-routers-repeated-tries-go).
+- ⬜ Type in the code as on the command line: [I21: Type in the code as on the command line](ISSUES.md#i21-type-in-the-code-as-on-the-command-line)
+- ⬜ One context for the layout's stages: [I22: One context for the layout's stages](ISSUES.md#i22-one-context-for-the-layouts-stages)
+- ⬜ Fewer repeated tries in the router: [I23: Fewer repeated tries in the router](ISSUES.md#i23-fewer-repeated-tries-in-the-router)
+
+**Delivers:**
+
+- [I21: Type in the code as on the command line](ISSUES.md#i21-type-in-the-code-as-on-the-command-line)
+- [I22: One context for the layout's stages](ISSUES.md#i22-one-context-for-the-layouts-stages)
+- [I23: Fewer repeated tries in the router](ISSUES.md#i23-fewer-repeated-tries-in-the-router)
 
 **Exit criteria:**
 
@@ -1420,20 +1394,10 @@ The file form gets its last improvements before the first release, since after i
 **Tasks:**
 
 - ⬜ A tuned file form: What the form holds and how it reads in a diff are improved before CP9.1: The npm package publishes it.
-  - The name `format` does not say that it is the form's version, and the model calls the same number `grafical`.
-  - The owner put its new name here on 2026-11-12, since nothing needs it before the release.
-- ⬜ Blocks that never move: A block keeps its place in the file, and a new one goes after the last of its sort.
-  - The owner chose it on 2026-11-12 over blocks sorted by ID, since appending needs no rule of order.
-  - The blocks of nodes and of layers follow their places today: moving one node to another layer changes 14 lines, where 2 state the move.
-  - An edge's block stays when its ends change.
-  - The model holds each layer's nodes as a list, so it has to keep the order their blocks were made in.
-  - Lanes and columns were not tried.
-  - Related: decision 086 "The file is blocks of attributes, and a reference carries @".
-- ⬜ No default type in the file: A node of the type `service` and an edge of the type `call` write no `type`, as every other default is left out.
-  - The owner chose it on 2026-11-12 over an exception for the two in the spec.
-  - A file without those lines is read and drawn today, and the next write puts them back.
-  - The fixture dispatch holds 32 such lines in its 541.
-  - A group of the default type writes none already.
+- ⬜ A name for the form's version: [I24: A name for the form's version](ISSUES.md#i24-a-name-for-the-forms-version)
+- ⬜ The model in memory holds objects as the file does: [I25: The model in memory holds objects as the file does](ISSUES.md#i25-the-model-in-memory-holds-objects-as-the-file-does)
+- ⬜ Blocks that never move: [I26: Blocks that never move](ISSUES.md#i26-blocks-that-never-move)
+- ⬜ No default type in the file: [I27: No default type in the file](ISSUES.md#i27-no-default-type-in-the-file)
 - ⬜ IDs from the engine: An object takes the ID the agent gives with `--id` and otherwise one the engine makes, and no two objects share an ID.
   - The owner chose it on 2026-11-12, so that one rule covers every object.
   - `--set` with `--id` makes or changes that object, and running it twice changes nothing.
@@ -1448,6 +1412,10 @@ The file form gets its last improvements before the first release, since after i
 
 - [F6.1.2: A tuned file form](../features/F6-output.md#f612-a-tuned-file-form)
 - [F3.3.1: IDs from the engine](../features/F3-editing.md#f331-ids-from-the-engine)
+- [I24: A name for the form's version](ISSUES.md#i24-a-name-for-the-forms-version)
+- [I25: The model in memory holds objects as the file does](ISSUES.md#i25-the-model-in-memory-holds-objects-as-the-file-does)
+- [I26: Blocks that never move](ISSUES.md#i26-blocks-that-never-move)
+- [I27: No default type in the file](ISSUES.md#i27-no-default-type-in-the-file)
 
 **Exit criteria:**
 
@@ -1463,9 +1431,11 @@ The check of the core documents on 2026-11-09 left points that are not settled. 
 
 **Tasks:**
 
-- ⬜ What the check of 2026-11-09 left:
-  - Guidelines 5 and 6 name mechanisms.
-  - About 70 lines repeat "and" or "or".
+- ⬜ What the check of 2026-11-09 left: [I28: What the check of 2026-11-09 left](ISSUES.md#i28-what-the-check-of-2026-11-09-left)
+
+**Delivers:**
+
+- [I28: What the check of 2026-11-09 left](ISSUES.md#i28-what-the-check-of-2026-11-09-left)
 
 **Exit criteria:** none yet.
 
@@ -1529,23 +1499,21 @@ The refusals of the private reference brief were mostly `title-blocked`. Haiku s
 
 - ✅ Fewer blocked labels: Labels sit on straight vertical edges, and over 2,000 fuzz seeds 62 labels and 3 titles that were blocked before found a place.
   - The fuzz generator shortens or drops what finds no place, so these seeds cannot count what is still blocked.
-- ⬜ Measure the rate in a round: A round records the share of Haiku's calls that are refused.
-- ⬜ Find where Haiku's tokens go: Split a first draft's fresh tokens by what spent them.
-- ⬜ Cut the cost of a first draft: Spend less on what that split shows.
-- ⬜ What the first report run asked: What the two sessions of 2026-11-06 ran into.
-  - A Haiku session on the catalog-sync brief spent its fixes on the order of a layer and could not state it whole.
-  - It compared the `counts` of two writes by hand to see whether crossings fell.
-  - `render` writes the SVG beside the PNG though it asked for neither by name.
-  - The session took 782 s on a render of 0.24 s, and where that time went is not known.
-  - Its picture has 17 crossings.
-  - It did not widen a gap, place a label or state a side.
-  - It did not see layer labels in its picture, since a layer is not drawn.
-  - It could not see the trade between width and crossings, though `--try` shows it.
-  - The numbers of both runs are in `bench/results/report-2026-11-06.md`.
+- ⬜ Measure the rate in a round: [I29: Measure the rate in a round](ISSUES.md#i29-measure-the-rate-in-a-round)
+- ⬜ Find where Haiku's tokens go: [I30: Find where Haiku's tokens go](ISSUES.md#i30-find-where-haikus-tokens-go)
+- ⬜ Cut the cost of a first draft: [I31: Cut the cost of a first draft](ISSUES.md#i31-cut-the-cost-of-a-first-draft)
+- ⬜ What the first report run asked: [I32: What the first report run asked](ISSUES.md#i32-what-the-first-report-run-asked)
 - ✅ An edge ID in a shell: An edge's ID follows the rule of every other ID, so no `->` reaches a shell (2026-11-10).
   - An unquoted `->` in an edge ID had made zsh write a stray file.
-- ⬜ A render that hung: An agent reported it once on 2026-11-09, and it was not reproduced.
-  - Next: render that run's diagram again and time it.
+- ⬜ A render that hung: [I33: A render that hung](ISSUES.md#i33-a-render-that-hung)
+
+**Delivers:**
+
+- [I29: Measure the rate in a round](ISSUES.md#i29-measure-the-rate-in-a-round)
+- [I30: Find where Haiku's tokens go](ISSUES.md#i30-find-where-haikus-tokens-go)
+- [I31: Cut the cost of a first draft](ISSUES.md#i31-cut-the-cost-of-a-first-draft)
+- [I32: What the first report run asked](ISSUES.md#i32-what-the-first-report-run-asked)
+- [I33: A render that hung](ISSUES.md#i33-a-render-that-hung)
 
 **Exit criteria:**
 
@@ -1565,13 +1533,16 @@ An agent given someone else's picture redraws it with `grafical`, and the result
 
 **Tasks:**
 
-- ⬜ Choose the reference pictures: The owner picks a fixed set of pictures drawn by others.
-- ⬜ Hand an agent a picture: The benchmark harness gives an agent a picture to copy.
-- ⬜ Copy reference pictures: The strongest model on sale redraws each reference picture.
+- ⬜ Choose the reference pictures: [I34: Choose the reference pictures](ISSUES.md#i34-choose-the-reference-pictures)
+- ⬜ Hand an agent a picture: [I35: Hand an agent a picture](ISSUES.md#i35-hand-an-agent-a-picture)
+- ⬜ Copy reference pictures: [I36: Copy reference pictures](ISSUES.md#i36-copy-reference-pictures)
 
 **Delivers:**
 
 - [F9.4: Someone else's picture](../features/F9-import.md#f94-someone-elses-picture)
+- [I34: Choose the reference pictures](ISSUES.md#i34-choose-the-reference-pictures)
+- [I35: Hand an agent a picture](ISSUES.md#i35-hand-an-agent-a-picture)
+- [I36: Copy reference pictures](ISSUES.md#i36-copy-reference-pictures)
 
 **Exit criteria:**
 
@@ -1590,10 +1561,17 @@ A round with the owner's approval of its cost first. The owner's budget for stag
 **Tasks:**
 
 - ✅ Run Opus at xhigh effort: A run of Opus at xhigh effort drawing directly, rated blind by the owner. (reported on 2026-11-05)
-- ⬜ Measure the context added: A scan of the transcripts for the context each diagram adds.
-- ⬜ Private reference brief: The round on the private reference brief.
-- ⬜ The other ways in a round: A round draws each basic task as Mermaid and as SVG written directly, by the same model.
-- ⬜ Set the red line: The owner sets the multiple once a round has measured it.
+- ⬜ Measure the context added: [I37: Measure the context added](ISSUES.md#i37-measure-the-context-added)
+- ⬜ Private reference brief: [I38: Private reference brief](ISSUES.md#i38-private-reference-brief)
+- ⬜ The other ways in a round: [I39: The other ways in a round](ISSUES.md#i39-the-other-ways-in-a-round)
+- ⬜ Set the red line: [I40: Set the red line](ISSUES.md#i40-set-the-red-line)
+
+**Delivers:**
+
+- [I37: Measure the context added](ISSUES.md#i37-measure-the-context-added)
+- [I38: Private reference brief](ISSUES.md#i38-private-reference-brief)
+- [I39: The other ways in a round](ISSUES.md#i39-the-other-ways-in-a-round)
+- [I40: Set the red line](ISSUES.md#i40-set-the-red-line)
 
 **Exit criteria:**
 
@@ -1627,15 +1605,27 @@ Diagrams with no container, diagrams that show what belongs together and who own
 
 **Tasks:**
 
-- ⬜ State machine: The prompt `order-states` in a round.
-- ⬜ Flowchart: The prompt `refund-flow` in a round.
-- ⬜ Dependency graph: The prompt `checkout-dependencies` in a round.
-- ⬜ Architecture: The public brief drawn with groups.
-- ⬜ Swimlane: The prompt `laptop-swimlane` in a round.
-- ⬜ Data flow: The prompt `steps-data-flow` in a round.
-- ⬜ Event flow: The prompt `delivery-events` in a round.
-- ⬜ C4: The prompt `booking-c4` in a round.
-- ⬜ Infrastructure: The prompts `photo-cloud` and `catalog-deployment` in a round.
+- ⬜ State machine: [I41: A state machine in a round](ISSUES.md#i41-a-state-machine-in-a-round)
+- ⬜ Flowchart: [I42: A flowchart in a round](ISSUES.md#i42-a-flowchart-in-a-round)
+- ⬜ Dependency graph: [I43: A dependency graph in a round](ISSUES.md#i43-a-dependency-graph-in-a-round)
+- ⬜ Architecture: [I44: The public brief with groups in a round](ISSUES.md#i44-the-public-brief-with-groups-in-a-round)
+- ⬜ Swimlane: [I45: A swimlane in a round](ISSUES.md#i45-a-swimlane-in-a-round)
+- ⬜ Data flow: [I46: A data flow in a round](ISSUES.md#i46-a-data-flow-in-a-round)
+- ⬜ Event flow: [I47: An event flow in a round](ISSUES.md#i47-an-event-flow-in-a-round)
+- ⬜ C4: [I48: A C4 diagram in a round](ISSUES.md#i48-a-c4-diagram-in-a-round)
+- ⬜ Infrastructure: [I49: Infrastructure in a round](ISSUES.md#i49-infrastructure-in-a-round)
+
+**Delivers:**
+
+- [I41: A state machine in a round](ISSUES.md#i41-a-state-machine-in-a-round)
+- [I42: A flowchart in a round](ISSUES.md#i42-a-flowchart-in-a-round)
+- [I43: A dependency graph in a round](ISSUES.md#i43-a-dependency-graph-in-a-round)
+- [I44: The public brief with groups in a round](ISSUES.md#i44-the-public-brief-with-groups-in-a-round)
+- [I45: A swimlane in a round](ISSUES.md#i45-a-swimlane-in-a-round)
+- [I46: A data flow in a round](ISSUES.md#i46-a-data-flow-in-a-round)
+- [I47: An event flow in a round](ISSUES.md#i47-an-event-flow-in-a-round)
+- [I48: A C4 diagram in a round](ISSUES.md#i48-a-c4-diagram-in-a-round)
+- [I49: Infrastructure in a round](ISSUES.md#i49-infrastructure-in-a-round)
 
 **Exit criteria:**
 
@@ -1683,17 +1673,26 @@ Publish `grafical` on npm once [CP8.4: The MVP bar](#cp84-the-mvp-bar) is met. A
 
 **Tasks:**
 
-- ⬜ A package that can be published: `package.json` is still private at version 0.0.0.
-- ⬜ Fix the font name tables: The subsets' name tables still say "Thin" and the OFL reserved font name "Source" needs checking.
-- ⬜ Credit Twemoji: CC-BY 4.0 asks for attribution of its graphics and `LICENSE` does not name it.
-- ⬜ Publish 0.1.0: The first version on npm.
-- ⬜ Install from npm: The install steps use npm in place of a clone.
+- ⬜ A package that can be published: [I50: A package that can be published](ISSUES.md#i50-a-package-that-can-be-published)
+- ⬜ Fix the font name tables: [I51: Fix the font name tables](ISSUES.md#i51-fix-the-font-name-tables)
+- ⬜ Credit Twemoji: [I52: Credit Twemoji](ISSUES.md#i52-credit-twemoji)
+- ⬜ Pictures in the proposal: [I53: Pictures in the proposal](ISSUES.md#i53-pictures-in-the-proposal)
+- ⬜ A check for the rules of a commit: [I54: A check for the rules of a commit](ISSUES.md#i54-a-check-for-the-rules-of-a-commit)
+- ⬜ Publish 0.1.0: [I55: Publish 0.1.0](ISSUES.md#i55-publish-010)
+- ⬜ Install from npm: [I56: Install from npm](ISSUES.md#i56-install-from-npm)
 - ⬜ A skill for agents: An agent that has `grafical` finds it and knows when a picture calls for it.
 
 **Delivers:**
 
 - [F11.1: The npm package](../features/F11-getting-grafical.md#f111-the-npm-package)
 - [F11.3: A skill for agents](../features/F11-getting-grafical.md#f113-a-skill-for-agents)
+- [I50: A package that can be published](ISSUES.md#i50-a-package-that-can-be-published)
+- [I51: Fix the font name tables](ISSUES.md#i51-fix-the-font-name-tables)
+- [I52: Credit Twemoji](ISSUES.md#i52-credit-twemoji)
+- [I53: Pictures in the proposal](ISSUES.md#i53-pictures-in-the-proposal)
+- [I54: A check for the rules of a commit](ISSUES.md#i54-a-check-for-the-rules-of-a-commit)
+- [I55: Publish 0.1.0](ISSUES.md#i55-publish-010)
+- [I56: Install from npm](ISSUES.md#i56-install-from-npm)
 
 **Exit criteria:** none yet.
 
@@ -1738,7 +1737,7 @@ Diagrams with a layout of their own.
 - ⬜ Gantt charts: Items on one axis of time, each placed and sized by its dates.
 - ⬜ Mind maps: Ideas that branch from a centre, with depth as the distance from it.
 - ⬜ Overlapping sets: Sets drawn so that what two of them share lies where they overlap.
-- ⬜ A name for a diagram's type: A diagram's optional type and a node's `type` share a word, and the first needs a name of its own.
+- ⬜ A name for a diagram's type: [I57: A name for a diagram's type](ISSUES.md#i57-a-name-for-a-diagrams-type)
 
 **Delivers:**
 
@@ -1749,6 +1748,7 @@ Diagrams with a layout of their own.
 - [F8.4: Gantt charts](../features/F8-diagram-types.md#f84-gantt-charts)
 - [F8.5: Mind maps](../features/F8-diagram-types.md#f85-mind-maps)
 - [F8.6: Overlapping sets](../features/F8-diagram-types.md#f86-overlapping-sets)
+- [I57: A name for a diagram's type](ISSUES.md#i57-a-name-for-a-diagrams-type)
 
 **Exit criteria:** none yet.
 
@@ -1882,13 +1882,11 @@ A router that works outside the layers and the gutters, which offsets down, lane
 
 **Tasks:**
 
-- ⬜ The space the router works in: The router sees nodes only in layers and runs only on a gutter's tracks, and offsets down · lanes both ways · copied pictures ask for more.
-  - A router over the open space would reach them and would have to win back stability and speed.
-  - A search trial on 2026-11-07 cut crossings, and its pictures read worse.
-  - A spike of decision 093 "A node may sit off its cell by a fraction" on 2026-11-07 drew offsets across with no defect.
-  - In that spike offsets down ran edges through nodes.
-  - Next: once rearranging is built, list what each planned capability still needs of the space.
-  - Related: decision 005 "Our own gap router".
+- ⬜ The space the router works in: [I58: The space the router works in](ISSUES.md#i58-the-space-the-router-works-in)
+
+**Delivers:**
+
+- [I58: The space the router works in](ISSUES.md#i58-the-space-the-router-works-in)
 
 **Exit criteria:** none yet.
 

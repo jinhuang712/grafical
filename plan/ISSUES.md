@@ -1,7 +1,550 @@
 # Issues
 
+The agreed work that adds no feature. A type is the commit type it lands as, from [CONTRIBUTING.md](../CONTRIBUTING.md#commit-messages), and `bench` covers the harness and its rounds as well.
+
 ## Summary
 
 ```
 Issues
+├── fix
+│   ├── I2: `compact` gives a node more room
+│   ├── I7: What clean edges leave open
+│   ├── I8: Labels in a crowded gutter
+│   ├── I9: Seven labels off their edges
+│   ├── I10: A label on a short run
+│   ├── I11: A hidden arrowhead
+│   ├── I12: A diamond's slanted edges
+│   ├── I13: Badges off a lane's side
+│   ├── I14: Corner marks checked
+│   ├── I15: Return edges off a self-loop
+│   ├── I16: Even ports
+│   ├── I17: The canvas grows for every route
+│   ├── I18: An edge to a bar straight past its other end
+│   ├── I19: A card off a bar
+│   ├── I20: A parent off the middle of its children
+│   ├── I26: Blocks that never move
+│   ├── I27: No default type in the file
+│   └── I33: A render that hung
+├── refactor
+│   ├── I3: One declaration for each attribute
+│   ├── I6: One function for each sort of fact of the drawing
+│   ├── I21: Type in the code as on the command line
+│   ├── I22: One context for the layout's stages
+│   ├── I23: Fewer repeated tries in the router
+│   ├── I24: A name for the form's version
+│   ├── I25: The model in memory holds objects as the file does
+│   └── I57: A name for a diagram's type
+├── perf
+│   └── I31: Cut the cost of a first draft
+├── docs
+│   ├── I28: What the check of 2026-11-09 left
+│   ├── I40: Set the red line
+│   ├── I52: Credit Twemoji
+│   ├── I53: Pictures in the proposal
+│   └── I56: Install from npm
+├── build
+│   ├── I50: A package that can be published
+│   └── I51: Fix the font name tables
+├── bench
+│   ├── I1: Pages for the owner's verdicts
+│   ├── I4: Count a round's commands
+│   ├── I5: The first numbers
+│   ├── I29: Measure the rate in a round
+│   ├── I30: Find where Haiku's tokens go
+│   ├── I32: What the first report run asked
+│   ├── I35: Hand an agent a picture
+│   ├── I36: Copy reference pictures
+│   ├── I37: Measure the context added
+│   ├── I38: Private reference brief
+│   ├── I39: The other ways in a round
+│   ├── I41: A state machine in a round
+│   ├── I42: A flowchart in a round
+│   ├── I43: A dependency graph in a round
+│   ├── I44: The public brief with groups in a round
+│   ├── I45: A swimlane in a round
+│   ├── I46: A data flow in a round
+│   ├── I47: An event flow in a round
+│   ├── I48: A C4 diagram in a round
+│   └── I49: Infrastructure in a round
+└── chore
+    ├── I34: Choose the reference pictures
+    ├── I54: A check for the rules of a commit
+    ├── I55: Publish 0.1.0
+    └── I58: The space the router works in
 ```
+
+## I1: Pages for the owner's verdicts
+
+- type: bench
+- why: The pictures of one task stand side by side under blind letters, with the question written above them.
+  - The MVP bar judges its pictures on the same pages.
+  - `pnpm bench sheet` sets any pictures or diagrams side by side since 2026-11-12, blind with the question above when asked.
+  - The rating page of `pnpm bench gallery` still scores a round out of 25 and asks no question written down before it.
+  - On 2026-11-13 `pnpm bench gallery` still rates a round out of 25.
+- touches: [14. A picture is judged by how it reads](../DESIGNS.md#14-a-picture-is-judged-by-how-it-reads)
+
+## I2: `compact` gives a node more room
+
+- type: fix
+- why: `compact` sets every margin to 24 px, where the default stylesheet gives a diagram 32 px.
+  - A node's margins are 0 unless set, so `compact` marked on a node adds 24 px on every side.
+  - The name says less room, and the node gets more.
+  - On 2026-11-13 the built-in `compact` still sets 24 on every side.
+- found: reading what the built-in styles set, 2026-11-12
+- touches: [F2.6: Spacing](../features/F2-layout.md#f26-spacing)
+- next: [Whether `compact` sets no margin on a node](TODO.md#p2discussion-whether-compact-sets-no-margin-on-a-node), a discussion in TODO
+
+## I3: One declaration for each attribute
+
+- type: refactor
+- why: An attribute of an object is written once in a table of its sort, and its type · its schema · its file form · its flag come from the table, as decision 139 "An attribute is declared once, and its order is its block's" says.
+  - It comes ahead of the hues, since they change what every color attribute takes.
+  - A new sort of object took about six files of its own and a line in about ten lists, and the alignment of a label stood in 19 files of `src/`.
+  - `src/model/attribute.ts` holds the tables, and thirteen sorts are done: a style · the diagram · a column · a note · a type · a text · a mark · a wall · a lane · a group · a layer · an edge · a node.
+  - A style's outputs are the same bytes as before, and the diagram's come in the order of its block wherever they are told.
+  - Two sorts are still to follow: a label · the legend.
+  - What a command does · the difference as commands · a flag's help · `show` still write each attribute out.
+    - They differ by attribute: a difference resets `lines` with `square`, `sizing` with `auto` and the legend's run with `-`.
+  - Still written out on purpose, each for a reason:
+    - The diagram's format and its title, which head the block.
+    - A node's group and its steps from another node, since the steps sit between the group and the size and only a node placed by steps holds them.
+    - A group's, an edge's and a node's type, since the file holds one `type` line that the model keeps as a kind and a type.
+    - A mark's default shape `rounded` and default size `m`, which the file never writes, and a picture's size, written without quotes where a text mark's is quoted.
+    - An attribute that lives in a label's block, such as a column's heading and its place.
+  - The same table would also give the tables of CLI.md and of the file's spec.
+  - Once every sort is in a table, the helpers of `src/model/objects/style.ts` such as `ownFields` · `copyOwn` · `takeOwn` may have no caller left and go; on 2026-11-13 each still has one caller outside the file.
+  - Related: decision 133 "One file for each sort of object in every part of the code".
+- found: a review of the code, 2026-11-11 to 2026-11-12
+- next:
+  - The other sorts follow one by one: first the table with every output the same, then one order and one word for a default, which the owner sees as a list.
+  - The help's list of flags and the line of `show` follow the block's order too, as the owner said on 2026-11-12, once the table gives them.
+
+## I4: Count a round's commands
+
+- type: bench
+- why: A part of `pnpm bench` counts every `grafical` call in a round's transcripts by command and flag at no cost.
+  - It counts the refusals and the pairs of commands in a row too.
+  - It also lists the commands and flags of the help that no call used.
+
+## I5: The first numbers
+
+- type: bench
+- why: The counts of a round drawn with today's commands.
+  - The last full round on 2026-10-18 used the old form: 434 calls led by `apply` with a batch file · `render` · `check` · `try`.
+  - A round with today's commands costs money, so its total goes to the owner first.
+
+## I6: One function for each sort of fact of the drawing
+
+- type: refactor
+- why: `drawing` in `src/check/drawing.ts` gathers the facts of the nodes · the edges · the legend · the totals in one function, 250 lines long on 2026-11-13.
+  - The owner asked for it on 2026-11-12 ahead of the checkpoint's work, since the warnings for a reader's faults add their facts there.
+
+## I7: What clean edges leave open
+
+- type: fix
+- why: A shared run that implies a false edge · a narrow gap where another route reads.
+  - Placement widens a gap for an edge through an empty column, while decision 097 says the router never widens a gap.
+  - A stated top in the first layer and a side `via` on a tight layer are refused by how the router is built.
+  - Related: decision 095 "A good route is one the eye can follow".
+- evidence: [end-runs.png](evidence/end-runs.png) · [two-layers-skip-jogs.png](evidence/two-layers-skip-jogs.png) · [false-line.png](evidence/false-line.png)
+- touches: [F2.7.5: Clean edges](../features/F2-layout.md#f275-clean-edges)
+- next: [Whether edges share a run only when every pair it implies is real](TODO.md#p2discussion-whether-edges-share-a-run-only-when-every-pair-it-implies-is-real), a discussion in TODO
+
+## I8: Labels in a crowded gutter
+
+- type: fix
+- why: Labels sit 4 px from the next edge, and two attempts at 8 px made pictures larger or added crossings.
+  - Four labelled edges out of one node run side by side in one gutter, and the picture reads crowded though no warning fires.
+  - Asking for 8 px everywhere made 421 of 500 fuzz diagrams 5.5% taller and the dispatch fixture 2 crossings worse.
+  - Asking for 8 px only where a label finds room left the dispatch fixture 4 crossings worse.
+  - An empty layer between the two layers only lengthened the edges.
+  - Neither try was landed.
+  - Related: decision 066 "An edge's label sits on its edge".
+- touches: [F2.7.3: Labels on edges](../features/F2-layout.md#f273-labels-on-edges)
+- next: look again now that labels sit on their edges
+
+## I9: Seven labels off their edges
+
+- type: fix
+- why: 7 of the 54 labels of the fixtures stay off their edges.
+  - Classifying the seven costs nothing and comes before any change to the router.
+  - The count was not taken again on 2026-11-13, since no command counts it.
+- touches: [F2.7.3: Labels on edges](../features/F2-layout.md#f273-labels-on-edges)
+
+## I10: A label on a short run
+
+- type: fix
+- why: The `resync` label of the catalog-sync-grouped fixture takes most of its run.
+  - The edge shows only two short pieces past the label, and the owner finds it less natural than the others.
+  - A seat on a run keeps 8 px from each corner today.
+  - On 2026-11-13 the label still takes most of its run.
+- touches: [F2.7.3: Labels on edges](../features/F2-layout.md#f273-labels-on-edges)
+- next: try a larger clearance, and a label with a fill now that labels mark styles
+
+## I11: A hidden arrowhead
+
+- type: fix
+- why: The dashed edge at the far left of the dispatch fixture barely shows its arrowhead.
+  - The edge runs from `push-provider` up the picture's edge and turns into the left side of `rider-app` at the very end.
+  - The cause is not known.
+  - On 2026-11-13, since the larger arrowheads of 2026-11-12, the head shows clearly, and the owner has not looked yet.
+- touches: [F2.7: How edges are drawn](../features/F2-layout.md#f27-how-edges-are-drawn)
+- next: the owner looks at it again, and it is done if the head reads
+
+## I12: A diamond's slanted edges
+
+- type: fix
+- why: An edge meets a diamond only at a corner, measured with `pnpm bench diff` before it lands.
+- touches: [F1.1.1: Types and shapes](../features/F1-elements.md#f111-types-and-shapes)
+
+## I13: Badges off a lane's side
+
+- type: fix
+- why: A step's badge keeps off a lane's side, and `step-collision` counts one that touches it.
+  - On 2026-11-13 the check of a badge still lets a lane's divider run under it, as under a label.
+- touches: [F1.2.4: Numbered steps](../features/F1-elements.md#f124-numbered-steps)
+
+## I14: Corner marks checked
+
+- type: fix
+- why: A corner mark is checked against the edges that leave its node near it.
+  - Moved from CP2.5: Nodes on 2026-11-11.
+  - The owner chose on 2026-11-11 that an edge meeting a corner mark refuses the write as `mark-covers`, and the agent moves the mark or the edge's side.
+  - Related: decision 118 "An edge that meets a corner mark refuses the write".
+  - On 2026-11-13 `mark-covers` refuses a mark on its node's text or on another node, and no edge.
+- touches: [F1.1.4: Marks](../features/F1-elements.md#f114-marks)
+
+## I15: Return edges off a self-loop
+
+- type: fix
+- why: The edges that leave and enter a node keep clear of its self-loop.
+- touches: [F2.7: How edges are drawn](../features/F2-layout.md#f27-how-edges-are-drawn)
+
+## I16: Even ports
+
+- type: fix
+- why: One port sits at the middle of a side and k ports at its k+1 even shares, and a try is parked on the branch `wt-centred-ports`.
+  - The parked try of 2026-11-09 stands on a commit that main no longer holds, so it moves onto main before it goes on.
+  - The owner kept it in CP5.2: Clean edges and labels on 2026-11-11, after CP2: Drawing more ends.
+  - The owner saw arrowheads far from the middle of a side and several on one side spread unevenly, on the dispatch fixture.
+  - The code spreads ports evenly first and then pulls each toward the x its edge wants.
+  - The features say "spread evenly" today.
+  - On 2026-11-13 the branch `wt-centred-ports` still stands apart from `main`.
+- touches: [F2.7: How edges are drawn](../features/F2-layout.md#f27-how-edges-are-drawn)
+
+## I17: The canvas grows for every route
+
+- type: fix
+- why: A step after routing grows the canvas as layout does.
+- touches: [F2.7.4: Steering an edge](../features/F2-layout.md#f274-steering-an-edge)
+
+## I18: An edge to a bar straight past its other end
+
+- type: fix
+- why: Each edge meets a bar straight past its other end, as decision 038 says, and two edges of the fixture order-bus do not.
+  - With the consumers in the order Mailer · Analytics · Ledger, the edge from Payments meets the lower bar 32 px right of its port.
+  - The edge from the upper bar leaves it 48 px right of its port on Analytics.
+  - The two jog in the gutter between the bars and cross, where two straight edges would not.
+  - The order Mailer · Ledger · Analytics draws every edge straight.
+  - Related: decision 038 "A layer with no node as one bar".
+  - On 2026-11-13 the same move still draws the two edges with a jog and a crossing.
+- evidence: [bar-end-off-line.png](evidence/bar-end-off-line.png), drawn from the fixture order-bus after `node --move mail,stats,ledger --first`
+- touches: [F2.7: How edges are drawn](../features/F2-layout.md#f27-how-edges-are-drawn)
+
+## I19: A card off a bar
+
+- type: fix
+- why: A note's card keeps clear of a bar, as decision 030 asks of everything drawn.
+  - A card counts a bar as a band and lies wholly inside or outside it, so a card wholly inside a bar passes.
+  - With a row gap of 32 px and no room beside or above its node, the card of a note on a node above a bar is drawn inside the bar.
+  - Neither the write nor `check` says so.
+  - Over fuzz seeds 1 to 700 no card met a bar, among 264 cards and 39 diagrams with a bar and a card.
+  - Related: decision 030 "Notes as callouts or footnotes" · decision 038 "A layer with no node as one bar".
+  - On 2026-11-13 the same case still draws a short note's card inside the bar, and a long one is refused as `label-blocked`.
+- evidence: [note-on-bar.png](evidence/note-on-bar.png)
+  - Three nodes over three nodes over a bar, with an edge down each column and one from the last node to the bar.
+  - A style with `--row-gap 32` on the diagram, and a note on the first node above the bar.
+- touches: [F1.3.7: Notes](../features/F1-elements.md#f137-notes)
+
+## I20: A parent off the middle of its children
+
+- type: fix
+- why: `tree` and `pyramid` read wrong because the grid packs nodes to the left.
+  - The cases draw well by their counts and read wrong.
+  - This is placement and not routing, so the cases may need a class and a number of their own.
+  - An offset moves one node at a time, which is much work for a whole pyramid.
+- evidence: [pyramid-hand-drawing.png](evidence/pyramid-hand-drawing.png), the one drawing the owner judged good on 2026-11-11 and the target
+- touches: [F2.1: Placing every node](../features/F2-layout.md#f21-placing-every-node)
+
+## I21: Type in the code as on the command line
+
+- type: refactor
+- why: The code says `kind` where the command line says type, in two senses: the shape a type draws and the type itself.
+  - Left from CP2.9: Clean up, since it reaches many files and is safer once they are small.
+  - On 2026-11-13 `src/` says `kind` 417 times.
+
+## I22: One context for the layout's stages
+
+- type: refactor
+- why: Each stage hands the next all it holds, so a value one stage writes late can go stale in the next.
+  - The column grid's builder is still one function of about 700 lines, since its closures write state they share.
+  - It needs the same context.
+  - Left from CP2.9: Clean up, where the stages were split.
+  - The owner asked for it on 2026-11-12 ahead of the layout's open work, since it stands in the way of every fix there.
+  - The column grid's parallel arrays become one array of objects in the same work, as the review of 2026-11-12 asked.
+
+## I23: Fewer repeated tries in the router
+
+- type: refactor
+- why: Two loops of the router try again until nothing is left to mend, and the owner asked on 2026-11-12 for less of such code.
+  - Each way to take them out changes pictures, as `pnpm bench diff` measured on 20 fixtures and 500 fuzz seeds.
+  - Placing the ports once changed no fixture and 32 seeds, each by one bend more.
+  - Dropping the check that sends an edge back below its layer changed no fixture and 7 seeds, with 12 needless bends more.
+  - Dropping the way above a layer as well changed 2 fixtures and 206 seeds, with 4.5% more crossings.
+  - No picture of the three was looked at.
+- next: [Which of the router's repeated tries go](TODO.md#p2discussion-which-of-the-routers-repeated-tries-go), a discussion in TODO
+
+## I24: A name for the form's version
+
+- type: refactor
+- why: A file's `<diagram>` block opens with `format: 1`, the version of the file's form, which lets a `grafical` refuse a file written by a newer one.
+  - The owner could not tell from the name what it is, on 2026-11-12.
+  - The model holds the same number as `grafical`, a second name for one thing.
+  - The owner put its new name here on 2026-11-12, since nothing needs it before the release.
+  - Related: decision 069 "One name for each thing, and a name says what it is".
+- found: the owner reading how the diagram's attributes are declared, 2026-11-12
+- touches: [F6.1.1: The object model](../features/F6-output.md#f611-the-object-model)
+- next: the owner picks the name, such as `format-version`
+
+## I25: The model in memory holds objects as the file does
+
+- type: refactor
+- why: The file is a flat list of objects, and the model in memory is not.
+  - In the file a node names its layer, an order is a block of its own and so is an edge's label.
+  - In memory a node sits in its layer's list, a node placed by steps sits in a second list and an edge carries its label in five fields.
+  - So reading a file builds the nested object back and writing takes it apart, with code for each sort of object.
+  - A table of objects by ID with the order of each region would be the file's form, and the nodes of each layer a view of it.
+  - Blocks that never move need it, since the model keeps each layer's nodes as a list.
+  - Related: decision 085 "A diagram is objects with attributes and relations".
+- found: a review of the code, 2026-11-11 to 2026-11-12
+- touches: [F6.1.1: The object model](../features/F6-output.md#f611-the-object-model)
+- next: take it up once One declaration for each attribute ends, since that work keeps every output the same
+
+## I26: Blocks that never move
+
+- type: fix
+- why: A block keeps its place in the file, and a new one goes after the last of its sort.
+  - The owner chose it on 2026-11-12 over blocks sorted by ID, since appending needs no rule of order.
+  - The blocks of nodes and of layers follow their places today: moving one node to another layer changes 14 lines, where 2 state the move.
+  - An edge's block stays when its ends change.
+  - The model holds each layer's nodes as a list, so it has to keep the order their blocks were made in.
+  - Lanes and columns were not tried.
+  - Related: decision 086 "The file is blocks of attributes, and a reference carries @".
+- touches: [F6.1.1: The object model](../features/F6-output.md#f611-the-object-model)
+
+## I27: No default type in the file
+
+- type: fix
+- why: A node of the type `service` and an edge of the type `call` write no `type`, as every other default is left out.
+  - The owner chose it on 2026-11-12 over an exception for the two in the spec.
+  - A file without those lines is read and drawn today, and the next write puts them back.
+  - The fixture dispatch holds 32 such lines in its 541.
+  - A group of the default type writes none already.
+- touches: [F6.1.1: The object model](../features/F6-output.md#f611-the-object-model)
+
+## I28: What the check of 2026-11-09 left
+
+- type: docs
+- why:
+  - Guidelines 5 and 6 name mechanisms.
+  - About 70 lines repeat "and" or "or".
+
+## I29: Measure the rate in a round
+
+- type: bench
+- why: A round records the share of Haiku's calls that are refused.
+
+## I30: Find where Haiku's tokens go
+
+- type: bench
+- why: Split a first draft's fresh tokens by what spent them.
+
+## I31: Cut the cost of a first draft
+
+- type: perf
+- why: Spend less on what that split shows.
+
+## I32: What the first report run asked
+
+- type: bench
+- why: What the two sessions of 2026-11-06 ran into.
+  - A Haiku session on the catalog-sync brief spent its fixes on the order of a layer and could not state it whole.
+  - It compared the `counts` of two writes by hand to see whether crossings fell.
+  - `render` writes the SVG beside the PNG though it asked for neither by name.
+  - The session took 782 s on a render of 0.24 s, and where that time went is not known.
+  - Its picture has 17 crossings.
+  - It did not widen a gap, place a label or state a side.
+  - It did not see layer labels in its picture, since a layer is not drawn.
+  - It could not see the trade between width and crossings, though `--try` shows it.
+  - The numbers of both runs are in `bench/results/report-2026-11-06.md`.
+  - `render` writing the SVG beside the PNG is what CLI.md promises when neither is named.
+- next: split it into issues of one end each before the work starts
+
+## I33: A render that hung
+
+- type: fix
+- why: An agent reported it once on 2026-11-09, and it was not reproduced.
+- next: render that run's diagram again and time it
+
+## I34: Choose the reference pictures
+
+- type: chore
+- why: The owner picks a fixed set of pictures drawn by others.
+
+## I35: Hand an agent a picture
+
+- type: bench
+- why: The benchmark harness gives an agent a picture to copy.
+- touches: [F9.4: Someone else's picture](../features/F9-import.md#f94-someone-elses-picture)
+
+## I36: Copy reference pictures
+
+- type: bench
+- why: The strongest model on sale redraws each reference picture.
+
+## I37: Measure the context added
+
+- type: bench
+- why: A scan of the transcripts for the context each diagram adds.
+
+## I38: Private reference brief
+
+- type: bench
+- why: The round on the private reference brief.
+
+## I39: The other ways in a round
+
+- type: bench
+- why: A round draws each basic task as Mermaid and as SVG written directly, by the same model.
+
+## I40: Set the red line
+
+- type: docs
+- why: The owner sets the multiple once a round has measured it.
+
+## I41: A state machine in a round
+
+- type: bench
+- why: The prompt `order-states` in a round.
+
+## I42: A flowchart in a round
+
+- type: bench
+- why: The prompt `refund-flow` in a round.
+
+## I43: A dependency graph in a round
+
+- type: bench
+- why: The prompt `checkout-dependencies` in a round.
+
+## I44: The public brief with groups in a round
+
+- type: bench
+- why: The public brief drawn with groups.
+
+## I45: A swimlane in a round
+
+- type: bench
+- why: The prompt `laptop-swimlane` in a round.
+
+## I46: A data flow in a round
+
+- type: bench
+- why: The prompt `steps-data-flow` in a round.
+
+## I47: An event flow in a round
+
+- type: bench
+- why: The prompt `delivery-events` in a round.
+
+## I48: A C4 diagram in a round
+
+- type: bench
+- why: The prompt `booking-c4` in a round.
+
+## I49: Infrastructure in a round
+
+- type: bench
+- why: The prompts `photo-cloud` and `catalog-deployment` in a round.
+
+## I50: A package that can be published
+
+- type: build
+- why: `package.json` is still private at version 0.0.0, as on 2026-11-13.
+- touches: [F11.1: The npm package](../features/F11-getting-grafical.md#f111-the-npm-package)
+
+## I51: Fix the font name tables
+
+- type: build
+- why: The subsets' name tables still say "Thin" and the OFL reserved font name "Source" needs checking.
+  - On 2026-11-13 both Noto Sans SC subsets still name themselves `Noto Sans SC Thin`.
+
+## I52: Credit Twemoji
+
+- type: docs
+- why: CC-BY 4.0 asks for attribution of its graphics, and `LICENSE` does not name it on 2026-11-13.
+
+## I53: Pictures in the proposal
+
+- type: docs
+- why: The proposal is read outside the project too, and a case for a tool that draws shows no picture.
+  - A comment in the proposal marks the place: after the paragraph on the two sides the usual tools sit on.
+  - One pair was looked at on 2026-11-12: the facts of the fixture dispatch drawn by Mermaid and by `grafical`.
+  - That pair was made in a review: the `grafical` picture uses a stylesheet of its own, and no agent of a round composed it.
+  - A drawing by hand of the same facts looks tidy at a glance, so it does not show that a strong model draws badly.
+  - The owner said on 2026-11-12 that it is not urgent.
+- found: the owner asking whether the proposal holds as a pitch, 2026-11-12
+- next: the owner picks the pictures, and they go in with what each one is
+
+## I54: A check for the rules of a commit
+
+- type: chore
+- why: A commit's subject is to take the form `<type>(<scope>): <subject>` in at most 72 characters, with no agent attribution and the noreply address, and no check in the repository holds it.
+  - The hooks of the owner's machine live in a folder that git does not track, so a new clone has none.
+  - What those hooks check is not known.
+  - 112 commits of 2026-11-11 carry a `Claude-Session` line, six days after the rule against session links came on 2026-11-05.
+  - 76 subjects are longer than 72 characters, 13 of them from 2026-11-12.
+  - All 892 commits carry the noreply address.
+  - The 112 commits are not pushed yet, and rewriting them would rewrite `main` while other windows commit to it.
+  - Related: [CONTRIBUTING.md](../CONTRIBUTING.md#commit-messages).
+- found: asking whether the private hooks should move into the repository, 2026-11-12
+- next: [Which way the rules for a commit are checked](TODO.md#p2discussion-which-way-the-rules-for-a-commit-are-checked), a discussion in TODO
+
+## I55: Publish 0.1.0
+
+- type: chore
+- why: The first version on npm.
+- touches: [F11.1: The npm package](../features/F11-getting-grafical.md#f111-the-npm-package)
+
+## I56: Install from npm
+
+- type: docs
+- why: The install steps use npm in place of a clone.
+- touches: [F11.1: The npm package](../features/F11-getting-grafical.md#f111-the-npm-package)
+
+## I57: A name for a diagram's type
+
+- type: refactor
+- why: A diagram's optional type and a node's `type` share a word, and the first needs a name of its own.
+
+## I58: The space the router works in
+
+- type: chore
+- why: The router sees nodes only in layers and runs only on a gutter's tracks, and offsets down · lanes both ways · copied pictures ask for more.
+  - A router over the open space would reach them and would have to win back stability and speed.
+  - A search trial on 2026-11-07 cut crossings, and its pictures read worse.
+  - A spike of decision 093 "A node may sit off its cell by a fraction" on 2026-11-07 drew offsets across with no defect.
+  - In that spike offsets down ran edges through nodes.
+  - Related: decision 005 "Our own gap router".
+- touches: [F2.5.1: Offsets](../features/F2-layout.md#f251-offsets)
+- next: once rearranging is built, list what each planned capability still needs of the space

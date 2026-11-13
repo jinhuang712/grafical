@@ -81,9 +81,11 @@ These rules hold for every document, and `pnpm test test/docs` runs the tests na
   - A renumbered ID changes in every link and mention in the same change.
   - `test/docs/links.test.ts` checks that every link names a file and a heading that exist.
   - An ID is always written with its name.
-  - `test/docs/ids.test.ts` checks every mention of a checkpoint, a feature and a goal.
+  - `test/docs/ids.test.ts` checks every mention of these: a checkpoint · a feature · a goal · an issue.
 - A feature has one name and one line of words in `FEATURES.md`, in its own file and in the roadmap.
   - `test/docs/features.test.ts` checks them, and that a feature not yet built has a checkpoint.
+- An issue has one name in its heading, in the tree of `plan/ISSUES.md` and in the roadmap.
+  - `test/docs/issues.test.ts` checks them, and that every issue has a checkpoint.
 - Code and documents cite an item by its name, such as `GOALS.md, "Speed"`.
   - `test/docs/citations.test.ts` checks that the name exists.
   - A decision cites only other decisions.
