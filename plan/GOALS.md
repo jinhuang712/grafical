@@ -141,6 +141,8 @@ M1 = times an agent wanted to state something no operation could express
 
 **Last value:** not measured.
 
+**Open:** [I75: The reflections counted by nine tags](ISSUES.md#i75-the-reflections-counted-by-nine-tags)
+
 #### M2: Diff size
 
 How much a change touches in the `.grafical` file. It is measured in every round, and a smaller number is no aim in itself, since the file also serves strictness and plain objects.

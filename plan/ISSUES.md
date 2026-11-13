@@ -80,7 +80,9 @@ Issues
 │   ├── I49: Infrastructure in a round
 │   ├── I70: The owner's choices kept in pairs
 │   ├── I71: A model judges pairs by the rubric
-│   └── I72: The model's agreement with the owner
+│   ├── I72: The model's agreement with the owner
+│   ├── I74: A reflection that tells more
+│   └── I75: The reflections counted by nine tags
 └── chore
     ├── I34: Choose the reference pictures
     ├── I54: A check for the rules of a commit
@@ -683,3 +685,23 @@ Issues
   - [15. A simple diagram needs no setting](../DESIGNS.md#15-a-simple-diagram-needs-no-setting)
   - [F4.3: Built-in stylesheets](../features/F4-look.md#f43-built-in-stylesheets)
   - [F4.3.1: Colors by hue](../features/F4-look.md#f431-colors-by-hue)
+
+## I74: A reflection that tells more
+
+- type: bench
+- why: The owner wants the reflection an agent writes after a run to tell more, and may change how it asks again later.
+  - Today it has four parts: how it drew · what it changed · where `grafical` got in the way · what it would draw with no limits.
+  - Four tags of I75: The reflections counted by nine tags could come from the agent itself: how hard it was blocked · what it did instead · what it read · whether an answer helped.
+- found: the owner, talking through the review's suggestions on the reflections, 2026-11-13
+- next: the owner chooses what the reflection asks
+
+## I75: The reflections counted by nine tags
+
+- type: bench
+- why: M1: Enough to say is read from the agents' own notes, and it has never been measured.
+  - Each complaint or wish of a reflection takes nine tags, as the owner chose on 2026-11-13.
+    - Read from its words: its kind · what it meets · how hard it blocked · what the agent did instead · what the agent read · whether an answer helped.
+    - Taken from the run: the step · the kind of diagram · the model.
+  - Its kind is one of these: no way to say it · not found · not understood · drawn wrong · reads badly · slow or costly.
+  - The 49 reflections of the rounds before 2026-11-10 test the tagging and give no number, since they speak of a tool that has changed and of a reflection that will change.
+- found: the review of 2026-11-12, agreed by the owner on 2026-11-13

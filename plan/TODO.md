@@ -69,7 +69,6 @@
     - A gate on speed in CI.
     - One or two agent runs of each round kept as replay tests.
     - A frozen set of 30 to 50 diagrams that every change draws again.
-    - The 49 reflections of agents tagged and counted.
     - Refusals counted apart as friction and as protection.
     - `pnpm bench diff` prints a paragraph to paste into a commit.
     - The best picture of the last round among the blind pictures, as a ruler.

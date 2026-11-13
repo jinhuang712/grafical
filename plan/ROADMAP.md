@@ -137,7 +137,9 @@ Roadmap
 │   │   └── ⬜ Layer labels the help's example never draws
 │   ├── ⬜ CP4.2: Command use — the commands agents call most, get refused on and never touch
 │   │   ├── ⬜ Count a round's commands
-│   │   └── ⬜ The first numbers
+│   │   ├── ⬜ A reflection that tells more
+│   │   ├── ⬜ The first numbers
+│   │   └── ⬜ The reflections counted by nine tags
 │   └── ⬜ CP4.3: Clean up — the code after knowing the picture
 │       ├── ⬜ Keep and extend
 │       └── ⬜ One function for each sort of fact of the drawing
@@ -999,12 +1001,16 @@ The harness counts which commands agents call most, which they get refused on an
 **Tasks:**
 
 - ⬜ Count a round's commands: [I4: Count a round's commands](ISSUES.md#i4-count-a-rounds-commands)
+- ⬜ A reflection that tells more: [I74: A reflection that tells more](ISSUES.md#i74-a-reflection-that-tells-more)
 - ⬜ The first numbers: [I5: The first numbers](ISSUES.md#i5-the-first-numbers)
+- ⬜ The reflections counted by nine tags: [I75: The reflections counted by nine tags](ISSUES.md#i75-the-reflections-counted-by-nine-tags)
 
 **Delivers:**
 
 - [I4: Count a round's commands](ISSUES.md#i4-count-a-rounds-commands)
 - [I5: The first numbers](ISSUES.md#i5-the-first-numbers)
+- [I74: A reflection that tells more](ISSUES.md#i74-a-reflection-that-tells-more)
+- [I75: The reflections counted by nine tags](ISSUES.md#i75-the-reflections-counted-by-nine-tags)
 
 **Exit criteria:**
 
