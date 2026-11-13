@@ -53,37 +53,20 @@ Issues
 │   ├── I53: Pictures in the proposal
 │   ├── I56: Install from npm
 │   ├── I68: An issue for the alarms of each part of the code
-│   └── I69: The sixteen points as a rubric a reader applies by looking
 ├── build
 │   ├── I50: A package that can be published
 │   ├── I51: Fix the font name tables
 ├── bench
 │   ├── I1: Pages for the owner's verdicts
-│   ├── I4: Count a round's commands
 │   ├── I5: The first numbers
-│   ├── I29: Measure the rate in a round
-│   ├── I30: Find where Haiku's tokens go
 │   ├── I32: What the first report run asked
 │   ├── I35: Hand an agent a picture
 │   ├── I36: Copy reference pictures
-│   ├── I37: Measure the context added
 │   ├── I38: Private reference brief
 │   ├── I39: The other ways in a round
-│   ├── I41: A state machine in a round
-│   ├── I42: A flowchart in a round
-│   ├── I43: A dependency graph in a round
-│   ├── I44: The public brief with groups in a round
-│   ├── I45: A swimlane in a round
-│   ├── I46: A data flow in a round
-│   ├── I47: An event flow in a round
-│   ├── I48: A C4 diagram in a round
-│   ├── I49: Infrastructure in a round
-│   ├── I70: The owner's choices kept in pairs
-│   ├── I71: A model judges pairs by the rubric
-│   ├── I72: The model's agreement with the owner
-│   ├── I74: A reflection that tells more
-│   ├── I75: The reflections counted by nine tags
-│   └── I76: A frozen set of diagrams that every change draws again
+│   ├── I77: A round answers what agents lack and what a picture costs
+│   ├── I78: A model screens pictures by the rubric
+│   └── I79: Every kind of diagram in a round
 └── chore
     ├── I34: Choose the reference pictures
     ├── I54: A check for the rules of a commit
@@ -99,6 +82,7 @@ Issues
   - `pnpm bench sheet` sets any pictures or diagrams side by side since 2026-11-12, blind with the question above when asked.
   - The rating page of `pnpm bench gallery` still scores a round out of 25 and asks no question written down before it.
   - On 2026-11-13 `pnpm bench gallery` still rates a round out of 25.
+  - The best picture of the round before may stand among the blind pictures as a ruler, as the review of 2026-11-12 suggested and the owner agreed on 2026-11-13.
 - touches: [14. A picture is judged by how it reads](../DESIGNS.md#14-a-picture-is-judged-by-how-it-reads)
 
 ## I2: `compact` gives a node more room
@@ -123,13 +107,6 @@ Issues
   - The help's list of flags and the line of `show` follow the block's order too, as the owner said on 2026-11-12.
   - Related: decision 133 "One file for each sort of object in every part of the code".
 - found: a review of the code, 2026-11-11 to 2026-11-12
-
-## I4: Count a round's commands
-
-- type: bench
-- why: A part of `pnpm bench` counts every `grafical` call in a round's transcripts by command and flag at no cost.
-  - It counts the refusals and the pairs of commands in a row too.
-  - It also lists the commands and flags of the help that no call used.
 
 ## I5: The first numbers
 
@@ -353,16 +330,6 @@ Issues
   - Guidelines 5 and 6 name mechanisms.
   - About 70 lines repeat "and" or "or".
 
-## I29: Measure the rate in a round
-
-- type: bench
-- why: A round records the share of Haiku's calls that are refused.
-
-## I30: Find where Haiku's tokens go
-
-- type: bench
-- why: Split a first draft's fresh tokens by what spent them.
-
 ## I31: Cut the cost of a first draft
 
 - type: perf
@@ -407,11 +374,6 @@ Issues
 - type: bench
 - why: The strongest model on sale redraws each reference picture.
 
-## I37: Measure the context added
-
-- type: bench
-- why: A scan of the transcripts for the context each diagram adds.
-
 ## I38: Private reference brief
 
 - type: bench
@@ -426,51 +388,6 @@ Issues
 
 - type: docs
 - why: The owner sets the multiple once a round has measured it.
-
-## I41: A state machine in a round
-
-- type: bench
-- why: The prompt `order-states` in a round.
-
-## I42: A flowchart in a round
-
-- type: bench
-- why: The prompt `refund-flow` in a round.
-
-## I43: A dependency graph in a round
-
-- type: bench
-- why: The prompt `checkout-dependencies` in a round.
-
-## I44: The public brief with groups in a round
-
-- type: bench
-- why: The public brief drawn with groups.
-
-## I45: A swimlane in a round
-
-- type: bench
-- why: The prompt `laptop-swimlane` in a round.
-
-## I46: A data flow in a round
-
-- type: bench
-- why: The prompt `steps-data-flow` in a round.
-
-## I47: An event flow in a round
-
-- type: bench
-- why: The prompt `delivery-events` in a round.
-
-## I48: A C4 diagram in a round
-
-- type: bench
-- why: The prompt `booking-c4` in a round.
-
-## I49: Infrastructure in a round
-
-- type: bench
-- why: The prompts `photo-cloud` and `catalog-deployment` in a round.
 
 ## I50: A package that can be published
 
@@ -633,54 +550,6 @@ Issues
   - An issue that already covers an alarm takes it, such as I64: The column grid's builder in parts.
 - found: the owner, 2026-11-13
 
-## I69: The sixteen points as a rubric a reader applies by looking
-
-- type: docs
-- why: The sixteen points of O2: A picture reads at a glance give each point a name and a good and a bad case in words, and two readers cannot apply them the same way.
-  - The owner asked on 2026-11-13 for a rubric clear enough that a model knows how to judge a picture.
-  - The owner chose the same day that the rubric has two kinds of item: a yes or no, such as whether a picture has a basic error or a crowded region · a score from 0 to 2, such as how good it looks.
-  - The owner kept a first split on 2026-11-13, to be tuned when the rubric is built:
-    - Yes or no: a basic error · a crowded region · the points 1 · 2 · 11 · 13 · 14.
-    - A score: how good it looks · the points 3 · 4 · 5 · 6 · 7 · 8 · 9 · 10 · 12 · 15 · 16.
-    - The score means 0 a reader trips · 1 a reader follows with effort · 2 a reader takes it in at a glance.
-  - The same points serve the owner's verdicts, the agent's check before stopping and the general guide.
-  - Each point lacks a question answered by looking · where met ends and not met begins · a good and a bad picture.
-  - Only point 3 has a pair of pictures today: the hand drawing and the render of `pyramid`.
-  - Each of the nine faults the owner named on 2026-11-12 belongs to one point, and no list says which.
-- found: the owner, talking through a vision model as a first screen, 2026-11-13
-- touches:
-  - [14. A picture is judged by how it reads](../DESIGNS.md#14-a-picture-is-judged-by-how-it-reads)
-  - [F7.2: Guides](../features/F7-help.md#f72-guides)
-  - [F7.2.1: A check before stopping](../features/F7-help.md#f721-a-check-before-stopping)
-  - [F5.3.10: The faults a reader meets](../features/F5-checking.md#f5310-the-faults-a-reader-meets)
-
-## I70: The owner's choices kept in pairs
-
-- type: bench
-- why: A model is measured against the owner's choices between two pictures, and no choice is kept as a pair today.
-  - The pages of I1: Pages for the owner's verdicts set pictures side by side under blind letters.
-  - The review of 2026-11-12 asked for about 100 pairs before an agreement means anything.
-- found: the owner, talking through a vision model as a first screen, 2026-11-13
-- touches: [14. A picture is judged by how it reads](../DESIGNS.md#14-a-picture-is-judged-by-how-it-reads)
-
-## I71: A model judges pairs by the rubric
-
-- type: bench
-- why: A vision model judges the pairs the owner judged by the rubric, so that a round's pictures can be screened before the owner looks.
-  - The review of 2026-11-12 cited agreement between people and vision models of 0.4 to 0.6 from summaries it did not read in full.
-  - It also found that models mix up whether a picture is right with whether it looks good.
-- found: the owner, talking through a vision model as a first screen, 2026-11-13
-- touches: [14. A picture is judged by how it reads](../DESIGNS.md#14-a-picture-is-judged-by-how-it-reads)
-- next: [How the model's screening works](TODO.md#p2discussion-how-the-models-screening-works), a discussion in TODO
-
-## I72: The model's agreement with the owner
-
-- type: bench
-- why: A round leans on the model's screening only as far as the model agrees with the owner, so its agreement is measured on the owner's pairs.
-- found: the owner, talking through a vision model as a first screen, 2026-11-13
-- touches: [14. A picture is judged by how it reads](../DESIGNS.md#14-a-picture-is-judged-by-how-it-reads)
-- next: [How the model's screening works](TODO.md#p2discussion-how-the-models-screening-works), a discussion in TODO
-
 ## I73: A test that each built-in stylesheet reads on its ground
 
 - type: test
@@ -694,33 +563,54 @@ Issues
   - [F4.3: Built-in stylesheets](../features/F4-look.md#f43-built-in-stylesheets)
   - [F4.3.1: Colors by hue](../features/F4-look.md#f431-colors-by-hue)
 
-## I74: A reflection that tells more
+## I77: A round answers what agents lack and what a picture costs
 
 - type: bench
-- why: The owner wants the reflection an agent writes after a run to tell more, and may change how it asks again later.
-  - Today it has four parts: how it drew · what it changed · where `grafical` got in the way · what it would draw with no limits.
-  - Four tags of I75: The reflections counted by nine tags could come from the agent itself: how hard it was blocked · what it did instead · what it read · whether an answer helped.
-- found: the owner, talking through the review's suggestions on the reflections, 2026-11-13
-- next: the owner chooses what the reflection asks
-
-## I75: The reflections counted by nine tags
-
-- type: bench
-- why: M1: Enough to say is read from the agents' own notes, and it has never been measured.
-  - Each complaint or wish of a reflection takes nine tags, as the owner chose on 2026-11-13.
+- why: At each round the evaluation asks what agents lack and what a picture costs, as decision 144 "The evaluation answers five questions, and the owner judges how good a picture is" says, and a round answers neither today.
+  - Commands: every `grafical` call of a round counted by command and flag with its refusals and the pairs in a row · the commands of the help that no call used.
+  - Refusals: the share of each model's calls that are refused.
+  - Cost: a first draft's fresh tokens split by what spent them · the tokens a diagram adds to the conversation.
+  - Reflections: the reflection asks for more · each complaint or wish takes the nine tags the owner chose on 2026-11-13.
     - Read from its words: its kind · what it meets · how hard it blocked · what the agent did instead · what the agent read · whether an answer helped.
     - Taken from the run: the step · the kind of diagram · the model.
-  - Its kind is one of these: no way to say it · not found · not understood · drawn wrong · reads badly · slow or costly.
-  - The 49 reflections of the rounds before 2026-11-10 test the tagging and give no number, since they speak of a tool that has changed and of a reflection that will change.
-- found: the review of 2026-11-12, agreed by the owner on 2026-11-13
+    - Its kind is one of these: no way to say it · not found · not understood · drawn wrong · reads badly · slow or costly.
+  - The prompt of a first draft says "Make one layered architecture diagram", which pushes every draft toward one kind as the guides did.
+  - One or two agent runs of a round become replay tests beside the one replayed today.
+  - The runs before 2026-11-10 test the pipeline and give no number, since they speak of a tool that has changed.
+- found: the review of 2026-11-12, merged into one pipeline by the owner on 2026-11-13
+- next: the owner chooses what the reflection asks
 
-## I76: A frozen set of diagrams that every change draws again
+## I78: A model screens pictures by the rubric
 
 - type: bench
-- why: Whether a change made the pictures better is asked at each change, and only counts answer it today.
-  - The 20 fixtures are small and made by hand, and the 2000 fuzz seeds are counted and never looked at.
-  - Diagrams that agents drew would show a change as a reader meets it.
-  - A model screens the pairs of before and after first, and the owner looks at the pairs it is unsure of.
-  - The owner chose on 2026-11-13 that it is made once `grafical` is tuned, as a challenge and no bar out of reach.
-- found: the review of 2026-11-12, talked through on 2026-11-13
-- touches: [14. A picture is judged by how it reads](../DESIGNS.md#14-a-picture-is-judged-by-how-it-reads)
+- why: A model screens pictures by the rubric so that the owner looks only at the pictures it is unsure of, as decision 144 "The evaluation answers five questions, and the owner judges how good a picture is" says.
+  - It passes no picture, since how good a picture is stays the owner's to say.
+  - The rubric: the sixteen points of O2: A picture reads at a glance become questions a reader answers by looking, with a picture for each answer.
+    - The owner asked on 2026-11-13 for a rubric clear enough that a model knows how to judge a picture.
+    - The owner kept a first split the same day, to be tuned when it is built:
+      - Yes or no: a basic error · a crowded region · the points 1 · 2 · 11 · 13 · 14.
+      - A score: how good it looks · the points 3 · 4 · 5 · 6 · 7 · 8 · 9 · 10 · 12 · 15 · 16.
+      - The score means 0 a reader trips · 1 a reader follows with effort · 2 a reader takes it in at a glance.
+    - Each of the nine faults the owner named on 2026-11-12 belongs to one point, and no list says which.
+    - Only point 3 has a pair of pictures today: the hand drawing and the render of `pyramid`.
+  - The owner's choices between two pictures are kept as pairs, about 100 of them as the review of 2026-11-12 asked.
+  - A vision model judges the same pairs by the rubric, and its agreement with the owner is measured before a round leans on it.
+    - The review cited agreement between people and vision models of 0.4 to 0.6 from summaries it did not read in full.
+    - It also found that models mix up whether a picture is right with whether it looks good.
+  - A frozen set of diagrams that agents drew gives the pairs of before and after that a model screens at each change.
+    - The 20 fixtures are small and made by hand, and the 2000 fuzz seeds are counted and never looked at.
+  - The rubric's pictures and the frozen set are made once `grafical` is tuned, as a challenge it can meet with effort.
+- found: the owner, talking through a vision model as a first screen, 2026-11-13
+- touches:
+  - [14. A picture is judged by how it reads](../DESIGNS.md#14-a-picture-is-judged-by-how-it-reads)
+  - [F7.2: Guides](../features/F7-help.md#f72-guides)
+  - [F7.2.1: A check before stopping](../features/F7-help.md#f721-a-check-before-stopping)
+  - [F5.3.10: The faults a reader meets](../features/F5-checking.md#f5310-the-faults-a-reader-meets)
+- next: [How the model's screening works](TODO.md#p2discussion-how-the-models-screening-works), a discussion in TODO
+
+## I79: Every kind of diagram in a round
+
+- type: bench
+- why: Each kind of diagram that a guide covers is drawn in a round from its loose prompt, so that the hardest pictures are measured kind by kind.
+  - The prompts: `order-states` · `refund-flow` · `checkout-dependencies` · the public brief with groups · `laptop-swimlane` · `steps-data-flow` · `delivery-events` · `booking-c4` · `photo-cloud` · `catalog-deployment`.
+- found: the roadmap's CP8.5: Every kind of diagram, merged on 2026-11-13

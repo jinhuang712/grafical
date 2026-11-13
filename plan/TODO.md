@@ -2,35 +2,6 @@
 
 ## ongoing
 
-### [P2][DISCUSSION] How the evaluation fits together as one design
-
-- description: The owner asked on 2026-11-13 to design the evaluation as a whole in four steps, since it was being settled piece by piece.
-  - Steps 1 to 3 are settled in [144. The evaluation answers five questions, and the owner judges how good a picture is](../specs/decisions/144-the-evaluation-answers-five-questions-and-the-owner-judges-how-good-a-picture-is.md).
-  - Step 4, open: one pipeline from the steps before, with the issues of evaluation planned again around it.
-  - What the design may plan again: 29 issues of evaluation in seven sub-checkpoints.
-    - CP3.1: The default look
-    - CP4.1: A check before stopping
-    - CP4.2: Command use
-    - CP8.2: Errors and cost
-    - CP8.3: Copying a picture
-    - CP8.4: The MVP bar
-    - CP8.5: Every kind of diagram
-  - No agent has run since the command line was rebuilt on 2026-11-10: the last runs are of 2026-11-06, and the last full round of 2026-10-18.
-  - The talks on how the model's screening works and on which measure states each fault are parts of it.
-  - The review's suggestions still open on evaluation, tests and CI:
-    - CI renders the fixtures before and after, side by side.
-    - A gate on speed in CI.
-    - One or two agent runs of each round kept as replay tests.
-    - Refusals counted apart as friction and as protection.
-    - `pnpm bench diff` prints a paragraph to paste into a commit.
-    - The best picture of the last round among the blind pictures, as a ruler.
-    - A fine picture written as statements drawn from the reference pictures once they are chosen, proposed to drop since O2: A picture reads at a glance already gives each point a good example.
-- created: 2026-11-13
-- updated: 2026-11-13
-- status: OPEN
-- found: the owner, talking through the review's suggestions on evaluation, 2026-11-13.
-- next: step 4, one pipeline from the steps before.
-
 ### [P2][DISCUSSION] How the model's screening works
 
 - description: The owner agreed on 2026-11-13 to a pipeline in which a model judges pictures by the rubric, and how it judges is not settled.
@@ -41,7 +12,7 @@
 - created: 2026-11-13
 - status: OPEN
 - found: the owner, talking through a vision model as a first screen, 2026-11-13.
-- blocks: I71: A model judges pairs by the rubric · I72: The model's agreement with the owner.
+- blocks: I78: A model screens pictures by the rubric.
 
 ### [P1][DISCUSSION] Which crossings the counts count
 
@@ -77,7 +48,6 @@
   - The details of each are in the owner's local `_archive/report/46-migration-inventory.md`, which git does not track.
   - Code and the command line, still to talk through one by one:
     - Our own parser of the command line in place of commander, proposed to drop.
-    - The prompt of a first draft says "layered architecture diagram", proposed to drop.
     - Two cases where a stuck badge still finds no place: a label beside its edge · a badge two labels block, proposed to drop until a picture meets them.
     - A write that changes nothing drawn says so: a style that sets only `size` marked on an edge answers `CHANGED edge=e fields=style`, proposed to keep as an idea.
     - Answers that leave out what did not change: a write still prints `new=0 cleared=0 total=1` · `check` lists every warning in full, proposed to keep for F5.5: A clearer command line.
@@ -151,7 +121,7 @@
 - description: Each of the nine faults the owner named on 2026-11-12 gets a warning only where a measure can state it, and no measure is chosen.
   - The review of 2026-11-12 offered three for even space and balance: the share of white space · the largest hole · the balance of left and right.
   - A warning judges nothing, and one that sounds on a picture with nothing to mend is not kept.
-  - The rubric of I69: The sixteen points as a rubric a reader applies by looking says which point each fault belongs to.
+  - The rubric of I78: A model screens pictures by the rubric says which point each fault belongs to.
 - created: 2026-11-13
 - status: HALT
 - found: the review of 2026-11-12, talked through on 2026-11-13.
@@ -280,6 +250,7 @@
   - A layout without text is no faster: 36.6 ms against 37.1 ms on that diagram.
   - A review of 2026-11-12 offered one more way: keep the last write's warnings in a cache under the file's hash, outside the file.
   - The same review proposed a looser target for one operation, with two goals in its place: a command's time with its start · layouts a second in a process that stays up.
+  - It also proposed a gate on speed in CI.
 - created: 2026-11-10
 - updated: 2026-11-12
 - status: HALT

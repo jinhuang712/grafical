@@ -98,7 +98,7 @@ The good and the bad picture of `pyramid` are [the hand drawing](evidence/pyrami
 
 **Status:** ⬜ not run.
 
-**Open:** [I69: The sixteen points as a rubric a reader applies by looking](ISSUES.md#i69-the-sixteen-points-as-a-rubric-a-reader-applies-by-looking)
+**Open:** [I78: A model screens pictures by the rubric](ISSUES.md#i78-a-model-screens-pictures-by-the-rubric)
 
 #### O3: A basic diagram from a weak model
 
@@ -141,7 +141,7 @@ M1 = times an agent wanted to state something no operation could express
 
 **Last value:** not measured.
 
-**Open:** [I75: The reflections counted by nine tags](ISSUES.md#i75-the-reflections-counted-by-nine-tags)
+**Open:** [I77: A round answers what agents lack and what a picture costs](ISSUES.md#i77-a-round-answers-what-agents-lack-and-what-a-picture-costs)
 
 #### M2: Diff size
 

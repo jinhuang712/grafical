@@ -134,10 +134,8 @@ Roadmap
 │   │   ├── ⬜ A check before stopping
 │   │   └── ⬜ Layer labels the help's example never draws
 │   ├── ⬜ CP4.2: Command use — the commands agents call most, get refused on and never touch
-│   │   ├── ⬜ Count a round's commands
-│   │   ├── ⬜ A reflection that tells more
-│   │   ├── ⬜ The first numbers
-│   │   └── ⬜ The reflections counted by nine tags
+│   │   ├── ⬜ A round answers what agents lack and what a picture costs
+│   │   └── ⬜ The first numbers
 │   └── ⬜ CP4.3: Clean up — the code after knowing the picture
 │       ├── ⬜ Keep and extend
 │       └── ⬜ One function for each sort of fact of the drawing
@@ -238,8 +236,6 @@ Roadmap
 │   │   └── ✅ The rerun
 │   ├── 🟨 CP8.2: Errors and cost — cheaper and faster than drawing directly
 │   │   ├── ✅ Fewer blocked labels
-│   │   ├── ⬜ Measure the rate in a round
-│   │   ├── ⬜ Find where Haiku's tokens go
 │   │   ├── ⬜ Cut the cost of a first draft
 │   │   ├── ⬜ What the first report run asked
 │   │   ├── ✅ An edge ID in a shell
@@ -250,25 +246,12 @@ Roadmap
 │   │   └── ⬜ Copy reference pictures
 │   ├── 🟨 CP8.4: The MVP bar — one round says whether grafical succeeds
 │   │   ├── ✅ Run Opus at xhigh effort
-│   │   ├── ⬜ Measure the context added
-│   │   ├── ⬜ The sixteen points as a rubric a reader applies by looking
-│   │   ├── ⬜ The owner's choices kept in pairs
-│   │   ├── ⬜ A model judges pairs by the rubric
-│   │   ├── ⬜ The model's agreement with the owner
-│   │   ├── ⬜ A frozen set of diagrams that every change draws again
+│   │   ├── ⬜ A model screens pictures by the rubric
 │   │   ├── ⬜ Private reference brief
 │   │   ├── ⬜ The other ways in a round
 │   │   └── ⬜ Set the red line
 │   ├── ⬜ CP8.5: Every kind of diagram — each kind in a round
-│   │   ├── ⬜ State machine
-│   │   ├── ⬜ Flowchart
-│   │   ├── ⬜ Dependency graph
-│   │   ├── ⬜ Architecture
-│   │   ├── ⬜ Swimlane
-│   │   ├── ⬜ Data flow
-│   │   ├── ⬜ Event flow
-│   │   ├── ⬜ C4
-│   │   └── ⬜ Infrastructure
+│   │   └── ⬜ Every kind of diagram in a round
 │   └── ⬜ CP8.6: Clean up — the code after the hardest pictures
 │       └── ⬜ Keep and extend
 ├── ⬜ CP9: Release 0.1.0 — grafical on npm
@@ -997,17 +980,13 @@ The harness counts which commands agents call most, which they get refused on an
 
 **Tasks:**
 
-- ⬜ Count a round's commands: [I4: Count a round's commands](ISSUES.md#i4-count-a-rounds-commands)
-- ⬜ A reflection that tells more: [I74: A reflection that tells more](ISSUES.md#i74-a-reflection-that-tells-more)
+- ⬜ A round answers what agents lack and what a picture costs: [I77: A round answers what agents lack and what a picture costs](ISSUES.md#i77-a-round-answers-what-agents-lack-and-what-a-picture-costs)
 - ⬜ The first numbers: [I5: The first numbers](ISSUES.md#i5-the-first-numbers)
-- ⬜ The reflections counted by nine tags: [I75: The reflections counted by nine tags](ISSUES.md#i75-the-reflections-counted-by-nine-tags)
 
 **Delivers:**
 
-- [I4: Count a round's commands](ISSUES.md#i4-count-a-rounds-commands)
+- [I77: A round answers what agents lack and what a picture costs](ISSUES.md#i77-a-round-answers-what-agents-lack-and-what-a-picture-costs)
 - [I5: The first numbers](ISSUES.md#i5-the-first-numbers)
-- [I74: A reflection that tells more](ISSUES.md#i74-a-reflection-that-tells-more)
-- [I75: The reflections counted by nine tags](ISSUES.md#i75-the-reflections-counted-by-nine-tags)
 
 **Exit criteria:**
 
@@ -1510,8 +1489,6 @@ The refusals of the private reference brief were mostly `title-blocked`. Haiku s
 
 - ✅ Fewer blocked labels: Labels sit on straight vertical edges, and over 2,000 fuzz seeds 62 labels and 3 titles that were blocked before found a place.
   - The fuzz generator shortens or drops what finds no place, so these seeds cannot count what is still blocked.
-- ⬜ Measure the rate in a round: [I29: Measure the rate in a round](ISSUES.md#i29-measure-the-rate-in-a-round)
-- ⬜ Find where Haiku's tokens go: [I30: Find where Haiku's tokens go](ISSUES.md#i30-find-where-haikus-tokens-go)
 - ⬜ Cut the cost of a first draft: [I31: Cut the cost of a first draft](ISSUES.md#i31-cut-the-cost-of-a-first-draft)
 - ⬜ What the first report run asked: [I32: What the first report run asked](ISSUES.md#i32-what-the-first-report-run-asked)
 - ✅ An edge ID in a shell: An edge's ID follows the rule of every other ID, so no `->` reaches a shell (2026-11-10).
@@ -1520,8 +1497,6 @@ The refusals of the private reference brief were mostly `title-blocked`. Haiku s
 
 **Delivers:**
 
-- [I29: Measure the rate in a round](ISSUES.md#i29-measure-the-rate-in-a-round)
-- [I30: Find where Haiku's tokens go](ISSUES.md#i30-find-where-haikus-tokens-go)
 - [I31: Cut the cost of a first draft](ISSUES.md#i31-cut-the-cost-of-a-first-draft)
 - [I32: What the first report run asked](ISSUES.md#i32-what-the-first-report-run-asked)
 - [I33: A render that hung](ISSUES.md#i33-a-render-that-hung)
@@ -1572,27 +1547,17 @@ A round with the owner's approval of its cost first. The owner's budget for stag
 **Tasks:**
 
 - ✅ Run Opus at xhigh effort: A run of Opus at xhigh effort drawing directly, rated blind by the owner. (reported on 2026-11-05)
-- ⬜ Measure the context added: [I37: Measure the context added](ISSUES.md#i37-measure-the-context-added)
-- ⬜ The sixteen points as a rubric a reader applies by looking: [I69: The sixteen points as a rubric a reader applies by looking](ISSUES.md#i69-the-sixteen-points-as-a-rubric-a-reader-applies-by-looking)
-- ⬜ The owner's choices kept in pairs: [I70: The owner's choices kept in pairs](ISSUES.md#i70-the-owners-choices-kept-in-pairs)
-- ⬜ A model judges pairs by the rubric: [I71: A model judges pairs by the rubric](ISSUES.md#i71-a-model-judges-pairs-by-the-rubric)
-- ⬜ The model's agreement with the owner: [I72: The model's agreement with the owner](ISSUES.md#i72-the-models-agreement-with-the-owner)
-- ⬜ A frozen set of diagrams that every change draws again: [I76: A frozen set of diagrams that every change draws again](ISSUES.md#i76-a-frozen-set-of-diagrams-that-every-change-draws-again)
+- ⬜ A model screens pictures by the rubric: [I78: A model screens pictures by the rubric](ISSUES.md#i78-a-model-screens-pictures-by-the-rubric)
 - ⬜ Private reference brief: [I38: Private reference brief](ISSUES.md#i38-private-reference-brief)
 - ⬜ The other ways in a round: [I39: The other ways in a round](ISSUES.md#i39-the-other-ways-in-a-round)
 - ⬜ Set the red line: [I40: Set the red line](ISSUES.md#i40-set-the-red-line)
 
 **Delivers:**
 
-- [I37: Measure the context added](ISSUES.md#i37-measure-the-context-added)
 - [I38: Private reference brief](ISSUES.md#i38-private-reference-brief)
 - [I39: The other ways in a round](ISSUES.md#i39-the-other-ways-in-a-round)
 - [I40: Set the red line](ISSUES.md#i40-set-the-red-line)
-- [I69: The sixteen points as a rubric a reader applies by looking](ISSUES.md#i69-the-sixteen-points-as-a-rubric-a-reader-applies-by-looking)
-- [I70: The owner's choices kept in pairs](ISSUES.md#i70-the-owners-choices-kept-in-pairs)
-- [I71: A model judges pairs by the rubric](ISSUES.md#i71-a-model-judges-pairs-by-the-rubric)
-- [I72: The model's agreement with the owner](ISSUES.md#i72-the-models-agreement-with-the-owner)
-- [I76: A frozen set of diagrams that every change draws again](ISSUES.md#i76-a-frozen-set-of-diagrams-that-every-change-draws-again)
+- [I78: A model screens pictures by the rubric](ISSUES.md#i78-a-model-screens-pictures-by-the-rubric)
 
 **Exit criteria:**
 
@@ -1626,27 +1591,11 @@ Diagrams with no container, diagrams that show what belongs together and who own
 
 **Tasks:**
 
-- ⬜ State machine: [I41: A state machine in a round](ISSUES.md#i41-a-state-machine-in-a-round)
-- ⬜ Flowchart: [I42: A flowchart in a round](ISSUES.md#i42-a-flowchart-in-a-round)
-- ⬜ Dependency graph: [I43: A dependency graph in a round](ISSUES.md#i43-a-dependency-graph-in-a-round)
-- ⬜ Architecture: [I44: The public brief with groups in a round](ISSUES.md#i44-the-public-brief-with-groups-in-a-round)
-- ⬜ Swimlane: [I45: A swimlane in a round](ISSUES.md#i45-a-swimlane-in-a-round)
-- ⬜ Data flow: [I46: A data flow in a round](ISSUES.md#i46-a-data-flow-in-a-round)
-- ⬜ Event flow: [I47: An event flow in a round](ISSUES.md#i47-an-event-flow-in-a-round)
-- ⬜ C4: [I48: A C4 diagram in a round](ISSUES.md#i48-a-c4-diagram-in-a-round)
-- ⬜ Infrastructure: [I49: Infrastructure in a round](ISSUES.md#i49-infrastructure-in-a-round)
+- ⬜ Every kind of diagram in a round: [I79: Every kind of diagram in a round](ISSUES.md#i79-every-kind-of-diagram-in-a-round)
 
 **Delivers:**
 
-- [I41: A state machine in a round](ISSUES.md#i41-a-state-machine-in-a-round)
-- [I42: A flowchart in a round](ISSUES.md#i42-a-flowchart-in-a-round)
-- [I43: A dependency graph in a round](ISSUES.md#i43-a-dependency-graph-in-a-round)
-- [I44: The public brief with groups in a round](ISSUES.md#i44-the-public-brief-with-groups-in-a-round)
-- [I45: A swimlane in a round](ISSUES.md#i45-a-swimlane-in-a-round)
-- [I46: A data flow in a round](ISSUES.md#i46-a-data-flow-in-a-round)
-- [I47: An event flow in a round](ISSUES.md#i47-an-event-flow-in-a-round)
-- [I48: A C4 diagram in a round](ISSUES.md#i48-a-c4-diagram-in-a-round)
-- [I49: Infrastructure in a round](ISSUES.md#i49-infrastructure-in-a-round)
+- [I79: Every kind of diagram in a round](ISSUES.md#i79-every-kind-of-diagram-in-a-round)
 
 **Exit criteria:**
 

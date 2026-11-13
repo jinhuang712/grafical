@@ -25,6 +25,7 @@ The evaluation answers five questions:
 - No count and no score of a model passes a picture.
 - The material that only a tuned `grafical` can be judged on is made when CP8: The hardest pictures starts: the reference pictures · the rubric's pictures · a frozen set of diagrams agents drew.
 - Each piece of that material is a challenge a tuned `grafical` can meet with effort, and no bar out of reach.
+- The pipeline has two stages: from CP4.2: Command use a round answers what agents lack and what a picture costs · from CP8.4: The MVP bar a model screens pictures by the rubric.
 
 ## Not chosen
 
@@ -35,4 +36,4 @@ The evaluation answers five questions:
 
 ## Consequences
 
-Every question but the cost needs a round with today's commands. The owner's time is the scarce part, so a model screens before the owner looks, and its agreement with the owner is measured before a round leans on it. How the pieces join into one pipeline is still to design.
+Every question but the cost needs a round with today's commands. The owner's time is the scarce part, so a model screens before the owner looks, and its agreement with the owner is measured before a round leans on it.
