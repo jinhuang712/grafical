@@ -2,6 +2,32 @@
 
 ## ongoing
 
+### [P2][DISCUSSION] How the evaluation fits together as one design
+
+- description: The owner asked on 2026-11-13 to design the evaluation as a whole, since it was being settled piece by piece.
+  - 29 issues of evaluation sit in seven sub-checkpoints:
+    - CP3.1: The default look
+    - CP4.1: A check before stopping
+    - CP4.2: Command use
+    - CP8.2: Errors and cost
+    - CP8.3: Copying a picture
+    - CP8.4: The MVP bar
+    - CP8.5: Every kind of diagram
+  - No agent has run since the command line was rebuilt on 2026-11-10: the last runs are of 2026-11-06, and the last full round of 2026-10-18.
+  - The talks on how the model's screening works and on which measure states each fault are parts of it.
+  - The review's suggestions still open on evaluation, tests and CI:
+    - CI renders the fixtures before and after, side by side.
+    - A gate on speed in CI.
+    - One or two agent runs of each round kept as replay tests.
+    - A frozen set of 30 to 50 diagrams that every change draws again.
+    - Refusals counted apart as friction and as protection.
+    - `pnpm bench diff` prints a paragraph to paste into a commit.
+    - The best picture of the last round among the blind pictures, as a ruler.
+    - A fine picture written as statements drawn from the reference pictures once they are chosen, proposed to drop since O2: A picture reads at a glance already gives each point a good example.
+- created: 2026-11-13
+- status: OPEN
+- found: the owner, talking through the review's suggestions on evaluation, 2026-11-13.
+
 ### [P2][DISCUSSION] How the model's screening works
 
 - description: The owner agreed on 2026-11-13 to a pipeline in which a model judges pictures by the rubric, and how it judges is not settled.
@@ -64,15 +90,6 @@
     - The scene as a list of drawn elements with stable IDs.
     - Nested containers in place of one grid.
     - A stylesheet drawn by hand, and a page to try `grafical` in a browser.
-  - Evaluation, tests and CI:
-    - CI renders the fixtures before and after, side by side.
-    - A gate on speed in CI.
-    - One or two agent runs of each round kept as replay tests.
-    - A frozen set of 30 to 50 diagrams that every change draws again.
-    - Refusals counted apart as friction and as protection.
-    - `pnpm bench diff` prints a paragraph to paste into a commit.
-    - The best picture of the last round among the blind pictures, as a ruler.
-    - A fine picture written as statements drawn from the reference pictures once they are chosen, proposed to drop since O2: A picture reads at a glance already gives each point a good example.
   - Documents and the file form:
     - The philosophy read again at each big change of phase.
     - The tables of CLI.md and of the file's spec made from the attribute tables.
