@@ -27,7 +27,8 @@ Issues
 │   ├── I33: A render that hung
 │   ├── I59: Layer labels the help's example never draws
 │   ├── I60: One name for a node's text
-│   └── I61: A heavy arrowhead hardly larger than a thick one
+│   ├── I61: A heavy arrowhead hardly larger than a thick one
+│   └── I62: A node placed by steps vanishes on a text's cell
 ├── refactor
 │   ├── I3: One declaration for each attribute
 │   ├── I6: One function for each sort of fact of the drawing
@@ -36,7 +37,11 @@ Issues
 │   ├── I23: Fewer repeated tries in the router
 │   ├── I24: A name for the form's version
 │   ├── I25: The model in memory holds objects as the file does
-│   └── I57: A name for a diagram's type
+│   ├── I57: A name for a diagram's type
+│   ├── I63: The operations of the model load one another
+│   ├── I64: The column grid's builder in parts
+│   ├── I65: Where nodes land is found once for each write
+│   └── I66: The router's steps load one another
 ├── perf
 │   └── I31: Cut the cost of a first draft
 ├── docs
@@ -294,11 +299,9 @@ Issues
 
 - type: refactor
 - why: Each stage hands the next all it holds, so a value one stage writes late can go stale in the next.
-  - The column grid's builder is still one function of about 700 lines, since its closures write state they share.
-  - It needs the same context.
   - Left from CP2.9: Clean up, where the stages were split.
   - The owner asked for it on 2026-11-12 ahead of the layout's open work, since it stands in the way of every fix there.
-  - The column grid's parallel arrays become one array of objects in the same work, as the review of 2026-11-12 asked.
+  - The column grid's builder, which shares the same state through its closures, has an issue of its own: I64: The column grid's builder in parts.
 
 ## I23: Fewer repeated tries in the router
 
@@ -588,3 +591,61 @@ Issues
 - found: making the default arrowheads larger, 2026-11-12
 - touches: [F1.2.3: Weight](../features/F1-elements.md#f123-weight)
 - next: a new cap changes every picture with a heavy edge, so it goes through `pnpm bench diff`
+
+## I62: A node placed by steps vanishes on a text's cell
+
+- type: fix
+- why: A node placed by steps onto a cell that a text holds is written and then not drawn, and neither the write nor `check --all` says so.
+  - Four writes show it: layers `a` and `b` · a node `x` in `a` · a text in `b` · a node `y` with `--from x --down 1`.
+  - Each answers `WRITTEN`, `check --all` answers `OK` and `show --drawn` counts 1 node, where the same writes with no text count 2.
+  - The engine drops a fact the agent stated.
+  - The cause is read from the code and not yet shown apart: where a node placed by steps lands is found on a grid without the texts of cells, and the layout puts the texts in later.
+- found: looking into how the model asks the layout, 2026-11-13
+- touches:
+  - [F2.5: Steps from another node](../features/F2-layout.md#f25-steps-from-another-node)
+  - [F1.4: Texts](../features/F1-elements.md#f14-texts)
+  - [3. The engine never chooses for the agent](../DESIGNS.md#3-the-engine-never-chooses-for-the-agent)
+- next: a test that fails on the four writes, then the fix
+
+## I63: The operations of the model load one another
+
+- type: refactor
+- why: Nine files of `src/model/apply/` import one another at run time, so loading any of them loads all nine in an order no file states.
+  - The file of a node's operations imports seven of the others, and five of those import it back.
+  - A cycle inside the model made it fail as it loaded on 2026-11-11, as decision 133 "One file for each sort of object in every part of the code" records.
+  - A script over the imports of `src/` on 2026-11-13 found this cycle and one in the router, and none between the parts.
+- found: looking into how the model asks the layout, 2026-11-13
+- next: take it up while I3: One declaration for each attribute changes these files
+
+## I64: The column grid's builder in parts
+
+- type: refactor
+- why: `buildGrid` in `src/layout/grid/index.ts` is one function of 690 lines on 2026-11-13.
+  - It holds 24 closures that share about 18 arrays read by index, and it casts 95 times with `as`.
+  - It does two jobs: it gives every node its column, and it finds the model's errors of alignments · groups · steps.
+  - No test calls it on its own, and the tests of the layout and the fuzz test reach it.
+  - The arrays become one array of objects, as the review of 2026-11-12 asked, and moved here from I22: One context for the layout's stages on 2026-11-13.
+  - A clean-up changes no picture, so `pnpm bench diff` shows none changed.
+- found: a review of the code, 2026-11-12, measured again on 2026-11-13
+- touches: [F2.1: Placing every node](../features/F2-layout.md#f21-placing-every-node)
+- next: first the arrays as objects, then the errors apart from the columns
+
+## I65: Where nodes land is found once for each write
+
+- type: refactor
+- why: Five files find where each node lands on their own, some with the texts of cells and some without.
+  - They are `src/model/schema.ts` · the checks in `src/layout/index.ts` · the layout · `src/check/index.ts` · `src/check/drawing.ts`.
+  - A write on the fixture dispatch builds the column grid 4 times and places nodes by steps 11 times, and with one node placed by steps it builds the grid 17 times.
+  - The three checks the model asks of the layout cost about a fifth of one layout: 3.8 ms against 14.8 ms on the fixture grocer, the median of 15 runs on one Mac.
+  - I62: A node placed by steps vanishes on a text's cell is one result of places found in two ways.
+  - With the places found once, the model reads them and calls no layout of its own, as a review of 2026-11-12 asked.
+- found: looking into how the model asks the layout, 2026-11-13
+- next: take it up once I64: The column grid's builder in parts ends
+
+## I66: The router's steps load one another
+
+- type: refactor
+- why: Six files of `src/layout/route/` import one another at run time: `assign` · `choose` · `gaps` · `plan` · `tracks` · `visits`.
+  - Each of them reaches the other five again through the files it imports.
+- found: a script over the imports of `src/`, 2026-11-13
+- next: take it up with I22: One context for the layout's stages

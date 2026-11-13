@@ -119,7 +119,9 @@ Roadmap
 │   │   └── ⬜ More shapes
 │   └── 🟨 CP3.3: Clean up — the code after the default look and the shapes
 │       ├── ⬜ Keep and extend
-│       └── 🟨 One declaration for each attribute
+│       ├── ⬜ A node placed by steps vanishes on a text's cell
+│       ├── 🟨 One declaration for each attribute
+│       └── ⬜ The operations of the model load one another
 ├── ⬜ CP4: Knowing the picture — an agent sees its faults and knows what it drew
 │   ├── ⬜ CP4.1: A check before stopping — the agent knows its picture and checks it against a list
 │   │   ├── ⬜ Warnings for the faults a reader meets
@@ -181,7 +183,10 @@ Roadmap
 │   └── ⬜ CP5.5: Clean up — the code after the layout
 │       ├── ⬜ Keep and extend
 │       ├── ⬜ The code's names as on the command line
+│       ├── ⬜ The column grid's builder in parts
+│       ├── ⬜ Where nodes land is found once for each write
 │       ├── ⬜ One context for the layout's stages
+│       ├── ⬜ The router's steps load one another
 │       └── ⬜ Fewer repeated tries in the router
 ├── 🟨 CP6: Looks and marks — the look of every object and marks by name, better to have and normal
 │   ├── 🟨 CP6.1: Looks — colors and labels of every object
@@ -912,11 +917,15 @@ Once the work of CP3: A good picture with nothing tuned is done, its code is mad
 **Tasks:**
 
 - ⬜ Keep and extend: Refactor what the checkpoint's work made tangled · delete what it made dead · settle what it left open.
+- ⬜ A node placed by steps vanishes on a text's cell: [I62: A node placed by steps vanishes on a text's cell](ISSUES.md#i62-a-node-placed-by-steps-vanishes-on-a-texts-cell)
 - 🟨 One declaration for each attribute: [I3: One declaration for each attribute](ISSUES.md#i3-one-declaration-for-each-attribute)
+- ⬜ The operations of the model load one another: [I63: The operations of the model load one another](ISSUES.md#i63-the-operations-of-the-model-load-one-another)
 
 **Delivers:**
 
 - [I3: One declaration for each attribute](ISSUES.md#i3-one-declaration-for-each-attribute)
+- [I62: A node placed by steps vanishes on a text's cell](ISSUES.md#i62-a-node-placed-by-steps-vanishes-on-a-texts-cell)
+- [I63: The operations of the model load one another](ISSUES.md#i63-the-operations-of-the-model-load-one-another)
 
 **Exit criteria:**
 
@@ -1211,7 +1220,10 @@ Once the work of CP5: Layout is done, its code is made easy to keep and to exten
 
 - ⬜ Keep and extend: Refactor what the checkpoint's work made tangled · delete what it made dead · settle what it left open.
 - ⬜ The code's names as on the command line: [I21: The code's names as on the command line](ISSUES.md#i21-the-codes-names-as-on-the-command-line)
+- ⬜ The column grid's builder in parts: [I64: The column grid's builder in parts](ISSUES.md#i64-the-column-grids-builder-in-parts)
+- ⬜ Where nodes land is found once for each write: [I65: Where nodes land is found once for each write](ISSUES.md#i65-where-nodes-land-is-found-once-for-each-write)
 - ⬜ One context for the layout's stages: [I22: One context for the layout's stages](ISSUES.md#i22-one-context-for-the-layouts-stages)
+- ⬜ The router's steps load one another: [I66: The router's steps load one another](ISSUES.md#i66-the-routers-steps-load-one-another)
 - ⬜ Fewer repeated tries in the router: [I23: Fewer repeated tries in the router](ISSUES.md#i23-fewer-repeated-tries-in-the-router)
 
 **Delivers:**
@@ -1219,6 +1231,9 @@ Once the work of CP5: Layout is done, its code is made easy to keep and to exten
 - [I21: The code's names as on the command line](ISSUES.md#i21-the-codes-names-as-on-the-command-line)
 - [I22: One context for the layout's stages](ISSUES.md#i22-one-context-for-the-layouts-stages)
 - [I23: Fewer repeated tries in the router](ISSUES.md#i23-fewer-repeated-tries-in-the-router)
+- [I64: The column grid's builder in parts](ISSUES.md#i64-the-column-grids-builder-in-parts)
+- [I65: Where nodes land is found once for each write](ISSUES.md#i65-where-nodes-land-is-found-once-for-each-write)
+- [I66: The router's steps load one another](ISSUES.md#i66-the-routers-steps-load-one-another)
 
 **Exit criteria:**
 
