@@ -5,23 +5,7 @@
 ### [P2][DISCUSSION] How the evaluation fits together as one design
 
 - description: The owner asked on 2026-11-13 to design the evaluation as a whole in four steps, since it was being settled piece by piece.
-  - Step 1, settled on 2026-11-13: the evaluation answers five questions.
-    - Is `grafical` good enough: its floor · its ceiling · its red line, asked at each big checkpoint.
-    - Did a change make the pictures better or worse, asked at each change.
-    - What do agents lack, asked at each round.
-    - What does a picture cost in money and time, asked at each round.
-    - How does one picture do on each point of the rubric, asked only when wanted since each answer costs money.
-  - Step 2, settled on 2026-11-13: who answers each question.
-    - Good enough: the owner answers the question written before the round on its blind pages, with reasons from the points of the rubric that bear on it.
-      - Machines check the mechanical defects first.
-      - A model may rank the pictures first and fill the whole rubric.
-    - Better or worse: machines stop any count or defect that gets worse, and the owner decides whether the pictures got better.
-      - A model screens the pairs of before and after of a frozen set first, and the owner looks at the pairs it is unsure of.
-    - What agents lack: the agents' reflections, tagged by a model and counted by a script.
-      - The owner checks a sample of the tags.
-    - What a picture costs: the numbers a script records.
-    - The rubric of one picture: a model when asked, and the owner checks a sample.
-      - Its score passes no picture, since the owner decides how good a picture is.
+  - Steps 1 and 2 are settled in [144. The evaluation answers five questions, and the owner judges how good a picture is](../specs/decisions/144-the-evaluation-answers-five-questions-and-the-owner-judges-how-good-a-picture-is.md).
   - Step 3, open: the material each question uses, such as briefs · reference pictures · a frozen set · fixtures · fuzz seeds.
   - Step 4, open: one pipeline from the steps before, with the issues of evaluation planned again around it.
   - What the design may plan again: 29 issues of evaluation in seven sub-checkpoints.

@@ -238,6 +238,7 @@ A reader sees the structure of a picture before following any edge, so a design 
 - **Decisions:**
   - [098. A picture is judged by how it reads](specs/decisions/098-a-picture-is-judged-by-how-it-reads.md)
   - [099. An agent checks its own picture against a list](specs/decisions/099-an-agent-checks-its-own-picture-against-a-list.md)
+  - [144. The evaluation answers five questions, and the owner judges how good a picture is](specs/decisions/144-the-evaluation-answers-five-questions-and-the-owner-judges-how-good-a-picture-is.md)
   - [097. The router draws clean edges and the agent makes their room](specs/decisions/097-the-router-draws-clean-edges-and-the-agent-makes-their-room.md)
   - [095. A good route is one the eye can follow](specs/decisions/095-a-good-route-is-one-the-eye-can-follow.md)
   - [065. Unreadable is refused and costly is reported](specs/decisions/065-unreadable-is-refused-and-costly-is-reported.md)

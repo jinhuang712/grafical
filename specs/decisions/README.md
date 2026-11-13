@@ -11,6 +11,7 @@ Only decisions in force are kept, and git keeps the rest. A decision that anothe
 - [138. The MVP bar is five claims, and the owner judges the pictures](138-the-mvp-bar-is-five-claims-and-the-owner-judges-the-pictures.md) (2026-11-12)
 - [098. A picture is judged by how it reads](098-a-picture-is-judged-by-how-it-reads.md) (2026-11-08)
 - [099. An agent checks its own picture against a list](099-an-agent-checks-its-own-picture-against-a-list.md) (2026-11-08)
+- [144. The evaluation answers five questions, and the owner judges how good a picture is](144-the-evaluation-answers-five-questions-and-the-owner-judges-how-good-a-picture-is.md) (2026-11-13)
 - [137. An agent learns from the tool's answers and its own looking, before the help and the guides](137-an-agent-learns-from-the-tool-s-answers-and-its-own-looking-before-the-help-and-the-guides.md) (2026-11-12)
 - [120. A feature is weighed by its class and not by a measure](120-a-feature-is-weighed-by-its-class-and-not-by-a-measure.md) (2026-11-11)
 
