@@ -38,6 +38,9 @@
     - Our own parser of the command line in place of commander, proposed to drop.
     - The prompt of a first draft says "layered architecture diagram", proposed to drop.
     - Two cases where a stuck badge still finds no place: a label beside its edge · a badge two labels block, proposed to drop until a picture meets them.
+    - A write that changes nothing drawn says so: a style that sets only `size` marked on an edge answers `CHANGED edge=e fields=style`, proposed to keep as an idea.
+    - Answers that leave out what did not change: a write still prints `new=0 cleared=0 total=1` · `check` lists every warning in full, proposed to keep for F5.5: A clearer command line.
+    - `library` folded into the help and `--sizing` · `--split` · `--merge` · `--copy` kept only if agents use them, proposed to drop since M4: Command use counts what nobody calls.
   - Drawing more:
     - What the review could not say: a node across columns · groups clear of other layers · shadows · letter spacing · a title's size by command.
     - A column grid in half columns, so that a parent sits between its children.
