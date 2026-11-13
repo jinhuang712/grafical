@@ -706,6 +706,8 @@ WRITTEN · UNCHANGED · TRIED · REFUSED · OK
 <problems>                 one block per problem
 ```
 
+⬜ Every answer ends with a `<next>` section, which names the commands and pages that can follow it.
+
 A section's content is indented two spaces, and each level inside it two more. A write lists only the warnings it brought, while `check` and `render` list every warning. A usage error prints its answer on stderr. `diff` prints plain command lines that a shell replays.
 
 ```text

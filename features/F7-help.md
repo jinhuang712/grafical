@@ -3,8 +3,9 @@
 ```
 F7: Help
 ├── F7.1: Help — the agent's whole reference
-└── F7.2: Guides — what a good picture means and how each kind can be drawn
-    └── F7.2.1: A check before stopping — look at the picture and check it against a list
+├── F7.2: Guides — what a good picture means and how each kind can be drawn
+│   └── F7.2.1: A check before stopping — look at the picture and check it against a list
+└── F7.3: What comes next — every answer names the commands and pages that can follow
 ```
 
 Where an agent starts and what it may look up, all on the command line: help for the tool and guides for common kinds of diagram. The rest it learns from what `grafical` answers while it draws.
@@ -84,3 +85,24 @@ An agent looks at its picture and checks it against a list before it stops.
 - The last step of the entry page's way of working tells an agent to look at the picture and check it against `grafical guide` before it stops.
 
 - **Why:** [099. An agent checks its own picture against a list](../specs/decisions/099-an-agent-checks-its-own-picture-against-a-list.md)
+
+## F7.3: What comes next
+
+Every answer ends with what can follow it, so an agent learns where it can go from wherever it stands.
+
+- **Commands:** [Output formats](../CLI.md#output-formats)
+
+- An answer names the commands that can come next and the pages that say more.
+- It names them and never says which to choose.
+- A write's answer · a read's answer · a page of help · a guide each end with it.
+- A problem's block keeps its `next`, which names the commands that can change that problem.
+- A guide is named only at the foot of `grafical guide`.
+- How each answer picks what it names is not designed yet.
+
+- **Stance:** [How does an agent learn `grafical`?](../PHILOSOPHY.md#how-does-an-agent-learn-grafical)
+- **Design:** [16. Every answer names what can come next](../DESIGNS.md#16-every-answer-names-what-can-come-next)
+- **Why:** [142. Every answer names what can come next](../specs/decisions/142-every-answer-names-what-can-come-next.md)
+
+**Stories:**
+
+- An agent reads what can follow a write, to find a way it did not know `grafical` has.

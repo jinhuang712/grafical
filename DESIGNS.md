@@ -2,7 +2,7 @@
 
 An agent's operations go in, a checked diagram file and a picture come out, and facts and counts go back. This is the shape between: the commitments every design change must meet. Why `grafical` sees diagrams this way is in [PHILOSOPHY.md](PHILOSOPHY.md). How its parts fit is in [ARCHITECTURE.md](specs/ARCHITECTURE.md).
 
-`grafical` is designed around 15 guidelines:
+`grafical` is designed around 16 guidelines:
 
 1. **Operations are the only way a diagram changes:** every change is a named and checked operation
 2. **Places are facts, never coordinates:** a place is a layer or an order or a column and never a position
@@ -19,6 +19,7 @@ An agent's operations go in, a checked diagram file and a picture come out, and 
 13. **One shortest way for each situation:** a form that only repeats another is removed
 14. **A picture is judged by how it reads:** a reader sees the structure first, and a count never proves a picture good
 15. **A simple diagram needs no setting:** every attribute has a good default, and the common changes come ready-made
+16. **Every answer names what can come next:** the commands and pages that can follow, by name and never as a choice
 
 ## 1. Operations are the only way a diagram changes
 
@@ -257,5 +258,16 @@ Every attribute has a default that draws a simple diagram well, so an agent that
   - [106. Styles set spacing as CSS does, and a later style wins](specs/decisions/106-styles-set-spacing-as-css-does-and-a-later-style-wins.md)
   - [110. Built-in hues are color values, and each stylesheet draws them its own way](specs/decisions/110-built-in-hues-are-color-values-and-each-stylesheet-draws-them-its-own-way.md)
 - **How it works:** [The theme](specs/theme.md)
+
+## 16. Every answer names what can come next
+
+Every answer ends with what can follow it: the commands that can come next and the pages that say more, by name. An agent learns `grafical` while it draws, and an answer that names where it can go opens ways the agent did not know it had, while the choice stays the agent's. A problem's block already names the commands that can change it, and every other answer does the same for what can follow it. Cost: every answer grows by a line or two that the agent carries, and each new command must state what can follow it.
+
+**Ask:** Does this answer name what the agent can do next, without choosing for it?
+
+- **Stance:** [How does an agent learn `grafical`?](PHILOSOPHY.md#how-does-an-agent-learn-grafical)
+- **Decisions:**
+  - [142. Every answer names what can come next](specs/decisions/142-every-answer-names-what-can-come-next.md)
+- **How it works:** [How `grafical` answers](specs/answers.md)
 
 Every other decision, such as how a layer without a node is drawn, is in [specs/decisions](specs/decisions/README.md).

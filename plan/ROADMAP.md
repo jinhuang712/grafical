@@ -128,6 +128,7 @@ Roadmap
 │   ├── ⬜ CP4.1: A check before stopping — the agent knows its picture and checks it against a list
 │   │   ├── ⬜ Warnings for the faults a reader meets
 │   │   ├── ⬜ Everything in show
+│   │   ├── ⬜ What comes next
 │   │   ├── ⬜ Guides that guide
 │   │   ├── ⬜ A check before stopping
 │   │   └── ⬜ Layer labels the help's example never draws
@@ -960,6 +961,7 @@ An agent knows its picture from `show` and checks it against the list in `grafic
 
 - ⬜ Warnings for the faults a reader meets: A warning states each of the nine faults of 2026-11-12 that a measure can state.
 - ⬜ Everything in show: `show <id>` takes any object and gives what the picture shows of it and as much of the file as it can.
+- ⬜ What comes next: Every answer names the commands and pages that can follow it.
 - ⬜ Guides that guide: `grafical guide` gives the general guidance, and the guide of each kind says how it can be drawn.
 - ⬜ A check before stopping: `grafical guide` holds the list, and the entry page points to it as the last step.
 - ⬜ Layer labels the help's example never draws: [I59: Layer labels the help's example never draws](ISSUES.md#i59-layer-labels-the-helps-example-never-draws)
@@ -970,6 +972,7 @@ An agent knows its picture from `show` and checks it against the list in `grafic
 - [F5.3.10: The faults a reader meets](../features/F5-checking.md#f5310-the-faults-a-reader-meets)
 - [F7.2: Guides](../features/F7-help.md#f72-guides)
 - [F7.2.1: A check before stopping](../features/F7-help.md#f721-a-check-before-stopping)
+- [F7.3: What comes next](../features/F7-help.md#f73-what-comes-next)
 - [I59: Layer labels the help's example never draws](ISSUES.md#i59-layer-labels-the-helps-example-never-draws)
 
 **Exit criteria:** none yet.

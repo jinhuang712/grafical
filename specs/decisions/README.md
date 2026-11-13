@@ -102,6 +102,7 @@ Only decisions in force are kept, and git keeps the rest. A decision that anothe
 - [047. Refusals say what happened and which commands can change it](047-refusals-say-what-happened-and-which-commands-can-change-it.md) (2026-10-18)
 - [036. Composition counts](036-composition-counts.md) (2026-10-16)
 - [117. `show` gives what the picture shows and never the engine's inside](117-show-gives-what-the-picture-shows-and-never-the-engine-s-inside.md) (2026-11-11)
+- [142. Every answer names what can come next](142-every-answer-names-what-can-come-next.md) (2026-11-13)
 
 ## The command line and the help
 
