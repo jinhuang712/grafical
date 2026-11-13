@@ -42,9 +42,28 @@
             "noExcessiveLinesPerFunction": {
               "level": "error",
               "options": {
-                "maxLines": 150
+                "maxLines": 100
               }
             }
+          },
+          "style": {
+            "noExcessiveLinesPerFile": {
+              "level": "error",
+              "options": {
+                "maxLines": 500
+              }
+            },
+            "noMagicNumbers": "error"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/check/composition.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noMagicNumbers": "warn"
           }
         }
       }
@@ -60,6 +79,41 @@
                 "maxLines": 216
               }
             }
+          },
+          "style": {
+            "noExcessiveLinesPerFile": {
+              "level": "error",
+              "options": {
+                "maxLines": 545
+              }
+            },
+            "noMagicNumbers": "warn"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/check/index.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noExcessiveLinesPerFile": {
+              "level": "error",
+              "options": {
+                "maxLines": 835
+              }
+            },
+            "noMagicNumbers": "warn"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/cli/guides.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noMagicNumbers": "warn"
           }
         }
       }
@@ -75,6 +129,70 @@
                 "maxLines": 201
               }
             }
+          },
+          "style": {
+            "noMagicNumbers": "warn"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/cli/marks.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noMagicNumbers": "warn"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/cli/problems.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noExcessiveLinesPerFile": {
+              "level": "error",
+              "options": {
+                "maxLines": 581
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/cli/view.ts"],
+      "linter": {
+        "rules": {
+          "complexity": {
+            "noExcessiveLinesPerFunction": {
+              "level": "error",
+              "options": {
+                "maxLines": 114
+              }
+            }
+          },
+          "style": {
+            "noMagicNumbers": "warn"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/layout/compose.ts"],
+      "linter": {
+        "rules": {
+          "complexity": {
+            "noExcessiveLinesPerFunction": {
+              "level": "error",
+              "options": {
+                "maxLines": 102
+              }
+            }
+          },
+          "style": {
+            "noMagicNumbers": "warn"
           }
         }
       }
@@ -88,6 +206,24 @@
               "level": "error",
               "options": {
                 "maxLines": 242
+              }
+            }
+          },
+          "style": {
+            "noMagicNumbers": "warn"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/layout/compute/bars.ts"],
+      "linter": {
+        "rules": {
+          "complexity": {
+            "noExcessiveLinesPerFunction": {
+              "level": "error",
+              "options": {
+                "maxLines": 108
               }
             }
           }
@@ -105,6 +241,9 @@
                 "maxLines": 221
               }
             }
+          },
+          "style": {
+            "noMagicNumbers": "warn"
           }
         }
       }
@@ -117,9 +256,12 @@
             "noExcessiveLinesPerFunction": {
               "level": "error",
               "options": {
-                "maxLines": 216
+                "maxLines": 200
               }
             }
+          },
+          "style": {
+            "noMagicNumbers": "warn"
           }
         }
       }
@@ -135,6 +277,27 @@
                 "maxLines": 402
               }
             }
+          },
+          "style": {
+            "noMagicNumbers": "warn"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/layout/compute/measure.ts"],
+      "linter": {
+        "rules": {
+          "complexity": {
+            "noExcessiveLinesPerFunction": {
+              "level": "error",
+              "options": {
+                "maxLines": 102
+              }
+            }
+          },
+          "style": {
+            "noMagicNumbers": "warn"
           }
         }
       }
@@ -148,6 +311,34 @@
               "level": "error",
               "options": {
                 "maxLines": 235
+              }
+            }
+          },
+          "style": {
+            "noMagicNumbers": "warn"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/layout/ends.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noMagicNumbers": "warn"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/layout/grid/groups.ts"],
+      "linter": {
+        "rules": {
+          "complexity": {
+            "noExcessiveLinesPerFunction": {
+              "level": "error",
+              "options": {
+                "maxLines": 124
               }
             }
           }
@@ -165,6 +356,35 @@
                 "maxLines": 563
               }
             }
+          },
+          "style": {
+            "noExcessiveLinesPerFile": {
+              "level": "error",
+              "options": {
+                "maxLines": 712
+              }
+            },
+            "noMagicNumbers": "warn"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/layout/grid/shared.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noMagicNumbers": "warn"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/layout/grid/solve.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noMagicNumbers": "warn"
           }
         }
       }
@@ -180,6 +400,15 @@
                 "maxLines": 214
               }
             }
+          },
+          "style": {
+            "noExcessiveLinesPerFile": {
+              "level": "error",
+              "options": {
+                "maxLines": 621
+              }
+            },
+            "noMagicNumbers": "warn"
           }
         }
       }
@@ -195,6 +424,25 @@
                 "maxLines": 467
               }
             }
+          },
+          "style": {
+            "noExcessiveLinesPerFile": {
+              "level": "error",
+              "options": {
+                "maxLines": 772
+              }
+            },
+            "noMagicNumbers": "warn"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/layout/route/assemble.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noMagicNumbers": "warn"
           }
         }
       }
@@ -210,6 +458,243 @@
                 "maxLines": 225
               }
             }
+          },
+          "style": {
+            "noMagicNumbers": "warn"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/layout/route/choose.ts"],
+      "linter": {
+        "rules": {
+          "complexity": {
+            "noExcessiveLinesPerFunction": {
+              "level": "error",
+              "options": {
+                "maxLines": 129
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/layout/route/gaps.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noMagicNumbers": "warn"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/layout/route/sides.ts"],
+      "linter": {
+        "rules": {
+          "complexity": {
+            "noExcessiveLinesPerFunction": {
+              "level": "error",
+              "options": {
+                "maxLines": 133
+              }
+            }
+          },
+          "style": {
+            "noMagicNumbers": "warn"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/layout/route/util.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noMagicNumbers": "warn"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/layout/seat/badge.ts"],
+      "linter": {
+        "rules": {
+          "complexity": {
+            "noExcessiveLinesPerFunction": {
+              "level": "error",
+              "options": {
+                "maxLines": 126
+              }
+            }
+          },
+          "style": {
+            "noMagicNumbers": "warn"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/layout/seat/legend.ts"],
+      "linter": {
+        "rules": {
+          "complexity": {
+            "noExcessiveLinesPerFunction": {
+              "level": "error",
+              "options": {
+                "maxLines": 147
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/layout/seat/note.ts"],
+      "linter": {
+        "rules": {
+          "complexity": {
+            "noExcessiveLinesPerFunction": {
+              "level": "error",
+              "options": {
+                "maxLines": 136
+              }
+            }
+          },
+          "style": {
+            "noMagicNumbers": "warn"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/layout/seat/text.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noMagicNumbers": "warn"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/layout/side.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noMagicNumbers": "warn"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/layout/size.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noMagicNumbers": "warn"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/layout/stats.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noMagicNumbers": "warn"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/layout/steer.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noMagicNumbers": "warn"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/layout/text.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noMagicNumbers": "warn"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/model/apply/group.ts"],
+      "linter": {
+        "rules": {
+          "complexity": {
+            "noExcessiveLinesPerFunction": {
+              "level": "error",
+              "options": {
+                "maxLines": 111
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/model/apply/index.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noMagicNumbers": "warn"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/model/apply/legend.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noMagicNumbers": "warn"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/model/apply/node.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noExcessiveLinesPerFile": {
+              "level": "error",
+              "options": {
+                "maxLines": 662
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/model/apply/style.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noMagicNumbers": "warn"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/model/apply/type.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noMagicNumbers": "warn"
           }
         }
       }
@@ -225,6 +710,172 @@
                 "maxLines": 197
               }
             }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/model/file/read.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noMagicNumbers": "warn"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/model/issues.ts"],
+      "linter": {
+        "rules": {
+          "complexity": {
+            "noExcessiveLinesPerFunction": {
+              "level": "error",
+              "options": {
+                "maxLines": 103
+              }
+            }
+          },
+          "style": {
+            "noMagicNumbers": "warn"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/model/objects/edge.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noMagicNumbers": "warn"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/model/objects/legend.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noMagicNumbers": "warn"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/model/objects/style.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noMagicNumbers": "warn"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/render/edge.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noMagicNumbers": "warn"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/render/group.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noMagicNumbers": "warn"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/render/mark.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noMagicNumbers": "warn"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/text/measurer.ts"],
+      "linter": {
+        "rules": {
+          "complexity": {
+            "noExcessiveLinesPerFunction": {
+              "level": "error",
+              "options": {
+                "maxLines": 128
+              }
+            }
+          },
+          "style": {
+            "noMagicNumbers": "warn"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/text/stub.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noMagicNumbers": "warn"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/theme/geometry.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noMagicNumbers": "warn"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/theme/shapes/cylinder.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noMagicNumbers": "warn"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/theme/shapes/draw.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noMagicNumbers": "warn"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/theme/shapes/ring.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noMagicNumbers": "warn"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/theme/stylesheet.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noMagicNumbers": "warn"
           }
         }
       }
