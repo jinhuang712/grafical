@@ -94,7 +94,8 @@ agent ──────command───────> command line ──records
 - [CLI.md](CLI.md): every command, what it prints and how it fails.
 - [plan/GOALS.md](plan/GOALS.md): the checks that say whether it works.
 - [plan/ROADMAP.md](plan/ROADMAP.md): what is done and what comes next.
-- [plan/TODO.md](plan/TODO.md): the open items with no checkpoint yet.
+- [plan/ISSUES.md](plan/ISSUES.md): the agreed work that adds no feature, such as a fix or a refactor.
+- [plan/TODO.md](plan/TODO.md): the questions and ideas nobody has agreed to yet.
 - [specs/ARCHITECTURE.md](specs/ARCHITECTURE.md): the parts and how they connect.
   - [specs/model.md](specs/model.md): the model.
   - [specs/grafical-file.md](specs/grafical-file.md): the .grafical file.

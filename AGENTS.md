@@ -6,7 +6,7 @@ What an agent must know before it acts in this repository. Every window loads th
 
 ## Where to learn the project
 
-Read these documents in full and in this order, then scan `plan/TODO.md`:
+Read these documents in full and in this order, then scan `plan/ISSUES.md` and `plan/TODO.md`:
 
 1. [PROPOSAL.md](PROPOSAL.md)
 2. [PHILOSOPHY.md](PHILOSOPHY.md)
@@ -24,8 +24,8 @@ Read these documents in full and in this order, then scan `plan/TODO.md`:
 | `features/` | one file per feature group |
 | `specs/` | how each part works |
 | `specs/decisions/` | the forks taken |
-| `plan/` | the goals · the roadmap · the open items |
-| `plan/evidence/` | the files that open items point to |
+| `plan/` | the goals · the roadmap · the issues · the open items |
+| `plan/evidence/` | the files that issues and open items point to |
 | `docs/images/` | the pictures of the README |
 | `src/` | the engine with the `grafical` command at `src/cli/main.ts` |
 | `bench/` | the benchmark harness |
@@ -42,7 +42,7 @@ These are the `what-we-build` skill's rules for the work, copied so that they re
 
 - [YES]   follow these rules strictly unless the owner rejects one.
 - [YES]   read every doc you work on in full.
-- [YES]   scan `TODO.md`, `ROADMAP.md` and `GOALS.md` to see where things stand.
+- [YES]   scan these to see where things stand: `ROADMAP.md` · `ISSUES.md` · `TODO.md` · `GOALS.md`.
 - [NO]    give a doc to a subagent to read or write.
 - [NO]    a script or a search in place of reading a doc in full.
 - [NO]    check the goals for a small change.
@@ -69,16 +69,20 @@ What just happened?
 │   ├── FEATURES ········· what it does
 │   ├── ROADMAP ·········· when it comes
 │   └── GOALS ············ the effect it must have
+├── Other work was agreed
+│   ├── ISSUES ··········· what it is and why
+│   └── ROADMAP ·········· when it comes
 ├── A change was done
 │   ├── CHANGELOG ········ what shipped
 │   ├── FEATURES ········· its status
 │   ├── ROADMAP ·········· its progress
+│   ├── ISSUES ··········· without the issue it did
 │   ├── specs/ ··········· how the part works now
 │   ├── ARCHITECTURE ····· how the parts fit now
 │   ├── CLI ·············· how it is called now
 │   └── README, INSTALL ·· how it is used now
 ├── A decision was made ····· decisions/
-├── Something stayed open ··· TODO
+├── A question stayed open ·· TODO
 ├── A todo was done ········· delete it from TODO
 ├── A number moved ·········· GOALS
 ├── A commitment changed ···· DESIGNS
@@ -129,7 +133,8 @@ What just happened?
 - Every document that mentions what changed was read in full, and what went stale or serves nothing was cut.
   - The change grows as large as that takes.
 - A document changes in the same change as the fact it holds, with the changelog and the feature's status.
-- Something that cannot be done now is in the open items, and an open item that is done is deleted in the same change.
+- Work that cannot be done now is an issue in a checkpoint, and a question that stays open is an open item.
+  - An issue or an open item that is done is deleted in the same change.
 - What is out of date goes at once in documents and code alike, and no old form stays for compatibility before the first release.
 - The report states what changed with the command output that proves it.
   - "The code looks right" is not proof.

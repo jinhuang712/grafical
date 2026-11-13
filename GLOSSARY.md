@@ -137,6 +137,9 @@ The words `grafical` uses, one name for each thing. Each entry gives the meaning
   - Lost name: *reverse*.
 - **Urgency:** how much a feature not yet built changes the quality of a picture: urgent · normal · not urgent.
 - **Big matter:** a body of better-to-have work that feels whole when it is done, such as layout.
+- **Issue:** a piece of agreed work that adds no feature, such as a fix or a refactor.
+  - It has an ID such as `I1` and a place in a checkpoint of the roadmap.
+  - Not the same as a schema's issue in the code, which `grafical` reports as an `ERROR`.
 
 ## The benchmarks
 
