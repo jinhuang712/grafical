@@ -4,7 +4,17 @@
 
 ### [P2][DISCUSSION] How the help, the guides and what comes next fit together
 
-- description: The owner asked on 2026-11-13 to study the help, the guides and what comes next as one module, since each guides an agent in its own way.
+- description: The owner asked on 2026-11-13 to study the help, the guides and what comes next together as one module, since each guides an agent in its own way.
+  - The owner wants what comes next to become a formal module of its own, since it needs to be reworked.
+    - Proposed: a group of its own in FEATURES with F7.3: What comes next in it · a sub-checkpoint of its own for the rework · a spec once it is built.
+    - Proposed for it: the end of every answer · the `next` of a refusal's and a warning's block, while the `likely` and `near` of a wrong word stay with refusals.
+    - Its name stays What comes next, and the owner calls it advice in talk.
+  - A first draft of what each does, not yet agreed:
+    - The help answers how to say a thing and what a flag does, and every agent reads a page the first time it uses a command.
+    - A guide answers what a good picture means and how a kind can be drawn, and only an agent that wants it reads it.
+    - What comes next answers where an agent can go from here, and every agent reads it at every step.
+    - Proposed from it: the more often a thing is read, the shorter and the more factual it is.
+  - Proposed steps of the talk: what each does · what each holds and leaves out · how they point to each other · how to tell they work · the features and issues it plans.
   - The help is the tool's reference, which an agent looks up.
   - A guide is guidance on a good picture and on each kind of diagram, which an agent reads when it wants.
   - What comes next ends every answer, so every agent meets it at every step.
@@ -29,6 +39,7 @@
 - created: 2026-11-13
 - status: OPEN
 - found: the owner, talking through the help's example, 2026-11-13.
+- next: agree what each does, then what each holds.
 
 ### [P2][DISCUSSION] How the model's screening works
 
