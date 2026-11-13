@@ -109,7 +109,6 @@
   - A review by another window at the end of each checkpoint.
   - The raw records of the rounds kept somewhere private: `bench/runs/` holds 477 MB and 49 reflections that git does not track.
   - Doors for people outside: a gallery in the README · a preview on npm · a public site · templates for issues · SECURITY.md · a code of conduct.
-  - The speed goal as a command's time with its start, and layouts a second in a process that stays up.
   - A picture of a change, moved ahead of CP10.9: Magical.
   - Small labels on cards: the owner missed them on 2026-11-12, and FEATURES rules out ports and tags under *Not planned*.
   - Three kinds of fraction: a label's place takes any value from 0 to 1, and `--bend-at` and offsets take three.
@@ -251,6 +250,7 @@
   - A CPU profile of that layout puts 79% of its time in `src/layout/gutter.ts`, where each label weighs its seats in a gutter.
   - A layout without text is no faster: 36.6 ms against 37.1 ms on that diagram.
   - A review of 2026-11-12 offered one more way: keep the last write's warnings in a cache under the file's hash, outside the file.
+  - The same review proposed a looser target for one operation, with two goals in its place: a command's time with its start · layouts a second in a process that stays up.
 - created: 2026-11-10
 - updated: 2026-11-12
 - status: HALT
