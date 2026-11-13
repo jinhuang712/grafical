@@ -110,15 +110,17 @@
 - status: OPEN
 - found: moving report/ into the documents, 2026-11-13.
 
-### [P2][DISCUSSION] Three tasks of the roadmap that break the skill's rules
+### [P2][DISCUSSION] Tasks of the roadmap that break the skill's rules
 
 - description: Each needs the owner to say which side moves.
   - CP10.5: Other outputs schedules "An HTML export" and "An SVG a model can tune", and FEATURES holds no feature for either.
   - CP5.3: Steering an edge schedules "A curve end to end", and FEATURES holds no feature for it.
   - CP5.4: Rearranging in one command holds "How freely an agent adjusts a picture", a question still open, which the ROADMAP guide sends to TODO.
+  - CP5.4: Rearranging in one command holds "What a move needs", a question still open while moving and trying a move are built.
+  - CP6.1: Looks schedules "Every look in a style", and FEATURES holds no feature for it.
 - created: 2026-11-13
 - status: OPEN
-- found: moving the roadmap's work into plan/ISSUES.md, 2026-11-13.
+- found: moving the roadmap's work into plan/ISSUES.md on 2026-11-13, and two more on cutting build steps from it the same day.
 
 ### [P2][DISCUSSION] Whether `compact` sets no margin on a node
 

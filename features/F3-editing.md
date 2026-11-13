@@ -113,6 +113,8 @@ An object the agent gives no ID takes one the engine makes, so the agent names o
 - `--set` without `--id` makes a new object each time, and the answer gives its ID.
 - No two objects share an ID, and an ID the agent gives that the engine already made is refused as `duplicate-id`.
 - The blocks of marks · edges' labels · orders take their IDs this way too, so no node can take one of them.
+  - Today the engine names them such as `api-top-left` · `x-z-label` · `a-order`, and `node --set a-order` is written beside such a block while `check` answers `OK`.
+- How the engine makes an ID and how a mark is named on the command line are not designed yet.
 
 - **Why:** [141. An object takes the agent's ID and otherwise one the engine makes](../specs/decisions/141-an-object-takes-the-agent-s-id-and-otherwise-one-the-engine-makes.md)
 

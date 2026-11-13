@@ -107,26 +107,13 @@ Issues
 
 - type: refactor
 - why: An attribute of an object is written once in a table of its sort, and its type · its schema · its file form · its flag come from the table, as decision 139 "An attribute is declared once, and its order is its block's" says.
-  - It comes ahead of the hues, since they change what every color attribute takes.
   - A new sort of object took about six files of its own and a line in about ten lists, and the alignment of a label stood in 19 files of `src/`.
-  - `src/model/attribute.ts` holds the tables, and thirteen sorts are done: a style · the diagram · a column · a note · a type · a text · a mark · a wall · a lane · a group · a layer · an edge · a node.
-  - A style's outputs are the same bytes as before, and the diagram's come in the order of its block wherever they are told.
-  - Two sorts are still to follow: a label · the legend.
-  - What a command does · the difference as commands · a flag's help · `show` still write each attribute out.
-    - They differ by attribute: a difference resets `lines` with `square`, `sizing` with `auto` and the legend's run with `-`.
-  - Still written out on purpose, each for a reason:
-    - The diagram's format and its title, which head the block.
-    - A node's group and its steps from another node, since the steps sit between the group and the size and only a node placed by steps holds them.
-    - A group's, an edge's and a node's type, since the file holds one `type` line that the model keeps as a kind and a type.
-    - A mark's default shape `rounded` and default size `m`, which the file never writes, and a picture's size, written without quotes where a text mark's is quoted.
-    - An attribute that lives in a label's block, such as a column's heading and its place.
-  - The same table would also give the tables of CLI.md and of the file's spec.
-  - Once every sort is in a table, the helpers of `src/model/objects/style.ts` such as `ownFields` · `copyOwn` · `takeOwn` may have no caller left and go; on 2026-11-13 each still has one caller outside the file.
+  - On 2026-11-13 a label and the legend have no table yet.
+  - What a command does · the difference as commands · a flag's help · `show` still write each attribute out, and they differ by attribute.
+    - A difference resets `lines` with `square`, `sizing` with `auto` and the legend's run with `-`.
+  - The help's list of flags and the line of `show` follow the block's order too, as the owner said on 2026-11-12.
   - Related: decision 133 "One file for each sort of object in every part of the code".
 - found: a review of the code, 2026-11-11 to 2026-11-12
-- next:
-  - The other sorts follow one by one: first the table with every output the same, then one order and one word for a default, which the owner sees as a list.
-  - The help's list of flags and the line of `show` follow the block's order too, as the owner said on 2026-11-12, once the table gives them.
 
 ## I4: Count a round's commands
 
@@ -167,16 +154,14 @@ Issues
   - Asking for 8 px everywhere made 421 of 500 fuzz diagrams 5.5% taller and the dispatch fixture 2 crossings worse.
   - Asking for 8 px only where a label finds room left the dispatch fixture 4 crossings worse.
   - An empty layer between the two layers only lengthened the edges.
-  - Neither try was landed.
+  - Neither try was landed, and nobody looked again since labels came to sit on their edges.
   - Related: decision 066 "An edge's label sits on its edge".
 - touches: [F2.7.3: Labels on edges](../features/F2-layout.md#f273-labels-on-edges)
-- next: look again now that labels sit on their edges
 
 ## I9: Seven labels off their edges
 
 - type: fix
 - why: 7 of the 54 labels of the fixtures stay off their edges.
-  - Classifying the seven costs nothing and comes before any change to the router.
   - The count was not taken again on 2026-11-13, since no command counts it.
 - touches: [F2.7.3: Labels on edges](../features/F2-layout.md#f273-labels-on-edges)
 
@@ -188,7 +173,6 @@ Issues
   - A seat on a run keeps 8 px from each corner today.
   - On 2026-11-13 the label still takes most of its run.
 - touches: [F2.7.3: Labels on edges](../features/F2-layout.md#f273-labels-on-edges)
-- next: try a larger clearance, and a label with a fill now that labels mark styles
 
 ## I11: A hidden arrowhead
 
@@ -203,7 +187,7 @@ Issues
 ## I12: A diamond's slanted edges
 
 - type: fix
-- why: An edge meets a diamond only at a corner, measured with `pnpm bench diff` before it lands.
+- why: An edge meets a diamond only at a corner.
 - touches: [F1.1.1: Types and shapes](../features/F1-elements.md#f111-types-and-shapes)
 
 ## I13: Badges off a lane's side
@@ -232,13 +216,11 @@ Issues
 ## I16: Even ports
 
 - type: fix
-- why: One port sits at the middle of a side and k ports at its k+1 even shares, and a try is parked on the branch `wt-centred-ports`.
-  - The parked try of 2026-11-09 stands on a commit that main no longer holds, so it moves onto main before it goes on.
-  - The owner kept it in CP5.2: Clean edges and labels on 2026-11-11, after CP2: Drawing more ends.
+- why: One port sits at the middle of a side and k ports at its k+1 even shares.
   - The owner saw arrowheads far from the middle of a side and several on one side spread unevenly, on the dispatch fixture.
   - The code spreads ports evenly first and then pulls each toward the x its edge wants.
   - The features say "spread evenly" today.
-  - On 2026-11-13 the branch `wt-centred-ports` still stands apart from `main`.
+- branch: `wt-centred-ports`, a try of 2026-11-09 on a commit that `main` no longer holds, still apart from `main` on 2026-11-13
 - touches: [F2.7: How edges are drawn](../features/F2-layout.md#f27-how-edges-are-drawn)
 
 ## I17: The canvas grows for every route
@@ -280,7 +262,6 @@ Issues
 - type: fix
 - why: `tree` and `pyramid` read wrong because the grid packs nodes to the left.
   - The cases draw well by their counts and read wrong.
-  - This is placement and not routing, so the cases may need a class and a number of their own.
   - An offset moves one node at a time, which is much work for a whole pyramid.
 - evidence: [pyramid-hand-drawing.png](evidence/pyramid-hand-drawing.png), the one drawing the owner judged good on 2026-11-11 and the target
 - touches: [F2.1: Placing every node](../features/F2-layout.md#f21-placing-every-node)
@@ -292,7 +273,6 @@ Issues
   - It says `kind` where the command line says type, in two senses: the shape a type draws and the type itself.
   - It says `slot` for a seat, while on the command line a slot is only the place of a mark on a node.
   - It says `theme` for the look a stylesheet gives.
-  - Left from CP2.9: Clean up, since it reaches many files and is safer once they are small.
   - On 2026-11-13 `src/` says `kind` 417 times, `slot` 202 times and `theme` 153 times.
   - The owner added `slot` and `theme` to it on 2026-11-13.
 
@@ -300,7 +280,6 @@ Issues
 
 - type: refactor
 - why: Each stage hands the next all it holds, so a value one stage writes late can go stale in the next.
-  - Left from CP2.9: Clean up, where the stages were split.
   - The owner asked for it on 2026-11-12 ahead of the layout's open work, since it stands in the way of every fix there.
   - The column grid's builder, which shares the same state through its closures, has an issue of its own: I64: The column grid's builder in parts.
 
@@ -321,7 +300,6 @@ Issues
 - why: A file's `<diagram>` block opens with `format: 1`, the version of the file's form, which lets a `grafical` refuse a file written by a newer one.
   - The owner could not tell from the name what it is, on 2026-11-12.
   - The model holds the same number as `grafical`, a second name for one thing.
-  - The owner put its new name here on 2026-11-12, since nothing needs it before the release.
   - Related: decision 069 "One name for each thing, and a name says what it is".
 - found: the owner reading how the diagram's attributes are declared, 2026-11-12
 - touches: [F6.1.1: The object model](../features/F6-output.md#f611-the-object-model)
@@ -334,12 +312,9 @@ Issues
   - In the file a node names its layer, an order is a block of its own and so is an edge's label.
   - In memory a node sits in its layer's list, a node placed by steps sits in a second list and an edge carries its label in five fields.
   - So reading a file builds the nested object back and writing takes it apart, with code for each sort of object.
-  - A table of objects by ID with the order of each region would be the file's form, and the nodes of each layer a view of it.
-  - Blocks that never move need it, since the model keeps each layer's nodes as a list.
   - Related: decision 085 "A diagram is objects with attributes and relations".
 - found: a review of the code, 2026-11-11 to 2026-11-12
 - touches: [F6.1.1: The object model](../features/F6-output.md#f611-the-object-model)
-- next: take it up once One declaration for each attribute ends, since that work keeps every output the same
 
 ## I26: Blocks that never move
 
@@ -348,7 +323,6 @@ Issues
   - The owner chose it on 2026-11-12 over blocks sorted by ID, since appending needs no rule of order.
   - The blocks of nodes and of layers follow their places today: moving one node to another layer changes 14 lines, where 2 state the move.
   - An edge's block stays when its ends change.
-  - The model holds each layer's nodes as a list, so it has to keep the order their blocks were made in.
   - Lanes and columns were not tried.
   - Related: decision 086 "The file is blocks of attributes, and a reference carries @".
 - touches: [F6.1.1: The object model](../features/F6-output.md#f611-the-object-model)
@@ -405,7 +379,6 @@ Issues
 
 - type: fix
 - why: An agent reported it once on 2026-11-09, and it was not reproduced.
-- next: render that run's diagram again and time it
 
 ## I34: Choose the reference pictures
 
@@ -558,7 +531,6 @@ Issues
   - In that spike offsets down ran edges through nodes.
   - Related: decision 005 "Our own gap router".
 - touches: [F2.5.1: Offsets](../features/F2-layout.md#f251-offsets)
-- next: once rearranging is built, list what each planned capability still needs of the space
 
 ## I59: Layer labels the help's example never draws
 
@@ -569,7 +541,6 @@ Issues
   - On 2026-11-13 the example still labels `row-callers` · `row-entry` · `row-core` · `row-store`.
 - found: a review of the command line, 2026-11-11
 - touches: [F7.1: Help](../features/F7-help.md#f71-help)
-- next: the example names its layers and gives none a label, or draws them
 
 ## I60: One name for a node's text
 
@@ -578,6 +549,7 @@ Issues
   - Decision 069 "One name for each thing, and a name says what it is" asks for one.
   - The file form is fixed at the first release, so the name is settled before it.
   - On 2026-11-13 `node --set x --label X` writes `text: "X"`.
+  - The help calls the text of `--label` its name in four flags, and the refusal `unknown-type` calls a type's ID its name.
 - found: a review of the file form, 2026-11-11
 - touches: [F6.1.1: The object model](../features/F6-output.md#f611-the-object-model)
 - next: the owner picks the one name
@@ -587,11 +559,9 @@ Issues
 - type: fix
 - why: `ARROW_MAX` in `src/theme/paint.ts` stops an arrowhead at 12 px long, so every edge from about 3.1 px to 8 px wide takes the same head of 12 by 11.
   - Since the larger arrowheads of 2026-11-12 a thick edge's head is 11 by 10, so a heavy edge of 4 px gets 1 px more.
-  - `test/theme/weights.test.ts` holds the 12.
   - Related: decision 026 "Edge weights".
 - found: making the default arrowheads larger, 2026-11-12
 - touches: [F1.2.3: Weight](../features/F1-elements.md#f123-weight)
-- next: a new cap changes every picture with a heavy edge, so it goes through `pnpm bench diff`
 
 ## I62: A node placed by steps vanishes on a text's cell
 
@@ -606,7 +576,6 @@ Issues
   - [F2.5: Steps from another node](../features/F2-layout.md#f25-steps-from-another-node)
   - [F1.4: Texts](../features/F1-elements.md#f14-texts)
   - [3. The engine never chooses for the agent](../DESIGNS.md#3-the-engine-never-chooses-for-the-agent)
-- next: a test that fails on the four writes, then the fix
 
 ## I63: The operations of the model load one another
 
@@ -616,7 +585,6 @@ Issues
   - A cycle inside the model made it fail as it loaded on 2026-11-11, as decision 133 "One file for each sort of object in every part of the code" records.
   - A script over the imports of `src/` on 2026-11-13 found this cycle and one in the router, and none between the parts.
 - found: looking into how the model asks the layout, 2026-11-13
-- next: take it up while I3: One declaration for each attribute changes these files
 
 ## I64: The column grid's builder in parts
 
@@ -625,11 +593,8 @@ Issues
   - It holds 24 closures that share about 18 arrays read by index, and it casts 95 times with `as`.
   - It does two jobs: it gives every node its column, and it finds the model's errors of alignments · groups · steps.
   - No test calls it on its own, and the tests of the layout and the fuzz test reach it.
-  - The arrays become one array of objects, as the review of 2026-11-12 asked, and moved here from I22: One context for the layout's stages on 2026-11-13.
-  - A clean-up changes no picture, so `pnpm bench diff` shows none changed.
 - found: a review of the code, 2026-11-12, measured again on 2026-11-13
 - touches: [F2.1: Placing every node](../features/F2-layout.md#f21-placing-every-node)
-- next: first the arrays as objects, then the errors apart from the columns
 
 ## I65: Where nodes land is found once for each write
 
@@ -641,7 +606,6 @@ Issues
   - I62: A node placed by steps vanishes on a text's cell is one result of places found in two ways.
   - With the places found once, the model reads them and calls no layout of its own, as a review of 2026-11-12 asked.
 - found: looking into how the model asks the layout, 2026-11-13
-- next: take it up once I64: The column grid's builder in parts ends
 
 ## I66: The router's steps load one another
 
@@ -649,7 +613,6 @@ Issues
 - why: Six files of `src/layout/route/` import one another at run time: `assign` · `choose` · `gaps` · `plan` · `tracks` · `visits`.
   - Each of them reaches the other five again through the files it imports.
 - found: a script over the imports of `src/`, 2026-11-13
-- next: take it up with I22: One context for the layout's stages
 
 ## I68: An issue for the alarms of each part of the code
 
@@ -658,4 +621,3 @@ Issues
   - `test/code/alarms.txt` lists them since 2026-11-13: 27 functions over 100 lines · 7 files over 500 lines · 52 files with bare numbers.
   - An issue that already covers an alarm takes it, such as I64: The column grid's builder in parts.
 - found: the owner, 2026-11-13
-- next: group the records of `test/code/alarms.txt` by part, and give each part its issue

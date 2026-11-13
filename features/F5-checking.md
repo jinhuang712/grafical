@@ -63,6 +63,8 @@ The agent's view of a diagram, in place of reading the file.
 - Each look with where it comes from: the object · a style · `like` · its type · the stylesheet.
 - How it is drawn, as its record under `--drawn`.
 - The warnings and defects that name it.
+- Today a style cannot be shown, and `show warm` is refused as `unknown-command`.
+- How the answer reads is not designed yet.
 
 - **Why:** [117. `show` gives what the picture shows and never the engine's inside](../specs/decisions/117-show-gives-what-the-picture-shows-and-never-the-engine-s-inside.md)
 
@@ -191,6 +193,7 @@ A warning for each fault the owner's eye finds in a picture and a measure can st
   - too few labels
   - edges that are only straight or bent
 - A fault gets a warning only where a measure can state it, since a warning judges nothing.
+- The owner chose on 2026-11-12 that a warning comes before any guide, since the agent can already give a busy node room with a style or its margins.
 - A warning that sounds on a picture with nothing to mend is not kept.
 - Which measure states each fault is not designed yet.
 

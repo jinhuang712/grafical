@@ -865,12 +865,8 @@ The default stylesheet draws a picture worth keeping from facts alone. The owner
   - A sideways label first came to keep clear of the real heads, and a label now makes way for a step badge with no other place, so that the larger heads bring no defect.
   - `bench diff` changed 0 of 20 fixtures and 89 of 2000 fuzz seeds: bends +8 · crossings -11 · width +360 px · height +224 px over all of them, and the defects are the same.
 - ⬜ Colors by hue: Every color attribute takes `#red` · `#amber` · `#green` · `#blue` · `#purple` · `#gray`, which each built-in stylesheet draws to read on its own ground.
-  - The attribute picks the shade: a fill the soft one · a border the middle one · a text or a line the strong one.
-  - The owner kept the values on 2026-11-12 from a sheet of the six hues on `default` · `dark` · `print`, after a stronger `#gray`.
-  - `print` keeps the hues in color with stronger borders.
-  - Evidence: `plan/evidence/hue-values.txt` holds the 18 values of each stylesheet, and `plan/evidence/hues.png` draws them.
-  - Next: build `#hue` once One declaration for each attribute ends, with one check for every color in place of the three of today.
-  - Related: decision 110 "Built-in hues are color values, and each stylesheet draws them its own way".
+  - The owner kept the values on 2026-11-12: `plan/evidence/hue-values.txt` holds the 18 of each stylesheet, and `plan/evidence/hues.png` draws them.
+  - It waits on [I3: One declaration for each attribute](ISSUES.md#i3-one-declaration-for-each-attribute), since the hues change what every color attribute takes.
 - ⬜ `compact` gives a node more room: [I2: `compact` gives a node more room](ISSUES.md#i2-compact-gives-a-node-more-room)
 - ⬜ A heavy arrowhead hardly larger than a thick one: [I61: A heavy arrowhead hardly larger than a thick one](ISSUES.md#i61-a-heavy-arrowhead-hardly-larger-than-a-thick-one)
 
@@ -962,16 +958,7 @@ An agent knows its picture from `show` and checks it against the list in `grafic
 **Tasks:**
 
 - ⬜ Warnings for the faults a reader meets: A warning states each of the nine faults of 2026-11-12 that a measure can state.
-  - The owner chose warnings as the first way an agent comes to a good composition, before the guides.
-  - The agent can already give a busy node room with a style it marks or with its margins, as the owner held on 2026-11-12.
-  - Which measure states each fault is not designed, and some may have none.
-  - Next: a candidate measure for each fault, tried on the owner's reference pictures once they are chosen.
 - ⬜ Everything in show: `show <id>` takes any object and gives what the picture shows of it and as much of the file as it can.
-  - Its place · what it touches · each look with its source · its drawn record · the problems that name it.
-  - The owner set on 2026-11-11 that `show` gives no coordinate and nothing of the engine's inner workings.
-  - A style cannot be shown today, and `show warm` is refused as `unknown-command`.
-  - Next: compare two or three forms of the answer on a real picture before building.
-  - Related: decision 117 "`show` gives what the picture shows and never the engine's inside" · decision 089 "An object names the styles it uses".
 - ⬜ A check before stopping: `grafical guide composition` holds the list, and the entry page points to it as the last step.
 - ⬜ Layer labels the help's example never draws: [I59: Layer labels the help's example never draws](ISSUES.md#i59-layer-labels-the-helps-example-never-draws)
 
@@ -1179,7 +1166,6 @@ The agent fixes a picture by placing nodes, so a move costs one command and show
   - Placement alone took `same-layer-pair` · `swapped-pair` · `crowded-gutter` · `ladder` to no crossing with no change to the router.
   - A Haiku session spent its fixes on the order of a layer and could not state the whole order at once.
   - Swap · spacing · order take many nodes in one command and never pair by pair.
-  - Next: redraw `pair-both-ways` · `ladder` · `two-layers-skip` with `grafical`'s own commands, and draw as a target only what the commands cannot reach.
   - The owner judged on 2026-11-11 that the earlier drawings of these cases by the engine and by hand all read badly.
   - Evidence: `plan/evidence/ladder-options.png` · `plan/evidence/two-layers-skip-outside.png`.
   - Related: decision 033 "The agent states every order".
@@ -1194,12 +1180,8 @@ The agent fixes a picture by placing nodes, so a move costs one command and show
   - Related: decision 136 "A picture's floor and ceiling come before its cost".
 - ⬜ A parent off the middle of its children: [I20: A parent off the middle of its children](ISSUES.md#i20-a-parent-off-the-middle-of-its-children)
 - ⬜ Offsets: A node sits a fraction of a cell off the grid, as a placement relative to its cell.
-  - Moved from CP10.8: Off the grid on 2026-11-11.
-  - A spike on 2026-11-07 drew offsets across with no defect, and offsets down ran edges through nodes.
   - Offsets down wait for the router of CP10.8: Off the grid.
 - ⬜ Moving a group across layers: A group goes up or down some layers in one command.
-  - A group that spans two layers takes two commands today, the lower layer first.
-  - The owner made it a feature on 2026-11-12, since a whole part is to move in one step.
   - Next: the owner designs how the command reads.
 
 **Delivers:**
@@ -1283,24 +1265,11 @@ Every object and every label takes a look of its own.
 - ⬜ Looks for every label: The label of a node · a group · a lane marks a style as an edge's label does.
 - ⬜ Every look in a style: `<style>` holds fill · border · border-width · color · weight, and grows to every look `grafical` draws.
 - ⬜ Badge looks: A step's badge becomes an object of its own that follows its line's color and width.
-  - By default a solid pill in the line's color.
-  - `badge --set` changes its shape, hollow and colors.
-  - The number sits optically centred, and tabular figures cannot do it since resvg ignores them.
-  - A badge of two digits is wider, so the label beside it makes room.
-  - A mark's `square` and `rounded` become `box` and `round`.
-  - A mark's `--bg` and `--fg` become `--fill` and `--color`, as the owner chose on 2026-11-12.
-  - A mark's colors take `#rrggbb` or a hue such as `#green` as every object's do, and the names `red` · `amber` · `green` · `blue` · `purple` · `gray` · `dark` go, as the owner chose the same day.
-  - The colored back of a text mark is called a plate in the help as in the documents.
-  - Related: decision 039 "Step badges ride the edge" · decision 111 "An attribute means the same on every object it fits".
+  - A mark's shapes and colors take the badge's words in the same change, as the planned flags of `mark` in CLI.md say.
+  - Today the help has no word for the colored back of a text mark, which the documents call a plate.
 - ⬜ Looks of a legend entry: A legend entry takes a fill, a border and a color of its own.
-  - The file holds one block for each entry.
-  - The owner found the samples about right on 2026-11-11 and asked that one can be tuned, such as the pale frame of a boundary.
-  - A sample draws only what its entry explains, so an entry's own look is how an agent makes it match what is drawn.
-  - Related: decision 125 "A legend is a grid beside the title unless the agent states otherwise".
 - ⬜ Marks on a group: A group carries a small mark as a node does.
 - ⬜ A diagram with no title: A diagram may leave its title out, as the owner said on 2026-11-12.
-  - Today a file must hold a title, and `diagram --set` makes a file only with `--title`.
-  - What stands at the top then, where the legend sits and which command makes the file are designed first, and the design goes to the owner.
 
 **Delivers:**
 
@@ -1428,14 +1397,6 @@ The file form gets its last improvements before the first release, since after i
 - ⬜ Blocks that never move: [I26: Blocks that never move](ISSUES.md#i26-blocks-that-never-move)
 - ⬜ No default type in the file: [I27: No default type in the file](ISSUES.md#i27-no-default-type-in-the-file)
 - ⬜ IDs from the engine: An object takes the ID the agent gives with `--id` and otherwise one the engine makes, and no two objects share an ID.
-  - The owner chose it on 2026-11-12, so that one rule covers every object.
-  - `--set` with `--id` makes or changes that object, and running it twice changes nothing.
-  - `--set` without `--id` makes a new object each time, and the answer gives its ID.
-  - The engine makes the IDs of the blocks of marks · edges' labels · orders today: `api-top-left` · `x-z-label` · `a-order`.
-    - A node may take the same ID: `node --set api-top-left` and `node --set a-order` are written beside those blocks, and `check` answers `OK`.
-  - The help calls the text of `--label` its name in four flags, and the refusal `unknown-type` calls a type's ID its name.
-  - How the engine makes an ID and how a mark is named on the command line are designed first.
-  - Related: decision 141 "An object takes the agent's ID and otherwise one the engine makes".
 
 **Delivers:**
 
@@ -1873,7 +1834,6 @@ A diagram that reads left to right, and other ways to read one diagram, which bu
 - ⬜ Flow direction: Layers become columns, and every fact keeps its meaning.
   - 20 of the 49 reflections agents wrote after benchmark runs mention a picture that runs left to right (2026-11-11).
   - The owner moved it here on 2026-11-11, since it reaches nearly every part of the engine.
-  - Next: a spike measures how much of the engine assumes that layers run down.
 - ⬜ Views of one file: Several pictures of parts of one file.
 - ⬜ Folded groups: A group drawn folded into one node in a view.
 
