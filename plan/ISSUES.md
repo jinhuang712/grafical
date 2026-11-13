@@ -636,6 +636,10 @@ Issues
 - why: The sixteen points of O2: A picture reads at a glance give each point a name and a good and a bad case in words, and two readers cannot apply them the same way.
   - The owner asked on 2026-11-13 for a rubric clear enough that a model knows how to judge a picture.
   - The owner chose the same day that the rubric has two kinds of item: a yes or no, such as whether a picture has a basic error or a crowded region · a score from 0 to 2, such as how good it looks.
+  - The owner kept a first split on 2026-11-13, to be tuned when the rubric is built:
+    - Yes or no: a basic error · a crowded region · the points 1 · 2 · 11 · 13 · 14.
+    - A score: how good it looks · the points 3 · 4 · 5 · 6 · 7 · 8 · 9 · 10 · 12 · 15 · 16.
+    - The score means 0 a reader trips · 1 a reader follows with effort · 2 a reader takes it in at a glance.
   - The same points serve the owner's verdicts, the agent's check before stopping and the general guide.
   - Each point lacks a question answered by looking · where met ends and not met begins · a good and a bad picture.
   - Only point 3 has a pair of pictures today: the hand drawing and the render of `pyramid`.
