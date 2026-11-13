@@ -24,11 +24,14 @@ Issues
 │   ├── I20: A parent off the middle of its children
 │   ├── I26: Blocks that never move
 │   ├── I27: No default type in the file
-│   └── I33: A render that hung
+│   ├── I33: A render that hung
+│   ├── I59: Layer labels the help's example never draws
+│   ├── I60: One name for a node's text
+│   └── I61: A heavy arrowhead hardly larger than a thick one
 ├── refactor
 │   ├── I3: One declaration for each attribute
 │   ├── I6: One function for each sort of fact of the drawing
-│   ├── I21: Type in the code as on the command line
+│   ├── I21: The code's names as on the command line
 │   ├── I22: One context for the layout's stages
 │   ├── I23: Fewer repeated tries in the router
 │   ├── I24: A name for the form's version
@@ -276,12 +279,16 @@ Issues
 - evidence: [pyramid-hand-drawing.png](evidence/pyramid-hand-drawing.png), the one drawing the owner judged good on 2026-11-11 and the target
 - touches: [F2.1: Placing every node](../features/F2-layout.md#f21-placing-every-node)
 
-## I21: Type in the code as on the command line
+## I21: The code's names as on the command line
 
 - type: refactor
-- why: The code says `kind` where the command line says type, in two senses: the shape a type draws and the type itself.
+- why: The code keeps three names the command line and the documents lost, and a reader of the code has to translate each.
+  - It says `kind` where the command line says type, in two senses: the shape a type draws and the type itself.
+  - It says `slot` for a seat, while on the command line a slot is only the place of a mark on a node.
+  - It says `theme` for the look a stylesheet gives.
   - Left from CP2.9: Clean up, since it reaches many files and is safer once they are small.
-  - On 2026-11-13 `src/` says `kind` 417 times.
+  - On 2026-11-13 `src/` says `kind` 417 times, `slot` 202 times and `theme` 153 times.
+  - The owner added `slot` and `theme` to it on 2026-11-13.
 
 ## I22: One context for the layout's stages
 
@@ -548,3 +555,36 @@ Issues
   - Related: decision 005 "Our own gap router".
 - touches: [F2.5.1: Offsets](../features/F2-layout.md#f251-offsets)
 - next: once rearranging is built, list what each planned capability still needs of the space
+
+## I59: Layer labels the help's example never draws
+
+- type: fix
+- why: The example of `diagram --set --help` gives its four layers labels, and a layer's label is drawn only when the layer is drawn, so the example teaches labels that never show.
+  - An agent reads the help's example before it draws.
+  - A Haiku session of 2026-11-06 did not see the labels of its layers in its picture, as I32: What the first report run asked records.
+  - On 2026-11-13 the example still labels `row-callers` · `row-entry` · `row-core` · `row-store`.
+- found: a review of the command line, 2026-11-11
+- touches: [F7.1: Help](../features/F7-help.md#f71-help)
+- next: the example names its layers and gives none a label, or draws them
+
+## I60: One name for a node's text
+
+- type: fix
+- why: A node's words are `text:` in the file and `--label` on the command line, two names for one thing.
+  - Decision 069 "One name for each thing, and a name says what it is" asks for one.
+  - The file form is fixed at the first release, so the name is settled before it.
+  - On 2026-11-13 `node --set x --label X` writes `text: "X"`.
+- found: a review of the file form, 2026-11-11
+- touches: [F6.1.1: The object model](../features/F6-output.md#f611-the-object-model)
+- next: the owner picks the one name
+
+## I61: A heavy arrowhead hardly larger than a thick one
+
+- type: fix
+- why: `ARROW_MAX` in `src/theme/paint.ts` stops an arrowhead at 12 px long, so every edge from about 3.1 px to 8 px wide takes the same head of 12 by 11.
+  - Since the larger arrowheads of 2026-11-12 a thick edge's head is 11 by 10, so a heavy edge of 4 px gets 1 px more.
+  - `test/theme/weights.test.ts` holds the 12.
+  - Related: decision 026 "Edge weights".
+- found: making the default arrowheads larger, 2026-11-12
+- touches: [F1.2.3: Weight](../features/F1-elements.md#f123-weight)
+- next: a new cap changes every picture with a heavy edge, so it goes through `pnpm bench diff`

@@ -113,7 +113,8 @@ Roadmap
 │   │   ├── ⬜ Pages for the owner's verdicts
 │   │   ├── ✅ A default look that needs no tuning
 │   │   ├── ⬜ Colors by hue
-│   │   └── ⬜ `compact` gives a node more room
+│   │   ├── ⬜ `compact` gives a node more room
+│   │   └── ⬜ A heavy arrowhead hardly larger than a thick one
 │   ├── ⬜ CP3.2: More shapes — the shapes diagrams use by convention
 │   │   └── ⬜ More shapes
 │   └── 🟨 CP3.3: Clean up — the code after the default look and the shapes
@@ -123,7 +124,8 @@ Roadmap
 │   ├── ⬜ CP4.1: A check before stopping — the agent knows its picture and checks it against a list
 │   │   ├── ⬜ Warnings for the faults a reader meets
 │   │   ├── ⬜ Everything in show
-│   │   └── ⬜ A check before stopping
+│   │   ├── ⬜ A check before stopping
+│   │   └── ⬜ Layer labels the help's example never draws
 │   ├── ⬜ CP4.2: Command use — the commands agents call most, get refused on and never touch
 │   │   ├── ⬜ Count a round's commands
 │   │   └── ⬜ The first numbers
@@ -178,7 +180,7 @@ Roadmap
 │   │   └── ⬜ Moving a group across layers
 │   └── ⬜ CP5.5: Clean up — the code after the layout
 │       ├── ⬜ Keep and extend
-│       ├── ⬜ Type in the code as on the command line
+│       ├── ⬜ The code's names as on the command line
 │       ├── ⬜ One context for the layout's stages
 │       └── ⬜ Fewer repeated tries in the router
 ├── 🟨 CP6: Looks and marks — the look of every object and marks by name, better to have and normal
@@ -209,6 +211,7 @@ Roadmap
 │   ├── ⬜ CP7.3: A tuned file form — the form settled before the release
 │   │   ├── ⬜ A tuned file form
 │   │   ├── ⬜ A name for the form's version
+│   │   ├── ⬜ One name for a node's text
 │   │   ├── ⬜ The model in memory holds objects as the file does
 │   │   ├── ⬜ Blocks that never move
 │   │   ├── ⬜ No default type in the file
@@ -862,6 +865,7 @@ The default stylesheet draws a picture worth keeping from facts alone. The owner
   - Next: build `#hue` once One declaration for each attribute ends, with one check for every color in place of the three of today.
   - Related: decision 110 "Built-in hues are color values, and each stylesheet draws them its own way".
 - ⬜ `compact` gives a node more room: [I2: `compact` gives a node more room](ISSUES.md#i2-compact-gives-a-node-more-room)
+- ⬜ A heavy arrowhead hardly larger than a thick one: [I61: A heavy arrowhead hardly larger than a thick one](ISSUES.md#i61-a-heavy-arrowhead-hardly-larger-than-a-thick-one)
 
 **Delivers:**
 
@@ -869,6 +873,7 @@ The default stylesheet draws a picture worth keeping from facts alone. The owner
 - [F4.3.1: Colors by hue](../features/F4-look.md#f431-colors-by-hue)
 - [I1: Pages for the owner's verdicts](ISSUES.md#i1-pages-for-the-owners-verdicts)
 - [I2: `compact` gives a node more room](ISSUES.md#i2-compact-gives-a-node-more-room)
+- [I61: A heavy arrowhead hardly larger than a thick one](ISSUES.md#i61-a-heavy-arrowhead-hardly-larger-than-a-thick-one)
 
 **Exit criteria:**
 
@@ -953,6 +958,7 @@ An agent knows its picture from `show` and checks it against the list in `grafic
   - Next: compare two or three forms of the answer on a real picture before building.
   - Related: decision 117 "`show` gives what the picture shows and never the engine's inside" · decision 089 "An object names the styles it uses".
 - ⬜ A check before stopping: `grafical guide composition` holds the list, and the entry page points to it as the last step.
+- ⬜ Layer labels the help's example never draws: [I59: Layer labels the help's example never draws](ISSUES.md#i59-layer-labels-the-helps-example-never-draws)
 
 **Delivers:**
 
@@ -960,6 +966,7 @@ An agent knows its picture from `show` and checks it against the list in `grafic
 - [F5.3.10: The faults a reader meets](../features/F5-checking.md#f5310-the-faults-a-reader-meets)
 - [F7.2: Guides](../features/F7-help.md#f72-guides)
 - [F7.2.1: A check before stopping](../features/F7-help.md#f721-a-check-before-stopping)
+- [I59: Layer labels the help's example never draws](ISSUES.md#i59-layer-labels-the-helps-example-never-draws)
 
 **Exit criteria:** none yet.
 
@@ -1203,13 +1210,13 @@ Once the work of CP5: Layout is done, its code is made easy to keep and to exten
 **Tasks:**
 
 - ⬜ Keep and extend: Refactor what the checkpoint's work made tangled · delete what it made dead · settle what it left open.
-- ⬜ Type in the code as on the command line: [I21: Type in the code as on the command line](ISSUES.md#i21-type-in-the-code-as-on-the-command-line)
+- ⬜ The code's names as on the command line: [I21: The code's names as on the command line](ISSUES.md#i21-the-codes-names-as-on-the-command-line)
 - ⬜ One context for the layout's stages: [I22: One context for the layout's stages](ISSUES.md#i22-one-context-for-the-layouts-stages)
 - ⬜ Fewer repeated tries in the router: [I23: Fewer repeated tries in the router](ISSUES.md#i23-fewer-repeated-tries-in-the-router)
 
 **Delivers:**
 
-- [I21: Type in the code as on the command line](ISSUES.md#i21-type-in-the-code-as-on-the-command-line)
+- [I21: The code's names as on the command line](ISSUES.md#i21-the-codes-names-as-on-the-command-line)
 - [I22: One context for the layout's stages](ISSUES.md#i22-one-context-for-the-layouts-stages)
 - [I23: Fewer repeated tries in the router](ISSUES.md#i23-fewer-repeated-tries-in-the-router)
 
@@ -1395,6 +1402,7 @@ The file form gets its last improvements before the first release, since after i
 
 - ⬜ A tuned file form: What the form holds and how it reads in a diff are improved before CP9.1: The npm package publishes it.
 - ⬜ A name for the form's version: [I24: A name for the form's version](ISSUES.md#i24-a-name-for-the-forms-version)
+- ⬜ One name for a node's text: [I60: One name for a node's text](ISSUES.md#i60-one-name-for-a-nodes-text)
 - ⬜ The model in memory holds objects as the file does: [I25: The model in memory holds objects as the file does](ISSUES.md#i25-the-model-in-memory-holds-objects-as-the-file-does)
 - ⬜ Blocks that never move: [I26: Blocks that never move](ISSUES.md#i26-blocks-that-never-move)
 - ⬜ No default type in the file: [I27: No default type in the file](ISSUES.md#i27-no-default-type-in-the-file)
@@ -1416,6 +1424,7 @@ The file form gets its last improvements before the first release, since after i
 - [I25: The model in memory holds objects as the file does](ISSUES.md#i25-the-model-in-memory-holds-objects-as-the-file-does)
 - [I26: Blocks that never move](ISSUES.md#i26-blocks-that-never-move)
 - [I27: No default type in the file](ISSUES.md#i27-no-default-type-in-the-file)
+- [I60: One name for a node's text](ISSUES.md#i60-one-name-for-a-nodes-text)
 
 **Exit criteria:**
 
