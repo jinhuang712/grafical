@@ -2,6 +2,119 @@
 
 ## ongoing
 
+### [P1][DISCUSSION] Which crossings the counts count
+
+- description: The code counts crossings in three places and two ways, and the two give different numbers.
+  - `crossingsOf` in `src/layout/index.ts` counts the points where edges cross, and the counts an agent reads use it.
+  - `routeStats` in `src/layout/stats.ts` counts points too, for the layout and the tests.
+  - `countCrossings` in `src/check/taste.ts` counts the pairs of edges that cross, and only `pnpm bench` and the tests use it, so M3: Routing cases is counted by pairs.
+  - Bends are counted in three more places, one of them in `bench/diff-measure.ts`.
+  - The fixture grocer has 174 crossings counted by points and 166 by pairs, on 2026-11-13.
+  - Proposed: one way only, by points as an agent reads them, with the bench following and the old values of M3: Routing cases marked as counted by pairs.
+  - Proposed issue: one way to count crossings and bends, in CP4.3: Clean up beside I6: One function for each sort of fact of the drawing.
+- created: 2026-11-13
+- status: OPEN
+- found: looking into the names of the layout's files, 2026-11-13.
+
+### [P1][DISCUSSION] Whether the layout's files are split and renamed
+
+- description: The names of the files of `src/layout/` do not say what each holds.
+  - `compose.ts` holds about twenty helpers with nothing in common in 444 lines and no opening comment.
+  - `side.ts` lays out edges between neighbours of one layer, and `route/sides.ts` picks the side an edge leaves or enters by.
+  - `placeAcross` in `place.ts` and the stage `compute/across.ts` share a name and do different work.
+  - Five comments still name `grid.ts`, which is `grid/index.ts` now, and three files have no opening comment.
+  - `src/check/taste.ts` keeps its name only because `pnpm bench diff` loads it by its path from older engines.
+  - Proposed issue: the files split by what they do and named after it, with `pnpm bench diff` trying the new path first and the old one after, in CP5.5: Clean up beside I64: The column grid's builder in parts.
+- created: 2026-11-13
+- status: OPEN
+- found: the review of 2026-11-12, looked into again on 2026-11-13.
+
+### [P2][DISCUSSION] Which suggestions of the review of 2026-11-12 become work
+
+- description: The review left suggestions the owner never agreed to, and they go through in batches of about ten.
+  - The owner chose on 2026-11-13 that each batch comes sorted into an idea to keep or a suggestion to drop, and the owner answers once a batch.
+  - The details of each are in the owner's local `report/46-migration-inventory.md`, which git does not track.
+  - Code and the command line, still to talk through one by one:
+    - Our own parser of the command line in place of commander, proposed to drop.
+    - The prompt of a first draft says "layered architecture diagram", proposed to drop.
+    - Two cases where a stuck badge still finds no place: a label beside its edge · a badge two labels block, proposed to drop until a picture meets them.
+  - Drawing more:
+    - What the review could not say: a node across columns · groups clear of other layers · shadows · letter spacing · a title's size by command.
+    - A column grid in half columns, so that a parent sits between its children.
+    - A group with a grid of its own.
+    - Shadows under nodes, and a `mono` stylesheet that keeps today's grey.
+    - The guides teach composition, and the help's example is a picture composed well.
+    - `--try` with several candidates at once.
+    - The scene as a list of drawn elements with stable IDs.
+    - Nested containers in place of one grid.
+    - A stylesheet drawn by hand, and a page to try `grafical` in a browser.
+    - The guides gain four points: structure at a glance · one reading order · sizes that rank · room around a hub.
+  - Evaluation, tests and CI:
+    - CI renders the fixtures before and after, side by side.
+    - New measures: the share of white space · the largest hole · the balance of left and right.
+    - A gate on speed in CI.
+    - One or two agent runs of each round kept as replay tests.
+    - A test of the built-in stylesheets' contrast on each ground.
+    - A frozen set of 30 to 50 diagrams that every change draws again.
+    - The 49 reflections of agents tagged and counted.
+    - Refusals counted apart as friction and as protection.
+    - `pnpm bench diff` prints a paragraph to paste into a commit.
+    - The best picture of the last round among the blind pictures, as a ruler.
+  - Documents and the file form:
+    - The philosophy read again at each big change of phase.
+    - The tables of CLI.md and of the file's spec made from the attribute tables.
+    - The rule of one comma and its kin checked by a script.
+    - A label of text alone written in its owner's block, and `<order>` without its `axis`.
+    - The form's version in two parts, and a refusal that names the version a file needs.
+    - The commands of `package.json` checked against CONTRIBUTING.md, and a sweep of terms after a rename.
+    - Which exports of `src/index.ts` a library may rely on.
+    - Each flag's words, default and exit code in CLI.md run against the program.
+    - The glossary gains problem and block.
+  - For people outside:
+    - A gallery · a tutorial of five minutes · a comparison with other tools.
+    - The owner's other projects draw their pictures with `grafical`.
+    - A library of the owner's verdicts on pictures, each with its words and its point of the sixteen.
+    - An article on the layout and the router · a public benchmark · a public proof of determinism.
+    - A GitHub Action that renders the diagrams of a pull request before and after.
+    - Trying Lark's board CLI.
+- created: 2026-11-13
+- status: OPEN
+- found: moving report/ into the documents, 2026-11-13.
+
+### [P2][DISCUSSION] What only the owner can settle from the review of 2026-11-12
+
+- description: Each needs the owner's word, and none has a date.
+  - An early preview as 0.0.x.
+  - The class of F3.3.1: IDs from the engine, proposed as must have · not urgent and not yet confirmed.
+  - A new node with no place goes last in its layer, which decision 033 rules out.
+  - One process reads many commands from standard input, which decision 105 took away.
+  - Commands for a stylesheet of one's own, which today is written by hand.
+  - 0.1.0 makes no promise that the file form is stable.
+  - A vision model screens pictures in pairs, calibrated on the owner's choices.
+  - Goals the review found missing: a win rate against `d2` and Mermaid · the default look · how much can be said · balance · a gate on quality for each commit.
+  - A review by another window at the end of each checkpoint.
+  - The raw records of the rounds kept somewhere private: `bench/runs/` holds 477 MB and 49 reflections that git does not track.
+  - Doors for people outside: a gallery in the README · a preview on npm · a public site · templates for issues · SECURITY.md · a code of conduct.
+  - The speed goal as a command's time with its start, and layouts a second in a process that stays up.
+  - A picture of a change, moved ahead of CP10.9: Magical.
+  - Labels on edges: the owner missed them, and the architecture guide leaves plain calls unlabelled.
+  - Three kinds of fraction: a label's place takes any value from 0 to 1, and `--bend-at` and offsets take three.
+  - Whether the documents of `bench/` are checked for the tool's name too.
+  - A finished picture and a comparison with Mermaid and `d2` in the README.
+- created: 2026-11-13
+- status: OPEN
+- found: moving report/ into the documents, 2026-11-13.
+
+### [P2][DISCUSSION] Three tasks of the roadmap that break the skill's rules
+
+- description: Each needs the owner to say which side moves.
+  - CP10.5: Other outputs schedules "An HTML export" and "An SVG a model can tune", and FEATURES holds no feature for either.
+  - CP5.3: Steering an edge schedules "A curve end to end", and FEATURES holds no feature for it.
+  - CP5.4: Rearranging in one command holds "How freely an agent adjusts a picture", a question still open, which the ROADMAP guide sends to TODO.
+- created: 2026-11-13
+- status: OPEN
+- found: moving the roadmap's work into plan/ISSUES.md, 2026-11-13.
+
 ### [P2][DISCUSSION] Whether `compact` sets no margin on a node
 
 - description:
@@ -109,6 +222,7 @@
   - The slowest diagram of `pnpm bench speed` is fuzz seed 31 with 65 edges: one layout takes 39 ms, so its two take the 83 ms of an operation.
   - A CPU profile of that layout puts 79% of its time in `src/layout/gutter.ts`, where each label weighs its seats in a gutter.
   - A layout without text is no faster: 36.6 ms against 37.1 ms on that diagram.
+  - A review of 2026-11-12 offered one more way: keep the last write's warnings in a cache under the file's hash, outside the file.
 - created: 2026-11-10
 - updated: 2026-11-12
 - status: HALT

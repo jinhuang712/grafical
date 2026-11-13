@@ -121,7 +121,9 @@ Roadmap
 │       ├── ⬜ Keep and extend
 │       ├── ⬜ A node placed by steps vanishes on a text's cell
 │       ├── 🟨 One declaration for each attribute
-│       └── ⬜ The operations of the model load one another
+│       ├── ⬜ The operations of the model load one another
+│       ├── ⬜ A check of the code's bar
+│       └── ⬜ An issue for the alarms of each part of the code
 ├── ⬜ CP4: Knowing the picture — an agent sees its faults and knows what it drew
 │   ├── ⬜ CP4.1: A check before stopping — the agent knows its picture and checks it against a list
 │   │   ├── ⬜ Warnings for the faults a reader meets
@@ -920,12 +922,16 @@ Once the work of CP3: A good picture with nothing tuned is done, its code is mad
 - ⬜ A node placed by steps vanishes on a text's cell: [I62: A node placed by steps vanishes on a text's cell](ISSUES.md#i62-a-node-placed-by-steps-vanishes-on-a-texts-cell)
 - 🟨 One declaration for each attribute: [I3: One declaration for each attribute](ISSUES.md#i3-one-declaration-for-each-attribute)
 - ⬜ The operations of the model load one another: [I63: The operations of the model load one another](ISSUES.md#i63-the-operations-of-the-model-load-one-another)
+- ⬜ A check of the code's bar: [I67: A check of the code's bar](ISSUES.md#i67-a-check-of-the-codes-bar)
+- ⬜ An issue for the alarms of each part of the code: [I68: An issue for the alarms of each part of the code](ISSUES.md#i68-an-issue-for-the-alarms-of-each-part-of-the-code)
 
 **Delivers:**
 
 - [I3: One declaration for each attribute](ISSUES.md#i3-one-declaration-for-each-attribute)
 - [I62: A node placed by steps vanishes on a text's cell](ISSUES.md#i62-a-node-placed-by-steps-vanishes-on-a-texts-cell)
 - [I63: The operations of the model load one another](ISSUES.md#i63-the-operations-of-the-model-load-one-another)
+- [I67: A check of the code's bar](ISSUES.md#i67-a-check-of-the-codes-bar)
+- [I68: An issue for the alarms of each part of the code](ISSUES.md#i68-an-issue-for-the-alarms-of-each-part-of-the-code)
 
 **Exit criteria:**
 

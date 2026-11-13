@@ -49,10 +49,12 @@ Issues
 │   ├── I40: Set the red line
 │   ├── I52: Credit Twemoji
 │   ├── I53: Pictures in the proposal
-│   └── I56: Install from npm
+│   ├── I56: Install from npm
+│   └── I68: An issue for the alarms of each part of the code
 ├── build
 │   ├── I50: A package that can be published
-│   └── I51: Fix the font name tables
+│   ├── I51: Fix the font name tables
+│   └── I67: A check of the code's bar
 ├── bench
 │   ├── I1: Pages for the owner's verdicts
 │   ├── I4: Count a round's commands
@@ -649,3 +651,25 @@ Issues
   - Each of them reaches the other five again through the files it imports.
 - found: a script over the imports of `src/`, 2026-11-13
 - next: take it up with I22: One context for the layout's stages
+
+## I67: A check of the code's bar
+
+- type: build
+- why: The owner holds no tolerance for code smells, and set a bar of two levels on 2026-11-13.
+  - A warning: a function over 50 lines · a file over 300 lines · a named number with no reason given.
+  - An alarm: a function over 100 lines · a file over 500 lines · a bare number, as Biome's `noMagicNumbers` finds it.
+  - An alarm fails a check, and today's alarms sit in a list that may only shrink.
+  - A warning prints on `pnpm lint`, and each checkpoint's clean-up lowers their count.
+  - On 2026-11-13 `src/` held 34 functions over 100 lines · 8 files over 500 lines · 242 bare numbers.
+- found: the owner, 2026-11-13
+- branch: `wt-lint-bar`, where a subagent builds the check as a test with a baseline in the way of `test/fixtures/counts.txt`
+- next: review the branch, add the bar to CONTRIBUTING.md and land both in one change
+
+## I68: An issue for the alarms of each part of the code
+
+- type: docs
+- why: Each part of `src/` with alarms gets an issue that clears them, in the next clean-up, as the owner agreed on 2026-11-13.
+  - The baseline of I67: A check of the code's bar lists them.
+  - An issue that already covers an alarm takes it, such as I64: The column grid's builder in parts.
+- found: the owner, 2026-11-13
+- next: once I67: A check of the code's bar lands
