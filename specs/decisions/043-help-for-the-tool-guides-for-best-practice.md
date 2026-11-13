@@ -16,7 +16,7 @@ In a real setup an agent knows only that a `grafical` command exists, and `--hel
 - **The help gives direction and no numbers.** Advice leaves the call to the model, and a number appears only for a limit `grafical` enforces.
 - **The help states no rule for a refusal.** A refusal explains itself ("Refusals say what happened and which commands can change it").
 - **The guides hold best practice**, kept apart for an agent that wants it.
-  - There is one guide per common kind of diagram, and one on composition for any kind.
+  - What a guide holds and how the guides are laid out follow ("A guide guides and is no manual").
   - The traps that are the tool's own stay in the help, such as a type that draws no label.
   - The entry page names the guides once, and no command page names one.
 

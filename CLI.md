@@ -663,6 +663,8 @@ The revision is `HEAD` by default.
 
 **Prints:** the list of guides or one guide on stdout.
 
+**Status of its planned output:** ⬜ `grafical guide` prints the general guidance and names the guide of each kind at its foot, and `composition` goes into it.
+
 **Fails:** an unknown name is `unknown-guide` and exits 2.
 
 **Example:** `grafical guide composition` prints that guide.

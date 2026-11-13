@@ -3,7 +3,7 @@
 ```
 F7: Help
 ├── F7.1: Help — the agent's whole reference
-└── F7.2: Guides — how common diagrams are usually drawn
+└── F7.2: Guides — what a good picture means and how each kind can be drawn
     └── F7.2.1: A check before stopping — look at the picture and check it against a list
 ```
 
@@ -41,11 +41,13 @@ The entry page and one page per command hold everything an agent needs to use `g
 
 ## F7.2: Guides
 
-How common kinds of diagram are usually drawn: best practice, for an agent that wants it.
+Guidance for an agent that wants it: what a good picture means to its reader, and how each common kind of diagram can be drawn. A guide guides and gives no orders, so the choice stays the agent's.
 
 - **Commands:** [`guide`](../CLI.md#guide)
 
-`grafical guide` lists the guides by what a diagram is about:
+- `grafical guide` gives the general guidance for any diagram and names no command.
+- At its foot it names the guide of each kind as reading the agent may also want.
+- `grafical guide <name>` gives the guide of one kind, by what a diagram is about:
 
 | About | Guides |
 |---|---|
@@ -53,22 +55,23 @@ How common kinds of diagram are usually drawn: best practice, for an agent that 
 | what moves | data flow · event flow |
 | a process | flowchart · swimlane |
 | one thing's states | state machine |
-| any kind | composition |
 
-- Composition says what makes a diagram good and what to change when a picture looks wrong.
-- `grafical guide <name>` prints one guide.
-  - A few other names find a guide too, such as `cloud` or `states`.
+- A guide of a kind says how such a diagram can or might be drawn and which conventions its reader knows, in `grafical`'s words.
+- A guide of one kind names no other.
+- A few other names find a guide too, such as `cloud` or `states`.
 - A name that is no guide is refused as `unknown-guide` with the likely ones.
 - The entry page names `grafical guide` once, and no command page names it.
+- Today the guides give orders such as which edges to label, and `grafical guide` lists the guides before it guides.
 
 - **Design:** [12. The command line comes first, and it holds all an agent needs](../DESIGNS.md#12-the-command-line-comes-first-and-it-holds-all-an-agent-needs)
 - **How it works:** [How `grafical` answers](../specs/answers.md)
 - **Why:**
   - [043. Help for the tool, guides for best practice](../specs/decisions/043-help-for-the-tool-guides-for-best-practice.md)
+  - [143. A guide guides and is no manual](../specs/decisions/143-a-guide-guides-and-is-no-manual.md)
 
 **Stories:**
 
-- An agent reads a guide, to draw a kind of diagram the usual way.
+- An agent reads how a kind of diagram can be drawn, to choose its own way with the conventions a reader knows.
 - An agent checks its picture against a list before it stops, to catch more than one fault.
 
 ### F7.2.1: A check before stopping
@@ -77,7 +80,7 @@ An agent looks at its picture and checks it against a list before it stops.
 
 - **Commands:** [`guide`](../CLI.md#guide)
 
-- Composition lists the points of a good picture, written for an agent.
-- The last step of the entry page's way of working tells an agent to look at the picture and check it against composition before it stops.
+- `grafical guide` holds the points of a good picture, written for an agent.
+- The last step of the entry page's way of working tells an agent to look at the picture and check it against `grafical guide` before it stops.
 
 - **Why:** [099. An agent checks its own picture against a list](../specs/decisions/099-an-agent-checks-its-own-picture-against-a-list.md)

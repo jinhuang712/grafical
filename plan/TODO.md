@@ -2,18 +2,6 @@
 
 ## ongoing
 
-### [P1][DISCUSSION] What the guides say
-
-- description: The owner asked on 2026-11-13 to talk all of `grafical guide` through again, after one line of the architecture guide stood against the owner's eye.
-  - `grafical guide` holds ten guides and an entry page in `src/cli/guides.ts`, with 56 bullets on 2026-11-13.
-  - The architecture guide says to leave plain calls and reads unlabelled, while the owner found too few labels on 2026-11-12: 7 of the 30 edges of the fixture dispatch carry one.
-  - The review of 2026-11-12 suggested that the guides teach composition and that the help's example be a picture composed well.
-  - It also suggested four points for the guides: structure at a glance · one reading order · sizes that rank · room around a hub.
-  - Related: F7.2: Guides · F7.2.1: A check before stopping · decision 043 "Help for the tool, guides for best practice".
-- created: 2026-11-13
-- status: OPEN
-- found: the owner, talking through the labels on edges, 2026-11-13.
-
 ### [P1][DISCUSSION] Which crossings the counts count
 
 - description: The code counts crossings in three places and two ways, and the two give different numbers.
@@ -59,6 +47,7 @@
     - A column grid in half columns, so that a parent sits between its children.
     - A group with a grid of its own.
     - Shadows under nodes, and a `mono` stylesheet that keeps today's grey.
+    - The help's example is a picture composed well.
     - `--try` with several candidates at once.
     - The scene as a list of drawn elements with stable IDs.
     - Nested containers in place of one grid.
@@ -116,6 +105,7 @@
   - Three kinds of fraction: a label's place takes any value from 0 to 1, and `--bend-at` and offsets take three.
   - Whether the documents of `bench/` are checked for the tool's name too.
   - A finished picture and a comparison with Mermaid and `d2` in the README.
+  - A sentence in PHILOSOPHY's "Where do the help and the guides stand?" that a guide guides and is no manual.
 - created: 2026-11-13
 - status: OPEN
 - found: moving report/ into the documents, 2026-11-13.

@@ -206,6 +206,7 @@ Every operation is a command, and every write reports what it changed, so that t
 - **Decisions:**
   - [137. An agent learns from the tool's answers and its own looking, before the help and the guides](specs/decisions/137-an-agent-learns-from-the-tool-s-answers-and-its-own-looking-before-the-help-and-the-guides.md)
   - [043. Help for the tool, guides for best practice](specs/decisions/043-help-for-the-tool-guides-for-best-practice.md)
+  - [143. A guide guides and is no manual](specs/decisions/143-a-guide-guides-and-is-no-manual.md)
   - [107. Every noun is changed by `--set`, `--move` and `--remove`](specs/decisions/107-every-noun-is-changed-by-set-move-and-remove.md)
   - [117. `show` gives what the picture shows and never the engine's inside](specs/decisions/117-show-gives-what-the-picture-shows-and-never-the-engine-s-inside.md)
 - **How it works:**

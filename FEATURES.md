@@ -113,9 +113,9 @@ Features
 │   │   └── ⬜ F6.3.1: Watching it drawn [magical · not urgent] — each step drawn in turn with what it changed
 │   └── 🚧 F6.4: Diff [magical] — a change as command lines (a picture of a change not built)
 │       └── ⬜ F6.4.1: A picture of a change [magical · not urgent] — two versions drawn with what changed marked
-├── 🚧 F7: Help — where an agent starts and what it may look up (the check before stopping not built)
+├── 🚧 F7: Help — where an agent starts and what it may look up (not built: guides that guide · the check before stopping)
 │   ├── ✅ F7.1: Help [must have] — the agent's whole reference
-│   └── 🚧 F7.2: Guides [better to have] — how common diagrams are usually drawn (the check before stopping not built)
+│   └── 🚧 F7.2: Guides [better to have] — what a good picture means and how each kind can be drawn (guidance in place of orders and the check before stopping not built)
 │       └── ⬜ F7.2.1: A check before stopping [better to have · normal] — look at the picture and check it against a list
 ├── ⬜ F8: Diagram types — diagrams with a layout of their own
 │   ├── ⬜ F8.1: Sequence diagrams [better to have · not urgent] — messages in time order

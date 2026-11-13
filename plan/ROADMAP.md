@@ -128,6 +128,7 @@ Roadmap
 │   ├── ⬜ CP4.1: A check before stopping — the agent knows its picture and checks it against a list
 │   │   ├── ⬜ Warnings for the faults a reader meets
 │   │   ├── ⬜ Everything in show
+│   │   ├── ⬜ Guides that guide
 │   │   ├── ⬜ A check before stopping
 │   │   └── ⬜ Layer labels the help's example never draws
 │   ├── ⬜ CP4.2: Command use — the commands agents call most, get refused on and never touch
@@ -953,13 +954,14 @@ An agent knows its picture from `show` and checks it before it stops, and the ha
 
 **Status:** ⬜
 
-An agent knows its picture from `show` and checks it against the list in `grafical guide composition` before it stops.
+An agent knows its picture from `show` and checks it against the list in `grafical guide` before it stops.
 
 **Tasks:**
 
 - ⬜ Warnings for the faults a reader meets: A warning states each of the nine faults of 2026-11-12 that a measure can state.
 - ⬜ Everything in show: `show <id>` takes any object and gives what the picture shows of it and as much of the file as it can.
-- ⬜ A check before stopping: `grafical guide composition` holds the list, and the entry page points to it as the last step.
+- ⬜ Guides that guide: `grafical guide` gives the general guidance, and the guide of each kind says how it can be drawn.
+- ⬜ A check before stopping: `grafical guide` holds the list, and the entry page points to it as the last step.
 - ⬜ Layer labels the help's example never draws: [I59: Layer labels the help's example never draws](ISSUES.md#i59-layer-labels-the-helps-example-never-draws)
 
 **Delivers:**
