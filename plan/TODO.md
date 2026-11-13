@@ -2,6 +2,34 @@
 
 ## ongoing
 
+### [P2][DISCUSSION] How the help, the guides and what comes next fit together
+
+- description: The owner asked on 2026-11-13 to study the help, the guides and what comes next as one module, since each guides an agent in its own way.
+  - The help is the tool's reference, which an agent looks up.
+  - A guide is guidance on a good picture and on each kind of diagram, which an agent reads when it wants.
+  - What comes next ends every answer, so every agent meets it at every step.
+  - Settled so far: decision 142 "Every answer names what can come next" · decision 143 "A guide guides and is no manual" · F7.2: Guides · F7.3: What comes next.
+  - Four lines of the help's Good to know order a taste, among 63 on 27 pages on 2026-11-13:
+    - `diagram --set`: "Leave --stylesheet, --sizing and --style out unless the user asks."
+    - `node --set`: "Leave --size out … Shorten a long label rather than reaching for a large node."
+    - `node --set`: "Compare two orders with --try on node --move and keep the one with fewer."
+    - `edge --set`: "Prefer a level: levels read the same across a diagram."
+  - The owner named two faults on 2026-11-12 that these lines may feed: nothing stands out · every card has one size.
+  - One more line orders the work: "layers first, then nodes, then groups and lanes, then edges", as the entry page's How to work does in four steps.
+  - The help holds 14 examples, and the one of `diagram --set` is a whole draft that I59: Layer labels the help's example never draws points at.
+  - The review of 2026-11-12 suggested that the help's example be a picture composed well, and that `library` fold into the help.
+  - Related work that stays where it is:
+    - I3: One declaration for each attribute, whose flags the help lists in the block's order.
+    - I59: Layer labels the help's example never draws.
+    - I60: One name for a node's text, which the help calls its name.
+    - The badge looks of CP6.1: Looks, which give a mark's colors new words.
+    - The task A check before stopping of CP4.1: A check before stopping.
+    - F11.3: A skill for agents, which meets an agent before the help does.
+  - Whether these guide agents well shows in the tags of I77: A round answers what agents lack and what a picture costs, such as what an agent read and whether an answer helped.
+- created: 2026-11-13
+- status: OPEN
+- found: the owner, talking through the help's example, 2026-11-13.
+
 ### [P2][DISCUSSION] How the model's screening works
 
 - description: The owner agreed on 2026-11-13 to a pipeline in which a model judges pictures by the rubric, and how it judges is not settled.
@@ -51,14 +79,12 @@
     - Two cases where a stuck badge still finds no place: a label beside its edge · a badge two labels block, proposed to drop until a picture meets them.
     - A write that changes nothing drawn says so: a style that sets only `size` marked on an edge answers `CHANGED edge=e fields=style`, proposed to keep as an idea.
     - Answers that leave out what did not change: a write still prints `new=0 cleared=0 total=1` · `check` lists every warning in full, proposed to keep for F5.5: A clearer command line.
-    - `library` folded into the help and `--sizing` · `--split` · `--merge` · `--copy` kept only if agents use them, proposed to drop since M4: Command use counts what nobody calls.
     - `--straight` · `--bend-at` · `--stretch` removed before the form is frozen if no round uses them, proposed to keep for CP5.3: Steering an edge.
   - Drawing more:
     - What the review could not say: a node across columns · groups clear of other layers · shadows · letter spacing · a title's size by command.
     - A column grid in half columns, so that a parent sits between its children.
     - A group with a grid of its own.
     - Shadows under nodes, and a `mono` stylesheet that keeps today's grey.
-    - The help's example is a picture composed well.
     - `--try` with several candidates at once.
     - The scene as a list of drawn elements with stable IDs.
     - Nested containers in place of one grid.
