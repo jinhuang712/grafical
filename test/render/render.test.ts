@@ -8,7 +8,8 @@ import type { Point, SceneEdge, SceneNode } from "../../src/scene.ts";
 import { createStubMeasurer } from "../../src/text/stub.ts";
 import { PAINT } from "../../src/theme/themes.ts";
 import { nested } from "../fixtures/diagrams.ts";
-import { escapeScene, groupedScene, mixedScene, tinyScene } from "./scenes.ts";
+import { groupedScene } from "./grouped.ts";
+import { escapeScene, mixedScene, tinyScene } from "./scenes.ts";
 
 const sha = (d: string | Uint8Array): string => createHash("sha256").update(d).digest("hex");
 const pixels = (png: Uint8Array): string => sha(PNG.sync.read(Buffer.from(png)).data);
