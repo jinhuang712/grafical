@@ -69,6 +69,30 @@ function resvgAdvance(text: string, size: number, face: keyof typeof FONT_FAMILY
   return start.x - end.x;
 }
 
+/** Compares every run of a label with the advance resvg draws: how many runs it compared, and the worst difference. */
+function compareRuns(
+  label: string,
+  size: number,
+  weight: 400 | 600,
+): { checked: number; worst: number } {
+  const line = m.measure(label, { size, weight });
+  let sum = 0;
+  let checked = 0;
+  let worst = 0;
+  for (const run of line.runs) {
+    sum += run.width;
+    if (run.text.trim() === "") continue;
+    const drawn = resvgAdvance(run.text, size, run.face);
+    if (drawn === null) continue;
+    const diff = Math.abs(drawn - run.width);
+    worst = Math.max(worst, diff);
+    expect(diff, `${label} @${size}/${weight} run "${run.text}"`).toBeLessThanOrEqual(1);
+    checked++;
+  }
+  expect(line.width).toBeCloseTo(sum, 6);
+  return { checked, worst };
+}
+
 describe("accuracy against resvg", () => {
   it("every run advance is within 1 px", () => {
     let checked = 0;
@@ -76,19 +100,9 @@ describe("accuracy against resvg", () => {
     for (const size of [11, 12, 13, 18]) {
       for (const weight of [400, 600] as const) {
         for (const label of LABELS) {
-          const line = m.measure(label, { size, weight });
-          let sum = 0;
-          for (const run of line.runs) {
-            sum += run.width;
-            if (run.text.trim() === "") continue;
-            const drawn = resvgAdvance(run.text, size, run.face);
-            if (drawn === null) continue;
-            const diff = Math.abs(drawn - run.width);
-            worst = Math.max(worst, diff);
-            expect(diff, `${label} @${size}/${weight} run "${run.text}"`).toBeLessThanOrEqual(1);
-            checked++;
-          }
-          expect(line.width).toBeCloseTo(sum, 6);
+          const found = compareRuns(label, size, weight);
+          checked += found.checked;
+          worst = Math.max(worst, found.worst);
         }
       }
     }

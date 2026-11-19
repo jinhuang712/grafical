@@ -44,6 +44,43 @@ function anchors(path: string): Set<string> {
   return out;
 }
 
+/** The targets of the links in a line that stay in the repository, a link with a scheme such as https: leaving it. */
+function localTargets(line: string): string[] {
+  return [...line.matchAll(/(?<!!)\[[^\]]*\]\(([^)\s]+)\)/g)]
+    .map((m) => m[1] ?? "")
+    .filter((target) => !/^[a-z]+:/.test(target));
+}
+
+/** What is wrong with a link from the document `from` to `target`, or nothing. */
+function problemOf(
+  from: string,
+  target: string,
+  known: Map<string, Set<string>>,
+): string | undefined {
+  const [path = "", heading] = target.split("#");
+  const to = path === "" ? from : resolve(dirname(from), path);
+  if (!existsSync(to)) return "names no file";
+  if (heading === undefined || !to.endsWith(".md")) return undefined;
+  const has = known.get(to) ?? anchors(to);
+  known.set(to, has);
+  return has.has(heading) ? undefined : "names no heading";
+}
+
+/** How many links a document holds to places in the repository, and the problems of those that are broken. */
+function checkDocument(file: string, known: Map<string, Set<string>>) {
+  const from = join(ROOT, file);
+  const broken: string[] = [];
+  let links = 0;
+  for (const [n, line] of prose(from)) {
+    for (const target of localTargets(line)) {
+      links++;
+      const problem = problemOf(from, target, known);
+      if (problem !== undefined) broken.push(`${file}:${n} ${problem}: ${target}`);
+    }
+  }
+  return { links, broken };
+}
+
 describe("the links between the documents", () => {
   it("each name a file that exists and a heading it has", () => {
     const files = execFileSync("git", ["ls-files", "*.md"], { cwd: ROOT, encoding: "utf8" })
@@ -53,23 +90,9 @@ describe("the links between the documents", () => {
     const broken: string[] = [];
     let links = 0;
     for (const file of files) {
-      const from = join(ROOT, file);
-      for (const [n, line] of prose(from)) {
-        for (const m of line.matchAll(/(?<!!)\[[^\]]*\]\(([^)\s]+)\)/g)) {
-          const target = m[1] ?? "";
-          // A link with a scheme, such as https:, leaves the repository.
-          if (/^[a-z]+:/.test(target)) continue;
-          links++;
-          const [path = "", heading] = target.split("#");
-          const to = path === "" ? from : resolve(dirname(from), path);
-          if (!existsSync(to)) broken.push(`${file}:${n} names no file: ${target}`);
-          else if (heading !== undefined && to.endsWith(".md")) {
-            const has = known.get(to) ?? anchors(to);
-            known.set(to, has);
-            if (!has.has(heading)) broken.push(`${file}:${n} names no heading: ${target}`);
-          }
-        }
-      }
+      const found = checkDocument(file, known);
+      links += found.links;
+      broken.push(...found.broken);
     }
     expect(links).toBeGreaterThan(0);
     expect(broken).toEqual([]);
