@@ -217,7 +217,7 @@ describe("startViewer", () => {
       expect(waiting.stale).toBe(true);
       expect(waiting.problems.join("\n")).toContain("file-not-found");
       expect(
-        (await runWrite(file, { op: "diagram.set", title: "Later" }, here, true)).outcome,
+        (await runWrite(file, { op: "diagram.set", title: "Later" }, here, "create")).outcome,
       ).toBe("WRITTEN");
       const drawn = await stream.next();
       expect(drawn.stale).toBe(false);

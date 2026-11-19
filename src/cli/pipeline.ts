@@ -25,6 +25,7 @@ import {
 import { type Answer, changesOf, warningMoves } from "./answer.ts";
 import { inFile, WEIGHTS } from "./in-file.ts";
 import { bindMarkOps, loadMarks, settingSlots } from "./marks.ts";
+import type { WriteMode } from "./nouns/shared.ts";
 import { type Block, defectBlock, errorBlock, kindsOf, warningBlock } from "./problems.ts";
 import { IN_FILE, type Origin } from "./source.ts";
 
@@ -167,9 +168,6 @@ interface Planned {
   scene: Scene;
 }
 
-/** Whether a write makes a new file, as diagram.set does with no file yet, or changes the file there is. */
-type WriteMode = "create" | "change";
-
 /**
  * The diagram a write starts from: none for a new file, which must not exist yet, or the file's diagram. A problem
  * reading it is the command's.
@@ -270,9 +268,9 @@ export async function runWrite(
   file: string,
   op: Op,
   origin: Origin,
-  create = false,
+  mode: WriteMode = "change",
 ): Promise<Answer> {
-  const p = await plan(file, op, create ? "create" : "change", origin);
+  const p = await plan(file, op, mode, origin);
   if (isReport(p)) return refused(p);
   const text = writeDiagram(p.next);
   if (p.base !== null && readFileSync(file, "utf8") === text) return { outcome: "UNCHANGED" };

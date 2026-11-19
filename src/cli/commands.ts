@@ -111,7 +111,7 @@ export function speaker(typed: readonly string[]): Speaker {
     const op = parseOp(raw, 0);
     if (Array.isArray(op)) say(refused(failure(op)), format);
     else if (opts.try === true) say(await tryWrite(file, op, asTyped()), format);
-    else say(await runWrite(file, op, asTyped(), mode === "create"), format);
+    else say(await runWrite(file, op, asTyped(), mode), format);
   };
   return { say, write };
 }
