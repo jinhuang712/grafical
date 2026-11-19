@@ -23,6 +23,7 @@ import {
   unknownWeights,
 } from "../theme/themes.ts";
 import { type Answer, changesOf, warningMoves } from "./answer.ts";
+import { inFile, WEIGHTS } from "./in-file.ts";
 import { bindMarkOps, loadMarks, settingSlots } from "./marks.ts";
 import { type Block, defectBlock, errorBlock, kindsOf, warningBlock } from "./problems.ts";
 import { IN_FILE, type Origin } from "./source.ts";
@@ -53,6 +54,7 @@ export function refused(r: Report): Answer {
   return { outcome: "REFUSED", problems: blocks(r) };
 }
 
+/** The report of a command that failed on these errors, with no defects. */
 export function failure(errors: OpError[]): Report {
   return { ok: false, errors, defects: [] };
 }
@@ -67,6 +69,11 @@ function sourced(errors: OpError[], source: (e: OpError) => string): OpError[] {
   return errors.map((e) => (e.source !== undefined ? e : { ...e, source: source(e) }));
 }
 
+/** True for an error the system raised, such as a file that cannot be read: it carries a code. */
+function isSystemError(e: unknown): boolean {
+  return e instanceof Error && "code" in e;
+}
+
 /**
  * Reads and validates a diagram file. A problem of its text is already in the file; one of reading it is the
  * command's, and gets its source from the caller.
@@ -78,7 +85,9 @@ export function loadDiagram(file: string, setting: Set<string> = new Set()): Dia
   let text: string;
   try {
     text = readFileSync(file, "utf8");
-  } catch {
+  } catch (e) {
+    // A file the system cannot read is the file's problem; any other error is grafical's own, and goes on.
+    if (!isSystemError(e)) throw e;
     return fileError("file-unreadable", file);
   }
   const inFile = (errors: OpError[]) => failure(sourced(errors, () => IN_FILE));
@@ -122,10 +131,12 @@ export function loadStyles(
   return undefined;
 }
 
+/** True when a step returned a report, which ends the command, and not its result. */
 export function isReport<T extends object>(x: T | Report): x is Report {
   return "ok" in x;
 }
 
+/** Writes a file whole or not at all: to a file beside it first, then renamed over it. */
 export function writeAtomic(file: string, content: string | Uint8Array) {
   const tmp = `${file}.tmp`;
   writeFileSync(tmp, content);
@@ -156,138 +167,37 @@ interface Planned {
   scene: Scene;
 }
 
-/**
- * The facts that name what a problem is about, which its block prints: two problems are the same only when these
- * are, so that the edge a source names never contradicts the detail.
- */
-const ABOUT: readonly (keyof Facts)[] = [
-  "is",
-  "node",
-  "layer",
-  "group",
-  "edge",
-  "edges",
-  "ends",
-  "lane",
-  "wall",
-  "note",
-  "nodes",
-  "layers",
-  "groups",
-  "lanes",
-  "between",
-  "across",
-  "covers",
-  "beside",
-  "chain",
-  "top",
-  "bottom",
-  "place",
-];
-
-function about(f: Facts): string[] {
-  return ABOUT.map((k) => {
-    const v = f[k];
-    return Array.isArray(v) ? v.join(",") : String(v ?? "");
-  });
-}
-
-/** What makes two problems the same one in two diagrams: its code and what it is about. */
-export function errorKey(e: OpError): string {
-  // A field of a whole diagram's error is a place in the file, which other operations move.
-  return [e.code, e.whole ? "" : (e.field ?? ""), e.found, ...about(e.facts ?? {})].join("\u0000");
-}
-
-export function defectKey(d: Defect): string {
-  return [d.code, d.field ?? "", d.found ?? "", d.elements.join(","), ...about(d.facts)].join(
-    "\u0000",
-  );
-}
-
-/** The check of a whole diagram that finds an edge weight its stylesheet lacks: after those of applyOps. */
-const WEIGHTS = 5;
+/** Whether a write makes a new file, as diagram.set does with no file yet, or changes the file there is. */
+type WriteMode = "create" | "change";
 
 /**
- * What the file says of a problem: there, not there, or unknown, when the file is refused for another problem: the
- * checks of a whole diagram stop at the first set that fails, and a refused diagram is not laid out.
+ * The diagram a write starts from: none for a new file, which must not exist yet, or the file's diagram. A problem
+ * reading it is the command's.
  */
-type Seen = "present" | "absent" | "unknown";
-
-/**
- * Whether a problem of the diagram a write makes was already in the file (specs/decisions, "Refusals say what happened
- * and which commands can change it"). It runs only on a refused write, so a write that succeeds costs nothing more,
- * and the file is checked once for all the problems. A file refused for another problem cannot tell, unless a later
- * check refused it after the one that finds this problem passed.
- */
-function inFile(
-  base: Diagram | null,
-  m: Measurer,
-): { error: (e: OpError) => Seen; defect: (d: Defect) => Seen } {
-  // The file refused: its errors, and the check that found them, 0 for an operation's own.
-  type Applied = { errors: Set<string>; stage: number } | { diagram: Diagram | null };
-  let applied: Applied | undefined;
-  let defects: Set<string> | undefined;
-  const file = (): Applied => {
-    if (applied !== undefined) return applied;
-    // No diagram before a new file: nothing is in it.
-    if (base === null) applied = { diagram: null };
-    else {
-      const r = applyOps(base, []);
-      const weights = "errors" in r ? [] : unknownWeights(r.diagram);
-      if ("errors" in r)
-        applied = { errors: new Set(r.errors.map(errorKey)), stage: r.errors[0]?.stage ?? 0 };
-      else if (weights.length > 0)
-        applied = {
-          errors: new Set(weights.map((e) => errorKey({ ...e, whole: true }))),
-          stage: WEIGHTS,
-        };
-      else applied = { diagram: r.diagram };
-    }
-    return applied;
-  };
-  const seen = (key: string, defect: boolean, stage: number | undefined): Seen => {
-    const a = file();
-    if ("errors" in a) {
-      if (a.errors.has(key)) return "present";
-      // Refused by a later check, the file passed the one that finds this problem.
-      return !defect && stage !== undefined && stage < a.stage ? "absent" : "unknown";
-    }
-    if (!defect || a.diagram === null) return "absent";
-    if (defects === undefined) {
-      const d = a.diagram;
-      const all = check(d, layout(d, m), m, { places: false }).filter((x) => x.owner === "agent");
-      defects = new Set(all.map(defectKey));
-    }
-    return defects.has(key) ? "present" : "absent";
-  };
-  return {
-    error: (e) => seen(errorKey(e), false, e.stage),
-    defect: (d) => seen(defectKey(d), true, undefined),
-  };
+function baseOf(file: string, op: Op, mode: WriteMode, origin: Origin): Diagram | null | Report {
+  const command = () => origin.command;
+  if (mode === "create") {
+    return existsSync(file)
+      ? failure(sourced(fileError("file-exists", file).errors, command))
+      : null;
+  }
+  const loaded = loadDiagram(file, settingSlots([op]));
+  return isReport(loaded) ? failure(sourced(loaded.errors, command)) : loaded;
 }
 
 /**
  * Applies an operation to the file's diagram in memory and checks the result, writing
- * nothing. With `create`, there is no file yet: the operation is diagram.set,
+ * nothing. With mode `create`, there is no file yet: the operation is diagram.set,
  * and an existing file is refused. A refusal's problems carry their sources, from `origin`.
  */
 async function plan(
   file: string,
   op: Op,
-  create: boolean,
+  mode: WriteMode,
   origin: Origin,
 ): Promise<Planned | Report> {
-  const command = () => origin.command;
-  let base: Diagram | null = null;
-  if (create) {
-    if (existsSync(file)) {
-      return failure(sourced(fileError("file-exists", file).errors, command));
-    }
-  } else {
-    const loaded = loadDiagram(file, settingSlots([op]));
-    if (isReport(loaded)) return failure(sourced(loaded.errors, command));
-    base = loaded;
-  }
+  const base = baseOf(file, op, mode, origin);
+  if (base !== null && isReport(base)) return base;
   const named = op.op === "diagram.set" && op.stylesheet !== "-" ? op.stylesheet : undefined;
   // A stylesheet the operation names is the command's; the others are the file's.
   const styles = loadStyles(file, stylesheetRefs(base, [named]), (ref) =>
@@ -362,7 +272,7 @@ export async function runWrite(
   origin: Origin,
   create = false,
 ): Promise<Answer> {
-  const p = await plan(file, op, create, origin);
+  const p = await plan(file, op, create ? "create" : "change", origin);
   if (isReport(p)) return refused(p);
   const text = writeDiagram(p.next);
   if (p.base !== null && readFileSync(file, "utf8") === text) return { outcome: "UNCHANGED" };
@@ -385,7 +295,7 @@ export async function runWrite(
  * measures.
  */
 export async function tryWrite(file: string, op: Op, origin: Origin): Promise<Answer> {
-  const p = await plan(file, op, false, origin);
+  const p = await plan(file, op, "change", origin);
   if (isReport(p)) return refused(p);
   const base = p.base as Diagram;
   const before = drawing(base, layout(base, p.m)).counts;
