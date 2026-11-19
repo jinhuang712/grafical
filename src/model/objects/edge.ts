@@ -64,10 +64,24 @@ export interface EdgeVia {
   side: ViaSide;
 }
 
-export const EDGE_BENDS = [0.25, 0.5, 0.75] as const;
+/** A quarter of the way between an edge's neighbours, where its longest inner run may sit. */
+const BEND_QUARTER = 0.25;
+/** Half of that way. */
+const BEND_HALF = 0.5;
+/** Three quarters of that way. */
+const BEND_THREE_QUARTERS = 0.75;
+
+/** Where between its neighbours an edge's longest inner run may sit (specs/decisions, "An edge is steered by facts and never by coordinates"). */
+export const EDGE_BENDS = [BEND_QUARTER, BEND_HALF, BEND_THREE_QUARTERS] as const;
 export type EdgeBend = (typeof EDGE_BENDS)[number];
 
-export const EDGE_STRETCHES = [1.25, 1.5, 2] as const;
+/** A detour that reaches a quarter further than its default. */
+const STRETCH_A_QUARTER_MORE = 1.25;
+/** A detour that reaches half again as far as its default. */
+const STRETCH_A_HALF_MORE = 1.5;
+
+/** How many times its default an edge's detour may reach (specs/decisions, "An edge is steered by facts and never by coordinates"). */
+export const EDGE_STRETCHES = [STRETCH_A_QUARTER_MORE, STRETCH_A_HALF_MORE, 2] as const;
 export type EdgeStretch = (typeof EDGE_STRETCHES)[number];
 
 export const DEFAULT_EDGE_KIND: EdgeKind = "call";
@@ -215,8 +229,10 @@ export function pruneSteer(d: Diagram): string[] {
   return gone;
 }
 
+/** The attribute names an edge block takes in the file. */
 export const EDGE_ATTRS = ["from", "to", "type", ...attributeNames(EDGE_FIELDS)];
 
+/** The edge blocks of the file, in the diagram's order of edges. */
 export function writeEdges(d: Diagram): string[] {
   return d.edges.map((e) =>
     block("edge", e.id, [
@@ -228,6 +244,7 @@ export function writeEdges(d: Diagram): string[] {
   );
 }
 
+/** The edges of a file, as raw objects for the schema to check, with their labels. */
 export function readEdges(r: Read): Record<string, unknown>[] {
   return r.of("edge").map((b) => {
     const o: Record<string, unknown> = { id: b.id };

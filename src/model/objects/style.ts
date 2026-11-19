@@ -20,14 +20,35 @@ import type { Diagram } from "./diagram.ts";
 export const SIZE_STEPS = ["s", "m", "l"] as const;
 export type SizeStep = (typeof SIZE_STEPS)[number];
 
+/** Three quarters: the one multiple below 1, since a smaller node would seldom fit its text (refused as `overflow`). */
+const SIZE_THREE_QUARTERS = 0.75;
+/** A quarter more: the first of the steps decision 080 sets between the size and twice it. */
+const SIZE_A_QUARTER_MORE = 1.25;
+/** Half again: the step decision 080 sets between a quarter more and twice the size. */
+const SIZE_A_HALF_MORE = 1.5;
+
 /** The multiples a node's width or height may take of the size it would otherwise have (specs/decisions, "A node's width and height take a multiple of its size"). */
-export const SIZE_MULTIPLES = [0.75, 1.25, 1.5, 2] as const;
+export const SIZE_MULTIPLES = [
+  SIZE_THREE_QUARTERS,
+  SIZE_A_QUARTER_MORE,
+  SIZE_A_HALF_MORE,
+  2,
+] as const;
 export type SizeMultiple = (typeof SIZE_MULTIPLES)[number];
 
 const color = z.string().regex(/^#[0-9a-fA-F]{3,8}$/);
 
+/** The grid every margin and gap lies on, in pixels: the layout's 4 px grid, so that sides stay on it. */
+const SPACE_GRID = 4;
+
+/** The largest margin or gap a style may set, in pixels: a bound well past the spacing of any picture, so a slip is refused. */
+const SPACE_MAX = 400;
+
+/** The widest border a style may set, in pixels: a bound past any outline a picture draws, so a slip is refused. */
+const BORDER_WIDTH_MAX = 8;
+
 /** A margin or a gap: pixels on the 4 px grid, never negative (specs/decisions, "Styles set spacing as CSS does, and a later style wins"). */
-export const space = z.number().int().min(0).max(400).multipleOf(4);
+export const space = z.number().int().min(0).max(SPACE_MAX).multipleOf(SPACE_GRID);
 
 /** A multiple of a node's width or height (specs/decisions, "A node's width and height take a multiple of its size"). */
 export const sizeMultiple = z.literal(SIZE_MULTIPLES);
@@ -39,7 +60,7 @@ export const sizeMultiple = z.literal(SIZE_MULTIPLES);
 const STYLE_TABLE = {
   fill: attribute({ value: color }),
   border: attribute({ value: color }),
-  borderWidth: attribute({ value: z.number().min(0).max(8), number: true }),
+  borderWidth: attribute({ value: z.number().min(0).max(BORDER_WIDTH_MAX), number: true }),
   color: attribute({ value: color }),
   marginTop: attribute({ value: space, number: true }),
   marginRight: attribute({ value: space, number: true }),
@@ -206,12 +227,15 @@ export function buildStyle(s: z.output<typeof styleSchema>): Style {
   ) as unknown as Style;
 }
 
+/** The attribute names a style block takes in the file. */
 export const STYLE_ATTRS = attributeNames(STYLE_TABLE);
 
+/** The style blocks of the file, in the diagram's order of styles. */
 export function writeStyles(d: Diagram): string[] {
   return (d.styles ?? []).map((s) => block("style", s.id, writeAttributes(STYLE_TABLE, s)));
 }
 
+/** The styles of a file, as raw objects for the schema to check. */
 export function readStyles(r: Read): Record<string, unknown>[] {
   return r.of("style").map((b) => {
     const o: Record<string, unknown> = { id: b.id };
