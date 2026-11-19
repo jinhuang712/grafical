@@ -49,6 +49,9 @@ function storeInset(r: Rect, x: number): number {
   return ry - ry * Math.sqrt(1 - d * d);
 }
 
+/** How near, in px, a route's end must lie to a store's top or bottom to count as ending on it. */
+const ON_SIDE = 0.01;
+
 export const cylinder: ShapeDef = {
   name: "cylinder",
   dot: false,
@@ -70,9 +73,9 @@ export const cylinder: ShapeDef = {
     if (end.x !== next.x) return end;
     const inset = storeInset(r, end.x);
     if (inset === 0) return end;
-    if (Math.abs(end.y - r.y) < 0.01 && next.y < end.y) return { x: end.x, y: end.y + inset };
+    if (Math.abs(end.y - r.y) < ON_SIDE && next.y < end.y) return { x: end.x, y: end.y + inset };
     const bottom = r.y + r.h;
-    if (Math.abs(end.y - bottom) < 0.01 && next.y > end.y) return { x: end.x, y: end.y - inset };
+    if (Math.abs(end.y - bottom) < ON_SIDE && next.y > end.y) return { x: end.x, y: end.y - inset };
     return end;
   },
   draw: (n) => outline(n.rect, n.fill, n.stroke, n.sw),

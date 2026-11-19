@@ -4,6 +4,9 @@ import { dot } from "./dot.ts";
 import { num } from "./draw.ts";
 import type { ShapeDef } from "./types.ts";
 
+/** The width of the ring between the edge of the outer circle and the edge of the dot inside it, in px. */
+const RING_WIDTH = 5;
+
 export const ring: ShapeDef = {
   ...dot,
   name: "ring",
@@ -13,7 +16,7 @@ export const ring: ShapeDef = {
     const cy = num(n.rect.y + rad);
     return [
       ...dot.draw(n),
-      `<circle cx="${cx}" cy="${cy}" r="${num(rad - 5)}" fill="${n.stroke}"/>`,
+      `<circle cx="${cx}" cy="${cy}" r="${num(rad - RING_WIDTH)}" fill="${n.stroke}"/>`,
     ];
   },
   sample: (s) => {
