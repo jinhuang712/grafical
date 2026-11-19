@@ -127,57 +127,75 @@ interface Room {
 /** Least distance a curved corner keeps from a node, a label or another edge (specs/decisions, "Edges meet any side"). */
 const CURVE_CLEAR = 4;
 
+/** The least length two stretches must run side by side, in px, before they count as running along each other. */
+const MIN_OVERLAP = 0.5;
+
 /** Whether the stretch a-b runs along the stretch c-d for some length. */
 function sameStretch(a: Point, b: Point, c: Point, d: Point): boolean {
   if (a.x === b.x && c.x === d.x && a.x === c.x)
     return (
       Math.min(Math.max(a.y, b.y), Math.max(c.y, d.y)) -
         Math.max(Math.min(a.y, b.y), Math.min(c.y, d.y)) >
-      0.5
+      MIN_OVERLAP
     );
   if (a.y === b.y && c.y === d.y && a.y === c.y)
     return (
       Math.min(Math.max(a.x, b.x), Math.max(c.x, d.x)) -
         Math.max(Math.min(a.x, b.x), Math.min(c.x, d.x)) >
-      0.5
+      MIN_OVERLAP
     );
   return false;
 }
 
+/** The corner of a route that is being rounded: the edge it belongs to, the point and the points before and after it. */
+interface Corner {
+  id: string;
+  prev: Point;
+  p: Point;
+  next: Point;
+}
+
+/** How many equal parts the curve of a corner is cut into, to check the points between them against what lies near. */
+const CURVE_STEPS = 4;
+
+/** The point at fraction t along the quadratic curve from a to b with control point p. */
+function curveAt(a: Point, p: Point, b: Point, t: number): Point {
+  const u = 1 - t;
+  return {
+    x: u * u * a.x + 2 * u * t * p.x + t * t * b.x,
+    y: u * u * a.y + 2 * u * t * p.y + t * t * b.y,
+  };
+}
+
+/** Whether a point lies within the clearance of a box, or inside it. */
+function nearBox(q: Point, r: Rect): boolean {
+  return (
+    q.x > r.x - CURVE_CLEAR &&
+    q.x < r.x + r.w + CURVE_CLEAR &&
+    q.y > r.y - CURVE_CLEAR &&
+    q.y < r.y + r.h + CURVE_CLEAR
+  );
+}
+
+/** Whether a point lies within the clearance of a straight stretch. */
+function nearStretch(q: Point, l: { a: Point; b: Point }): boolean {
+  const x = Math.min(Math.max(q.x, Math.min(l.a.x, l.b.x)), Math.max(l.a.x, l.b.x));
+  const y = Math.min(Math.max(q.y, Math.min(l.a.y, l.b.y)), Math.max(l.a.y, l.b.y));
+  return Math.hypot(q.x - x, q.y - y) < CURVE_CLEAR;
+}
+
 /**
- * Whether the corner at p, rounded from a to b, keeps clear of every node, label and
+ * Whether the corner rounded from a to b keeps clear of every node, label and
  * edge, except the edges that run along its own two stretches, such as a trunk's.
  */
-function clearCorner(
-  id: string,
-  prev: Point,
-  p: Point,
-  next: Point,
-  a: Point,
-  b: Point,
-  room: Room,
-): boolean {
-  for (const t of [0.25, 0.5, 0.75]) {
-    const u = 1 - t;
-    const q = {
-      x: u * u * a.x + 2 * u * t * p.x + t * t * b.x,
-      y: u * u * a.y + 2 * u * t * p.y + t * t * b.y,
-    };
-    for (const r of room.boxes) {
-      if (
-        q.x > r.x - CURVE_CLEAR &&
-        q.x < r.x + r.w + CURVE_CLEAR &&
-        q.y > r.y - CURVE_CLEAR &&
-        q.y < r.y + r.h + CURVE_CLEAR
-      )
-        return false;
-    }
-    for (const l of room.edges) {
-      if (l.id === id || sameStretch(l.a, l.b, prev, p) || sameStretch(l.a, l.b, p, next)) continue;
-      const x = Math.min(Math.max(q.x, Math.min(l.a.x, l.b.x)), Math.max(l.a.x, l.b.x));
-      const y = Math.min(Math.max(q.y, Math.min(l.a.y, l.b.y)), Math.max(l.a.y, l.b.y));
-      if (Math.hypot(q.x - x, q.y - y) < CURVE_CLEAR) return false;
-    }
+function clearCorner(corner: Corner, a: Point, b: Point, room: Room): boolean {
+  const { id, prev, p, next } = corner;
+  const own = (l: { a: Point; b: Point }) =>
+    sameStretch(l.a, l.b, prev, p) || sameStretch(l.a, l.b, p, next);
+  for (let k = 1; k < CURVE_STEPS; k++) {
+    const q = curveAt(a, p, b, k / CURVE_STEPS);
+    if (room.boxes.some((r) => nearBox(q, r))) return false;
+    if (room.edges.some((l) => l.id !== id && !own(l) && nearStretch(q, l))) return false;
   }
   return true;
 }
@@ -209,7 +227,7 @@ function roundedPath(pts: Point[], P: Paint, hops: Hop[] = [], room?: Room, id =
     let r = Math.min(P.edge.cornerRadius, inLen / 2, outLen / 2);
     if (room !== undefined) {
       let round = Math.min(inLen / 2, outLen / 2);
-      while (round > r && !clearCorner(id, prev, p, next, ...ends(round), room)) round /= 2;
+      while (round > r && !clearCorner({ id, prev, p, next }, ...ends(round), room)) round /= 2;
       if (round > r) r = round;
     }
     const [{ x: ax, y: ay }, { x: bx, y: by }] = ends(r);
@@ -233,20 +251,7 @@ function onRoute(pts: Point[], p: Point): boolean {
 function alongRoute(pts: Point[], s: Point, t: Point): boolean {
   return pts.some((a, i) => {
     const b = pts[i + 1];
-    if (b === undefined) return false;
-    if (s.x === t.x && a.x === b.x && a.x === s.x)
-      return (
-        Math.min(Math.max(a.y, b.y), Math.max(s.y, t.y)) -
-          Math.max(Math.min(a.y, b.y), Math.min(s.y, t.y)) >
-        0.5
-      );
-    if (s.y === t.y && a.y === b.y && a.y === s.y)
-      return (
-        Math.min(Math.max(a.x, b.x), Math.max(s.x, t.x)) -
-          Math.max(Math.min(a.x, b.x), Math.min(s.x, t.x)) >
-        0.5
-      );
-    return false;
+    return b !== undefined && sameStretch(a, b, s, t);
   });
 }
 
@@ -277,6 +282,34 @@ function ontoOutline(end: Point, next: Point, n: SceneNode | undefined): Point {
   return n === undefined ? end : meetOutline(n.kind, n.rect, end, next);
 }
 
+/** The stroke and dash an edge is drawn in: its kind's, with the colour of its own look where it has one. */
+function kindLook(e: SceneEdge, P: Paint): { stroke: string; dash?: string } {
+  const base: { stroke: string; dash?: string } = P.edge.kinds[e.kind];
+  return e.look?.color === undefined ? base : { ...base, stroke: e.look.color };
+}
+
+/**
+ * The arrowheads of a route, and the route cut back to their bases: its end takes the head of its kind, and a
+ * two-way edge gets a second head at its start (specs/decisions, "Edges meet any side").
+ */
+function arrowHeads(
+  e: SceneEdge,
+  pts: Point[],
+  stroke: string,
+  size: { length: number; halfWidth: number },
+): { head?: { d: string }; tail?: { d: string } } {
+  const head = hasHead(e.kind)
+    ? arrowHead(pts[pts.length - 1] as Point, pts[pts.length - 2] as Point, stroke, size)
+    : undefined;
+  if (head) pts[pts.length - 1] = head.base;
+  const tail =
+    e.both === true && hasHead(e.kind)
+      ? arrowHead(pts[0] as Point, pts[1] as Point, stroke, size)
+      : undefined;
+  if (tail) pts[0] = tail.base;
+  return { ...(head ? { head } : {}), ...(tail ? { tail } : {}) };
+}
+
 /** The edge stops at the arrowhead's base, if its kind has one (DESIGNS.md, "Looks are free, while shape and dash follow the type", specs/decisions, "Edges meet any side"). */
 function edgeShapes(
   e: SceneEdge,
@@ -285,26 +318,14 @@ function edgeShapes(
   hops: Hop[] = [],
   room?: Room,
 ): string[] {
-  const paint = P.edge;
-  const base: { stroke: string; dash?: string } = paint.kinds[e.kind];
-  const kind = e.look?.color === undefined ? base : { ...base, stroke: e.look.color };
+  const kind = kindLook(e, P);
   const look = strokeLook(e.width, P);
   const pts = simplify(e.points);
   if (pts.length < 2) return [];
   pts[0] = ontoOutline(pts[0] as Point, pts[1] as Point, nodes.get(e.from));
   const last = pts.length - 1;
   pts[last] = ontoOutline(pts[last] as Point, pts[last - 1] as Point, nodes.get(e.to));
-  const tip = pts[pts.length - 1] as Point;
-  const head = hasHead(e.kind)
-    ? arrowHead(tip, pts[pts.length - 2] as Point, kind.stroke, look.arrow)
-    : undefined;
-  if (head) pts[pts.length - 1] = head.base;
-  // A two-way edge gets a second head at its start (specs/decisions, "Edges meet any side").
-  const tail =
-    e.both === true && hasHead(e.kind)
-      ? arrowHead(pts[0] as Point, pts[1] as Point, kind.stroke, look.arrow)
-      : undefined;
-  if (tail) pts[0] = tail.base;
+  const { head, tail } = arrowHeads(e, pts, kind.stroke, look.arrow);
   const out = [
     `<path d="${roundedPath(pts, P, hops, room, e.id)}" fill="none" stroke="${kind.stroke}" stroke-width="${num(look.strokeWidth)}"${dashAttr(kind.dash)}/>`,
   ];
@@ -313,36 +334,41 @@ function edgeShapes(
   return out;
 }
 
+/** What the curved corners of the scene's edges keep clear of: its nodes, edge labels and step badges, and every edge. */
+function roomOf(scene: Scene): Room {
+  return {
+    boxes: [
+      ...scene.nodes.map((n) => n.rect),
+      ...scene.edges.flatMap((e) => (e.label ? [e.label.bbox] : [])),
+      ...scene.edges.flatMap((e) => (e.step ? [badgeRect(e.step)] : [])),
+    ],
+    edges: scene.edges.flatMap((e) => {
+      const pts = simplify(e.points);
+      return pts.slice(1).map((b, i) => ({ id: e.id, a: pts[i] as Point, b }));
+    }),
+  };
+}
+
 /** The edges, each with its label, over what lies behind them. */
 export function drawEdges(scene: Scene, P: Paint, behindAt: Behind): string[] {
   const out: string[] = [];
   const byId = new Map(scene.nodes.map((n) => [n.id, n]));
   const hops = hopsOf(scene.edges);
-  const room: Room | undefined =
-    scene.lines === "round"
-      ? {
-          boxes: [
-            ...scene.nodes.map((n) => n.rect),
-            ...scene.edges.flatMap((e) => (e.label ? [e.label.bbox] : [])),
-            ...scene.edges.flatMap((e) => (e.step ? [badgeRect(e.step)] : [])),
-          ],
-          edges: scene.edges.flatMap((e) => {
-            const pts = simplify(e.points);
-            return pts.slice(1).map((b, i) => ({ id: e.id, a: pts[i] as Point, b }));
-          }),
-        }
-      : undefined;
+  const room = scene.lines === "round" ? roomOf(scene) : undefined;
   for (const e of scene.edges) {
     out.push(...edgeShapes(e, byId, P, hops.get(e.id), room), ...drawEdgeLabel(e, P, behindAt));
   }
   return out;
 }
 
+/** What a merge dot's radius adds to the stroke width of the edge that joins, in px, so that the dot stands out from the line. */
+const JOIN_DOT_EXTRA = 1.5;
+
 /** The dots where edges merge. */
 export function drawJoins(scene: Scene, P: Paint): string[] {
   const out: string[] = [];
   for (const j of joinsOf(scene.edges)) {
-    const r = strokeLook(j.edge.width, P).strokeWidth + 1.5;
+    const r = strokeLook(j.edge.width, P).strokeWidth + JOIN_DOT_EXTRA;
     out.push(
       `<circle cx="${num(j.at.x)}" cy="${num(j.at.y)}" r="${num(r)}" fill="${P.edge.kinds[j.edge.kind].stroke}"/>`,
     );
