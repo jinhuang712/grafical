@@ -1,5 +1,4 @@
-import type { NodeKind } from "../model/objects/node.ts";
-import type { Rect, Scene, SceneLegendItem } from "../scene.ts";
+import type { Scene, SceneLegendItem } from "../scene.ts";
 import { FRAME } from "../theme/geometry.ts";
 import { type Paint, strokeLook } from "../theme/paint.ts";
 import { dashAttr, num, rectAttrs } from "../theme/shapes/draw.ts";
@@ -8,34 +7,20 @@ import { texts } from "./draw.ts";
 import { arrowHead } from "./edge.ts";
 import { markShape } from "./mark.ts";
 
-/**
- * The outline of a node's shape in the small room of a legend sample (specs/decisions, "A legend is a grid beside
- * the title unless the agent states otherwise"): the shape the kind draws on a node, as a box, a rounder box, a pill, a cylinder,
- * a diamond, a small diamond, a dot or a ring.
- */
-function shapeSample(
-  kind: NodeKind,
-  r: Rect,
-  fill: string,
-  stroke: string,
-  sw: number,
-  dash: string | undefined,
-): string[] {
-  return shapeOf(kind).sample({ rect: r, fill, stroke, sw, dash });
-}
-
+/** One sample of the legend: a mark, a node's shape, an edge, a frame or a swatch, drawn in its rect. */
 function legendSample(item: SceneLegendItem, P: Paint): string[] {
   const { sample, rect } = item;
   if (sample.kind === "mark") return markShape({ mark: sample.mark, rect });
   if (sample.kind === "shape") {
-    return shapeSample(
-      sample.shape,
+    // The outline of a node's shape in the small room of a legend sample (specs/decisions, "A legend is a grid beside
+    // the title unless the agent states otherwise"): the shape the kind draws on a node, in the sample's colours.
+    return shapeOf(sample.shape).sample({
       rect,
-      sample.fill,
-      sample.stroke,
-      sample.strokeWidth,
-      sample.dash,
-    );
+      fill: sample.fill,
+      stroke: sample.stroke,
+      sw: sample.strokeWidth,
+      dash: sample.dash,
+    });
   }
   if (sample.kind === "edge") {
     const y = rect.y + rect.h / 2;
@@ -58,6 +43,7 @@ function legendSample(item: SceneLegendItem, P: Paint): string[] {
   ];
 }
 
+/** The legend: its frame, if it has one, and each sample with its label. */
 export function legendShapes(scene: Scene, P: Paint): string[] {
   const out: string[] = [];
   const f = scene.legendFrame;
