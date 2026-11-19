@@ -220,6 +220,8 @@ export interface Routing {
 }
 
 export const EPS = 1e-6;
+/** Every x the router picks lies on this grid, in px, so that the same placement always gives the same routes. */
+export const GRID = 4;
 /** Least distance between two vertical tracks in one gap. */
 export const TRACK_MIN = 8;
 /** Least distance between a port and an edge on the far boundary of its gutter. */
