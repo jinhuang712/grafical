@@ -9,7 +9,7 @@ import { z } from "zod";
 import type { OpError } from "../errors.ts";
 import { closest } from "./file/suggest.ts";
 import { flagOf, isWords, listOf, numberOf, RESET, type Spec, type Words } from "./file/words.ts";
-import { issuesToErrors, OP_KEYS, show } from "./issues.ts";
+import { OP_KEYS, opIssuesToErrors, show } from "./issues.ts";
 import { COLUMN_OPS } from "./objects/column.ts";
 import { DIAGRAM_OPS } from "./objects/diagram.ts";
 import { EDGE_OPS } from "./objects/edge.ts";
@@ -93,7 +93,7 @@ function checkOne(w: Words, field: string, v: string, index: number): OpError[] 
   const r = w.check.safeParse(w.number ? numberOf(v) : v);
   if (r.success) return [];
   const issues = r.error.issues.map((x) => ({ ...x, path: [field] }));
-  return issuesToErrors(issues, { [field]: v }, index, true);
+  return opIssuesToErrors(issues, { [field]: v }, index);
 }
 
 /** The errors of a field's words. */
@@ -124,6 +124,24 @@ const TEXTS = ["label", "sublabel", "text", "title", "subtitle", "caption"];
 
 /** Parses one operation, reporting errors with the operation's index and its fields named as flags. */
 export function parseOp(raw: unknown, index: number): Op | OpError[] {
+  const name = opName(raw, index);
+  if (typeof name !== "string") return name;
+  const parsed = SHAPES[name].safeParse(raw);
+  if (!parsed.success) return asFlags(opIssuesToErrors(parsed.error.issues, raw, index));
+  const op = Object.fromEntries(
+    Object.entries(parsed.data as Record<string, unknown>).filter(([, v]) => v !== undefined),
+  );
+  const errors = wordErrors(SPECS[name] as Spec, op, index);
+  if (errors.length > 0) return asFlags(errors);
+  for (const k of TEXTS) {
+    const v = op[k];
+    if (typeof v === "string") op[k] = v.replaceAll("\\n", "\n");
+  }
+  return op as Op;
+}
+
+/** The name of the operation `raw` asks for, or the refusal of one that names none or an unknown one. */
+function opName(raw: unknown, index: number): OpName | OpError[] {
   const name = (raw as { op?: unknown } | null)?.op;
   if (raw === null || typeof raw !== "object" || Array.isArray(raw) || typeof name !== "string") {
     return [{ code: "bad-op", index, field: "op", found: show(raw), facts: { allowed: OP_NAMES } }];
@@ -139,14 +157,15 @@ export function parseOp(raw: unknown, index: number): Op | OpError[] {
       },
     ];
   }
-  const s = SPECS[name as OpName] as Spec;
-  const parsed = SHAPES[name as OpName].safeParse(raw);
-  const named = (errors: OpError[]) =>
-    errors.map((e) => (e.field === undefined ? e : { ...e, field: flagOf(e.field) }));
-  if (!parsed.success) return named(issuesToErrors(parsed.error.issues, raw, index, true));
-  const op = Object.fromEntries(
-    Object.entries(parsed.data as Record<string, unknown>).filter(([, v]) => v !== undefined),
-  );
+  return name as OpName;
+}
+
+/** Errors with their fields named as the flags that set them. */
+const asFlags = (errors: OpError[]) =>
+  errors.map((e) => (e.field === undefined ? e : { ...e, field: flagOf(e.field) }));
+
+/** The errors of the words an operation's ids and fields hold, ids first. */
+function wordErrors(s: Spec, op: Record<string, unknown>, index: number): OpError[] {
   const errors: OpError[] = [];
   if (s.ids !== undefined) {
     for (const id of op.ids as string[]) errors.push(...checkWords(s.ids, "id", id, index));
@@ -155,10 +174,5 @@ export function parseOp(raw: unknown, index: number): Op | OpError[] {
     const v = op[k];
     if (typeof v === "string" && isWords(f)) errors.push(...checkWords(f, k, v, index));
   }
-  if (errors.length > 0) return named(errors);
-  for (const k of TEXTS) {
-    const v = op[k];
-    if (typeof v === "string") op[k] = v.replaceAll("\\n", "\n");
-  }
-  return op as Op;
+  return errors;
 }

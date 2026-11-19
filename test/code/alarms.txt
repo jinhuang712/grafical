@@ -18,7 +18,6 @@ function src/layout/seat/badge.ts 108
 function src/layout/seat/legend.ts 147
 function src/layout/seat/note.ts 136
 function src/model/diff/context.ts 197
-function src/model/issues.ts 103
 numbers src/layout/compose.ts 17
 numbers src/layout/compute/across.ts 3
 numbers src/layout/compute/edges.ts 2
@@ -39,7 +38,6 @@ numbers src/layout/steer.ts 4
 numbers src/layout/text.ts 1
 numbers src/model/apply/index.ts 2
 numbers src/model/apply/legend.ts 1
-numbers src/model/issues.ts 2
 numbers src/model/objects/edge.ts 5
 numbers src/model/objects/legend.ts 1
 numbers src/model/objects/style.ts 6
