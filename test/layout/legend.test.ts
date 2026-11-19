@@ -293,12 +293,10 @@ describe("beside the title", () => {
 
 describe("where the legend sits, how it runs and its frame", () => {
   const withSub = ok(named, [{ op: "diagram.set", subtitle: "Who calls whom in a sync" }]);
-  const set = (d: Diagram, run: string, place: string, frame?: boolean) =>
+  const set = (d: Diagram, run: string, place: string, frame?: "on" | "off") =>
     ok(d, [
       { op: "diagram.set", legendRun: run, legendPlace: place },
-      ...(frame === undefined
-        ? []
-        : [{ op: "diagram.set", legendFrame: frame ? "on" : "off" } as Op]),
+      ...(frame === undefined ? [] : [{ op: "diagram.set", legendFrame: frame } as Op]),
     ]);
   const hits = (a: Rect, b: Rect) =>
     a.x < b.x + b.w - 0.01 &&
@@ -330,8 +328,8 @@ describe("where the legend sits, how it runs and its frame", () => {
 
   for (const run of ["grid", "across", "down"]) {
     for (const place of ["beside-title", "under-title", "under-picture"]) {
-      for (const frame of [false, true]) {
-        it(`${run} ${place}${frame ? " framed" : ""} overlaps nothing and stays in the picture`, () => {
+      for (const frame of ["off", "on"] as const) {
+        it(`${run} ${place}${frame === "on" ? " framed" : ""} overlaps nothing and stays in the picture`, () => {
           const s = layout(set(withSub, run, place, frame), m);
           const box = legendBox(s);
           expect(inside(s, box)).toBe(true);
@@ -418,7 +416,7 @@ describe("where the legend sits, how it runs and its frame", () => {
   it("draws a frame 12 px round the legend in every place, and counts it in the size", () => {
     for (const place of ["beside-title", "under-title", "under-picture"]) {
       const bare = layout(set(withSub, "grid", place), m);
-      const framed = layout(set(withSub, "grid", place, true), m);
+      const framed = layout(set(withSub, "grid", place, "on"), m);
       const f = framed.legendFrame as Rect;
       expect(bare.legendFrame).toBeUndefined();
       expect(f).toBeDefined();
@@ -434,7 +432,7 @@ describe("where the legend sits, how it runs and its frame", () => {
       expect(renderSvg(bare)).not.toContain(frame);
     }
     // Beside the title the right side of the frame is at the right margin.
-    const b = layout(set(withSub, "grid", "beside-title", true), m);
+    const b = layout(set(withSub, "grid", "beside-title", "on"), m);
     expect((b.legendFrame?.x ?? 0) + (b.legendFrame?.w ?? 0)).toBeCloseTo(b.width - 32, 1);
   });
 

@@ -7,6 +7,7 @@ import { check } from "../../src/check/index.ts";
 import { defectBlock, kindsOf } from "../../src/cli/problems.ts";
 import { layout } from "../../src/layout/index.ts";
 import { applyOps, type Diagram, type Op } from "../../src/model/index.ts";
+import type { OpOf } from "../../src/model/ops.ts";
 import type { Rect } from "../../src/scene.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { NOTE } from "../../src/theme/geometry.ts";
@@ -20,11 +21,14 @@ function ok(d: Diagram, ops: Op[]): Diagram {
   if ("errors" in r) throw new Error(JSON.stringify(r.errors));
   return r.diagram;
 }
-const note = (on: string, text = "retries 5 times, then the DLQ", footnote = false): Op => ({
+const note = (on: string, text = "retries 5 times, then the DLQ"): OpOf<"note.set"> => ({
   op: "note.set",
   ids: [on],
   text,
-  ...(footnote ? { footnote: "on" } : {}),
+});
+const footnoteOf = (on: string, text?: string): OpOf<"note.set"> => ({
+  ...note(on, text),
+  footnote: "on",
 });
 const overlaps = (a: Rect, b: Rect) =>
   a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
@@ -45,7 +49,7 @@ describe('notes in the picture (specs/decisions, "Notes as callouts or footnotes
 
   it("a footnote is a number on its target, its text at the bottom", () => {
     const before = layout(fx, m);
-    const d = ok(fx, [note("retry", undefined, true), note("service-mongo", undefined, true)]);
+    const d = ok(fx, [footnoteOf("retry"), footnoteOf("service-mongo")]);
     const scene = layout(d, m);
     const byOn = new Map((scene.notes ?? []).map((x) => [x.on, x]));
     const retry = byOn.get("retry");
@@ -87,24 +91,21 @@ describe('notes in the picture (specs/decisions, "Notes as callouts or footnotes
       detail: { owner: "agent", is: "note", note: "retry" },
       next: ["node --move", "note --set", "note --remove"],
     });
-    const foot = ok(d, [note("retry", "retries 5 times, then the DLQ", true)]);
+    const foot = ok(d, [footnoteOf("retry", "retries 5 times, then the DLQ")]);
     expect(check(foot, layout(foot, m), m)).toEqual([]);
   });
 
   it("a note longer than four lines is the agent's overflow", () => {
     const long =
       "retries five times with a growing delay, then parks the message in the dead letter queue for an operator, who replays it by hand once the cause is fixed";
-    const d = ok(fx, [note("retry", long, true)]);
+    const d = ok(fx, [footnoteOf("retry", long)]);
     expect(check(d, layout(d, m), m)).toMatchObject([
       { code: "overflow", owner: "agent", elements: ["retry"], field: "note", facts: { max: 4 } },
     ]);
   });
 
   it("show --drawn says how each note is drawn", () => {
-    const d = ok(fx, [
-      note("retry", undefined, true),
-      note("catalog-api", "owned by the storefront team"),
-    ]);
+    const d = ok(fx, [footnoteOf("retry"), note("catalog-api", "owned by the storefront team")]);
     const text = drawingText(drawing(d, layout(d, m)));
     expect(text).toContain("note on=retry as=footnote number=1 lines=1");
     expect(text).toContain("note on=catalog-api as=callout number=- lines=1");
