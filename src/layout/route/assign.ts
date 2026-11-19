@@ -3,8 +3,8 @@ import { portInset } from "../../theme/shapes/index.ts";
 import { centreX, type PNode } from "../place.ts";
 import { evenly, onGrid, type Wants } from "./arrange.ts";
 import { inSpans } from "./gaps.ts";
-import { direct } from "./plan.ts";
 import { allowedBy, type End, type Mark, type Seat, seatSlots, slotsOf } from "./slots.ts";
+import { direct } from "./traits.ts";
 import { CLEAR, EPS, GRID, type Plan, type Side, STRAIGHT, TRACK_MIN } from "./types.ts";
 import { clamp, cmp, PORT_EDGE, snap, step } from "./util.ts";
 

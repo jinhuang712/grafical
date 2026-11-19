@@ -26,10 +26,11 @@ import type { Edge } from "../../model/objects/edge.ts";
 import type { PLayer, PNode } from "../place.ts";
 import { chooseGaps } from "./choose.ts";
 import { channels, gapsOf } from "./gaps.ts";
-import { assignBundles, chooseUturnGutters, makePlan, needless, stated } from "./plan.ts";
+import { assignBundles, chooseUturnGutters, makePlan } from "./plan.ts";
 import { centreEdges, placePorts, straightenPorts } from "./ports.ts";
 import { chooseSideEntries, chooseSideExits } from "./sides.ts";
 import { assignGapTracks } from "./tracks.ts";
+import { needless, stated } from "./traits.ts";
 import { type LabelBox, NO_EXTRA, type Plan, type RouteExtra, type Routing } from "./types.ts";
 import { cmp } from "./util.ts";
 

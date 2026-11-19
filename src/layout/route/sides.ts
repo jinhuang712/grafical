@@ -4,7 +4,7 @@ import { centreX, type PLayer, type PNode } from "../place.ts";
 import { sidePitch } from "../side.ts";
 import { nearestFree, spreadOf } from "./assign.ts";
 import { inSpans } from "./gaps.ts";
-import { direct, mayEnter, mayExit, sideways, statedFirst } from "./plan.ts";
+import { direct, mayEnter, mayExit, sideways, statedFirst } from "./traits.ts";
 import { EPS, type Plan, type Side, TRACK_MIN } from "./types.ts";
 
 // Pass 2a': side exits ------------------------------------------------------
