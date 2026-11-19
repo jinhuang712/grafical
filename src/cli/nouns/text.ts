@@ -87,9 +87,9 @@ Example:
 };
 
 /** A text, with the place it sits at unless a layer's line already says it (specs/decisions, "A text is the picture's own words, and a note is words about one object"). */
-export function textText(t: DiagramText, cell: boolean): string {
+export function textText(t: DiagramText, line: "layer's line" | "own line"): string {
   let s = `text ${t.id} ${JSON.stringify(t.text)}`;
-  if (!cell && t.layer !== undefined) s += ` layer=${t.layer}`;
+  if (line === "own line" && t.layer !== undefined) s += ` layer=${t.layer}`;
   if (t.side !== undefined) s += ` side=${t.side} at=${t.at ?? 0}`;
   if (t.foot === true) s += " foot=on";
   return s + owned("text", t);
@@ -97,5 +97,5 @@ export function textText(t: DiagramText, cell: boolean): string {
 
 /** The texts that sit at a side or at the foot; a text in a cell is on its layer's line. */
 export function showTexts(d: Diagram): string[] {
-  return (d.texts ?? []).filter((t) => t.layer === undefined).map((t) => textText(t, false));
+  return (d.texts ?? []).filter((t) => t.layer === undefined).map((t) => textText(t, "own line"));
 }

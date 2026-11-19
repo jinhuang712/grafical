@@ -46,41 +46,49 @@ export interface Unread {
 
 const isHelp = (w: string | undefined) => w === "-h" || w === "--help";
 
+/** Takes `-f <file>` out of the words and gives the file: none when not given, or a refusal when it has no value. */
+function takeFile(words: string[]): string | undefined | Unread {
+  const at = words.findIndex((w) => w === "-f" || w === "--file");
+  if (at < 0) return undefined;
+  const file = words[at + 1];
+  if (file === undefined) return { field: "--file" };
+  words.splice(at, 2);
+  return file;
+}
+
 /**
  * The words as the parser reads them: the file after the verb, the verb a subcommand. A call's first flag after its
  * noun is its verb, so `edge --weight a --weight 2` has one verb and one value.
  */
 export function inward(args: readonly string[]): string[] | Unread {
   const words = [...args];
-  let file: string | undefined;
-  const at = words.findIndex((w) => w === "-f" || w === "--file");
-  if (at >= 0) {
-    file = words[at + 1];
-    if (file === undefined) return { field: "--file" };
-    words.splice(at, 2);
-  }
+  const file = takeFile(words);
+  if (typeof file === "object") return file;
   const [first, ...rest] = words;
   if (first === undefined || isHelp(first) || first === "guide" || first === "library")
     return words;
-  if (NOUNS.includes(first)) {
-    const [flag, ...after] = rest;
-    if (flag === undefined || isHelp(flag)) return words;
-    if (!flag.startsWith("--")) {
-      const meant =
-        known.get(first)?.has(flag) === true ? surfaceName(`${first} ${flag}`) : undefined;
-      return { field: "verb", found: flag, ...(meant === undefined ? {} : { likely: meant }) };
-    }
-    const verb = flag.slice(2);
-    if (isHelp(after[0])) return [first, verb, ...after];
-    if (file === undefined) return { field: "--file" };
-    return [first, verb, file, ...after];
-  }
+  if (NOUNS.includes(first)) return nounWords(words, file);
   if (FILE_COMMANDS.includes(first)) {
     if (isHelp(rest[0])) return words;
     if (file === undefined) return { field: "--file" };
     return [first, file, ...rest];
   }
   return words;
+}
+
+/** A noun's call as the parser reads it: its first flag the verb, then the file, then the rest. */
+function nounWords(words: string[], file: string | undefined): string[] | Unread {
+  const [first, flag, ...after] = words as [string, ...string[]];
+  if (flag === undefined || isHelp(flag)) return words;
+  if (!flag.startsWith("--")) {
+    const meant =
+      known.get(first)?.has(flag) === true ? surfaceName(`${first} ${flag}`) : undefined;
+    return { field: "verb", found: flag, ...(meant === undefined ? {} : { likely: meant }) };
+  }
+  const verb = flag.slice(2);
+  if (isHelp(after[0])) return [first, verb, ...after];
+  if (file === undefined) return { field: "--file" };
+  return [first, verb, file, ...after];
 }
 
 /** Every verb a noun has, by its subcommand's name. */

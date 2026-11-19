@@ -182,11 +182,14 @@ const FAMILIES: [string, string[]][] = [
   ["any kind", ["composition"]],
 ];
 
+/** The column a guide's line starts at, after its indented name, in the list of guides. */
+const NAME_COLUMN = 16;
+
 /** What `grafical guide` prints: what the guides are, and each one's name and line. */
 export function guideList(): string {
   const groups = FAMILIES.map(
     ([family, names]) =>
-      `  ${family}\n${names.map((n) => `    ${n.padEnd(16)}${GUIDES[n]?.about ?? ""}`).join("\n")}`,
+      `  ${family}\n${names.map((n) => `    ${n.padEnd(NAME_COLUMN)}${GUIDES[n]?.about ?? ""}`).join("\n")}`,
   );
   return `Guides: how common kinds of diagram are usually drawn with grafical. They are
 best practice to borrow from, not rules: grafical refuses only what would draw

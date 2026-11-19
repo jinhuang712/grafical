@@ -138,22 +138,17 @@ puts it back in one.`,
   },
 };
 
-/** A node as one line of `show`: its id, label and type, then each fact it states. */
-export function nodeText(n: DiagramNode): string {
-  let s = `${n.id} ${JSON.stringify(n.label)} ${n.kind}`;
-  if (n.size !== undefined) s += ` size=${n.size}`;
-  if (n.width !== undefined) s += ` width=${n.width}`;
-  if (n.height !== undefined) s += ` height=${n.height}`;
-  if (n.align !== undefined) s += ` align=${n.align}`;
-  if (n.group !== undefined) s += ` group=${n.group}`;
-  if (n.lane !== undefined) s += ` lane=${n.lane}`;
-  if (n.column !== undefined) s += ` column=${n.column}`;
-  if (n.sublabel !== undefined) s += ` sub=${JSON.stringify(n.sublabel)}`;
-  if (n.labelAlign !== undefined) s += ` [label ${n.labelAlign}]`;
-  if (n.from !== undefined) s += ` from=${n.from}`;
-  for (const k of STEP_KEYS) if (n[k] !== undefined) s += ` ${k}=${n[k]}`;
-  s += owned("node", n);
-  s += styled(n);
+/** ` key=value`, or nothing when the value is not there. */
+function kv(key: string, v: unknown): string {
+  return v === undefined ? "" : ` ${key}=${v}`;
+}
+
+/** The facts of a node a `show` line gives as ` key=value`, in their order, before its sublabel. */
+const PLACE_KEYS = ["size", "width", "height", "align", "group", "lane", "column"] as const;
+
+/** Each mark of a node and its style, as a `show` line says them. */
+function marksText(n: DiagramNode): string {
+  let s = "";
   for (const slot of MARK_SLOTS) {
     const m = n.marks?.[slot];
     if (m === undefined) continue;
@@ -161,6 +156,17 @@ export function nodeText(n: DiagramNode): string {
     for (const [k, v] of Object.entries(markStyle(m))) s += ` mark.${slot}.${k}=${v}`;
   }
   return s;
+}
+
+/** A node as one line of `show`: its id, label and type, then each fact it states. */
+export function nodeText(n: DiagramNode): string {
+  let s = `${n.id} ${JSON.stringify(n.label)} ${n.kind}`;
+  for (const k of PLACE_KEYS) s += kv(k, n[k]);
+  if (n.sublabel !== undefined) s += ` sub=${JSON.stringify(n.sublabel)}`;
+  if (n.labelAlign !== undefined) s += ` [label ${n.labelAlign}]`;
+  s += kv("from", n.from);
+  for (const k of STEP_KEYS) s += kv(k, n[k]);
+  return s + owned("node", n) + styled(n) + marksText(n);
 }
 
 /** Nodes in no layer, placed by steps from another node (specs/decisions, "Steps from another node"). */

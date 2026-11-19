@@ -88,19 +88,28 @@ Example:
   },
 };
 
-function edgeText(e: Edge): string {
-  let s = `${e.id} (${e.from}->${e.to})`;
+/** ` [what value]`, or nothing when the value is not there. */
+function tag(what: string, v: unknown): string {
+  return v === undefined ? "" : ` [${what} ${v}]`;
+}
+
+/** An edge's type, unless it is a call, its arrowheads, bars and label's place, as a `show` line tags them. */
+function edgeLook(e: Edge): string {
+  let s = "";
   if (e.kind !== "call") s += ` [${e.kind}]`;
   if (e.both === true) s += " [both ends]";
   if (e.pass === true) s += " [passes bars]";
   if (e.seat !== undefined) s += " [label beside]";
-  if (e.labelAlign !== undefined) s += ` [label ${e.labelAlign}]`;
+  s += tag("label", e.labelAlign);
   if (e.labelStyle !== undefined) s += ` [label style ${e.labelStyle.join(",")}]`;
+  return s;
+}
+
+/** An edge as one line of `show`: its id and ends, its tags, and its label. */
+function edgeText(e: Edge): string {
+  let s = `${e.id} (${e.from}->${e.to})${edgeLook(e)}`;
   s += owned("label", e.labelLook, (k, v) => ` [label ${k} ${v}]`);
-  if (e.out !== undefined) s += ` [out ${e.out}]`;
-  if (e.in !== undefined) s += ` [in ${e.in}]`;
-  if (e.weight !== undefined) s += ` [weight ${e.weight}]`;
-  if (e.step !== undefined) s += ` [number ${e.step}]`;
+  s += tag("out", e.out) + tag("in", e.in) + tag("weight", e.weight) + tag("number", e.step);
   s += owned("edge", e, (k, v) => ` [${k} ${v}]`);
   s += styled(e);
   if (e.label !== undefined) s += ` ${e.label.includes("\n") ? JSON.stringify(e.label) : e.label}`;

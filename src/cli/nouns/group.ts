@@ -120,6 +120,16 @@ Example:
   },
 };
 
+/** A group's facts as a `show` line says them, after its label: its sublabel, type, outer group and title's place. */
+function groupFacts(g: NonNullable<Diagram["groups"]>[number]): string {
+  const sub = g.sublabel === undefined ? "" : ` sub=${JSON.stringify(g.sublabel)}`;
+  const where = g.in === undefined ? "" : ` in=${g.in}`;
+  const type = (g.type ?? g.kind) === undefined ? "" : ` type=${g.type ?? g.kind}`;
+  const t = g.titleAt;
+  const title = t === undefined ? "" : ` title=${t.at},${t.side},${t.place}`;
+  return `${sub}${type}${where}${title}`;
+}
+
 /** The group lines of `show`: each group with its facts, then its nodes and inner groups. */
 export function showGroups(d: Diagram): string[] {
   const lines: string[] = [];
@@ -127,14 +137,9 @@ export function showGroups(d: Diagram): string[] {
     const members = everyNode(d)
       .filter((n) => n.group === g.id)
       .map((n) => n.id);
-    const sub = g.sublabel === undefined ? "" : ` sub=${JSON.stringify(g.sublabel)}`;
     const inner = (d.groups ?? []).filter((x) => x.in === g.id).map((x) => `group ${x.id}`);
-    const where = g.in === undefined ? "" : ` in=${g.in}`;
-    const type = (g.type ?? g.kind) === undefined ? "" : ` type=${g.type ?? g.kind}`;
-    const t = g.titleAt;
-    const title = t === undefined ? "" : ` title=${t.at},${t.side},${t.place}`;
     lines.push(
-      `group ${g.id} ${JSON.stringify(g.label)}${sub}${type}${where}${title}${owned("group", g)}${styled(g)}: ${[...members, ...inner].join(", ") || "(empty)"}`,
+      `group ${g.id} ${JSON.stringify(g.label)}${groupFacts(g)}${owned("group", g)}${styled(g)}: ${[...members, ...inner].join(", ") || "(empty)"}`,
     );
   }
   return lines;

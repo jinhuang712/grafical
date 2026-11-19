@@ -36,6 +36,26 @@ export function showDiagram(d: Diagram): string {
 /** The model's names that a command calls otherwise. */
 const COMMAND_WORD: Record<string, string> = { kind: "type", step: "number" };
 
+/** What refers to an object: the edges that end at it, the nodes, layers, groups, notes and texts it holds or places. */
+function refsTo(d: Diagram, id: string): string[] {
+  const placedBy = (n: { group?: string; lane?: string; column?: string; align?: string }) => {
+    const place = n as { from?: string };
+    return (
+      n.group === id || n.lane === id || n.column === id || n.align === id || place.from === id
+    );
+  };
+  return [
+    ...d.edges.filter((e) => e.from === id || e.to === id).map((e) => `edge ${e.id}`),
+    ...everyNode(d)
+      .filter(placedBy)
+      .map((n) => `node ${n.id}`),
+    ...d.layers.filter((l) => l.lane === id).map((l) => `layer ${l.id}`),
+    ...(d.groups ?? []).filter((g) => g.in === id).map((g) => `group ${g.id}`),
+    ...(d.notes ?? []).filter((n) => n.on === id).map(() => "note"),
+    ...(d.texts ?? []).filter((t) => t.layer === id).map((t) => `text ${t.id}`),
+  ];
+}
+
 /**
  * One object and what refers to it (specs/decisions, "The file is blocks of attributes, and a reference carries @"), or
  * undefined when no object has the ID. Nobody searches the file as text: this is how an agent finds what touches a name.
@@ -63,21 +83,7 @@ export function showObject(d: Diagram, id: string): string | undefined {
   ];
   const found = kinds.find(([, o]) => o !== undefined);
   if (found === undefined) return undefined;
-  const refs = [
-    ...d.edges.filter((e) => e.from === id || e.to === id).map((e) => `edge ${e.id}`),
-    ...nodes
-      .filter((n) => {
-        const place = n as { from?: string };
-        return (
-          n.group === id || n.lane === id || n.column === id || n.align === id || place.from === id
-        );
-      })
-      .map((n) => `node ${n.id}`),
-    ...d.layers.filter((l) => l.lane === id).map((l) => `layer ${l.id}`),
-    ...(d.groups ?? []).filter((g) => g.in === id).map((g) => `group ${g.id}`),
-    ...(d.notes ?? []).filter((n) => n.on === id).map(() => "note"),
-    ...(d.texts ?? []).filter((t) => t.layer === id).map((t) => `text ${t.id}`),
-  ];
+  const refs = refsTo(d, id);
   const [sort, object] = found;
   const head = [`${sort} ${id}`, ...facts(object as object)];
   const used = refs.length === 0 ? [] : ["used by:", ...refs.map((r) => `  ${r}`)];

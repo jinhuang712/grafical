@@ -79,6 +79,14 @@ function words(op: Op, c: Command): string[] | undefined {
   delete fields.op;
   // The command line reads a mark file's hash itself.
   delete fields.sha256;
+  const args = argumentWords(fields, c);
+  const options = args === undefined ? undefined : optionWords(fields, c);
+  if (args === undefined || options === undefined) return undefined;
+  return Object.keys(fields).length > 0 ? undefined : [...args, ...options];
+}
+
+/** The command's arguments that say fields, taking those fields; undefined when they cannot say them in order. */
+function argumentWords(fields: Record<string, unknown>, c: Command): string[] | undefined {
   const args: string[] = [];
   let missing = false;
   for (const a of c.registeredArguments) {
@@ -92,12 +100,14 @@ function words(op: Op, c: Command): string[] | undefined {
       continue;
     }
     // An optional argument left out cannot be followed by one given.
-    if (missing) return undefined;
-    if (a.variadic) {
-      if (!Array.isArray(v)) return undefined;
-      args.push(...v.map(value));
-    } else args.push(value(v));
+    if (missing || (a.variadic && !Array.isArray(v))) return undefined;
+    args.push(...(a.variadic ? (v as unknown[]).map(value) : [value(v)]));
   }
+  return args;
+}
+
+/** The command's options that say fields, taking those fields; undefined when a switch holds no yes or no. */
+function optionWords(fields: Record<string, unknown>, c: Command): string[] | undefined {
   const options: string[] = [];
   for (const o of c.options) {
     const key = o.attributeName();
@@ -105,12 +115,11 @@ function words(op: Op, c: Command): string[] | undefined {
     if (v === undefined || key === "json" || key === "try") continue;
     delete fields[key];
     const flag = o.long as string;
-    if (o.isBoolean()) {
-      if (v === true) options.push(flag);
-      else if (v !== false) return undefined;
-    } else options.push(flag, value(v));
+    if (!o.isBoolean()) options.push(flag, value(v));
+    else if (v === true) options.push(flag);
+    else if (v !== false) return undefined;
   }
-  return Object.keys(fields).length > 0 ? undefined : [...args, ...options];
+  return options;
 }
 
 /**

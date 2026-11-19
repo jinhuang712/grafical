@@ -24,7 +24,6 @@ function src/layout/seat/note.ts 136
 function src/model/apply/group.ts 111
 function src/model/diff/context.ts 197
 function src/model/issues.ts 103
-numbers src/cli/guides.ts 1
 numbers src/layout/compose.ts 17
 numbers src/layout/compute/across.ts 3
 numbers src/layout/compute/edges.ts 2

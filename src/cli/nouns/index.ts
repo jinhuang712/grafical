@@ -87,40 +87,67 @@ const camel = (flag: string) =>
     .replace(/ .*$/, "")
     .replace(/-([a-z])/g, (_, x: string) => x.toUpperCase());
 
+/** A noun's command on the program, made the first time with the list of its verbs. */
+function nounCommand(program: Command, nouns: Map<string, Command>, name: string): Command {
+  const found = nouns.get(name);
+  if (found !== undefined) return found;
+  const verbs = VERBS.filter((x) => x.noun === name).map((x) => x.verb);
+  const noun = program.command(name).description(`${NOUN_ABOUT[name]}: ${verbs.join(", ")}`);
+  nouns.set(name, noun);
+  return noun;
+}
+
+/** The operation a verb's call says: its arguments, then the flags given, each under its field. */
+function rawOf(
+  op: OpName,
+  args: readonly (readonly [string, string])[],
+  fields: string[],
+  rest: unknown[],
+): Record<string, unknown> {
+  const opts = rest[args.length] as Opts;
+  const raw: Record<string, unknown> = { op };
+  args.forEach(([name], i) => {
+    const key = camel(name.replace(/[<>[\].]/g, ""));
+    const given = rest[i] as string;
+    raw[key] = key === "ids" ? split(given) : given;
+  });
+  for (const f of fields) {
+    const given = opts[f];
+    if (given === undefined || given === false) continue;
+    raw[f] = f === "nodes" ? split(given as string) : given;
+  }
+  return raw;
+}
+
+/**
+ * Adds the attributes a verb's object holds itself as options left out of the help, with one line after it that
+ * names them, and gives their fields.
+ */
+function addOwn(c: Command, v: (typeof VERBS)[number]): readonly string[] {
+  if (v.own === undefined) return [];
+  const own = OWN_KEYS[v.own];
+  for (const k of own) {
+    c.addOption(new Option(`${kebab(k)} ${OWN_VALUE[k] ?? "<px>"}`).hideHelp());
+  }
+  c.addHelpText("after", `\n${ownLine(v.own)}`);
+  return own;
+}
+
 /** The nouns, each with its verbs, on the program. */
 export function addNouns(program: Command, write: Write, json: (c: Command) => Command): void {
   const nouns = new Map<string, Command>();
   for (const v of VERBS) {
-    let noun = nouns.get(v.noun);
-    if (noun === undefined) {
-      const verbs = VERBS.filter((x) => x.noun === v.noun).map((x) => x.verb);
-      noun = program.command(v.noun).description(`${NOUN_ABOUT[v.noun]}: ${verbs.join(", ")}`);
-      nouns.set(v.noun, noun);
-    }
+    const noun = nounCommand(program, nouns, v.noun);
     const c = noun.command(v.verb).description(v.about).argument("<file>");
     for (const [name, what] of v.args) c.argument(name, what);
     for (const [flag, what] of v.flags) c.option(flag, what);
     for (const [flag, what] of v.required ?? []) c.requiredOption(flag, what);
-    const own = v.own === undefined ? [] : OWN_KEYS[v.own];
-    for (const k of own) {
-      c.addOption(new Option(`${kebab(k)} ${OWN_VALUE[k] ?? "<px>"}`).hideHelp());
-    }
-    if (v.own !== undefined) c.addHelpText("after", `\n${ownLine(v.own)}`);
+    const own = addOwn(c, v);
     const fields = [...v.flags, ...(v.required ?? [])].map(([flag]) => camel(flag)).concat(own);
     const op = `${v.noun}.${v.verb}` as OpName;
     json(c).action(async (file: string, ...rest: unknown[]) => {
       const opts = rest[v.args.length] as Opts;
-      const raw: Record<string, unknown> = { op };
-      v.args.forEach(([name], i) => {
-        const key = camel(name.replace(/[<>[\].]/g, ""));
-        const given = rest[i] as string;
-        raw[key] = key === "ids" ? split(given) : given;
-      });
-      for (const f of fields) {
-        const given = opts[f];
-        if (given === undefined || given === false) continue;
-        raw[f] = f === "nodes" ? split(given as string) : given;
-      }
+      const raw = rawOf(op, v.args, fields, rest);
       await write(file, raw, opts, op === "diagram.set" && !existsSync(file) ? "create" : "change");
     });
   }
