@@ -25,7 +25,14 @@ export interface TextBox {
   boxed: boolean;
 }
 
-const ceilTo = (x: number, step: number) => Math.ceil(x / step - 1e-9) * step;
+/** What a measure may lie past a step and still round down to it: float error, never a real pixel. */
+const ROUNDING_SLACK = 1e-9;
+/** A text's box snaps to 8 px across, as a node's width does, so that centres stay on the 4 px grid. */
+const BOX_STEP_ACROSS = 8;
+/** A text's box snaps to 4 px down, the grid every height in the layout keeps. */
+const BOX_STEP_DOWN = 4;
+
+const ceilTo = (x: number, step: number) => Math.ceil(x / step - ROUNDING_SLACK) * step;
 
 /** Whether a look draws a box around the words. */
 function boxes(look: Look | undefined): boolean {
@@ -50,8 +57,8 @@ export function measureText(
   const pad = boxed ? 2 * TEXT.pad : 0;
   return {
     lines,
-    w: ceilTo(ink + pad, 8),
-    h: ceilTo(lines.length * lineHeight("text", m, T) + pad, 4),
+    w: ceilTo(ink + pad, BOX_STEP_ACROSS),
+    h: ceilTo(lines.length * lineHeight("text", m, T) + pad, BOX_STEP_DOWN),
     ...(look === undefined ? {} : { look }),
     boxed,
   };

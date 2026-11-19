@@ -28,7 +28,6 @@ numbers src/layout/gutter.ts 11
 numbers src/layout/place.ts 5
 numbers src/layout/seat/badge.ts 3
 numbers src/layout/seat/note.ts 14
-numbers src/layout/seat/text.ts 3
 numbers src/layout/side.ts 2
 numbers src/layout/size.ts 6
 numbers src/layout/stats.ts 2
