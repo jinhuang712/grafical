@@ -92,6 +92,7 @@ export function stylesheetProblem(style: string): "bad-value" | undefined {
 // Stylesheets the command line has read, by the path the diagram names them by.
 const provided = new Map<string, Theme>();
 
+/** Keeps a stylesheet the command line has read, so that `themeOf` finds it by the path a diagram names it by. */
 export function provideStylesheet(ref: string, theme: Theme): void {
   provided.set(ref, theme);
 }
@@ -119,14 +120,9 @@ export function stylesOf(d: { stylesheet?: string; styles?: Style[] }): Style[] 
   return [...themeOf(d).styles, ...(d.styles ?? [])];
 }
 
-/**
- * An error for each style an object marks that neither the diagram nor its stylesheet names. Run after the
- * stylesheet is provided, because the file is read before its stylesheet.
- */
-export function unknownStyles(d: Diagram, index = 0): OpError[] {
-  const known = new Set(stylesOf(d).map((s) => s.id));
-  const errors: OpError[] = [];
-  const marking: { style?: string[]; labelStyle?: string[] }[] = [
+/** Every object of a diagram that may mark styles on itself or on its labels. */
+function styleMarkers(d: Diagram): { style?: string[]; labelStyle?: string[] }[] {
+  return [
     d.style === undefined ? {} : { style: d.style },
     ...d.layers,
     ...d.layers.flatMap((l) => l.nodes),
@@ -136,30 +132,36 @@ export function unknownStyles(d: Diagram, index = 0): OpError[] {
     ...(d.lanes ?? []),
     ...(d.columns ?? []),
   ];
-  for (const o of marking) {
-    for (const name of [...(o.style ?? []), ...(o.labelStyle ?? [])]) {
-      if (known.has(name)) continue;
-      errors.push({
-        code: "unknown-style",
-        index,
-        field: "style",
-        found: name,
-        facts: { near: closest(name, [...known]), allowed: [...known] },
-      });
-    }
-  }
+}
+
+/** The error for a style name that neither the diagram nor its stylesheet gives, with the names it could be. */
+function unknownStyle(name: string, field: string, known: Set<string>, index: number): OpError {
+  return {
+    code: "unknown-style",
+    index,
+    field,
+    found: name,
+    facts: { near: closest(name, [...known]), allowed: [...known] },
+  };
+}
+
+/**
+ * An error for each style an object marks that neither the diagram nor its stylesheet names. Run after the
+ * stylesheet is provided, because the file is read before its stylesheet.
+ */
+export function unknownStyles(d: Diagram, index = 0): OpError[] {
+  const known = new Set(stylesOf(d).map((s) => s.id));
+  const marked = styleMarkers(d).flatMap((o) => [...(o.style ?? []), ...(o.labelStyle ?? [])]);
   // A style the legend explains must be there too (specs/decisions, "The legend says only what the agent named").
-  for (const { id } of d.legend?.styles ?? []) {
-    if (known.has(id)) continue;
-    errors.push({
-      code: "unknown-style",
-      index,
-      field: "legend.styles",
-      found: id,
-      facts: { near: closest(id, [...known]), allowed: [...known] },
-    });
-  }
-  return errors;
+  const explained = (d.legend?.styles ?? []).map((x) => x.id);
+  return [
+    ...marked
+      .filter((name) => !known.has(name))
+      .map((name) => unknownStyle(name, "style", known, index)),
+    ...explained
+      .filter((name) => !known.has(name))
+      .map((name) => unknownStyle(name, "legend.styles", known, index)),
+  ];
 }
 
 /** A stylesheet's text as a theme named `ref`, or an error for each block or value at fault. Its base is default unless it names a built-in one. */
