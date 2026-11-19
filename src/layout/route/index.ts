@@ -31,9 +31,132 @@ import { centreEdges, placePorts, straightenPorts } from "./ports.ts";
 import { chooseSideEntries, chooseSideExits } from "./sides.ts";
 import { assignGapTracks } from "./tracks.ts";
 import { needless, stated } from "./traits.ts";
-import { type LabelBox, NO_EXTRA, type Plan, type RouteExtra, type Routing } from "./types.ts";
+import {
+  type Gap,
+  type LabelBox,
+  NO_EXTRA,
+  type Plan,
+  type RouteExtra,
+  type Routing,
+  type Visit,
+} from "./types.ts";
 import { cmp } from "./util.ts";
 
+/** What every routing pass reads: the placement, the edges in ID order, and what to keep clear of. */
+interface Pass {
+  layers: PLayer[];
+  nodes: Map<string, PNode>;
+  sorted: Edge[];
+  labels: Map<string, LabelBox>;
+  pitch: number;
+  extra: RouteExtra;
+  gapsByLayer: Gap[][];
+  /**
+   * The sides of each group border that runs through a gutter, from a layer above it to one
+   * below, and of every column lane, by gutter.
+   */
+  sides: number[][];
+}
+
+/** The plans of one routing pass, and its gutters. */
+type Round = Pick<Routing, "plans" | "gutters" | "rows" | "blocked">;
+
+/** One routing pass of every edge, with the edges of a layer in `below` kept below it. */
+function routeOnce(pass: Pass, below: ReadonlySet<string>): Round {
+  const { layers, nodes, sorted, labels, pitch, extra } = pass;
+  const plans: Plan[] = [];
+  // An edge with a stated side keeps its own port.
+  const alone = new Set([
+    ...extra.alone,
+    ...sorted.filter((e) => e.out !== undefined || e.in !== undefined).map((e) => e.id),
+  ]);
+  for (const edge of sorted) {
+    const pl = makePlan(edge, nodes, labels, extra);
+    if (pl !== undefined) plans.push(pl);
+  }
+  assignBundles(plans, alone);
+  chooseGaps(plans, nodes, pass.gapsByLayer, extra.forbidTop, extra.boxes, extra.bandEnds);
+  assignGapTracks(plans, extra.boxes);
+  chooseUturnGutters(plans, layers, extra.forbidTop, extra.closedAbove, below);
+  chooseSideExits(plans, layers, extra.forbidTop, extra.noSideExit);
+  chooseSideEntries(plans, layers, extra.forbidTop, extra.noSideExit);
+  placePorts(plans, extra.forbidTop);
+  straightenPorts(plans);
+  centreEdges(plans, extra.forbidTop, extra.boxes);
+  return { plans, ...channels(plans, layers, pitch, pass.sides) };
+}
+
+/** The edges of a layer that the router sent through the gutter above it. */
+const sentAbove = (ps: Plan[]) =>
+  ps.filter((pl) => pl.kind === "uturn" && pl.srcSide === "top" && !stated(pl));
+
+/**
+ * The edges sent above that go back below: those whose gutter holds an edge that newly bends
+ * for nothing, or newly strands a label, or that share a node with such an edge, against
+ * the baseline `base` where every such edge ran below.
+ */
+function sentBack(r: Round, base: Round): Plan[] {
+  const bentBefore = new Set(base.plans.filter(needless).map((pl) => pl.edge.id));
+  const bent = r.plans.filter((pl) => needless(pl) && !bentBefore.has(pl.edge.id));
+  const crowded = r.plans.flatMap((pl) =>
+    r.blocked.has(pl.edge.id) && !base.blocked.has(pl.edge.id)
+      ? [pl.gutters[pl.labelAt] ?? -1]
+      : [],
+  );
+  return sentAbove(r.plans).filter((pl) => {
+    const g = pl.gutters[0] ?? -1;
+    return (
+      crowded.includes(g) ||
+      bent.some((o) => o.gutters[0] === g || [o.u, o.v].some((n) => n === pl.u || n === pl.v))
+    );
+  });
+}
+
+/**
+ * An edge between two nodes of a layer that takes the gutter above moves the ports of its
+ * nodes and adds a run to that gutter. It goes back below, and everything is routed
+ * again, while an edge in that gutter or at one of its nodes bends for nothing, or a
+ * label in that gutter steps out of the crowd, that did not while every such edge ran
+ * below (specs/decisions, "Who chose is punished").
+ */
+function routeAll(pass: Pass): Round {
+  const below = new Set<string>();
+  let r = routeOnce(pass, below);
+  if (sentAbove(r.plans).length === 0) return r;
+  const { nodes } = pass;
+  const all = new Set(
+    pass.sorted.filter((e) => nodes.get(e.from)?.layer === nodes.get(e.to)?.layer).map((e) => e.id),
+  );
+  const base = routeOnce(pass, all);
+  for (;;) {
+    const back = sentBack(r, base);
+    if (back.length === 0) return r;
+    for (const pl of back) below.add(pl.edge.id);
+    r = routeOnce(pass, below);
+  }
+}
+
+/** The horizontal extent of every run and label of the gutters, relative to the centre line. */
+function extentOf(gutters: Visit[][]): { minX: number; maxX: number } {
+  let minX = Number.POSITIVE_INFINITY;
+  let maxX = Number.NEGATIVE_INFINITY;
+  const see = (x: number) => {
+    if (!Number.isFinite(x)) return;
+    minX = Math.min(minX, x);
+    maxX = Math.max(maxX, x);
+  };
+  for (const v of gutters.flat()) {
+    see(v.lo);
+    see(v.hi);
+    if (v.label !== undefined) {
+      see(v.label.x0);
+      see(v.label.x0 + v.label.w);
+    }
+  }
+  return { minX, maxX };
+}
+
+/** Routes every edge across the placed layers: every x of every route, and how many rows each gutter holds. */
 export function routeAcross(
   layers: PLayer[],
   nodes: Map<string, PNode>,
@@ -42,91 +165,21 @@ export function routeAcross(
   pitch: number,
   extra: RouteExtra = NO_EXTRA,
 ): Routing {
-  const gapsByLayer = layers.map((l) => gapsOf(l, extra));
-  const sorted = [...edges].sort((a, b) => cmp(a.id, b.id));
-  // The sides of each group border that runs through a gutter, from a layer above it to one below,
-  // and of every column lane.
-  const sides = layers.map((_, g) => [
-    ...extra.boxes.filter((b) => b.top <= g && b.bottom > g).flatMap((b) => [b.x0, b.x1]),
-    ...extra.laneSides,
-  ]);
-  const route = (below: ReadonlySet<string>) => {
-    const plans: Plan[] = [];
-    // An edge with a stated side keeps its own port.
-    const alone = new Set([
-      ...extra.alone,
-      ...sorted.filter((e) => e.out !== undefined || e.in !== undefined).map((e) => e.id),
-    ]);
-    for (const edge of sorted) {
-      const pl = makePlan(edge, nodes, labels, extra);
-      if (pl !== undefined) plans.push(pl);
-    }
-    assignBundles(plans, alone);
-    chooseGaps(plans, nodes, gapsByLayer, extra.forbidTop, extra.boxes, extra.bandEnds);
-    assignGapTracks(plans, extra.boxes);
-    chooseUturnGutters(plans, layers, extra.forbidTop, extra.closedAbove, below);
-    chooseSideExits(plans, layers, extra.forbidTop, extra.noSideExit);
-    chooseSideEntries(plans, layers, extra.forbidTop, extra.noSideExit);
-    placePorts(plans, extra.forbidTop);
-    straightenPorts(plans);
-    centreEdges(plans, extra.forbidTop, extra.boxes);
-    return { plans, ...channels(plans, layers, pitch, sides) };
+  const pass: Pass = {
+    layers,
+    nodes,
+    sorted: [...edges].sort((a, b) => cmp(a.id, b.id)),
+    labels,
+    pitch,
+    extra,
+    gapsByLayer: layers.map((l) => gapsOf(l, extra)),
+    sides: layers.map((_, g) => [
+      ...extra.boxes.filter((b) => b.top <= g && b.bottom > g).flatMap((b) => [b.x0, b.x1]),
+      ...extra.laneSides,
+    ]),
   };
-  // An edge between two nodes of a layer that takes the gutter above moves the ports of its
-  // nodes and adds a run to that gutter. It goes back below, and everything is routed
-  // again, while an edge in that gutter or at one of its nodes bends for nothing, or a
-  // label in that gutter steps out of the crowd, that did not while every such edge ran
-  // below (specs/decisions, "Who chose is punished").
-  const below = new Set<string>();
-  let r = route(below);
-  const above = (ps: Plan[]) =>
-    ps.filter((pl) => pl.kind === "uturn" && pl.srcSide === "top" && !stated(pl));
-  if (above(r.plans).length > 0) {
-    const all = new Set(
-      sorted.filter((e) => nodes.get(e.from)?.layer === nodes.get(e.to)?.layer).map((e) => e.id),
-    );
-    const base = route(all);
-    const bentBefore = new Set(base.plans.filter(needless).map((pl) => pl.edge.id));
-    const blockedBefore = new Set(base.blocked.keys());
-    for (;;) {
-      const bent = r.plans.filter((pl) => needless(pl) && !bentBefore.has(pl.edge.id));
-      const crowded = r.plans.flatMap((pl) =>
-        r.blocked.has(pl.edge.id) && !blockedBefore.has(pl.edge.id)
-          ? [pl.gutters[pl.labelAt] ?? -1]
-          : [],
-      );
-      const back = above(r.plans).filter((pl) => {
-        const g = pl.gutters[0] ?? -1;
-        return (
-          crowded.includes(g) ||
-          bent.some((o) => o.gutters[0] === g || [o.u, o.v].some((n) => n === pl.u || n === pl.v))
-        );
-      });
-      if (back.length === 0) break;
-      for (const pl of back) below.add(pl.edge.id);
-      r = route(below);
-    }
-  }
-  const { plans, gutters, rows, blocked } = r;
-
-  let minX = Number.POSITIVE_INFINITY;
-  let maxX = Number.NEGATIVE_INFINITY;
-  const see = (x: number) => {
-    if (!Number.isFinite(x)) return;
-    minX = Math.min(minX, x);
-    maxX = Math.max(maxX, x);
-  };
-  for (const vs of gutters) {
-    for (const v of vs) {
-      see(v.lo);
-      see(v.hi);
-      if (v.label !== undefined) {
-        see(v.label.x0);
-        see(v.label.x0 + v.label.w);
-      }
-    }
-  }
-  return { plans, gutters, rows, blocked, minX, maxX };
+  const r = routeAll(pass);
+  return { ...r, ...extentOf(r.gutters) };
 }
 
 export type { AssembledLabel } from "./assemble.ts";
