@@ -1,7 +1,6 @@
 file src/check/drawing.ts 545
 file src/check/index.ts 835
 file src/cli/problems.ts 581
-file src/layout/grid/index.ts 712
 file src/layout/gutter.ts 621
 file src/layout/place.ts 772
 file src/model/apply/node.ts 662
@@ -16,8 +15,6 @@ function src/layout/compute/finish.ts 200
 function src/layout/compute/frame.ts 402
 function src/layout/compute/measure.ts 102
 function src/layout/compute/scene.ts 235
-function src/layout/grid/groups.ts 124
-function src/layout/grid/index.ts 563
 function src/layout/gutter.ts 214
 function src/layout/place.ts 467
 function src/layout/place.ts 238
@@ -47,8 +44,6 @@ numbers src/layout/compute/frame.ts 5
 numbers src/layout/compute/measure.ts 1
 numbers src/layout/compute/scene.ts 5
 numbers src/layout/ends.ts 5
-numbers src/layout/grid/index.ts 4
-numbers src/layout/grid/solve.ts 2
 numbers src/layout/gutter.ts 11
 numbers src/layout/place.ts 5
 numbers src/layout/route/assemble.ts 4
