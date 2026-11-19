@@ -21,7 +21,8 @@ import {
   placesOf,
   type Sort,
 } from "./changes.ts";
-import { type Block, ordered } from "./problems.ts";
+import { ordered } from "./detail.ts";
+import type { Block } from "./problems.ts";
 
 /** What happened: written, the same, tried, refused, or a read that answered. */
 export type Outcome = "WRITTEN" | "UNCHANGED" | "TRIED" | "REFUSED" | "OK";

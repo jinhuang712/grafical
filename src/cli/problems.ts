@@ -8,7 +8,6 @@ import {
   type DefectCode,
   ERROR_CODES,
   type ErrorCode,
-  FACT_ORDER,
   type Facts,
   type OpError,
   USAGE_CODES,
@@ -20,6 +19,7 @@ import {
 import type { Diagram } from "../model/objects/diagram.ts";
 import { everyNode } from "../model/objects/node.ts";
 import type { Value } from "../records.ts";
+import { ordered, typedIds } from "./detail.ts";
 import { surfaceName } from "./surface.ts";
 
 /** Every code a problem may carry. */
@@ -359,6 +359,47 @@ export const NEXT: Record<Code, Next | Readonly<Record<string, Next>>> = {
   "wall-sides": ["node move", "wall remove"],
 };
 
+/** What a place elsewhere is of: a node, a layer, a text or a column. */
+function placedVariant(facts: Facts): string {
+  if (facts.node !== undefined) return "node";
+  if (facts.layer !== undefined) return "layer";
+  if (facts.text !== undefined) return "text";
+  return "column";
+}
+
+/** A node moved by steps that keeps an alignment, a column or a lane can lose that, or not move by steps. */
+function positionVariant(facts: Facts, field: string | undefined): string {
+  if (facts.node === undefined) return "placed";
+  return field?.startsWith("from,") ? field.slice("from,".length) : "stepped";
+}
+
+/** Whose text a blocked or overflowing text is: a note's, or that of the object it names. */
+function textVariant(facts: Facts, field: string | undefined, of?: string): string {
+  return facts.is === "note" || field === "note" ? "note" : (of ?? facts.is ?? "node");
+}
+
+/** Where a missing glyph is: the diagram's own words by field, a note on an object, or the object. */
+function glyphVariant(field: string | undefined, of?: string): string {
+  if (of === undefined) return field === "text" ? "legend" : (field ?? "title");
+  return field === "note" ? "on-note" : of;
+}
+
+/** For each code with variants, what a problem of it is about. */
+const VARIANTS: Partial<
+  Record<Code, (facts: Facts, field: string | undefined, of?: string) => string>
+> = {
+  "placed-elsewhere": (facts) => placedVariant(facts),
+  // A group's title, or a column's heading.
+  "title-blocked": (_facts, _field, of) => (of === "column" ? "column" : "group"),
+  "unknown-weight": (facts) =>
+    facts.edge !== undefined || facts.edges !== undefined ? "edge" : "legend",
+  "conflicting-position": positionVariant,
+  "duplicate-id": (facts) => facts.is ?? "other",
+  "label-blocked": textVariant,
+  overflow: textVariant,
+  "missing-glyph": (_facts, field, of) => glyphVariant(field, of),
+};
+
 /** What a problem with variants is about: the key of its list in NEXT. */
 export function variantOf(
   code: Code,
@@ -366,35 +407,7 @@ export function variantOf(
   field: string | undefined,
   of?: string,
 ): string {
-  switch (code) {
-    case "placed-elsewhere":
-      return facts.node !== undefined
-        ? "node"
-        : facts.layer !== undefined
-          ? "layer"
-          : facts.text !== undefined
-            ? "text"
-            : "column";
-    case "title-blocked":
-      // A group's title, or a column's heading.
-      return of === "column" ? "column" : "group";
-    case "unknown-weight":
-      return facts.edge !== undefined || facts.edges !== undefined ? "edge" : "legend";
-    case "conflicting-position":
-      // A node moved by steps that keeps an alignment, a column or a lane can lose that, or not move by steps.
-      if (facts.node === undefined) return "placed";
-      return field?.startsWith("from,") ? field.slice("from,".length) : "stepped";
-    case "duplicate-id":
-      return facts.is ?? "other";
-    case "label-blocked":
-    case "overflow":
-      return facts.is === "note" || field === "note" ? "note" : (of ?? facts.is ?? "node");
-    case "missing-glyph":
-      if (of === undefined) return field === "text" ? "legend" : (field ?? "title");
-      return field === "note" ? "on-note" : of;
-    default:
-      return "";
-  }
+  return VARIANTS[code]?.(facts, field, of) ?? "";
 }
 
 /** The commands that can change a problem. */
@@ -422,74 +435,22 @@ export interface Block {
 
 /** What each id of a diagram names, by the key its facts take: layer, node, group, lane, edge, wall or column. */
 export function kindsOf(d: Diagram): Map<string, string> {
+  const sorts: [string, { id: string }[] | undefined][] = [
+    ["layer", d.layers],
+    ["node", everyNode(d)],
+    ["group", d.groups],
+    ["lane", d.lanes],
+    ["wall", d.walls],
+    ["column", d.columns],
+    ["edge", d.edges],
+    ["text", d.texts],
+  ];
   const out = new Map<string, string>();
-  for (const l of d.layers) out.set(l.id, "layer");
-  for (const n of everyNode(d)) out.set(n.id, "node");
-  for (const g of d.groups ?? []) out.set(g.id, "group");
-  for (const x of d.lanes ?? []) out.set(x.id, "lane");
-  for (const x of d.walls ?? []) out.set(x.id, "wall");
-  for (const x of d.columns ?? []) out.set(x.id, "column");
-  for (const e of d.edges) out.set(e.id, "edge");
-  for (const x of d.texts ?? []) out.set(x.id, "text");
+  for (const [kind, list] of sorts) for (const x of list ?? []) out.set(x.id, kind);
   return out;
 }
 
-/**
- * The keys that may name several things. Each holds a list, even of one; every other key holds one value
- * (specs/decisions, "Refusals say what happened and which commands can change it").
- */
-const LISTS: ReadonlySet<keyof Facts> = new Set<keyof Facts>([
-  "likely",
-  "near",
-  "edges",
-  "ends",
-  "nodes",
-  "texts",
-  "layers",
-  "groups",
-  "lanes",
-  "between",
-  "across",
-  "chain",
-  "clear",
-  "gutters",
-  "allowed",
-  "takes",
-  "chars",
-]);
-/** Where several ids of one kind go, by the key for one of them. */
-const PLURAL: Readonly<Record<string, keyof Facts>> = {
-  node: "nodes",
-  edge: "edges",
-  group: "groups",
-  layer: "layers",
-  lane: "lanes",
-};
-
-/** The facts in their order, as a block's detail. */
-export function ordered(facts: Facts, typed: Record<string, string[]> = {}): Record<string, Value> {
-  // A key for one thing takes one id; several of one kind go under the key for several.
-  const ids: Record<string, string[]> = {};
-  for (const [k, list] of Object.entries(typed)) {
-    const key = list.length > 1 && !LISTS.has(k as keyof Facts) ? (PLURAL[k] ?? k) : k;
-    ids[key] = [...new Set([...(ids[key] ?? []), ...list])];
-  }
-  const out: Record<string, Value> = {};
-  for (const k of FACT_ORDER) {
-    const own = facts[k];
-    const mine = ids[k];
-    if (mine === undefined) {
-      if (own !== undefined) out[k] = own;
-      continue;
-    }
-    // A typed key both names elements and holds a fact: both, the elements first.
-    const more = own === undefined ? [] : Array.isArray(own) ? own : [String(own)];
-    const all = [...new Set([...mine, ...more])];
-    out[k] = LISTS.has(k) || all.length > 1 ? all : (all[0] as string);
-  }
-  return out;
-}
-
+/** An operation's error as a block of the answer: its code, what it is about and its facts. */
 export function errorBlock(e: OpError): Block {
   const facts = e.facts ?? {};
   return {
@@ -506,39 +467,7 @@ export function errorBlock(e: OpError): Block {
   };
 }
 
-/**
- * The ids a defect names, split by what each one is. The first id of a blocked text is whose text it is, and the
- * edges across it are `across`; a mark that covers a node names the node with the mark, then the node it covers; a
- * note is named by what it is on.
- */
-function typedIds(d: Defect, kinds: ReadonlyMap<string, string>): Record<string, string[]> {
-  const out: Record<string, string[]> = {};
-  const add = (key: string | undefined, id: string) => {
-    if (key === undefined) return;
-    const list = out[key] ?? [];
-    if (!list.includes(id)) list.push(id);
-    out[key] = list;
-  };
-  const [first, ...rest] = d.elements;
-  if (first === undefined) return out;
-  if (d.code === "label-blocked") {
-    add(d.facts.is === "note" || d.facts.is === "wall" ? d.facts.is : "edge", first);
-    for (const id of rest) add(kinds.get(id) === "edge" ? "across" : kinds.get(id), id);
-    return out;
-  }
-  if (d.code === "mark-covers" && d.facts.is === "node") {
-    add("node", first);
-    for (const id of rest) add("covers", id);
-    return out;
-  }
-  if (d.field === "note" && kinds.has(first)) {
-    add("note", first);
-    return out;
-  }
-  for (const id of d.elements) add(kinds.get(id), id);
-  return out;
-}
-
+/** A defect as a block of the answer: its code, what it is about, its facts and the commands that can act. */
 export function defectBlock(d: Defect, kinds: ReadonlyMap<string, string>): Block {
   const first = d.elements[0];
   return {
