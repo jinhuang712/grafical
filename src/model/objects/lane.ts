@@ -87,10 +87,15 @@ export function laneRanks(d: Diagram): Map<string, number> {
     const first = l.nodes.findIndex((n) => n.lane !== undefined && lanes.includes(n.lane));
     l.nodes.forEach((n, k) => {
       const at = n.lane === undefined ? -1 : lanes.indexOf(n.lane);
-      ranks.set(n.id, at >= 0 ? at : first >= 0 && k < first ? -1 : lanes.length);
+      ranks.set(n.id, at >= 0 ? at : outsideRank(k, first, lanes.length));
     });
   }
   return ranks;
+}
+
+/** The rank of a node outside every lane: -1 before the layer's first node in a lane, else after the last lane. */
+function outsideRank(k: number, first: number, lanes: number): number {
+  return first >= 0 && k < first ? -1 : lanes;
 }
 
 /**
@@ -173,33 +178,50 @@ function layerGaps(d: Diagram, index: number): OpError[] {
 
 /** A group lies inside one lane, or outside every lane. */
 function groupsAcross(d: Diagram, index: number): OpError[] {
-  const errors: OpError[] = [];
-  const byLayers = laneRun(d) === "layers";
-  (d.groups ?? []).forEach((g, i) => {
-    const lanes = new Set<string>();
-    // The first node, top to bottom, in another lane than the group's first node, and that lane.
-    let apart: { node: string; lane: string } | undefined;
-    for (const l of d.layers) {
-      for (const n of l.nodes) {
-        if (!inGroup(d, n, g.id)) continue;
-        const lane = (byLayers ? l.lane : n.lane) ?? "";
-        if (lanes.size > 0 && !lanes.has(lane)) apart ??= { node: n.id, lane };
-        lanes.add(lane);
-      }
-    }
-    if (lanes.size < 2 || apart === undefined) return;
+  // Layer lanes hold whole layers; column lanes hold nodes.
+  const laneOf: LaneOf = laneRun(d) === "layers" ? (l) => l.lane : (_, n) => n.lane;
+  return (d.groups ?? []).flatMap((g, i) => {
+    const { lanes, apart } = groupLanes(d, g.id, laneOf);
+    if (lanes.size < 2 || apart === undefined) return [];
     const name = (x: string) => (x === "" ? "none" : x);
-    errors.push({
-      code: "group-across-lanes",
-      index,
-      field: `groups[${i}]`,
-      found: g.id,
-      facts: { node: apart.node, lane: name(apart.lane), lanes: [...lanes].map(name) },
-    });
+    return [
+      {
+        code: "group-across-lanes",
+        index,
+        field: `groups[${i}]`,
+        found: g.id,
+        facts: { node: apart.node, lane: name(apart.lane), lanes: [...lanes].map(name) },
+      },
+    ];
   });
-  return errors;
 }
 
+/** The lane a node of a layer lies in, if any. */
+type LaneOf = (l: Layer, n: Layer["nodes"][number]) => string | undefined;
+
+/**
+ * The lanes a group's nodes lie in, "" for none, and the first node, top to bottom, in
+ * another lane than the group's first node, with that lane.
+ */
+function groupLanes(
+  d: Diagram,
+  group: string,
+  laneOf: LaneOf,
+): { lanes: Set<string>; apart: { node: string; lane: string } | undefined } {
+  const lanes = new Set<string>();
+  let apart: { node: string; lane: string } | undefined;
+  for (const l of d.layers) {
+    for (const n of l.nodes) {
+      if (!inGroup(d, n, group)) continue;
+      const lane = laneOf(l, n) ?? "";
+      if (lanes.size > 0 && !lanes.has(lane)) apart ??= { node: n.id, lane };
+      lanes.add(lane);
+    }
+  }
+  return { lanes, apart };
+}
+
+/** The attribute names a lane block takes in the file. */
 export const LANE_ATTRS = attributeNames(LANE_FIELDS);
 
 /** The lane blocks of the file, in the diagram's order of lanes. */
