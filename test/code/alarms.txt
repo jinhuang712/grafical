@@ -76,4 +76,3 @@ numbers src/text/stub.ts 5
 numbers src/theme/shapes/cylinder.ts 2
 numbers src/theme/shapes/draw.ts 2
 numbers src/theme/shapes/ring.ts 1
-numbers src/theme/stylesheet.ts 6
