@@ -273,7 +273,13 @@ function steering(s: State, e: Edge, op: OpOf<"edge.set">, i: number): OpError[]
     () =>
       op.like === undefined
         ? []
-        : follow(s, e.id, op.like, d.edges, (x) => unknownEdge(d, x, i, "like"), i),
+        : follow(
+            s,
+            e.id,
+            op.like,
+            { all: d.edges, unknown: (x) => unknownEdge(d, x, i, "like") },
+            i,
+          ),
   ]);
 }
 

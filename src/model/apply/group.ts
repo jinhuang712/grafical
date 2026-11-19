@@ -254,7 +254,13 @@ function groupLooks(s: State, op: OpOf<"group.set">, id: string, i: number): OpE
     () => {
       ownOf(s, "group", group, id, op);
       if (op.like === undefined) return [];
-      return follow(s, id, op.like, d.groups ?? [], (x) => unknownGroup(d, x, i, "like"), i);
+      return follow(
+        s,
+        id,
+        op.like,
+        { all: d.groups ?? [], unknown: (x) => unknownGroup(d, x, i, "like") },
+        i,
+      );
     },
   ]);
 }

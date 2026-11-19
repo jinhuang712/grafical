@@ -217,7 +217,13 @@ function laneLooks(s: State, op: OpOf<"lane.set">, id: string, i: number): OpErr
     () => {
       ownOf(s, "lane", now, id, op);
       if (op.like === undefined) return [];
-      return follow(s, id, op.like, d.lanes ?? [], (x) => unknownLane(d, x, i, "like"), i);
+      return follow(
+        s,
+        id,
+        op.like,
+        { all: d.lanes ?? [], unknown: (x) => unknownLane(d, x, i, "like") },
+        i,
+      );
     },
   ]);
 }

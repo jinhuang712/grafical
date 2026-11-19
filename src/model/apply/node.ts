@@ -130,7 +130,13 @@ function nodeLooks(s: State, op: OpOf<"node.set">, id: string, i: number): OpErr
     () =>
       op.like === undefined
         ? []
-        : follow(s, id, op.like, everyNode(d), (x) => unknownNode(d, x, i, "like"), i),
+        : follow(
+            s,
+            id,
+            op.like,
+            { all: everyNode(d), unknown: (x) => unknownNode(d, x, i, "like") },
+            i,
+          ),
   ]);
 }
 
