@@ -69,7 +69,6 @@ numbers src/model/objects/legend.ts 1
 numbers src/model/objects/style.ts 6
 numbers src/render/edge.ts 8
 numbers src/render/group.ts 4
-numbers src/render/mark.ts 17
 numbers src/theme/shapes/cylinder.ts 2
 numbers src/theme/shapes/draw.ts 2
 numbers src/theme/shapes/ring.ts 1

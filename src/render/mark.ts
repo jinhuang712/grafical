@@ -20,6 +20,7 @@ import { escapeXml } from "./draw.ts";
 /** A mark and the rect it is drawn in: on a node, or in the legend (specs/decisions, "Marks of any kind", "The legend says only what the agent named"). */
 type DrawnMark = Pick<SceneMark, "mark" | "rect">;
 
+/** The picture a mark draws, as the bytes an SVG holds in a data URI. */
 export interface MarkImage {
   mime: "image/svg+xml" | "image/png";
   base64: string;
@@ -43,10 +44,12 @@ export function markKey(m: Mark): string {
   return emoji !== undefined ? `e:${emoji}` : `t:${markText(m)}`;
 }
 
+/** Keeps the picture of a mark, which the command line has read, under the mark's key. */
 export function provideMarkImage(key: string, image: MarkImage): void {
   images.set(key, image);
 }
 
+/** The picture kept for a mark, or undefined when none was given in. */
 export function markImage(m: Mark): MarkImage | undefined {
   return images.get(markKey(m));
 }
@@ -54,15 +57,46 @@ export function markImage(m: Mark): MarkImage | undefined {
 /** The badge of a text mark when it names no color. */
 const DEFAULT_BADGE = "#1f2328";
 
+/** The sRGB curve that turns a channel into light, as WCAG's relative luminance has it. */
+const SRGB = {
+  max: 255,
+  linearEnd: 0.03928,
+  linearDivisor: 12.92,
+  offset: 0.055,
+  scale: 1.055,
+  gamma: 2.4,
+};
+
+/** How much each channel adds to a colour's luminance, as WCAG weighs them: the eye sees green best. */
+const LUMA = { r: 0.2126, g: 0.7152, b: 0.0722 };
+
+/** Past this luminance a badge counts as light and takes dark text. Below the middle, since white reads on more colours than black. */
+const LIGHT_BADGE = 0.4;
+
+/** The hex digits of one channel in `#rrggbb`. */
+const HEX_PAIR = 2;
+
+/** The luminance of one channel of a `#rrggbb` colour, 0 to 1, where `channel` counts 0 for red to 2 for blue. */
+function channelLight(hex: string, channel: number): number {
+  const at = 1 + channel * HEX_PAIR;
+  const c = Number.parseInt(hex.slice(at, at + HEX_PAIR), 16) / SRGB.max;
+  return c <= SRGB.linearEnd
+    ? c / SRGB.linearDivisor
+    : ((c + SRGB.offset) / SRGB.scale) ** SRGB.gamma;
+}
+
 /** White text on a dark badge, and dark text on a light one. */
 function readableOn(bg: string): string {
-  const [r, g, b] = [1, 3, 5].map((i) => {
-    const c = Number.parseInt(bg.slice(i, i + 2), 16) / 255;
-    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-  }) as [number, number, number];
-  const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-  return luminance > 0.4 ? "#1f2328" : "#ffffff";
+  const luminance =
+    LUMA.r * channelLight(bg, 0) + LUMA.g * channelLight(bg, 1) + LUMA.b * channelLight(bg, 2);
+  return luminance > LIGHT_BADGE ? "#1f2328" : "#ffffff";
 }
+
+/** The width of a text mark's border, in px. */
+const BORDER_WIDTH = 1.5;
+
+/** The part of a text's size from the middle of its line down to its baseline, so that the text looks centred. */
+const BASELINE_EM = 0.36;
 
 /**
  * A text mark sits on a badge. Over a corner it would otherwise float, with the
@@ -76,14 +110,22 @@ function textMark(m: DrawnMark, text: string): string {
   const size = markTextSize(text, style.size ?? DEFAULT_MARK_SIZE);
   const f = FONT_FAMILY[/[　-鿿＀-￯]/.test(text) ? "noto-600" : "inter-600"];
   // A border is drawn inside the badge's rect, so it never reaches past the space the layout gave.
-  const border = style.border === undefined ? "" : ` stroke="${style.border}" stroke-width="1.5"`;
+  const border =
+    style.border === undefined ? "" : ` stroke="${style.border}" stroke-width="${BORDER_WIDTH}"`;
   const inner =
-    style.border === undefined ? r : { x: r.x + 0.75, y: r.y + 0.75, w: r.w - 1.5, h: r.h - 1.5 };
+    style.border === undefined
+      ? r
+      : {
+          x: r.x + BORDER_WIDTH / 2,
+          y: r.y + BORDER_WIDTH / 2,
+          w: r.w - BORDER_WIDTH,
+          h: r.h - BORDER_WIDTH,
+        };
   // The radius follows the rect that is drawn, so a pill's ends stay half circles.
   const rx = markRadius(style.shape ?? DEFAULT_MARK_SHAPE, inner.h);
   return (
     `<rect x="${num(inner.x)}" y="${num(inner.y)}" width="${num(inner.w)}" height="${num(inner.h)}" rx="${num(rx)}" fill="${bg}"${border}/>\n` +
-    `<text x="${num(r.x + r.w / 2)}" y="${num(r.y + r.h / 2 + size * 0.36)}" text-anchor="middle" ` +
+    `<text x="${num(r.x + r.w / 2)}" y="${num(r.y + r.h / 2 + size * BASELINE_EM)}" text-anchor="middle" ` +
     `font-family="${f.family}" font-size="${num(size)}" font-weight="${f.weight}" fill="${style.fg ?? readableOn(bg)}" ` +
     `xml:space="preserve">${escapeXml(text)}</text>`
   );
