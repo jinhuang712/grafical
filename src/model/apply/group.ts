@@ -329,7 +329,7 @@ function placeBlocks(s: State, op: OpOf<"group.move">, around: string | undefine
     const block = op.ids.flatMap((id) => l.nodes.filter((n) => inGroup(d, n, id)));
     if (block.length === 0) continue;
     const rest = l.nodes.filter((n) => !block.includes(n));
-    const at = blockAt(l.nodes, block, rest, op, anchor, scope);
+    const at = blockAt(l.nodes, block, rest, op, { anchor, scope });
     const next = [...rest.slice(0, at), ...block, ...rest.slice(at)];
     if (next.some((n, k) => n !== l.nodes[k])) touch(s, ...block.map((n) => n.id));
     l.nodes = next;

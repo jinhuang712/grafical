@@ -33,12 +33,14 @@ export const given = (
   after: op.after,
 });
 
+/** Whether an operation names a place among the members of a layer. */
 export const placed = (op: Place) =>
   op.first === true || op.last === true || op.before !== undefined || op.after !== undefined;
 
 /** The fields that give a node its place in a layer (specs/decisions, "The agent states every order"). */
 export const POSITION_FIELDS = ["first", "last", "before", "after"] as const;
 
+/** The refusal of a place that names more than one of the fields in `set`, of which one may be given. */
 export function conflicting(i: number, set: string[]): OpError {
   return {
     code: "conflicting-position",
@@ -72,56 +74,59 @@ export function oneOfPlaces(
 
 export type Slot = { at: number } | { error: OpError };
 
+/** What a slot is looked for: the members of a layer it goes among, the place given, and the object it is for. */
+export interface SlotAsk {
+  /** The layer's members, without `self`. */
+  list: { id: string }[];
+  layer: string;
+  pos: Place;
+  self: string;
+  noun: "node" | "text";
+}
+
 /**
  * Where in `list` the place puts a node. `self` is not in `list`. A place is required unless the layer is empty:
  * the agent states the order, and the engine never picks it (specs/decisions, "The agent states every order").
  */
-export function resolveSlot(
-  d: Diagram,
-  list: { id: string }[],
-  pos: Place,
-  self: string,
-  i: number,
-  layerId: string,
-  noun: "node" | "text" = "node",
-): Slot {
-  const set: string[] = [];
-  if (pos.first === true) set.push("first");
-  if (pos.last === true) set.push("last");
-  if (pos.before !== undefined) set.push("before");
-  if (pos.after !== undefined) set.push("after");
+export function resolveSlot(d: Diagram, ask: SlotAsk, i: number): Slot {
+  const { list, pos } = ask;
+  const set = givenPlaces(pos);
   if (set.length === 0 && list.length === 0) return { at: 0 };
   const refused = oneOfPlaces(set, i, () => ({
-    layer: layerId,
+    layer: ask.layer,
     nodes: list.map((n) => n.id),
     allowed: [...POSITION_FIELDS],
   }));
   if (refused !== undefined) return { error: refused };
   if (pos.first === true) return { at: 0 };
   if (pos.last === true) return { at: list.length };
+  return slotBeside(d, ask, i);
+}
+
+/** Where in `list` a place before or after one of its members puts the object. */
+function slotBeside(d: Diagram, ask: SlotAsk, i: number): Slot {
+  const { list, pos, self } = ask;
   const field = pos.before !== undefined ? "before" : "after";
   const ref = (pos.before ?? pos.after) as string;
   if (ref === self) {
     return {
-      error: { code: "bad-reference", index: i, field, found: ref, facts: { [noun]: self } },
+      error: { code: "bad-reference", index: i, field, found: ref, facts: { [ask.noun]: self } },
     };
   }
   const idx = list.findIndex((n) => n.id === ref);
-  if (idx < 0) {
-    if (findNode(d, ref) || (d.texts ?? []).some((x) => x.id === ref)) {
-      return {
-        error: {
-          code: "not-in-layer",
-          index: i,
-          field,
-          found: ref,
-          facts: { layer: layerId, nodes: list.map((n) => n.id) },
-        },
-      };
-    }
-    return { error: unknownNode(d, ref, i, field) };
+  if (idx >= 0) return { at: pos.before !== undefined ? idx : idx + 1 };
+  if (findNode(d, ref) || (d.texts ?? []).some((x) => x.id === ref)) {
+    return {
+      error: {
+        code: "not-in-layer",
+        index: i,
+        field,
+        found: ref,
+        facts: { layer: ask.layer, nodes: list.map((n) => n.id) },
+      },
+    };
   }
-  return { at: pos.before !== undefined ? idx : idx + 1 };
+  return { error: unknownNode(d, ref, i, field) };
 }
 
 /** The place a move gives: exactly one of first, last, before and after. */
@@ -141,9 +146,9 @@ export function blockAt<T>(
   block: readonly T[],
   rest: readonly T[],
   op: Place,
-  anchor: ((x: T) => boolean) | undefined,
-  scope: (x: T) => boolean,
+  by: { anchor: ((x: T) => boolean) | undefined; scope: (x: T) => boolean },
 ): number {
+  const { anchor, scope } = by;
   const stood = all.findIndex((x) => block.includes(x));
   const named = anchor ?? scope;
   if (!rest.some(named)) return stood;

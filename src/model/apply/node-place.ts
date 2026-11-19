@@ -108,14 +108,8 @@ function addToLayer(s: State, n: NewNode, layer: Layer, errors: OpError[], i: nu
     const e = checkAlign(d, layer.id, n.align, i);
     if (e) errors.push(e);
   }
-  const slot = resolveSlot(
-    d,
-    members(layer).map((id) => ({ id })),
-    n,
-    n.id,
-    i,
-    layer.id,
-  );
+  const list = members(layer).map((id) => ({ id }));
+  const slot = resolveSlot(d, { list, layer: layer.id, pos: n, self: n.id, noun: "node" }, i);
   if ("error" in slot) errors.push(slot.error);
   if (errors.length > 0) return errors;
   const node = newNode(n);
@@ -242,5 +236,5 @@ function slotIn(d: Diagram, target: Layer, at: Found, p: NodePlace, i: number): 
   const rest = members(target)
     .filter((id) => id !== p.id)
     .map((id) => ({ id }));
-  return resolveSlot(d, rest, p, p.id, i, target.id);
+  return resolveSlot(d, { list: rest, layer: target.id, pos: p, self: p.id, noun: "node" }, i);
 }
