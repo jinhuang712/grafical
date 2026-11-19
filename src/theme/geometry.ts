@@ -22,6 +22,8 @@ export const BOX: Record<SizeStep, { w: number; h: number }> = {
 export const MARK = {
   /** Space between the left mark and the text. */
   leftGap: 8,
+  /** The corner radius of a badge that is neither square nor a pill. */
+  cornerRadius: 4,
 };
 
 /**
@@ -42,15 +44,32 @@ export function markTextSize(text: string, size: MarkSize = "m"): number {
 
 /** The corner radius of a badge of this shape and height. */
 export function markRadius(shape: MarkShape, h: number): number {
-  return shape === "square" ? 0 : shape === "pill" ? h / 2 : 4;
+  if (shape === "square") return 0;
+  if (shape === "pill") return h / 2;
+  return MARK.cornerRadius;
 }
+
+/** What a gutter adds past the row gap at its first step, in px. */
+const GUTTER_GROW_1 = 16;
+/** What a gutter adds at its second step, twice the first. */
+const GUTTER_GROW_2 = 32;
+/** What a gutter adds at its third step. */
+const GUTTER_GROW_3 = 56;
+/** What a gutter adds at its fourth and last step. */
+const GUTTER_GROW_4 = 88;
 
 /**
  * How a gutter grows past the row gap for the tracks it holds (specs/decisions, "Styles set spacing as CSS does, and a
  * later style wins"): it takes the smallest step its tracks fit in, each step the row gap plus one of these, and past
  * the last by the last increment.
  */
-export const GUTTER_STEPS = [0, 16, 32, 56, 88] as const;
+export const GUTTER_STEPS = [
+  0,
+  GUTTER_GROW_1,
+  GUTTER_GROW_2,
+  GUTTER_GROW_3,
+  GUTTER_GROW_4,
+] as const;
 
 /** Vertical distance between neighbouring tracks in a gutter. */
 export const TRACK_PITCH = 12;
@@ -158,6 +177,11 @@ export const STEP = {
   clear: 2,
 };
 
+/** The nearer length of a note's dotted line, tried first, in px. */
+const NOTE_GAP_NEAR = 16;
+/** The farther length of a note's dotted line, tried when the nearer one finds no room, in px. */
+const NOTE_GAP_FAR = 32;
+
 /** Notes: callout cards and footnotes (specs/decisions, "Notes as callouts or footnotes"). */
 export const NOTE = {
   /** Widest a note's text runs before it wraps. */
@@ -168,7 +192,7 @@ export const NOTE = {
   padX: 8,
   padY: 6,
   /** Space between a card and what it is about: the length of the dotted line. */
-  gaps: [16, 32],
+  gaps: [NOTE_GAP_NEAR, NOTE_GAP_FAR],
   /** Least space between a card and any other box, line or text. */
   clear: 8,
   /** Radius of a footnote's number. */
