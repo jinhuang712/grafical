@@ -67,26 +67,56 @@ export const styleSet: Run<"style.set"> = (s, op) => {
 export const styleMove: Run<"style.move"> = (s, op, i) => {
   if (op.before !== undefined && op.after !== undefined)
     return [conflicting(i, ["before", "after"])];
-  const d = s.d;
   for (const [k, id] of op.ids.entries()) {
-    const list = d.styles ?? [];
-    const before = k > 0 ? undefined : op.before;
-    const after = k > 0 ? op.ids[k - 1] : op.after;
-    const at = list.findIndex((x) => x.id === id);
-    if (at < 0) return [unknownStyle(d, id, i, "id")];
-    const anchor = before ?? after;
-    if (anchor === undefined) return [missingField("before,after", i)];
-    if (anchor === id || !list.some((x) => x.id === anchor)) {
-      return [unknownStyle(d, anchor, i, before !== undefined ? "before" : "after")];
-    }
-    const [moved] = list.splice(at, 1);
-    const to = list.findIndex((x) => x.id === anchor) + (after !== undefined ? 1 : 0);
-    list.splice(to, 0, moved as (typeof list)[number]);
-    touch(s, id);
+    const place =
+      k > 0 ? { before: undefined, after: op.ids[k - 1] } : { before: op.before, after: op.after };
+    const errors = moveStyle(s, id, place, i);
+    if (errors.length > 0) return errors;
   }
   return [];
 };
 
+/** Moves the style `id` before or after another style. */
+function moveStyle(
+  s: State,
+  id: string,
+  place: { before: string | undefined; after: string | undefined },
+  i: number,
+): OpError[] {
+  const d = s.d;
+  const { before, after } = place;
+  const list = d.styles ?? [];
+  const at = list.findIndex((x) => x.id === id);
+  if (at < 0) return [unknownStyle(d, id, i, "id")];
+  const anchor = before ?? after;
+  if (anchor === undefined) return [missingField("before,after", i)];
+  if (anchor === id || !list.some((x) => x.id === anchor)) {
+    return [unknownStyle(d, anchor, i, before !== undefined ? "before" : "after")];
+  }
+  const [moved] = list.splice(at, 1);
+  const to = list.findIndex((x) => x.id === anchor) + (after !== undefined ? 1 : 0);
+  list.splice(to, 0, moved as (typeof list)[number]);
+  touch(s, id);
+  return [];
+}
+
+/** Takes the style `id` out of the styles an object marks; the list goes when it empties. */
+function unmark(o: { style?: string[] }, id: string) {
+  const rest = o.style?.filter((x) => x !== id);
+  if (rest === undefined) return;
+  if (rest.length > 0) o.style = rest;
+  else delete o.style;
+}
+
+/** Takes the style `id` out of the styles an edge's label marks; the list goes when it empties. */
+function unmarkLabel(e: { labelStyle?: string[] }, id: string) {
+  const rest = e.labelStyle?.filter((x) => x !== id);
+  if (rest === undefined) return;
+  if (rest.length > 0) e.labelStyle = rest;
+  else delete e.labelStyle;
+}
+
+/** Removes styles of the diagram's own, and takes them off every object and label that marks them. */
 export const styleRemove: Run<"style.remove"> = (s, op, i) => {
   const d = s.d;
   for (const id of op.ids) {
@@ -95,32 +125,26 @@ export const styleRemove: Run<"style.remove"> = (s, op, i) => {
     if (left.length > 0) d.styles = left;
     else delete d.styles;
     unname(d, "style", id);
-    const clear = (o: { style?: string[] }) => {
-      const rest = o.style?.filter((x) => x !== id);
-      if (rest === undefined) return;
-      if (rest.length > 0) o.style = rest;
-      else delete o.style;
-    };
-    for (const o of [
-      d,
-      ...d.layers,
-      ...everyNode(d),
-      ...d.edges,
-      ...(d.groups ?? []),
-      ...(d.lanes ?? []),
-      ...(d.columns ?? []),
-    ])
-      clear(o);
-    for (const e of d.edges) {
-      const rest = e.labelStyle?.filter((x) => x !== id);
-      if (rest === undefined) continue;
-      if (rest.length > 0) e.labelStyle = rest;
-      else delete e.labelStyle;
-    }
+    unmarkAll(d, id);
     touch(s, id);
   }
   return [];
 };
+
+/** Takes the style `id` off the diagram, every object and every edge's label. */
+function unmarkAll(d: Diagram, id: string) {
+  for (const o of [
+    d,
+    ...d.layers,
+    ...everyNode(d),
+    ...d.edges,
+    ...(d.groups ?? []),
+    ...(d.lanes ?? []),
+    ...(d.columns ?? []),
+  ])
+    unmark(o, id);
+  for (const e of d.edges) unmarkLabel(e, id);
+}
 
 /**
  * The styles an object marks after `--style` (specs/decisions, "Styles set spacing as CSS does, and a later style
@@ -191,5 +215,6 @@ export function ownOf(s: State, sort: OwnSort, o: object, id: string, op: object
 export const namesOwn = (sort: OwnSort, op: object) =>
   OWN_KEYS[sort].some((k) => (op as Record<string, unknown>)[k] !== undefined);
 
+/** Whether what reading a list of styles gave is its errors rather than the styles. */
 export const isStyleErrors = (x: string[] | undefined | OpError[]): x is OpError[] =>
   Array.isArray(x) && x.length > 0 && typeof x[0] !== "string";
