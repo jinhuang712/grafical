@@ -2,7 +2,7 @@
 // Its operations run in apply/wall.ts and its difference in diff/wall.ts.
 
 import { z } from "zod";
-import type { OpError } from "../../errors.ts";
+import type { Facts, OpError } from "../../errors.ts";
 import {
   attribute,
   attributeFields,
@@ -99,6 +99,16 @@ export function wallRun(d: Diagram, w: Wall): WallRun | undefined {
   const [ra, rb] = [layersOf(a), layersOf(b)];
   if (Math.max(...ra) < Math.min(...rb)) return { run: "across", first: a, second: b };
   if (Math.max(...rb) < Math.min(...ra)) return { run: "across", first: b, second: a };
+  const left = aLeftOfB(d, a, b);
+  if (left === undefined) return undefined;
+  return left ? { run: "beside", first: a, second: b } : { run: "beside", first: b, second: a };
+}
+
+/**
+ * Whether side a stands left of side b in every layer that holds both; undefined when
+ * no layer holds both, or when the sides interleave or swap places from layer to layer.
+ */
+function aLeftOfB(d: Diagram, a: string[], b: string[]): boolean | undefined {
   let left: boolean | undefined;
   for (const l of d.layers) {
     const at = (ns: string[]) => l.nodes.flatMap((n, k) => (ns.includes(n.id) ? [k] : []));
@@ -109,10 +119,10 @@ export function wallRun(d: Diagram, w: Wall): WallRun | undefined {
     if ((!aLeft && !bLeft) || (left !== undefined && left !== aLeft)) return undefined;
     left = aLeft;
   }
-  if (left === undefined) return undefined;
-  return left ? { run: "beside", first: a, second: b } : { run: "beside", first: b, second: a };
+  return left;
 }
 
+/** The index of the layer each node stands in, by node id. */
 function layerOf(d: Diagram): Map<string, number> {
   return new Map(d.layers.flatMap((l, i) => l.nodes.map((n) => [n.id, i] as const)));
 }
@@ -150,73 +160,85 @@ export function wallAllows(d: Diagram, w: Wall, e: Edge): boolean {
 export function checkWalls(d: Diagram, index: number): OpError[] {
   const walls = d.walls ?? [];
   if (walls.length === 0) return [];
-  const errors: OpError[] = [];
   const nodes = everyNode(d).map((n) => n.id);
   const sideIds = [...nodes, ...(d.groups ?? []).map((g) => g.id)];
   const passIds = [...sideIds, ...d.edges.map((e) => e.id)];
-  walls.forEach((w, wi) => {
-    const unknown: OpError[] = [];
-    for (const side of ["between", "and"] as const) {
-      for (const id of w[side]) {
-        if (sideIds.includes(id)) continue;
-        unknown.push({
-          code: "unknown-node",
-          index,
-          field: `walls[${wi}].${side}`,
-          found: id,
-          facts: { near: closest(id, sideIds) },
-        });
-      }
+  return walls.flatMap((w, wi) => {
+    const unknown = unknownWallNames(w, wi, index, sideIds, passIds);
+    if (unknown.length > 0) return unknown;
+    const a = sideNodes(d, w.between);
+    const b = sideNodes(d, w.and);
+    const problem = sidesProblem(d, w, a, b);
+    if (problem !== undefined) {
+      return [{ code: "wall-sides", index, field: `walls[${wi}]`, found: w.id, facts: problem }];
     }
-    for (const id of w.allow ?? []) {
-      if (passIds.includes(id)) continue;
+    return crossings(d, w, a, b, index);
+  });
+}
+
+/** The unknown-node errors for the ids a wall's sides and its allow list name that do not exist. */
+function unknownWallNames(
+  w: Wall,
+  wi: number,
+  index: number,
+  sideIds: string[],
+  passIds: string[],
+): OpError[] {
+  const unknown: OpError[] = [];
+  for (const side of ["between", "and"] as const) {
+    for (const id of w[side]) {
+      if (sideIds.includes(id)) continue;
       unknown.push({
         code: "unknown-node",
         index,
-        field: `walls[${wi}].allow`,
+        field: `walls[${wi}].${side}`,
         found: id,
-        facts: { near: closest(id, passIds) },
+        facts: { near: closest(id, sideIds) },
       });
     }
-    if (unknown.length > 0) {
-      errors.push(...unknown);
-      return;
-    }
-    const a = sideNodes(d, w.between);
-    const b = sideNodes(d, w.and);
-    const both = a.filter((n) => b.includes(n));
-    const run = both.length > 0 ? undefined : wallRun(d, w);
-    const split = run?.run === "beside" ? wallSplit(d, run) : undefined;
-    const problem =
-      both.length > 0
-        ? { nodes: both }
-        : run === undefined
-          ? sharedLayer(d, a, b)
-          : split !== undefined && "layer" in split
-            ? split
-            : undefined;
-    if (problem !== undefined) {
-      errors.push({
-        code: "wall-sides",
-        index,
-        field: `walls[${wi}]`,
-        found: w.id,
-        facts: problem,
-      });
-      return;
-    }
-    d.edges.forEach((e, ei) => {
-      if (!joinsSides(d, e, a, b) || wallAllows(d, w, e)) return;
-      errors.push({
-        code: "wall-crossed",
-        index,
-        field: `edges[${ei}]`,
-        found: e.id,
-        facts: { wall: w.id },
-      });
+  }
+  for (const id of w.allow ?? []) {
+    if (passIds.includes(id)) continue;
+    unknown.push({
+      code: "unknown-node",
+      index,
+      field: `walls[${wi}].allow`,
+      found: id,
+      facts: { near: closest(id, passIds) },
     });
-  });
-  return errors;
+  }
+  return unknown;
+}
+
+/**
+ * What is wrong with a wall's sides, as the facts of a wall-sides error: the nodes on both
+ * sides, the layer the sides share when they are neither above nor beside each other, or
+ * the layer a wall up and down finds no place in. Undefined when the sides are sound.
+ */
+function sidesProblem(d: Diagram, w: Wall, a: string[], b: string[]): Facts | undefined {
+  const both = a.filter((n) => b.includes(n));
+  if (both.length > 0) return { nodes: both };
+  const run = wallRun(d, w);
+  if (run === undefined) return sharedLayer(d, a, b);
+  const split = run.run === "beside" ? wallSplit(d, run) : undefined;
+  return split !== undefined && "layer" in split ? split : undefined;
+}
+
+/** The wall-crossed errors for the edges that run from one side of a wall to the other unallowed. */
+function crossings(d: Diagram, w: Wall, a: string[], b: string[], index: number): OpError[] {
+  return d.edges.flatMap((e, ei) =>
+    !joinsSides(d, e, a, b) || wallAllows(d, w, e)
+      ? []
+      : [
+          {
+            code: "wall-crossed",
+            index,
+            field: `edges[${ei}]`,
+            found: e.id,
+            facts: { wall: w.id },
+          },
+        ],
+  );
 }
 
 /** The nodes left and right of a wall that runs up and down, in the layers it spans, top and bottom. */
@@ -292,28 +314,36 @@ export function pruneWalls(d: Diagram, gone: ReadonlySet<string>): string[] {
   const touched: string[] = [];
   const kept = [];
   for (const w of d.walls) {
-    const keep = (ids: string[]) => ids.filter((id) => !gone.has(id));
-    const between = keep(w.between);
-    const and = keep(w.and);
-    const allow = keep(w.allow ?? []);
-    const changed =
-      between.length !== w.between.length ||
-      and.length !== w.and.length ||
-      allow.length !== (w.allow ?? []).length;
+    const { changed, wall } = pruneWall(w, gone);
     if (changed) touched.push(w.id);
-    if (between.length === 0 || and.length === 0) continue;
-    const next: Wall = { ...w, between, and };
-    if (allow.length > 0) next.allow = allow;
-    else delete next.allow;
-    kept.push(next);
+    if (wall !== undefined) kept.push(wall);
   }
   if (kept.length > 0) d.walls = kept;
   else delete d.walls;
   return touched;
 }
 
+/** One wall without the gone ids: whether it changed, and the wall, or undefined when a side is left empty. */
+function pruneWall(w: Wall, gone: ReadonlySet<string>): { changed: boolean; wall?: Wall } {
+  const keep = (ids: string[]) => ids.filter((id) => !gone.has(id));
+  const between = keep(w.between);
+  const and = keep(w.and);
+  const allow = keep(w.allow ?? []);
+  const changed =
+    between.length !== w.between.length ||
+    and.length !== w.and.length ||
+    allow.length !== (w.allow ?? []).length;
+  if (between.length === 0 || and.length === 0) return { changed };
+  const wall: Wall = { ...w, between, and };
+  if (allow.length > 0) wall.allow = allow;
+  else delete wall.allow;
+  return { changed, wall };
+}
+
+/** The attribute names a wall block takes in the file. */
 export const WALL_ATTRS = ["between", "and", ...attributeNames(WALL_FIELDS)];
 
+/** The file blocks of the diagram's walls. */
 export function writeWalls(d: Diagram): string[] {
   return (d.walls ?? []).map((w) =>
     block("wall", w.id, [
@@ -324,6 +354,7 @@ export function writeWalls(d: Diagram): string[] {
   );
 }
 
+/** The walls of a file, as raw objects for the schema to check. */
 export function readWalls(r: Read): Record<string, unknown>[] {
   return r.of("wall").map((b) => {
     const o: Record<string, unknown> = {
