@@ -91,3 +91,13 @@ export const stateMachine = load("state-machine");
  * two-way edge and on an edge to a whole group, and one edge left unnumbered.
  */
 export const steps = load("steps");
+
+/** The fixtures every layout test of the whole engine runs over, by name. */
+export const layoutFixtures: [string, Diagram][] = [
+  ["tiny", tiny],
+  ["edge-cases", edgeCases],
+  ["catalog-sync-grouped", catalogSyncGrouped],
+  ["catalog-sync", catalogSync],
+  ["dense", dense],
+  ["nested", nested],
+];

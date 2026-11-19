@@ -358,3 +358,10 @@ export function groupIntruders(s: Scene): string[] {
   }
   return out;
 }
+
+/** Every defect the engine owns, from the layout's own checks. */
+export const engineOwned = (s: Scene) => [
+  ...mechanical(defects(s)).filter((x) => !x.startsWith("overflow")),
+  ...textCrossings(s).map((x) => `text crossing: ${x}`),
+  ...groupIntruders(s).map((x) => `group intruder: ${x}`),
+];

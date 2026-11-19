@@ -1,17 +1,13 @@
-import { createHash } from "node:crypto";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import { check as checker } from "../../src/check/index.ts";
 import {
   edgeTrouble,
   layout,
-  layoutFramed,
   routeStats,
   validateAlignments,
   validateGroups,
 } from "../../src/layout/index.ts";
 import type { Diagram } from "../../src/model/objects/diagram.ts";
-import type { Edge } from "../../src/model/objects/edge.ts";
-import type { DiagramNode } from "../../src/model/objects/node.ts";
 import type { Point, Rect, Scene, SceneEdge } from "../../src/scene.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { createStubMeasurer } from "../../src/text/stub.ts";
@@ -21,47 +17,24 @@ import {
   catalogSync,
   catalogSyncGrouped,
   dense,
-  edgeCases,
+  layoutFixtures,
   nested,
-  tiny,
 } from "../fixtures/diagrams.ts";
-import { defects, groupIntruders, mechanical, textCrossings } from "../geometry/checks.ts";
+import {
+  defects,
+  engineOwned,
+  groupIntruders,
+  mechanical,
+  textCrossings,
+} from "../geometry/checks.ts";
 import { taste } from "../geometry/taste.ts";
 import { say } from "../say.ts";
-import {
-  type Applied,
-  addEdge,
-  addNode,
-  lookLayer,
-  moveNode,
-  numberEdge,
-  randomEdges,
-  removeEdge,
-  removeNode,
-  renameNode,
-} from "./ops.ts";
-import { d10 } from "./stability.ts";
 
 const m = createStubMeasurer();
-const fixtures: [string, Diagram][] = [
-  ["tiny", tiny],
-  ["edge-cases", edgeCases],
-  ["catalog-sync-grouped", catalogSyncGrouped],
-  ["catalog-sync", catalogSync],
-  ["dense", dense],
-  ["nested", nested],
-];
 const crossings = (d: Diagram) => routeStats(layout(d, m).edges.map((x) => x.points)).crossings;
-const hash = (x: unknown) => createHash("sha256").update(JSON.stringify(x)).digest("hex");
-/** Every defect the engine owns, from the layout's own checks. */
-const engineOwned = (s: Scene) => [
-  ...mechanical(defects(s)).filter((x) => !x.startsWith("overflow")),
-  ...textCrossings(s).map((x) => `text crossing: ${x}`),
-  ...groupIntruders(s).map((x) => `group intruder: ${x}`),
-];
 
 describe("no mechanical defects", () => {
-  for (const [name, d] of fixtures) {
+  for (const [name, d] of layoutFixtures) {
     it(name, () => {
       const scene = layout(d, m);
       expect(scene.nodes).toHaveLength(d.layers.reduce((s, l) => s + l.nodes.length, 0));
@@ -73,7 +46,7 @@ describe("no mechanical defects", () => {
   }
 
   it("route measures", () => {
-    for (const [name, d] of fixtures) {
+    for (const [name, d] of layoutFixtures) {
       const st = routeStats(layout(d, m).edges.map((x) => x.points));
       say(`${name}: crossings ${st.crossings}, bends ${st.bends}, length ${st.length} px`);
     }
@@ -87,7 +60,7 @@ describe("with the real measurer", () => {
   beforeAll(async () => {
     real = await createMeasurer();
   });
-  for (const [name, d] of fixtures) {
+  for (const [name, d] of layoutFixtures) {
     it(`${name} has no defect at all`, () => {
       const scene = layout(d, real);
       expect(checker(d, scene, real).map((x) => `${x.code} ${x.found}`)).toEqual([]);
@@ -95,6 +68,31 @@ describe("with the real measurer", () => {
     });
   }
 });
+
+/** The directions the runs of a fan-out take through each of its corners, by corner. */
+function directionsAtCorners(members: SceneEdge[]): Map<string, Set<string>> {
+  const dirs = new Map<string, Set<string>>();
+  const at = (p: Point) => `${p.x},${p.y}`;
+  const add = (p: Point, d: string) => dirs.set(at(p), (dirs.get(at(p)) ?? new Set()).add(d));
+  const corners = members.flatMap((x) => x.points);
+  for (const x of members) {
+    for (let i = 1; i < x.points.length; i++) {
+      const a = x.points[i - 1] as Point;
+      const b = x.points[i] as Point;
+      for (const p of corners) {
+        const onV = a.x === b.x && p.x === a.x;
+        const onH = a.y === b.y && p.y === a.y;
+        const lo = onV ? Math.min(a.y, b.y) : Math.min(a.x, b.x);
+        const hi = onV ? Math.max(a.y, b.y) : Math.max(a.x, b.x);
+        const t = onV ? p.y : p.x;
+        if (!(onV || onH) || t < lo || t > hi) continue;
+        if (t > lo) add(p, onV ? "up" : "left");
+        if (t < hi) add(p, onV ? "down" : "right");
+      }
+    }
+  }
+  return dirs;
+}
 
 /** Points where edges of one fan-out leave in all four directions: a junction that reads as a crossing. */
 function crossLikeJunctions(edges: SceneEdge[]): string[] {
@@ -107,27 +105,9 @@ function crossLikeJunctions(edges: SceneEdge[]): string[] {
   }
   for (const [key, members] of bundles) {
     if (members.length < 2) continue;
-    const dirs = new Map<string, Set<string>>();
-    const at = (p: Point) => `${p.x},${p.y}`;
-    const add = (p: Point, d: string) => dirs.set(at(p), (dirs.get(at(p)) ?? new Set()).add(d));
-    const corners = members.flatMap((x) => x.points);
-    for (const x of members) {
-      for (let i = 1; i < x.points.length; i++) {
-        const a = x.points[i - 1] as Point;
-        const b = x.points[i] as Point;
-        for (const p of corners) {
-          const onV = a.x === b.x && p.x === a.x;
-          const onH = a.y === b.y && p.y === a.y;
-          const lo = onV ? Math.min(a.y, b.y) : Math.min(a.x, b.x);
-          const hi = onV ? Math.max(a.y, b.y) : Math.max(a.x, b.x);
-          const t = onV ? p.y : p.x;
-          if (!(onV || onH) || t < lo || t > hi) continue;
-          if (t > lo) add(p, onV ? "up" : "left");
-          if (t < hi) add(p, onV ? "down" : "right");
-        }
-      }
+    for (const [p, set] of directionsAtCorners(members)) {
+      if (set.size === 4) out.push(`${key} at ${p}`);
     }
-    for (const [p, set] of dirs) if (set.size === 4) out.push(`${key} at ${p}`);
   }
   return out;
 }
@@ -362,454 +342,5 @@ describe("the target look", () => {
       ...(named.legend ?? []).map((x) => x.label.bbox.x + x.label.bbox.w),
     );
     expect(legendRight).toBeLessThanOrEqual(named.width - 32);
-  });
-});
-
-describe("edge cases", () => {
-  const base: Diagram = {
-    grafical: 1,
-    title: "Edge cases",
-    layers: [
-      {
-        id: "a",
-        label: "A",
-        nodes: [n("a1", "a1", "service", "m"), n("a2", "a2", "service", "s")],
-      },
-      {
-        id: "b",
-        label: "B",
-        nodes: [
-          n("b1", "b1", "service", "m"),
-          n("b2", "b2", "service", "m"),
-          n("b3", "b3", "store", "l"),
-        ],
-      },
-      { id: "c", label: "C", nodes: [n("c1", "c1", "queue", "m")] },
-    ],
-    edges: [],
-  };
-  const cases: [string, Edge[]][] = [
-    ["a self-loop", [e("b2", "b2", "call", "retry")]],
-    [
-      "two edges between one pair",
-      [e("a1", "b1", "call", "read"), { ...e("a1", "b1", "data", "write"), id: "a1-b1-2" }],
-    ],
-    [
-      "edges both ways between one pair",
-      [e("a1", "b2", "call", "ask"), e("b2", "a1", "async", "answer")],
-    ],
-    ["an edge between neighbours", [e("b1", "b2", "call")]],
-    ["a labelled edge between neighbours", [e("b1", "b2", "call", "notify")]],
-    ["an edge within a layer, past a neighbour", [e("b1", "b3", "data", "copy")]],
-    ["an edge that skips a layer", [e("a1", "c1", "async", "publish"), e("c1", "a2", "async")]],
-    ["the left-most gap", [e("a1", "c1", "call"), e("a2", "c1", "call"), e("b1", "c1", "call")]],
-    [
-      "many ends on one side",
-      ["b1", "b2", "b3", "c1", "a2"].flatMap((t, i) => [
-        e("a1", t, i % 2 ? "async" : "call", `e${i}`),
-      ]),
-    ],
-    ["a fan-out bundle", ["b1", "b2", "b3", "c1"].map((t) => e("a2", t, "data"))],
-  ];
-  for (const [name, edges] of cases) {
-    it(name, () => {
-      const d = { ...base, edges };
-      const scene = layout(d, m);
-      expect(scene.edges).toHaveLength(edges.length);
-      for (const x of scene.edges) expect(x.points.length).toBeGreaterThanOrEqual(2);
-      expect(mechanical(defects(scene))).toEqual([]);
-    });
-  }
-
-  it('draws a self-loop wide and deep enough to read as a loop (specs/decisions, "Edges meet any side")', () => {
-    const loop = layout(edgeCases, m).edges.find((x) => x.from === x.to);
-    const [a, b, c, d] = loop?.points ?? [];
-    expect(loop?.points).toHaveLength(4);
-    expect(Math.abs((c?.x ?? 0) - (b?.x ?? 0))).toBe(48);
-    expect((b?.y ?? 0) - (a?.y ?? 0)).toBeGreaterThanOrEqual(28);
-    expect(d?.y).toBe(a?.y);
-  });
-
-  it("an empty layer that an edge passes through", () => {
-    const d: Diagram = {
-      ...base,
-      layers: [base.layers[0], { id: "empty", label: "Empty", nodes: [] }, base.layers[2]].filter(
-        (l) => l !== undefined,
-      ),
-      edges: [e("a1", "c1", "call", "through")],
-    };
-    expect(mechanical(defects(layout(d, m)))).toEqual([]);
-  });
-
-  it("a diagram without layers", () => {
-    const scene = layout({ ...base, layers: [], edges: [] }, m);
-    expect(scene.nodes).toEqual([]);
-    expect(scene.width).toBeGreaterThan(0);
-  });
-
-  it("an edge to a node that does not exist is left out", () => {
-    const scene = layout({ ...base, edges: [e("a1", "nope", "call")] }, m);
-    expect(scene.edges).toEqual([]);
-  });
-});
-
-describe('stability (specs/decisions, "Layout computed again on every change")', () => {
-  let ops = 0;
-  let moved = 0;
-  let routes = 0;
-  const check = (before: Diagram, op: Applied) => {
-    const r = d10(
-      layoutFramed(before, m),
-      layoutFramed(op.diagram, m),
-      before,
-      op.diagram,
-      op.named,
-    );
-    ops++;
-    moved += r.moved.length;
-    routes += r.changedRoutes.length;
-    return r.violations;
-  };
-  afterAll(() => {
-    say(
-      `${ops} single operations: ${(moved / ops).toFixed(1)} unnamed nodes and ${(routes / ops).toFixed(1)} routes moved per operation`,
-    );
-  });
-
-  for (const [name, d] of [
-    ["catalog-sync", catalogSync],
-    ["catalog-sync-grouped", catalogSyncGrouped],
-    ["nested", nested],
-  ] as const) {
-    const nodes = d.layers.flatMap((l) => l.nodes.map((x) => ({ node: x, layer: l.id })));
-
-    it(`${name}: add a node to each layer`, () => {
-      const out = d.layers.flatMap((l) =>
-        check(d, addNode(d, l.id, n(`new_${l.id}`, "new node", "service", "m"))).map(
-          (v) => `${l.id}: ${v}`,
-        ),
-      );
-      expect(out).toEqual([]);
-    });
-
-    it(`${name}: remove each node`, () => {
-      const out = nodes.flatMap(({ node }) =>
-        check(d, removeNode(d, node.id)).map((v) => `${node.id}: ${v}`),
-      );
-      expect(out).toEqual([]);
-    });
-
-    it(`${name}: rename each node, which moves nothing`, () => {
-      for (const { node } of nodes) {
-        const op = renameNode(d, node.id, `${node.label} v2`);
-        const before = layout(d, m);
-        const after = layout(op.diagram, m);
-        expect(check(d, op)).toEqual([]);
-        const strip = (s: typeof before) => ({
-          ...s,
-          nodes: s.nodes.map((x) => ({ ...x, texts: x.id === node.id ? [] : x.texts })),
-        });
-        expect(hash(strip(after))).toEqual(hash(strip(before)));
-      }
-    });
-
-    it(`${name}: remove each edge`, () => {
-      const out = d.edges.flatMap((x) => check(d, removeEdge(d, x.id)).map((v) => `${x.id}: ${v}`));
-      expect(out).toEqual([]);
-    });
-
-    it(`${name}: number each edge`, () => {
-      const out = d.edges.flatMap((x, i) =>
-        check(d, numberEdge(d, x.id, i + 1)).map((v) => `${x.id}: ${v}`),
-      );
-      expect(out).toEqual([]);
-    });
-
-    // specs/decisions, "Layers unseen, groups as systems": the look draws that layer and moves no node across, nor anything above it.
-    it(`${name}: give each layer a look, which draws only that layer`, () => {
-      const before = layoutFramed(d, m);
-      const across = (f: typeof before) =>
-        f.scene.nodes.map((x) => `${x.id} ${Math.round((x.rect.x - f.centre) * 100) / 100}`);
-      const out = d.layers.flatMap((l, i) => {
-        const op = lookLayer(d, l.id, i % 2 === 0 ? "band" : "box");
-        const after = layoutFramed(op.diagram, m);
-        const above = new Set(d.layers.slice(0, i).flatMap((x) => x.nodes.map((y) => y.id)));
-        const ys = (f: typeof before) =>
-          f.scene.nodes.filter((x) => above.has(x.id)).map((x) => `${x.id} ${x.rect.y}`);
-        const bands = (f: typeof before) => (f.scene.bands ?? []).map((b) => b.id).sort();
-        const out = check(d, op);
-        if (across(after).join() !== across(before).join()) out.push("a box moved across");
-        if (ys(after).join() !== ys(before).join()) out.push("a box above it moved");
-        if (bands(after).join() !== [...bands(before), l.id].sort().join())
-          out.push(`drew ${bands(after).join()}`);
-        return out.map((v) => `${l.id}: ${v}`);
-      });
-      expect(out).toEqual([]);
-    });
-  }
-
-  it("move a node to another layer", () => {
-    const moves: [string, string][] = [
-      ["auth", "processing"],
-      ["redis", "kafka"],
-      ["retry_runner", "stores"],
-      ["operators", "entry"],
-      ["full_load", "entry"],
-      ["i18n", "processing"],
-    ];
-    const out = moves.flatMap(([id, layer]) =>
-      check(catalogSync, moveNode(catalogSync, id, layer)).map((v) => `${id} to ${layer}: ${v}`),
-    );
-    expect(out).toEqual([]);
-  });
-
-  it("add an edge", () => {
-    const added = [
-      e("tickets_pipe", "i18n", "call", "text"),
-      e("tickets_pipe", "redis", "data"),
-      e("promotions", "http", "call", "GET"),
-      e("admin", "mongo_catalog", "data", "correction"),
-      e("relay", "upstream_change", "async"),
-    ];
-    const out = added.flatMap((x) =>
-      check(catalogSync, addEdge(catalogSync, x)).map((v) => `${x.id}: ${v}`),
-    );
-    expect(out).toEqual([]);
-  });
-
-  it("add 40 random edges from a fixed seed, one at a time, without a defect", () => {
-    let d = catalogSync;
-    const out: string[] = [];
-    let changed = 0;
-    let nodesMoved = 0;
-    for (const x of randomEdges(catalogSync, 40, 7)) {
-      const op = addEdge(d, x);
-      const r = d10(layoutFramed(d, m), layoutFramed(op.diagram, m), d, op.diagram, op.named);
-      out.push(...r.violations.map((v) => `${x.id}: ${v}`));
-      out.push(...engineOwned(layout(op.diagram, m)).map((v) => `${x.id}: ${v}`));
-      changed += r.changedRoutes.length;
-      nodesMoved += r.moved.length;
-      d = op.diagram;
-    }
-    say(
-      `40 random additions: ${(changed / 40).toFixed(1)} routes and ${(nodesMoved / 40).toFixed(1)} nodes moved per addition`,
-    );
-    expect(out).toEqual([]);
-  }, 60_000);
-});
-
-describe('determinism (DESIGNS.md, "The same file gives the same picture on any machine")', () => {
-  for (const [name, d] of fixtures) {
-    it(`${name} gives an identical scene`, () => {
-      expect(hash(layout(d, m))).toEqual(hash(layout(structuredClone(d), m)));
-    });
-  }
-
-  it("the order of edges in the file decides nothing visible", () => {
-    for (const d of [dense, catalogSyncGrouped]) {
-      const reversed = { ...d, edges: [...d.edges].reverse() };
-      const byId = (x: Diagram) =>
-        layout(x, m)
-          .edges.map((y) => [y.id, y] as const)
-          .sort((a, b) => (a[0] < b[0] ? -1 : 1));
-      expect(hash(byId(reversed))).toEqual(hash(byId(d)));
-    }
-  });
-});
-
-describe("alignment", () => {
-  /** A node's centre across, relative to the centre line. */
-  const centre = (f: ReturnType<typeof layoutFramed>, id: string) => {
-    const r = f.scene.nodes.find((x) => x.id === id)?.rect;
-    if (r === undefined) throw new Error(`no node ${id}`);
-    return r.x + r.w / 2 - f.centre;
-  };
-
-  it("an aligned node sits in its target's column, directly under it", () => {
-    const f = layoutFramed(tiny, m);
-    expect(centre(f, "db")).toBe(centre(f, "api"));
-    expect(mechanical(defects(f.scene))).toEqual([]);
-  });
-
-  it("two alignments in one layer hold when the order allows both", () => {
-    const d: Diagram = {
-      ...tiny,
-      layers: tiny.layers.map((l) =>
-        l.id === "storage"
-          ? {
-              ...l,
-              nodes: [
-                n("db", "orders db", "store", "l", { align: "api" }),
-                n("queue", "order events", "queue", "s", { align: "worker" }),
-              ],
-            }
-          : l,
-      ),
-    };
-    expect(validateAlignments(d)).toEqual([]);
-    const f = layoutFramed(d, m);
-    expect(centre(f, "db")).toBe(centre(f, "api"));
-    expect(centre(f, "queue")).toBe(centre(f, "worker"));
-  });
-
-  it("an alignment against the order of the layers is reported", () => {
-    // db comes before queue, but queue's target comes before db's.
-    const d: Diagram = {
-      ...tiny,
-      layers: tiny.layers.map((l) =>
-        l.id === "storage"
-          ? {
-              ...l,
-              nodes: [
-                n("db", "orders db", "store", "l", { align: "worker" }),
-                n("queue", "order events", "queue", "s", { align: "api" }),
-              ],
-            }
-          : l,
-      ),
-    };
-    const problems = validateAlignments(d);
-    expect(problems.map((p) => `${p.code} ${p.node}`)).toEqual(["alignment-conflict queue"]);
-    // It names the nodes in the way: worker right of api, and db, aligned to worker, left of queue.
-    expect(problems[0]?.facts).toEqual({
-      node: "queue",
-      layer: expect.any(String),
-      nodes: ["worker", "db"],
-    });
-    // The first alignment in layer order holds, and the layout still runs.
-    const f = layoutFramed(d, m);
-    expect(centre(f, "db")).toBe(centre(f, "worker"));
-    expect(mechanical(defects(f.scene))).toEqual([]);
-  });
-
-  it("alignments that point at each other hold together", () => {
-    const d: Diagram = {
-      ...tiny,
-      layers: [
-        { id: "l1", label: "L1", nodes: [n("p", "p", "service", "m", { align: "q" })] },
-        { id: "l2", label: "L2", nodes: [n("q", "q", "service", "m", { align: "p" })] },
-      ],
-      edges: [],
-    };
-    expect(validateAlignments(d)).toEqual([]);
-  });
-
-  it("reports unknown targets, the same layer and itself", () => {
-    const d: Diagram = {
-      ...tiny,
-      layers: [
-        {
-          id: "l1",
-          label: "L1",
-          nodes: [n("s", "s", "service", "m", { align: "s" })],
-        },
-        {
-          id: "l2",
-          label: "L2",
-          nodes: [n("r", "r", "service", "m", { align: "nope" })],
-        },
-        {
-          id: "l3",
-          label: "L3",
-          nodes: [n("t", "t", "service", "m", { align: "u" }), n("u", "u", "service", "m")],
-        },
-      ],
-      edges: [],
-    };
-    expect(
-      validateAlignments(d)
-        .map((p) => `${p.code} ${p.node}`)
-        .sort(),
-    ).toEqual(["same-layer t", "self-alignment s", "unknown-node r"]);
-  });
-});
-
-describe("groups", () => {
-  const two = (layerList: DiagramNode[][]): Diagram => ({
-    grafical: 1,
-    title: "G",
-    layers: layerList.map((nodes, i) => ({ id: `l${i}`, label: `L${i}`, nodes })),
-    groups: [
-      { id: "g", label: "system g" },
-      { id: "h", label: "system h" },
-    ],
-    edges: [],
-  });
-
-  it("a node between two members of a group is reported", () => {
-    const d = two([
-      [
-        n("a", "a", "service", "m", { group: "g" }),
-        n("x", "x", "service", "m"),
-        n("b", "b", "service", "m", { group: "g" }),
-      ],
-    ]);
-    expect(validateGroups(d).map((p) => `${p.code} ${p.group} ${p.node}`)).toEqual([
-      "group-split g x",
-    ]);
-  });
-
-  it("groups that swap sides between layers are reported", () => {
-    const d = two([
-      [n("a", "a", "service", "m", { group: "g" }), n("b", "b", "service", "m", { group: "h" })],
-      [n("c", "c", "service", "m", { group: "h" }), n("d", "d", "service", "m", { group: "g" })],
-    ]);
-    expect(validateGroups(d).map((p) => `${p.code} ${p.group}`)).toEqual(["group-conflict h"]);
-    // The layers h's frame covers, first and last, are named.
-    expect(validateGroups(d)[0]?.facts).toMatchObject({ group: "h", top: "l0", bottom: "l1" });
-    // The layout still runs, and nodes the group that holds.
-    const s = layout(d, m);
-    expect(s.groups?.map((g) => g.id)).toEqual(["g"]);
-    expect(groupIntruders(s)).toEqual([]);
-  });
-
-  it("a node beside a group in one layer stays out of its frame in every layer", () => {
-    const d = two([
-      [n("a", "a", "service", "m", { group: "g" }), n("x", "x", "service", "m")],
-      [
-        n("b", "b", "service", "m", { group: "g" }),
-        n("c", "c", "service", "m", { group: "g" }),
-        n("d", "d", "service", "m", { group: "g" }),
-      ],
-    ]);
-    expect(validateGroups(d)).toEqual([]);
-    expect(groupIntruders(layout(d, m))).toEqual([]);
-  });
-});
-
-// The median on 2026-11-09: 6.7 ms on the development machine, 21 ms on the macOS runner and 32 to 46 ms
-// on the Ubuntu runner. On Linux the bound only catches a layout that got many times slower; GOALS.md,
-// "T2: Speed" is measured by `pnpm bench speed`.
-const LAYOUT_MS = process.platform === "linux" ? 100 : 30;
-
-describe("speed", () => {
-  it("lays out 50 nodes and 70 edges in under 30 ms, 100 ms on Linux", () => {
-    expect(dense.layers.reduce((s, l) => s + l.nodes.length, 0)).toBe(50);
-    expect(dense.edges).toHaveLength(70);
-    for (let i = 0; i < 5; i++) layout(dense, m);
-    // The best of up to three medians: a suite running in parallel can load the machine for a while, and a layout
-    // that got slower stays slow in every round.
-    let median = Number.POSITIVE_INFINITY;
-    let worst = 0;
-    for (let round = 0; round < 3 && median >= LAYOUT_MS; round++) {
-      const times: number[] = [];
-      for (let i = 0; i < 21; i++) {
-        const t0 = performance.now();
-        layout(dense, m);
-        times.push(performance.now() - t0);
-      }
-      times.sort((a, b) => a - b);
-      if ((times[10] ?? 0) < median) {
-        median = times[10] ?? 0;
-        worst = times[20] ?? 0;
-      }
-    }
-    const t0 = performance.now();
-    layout(catalogSync, m);
-    const small = performance.now() - t0;
-    say(
-      `layout: dense median ${median.toFixed(2)} ms, worst ${worst.toFixed(2)} ms; catalog-sync ${small.toFixed(2)} ms`,
-    );
-    expect(median).toBeLessThan(LAYOUT_MS);
   });
 });
