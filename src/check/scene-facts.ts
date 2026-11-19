@@ -1,7 +1,8 @@
 // What the drawing's facts are read from in a scene: the box of each element an edge can end at, the span of each
-// layer, the bundles and crossings of the edges, the sides, gaps and lengths of routes, and the sides edges meet. Pure.
+// layer, the bundles and crossings of the edges, the sides, gaps and lengths of routes, the sides edges meet and the
+// ports they share. Pure.
 
-import type { Point, Rect, Scene, SceneEdge } from "../scene.ts";
+import type { Point, Rect, Scene, SceneEdge, SceneNode } from "../scene.ts";
 import { type DrawnEdge, SIDES, type Side } from "./drawn.ts";
 
 /** The span of a layer's nodes, or of a bar, top to bottom and left to right. */
@@ -129,4 +130,63 @@ export function sidesMet(edges: DrawnEdge[]): Map<string, Partial<Record<Side, n
     meet(e.to, e.enters);
   }
   return atNode;
+}
+
+/** A port: the element an edge meets and the point where it meets it. */
+function portKey(id: string, p: Point): string {
+  return `${id}@${p.x},${p.y}`;
+}
+
+/** How many edge ends meet at each port. */
+export function portUse(scene: Scene): Map<string, number> {
+  const shared = new Map<string, number>();
+  for (const e of scene.edges) {
+    for (const [id, p] of [
+      [e.from, e.points[0]],
+      [e.to, e.points.at(-1)],
+    ] as const) {
+      if (p !== undefined) shared.set(portKey(id, p), (shared.get(portKey(id, p)) ?? 0) + 1);
+    }
+  }
+  return shared;
+}
+
+/** A drawn node, with the port where an edge meets it. */
+export interface NodeAt {
+  node: SceneNode;
+  port: Point;
+}
+
+/** The drawn nodes at an edge's two ends, each with the point where the edge meets it; undefined when either is no node. */
+function endsAt(e: SceneEdge, nodes: Map<string, SceneNode>): [NodeAt, NodeAt] | undefined {
+  const a = nodes.get(e.from);
+  const b = nodes.get(e.to);
+  const p = e.points[0];
+  const q = e.points.at(-1);
+  if (a === undefined || b === undefined || p === undefined || q === undefined) return undefined;
+  return [
+    { node: a, port: p },
+    { node: b, port: q },
+  ];
+}
+
+/**
+ * The upper and the lower end of an edge between nodes in neighbouring layers; undefined for any other edge, or one
+ * that shares a port with another edge at either end.
+ */
+export function neighbourEnds(
+  e: SceneEdge,
+  nodes: Map<string, SceneNode>,
+  layerAt: Map<string, number>,
+  shared: Map<string, number>,
+): [NodeAt, NodeAt] | undefined {
+  const ends = endsAt(e, nodes);
+  if (ends === undefined) return undefined;
+  const [from, to] = ends;
+  const ra = layerAt.get(from.node.layer) ?? Number.NaN;
+  const rb = layerAt.get(to.node.layer) ?? Number.NaN;
+  if (Math.abs(ra - rb) !== 1) return undefined;
+  const alone = (id: string, x: NodeAt) => (shared.get(portKey(id, x.port)) ?? 0) <= 1;
+  if (!alone(e.from, from) || !alone(e.to, to)) return undefined;
+  return ra < rb ? [from, to] : [to, from];
 }

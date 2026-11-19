@@ -1,4 +1,4 @@
-file src/check/index.ts 835
+file src/check/index.ts 819
 file src/cli/problems.ts 581
 file src/layout/gutter.ts 621
 file src/layout/place.ts 772
@@ -27,7 +27,6 @@ function src/model/apply/group.ts 111
 function src/model/diff/context.ts 197
 function src/model/issues.ts 103
 numbers src/check/composition.ts 1
-numbers src/check/index.ts 2
 numbers src/cli/guides.ts 1
 numbers src/cli/main.ts 5
 numbers src/cli/marks.ts 11

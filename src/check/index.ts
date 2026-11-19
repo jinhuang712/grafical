@@ -25,12 +25,29 @@ import { laneNodes } from "../model/objects/lane.ts";
 import { entryId, legendOf } from "../model/objects/legend.ts";
 import { isEmoji, MARK_SLOTS, markText } from "../model/objects/mark.ts";
 import { wallAllows } from "../model/objects/wall.ts";
-import type { PlacedText, Rect, Scene, SceneBadge, SceneEdge } from "../scene.ts";
+import type { PlacedText, Rect, Scene, SceneEdge } from "../scene.ts";
 import type { Measurer } from "../text/types.ts";
 import { GROUP, HEADING, NOTE, ROUTE, WALL } from "../theme/geometry.ts";
 import { edgeStyle, hasHead, strokeLook } from "../theme/paint.ts";
 import { textInside } from "../theme/shapes/index.ts";
 import { PAINT, themeOf } from "../theme/themes.ts";
+import {
+  type Badged,
+  type BadgeRoom,
+  badgeBox,
+  badgeTexts,
+  bordersOf,
+  crossingTargets,
+  headingObstacles,
+  type Labelled,
+  labelObstacles,
+  type Owned,
+  otherLines,
+  placedLabels,
+  regionFrames,
+  solidsOf,
+} from "./boxes.ts";
+import { neighbourEnds, portUse } from "./scene-facts.ts";
 
 /** An edge may graze a node's rect by this much, at its ports. */
 export const PORT_TOLERANCE = 4;
@@ -41,10 +58,31 @@ export const MIN_SHARED_LENGTH = 8;
 export const MAX_LABEL_LINES = 2;
 export const MAX_SUBLABEL_LINES = 1;
 
-const r2 = (v: number): string => String(Math.round(v * 100) / 100);
+/** Lines of a text count as one when their baselines agree to a hundredth of a pixel: a position is multiplied by this, rounded, and divided back. */
+const LINE_SCALE = 100;
+
+const r2 = (v: number): string => String(Math.round(v * LINE_SCALE) / LINE_SCALE);
 
 function lineCount(t: PlacedText): number {
   return new Set(t.runs.map((r) => r2(r.y))).size;
+}
+
+/** What a node's text breaks, if anything: too many lines, or a box that runs out of the node's shape. */
+function overflowOf(
+  n: Scene["nodes"][number],
+  t: PlacedText & { role?: string },
+  fact: { label: string; sublabel?: string } | undefined,
+): Found | undefined {
+  const isSub = t.role === "node-sublabel";
+  const max = isSub ? MAX_SUBLABEL_LINES : MAX_LABEL_LINES;
+  const lines = lineCount(t);
+  const field = isSub ? "sublabel" : "label";
+  const found = (isSub ? fact?.sublabel : fact?.label) ?? "";
+  if (lines > max)
+    return { code: "overflow", elements: [n.id], field, found, facts: { lines, max } };
+  if (!textInside(n.kind, n.rect, t.bbox))
+    return { code: "overflow", elements: [n.id], field, found, facts: { lines } };
+  return undefined;
 }
 
 function checkOverflow(diagram: Diagram, scene: Scene, out: Found[]): void {
@@ -52,16 +90,8 @@ function checkOverflow(diagram: Diagram, scene: Scene, out: Found[]): void {
   for (const layer of diagram.layers) for (const n of layer.nodes) texts.set(n.id, n);
   for (const n of scene.nodes) {
     for (const t of n.texts) {
-      const isSub = t.role === "node-sublabel";
-      const max = isSub ? MAX_SUBLABEL_LINES : MAX_LABEL_LINES;
-      const lines = lineCount(t);
-      const field = isSub ? "sublabel" : "label";
-      const found = (isSub ? texts.get(n.id)?.sublabel : texts.get(n.id)?.label) ?? "";
-      if (lines > max) {
-        out.push({ code: "overflow", elements: [n.id], field, found, facts: { lines, max } });
-      } else if (!textInside(n.kind, n.rect, t.bbox)) {
-        out.push({ code: "overflow", elements: [n.id], field, found, facts: { lines } });
-      }
+      const found = overflowOf(n, t, texts.get(n.id));
+      if (found !== undefined) out.push(found);
     }
   }
 }
@@ -78,14 +108,6 @@ function checkLaneLabels(scene: Scene, out: Found[]): void {
       facts: {},
     });
   }
-}
-
-/** What takes room in the drawing as a node does: the nodes, and the texts (specs/decisions, "A text is the picture's own words, and a note is words about one object"). */
-function solidsOf(scene: Scene): { id: string; rect: Rect }[] {
-  return [
-    ...scene.nodes.map((n) => ({ id: n.id, rect: n.rect })),
-    ...(scene.texts ?? []).map((t) => ({ id: t.id, rect: t.rect })),
-  ];
 }
 
 function checkNodeOverlap(scene: Scene, out: Found[]): void {
@@ -154,49 +176,29 @@ function checkEdgeThroughNode(scene: Scene, out: Found[]): void {
   }
 }
 
+/** What one placed label lies on: a node, a text or a bar, or another edge's run. */
+function checkLabelOn(scene: Scene, e: Labelled, solids: Owned[], out: Found[]): void {
+  const box = e.label.bbox;
+  for (const o of solids) {
+    if (rectsOverlap(box, o.rect))
+      out.push({ code: "label-collision", elements: [e.id, o.id], facts: { is: o.is } });
+  }
+  for (const o of scene.edges) {
+    if (o.id !== e.id && segmentsOf(o.points).some((s) => segmentCrossesRect(s, box)))
+      out.push({ code: "label-collision", elements: [e.id, o.id], facts: { is: "edge" } });
+  }
+}
+
 function checkLabelCollision(scene: Scene, out: Found[]): void {
   // A label no gutter could hold is the agent's: label-blocked.
-  const labelled = scene.edges.filter(
-    (e): e is SceneEdge & { label: PlacedText } => !!e.label && e.blocked === undefined,
-  );
-  for (const e of labelled) {
-    const box = e.label.bbox;
-    for (const n of scene.nodes) {
-      if (rectsOverlap(box, n.rect)) {
-        out.push({
-          code: "label-collision",
-          elements: [e.id, n.id],
-          facts: { is: "node" },
-        });
-      }
-    }
-    for (const x of scene.texts ?? []) {
-      if (rectsOverlap(box, x.rect)) {
-        out.push({ code: "label-collision", elements: [e.id, x.id], facts: { is: "text" } });
-      }
-    }
-    // A bar may not overlap a label (specs/decisions, "A layer with no node as one bar"), though the edge may pass it.
-    for (const b of scene.bands ?? []) {
-      if (b.bar === true && rectsOverlap(box, b.rect)) {
-        out.push({ code: "label-collision", elements: [e.id, b.id], facts: { is: "bar" } });
-      }
-    }
-    for (const o of scene.edges) {
-      if (o.id === e.id) continue;
-      if (segmentsOf(o.points).some((s) => segmentCrossesRect(s, box))) {
-        out.push({
-          code: "label-collision",
-          elements: [e.id, o.id],
-          facts: { is: "edge" },
-        });
-      }
-    }
-  }
+  const labelled = placedLabels(scene);
+  const solids = labelObstacles(scene);
+  for (const e of labelled) checkLabelOn(scene, e, solids, out);
   checkHeadingCollision(scene, out);
   for (let i = 0; i < labelled.length; i++) {
     for (let j = i + 1; j < labelled.length; j++) {
-      const a = labelled[i] as SceneEdge & { label: PlacedText };
-      const b = labelled[j] as SceneEdge & { label: PlacedText };
+      const a = labelled[i] as Labelled;
+      const b = labelled[j] as Labelled;
       if (rectsOverlap(a.label.bbox, b.label.bbox)) {
         out.push({
           code: "label-collision",
@@ -216,36 +218,7 @@ function checkLabelCollision(scene: Scene, out: Found[]): void {
 function checkHeadingCollision(scene: Scene, out: Found[]): void {
   const headings = scene.headings ?? [];
   if (headings.length === 0) return;
-  const others: { id: string; rect: Rect }[] = solidsOf(scene);
-  for (const e of scene.edges) {
-    if (e.label && e.blocked === undefined) others.push({ id: e.id, rect: e.label.bbox });
-    if (e.step) {
-      const b = e.step;
-      others.push({ id: e.id, rect: { x: b.x - b.r, y: b.y - b.r, w: 2 * b.r, h: 2 * b.r } });
-    }
-  }
-  for (const g of scene.groups ?? []) {
-    others.push({ id: g.id, rect: g.label.bbox });
-    if (g.sublabel) others.push({ id: g.id, rect: g.sublabel.bbox });
-  }
-  for (const b of scene.bands ?? []) if (b.label) others.push({ id: b.id, rect: b.label.bbox });
-  for (const x of scene.lanes ?? []) others.push({ id: x.id, rect: x.head });
-  for (const w of scene.walls ?? [])
-    if (w.label && w.blocked !== true) others.push({ id: w.id, rect: w.label.bbox });
-  for (const x of scene.notes ?? []) {
-    others.push({ id: x.on, rect: x.card ?? x.text.bbox });
-    for (const b of [x.mark, x.key])
-      if (b)
-        others.push({ id: x.on, rect: { x: b.x - b.r, y: b.y - b.r, w: 2 * b.r, h: 2 * b.r } });
-  }
-  for (const [id, t] of [
-    ["subtitle", scene.subtitle],
-    ["note", scene.note],
-    ["title", scene.title],
-  ] as const)
-    if (t) others.push({ id, rect: t.bbox });
-  for (const [i, item] of (scene.legend ?? []).entries())
-    others.push({ id: `legend-${i}`, rect: item.label.bbox });
+  const others = headingObstacles(scene);
   headings.forEach((h, i) => {
     for (const o of others) {
       if (rectsOverlap(h.label.bbox, o.rect)) {
@@ -267,6 +240,56 @@ function checkHeadingCollision(scene: Scene, out: Found[]): void {
 /** How near a step's badge may come to anything else before it touches it (specs/decisions, "Step badges ride the edge"). */
 export const STEP_CLEAR = 1;
 
+/** The other edges a badge touches, by a run or by their own badge. */
+function badgeOnEdges(scene: Scene, e: Badged, hit: (id: string, is: string) => void): void {
+  const b = e.step;
+  const c = { x: b.x, y: b.y };
+  const near = b.r + STEP_CLEAR;
+  for (const o of scene.edges) {
+    if (o.id === e.id) continue;
+    if (segmentsOf(o.points).some((s) => toSegment(c, s) < near)) hit(o.id, "edge");
+    if (o.step && Math.hypot(o.step.x - b.x, o.step.y - b.y) < b.r + o.step.r + STEP_CLEAR) {
+      hit(o.id, "step");
+    }
+  }
+}
+
+/** True when a badge touches its own edge's arrowheads: from the tip of each back along the edge. */
+function badgeOnArrow(e: Badged, P: typeof PAINT): boolean {
+  const b = e.step;
+  const head = strokeLook(e.width, P).arrow.length;
+  const heads = { start: e.both === true ? head : 0, end: hasHead(e.kind) ? head : 0 };
+  return arrowheads(e.points, heads).some((s) => toSegment(b, s) < b.r + STEP_CLEAR);
+}
+
+/** Each element a badge touches, once for each sort it touches it as, with that sort. */
+function badgeHits(scene: Scene, e: Badged, room: BadgeRoom, P: typeof PAINT): [string, string][] {
+  const b = e.step;
+  const c = { x: b.x, y: b.y };
+  const near = b.r + STEP_CLEAR;
+  const found = new Map<string, [string, string]>();
+  const hit = (id: string, is: string) => {
+    if (!found.has(`${id}\u0000${is}`)) found.set(`${id}\u0000${is}`, [id, is]);
+  };
+  for (const n of scene.nodes) if (toRect(c, n.rect) < near) hit(n.id, "node");
+  badgeOnEdges(scene, e, hit);
+  badgeInRoom(e, room, hit);
+  if (badgeOnArrow(e, P)) hit(e.id, "arrow");
+  return [...found.values()];
+}
+
+/** The texts, the lines that are not edges and the frames a badge touches. */
+function badgeInRoom(e: Badged, room: BadgeRoom, hit: (id: string, is: string) => void): void {
+  const b = e.step;
+  const near = b.r + STEP_CLEAR;
+  for (const t of room.texts) if (toRect(b, t.rect) < near) hit(t.id, t.is);
+  for (const o of room.lines) if (toSegment(b, o.s) < near) hit(o.id, o.is);
+  // An edge that ends at a group or a band meets its border there.
+  for (const x of room.frames) {
+    if (x.id !== e.from && x.id !== e.to && toBorder(b, x.rect) < near) hit(x.id, x.is);
+  }
+}
+
 /**
  * A step's badge sits on its own edge, clear of every node, every other edge and its
  * hops, every text, every other badge, and the borders of groups and bands, as a label
@@ -276,89 +299,11 @@ export const STEP_CLEAR = 1;
 function checkSteps(scene: Scene, out: Found[]): void {
   const P = scene.paint ?? PAINT;
   // A badge or label no gutter could hold is the agent's: label-blocked.
-  const badges = scene.edges.filter(
-    (e): e is SceneEdge & { step: SceneBadge } => !!e.step && e.blocked === undefined,
-  );
+  const badges = scene.edges.filter((e): e is Badged => !!e.step && e.blocked === undefined);
   if (badges.length === 0) return;
-  // Each text, with the element it belongs to and what that element is.
-  const texts: { id: string; is: string; rect: Rect }[] = [];
-  for (const n of scene.nodes) {
-    for (const t of n.texts) texts.push({ id: n.id, is: "node", rect: t.bbox });
-    for (const mk of n.marks ?? []) texts.push({ id: n.id, is: "mark", rect: mk.rect });
-  }
-  for (const e of scene.edges)
-    if (e.label && e.blocked === undefined)
-      texts.push({ id: e.id, is: "label", rect: e.label.bbox });
-  for (const x of scene.texts ?? []) texts.push({ id: x.id, is: "text", rect: x.rect });
-  for (const g of scene.groups ?? []) {
-    texts.push({ id: g.id, is: "group", rect: g.label.bbox });
-    if (g.sublabel) texts.push({ id: g.id, is: "group", rect: g.sublabel.bbox });
-  }
-  for (const b of scene.bands ?? [])
-    if (b.label) texts.push({ id: b.id, is: "layer", rect: b.label.bbox });
-  for (const x of scene.lanes ?? []) texts.push({ id: x.id, is: "lane", rect: x.head });
-  for (const w of scene.walls ?? [])
-    if (w.label && w.blocked !== true) texts.push({ id: w.id, is: "wall", rect: w.label.bbox });
-  for (const x of scene.notes ?? []) {
-    if (x.blocked === true) continue;
-    texts.push({ id: x.on, is: "note", rect: x.card ?? x.text.bbox });
-    for (const b of [x.mark, x.key]) {
-      if (b)
-        texts.push({
-          id: x.on,
-          is: "note",
-          rect: { x: b.x - b.r, y: b.y - b.r, w: 2 * b.r, h: 2 * b.r },
-        });
-    }
-  }
-  const named: [string, PlacedText | undefined][] = [
-    ["subtitle", scene.subtitle],
-    ["note", scene.note],
-    ["title", scene.title],
-  ];
-  for (const [id, t] of named) if (t) texts.push({ id, is: id, rect: t.bbox });
-  for (const [i, item] of (scene.legend ?? []).entries()) {
-    texts.push({ id: `legend-${i}`, is: "legend", rect: item.label.bbox });
-  }
-  // Lines that are not edges: a labelled wall's divider and a callout's dotted line.
-  const others: { id: string; is: string; s: Segment }[] = [];
-  for (const w of scene.walls ?? []) if (w.line) others.push({ id: w.id, is: "wall", s: w.line });
-  for (const x of scene.notes ?? []) {
-    if (x.link && x.blocked !== true) others.push({ id: x.on, is: "note", s: x.link });
-  }
-  const borders = [
-    ...(scene.groups ?? []).map((g) => ({ id: g.id, is: "group", rect: g.rect })),
-    ...(scene.bands ?? []).map((b) => ({ id: b.id, is: "layer", rect: b.rect })),
-  ];
-
+  const room = { texts: badgeTexts(scene), lines: otherLines(scene), frames: regionFrames(scene) };
   for (const e of badges) {
-    const b = e.step;
-    const c = { x: b.x, y: b.y };
-    const near = b.r + STEP_CLEAR;
-    const found = new Map<string, string>();
-    const hit = (id: string, is: string) => {
-      if (!found.has(`${id}\u0000${is}`)) found.set(`${id}\u0000${is}`, is);
-    };
-    for (const n of scene.nodes) if (toRect(c, n.rect) < near) hit(n.id, "node");
-    for (const o of scene.edges) {
-      if (o.id === e.id) continue;
-      if (segmentsOf(o.points).some((s) => toSegment(c, s) < near)) hit(o.id, "edge");
-      if (o.step && Math.hypot(o.step.x - b.x, o.step.y - b.y) < b.r + o.step.r + STEP_CLEAR) {
-        hit(o.id, "step");
-      }
-    }
-    for (const t of texts) if (toRect(c, t.rect) < near) hit(t.id, t.is);
-    for (const o of others) if (toSegment(c, o.s) < near) hit(o.id, o.is);
-    // An edge that ends at a group or a band meets its border there.
-    for (const x of borders) {
-      if (x.id !== e.from && x.id !== e.to && toBorder(c, x.rect) < near) hit(x.id, x.is);
-    }
-    // Its own arrowheads: from the tip of each back along the edge.
-    const head = strokeLook(e.width, P).arrow.length;
-    const heads = { start: e.both === true ? head : 0, end: hasHead(e.kind) ? head : 0 };
-    if (arrowheads(e.points, heads).some((s) => toSegment(c, s) < near)) hit(e.id, "arrow");
-    for (const [key, is] of found) {
-      const id = key.split("\u0000")[0] as string;
+    for (const [id, is] of badgeHits(scene, e, room, P)) {
       out.push({ code: "step-collision", elements: [e.id, id], facts: { is } });
     }
   }
@@ -367,48 +312,25 @@ function checkSteps(scene: Scene, out: Found[]): void {
 /** An edge may graze a text box by this much before it counts as crossing it. */
 export const TEXT_TOLERANCE = 2;
 
+/** The four sides of a frame, as runs. */
+function frameSides(r: Rect): Segment[] {
+  const { x, y, w, h } = r;
+  return segmentsOf([
+    { x, y },
+    { x: x + w, y },
+    { x: x + w, y: y + h },
+    { x, y: y + h },
+    { x, y },
+  ]);
+}
+
 /**
  * No edge run crosses any text: node labels, other edges' labels, group
  * labels, subtitle, note, title or legend. An edge's own label is exempt,
  * because its runs run next to it by design.
  */
 function checkTextCrossing(scene: Scene, out: Found[]): void {
-  // Each text, with the element it belongs to and what that element is.
-  const targets: { id: string; is: string; text: PlacedText; owner?: string }[] = [];
-  for (const n of scene.nodes) {
-    for (const t of n.texts) targets.push({ id: n.id, is: "node", text: t });
-  }
-  for (const x of scene.texts ?? []) targets.push({ id: x.id, is: "text", text: x.text });
-  // A label no gutter could hold is the agent's: label-blocked.
-  for (const e of scene.edges) {
-    if (e.label && e.blocked === undefined) {
-      targets.push({ id: e.id, is: "edge", text: e.label, owner: e.id });
-    }
-  }
-  // A group's label is the agent's: an edge across it is title-blocked.
-  for (const b of scene.bands ?? [])
-    if (b.label) targets.push({ id: b.id, is: "layer", text: b.label });
-  for (const x of scene.lanes ?? []) targets.push({ id: x.id, is: "lane", text: x.label });
-  // A column's heading is the agent's too: an edge near it is title-blocked (checkTitles), so it is no target here.
-  // A wall's label with no place along its wall is the agent's: label-blocked.
-  for (const w of scene.walls ?? []) {
-    if (w.label && w.blocked !== true) targets.push({ id: w.id, is: "wall", text: w.label });
-  }
-  // A card with no place beside its target is the agent's: label-blocked.
-  for (const x of scene.notes ?? []) {
-    if (x.blocked === true) continue;
-    targets.push({ id: x.on, is: "note", text: x.text });
-    for (const b of [x.mark, x.key]) if (b) targets.push({ id: x.on, is: "note", text: b.label });
-  }
-  const named: [string, PlacedText | undefined][] = [
-    ["subtitle", scene.subtitle],
-    ["note", scene.note],
-    ["title", scene.title],
-  ];
-  for (const [id, t] of named) if (t) targets.push({ id, is: id, text: t });
-  for (const [i, item] of (scene.legend ?? []).entries()) {
-    targets.push({ id: `legend-${i}`, is: "legend", text: item.label });
-  }
+  const targets = crossingTargets(scene);
   for (const e of scene.edges) {
     const segs = segmentsOf(e.points);
     for (const t of targets) {
@@ -423,16 +345,13 @@ function checkTextCrossing(scene: Scene, out: Found[]): void {
       }
     }
   }
-  // The border of a group, a band or a lane is an edge too: no edge's label lies across it.
-  for (const g of [...(scene.groups ?? []), ...(scene.bands ?? []), ...(scene.lanes ?? [])]) {
-    const { x, y, w, h } = g.rect;
-    const sides = segmentsOf([
-      { x, y },
-      { x: x + w, y },
-      { x: x + w, y: y + h },
-      { x, y: y + h },
-      { x, y },
-    ]);
+  checkLabelsOnBorders(scene, out);
+}
+
+/** The border of a group, a band or a lane is an edge too: no edge's placed label lies across it. */
+function checkLabelsOnBorders(scene: Scene, out: Found[]): void {
+  for (const g of bordersOf(scene)) {
+    const sides = frameSides(g.rect);
     for (const e of scene.edges) {
       if (!e.label || e.blocked !== undefined) continue;
       const box = inset(e.label.bbox, TEXT_TOLERANCE);
@@ -440,6 +359,99 @@ function checkTextCrossing(scene: Scene, out: Found[]): void {
         out.push({ code: "text-crossing", elements: [g.id, e.id], facts: { is: "edge" } });
       }
     }
+  }
+}
+
+/** The edges other than `own` that pass through r. */
+function edgesThrough(scene: Scene, r: Rect, own?: string): string[] {
+  return scene.edges
+    .filter((o) => o.id !== own && segmentsOf(o.points).some((s) => segmentCrossesRect(s, r)))
+    .map((o) => o.id);
+}
+
+/** What lies across a blocked edge's label or badge: the other edges, then the borders of groups, bands and lanes. */
+function acrossBlocked(scene: Scene, e: SceneEdge): string[] {
+  const rect = e.label?.bbox ?? (e.step === undefined ? undefined : badgeBox(e.step));
+  if (rect === undefined) return [];
+  const box = inset(rect, TEXT_TOLERANCE);
+  const borders = bordersOf(scene)
+    .filter((g) => frameSides(g.rect).some((s) => segmentCrossesRect(s, box)))
+    .map((g) => g.id);
+  return [...edgesThrough(scene, box, e.id), ...borders];
+}
+
+/** An edge's label, or its step's badge, that no gutter of its path could hold clear of the other edges. */
+function checkBlockedEdgeLabels(scene: Scene, out: Found[]): void {
+  for (const e of scene.edges) {
+    if (e.blocked === undefined) continue;
+    out.push({
+      code: "label-blocked",
+      elements: [e.id, ...acrossBlocked(scene, e)],
+      facts: { is: "edge", gutters: e.blocked },
+    });
+  }
+}
+
+/** A stated side the router could not take: it never takes another in its place. */
+function checkUnmetSides(scene: Scene, out: Found[]): void {
+  for (const e of scene.edges) {
+    for (const u of e.unmet ?? []) {
+      out.push({
+        code: "side-blocked",
+        elements: [e.id],
+        facts: { place: `${u.end} ${u.stated}`, drawn: u.drawn },
+      });
+    }
+  }
+}
+
+/** A fact stated to steer an edge that could not hold (specs/decisions, "An edge is steered by facts and never by coordinates"). */
+function checkRefusedSteers(scene: Scene, out: Found[]): void {
+  for (const e of scene.edges) {
+    for (const code of e.refused ?? []) out.push({ code, elements: [e.id], facts: {} });
+  }
+}
+
+/** A note's card with no place beside its target, at the first place anyway: the edges and nodes in its way there. */
+function checkBlockedNotes(scene: Scene, out: Found[]): void {
+  for (const x of scene.notes ?? []) {
+    if (x.blocked !== true || x.card === undefined) continue;
+    const box = inset(x.card, -NOTE.clear);
+    const nodesIn = scene.nodes
+      .filter((n) => n.id !== x.on && rectsOverlap(n.rect, box))
+      .map((n) => n.id);
+    out.push({
+      code: "label-blocked",
+      elements: [x.on, ...edgesThrough(scene, box, x.on), ...nodesIn],
+      facts: { is: "note" },
+    });
+  }
+}
+
+/** A bar's label with no clear place: the edges across it. */
+function checkBlockedBars(scene: Scene, out: Found[]): void {
+  for (const b of scene.bands ?? []) {
+    if (b.blocked !== true || b.label === undefined) continue;
+    const box = inset(b.label.bbox, -GROUP.clear);
+    out.push({
+      code: "label-blocked",
+      elements: [b.id, ...edgesThrough(scene, box)],
+      facts: { is: "layer" },
+    });
+  }
+}
+
+/** A wall's label keeps its clearance from edges and nodes as the engine places it: those in its way when it cannot. */
+function checkBlockedWalls(scene: Scene, out: Found[]): void {
+  for (const w of scene.walls ?? []) {
+    if (w.blocked !== true || w.label === undefined) continue;
+    const box = inset(w.label.bbox, -WALL.labelClear);
+    const nodesIn = scene.nodes.filter((n) => rectsOverlap(n.rect, box)).map((n) => n.id);
+    out.push({
+      code: "label-blocked",
+      elements: [w.id, ...edgesThrough(scene, box), ...nodesIn],
+      facts: { is: "wall" },
+    });
   }
 }
 
@@ -455,88 +467,12 @@ function checkTextCrossing(scene: Scene, out: Found[]): void {
  * edge's label tried.
  */
 function checkLabelRoom(scene: Scene, out: Found[]): void {
-  const borders = [...(scene.groups ?? []), ...(scene.bands ?? []), ...(scene.lanes ?? [])];
-  /** The edges other than `own` that pass through r. */
-  const edgesThrough = (r: Rect, own?: string) =>
-    scene.edges
-      .filter((o) => o.id !== own && segmentsOf(o.points).some((s) => segmentCrossesRect(s, r)))
-      .map((o) => o.id);
-  for (const e of scene.edges) {
-    if (e.blocked === undefined) continue;
-    const b = e.step;
-    const rect =
-      e.label?.bbox ??
-      (b === undefined ? undefined : { x: b.x - b.r, y: b.y - b.r, w: 2 * b.r, h: 2 * b.r });
-    const across: string[] = [];
-    if (rect !== undefined) {
-      const box = inset(rect, TEXT_TOLERANCE);
-      across.push(...edgesThrough(box, e.id));
-      for (const g of borders) {
-        const { x, y, w, h } = g.rect;
-        const sides = segmentsOf([
-          { x, y },
-          { x: x + w, y },
-          { x: x + w, y: y + h },
-          { x, y: y + h },
-          { x, y },
-        ]);
-        if (sides.some((s) => segmentCrossesRect(s, box))) across.push(g.id);
-      }
-    }
-    out.push({
-      code: "label-blocked",
-      elements: [e.id, ...across],
-      facts: { is: "edge", gutters: e.blocked },
-    });
-  }
-  // A stated side the router could not take: it never takes another in its place.
-  for (const e of scene.edges) {
-    for (const u of e.unmet ?? []) {
-      out.push({
-        code: "side-blocked",
-        elements: [e.id],
-        facts: { place: `${u.end} ${u.stated}`, drawn: u.drawn },
-      });
-    }
-  }
-  // A fact stated to steer an edge that could not hold (specs/decisions, "An edge is steered by facts and never by coordinates").
-  for (const e of scene.edges) {
-    for (const code of e.refused ?? []) out.push({ code, elements: [e.id], facts: {} });
-  }
-  // A note's card with no place beside its target, at the first place anyway: the edges and
-  // nodes in its way there.
-  for (const x of scene.notes ?? []) {
-    if (x.blocked !== true || x.card === undefined) continue;
-    const box = inset(x.card, -NOTE.clear);
-    const nodesIn = scene.nodes
-      .filter((n) => n.id !== x.on && rectsOverlap(n.rect, box))
-      .map((n) => n.id);
-    out.push({
-      code: "label-blocked",
-      elements: [x.on, ...edgesThrough(box, x.on), ...nodesIn],
-      facts: { is: "note" },
-    });
-  }
-  for (const b of scene.bands ?? []) {
-    if (b.blocked !== true || b.label === undefined) continue;
-    const box = inset(b.label.bbox, -GROUP.clear);
-    out.push({
-      code: "label-blocked",
-      elements: [b.id, ...edgesThrough(box)],
-      facts: { is: "layer" },
-    });
-  }
-  // A wall's label keeps its clearance from edges and nodes as the engine places it.
-  for (const w of scene.walls ?? []) {
-    if (w.blocked !== true || w.label === undefined) continue;
-    const box = inset(w.label.bbox, -WALL.labelClear);
-    const nodesIn = scene.nodes.filter((n) => rectsOverlap(n.rect, box)).map((n) => n.id);
-    out.push({
-      code: "label-blocked",
-      elements: [w.id, ...edgesThrough(box), ...nodesIn],
-      facts: { is: "wall" },
-    });
-  }
+  checkBlockedEdgeLabels(scene, out);
+  checkUnmetSides(scene, out);
+  checkRefusedSteers(scene, out);
+  checkBlockedNotes(scene, out);
+  checkBlockedBars(scene, out);
+  checkBlockedWalls(scene, out);
 }
 
 /** A node that is not a member lies inside a group's border (specs/decisions, "Layers unseen, groups as systems"). */
@@ -621,6 +557,22 @@ function isBus(a: SceneEdge, b: SceneEdge): boolean {
   return a.from === b.from && edgeStyle(a.kind) === edgeStyle(b.kind) && !a.label && !b.label;
 }
 
+/** The longest run two edges share, of at least MIN_SHARED_LENGTH, that does not end near a node they share. */
+function worstShared(a: SceneEdge, b: SceneEdge, shared: Rect[]): Segment | undefined {
+  let worst: Segment | undefined;
+  for (const s of segmentsOf(a.points)) {
+    for (const t of segmentsOf(b.points)) {
+      const o = collinearOverlap(s, t);
+      if (!o || length(o) < MIN_SHARED_LENGTH) continue;
+      const nearShared = shared.some(
+        (r) => pointNearRect(o.a, r, PORT_TOLERANCE) || pointNearRect(o.b, r, PORT_TOLERANCE),
+      );
+      if (!nearShared && (!worst || length(o) > length(worst))) worst = o;
+    }
+  }
+  return worst;
+}
+
 function checkEdgeOverlap(scene: Scene, out: Found[]): void {
   const rects = new Map(scene.nodes.map((n) => [n.id, n.rect]));
   const edges = scene.edges;
@@ -632,18 +584,7 @@ function checkEdgeOverlap(scene: Scene, out: Found[]): void {
       const shared = sharedEndpoints(a, b)
         .map((id) => rects.get(id))
         .filter((r): r is Rect => !!r);
-      let worst: Segment | undefined;
-      for (const s of segmentsOf(a.points)) {
-        for (const t of segmentsOf(b.points)) {
-          const o = collinearOverlap(s, t);
-          if (!o || length(o) < MIN_SHARED_LENGTH) continue;
-          const nearShared = shared.some(
-            (r) => pointNearRect(o.a, r, PORT_TOLERANCE) || pointNearRect(o.b, r, PORT_TOLERANCE),
-          );
-          if (nearShared) continue;
-          if (!worst || length(o) > length(worst)) worst = o;
-        }
-      }
+      const worst = worstShared(a, b, shared);
       if (worst) {
         out.push({
           code: "edge-overlap",
@@ -664,45 +605,98 @@ function checkEdgeOverlap(scene: Scene, out: Found[]): void {
 function checkNeedlessBend(scene: Scene, out: Found[]): void {
   const layerAt = new Map(scene.layers.map((l, i) => [l.id, i]));
   const nodes = new Map(scene.nodes.map((n) => [n.id, n]));
-  const key = (id: string, p: { x: number; y: number }) => `${id}@${p.x},${p.y}`;
-  const shared = new Map<string, number>();
-  for (const e of scene.edges) {
-    for (const [id, p] of [
-      [e.from, e.points[0]],
-      [e.to, e.points.at(-1)],
-    ] as const) {
-      if (p !== undefined) shared.set(key(id, p), (shared.get(key(id, p)) ?? 0) + 1);
-    }
-  }
+  const shared = portUse(scene);
   const inset = ROUTE.portMin / 2 + 2;
   const within = (x: number, r: Rect) => x >= r.x + inset - 1 && x <= r.x + r.w - inset + 1;
   for (const e of scene.edges) {
-    const a = nodes.get(e.from);
-    const b = nodes.get(e.to);
-    const p = e.points[0];
-    const q = e.points.at(-1);
-    if (a === undefined || b === undefined || p === undefined || q === undefined) continue;
-    const ra = layerAt.get(a.layer);
-    const rb = layerAt.get(b.layer);
-    if (ra === undefined || rb === undefined || Math.abs(ra - rb) !== 1) continue;
-    if ((shared.get(key(e.from, p)) ?? 0) > 1 || (shared.get(key(e.to, q)) ?? 0) > 1) continue;
-    const [up, upPort, low, lowPort] = ra < rb ? [a, p, b, q] : [b, q, a, p];
-    if (Math.abs(upPort.y - (up.rect.y + up.rect.h)) > 2 || Math.abs(lowPort.y - low.rect.y) > 2) {
+    const ends = neighbourEnds(e, nodes, layerAt, shared);
+    if (ends === undefined) continue;
+    const [up, low] = ends;
+    const upRect = up.node.rect;
+    const lowRect = low.node.rect;
+    if (Math.abs(up.port.y - (upRect.y + upRect.h)) > 2 || Math.abs(low.port.y - lowRect.y) > 2)
       continue;
-    }
-    if (!within(upPort.x, low.rect) || !within(lowPort.x, up.rect)) continue;
+    if (!within(up.port.x, lowRect) || !within(low.port.x, upRect)) continue;
     const bends = bendsOf(e.points);
     if (bends === 0) continue;
     out.push({ code: "needless-bend", elements: [e.id], facts: { count: bends } });
   }
 }
 
+/** A text the diagram states, with its element and field, and whether it wraps, which keeps a stated break. */
+interface Stated {
+  id: string;
+  field: string;
+  text: string | undefined;
+  wraps?: true;
+}
+
+/** The texts of the layers and their nodes: each layer's label, each node's label and sublabel, and each plain-text mark. */
+function layerTexts(diagram: Diagram): Stated[] {
+  const out: Stated[] = [];
+  for (const layer of diagram.layers) {
+    if (!addedLayer(layer.id)) out.push({ id: layer.id, field: "label", text: layer.label });
+    for (const n of layer.nodes) {
+      out.push({ id: n.id, field: "label", text: n.label, wraps: true });
+      out.push({ id: n.id, field: "sublabel", text: n.sublabel, wraps: true });
+      for (const slot of MARK_SLOTS) {
+        const mark = n.marks?.[slot];
+        // An emoji is drawn as a picture, so only plain text needs the fonts.
+        const text = mark === undefined ? undefined : markText(mark);
+        if (text !== undefined && !isEmoji(text)) out.push({ id: n.id, field: "mark", text });
+      }
+    }
+  }
+  return out;
+}
+
+/** The texts of the regions: each group's label and sublabel, and each lane's label. */
+function regionTexts(diagram: Diagram): Stated[] {
+  return [
+    ...(diagram.groups ?? []).flatMap((g) => [
+      { id: g.id, field: "label", text: g.label },
+      { id: g.id, field: "sublabel", text: g.sublabel },
+    ]),
+    ...(diagram.lanes ?? []).map(
+      (x): Stated => ({ id: x.id, field: "label", text: x.label, wraps: true }),
+    ),
+  ];
+}
+
+/**
+ * Every text the diagram states that the picture draws: its title, subtitle and caption, the regions' labels, the
+ * legend's words, the layers and nodes, the edges' labels, the walls' labels (specs/decisions, "Walls as space"), the
+ * notes (specs/decisions, "Notes as callouts or footnotes") and the texts.
+ */
+function statedTexts(diagram: Diagram): Stated[] {
+  return [
+    { id: "title", field: "title", text: diagram.title },
+    { id: "subtitle", field: "subtitle", text: diagram.subtitle, wraps: true },
+    { id: "caption", field: "caption", text: diagram.caption, wraps: true },
+    ...regionTexts(diagram),
+    ...legendOf(diagram.legend).map((e) => ({
+      id: `legend-${entryId(e.sort, e.id)}`,
+      field: "text",
+      text: e.text,
+    })),
+    ...layerTexts(diagram),
+    ...diagram.edges.map((e): Stated => ({ id: e.id, field: "label", text: e.label, wraps: true })),
+    ...(diagram.walls ?? []).map((w) => ({ id: w.id, field: "label", text: w.label })),
+    ...(diagram.notes ?? []).map(
+      (x): Stated => ({ id: x.on, field: "note", text: x.text, wraps: true }),
+    ),
+    ...(diagram.texts ?? []).map(
+      (x): Stated => ({ id: x.id, field: "text", text: x.text, wraps: true }),
+    ),
+  ];
+}
+
 function checkMissingGlyphs(diagram: Diagram, m: Measurer, out: Found[]): void {
-  // A text that wraps keeps a stated break (specs/decisions, "An agent sets a label's breaks and its alignment").
-  const add = (id: string, field: string, text: string | undefined, wraps = false) => {
-    if (!text) return;
+  for (const { id, field, text, wraps } of statedTexts(diagram)) {
+    if (!text) continue;
+    // A text that wraps keeps a stated break (specs/decisions, "An agent sets a label's breaks and its alignment").
     const missing = m.missingGlyphs(wraps ? text.replaceAll("\n", "") : text);
-    if (missing.length === 0) return;
+    if (missing.length === 0) continue;
     out.push({
       code: "missing-glyph",
       elements: [id],
@@ -710,34 +704,7 @@ function checkMissingGlyphs(diagram: Diagram, m: Measurer, out: Found[]): void {
       found: text,
       facts: { chars: missing },
     });
-  };
-  add("title", "title", diagram.title);
-  add("subtitle", "subtitle", diagram.subtitle, true);
-  add("caption", "caption", diagram.caption, true);
-  for (const g of diagram.groups ?? []) {
-    add(g.id, "label", g.label);
-    add(g.id, "sublabel", g.sublabel);
   }
-  for (const x of diagram.lanes ?? []) add(x.id, "label", x.label, true);
-  for (const e of legendOf(diagram.legend)) add(`legend-${entryId(e.sort, e.id)}`, "text", e.text);
-  for (const layer of diagram.layers) {
-    if (!addedLayer(layer.id)) add(layer.id, "label", layer.label);
-    for (const n of layer.nodes) {
-      add(n.id, "label", n.label, true);
-      add(n.id, "sublabel", n.sublabel, true);
-      for (const slot of MARK_SLOTS) {
-        const mark = n.marks?.[slot];
-        // An emoji is drawn as a picture, so only plain text needs the fonts.
-        const text = mark === undefined ? undefined : markText(mark);
-        if (text !== undefined && !isEmoji(text)) add(n.id, "mark", text);
-      }
-    }
-  }
-  for (const e of diagram.edges) add(e.id, "label", e.label, true);
-  // A wall's label (specs/decisions, "Walls as space") and a note (specs/decisions, "Notes as callouts or footnotes") are drawn too.
-  for (const w of diagram.walls ?? []) add(w.id, "label", w.label);
-  for (const x of diagram.notes ?? []) add(x.on, "note", x.text, true);
-  for (const x of diagram.texts ?? []) add(x.id, "text", x.text, true);
 }
 
 /** The edges that pass a group's label or its sublabel nearer than the engine keeps its own edges, by id. */
@@ -762,6 +729,11 @@ export function acrossHeading(scene: Scene, id: string): string[] {
     .map((e) => e.id);
 }
 
+/** How a check runs: `places: false` leaves out the places clear of edges that a blocked title lists, each of which takes a layout. */
+export interface CheckOptions {
+  places?: boolean;
+}
+
 /**
  * A label at a place the agent stated moves no edge and no node, so an edge across it is the
  * agent's to fix: another place, or none (specs/decisions, "A region's label sits at a fraction of a side").
@@ -771,7 +743,7 @@ function checkTitles(
   facts: Diagram,
   scene: Scene,
   measurer: Measurer,
-  places: boolean,
+  options: CheckOptions,
   out: Found[],
 ): void {
   // A column's heading moves no edge either: the agent moves a node, removes the edge, or sets the heading elsewhere.
@@ -784,28 +756,36 @@ function checkTitles(
     const place = group.titleAt;
     const acrossEdges = acrossTitle(scene, group.id);
     if (acrossEdges.length === 0) continue;
-    const words = (p: GroupTitle) => `${p.at} ${p.side} ${p.place}`;
-    const at = (p: GroupTitle): Diagram => ({
-      ...facts,
-      groups: (facts.groups ?? []).map((g) => (g.id === group.id ? { ...g, titleAt: p } : g)),
-    });
     // Each place is a layout of its own.
-    const clear = places
-      ? GROUP_TITLES.filter(
-          (p) =>
-            (place === undefined || words(p) !== words(place)) &&
-            acrossTitle(layout(at(p), measurer), group.id).length === 0,
-        ).map(words)
-      : undefined;
+    const clear = options.places === false ? undefined : clearTitles(facts, group.id, measurer);
     out.push({
       code: "title-blocked",
       elements: [group.id, ...acrossEdges],
       facts: {
-        ...(place === undefined ? {} : { place: words(place) }),
+        ...(place === undefined ? {} : { place: titleWords(place) }),
         ...(clear === undefined ? {} : { clear }),
       },
     });
   }
+}
+
+/** A group's title place in words: `<at> <side> <place>`. */
+function titleWords(p: GroupTitle): string {
+  return `${p.at} ${p.side} ${p.place}`;
+}
+
+/** The places for a group's title, other than its own, where no edge would come near it: each a layout of its own. */
+function clearTitles(facts: Diagram, id: string, measurer: Measurer): string[] {
+  const place = facts.groups?.find((g) => g.id === id)?.titleAt;
+  const at = (p: GroupTitle): Diagram => ({
+    ...facts,
+    groups: (facts.groups ?? []).map((g) => (g.id === id ? { ...g, titleAt: p } : g)),
+  });
+  return GROUP_TITLES.filter(
+    (p) =>
+      (place === undefined || titleWords(p) !== titleWords(place)) &&
+      acrossTitle(layout(at(p), measurer), id).length === 0,
+  ).map(titleWords);
 }
 
 /**
@@ -828,8 +808,11 @@ function checkBarsAcross(scene: Scene, out: Found[]): void {
   }
 }
 
+/** The order of two strings: -1, 0 or 1. */
 function compare(a: string, b: string): number {
-  return a < b ? -1 : a > b ? 1 : 0;
+  if (a < b) return -1;
+  if (a > b) return 1;
+  return 0;
 }
 
 /** A defect before its owner is filled in from its code. */
@@ -837,10 +820,15 @@ type Found = Omit<Defect, "owner">;
 
 /**
  * Every defect, agent-owned and engine-owned, in a deterministic order (specs/decisions, "Defects owned by who can fix them").
- * Without `places`, a blocked title does not list the places clear of edges, each of which takes a layout: for the
+ * With `places: false`, a blocked title does not list the places clear of edges, each of which takes a layout: for the
  * write path, which only asks which defects a diagram has while it finds where one comes from.
  */
-export function check(facts: Diagram, scene: Scene, measurer: Measurer, places = true): Defect[] {
+export function check(
+  facts: Diagram,
+  scene: Scene,
+  measurer: Measurer,
+  options: CheckOptions = {},
+): Defect[] {
   // Nodes placed by steps are checked in the layers they are drawn in (specs/decisions, "Steps from another node").
   const diagram = placeSteps(facts).d;
   const out: Found[] = [];
@@ -858,7 +846,7 @@ export function check(facts: Diagram, scene: Scene, measurer: Measurer, places =
   checkGroupIntruder(scene, out);
   checkLaneStray(diagram, scene, out);
   checkWalls(diagram, scene, out);
-  checkTitles(facts, scene, measurer, places, out);
+  checkTitles(facts, scene, measurer, options, out);
   checkBarsAcross(scene, out);
   checkNotes(diagram, measurer, out);
   checkMissingGlyphs(diagram, measurer, out);

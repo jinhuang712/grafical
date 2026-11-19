@@ -255,7 +255,7 @@ function inFile(
     if (!defect || a.diagram === null) return "absent";
     if (defects === undefined) {
       const d = a.diagram;
-      const all = check(d, layout(d, m), m, false).filter((x) => x.owner === "agent");
+      const all = check(d, layout(d, m), m, { places: false }).filter((x) => x.owner === "agent");
       defects = new Set(all.map(defectKey));
     }
     return defects.has(key) ? "present" : "absent";
