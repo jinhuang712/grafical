@@ -29,9 +29,12 @@ import { runDiff } from "./diff.ts";
 import { buildGallery, SITE } from "./gallery.ts";
 import { checkRound } from "./geometry.ts";
 import { formatLines, measureLines } from "./lines.ts";
+import { err, out } from "./out.ts";
 import { formatReportPlan, planReport, reportRound, reportTask, runReport } from "./report.ts";
 import { runRoutes } from "./routes.ts";
 import {
+  type Arm,
+  type ChainResult,
   chainName,
   collectReflections,
   loadChanges,
@@ -46,224 +49,257 @@ import { measureSpeed } from "./speed.ts";
 import { formatPart, PARTS, type Part, planPart } from "./stage1.ts";
 import { writeSummary } from "./summary.ts";
 
+/** The exit code for a command line that cannot run: a missing option, an unknown command or part. */
+const EXIT_USAGE = 2;
+/** Decimals of a dollar amount in a chain's one-line cost: a tenth of a cent. */
+const COST_DIGITS = 3;
+/** Decimals of a dollar amount in a step's line, where Haiku steps cost a fraction of a cent. */
+const STEP_COST_DIGITS = 4;
+/** The number of fuzz seeds `diff` lays out when `--seeds` is not given. */
+const DEFAULT_SEEDS = 2000;
+/** The round of a command that takes no `--round`. */
+const DEFAULT_ROUND = "smoke";
+const NOT_APPROVED =
+  'Real runs cost money and the owner approves them (CONTRIBUTING.md, "Benchmark rounds").\n' +
+  "Use --dry-run to see the plan, or --approved once the owner has approved the total.";
+
+/** A command's handler gets its arguments after the command and the round it works on. */
+type Handler = (args: string[], round: string) => void;
+
 function flag(args: string[], name: string): string | undefined {
   const i = args.indexOf(`--${name}`);
   return i >= 0 ? args[i + 1] : undefined;
 }
 
+/** Prints a message to the standard error and ends the process, with the exit code for a bad command line unless another is given. */
+function usage(message: string, code = EXIT_USAGE): never {
+  err(message);
+  process.exit(code);
+}
+
+/** Ends the process unless the owner's approval of a cost came with `--approved`. */
+function requireApproval(args: string[]): void {
+  if (!args.includes("--approved")) usage(NOT_APPROVED);
+}
+
+/** What a chain cost: its steps' own costs and its reflection. */
+function chainCost({ steps, reflectionUsd }: ChainResult): number {
+  return steps.reduce((sum, r) => sum + r.costUsd, 0) + (reflectionUsd ?? 0);
+}
+
+/** The note on a chain's line when some steps left no new picture, or nothing. */
+function missingPictures({ steps }: ChainResult): string {
+  const missing = steps.filter((r) => !r.diagramPngUpdated).map((r) => r.step);
+  return missing.length > 0 ? `; no new diagram.png at ${missing.join(", ")}` : "";
+}
+
+function baseline(args: string[], round: string): void {
+  const model = flag(args, "model") ?? "haiku";
+  const dir = join(RUNS, round, `baseline-${model}`);
+  prepareChainDir(dir, "raw");
+  const prompt = readFileSync(join(import.meta.dirname, "prompts", "baseline.md"), "utf8").trim();
+  const rec = runStep({
+    dir,
+    arm: "baseline",
+    model,
+    spec: { step: "baseline", kind: "draft", prompt },
+    persist: false,
+  });
+  out(JSON.stringify({ ...rec, perTurn: undefined }, null, 2));
+}
+
+function smoke(args: string[], round: string): void {
+  const plan = planSmoke(round);
+  if (args.includes("--dry-run")) {
+    out(formatPlan(plan));
+    return;
+  }
+  requireApproval(args);
+  mkdirSync(join(RUNS, round), { recursive: true });
+  const changes = loadChanges().filter((c) => c.phase1);
+  for (const chain of plan.chains) {
+    const result = runChain({ round, ...chain, changes });
+    // Each step's own cost; their sum and the reflection's is the chain's cost (the session total).
+    const steps = result.steps.map((r) => `${r.step} $${r.costUsd.toFixed(COST_DIGITS)}`);
+    const reflection = (result.reflectionUsd ?? 0).toFixed(COST_DIGITS);
+    const total = chainCost(result).toFixed(COST_DIGITS);
+    out(
+      `${chain.arm} r${chain.run}: ${steps.join(", ")}, reflection $${reflection}; total $${total}${missingPictures(result)}`,
+    );
+  }
+}
+
+function report(args: string[]): void {
+  const plan = planReport({
+    round: flag(args, "round") ?? reportRound(new Date()),
+    model: flag(args, "model") ?? "haiku",
+    task: reportTask({
+      brief: flag(args, "brief"),
+      intent: flag(args, "intent"),
+      request: flag(args, "request"),
+    }),
+    withChanges: args.includes("--changes"),
+  });
+  out(formatReportPlan(plan));
+  if (!args.includes("--approved")) {
+    out("nothing ran: --approved runs it");
+    return;
+  }
+  mkdirSync(join(RUNS, plan.round), { recursive: true });
+  out(`report=${runReport(plan)}`);
+}
+
+/** The arms that `chain` runs: the grafical arm and the raw one. */
+function isChainArm(arm: string | undefined): arm is Arm {
+  return arm === "grafical" || arm === "raw";
+}
+
+function chain(args: string[], round: string): void {
+  const arm = flag(args, "arm");
+  if (!isChainArm(arm)) usage("chain needs --arm grafical or --arm raw");
+  const model = flag(args, "model") ?? "haiku";
+  const run = Number(flag(args, "run") ?? 1);
+  mkdirSync(join(RUNS, round), { recursive: true });
+  const changes = loadChanges().filter((c) => c.phase1);
+  const result = runChain({ round, arm, model, run, changes });
+  for (const r of result.steps) {
+    const cost = r.costUsd.toFixed(STEP_COST_DIGITS);
+    const session = r.sessionCostUsd.toFixed(STEP_COST_DIGITS);
+    out(
+      `${r.step}: $${cost} (session $${session}), ${r.wallSeconds.toFixed(0)} s, ${r.turns} turns, error ${r.isError}, new diagram.png ${r.diagramPngUpdated}`,
+    );
+  }
+  out(`reflection: $${(result.reflectionUsd ?? 0).toFixed(STEP_COST_DIGITS)}`);
+  out(`total: $${chainCost(result).toFixed(STEP_COST_DIGITS)}`);
+}
+
+function gallery(args: string[], round: string): void {
+  const g = buildGallery(round, flag(args, "title") ?? round);
+  out(
+    `gallery ${g.id}: ${g.diagrams.length} diagrams, ${g.tasks.length} tasks, in ${SITE}; key in ${join(RUNS, round, "gallery-key.json")}`,
+  );
+}
+
+function geometry(_args: string[], round: string): void {
+  checkRound(round).then((found) => {
+    const counts = new Map<string, number>();
+    for (const g of found.values()) {
+      for (const d of g.defects) counts.set(d.code, (counts.get(d.code) ?? 0) + 1);
+    }
+    const failed = [...found].filter(([, g]) => g.error !== undefined).map(([k]) => k);
+    const withDefect = [...found.values()].filter((g) => g.defects.length > 0).length;
+    out(
+      `${found.size} pictures checked, ${withDefect} with a defect: ${JSON.stringify(Object.fromEntries(counts))}`,
+    );
+    if (failed.length > 0) out(`not checked: ${failed.join(", ")}`);
+  });
+}
+
+function lines(_args: string[], round: string): void {
+  measureLines(round).then((rows) => out(formatLines(round, rows)));
+}
+
+function stage1(args: string[]): void {
+  const part = flag(args, "part") as Part | undefined;
+  if (part === undefined || !PARTS.includes(part)) usage(`stage1 needs --part ${PARTS.join("|")}`);
+  const plan = planPart(part);
+  // A part run again goes into a round of its own: a round's directory is never reused.
+  const again = flag(args, "round");
+  if (again !== undefined) plan.round = again;
+  const only = flag(args, "only");
+  if (only !== undefined) {
+    plan.chains = plan.chains.filter((c) => chainName(c.arm, c.model, c.run, c.task) === only);
+    if (plan.chains.length === 0) usage(`no chain ${only} in part ${part}; --dry-run lists them`);
+  }
+  if (args.includes("--dry-run")) {
+    out(formatPart(plan));
+    return;
+  }
+  requireApproval(args);
+  mkdirSync(join(plan.runs, plan.round), { recursive: true });
+  let spent = 0;
+  for (const c of plan.chains) {
+    const result = runChain({
+      round: plan.round,
+      runs: plan.runs,
+      ...c,
+      ...(plan.hints === false ? { hints: false } : {}),
+    });
+    const total = chainCost(result);
+    spent += total;
+    out(
+      `${chainName(c.arm, c.model, c.run, c.task)}: $${total.toFixed(COST_DIGITS)} in ${result.steps.length} steps and a reflection${missingPictures(result)}`,
+    );
+  }
+  out(`part ${part}: $${spent.toFixed(COST_DIGITS)} spent`);
+}
+
+function reflections(_args: string[], round: string): void {
+  out(collectReflections(join(RUNS, round)));
+}
+
+function diff(args: string[]): void {
+  const ref = args[0];
+  if (ref === undefined || ref.startsWith("--")) {
+    usage("usage: pnpm bench diff <ref> [--seeds <n>] [--render <dir>]");
+  }
+  runDiff({
+    ref,
+    seeds: Number(flag(args, "seeds") ?? DEFAULT_SEEDS),
+    renderDir: flag(args, "render"),
+    cwd: process.cwd(),
+  }).then((rows) => out(rows.join("\n")));
+}
+
+function routes(args: string[]): void {
+  const render = flag(args, "render");
+  runRoutes({ write: args.includes("--write"), ...(render === undefined ? {} : { render }) });
+}
+
+function speed(): void {
+  measureSpeed().then((rows) => out(rows.join("\n")));
+}
+
+function sheet(args: string[]): void {
+  runSheet(args).then(out, (e: unknown) => {
+    if (!(e instanceof SheetError)) throw e;
+    usage(e.message, e.code);
+  });
+}
+
+function summary(_args: string[], round: string): void {
+  const written = writeSummary(round);
+  mkdirSync(dirname(written.path), { recursive: true });
+  writeFileSync(written.path, written.text);
+  out(`wrote ${written.path}`);
+}
+
+const COMMANDS = new Map<string, Handler>([
+  ["baseline", baseline],
+  ["smoke", smoke],
+  ["report", report],
+  ["chain", chain],
+  ["gallery", gallery],
+  ["geometry", geometry],
+  ["lines", lines],
+  ["stage1", stage1],
+  ["reflections", reflections],
+  ["diff", diff],
+  ["routes", routes],
+  ["speed", speed],
+  ["sheet", sheet],
+  ["summary", summary],
+]);
+
 function main(argv: string[]): void {
   const [command, ...args] = argv;
-  const round = flag(args, "round") ?? "smoke";
-  switch (command) {
-    case "baseline": {
-      const model = flag(args, "model") ?? "haiku";
-      const dir = join(RUNS, round, `baseline-${model}`);
-      prepareChainDir(dir, "raw");
-      const prompt = readFileSync(
-        join(import.meta.dirname, "prompts", "baseline.md"),
-        "utf8",
-      ).trim();
-      const rec = runStep({
-        dir,
-        arm: "baseline",
-        model,
-        spec: { step: "baseline", kind: "draft", prompt },
-        persist: false,
-      });
-      console.log(JSON.stringify({ ...rec, perTurn: undefined }, null, 2));
-      return;
-    }
-    case "smoke": {
-      const plan = planSmoke(round);
-      if (args.includes("--dry-run")) {
-        console.log(formatPlan(plan));
-        return;
-      }
-      if (!args.includes("--approved")) {
-        console.error(
-          'Real runs cost money and the owner approves them (CONTRIBUTING.md, "Benchmark rounds").\n' +
-            "Use --dry-run to see the plan, or --approved once the owner has approved the total.",
-        );
-        process.exit(2);
-      }
-      mkdirSync(join(RUNS, round), { recursive: true });
-      const changes = loadChanges().filter((c) => c.phase1);
-      for (const chain of plan.chains) {
-        const { steps: recs, reflectionUsd } = runChain({ round, ...chain, changes });
-        // Each step's own cost; their sum and the reflection's is the chain's cost (the session total).
-        const total = recs.reduce((sum, r) => sum + r.costUsd, 0) + (reflectionUsd ?? 0);
-        const missing = recs.filter((r) => !r.diagramPngUpdated).map((r) => r.step);
-        console.log(
-          `${chain.arm} r${chain.run}: ${recs.map((r) => `${r.step} $${r.costUsd.toFixed(3)}`).join(", ")}, reflection $${(reflectionUsd ?? 0).toFixed(3)}; total $${total.toFixed(3)}` +
-            (missing.length > 0 ? `; no new diagram.png at ${missing.join(", ")}` : ""),
-        );
-      }
-      return;
-    }
-    case "report": {
-      const plan = planReport({
-        round: flag(args, "round") ?? reportRound(new Date()),
-        model: flag(args, "model") ?? "haiku",
-        task: reportTask({
-          brief: flag(args, "brief"),
-          intent: flag(args, "intent"),
-          request: flag(args, "request"),
-        }),
-        withChanges: args.includes("--changes"),
-      });
-      console.log(formatReportPlan(plan));
-      if (!args.includes("--approved")) {
-        console.log("nothing ran: --approved runs it");
-        return;
-      }
-      mkdirSync(join(RUNS, plan.round), { recursive: true });
-      console.log(`report=${runReport(plan)}`);
-      return;
-    }
-    case "chain": {
-      const arm = flag(args, "arm");
-      if (arm !== "grafical" && arm !== "raw") {
-        console.error("chain needs --arm grafical or --arm raw");
-        process.exit(2);
-      }
-      const model = flag(args, "model") ?? "haiku";
-      const run = Number(flag(args, "run") ?? 1);
-      mkdirSync(join(RUNS, round), { recursive: true });
-      const changes = loadChanges().filter((c) => c.phase1);
-      const { steps: recs, reflectionUsd } = runChain({ round, arm, model, run, changes });
-      for (const r of recs) {
-        console.log(
-          `${r.step}: $${r.costUsd.toFixed(4)} (session $${r.sessionCostUsd.toFixed(4)}), ${r.wallSeconds.toFixed(0)} s, ${r.turns} turns, error ${r.isError}, new diagram.png ${r.diagramPngUpdated}`,
-        );
-      }
-      console.log(`reflection: $${(reflectionUsd ?? 0).toFixed(4)}`);
-      const total = recs.reduce((sum, r) => sum + r.costUsd, 0) + (reflectionUsd ?? 0);
-      console.log(`total: $${total.toFixed(4)}`);
-      return;
-    }
-    case "gallery": {
-      const title = flag(args, "title") ?? round;
-      const g = buildGallery(round, title);
-      console.log(
-        `gallery ${g.id}: ${g.diagrams.length} diagrams, ${g.tasks.length} tasks, in ${SITE}; key in ${join(RUNS, round, "gallery-key.json")}`,
-      );
-      return;
-    }
-    case "geometry": {
-      checkRound(round).then((found) => {
-        const counts = new Map<string, number>();
-        for (const g of found.values()) {
-          for (const d of g.defects) counts.set(d.code, (counts.get(d.code) ?? 0) + 1);
-        }
-        const failed = [...found].filter(([, g]) => g.error !== undefined).map(([k]) => k);
-        console.log(
-          `${found.size} pictures checked, ${[...found.values()].filter((g) => g.defects.length > 0).length} with a defect: ${JSON.stringify(Object.fromEntries(counts))}`,
-        );
-        if (failed.length > 0) console.log(`not checked: ${failed.join(", ")}`);
-      });
-      return;
-    }
-    case "lines": {
-      measureLines(round).then((rows) => console.log(formatLines(round, rows)));
-      return;
-    }
-    case "stage1": {
-      const part = flag(args, "part") as Part | undefined;
-      if (part === undefined || !PARTS.includes(part)) {
-        console.error(`stage1 needs --part ${PARTS.join("|")}`);
-        process.exit(2);
-      }
-      const plan = planPart(part);
-      // A part run again goes into a round of its own: a round's directory is never reused.
-      const again = flag(args, "round");
-      if (again !== undefined) plan.round = again;
-      const only = flag(args, "only");
-      if (only !== undefined) {
-        plan.chains = plan.chains.filter((c) => chainName(c.arm, c.model, c.run, c.task) === only);
-        if (plan.chains.length === 0) {
-          console.error(`no chain ${only} in part ${part}; --dry-run lists them`);
-          process.exit(2);
-        }
-      }
-      if (args.includes("--dry-run")) {
-        console.log(formatPart(plan));
-        return;
-      }
-      if (!args.includes("--approved")) {
-        console.error(
-          'Real runs cost money and the owner approves them (CONTRIBUTING.md, "Benchmark rounds").\n' +
-            "Use --dry-run to see the plan, or --approved once the owner has approved the total.",
-        );
-        process.exit(2);
-      }
-      mkdirSync(join(plan.runs, plan.round), { recursive: true });
-      let spent = 0;
-      for (const c of plan.chains) {
-        const { steps: recs, reflectionUsd } = runChain({
-          round: plan.round,
-          runs: plan.runs,
-          ...c,
-          ...(plan.hints === false ? { hints: false } : {}),
-        });
-        const total = recs.reduce((sum, r) => sum + r.costUsd, 0) + (reflectionUsd ?? 0);
-        spent += total;
-        const missing = recs.filter((r) => !r.diagramPngUpdated).map((r) => r.step);
-        console.log(
-          `${chainName(c.arm, c.model, c.run, c.task)}: $${total.toFixed(3)} in ${recs.length} steps and a reflection` +
-            (missing.length > 0 ? `; no new diagram.png at ${missing.join(", ")}` : ""),
-        );
-      }
-      console.log(`part ${part}: $${spent.toFixed(3)} spent`);
-      return;
-    }
-    case "reflections": {
-      console.log(collectReflections(join(RUNS, round)));
-      return;
-    }
-    case "diff": {
-      const ref = args[0];
-      if (ref === undefined || ref.startsWith("--")) {
-        console.error("usage: pnpm bench diff <ref> [--seeds <n>] [--render <dir>]");
-        process.exit(2);
-      }
-      runDiff({
-        ref,
-        seeds: Number(flag(args, "seeds") ?? 2000),
-        renderDir: flag(args, "render"),
-        cwd: process.cwd(),
-      }).then((lines) => console.log(lines.join("\n")));
-      return;
-    }
-    case "routes": {
-      const render = flag(args, "render");
-      runRoutes({ write: args.includes("--write"), ...(render === undefined ? {} : { render }) });
-      return;
-    }
-    case "speed": {
-      measureSpeed().then((lines) => console.log(lines.join("\n")));
-      return;
-    }
-    case "sheet": {
-      runSheet(args).then(console.log, (e: unknown) => {
-        if (!(e instanceof SheetError)) throw e;
-        console.error(e.message);
-        process.exit(e.code);
-      });
-      return;
-    }
-    case "summary": {
-      const out = writeSummary(round);
-      mkdirSync(dirname(out.path), { recursive: true });
-      writeFileSync(out.path, out.text);
-      console.log(`wrote ${out.path}`);
-      return;
-    }
-    default:
-      console.error(
-        "usage: pnpm bench <baseline|smoke|chain|gallery|geometry|lines|speed|sheet|stage1|summary> [options]",
-      );
-      process.exit(2);
+  const handler = COMMANDS.get(command ?? "");
+  if (handler === undefined) {
+    usage(
+      "usage: pnpm bench <baseline|smoke|chain|gallery|geometry|lines|speed|sheet|stage1|summary> [options]",
+    );
   }
+  handler(args, flag(args, "round") ?? DEFAULT_ROUND);
 }
 
 main(process.argv.slice(2));
