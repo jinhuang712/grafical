@@ -51,6 +51,7 @@ export function normalizeChain(records: StepRecord[]): StepRecord[] {
   });
 }
 
+/** The records of every step of a round, in chains, and the baselines (the empty runs) apart. */
 export function loadRound(round: string): { runs: Loaded[]; baselines: StepRecord[] } {
   const root = join(RUNS, round);
   const runs: Loaded[] = [];
@@ -111,33 +112,118 @@ function groupBy<T>(xs: T[], key: (x: T) => string): Map<string, T[]> {
   return m;
 }
 
-export function buildTable(runs: Loaded[], geometry: Map<string, number> = new Map()): string {
-  const header = [
-    "Step",
-    "Arm",
-    "Model",
-    "Runs",
-    "Cost ($)",
-    "Wall (s)",
-    "API (s)",
-    "Turns",
-    "Tool calls",
-    "Fresh tokens",
-    "Cache hit (%)",
-    "Image reads",
-    "Help before write",
-    "Guides before write",
-    "Unknown before write",
-    "Op errors (%)",
-    "Denied",
-    "Off-tool",
-    "Engine defects",
-    "Agent defects",
-    "Geometry",
-    "Picture",
-    "Regens",
+/** Decimals of a dollar amount in the table: a tenth of a cent. */
+const COST_DIGITS = 3;
+/** Decimals of a count or a time in the table: tenths. */
+const TENTHS = 1;
+/** Decimals of the baseline cost: a hundredth of a cent, since an empty run costs about a tenth of one. */
+const BASELINE_COST_DIGITS = 4;
+/** A share as a percentage. */
+const PERCENT = 100;
+
+const TABLE_HEADER = [
+  "Step",
+  "Arm",
+  "Model",
+  "Runs",
+  "Cost ($)",
+  "Wall (s)",
+  "API (s)",
+  "Turns",
+  "Tool calls",
+  "Fresh tokens",
+  "Cache hit (%)",
+  "Image reads",
+  "Help before write",
+  "Guides before write",
+  "Unknown before write",
+  "Op errors (%)",
+  "Denied",
+  "Off-tool",
+  "Engine defects",
+  "Agent defects",
+  "Geometry",
+  "Picture",
+  "Regens",
+];
+
+/** What a cell of the grafical arm shows for the records of its runs. */
+type Cell = (rs: StepRecord[]) => string;
+
+/** A cell with the stat of one count of the runs' grafical records, in the runs that have it. */
+const beforeWriteCell =
+  (key: keyof BeforeWrite): Cell =>
+  (rs) =>
+    // Rounds before 2026-11-05 did not record it.
+    stat(
+      rs.flatMap((r) => r.grafical?.beforeWrite?.[key] ?? []),
+      TENTHS,
+    );
+
+/** The cells that only the grafical arm has: what it read before it wrote, its refusals and its defects. */
+const GRAFICAL_CELLS: Cell[] = [
+  beforeWriteCell("help"),
+  beforeWriteCell("guides"),
+  beforeWriteCell("unknownCommands"),
+  (rs) =>
+    stat(
+      rs.flatMap((r) => (r.grafical ? [r.grafical.rejectedShare * PERCENT] : [])),
+      TENTHS,
+    ),
+  (rs) =>
+    stat(
+      rs.map((r) => r.grafical?.permissionDenials ?? 0),
+      TENTHS,
+    ),
+  (rs) =>
+    stat(
+      rs.map((r) => r.offTool ?? 0),
+      TENTHS,
+    ),
+  (rs) => nullable(rs.map((r) => r.engineDefects)),
+  (rs) => nullable(rs.map((r) => r.agentDefects)),
+];
+
+/** The cells from the step to the image reads: what every arm has. */
+function leadingCells(key: string, rs: StepRecord[]): string[] {
+  const [step, arm, model] = key.split("\t") as [string, string, string];
+  const failed = rs.filter((r) => r.isError || !r.finished).length;
+  const column = (pick: (r: StepRecord) => number, digits: number) => stat(rs.map(pick), digits);
+  return [
+    step,
+    arm,
+    model,
+    failed > 0 ? `${rs.length} (${failed} failed)` : String(rs.length),
+    column((r) => r.costUsd, COST_DIGITS),
+    column((r) => r.wallSeconds, TENTHS),
+    column((r) => r.apiSeconds, TENTHS),
+    column((r) => r.turns, TENTHS),
+    column((r) => r.toolCallTotal, TENTHS),
+    column((r) => r.tokens.fresh, 0),
+    column((r) => r.tokens.cacheHitRate * PERCENT, TENTHS),
+    column((r) => r.imageReads, TENTHS),
   ];
-  const rows = [`| ${header.join(" | ")} |`, `|${header.map(() => "---").join("|")}|`];
+}
+
+/** The cells after the grafical ones: the geometry defects, the pictures and the regenerations. */
+function trailingCells(group: Loaded[], geometry: Map<string, number>): string[] {
+  const rs = group.map((g) => g.record);
+  return [
+    stat(
+      group.flatMap((g) => geometry.get(`${g.chain}/${g.record.step}`) ?? []),
+      TENTHS,
+    ),
+    `${rs.filter((r) => r.diagramPngUpdated).length}/${rs.length}`,
+    stat(
+      rs.map((r) => r.regenerations),
+      TENTHS,
+    ),
+  ];
+}
+
+/** The table of every step, arm and model: each cell is `mean (min–max)` over the runs of its row. */
+export function buildTable(runs: Loaded[], geometry: Map<string, number> = new Map()): string {
+  const rows = [`| ${TABLE_HEADER.join(" | ")} |`, `|${TABLE_HEADER.map(() => "---").join("|")}|`];
   // A chain named `<task>.<arm>-...` drew its own task (E3, E4): its steps are cells of their own.
   const task = (chain: string) => (chain.includes(".") ? `${chain.split(".")[0]} ` : "");
   const cells = groupBy(
@@ -145,85 +231,11 @@ export function buildTable(runs: Loaded[], geometry: Map<string, number> = new M
     (r) => `${task(r.chain)}${r.record.step}\t${r.record.arm}\t${r.record.modelAlias}`,
   );
   for (const [key, group] of [...cells].sort(([a], [b]) => a.localeCompare(b))) {
-    const [step, arm, model] = key.split("\t") as [string, string, string];
     const rs = group.map((g) => g.record);
-    const failed = rs.filter((r) => r.isError || !r.finished).length;
-    const opErr = rs.flatMap((r) => (r.grafical ? [r.grafical.rejectedShare * 100] : []));
-    // Rounds before 2026-11-05 did not record it.
-    const read = (key: keyof BeforeWrite) =>
-      arm === "grafical"
-        ? stat(
-            rs.flatMap((r) => r.grafical?.beforeWrite?.[key] ?? []),
-            1,
-          )
-        : "n/a";
-    rows.push(
-      `| ${[
-        step,
-        arm,
-        model,
-        failed > 0 ? `${rs.length} (${failed} failed)` : String(rs.length),
-        stat(
-          rs.map((r) => r.costUsd),
-          3,
-        ),
-        stat(
-          rs.map((r) => r.wallSeconds),
-          1,
-        ),
-        stat(
-          rs.map((r) => r.apiSeconds),
-          1,
-        ),
-        stat(
-          rs.map((r) => r.turns),
-          1,
-        ),
-        stat(
-          rs.map((r) => r.toolCallTotal),
-          1,
-        ),
-        stat(
-          rs.map((r) => r.tokens.fresh),
-          0,
-        ),
-        stat(
-          rs.map((r) => r.tokens.cacheHitRate * 100),
-          1,
-        ),
-        stat(
-          rs.map((r) => r.imageReads),
-          1,
-        ),
-        read("help"),
-        read("guides"),
-        read("unknownCommands"),
-        arm === "grafical" ? stat(opErr, 1) : "n/a",
-        arm === "grafical"
-          ? stat(
-              rs.map((r) => r.grafical?.permissionDenials ?? 0),
-              1,
-            )
-          : "n/a",
-        arm === "grafical"
-          ? stat(
-              rs.map((r) => r.offTool ?? 0),
-              1,
-            )
-          : "n/a",
-        arm === "grafical" ? nullable(rs.map((r) => r.engineDefects)) : "n/a",
-        arm === "grafical" ? nullable(rs.map((r) => r.agentDefects)) : "n/a",
-        stat(
-          group.flatMap((g) => geometry.get(`${g.chain}/${g.record.step}`) ?? []),
-          1,
-        ),
-        `${rs.filter((r) => r.diagramPngUpdated).length}/${rs.length}`,
-        stat(
-          rs.map((r) => r.regenerations),
-          1,
-        ),
-      ].join(" | ")} |`,
-    );
+    const grafical = key.split("\t")[1] === "grafical";
+    const own = GRAFICAL_CELLS.map((cell) => (grafical ? cell(rs) : "n/a"));
+    const cellsOfRow = [...leadingCells(key, rs), ...own, ...trailingCells(group, geometry)];
+    rows.push(`| ${cellsOfRow.join(" | ")} |`);
   }
   return rows.join("\n");
 }
@@ -239,7 +251,7 @@ export function buildChainTable(runs: Loaded[]): string {
   for (const [key, chains] of [...cells].sort(([a], [b]) => a.localeCompare(b))) {
     const [arm, model] = key.split("\t") as [string, string];
     const totals = chains.map((c) => c.reduce((sum, r) => sum + r.record.costUsd, 0));
-    lines.push(`| ${arm} | ${model} | ${chains.length} | ${stat(totals, 3)} |`);
+    lines.push(`| ${arm} | ${model} | ${chains.length} | ${stat(totals, COST_DIGITS)} |`);
   }
   return lines.join("\n");
 }
@@ -259,7 +271,7 @@ export function buildNetTable(runs: Loaded[], baselines: StepRecord[]): string {
     lines.push(
       `| ${arm} | ${model} | ${stat(
         rs.map((r) => r.costUsd - base.costUsd),
-        3,
+        COST_DIGITS,
       )} | ${stat(
         rs.map((r) => r.tokens.fresh - base.tokens.fresh),
         0,
@@ -269,15 +281,17 @@ export function buildNetTable(runs: Loaded[], baselines: StepRecord[]): string {
   return lines.join("\n");
 }
 
+/** One line for each step that failed or never finished. */
 export function failures(runs: Loaded[]): string[] {
   return runs
     .filter((r) => r.record.isError || !r.record.finished)
     .map(
       (r) =>
-        `- ${r.chain}/${r.record.step}: ${r.record.subtype ?? "no result event"}, $${r.record.costUsd.toFixed(3)}`,
+        `- ${r.chain}/${r.record.step}: ${r.record.subtype ?? "no result event"}, $${r.record.costUsd.toFixed(COST_DIGITS)}`,
     );
 }
 
+/** The whole report of a round: its versions, baselines, tables and failed runs. */
 export function buildReport(round: string): string {
   const { runs, baselines } = loadRound(round);
   const first = runs[0]?.record ?? baselines[0];
@@ -302,7 +316,7 @@ export function buildReport(round: string): string {
     "",
     ...baselines.map(
       (b) =>
-        `- ${b.modelAlias}: $${b.costUsd.toFixed(4)}, ${b.wallSeconds.toFixed(1)} s, ${b.tokens.cacheWrite} cache-write, ${b.tokens.cacheRead} cache-read, ${b.tokens.uncachedInput} uncached input, ${b.tokens.output} output tokens`,
+        `- ${b.modelAlias}: $${b.costUsd.toFixed(BASELINE_COST_DIGITS)}, ${b.wallSeconds.toFixed(1)} s, ${b.tokens.cacheWrite} cache-write, ${b.tokens.cacheRead} cache-read, ${b.tokens.uncachedInput} uncached input, ${b.tokens.output} output tokens`,
     ),
     "",
     "## Results",
