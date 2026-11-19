@@ -1,8 +1,9 @@
 import type { ErrorCode, OpError } from "../../errors.ts";
 import { edgeWidth } from "../../theme/paint.ts";
 import { STYLESHEET_SUFFIX, THEMES, themeOf } from "../../theme/themes.ts";
-import { endIds, endKind } from "../ends.ts";
-import type { EdgeSide } from "../fields.ts";
+import type { EdgeSide } from "../file/fields.ts";
+import { closest } from "../file/suggest.ts";
+import { numberOf, RESET } from "../file/words.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import {
   DEFAULT_EDGE_KIND,
@@ -14,9 +15,8 @@ import {
   passable,
   type ViaSide,
 } from "../objects/edge.ts";
+import { endIds, endKind } from "../objects/ends.ts";
 import type { OpOf } from "../ops.ts";
-import { closest } from "../suggest.ts";
-import { numberOf, RESET } from "../words.ts";
 import { unknownEdge, unknownNode } from "./find.ts";
 import { follow } from "./like.ts";
 import { badValue, dupError, missingField, orNone, type Run, type State, touch } from "./shared.ts";

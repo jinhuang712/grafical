@@ -8,9 +8,8 @@
 
 import type { OpError } from "../../errors.ts";
 import * as layoutModule from "../../layout/index.ts";
-
+import { flagOf } from "../file/words.ts";
 import { writeDiagram } from "../io.ts";
-
 import { pruneLikes } from "../like.ts";
 import { orderByColumns } from "../objects/column.ts";
 import { type Diagram, FORMAT_VERSION } from "../objects/diagram.ts";
@@ -21,7 +20,6 @@ import { pruneNotes } from "../objects/note.ts";
 import { pruneWalls, wallNames } from "../objects/wall.ts";
 import { type Op, parseOp } from "../ops.ts";
 import { checkIntegrity } from "../schema.ts";
-import { flagOf } from "../words.ts";
 import { columnSet, moveColumn, removeColumn } from "./column.ts";
 import { copyGroup } from "./copy.ts";
 import { diagramSet } from "./diagram.ts";

@@ -3,6 +3,7 @@
 
 import type { OpError } from "../../errors.ts";
 import { stylesOf } from "../../theme/themes.ts";
+import { closest } from "../file/suggest.ts";
 import { likelyType } from "../issues.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import { EDGE_KINDS } from "../objects/edge.ts";
@@ -10,7 +11,6 @@ import { GROUP_KINDS } from "../objects/group.ts";
 import type { Layer } from "../objects/layer.ts";
 import { type DiagramNode, everyNode } from "../objects/node.ts";
 import { drawnKind } from "../objects/type.ts";
-import { closest } from "../suggest.ts";
 
 /** Where a node is: its layer, or none for a node placed by steps (specs/decisions, "Steps from another node"), and the list that holds it. */
 export interface Found {

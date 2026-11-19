@@ -10,11 +10,11 @@ import {
   type Held,
   takeAttributes,
   writeAttributes,
-} from "../attribute.ts";
-import { nodeId } from "../fields.ts";
+} from "../file/attribute.ts";
+import { nodeId } from "../file/fields.ts";
 import { type Block, type Read, take } from "../file/read.ts";
+import { ID, many, STYLE, type Words } from "../file/words.ts";
 import { type Attr, block, kebab, ref } from "../file/write.ts";
-import { ID, many, STYLE, type Words } from "../words.ts";
 import type { Diagram } from "./diagram.ts";
 
 export const SIZE_STEPS = ["s", "m", "l"] as const;

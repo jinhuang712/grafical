@@ -1,6 +1,8 @@
 import type { OpError } from "../../errors.ts";
 import { edgeWidth, WEIGHT_MAX, WEIGHT_MIN } from "../../theme/paint.ts";
 import { themeOf } from "../../theme/themes.ts";
+import { closest } from "../file/suggest.ts";
+import { numberOf } from "../file/words.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import { weightValue } from "../objects/edge.ts";
 import {
@@ -17,8 +19,6 @@ import {
 import { MARK_TEXT_MAX, markNameTooLong } from "../objects/mark.ts";
 import { typeNames } from "../objects/type.ts";
 import type { OpOf } from "../ops.ts";
-import { closest } from "../suggest.ts";
-import { numberOf } from "../words.ts";
 import { knownStyle, unknownStyle } from "./find.ts";
 import { onePlace } from "./place.ts";
 import { badValue, type State, touch } from "./shared.ts";

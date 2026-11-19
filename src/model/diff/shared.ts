@@ -1,7 +1,7 @@
+import { RESET } from "../file/words.ts";
 import type { LabelAlign } from "../objects/label.ts";
 import { OWN_KEYS, type OwnSort } from "../objects/style.ts";
 import type { Op } from "../ops.ts";
-import { RESET } from "../words.ts";
 
 export const str = (v: unknown) => (v === undefined ? RESET : String(v));
 export const joined = (v: readonly string[] | undefined) => (v === undefined ? RESET : v.join(","));

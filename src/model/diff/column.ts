@@ -1,4 +1,4 @@
-import { RESET } from "../words.ts";
+import { RESET } from "../file/words.ts";
 import type { Ctx } from "./context.ts";
 import type { Members } from "./members.ts";
 import { ownFlags, str, styleFlag } from "./shared.ts";

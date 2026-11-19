@@ -4,9 +4,9 @@
 // file, its block as written, its reading and its flags all come from the table.
 
 import type { z } from "zod";
-import { type Block, take } from "./file/read.ts";
-import { type Attr, kebab } from "./file/write.ts";
+import { type Block, take } from "./read.ts";
 import { type Words, words } from "./words.ts";
+import { type Attr, kebab } from "./write.ts";
 
 /** An attribute's form in the file where it is not one line under its own name. */
 interface Lines<V> {

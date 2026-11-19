@@ -1,5 +1,5 @@
+import { RESET } from "../file/words.ts";
 import { everyNode } from "../objects/node.ts";
-import { RESET } from "../words.ts";
 import type { Ctx } from "./context.ts";
 import { type Noun, said } from "./shared.ts";
 

@@ -1,5 +1,5 @@
 import type { OpError } from "../../errors.ts";
-
+import { RESET } from "../file/words.ts";
 import { writeDiagram } from "../io.ts";
 import { orderByColumns } from "../objects/column.ts";
 import type { Diagram } from "../objects/diagram.ts";
@@ -7,7 +7,6 @@ import { orderByLanes } from "../objects/lane.ts";
 import { syncOrders } from "../objects/layer.ts";
 import { everyNode } from "../objects/node.ts";
 import type { Op, OpOf } from "../ops.ts";
-import { RESET } from "../words.ts";
 
 export type ApplyResult = { diagram: Diagram; changed: string[] } | { errors: OpError[] };
 

@@ -3,22 +3,13 @@
 
 import { z } from "zod";
 import type { OpError } from "../../errors.ts";
-import {
-  attributeFields,
-  attributeNames,
-  attributeWords,
-  copyAttributes,
-  type Held,
-  takeAttributes,
-  writeAttributes,
-} from "../attribute.ts";
-import { nodeId, text } from "../fields.ts";
+import { attributeFields, attributeNames, attributeWords, type Held } from "../file/attribute.ts";
+import { nodeId, text } from "../file/fields.ts";
 import type { Read } from "../file/read.ts";
-import { block } from "../file/write.ts";
-import { closest } from "../suggest.ts";
-import { ID, many, PLACE, resettable } from "../words.ts";
+import { closest } from "../file/suggest.ts";
+import { ID, many, PLACE, resettable } from "../file/words.ts";
 import type { Diagram } from "./diagram.ts";
-import { along, named } from "./label.ts";
+import { buildHead, readHeads, writeHeads } from "./label.ts";
 import { laneRun } from "./lane.ts";
 import type { DiagramNode } from "./node.ts";
 import { ownTable, STYLE_MARKS } from "./style.ts";
@@ -48,11 +39,7 @@ export const columnSchema = z.strictObject({
 
 /** A column of a parsed file, as the model holds it. */
 export function buildColumn(x: z.output<typeof columnSchema>): Column {
-  const column: Column = { id: x.id };
-  if (x.label !== undefined) column.label = x.label;
-  if (x.labelAt !== undefined) column.labelAt = x.labelAt;
-  copyAttributes(COLUMN_FIELDS, x, column);
-  return column;
+  return buildHead<Column>(x, COLUMN_FIELDS);
 }
 
 // Columns (specs/decisions, "Columns beside layers"): a guide that nodes follow beside their layers. Every node of
@@ -142,18 +129,14 @@ export function checkColumns(d: Diagram, index: number): OpError[] {
 
 export const COLUMN_ATTRS = attributeNames(COLUMN_FIELDS);
 
+/** The column blocks of the file, in the diagram's order of columns. */
 export function writeColumns(d: Diagram): string[] {
-  return (d.columns ?? []).map((c) => block("column", c.id, writeAttributes(COLUMN_FIELDS, c)));
+  return writeHeads("column", d.columns ?? [], COLUMN_FIELDS);
 }
 
+/** The columns the file holds, as plain objects for the schema to check. */
 export function readColumns(r: Read): Record<string, unknown>[] {
-  return r.of("column").map((b) => {
-    const o: Record<string, unknown> = { id: b.id };
-    takeAttributes(b, COLUMN_FIELDS, o);
-    named(r, b.id as string, o);
-    along(r, b.id as string, o);
-    return o;
-  });
+  return readHeads(r, "column", COLUMN_FIELDS);
 }
 
 /** The operations on a column, by name, as the command line takes them. */

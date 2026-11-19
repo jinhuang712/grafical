@@ -13,13 +13,12 @@
 // - an end that shares a layer with a group meets the group's side, so nothing may
 //   stand between them in that layer.
 
-import type { Facts, OpError } from "../errors.ts";
-
-import type { Diagram } from "./objects/diagram.ts";
-import { groupNodes } from "./objects/group.ts";
-import { laneNodes, laneRun } from "./objects/lane.ts";
-import { everyNode } from "./objects/node.ts";
-import { closest } from "./suggest.ts";
+import type { Facts, OpError } from "../../errors.ts";
+import { closest } from "../file/suggest.ts";
+import type { Diagram } from "./diagram.ts";
+import { groupNodes } from "./group.ts";
+import { laneNodes, laneRun } from "./lane.ts";
+import { everyNode } from "./node.ts";
 
 export type EndKind = "node" | "group" | "layer" | "lane";
 

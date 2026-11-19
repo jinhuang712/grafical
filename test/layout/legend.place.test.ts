@@ -5,7 +5,6 @@ import type { OpError } from "../../src/errors.ts";
 import { layout } from "../../src/layout/index.ts";
 import { applyOps } from "../../src/model/apply/index.ts";
 import { diffDiagrams } from "../../src/model/diff/index.ts";
-import { writeGrafical } from "../../src/model/file/index.ts";
 import {
   type Diagram,
   type Op,
@@ -13,6 +12,7 @@ import {
   readDiagram,
   writeDiagram,
 } from "../../src/model/index.ts";
+import { writeGrafical } from "../../src/model/io.ts";
 import { renderSvg } from "../../src/render/svg.ts";
 import type { Rect, Scene } from "../../src/scene.ts";
 import { PAINT } from "../../src/theme/themes.ts";

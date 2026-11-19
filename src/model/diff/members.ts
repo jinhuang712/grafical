@@ -1,4 +1,4 @@
-import { RESET } from "../words.ts";
+import { RESET } from "../file/words.ts";
 import type { Ctx } from "./context.ts";
 
 /** Who joins and leaves which group, lane or column, said by member (set on the member, never on the container). */

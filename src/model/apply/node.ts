@@ -1,4 +1,5 @@
 import type { OpError } from "../../errors.ts";
+import { RESET } from "../file/words.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import type { Edge } from "../objects/edge.ts";
 import { groupChain } from "../objects/group.ts";
@@ -16,7 +17,6 @@ import {
 } from "../objects/node.ts";
 import type { SizeMultiple, SizeStep } from "../objects/style.ts";
 import type { OpOf } from "../ops.ts";
-import { RESET } from "../words.ts";
 import { columnOf } from "./column.ts";
 import { type Found, findNode, missingNodes, unknownLayer, unknownNode } from "./find.ts";
 import { joinGroup, leaveGroup } from "./group.ts";

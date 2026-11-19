@@ -6,7 +6,6 @@ import { check } from "../../src/check/index.ts";
 import { layout } from "../../src/layout/index.ts";
 import { applyOps } from "../../src/model/apply/index.ts";
 import { diffDiagrams } from "../../src/model/diff/index.ts";
-import { writeGrafical } from "../../src/model/file/index.ts";
 import {
   type Diagram,
   type GroupTitle,
@@ -16,6 +15,7 @@ import {
   validateDiagram,
   writeDiagram,
 } from "../../src/model/index.ts";
+import { writeGrafical } from "../../src/model/io.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { fail, ok } from "../fixtures/apply.ts";
 import { booking } from "./titles.booking.ts";

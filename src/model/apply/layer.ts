@@ -1,10 +1,10 @@
 import type { OpError } from "../../errors.ts";
+import { RESET } from "../file/words.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import { type Layer, type LayerLook, members } from "../objects/layer.ts";
 import type { DiagramNode } from "../objects/node.ts";
 import { cellTexts } from "../objects/text.ts";
 import type { OpOf } from "../ops.ts";
-import { RESET } from "../words.ts";
 import { findNode, unknownLayer, unknownNode } from "./find.ts";
 import { laneOf } from "./lane.ts";
 import { conflicting, givenPlaces, type Place, placed, placeOf } from "./place.ts";

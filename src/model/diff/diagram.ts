@@ -1,7 +1,7 @@
+import { RESET } from "../file/words.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import { OWN_KEYS } from "../objects/style.ts";
 import type { Op } from "../ops.ts";
-import { RESET } from "../words.ts";
 import type { Ctx } from "./context.ts";
 import { joined, ownFlags, same, str } from "./shared.ts";
 

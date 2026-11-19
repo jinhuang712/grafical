@@ -1,8 +1,8 @@
 import type { OpError } from "../../errors.ts";
+import { listOf, RESET } from "../file/words.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import { everyNode } from "../objects/node.ts";
 import { OWN_KEYS, type OwnSort } from "../objects/style.ts";
-import { listOf, RESET } from "../words.ts";
 import { knownStyle, unknownStyle } from "./find.ts";
 import { unname } from "./legend.ts";
 import { conflicting } from "./place.ts";

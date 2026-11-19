@@ -1,6 +1,6 @@
-import type { EdgeSide } from "../fields.ts";
+import type { EdgeSide } from "../file/fields.ts";
+import { RESET } from "../file/words.ts";
 import type { LabelAlign } from "../objects/label.ts";
-import { RESET } from "../words.ts";
 import { findNode, unknownEdge } from "./find.ts";
 import { badValue, type Run, touch } from "./shared.ts";
 import { isStyleErrors, markStyles, namesOwn, ownOf } from "./style.ts";

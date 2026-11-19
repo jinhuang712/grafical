@@ -12,14 +12,14 @@ import {
   type Held,
   takeAttributes,
   writeAttributes,
-} from "../attribute.ts";
-import { barLayers } from "../ends.ts";
-import { EDGE_SIDES, nodeId, text } from "../fields.ts";
+} from "../file/attribute.ts";
+import { EDGE_SIDES, nodeId, text } from "../file/fields.ts";
 import { type Read, take } from "../file/read.ts";
+import { closest } from "../file/suggest.ts";
+import { ID, many, ON_OFF, PLACE, TEXT } from "../file/words.ts";
 import { block, quote, ref } from "../file/write.ts";
-import { closest } from "../suggest.ts";
-import { ID, many, ON_OFF, PLACE, TEXT } from "../words.ts";
 import type { Diagram } from "./diagram.ts";
+import { barLayers } from "./ends.ts";
 import { ownTable } from "./style.ts";
 
 /** The text's attributes after its id and its words, in the order of its block (specs/decisions, "An attribute is declared once, and its order is its block's"). */

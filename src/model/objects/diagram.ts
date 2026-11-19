@@ -13,11 +13,11 @@ import {
   type Held,
   takeAttributes,
   writeAttributes,
-} from "../attribute.ts";
-import { text } from "../fields.ts";
+} from "../file/attribute.ts";
+import { text } from "../file/fields.ts";
 import { type Block, take } from "../file/read.ts";
+import { one, resettable, TEXT } from "../file/words.ts";
 import { block, quote } from "../file/write.ts";
-import { one, resettable, TEXT } from "../words.ts";
 import type { Column } from "./column.ts";
 import { buildColumn, columnSchema } from "./column.ts";
 import type { Edge } from "./edge.ts";

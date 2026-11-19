@@ -1,11 +1,10 @@
 import type { OpError } from "../../errors.ts";
-
+import { closest } from "../file/suggest.ts";
+import { RESET } from "../file/words.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import type { LabelAlign } from "../objects/label.ts";
 import type { Note } from "../objects/note.ts";
 import { noteTargets } from "../objects/note.ts";
-import { closest } from "../suggest.ts";
-import { RESET } from "../words.ts";
 import { badValue, missingField, type Run, type State, touch } from "./shared.ts";
 
 // --- Notes (specs/decisions, "Notes as callouts or footnotes"): a note is named by its target, which has one at most. ---

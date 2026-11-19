@@ -2,10 +2,11 @@
 // Its operations run in apply/label.ts and its difference in diff/label.ts.
 
 import { z } from "zod";
-import { EDGE_SIDES, type EdgeSide } from "../fields.ts";
+import { copyAttributes, takeAttributes, writeAttributes } from "../file/attribute.ts";
+import { EDGE_SIDES, type EdgeSide } from "../file/fields.ts";
 import { type Read, take, value } from "../file/read.ts";
+import { many, resettable, STYLE, TEXT } from "../file/words.ts";
 import { block, marks, opt, quote, ref } from "../file/write.ts";
-import { many, resettable, STYLE, TEXT } from "../words.ts";
 import type { Diagram } from "./diagram.ts";
 import { own, ownAttrs, ownWords } from "./style.ts";
 
@@ -153,6 +154,54 @@ export function named(r: Read, id: string, o: Record<string, unknown>): void {
 export function along(r: Read, id: string, o: Record<string, unknown>): void {
   const at = r.labels.get(id)?.attrs.get("at");
   if (at !== undefined) o.labelAt = Number(at);
+}
+
+/**
+ * The blocks of a sort whose label runs along its head, a column's or a lane's: what each holds of the table's
+ * attributes, its label and the label's place along the head.
+ */
+export function readHeads(
+  r: Read,
+  sort: string,
+  t: Parameters<typeof takeAttributes>[1],
+): Record<string, unknown>[] {
+  return r.of(sort).map((b) => {
+    const o: Record<string, unknown> = { id: b.id };
+    takeAttributes(b, t, o);
+    named(r, b.id as string, o);
+    along(r, b.id as string, o);
+    return o;
+  });
+}
+
+/** The blocks of a sort whose label runs along its head, which hold its id and the table's attributes. */
+export function writeHeads(
+  sort: string,
+  heads: readonly ({ id: string } & object)[],
+  t: Parameters<typeof writeAttributes>[0],
+): string[] {
+  return heads.map((h) => block(sort, h.id, writeAttributes(t, h)));
+}
+
+/** What a head's label holds in the model: its text, its alignment and its place along the head. */
+interface HeadLabel {
+  id: string;
+  label?: string | undefined;
+  labelAlign?: LabelAlign | undefined;
+  labelAt?: number | undefined;
+}
+
+/** A column or a lane of a parsed file, as the model holds it: its id, its label's facts, then the table's attributes. */
+export function buildHead<H extends HeadLabel>(
+  x: HeadLabel,
+  t: Parameters<typeof copyAttributes>[0],
+): H {
+  const head: HeadLabel = { id: x.id };
+  if (x.label !== undefined) head.label = x.label;
+  if (x.labelAlign !== undefined) head.labelAlign = x.labelAlign;
+  if (x.labelAt !== undefined) head.labelAt = x.labelAt;
+  copyAttributes(t, x, head);
+  return head as H;
 }
 
 /** The line of the first label with a look of its own that is not an edge's, or undefined (specs/decisions, "An object names the styles it uses"). */

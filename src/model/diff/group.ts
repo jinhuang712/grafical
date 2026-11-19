@@ -1,5 +1,5 @@
+import { RESET } from "../file/words.ts";
 import type { Op } from "../ops.ts";
-import { RESET } from "../words.ts";
 import type { Ctx } from "./context.ts";
 import type { Members } from "./members.ts";
 import { ownFlags, str, styleFlag } from "./shared.ts";

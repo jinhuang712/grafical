@@ -11,11 +11,11 @@ import {
   type Held,
   takeAttributes,
   writeAttributes,
-} from "../attribute.ts";
-import { nodeId } from "../fields.ts";
+} from "../file/attribute.ts";
+import { nodeId } from "../file/fields.ts";
 import { type Block, type Read, take, value } from "../file/read.ts";
+import { ID, many } from "../file/words.ts";
 import { block, ref } from "../file/write.ts";
-import { ID, many } from "../words.ts";
 import type { Diagram } from "./diagram.ts";
 import { EDGE_KINDS } from "./edge.ts";
 import { GROUP_KINDS } from "./group.ts";

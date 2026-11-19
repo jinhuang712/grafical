@@ -12,12 +12,12 @@ import {
   type Held,
   takeAttributes,
   writeAttributes,
-} from "../attribute.ts";
-import { text } from "../fields.ts";
+} from "../file/attribute.ts";
+import { text } from "../file/fields.ts";
 import { type Read, take } from "../file/read.ts";
+import { closest } from "../file/suggest.ts";
+import { ID, many, ON_OFF, TEXT } from "../file/words.ts";
 import { block, quote, ref } from "../file/write.ts";
-import { closest } from "../suggest.ts";
-import { ID, many, ON_OFF, TEXT } from "../words.ts";
 import type { Diagram } from "./diagram.ts";
 import { LABEL_ALIGNS } from "./label.ts";
 import { everyNode } from "./node.ts";

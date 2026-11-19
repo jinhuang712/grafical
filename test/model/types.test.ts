@@ -2,8 +2,8 @@
 // sets a shape and a dash, and one object cannot change them"): it keeps the sort it was made for, and only a node's type chooses a shape.
 
 import { describe, expect, it } from "vitest";
-import { writeGrafical } from "../../src/model/file/index.ts";
 import { type Diagram, readDiagram } from "../../src/model/index.ts";
+import { writeGrafical } from "../../src/model/io.ts";
 import { go, refused } from "../fixtures/apply.ts";
 
 // A node of the type db above a node it sends an event of the type ev to.

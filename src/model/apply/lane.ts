@@ -1,12 +1,11 @@
 import type { OpError } from "../../errors.ts";
-
+import { closest } from "../file/suggest.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import { inGroup } from "../objects/group.ts";
 import { type Lane, type LaneRun, laneRun } from "../objects/lane.ts";
 import type { Layer } from "../objects/layer.ts";
 import type { DiagramNode } from "../objects/node.ts";
 import type { OpOf } from "../ops.ts";
-import { closest } from "../suggest.ts";
 import { findNode, nodeIds } from "./find.ts";
 import { follow } from "./like.ts";
 import { blockAt, onePlace } from "./place.ts";

@@ -1,9 +1,9 @@
 import type { OpError } from "../../errors.ts";
+import { closest } from "../file/suggest.ts";
+import { listOf, RESET } from "../file/words.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import type { Wall } from "../objects/wall.ts";
 import { wallNames } from "../objects/wall.ts";
-import { closest } from "../suggest.ts";
-import { listOf, RESET } from "../words.ts";
 import { nodeIds } from "./find.ts";
 import { dupError, missingField, orNone, type Run, type State, touch } from "./shared.ts";
 

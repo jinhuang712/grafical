@@ -12,15 +12,15 @@ import {
   type Held,
   takeAttributes,
   writeAttributes,
-} from "../attribute.ts";
-import { endNodes } from "../ends.ts";
-import { nodeId, text } from "../fields.ts";
+} from "../file/attribute.ts";
+import { nodeId, text } from "../file/fields.ts";
 import { list, type Read } from "../file/read.ts";
+import { closest } from "../file/suggest.ts";
+import { ID, many, resettable, words } from "../file/words.ts";
 import { block, quote, ref } from "../file/write.ts";
-import { closest } from "../suggest.ts";
-import { ID, many, resettable, words } from "../words.ts";
 import type { Diagram } from "./diagram.ts";
 import type { Edge } from "./edge.ts";
+import { endNodes } from "./ends.ts";
 import { groupChain } from "./group.ts";
 import type { LabelAlign } from "./label.ts";
 import { LABEL_ALIGNS, named } from "./label.ts";

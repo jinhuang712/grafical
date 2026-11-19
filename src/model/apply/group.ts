@@ -1,4 +1,5 @@
 import type { OpError } from "../../errors.ts";
+import { RESET } from "../file/words.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import type { Group } from "../objects/group.ts";
 import {
@@ -13,7 +14,6 @@ import type { Layer } from "../objects/layer.ts";
 import { type DiagramNode, everyNode } from "../objects/node.ts";
 import { drawnKind } from "../objects/type.ts";
 import type { OpOf } from "../ops.ts";
-import { RESET } from "../words.ts";
 import { findNode, missingNodes, unknownGroup, unknownType } from "./find.ts";
 import { follow } from "./like.ts";
 import { blockAt, onePlace } from "./place.ts";

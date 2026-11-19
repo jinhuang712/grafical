@@ -6,11 +6,11 @@ import {
 } from "../../src/layout/index.ts";
 import { fits } from "../../src/layout/size.ts";
 import { applyOps } from "../../src/model/apply/index.ts";
-import { checkEnds } from "../../src/model/ends.ts";
 import type { Op } from "../../src/model/index.ts";
 import { orderByColumns } from "../../src/model/objects/column.ts";
 import type { Diagram } from "../../src/model/objects/diagram.ts";
 import { EDGE_KINDS, type Edge, STEP_NUMBER_MAX } from "../../src/model/objects/edge.ts";
+import { checkEnds } from "../../src/model/objects/ends.ts";
 import { laneRun } from "../../src/model/objects/lane.ts";
 import type { DiagramNode } from "../../src/model/objects/node.ts";
 import { checkIntegrity } from "../../src/model/schema.ts";

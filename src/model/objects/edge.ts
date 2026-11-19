@@ -13,11 +13,11 @@ import {
   type Held,
   takeAttributes,
   writeAttributes,
-} from "../attribute.ts";
-import { EDGE_SIDES, nodeId, STEP_NUMBER, styleNames, text, WEIGHT } from "../fields.ts";
+} from "../file/attribute.ts";
+import { EDGE_SIDES, nodeId, STEP_NUMBER, styleNames, text, WEIGHT } from "../file/fields.ts";
 import { type Read, take, value } from "../file/read.ts";
+import { ID, many, ON_OFF, resettable } from "../file/words.ts";
 import { block, ref } from "../file/write.ts";
-import { ID, many, ON_OFF, resettable } from "../words.ts";
 import type { Diagram } from "./diagram.ts";
 import type { LabelAlign } from "./label.ts";
 import { LABEL_ALIGNS, named } from "./label.ts";

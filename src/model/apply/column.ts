@@ -1,10 +1,9 @@
 import type { OpError } from "../../errors.ts";
-
+import { closest } from "../file/suggest.ts";
+import { RESET } from "../file/words.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import { groupNodes } from "../objects/group.ts";
 import type { DiagramNode } from "../objects/node.ts";
-import { closest } from "../suggest.ts";
-import { RESET } from "../words.ts";
 import { findNode, nodeIds } from "./find.ts";
 import { conflicting, givenPlaces, type Place, placed, placeOf } from "./place.ts";
 import {

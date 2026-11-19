@@ -1,5 +1,7 @@
 import type { ErrorCode, Facts, OpError } from "../../errors.ts";
 import { shapeOf } from "../../theme/shapes/index.ts";
+import { closest } from "../file/suggest.ts";
+import { RESET } from "../file/words.ts";
 import {
   DEFAULT_MARK_SHAPE,
   DEFAULT_MARK_SIZE,
@@ -16,8 +18,6 @@ import {
   type MarkStyle,
   markColor,
 } from "../objects/mark.ts";
-import { closest } from "../suggest.ts";
-import { RESET } from "../words.ts";
 import { findNode, unknownNode } from "./find.ts";
 import { badValue, type Run, touch } from "./shared.ts";
 

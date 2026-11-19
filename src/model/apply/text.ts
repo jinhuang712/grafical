@@ -1,9 +1,9 @@
 import type { OpError } from "../../errors.ts";
-import type { EdgeSide } from "../fields.ts";
+import type { EdgeSide } from "../file/fields.ts";
+import { closest } from "../file/suggest.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import { members } from "../objects/layer.ts";
 import type { DiagramText } from "../objects/text.ts";
-import { closest } from "../suggest.ts";
 import { unknownLayer } from "./find.ts";
 import { oneOfPlaces, type Place, placed, placeOf, resolveSlot, type Slot } from "./place.ts";
 import {

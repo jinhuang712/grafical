@@ -3,24 +3,15 @@
 
 import { z } from "zod";
 import type { OpError } from "../../errors.ts";
-import {
-  attributeFields,
-  attributeNames,
-  attributeWords,
-  copyAttributes,
-  type Held,
-  takeAttributes,
-  writeAttributes,
-} from "../attribute.ts";
-import { nodeId, text } from "../fields.ts";
+import { attributeFields, attributeNames, attributeWords, type Held } from "../file/attribute.ts";
+import { nodeId, text } from "../file/fields.ts";
 import type { Read } from "../file/read.ts";
-import { block } from "../file/write.ts";
-import { closest } from "../suggest.ts";
-import { ID, many, PLACE, TEXT } from "../words.ts";
+import { closest } from "../file/suggest.ts";
+import { ID, many, PLACE, TEXT } from "../file/words.ts";
 import type { Diagram } from "./diagram.ts";
 import { inGroup } from "./group.ts";
 import type { LabelAlign } from "./label.ts";
-import { along, LABEL_ALIGNS, named } from "./label.ts";
+import { buildHead, LABEL_ALIGNS, readHeads, writeHeads } from "./label.ts";
 import type { Layer } from "./layer.ts";
 import { LIKE, ownTable, STYLE_MARKS } from "./style.ts";
 
@@ -56,14 +47,7 @@ export const laneSchema = z.strictObject({
 
 /** A lane of a parsed file, as the model holds it. */
 export function buildLane(x: z.output<typeof laneSchema>): Lane {
-  const lane: Lane = {
-    id: x.id,
-    label: x.label,
-    ...(x.labelAlign === undefined ? {} : { labelAlign: x.labelAlign }),
-    ...(x.labelAt === undefined ? {} : { labelAt: x.labelAt }),
-  };
-  copyAttributes(LANE_FIELDS, x, lane);
-  return lane;
+  return buildHead<Lane>(x, LANE_FIELDS);
 }
 
 // Lanes (specs/decisions, "Lanes run one way"). A lane's members name it: layers, when lanes run as
@@ -218,18 +202,14 @@ function groupsAcross(d: Diagram, index: number): OpError[] {
 
 export const LANE_ATTRS = attributeNames(LANE_FIELDS);
 
+/** The lane blocks of the file, in the diagram's order of lanes. */
 export function writeLanes(d: Diagram): string[] {
-  return (d.lanes ?? []).map((l) => block("lane", l.id, writeAttributes(LANE_FIELDS, l)));
+  return writeHeads("lane", d.lanes ?? [], LANE_FIELDS);
 }
 
+/** The lanes the file holds, as plain objects for the schema to check. */
 export function readLanes(r: Read): Record<string, unknown>[] {
-  return r.of("lane").map((b) => {
-    const o: Record<string, unknown> = { id: b.id };
-    takeAttributes(b, LANE_FIELDS, o);
-    named(r, b.id as string, o);
-    along(r, b.id as string, o);
-    return o;
-  });
+  return readHeads(r, "lane", LANE_FIELDS);
 }
 
 /** The operations on a lane, by name, as the command line takes them. */

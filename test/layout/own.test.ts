@@ -3,8 +3,8 @@
 // a margin it holds moves the picture as the same margin from a style does.
 
 import { describe, expect, it } from "vitest";
-import { writeGrafical } from "../../src/model/file/index.ts";
 import { type Diagram, parseOp, readDiagram } from "../../src/model/index.ts";
+import { writeGrafical } from "../../src/model/io.ts";
 import { renderSvg } from "../../src/render/svg.ts";
 import { go, refused } from "../fixtures/apply.ts";
 import { BASE, node, scene } from "./own.shared.ts";

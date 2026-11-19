@@ -11,11 +11,11 @@ import {
   type Held,
   takeAttributes,
   writeAttributes,
-} from "../attribute.ts";
-import { nodeId, text } from "../fields.ts";
+} from "../file/attribute.ts";
+import { nodeId, text } from "../file/fields.ts";
 import { list, type Read, value } from "../file/read.ts";
+import { ID, many, one, PLACE, resettable, TEXT } from "../file/words.ts";
 import { block, ref } from "../file/write.ts";
-import { ID, many, one, PLACE, resettable, TEXT } from "../words.ts";
 import type { Diagram } from "./diagram.ts";
 import { along, named } from "./label.ts";
 import type { DiagramNode } from "./node.ts";

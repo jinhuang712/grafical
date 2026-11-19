@@ -2,10 +2,7 @@
 
 import type { OpError } from "../errors.ts";
 import { placeSteps } from "../layout/steps.ts";
-
-import { checkEnds } from "./ends.ts";
 import { issuesToErrors } from "./issues.ts";
-
 import { likeProblems } from "./like.ts";
 import { checkColumns } from "./objects/column.ts";
 import {
@@ -16,6 +13,7 @@ import {
   FORMAT_VERSION,
 } from "./objects/diagram.ts";
 import { steerProblems } from "./objects/edge.ts";
+import { checkEnds } from "./objects/ends.ts";
 import { checkGroups } from "./objects/group.ts";
 import { checkLanes } from "./objects/lane.ts";
 import { checkLegend } from "./objects/legend.ts";

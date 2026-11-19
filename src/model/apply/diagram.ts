@@ -1,8 +1,8 @@
 import type { OpError } from "../../errors.ts";
 import { stylesheetProblem } from "../../theme/themes.ts";
+import { RESET } from "../file/words.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import type { OpOf } from "../ops.ts";
-import { RESET } from "../words.ts";
 import { badStyle } from "./edge.ts";
 import { type State, touch } from "./shared.ts";
 import { isStyleErrors, markStyles, ownOf } from "./style.ts";

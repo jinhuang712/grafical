@@ -2,11 +2,9 @@
 
 import { check } from "../../src/check/index.ts";
 import { layout, validateAlignments, validateGroups } from "../../src/layout/index.ts";
-
-import { checkEnds } from "../../src/model/ends.ts";
-
 import type { Diagram } from "../../src/model/objects/diagram.ts";
 import { EDGE_KINDS, type Edge } from "../../src/model/objects/edge.ts";
+import { checkEnds } from "../../src/model/objects/ends.ts";
 import { MAX_GROUP_DEPTH } from "../../src/model/objects/group.ts";
 import { checkLanes, orderByLanes } from "../../src/model/objects/lane.ts";
 import type { Wall } from "../../src/model/objects/wall.ts";

@@ -7,6 +7,8 @@
 
 import { z } from "zod";
 import type { OpError } from "../errors.ts";
+import { closest } from "./file/suggest.ts";
+import { flagOf, isWords, listOf, numberOf, RESET, type Spec, type Words } from "./file/words.ts";
 import { issuesToErrors, OP_KEYS, show } from "./issues.ts";
 import { COLUMN_OPS } from "./objects/column.ts";
 import { DIAGRAM_OPS } from "./objects/diagram.ts";
@@ -23,8 +25,6 @@ import { STYLE_OPS } from "./objects/style.ts";
 import { TEXT_OPS } from "./objects/text.ts";
 import { TYPE_OPS } from "./objects/type.ts";
 import { WALL_OPS } from "./objects/wall.ts";
-import { closest } from "./suggest.ts";
-import { flagOf, isWords, listOf, numberOf, RESET, type Spec, type Words } from "./words.ts";
 
 /** Each operation, by name, in the order the help lists the nouns. */
 const SPECS = {

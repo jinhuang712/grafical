@@ -1,6 +1,6 @@
+import { RESET } from "../file/words.ts";
 import type { Edge } from "../objects/edge.ts";
 import type { Op } from "../ops.ts";
-import { RESET } from "../words.ts";
 import type { Ctx } from "./context.ts";
 import { aligns, onOff, ownFlags, str } from "./shared.ts";
 
