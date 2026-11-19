@@ -17,9 +17,16 @@ export interface ReportPlan {
   calls: number;
 }
 
+/** The length of an ISO time down to the second: `2026-11-19T08:37:45`. */
+const ISO_SECONDS = 19;
+/** Decimals of a dollar amount on the page: a hundredth of a cent. */
+const COST_DIGITS = 4;
+/** Decimals of the seconds a step took: whole seconds. */
+const WALL_DIGITS = 0;
+
 /** A round's name from the clock, so that a report run never reuses a directory. */
 export function reportRound(now: Date): string {
-  const stamp = now.toISOString().slice(0, 19).replace(/[-:]/g, "").replace("T", "-");
+  const stamp = now.toISOString().slice(0, ISO_SECONDS).replace(/[-:]/g, "").replace("T", "-");
   return `report-${stamp}`;
 }
 
@@ -39,6 +46,7 @@ export function reportTask(o: {
   return { id: o.brief, brief: `${o.brief}.md` };
 }
 
+/** What a report run does: its round, model, task, change requests and the number of calls. */
 export function planReport(o: {
   round: string;
   model: string;
@@ -49,11 +57,46 @@ export function planReport(o: {
   return { round: o.round, model: o.model, task: o.task, changes, calls: changes.length + 2 };
 }
 
+/** The dry run of a report run: what it is and the most it can cost. */
 export function formatReportPlan(p: ReportPlan): string {
   return [
     `round=${p.round} model=${p.model} task=${p.task?.id ?? "catalog-sync"} changes=${p.changes.length} calls=${p.calls}`,
     `each call is capped at $1, so at most $${p.calls} in all`,
   ].join("\n");
+}
+
+/** The row of a step in the table of the report. */
+function stepRow(s: StepRecord): string {
+  const refused = s.grafical === null ? "-" : s.grafical.opErrors + s.grafical.defects;
+  const done = s.complete ? "yes" : "no";
+  return `| ${s.step} | $${s.costUsd.toFixed(COST_DIGITS)} | ${s.wallSeconds.toFixed(WALL_DIGITS)} s | ${s.turns} | ${s.toolCallTotal} | ${s.tokens.fresh} | ${refused} | ${s.imageReads} | ${done} |`;
+}
+
+/** The bullets about the last step's model and commit. */
+function versionLines(last: StepRecord | undefined): string[] {
+  return [
+    `- **Model:** ${last?.model ?? "none"}`,
+    `- **Commit:** ${last?.graficalCommit ?? "none"}`,
+  ];
+}
+
+/** The bullets about the last step's defects and picture. */
+function outcomeLines(last: StepRecord | undefined): string[] {
+  return [
+    `- **Defects:** engine ${last?.engineDefects ?? "unknown"}, agent ${last?.agentDefects ?? "unknown"}`,
+    `- **Picture:** ${last?.diagramPng === true ? "diagram.png" : "none delivered"}`,
+  ];
+}
+
+/** The bullets at the top of the report: the cost, then what the last step shows. */
+function summaryLines(steps: StepRecord[], reflectionUsd: number | null): string[] {
+  const report = reflectionUsd ?? 0;
+  const cost = steps.reduce((sum, s) => sum + s.costUsd, 0) + report;
+  return [
+    `- **Cost:** $${cost.toFixed(COST_DIGITS)}, of which the report $${report.toFixed(COST_DIGITS)}`,
+    ...versionLines(steps[steps.length - 1]),
+    ...outcomeLines(steps[steps.length - 1]),
+  ];
 }
 
 /** The report page: what the session cost and did, then the agent's own words. */
@@ -63,27 +106,17 @@ export function formatReport(o: {
   reflectionUsd: number | null;
   reflection: string;
 }): string {
-  const cost = o.steps.reduce((sum, s) => sum + s.costUsd, 0) + (o.reflectionUsd ?? 0);
-  const last = o.steps[o.steps.length - 1];
-  const rows = o.steps.map((s) => {
-    const refused = s.grafical === null ? "-" : s.grafical.opErrors + s.grafical.defects;
-    const done = s.complete ? "yes" : "no";
-    return `| ${s.step} | $${s.costUsd.toFixed(4)} | ${s.wallSeconds.toFixed(0)} s | ${s.turns} | ${s.toolCallTotal} | ${s.tokens.fresh} | ${refused} | ${s.imageReads} | ${done} |`;
-  });
+  const reflection = o.reflection.trim();
   return [
     `# ${o.name}`,
     "",
-    `- **Cost:** $${cost.toFixed(4)}, of which the report $${(o.reflectionUsd ?? 0).toFixed(4)}`,
-    `- **Model:** ${last?.model ?? "none"}`,
-    `- **Commit:** ${last?.graficalCommit ?? "none"}`,
-    `- **Defects:** engine ${last?.engineDefects ?? "unknown"}, agent ${last?.agentDefects ?? "unknown"}`,
-    `- **Picture:** ${last?.diagramPng === true ? "diagram.png" : "none delivered"}`,
+    ...summaryLines(o.steps, o.reflectionUsd),
     "",
     "| Step | Cost | Wall | Turns | Tools | Fresh tokens | Refused | Images read | Delivered |",
     "|---|---|---|---|---|---|---|---|---|",
-    ...rows,
+    ...o.steps.map(stepRow),
     "",
-    o.reflection.trim() === "" ? "(no report)" : o.reflection.trim(),
+    reflection === "" ? "(no report)" : reflection,
     "",
   ].join("\n");
 }

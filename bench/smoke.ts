@@ -18,6 +18,7 @@ export interface SmokePlan {
   commands: { dir: string; step: string; argv: string[] }[];
 }
 
+/** The chains and claude calls of the smoke test in a round, with nothing run. */
 export function planSmoke(round: string): SmokePlan {
   const changes = loadChanges().filter((c) => c.phase1);
   const chains: SmokePlan["chains"] = [];
@@ -54,6 +55,7 @@ function shellQuote(s: string): string {
   return /^[\w@%+=:,./-]+$/.test(s) ? s : `'${s.replaceAll("'", `'\\''`)}'`;
 }
 
+/** The dry run of the smoke test: each command as the shell would see it, and the most it can cost. */
 export function formatPlan(plan: SmokePlan): string {
   const lines = [`# smoke test, round "${plan.round}" (dry run: nothing is called)`];
   for (const c of plan.commands) {

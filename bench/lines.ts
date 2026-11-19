@@ -36,6 +36,7 @@ function tryUse(transcript: string): number {
   return n;
 }
 
+/** Measures the final diagram of each chain of a round: its route cost, and how often the agent tried a change. */
 export async function measureLines(round: string): Promise<LineMeasure[]> {
   const m = await createMeasurer();
   const dir = join(RUNS, round);
@@ -63,6 +64,7 @@ export async function measureLines(round: string): Promise<LineMeasure[]> {
   return out;
 }
 
+/** One line for each measured diagram, then the means of the round. */
 export function formatLines(round: string, rows: LineMeasure[]): string {
   const mean = (xs: number[]) => (xs.length === 0 ? 0 : xs.reduce((a, b) => a + b, 0) / xs.length);
   const lines = [`round ${round}: ${rows.length} diagrams`];
