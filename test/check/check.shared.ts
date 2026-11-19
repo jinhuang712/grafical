@@ -1,0 +1,72 @@
+// What the tests of one subject share, split from one long file.
+
+import { check } from "../../src/check/index.ts";
+import type { Defect, DefectCode } from "../../src/errors.ts";
+import type { Diagram } from "../../src/model/objects/diagram.ts";
+import type { PlacedText, Rect, Scene, SceneEdge, SceneNode } from "../../src/scene.ts";
+import { createStubMeasurer } from "../../src/text/index.ts";
+import type { Measurer } from "../../src/text/types.ts";
+
+export const m = createStubMeasurer();
+
+export function text(role: PlacedText["role"], s: string, x: number, top: number): PlacedText {
+  const size = role === "node-label" ? 13 : 11;
+  const w = s.length * size * 0.58;
+  return {
+    role,
+    runs: [{ text: s, face: "inter-400", size, x, y: top + size * 0.8 }],
+    bbox: { x, y: top, w, h: size },
+  };
+}
+
+export function node(
+  id: string,
+  x: number,
+  y: number,
+  label = id,
+  size = { w: 120, h: 48 },
+): SceneNode {
+  const rect: Rect = { x, y, ...size };
+  return {
+    id,
+    layer: "l",
+    kind: "service",
+    rect,
+    texts: [text("node-label", label, x + 12, y + 12)],
+  };
+}
+
+export function edge(id: string, from: string, to: string, pts: [number, number][]): SceneEdge {
+  return { id, from, to, kind: "call", points: pts.map(([x, y]) => ({ x, y })) };
+}
+
+export function diagramOf(scene: Scene): Diagram {
+  return {
+    grafical: 1,
+    title: "T",
+    layers: [
+      {
+        id: "l",
+        label: "L",
+        nodes: scene.nodes.map((n) => ({ id: n.id, label: n.id, kind: "service", size: "m" })),
+      },
+    ],
+    edges: scene.edges.map((e) => ({ id: e.id, from: e.from, to: e.to, kind: "call" })),
+  };
+}
+
+export function scene(nodes: SceneNode[], edges: SceneEdge[] = []): Scene {
+  return {
+    width: 600,
+    height: 400,
+    title: text("title", "T", 16, 16),
+    layers: [],
+    nodes,
+    edges,
+  };
+}
+
+export function run(s: Scene, measurer: Measurer = m): Defect[] {
+  return check(diagramOf(s), s, measurer);
+}
+export const codes = (d: Defect[]): DefectCode[] => d.map((x) => x.code);
