@@ -28,7 +28,6 @@ function src/layout/seat/note.ts 136
 function src/model/apply/group.ts 111
 function src/model/diff/context.ts 197
 function src/model/issues.ts 103
-function src/text/measurer.ts 128
 numbers src/check/composition.ts 1
 numbers src/check/drawing.ts 2
 numbers src/check/index.ts 2
@@ -71,7 +70,6 @@ numbers src/model/objects/style.ts 6
 numbers src/render/edge.ts 8
 numbers src/render/group.ts 4
 numbers src/render/mark.ts 17
-numbers src/text/measurer.ts 4
 numbers src/theme/shapes/cylinder.ts 2
 numbers src/theme/shapes/draw.ts 2
 numbers src/theme/shapes/ring.ts 1
