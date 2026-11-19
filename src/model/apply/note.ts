@@ -5,10 +5,12 @@ import type { Diagram } from "../objects/diagram.ts";
 import type { LabelAlign } from "../objects/label.ts";
 import type { Note } from "../objects/note.ts";
 import { noteTargets } from "../objects/note.ts";
-import { badValue, missingField, type Run, type State, touch } from "./shared.ts";
+import type { OpOf } from "../ops.ts";
+import { badValue, firstRefusal, missingField, type Run, type State, touch } from "./shared.ts";
 
 // --- Notes (specs/decisions, "Notes as callouts or footnotes"): a note is named by its target, which has one at most. ---
 
+/** The refusal of a note the diagram does not hold, with the targets nearest to it. */
 function unknownNote(d: Diagram, on: string, i: number): OpError {
   return {
     code: "unknown-note",
@@ -24,14 +26,14 @@ function unknownNote(d: Diagram, on: string, i: number): OpError {
   };
 }
 
+/** A note's words, and whether it is drawn as a footnote rather than a card. */
+interface NoteWords {
+  text: string;
+  footnote: boolean;
+}
+
 /** Puts a note on its target, or replaces the one there; a card keeps how its text lines up. */
-export function setNote(
-  s: State,
-  on: string,
-  text: string,
-  footnote: boolean,
-  i: number,
-): OpError[] {
+function setNote(s: State, on: string, words: NoteWords, i: number): OpError[] {
   const d = s.d;
   const targets = noteTargets(d);
   if (!targets.includes(on)) {
@@ -47,10 +49,10 @@ export function setNote(
   }
   const notes = d.notes ?? [];
   const at = notes.findIndex((x) => x.on === on);
-  const x: Note = { on, text };
-  if (footnote) x.footnote = true;
+  const x: Note = { on, text: words.text };
+  if (words.footnote) x.footnote = true;
   const stated = notes[at]?.labelAlign;
-  if (stated !== undefined && !footnote) x.labelAlign = stated;
+  if (stated !== undefined && !words.footnote) x.labelAlign = stated;
   if (at >= 0) notes[at] = x;
   else notes.push(x);
   d.notes = notes;
@@ -58,7 +60,8 @@ export function setNote(
   return [];
 }
 
-export function alignNote(s: State, on: string, align: LabelAlign, i: number): OpError[] {
+/** How a card's text lines up; a footnote takes none. */
+function alignNote(s: State, on: string, align: LabelAlign, i: number): OpError[] {
   const x = s.d.notes?.find((y) => y.on === on);
   if (x === undefined) return [unknownNote(s.d, on, i)];
   if (x.footnote === true) return [badValue("id", on, ["a note drawn as a card"], i)];
@@ -68,6 +71,7 @@ export function alignNote(s: State, on: string, align: LabelAlign, i: number): O
   return [];
 }
 
+/** Removes the note on a target, and the list of notes when it empties. */
 export function removeNote(s: State, on: string, i: number): OpError[] {
   const notes = s.d.notes ?? [];
   const at = notes.findIndex((x) => x.on === on);
@@ -79,25 +83,33 @@ export function removeNote(s: State, on: string, i: number): OpError[] {
   return [];
 }
 
+/** Sets the note on each target `note --set` names: its words, whether it is a footnote, and how a card lines up. */
 export const noteSet: Run<"note.set"> = (s, op, i) => {
   for (const on of op.ids) {
-    const n = s.d.notes?.find((x) => x.on === on);
-    const foot = op.footnote === undefined ? undefined : op.footnote === "on";
-    if (
-      n === undefined ||
-      op.text !== undefined ||
-      (foot !== undefined && foot !== (n.footnote === true))
-    ) {
-      const text = op.text ?? n?.text;
-      if (text === undefined) return [missingField("text", i)];
-      const errors = setNote(s, on, text, foot ?? n?.footnote === true, i);
-      if (errors.length > 0) return errors;
-    }
-    if (op.align !== undefined) {
-      const align = (op.align === RESET ? "left" : op.align) as LabelAlign;
-      const errors = alignNote(s, on, align, i);
-      if (errors.length > 0) return errors;
-    }
+    const errors = firstRefusal([
+      () => noteWords(s, op, on, i),
+      () => {
+        if (op.align === undefined) return [];
+        return alignNote(s, on, (op.align === RESET ? "left" : op.align) as LabelAlign, i);
+      },
+    ]);
+    if (errors.length > 0) return errors;
   }
   return [];
 };
+
+/** Puts the note on `on` again when it is new, its text changes or it turns between a card and a footnote. */
+function noteWords(s: State, op: OpOf<"note.set">, on: string, i: number): OpError[] {
+  const n = s.d.notes?.find((x) => x.on === on);
+  const foot = op.footnote === undefined ? undefined : op.footnote === "on";
+  const was = n?.footnote === true;
+  if (n !== undefined && !rewrites(n, op.text, foot)) return [];
+  const text = op.text ?? n?.text;
+  if (text === undefined) return [missingField("text", i)];
+  return setNote(s, on, { text, footnote: foot ?? was }, i);
+}
+
+/** Whether an operation changes a note that exists: a new text, or a turn between a card and a footnote. */
+function rewrites(n: Note, text: string | undefined, foot: boolean | undefined): boolean {
+  return text !== undefined || (foot !== undefined && foot !== (n.footnote === true));
+}
