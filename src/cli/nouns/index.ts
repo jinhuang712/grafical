@@ -121,7 +121,7 @@ export function addNouns(program: Command, write: Write, json: (c: Command) => C
         if (given === undefined || given === false) continue;
         raw[f] = f === "nodes" ? split(given as string) : given;
       }
-      await write(file, raw, opts, op === "diagram.set" && !existsSync(file));
+      await write(file, raw, opts, op === "diagram.set" && !existsSync(file) ? "create" : "change");
     });
   }
 }

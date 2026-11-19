@@ -3,12 +3,16 @@
 
 import { OWN_KEYS, type OwnSort } from "../../model/objects/style.ts";
 
+/** A command's options, by name. */
 export type Opts = Record<string, unknown>;
+/** Whether a write makes a new file, as diagram set does with no file yet, or changes the file there is. */
+export type WriteMode = "create" | "change";
+/** Runs an operation built from a command's flags through the shared write path. */
 export type Write = (
   file: string,
   raw: Record<string, unknown>,
   opts: Opts,
-  create?: boolean,
+  mode?: WriteMode,
 ) => Promise<void>;
 
 /** An option: its flag with its value, and what it says. */

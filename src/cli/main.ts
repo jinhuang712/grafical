@@ -2,96 +2,28 @@
 // The grafical command line (DESIGNS.md, "The command line comes first, and it holds all an agent needs"). Exit codes: 0 success, 1 an
 // operation error or a defect, 2 a usage error.
 
-import { existsSync } from "node:fs";
-import { basename, dirname, join } from "node:path";
 import { Command, CommanderError } from "commander";
-import { drawing, drawingText, warningsOf } from "../check/drawing.ts";
-import type { Facts, UsageCode } from "../errors.ts";
-import { USAGE_CODES } from "../errors.ts";
-import { layout } from "../layout/index.ts";
-import { diffDiagrams } from "../model/diff/index.ts";
-import { parseOp } from "../model/ops.ts";
+import { USAGE_CODES, type UsageCode } from "../errors.ts";
 import { closest, editDistance } from "../model/suggest.ts";
-import { record } from "../records.ts";
-import { renderPng, renderSvg } from "../render/index.ts";
-import { createMeasurer } from "../text/index.ts";
-import { THEMES } from "../theme/themes.ts";
-import { type Answer, answerJson, answerText, exitOf } from "./answer.ts";
-import { atRevision, commandLines, opCommands } from "./diff.ts";
-import { GUIDES, guideList, guideNamed } from "./guides.ts";
+import { type Answer, answerJson, answerText } from "./answer.ts";
+import {
+  addCheck,
+  addDiff,
+  addGuide,
+  addLibrary,
+  addRender,
+  addShow,
+  addView,
+  speaker,
+  UsageError,
+  usage,
+} from "./commands.ts";
+import { opCommands } from "./diff.ts";
 import { PAGES, PROGRAM_ABOUT, PROGRAM_AFTER } from "./help.ts";
 import { addNouns } from "./nouns/index.ts";
-import {
-  blocks,
-  failure,
-  fileErrors,
-  inspect,
-  isReport,
-  loadDiagram,
-  type Report,
-  refused,
-  runWrite,
-  tryWrite,
-  writeAtomic,
-} from "./pipeline.ts";
-import { type Block, kindsOf, usageBlock } from "./problems.ts";
-import { showDiagram, showObject } from "./show.ts";
-import { commandLine, type Origin } from "./source.ts";
+import { type Block, usageBlock } from "./problems.ts";
+import { commandLine } from "./source.ts";
 import { inward, learn, SURFACE_HELP, surfaceName } from "./surface.ts";
-import { openWindow, startViewer, windowSize } from "./view.ts";
-
-type Opts = Record<string, unknown>;
-
-/** The words of the command line, after `grafical`, as main() was given them. */
-let typed: readonly string[] = process.argv.slice(2);
-
-/** A single command's origin: the command line as typed. */
-const asTyped = (): Origin => ({ command: commandLine(typed) });
-
-/** The answer, each problem with a source: the command line where nothing else caused it. */
-function own(a: Answer): Answer {
-  if (a.problems === undefined) return a;
-  const command = commandLine(typed);
-  return {
-    ...a,
-    problems: a.problems.map((b) => (b.source !== undefined ? b : { ...b, source: command })),
-  };
-}
-
-/** Prints the answer, as text or as JSON, and sets the exit code. */
-function say(a: Answer, json: boolean) {
-  const mine = own(a);
-  process.stdout.write(json ? `${JSON.stringify(answerJson(mine))}\n` : answerText(mine));
-  process.exitCode = exitOf(mine);
-}
-
-/** A read's refusal: the file cannot be had or read. */
-function sayRefused(r: Report, json: boolean) {
-  say(refused(r), json);
-}
-
-/**
- * Runs an operation built from flags through the shared write path. With --try (FEATURES.md, "Trying a change") it
- * writes nothing, and a command it would refuse is refused as the write would refuse it.
- */
-async function write(file: string, raw: Record<string, unknown>, opts: Opts, create = false) {
-  const json = opts.json === true;
-  const op = parseOp(raw, 0);
-  if (Array.isArray(op)) {
-    sayRefused(failure(op), json);
-    return;
-  }
-  if (opts.try === true) {
-    say(await tryWrite(file, op, asTyped()), json);
-    return;
-  }
-  say(await runWrite(file, op, asTyped(), create), json);
-}
-
-function renderName(file: string): string {
-  const base = basename(file).replace(/\.grafical$/, "");
-  return join(dirname(file), base);
-}
 
 /** A page's paragraph as the agent reads it: one line a paragraph, so that the help wraps it at 80 columns as it prints it. */
 const paragraph = (text: string) => text.replace(/(\S)\n(?=\S)/g, "$1 ");
@@ -110,8 +42,14 @@ function attachHelp(parent: Command, path: string[] = []): void {
   }
 }
 
-/** The command line, every command and its help; the tests read it too. */
-export function build(): Command {
+/** Help prints this many columns wide on every terminal, so that it is the same text for every agent. */
+const HELP_WIDTH = 80;
+
+/**
+ * The command line, every command and its help; the tests read it too. `typed` is the command line as typed, after
+ * `grafical`, which each problem names as its source where nothing else caused it.
+ */
+export function build(typed: readonly string[] = process.argv.slice(2)): Command {
   const program = new Command("grafical").configureHelp(SURFACE_HELP);
   program
     .exitOverride()
@@ -119,8 +57,8 @@ export function build(): Command {
       writeOut: (s) => process.stdout.write(s),
       writeErr: (s) => process.stderr.write(s),
       // The same help on every terminal, so that it is the same text for every agent.
-      getOutHelpWidth: () => 80,
-      getErrHelpWidth: () => 80,
+      getOutHelpWidth: () => HELP_WIDTH,
+      getErrHelpWidth: () => HELP_WIDTH,
       // The parser's sentence is replaced by a record in main().
       outputError: () => {},
     })
@@ -128,216 +66,15 @@ export function build(): Command {
     .addHelpText("after", PROGRAM_AFTER.trimEnd());
 
   const json = (c: Command): Command => c.option("--json", "print the report as JSON");
-
-  addNouns(program, write, json);
-
-  json(
-    program
-      .command("show")
-      .description("print a compact view of a diagram, or one object and what refers to it")
-      .argument("<file>")
-      .argument("[id]", "an object: its facts and what refers to it")
-      .option("--drawn", "how it is drawn: each node, edge and group, as facts and counts"),
-  ).action(async (file: string, id: string | undefined, opts: Opts) => {
-    const json = opts.json === true;
-    const d = loadDiagram(file);
-    const lines = (text: string) => text.replace(/\n$/, "").split("\n");
-    if (isReport(d)) {
-      sayRefused(d, json);
-    } else if (id !== undefined) {
-      const text = showObject(d, id);
-      if (text === undefined) throw usage("unknown-command", { found: id });
-      say({ outcome: "OK", body: { name: "object", lines: lines(text), json: lines(text) } }, json);
-    } else if (opts.drawn === true) {
-      const dr = drawing(d, layout(d, await createMeasurer()));
-      // The composition is what the warnings are read from, not a fact of the drawing.
-      const data = JSON.parse(JSON.stringify(dr, (k, v) => (k === "composition" ? undefined : v)));
-      say(
-        { outcome: "OK", body: { name: "drawing", lines: lines(drawingText(dr)), json: data } },
-        json,
-      );
-    } else {
-      say(
-        { outcome: "OK", body: { name: "diagram", lines: lines(showDiagram(d)), json: d } },
-        json,
-      );
-    }
-  });
-
-  json(
-    program
-      .command("diff")
-      .description("changes since a revision, as command lines")
-      .argument("<file>")
-      .argument("[rev]", "a git revision", "HEAD"),
-  ).action((file: string, rev: string, opts: Opts) => {
-    const now = loadDiagram(file);
-    if (isReport(now)) {
-      sayRefused(now, opts.json === true);
-      return;
-    }
-    const was = atRevision(file, rev);
-    if (was !== null && isReport(was)) {
-      sayRefused(was, opts.json === true);
-      return;
-    }
-    const lines = commandLines(diffDiagrams(was, now), file, program);
-    if (opts.json === true) {
-      process.stdout.write(`${JSON.stringify({ outcome: "OK", commands: lines })}\n`);
-    } else {
-      process.stdout.write(lines.length > 0 ? `${lines.join("\n")}\n` : "# no changes\n");
-    }
-  });
-
-  json(
-    program
-      .command("check")
-      .description("the defects you can fix, the warnings, and the counts")
-      .argument("<file>")
-      .option("--all", "also report engine-owned defects, which are engine bugs"),
-  ).action(async (file: string, opts: Opts) => {
-    const json = opts.json === true;
-    const d = loadDiagram(file);
-    if (isReport(d)) {
-      sayRefused(d, json);
-      return;
-    }
-    const wrong = fileErrors(d);
-    if (wrong !== undefined) {
-      sayRefused(wrong, json);
-      return;
-    }
-    const m = await createMeasurer();
-    const defects = inspect(d, m, opts.all === true);
-    const dr = drawing(d, layout(d, m));
-    // A file with a defect is refused, as every write to it would be; its warnings and counts are still said.
-    const report: Report = {
-      ok: defects.length === 0,
-      errors: [],
-      defects,
-      warnings: warningsOf(dr, d),
-      kinds: kindsOf(d),
-    };
-    say(
-      { outcome: report.ok ? "OK" : "REFUSED", counts: dr.counts, problems: blocks(report) },
-      json,
-    );
-  });
-
-  json(
-    program
-      .command("render")
-      .description("write SVG and PNG")
-      .argument("<file>")
-      .option("--svg [out]", "write only the SVG: to <out>, or beside the file")
-      .option("--png [out]", "write only the PNG: to <out>, or beside the file")
-      .option("--scale <n>", "PNG scale, 1 to 4", "2"),
-  ).action(async (file: string, opts: Opts) => {
-    const scale = Number(opts.scale);
-    if (!Number.isFinite(scale) || scale < 1 || scale > 4) {
-      throw usage("bad-scale", { field: "--scale", found: String(opts.scale) }, { min: 1, max: 4 });
-    }
-    const json = opts.json === true;
-    const d = loadDiagram(file);
-    if (isReport(d)) {
-      sayRefused(d, json);
-      return;
-    }
-    const m = await createMeasurer();
-    const scene = layout(d, m);
-    const defects = inspect(d, m);
-    // A picture that would draw wrong is not drawn: a refused render writes nothing.
-    if (defects.length > 0) {
-      sayRefused({ ok: false, errors: [], defects, kinds: kindsOf(d) }, json);
-      return;
-    }
-    const both = opts.svg === undefined && opts.png === undefined;
-    const files: string[] = [];
-    const svg = renderSvg(scene);
-    if (both || opts.svg !== undefined) {
-      const out = typeof opts.svg === "string" ? opts.svg : `${renderName(file)}.svg`;
-      writeAtomic(out, svg);
-      files.push(out);
-    }
-    if (both || opts.png !== undefined) {
-      const out = typeof opts.png === "string" ? opts.png : `${renderName(file)}.png`;
-      writeAtomic(out, renderPng(svg, scale));
-      files.push(out);
-    }
-    const dr = drawing(d, scene);
-    const report: Report = { ok: true, errors: [], defects: [], warnings: warningsOf(dr, d) };
-    say({ outcome: "OK", files, counts: dr.counts, problems: blocks(report) }, json);
-  });
-
-  program
-    .command("view")
-    .description("a live window, redrawn on every change")
-    .argument("<file>")
-    .option("--port <n>", "the local port to serve on; default: a free one")
-    .option("--no-open", "print the address instead of opening a window")
-    .action(async (file: string, opts: Opts) => {
-      const port = Number(opts.port ?? 0);
-      if (!Number.isInteger(port) || port < 0 || port > 65535) {
-        throw usage(
-          "bad-port",
-          { field: "--port", found: String(opts.port) },
-          { min: 0, max: 65535 },
-        );
-      }
-      // The file need not exist yet: the window can open before the agent starts drawing.
-      if (!existsSync(dirname(file))) {
-        throw usage("no-folder", { field: "file", found: dirname(file) });
-      }
-      const viewer = await startViewer(file, port);
-      say(
-        { outcome: "OK", body: { name: "address", lines: [viewer.url], json: viewer.url } },
-        false,
-      );
-      if (opts.open !== false) openWindow(viewer.url, windowSize(viewer.size()));
-      await new Promise<void>((resolve) => {
-        process.once("SIGINT", resolve);
-        process.once("SIGTERM", resolve);
-      });
-      await viewer.close();
-    });
-
-  // Best practice apart from the help, for an agent that wants it (specs/decisions, "Help for the tool, guides for best
-  // practice").
-  program
-    .command("guide")
-    .description("how common kinds of diagram are usually drawn, if you want it")
-    .argument("[name]", "a guide; without one, the list of them")
-    .action((name: string | undefined) => {
-      if (name === undefined) {
-        process.stdout.write(`${guideList()}\n`);
-        return;
-      }
-      const guide = guideNamed(name);
-      if (guide === undefined) {
-        throw usage(
-          "unknown-guide",
-          { found: name },
-          { likely: closest(name, Object.keys(GUIDES), 2) },
-        );
-      }
-      process.stdout.write(`${guide.text}\n`);
-    });
-
-  program
-    .command("library")
-    .description(
-      "the built-in stylesheets a diagram may name, or those whose name or look holds a word",
-    )
-    .argument("[word]", "a word to search for")
-    .action((word: string | undefined) => {
-      const w = word?.toLowerCase();
-      const found = Object.values(THEMES).filter(
-        (t) => w === undefined || `${t.name} ${t.about ?? ""}`.toLowerCase().includes(w),
-      );
-      const lines = found.map((t) => record("stylesheet", { name: t.name, about: t.about ?? "-" }));
-      const data = found.map((t) => ({ name: t.name, about: t.about ?? "-" }));
-      say({ outcome: "OK", body: { name: "stylesheets", lines, json: data } }, false);
-    });
+  const io = speaker(typed);
+  addNouns(program, io.write, json);
+  addShow(program, json, io);
+  addDiff(program, json, io);
+  addCheck(program, json, io);
+  addRender(program, json, io);
+  addView(program, io);
+  addGuide(program);
+  addLibrary(program, io);
 
   // Every command that writes may be tried first: with --try it writes nothing and prints the counts before and after.
   for (const [, c] of opCommands(program)) {
@@ -351,19 +88,6 @@ export function build(): Command {
   // takes one word and prints the entry page for a wrong one.
   for (const c of [program, ...program.commands]) c.helpCommand(false);
   return program;
-}
-
-/** A command line grafical cannot read: exit 2, with its block in place of anything else. */
-class UsageError extends CommanderError {
-  readonly problem: Block;
-  constructor(problem: Block) {
-    super(2, "grafical.usage", problem.code);
-    this.problem = problem;
-  }
-}
-
-function usage(code: UsageCode, given: { field?: string; found?: string }, facts?: Facts) {
-  return new UsageError(usageBlock(code, given, facts));
 }
 
 /**
@@ -397,36 +121,39 @@ function parserError(err: CommanderError, program: Command, args: string[]): Blo
     .slice("commander.".length)
     .replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`) as UsageCode;
   const quoted = /'([^']*)'/.exec(err.message)?.[1];
+  const said = quoted ?? "";
   switch (code) {
     case "missing-argument":
-      return usageBlock(code, { field: quoted ?? "" });
+      return usageBlock(code, { field: said });
     case "option-missing-argument":
     case "missing-mandatory-option-value":
       return usageBlock(code, {
-        field: (quoted ?? "").split(/[\s,]+/).find((w) => w.startsWith("--")) ?? quoted ?? "",
+        field: said.split(/[\s,]+/).find((w) => w.startsWith("--")) ?? said,
       });
-    case "excess-arguments": {
-      const [command] = follow(
-        program,
-        args.filter((a) => !a.startsWith("-")),
-      );
-      const m = /Expected (\d+) arguments? but got \d+: (.*)\.$/.exec(err.message);
-      const extra = m === null ? [] : (m[2] ?? "").split(", ").slice(Number(m[1]));
-      return usageBlock(code, { found: extra }, { takes: takes(command) });
-    }
-    case "unknown-option": {
-      const likely = /Did you mean (\S+?)\?/.exec(err.message)?.[1];
-      return usageBlock(
-        code,
-        { found: quoted ?? "" },
-        likely === undefined ? {} : { likely: [likely] },
-      );
-    }
+    case "excess-arguments":
+      return excessBlock(err, program, args);
+    case "unknown-option":
+      return unknownOptionBlock(err, said);
     default:
-      return usageBlock(USAGE_CODES.includes(code) ? code : "unknown-command", {
-        found: quoted ?? "",
-      });
+      return usageBlock(USAGE_CODES.includes(code) ? code : "unknown-command", { found: said });
   }
+}
+
+/** Extra arguments, as what was found, with the arguments the command takes. */
+function excessBlock(err: CommanderError, program: Command, args: string[]): Block {
+  const [command] = follow(
+    program,
+    args.filter((a) => !a.startsWith("-")),
+  );
+  const m = /Expected (\d+) arguments? but got \d+: (.*)\.$/.exec(err.message);
+  const extra = m === null ? [] : (m[2] ?? "").split(", ").slice(Number(m[1]));
+  return usageBlock("excess-arguments", { found: extra }, { takes: takes(command) });
+}
+
+/** An option the command lacks, with the one the parser thinks was meant. */
+function unknownOptionBlock(err: CommanderError, found: string): Block {
+  const likely = /Did you mean (\S+?)\?/.exec(err.message)?.[1];
+  return usageBlock("unknown-option", { found }, likely === undefined ? {} : { likely: [likely] });
 }
 
 /** The commands the words name below a command, as far as they name one, and the last of them. */
@@ -441,6 +168,9 @@ function follow(from: Command, words: string[]): [Command, string[]] {
   }
   return [at, path];
 }
+
+/** A word is a likely misspelling of a name it is at most one edit in this many letters away from, and one edit at least. */
+const LETTERS_PER_EDIT = 3;
 
 /**
  * A word where a command belongs that names none, as a block that gives the word it most likely means as a value
@@ -466,7 +196,10 @@ export function wrongCommand(program: Command, args: string[]): Block | undefine
       at.commands.map((c) => c.name()),
       1,
     );
-    if (near !== undefined && editDistance(word, near) <= Math.max(1, Math.floor(word.length / 3)))
+    if (
+      near !== undefined &&
+      editDistance(word, near) <= Math.max(1, Math.floor(word.length / LETTERS_PER_EDIT))
+    )
       likely = near;
   }
   return usageBlock(
@@ -476,9 +209,10 @@ export function wrongCommand(program: Command, args: string[]): Block | undefine
   );
 }
 
+/** Runs the command line: a usage error is said as a block with exit 2, and help exits 0. */
 async function main(argv: string[]) {
-  typed = argv.slice(2);
-  const program = build();
+  const typed = argv.slice(2);
+  const program = build(typed);
   try {
     const words = inward(typed);
     if (!Array.isArray(words)) {
@@ -490,26 +224,25 @@ async function main(argv: string[]) {
     if (wrong !== undefined) throw new UsageError(wrong);
     await program.parseAsync(words, { from: "user" });
   } catch (err) {
-    if (err instanceof CommanderError) {
-      if (err.code === "commander.helpDisplayed" || err.code === "commander.version") {
-        process.exitCode = 0;
-        return;
-      }
-      // A usage error is a block too (specs/decisions, "Refusals say what happened and which commands can change it"),
-      // in place of commander's sentence.
-      const words = argv.slice(2);
-      const source = commandLine(words);
-      const inner = inward(words);
-      if (err instanceof UsageError) sayUsage({ ...err.problem, source }, words);
-      else if (err.code.startsWith("commander.") && err.code !== "commander.help") {
-        const read = Array.isArray(inner) ? inner : words;
-        sayUsage({ ...parserError(err, program, read), source }, words);
-      }
-      process.exitCode = 2;
-      return;
-    }
-    throw err;
+    if (!(err instanceof CommanderError)) throw err;
+    process.exitCode = commanderExit(err, program, typed);
   }
+}
+
+/**
+ * Says what commander stopped on and gives the exit code: 0 for help, else 2, with a usage error as a block
+ * (specs/decisions, "Refusals say what happened and which commands can change it") in place of commander's sentence.
+ */
+function commanderExit(err: CommanderError, program: Command, words: readonly string[]): number {
+  if (err.code === "commander.helpDisplayed" || err.code === "commander.version") return 0;
+  const source = commandLine(words);
+  if (err instanceof UsageError) sayUsage({ ...err.problem, source }, words);
+  else if (err.code.startsWith("commander.") && err.code !== "commander.help") {
+    const inner = inward([...words]);
+    const read = Array.isArray(inner) ? inner : [...words];
+    sayUsage({ ...parserError(err, program, read), source }, words);
+  }
+  return 2;
 }
 
 // Run only as the command, not when a test imports the command line to read it.

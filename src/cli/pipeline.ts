@@ -150,13 +150,13 @@ export function fileErrors(d: Diagram): Report | undefined {
 }
 
 /**
- * Lays out and checks a diagram as it is in its file, so that each defect is already in the file. Without `all`,
+ * Lays out and checks a diagram as it is in its file, so that each defect is already in the file. With `agent`,
  * only the defects the agent can fix: engine-owned ones are the engine's to avoid, and only `check --all` reports
  * them (specs/decisions, "Defects owned by who can fix them").
  */
-export function inspect(d: Diagram, m: Measurer, all = false): Defect[] {
+export function inspect(d: Diagram, m: Measurer, owners: "agent" | "all" = "agent"): Defect[] {
   const defects = check(d, layout(d, m), m).map((x) => ({ ...x, source: IN_FILE }));
-  return all ? defects : defects.filter((x) => x.owner === "agent");
+  return owners === "all" ? defects : defects.filter((x) => x.owner === "agent");
 }
 
 /** A change grafical would accept: the diagram before and after it, and the picture after it. */
