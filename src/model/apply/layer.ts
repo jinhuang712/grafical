@@ -11,91 +11,91 @@ import { conflicting, givenPlaces, type Place, placed, placeOf } from "./place.t
 import {
   dupError,
   elsewhere,
+  firstRefusal,
   holds,
   missingField,
-  orNone,
+  optional,
   type Run,
   type State,
   touch,
 } from "./shared.ts";
 import { ownOf, styleOf } from "./style.ts";
 
+/** Sets each layer `layer --set` names, and adds the ones that do not exist yet. */
 export const layerSet: Run<"layer.set"> = (s, op, i) => {
-  const d = s.d;
   for (const [k, id] of op.ids.entries()) {
     const where = placeOf(op, k, op.ids);
-    const was = d.layers.find((l) => l.id === id);
-    if (was === undefined) {
-      const errors = addLayer(
-        s,
-        id,
-        op.label === undefined ? undefined : orNone(op.label),
-        where,
-        i,
-      );
-      if (errors.length > 0) return errors;
-    } else {
-      if (placed(op) && !holds(s, (x) => moveLayer(x, id, where, i))) {
-        return [elsewhere(id, "layer", i)];
-      }
-      if (op.label !== undefined) {
-        if (op.label === RESET) {
-          delete was.label;
-          delete was.labelAt;
-        } else was.label = op.label;
-        touch(s, id);
-      }
-    }
-    const layer = d.layers.find((l) => l.id === id) as Layer;
-    if (op.look !== undefined) {
-      if (op.look === RESET) delete layer.look;
-      else layer.look = op.look as LayerLook;
-      touch(s, id);
-    }
-    if (op.lane !== undefined) {
-      const errors = laneOf(s, id, op.lane, was?.lane, i);
-      if (errors.length > 0) return errors;
-    }
-    if (op.style !== undefined) {
-      const errors = styleOf(s, layer, id, op.style, i);
-      if (errors.length > 0) return errors;
-    }
-    ownOf(s, "layer", layer, id, op);
+    const was = s.d.layers.find((l) => l.id === id);
+    const errors = firstRefusal([
+      () =>
+        was === undefined
+          ? addLayer(s, { id, label: optional(op.label), place: where }, i)
+          : changeLayer(s, op, { was, where }, i),
+      () => layerLooks(s, op, { id, lane: was?.lane }, i),
+    ]);
+    if (errors.length > 0) return errors;
   }
   return [];
 };
 
-export function addLayer(
+/** Refuses a place on `set` that a layer that exists does not hold, then sets its label, or none with `-`. */
+function changeLayer(
   s: State,
-  id: string,
-  label: string | undefined,
-  place: Place,
+  op: OpOf<"layer.set">,
+  at: { was: Layer; where: Place },
+  i: number,
+): OpError[] {
+  const { was, where } = at;
+  if (placed(op) && !holds(s, (x) => moveLayer(x, was.id, where, i))) {
+    return [elsewhere(was.id, "layer", i)];
+  }
+  if (op.label === undefined) return [];
+  if (op.label === RESET) {
+    delete was.label;
+    delete was.labelAt;
+  } else was.label = op.label;
+  touch(s, was.id);
+  return [];
+}
+
+/** The look, lane, style and own attributes `layer --set` gives a layer; `lane` is the lane it had. */
+function layerLooks(
+  s: State,
+  op: OpOf<"layer.set">,
+  at: { id: string; lane: string | undefined },
+  i: number,
+): OpError[] {
+  const { id } = at;
+  const layer = s.d.layers.find((l) => l.id === id) as Layer;
+  if (op.look !== undefined) {
+    if (op.look === RESET) delete layer.look;
+    else layer.look = op.look as LayerLook;
+    touch(s, id);
+  }
+  return firstRefusal([
+    () => (op.lane === undefined ? [] : laneOf(s, id, op.lane, at.lane, i)),
+    () => (op.style === undefined ? [] : styleOf(s, layer, id, op.style, i)),
+    () => {
+      ownOf(s, "layer", layer, id, op);
+      return [];
+    },
+  ]);
+}
+
+/** Adds a layer with its label at the place given, or last when the place names none. */
+function addLayer(
+  s: State,
+  n: { id: string; label: string | undefined; place: Place },
   i: number,
 ): OpError[] {
   const d = s.d;
+  const { id, label } = n;
   const errors: OpError[] = [];
   const dup = dupError(d, id, i);
   if (dup) errors.push(dup);
-  // A layer goes first, before another, after one, or last when the place names none.
-  const before = place.first === true ? d.layers[0]?.id : place.before;
-  const after = place.after;
-  if (before !== undefined && after !== undefined) {
-    errors.push({
-      code: "conflicting-position",
-      index: i,
-      field: "before,after",
-      found: "before,after",
-      facts: { max: 1 },
-    });
-  }
-  let at = d.layers.length;
-  const ref = before ?? after;
-  if (ref !== undefined && !(before !== undefined && after !== undefined)) {
-    const idx = d.layers.findIndex((l) => l.id === ref);
-    if (idx < 0) errors.push(unknownLayer(d, ref, i, before !== undefined ? "before" : "after"));
-    else at = before !== undefined ? idx : idx + 1;
-  }
-  if (errors.length > 0) return errors;
+  const at = newLayerAt(d, n.place, i);
+  if (typeof at !== "number") errors.push(at);
+  if (typeof at !== "number" || errors.length > 0) return errors;
   const layer: Layer = { id, ...(label === undefined ? {} : { label }), nodes: [] };
   // A layer added inside a layer lane's span joins the lane, so that the lane stays whole.
   const above = d.layers[at - 1]?.lane;
@@ -105,36 +105,60 @@ export function addLayer(
   return [];
 }
 
+/** Where a new layer goes: first, before another, after one, or last when the place names none. */
+function newLayerAt(d: Diagram, place: Place, i: number): number | OpError {
+  const before = place.first === true ? d.layers[0]?.id : place.before;
+  const after = place.after;
+  if (before !== undefined && after !== undefined) {
+    return {
+      code: "conflicting-position",
+      index: i,
+      field: "before,after",
+      found: "before,after",
+      facts: { max: 1 },
+    };
+  }
+  const ref = before ?? after;
+  if (ref === undefined) return d.layers.length;
+  const idx = d.layers.findIndex((l) => l.id === ref);
+  if (idx < 0) return unknownLayer(d, ref, i, before !== undefined ? "before" : "after");
+  return before !== undefined ? idx : idx + 1;
+}
+
+/** Moves a layer to the place given: first, last, or before or after another. */
 export function moveLayer(s: State, id: string, place: Place, i: number): OpError[] {
   const d = s.d;
   const from = d.layers.findIndex((l) => l.id === id);
   if (from < 0) return [unknownLayer(d, id, i, "id")];
   const set = givenPlaces(place);
-  if (set.length !== 1) {
-    if (set.length > 1) return [conflicting(i, set)];
-    return [missingField("first,last,before,after", i)];
-  }
+  if (set.length > 1) return [conflicting(i, set)];
+  if (set.length === 0) return [missingField("first,last,before,after", i)];
   const [layer] = d.layers.splice(from, 1) as [Layer];
-  let at = place.first === true ? 0 : d.layers.length;
-  const ref = place.before ?? place.after;
-  if (ref !== undefined) {
-    const field = place.before !== undefined ? "before" : "after";
-    if (ref === id) {
-      d.layers.splice(from, 0, layer);
-      return [{ code: "bad-reference", index: i, field, found: ref, facts: { layer: id } }];
-    }
-    const k = d.layers.findIndex((l) => l.id === ref);
-    if (k < 0) {
-      d.layers.splice(from, 0, layer);
-      return [unknownLayer(d, ref, i, field)];
-    }
-    at = place.before !== undefined ? k : k + 1;
+  // The place is looked for among the other layers; a refused one puts the layer back where it was.
+  const at = movedLayerAt(d, id, place, i);
+  if (typeof at !== "number") {
+    d.layers.splice(from, 0, layer);
+    return [at];
   }
   d.layers.splice(at, 0, layer);
   touch(s, id);
   return [];
 }
 
+/** Where a moved layer goes among the others: first, last, or before or after another than itself. */
+function movedLayerAt(d: Diagram, id: string, place: Place, i: number): number | OpError {
+  const ref = place.before ?? place.after;
+  if (ref === undefined) return place.first === true ? 0 : d.layers.length;
+  const field = place.before !== undefined ? "before" : "after";
+  if (ref === id) {
+    return { code: "bad-reference", index: i, field, found: ref, facts: { layer: id } };
+  }
+  const k = d.layers.findIndex((l) => l.id === ref);
+  if (k < 0) return unknownLayer(d, ref, i, field);
+  return place.before !== undefined ? k : k + 1;
+}
+
+/** Removes a layer that holds no node and no text, and the edges that end at it. */
 export function removeLayer(s: State, id: string, i: number): OpError[] {
   const d = s.d;
   const k = d.layers.findIndex((l) => l.id === id);
