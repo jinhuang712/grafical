@@ -3,26 +3,66 @@ import type { Paint } from "../theme/paint.ts";
 import { num, rectAttrs } from "../theme/shapes/draw.ts";
 import { texts } from "./draw.ts";
 
+/** What a band's box is drawn in. */
+interface BandBox {
+  fill: string;
+  stroke: string;
+  width: number;
+  radius: number;
+}
+
+/** The paint of a layer in the box look, which is a service node's: undefined for any other band. */
+function boxPaint(b: SceneBand, P: Paint) {
+  return b.box === true ? P.node.kinds.service : undefined;
+}
+
+/** The fill, border and corner a band has before any style: the box look's, which is a service node's, or the band paint. */
+function bandPaint(b: SceneBand, P: Paint): BandBox {
+  const box = boxPaint(b, P);
+  if (box)
+    return { fill: box.fill, stroke: box.stroke, width: P.node.strokeWidth, radius: P.node.radius };
+  const bp = P.band;
+  return { fill: bp.fill, stroke: bp.stroke, width: bp.strokeWidth, radius: bp.radius };
+}
+
+/** The fill, border and corner of a band's box: what its styles and the band set, over its paint. */
+function bandBox(b: SceneBand, P: Paint): BandBox {
+  const base = bandPaint(b, P);
+  return {
+    fill: b.look?.fill ?? base.fill,
+    stroke: b.look?.border ?? base.stroke,
+    width: b.look?.borderWidth ?? base.width,
+    radius: base.radius,
+  };
+}
+
+/** The colour of a band's label: its own, or a node's label colour in the box look, or the muted group colour. */
+function bandInk(b: SceneBand, P: Paint): string {
+  return b.look?.color ?? (boxPaint(b, P) ? P.text.nodeLabel : P.text.groupLabelMuted);
+}
+
+/** One band or bar: its box, then its label. */
+function bandShapes(b: SceneBand, P: Paint): string[] {
+  const { fill, stroke, width, radius } = bandBox(b, P);
+  return [
+    `<rect${b.bar === true ? ' class="bar"' : ""} ${rectAttrs(b.rect)} rx="${num(radius)}" fill="${fill}" stroke="${stroke}" stroke-width="${num(width)}"/>`,
+    ...(b.label === undefined ? [] : texts(b.label, bandInk(b, P))),
+  ];
+}
+
 /**
  * A layer in the box look takes a service node's paint and a node's label colour (specs/decisions, "A layer with no node as one bar").
- * A band with nodes lies behind the groups. A bar runs over them, with its name, so that it is whole across the picture
- * and a group's frame shows above and below it (specs/decisions, "A layer with no node as one bar"). What the layer's
- * styles set and what it holds itself lies over either paint (specs/decisions, "An attribute means the same on every
- * object it fits").
+ * A band with nodes lies behind the groups. What the layer's styles set and what it holds itself lies over either paint
+ * (specs/decisions, "An attribute means the same on every object it fits").
  */
-export function drawBands(scene: Scene, P: Paint, bars: boolean): string[] {
-  const bp = P.band;
-  const bandShapes = (b: SceneBand): string[] => {
-    const box = b.box === true ? P.node.kinds.service : undefined;
-    const fill = b.look?.fill ?? box?.fill ?? bp.fill;
-    const stroke = b.look?.border ?? box?.stroke ?? bp.stroke;
-    const width = b.look?.borderWidth ?? (box ? P.node.strokeWidth : bp.strokeWidth);
-    return [
-      `<rect${b.bar === true ? ' class="bar"' : ""} ${rectAttrs(b.rect)} rx="${num(box ? P.node.radius : bp.radius)}" fill="${fill}" stroke="${stroke}" stroke-width="${num(width)}"/>`,
-      ...(b.label === undefined
-        ? []
-        : texts(b.label, b.look?.color ?? (box ? P.text.nodeLabel : P.text.groupLabelMuted))),
-    ];
-  };
-  return (scene.bands ?? []).filter((b) => (b.bar === true) === bars).flatMap(bandShapes);
+export function drawBands(scene: Scene, P: Paint): string[] {
+  return (scene.bands ?? []).filter((b) => b.bar !== true).flatMap((b) => bandShapes(b, P));
+}
+
+/**
+ * A bar runs over the groups, with its name, so that it is whole across the picture and a group's frame shows above
+ * and below it (specs/decisions, "A layer with no node as one bar").
+ */
+export function drawBars(scene: Scene, P: Paint): string[] {
+  return (scene.bands ?? []).filter((b) => b.bar === true).flatMap((b) => bandShapes(b, P));
 }

@@ -15,13 +15,14 @@ import { drawEdges, drawJoins } from "./edge.ts";
 import { drawCaption, drawFrameTop, drawTitles } from "./frame.ts";
 import { drawGroups } from "./group.ts";
 import { drawLanes } from "./lane.ts";
-import { drawBands } from "./layer.ts";
+import { drawBands, drawBars } from "./layer.ts";
 import { legendShapes } from "./legend.ts";
 import { drawNodes } from "./node.ts";
 import { drawNotes } from "./note.ts";
 import { drawTexts } from "./text.ts";
 import { drawWalls } from "./wall.ts";
 
+/** A scene as the text of an SVG: every object drawn in a fixed order, so that the same scene gives the same bytes. */
 export function renderSvg(scene: Scene): string {
   // The scene carries its theme's paint (specs/decisions, "A stylesheet is a .grafical file, and the built-in ones form a library"); a scene without one is the default theme.
   const P = scene.paint ?? PAINT;
@@ -31,9 +32,9 @@ export function renderSvg(scene: Scene): string {
     // Lanes lie behind everything else, and a column's heading is text alone.
     ...drawLanes(scene, P),
     ...drawHeadings(scene, P),
-    ...drawBands(scene, P, false),
+    ...drawBands(scene, P),
     ...drawGroups(scene, P),
-    ...drawBands(scene, P, true),
+    ...drawBars(scene, P),
     ...drawWalls(scene, P),
     ...drawEdges(scene, P, behindAt),
     ...drawSteps(scene, P, behindAt),
