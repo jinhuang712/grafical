@@ -11,7 +11,7 @@ import { type Diagram, parseOp, readDiagram } from "../../src/model/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { BOX } from "../../src/theme/geometry.ts";
 import { DIAMOND } from "../../src/theme/shapes/diamond.ts";
-import { go, refused } from "../fixtures/apply.ts";
+import { expectDiffsReplay, go, refused } from "../fixtures/apply.ts";
 
 const m = await createMeasurer();
 
@@ -215,15 +215,6 @@ describe("the file", () => {
   });
 
   it("diff says them as commands, and the commands give the file again", () => {
-    for (const [before, after] of [
-      [null, full],
-      [BASE, full],
-      [full, BASE],
-    ] as const) {
-      const ops = diffDiagrams(before, after);
-      let d: Diagram | null = before;
-      for (const op of ops) d = go(d, op);
-      expect(writeGrafical(d as Diagram)).toBe(writeGrafical(after));
-    }
+    expectDiffsReplay(BASE, full);
   });
 });

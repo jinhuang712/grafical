@@ -16,7 +16,7 @@ import {
 } from "../../src/model/index.ts";
 import { createStubMeasurer } from "../../src/text/stub.ts";
 import { fail, ok } from "../fixtures/apply.ts";
-import { e, n } from "../fixtures/build.ts";
+import { e, n, twoRows } from "../fixtures/build.ts";
 
 const m = createStubMeasurer();
 
@@ -25,23 +25,11 @@ const codes = (errors: OpError[]) => errors.map((x) => [x.code, x.field]);
 const cols = (d: Diagram) => buildGrid(placeSteps(d).d).col;
 
 /** An API over a worker, a cache and a database. */
-const base: Diagram = {
-  grafical: 1,
-  title: "T",
-  layers: [
-    {
-      id: "top",
-      label: "Top",
-      nodes: [n("web", "Web", "service", "m"), n("api", "API", "service", "m")],
-    },
-    {
-      id: "low",
-      label: "Low",
-      nodes: [n("worker", "Worker", "service", "m"), n("db", "DB", "store", "m")],
-    },
-  ],
-  edges: [e("web", "api", "call"), e("api", "worker", "call"), e("api", "db", "call")],
-};
+const base: Diagram = twoRows(
+  [n("web", "Web", "service", "m"), n("api", "API", "service", "m")],
+  [n("worker", "Worker", "service", "m"), n("db", "DB", "store", "m")],
+  [e("web", "api", "call"), e("api", "worker", "call"), e("api", "db", "call")],
+);
 
 describe('nodes placed by steps (specs/decisions, "Steps from another node")', () => {
   it("are kept in the file, read back, and shown", () => {

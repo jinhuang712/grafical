@@ -5,42 +5,30 @@ import { showDiagram } from "../../src/cli/show.ts";
 import { diffDiagrams } from "../../src/model/diff/index.ts";
 import { type Diagram, readDiagram, writeDiagram } from "../../src/model/index.ts";
 import { fail, applied as ok } from "../fixtures/apply.ts";
-import { e, n } from "../fixtures/build.ts";
+import { e, n, twoRows } from "../fixtures/build.ts";
 
 const layerOf = (d: Diagram, id: string) =>
   d.layers.find((l) => l.id === id)?.nodes.map((x) => x.id);
 
 /** Two layers: web, api and a worker on top; a cache, the db and a queue below. */
-const base: Diagram = {
-  grafical: 1,
-  title: "T",
-  layers: [
-    {
-      id: "top",
-      label: "Top",
-      nodes: [
-        n("web", "Web", "service", "m"),
-        n("api", "API", "service", "m"),
-        n("worker", "Worker", "service", "m"),
-      ],
-    },
-    {
-      id: "low",
-      label: "Low",
-      nodes: [
-        n("cache", "Cache", "store", "m"),
-        n("db", "DB", "store", "m"),
-        n("queue", "Queue", "queue", "m"),
-      ],
-    },
+const base: Diagram = twoRows(
+  [
+    n("web", "Web", "service", "m"),
+    n("api", "API", "service", "m"),
+    n("worker", "Worker", "service", "m"),
   ],
-  edges: [
+  [
+    n("cache", "Cache", "store", "m"),
+    n("db", "DB", "store", "m"),
+    n("queue", "Queue", "queue", "m"),
+  ],
+  [
     e("api", "cache", "call"),
     e("api", "db", "call"),
     e("worker", "db", "call"),
     e("worker", "queue", "call"),
   ],
-};
+);
 
 describe('columns (specs/decisions, "Columns beside layers")', () => {
   it("are kept in the file, read back, and shown", () => {

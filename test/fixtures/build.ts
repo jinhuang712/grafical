@@ -1,5 +1,6 @@
 // Shorthand for writing fixture diagrams. Fixtures use fictional systems only.
 
+import type { Diagram } from "../../src/model/objects/diagram.ts";
 import type { Edge, EdgeKind } from "../../src/model/objects/edge.ts";
 import type { DiagramNode, NodeKind } from "../../src/model/objects/node.ts";
 import type { SizeStep } from "../../src/model/objects/style.ts";
@@ -24,4 +25,17 @@ export function n(
   if (extra.align !== undefined) node.align = extra.align;
   if (extra.group !== undefined) node.group = extra.group;
   return node;
+}
+
+/** A diagram titled T of two layers, top and low, holding the nodes and the edges given. */
+export function twoRows(top: DiagramNode[], low: DiagramNode[], edges: Edge[]): Diagram {
+  return {
+    grafical: 1,
+    title: "T",
+    layers: [
+      { id: "top", label: "Top", nodes: top },
+      { id: "low", label: "Low", nodes: low },
+    ],
+    edges,
+  };
 }

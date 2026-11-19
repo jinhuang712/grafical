@@ -1,10 +1,9 @@
 // A style's attributes set on the object itself, read from and written to a file (specs/decisions, "Every attribute of a style may be set on the object itself").
 
 import { describe, expect, it } from "vitest";
-import { diffDiagrams } from "../../src/model/diff/index.ts";
 import { writeGrafical } from "../../src/model/file/index.ts";
-import { type Diagram, readDiagram } from "../../src/model/index.ts";
-import { go } from "../fixtures/apply.ts";
+import { readDiagram } from "../../src/model/index.ts";
+import { expectDiffsReplay, go } from "../fixtures/apply.ts";
 import { BASE } from "./own.shared.ts";
 
 describe("the file", () => {
@@ -51,15 +50,6 @@ describe("the file", () => {
   });
 
   it("diff says each as a command, and the commands give the file again", () => {
-    for (const [before, after] of [
-      [null, full],
-      [BASE, full],
-      [full, BASE],
-    ] as const) {
-      const ops = diffDiagrams(before, after);
-      let d: Diagram | null = before;
-      for (const op of ops) d = go(d, op);
-      expect(writeGrafical(d as Diagram)).toBe(writeGrafical(after));
-    }
+    expectDiffsReplay(BASE, full);
   });
 });
