@@ -8,35 +8,23 @@ import {
   writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
-import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
 import { commandLines } from "../../src/cli/diff.ts";
 import { build } from "../../src/cli/main.ts";
 import { inward } from "../../src/cli/surface.ts";
 import { diffDiagrams } from "../../src/model/diff/index.ts";
 import { readDiagram } from "../../src/model/io.ts";
 import type { Diagram } from "../../src/model/objects/diagram.ts";
-import { typed } from "./argv.ts";
+import { GIT_FREE_ENV, MAIN, runTyped, sandbox } from "./sandbox.ts";
 
-const MAIN = resolve(import.meta.dirname, "../../src/cli/main.ts");
-vi.setConfig({ testTimeout: 60_000 });
-
-let dir: string;
-beforeAll(() => {
-  dir = mkdtempSync(join(tmpdir(), "grafical-diff-"));
-});
-afterAll(() => {
-  rmSync(dir, { recursive: true, force: true });
-});
+const dir = sandbox("diff");
 
 // Run from a git hook or `git rebase --exec`, git's variables would point these commands at the
 // repository under test: drop them so git finds the temporary folder's own repository.
-const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !k.startsWith("GIT_")));
+const env = GIT_FREE_ENV;
 
-function run(...args: string[]) {
-  const r = spawnSync("node", [MAIN, ...typed(args)], { cwd: dir, env, encoding: "utf8" });
-  return { code: r.status, out: r.stdout, err: r.stderr };
-}
+const run = (...args: string[]) => runTyped(dir, args, env);
 function git(...args: string[]) {
   const r = spawnSync("git", ["-c", "user.name=t", "-c", "user.email=t@example.com", ...args], {
     cwd: dir,

@@ -1,7 +1,6 @@
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { runWrite } from "../../src/cli/pipeline.ts";
 import type { Origin } from "../../src/cli/source.ts";
 import {
@@ -16,23 +15,17 @@ import { layout } from "../../src/layout/index.ts";
 import { applyOps } from "../../src/model/apply/index.ts";
 import { writeDiagram } from "../../src/model/io.ts";
 import type { Diagram } from "../../src/model/objects/diagram.ts";
-import { createMeasurer, type Measurer } from "../../src/text/index.ts";
+import { createMeasurer } from "../../src/text/index.ts";
 import { tiny } from "../fixtures/diagrams.ts";
+import { tempDir } from "./sandbox.ts";
 
 vi.setConfig({ testTimeout: 30_000 });
 
 /** Where the writes of these tests come from: a command line. */
 const here: Origin = { command: "grafical node label d.grafical api --label orders-svc" };
 
-let m: Measurer;
-let dir: string;
-beforeAll(async () => {
-  m = await createMeasurer();
-  dir = mkdtempSync(join(tmpdir(), "grafical-view-"));
-});
-afterAll(() => {
-  rmSync(dir, { recursive: true, force: true });
-});
+const m = await createMeasurer();
+const dir = tempDir("view");
 
 function edited(d: Diagram, ...ops: Parameters<typeof applyOps>[1]): Diagram {
   const r = applyOps(d, ops);

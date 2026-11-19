@@ -1,19 +1,13 @@
 // Marks through the command line (DESIGNS.md, "The same file gives the same picture on any machine", specs/decisions, "Marks of any kind"): an emoji, text, an SVG and a
 // PNG file; a changed or unsafe file is refused; the same file gives the same SVG.
 
-import { spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
-import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
-import { typed } from "./argv.ts";
+import { readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { beforeAll, describe, expect, it } from "vitest";
+import { runTyped, sandbox } from "./sandbox.ts";
 
-const MAIN = resolve(import.meta.dirname, "../../src/cli/main.ts");
-vi.setConfig({ testTimeout: 60_000 });
-
-let dir: string;
+const dir = sandbox("marks");
 beforeAll(() => {
-  dir = mkdtempSync(join(tmpdir(), "grafical-marks-"));
   writeFileSync(
     join(dir, "warn.svg"),
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#d33"/></svg>',
@@ -34,14 +28,8 @@ beforeAll(() => {
     run(...args);
   }
 });
-afterAll(() => {
-  rmSync(dir, { recursive: true, force: true });
-});
 
-function run(...args: string[]) {
-  const r = spawnSync("node", [MAIN, ...typed(args)], { cwd: dir, encoding: "utf8" });
-  return { code: r.status, out: r.stdout, err: r.stderr };
-}
+const run = (...args: string[]) => runTyped(dir, args);
 const read = (f: string) => readFileSync(join(dir, f), "utf8");
 /** --file for an .svg or .png, --text for the rest. */
 const as = (value: string) => (/\.(svg|png)$/.test(value) ? "--file" : "--text");

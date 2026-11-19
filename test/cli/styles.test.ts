@@ -1,27 +1,13 @@
 // Styles an object marks (specs/decisions, "An object names the styles it uses", "Styles set spacing as CSS does,
 // and a later style wins").
 
-import { spawnSync } from "node:child_process";
-import { copyFileSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { copyFileSync, readFileSync, rmSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
+import { runOnFile, sandbox } from "./sandbox.ts";
 
-vi.setConfig({ testTimeout: 60_000 });
-
-const MAIN = resolve(import.meta.dirname, "../../src/cli/main.ts");
-let dir: string;
-beforeAll(() => {
-  dir = mkdtempSync(join(tmpdir(), "grafical-styles-"));
-});
-afterAll(() => {
-  rmSync(dir, { recursive: true, force: true });
-});
-const f = ["-f", "a.grafical"];
-const run = (...args: string[]) => {
-  const r = spawnSync("node", [MAIN, ...f, ...args], { cwd: dir, encoding: "utf8" });
-  return { code: r.status, out: r.stdout + r.stderr };
-};
+const dir = sandbox("styles");
+const run = (...args: string[]) => runOnFile(dir, "a.grafical", args);
 
 describe("like", () => {
   it("follows an edge by its own id, in a .grafical file", () => {
@@ -83,11 +69,7 @@ describe("styles", () => {
   });
 
   it("a type of one's own sets a shape and a look, and a style beats it", () => {
-    const g = ["-f", "t.grafical"];
-    const go = (...args: string[]) => {
-      const r = spawnSync("node", [MAIN, ...g, ...args], { cwd: dir, encoding: "utf8" });
-      return { code: r.status, out: r.stdout + r.stderr };
-    };
+    const go = (...args: string[]) => runOnFile(dir, "t.grafical", args);
     expect(go("diagram", "--set", "--title", "T").code).toBe(0);
     go("layer", "--set", "l", "--label", "L");
     expect(go("type", "--set", "db", "--base", "store", "--fill", "#eeeeff").code).toBe(0);
@@ -124,15 +106,11 @@ describe("styles", () => {
   });
 
   it("edges may be round, and square again", () => {
-    const g = ["-f", "dispatch.grafical"];
     copyFileSync(
       resolve(import.meta.dirname, "../fixtures/dispatch.grafical"),
       join(dir, "dispatch.grafical"),
     );
-    const go = (...args: string[]) => {
-      const r = spawnSync("node", [MAIN, ...g, ...args], { cwd: dir, encoding: "utf8" });
-      return { code: r.status, out: r.stdout + r.stderr };
-    };
+    const go = (...args: string[]) => runOnFile(dir, "dispatch.grafical", args);
     const svg = () => {
       go("render", "--svg", "l.svg");
       return readFileSync(join(dir, "l.svg"), "utf8");

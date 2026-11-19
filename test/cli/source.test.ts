@@ -1,29 +1,17 @@
 // What caused a problem (specs/decisions, "Refusals say what happened and which commands can change it"): the command line
 // as typed, or what was already in the file.
 
-import { spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
-import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
 import { commandLine } from "../../src/cli/source.ts";
 import { writeDiagram } from "../../src/model/io.ts";
 import type { Diagram } from "../../src/model/objects/diagram.ts";
-import { typed } from "./argv.ts";
+import { runTyped, sandbox } from "./sandbox.ts";
 
-const MAIN = resolve(import.meta.dirname, "../../src/cli/main.ts");
-vi.setConfig({ testTimeout: 60_000 });
+const dir = sandbox("source");
 
-let dir: string;
-beforeAll(() => {
-  dir = mkdtempSync(join(tmpdir(), "grafical-source-"));
-});
-afterAll(() => rmSync(dir, { recursive: true, force: true }));
-
-function run(...args: string[]) {
-  const r = spawnSync("node", [MAIN, ...typed(args)], { cwd: dir, encoding: "utf8" });
-  return { code: r.status, out: r.stdout, err: r.stderr };
-}
+const run = (...args: string[]) => runTyped(dir, args);
 
 /** The source lines of an answer. */
 const sources = (out: string) =>

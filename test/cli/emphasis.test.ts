@@ -1,31 +1,13 @@
 // Emphasis on the command line (specs/decisions, "Built-in hues are color values, and each stylesheet draws them its own way"): a node marks
 // the style with --style, and --emphasis is no flag.
 
-import { spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
-import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { GIT_FREE_ENV, runOnFile, sandbox } from "./sandbox.ts";
 
-vi.setConfig({ testTimeout: 60_000 });
-
-const MAIN = resolve(import.meta.dirname, "../../src/cli/main.ts");
-let dir: string;
-beforeAll(() => {
-  dir = mkdtempSync(join(tmpdir(), "grafical-emphasis-"));
-});
-afterAll(() => {
-  rmSync(dir, { recursive: true, force: true });
-});
-const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !k.startsWith("GIT_")));
-const run = (...args: string[]) => {
-  const r = spawnSync("node", [MAIN, "-f", "a.grafical", ...args], {
-    cwd: dir,
-    env,
-    encoding: "utf8",
-  });
-  return { code: r.status, out: r.stdout + r.stderr };
-};
+const dir = sandbox("emphasis");
+const run = (...args: string[]) => runOnFile(dir, "a.grafical", args, GIT_FREE_ENV);
 
 describe("emphasis on the command line", () => {
   it("is a style three nodes may mark, and --emphasis is no flag", () => {

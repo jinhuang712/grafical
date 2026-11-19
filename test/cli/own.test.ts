@@ -3,31 +3,15 @@
 // and the page names them on one line.
 
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
-import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { GIT_FREE_ENV, MAIN, runOnFile, sandbox } from "./sandbox.ts";
 
-vi.setConfig({ testTimeout: 60_000 });
-
-const MAIN = resolve(import.meta.dirname, "../../src/cli/main.ts");
-let dir: string;
-beforeAll(() => {
-  dir = mkdtempSync(join(tmpdir(), "grafical-own-"));
-});
-afterAll(() => {
-  rmSync(dir, { recursive: true, force: true });
-});
+const dir = sandbox("own");
 // Git's own variables would point it at the repository under test.
-const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !k.startsWith("GIT_")));
-const run = (...args: string[]) => {
-  const r = spawnSync("node", [MAIN, "-f", "a.grafical", ...args], {
-    cwd: dir,
-    env,
-    encoding: "utf8",
-  });
-  return { code: r.status, out: r.stdout + r.stderr };
-};
+const env = GIT_FREE_ENV;
+const run = (...args: string[]) => runOnFile(dir, "a.grafical", args, env);
 const git = (...args: string[]) => {
   const r = spawnSync("git", ["-c", "user.name=t", "-c", "user.email=t@example.com", ...args], {
     cwd: dir,

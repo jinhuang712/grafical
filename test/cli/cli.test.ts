@@ -1,28 +1,11 @@
-import { spawnSync } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
-import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
-import { typed } from "./argv.ts";
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { runTyped, sandbox } from "./sandbox.ts";
 
-const MAIN = resolve(import.meta.dirname, "../../src/cli/main.ts");
+const dir = sandbox("cli");
 
-// Each test spawns the command line several times, and each start loads the
-// fonts and the harfbuzz WASM: about 0.1 s locally, slower on CI runners.
-vi.setConfig({ testTimeout: 60_000 });
-
-let dir: string;
-beforeAll(() => {
-  dir = mkdtempSync(join(tmpdir(), "grafical-cli-"));
-});
-afterAll(() => {
-  rmSync(dir, { recursive: true, force: true });
-});
-
-function run(...args: string[]) {
-  const r = spawnSync("node", [MAIN, ...typed(args)], { cwd: dir, encoding: "utf8" });
-  return { code: r.status, out: r.stdout, err: r.stderr };
-}
+const run = (...args: string[]) => runTyped(dir, args);
 const read = (f: string) => readFileSync(join(dir, f), "utf8");
 
 // tiny: 3 layers, 5 nodes, 4 edges.

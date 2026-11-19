@@ -1,28 +1,15 @@
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
-import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
 import { applyOps, type Op } from "../../src/model/index.ts";
 import { writeDiagram } from "../../src/model/io.ts";
 import { nested } from "../fixtures/diagrams.ts";
-import { typed } from "./argv.ts";
+import { MAIN, runTyped, sandbox } from "./sandbox.ts";
 
-const MAIN = resolve(import.meta.dirname, "../../src/cli/main.ts");
-vi.setConfig({ testTimeout: 60_000 });
+const dir = sandbox("groups");
 
-let dir: string;
-beforeAll(() => {
-  dir = mkdtempSync(join(tmpdir(), "grafical-groups-"));
-});
-afterAll(() => {
-  rmSync(dir, { recursive: true, force: true });
-});
-
-function run(...args: string[]) {
-  const r = spawnSync("node", [MAIN, ...typed(args)], { cwd: dir, encoding: "utf8" });
-  return { code: r.status, out: r.stdout, err: r.stderr };
-}
+const run = (...args: string[]) => runTyped(dir, args);
 const read = (f: string) => readFileSync(join(dir, f), "utf8");
 
 // The example is taken from `grafical new --help` as printed, so the help cannot drift from the tool.

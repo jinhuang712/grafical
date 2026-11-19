@@ -2,24 +2,17 @@
 // object"): `text --set`, `--move` and `--remove`, a place stated as a fact, and the refusals that name their commands.
 
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
-import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { beforeAll, describe, expect, it } from "vitest";
 import { commandOrder } from "./commands.ts";
+import { MAIN, runMain, sandbox } from "./sandbox.ts";
 
-const MAIN = resolve(import.meta.dirname, "../../src/cli/main.ts");
-vi.setConfig({ testTimeout: 60_000 });
-
-let dir: string;
-function g(...args: string[]) {
-  const r = spawnSync("node", [MAIN, "-f", "d.grafical", ...args], { cwd: dir, encoding: "utf8" });
-  return { code: r.status, out: r.stdout, err: r.stderr };
-}
+const dir = sandbox("texts");
+const g = (...args: string[]) => runMain(dir, ["-f", "d.grafical", ...args]);
 const read = () => readFileSync(join(dir, "d.grafical"), "utf8");
 
 beforeAll(() => {
-  dir = mkdtempSync(join(tmpdir(), "grafical-texts-"));
   for (const args of [
     ["diagram", "--set", "--title", "Texts"],
     ["layer", "--set", "edge,app"],
@@ -31,9 +24,6 @@ beforeAll(() => {
   ]) {
     expect(g(...args).code).toBe(0);
   }
-});
-afterAll(() => {
-  rmSync(dir, { recursive: true, force: true });
 });
 
 describe("grafical text", () => {

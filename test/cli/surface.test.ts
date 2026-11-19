@@ -1,22 +1,11 @@
 // The command line a caller types (specs/decisions, "Every noun is changed by `--set`, `--move` and `--remove`").
 
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
-import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { inward, surfaceName } from "../../src/cli/surface.ts";
+import { MAIN, sandbox } from "./sandbox.ts";
 
-vi.setConfig({ testTimeout: 60_000 });
-
-const MAIN = resolve(import.meta.dirname, "../../src/cli/main.ts");
-let dir: string;
-beforeAll(() => {
-  dir = mkdtempSync(join(tmpdir(), "grafical-surface-"));
-});
-afterAll(() => {
-  rmSync(dir, { recursive: true, force: true });
-});
+const dir = sandbox("surface");
 const run = (args: string[], input?: string) => {
   const r = spawnSync("node", [MAIN, ...args], { cwd: dir, encoding: "utf8", input });
   return { code: r.status, out: r.stdout, err: r.stderr };

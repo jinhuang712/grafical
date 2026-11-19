@@ -1,9 +1,8 @@
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Command } from "commander";
-import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { opCommands } from "../../src/cli/diff.ts";
 import { GUIDES } from "../../src/cli/guides.ts";
 import { PAGES } from "../../src/cli/help.ts";
@@ -16,34 +15,21 @@ import { EDGE_KINDS } from "../../src/model/objects/edge.ts";
 import { NODE_KINDS } from "../../src/model/objects/node.ts";
 import { OP_NAMES } from "../../src/model/ops.ts";
 import { edgeLooks } from "../fixtures/diagrams.ts";
-import { typed } from "./argv.ts";
+import { MAIN, runTyped, sandbox } from "./sandbox.ts";
 
 // Each page runs the real command line.
-vi.setConfig({ testTimeout: 60_000 });
+const dir = sandbox("help");
 
-const MAIN = join(import.meta.dirname, "../../src/cli/main.ts");
-let dir: string;
-beforeAll(() => {
-  dir = mkdtempSync(join(tmpdir(), "grafical-help-"));
-});
-afterAll(() => rmSync(dir, { recursive: true, force: true }));
-
-function run(...args: string[]) {
-  const r = spawnSync("node", [MAIN, ...typed(args)], { cwd: dir, encoding: "utf8" });
-  return { code: r.status, out: r.stdout, err: r.stderr };
-}
+const run = (...args: string[]) => runTyped(dir, args);
 
 const SRC = join(import.meta.dirname, "../../src");
 
 /** Every TypeScript file of the engine, as text. */
 function sources(dir = SRC): string[] {
-  return readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
-    e.isDirectory()
-      ? sources(join(dir, e.name))
-      : e.name.endsWith(".ts")
-        ? [readFileSync(join(dir, e.name), "utf8")]
-        : [],
-  );
+  return readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+    if (e.isDirectory()) return sources(join(dir, e.name));
+    return e.name.endsWith(".ts") ? [readFileSync(join(dir, e.name), "utf8")] : [];
+  });
 }
 
 /** A command's page as commander prints it, read in this process. */

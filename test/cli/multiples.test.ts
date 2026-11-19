@@ -1,31 +1,13 @@
 // A node's width and height on the command line (specs/decisions, "A node's width and height take a multiple of its
 // size"): `node --set` and `style --set` take them, a region and an edge do not, and a dot refuses them.
 
-import { spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
-import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { GIT_FREE_ENV, runOnFile, sandbox } from "./sandbox.ts";
 
-vi.setConfig({ testTimeout: 60_000 });
-
-const MAIN = resolve(import.meta.dirname, "../../src/cli/main.ts");
-let dir: string;
-beforeAll(() => {
-  dir = mkdtempSync(join(tmpdir(), "grafical-multiples-"));
-});
-afterAll(() => {
-  rmSync(dir, { recursive: true, force: true });
-});
-const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !k.startsWith("GIT_")));
-const run = (...args: string[]) => {
-  const r = spawnSync("node", [MAIN, "-f", "a.grafical", ...args], {
-    cwd: dir,
-    env,
-    encoding: "utf8",
-  });
-  return { code: r.status, out: r.stdout + r.stderr };
-};
+const dir = sandbox("multiples");
+const run = (...args: string[]) => runOnFile(dir, "a.grafical", args, GIT_FREE_ENV);
 const file = () => readFileSync(join(dir, "a.grafical"), "utf8");
 
 describe("a node's multiples on the command line", () => {
