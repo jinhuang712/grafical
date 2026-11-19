@@ -1,29 +1,13 @@
 // What the tests of one subject share, split from one long file.
 
-import type { OpError } from "../../src/errors.ts";
 import { layout } from "../../src/layout/index.ts";
-import {
-  applyOps,
-  type Diagram,
-  type Op,
-  readDiagram,
-  writeDiagram,
-} from "../../src/model/index.ts";
+import { type Diagram, readDiagram, writeDiagram } from "../../src/model/index.ts";
 import { createStubMeasurer } from "../../src/text/stub.ts";
+import { ok } from "../fixtures/apply.ts";
 import { catalogSyncGrouped as fx } from "../fixtures/diagrams.ts";
 
 export const m = createStubMeasurer();
 
-export function ok(d: Diagram, ops: Op[]): Diagram {
-  const r = applyOps(d, ops);
-  if ("errors" in r) throw new Error(JSON.stringify(r.errors));
-  return r.diagram;
-}
-export function fail(d: Diagram, ops: Op[]): OpError[] {
-  const r = applyOps(d, ops);
-  if (!("errors" in r)) throw new Error("expected errors");
-  return r.errors;
-}
 /** The legend's entries as their addresses and words, in the order they sit in the grid. */
 export function entries(d: Diagram) {
   return (layout(d, m).legend ?? []).map((x) => ({

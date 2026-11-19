@@ -5,7 +5,6 @@ import { diffDiagrams } from "../../src/model/diff/index.ts";
 import {
   applyOps,
   type Diagram,
-  type Op,
   parseOp,
   readDiagram,
   writeDiagram,
@@ -20,6 +19,7 @@ import {
   type Theme,
   unknownWeights,
 } from "../../src/theme/themes.ts";
+import { fail, ok } from "../fixtures/apply.ts";
 import { catalogSyncGrouped as fx } from "../fixtures/diagrams.ts";
 
 const m = await createMeasurer();
@@ -27,16 +27,6 @@ const m = await createMeasurer();
 const EDGE = "pipelines-mongo";
 const OTHER = "service-mongo";
 
-function ok(d: Diagram, ops: Op[]): Diagram {
-  const r = applyOps(d, ops);
-  if ("errors" in r) throw new Error(JSON.stringify(r.errors));
-  return r.diagram;
-}
-function fail(d: Diagram, ops: Op[]): OpError[] {
-  const r = applyOps(d, ops);
-  if (!("errors" in r)) throw new Error("expected errors");
-  return r.errors;
-}
 const edge = (d: Diagram, id: string) => d.edges.find((e) => e.id === id);
 const widthOf = (d: Diagram, id: string) => layout(d, m).edges.find((e) => e.id === id)?.width;
 

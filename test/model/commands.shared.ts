@@ -1,7 +1,6 @@
 // What the tests of one subject share, split from one long file.
 
 import { expect } from "vitest";
-import type { OpError } from "../../src/errors.ts";
 import {
   applyOps,
   type Diagram,
@@ -19,11 +18,6 @@ export function run(d: Diagram | null, ops: Op[]) {
   return r;
 }
 export const ok = (d: Diagram | null, ops: Op[]) => run(d, ops).diagram;
-export function fail(d: Diagram, ops: Op[]): OpError[] {
-  const r = applyOps(d, ops);
-  if (!("errors" in r)) throw new Error("expected errors");
-  return r.errors;
-}
 export const node = (d: Diagram, id: string) =>
   d.layers.flatMap((l) => l.nodes).find((n) => n.id === id);
 export const order = (d: Diagram, layer: string) =>

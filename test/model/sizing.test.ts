@@ -5,24 +5,18 @@ import { fits } from "../../src/layout/size.ts";
 import {
   applyOps,
   type Diagram,
-  type Op,
   type OpOf,
   readDiagram,
   writeDiagram,
 } from "../../src/model/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { BOX } from "../../src/theme/geometry.ts";
+import { ok } from "../fixtures/apply.ts";
 
 const m = await createMeasurer();
 
 const LONG = "upstream catalog projection worker pool";
 const empty: Diagram = { grafical: 1, title: "T", layers: [], edges: [] };
-
-function ok(d: Diagram, ops: Op[]): Diagram {
-  const r = applyOps(d, ops);
-  if ("errors" in r) throw new Error(JSON.stringify(r.errors));
-  return r.diagram;
-}
 
 function one(label: string, extra: Partial<OpOf<"node.set">> = {}): Diagram {
   return ok(empty, [

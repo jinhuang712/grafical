@@ -1,20 +1,7 @@
-// What the tests of one subject share, split from one long file.
-
-import type { OpError } from "../../src/errors.ts";
-import { applyOps, type Diagram, type Op } from "../../src/model/index.ts";
+import type { Diagram } from "../../src/model/index.ts";
+import { applied as ok } from "../fixtures/apply.ts";
 
 export const empty: Diagram = { grafical: 1, title: "T", layers: [], edges: [] };
-
-export function ok(d: Diagram | null, ops: Op[]) {
-  const r = applyOps(d, ops);
-  if ("errors" in r) throw new Error(JSON.stringify(r.errors));
-  return r;
-}
-export function fail(d: Diagram | null, ops: Op[]): OpError[] {
-  const r = applyOps(d, ops);
-  if (!("errors" in r)) throw new Error("expected errors");
-  return r.errors;
-}
 
 export const base: Diagram = ok(empty, [
   { op: "layer.set", ids: ["top"], label: "Top" },

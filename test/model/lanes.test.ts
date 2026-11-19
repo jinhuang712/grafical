@@ -1,25 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { check } from "../../src/check/index.ts";
 import { showDiagram } from "../../src/cli/show.ts";
-import type { OpError } from "../../src/errors.ts";
 import { layout } from "../../src/layout/index.ts";
-import { applyOps, type Diagram, type Op } from "../../src/model/index.ts";
+import type { Op } from "../../src/model/index.ts";
 import { readDiagram, writeDiagram } from "../../src/model/io.ts";
 import type { Rect, Scene } from "../../src/scene.ts";
 import { createMeasurer } from "../../src/text/index.ts";
+import { fail, applied as ok } from "../fixtures/apply.ts";
 
 const m = await createMeasurer();
-
-function ok(d: Diagram | null, ops: Op[]): { diagram: Diagram; changed: string[] } {
-  const r = applyOps(d, ops);
-  if ("errors" in r) throw new Error(JSON.stringify(r.errors));
-  return r;
-}
-function fail(d: Diagram, ops: Op[]): OpError[] {
-  const r = applyOps(d, ops);
-  if (!("errors" in r)) throw new Error("expected errors");
-  return r.errors;
-}
 
 const inside = (a: Rect, b: Rect) =>
   a.x >= b.x && a.y >= b.y && a.x + a.w <= b.x + b.w && a.y + a.h <= b.y + b.h;

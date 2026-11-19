@@ -2,27 +2,11 @@
 
 import { describe, expect, it } from "vitest";
 import { showDiagram } from "../../src/cli/show.ts";
-import type { OpError } from "../../src/errors.ts";
 import { diffDiagrams } from "../../src/model/diff/index.ts";
-import {
-  applyOps,
-  type Diagram,
-  type Op,
-  readDiagram,
-  writeDiagram,
-} from "../../src/model/index.ts";
+import { type Diagram, readDiagram, writeDiagram } from "../../src/model/index.ts";
+import { fail, applied as ok } from "../fixtures/apply.ts";
 import { e, n } from "../fixtures/build.ts";
 
-function ok(d: Diagram, ops: Op[]) {
-  const r = applyOps(d, ops);
-  if ("errors" in r) throw new Error(JSON.stringify(r.errors));
-  return r;
-}
-function fail(d: Diagram, ops: Op[]): OpError[] {
-  const r = applyOps(d, ops);
-  if (!("errors" in r)) throw new Error("expected errors");
-  return r.errors;
-}
 const layerOf = (d: Diagram, id: string) =>
   d.layers.find((l) => l.id === id)?.nodes.map((x) => x.id);
 

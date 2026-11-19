@@ -3,7 +3,8 @@
 import { describe, expect, it } from "vitest";
 import type { OpError } from "../../src/errors.ts";
 import { applyOps, parseOp, writeDiagram } from "../../src/model/index.ts";
-import { base, empty, fail, ok } from "./ops.shared.ts";
+import { fail, applied as ok } from "../fixtures/apply.ts";
+import { base, empty } from "./ops.shared.ts";
 
 describe("edge --set and --remove", () => {
   it("makes an edge with its id, and changes it when the id is taken by it", () => {

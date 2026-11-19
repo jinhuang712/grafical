@@ -2,28 +2,16 @@
 
 import { describe, expect, it } from "vitest";
 import { showDiagram } from "../../src/cli/show.ts";
-import type { OpError } from "../../src/errors.ts";
 import { diffDiagrams } from "../../src/model/diff/index.ts";
 import {
-  applyOps,
   type Diagram,
   type Op,
   type OpOf,
   readDiagram,
   writeDiagram,
 } from "../../src/model/index.ts";
+import { fail, applied as ok } from "../fixtures/apply.ts";
 import { catalogSyncGrouped as fx } from "../fixtures/diagrams.ts";
-
-function ok(d: Diagram, ops: Op[]) {
-  const r = applyOps(d, ops);
-  if ("errors" in r) throw new Error(JSON.stringify(r.errors));
-  return r;
-}
-function fail(d: Diagram, ops: Op[]): OpError[] {
-  const r = applyOps(d, ops);
-  if (!("errors" in r)) throw new Error("expected errors");
-  return r.errors;
-}
 
 /** Callers above, the two systems below; the only ways in are the relay and the handlers. */
 const net: Op = {

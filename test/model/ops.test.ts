@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import type { OpError } from "../../src/errors.ts";
 import { applyOps, type Diagram, type Op, parseOp } from "../../src/model/index.ts";
 import { NODE_KINDS } from "../../src/model/objects/node.ts";
-import { base, empty, fail, ok } from "./ops.shared.ts";
+import { fail, applied as ok } from "../fixtures/apply.ts";
+import { base, empty } from "./ops.shared.ts";
 
 describe("refusals that say what was meant", () => {
   it("a legend entry names a type or a style that is not there, with the nearest ones", () => {

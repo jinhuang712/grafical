@@ -3,7 +3,8 @@
 
 import { describe, expect, it } from "vitest";
 import { writeDiagram } from "../../src/model/index.ts";
-import { base, fail, ok, order, utc, words } from "./texts.shared.ts";
+import { fail, applied as ok } from "../fixtures/apply.ts";
+import { base, order, utc, words } from "./texts.shared.ts";
 
 describe("a text in a cell", () => {
   it("is a member of its layer's order, which lists it with the nodes", () => {

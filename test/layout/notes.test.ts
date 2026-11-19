@@ -6,21 +6,16 @@ import { drawing, drawingText } from "../../src/check/drawing.ts";
 import { check } from "../../src/check/index.ts";
 import { defectBlock, kindsOf } from "../../src/cli/problems.ts";
 import { layout } from "../../src/layout/index.ts";
-import { applyOps, type Diagram, type Op } from "../../src/model/index.ts";
 import type { OpOf } from "../../src/model/ops.ts";
 import type { Rect } from "../../src/scene.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { NOTE } from "../../src/theme/geometry.ts";
+import { ok } from "../fixtures/apply.ts";
 import { catalogSyncGrouped as fx } from "../fixtures/diagrams.ts";
 import { generate } from "../fuzz/gen.ts";
 
 const m = await createMeasurer();
 
-function ok(d: Diagram, ops: Op[]): Diagram {
-  const r = applyOps(d, ops);
-  if ("errors" in r) throw new Error(JSON.stringify(r.errors));
-  return r.diagram;
-}
 const note = (on: string, text = "retries 5 times, then the DLQ"): OpOf<"note.set"> => ({
   op: "note.set",
   ids: [on],

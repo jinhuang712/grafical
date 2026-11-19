@@ -3,7 +3,6 @@ import { check } from "../../src/check/index.ts";
 import type { OpError } from "../../src/errors.ts";
 import { layout } from "../../src/layout/index.ts";
 import {
-  applyOps,
   type Diagram,
   type Op,
   parseOp,
@@ -12,20 +11,10 @@ import {
   writeDiagram,
 } from "../../src/model/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
+import { fail, applied as ok } from "../fixtures/apply.ts";
 import { nested } from "../fixtures/diagrams.ts";
 
 const empty: Diagram = { grafical: 1, title: "T", layers: [], edges: [] };
-
-function ok(d: Diagram | null, ops: Op[]) {
-  const r = applyOps(d, ops);
-  if ("errors" in r) throw new Error(JSON.stringify(r.errors));
-  return r;
-}
-function fail(d: Diagram | null, ops: Op[]): OpError[] {
-  const r = applyOps(d, ops);
-  if (!("errors" in r)) throw new Error("expected errors");
-  return r.errors;
-}
 
 const base: Diagram = ok(empty, [
   { op: "layer.set", ids: ["r1"], label: "R1" },

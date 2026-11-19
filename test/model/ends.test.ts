@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import { check } from "../../src/check/index.ts";
-import type { OpError } from "../../src/errors.ts";
 import { layout } from "../../src/layout/index.ts";
 import { diffDiagrams } from "../../src/model/diff/index.ts";
 import {
@@ -11,20 +10,10 @@ import {
   writeDiagram,
 } from "../../src/model/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
+import { fail, ok } from "../fixtures/apply.ts";
 import { catalogSyncGrouped } from "../fixtures/diagrams.ts";
 
 const m = await createMeasurer();
-
-function ok(d: Diagram, ops: Op[]): Diagram {
-  const r = applyOps(d, ops);
-  if ("errors" in r) throw new Error(JSON.stringify(r.errors));
-  return r.diagram;
-}
-function fail(d: Diagram, ops: Op[]): OpError[] {
-  const r = applyOps(d, ops);
-  if (!("errors" in r)) throw new Error("expected errors");
-  return r.errors;
-}
 
 const toGroup: Op[] = [
   { op: "edge.remove", ids: ["callers-handlers"] },

@@ -3,7 +3,6 @@
 import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
 import { check } from "../../src/check/index.ts";
-import type { OpError } from "../../src/errors.ts";
 import { layout } from "../../src/layout/index.ts";
 import { diffDiagrams } from "../../src/model/diff/index.ts";
 import { writeGrafical } from "../../src/model/file/index.ts";
@@ -18,6 +17,7 @@ import {
   writeDiagram,
 } from "../../src/model/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
+import { fail, ok } from "../fixtures/apply.ts";
 import { booking } from "./titles.booking.ts";
 import { below, oneLayer } from "./titles.rows.ts";
 
@@ -49,17 +49,6 @@ const NAMES = Object.keys(P);
 const words = (name: string) => `${P[name]?.at} ${P[name]?.side} ${P[name]?.place}`;
 
 const m = await createMeasurer();
-
-function ok(d: Diagram, ops: Op[]): Diagram {
-  const r = applyOps(d, ops);
-  if ("errors" in r) throw new Error(JSON.stringify(r.errors));
-  return r.diagram;
-}
-function fail(d: Diagram, ops: Op[]): OpError[] {
-  const r = applyOps(d, ops);
-  if (!("errors" in r)) throw new Error("expected errors");
-  return r.errors;
-}
 
 describe("a diagram's title at a fraction", () => {
   const go = (ops: object[]) => ok(booking, ops as Op[]);

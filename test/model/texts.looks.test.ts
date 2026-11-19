@@ -10,8 +10,9 @@ import {
   readDiagram,
   writeDiagram,
 } from "../../src/model/index.ts";
+import { fail, applied as ok } from "../fixtures/apply.ts";
 import { catalogSyncGrouped as fx } from "../fixtures/diagrams.ts";
-import { base, fail, ok, order, utc, words } from "./texts.shared.ts";
+import { base, order, utc, words } from "./texts.shared.ts";
 
 describe("a text's id and its looks", () => {
   it("shares the id space with the other objects", () => {

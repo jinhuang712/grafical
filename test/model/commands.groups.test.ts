@@ -3,8 +3,9 @@
 import { describe, expect, it } from "vitest";
 import { layout } from "../../src/layout/index.ts";
 import { type Op, parseOp } from "../../src/model/index.ts";
+import { fail } from "../fixtures/apply.ts";
 import { catalogSyncGrouped as fx } from "../fixtures/diagrams.ts";
-import { fail, m, ok, order, roundTrips, run } from "./commands.shared.ts";
+import { m, ok, order, roundTrips, run } from "./commands.shared.ts";
 
 describe("groups", () => {
   it("describe adds a quieter second label, drawn after the label", () => {

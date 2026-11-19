@@ -3,8 +3,9 @@ import { check } from "../../src/check/index.ts";
 import type { OpError } from "../../src/errors.ts";
 import { layout } from "../../src/layout/index.ts";
 import { type Op, parseOp, writeDiagram } from "../../src/model/index.ts";
+import { fail } from "../fixtures/apply.ts";
 import { catalogSyncGrouped as fx } from "../fixtures/diagrams.ts";
-import { edge, fail, m, node, ok, order, roundTrips, run } from "./commands.shared.ts";
+import { edge, m, node, ok, order, roundTrips, run } from "./commands.shared.ts";
 
 describe("diagram settings", () => {
   it("title and legend wording, round-tripped", () => {

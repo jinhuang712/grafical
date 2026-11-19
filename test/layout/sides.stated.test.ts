@@ -4,24 +4,11 @@ import { describe, expect, it } from "vitest";
 import { check } from "../../src/check/index.ts";
 import { layout } from "../../src/layout/index.ts";
 import { writeGrafical } from "../../src/model/file/index.ts";
-import { applyOps, type Diagram, type Op, readDiagram } from "../../src/model/index.ts";
+import { applyOps, type Op, readDiagram } from "../../src/model/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
+import { build, node } from "./two-layers.ts";
 
 const m = await createMeasurer();
-
-const node = (id: string, layer: string, more: object = {}): Op =>
-  ({ op: "node.set", ids: [id], layer, label: id, ...more }) as Op;
-
-function build(ops: Op[]): Diagram {
-  const r = applyOps(null, [
-    { op: "diagram.set", title: "t" },
-    { op: "layer.set", ids: ["a"] },
-    { op: "layer.set", ids: ["b"] },
-    ...ops,
-  ] as Op[]);
-  if ("errors" in r) throw new Error(JSON.stringify(r.errors));
-  return r.diagram;
-}
 
 /** An edge's sides; none given gives both back to the engine. */
 const side = (id: string, sides: object): Op =>

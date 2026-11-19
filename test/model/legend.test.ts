@@ -4,17 +4,9 @@
 import { describe, expect, it } from "vitest";
 import { diffDiagrams } from "../../src/model/diff/index.ts";
 import { validateDiagram, writeDiagram } from "../../src/model/index.ts";
+import { fail, ok } from "../fixtures/apply.ts";
 import { catalogSyncGrouped as fx } from "../fixtures/diagrams.ts";
-import {
-  addresses,
-  entries,
-  fail,
-  markEntries,
-  marked,
-  ok,
-  reread,
-  weighted,
-} from "./legend.shared.ts";
+import { addresses, entries, markEntries, marked, reread, weighted } from "./legend.shared.ts";
 
 describe('the legend names edge widths (specs/decisions, "The legend says only what the agent named")', () => {
   it("widths it does not name have no entry", () => {

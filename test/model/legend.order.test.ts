@@ -5,8 +5,9 @@ import { drawing, drawingText } from "../../src/check/drawing.ts";
 import { layout } from "../../src/layout/index.ts";
 import { diffDiagrams } from "../../src/model/diff/index.ts";
 import { type Diagram, type Op, validateDiagram, writeDiagram } from "../../src/model/index.ts";
+import { fail, ok } from "../fixtures/apply.ts";
 import { catalogSyncGrouped as fx } from "../fixtures/diagrams.ts";
-import { addresses, entries, fail, m, marked, ok, reread, weighted } from "./legend.shared.ts";
+import { addresses, entries, m, marked, reread, weighted } from "./legend.shared.ts";
 
 describe('the entries keep the order the agent gives (specs/decisions, "A legend\'s entries keep the order the agent gives them")', () => {
   const base = ok(fx, [

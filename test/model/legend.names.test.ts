@@ -11,8 +11,9 @@ import {
   writeDiagram,
 } from "../../src/model/index.ts";
 import { unknownStyles } from "../../src/theme/themes.ts";
+import { fail, ok } from "../fixtures/apply.ts";
 import { catalogSyncGrouped as fx } from "../fixtures/diagrams.ts";
-import { addresses, fail, ok, reread } from "./legend.shared.ts";
+import { addresses, reread } from "./legend.shared.ts";
 
 describe('an entry is named by what it explains (specs/decisions, "The legend says only what the agent named")', () => {
   it("takes a type, built in or the diagram's own, and a style, the stylesheet's or the diagram's own", () => {

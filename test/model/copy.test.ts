@@ -7,6 +7,7 @@ import { layout } from "../../src/layout/index.ts";
 import { diffDiagrams } from "../../src/model/diff/index.ts";
 import { applyOps, type Diagram, type Op, parseOp, writeDiagram } from "../../src/model/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
+import { fail } from "../fixtures/apply.ts";
 
 const m = await createMeasurer();
 
@@ -16,11 +17,6 @@ function run(d: Diagram | null, ops: Op[]) {
   return r;
 }
 const ok = (d: Diagram | null, ops: Op[]) => run(d, ops).diagram;
-function fail(d: Diagram, ops: Op[]): OpError[] {
-  const r = applyOps(d, ops);
-  if (!("errors" in r)) throw new Error("expected errors");
-  return r.errors;
-}
 const order = (d: Diagram, layer: string) =>
   d.layers.find((l) => l.id === layer)?.nodes.map((n) => n.id);
 const node = (d: Diagram, id: string) =>
