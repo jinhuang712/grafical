@@ -141,14 +141,10 @@ export function fixedSizeProblems(d: Diagram, index: number): OpError[] {
       });
     }
   };
-  d.layers.forEach((l, li) => {
-    l.nodes.forEach((n, ni) => {
-      check(n, `layers[${li}].nodes[${ni}]`);
-    });
-  });
-  (d.nodes ?? []).forEach((n, ni) => {
-    check(n, `nodes[${ni}]`);
-  });
+  for (const [li, l] of d.layers.entries()) {
+    for (const [ni, n] of l.nodes.entries()) check(n, `layers[${li}].nodes[${ni}]`);
+  }
+  for (const [ni, n] of (d.nodes ?? []).entries()) check(n, `nodes[${ni}]`);
   return out;
 }
 
@@ -160,14 +156,7 @@ export function buildNode(
   if (n.sublabel !== undefined) node.sublabel = n.sublabel;
   if (n.labelAlign !== undefined) node.labelAlign = n.labelAlign;
   if (n.group !== undefined) node.group = n.group;
-  if (n.marks !== undefined) {
-    const marks: NonNullable<DiagramNode["marks"]> = {};
-    for (const slot of MARK_SLOTS) {
-      const m = n.marks[slot];
-      if (m !== undefined) marks[slot] = compactMark(m);
-    }
-    if (Object.keys(marks).length > 0) node.marks = marks;
-  }
+  if (n.marks !== undefined) setMarks(node, n.marks);
   if (n.type !== undefined) node.type = n.type;
   copyAttributes(NODE_FIELDS, n, node);
   if ("from" in n) {
@@ -175,6 +164,15 @@ export function buildNode(
     for (const k of STEP_KEYS) if (n[k] !== undefined) node[k] = n[k];
   }
   return node;
+}
+
+/** Gives a node the marks of a parsed file, each made compact, when it has any. */
+function setMarks(node: DiagramNode, parsed: z.output<typeof iconsSchema>): void {
+  const marks: NonNullable<DiagramNode["marks"]> = {};
+  for (const slot of MARK_SLOTS) {
+    if (parsed[slot] !== undefined) marks[slot] = compactMark(parsed[slot]);
+  }
+  if (Object.keys(marks).length > 0) node.marks = marks;
 }
 
 /** A node's `align` names a node that exists, in a layer other than its own. */
@@ -251,56 +249,58 @@ export function steppedFrom(d: Diagram, id: string): string[] {
  * through others, by at least one step, and not both ways at once.
  */
 export function checkSteps(d: Diagram, index: number): OpError[] {
-  const errors: OpError[] = [];
   const ids = everyNode(d).map((n) => n.id);
-  (d.nodes ?? []).forEach((n, ni) => {
-    const field = `nodes[${ni}]`;
-    const from = n.from;
-    if (from === undefined || !ids.includes(from)) {
-      errors.push({
-        code: from === undefined ? "missing-field" : "unknown-node",
-        index,
-        field: `${field}.from`,
-        found: from ?? "",
-        ...(from === undefined ? {} : { facts: { near: closest(from, ids) } }),
-      });
-      return;
-    }
-    const chain = stepChain(d, n.id);
-    if (chain.includes(n.id)) {
-      errors.push({
-        code: "step-cycle",
-        index,
-        field: `${field}.from`,
-        found: from,
-        facts: { chain: [n.id, ...chain] },
-      });
-      return;
-    }
-    const set = STEP_KEYS.filter((k) => n[k] !== undefined);
-    if (set.length === 0) {
-      errors.push({
-        code: "missing-field",
-        index,
-        field: STEP_KEYS.join(","),
-        found: "",
-        facts: { node: n.id },
-      });
-    }
-    for (const pair of [["down", "up"] as const, ["left", "right"] as const]) {
-      if (n[pair[0]] === undefined || n[pair[1]] === undefined) continue;
-      errors.push({
-        code: "conflicting-position",
-        index,
-        field: pair.join(","),
-        found: pair.join(","),
-        facts: { node: n.id, max: 1 },
-      });
-    }
-  });
+  return (d.nodes ?? []).flatMap(
+    (n, ni) => fromError(d, n, `nodes[${ni}].from`, ids, index) ?? amountErrors(n, index),
+  );
+}
+
+/** The error of a placed node's `from`, if any: missing, unknown, or leading back to the node itself. */
+function fromError(
+  d: Diagram,
+  n: DiagramNode,
+  field: string,
+  ids: readonly string[],
+  index: number,
+): OpError[] | undefined {
+  const from = n.from;
+  if (from === undefined) return [{ code: "missing-field", index, field, found: "" }];
+  if (!ids.includes(from)) {
+    return [
+      { code: "unknown-node", index, field, found: from, facts: { near: closest(from, ids) } },
+    ];
+  }
+  const chain = stepChain(d, n.id);
+  if (!chain.includes(n.id)) return undefined;
+  return [{ code: "step-cycle", index, field, found: from, facts: { chain: [n.id, ...chain] } }];
+}
+
+/** The errors of a placed node's steps: none at all, or both ways along one axis. */
+function amountErrors(n: DiagramNode, index: number): OpError[] {
+  const errors: OpError[] = [];
+  if (STEP_KEYS.every((k) => n[k] === undefined)) {
+    errors.push({
+      code: "missing-field",
+      index,
+      field: STEP_KEYS.join(","),
+      found: "",
+      facts: { node: n.id },
+    });
+  }
+  for (const pair of [["down", "up"] as const, ["left", "right"] as const]) {
+    if (n[pair[0]] === undefined || n[pair[1]] === undefined) continue;
+    errors.push({
+      code: "conflicting-position",
+      index,
+      field: pair.join(","),
+      found: pair.join(","),
+      facts: { node: n.id, max: 1 },
+    });
+  }
   return errors;
 }
 
+/** The attribute names a node block takes in the file. */
 export const NODE_ATTRS = [
   "type",
   "text",
@@ -321,6 +321,7 @@ export function listedNodes(d: Diagram): { n: DiagramNode; layer: string | undef
   ];
 }
 
+/** The node blocks of the file: the layers' nodes in order, then the nodes placed by steps. */
 export function writeNodes(d: Diagram): string[] {
   return listedNodes(d).map(({ n, layer }) =>
     block("node", n.id, [
