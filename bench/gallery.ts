@@ -110,124 +110,174 @@ function copyPicture(src: string, imgDir: string, round: string, name: string): 
   return `img/${round}/${name}`;
 }
 
-export function buildGallery(round: string, title: string): GalleryRound {
-  const roundDir = join(RUNS, round);
+/** A chain directory of a round: its name, its task prefix if it has one, and who drew it. */
+interface RoundChain {
+  dir: string;
+  task: string | undefined;
+  identity: string;
+  arm: string;
+}
+
+/** The chain directories of a round. */
+function chainsOf(roundDir: string): RoundChain[] {
   const chains = readdirSync(roundDir)
     .map((d) => CHAIN.exec(d))
     .filter((m): m is RegExpExecArray => m !== null)
     .map((m) => ({ dir: m[0], task: m[1], identity: m[2] as string, arm: m[3] as string }));
   if (chains.length === 0) throw new Error(`no chains in ${roundDir}`);
+  return chains;
+}
+
+/** The code of the first blind letter. */
+const FIRST_LETTER = "A".charCodeAt(0);
+
+/** A random blind letter for each chain identity, in letter order. */
+function assignLetters(chains: RoundChain[]): { identity: string; letter: string }[] {
   const identities = [...new Set(chains.map((c) => c.identity))].sort();
   const letters = shuffle(identities).map((identity, i) => ({
     identity,
-    letter: String.fromCharCode(65 + i),
+    letter: String.fromCharCode(FIRST_LETTER + i),
   }));
-  letters.sort((a, b) => (a.letter < b.letter ? -1 : 1));
+  return letters.sort((a, b) => (a.letter < b.letter ? -1 : 1));
+}
 
+/** What building a gallery works with: where the pictures go, the letters, and what the metrics said. */
+interface Build {
+  round: string;
+  roundDir: string;
+  imgDir: string;
+  letters: { identity: string; letter: string }[];
+  /** The first model and commit that a step's metrics named. */
+  seen: { model: string; commit: string };
+}
+
+/** Reads a step's metrics, and keeps the first model and commit they name. */
+function note(b: Build, dir: string, step: string): StepMetrics | null {
+  const m = readMetrics(dir, step);
+  if (m) {
+    b.seen.model ||= m.modelAlias;
+    b.seen.commit ||= m.graficalCommit;
+  }
+  return m;
+}
+
+/** The tasks of one task drawn by every chain: the draft, then each change request it got. */
+function singleTask(b: Build, chains: RoundChain[]): GalleryTask[] {
+  const present = new Set(
+    chains.flatMap((c) => {
+      const steps = join(b.roundDir, c.dir, "steps");
+      return existsSync(steps) ? readdirSync(steps) : [];
+    }),
+  );
+  const steps = ["e1", ...loadChanges().map((c) => `e2-${c.id}`)].filter((s) => present.has(s));
+  return steps.map((step, si) => {
+    const pictures: GalleryTask["pictures"] = {};
+    for (const { identity, letter } of b.letters) {
+      const dir = join(b.roundDir, identity);
+      const m = note(b, dir, step);
+      const name = `${letter}-${step}.png`;
+      const src = copyPicture(join(dir, "steps", step, "diagram.png"), b.imgDir, b.round, name);
+      const after: Picture = { src, unchanged: !m?.diagramPngUpdated };
+      const prev = si > 0 ? steps[si - 1] : undefined;
+      pictures[letter] =
+        prev === undefined ? { after } : { before: pictureBefore(b, letter, prev), after };
+    }
+    if (step === "e1") return { id: step, kind: "draft", title: "First draft", pictures };
+    const request = requestOf(join(b.roundDir, b.letters[0]?.identity ?? ""), step, b.seen.commit);
+    return {
+      id: step,
+      kind: "change",
+      title: `Change ${si} of ${steps.length - 1}`,
+      ...(request ? { request } : {}),
+      pictures,
+    };
+  });
+}
+
+/** The picture a letter had before a change: the previous step's, when it was copied. */
+function pictureBefore(b: Build, letter: string, prev: string): Picture {
+  return existsSync(join(b.imgDir, `${letter}-${prev}.png`))
+    ? { src: `img/${b.round}/${letter}-${prev}.png`, unchanged: false }
+    : { src: null, unchanged: false };
+}
+
+/** The brief of a single-task round: the first chain's, or the public catalog-sync brief. */
+function briefOf(b: Build): string {
+  const first = join(b.roundDir, b.letters[0]?.identity ?? "", "brief.md");
+  return existsSync(first)
+    ? readFileSync(first, "utf8")
+    : readFileSync(join(REPO, "bench", "briefs", "catalog-sync.md"), "utf8");
+}
+
+/** The tasks of a round with several: a scale brief, or a loose prompt, one draft each. */
+function severalTasks(b: Build, prefixes: string[]): GalleryTask[] {
+  const intents = new Map(loadIntents().map((t) => [t.id, t.request ?? ""]));
+  return prefixes.map((task) => {
+    const pictures: GalleryTask["pictures"] = {};
+    let taskBrief: string | undefined;
+    for (const { identity, letter } of b.letters) {
+      const dir = join(b.roundDir, `${task}.${identity}`);
+      const m = note(b, dir, "e1");
+      const name = `${letter}-${task}.png`;
+      const src = copyPicture(join(dir, "steps", "e1", "diagram.png"), b.imgDir, b.round, name);
+      pictures[letter] = { after: { src, unchanged: !m?.diagramPngUpdated } };
+      const briefFile = join(dir, "brief.md");
+      if (taskBrief === undefined && existsSync(briefFile))
+        taskBrief = readFileSync(briefFile, "utf8");
+    }
+    if (taskBrief === undefined) {
+      const request = intents.get(task);
+      return { id: task, kind: "intent", title: task, ...(request ? { request } : {}), pictures };
+    }
+    const heading = taskBrief.match(/^#\s+(.*)$/m)?.[1] ?? task;
+    return { id: task, kind: "draft", title: heading, brief: taskBrief, pictures };
+  });
+}
+
+/** Writes the round's manifest and adds the round to the index of the rating page. */
+function writeManifest(manifest: GalleryRound): void {
+  const roundsDir = join(SITE, "rounds");
+  mkdirSync(roundsDir, { recursive: true });
+  writeFileSync(join(roundsDir, `${manifest.id}.json`), `${JSON.stringify(manifest, null, 2)}\n`);
+  const indexFile = join(roundsDir, "index.json");
+  const index: { id: string; title: string }[] = existsSync(indexFile)
+    ? (JSON.parse(readFileSync(indexFile, "utf8")) as { id: string; title: string }[])
+    : [];
+  const next = [
+    ...index.filter((r) => r.id !== manifest.id),
+    { id: manifest.id, title: manifest.title },
+  ];
+  writeFileSync(indexFile, `${JSON.stringify(next, null, 2)}\n`);
+}
+
+/**
+ * Copies a round's pictures under blind letters into the rating site, writes the manifest the page
+ * reads, and the key to the letters beside the round's runs. Returns the manifest.
+ */
+export function buildGallery(round: string, title: string): GalleryRound {
+  const roundDir = join(RUNS, round);
+  const chains = chainsOf(roundDir);
+  const letters = assignLetters(chains);
   const imgDir = join(SITE, "img", round);
   mkdirSync(imgDir, { recursive: true });
   const key: Record<string, { chain: string; arm: string }> = {};
   for (const { identity, letter } of letters) {
     key[letter] = { chain: identity, arm: identity.split("-")[0] ?? "" };
   }
-  let model = "";
-  let commit = "";
-  const note = (dir: string, step: string) => {
-    const m = readMetrics(dir, step);
-    if (m) {
-      model ||= m.modelAlias;
-      commit ||= m.graficalCommit;
-    }
-    return m;
-  };
-
-  let tasks: GalleryTask[];
-  let brief: string;
+  const b: Build = { round, roundDir, imgDir, letters, seen: { model: "", commit: "" } };
   const prefixes = [...new Set(chains.flatMap((c) => (c.task ? [c.task] : [])))];
-  if (prefixes.length === 0) {
-    // One task drawn by every chain: the draft, then each change request it got.
-    const present = new Set(
-      chains.flatMap((c) => {
-        const steps = join(roundDir, c.dir, "steps");
-        return existsSync(steps) ? readdirSync(steps) : [];
-      }),
-    );
-    const steps = ["e1", ...loadChanges().map((c) => `e2-${c.id}`)].filter((s) => present.has(s));
-    tasks = steps.map((step, si) => {
-      const pictures: GalleryTask["pictures"] = {};
-      for (const { identity, letter } of letters) {
-        const dir = join(roundDir, identity);
-        const m = note(dir, step);
-        const name = `${letter}-${step}.png`;
-        const src = copyPicture(join(dir, "steps", step, "diagram.png"), imgDir, round, name);
-        const after: Picture = { src, unchanged: !m?.diagramPngUpdated };
-        const prev = si > 0 ? steps[si - 1] : undefined;
-        pictures[letter] =
-          prev === undefined
-            ? { after }
-            : {
-                before: existsSync(join(imgDir, `${letter}-${prev}.png`))
-                  ? { src: `img/${round}/${letter}-${prev}.png`, unchanged: false }
-                  : { src: null, unchanged: false },
-                after,
-              };
-      }
-      if (step === "e1") return { id: step, kind: "draft", title: "First draft", pictures };
-      const request = requestOf(join(roundDir, letters[0]?.identity ?? ""), step, commit);
-      return {
-        id: step,
-        kind: "change",
-        title: `Change ${si} of ${steps.length - 1}`,
-        ...(request ? { request } : {}),
-        pictures,
-      };
-    });
-    const first = join(roundDir, letters[0]?.identity ?? "", "brief.md");
-    brief = existsSync(first)
-      ? readFileSync(first, "utf8")
-      : readFileSync(join(REPO, "bench", "briefs", "catalog-sync.md"), "utf8");
-  } else {
-    // Several tasks, one draft each: a scale brief, or a loose prompt.
-    const intents = new Map(loadIntents().map((t) => [t.id, t.request ?? ""]));
-    tasks = prefixes.map((task) => {
-      const pictures: GalleryTask["pictures"] = {};
-      let taskBrief: string | undefined;
-      for (const { identity, letter } of letters) {
-        const dir = join(roundDir, `${task}.${identity}`);
-        const m = note(dir, "e1");
-        const name = `${letter}-${task}.png`;
-        const src = copyPicture(join(dir, "steps", "e1", "diagram.png"), imgDir, round, name);
-        pictures[letter] = { after: { src, unchanged: !m?.diagramPngUpdated } };
-        const b = join(dir, "brief.md");
-        if (taskBrief === undefined && existsSync(b)) taskBrief = readFileSync(b, "utf8");
-      }
-      if (taskBrief === undefined) {
-        const request = intents.get(task);
-        return { id: task, kind: "intent", title: task, ...(request ? { request } : {}), pictures };
-      }
-      const heading = taskBrief.match(/^#\s+(.*)$/m)?.[1] ?? task;
-      return { id: task, kind: "draft", title: heading, brief: taskBrief, pictures };
-    });
-    brief = "";
-  }
-
+  const single = prefixes.length === 0;
+  const tasks = single ? singleTask(b, chains) : severalTasks(b, prefixes);
+  const brief = single ? briefOf(b) : "";
   writeFileSync(join(roundDir, "gallery-key.json"), `${JSON.stringify(key, null, 2)}\n`);
   const manifest: GalleryRound = {
     id: round,
     title,
-    model,
+    model: b.seen.model,
     brief,
     diagrams: letters.map((l) => l.letter),
     tasks,
   };
-  const roundsDir = join(SITE, "rounds");
-  mkdirSync(roundsDir, { recursive: true });
-  writeFileSync(join(roundsDir, `${round}.json`), `${JSON.stringify(manifest, null, 2)}\n`);
-  const indexFile = join(roundsDir, "index.json");
-  const index: { id: string; title: string }[] = existsSync(indexFile)
-    ? (JSON.parse(readFileSync(indexFile, "utf8")) as { id: string; title: string }[])
-    : [];
-  const next = [...index.filter((r) => r.id !== round), { id: round, title }];
-  writeFileSync(indexFile, `${JSON.stringify(next, null, 2)}\n`);
+  writeManifest(manifest);
   return manifest;
 }
