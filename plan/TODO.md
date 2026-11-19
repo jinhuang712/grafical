@@ -2,6 +2,44 @@
 
 ## ongoing
 
+### [P1][DISCUSSION] Which layer of `src` may import which
+
+- description: The folders of `src` import one another in one ring, so the cycles between folders that `broom` counts cannot be cleared folder by folder, and I68: Every smell `broom` finds is cleared cannot reach zero without an order of layers.
+  - `broom smells --only folder_cycle` counted 104 on 2026-11-19 at `29bdb8e`: `src/model` 42 · `src/layout` 32 · `src/render` 15 · `src/theme` 7 · `src/check` 4 · `test/layout` 2 · the root of `src` 1 · `test/fuzz` 1.
+  - The workers of the clean-up found the ring on their own, each from its own folder: `render` · `theme` · `theme/shapes` · every folder of `model` and of `layout` · `check` · the root of `src`.
+  - `broom`'s check refuses a commit that changes a line importing across the ring, so each worker left those lines as they were.
+  - Three knots hold the ring:
+    - The root of `src`: `src/index.ts` exports from `check` · `layout` · `render` · `model` · `text`, while 50 files import `scene.ts`, 51 import `errors.ts`, 12 import `geometry.ts` and 4 import `records.ts`.
+    - The model with the looks: 9 files of `src/model` import from `src/theme`, and 7 files of `src/theme` import from `src/model`.
+      - The model takes the weights from `theme/paint.ts`: `WEIGHT_MIN` · `WEIGHT_MAX` · `WEIGHT_LEVEL` · `edgeWidth`.
+      - It takes the names of the stylesheets and their checks from `theme/themes.ts`: `THEMES` · `themeOf` · `stylesOf` · `stylesheetProblem` · `STYLESHEET_SUFFIX`.
+      - It takes `shapeOf` from `theme/shapes/index.ts`, so that a node's type is refused when it names no shape.
+    - The model with the layout: `src/model/schema.ts` imports `layout/steps.ts`, and `src/model/apply/index.ts` imports `layout/index.ts`, since the model asks the layout where nodes land for its checks.
+      - I65: Where nodes land is found once for each write measured that these checks cost about a fifth of one layout.
+      - I62: A node placed by steps vanishes on a text's cell comes from places found in two ways.
+  - Proposed order, where a layer imports only the layers under it:
+
+    ```
+    cli
+     └── check · render
+          └── layout
+               └── theme
+                    └── model
+                         └── core     (new: scene · errors · geometry · records)
+    ```
+
+    - `src/index.ts` stays the package's entry, above every layer, and nothing in `src` imports it.
+    - The weights and the names of shapes and stylesheets the model checks against move down into the model or into `core`, and `theme` keeps how each looks.
+  - Two ways proposed for the model and the layout:
+    - A: I65: Where nodes land is found once for each write moves into CP3.3: Clean up, so that where nodes land is found once and the model reads it and calls no layout. This also takes away the cause of I62: A node placed by steps vanishes on a text's cell, and it is the larger change.
+    - B: the caller hands the model the layout's checks as a function, and I65: Where nodes land is found once for each write stays in CP5.5: Clean up. The import goes, but the model still calls the layout when it runs.
+    - Recommended on 2026-11-19: A, since the owner asked for a strict clean-up and B only hides the knot.
+  - The decision touches specs/ARCHITECTURE.md, which states how the parts fit.
+- created: 2026-11-19
+- status: OPEN
+- found: the workers of the clean-up of 2026-11-19, each from its own folder.
+- next: the owner's talk, saved for later on 2026-11-19; the last batch of I68: Every smell `broom` finds is cleared waits on it.
+
 ### [P2][DISCUSSION] How the help, the guides and what comes next fit together
 
 - description: The owner asked on 2026-11-13 to study the help, the guides and what comes next together as one module, since each guides an agent in its own way.
