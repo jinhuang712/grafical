@@ -3,51 +3,82 @@ import { portInset } from "../../theme/shapes/index.ts";
 import { centreX, type PNode } from "../place.ts";
 import { capacity, freeParts, gapKey } from "./gaps.ts";
 import { trackKey } from "./tracks.ts";
-import { type Box, CLEAR, CROSS, EPS, type Gap, JOG, type Plan } from "./types.ts";
+import { type Box, CLEAR, CROSS, EPS, type Gap, JOG, type Plan, type RouteExtra } from "./types.ts";
 import { clamp, dist, step } from "./util.ts";
 
+/** Is t strictly between a and b, in either order? */
+function inside(t: number, a: number, b: number): boolean {
+  return t > Math.min(a, b) + EPS && t < Math.max(a, b) - EPS;
+}
+
+/** Where pl would pass its layers, and the x of its two ends. */
+interface Pass {
+  pl: Plan;
+  x: number;
+  xs: number;
+  xt: number;
+}
+
+/** Does pl, passing at x, cross a sideways edge o across a layer it passes? */
+function crossesSideways(p: Pass, o: Plan): boolean {
+  const [l, r] = o.u.x < o.v.x ? [o.u, o.v] : [o.v, o.u];
+  return p.pl.between.includes(o.u.layer) && inside(p.x, l.x + l.w, r.x);
+}
+
+/**
+ * Where o runs straight up or down through its gutter j, or undefined where it runs along
+ * it. An edge between neighbouring layers that overlap runs straight.
+ */
+function straightIn(o: Plan, j: number): number | undefined {
+  const a = o.ideal[j] ?? 0;
+  const b = o.ideal[j + 1] ?? 0;
+  const lo = Math.max(o.u.x, o.v.x);
+  const hi = Math.min(o.u.x + o.u.w, o.v.x + o.v.w);
+  if (o.between.length === 0 && o.u !== o.v && hi > lo) return clamp((a + b) / 2, lo, hi);
+  return Math.abs(a - b) < EPS ? a : undefined;
+}
+
+/** Does pl, running along its first or last gutter g, cross a run straight through g at `up`? */
+function crossesStraight(p: Pass, g: number, up: number | undefined): boolean {
+  if (up === undefined) return false;
+  const { pl, x } = p;
+  if (g === pl.gutters[0] && inside(up, p.xs, x)) return true;
+  return g === pl.gutters[pl.gutters.length - 1] && inside(up, x, p.xt);
+}
+
+/** Does pl, passing at x, cross o in o's gutter j for certain? */
+function crossesIn(p: Pass, o: Plan, j: number): boolean {
+  const { pl } = p;
+  const g = o.gutters[j] ?? -1;
+  const up = straightIn(o, j);
+  if (crossesStraight(p, g, up)) return true;
+  if (g === pl.gutters[0] || g === pl.gutters[pl.gutters.length - 1]) return false;
+  if (!pl.gutters.includes(g)) return false;
+  return up === undefined && inside(p.x, o.ideal[j] ?? 0, o.ideal[j + 1] ?? 0);
+}
+
+/**
+ * How many edges pl would cross if it passed its layers at x, counting only the
+ * crossings that placement already makes certain (specs/decisions, "Who chose is punished"): an edge straight through
+ * pl's first or last gutter where pl runs along it, an edge along a gutter that pl
+ * passes straight through, and a sideways edge across a layer that pl passes.
+ */
 function certainCrossings(plans: Plan[], pl: Plan, x: number): number {
-  const first = pl.gutters[0];
-  const last = pl.gutters[pl.gutters.length - 1];
-  const xs = centreX(pl.u);
-  const xt = centreX(pl.v);
-  const inside = (t: number, a: number, b: number) =>
-    t > Math.min(a, b) + EPS && t < Math.max(a, b) - EPS;
+  const p: Pass = { pl, x, xs: centreX(pl.u), xt: centreX(pl.v) };
   let n = 0;
   for (const o of plans) {
     if (o === pl) continue;
     if (o.kind === "neighbour") {
-      const [l, r] = o.u.x < o.v.x ? [o.u, o.v] : [o.v, o.u];
-      if (pl.between.includes(o.u.layer) && inside(x, l.x + l.w, r.x)) n++;
+      if (crossesSideways(p, o)) n++;
       continue;
     }
     // Only edges whose way through every gutter is known: placement's, or chosen.
     if (o.ideal.length !== o.gutters.length + 1) continue;
-    const lo = Math.max(o.u.x, o.v.x);
-    const hi = Math.min(o.u.x + o.u.w, o.v.x + o.v.w);
-    o.gutters.forEach((g, j) => {
-      const a = o.ideal[j] ?? 0;
-      const b = o.ideal[j + 1] ?? 0;
-      // An edge between neighbouring layers that overlap runs straight.
-      const up =
-        o.between.length === 0 && o.u !== o.v && hi > lo
-          ? clamp((a + b) / 2, lo, hi)
-          : Math.abs(a - b) < EPS
-            ? a
-            : undefined;
-      if (g === first && up !== undefined && inside(up, xs, x)) n++;
-      else if (g === last && up !== undefined && inside(up, x, xt)) n++;
-      else if (g !== first && g !== last && pl.gutters.includes(g) && up === undefined) {
-        if (inside(x, a, b)) n++;
-      }
+    o.gutters.forEach((_, j) => {
+      if (crossesIn(p, o, j)) n++;
     });
   }
   return n;
-}
-
-/** A node holds neither end of the edge: the edge is a stranger to it. */
-function foreign(b: Box, pl: Plan): boolean {
-  return !b.members.has(pl.u.id) && !b.members.has(pl.v.id);
 }
 
 /**
@@ -64,7 +95,11 @@ export function margins(boxes: Box[], pl: Plan, layer: number): [number, number]
     ]);
 }
 
-/** The group boxes an edge would pass through at x that hold neither of its ends. */
+/** A node holds neither end of the edge: the edge is a stranger to it. */
+function foreign(b: Box, pl: Plan): boolean {
+  return !b.members.has(pl.u.id) && !b.members.has(pl.v.id);
+}
+
 /** The x span of a node or a group, by its ID. */
 function spanOf(id: string, nodes: Map<string, PNode>, boxes: Box[]): [number, number] | undefined {
   const n = nodes.get(id);
@@ -73,6 +108,7 @@ function spanOf(id: string, nodes: Map<string, PNode>, boxes: Box[]): [number, n
   return b === undefined ? undefined : [b.x0, b.x1];
 }
 
+/** How many group boxes the edge would pass through at x that hold neither of its ends. */
 function foreignBoxes(boxes: Box[], pl: Plan, x: number): number {
   return boxes.filter(
     (b) =>
@@ -80,24 +116,249 @@ function foreignBoxes(boxes: Box[], pl: Plan, x: number): number {
   ).length;
 }
 
+/** The parts of the spans that one layer's gaps leave free. */
+function narrowTo(spans: [number, number][], gaps: Gap[]): [number, number][] {
+  const next: [number, number][] = [];
+  for (const [a, b] of spans) {
+    for (const g of gaps) {
+      if (g.hi < g.lo) continue;
+      for (const [p, q] of freeParts(g.lo, g.hi, g.forbid)) {
+        if (Math.min(b, q) >= Math.max(a, p)) next.push([Math.max(a, p), Math.min(b, q)]);
+      }
+    }
+  }
+  return next;
+}
+
 /** The x spans free in every one of these layers, given each layer's gaps. */
 function corridors(between: number[], gapsByLayer: Gap[][]): [number, number][] {
   let spans: [number, number][] = [[Number.NEGATIVE_INFINITY, Number.POSITIVE_INFINITY]];
-  for (const m of between) {
-    const next: [number, number][] = [];
-    for (const [a, b] of spans) {
-      for (const g of gapsByLayer[m] ?? []) {
-        if (g.hi < g.lo) continue;
-        for (const [p, q] of freeParts(g.lo, g.hi, g.forbid)) {
-          const lo = Math.max(a, p);
-          const hi = Math.min(b, q);
-          if (hi >= lo) next.push([lo, hi]);
-        }
-      }
-    }
-    spans = next;
-  }
+  for (const m of between) spans = narrowTo(spans, gapsByLayer[m] ?? []);
   return spans;
+}
+
+/** What the choice of every path's gaps reads and keeps. */
+interface Choice {
+  plans: Plan[];
+  nodes: Map<string, PNode>;
+  gapsByLayer: Gap[][];
+  extra: RouteExtra;
+  /** The tracks each gap holds so far, by gap key. */
+  load: Map<string, Set<string>>;
+  /** The unlabelled edges that leave one node side past the same layers, by mate key. */
+  mates: Map<string, Plan[]>;
+  /** The corridor each team of mates took, by its left end. */
+  chosen: Map<string, number>;
+}
+
+/** pl takes gap as its next gap, and a track there. */
+function take(c: Choice, pl: Plan, gap: Gap): void {
+  const key = trackKey(pl, [...pl.gaps, gap]);
+  pl.gaps.push(gap);
+  const k = gapKey(gap);
+  const used = c.load.get(k);
+  if (used === undefined) c.load.set(k, new Set([key]));
+  else used.add(key);
+}
+
+/** Does gap have room for pl's track after `gaps`: a track it shares, or one more? */
+function room(c: Choice, pl: Plan, gaps: Gap[], gap: Gap): boolean {
+  const key = trackKey(pl, [...gaps, gap]);
+  const used = c.load.get(gapKey(gap));
+  return used === undefined || used.has(key) || used.size < capacity(gap);
+}
+
+/**
+ * The unlabelled edges that leave one node side past the same layers choose one
+ * corridor together, so that they pass those layers side by side, or as one trunk,
+ * and part near their ends. A labelled edge finds its own, where its label has room.
+ */
+const mateKey = (pl: Plan) =>
+  pl.label === undefined ? `${pl.u.id}:${pl.srcSide}|${pl.between.join(",")}` : undefined;
+
+/** The teams of mates that choose one corridor together, by mate key. */
+function matesOf(plans: Plan[]): Map<string, Plan[]> {
+  const mates = new Map<string, Plan[]>();
+  for (const pl of plans) {
+    const k = mateKey(pl);
+    if (k === undefined || pl.between.length === 0) continue;
+    const list = mates.get(k);
+    if (list === undefined) mates.set(k, [pl]);
+    else list.push(pl);
+  }
+  return mates;
+}
+
+/** A corridor that one end's ports can reach straight saves that end a jog: two bends at most instead of four. */
+const reach = (n: PNode, lo: number, hi: number) =>
+  hi >= n.x + portInset(n.w) && lo <= n.x + n.w - portInset(n.w);
+
+/**
+ * The x a path's ends would have it pass at. A band spans the content, so an end that
+ * meets one lies straight past the other end, and every corridor reaches it
+ * (specs/decisions, "Edges that end at containers").
+ */
+function endsOf(pl: Plan, extra: RouteExtra): { xs: number; xt: number } {
+  const band = extra.bandEnds.get(pl.edge.id);
+  const fromBand = band?.from === true && band.to !== true;
+  const toBand = band?.to === true && band.from !== true;
+  return {
+    xs: fromBand ? centreX(pl.v) : centreX(pl.u),
+    xt: toBand ? centreX(pl.u) : centreX(pl.v),
+  };
+}
+
+/** A corridor and what it costs: the travel of every mate, and how far it moves the source. */
+interface Corridor {
+  lo: number;
+  hi: number;
+  travel: number;
+  move: number;
+}
+
+/** What a mate pays for the corridor [lo, hi] that the team passes at x. */
+function mateCost(c: Choice, m: Plan, span: [number, number], x: number): number {
+  const [lo, hi] = span;
+  const toBand = c.extra.bandEnds.get(m.edge.id)?.to === true;
+  return (
+    dist(toBand ? centreX(m.u) : centreX(m.v), lo, hi) +
+    (toBand || reach(m.v, lo, hi) ? 0 : JOG) +
+    CROSS * certainCrossings(c.plans, m, x) +
+    CROSS * foreignBoxes(c.extra.boxes, m, x)
+  );
+}
+
+/** The corridor [lo, hi] cut to the side of the object an edge is stated to pass. */
+function onSideOf(pl: Plan, c: Choice, span: [number, number]): [number, number] {
+  const via = pl.edge.via;
+  const beyond = via === undefined ? undefined : spanOf(via.object, c.nodes, c.extra.boxes);
+  const [lo, hi] = span;
+  if (via === undefined || beyond === undefined) return [lo, hi];
+  if (via.side === "left") return [lo, Math.min(hi, beyond[0])];
+  return [Math.max(lo, beyond[1]), hi];
+}
+
+/**
+ * The corridors pl may take, best first: one a mate already took, then the least travel,
+ * then the shortest move of the source, then the leftmost. The edge goes on into the lower
+ * end's top side, past any band label there.
+ */
+function rankedCorridors(pl: Plan, c: Choice, xs: number): Corridor[] {
+  const k = mateKey(pl);
+  const team = (k === undefined ? undefined : c.mates.get(k)) ?? [pl];
+  const taken = k === undefined ? undefined : c.chosen.get(k);
+  const fromBand = c.extra.bandEnds.get(pl.edge.id)?.from === true;
+  const lower = c.extra.forbidTop.get(Math.max(pl.u.layer, pl.v.layer)) ?? [];
+  return corridors(pl.between, c.gapsByLayer)
+    .map((s) => onSideOf(pl, c, s))
+    .filter(([lo, hi]) => hi > lo)
+    .flatMap(([lo, hi]) => freeParts(lo, hi, lower))
+    .map(([lo, hi]) => ({
+      lo,
+      hi,
+      travel:
+        dist(xs, lo, hi) +
+        (fromBand || reach(pl.u, lo, hi) ? 0 : JOG) +
+        team.reduce((s, m) => s + mateCost(c, m, [lo, hi], clamp(xs, lo, hi)), 0),
+      move: dist(xs, lo, hi),
+    }))
+    .sort(
+      (a, b) =>
+        Number(b.lo === taken) - Number(a.lo === taken) ||
+        a.travel - b.travel ||
+        a.move - b.move ||
+        a.lo - b.lo,
+    );
+}
+
+/** The x an end's port meets the corridor [lo, hi] at, straight, if its ports reach it. */
+function meetAt(n: PNode, x: number, span: [number, number]): number | undefined {
+  const [lo, hi] = span;
+  if (!reach(n, lo, hi)) return undefined;
+  return clamp(x, Math.max(lo, n.x + portInset(n.w)), Math.min(hi, n.x + n.w - portInset(n.w)));
+}
+
+/**
+ * Where pl runs down the corridor s: where an end's ports can meet it straight, if one
+ * can, and ROUTE.passClear from the nodes it passes where the corridor has room.
+ */
+function corridorX(pl: Plan, s: Corridor, ends: { xs: number; xt: number }): number {
+  const extra = ROUTE.passClear - ROUTE.gapPad;
+  let clo = Number.isFinite(s.lo) ? s.lo + extra : s.lo;
+  let chi = Number.isFinite(s.hi) ? s.hi - extra : s.hi;
+  if (chi < clo) {
+    clo = (s.lo + s.hi) / 2;
+    chi = clo;
+  }
+  const straight = (span: [number, number]) =>
+    meetAt(pl.u, ends.xs, span) ?? meetAt(pl.v, ends.xt, span);
+  return straight([clo, chi]) ?? straight([s.lo, s.hi]) ?? step(ends.xs, clo, chi);
+}
+
+/** The gap of each layer pl passes that holds the corridor s, while each has room; fewer when one has none. */
+function gapsAlong(pl: Plan, c: Choice, s: Corridor): Gap[] {
+  const gaps: Gap[] = [];
+  for (const m of pl.between) {
+    const gap = (c.gapsByLayer[m] ?? []).find((g) => g.lo <= s.lo + EPS && g.hi >= s.hi - EPS);
+    if (gap === undefined || !room(c, pl, gaps, gap)) break;
+    gaps.push(gap);
+  }
+  return gaps;
+}
+
+/** pl takes the best corridor that has room in every layer it passes; false when none has. */
+function takeCorridor(pl: Plan, c: Choice): boolean {
+  const ends = endsOf(pl, c.extra);
+  const k = mateKey(pl);
+  for (const s of rankedCorridors(pl, c, ends.xs)) {
+    const gaps = gapsAlong(pl, c, s);
+    if (gaps.length !== pl.between.length) continue;
+    for (const gap of gaps) take(c, pl, gap);
+    if (k !== undefined) c.chosen.set(k, s.lo);
+    const at = corridorX(pl, s, ends);
+    pl.ideal = [ends.xs, ...gaps.map(() => at), ends.xt];
+    return true;
+  }
+  return false;
+}
+
+/** The gap of layer m with room for pl nearest its way from `cur` to its target at xt. */
+function nearestGap(
+  pl: Plan,
+  c: Choice,
+  m: number,
+  way: { cur: number; xt: number },
+): Gap | undefined {
+  let best: Gap | undefined;
+  let bestCost = Number.POSITIVE_INFINITY;
+  let bestMove = Number.POSITIVE_INFINITY;
+  for (const gap of c.gapsByLayer[m] ?? []) {
+    if (gap.hi < gap.lo || !room(c, pl, pl.gaps, gap)) continue;
+    const travel = dist(way.cur, gap.lo, gap.hi) + dist(way.xt, gap.lo, gap.hi);
+    const move = dist(way.cur, gap.lo, gap.hi);
+    if (travel < bestCost - EPS || (Math.abs(travel - bestCost) <= EPS && move < bestMove)) {
+      best = gap;
+      bestCost = travel;
+      bestMove = move;
+    }
+  }
+  return best;
+}
+
+/** With every corridor full, pl takes a gap per layer, each the one closest to its way. */
+function takeGaps(pl: Plan, c: Choice): void {
+  const { xs, xt } = endsOf(pl, c.extra);
+  const ideal = [xs];
+  let cur = xs;
+  for (const m of pl.between) {
+    const best = nearestGap(pl, c, m, { cur, xt });
+    if (best === undefined) continue;
+    take(c, pl, best);
+    cur = step(cur, best.lo, best.hi);
+    ideal.push(cur);
+  }
+  ideal.push(xt);
+  pl.ideal = ideal;
 }
 
 /**
@@ -112,148 +373,19 @@ export function chooseGaps(
   plans: Plan[],
   nodes: Map<string, PNode>,
   gapsByLayer: Gap[][],
-  forbidTop: Map<number, [number, number][]>,
-  boxes: Box[],
-  bandEnds: Map<string, { from: boolean; to: boolean }>,
+  extra: RouteExtra,
 ): void {
-  const load = new Map<string, Set<string>>();
-  const take = (pl: Plan, gap: Gap) => {
-    const key = trackKey(pl, [...pl.gaps, gap]);
-    pl.gaps.push(gap);
-    const k = gapKey(gap);
-    const used = load.get(k);
-    if (used === undefined) load.set(k, new Set([key]));
-    else used.add(key);
+  const c: Choice = {
+    plans,
+    nodes,
+    gapsByLayer,
+    extra,
+    load: new Map(),
+    mates: matesOf(plans),
+    chosen: new Map(),
   };
-  const room = (pl: Plan, gaps: Gap[], gap: Gap) => {
-    const key = trackKey(pl, [...gaps, gap]);
-    const used = load.get(gapKey(gap));
-    return used === undefined || used.has(key) || used.size < capacity(gap);
-  };
-  // The unlabelled edges that leave one node side past the same layers choose one
-  // corridor together, so that they pass those layers side by side, or as one trunk,
-  // and part near their ends. A labelled edge finds its own, where its label has room.
-  const mateKey = (pl: Plan) =>
-    pl.label === undefined ? `${pl.u.id}:${pl.srcSide}|${pl.between.join(",")}` : undefined;
-  const mates = new Map<string, Plan[]>();
-  for (const pl of plans) {
-    const k = mateKey(pl);
-    if (k === undefined || pl.between.length === 0) continue;
-    const list = mates.get(k);
-    if (list === undefined) mates.set(k, [pl]);
-    else list.push(pl);
-  }
-  const chosen = new Map<string, number>();
   for (const pl of plans) {
     if (pl.between.length === 0) continue;
-    // A band spans the content, so an end that meets one lies straight past the other
-    // end, and every corridor reaches it (specs/decisions, "Edges that end at containers").
-    const band = bandEnds.get(pl.edge.id);
-    const toBand = (m: Plan) => bandEnds.get(m.edge.id)?.to === true;
-    const xs = band?.from === true && band.to !== true ? centreX(pl.v) : centreX(pl.u);
-    const xt = band?.to === true && band.from !== true ? centreX(pl.u) : centreX(pl.v);
-    const k = mateKey(pl);
-    const team = (k === undefined ? undefined : mates.get(k)) ?? [pl];
-    // A corridor that one end's ports can reach straight saves that end a jog:
-    // two bends at most instead of four.
-    const reach = (n: PNode, lo: number, hi: number) =>
-      hi >= n.x + portInset(n.w) && lo <= n.x + n.w - portInset(n.w);
-    // The edge goes on into the lower end's top side, past any band label there.
-    const lower = forbidTop.get(Math.max(pl.u.layer, pl.v.layer)) ?? [];
-    const taken = k === undefined ? undefined : chosen.get(k);
-    // An edge stated to pass an object takes a corridor on that side of it.
-    const via = pl.edge.via;
-    const beyond = via === undefined ? undefined : spanOf(via.object, nodes, boxes);
-    const onSide = ([lo, hi]: [number, number]): [number, number] =>
-      via === undefined || beyond === undefined
-        ? [lo, hi]
-        : via.side === "left"
-          ? [lo, Math.min(hi, beyond[0])]
-          : [Math.max(lo, beyond[1]), hi];
-    const spans = corridors(pl.between, gapsByLayer)
-      .map(onSide)
-      .filter(([lo, hi]) => hi > lo)
-      .flatMap(([lo, hi]) => freeParts(lo, hi, lower))
-      .map(([lo, hi]) => ({
-        lo,
-        hi,
-        travel:
-          dist(xs, lo, hi) +
-          (band?.from === true || reach(pl.u, lo, hi) ? 0 : JOG) +
-          team.reduce(
-            (s, m) =>
-              s +
-              dist(toBand(m) ? centreX(m.u) : centreX(m.v), lo, hi) +
-              (toBand(m) || reach(m.v, lo, hi) ? 0 : JOG) +
-              CROSS * certainCrossings(plans, m, clamp(xs, lo, hi)) +
-              CROSS * foreignBoxes(boxes, m, clamp(xs, lo, hi)),
-            0,
-          ),
-        move: dist(xs, lo, hi),
-      }))
-      .sort(
-        (a, b) =>
-          Number(b.lo === taken) - Number(a.lo === taken) ||
-          a.travel - b.travel ||
-          a.move - b.move ||
-          a.lo - b.lo,
-      );
-    let done = false;
-    for (const s of spans) {
-      const gaps: Gap[] = [];
-      for (const m of pl.between) {
-        const gap = (gapsByLayer[m] ?? []).find((g) => g.lo <= s.lo + EPS && g.hi >= s.hi - EPS);
-        if (gap === undefined || !room(pl, gaps, gap)) break;
-        gaps.push(gap);
-      }
-      if (gaps.length !== pl.between.length) continue;
-      for (const gap of gaps) take(pl, gap);
-      if (k !== undefined) chosen.set(k, s.lo);
-      // The edge runs where an end's ports can meet it straight, if one can, and
-      // keeps ROUTE.passClear from the nodes it passes where the corridor has room.
-      const extra = ROUTE.passClear - ROUTE.gapPad;
-      let clo = Number.isFinite(s.lo) ? s.lo + extra : s.lo;
-      let chi = Number.isFinite(s.hi) ? s.hi - extra : s.hi;
-      if (chi < clo) {
-        clo = (s.lo + s.hi) / 2;
-        chi = clo;
-      }
-      const meet = (n: PNode, x: number, lo: number, hi: number) =>
-        clamp(x, Math.max(lo, n.x + portInset(n.w)), Math.min(hi, n.x + n.w - portInset(n.w)));
-      const straight = (lo: number, hi: number) =>
-        reach(pl.u, lo, hi)
-          ? meet(pl.u, xs, lo, hi)
-          : reach(pl.v, lo, hi)
-            ? meet(pl.v, xt, lo, hi)
-            : undefined;
-      const at = straight(clo, chi) ?? straight(s.lo, s.hi) ?? step(xs, clo, chi);
-      pl.ideal = [xs, ...gaps.map(() => at), xt];
-      done = true;
-      break;
-    }
-    if (done) continue;
-    const ideal = [xs];
-    let cur = xs;
-    for (const m of pl.between) {
-      let best: Gap | undefined;
-      let bestCost = Number.POSITIVE_INFINITY;
-      let bestMove = Number.POSITIVE_INFINITY;
-      for (const gap of gapsByLayer[m] ?? []) {
-        if (gap.hi < gap.lo || !room(pl, pl.gaps, gap)) continue;
-        const travel = dist(cur, gap.lo, gap.hi) + dist(xt, gap.lo, gap.hi);
-        const move = dist(cur, gap.lo, gap.hi);
-        if (travel < bestCost - EPS || (Math.abs(travel - bestCost) <= EPS && move < bestMove)) {
-          best = gap;
-          bestCost = travel;
-          bestMove = move;
-        }
-      }
-      if (best === undefined) continue;
-      take(pl, best);
-      cur = step(cur, best.lo, best.hi);
-      ideal.push(cur);
-    }
-    ideal.push(xt);
-    pl.ideal = ideal;
+    if (!takeCorridor(pl, c)) takeGaps(pl, c);
   }
 }

@@ -75,7 +75,7 @@ function routeOnce(pass: Pass, below: ReadonlySet<string>): Round {
     if (pl !== undefined) plans.push(pl);
   }
   assignBundles(plans, alone);
-  chooseGaps(plans, nodes, pass.gapsByLayer, extra.forbidTop, extra.boxes, extra.bandEnds);
+  chooseGaps(plans, nodes, pass.gapsByLayer, extra);
   assignGapTracks(plans, extra.boxes);
   chooseUturnGutters(plans, layers, extra.forbidTop, extra.closedAbove, below);
   chooseSideExits(plans, layers, extra.forbidTop, extra.noSideExit);

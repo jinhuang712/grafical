@@ -14,7 +14,6 @@ function src/layout/compute/scene.ts 235
 function src/layout/gutter.ts 214
 function src/layout/place.ts 467
 function src/layout/place.ts 238
-function src/layout/route/choose.ts 129
 function src/layout/route/sides.ts 133
 function src/layout/seat/badge.ts 126
 function src/layout/seat/badge.ts 108
