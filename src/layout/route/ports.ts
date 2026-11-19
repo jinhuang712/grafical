@@ -5,6 +5,7 @@ import { margins } from "./choose.ts";
 import { inSpans } from "./gaps.ts";
 import { direct } from "./traits.ts";
 import { type Box, CLEAR, EPS, type Plan, type Side, TRACK_MIN } from "./types.ts";
+import { PORT_EDGE } from "./util.ts";
 import { stubsOf } from "./visits.ts";
 
 /**
@@ -35,6 +36,60 @@ export function placePorts(plans: Plan[], forbidTop: Map<number, [number, number
   }
 }
 
+/** The upper end of an edge between neighbouring layers that bends, and the x its lower port would have it run at. */
+interface Straightening {
+  g: number;
+  upper: PNode;
+  x: number;
+  was: number;
+}
+
+/** An edge between neighbouring layers, through ports of its own and no side turn, that bends. */
+function bendsAlone(pl: Plan): boolean {
+  if (pl.kind !== "down" && pl.kind !== "up") return false;
+  if (pl.between.length > 0 || pl.turn !== undefined || pl.turnIn !== undefined) return false;
+  if (pl.bundle !== undefined || pl.fanIn !== undefined) return false;
+  return Math.abs(pl.srcPort - pl.dstPort) >= EPS;
+}
+
+/** What straightening pl would move: undefined unless it bends between two ports of its own and the upper side has room at the lower port. */
+function straighteningOf(pl: Plan): Straightening | undefined {
+  if (!bendsAlone(pl)) return undefined;
+  const g = pl.gutters[0];
+  if (g === undefined) return undefined;
+  const down = pl.kind === "down";
+  const upper = down ? pl.u : pl.v;
+  const x = down ? pl.dstPort : pl.srcPort;
+  if (x < upper.x + PORT_EDGE - EPS || x > upper.x + upper.w - PORT_EDGE + EPS) return undefined;
+  return { g, upper, x, was: down ? pl.srcPort : pl.dstPort };
+}
+
+/** Do a and b lie on either side of 0? */
+const apart = (a: number, b: number) => (a < -EPS && b > EPS) || (a > EPS && b < -EPS);
+
+/**
+ * A run must cross an edge through its gutter when its two ends lie on either side of
+ * the edge: of x on both boundaries once the edge runs straight, of the upper port on
+ * the top boundary while it bends. Does other cross it only once it runs straight?
+ */
+function crossesOnlyStraight(other: Plan, s: Straightening): boolean {
+  const { g, x, was } = s;
+  return other.gutters.some((h, j) => {
+    if (h !== g) return false;
+    const [a, b] = stubsOf(other, j);
+    const bent = apart(a.x - (a.top ? was : x), b.x - (b.top ? was : x));
+    return apart(a.x - x, b.x - x) && !bent;
+  });
+}
+
+/** The ports of other on the bottom side of n. */
+function bottomPorts(other: Plan, n: PNode): number[] {
+  return [
+    ...(other.u === n && other.srcSide === "bottom" ? [other.srcPort] : []),
+    ...(other.v === n && other.dstSide === "bottom" ? [other.dstPort] : []),
+  ];
+}
+
 /**
  * An edge between neighbouring layers whose lower port was pushed off its upper port, by
  * the ports that must sit before it on the lower node's top side or by a band label
@@ -44,41 +99,17 @@ export function placePorts(plans: Plan[], forbidTop: Map<number, [number, number
  */
 export function straightenPorts(plans: Plan[]): void {
   for (const pl of plans) {
-    if (pl.kind !== "down" && pl.kind !== "up") continue;
-    if (pl.between.length > 0 || pl.turn !== undefined || pl.turnIn !== undefined) continue;
-    if (pl.bundle !== undefined || pl.fanIn !== undefined) continue;
-    if (Math.abs(pl.srcPort - pl.dstPort) < EPS) continue;
-    const g = pl.gutters[0];
-    if (g === undefined) continue;
-    const upper = pl.kind === "down" ? pl.u : pl.v;
-    const x = pl.kind === "down" ? pl.dstPort : pl.srcPort;
-    const was = pl.kind === "down" ? pl.srcPort : pl.dstPort;
-    const inset = ROUTE.portMin / 2 + 2;
-    if (x < upper.x + inset - EPS || x > upper.x + upper.w - inset + EPS) continue;
-    // A run must cross an edge through its gutter when its two ends lie on either side of
-    // the edge: of x on both boundaries once the edge runs straight, of the upper port on
-    // the top boundary while it bends.
-    const apart = (a: number, b: number) => (a < -EPS && b > EPS) || (a > EPS && b < -EPS);
-    const crossesOnlyStraight = (other: Plan) =>
-      other.gutters.some((h, j) => {
-        if (h !== g) return false;
-        const [a, b] = stubsOf(other, j);
-        const bent = apart(a.x - (a.top ? was : x), b.x - (b.top ? was : x));
-        return apart(a.x - x, b.x - x) && !bent;
-      });
+    const s = straighteningOf(pl);
+    if (s === undefined) continue;
     const blocked = plans.some((other) => {
-      if (other === pl || !other.gutters.includes(g)) return false;
-      if (crossesOnlyStraight(other)) return true;
+      if (other === pl || !other.gutters.includes(s.g)) return false;
+      if (crossesOnlyStraight(other, s)) return true;
       // The upper node's other bottom ports keep their pitch.
-      const ports = [
-        ...(other.u === upper && other.srcSide === "bottom" ? [other.srcPort] : []),
-        ...(other.v === upper && other.dstSide === "bottom" ? [other.dstPort] : []),
-      ];
-      return ports.some((p) => Math.abs(p - x) < ROUTE.portMin - EPS);
+      return bottomPorts(other, s.upper).some((p) => Math.abs(p - s.x) < ROUTE.portMin - EPS);
     });
     if (blocked) continue;
-    if (pl.kind === "down") pl.srcPort = x;
-    else pl.dstPort = x;
+    if (pl.kind === "down") pl.srcPort = s.x;
+    else pl.dstPort = s.x;
   }
 }
 
@@ -89,6 +120,167 @@ function runsIn(pl: Plan, g: number): [number, number][] {
     const [a, b] = stubsOf(pl, j);
     return [[Math.min(a.x, b.x), Math.max(a.x, b.x)] as [number, number]];
   });
+}
+
+/** Straight from its source through every gap: the x it runs at, or undefined. */
+function column(pl: Plan): number | undefined {
+  if (pl.kind !== "down" && pl.kind !== "up") return undefined;
+  if (pl.turn !== undefined || pl.turnIn !== undefined) return undefined;
+  if (pl.bundle !== undefined || pl.fanIn !== undefined) return undefined;
+  const x = pl.srcPort;
+  return pl.gapX.every((t) => Math.abs(t - x) < EPS) ? x : undefined;
+}
+
+/** Does the span from lo to hi cross the x `at`? */
+const across = (lo: number, hi: number, at: number) => lo < at - EPS && hi > at + EPS;
+
+/** An edge that would move back to its centre, the edges that move with it, and by how much. */
+interface Move {
+  pl: Plan;
+  movers: Plan[];
+  moving: Set<Plan>;
+  d: number;
+  plans: Plan[];
+  forbidTop: Map<number, [number, number][]>;
+  boxes: Box[];
+}
+
+/**
+ * The edges that share pl's corridor from the same side of its source and stand in its
+ * way, nearest first, each within the port pitch of the one before: each part from the
+ * corridor before their end. pl comes first.
+ */
+function moversOf(plans: Plan[], pl: Plan, x: number, d: number): Plan[] {
+  const movers = [pl];
+  const mates = (pl.gaps.length === 0 ? [] : plans)
+    .filter(
+      (o) =>
+        o !== pl &&
+        o.u === pl.u &&
+        o.srcSide === pl.srcSide &&
+        o.gaps.length === pl.gaps.length &&
+        o.gaps.every((gap, j) => gap === pl.gaps[j]) &&
+        column(o) !== undefined &&
+        Math.sign(o.srcPort - x) === Math.sign(d),
+    )
+    .sort((a, b) => Math.abs(a.srcPort - x) - Math.abs(b.srcPort - x));
+  for (const o of mates) {
+    const last = movers[movers.length - 1] as Plan;
+    if (Math.abs(o.srcPort - last.srcPort) > ROUTE.portPitch + EPS) break;
+    movers.push(o);
+  }
+  return movers;
+}
+
+/** The sides m leaves, and enters if it runs straight to its end. */
+function endsOf(mv: Move, m: Plan): [PNode, Side][] {
+  const ends: [PNode, Side][] = [[m.u, m.srcSide]];
+  if (m === mv.pl) ends.push([m.v, m.dstSide]);
+  return ends;
+}
+
+/** Can m's ports move to `to`: inside the sides it meets, and off band labels on a top? */
+function sidesHold(mv: Move, m: Plan, to: number): boolean {
+  return endsOf(mv, m).every(([n, side]) => {
+    if (to < n.x + PORT_EDGE - EPS || to > n.x + n.w - PORT_EDGE + EPS) return false;
+    return side !== "top" || !inSpans(to, mv.forbidTop.get(n.layer) ?? []);
+  });
+}
+
+/** Can m's gap tracks move to `to`: with as much room in each gap, up to ROUTE.passClear, and off its labels and foreign margins? */
+function gapsHold(mv: Move, m: Plan, to: number): boolean {
+  const extra = ROUTE.passClear - ROUTE.gapPad;
+  return [...m.gaps.entries()].every(([j, gap]) => {
+    const from = m.gapX[j] ?? m.srcPort;
+    const room = (t: number) => Math.min(t - gap.lo, gap.hi - t);
+    if (room(to) < Math.min(extra, room(from)) - EPS) return false;
+    return !inSpans(to, [...gap.forbid, ...margins(mv.boxes, m, gap.layer)]);
+  });
+}
+
+/** Does o join the same two nodes as pl, in either direction? */
+const sameEnds = (pl: Plan, o: Plan) =>
+  (o.u === pl.u && o.v === pl.v) || (o.u === pl.v && o.v === pl.u);
+
+/** Is o a self-loop on a node m meets, in a gutter m runs through? */
+function loopBeside(ends: [PNode, Side][], m: Plan, o: Plan): boolean {
+  if (o.u !== o.v || !ends.some(([n]) => n === o.u)) return false;
+  return o.gutters.some((g) => m.gutters.includes(g));
+}
+
+/** Does o have a port within the port pitch of `to` on a side m meets? */
+function portNear(ends: [PNode, Side][], o: Plan, to: number): boolean {
+  return ends.some(([n, side]) => {
+    const ports = [
+      ...(o.u === n && o.srcSide === side ? [o.srcPort] : []),
+      ...(o.v === n && o.dstSide === side ? [o.dstPort] : []),
+    ];
+    return ports.some((p) => Math.abs(p - to) < ROUTE.portPitch - EPS);
+  });
+}
+
+/** Does o have a track in a gap m passes nearer `to` than it was to m, up to the port pitch? */
+function trackNear(m: Plan, o: Plan, to: number): boolean {
+  return o.gaps.some((gap, j) => {
+    if (!m.gaps.includes(gap)) return false;
+    const t = o.gapX[j] ?? 0;
+    const was = Math.abs(t - m.srcPort);
+    return Math.abs(t - to) < Math.max(TRACK_MIN, Math.min(ROUTE.portPitch, was)) - EPS;
+  });
+}
+
+/**
+ * Does o keep m from moving to `to`: o joins the same two nodes, is a self-loop on a side
+ * m meets, or has a port or a gap track too close to `to`?
+ */
+function holdsBack(mv: Move, m: Plan, o: Plan, to: number): boolean {
+  const ends = endsOf(mv, m);
+  return (
+    sameEnds(mv.pl, o) || loopBeside(ends, m, o) || portNear(ends, o, to) || trackNear(m, o, to)
+  );
+}
+
+/**
+ * Do o's runs in m's gutters let m move to `to`: every run that crosses `to` crossed m
+ * where it was, no stub of o comes within CLEAR of `to`, and an edge that turns off in
+ * its last gutter keeps its run past the same edges?
+ */
+function runsLet(mv: Move, m: Plan, o: Plan, to: number): boolean {
+  return m.gutters.every((g) => {
+    const runs = runsIn(o, g);
+    if (runs.some(([lo, hi]) => across(lo, hi, to) && !across(lo, hi, m.srcPort))) return false;
+    const stubs = o.gutters.flatMap((h, j) => (h === g ? stubsOf(o, j) : []));
+    if (stubs.some((s) => Math.abs(s.x - to) < CLEAR - EPS)) return false;
+    const turns = m !== mv.pl && g === m.gutters[m.gutters.length - 1];
+    return (
+      !turns || !stubs.some((s) => across(Math.min(to, m.srcPort), Math.max(to, m.srcPort), s.x))
+    );
+  });
+}
+
+/** Can m move by d with nothing getting worse? */
+function canMove(mv: Move, m: Plan): boolean {
+  const to = m.srcPort + mv.d;
+  if (!sidesHold(mv, m, to) || !gapsHold(mv, m, to)) return false;
+  return mv.plans.every(
+    (o) => mv.moving.has(o) || (!holdsBack(mv, m, o, to) && runsLet(mv, m, o, to)),
+  );
+}
+
+/** The move that would take pl back to its nodes' shared centre: undefined when it needs none or may take none. */
+function moveOf(
+  pl: Plan,
+  plans: Plan[],
+  keep: { forbidTop: Map<number, [number, number][]>; boxes: Box[] },
+): Move | undefined {
+  const x = column(pl);
+  const c = centreX(pl.u);
+  if (x === undefined || Math.abs(pl.dstPort - x) > EPS) return undefined;
+  if (Math.abs(c - centreX(pl.v)) > EPS || Math.abs(c - x) < EPS) return undefined;
+  const d = c - x;
+  const movers = moversOf(plans, pl, x, d);
+  if (movers.slice(1).some((o) => Math.abs(o.dstPort - o.srcPort) < EPS)) return undefined;
+  return { pl, movers, moving: new Set(movers), d, plans, ...keep };
 }
 
 /**
@@ -109,103 +301,13 @@ export function centreEdges(
   forbidTop: Map<number, [number, number][]>,
   boxes: Box[],
 ): void {
-  /** Straight from its source through every gap: the x it runs at, or undefined. */
-  const column = (pl: Plan): number | undefined => {
-    if (pl.kind !== "down" && pl.kind !== "up") return undefined;
-    if (pl.turn !== undefined || pl.turnIn !== undefined) return undefined;
-    if (pl.bundle !== undefined || pl.fanIn !== undefined) return undefined;
-    const x = pl.srcPort;
-    return pl.gapX.every((t) => Math.abs(t - x) < EPS) ? x : undefined;
-  };
-  const inset = ROUTE.portMin / 2 + 2;
-  const extra = ROUTE.passClear - ROUTE.gapPad;
-  const across = (lo: number, hi: number, at: number) => lo < at - EPS && hi > at + EPS;
   for (const pl of plans) {
-    const x = column(pl);
-    const c = centreX(pl.u);
-    if (x === undefined || Math.abs(pl.dstPort - x) > EPS) continue;
-    if (Math.abs(c - centreX(pl.v)) > EPS || Math.abs(c - x) < EPS) continue;
-    const d = c - x;
-    // The edges that share its corridor from the same side of its source and stand in
-    // its way, nearest first: each part from the corridor before their end.
-    const movers = [pl];
-    const mates = (pl.gaps.length === 0 ? [] : plans)
-      .filter(
-        (o) =>
-          o !== pl &&
-          o.u === pl.u &&
-          o.srcSide === pl.srcSide &&
-          o.gaps.length === pl.gaps.length &&
-          o.gaps.every((gap, j) => gap === pl.gaps[j]) &&
-          column(o) !== undefined &&
-          Math.sign(o.srcPort - x) === Math.sign(d),
-      )
-      .sort((a, b) => Math.abs(a.srcPort - x) - Math.abs(b.srcPort - x));
-    for (const o of mates) {
-      const last = movers[movers.length - 1] as Plan;
-      if (Math.abs(o.srcPort - last.srcPort) > ROUTE.portPitch + EPS) break;
-      movers.push(o);
+    const mv = moveOf(pl, plans, { forbidTop, boxes });
+    if (mv === undefined || !mv.movers.every((m) => canMove(mv, m))) continue;
+    for (const m of mv.movers) {
+      m.srcPort += mv.d;
+      m.gapX = m.gapX.map((t) => t + mv.d);
     }
-    if (movers.slice(1).some((o) => Math.abs(o.dstPort - o.srcPort) < EPS)) continue;
-    const moving = new Set(movers);
-    const ok = movers.every((m) => {
-      const to = m.srcPort + d;
-      // The sides it leaves, and enters if it runs straight to its end.
-      const ends: [PNode, Side][] = [[m.u, m.srcSide]];
-      if (m === pl) ends.push([m.v, m.dstSide]);
-      for (const [n, side] of ends) {
-        if (to < n.x + inset - EPS || to > n.x + n.w - inset + EPS) return false;
-        if (side === "top" && inSpans(to, forbidTop.get(n.layer) ?? [])) return false;
-      }
-      for (const [j, gap] of m.gaps.entries()) {
-        const from = m.gapX[j] ?? m.srcPort;
-        const room = (t: number) => Math.min(t - gap.lo, gap.hi - t);
-        if (room(to) < Math.min(extra, room(from)) - EPS) return false;
-        if (inSpans(to, [...gap.forbid, ...margins(boxes, m, gap.layer)])) return false;
-      }
-      return plans.every((o) => {
-        if (moving.has(o)) return true;
-        if ((o.u === pl.u && o.v === pl.v) || (o.u === pl.v && o.v === pl.u)) return false;
-        if (
-          o.u === o.v &&
-          ends.some(([n]) => n === o.u) &&
-          o.gutters.some((g) => m.gutters.includes(g))
-        )
-          return false;
-        for (const [n, side] of ends) {
-          const ports = [
-            ...(o.u === n && o.srcSide === side ? [o.srcPort] : []),
-            ...(o.v === n && o.dstSide === side ? [o.dstPort] : []),
-          ];
-          if (ports.some((p) => Math.abs(p - to) < ROUTE.portPitch - EPS)) return false;
-        }
-        for (const [j, gap] of o.gaps.entries()) {
-          if (!m.gaps.includes(gap)) continue;
-          const t = o.gapX[j] ?? 0;
-          const was = Math.abs(t - m.srcPort);
-          if (Math.abs(t - to) < Math.max(TRACK_MIN, Math.min(ROUTE.portPitch, was)) - EPS)
-            return false;
-        }
-        return m.gutters.every((g) => {
-          const runs = runsIn(o, g);
-          if (runs.some(([lo, hi]) => across(lo, hi, to) && !across(lo, hi, m.srcPort)))
-            return false;
-          const stubs = o.gutters.flatMap((h, j) => (h === g ? stubsOf(o, j) : []));
-          if (stubs.some((s) => Math.abs(s.x - to) < CLEAR - EPS)) return false;
-          // An edge that turns off in this gutter keeps its run past the same edges.
-          const turns = m !== pl && g === m.gutters[m.gutters.length - 1];
-          return (
-            !turns ||
-            !stubs.some((s) => across(Math.min(to, m.srcPort), Math.max(to, m.srcPort), s.x))
-          );
-        });
-      });
-    });
-    if (!ok) continue;
-    for (const m of movers) {
-      m.srcPort += d;
-      m.gapX = m.gapX.map((t) => t + d);
-    }
-    pl.dstPort = c;
+    pl.dstPort = centreX(pl.u);
   }
 }
