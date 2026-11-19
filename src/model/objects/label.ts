@@ -46,6 +46,7 @@ export const GROUP_TITLES: readonly GroupTitle[] = [
 export const LABEL_ALIGNS = ["left", "center", "right"] as const;
 export type LabelAlign = (typeof LABEL_ALIGNS)[number];
 
+/** The attribute names a label block takes in the file. */
 export const LABEL_ATTRS = [
   "on",
   "text",
@@ -59,80 +60,66 @@ export const LABEL_ATTRS = [
   ...ownAttrs("label"),
 ];
 
+/** What a label block holds beside its object's id and its text; each part is written when set. */
+interface LabelParts {
+  /** The second line. */
+  sub?: string | undefined;
+  /** A group's title place. */
+  title?: GroupTitle | undefined;
+  /** An edge's label seat. */
+  seat?: string | undefined;
+  align?: string | undefined;
+  /** The fraction along a head, for a label that runs along one. */
+  along?: number | undefined;
+  style?: string[] | undefined;
+  look?: object | undefined;
+}
+
 /** One label block: what an object says of its own name, and where it sits. */
-function labelBlock(
-  id: string,
-  on: string,
-  text: string,
-  sub?: string,
-  title?: GroupTitle,
-  seat?: string,
-  align?: string,
-  along?: number,
-  style?: string[],
-  look?: object,
-): string {
+function labelBlock(id: string, text: string, p: LabelParts): string {
   return block("label", `${id}-label`, [
-    ["on", ref(on)],
+    ["on", ref(id)],
     ["text", quote(text)],
-    ["sublabel", opt(sub, quote)],
-    [
-      "at",
-      title !== undefined ? String(title.at) : along === undefined ? undefined : String(along),
-    ],
-    ["side", title?.side],
-    ["place", title?.place],
-    ["seat", seat],
-    ["align", align],
-    ...own("label", look),
-    ["style", marks(style)],
+    ["sublabel", opt(p.sub, quote)],
+    ["at", labelAt(p)],
+    ["side", p.title?.side],
+    ["place", p.title?.place],
+    ["seat", p.seat],
+    ["align", p.align],
+    ...own("label", p.look),
+    ["style", marks(p.style)],
   ]);
+}
+
+/** A label's `at`: a group title's fraction, else the fraction along a head, if either is set. */
+function labelAt(p: LabelParts): string | undefined {
+  if (p.title !== undefined) return String(p.title.at);
+  if (p.along !== undefined) return String(p.along);
+  return undefined;
 }
 
 /** The labels of the layers, groups, lanes, columns, walls and edges, in that order. */
 export function writeLabels(d: Diagram): string[] {
-  const blocks: string[] = [];
-  const label = labelBlock;
-  for (const l of d.layers) {
-    if (l.label === undefined) continue;
-    const none = undefined;
-    blocks.push(label(l.id, l.id, l.label, none, none, none, none, l.labelAt));
-  }
-  for (const g of d.groups ?? []) {
-    blocks.push(label(g.id, g.id, g.label, g.sublabel, g.titleAt));
-  }
-  for (const l of d.lanes ?? []) {
-    const none = undefined;
-    blocks.push(label(l.id, l.id, l.label, none, none, none, l.labelAlign, l.labelAt));
-  }
-  for (const c of d.columns ?? []) {
-    if (c.label === undefined) continue;
-    blocks.push(label(c.id, c.id, c.label, undefined, undefined, undefined, undefined, c.labelAt));
-  }
-  for (const w of d.walls ?? []) {
-    if (w.label === undefined) continue;
-    blocks.push(label(w.id, w.id, w.label, undefined, undefined, undefined, w.labelAlign));
-  }
-  for (const e of d.edges) {
-    if (e.label !== undefined) {
-      const none = undefined;
-      blocks.push(
-        label(
-          e.id,
+  const labels: (readonly [string, string | undefined, LabelParts])[] = [
+    ...d.layers.map((l) => [l.id, l.label, { along: l.labelAt }] as const),
+    ...(d.groups ?? []).map((g) => [g.id, g.label, { sub: g.sublabel, title: g.titleAt }] as const),
+    ...(d.lanes ?? []).map(
+      (l) => [l.id, l.label, { align: l.labelAlign, along: l.labelAt }] as const,
+    ),
+    ...(d.columns ?? []).map((c) => [c.id, c.label, { along: c.labelAt }] as const),
+    ...(d.walls ?? []).map((w) => [w.id, w.label, { align: w.labelAlign }] as const),
+    ...d.edges.map(
+      (e) =>
+        [
           e.id,
           e.label,
-          none,
-          none,
-          e.seat,
-          e.labelAlign,
-          none,
-          e.labelStyle,
-          e.labelLook,
-        ),
-      );
-    }
-  }
-  return blocks;
+          { seat: e.seat, align: e.labelAlign, style: e.labelStyle, look: e.labelLook },
+        ] as const,
+    ),
+  ];
+  return labels.flatMap(([id, text, parts]) =>
+    text === undefined ? [] : [labelBlock(id, text, parts)],
+  );
 }
 
 /** An object's label: its text, its second line and its alignment. */
