@@ -28,70 +28,68 @@ import { checkWalls } from "./objects/wall.ts";
  * `index` is the operation index to put on each error.
  */
 export function checkIntegrity(d: Diagram, index = 0): OpError[] {
-  const errors: OpError[] = [];
-  // What each id first names: a layer, node, group, lane or edge.
-  const seen = new Map<string, string>();
-  const claim = (id: string, where: string, is: string) => {
-    const first = seen.get(id);
-    if (first !== undefined) {
-      errors.push({
-        code: "duplicate-id",
-        index,
-        field: where,
-        found: id,
-        facts: { is: first },
-      });
-    } else seen.set(id, is);
-  };
-  const nodeIds: string[] = [];
-  d.layers.forEach((l, li) => {
-    claim(l.id, `layers[${li}].id`, "layer");
-    l.nodes.forEach((n, ni) => {
-      claim(n.id, `layers[${li}].nodes[${ni}].id`, "node");
-      nodeIds.push(n.id);
-    });
-  });
-  (d.nodes ?? []).forEach((n, ni) => {
-    claim(n.id, `nodes[${ni}].id`, "node");
-    nodeIds.push(n.id);
-  });
   // Rules that depend on layers see each node placed by steps in its layer (specs/decisions, "Steps from another node").
   const placed = placeSteps(d).d;
   const layerOf = new Map(placed.layers.flatMap((l) => l.nodes.map((n) => [n.id, l.id] as const)));
-  (d.groups ?? []).forEach((g, gi) => {
-    claim(g.id, `groups[${gi}].id`, "group");
-  });
-  (d.lanes ?? []).forEach((x, i) => {
-    claim(x.id, `lanes[${i}].id`, "lane");
-  });
-  (d.columns ?? []).forEach((x, i) => {
-    claim(x.id, `columns[${i}].id`, "column");
-  });
-  (d.walls ?? []).forEach((x, i) => {
-    claim(x.id, `walls[${i}].id`, "wall");
-  });
-  (d.texts ?? []).forEach((x, i) => {
-    claim(x.id, `texts[${i}].id`, "text");
-  });
-  d.edges.forEach((e, ei) => {
-    claim(e.id, `edges[${ei}].id`, "edge");
-  });
-  errors.push(...checkGroups(d, index));
-  errors.push(...checkSteps(d, index));
-  errors.push(...checkLanes(placed, index));
-  errors.push(...checkEnds(placed, index));
-  errors.push(...checkColumns(d, index));
-  errors.push(...checkWalls(placed, index));
-  errors.push(...checkNotes(d, index));
-  errors.push(...checkTexts(d, index));
-  errors.push(...likeProblems(d, index));
-  errors.push(...steerProblems(d, index));
-  errors.push(...fixedSizeProblems(d, index));
-  errors.push(...checkStylesheet(d, index));
-  errors.push(...checkLegend(d, index));
-  errors.push(...checkAligns(d, index, layerOf, nodeIds));
+  return [
+    ...duplicateIds(d, index),
+    ...checkGroups(d, index),
+    ...checkSteps(d, index),
+    ...checkLanes(placed, index),
+    ...checkEnds(placed, index),
+    ...checkColumns(d, index),
+    ...checkWalls(placed, index),
+    ...checkNotes(d, index),
+    ...checkTexts(d, index),
+    ...likeProblems(d, index),
+    ...steerProblems(d, index),
+    ...fixedSizeProblems(d, index),
+    ...checkStylesheet(d, index),
+    ...checkLegend(d, index),
+    ...checkAligns(d, index, layerOf, everyNodeId(d)),
+  ];
+}
+
+/** Every id the diagram gives, with where it sits and what it names, in the order of the diagram's lists. */
+function everyId(d: Diagram): [id: string, where: string, is: string][] {
+  const named = <T extends { id: string }>(
+    list: readonly T[] | undefined,
+    at: string,
+    is: string,
+  ) => (list ?? []).map((x, i): [string, string, string] => [x.id, `${at}[${i}].id`, is]);
+  return [
+    ...d.layers.flatMap((l, li): [string, string, string][] => [
+      [l.id, `layers[${li}].id`, "layer"],
+      ...named(l.nodes, `layers[${li}].nodes`, "node"),
+    ]),
+    ...named(d.nodes, "nodes", "node"),
+    ...named(d.groups, "groups", "group"),
+    ...named(d.lanes, "lanes", "lane"),
+    ...named(d.columns, "columns", "column"),
+    ...named(d.walls, "walls", "wall"),
+    ...named(d.texts, "texts", "text"),
+    ...named(d.edges, "edges", "edge"),
+  ];
+}
+
+/** An id given twice, refused where it comes again, with what it first named. */
+function duplicateIds(d: Diagram, index: number): OpError[] {
+  const errors: OpError[] = [];
+  const seen = new Map<string, string>();
+  for (const [id, where, is] of everyId(d)) {
+    const first = seen.get(id);
+    if (first === undefined) seen.set(id, is);
+    else
+      errors.push({ code: "duplicate-id", index, field: where, found: id, facts: { is: first } });
+  }
   return errors;
 }
+
+/** The ids of the nodes in the layers, then of those placed by steps. */
+const everyNodeId = (d: Diagram): string[] => [
+  ...d.layers.flatMap((l) => l.nodes.map((n) => n.id)),
+  ...(d.nodes ?? []).map((n) => n.id),
+];
 
 /** Validates a parsed file. Returns the diagram, or every error found. */
 export function validateDiagram(raw: unknown): Diagram | OpError[] {
@@ -125,6 +123,9 @@ export function validateDiagram(raw: unknown): Diagram | OpError[] {
   return errors.length > 0 ? errors : diagram;
 }
 
+/** What a file that holds no diagram holds instead, as the refusal shows it. */
 function show(v: unknown): string {
-  return v === null ? "null" : Array.isArray(v) ? "a list" : String(v);
+  if (v === null) return "null";
+  if (Array.isArray(v)) return "a list";
+  return String(v);
 }
