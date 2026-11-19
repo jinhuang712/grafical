@@ -45,56 +45,64 @@ function legendName(
   i: number,
 ): OpError[] | string {
   const { sort, id } = at;
-  if (sort === "type") {
-    if (typeNames(d).includes(id)) return id;
-    return [
-      {
-        code: "unknown-type",
-        index: i,
-        field: "id",
-        found: id,
-        facts: { near: closest(id, typeNames(d), 3) },
-      },
-    ];
-  }
+  if (sort === "type") return typeName(d, id, i);
   if (sort === "style") return knownStyle(d, id) ? id : [unknownStyle(d, id, i, "id")];
-  if (sort === "weight") {
-    const weight = numberOf(id);
-    if (!weightValue.safeParse(weight).success) {
-      const facts = { allowed: ["thick", "heavy"], min: WEIGHT_MIN, max: WEIGHT_MAX };
-      return [{ code: "bad-value", index: i, field: "id", found: id, facts }];
-    }
-    const key = weightKey(weight);
-    const P = themeOf(d).paint;
-    const levels = ["thick", ...Object.keys(P.edge.weights)];
-    const facts = legendWeightProblem(key, levels);
-    if (facts !== undefined)
-      return [{ code: "bad-value", index: i, field: "id", found: key, facts }];
-    if (typeof weight === "string" && edgeWidth({ weight }, P) === undefined) {
-      return [
-        {
-          code: "unknown-weight",
-          index: i,
-          field: "id",
-          found: key,
-          facts: { near: closest(key, levels), allowed: levels },
-        },
-      ];
-    }
-    return key;
+  if (sort === "weight") return weightName(d, id, i);
+  return markName(id, i);
+}
+
+/** A type's name as the legend writes it, when the diagram or its stylesheet has the type. */
+function typeName(d: Diagram, id: string, i: number): OpError[] | string {
+  if (typeNames(d).includes(id)) return id;
+  return [
+    {
+      code: "unknown-type",
+      index: i,
+      field: "id",
+      found: id,
+      facts: { near: closest(id, typeNames(d)) },
+    },
+  ];
+}
+
+/** A weight's key as the legend writes it, when it is a weight and the stylesheet has its level. */
+function weightName(d: Diagram, id: string, i: number): OpError[] | string {
+  const weight = numberOf(id);
+  if (!weightValue.safeParse(weight).success) {
+    const facts = { allowed: ["thick", "heavy"], min: WEIGHT_MIN, max: WEIGHT_MAX };
+    return [{ code: "bad-value", index: i, field: "id", found: id, facts }];
   }
-  if (markNameTooLong(id)) {
+  const key = weightKey(weight);
+  const P = themeOf(d).paint;
+  const levels = ["thick", ...Object.keys(P.edge.weights)];
+  const facts = legendWeightProblem(key, levels);
+  if (facts !== undefined) return [{ code: "bad-value", index: i, field: "id", found: key, facts }];
+  if (typeof weight === "string" && edgeWidth({ weight }, P) === undefined) {
     return [
       {
-        code: "mark-too-long",
+        code: "unknown-weight",
         index: i,
         field: "id",
-        found: id,
-        facts: { max: MARK_TEXT_MAX },
+        found: key,
+        facts: { near: closest(key, levels), allowed: levels },
       },
     ];
   }
-  return id;
+  return key;
+}
+
+/** A mark's name as the legend writes it, when a mark can have it. */
+function markName(id: string, i: number): OpError[] | string {
+  if (!markNameTooLong(id)) return id;
+  return [
+    {
+      code: "mark-too-long",
+      index: i,
+      field: "id",
+      found: id,
+      facts: { max: MARK_TEXT_MAX },
+    },
+  ];
 }
 
 /**
@@ -128,49 +136,81 @@ function unknownLegend(id: string, i: number, field: string): OpError {
 export function moveLegend(s: State, op: OpOf<"legend.move">, i: number): OpError[] {
   const placeErrors = onePlace(op, i);
   if (placeErrors.length > 0) return placeErrors;
-  const named = op.ids.map((id) => ({ id, at: parseEntryId(id) }));
-  const first = named[0]?.at;
-  for (const { id, at } of named) {
-    if (at === undefined) return [legendAddress(id, i)];
-    if (at.sort !== first?.sort) {
-      return [badValue("id", id, [`${first?.sort}:<${first?.sort}>`], i)];
-    }
-  }
-  const sort = (first as { sort: LegendSort }).sort;
+  const sort = sortOf(op.ids, i);
+  if (typeof sort !== "string") return [sort];
   const list = wordsOf(s.d.legend, sort);
-  const ref = op.before ?? op.after;
-  const field = op.before !== undefined ? "before" : "after";
-  const keyOf = (id: string) => (parseEntryId(id) as { id: string }).id;
-  const names = named.map((x) => keyOf(x.id));
-  for (const [k, id] of op.ids.entries()) {
-    if (!list.some((x) => x.id === names[k])) return [unknownLegend(id, i, "id")];
-    if (names.indexOf(names[k] as string) !== k) {
-      return [{ code: "bad-reference", index: i, field: "id", found: id, facts: {} }];
-    }
-  }
-  let anchor: string | undefined;
-  if (ref !== undefined) {
-    const at = parseEntryId(ref);
-    if (at === undefined) return [legendAddress(ref, i)];
-    if (at.sort !== sort) return [badValue(field, ref, [`${sort}:<${sort}>`], i)];
-    if (names.includes(at.id)) {
-      return [{ code: "bad-reference", index: i, field, found: ref, facts: {} }];
-    }
-    if (!list.some((x) => x.id === at.id)) return [unknownLegend(ref, i, field)];
-    anchor = at.id;
-  }
+  const names = op.ids.map((id) => (parseEntryId(id) as { id: string }).id);
+  const wrong = unheldEntry(op.ids, names, list, i);
+  if (wrong !== undefined) return [wrong];
+  const anchor = anchorOf(op, { sort, names, list }, i);
+  if (typeof anchor === "object") return [anchor];
   const moved = names.map((n) => list.find((x) => x.id === n) as LegendWords);
   const others = list.filter((x) => !names.includes(x.id));
-  const at =
-    op.first === true
-      ? 0
-      : anchor === undefined
-        ? others.length
-        : others.findIndex((x) => x.id === anchor) + (op.after !== undefined ? 1 : 0);
+  const at = slotAmong(op, others, anchor);
   const next = [...others.slice(0, at), ...moved, ...others.slice(at)];
   if (next.some((x, k) => x !== list[k])) {
     s.d.legend = withList(s.d.legend, sort, next) as Legend;
     touch(s, "legend");
   }
   return [];
+}
+
+/** The one sort of the moved entries, or the refusal of an address the legend does not take or of another sort. */
+function sortOf(ids: readonly string[], i: number): LegendSort | OpError {
+  const first = parseEntryId(ids[0] as string);
+  for (const id of ids) {
+    const at = parseEntryId(id);
+    if (at === undefined) return legendAddress(id, i);
+    if (at.sort !== first?.sort) return badValue("id", id, [`${first?.sort}:<${first?.sort}>`], i);
+  }
+  return (first as { sort: LegendSort }).sort;
+}
+
+/** The refusal of a moved entry the list does not hold, or that the move names twice. */
+function unheldEntry(
+  ids: readonly string[],
+  names: readonly string[],
+  list: readonly LegendWords[],
+  i: number,
+): OpError | undefined {
+  for (const [k, id] of ids.entries()) {
+    if (!list.some((x) => x.id === names[k])) return unknownLegend(id, i, "id");
+    if (names.indexOf(names[k] as string) !== k) {
+      return { code: "bad-reference", index: i, field: "id", found: id, facts: {} };
+    }
+  }
+  return undefined;
+}
+
+/** The moved entries' sort, their names and the list they are moved in. */
+interface Moving {
+  sort: LegendSort;
+  names: readonly string[];
+  list: readonly LegendWords[];
+}
+
+/** The name of the entry the move goes before or after, nothing when it names none, or its refusal. */
+function anchorOf(op: OpOf<"legend.move">, m: Moving, i: number): string | undefined | OpError {
+  const ref = op.before ?? op.after;
+  if (ref === undefined) return undefined;
+  const field = op.before !== undefined ? "before" : "after";
+  const at = parseEntryId(ref);
+  if (at === undefined) return legendAddress(ref, i);
+  if (at.sort !== m.sort) return badValue(field, ref, [`${m.sort}:<${m.sort}>`], i);
+  if (m.names.includes(at.id))
+    return { code: "bad-reference", index: i, field, found: ref, facts: {} };
+  if (!m.list.some((x) => x.id === at.id)) return unknownLegend(ref, i, field);
+  return at.id;
+}
+
+/** Where the moved entries go among the others: first, last, or before or after the anchor. */
+function slotAmong(
+  op: OpOf<"legend.move">,
+  others: readonly LegendWords[],
+  anchor: string | undefined,
+): number {
+  if (op.first === true) return 0;
+  if (anchor === undefined) return others.length;
+  const k = others.findIndex((x) => x.id === anchor);
+  return op.after !== undefined ? k + 1 : k;
 }
