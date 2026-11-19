@@ -18,6 +18,7 @@ export interface Words {
   marks: boolean;
 }
 
+/** A flag's words: their check, and how they read, none of the ways unless `how` says. */
 export const words = (check: z.ZodType, how: Partial<Omit<Words, "check">> = {}): Words => ({
   check,
   reset: how.reset ?? false,
@@ -31,9 +32,11 @@ export const TEXT = words(text);
 export const ON_OFF = words(z.enum(["on", "off"]));
 export const STYLE = words(nodeId, { marks: true });
 
-export const resettable = (check: z.ZodType, number = false) =>
-  words(check, { reset: true, number });
-export const LIKE_NODE = resettable(nodeId);
+/** Words that `-` may also take, to reset the attribute. */
+export const resettable = (check: z.ZodType) => words(check, { reset: true });
+
+/** Words that read as a number, or `-` to reset the attribute. */
+export const resettableNumber = (check: z.ZodType) => words(check, { reset: true, number: true });
 
 /** A place among an object's kind: first, last, or before or after one of them. */
 export const PLACE = { first: z.boolean(), last: z.boolean(), before: ID, after: ID };
@@ -41,6 +44,7 @@ export const PLACE = { first: z.boolean(), last: z.boolean(), before: ID, after:
 /** An operation's fields: a flag's words, the ids it names, or a switch without words. */
 type Field = Words | z.ZodType;
 
+/** Whether an operation's field takes words, rather than ids or a switch. */
 export const isWords = (f: Field): f is Words => "check" in f && "marks" in f;
 
 export interface Spec {

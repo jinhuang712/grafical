@@ -12,7 +12,7 @@ import { type Attr, kebab } from "./write.ts";
 interface Lines<V> {
   /** The names its lines take. */
   names: readonly string[];
-  write: (v: V) => Attr[];
+  write(v: V): Attr[];
   /** The value a block holds, or nothing where the block does not hold it. */
   read: (b: Block) => unknown;
 }
@@ -35,7 +35,7 @@ export interface Attribute<
   /** Its flags, where they are not one flag under its own name. */
   flags?: F;
   /** The value as the file writes it, a list with one item on each line. Absent: as it is. */
-  write?: (v: z.output<V>) => string | string[];
+  write?(v: z.output<V>): string | string[];
   /** The value of what the file wrote, or nothing where that is no value. Absent: read as any value is. */
   read?: (raw: string | string[]) => unknown;
   /** Its lines in the file, where they are not one line under its own name. */
@@ -51,8 +51,14 @@ export const attribute = <
   a: Attribute<V, F, N>,
 ): Attribute<V, F, N> => a;
 
-// biome-ignore lint/suspicious/noExplicitAny: a table holds attributes of any value, and `Attribute<z.ZodType>` would refuse a narrower writer.
-type Table = Record<string, Attribute<any, any, any>>;
+/**
+ * Attributes of a sort of object by their names in the model. Their writers are methods, so that an attribute whose
+ * writer takes a narrower value still sits in a table of any value.
+ */
+type Table = Record<
+  string,
+  Attribute<z.ZodType, Record<string, Words> | undefined, string | undefined>
+>;
 
 /** The name an attribute's flag takes: the one it names, or its own. */
 type Named<A, K> = A extends { name?: infer N }

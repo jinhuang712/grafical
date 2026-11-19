@@ -16,7 +16,7 @@ import {
 } from "../file/attribute.ts";
 import { text } from "../file/fields.ts";
 import { type Block, take } from "../file/read.ts";
-import { one, resettable, TEXT } from "../file/words.ts";
+import { one, resettable, resettableNumber, TEXT } from "../file/words.ts";
 import { block, quote } from "../file/write.ts";
 import type { Column } from "./column.ts";
 import { buildColumn, columnSchema } from "./column.ts";
@@ -72,7 +72,7 @@ export const DIAGRAM_FIELDS = {
   titleAt: attribute({
     value: z.strictObject({ at: z.number().min(0).max(1), side: z.enum(["top", "bottom"]) }),
     flags: {
-      titleAt: resettable(z.number().min(0).max(1), true),
+      titleAt: resettableNumber(z.number().min(0).max(1)),
       titleSide: resettable(z.enum(["top", "bottom"])),
     },
     lines: {

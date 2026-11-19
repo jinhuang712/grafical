@@ -5,7 +5,7 @@ import { z } from "zod";
 import { copyAttributes, takeAttributes, writeAttributes } from "../file/attribute.ts";
 import { EDGE_SIDES, type EdgeSide } from "../file/fields.ts";
 import { type Read, take, value } from "../file/read.ts";
-import { many, resettable, STYLE, TEXT } from "../file/words.ts";
+import { many, resettable, resettableNumber, STYLE, TEXT } from "../file/words.ts";
 import { block, marks, opt, quote, ref } from "../file/write.ts";
 import type { Diagram } from "./diagram.ts";
 import { own, ownAttrs, ownWords } from "./style.ts";
@@ -171,12 +171,12 @@ export function writeHeads(
 }
 
 /** What a head's label holds in the model: its text, its alignment and its place along the head. */
-interface HeadLabel {
+type HeadLabel = {
   id: string;
   label?: string | undefined;
   labelAlign?: LabelAlign | undefined;
   labelAt?: number | undefined;
-}
+};
 
 /** A column or a lane of a parsed file, as the model holds it: its id, its label's facts, then the table's attributes. */
 export function buildHead<H extends HeadLabel>(
@@ -211,7 +211,7 @@ export const LABEL_OPS = {
   "label.set": many(TEXT, {
     style: STYLE,
     align: resettable(z.enum(LABEL_ALIGNS)),
-    at: resettable(z.number().min(0).max(1), true),
+    at: resettableNumber(z.number().min(0).max(1)),
     side: resettable(z.enum(EDGE_SIDES)),
     place: resettable(z.enum(LABEL_PLACES)),
     seat: resettable(z.enum(["on", "beside"])),
