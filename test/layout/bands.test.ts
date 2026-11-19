@@ -2,7 +2,7 @@
 // meets it straight past its other end, wherever that is clear.
 
 import { readFileSync } from "node:fs";
-import { beforeAll, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
 import { drawing } from "../../src/check/drawing.ts";
 import { check } from "../../src/check/index.ts";
@@ -18,15 +18,11 @@ import {
 import { renderSvg } from "../../src/render/index.ts";
 import type { Point } from "../../src/scene.ts";
 import { createMeasurer } from "../../src/text/index.ts";
-import type { Measurer } from "../../src/text/types.ts";
 
 /** The plain object a file holds, checked as the schema checks it. */
 const fromYaml = (text: string) => validateDiagram(parse(text));
 
-let m: Measurer;
-beforeAll(async () => {
-  m = await createMeasurer();
-});
+const m = await createMeasurer();
 
 const node = (id: string, kind = "service") => `{id: ${id}, label: ${id}, kind: ${kind}}`;
 

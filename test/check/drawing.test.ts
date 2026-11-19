@@ -1,4 +1,4 @@
-import { beforeAll, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { composition } from "../../src/check/composition.ts";
 import { delta, drawing, drawingText } from "../../src/check/drawing.ts";
 import { answerText } from "../../src/cli/answer.ts";
@@ -6,13 +6,9 @@ import { layout } from "../../src/layout/index.ts";
 import type { Diagram } from "../../src/model/index.ts";
 import type { Scene } from "../../src/scene.ts";
 import { createMeasurer } from "../../src/text/index.ts";
-import type { Measurer } from "../../src/text/types.ts";
 import { e, n } from "../fixtures/build.ts";
 
-let m: Measurer;
-beforeAll(async () => {
-  m = await createMeasurer();
-});
+const m = await createMeasurer();
 
 /** Two layers of two services whose edges cross. */
 const crossed: Diagram = {

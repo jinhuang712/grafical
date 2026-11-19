@@ -1,13 +1,9 @@
-import { beforeAll, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { layout } from "../../src/layout/index.ts";
 import { applyOps, type Diagram, type Op } from "../../src/model/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
-import type { Measurer } from "../../src/text/types.ts";
 
-let m: Measurer;
-beforeAll(async () => {
-  m = await createMeasurer();
-});
+const m = await createMeasurer();
 
 // Two systems side by side, each with two nodes in a layer, and one store below
 // that both use: the shape of a write side and a read side coupled by a database.

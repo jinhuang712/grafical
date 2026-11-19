@@ -5,23 +5,19 @@
 
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { beforeAll, describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { attempt, blocks, failure, isReport } from "../../src/cli/pipeline.ts";
 import { type Block, DESCRIPTIONS } from "../../src/cli/problems.ts";
 import { readDiagram } from "../../src/model/index.ts";
 import type { Diagram } from "../../src/model/objects/diagram.ts";
 import { type Op, parseOp } from "../../src/model/ops.ts";
 import { createMeasurer } from "../../src/text/index.ts";
-import type { Measurer } from "../../src/text/types.ts";
 import { commandOrder } from "../cli/commands.ts";
 import { generate, rng } from "../fuzz/gen.ts";
 
 vi.setConfig({ testTimeout: 300_000 });
 
-let m: Measurer;
-beforeAll(async () => {
-  m = await createMeasurer();
-});
+const m = await createMeasurer();
 
 /** The command a change stands for, as the source of its problems. */
 const COMMAND = "grafical -f d.grafical <the change>";

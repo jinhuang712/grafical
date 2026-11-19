@@ -1,6 +1,6 @@
 // A column may carry a heading (specs/decisions, "Columns beside layers"): text above the first layer.
 
-import { beforeAll, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { check } from "../../src/check/index.ts";
 import { showDiagram } from "../../src/cli/show.ts";
 import type { OpError } from "../../src/errors.ts";
@@ -17,13 +17,9 @@ import {
 import { renderSvg } from "../../src/render/index.ts";
 import type { Rect } from "../../src/scene.ts";
 import { createMeasurer } from "../../src/text/index.ts";
-import type { Measurer } from "../../src/text/types.ts";
 import { e, n } from "../fixtures/build.ts";
 
-let m: Measurer;
-beforeAll(async () => {
-  m = await createMeasurer();
-});
+const m = await createMeasurer();
 
 function ok(d: Diagram, ops: Op[]): Diagram {
   const r = applyOps(d, ops);

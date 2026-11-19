@@ -1,7 +1,7 @@
 // Step badges (specs/decisions, "Step badges ride the edge"): each sits on its own edge, clear of everything else, its
 // text beside it; and the checker finds one that touches something.
 
-import { beforeAll, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { check } from "../../src/check/index.ts";
 import { segmentsOf, toRect, toSegment } from "../../src/geometry.ts";
 import { layout } from "../../src/layout/index.ts";
@@ -9,7 +9,6 @@ import { readDiagram } from "../../src/model/index.ts";
 import type { Diagram } from "../../src/model/objects/diagram.ts";
 import type { SceneBadge, SceneEdge } from "../../src/scene.ts";
 import { createMeasurer } from "../../src/text/index.ts";
-import type { Measurer } from "../../src/text/types.ts";
 import { STEP } from "../../src/theme/geometry.ts";
 import {
   catalogSync,
@@ -24,10 +23,7 @@ import {
   steps,
 } from "../fixtures/diagrams.ts";
 
-let m: Measurer;
-beforeAll(async () => {
-  m = await createMeasurer();
-});
+const m = await createMeasurer();
 
 /** The diagram with every edge numbered in its order. */
 const numbered = (d: Diagram): Diagram => ({

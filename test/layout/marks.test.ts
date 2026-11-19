@@ -1,21 +1,17 @@
 // Marks on nodes (specs/decisions, "Marks of any kind"): corner marks take no room, the left mark takes a
 // column of its node, and a mark that meets text is a defect.
 
-import { beforeAll, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { check } from "../../src/check/index.ts";
 import { defectBlock, kindsOf } from "../../src/cli/problems.ts";
 import { layout } from "../../src/layout/index.ts";
 import type { Diagram } from "../../src/model/objects/diagram.ts";
 import type { DiagramNode } from "../../src/model/objects/node.ts";
 import { createMeasurer } from "../../src/text/index.ts";
-import type { Measurer } from "../../src/text/types.ts";
 import { MARK, MARK_STEP } from "../../src/theme/geometry.ts";
 import { tiny } from "../fixtures/diagrams.ts";
 
-let m: Measurer;
-beforeAll(async () => {
-  m = await createMeasurer();
-});
+const m = await createMeasurer();
 
 function marked(id: string, marks: NonNullable<DiagramNode["marks"]>): Diagram {
   return {

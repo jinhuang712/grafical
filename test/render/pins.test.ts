@@ -5,12 +5,11 @@
 
 import { createHash } from "node:crypto";
 import { PNG } from "pngjs";
-import { beforeAll, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { layout } from "../../src/layout/index.ts";
 import type { Diagram } from "../../src/model/objects/diagram.ts";
 import { renderPng, renderSvg } from "../../src/render/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
-import type { Measurer } from "../../src/text/types.ts";
 import {
   catalogSyncGrouped,
   flowchart,
@@ -62,10 +61,7 @@ const PINS: Record<string, { diagram: Diagram; svg: string; png: string }> = {
   },
 };
 
-let m: Measurer;
-beforeAll(async () => {
-  m = await createMeasurer();
-});
+const m = await createMeasurer();
 
 describe('the same file gives the same picture everywhere (DESIGNS.md, "The same file gives the same picture on any machine")', () => {
   for (const [name, pin] of Object.entries(PINS)) {

@@ -7,12 +7,8 @@ import { applyOps, type Diagram, type Op } from "../../src/model/index.ts";
 import { readDiagram, writeDiagram } from "../../src/model/io.ts";
 import type { Rect, Scene } from "../../src/scene.ts";
 import { createMeasurer } from "../../src/text/index.ts";
-import type { Measurer } from "../../src/text/types.ts";
 
-let m: Measurer;
-beforeAll(async () => {
-  m = await createMeasurer();
-});
+const m = await createMeasurer();
 
 function ok(d: Diagram | null, ops: Op[]): { diagram: Diagram; changed: string[] } {
   const r = applyOps(d, ops);

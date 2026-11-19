@@ -1,4 +1,4 @@
-import { beforeAll, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { check } from "../../src/check/index.ts";
 import type { OpError } from "../../src/errors.ts";
 import { layout } from "../../src/layout/index.ts";
@@ -11,13 +11,9 @@ import {
   writeDiagram,
 } from "../../src/model/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
-import type { Measurer } from "../../src/text/types.ts";
 import { catalogSyncGrouped } from "../fixtures/diagrams.ts";
 
-let m: Measurer;
-beforeAll(async () => {
-  m = await createMeasurer();
-});
+const m = await createMeasurer();
 
 function ok(d: Diagram, ops: Op[]): Diagram {
   const r = applyOps(d, ops);

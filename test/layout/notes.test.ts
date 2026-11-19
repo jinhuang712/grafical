@@ -1,7 +1,7 @@
 // Notes in the picture (specs/decisions, "Notes as callouts or footnotes"): a callout card beside its target, or a
 // numbered footnote where the agent says so; a card with no room is refused (specs/decisions, "Notes as callouts or footnotes").
 
-import { beforeAll, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { drawing, drawingText } from "../../src/check/drawing.ts";
 import { check } from "../../src/check/index.ts";
 import { defectBlock, kindsOf } from "../../src/cli/problems.ts";
@@ -9,15 +9,11 @@ import { layout } from "../../src/layout/index.ts";
 import { applyOps, type Diagram, type Op } from "../../src/model/index.ts";
 import type { Rect } from "../../src/scene.ts";
 import { createMeasurer } from "../../src/text/index.ts";
-import type { Measurer } from "../../src/text/types.ts";
 import { NOTE } from "../../src/theme/geometry.ts";
 import { catalogSyncGrouped as fx } from "../fixtures/diagrams.ts";
 import { generate } from "../fuzz/gen.ts";
 
-let m: Measurer;
-beforeAll(async () => {
-  m = await createMeasurer();
-});
+const m = await createMeasurer();
 
 function ok(d: Diagram, ops: Op[]): Diagram {
   const r = applyOps(d, ops);

@@ -2,19 +2,15 @@
 // on the object itself"): what an object holds beats the styles it marks, which beat what it follows and its type, and
 // a margin it holds moves the picture as the same margin from a style does.
 
-import { beforeAll, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { layout } from "../../src/layout/index.ts";
 import { diffDiagrams } from "../../src/model/diff/index.ts";
 import { writeGrafical } from "../../src/model/file/index.ts";
 import { applyOps, type Diagram, type Op, parseOp, readDiagram } from "../../src/model/index.ts";
 import { renderSvg } from "../../src/render/svg.ts";
 import { createMeasurer } from "../../src/text/index.ts";
-import type { Measurer } from "../../src/text/types.ts";
 
-let m: Measurer;
-beforeAll(async () => {
-  m = await createMeasurer();
-});
+const m = await createMeasurer();
 
 const go = (d: Diagram | null, ...ops: object[]) => {
   const r = applyOps(d, ops as Op[]);

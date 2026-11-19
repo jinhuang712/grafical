@@ -2,20 +2,16 @@
 
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { beforeAll, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { check } from "../../src/check/index.ts";
 import { DESCRIPTIONS, defectBlock, kindsOf } from "../../src/cli/problems.ts";
 import { layout } from "../../src/layout/index.ts";
 import { applyOps, type Diagram, type Op, readDiagram } from "../../src/model/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
-import type { Measurer } from "../../src/text/types.ts";
 import { lanesColumns } from "../fixtures/diagrams.ts";
 import { generate } from "../fuzz/gen.ts";
 
-let m: Measurer;
-beforeAll(async () => {
-  m = await createMeasurer();
-});
+const m = await createMeasurer();
 
 describe("edge labels and group sides", () => {
   // Found on 2026-10-15 in a C4 container diagram: the labels of two edges that leave the

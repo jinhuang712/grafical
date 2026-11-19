@@ -1,17 +1,13 @@
 // An edge carries its label (specs/decisions, "An edge's label sits on its edge").
 
 import { readFileSync } from "node:fs";
-import { beforeAll, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { layout } from "../../src/layout/index.ts";
 import { writeGrafical } from "../../src/model/file/index.ts";
 import { applyOps, type Diagram, type Op, readDiagram } from "../../src/model/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
-import type { Measurer } from "../../src/text/types.ts";
 
-let m: Measurer;
-beforeAll(async () => {
-  m = await createMeasurer();
-});
+const m = await createMeasurer();
 
 const node = (id: string, layer: string, more: object = {}): Op =>
   ({ op: "node.set", ids: [id], layer, label: id, ...more }) as Op;

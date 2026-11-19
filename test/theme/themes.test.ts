@@ -1,11 +1,10 @@
-import { beforeAll, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { PAGES } from "../../src/cli/help.ts";
 import type { OpError } from "../../src/errors.ts";
 import { layout } from "../../src/layout/index.ts";
 import { applyOps, type Diagram, readDiagram, writeDiagram } from "../../src/model/index.ts";
 import { renderSvg } from "../../src/render/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
-import type { Measurer } from "../../src/text/types.ts";
 import {
   PAINT,
   parseStylesheet,
@@ -17,10 +16,7 @@ import {
 } from "../../src/theme/themes.ts";
 import { catalogSyncGrouped } from "../fixtures/diagrams.ts";
 
-let m: Measurer;
-beforeAll(async () => {
-  m = await createMeasurer();
-});
+const m = await createMeasurer();
 
 const SHEET = `<stylesheet> {
   format: 1

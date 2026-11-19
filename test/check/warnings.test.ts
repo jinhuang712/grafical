@@ -3,23 +3,19 @@
 
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { beforeAll, describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { drawing, warningsOf } from "../../src/check/drawing.ts";
 import { WARNING_CODES, type Warning, type WarningCode } from "../../src/errors.ts";
 import { layout } from "../../src/layout/index.ts";
 import { type Diagram, readDiagram } from "../../src/model/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
-import type { Measurer } from "../../src/text/types.ts";
 import { e, n } from "../fixtures/build.ts";
 import { catalogSync, dense } from "../fixtures/diagrams.ts";
 import { generate } from "../fuzz/gen.ts";
 
 vi.setConfig({ testTimeout: 60_000 });
 
-let m: Measurer;
-beforeAll(async () => {
-  m = await createMeasurer();
-});
+const m = await createMeasurer();
 
 function fixture(name: string): Diagram {
   const d = readDiagram(

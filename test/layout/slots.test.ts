@@ -3,20 +3,16 @@
 
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { beforeAll, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { check } from "../../src/check/index.ts";
 import { countCrossings } from "../../src/check/taste.ts";
 import { layout } from "../../src/layout/index.ts";
 import { type Diagram, readDiagram } from "../../src/model/index.ts";
 import type { Scene } from "../../src/scene.ts";
 import { createMeasurer } from "../../src/text/index.ts";
-import type { Measurer } from "../../src/text/types.ts";
 import { dense } from "../fixtures/diagrams.ts";
 
-let m: Measurer;
-beforeAll(async () => {
-  m = await createMeasurer();
-});
+const m = await createMeasurer();
 
 function crossings(s: Scene, a: string, b: string): number {
   const ea = s.edges.find((e) => e.id === a);

@@ -1,17 +1,13 @@
 // An edge steered by facts (specs/decisions, "An edge is steered by facts and never by coordinates").
 
-import { beforeAll, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { check } from "../../src/check/index.ts";
 import { layout } from "../../src/layout/index.ts";
 import { writeGrafical } from "../../src/model/file/index.ts";
 import { applyOps, type Diagram, type Op, readDiagram } from "../../src/model/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
-import type { Measurer } from "../../src/text/types.ts";
 
-let m: Measurer;
-beforeAll(async () => {
-  m = await createMeasurer();
-});
+const m = await createMeasurer();
 
 const layered = (...layers: string[][]) =>
   layers.flatMap((ns, i) => [

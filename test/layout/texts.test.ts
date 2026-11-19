@@ -10,16 +10,12 @@ import { applyOps, type Diagram, type Op } from "../../src/model/index.ts";
 import { renderSvg } from "../../src/render/svg.ts";
 import type { Rect, Scene, SceneText } from "../../src/scene.ts";
 import { createMeasurer } from "../../src/text/index.ts";
-import type { Measurer } from "../../src/text/types.ts";
 import { TEXT } from "../../src/theme/geometry.ts";
 import { PAINT, THEMES } from "../../src/theme/themes.ts";
 import { catalogSync, catalogSyncGrouped, nested } from "../fixtures/diagrams.ts";
 import { d10 } from "./stability.ts";
 
-let m: Measurer;
-beforeAll(async () => {
-  m = await createMeasurer();
-});
+const m = await createMeasurer();
 
 function ok(d: Diagram | null, ops: Op[]): Diagram {
   const r = applyOps(d, ops);

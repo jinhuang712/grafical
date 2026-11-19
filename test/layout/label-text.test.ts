@@ -1,17 +1,13 @@
 // An agent sets a label's breaks and its alignment (specs/decisions, "An agent sets a label's breaks and its alignment").
 
-import { beforeAll, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { check } from "../../src/check/index.ts";
 import { layout } from "../../src/layout/index.ts";
 import { writeGrafical } from "../../src/model/file/index.ts";
 import { applyOps, type Diagram, type Op, parseOp, readDiagram } from "../../src/model/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
-import type { Measurer } from "../../src/text/types.ts";
 
-let m: Measurer;
-beforeAll(async () => {
-  m = await createMeasurer();
-});
+const m = await createMeasurer();
 
 function build(ops: Op[]): Diagram {
   const r = applyOps(null, [

@@ -2,21 +2,17 @@
 // its size"): 0.75, 1.25, 1.5 or 2 of the size the node would otherwise have, on the node itself or from a style it
 // marks, never through `like`, never on a region, and never on a dot or a choice. Only the node named grows.
 
-import { beforeAll, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { check } from "../../src/check/index.ts";
 import { layout } from "../../src/layout/index.ts";
 import { diffDiagrams } from "../../src/model/diff/index.ts";
 import { writeGrafical } from "../../src/model/file/index.ts";
 import { applyOps, type Diagram, type Op, parseOp, readDiagram } from "../../src/model/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
-import type { Measurer } from "../../src/text/types.ts";
 import { BOX } from "../../src/theme/geometry.ts";
 import { DIAMOND } from "../../src/theme/shapes/diamond.ts";
 
-let m: Measurer;
-beforeAll(async () => {
-  m = await createMeasurer();
-});
+const m = await createMeasurer();
 
 const go = (d: Diagram | null, ...ops: object[]) => {
   const r = applyOps(d, ops as Op[]);

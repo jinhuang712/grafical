@@ -1,20 +1,16 @@
 // Columns in the picture (specs/decisions, "Columns beside layers"): every node of a column left of every node of
 // the next, in every layer, with nothing drawn.
 
-import { beforeAll, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { drawing } from "../../src/check/drawing.ts";
 import { check } from "../../src/check/index.ts";
 import { layout } from "../../src/layout/index.ts";
 import { applyOps, type Diagram } from "../../src/model/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
-import type { Measurer } from "../../src/text/types.ts";
 import { THEMES } from "../../src/theme/themes.ts";
 import { edgeLooks } from "../fixtures/diagrams.ts";
 
-let m: Measurer;
-beforeAll(async () => {
-  m = await createMeasurer();
-});
+const m = await createMeasurer();
 
 describe('columns in the picture (specs/decisions, "Columns beside layers")', () => {
   it("photo sharing: requests left, processing right, narrower and with a bend less", () => {

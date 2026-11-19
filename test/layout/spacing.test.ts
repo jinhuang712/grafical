@@ -2,18 +2,14 @@
 // stylesheet gives the row gap, the column gap and the diagram's margin, and a style any region or node marks adds a
 // margin of its own. Where two styles say one thing, the one defined later wins.
 
-import { beforeAll, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { layout } from "../../src/layout/index.ts";
 import { writeGrafical } from "../../src/model/file/index.ts";
 import { applyOps, type Diagram, type Op, parseOp, readDiagram } from "../../src/model/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
-import type { Measurer } from "../../src/text/types.ts";
 import { THEMES } from "../../src/theme/themes.ts";
 
-let m: Measurer;
-beforeAll(async () => {
-  m = await createMeasurer();
-});
+const m = await createMeasurer();
 
 const go = (d: Diagram | null, ...ops: object[]) => {
   const r = applyOps(d, ops as Op[]);

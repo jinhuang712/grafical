@@ -1,16 +1,12 @@
 // A group's label sits in its head where the edges into its first layer keep their centres.
 
-import { beforeAll, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { check } from "../../src/check/index.ts";
 import { layout } from "../../src/layout/index.ts";
 import { type Diagram, readDiagram } from "../../src/model/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
-import type { Measurer } from "../../src/text/types.ts";
 
-let m: Measurer;
-beforeAll(async () => {
-  m = await createMeasurer();
-});
+const m = await createMeasurer();
 
 describe("group label seats", () => {
   // Found by the owner on 2026-10-16 in a booking C4 diagram: the label "Booking app

@@ -1,18 +1,14 @@
 // Nodes beside every node they connect to (specs/decisions, "Who chose is punished"): the engine counts one it placed
 // as it counts a crossing, and one the agent placed by steps fails the write.
 
-import { beforeAll, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { drawing, warningsOf } from "../../src/check/drawing.ts";
 import { check } from "../../src/check/index.ts";
 import { arrangementCost, asideNodes, layout } from "../../src/layout/index.ts";
 import type { Diagram, DiagramNode, Layer } from "../../src/model/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
-import type { Measurer } from "../../src/text/types.ts";
 
-let m: Measurer;
-beforeAll(async () => {
-  m = await createMeasurer();
-});
+const m = await createMeasurer();
 
 const makeNode = (id: string, extra: Partial<DiagramNode> = {}): DiagramNode => ({
   id,

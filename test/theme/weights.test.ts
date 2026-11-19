@@ -1,4 +1,4 @@
-import { beforeAll, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import type { OpError } from "../../src/errors.ts";
 import { layout } from "../../src/layout/index.ts";
 import { diffDiagrams } from "../../src/model/diff/index.ts";
@@ -12,7 +12,6 @@ import {
 } from "../../src/model/index.ts";
 import { renderSvg } from "../../src/render/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
-import type { Measurer } from "../../src/text/types.ts";
 import { edgeWidth, strokeLook } from "../../src/theme/paint.ts";
 import {
   PAINT,
@@ -23,10 +22,7 @@ import {
 } from "../../src/theme/themes.ts";
 import { catalogSyncGrouped as fx } from "../fixtures/diagrams.ts";
 
-let m: Measurer;
-beforeAll(async () => {
-  m = await createMeasurer();
-});
+const m = await createMeasurer();
 
 const EDGE = "pipelines-mongo";
 const OTHER = "service-mongo";

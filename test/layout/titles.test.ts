@@ -1,6 +1,6 @@
 // Where a group's label sits when the agent states it (specs/decisions, "A region's label sits at a fraction of a side").
 
-import { beforeAll, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
 import { check } from "../../src/check/index.ts";
 import type { OpError } from "../../src/errors.ts";
@@ -18,7 +18,6 @@ import {
   writeDiagram,
 } from "../../src/model/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
-import type { Measurer } from "../../src/text/types.ts";
 
 /** The plain object a file holds, checked as the schema checks it. */
 const fromYaml = (text: string) => validateDiagram(parse(text));
@@ -47,10 +46,7 @@ const P: Record<string, GroupTitle> = {
 const NAMES = Object.keys(P);
 const words = (name: string) => `${P[name]?.at} ${P[name]?.side} ${P[name]?.place}`;
 
-let m: Measurer;
-beforeAll(async () => {
-  m = await createMeasurer();
-});
+const m = await createMeasurer();
 
 function ok(d: Diagram, ops: Op[]): Diagram {
   const r = applyOps(d, ops);

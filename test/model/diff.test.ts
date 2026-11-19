@@ -1,19 +1,15 @@
-import { beforeAll, describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { diffDiagrams } from "../../src/model/diff/index.ts";
 import { applyOps, type Diagram, type Op } from "../../src/model/index.ts";
 import { writeDiagram } from "../../src/model/io.ts";
 import { createMeasurer } from "../../src/text/index.ts";
-import type { Measurer } from "../../src/text/types.ts";
 import { catalogSyncGrouped, nested } from "../fixtures/diagrams.ts";
 import { generate } from "../fuzz/gen.ts";
 
 // Lays out many random diagrams: slower CI machines need more than the default 5 s.
 vi.setConfig({ testTimeout: 60_000 });
 
-let m: Measurer;
-beforeAll(async () => {
-  m = await createMeasurer();
-});
+const m = await createMeasurer();
 
 function edited(d: Diagram, ops: Op[]): Diagram {
   const r = applyOps(d, ops);

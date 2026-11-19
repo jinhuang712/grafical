@@ -1,10 +1,9 @@
-import { beforeAll, describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { checkSvg } from "../../bench/geometry.ts";
 import { layout } from "../../src/layout/index.ts";
 import type { Diagram } from "../../src/model/objects/diagram.ts";
 import { renderSvg } from "../../src/render/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
-import type { Measurer } from "../../src/text/types.ts";
 import {
   catalogSync,
   catalogSyncGrouped,
@@ -21,10 +20,7 @@ import { generate } from "../fuzz/gen.ts";
 // Lays out many random diagrams: slower CI machines need more than the default 5 s.
 vi.setConfig({ testTimeout: 60_000 });
 
-let m: Measurer;
-beforeAll(async () => {
-  m = await createMeasurer();
-});
+const m = await createMeasurer();
 
 const svg = (body: string) =>
   `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">\n<rect width="400" height="300" fill="#ffffff"/>\n${body}\n</svg>\n`;

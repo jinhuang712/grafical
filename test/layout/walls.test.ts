@@ -1,21 +1,17 @@
 // Walls in the picture (specs/decisions, "Walls as space"): space where they run, a dashed divider when
 // labelled, and an edge through one that it does not allow.
 
-import { beforeAll, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { drawing, drawingText } from "../../src/check/drawing.ts";
 import { check } from "../../src/check/index.ts";
 import { layout } from "../../src/layout/index.ts";
 import { applyOps, type Diagram, type Op } from "../../src/model/index.ts";
 import type { Rect } from "../../src/scene.ts";
 import { createMeasurer } from "../../src/text/index.ts";
-import type { Measurer } from "../../src/text/types.ts";
 import { WALL } from "../../src/theme/geometry.ts";
 import { catalogSyncGrouped as fx } from "../fixtures/diagrams.ts";
 
-let m: Measurer;
-beforeAll(async () => {
-  m = await createMeasurer();
-});
+const m = await createMeasurer();
 
 function ok(d: Diagram, ops: Op[]): Diagram {
   const r = applyOps(d, ops);
