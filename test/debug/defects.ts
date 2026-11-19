@@ -4,6 +4,7 @@ import { layout } from "../../src/layout/index.ts";
 import { createStubMeasurer } from "../../src/text/stub.ts";
 import { catalogSync, dense, edgeCases, tiny } from "../fixtures/diagrams.ts";
 import { defects, mechanical } from "../layout/checks.ts";
+import { say } from "../say.ts";
 
 const m = createStubMeasurer();
 for (const [name, d] of Object.entries({
@@ -13,6 +14,6 @@ for (const [name, d] of Object.entries({
   dense,
 })) {
   const list = mechanical(defects(layout(d, m)));
-  console.log(`${name}: ${list.length}`);
-  for (const x of list) console.log(`  ${x}`);
+  say(`${name}: ${list.length}`);
+  for (const x of list) say(`  ${x}`);
 }

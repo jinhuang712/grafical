@@ -19,6 +19,7 @@ import { layout } from "../../src/layout/index.ts";
 import { applyOps, type Diagram, type Op } from "../../src/model/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { haikuCatalogSync } from "../fixtures/haiku-catalog-sync.ts";
+import { say } from "../say.ts";
 import { groupIntruders, textCrossings } from "./checks.ts";
 
 describe("Haiku's catalog-sync build", () => {
@@ -53,7 +54,7 @@ describe("Haiku's catalog-sync build", () => {
         problems.push(`#${i} ${op.op}: ${x}`);
       }
     });
-    console.log(`agent-owned defects on the way: ${[...agent].join("; ") || "none"}`);
+    say(`agent-owned defects on the way: ${[...agent].join("; ") || "none"}`);
     expect(problems).toEqual([]);
     // 21 edges added, one removed: every write went through.
     const final = d as Diagram | null;

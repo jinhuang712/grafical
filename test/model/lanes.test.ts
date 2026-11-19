@@ -1,4 +1,4 @@
-import { beforeAll, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { check } from "../../src/check/index.ts";
 import { showDiagram } from "../../src/cli/show.ts";
 import type { OpError } from "../../src/errors.ts";
@@ -54,10 +54,7 @@ const base: Op[] = [
   { op: "edge.set", ids: ["orders-ordersdb"], from: "orders", to: "ordersdb", type: "data" },
   { op: "edge.set", ids: ["payments-ledger"], from: "payments", to: "ledger", type: "data" },
 ];
-let shop: Diagram;
-beforeAll(() => {
-  shop = ok(null, base).diagram;
-});
+const shop = ok(null, base).diagram;
 
 describe('lanes in the model (specs/decisions, "Lanes run one way")', () => {
   it("runs as layers when layers join, and the file keeps it", () => {

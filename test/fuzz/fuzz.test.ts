@@ -7,6 +7,7 @@ import { describe, expect, it } from "vitest";
 import { check } from "../../src/check/index.ts";
 import { layout } from "../../src/layout/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
+import { say } from "../say.ts";
 import { failures, geometryFailures } from "./fuzz.ts";
 import { generate } from "./gen.ts";
 
@@ -57,7 +58,7 @@ describe("fuzz", () => {
           found.push(`seed ${seed}: ${x.code} [${x.elements.join(", ")}] ${x.found}`);
         }
       }
-      console.log(
+      say(
         `${all.length} diagrams, ${(nodes / all.length).toFixed(1)} nodes, ${(edges / all.length).toFixed(1)} edges, ${(groups / all.length).toFixed(1)} groups, ${(lanes / all.length).toFixed(1)} lanes and ${(walls / all.length).toFixed(2)} walls on average, ${bars} with a bar`,
       );
       expect(found).toEqual([]);

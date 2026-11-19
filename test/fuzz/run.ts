@@ -4,6 +4,7 @@
 import { check } from "../../src/check/index.ts";
 import { layout } from "../../src/layout/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
+import { say } from "../say.ts";
 import { ENGINE_OWNED, failures, geometryFailures } from "./fuzz.ts";
 import { generate } from "./gen.ts";
 
@@ -26,13 +27,12 @@ for (let seed = first; seed < first + seeds; seed++) {
     byCode.set(code, (byCode.get(code) ?? 0) + 1);
   if (list || shown < 8) {
     shown++;
-    console.log(`seed ${seed}: ${found.length} defects`);
-    for (const x of found.slice(0, 4))
-      console.log(`  ${x.code} [${x.elements.join(", ")}] ${x.found}`);
+    say(`seed ${seed}: ${found.length} defects`);
+    for (const x of found.slice(0, 4)) say(`  ${x.code} [${x.elements.join(", ")}] ${x.found}`);
   }
 }
 const ms = performance.now() - t0;
-console.log(
+say(
   `${failed} of ${seeds} diagrams have an engine-owned defect (${((100 * failed) / seeds).toFixed(1)}%), in ${(ms / 1000).toFixed(1)} s`,
 );
-for (const code of ENGINE_OWNED) console.log(`  ${code}: ${byCode.get(code) ?? 0} diagrams`);
+for (const code of ENGINE_OWNED) say(`  ${code}: ${byCode.get(code) ?? 0} diagrams`);

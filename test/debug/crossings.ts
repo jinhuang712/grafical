@@ -7,6 +7,7 @@ import type { Diagram } from "../../src/model/objects/diagram.ts";
 import type { Point } from "../../src/scene.ts";
 import { createStubMeasurer } from "../../src/text/stub.ts";
 import { catalogSync, catalogSyncGrouped, dense } from "../fixtures/diagrams.ts";
+import { say } from "../say.ts";
 
 const fixtures: Record<string, Diagram> = {
   "catalog-sync": catalogSync,
@@ -37,12 +38,11 @@ for (let i = 0; i < s.edges.length; i++) {
         if (between(v0.x, h0.x, h1.x) && between(h0.y, v0.y, v1.y)) {
           const k = layerOf(h0.y);
           where.set(k, (where.get(k) ?? 0) + 1);
-          console.log(`${a.id} x ${b.id} at ${v0.x},${h0.y} (${k})`);
+          say(`${a.id} x ${b.id} at ${v0.x},${h0.y} (${k})`);
         }
       }
     }
   }
 }
-console.log(Object.fromEntries(where));
-for (const e of s.edges)
-  if (e.points.length > 4) console.log(`${e.id}: ${e.points.length - 2} bends`);
+say(Object.fromEntries(where));
+for (const e of s.edges) if (e.points.length > 4) say(`${e.id}: ${e.points.length - 2} bends`);

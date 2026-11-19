@@ -7,6 +7,7 @@ import { check } from "../../src/check/index.ts";
 import { layout } from "../../src/layout/index.ts";
 import { renderPng, renderSvg } from "../../src/render/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
+import { say } from "../say.ts";
 import { failures, geometryFailures } from "./fuzz.ts";
 import { generate } from "./gen.ts";
 
@@ -17,10 +18,10 @@ const { diagram } = generate(seed, m);
 const scene = layout(diagram, m);
 const found = [...failures(check(diagram, scene, m)), ...geometryFailures(scene)];
 const nodes = diagram.layers.reduce((s, l) => s + l.nodes.length, 0);
-console.log(
+say(
   `seed ${seed}: ${diagram.layers.length} layers, ${nodes} nodes, ${diagram.edges.length} edges, ${scene.width}x${scene.height}, ${found.length} engine-owned defects`,
 );
-for (const x of found) console.log(`  ${x.code} [${x.elements.join(", ")}] ${x.found}`);
+for (const x of found) say(`  ${x.code} [${x.elements.join(", ")}] ${x.found}`);
 mkdirSync(out, { recursive: true });
 const svg = renderSvg(scene);
 writeFileSync(join(out, `seed-${seed}.svg`), svg);

@@ -11,6 +11,7 @@ import { readDiagram } from "../../src/model/io.ts";
 import { renderPng, renderSvg } from "../../src/render/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { defects, groupIntruders, mechanical, taste, textCrossings } from "../layout/checks.ts";
+import { say } from "../say.ts";
 
 const FIXTURES = join(import.meta.dirname, "../fixtures");
 const out = process.argv[2] ?? ".out/check";
@@ -39,13 +40,13 @@ for (const file of readdirSync(FIXTURES)
     ...textCrossings(scene).map((x) => `text crossing: ${x}`),
     ...groupIntruders(scene).map((x) => `group intruder: ${x}`),
   ];
-  console.log(
+  say(
     `${name}: ${scene.width}x${scene.height}, layout ${(t1 - t0).toFixed(1)} ms, checker defects ${found.length}`,
     Object.fromEntries(counts),
   );
-  console.log(
+  say(
     `  edges ${scene.edges.length}, crossings ${t.crossings} (limit ${Math.floor(scene.edges.length / 10)}), bends ${t.bends}, straight ${(100 * t.straight).toFixed(0)}%, max bends ${t.maxBends}, over 2 bends ${t.overBends}, labelled ${(100 * t.labelled).toFixed(0)}%, corridor violations ${t.corridorViolations}`,
   );
-  for (const x of found.slice(0, 6)) console.log(`  ${x.code} ${x.elements.join(",")}: ${x.found}`);
-  for (const x of own.slice(0, 12)) console.log(`  own: ${x}`);
+  for (const x of found.slice(0, 6)) say(`  ${x.code} ${x.elements.join(",")}: ${x.found}`);
+  for (const x of own.slice(0, 12)) say(`  own: ${x}`);
 }

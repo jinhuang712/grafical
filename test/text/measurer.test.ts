@@ -1,6 +1,7 @@
 import { Resvg } from "@resvg/resvg-js";
 import { describe, expect, it } from "vitest";
 import { createMeasurer, FONT_FAMILY, FONT_FILES } from "../../src/text/index.ts";
+import { say } from "../say.ts";
 
 it("keeps one measurer in a process", async () => {
   expect(await createMeasurer()).toBe(await createMeasurer());
@@ -93,7 +94,7 @@ describe("accuracy against resvg", () => {
     }
     expect(LABELS.length).toBeGreaterThanOrEqual(30);
     expect(checked).toBeGreaterThan(300);
-    console.log(`resvg accuracy: ${checked} runs, worst difference ${worst.toFixed(5)} px`);
+    say(`resvg accuracy: ${checked} runs, worst difference ${worst.toFixed(5)} px`);
   });
 });
 
@@ -268,7 +269,7 @@ describe("speed", () => {
     const t1 = performance.now();
     for (const l of labels) m.measure(l, { size: 13, weight: 600 });
     const warm = performance.now() - t1;
-    console.log(
+    say(
       `measure 1000 labels: ${cold.toFixed(1)} ms cold, ${warm.toFixed(1)} ms cached; ` +
         `50 labels cached ~${((warm * 50) / 1000).toFixed(2)} ms`,
     );

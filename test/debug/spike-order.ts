@@ -6,6 +6,7 @@ import type { Diagram } from "../../src/model/objects/diagram.ts";
 import { createStubMeasurer } from "../../src/text/stub.ts";
 import { catalogSync } from "../fixtures/diagrams.ts";
 import { defects, mechanical } from "../layout/checks.ts";
+import { say } from "../say.ts";
 
 const spikeOrders: Record<string, string[]> = {
   upstream: ["inventory", "pricing", "merchant", "operators", "promotions", "storefront"],
@@ -41,6 +42,6 @@ export const spikeOrder: Diagram = {
 if (import.meta.main) {
   const s = layout(spikeOrder, createStubMeasurer());
   const st = routeStats(s.edges.map((e) => e.points));
-  console.log(`spike order: crossings ${st.crossings}, bends ${st.bends}, length ${st.length}`);
-  console.log(mechanical(defects(s)));
+  say(`spike order: crossings ${st.crossings}, bends ${st.bends}, length ${st.length}`);
+  say(mechanical(defects(s)));
 }

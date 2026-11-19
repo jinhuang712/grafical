@@ -25,6 +25,7 @@ import {
   nested,
   tiny,
 } from "../fixtures/diagrams.ts";
+import { say } from "../say.ts";
 import { defects, groupIntruders, mechanical, taste, textCrossings } from "./checks.ts";
 import {
   type Applied,
@@ -73,7 +74,7 @@ describe("no mechanical defects", () => {
   it("route measures", () => {
     for (const [name, d] of fixtures) {
       const st = routeStats(layout(d, m).edges.map((x) => x.points));
-      console.log(`${name}: crossings ${st.crossings}, bends ${st.bends}, length ${st.length} px`);
+      say(`${name}: crossings ${st.crossings}, bends ${st.bends}, length ${st.length} px`);
     }
     // The phase 0 spike: 68 crossings on catalog-sync, libavoid-js 40.
     expect(crossings(catalogSync)).toBeLessThan(40);
@@ -236,7 +237,7 @@ describe("the target look", () => {
 
   it("meets the measured rules", () => {
     const t = taste(scene);
-    console.log("catalog-sync-grouped:", JSON.stringify(t));
+    say("catalog-sync-grouped:", JSON.stringify(t));
     expect(t.width).toBeLessThanOrEqual(1024);
     expect(t.straight).toBeGreaterThanOrEqual(0.5);
     expect(t.maxBends).toBeLessThanOrEqual(2);
@@ -469,7 +470,7 @@ describe('stability (specs/decisions, "Layout computed again on every change")',
     return r.violations;
   };
   afterAll(() => {
-    console.log(
+    say(
       `${ops} single operations: ${(moved / ops).toFixed(1)} unnamed nodes and ${(routes / ops).toFixed(1)} routes moved per operation`,
     );
   });
@@ -589,7 +590,7 @@ describe('stability (specs/decisions, "Layout computed again on every change")',
       nodesMoved += r.moved.length;
       d = op.diagram;
     }
-    console.log(
+    say(
       `40 random additions: ${(changed / 40).toFixed(1)} routes and ${(nodesMoved / 40).toFixed(1)} nodes moved per addition`,
     );
     expect(out).toEqual([]);
@@ -805,7 +806,7 @@ describe("speed", () => {
     const t0 = performance.now();
     layout(catalogSync, m);
     const small = performance.now() - t0;
-    console.log(
+    say(
       `layout: dense median ${median.toFixed(2)} ms, worst ${worst.toFixed(2)} ms; catalog-sync ${small.toFixed(2)} ms`,
     );
     expect(median).toBeLessThan(LAYOUT_MS);
