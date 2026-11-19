@@ -13,7 +13,7 @@ import {
   writeAttributes,
 } from "../file/attribute.ts";
 import { nodeId, text } from "../file/fields.ts";
-import { list, type Read, value } from "../file/read.ts";
+import { type Block, list, type Read, value } from "../file/read.ts";
 import { ID, many, one, PLACE, resettable, TEXT } from "../file/words.ts";
 import { block, ref } from "../file/write.ts";
 import type { Diagram } from "./diagram.ts";
@@ -124,11 +124,13 @@ export function insertMember(d: Diagram, l: Layer, node: Layer["nodes"][number],
   if (cellTexts(d, l.id).length > 0) l.order = ids;
 }
 
+/** The attribute names a layer block takes in the file. */
 export const LAYER_ATTRS = attributeNames(LAYER_FIELDS);
 
 /** The `<order>` blocks' attributes: the layers top to bottom, and the members of each layer across. */
 export const ORDER_ATTRS = ["of", "axis", "items"];
 
+/** The layer blocks of the file, top to bottom. */
 export function writeLayers(d: Diagram): string[] {
   return d.layers.map((l) => block("layer", l.id, writeAttributes(LAYER_FIELDS, l)));
 }
@@ -200,19 +202,34 @@ export function readLayers(
 
 /** The line of the first order that disagrees with the layers its members name, or undefined. */
 export function badOrder(r: Read, orders: Map<string, string[]>): number | undefined {
-  const byId = new Map(r.of("node").map((b) => [b.id as string, b]));
+  const nodeBlocks = new Map(r.of("node").map((b) => [b.id as string, b]));
   const textBlocks = new Map(r.of("text").map((b) => [b.id as string, b]));
   // An order names every member of its region and nothing else (specs/grafical-file.md, "A place as a relation").
-  for (const b of [...r.of("node"), ...textBlocks.values()]) {
+  const members = [...r.of("node"), ...textBlocks.values()];
+  return unlisted(members, orders) ?? strangers(nodeBlocks, textBlocks, orders);
+}
+
+/** The line of the first node or text block whose layer's order does not list it, or undefined. */
+function unlisted(members: Block[], orders: Map<string, string[]>): number | undefined {
+  for (const b of members) {
     const layer = b.attrs.get("layer");
     if (typeof layer !== "string") continue;
     const items = orders.get(value(layer) as string) ?? [];
     if (!items.includes(b.id as string)) return b.line;
   }
+  return undefined;
+}
+
+/** Line 1 when a layer's order lists an item, a node before a text, that does not name that layer, or undefined. */
+function strangers(
+  nodeBlocks: Map<string, Block>,
+  textBlocks: Map<string, Block>,
+  orders: Map<string, string[]>,
+): number | undefined {
   for (const [id, items] of orders) {
     if (id === "diagram") continue;
     for (const item of items) {
-      const b = byId.get(item) ?? textBlocks.get(item);
+      const b = nodeBlocks.get(item) ?? textBlocks.get(item);
       const layer = b?.attrs.get("layer");
       if (typeof layer !== "string" || value(layer) !== id) return 1;
     }
