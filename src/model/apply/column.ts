@@ -4,11 +4,13 @@ import { RESET } from "../file/words.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import { groupNodes } from "../objects/group.ts";
 import type { DiagramNode } from "../objects/node.ts";
+import type { OpOf } from "../ops.ts";
 import { findNode, nodeIds } from "./find.ts";
 import { conflicting, givenPlaces, type Place, placed, placeOf } from "./place.ts";
 import {
   dupError,
   elsewhere,
+  firstRefusal,
   fromSteps,
   holds,
   orNone,
@@ -20,6 +22,9 @@ import { ownOf, styleOf } from "./style.ts";
 
 // --- Columns (specs/decisions, "Columns beside layers") ---
 // Members are nodes, or groups that bring their nodes. Layers are put in column order once the operation is applied.
+
+/** A column as the diagram holds it. */
+type Column = NonNullable<Diagram["columns"]>[number];
 
 function unknownColumn(d: Diagram, id: string, i: number, field: string): OpError {
   return {
@@ -101,28 +106,40 @@ export function columnOf(
   return [];
 }
 
-export function addColumn(s: State, id: string, place: Place, i: number): OpError[] {
+/** Adds a column at the place given, or last when the place names none. */
+function addColumn(s: State, id: string, place: Place, i: number): OpError[] {
   const d = s.d;
-  const columns = d.columns ?? [];
-  const ids = columns.map((c) => c.id);
   const dup = dupError(d, id, i);
   if (dup) return [dup];
-  // A column goes first, before another, after one, or last when the place names none.
-  const before = place.first === true ? ids[0] : place.before;
-  if (before !== undefined && place.after !== undefined) {
-    return [{ code: "conflicting-position", index: i, field: "before,after", found: before }];
-  }
-  const ref = before ?? place.after;
-  const at = ref === undefined ? columns.length : ids.indexOf(ref);
-  if (ref !== undefined && at < 0) {
-    return [unknownColumn(d, ref, i, before !== undefined ? "before" : "after")];
-  }
-  columns.splice(place.after !== undefined ? at + 1 : at, 0, { id });
+  const columns = d.columns ?? [];
+  const at = newColumnAt(d, columns, place, i);
+  if (typeof at !== "number") return [at];
+  columns.splice(at, 0, { id });
   d.columns = columns;
   touch(s, id);
   return [];
 }
 
+/** Where a new column goes: first, before another, after one, or last when the place names none. */
+function newColumnAt(
+  d: Diagram,
+  columns: readonly { id: string }[],
+  place: Place,
+  i: number,
+): number | OpError {
+  const ids = columns.map((c) => c.id);
+  const before = place.first === true ? ids[0] : place.before;
+  if (before !== undefined && place.after !== undefined) {
+    return { code: "conflicting-position", index: i, field: "before,after", found: before };
+  }
+  const ref = before ?? place.after;
+  if (ref === undefined) return columns.length;
+  const at = ids.indexOf(ref);
+  if (at < 0) return unknownColumn(d, ref, i, before !== undefined ? "before" : "after");
+  return place.after !== undefined ? at + 1 : at;
+}
+
+/** Moves a column to the place given: first, last, or before or after another. */
 export function moveColumn(s: State, id: string, place: Place, i: number): OpError[] {
   const d = s.d;
   const columns = d.columns ?? [];
@@ -136,18 +153,21 @@ export function moveColumn(s: State, id: string, place: Place, i: number): OpErr
   }
   const moved = columns.find((c) => c.id === id) as (typeof columns)[number];
   const rest = columns.filter((c) => c.id !== id);
-  const at =
-    place.first === true
-      ? 0
-      : ref === undefined
-        ? rest.length
-        : rest.findIndex((c) => c.id === ref) + (place.after !== undefined ? 1 : 0);
-  rest.splice(at, 0, moved);
+  rest.splice(movedColumnAt(place, rest, ref), 0, moved);
   d.columns = rest;
   touch(s, id);
   return [];
 }
 
+/** Where a moved column goes among the rest: first, last when the place names no column, or beside `ref`. */
+function movedColumnAt(place: Place, rest: readonly { id: string }[], ref: string | undefined) {
+  if (place.first === true) return 0;
+  if (ref === undefined) return rest.length;
+  const k = rest.findIndex((c) => c.id === ref);
+  return place.after !== undefined ? k + 1 : k;
+}
+
+/** Removes a column: its nodes stand in none. */
 export function removeColumn(s: State, id: string, i: number): OpError[] {
   const d = s.d;
   const columns = d.columns ?? [];
@@ -163,30 +183,48 @@ export function removeColumn(s: State, id: string, i: number): OpError[] {
   return [];
 }
 
+/** Sets each column `column --set` names, and adds the ones that do not exist yet. */
 export const columnSet: Run<"column.set"> = (s, op, i) => {
-  const d = s.d;
   for (const [k, id] of op.ids.entries()) {
     const where = placeOf(op, k, op.ids);
-    const c = d.columns?.find((x) => x.id === id);
-    if (c === undefined) {
-      const errors = addColumn(s, id, where, i);
-      if (errors.length > 0) return errors;
-    } else if (placed(op) && !holds(s, (x) => moveColumn(x, id, where, i))) {
-      return [elsewhere(id, "column", i)];
-    }
-    const column = d.columns?.find((x) => x.id === id) as NonNullable<Diagram["columns"]>[number];
-    if (op.style !== undefined) {
-      const errors = styleOf(s, column, id, op.style, i);
-      if (errors.length > 0) return errors;
-    }
-    if (op.label !== undefined) {
-      if (op.label === RESET) {
-        delete column.label;
-        delete column.labelAt;
-      } else column.label = op.label;
-      touch(s, id);
-    }
-    ownOf(s, "column", column, id, op);
+    const errors = firstRefusal([
+      () => placeColumn(s, op, { id, where }, i),
+      () => columnLooks(s, op, id, i),
+    ]);
+    if (errors.length > 0) return errors;
   }
   return [];
 };
+
+/** Adds the column `id` at its place, or refuses a place on `set` that a column that exists does not hold. */
+function placeColumn(
+  s: State,
+  op: OpOf<"column.set">,
+  at: { id: string; where: Place },
+  i: number,
+): OpError[] {
+  const { id, where } = at;
+  if (!s.d.columns?.some((x) => x.id === id)) return addColumn(s, id, where, i);
+  if (placed(op) && !holds(s, (x) => moveColumn(x, id, where, i))) {
+    return [elsewhere(id, "column", i)];
+  }
+  return [];
+}
+
+/** The style, label and own attributes `column --set` gives a column. */
+function columnLooks(s: State, op: OpOf<"column.set">, id: string, i: number): OpError[] {
+  const column = s.d.columns?.find((x) => x.id === id) as Column;
+  if (op.style !== undefined) {
+    const errors = styleOf(s, column, id, op.style, i);
+    if (errors.length > 0) return errors;
+  }
+  if (op.label !== undefined) {
+    if (op.label === RESET) {
+      delete column.label;
+      delete column.labelAt;
+    } else column.label = op.label;
+    touch(s, id);
+  }
+  ownOf(s, "column", column, id, op);
+  return [];
+}
