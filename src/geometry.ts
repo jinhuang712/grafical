@@ -2,13 +2,19 @@
 
 import type { Point, Rect } from "./scene.ts";
 
+/** A straight run from one point to another. */
+/** A straight run from one point to another. */
 export interface Segment {
   a: Point;
   b: Point;
 }
 
+/** The distance, in px, below which two coordinates count as the same: the noise of floating point. */
+/** The distance, in px, below which two coordinates count as the same: the noise of floating point. */
 export const EPS = 1e-6;
 
+/** A rect shrunk by `d` on each side across and `dy` on each side down; a negative amount grows it. */
+/** A rect shrunk by `d` on each side across and `dy` on each side down; a negative amount grows it. */
 export function inset(r: Rect, d: number, dy: number = d): Rect {
   return { x: r.x + d, y: r.y + dy, w: r.w - 2 * d, h: r.h - 2 * dy };
 }
@@ -56,6 +62,8 @@ export function segmentCrossesRect(s: Segment, r: Rect): boolean {
   return t1 - t0 > EPS;
 }
 
+/** The runs of a route between its points, without the zero-length ones. */
+/** The runs of a route between its points, without the zero-length ones. */
 export function segmentsOf(points: Point[]): Segment[] {
   const out: Segment[] = [];
   for (let i = 0; i + 1 < points.length; i++) {
@@ -85,6 +93,8 @@ export function collinearOverlap(s: Segment, t: Segment): Segment | undefined {
   return undefined;
 }
 
+/** The length of a run. */
+/** The length of a run. */
 export function length(s: Segment): number {
   return Math.hypot(s.b.x - s.a.x, s.b.y - s.a.y);
 }
