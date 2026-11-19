@@ -19,11 +19,13 @@ export const STYLE: Flag = [
   "mark styles: a,b exactly these, +a adds one, -a takes one away, - clears them",
 ];
 
+/** The `--like` flag of a noun: follow another one's look. */
 export const like = (noun: string): Flag => [
   `--like <${noun}>`,
   `follow another ${noun}'s look; - lets go`,
 ];
 
+/** The flags that place a new or moved object among its siblings: first, last, before or after one. */
 export const place = (noun: string, made: string): Flag[] => [
   ["--first", `first ${made}`],
   ["--last", `last ${made}`],
@@ -53,6 +55,7 @@ export interface Verb {
   own?: OwnSort;
 }
 
+/** The `<ids>` argument of a command, with what the ids name. */
 export const IDS = (what: string): [string, string] => ["<ids>", what];
 
 /** One help page: the paragraph under the usage, and the sections after the options. */

@@ -64,6 +64,7 @@ one block.`,
   },
 };
 
+/** The lane lines of `show`: each lane with its facts and the layers or nodes it holds. */
 export function showLanes(d: Diagram): string[] {
   const lines: string[] = [];
   const run = laneRun(d);

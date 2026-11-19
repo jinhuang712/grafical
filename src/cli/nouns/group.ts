@@ -120,6 +120,7 @@ Example:
   },
 };
 
+/** The group lines of `show`: each group with its facts, then its nodes and inner groups. */
 export function showGroups(d: Diagram): string[] {
   const lines: string[] = [];
   for (const g of d.groups ?? []) {

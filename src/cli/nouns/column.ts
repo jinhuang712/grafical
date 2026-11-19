@@ -64,6 +64,7 @@ Example:
   },
 };
 
+/** The column lines of `show`: each column with its label, where its label sits and the nodes in it. */
 export function showColumns(d: Diagram): string[] {
   const lines: string[] = [];
   for (const c of d.columns ?? []) {

@@ -65,6 +65,7 @@ Example:
   },
 };
 
+/** The wall lines of `show`: each wall with its label, which way it runs, its two sides and what it lets through. */
 export function showWalls(d: Diagram): string[] {
   const lines: string[] = [];
   for (const w of d.walls ?? []) {

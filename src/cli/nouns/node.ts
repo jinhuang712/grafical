@@ -138,6 +138,7 @@ puts it back in one.`,
   },
 };
 
+/** A node as one line of `show`: its id, label and type, then each fact it states. */
 export function nodeText(n: DiagramNode): string {
   let s = `${n.id} ${JSON.stringify(n.label)} ${n.kind}`;
   if (n.size !== undefined) s += ` size=${n.size}`;

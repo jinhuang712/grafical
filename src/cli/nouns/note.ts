@@ -52,6 +52,7 @@ Example:
   },
 };
 
+/** The note lines of `show`: each note with its target, its form and its words. */
 export function showNotes(d: Diagram): string[] {
   return (d.notes ?? []).map(
     (x) =>

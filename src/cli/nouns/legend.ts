@@ -85,6 +85,7 @@ that order. The kinds are type:, style:, weight: and mark:; one move holds entri
   },
 };
 
+/** The legend lines of `show`: one for each entry, its address and its words. */
 export function showLegend(d: Diagram): string[] {
   return legendOf(d.legend).map((e) => `legend ${entryId(e.sort, e.id)} ${JSON.stringify(e.text)}`);
 }

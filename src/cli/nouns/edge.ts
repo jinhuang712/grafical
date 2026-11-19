@@ -107,6 +107,7 @@ function edgeText(e: Edge): string {
   return s;
 }
 
+/** The edge lines of `show`: a header, then one line for each edge. */
 export function showEdges(d: Diagram): string[] {
   return [d.edges.length > 0 ? "edges:" : "edges: (none)", ...d.edges.map(edgeText)];
 }
