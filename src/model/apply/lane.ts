@@ -7,10 +7,18 @@ import type { Layer } from "../objects/layer.ts";
 import type { DiagramNode } from "../objects/node.ts";
 import type { OpOf } from "../ops.ts";
 import { closest } from "../suggest.ts";
+import { findNode, nodeIds } from "./find.ts";
 import { follow } from "./like.ts";
-import { findNode, fromSteps, nodeIds } from "./node.ts";
 import { blockAt, onePlace } from "./place.ts";
-import { dupError, missingField, orNone, type Run, type State, touch } from "./shared.ts";
+import {
+  dupError,
+  fromSteps,
+  missingField,
+  orNone,
+  type Run,
+  type State,
+  touch,
+} from "./shared.ts";
 import { ownOf, styleOf } from "./style.ts";
 
 // --- Lanes (specs/decisions, "Lanes run one way") ---

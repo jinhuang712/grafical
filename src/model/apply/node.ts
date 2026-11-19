@@ -2,7 +2,7 @@ import type { OpError } from "../../errors.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import type { Edge } from "../objects/edge.ts";
 import { groupChain } from "../objects/group.ts";
-import { insertMember, type Layer, members } from "../objects/layer.ts";
+import { insertMember, members } from "../objects/layer.ts";
 import {
   DEFAULT_NODE_KIND,
   type DiagramNode,
@@ -16,12 +16,11 @@ import {
 } from "../objects/node.ts";
 import type { SizeMultiple, SizeStep } from "../objects/style.ts";
 import type { OpOf } from "../ops.ts";
-import { closest } from "../suggest.ts";
 import { RESET } from "../words.ts";
 import { columnOf } from "./column.ts";
+import { type Found, findNode, missingNodes, unknownLayer, unknownNode } from "./find.ts";
 import { joinGroup, leaveGroup } from "./group.ts";
 import { laneOf } from "./lane.ts";
-import { unknownLayer } from "./layer.ts";
 import { follow } from "./like.ts";
 import {
   given,
@@ -36,6 +35,7 @@ import {
 import {
   dupError,
   elsewhere,
+  fromSteps,
   holds,
   missingField,
   orNone,
@@ -600,55 +600,10 @@ export function stepsGiven(op: Partial<Record<StepKey, string>>): StepSet {
 export const stepped = (op: { from?: string } & Partial<Record<StepKey, string>>) =>
   op.from !== undefined || STEP_KEYS.some((k) => op[k] !== undefined);
 
-export function nodeIds(d: Diagram): string[] {
-  return everyNode(d).map((n) => n.id);
-}
-
-/** Where a node is: its layer, or none for a node placed by steps (specs/decisions, "Steps from another node"), and the list that holds it. */
-export interface Found {
-  layer?: Layer;
-  list: DiagramNode[];
-  index: number;
-  node: DiagramNode;
-}
-
-export function findNode(d: Diagram, id: string): Found | undefined {
-  for (const layer of d.layers) {
-    const index = layer.nodes.findIndex((n) => n.id === id);
-    const node = layer.nodes[index];
-    if (node) return { layer, list: layer.nodes, index, node };
-  }
-  const list = d.nodes ?? [];
-  const index = list.findIndex((n) => n.id === id);
-  const node = list[index];
-  return node ? { list, index, node } : undefined;
-}
-
 /** Takes a node out of the list that holds it; the steps list goes when it empties. */
 export function unlist(d: Diagram, at: Found) {
   at.list.splice(at.index, 1);
   if (d.nodes !== undefined && d.nodes.length === 0) delete d.nodes;
-}
-
-/** A fact about where a node is, on a node placed by steps (specs/decisions, "Steps from another node"): it goes back to a layer first. */
-export function fromSteps(id: string, i: number, field: string, found: string): OpError {
-  return {
-    code: "conflicting-position",
-    index: i,
-    field,
-    found,
-    facts: { node: id },
-  };
-}
-
-export function unknownNode(d: Diagram, id: string, i: number, field: string): OpError {
-  return {
-    code: "unknown-node",
-    index: i,
-    field,
-    found: id,
-    facts: { near: closest(id, nodeIds(d)) },
-  };
 }
 
 /** A type's built-in kind, when it names one. */
@@ -656,14 +611,4 @@ export function nodeKindOf(type: string | undefined): NodeKind | undefined {
   return (NODE_KINDS as readonly (string | undefined)[]).includes(type)
     ? (type as NodeKind)
     : undefined;
-}
-
-/** The errors for listed nodes that do not exist. */
-export function missingNodes(
-  d: Diagram,
-  ids: readonly string[],
-  i: number,
-  field: string,
-): OpError[] {
-  return ids.filter((id) => !findNode(d, id)).map((id) => unknownNode(d, id, i, field));
 }

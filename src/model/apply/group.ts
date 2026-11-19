@@ -1,38 +1,24 @@
 import type { OpError } from "../../errors.ts";
-import { orderByColumns } from "../objects/column.ts";
 import type { Diagram } from "../objects/diagram.ts";
-import type { Edge } from "../objects/edge.ts";
 import type { Group } from "../objects/group.ts";
 import {
   GROUP_KINDS,
   groupChain,
   groupHeight,
-  groupNodes,
   inGroup,
   innerGroups,
   MAX_GROUP_DEPTH,
 } from "../objects/group.ts";
-import { laneRun, orderByLanes } from "../objects/lane.ts";
 import type { Layer } from "../objects/layer.ts";
 import { type DiagramNode, everyNode } from "../objects/node.ts";
 import { drawnKind } from "../objects/type.ts";
 import type { OpOf } from "../ops.ts";
-import { closest } from "../suggest.ts";
 import { RESET } from "../words.ts";
+import { findNode, missingNodes, unknownGroup, unknownType } from "./find.ts";
 import { follow } from "./like.ts";
-import { findNode, missingNodes } from "./node.ts";
-import { blockAt, oneOfPlaces, onePlace } from "./place.ts";
-import {
-  dupError,
-  missingField,
-  orNone,
-  type Run,
-  type State,
-  touch,
-  unusedKind,
-} from "./shared.ts";
+import { blockAt, onePlace } from "./place.ts";
+import { dupError, missingField, orNone, type Run, type State, touch } from "./shared.ts";
 import { ownOf, styleOf } from "./style.ts";
-import { unknownType } from "./type.ts";
 
 // --- Groups (specs/decisions, "Every layered diagram type") ---
 
@@ -313,154 +299,4 @@ export function moveGroups(s: State, op: OpOf<"group.move">, i: number): OpError
     l.nodes = next;
   }
   return [];
-}
-
-/**
- * Copies a group, the groups inside it, its nodes and the edges between them, and with `outside` its edges to
- * everything else (specs/decisions, "A group copy holds its inside"). Each copied node joins its original's layer,
- * before or after the other group's borders there, as group.move puts them (specs/decisions, "The agent states every
- * order").
- */
-export function copyGroup(s: State, op: OpOf<"group.copy">, i: number): OpError[] {
-  const d = s.d;
-  const groups = d.groups ?? [];
-  const g = groups.find((x) => x.id === op.id);
-  if (!g) return [unknownGroup(d, op.id, i, "id")];
-  const inner = groups.filter((x) => x.id !== g.id && groupChain(d, x.id).includes(g.id));
-  const groupMembers = groupNodes(d, g.id);
-  const copyOf = new Map<string, string>([[g.id, op.into]]);
-  for (const x of [...inner, ...groupMembers]) copyOf.set(x.id, `${x.id}${op.suffix}`);
-  const mapped = (id: string) => copyOf.get(id) ?? id;
-  const hosts = d.layers.filter((l) => l.nodes.some((n) => copyOf.has(n.id)));
-  // The groups with a node in every layer of the copy, but those it would split.
-  const sharing = groups
-    .filter((x) => !inner.includes(x))
-    .filter((x) => hosts.every((l) => l.nodes.some((n) => inGroup(d, n, x.id))))
-    .map((x) => x.id);
-  const set = (["before", "after"] as const).filter((k) => op[k] !== undefined);
-  // The groups it may sit before or after.
-  const refused = oneOfPlaces(set, i, () => ({ allowed: sharing }));
-  if (refused !== undefined) return [refused];
-  const field = set[0] as "before" | "after";
-  const other = op[field] as string;
-  if (!groups.some((x) => x.id === other)) return [unknownGroup(d, other, i, field)];
-  // An alignment or a step to a node outside the group cannot hold for the node and its copy at once.
-  const errors: OpError[] = [];
-  for (const n of groupMembers) {
-    for (const key of ["align", "from"] as const) {
-      const to = n[key];
-      if (to === undefined || copyOf.has(to)) continue;
-      errors.push({
-        code: "copy-conflict",
-        index: i,
-        field: key,
-        found: to,
-        facts: { node: n.id },
-      });
-    }
-  }
-  if (errors.length > 0) return errors;
-  const inside = (end: string) => copyOf.has(end);
-  const copiedEdges = d.edges.filter((e) =>
-    op.outside === true ? inside(e.from) || inside(e.to) : inside(e.from) && inside(e.to),
-  );
-  const copies: Edge[] = copiedEdges.map((e) => {
-    const from = mapped(e.from);
-    const to = mapped(e.to);
-    // A copied edge's id is its original's with the suffix, as every id the copy makes.
-    return { ...structuredClone(e), id: `${e.id}${op.suffix}`, from, to };
-  });
-  const made = [
-    op.into,
-    ...inner.map((x) => mapped(x.id)),
-    ...groupMembers.map((n) => mapped(n.id)),
-  ];
-  const seen = new Set<string>();
-  for (const [k, id] of [...made, ...copies.map((e) => e.id)].entries()) {
-    const kind = unusedKind(d, id);
-    if (kind === undefined && !seen.has(id)) {
-      seen.add(id);
-      continue;
-    }
-    const is = kind === undefined ? {} : { is: kind };
-    errors.push({
-      code: "duplicate-id",
-      index: i,
-      field: k === 0 ? "into" : "suffix",
-      found: id,
-      facts: is,
-    });
-  }
-  if (errors.length > 0) return errors;
-  const unshared = hosts.find((l) => !l.nodes.some((n) => inGroup(d, n, other)));
-  if (unshared !== undefined) {
-    return [
-      {
-        code: "no-shared-layer",
-        index: i,
-        field,
-        found: other,
-        facts: { allowed: sharing, layer: unshared.id, group: g.id },
-      },
-    ];
-  }
-  const copyNode = (n: DiagramNode): DiagramNode => {
-    const c = structuredClone(n);
-    c.id = mapped(n.id);
-    if (n.group !== undefined) c.group = mapped(n.group);
-    if (n.align !== undefined) c.align = mapped(n.align);
-    if (n.from !== undefined) c.from = mapped(n.from);
-    return c;
-  };
-  for (const l of hosts) {
-    const theirs = (n: DiagramNode) => inGroup(d, n, other);
-    const at = field === "before" ? l.nodes.findIndex(theirs) : l.nodes.findLastIndex(theirs) + 1;
-    l.nodes.splice(at, 0, ...l.nodes.filter((n) => copyOf.has(n.id)).map(copyNode));
-  }
-  const steppedNodes = (d.nodes ?? []).filter((n) => copyOf.has(n.id));
-  if (steppedNodes.length > 0) d.nodes = [...(d.nodes ?? []), ...steppedNodes.map(copyNode)];
-  const top: Group = { id: op.into, label: op.label };
-  if (g.sublabel !== undefined) top.sublabel = g.sublabel;
-  if (g.in !== undefined) top.in = g.in;
-  if (g.titleAt !== undefined) top.titleAt = g.titleAt;
-  if (g.kind !== undefined) top.kind = g.kind;
-  if (g.type !== undefined) top.type = g.type;
-  const nested = inner.map((x) => ({ ...x, id: mapped(x.id), in: mapped(x.in as string) }));
-  d.groups = [...groups, top, ...nested];
-  d.edges.push(...copies);
-  // The copies keep their originals' lanes and columns. A place that their order would move is refused, not moved.
-  const probe = structuredClone(d);
-  const moved = new Set([...orderByLanes(probe), ...orderByColumns(probe)]);
-  const key = laneRun(d) === "columns" ? "lane" : "column";
-  const away = groupMembers.filter((n) => moved.has(mapped(n.id)));
-  // The node whose own lane or column moves it, or else the first one moved.
-  const original = away.find((n) => n[key] !== undefined) ?? away[0];
-  if (original !== undefined) {
-    return [
-      {
-        code: "copy-conflict",
-        index: i,
-        field: key,
-        found: original[key] ?? "",
-        facts: { node: original.id },
-      },
-    ];
-  }
-  touch(s, ...made, ...copies.map((e) => e.id));
-  return [];
-}
-
-export function unknownGroup(d: Diagram, id: string, i: number, field: string): OpError {
-  return {
-    code: "unknown-group",
-    index: i,
-    field,
-    found: id,
-    facts: {
-      near: closest(
-        id,
-        (d.groups ?? []).map((g) => g.id),
-      ),
-    },
-  };
 }

@@ -18,7 +18,7 @@ import {
 } from "../objects/mark.ts";
 import { closest } from "../suggest.ts";
 import { RESET } from "../words.ts";
-import { findNode, unknownNode } from "./node.ts";
+import { findNode, unknownNode } from "./find.ts";
 import { badValue, type Run, touch } from "./shared.ts";
 
 /** A mark's node and slot from its address, `<node>:<slot>`. */

@@ -4,10 +4,9 @@ import { type Layer, type LayerLook, members } from "../objects/layer.ts";
 import type { DiagramNode } from "../objects/node.ts";
 import { cellTexts } from "../objects/text.ts";
 import type { OpOf } from "../ops.ts";
-import { closest } from "../suggest.ts";
 import { RESET } from "../words.ts";
+import { findNode, unknownLayer, unknownNode } from "./find.ts";
 import { laneOf } from "./lane.ts";
-import { findNode, unknownNode } from "./node.ts";
 import { conflicting, givenPlaces, type Place, placed, placeOf } from "./place.ts";
 import {
   dupError,
@@ -167,6 +166,9 @@ export function removeLayer(s: State, id: string, i: number): OpError[] {
   return [];
 }
 
+/** The fewest nodes a layer can split from: one stays and one goes. */
+const SPLIT_MIN = 2;
+
 /** Moves a layer's nodes from `from` on, or its second half, into a new layer below it (specs/decisions, "Curation stays with the agent"). */
 export function splitLayer(s: State, op: OpOf<"layer.split">, i: number): OpError[] {
   const d = s.d;
@@ -175,44 +177,8 @@ export function splitLayer(s: State, op: OpOf<"layer.split">, i: number): OpErro
   if (layer === undefined) return [unknownLayer(d, op.id, i, "id")];
   const dup = dupError(d, op.into, i);
   if (dup) return [{ ...dup, field: "into" }];
-  if (layer.nodes.length < 2) {
-    return [
-      {
-        code: "layer-too-small",
-        index: i,
-        field: "id",
-        found: op.id,
-        facts: { count: layer.nodes.length, min: 2, nodes: layer.nodes.map((n) => n.id) },
-      },
-    ];
-  }
-  let at = Math.ceil(layer.nodes.length / 2);
-  if (op.from !== undefined) {
-    at = layer.nodes.findIndex((n) => n.id === op.from);
-    if (at < 0) {
-      if (!findNode(d, op.from)) return [unknownNode(d, op.from, i, "from")];
-      return [
-        {
-          code: "not-in-layer",
-          index: i,
-          field: "from",
-          found: op.from,
-          facts: { layer: op.id, nodes: layer.nodes.map((n) => n.id) },
-        },
-      ];
-    }
-    if (at === 0) {
-      return [
-        {
-          code: "bad-reference",
-          index: i,
-          field: "from",
-          found: op.from,
-          facts: { layer: op.id, allowed: layer.nodes.slice(1).map((n) => n.id) },
-        },
-      ];
-    }
-  }
+  const at = splitAt(d, layer, op, i);
+  if (typeof at !== "number") return [at];
   // The texts that stood among the moved nodes go with them.
   const ids = members(layer);
   const tail = ids.slice(ids.indexOf((layer.nodes[at] as DiagramNode).id));
@@ -222,12 +188,7 @@ export function splitLayer(s: State, op: OpOf<"layer.split">, i: number): OpErro
     ...(op.label === undefined ? {} : { label: op.label }),
     nodes: moved,
   };
-  for (const x of d.texts ?? []) {
-    if (x.layer !== op.id || !tail.includes(x.id)) continue;
-    x.layer = op.into;
-    into.order = tail;
-    touch(s, x.id);
-  }
+  carryTexts(s, layer, into, tail);
   if (layer.order !== undefined) layer.order = ids.filter((id) => !tail.includes(id));
   if (layer.lane !== undefined) into.lane = layer.lane;
   d.layers.splice(k + 1, 0, into);
@@ -235,17 +196,51 @@ export function splitLayer(s: State, op: OpOf<"layer.split">, i: number): OpErro
   return [];
 }
 
-export function unknownLayer(d: Diagram, id: string, i: number, field: string): OpError {
-  return {
-    code: "unknown-layer",
-    index: i,
-    field,
-    found: id,
-    facts: {
-      near: closest(
-        id,
-        d.layers.map((l) => l.id),
-      ),
-    },
-  };
+/** Moves the texts of `layer` among the members `tail` into the new layer `into`, which then keeps their order. */
+function carryTexts(s: State, layer: Layer, into: Layer, tail: string[]): void {
+  for (const x of s.d.texts ?? []) {
+    if (x.layer !== layer.id || !tail.includes(x.id)) continue;
+    x.layer = into.id;
+    into.order = tail;
+    touch(s, x.id);
+  }
+}
+
+/**
+ * Where a split starts: at `from`, or at the second half. A layer of one node cannot split, and `from` must be a node
+ * of the layer other than its first.
+ */
+function splitAt(d: Diagram, layer: Layer, op: OpOf<"layer.split">, i: number): number | OpError {
+  const nodes = layer.nodes.map((n) => n.id);
+  if (nodes.length < SPLIT_MIN) {
+    return {
+      code: "layer-too-small",
+      index: i,
+      field: "id",
+      found: op.id,
+      facts: { count: nodes.length, min: SPLIT_MIN, nodes },
+    };
+  }
+  if (op.from === undefined) return Math.ceil(nodes.length / 2);
+  const at = nodes.indexOf(op.from);
+  if (at < 0) {
+    if (!findNode(d, op.from)) return unknownNode(d, op.from, i, "from");
+    return {
+      code: "not-in-layer",
+      index: i,
+      field: "from",
+      found: op.from,
+      facts: { layer: op.id, nodes },
+    };
+  }
+  if (at === 0) {
+    return {
+      code: "bad-reference",
+      index: i,
+      field: "from",
+      found: op.from,
+      facts: { layer: op.id, allowed: nodes.slice(1) },
+    };
+  }
+  return at;
 }

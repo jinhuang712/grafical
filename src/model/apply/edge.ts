@@ -17,8 +17,8 @@ import {
 import type { OpOf } from "../ops.ts";
 import { closest } from "../suggest.ts";
 import { numberOf, RESET } from "../words.ts";
+import { unknownEdge, unknownNode } from "./find.ts";
 import { follow } from "./like.ts";
-import { unknownNode } from "./node.ts";
 import { badValue, dupError, missingField, orNone, type Run, type State, touch } from "./shared.ts";
 import { ownOf, styleOf } from "./style.ts";
 import { setType } from "./type.ts";
@@ -286,19 +286,4 @@ export function edgeKindOf(type: string | undefined): EdgeKind | undefined {
   return (EDGE_KINDS as readonly (string | undefined)[]).includes(type)
     ? (type as EdgeKind)
     : undefined;
-}
-
-export function unknownEdge(d: Diagram, id: string, i: number, field: string): OpError {
-  return {
-    code: "unknown-edge",
-    index: i,
-    field,
-    found: id,
-    facts: {
-      near: closest(
-        id,
-        d.edges.map((e) => e.id),
-      ),
-    },
-  };
 }

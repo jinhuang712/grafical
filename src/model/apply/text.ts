@@ -4,7 +4,7 @@ import type { Diagram } from "../objects/diagram.ts";
 import { members } from "../objects/layer.ts";
 import type { DiagramText } from "../objects/text.ts";
 import { closest } from "../suggest.ts";
-import { unknownLayer } from "./layer.ts";
+import { unknownLayer } from "./find.ts";
 import { oneOfPlaces, type Place, placed, placeOf, resolveSlot, type Slot } from "./place.ts";
 import {
   badValue,

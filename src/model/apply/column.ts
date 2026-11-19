@@ -5,9 +5,18 @@ import { groupNodes } from "../objects/group.ts";
 import type { DiagramNode } from "../objects/node.ts";
 import { closest } from "../suggest.ts";
 import { RESET } from "../words.ts";
-import { findNode, fromSteps, nodeIds } from "./node.ts";
+import { findNode, nodeIds } from "./find.ts";
 import { conflicting, givenPlaces, type Place, placed, placeOf } from "./place.ts";
-import { dupError, elsewhere, holds, orNone, type Run, type State, touch } from "./shared.ts";
+import {
+  dupError,
+  elsewhere,
+  fromSteps,
+  holds,
+  orNone,
+  type Run,
+  type State,
+  touch,
+} from "./shared.ts";
 import { ownOf, styleOf } from "./style.ts";
 
 // --- Columns (specs/decisions, "Columns beside layers") ---

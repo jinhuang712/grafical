@@ -4,7 +4,7 @@ import type { Wall } from "../objects/wall.ts";
 import { wallNames } from "../objects/wall.ts";
 import { closest } from "../suggest.ts";
 import { listOf, RESET } from "../words.ts";
-import { nodeIds } from "./node.ts";
+import { nodeIds } from "./find.ts";
 import { dupError, missingField, orNone, type Run, type State, touch } from "./shared.ts";
 
 // --- Walls (specs/decisions, "Walls as space") ---

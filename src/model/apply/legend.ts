@@ -19,9 +19,9 @@ import { typeNames } from "../objects/type.ts";
 import type { OpOf } from "../ops.ts";
 import { closest } from "../suggest.ts";
 import { numberOf } from "../words.ts";
+import { knownStyle, unknownStyle } from "./find.ts";
 import { onePlace } from "./place.ts";
 import { badValue, type State, touch } from "./shared.ts";
-import { knownStyle, unknownStyle } from "./style.ts";
 
 /** A type or a style that goes takes its legend entry with it (specs/decisions, "The legend says only what the agent named"). */
 export function unname(d: Diagram, sort: "type" | "style", id: string): void {

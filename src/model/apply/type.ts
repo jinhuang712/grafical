@@ -1,11 +1,8 @@
 import type { OpError } from "../../errors.ts";
-import { likelyType } from "../issues.ts";
 import type { Diagram } from "../objects/diagram.ts";
-import { EDGE_KINDS } from "../objects/edge.ts";
-import { GROUP_KINDS } from "../objects/group.ts";
 import { everyNode } from "../objects/node.ts";
 import { drawnKind, KINDS_OF, sortOfKind } from "../objects/type.ts";
-import { closest } from "../suggest.ts";
+import { unknownType } from "./find.ts";
 import { setGroupKind } from "./group.ts";
 import { unname } from "./legend.ts";
 import { missingField, type Run, touch } from "./shared.ts";
@@ -72,32 +69,6 @@ export const typeRemove: Run<"type.remove"> = (s, op, i) => {
   }
   return [];
 };
-
-export function unknownType(
-  d: Diagram,
-  id: string,
-  i: number,
-  kinds: readonly string[] = [],
-  field = "type",
-): OpError {
-  // The diagram's own types of the sort asked for, or all of them when no sort is.
-  const own = (d.types ?? [])
-    .map((x) => x.id)
-    .filter((x) => kinds.length === 0 || kinds.includes(drawnKind(d, x)));
-  const sort = kinds === EDGE_KINDS ? "edge" : kinds === GROUP_KINDS ? "group" : "node";
-  const likely = likelyType(id, kinds, own, sort);
-  return {
-    code: "unknown-type",
-    index: i,
-    field,
-    found: id,
-    facts: {
-      near: closest(id, own, 3),
-      ...(likely.length > 0 ? { likely } : {}),
-      ...(kinds.length > 0 ? { allowed: [...kinds, ...own] } : {}),
-    },
-  };
-}
 
 /** Gives an object a defined type, whose base must be a kind of that sort of object. */
 export function setType(

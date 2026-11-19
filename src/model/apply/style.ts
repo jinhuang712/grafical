@@ -1,10 +1,9 @@
 import type { OpError } from "../../errors.ts";
-import { stylesOf } from "../../theme/themes.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import { everyNode } from "../objects/node.ts";
 import { OWN_KEYS, type OwnSort } from "../objects/style.ts";
-import { closest } from "../suggest.ts";
 import { listOf, RESET } from "../words.ts";
+import { knownStyle, unknownStyle } from "./find.ts";
 import { unname } from "./legend.ts";
 import { conflicting } from "./place.ts";
 import { missingField, type Run, type State, touch } from "./shared.ts";
@@ -122,25 +121,6 @@ export const styleRemove: Run<"style.remove"> = (s, op, i) => {
   }
   return [];
 };
-
-export function unknownStyle(d: Diagram, id: string, i: number, field: string): OpError {
-  return {
-    code: "unknown-style",
-    index: i,
-    field,
-    found: id,
-    facts: {
-      near: closest(
-        id,
-        stylesOf(d).map((x) => x.id),
-        3,
-      ),
-    },
-  };
-}
-
-/** Whether the diagram or its stylesheet names a style (specs/decisions, "Styles set spacing as CSS does, and a later style wins"). */
-export const knownStyle = (d: Diagram, name: string) => stylesOf(d).some((x) => x.id === name);
 
 /**
  * The styles an object marks after `--style` (specs/decisions, "Styles set spacing as CSS does, and a later style
