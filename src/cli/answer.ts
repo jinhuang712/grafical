@@ -5,7 +5,7 @@
 // moved. --json says the same answer, one key a section. Its records and blocks keep their own decisions
 // (specs/decisions, "Records over prose") (specs/decisions, "Refusals say what happened and which commands can change it").
 
-import type { Counts } from "../check/drawing.ts";
+import type { Counts } from "../check/drawn.ts";
 import type { Warning } from "../errors.ts";
 import { diffDiagrams } from "../model/diff/index.ts";
 
