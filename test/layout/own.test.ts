@@ -3,45 +3,10 @@
 // a margin it holds moves the picture as the same margin from a style does.
 
 import { describe, expect, it } from "vitest";
-import { layout } from "../../src/layout/index.ts";
-import { diffDiagrams } from "../../src/model/diff/index.ts";
 import { writeGrafical } from "../../src/model/file/index.ts";
-import { applyOps, type Diagram, type Op, parseOp, readDiagram } from "../../src/model/index.ts";
+import { type Diagram, parseOp, readDiagram } from "../../src/model/index.ts";
 import { renderSvg } from "../../src/render/svg.ts";
-import { createMeasurer } from "../../src/text/index.ts";
-
-const m = await createMeasurer();
-
-const go = (d: Diagram | null, ...ops: object[]) => {
-  const r = applyOps(d, ops as Op[]);
-  if ("errors" in r) throw new Error(JSON.stringify(r.errors));
-  return r.diagram;
-};
-const refused = (d: Diagram, ...ops: object[]) => {
-  const r = applyOps(d, ops as Op[]);
-  return "errors" in r ? r.errors : [];
-};
-
-const BASE = go(
-  null,
-  { op: "diagram.set", title: "t" },
-  { op: "layer.set", ids: ["a"] },
-  { op: "layer.set", ids: ["b"] },
-  { op: "node.set", ids: ["x"], layer: "a", label: "x" },
-  { op: "node.set", ids: ["w"], layer: "a", label: "w", after: "x" },
-  { op: "node.set", ids: ["y"], layer: "b", label: "y" },
-  { op: "edge.set", ids: ["x-y"], from: "x", to: "y", label: "reads" },
-  { op: "group.set", ids: ["g"], label: "G" },
-  { op: "node.set", ids: ["y"], group: "g" },
-  { op: "style.set", ids: ["blue"], fill: "#0000ff", color: "#0000ff", marginLeft: "40" },
-);
-
-const scene = (d: Diagram) => layout(d, m);
-const node = (d: Diagram, id: string) => {
-  const n = scene(d).nodes.find((x) => x.id === id);
-  if (n === undefined) throw new Error(`no node ${id}`);
-  return n;
-};
+import { BASE, go, node, refused, scene } from "./own.shared.ts";
 
 describe("a look an object holds itself", () => {
   it("beats the styles it marks, which beat what it follows", () => {
@@ -341,62 +306,5 @@ describe("a border width", () => {
     expect(low[0]).toMatchObject({ code: "bad-value", facts: { min: 0 } });
     const high = refused(BASE, { op: "node.set", ids: ["x"], borderWidth: "9" });
     expect(high[0]).toMatchObject({ code: "bad-value", facts: { max: 8 } });
-  });
-});
-
-describe("the file", () => {
-  const full = go(
-    BASE,
-    { op: "diagram.set", rowGap: "48", marginTop: "40" },
-    { op: "layer.set", ids: ["a"], marginBottom: "8" },
-    { op: "node.set", ids: ["x"], fill: "#ffeeee", border: "#cc0000", borderWidth: "2" },
-    { op: "node.set", ids: ["x"], style: "blue", like: "w" },
-    { op: "group.set", ids: ["g"], fill: "#eeeeff", marginLeft: "16" },
-    { op: "edge.set", ids: ["x-y"], color: "#0969da", style: "blue" },
-    { op: "label.set", ids: ["x-y"], fill: "#ffffff", borderWidth: "1" },
-    { op: "lane.set", ids: ["team"], label: "Team", fill: "#fafafa" },
-    { op: "column.set", ids: ["c"], marginLeft: "4" },
-  );
-
-  it("writes what an object holds before its like and its style, and reads it back byte for byte", () => {
-    const text = writeGrafical(full);
-    expect(text).toMatch(
-      /<node> x \{[^}]*fill: #ffeeee\n {2}border: #cc0000\n {2}border-width: 2\n {2}like: @w\n {2}style: @blue\n\}/,
-    );
-    expect(text).toMatch(/<diagram> \{[^}]*margin-top: 40\n {2}row-gap: 48\n\}/);
-    expect(text).toMatch(/<edge> x-y \{[^}]*color: #0969da\n {2}style: @blue\n\}/);
-    expect(text).toMatch(/<label> x-y-label \{[^}]*fill: #ffffff\n {2}border-width: 1\n\}/);
-    const back = readDiagram(text);
-    if (Array.isArray(back)) throw new Error(JSON.stringify(back));
-    expect(writeGrafical(back)).toBe(text);
-  });
-
-  it("refuses an attribute the sort does not hold", () => {
-    const text = writeGrafical(full);
-    const colored = text.replace("  color: #0969da\n", "  fill: #0969da\n");
-    const r = readDiagram(colored);
-    expect(Array.isArray(r) && r[0]?.code).toBe("unknown-field");
-    const groupLabel = text.replace('  text: "G"\n', '  text: "G"\n  fill: #ffffff\n');
-    const g = readDiagram(groupLabel);
-    expect(Array.isArray(g) && g[0]?.code).toBe("unknown-field");
-    // A style is a look too, and only an edge's label marks one.
-    const styled = readDiagram(text.replace('  text: "G"\n', '  text: "G"\n  style: @blue\n'));
-    expect(Array.isArray(styled) && styled[0]).toMatchObject({
-      code: "unknown-field",
-      found: "style",
-    });
-  });
-
-  it("diff says each as a command, and the commands give the file again", () => {
-    for (const [before, after] of [
-      [null, full],
-      [BASE, full],
-      [full, BASE],
-    ] as const) {
-      const ops = diffDiagrams(before, after);
-      let d: Diagram | null = before;
-      for (const op of ops) d = go(d, op);
-      expect(writeGrafical(d as Diagram)).toBe(writeGrafical(after));
-    }
   });
 });

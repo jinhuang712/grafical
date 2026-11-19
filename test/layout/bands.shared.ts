@@ -1,0 +1,24 @@
+// What the tests of one subject share, split from one long file.
+
+import { parse } from "yaml";
+import { validateDiagram } from "../../src/model/index.ts";
+import type { Point } from "../../src/scene.ts";
+import { createMeasurer } from "../../src/text/index.ts";
+
+/** The plain object a file holds, checked as the schema checks it. */
+export const fromYaml = (text: string) => validateDiagram(parse(text));
+
+export const m = await createMeasurer();
+
+export const node = (id: string, kind = "service") => `{id: ${id}, label: ${id}, kind: ${kind}}`;
+
+export function bends(points: Point[]): number {
+  let n = 0;
+  for (let i = 1; i < points.length - 1; i++) {
+    const a = points[i - 1] as Point;
+    const b = points[i] as Point;
+    const c = points[i + 1] as Point;
+    if ((b.x - a.x) * (c.y - b.y) - (b.y - a.y) * (c.x - b.x) !== 0) n++;
+  }
+  return n;
+}
