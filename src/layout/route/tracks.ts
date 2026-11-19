@@ -1,5 +1,5 @@
 import { ROUTE } from "../../theme/geometry.ts";
-import { evenly, onGrid } from "./assign.ts";
+import { evenly, onGrid } from "./arrange.ts";
 import { margins } from "./choose.ts";
 import { gapKey, inSpans } from "./gaps.ts";
 import { type Box, CLEAR, EPS, type Gap, type Plan, STRAIGHT, TRACK_MIN } from "./types.ts";
@@ -152,8 +152,8 @@ function trackXs(list: Track[], gap: Gap, boxes: Box[], facing: Placed[]): numbe
     return facing.every((f) => Math.abs(f.x - x) >= radius || f.plans.some((p) => own.includes(p)));
   };
   const free = (x: number) => !inSpans(x, gap.forbid);
-  const atPitch = (pitch: number, ok: (i: number, x: number) => boolean, offset?: number) =>
-    onGrid(want, weights, lo, hi, pitch, ok, offset);
+  const atPitch = (pitch: number, ok: (i: number, x: number) => boolean, offset = 0) =>
+    onGrid({ want, weights }, { lo, hi, pitch, offset }, ok);
   for (const t of TRACK_TIERS) {
     const outside = (i: number, x: number) => !(t.outside && inSpans(x, away[i] ?? []));
     const xs = atPitch(t.pitch, (i, x) => free(x) && clear(i, x, t.radius) && outside(i, x));

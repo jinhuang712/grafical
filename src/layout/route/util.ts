@@ -29,3 +29,6 @@ export function step(x: number, lo: number, hi: number): number {
   if (d === 0 || Math.abs(d) >= ROUTE.minJog) return c;
   return clamp(x + Math.sign(d) * ROUTE.minJog, lo, hi);
 }
+
+/** The least distance from a node's corner to a port on a crowded side: half the room of an arrowhead, and 2 px more. */
+export const PORT_EDGE = ROUTE.portMin / 2 + 2;
