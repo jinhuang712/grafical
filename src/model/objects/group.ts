@@ -74,58 +74,70 @@ export const groupSchema = z.strictObject({
  * inside each other at most three deep, with no group inside itself (specs/decisions, "Layers unseen, groups as systems", "Every layered diagram type").
  */
 export function checkGroups(d: Diagram, index: number): OpError[] {
-  const errors: OpError[] = [];
   const groups = d.groups ?? [];
   const ids = groups.map((g) => g.id);
+  return [
+    ...memberErrors(d, ids, index),
+    ...groups.flatMap((g, gi) => nestingErrors(d, g, `groups[${gi}].in`, ids, index)),
+  ];
+}
+
+/** The unknown-group errors of the nodes whose group does not exist. */
+function memberErrors(d: Diagram, ids: string[], index: number): OpError[] {
   const listed = [
     ...d.layers.flatMap((l, li) =>
       l.nodes.map((n, ni) => ({ n, at: `layers[${li}].nodes[${ni}]` })),
     ),
     ...(d.nodes ?? []).map((n, ni) => ({ n, at: `nodes[${ni}]` })),
   ];
-  for (const { n, at } of listed) {
-    if (n.group === undefined || ids.includes(n.group)) continue;
-    errors.push({
-      code: "unknown-group",
-      index,
-      field: `${at}.group`,
-      found: n.group,
-      facts: { near: closest(n.group, ids) },
-    });
+  return listed.flatMap(({ n, at }) =>
+    n.group === undefined || ids.includes(n.group)
+      ? []
+      : [
+          {
+            code: "unknown-group",
+            index,
+            field: `${at}.group`,
+            found: n.group,
+            facts: { near: closest(n.group, ids) },
+          },
+        ],
+  );
+}
+
+/** The error of a group's `in`, if any: a group that does not exist, a cycle, or groups too deep. */
+function nestingErrors(
+  d: Diagram,
+  g: Group,
+  field: string,
+  ids: string[],
+  index: number,
+): OpError[] {
+  if (g.in === undefined) return [];
+  if (!ids.includes(g.in)) {
+    return [
+      { code: "unknown-group", index, field, found: g.in, facts: { near: closest(g.in, ids) } },
+    ];
   }
-  groups.forEach((g, gi) => {
-    if (g.in === undefined) return;
-    if (!ids.includes(g.in)) {
-      errors.push({
-        code: "unknown-group",
-        index,
-        field: `groups[${gi}].in`,
-        found: g.in,
-        facts: { near: closest(g.in, ids) },
-      });
-      return;
-    }
-    const chain = groupChain(d, g.id);
-    const parent = groups.find((x) => x.id === chain[chain.length - 1])?.in;
-    if (parent !== undefined && chain.includes(parent)) {
-      errors.push({
-        code: "group-cycle",
-        index,
-        field: `groups[${gi}].in`,
-        found: g.in,
-        facts: { chain: [...chain, parent] },
-      });
-    } else if (chain.length > MAX_GROUP_DEPTH) {
-      errors.push({
+  const chain = groupChain(d, g.id);
+  const parent = (d.groups ?? []).find((x) => x.id === chain[chain.length - 1])?.in;
+  if (parent !== undefined && chain.includes(parent)) {
+    return [
+      { code: "group-cycle", index, field, found: g.in, facts: { chain: [...chain, parent] } },
+    ];
+  }
+  if (chain.length > MAX_GROUP_DEPTH) {
+    return [
+      {
         code: "group-too-deep",
         index,
-        field: `groups[${gi}].in`,
+        field,
         found: g.in,
         facts: { count: chain.length, max: MAX_GROUP_DEPTH, chain },
-      });
-    }
-  });
-  return errors;
+      },
+    ];
+  }
+  return [];
 }
 
 /** A group of a parsed file, as the model holds it. */
@@ -176,14 +188,17 @@ export function innerGroups(d: Diagram, id: string): string[] {
   return (d.groups ?? []).filter((g) => g.in === id).map((g) => g.id);
 }
 
+/** The attribute names a group block takes in the file. */
 export const GROUP_ATTRS = ["type", ...attributeNames(GROUP_FIELDS)];
 
+/** The group blocks of the file, in the diagram's order of groups. */
 export function writeGroups(d: Diagram): string[] {
   return (d.groups ?? []).map((g) =>
     block("group", g.id, [["type", opt(g.type ?? g.kind)], ...writeAttributes(GROUP_FIELDS, g)]),
   );
 }
 
+/** The groups of a file, as raw objects for the schema to check, with their labels and title places. */
 export function readGroups(r: Read): Record<string, unknown>[] {
   return r.of("group").map((b) => {
     const o: Record<string, unknown> = { id: b.id };
