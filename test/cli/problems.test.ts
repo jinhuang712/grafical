@@ -3,14 +3,8 @@
 
 import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
-import {
-  CODES,
-  DESCRIPTIONS,
-  defectBlock,
-  errorBlock,
-  NEXT,
-  nextOf,
-} from "../../src/cli/problems.ts";
+import { CODES, DESCRIPTIONS } from "../../src/cli/codes.ts";
+import { defectBlock, errorBlock, NEXT, nextOf } from "../../src/cli/problems.ts";
 import { surfaceName } from "../../src/cli/surface.ts";
 import { applyOps, type Diagram, type Op, validateDiagram } from "../../src/model/index.ts";
 import { commandOrder } from "./commands.ts";

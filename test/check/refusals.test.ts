@@ -6,8 +6,9 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
+import { DESCRIPTIONS } from "../../src/cli/codes.ts";
 import { attempt, blocks, failure, isReport } from "../../src/cli/pipeline.ts";
-import { type Block, DESCRIPTIONS } from "../../src/cli/problems.ts";
+import type { Block } from "../../src/cli/problems.ts";
 import { readDiagram } from "../../src/model/index.ts";
 import type { Diagram } from "../../src/model/objects/diagram.ts";
 import { type Op, parseOp } from "../../src/model/ops.ts";

@@ -1,5 +1,4 @@
 file src/check/index.ts 819
-file src/cli/problems.ts 517
 file src/layout/gutter.ts 621
 file src/layout/place.ts 772
 file src/model/apply/node.ts 662
