@@ -17,6 +17,7 @@ const STYLE_FIELDS = [
   "width",
   "height",
 ];
+/** Makes the new styles and resets or sets what changed of those that stay. */
 export function stylesSet(cx: Ctx): void {
   const { b, a, ops } = cx;
   const wasStyle = new Map((b.styles ?? []).map((x) => [x.id, x]));
@@ -28,6 +29,7 @@ export function stylesSet(cx: Ctx): void {
   }
 }
 
+/** Moves each style after the one before it where the order changed. */
 export function stylesOrder(cx: Ctx): void {
   const { b, a, ops } = cx;
   // A style's place decides between two that say one thing (specs/decisions, "Styles set spacing as CSS does, and a
@@ -45,8 +47,9 @@ export function stylesOrder(cx: Ctx): void {
   }
 }
 
+/** Says the styles and own look of the diagram's parts that stay, where they changed. */
 export function stylesKept(cx: Ctx): void {
-  const { b, a, ops, bN, keptGroups, keptLanes, keptColumns, bEdges, keptEdges } = cx;
+  const { b, a, ops, bN, keptGroups, keptLanes, keptColumns, keptEdges } = cx;
   // The styles the diagram and what stays mark come next, before anything is placed, so that every later step is laid
   // out with the spacing and looks of the end (specs/decisions, "Styles set spacing as CSS does, and a later style
   // wins"). What is made later marks its styles as it is made.
@@ -71,6 +74,12 @@ export function stylesKept(cx: Ctx): void {
   marksKept("lane", b.lanes ?? [], a.lanes ?? [], (id) => keptLanes.has(id));
   marksKept("column", b.columns ?? [], a.columns ?? [], (id) => keptColumns.has(id));
   marksKept("edge", b.edges, a.edges, (id) => keptEdges.has(id));
+  labelStylesKept(cx);
+}
+
+/** Says the styles the labels of the edges that stay mark, where they changed. */
+function labelStylesKept(cx: Ctx): void {
+  const { a, ops, bEdges, keptEdges } = cx;
   for (const e of a.edges) {
     if (!keptEdges.has(e.id)) continue;
     const was = bEdges.get(e.id)?.labelStyle;
@@ -79,6 +88,7 @@ export function stylesKept(cx: Ctx): void {
   }
 }
 
+/** Removes the styles that went, once nothing marks them. */
 export function stylesGo(cx: Ctx): void {
   const { b, a, ops } = cx;
   const kept = new Set((a.styles ?? []).map((x) => x.id));

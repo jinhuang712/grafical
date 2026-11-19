@@ -36,9 +36,8 @@ export function diagramCreated(after: Diagram): { created: Op; empty: Diagram } 
   for (const k of OWN_KEYS.diagram) delete empty[k];
   return { created, empty };
 }
-export function diagramSettings(cx: Ctx): void {
-  const { b, a, ops } = cx;
-  // 1. Diagram settings.
+/** The commands for what changed of the diagram's words, its lines and where its title sits. */
+function diagramWords(ops: Op[], b: Diagram, a: Diagram): void {
   if (a.title !== b.title) ops.push({ op: "diagram.set", title: a.title });
   if (a.subtitle !== b.subtitle) ops.push({ op: "diagram.set", subtitle: str(a.subtitle) });
   if (a.caption !== b.caption) ops.push({ op: "diagram.set", caption: str(a.caption) });
@@ -50,6 +49,10 @@ export function diagramSettings(cx: Ctx): void {
         : { op: "diagram.set", titleAt: String(a.titleAt.at), titleSide: a.titleAt.side },
     );
   }
+}
+
+/** The commands for what changed of the legend's run, place and frame. */
+function diagramLegend(ops: Op[], b: Diagram, a: Diagram): void {
   if (a.legendRun !== b.legendRun) {
     ops.push({ op: "diagram.set", legendRun: a.legendRun ?? RESET });
   }
@@ -59,12 +62,26 @@ export function diagramSettings(cx: Ctx): void {
   if (a.legendFrame !== b.legendFrame) {
     ops.push({ op: "diagram.set", legendFrame: a.legendFrame === true ? "on" : RESET });
   }
+}
+
+/** The commands for what changed of the diagram's sizing and stylesheet. */
+function diagramPage(ops: Op[], b: Diagram, a: Diagram): void {
   if ((a.sizing ?? "auto") !== (b.sizing ?? "auto")) {
     ops.push({ op: "diagram.set", sizing: a.sizing ?? "auto" });
   }
   if (a.stylesheet !== b.stylesheet) ops.push({ op: "diagram.set", stylesheet: str(a.stylesheet) });
 }
 
+/** Says what changed of the diagram's settings (step 1). */
+export function diagramSettings(cx: Ctx): void {
+  const { b, a, ops } = cx;
+  // 1. Diagram settings.
+  diagramWords(ops, b, a);
+  diagramLegend(ops, b, a);
+  diagramPage(ops, b, a);
+}
+
+/** Says what changed of the styles the diagram marks and the look it holds itself. */
 export function diagramStyled(cx: Ctx): void {
   const { b, a, ops } = cx;
   if (!same(b.style, a.style)) ops.push({ op: "diagram.set", style: joined(a.style) });
