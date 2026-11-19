@@ -16,12 +16,14 @@
 import type { Facts, OpError } from "../../errors.ts";
 import { closest } from "../file/suggest.ts";
 import type { Diagram } from "./diagram.ts";
+import type { Edge } from "./edge.ts";
 import { groupNodes } from "./group.ts";
 import { laneNodes, laneRun } from "./lane.ts";
 import { everyNode } from "./node.ts";
 
 export type EndKind = "node" | "group" | "layer" | "lane";
 
+/** What an id names that an edge may end at, or undefined when nothing has that id. */
 export function endKind(d: Diagram, id: string): EndKind | undefined {
   if (everyNode(d).some((n) => n.id === id)) return "node";
   if ((d.groups ?? []).some((g) => g.id === id)) return "group";
@@ -73,8 +75,15 @@ function barBetween(d: Diagram, bars: Set<string>, a: string, b: string): string
   const ra = endLayers(d, a);
   const rb = endLayers(d, b);
   if (ra === undefined || rb === undefined) return undefined;
-  const [lo, hi] = ra[1] < rb[0] ? [ra[1], rb[0]] : rb[1] < ra[0] ? [rb[1], ra[0]] : [0, 0];
+  const [lo, hi] = gapBetween(ra, rb);
   return d.layers.slice(lo + 1, Math.max(lo + 1, hi)).find((l) => bars.has(l.id))?.id;
+}
+
+/** The last layer above and the first below the gap between two layer spans; [0, 0] when they overlap. */
+function gapBetween(ra: [number, number], rb: [number, number]): [number, number] {
+  if (ra[1] < rb[0]) return [ra[1], rb[0]];
+  if (rb[1] < ra[0]) return [rb[1], ra[0]];
+  return [0, 0];
 }
 
 /** The layers an end covers, first and last. Undefined for an empty group or lane. */
@@ -101,6 +110,7 @@ export function endLayers(d: Diagram, id: string): [number, number] | undefined 
  */
 export type Meeting = { kind: "across" } | { kind: "beside"; layer: number; a: string; b: string };
 
+/** Where an edge between ends a and b meets them, as the Meeting type says. */
 export function meeting(d: Diagram, a: string, b: string): Meeting | undefined {
   const ra = endLayers(d, a);
   const rb = endLayers(d, b);
@@ -111,18 +121,27 @@ export function meeting(d: Diagram, a: string, b: string): Meeting | undefined {
   const lo = Math.max(ra[0], rb[0]);
   const hi = Math.min(ra[1], rb[1]);
   for (let r = lo; r <= hi; r++) {
-    const nodes = d.layers[r]?.nodes ?? [];
-    const ia = nodes.map((n, k) => (inA.has(n.id) ? k : -1)).filter((k) => k >= 0);
-    const ib = nodes.map((n, k) => (inB.has(n.id) ? k : -1)).filter((k) => k >= 0);
-    if (ia.length === 0 || ib.length === 0) continue;
-    const aLeft = Math.max(...ia) < Math.min(...ib);
-    const [l, rr] = aLeft ? [Math.max(...ia), Math.min(...ib)] : [Math.max(...ib), Math.min(...ia)];
-    if (rr - l !== 1) continue;
-    const na = nodes[aLeft ? l : rr]?.id as string;
-    const nb = nodes[aLeft ? rr : l]?.id as string;
-    return { kind: "beside", layer: r, a: na, b: nb };
+    const pair = facing(d.layers[r]?.nodes ?? [], inA, inB);
+    if (pair !== undefined) return { kind: "beside", layer: r, a: pair[0], b: pair[1] };
   }
   return undefined;
+}
+
+/** The nodes of a and of b that face each other in one layer with nothing between, a's first. */
+function facing(
+  nodes: { id: string }[],
+  inA: Set<string>,
+  inB: Set<string>,
+): [string, string] | undefined {
+  const ia = nodes.map((n, k) => (inA.has(n.id) ? k : -1)).filter((k) => k >= 0);
+  const ib = nodes.map((n, k) => (inB.has(n.id) ? k : -1)).filter((k) => k >= 0);
+  if (ia.length === 0 || ib.length === 0) return undefined;
+  const aLeft = Math.max(...ia) < Math.min(...ib);
+  const [l, rr] = aLeft ? [Math.max(...ia), Math.min(...ib)] : [Math.max(...ib), Math.min(...ia)];
+  if (rr - l !== 1) return undefined;
+  const na = nodes[aLeft ? l : rr]?.id as string;
+  const nb = nodes[aLeft ? rr : l]?.id as string;
+  return [na, nb];
 }
 
 /** The first layer two ends share, and the nodes that stand between them there. */
@@ -148,107 +167,109 @@ function between(d: Diagram, a: string, b: string): Facts {
 
 /** The rules for each edge's two ends. `index` goes on every error. */
 export function checkEnds(d: Diagram, index: number): OpError[] {
-  const errors: OpError[] = [];
   const ids = endIds(d);
   const bars = barLayers(d);
-  d.edges.forEach((e, ei) => {
-    let known = true;
-    for (const end of ["from", "to"] as const) {
-      const id = e[end];
-      const kind = endKind(d, id);
-      if (kind === undefined) {
-        known = false;
-        errors.push({
-          code: "unknown-node",
-          index,
-          field: `edges[${ei}].${end}`,
-          found: id,
-          facts: { near: closest(id, ids) },
-        });
-      } else if (kind !== "node" && endLayers(d, id) === undefined) {
-        known = false;
-        errors.push({
-          code: "empty-container",
-          index,
-          field: `edges[${ei}].${end}`,
-          found: id,
-          facts: { is: kind, count: 0, min: 1, edge: e.id },
-        });
-      }
-    }
-    if (!known) return;
-    const bar = e.pass === true ? undefined : barBetween(d, bars, e.from, e.to);
-    if (bar !== undefined) {
-      errors.push({
-        code: "bar-crossed",
-        index,
-        field: `edges[${ei}]`,
-        found: e.id,
-        facts: { ends: [e.from, e.to], layer: bar },
-      });
-      return;
-    }
-    const fromKind = endKind(d, e.from);
-    const toKind = endKind(d, e.to);
-    if (fromKind === "node" && toKind === "node") return;
-    // A bar is met straight past the other end, so the other end must hold a node.
-    if (isBar(d, e.from) && isBar(d, e.to)) {
-      errors.push({
-        code: "bar-to-bar",
-        index,
-        field: `edges[${ei}]`,
-        found: e.id,
-        facts: { ends: [e.from, e.to] },
-      });
-      return;
-    }
-    if (fromKind === "lane" && toKind === "lane") {
-      errors.push({
-        code: "lane-to-lane",
-        index,
-        field: `edges[${ei}]`,
-        found: e.id,
-        facts: { lanes: [e.from, e.to] },
-      });
-      return;
-    }
-    const a = new Set(endNodes(d, e.from));
-    const b = endNodes(d, e.to);
-    const shared = b.filter((n) => a.has(n));
-    // A layer lane covers whole layers, as a layer does. A layer crosses every column lane.
-    const layerLike = (k: EndKind | undefined) =>
-      k === "layer" || (k === "lane" && laneRun(d) === "layers");
-    const crossing =
-      (fromKind === "layer" || toKind === "layer") &&
-      (fromKind === "lane" || toKind === "lane") &&
-      laneRun(d) === "columns";
-    const layersMeet =
-      crossing ||
-      ((layerLike(fromKind) || layerLike(toKind)) &&
-        (() => {
-          const ra = endLayers(d, e.from) as [number, number];
-          const rb = endLayers(d, e.to) as [number, number];
-          return !(ra[1] < rb[0] || rb[1] < ra[0]);
-        })());
-    if (shared.length > 0 || layersMeet) {
-      errors.push({
-        code: "edge-inside",
-        index,
-        field: `edges[${ei}]`,
-        found: e.id,
-        facts: { ends: [e.from, e.to], ...(shared.length > 0 ? { nodes: shared } : {}) },
-      });
-      return;
-    }
-    if (meeting(d, e.from, e.to) === undefined) {
-      errors.push({
-        code: "edge-blocked",
-        index,
-        field: `edges[${ei}]`,
-        found: e.id,
-        facts: { ends: [e.from, e.to], ...between(d, e.from, e.to) },
-      });
-    }
+  return d.edges.flatMap((e, ei) => {
+    const missing = missingEnds(d, ids, e, ei, index);
+    if (missing.length > 0) return missing;
+    const wrong = wrongEnds(d, bars, e);
+    return wrong === undefined
+      ? []
+      : [{ code: wrong.code, index, field: `edges[${ei}]`, found: e.id, facts: wrong.facts }];
   });
+}
+
+/** The errors for an edge's ends that are unknown, or are a group or lane that holds no node. */
+function missingEnds(d: Diagram, ids: string[], e: Edge, ei: number, index: number): OpError[] {
+  const errors: OpError[] = [];
+  for (const end of ["from", "to"] as const) {
+    const id = e[end];
+    const kind = endKind(d, id);
+    if (kind === undefined) {
+      errors.push({
+        code: "unknown-node",
+        index,
+        field: `edges[${ei}].${end}`,
+        found: id,
+        facts: { near: closest(id, ids) },
+      });
+    } else if (kind !== "node" && endLayers(d, id) === undefined) {
+      errors.push({
+        code: "empty-container",
+        index,
+        field: `edges[${ei}].${end}`,
+        found: id,
+        facts: { is: kind, count: 0, min: 1, edge: e.id },
+      });
+    }
+  }
   return errors;
+}
+
+/** The code and facts of the first rule two known ends break. */
+interface EndFault {
+  code: OpError["code"];
+  facts: Facts;
+}
+
+/** The first rule an edge's known ends break: a bar between them, their kinds, nesting, or no meeting. */
+function wrongEnds(d: Diagram, bars: Set<string>, e: Edge): EndFault | undefined {
+  const bar = e.pass === true ? undefined : barBetween(d, bars, e.from, e.to);
+  if (bar !== undefined)
+    return { code: "bar-crossed", facts: { ends: [e.from, e.to], layer: bar } };
+  const fromKind = endKind(d, e.from);
+  const toKind = endKind(d, e.to);
+  if (fromKind === "node" && toKind === "node") return undefined;
+  // A bar is met straight past the other end, so the other end must hold a node.
+  if (isBar(d, e.from) && isBar(d, e.to))
+    return { code: "bar-to-bar", facts: { ends: [e.from, e.to] } };
+  if (fromKind === "lane" && toKind === "lane") {
+    return { code: "lane-to-lane", facts: { lanes: [e.from, e.to] } };
+  }
+  return nestedEnds(d, e, fromKind, toKind) ?? blockedEnds(d, e);
+}
+
+/** An edge-inside fault when one end lies inside the other or their layers meet. */
+function nestedEnds(
+  d: Diagram,
+  e: Edge,
+  fromKind: EndKind | undefined,
+  toKind: EndKind | undefined,
+): EndFault | undefined {
+  const a = new Set(endNodes(d, e.from));
+  const shared = endNodes(d, e.to).filter((n) => a.has(n));
+  if (shared.length === 0 && !layersMeet(d, e, fromKind, toKind)) return undefined;
+  return {
+    code: "edge-inside",
+    facts: { ends: [e.from, e.to], ...(shared.length > 0 ? { nodes: shared } : {}) },
+  };
+}
+
+/**
+ * Whether two ends overlap by layers: a layer crosses every column lane, and a layer, or a
+ * layer lane that covers whole layers as a layer does, overlaps an end whose layers it shares.
+ */
+function layersMeet(
+  d: Diagram,
+  e: Edge,
+  fromKind: EndKind | undefined,
+  toKind: EndKind | undefined,
+): boolean {
+  const crossing =
+    (fromKind === "layer" || toKind === "layer") &&
+    (fromKind === "lane" || toKind === "lane") &&
+    laneRun(d) === "columns";
+  if (crossing) return true;
+  const layerLike = (k: EndKind | undefined) =>
+    k === "layer" || (k === "lane" && laneRun(d) === "layers");
+  if (!layerLike(fromKind) && !layerLike(toKind)) return false;
+  const ra = endLayers(d, e.from) as [number, number];
+  const rb = endLayers(d, e.to) as [number, number];
+  return !(ra[1] < rb[0] || rb[1] < ra[0]);
+}
+
+/** An edge-blocked fault when the ends share layers but never stand side by side. */
+function blockedEnds(d: Diagram, e: Edge): EndFault | undefined {
+  if (meeting(d, e.from, e.to) !== undefined) return undefined;
+  return { code: "edge-blocked", facts: { ends: [e.from, e.to], ...between(d, e.from, e.to) } };
 }
