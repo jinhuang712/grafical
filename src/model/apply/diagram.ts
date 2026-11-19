@@ -7,6 +7,7 @@ import { badStyle } from "./edge.ts";
 import { type State, touch } from "./shared.ts";
 import { isStyleErrors, markStyles, ownOf } from "./style.ts";
 
+/** Names a fact of the diagram that changed. */
 type Said = (id: string) => void;
 
 /** The diagram's title, subtitle and caption. */
@@ -28,12 +29,8 @@ function diagramWords(d: Diagram, op: OpOf<"diagram.set">, said: Said) {
 function diagramLook(s: State, op: OpOf<"diagram.set">, i: number, said: Said): OpError[] {
   const d = s.d;
   if (op.stylesheet !== undefined) {
-    if (op.stylesheet === RESET) delete d.stylesheet;
-    else {
-      const problem = stylesheetProblem(op.stylesheet);
-      if (problem !== undefined) return [badStyle(op.stylesheet, problem, i, "stylesheet")];
-      d.stylesheet = op.stylesheet;
-    }
+    const errors = diagramStylesheet(d, op.stylesheet, i);
+    if (errors.length > 0) return errors;
     said("stylesheet");
   }
   if (op.sizing !== undefined) {
@@ -54,6 +51,18 @@ function diagramLook(s: State, op: OpOf<"diagram.set">, i: number, said: Said): 
     else delete d.lines;
     touch(s, "lines");
   }
+  return [];
+}
+
+/** The stylesheet the diagram uses, or none with `-`: a built-in one or a .grafical file. */
+function diagramStylesheet(d: Diagram, stylesheet: string, i: number): OpError[] {
+  if (stylesheet === RESET) {
+    delete d.stylesheet;
+    return [];
+  }
+  const problem = stylesheetProblem(stylesheet);
+  if (problem !== undefined) return [badStyle(stylesheet, problem, i, "stylesheet")];
+  d.stylesheet = stylesheet;
   return [];
 }
 
@@ -85,22 +94,30 @@ function diagramTitleAt(s: State, op: OpOf<"diagram.set">) {
   if (op.titleAt === RESET) delete d.titleAt;
   else {
     const at = op.titleAt === undefined ? (d.titleAt?.at ?? 0) : Number(op.titleAt);
-    const side =
-      op.titleSide === undefined
-        ? (d.titleAt?.side ?? "top")
-        : op.titleSide === RESET
-          ? "top"
-          : (op.titleSide as "top" | "bottom");
-    d.titleAt = { at, side };
+    d.titleAt = { at, side: titleSide(op.titleSide, d.titleAt?.side) };
   }
   touch(s, "title");
 }
 
-/** The diagram's own facts. A diagram made by this operation names nothing it changed but what follows its making. */
-export function diagramSet(s: State, op: OpOf<"diagram.set">, i: number, made = false): OpError[] {
-  const said: Said = (id) => {
-    if (!made) touch(s, id);
-  };
+/** The side the title sits on: the one given, the top for `-`, or the one it had when none is given. */
+function titleSide(given: string | undefined, had: "top" | "bottom" | undefined): "top" | "bottom" {
+  if (given === undefined) return had ?? "top";
+  if (given === RESET) return "top";
+  return given as "top" | "bottom";
+}
+
+/** Sets the diagram's own facts, and names each that changed. */
+export function diagramSet(s: State, op: OpOf<"diagram.set">, i: number): OpError[] {
+  return setDiagram(s, op, i, (id) => touch(s, id));
+}
+
+/** Sets the facts of a diagram this operation makes, which names nothing it changed but what follows its making. */
+export function makeDiagram(s: State, op: OpOf<"diagram.set">, i: number): OpError[] {
+  return setDiagram(s, op, i, () => {});
+}
+
+/** The diagram's own facts; `said` names a fact that changed. */
+function setDiagram(s: State, op: OpOf<"diagram.set">, i: number, said: Said): OpError[] {
   diagramWords(s.d, op, said);
   const errors = diagramLook(s, op, i, said);
   if (errors.length > 0) return errors;

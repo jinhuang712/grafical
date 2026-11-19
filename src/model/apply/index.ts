@@ -22,7 +22,7 @@ import { type Op, parseOp } from "../ops.ts";
 import { checkIntegrity } from "../schema.ts";
 import { columnSet, moveColumn, removeColumn } from "./column.ts";
 import { copyGroup } from "./copy.ts";
-import { diagramSet } from "./diagram.ts";
+import { diagramSet, makeDiagram } from "./diagram.ts";
 import { edgeSet } from "./edge.ts";
 import { unknownEdge } from "./find.ts";
 import { groupSet, moveGroups, removeGroup } from "./group.ts";
@@ -66,7 +66,7 @@ const inTurn =
   };
 
 const RUNS: { [N in Op["op"]]: Run<N> } = {
-  "diagram.set": (s, op, i) => diagramSet(s, op, i),
+  "diagram.set": diagramSet,
   "layer.set": layerSet,
   "layer.move": inTurn(moveLayer),
   "layer.split": splitLayer,
@@ -198,7 +198,7 @@ function write(diagram: Diagram | null, op: Op, i: number): ApplyResult {
       return { errors: [{ code: "no-diagram", index: i, found: op.op }] };
     if (op.title === undefined) return { errors: [missingField("title", i)] };
     s = { d: { grafical: FORMAT_VERSION, title: op.title, layers: [], edges: [] }, changed: [] };
-    errors = diagramSet(s, op, i, true);
+    errors = makeDiagram(s, op, i);
   } else {
     s = { d: structuredClone(diagram), changed: [] };
     const named = s.d.walls !== undefined || s.d.notes !== undefined;
