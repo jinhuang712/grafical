@@ -62,23 +62,20 @@
   - Bends are counted in three more places, one of them in `bench/diff-measure.ts`.
   - The fixture grocer has 174 crossings counted by points and 166 by pairs, on 2026-11-13.
   - Proposed: one way only, by points as an agent reads them, with the bench following and the old values of M3: Routing cases marked as counted by pairs.
-  - Proposed issue: one way to count crossings and bends, in CP4.3: Clean up beside I6: One function for each sort of fact of the drawing.
+  - Proposed issue: one way to count crossings and bends, beside I6: One function for each sort of fact of the drawing in CP3.3: Clean up.
 - created: 2026-11-13
 - status: OPEN
 - found: looking into the names of the layout's files, 2026-11-13.
 
-### [P1][DISCUSSION] Whether the layout's files are split and renamed
+### [P1][DISCUSSION] Whether `broom`'s limits replace the bar of CONTRIBUTING
 
-- description: The names of the files of `src/layout/` do not say what each holds.
-  - `compose.ts` holds about twenty helpers with nothing in common in 444 lines and no opening comment.
-  - `side.ts` lays out edges between neighbours of one layer, and `route/sides.ts` picks the side an edge leaves or enters by.
-  - `placeAcross` in `place.ts` and the stage `compute/across.ts` share a name and do different work.
-  - Five comments still name `grid.ts`, which is `grid/index.ts` now, and three files have no opening comment.
-  - `src/check/taste.ts` keeps its name only because `pnpm bench diff` loads it by its path from older engines.
-  - Proposed issue: the files split by what they do and named after it, with `pnpm bench diff` trying the new path first and the old one after, in CP5.5: Clean up beside I64: The column grid's builder in parts.
-- created: 2026-11-13
+- description: CONTRIBUTING holds a bar of two levels the owner set on 2026-11-13, and `pnpm test` fails on its alarms through `test/code/alarms.txt`.
+  - On 2026-11-19 the owner asked that every smell `broom` finds be cleared, as decision 145 records, and `broom`'s limits are stricter: a function over 50 lines or a complexity over 10 is a smell.
+  - `broom` checks every commit made in Claude Code and, through the private pre-commit hook, every commit on the owner's machine, but a contributor without it is checked by nothing of it.
+  - Proposed: decide once I68: Every smell `broom` finds is cleared is done, when both counts stand at zero.
+- created: 2026-11-19
 - status: OPEN
-- found: the review of 2026-11-12, looked into again on 2026-11-13.
+- found: the owner's call to clear every smell, 2026-11-19.
 
 ### [P2][DISCUSSION] Which suggestions of the review of 2026-11-12 become work
 

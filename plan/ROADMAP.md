@@ -1,6 +1,6 @@
 # Roadmap
 
-**Current checkpoint:** [CP3: A good picture with nothing tuned](#cp3-a-good-picture-with-nothing-tuned). [CP2: Drawing more](#cp2-drawing-more) ended on 2026-11-11 with its clean-up. On 2026-11-12 the owner put this checkpoint and [CP4: Knowing the picture](#cp4-knowing-the-picture) ahead of [CP5: Layout](#cp5-layout), which stands where its work stopped.
+**Current checkpoint:** [CP3: A good picture with nothing tuned](#cp3-a-good-picture-with-nothing-tuned). [CP2: Drawing more](#cp2-drawing-more) ended on 2026-11-11 with its clean-up. On 2026-11-12 the owner put this checkpoint and [CP4: Knowing the picture](#cp4-knowing-the-picture) ahead of [CP5: Layout](#cp5-layout), which stands where its work stopped. On 2026-11-19 the owner put [CP3.3: Clean up](#cp33-clean-up) ahead of the rest of this checkpoint, since the code's quality stood in the way of the work.
 
 The work comes in groups, and within a group the numbers are the order of the work:
 
@@ -123,8 +123,11 @@ Roadmap
 │       ├── ⬜ A node placed by steps vanishes on a text's cell
 │       ├── 🟨 One declaration for each attribute
 │       ├── ⬜ The operations of the model load one another
+│       ├── ⬜ The router's steps load one another
+│       ├── ⬜ The column grid's builder in parts
+│       ├── ⬜ One function for each sort of fact of the drawing
 │       ├── ✅ A check of the code's bar
-│       └── ⬜ An issue for the alarms of each part of the code
+│       └── ⬜ Every smell `broom` finds is cleared
 ├── ⬜ CP4: Knowing the picture — an agent sees its faults and knows what it drew
 │   ├── ⬜ CP4.1: A check before stopping — the agent knows its picture and checks it against a list
 │   │   ├── ⬜ Warnings for the faults a reader meets
@@ -137,8 +140,7 @@ Roadmap
 │   │   ├── ⬜ A round answers what agents lack and what a picture costs
 │   │   └── ⬜ The first numbers
 │   └── ⬜ CP4.3: Clean up — the code after knowing the picture
-│       ├── ⬜ Keep and extend
-│       └── ⬜ One function for each sort of fact of the drawing
+│       └── ⬜ Keep and extend
 ├── 🟨 CP5: Layout — routing · overlap · arrangement, better to have and urgent
 │   ├── ✅ CP5.1: The target look — the rules of a hand-drawn target
 │   │   ├── ✅ Layers not drawn
@@ -188,10 +190,8 @@ Roadmap
 │   └── ⬜ CP5.5: Clean up — the code after the layout
 │       ├── ⬜ Keep and extend
 │       ├── ⬜ The code's names as on the command line
-│       ├── ⬜ The column grid's builder in parts
 │       ├── ⬜ Where nodes land is found once for each write
 │       ├── ⬜ One context for the layout's stages
-│       ├── ⬜ The router's steps load one another
 │       └── ⬜ Fewer repeated tries in the router
 ├── 🟨 CP6: Looks and marks — the look of every object and marks by name, better to have and normal
 │   ├── 🟨 CP6.1: Looks — colors and labels of every object
@@ -905,7 +905,7 @@ A node takes more of the shapes that diagrams use by convention, each read apart
 
 **Status:** 🟨
 
-Once the work of CP3: A good picture with nothing tuned is done, its code is made easy to keep and to extend, which is the only aim of a clean-up. One task began ahead of that work on 2026-11-12, when the owner found that the code's design stood in the way of every fix.
+Once the work of CP3: A good picture with nothing tuned is done, its code is made easy to keep and to extend, which is the only aim of a clean-up. One task began ahead of that work on 2026-11-12, when the owner found that the code's design stood in the way of every fix. On 2026-11-19 the owner put the whole clean-up ahead of the checkpoint's work and asked that every smell `broom` finds be cleared, as decision 145 records.
 
 **Tasks:**
 
@@ -913,16 +913,22 @@ Once the work of CP3: A good picture with nothing tuned is done, its code is mad
 - ⬜ A node placed by steps vanishes on a text's cell: [I62: A node placed by steps vanishes on a text's cell](ISSUES.md#i62-a-node-placed-by-steps-vanishes-on-a-texts-cell)
 - 🟨 One declaration for each attribute: [I3: One declaration for each attribute](ISSUES.md#i3-one-declaration-for-each-attribute)
 - ⬜ The operations of the model load one another: [I63: The operations of the model load one another](ISSUES.md#i63-the-operations-of-the-model-load-one-another)
+- ⬜ The router's steps load one another: [I66: The router's steps load one another](ISSUES.md#i66-the-routers-steps-load-one-another)
+- ⬜ The column grid's builder in parts: [I64: The column grid's builder in parts](ISSUES.md#i64-the-column-grids-builder-in-parts)
+- ⬜ One function for each sort of fact of the drawing: [I6: One function for each sort of fact of the drawing](ISSUES.md#i6-one-function-for-each-sort-of-fact-of-the-drawing)
 - ✅ A check of the code's bar: an alarm fails `pnpm test` through a baseline that may only shrink, and a warning prints on `pnpm lint` (2026-11-13).
-- ⬜ An issue for the alarms of each part of the code: [I68: An issue for the alarms of each part of the code](ISSUES.md#i68-an-issue-for-the-alarms-of-each-part-of-the-code)
+- ⬜ Every smell `broom` finds is cleared: [I68: Every smell `broom` finds is cleared](ISSUES.md#i68-every-smell-broom-finds-is-cleared)
 
 **Delivers:**
 
 - [I3: One declaration for each attribute](ISSUES.md#i3-one-declaration-for-each-attribute)
+- [I6: One function for each sort of fact of the drawing](ISSUES.md#i6-one-function-for-each-sort-of-fact-of-the-drawing)
 - [I62: A node placed by steps vanishes on a text's cell](ISSUES.md#i62-a-node-placed-by-steps-vanishes-on-a-texts-cell)
 - [I63: The operations of the model load one another](ISSUES.md#i63-the-operations-of-the-model-load-one-another)
+- [I64: The column grid's builder in parts](ISSUES.md#i64-the-column-grids-builder-in-parts)
+- [I66: The router's steps load one another](ISSUES.md#i66-the-routers-steps-load-one-another)
 - A check of the code's bar, done on 2026-11-13.
-- [I68: An issue for the alarms of each part of the code](ISSUES.md#i68-an-issue-for-the-alarms-of-each-part-of-the-code)
+- [I68: Every smell `broom` finds is cleared](ISSUES.md#i68-every-smell-broom-finds-is-cleared)
 
 **Exit criteria:**
 
@@ -1002,11 +1008,6 @@ Once the work of CP4: Knowing the picture is done, its code is made easy to keep
 **Tasks:**
 
 - ⬜ Keep and extend: Refactor what the checkpoint's work made tangled · delete what it made dead · settle what it left open.
-- ⬜ One function for each sort of fact of the drawing: [I6: One function for each sort of fact of the drawing](ISSUES.md#i6-one-function-for-each-sort-of-fact-of-the-drawing)
-
-**Delivers:**
-
-- [I6: One function for each sort of fact of the drawing](ISSUES.md#i6-one-function-for-each-sort-of-fact-of-the-drawing)
 
 **Exit criteria:**
 
@@ -1207,10 +1208,8 @@ Once the work of CP5: Layout is done, its code is made easy to keep and to exten
 
 - ⬜ Keep and extend: Refactor what the checkpoint's work made tangled · delete what it made dead · settle what it left open.
 - ⬜ The code's names as on the command line: [I21: The code's names as on the command line](ISSUES.md#i21-the-codes-names-as-on-the-command-line)
-- ⬜ The column grid's builder in parts: [I64: The column grid's builder in parts](ISSUES.md#i64-the-column-grids-builder-in-parts)
 - ⬜ Where nodes land is found once for each write: [I65: Where nodes land is found once for each write](ISSUES.md#i65-where-nodes-land-is-found-once-for-each-write)
 - ⬜ One context for the layout's stages: [I22: One context for the layout's stages](ISSUES.md#i22-one-context-for-the-layouts-stages)
-- ⬜ The router's steps load one another: [I66: The router's steps load one another](ISSUES.md#i66-the-routers-steps-load-one-another)
 - ⬜ Fewer repeated tries in the router: [I23: Fewer repeated tries in the router](ISSUES.md#i23-fewer-repeated-tries-in-the-router)
 
 **Delivers:**
@@ -1218,9 +1217,7 @@ Once the work of CP5: Layout is done, its code is made easy to keep and to exten
 - [I21: The code's names as on the command line](ISSUES.md#i21-the-codes-names-as-on-the-command-line)
 - [I22: One context for the layout's stages](ISSUES.md#i22-one-context-for-the-layouts-stages)
 - [I23: Fewer repeated tries in the router](ISSUES.md#i23-fewer-repeated-tries-in-the-router)
-- [I64: The column grid's builder in parts](ISSUES.md#i64-the-column-grids-builder-in-parts)
 - [I65: Where nodes land is found once for each write](ISSUES.md#i65-where-nodes-land-is-found-once-for-each-write)
-- [I66: The router's steps load one another](ISSUES.md#i66-the-routers-steps-load-one-another)
 
 **Exit criteria:**
 

@@ -41,7 +41,8 @@ Issues
 │   ├── I63: The operations of the model load one another
 │   ├── I64: The column grid's builder in parts
 │   ├── I65: Where nodes land is found once for each write
-│   └── I66: The router's steps load one another
+│   ├── I66: The router's steps load one another
+│   └── I68: Every smell `broom` finds is cleared
 ├── perf
 │   └── I31: Cut the cost of a first draft
 ├── test
@@ -52,7 +53,6 @@ Issues
 │   ├── I52: Credit Twemoji
 │   ├── I53: Pictures in the proposal
 │   ├── I56: Install from npm
-│   ├── I68: An issue for the alarms of each part of the code
 ├── build
 │   ├── I50: A package that can be published
 │   ├── I51: Fix the font name tables
@@ -542,13 +542,19 @@ Issues
   - Each of them reaches the other five again through the files it imports.
 - found: a script over the imports of `src/`, 2026-11-13
 
-## I68: An issue for the alarms of each part of the code
+## I68: Every smell `broom` finds is cleared
 
-- type: docs
-- why: Each part of `src/` with alarms gets an issue that clears them, in the next clean-up, as the owner agreed on 2026-11-13.
-  - `test/code/alarms.txt` lists them since 2026-11-13: 27 functions over 100 lines · 7 files over 500 lines · 52 files with bare numbers.
-  - An issue that already covers an alarm takes it, such as I64: The column grid's builder in parts.
-- found: the owner, 2026-11-13
+- type: refactor
+- why: The owner judged on 2026-11-19 that the code's quality stops the work, and asked that every smell `broom` finds be cleared, as decision 145 "Every smell `broom` finds is cleared before the work goes on" records.
+  - `broom diagnose` found 906 smells in 322 files at `9b1abd2` on 2026-11-19, and 195 of them past a hard limit.
+  - By part: `src/layout` 296 · `src/model` 257 · `test` 113 · `bench` 70 · `src/cli` 56 · `src/check` 38 · `src/render` 36 · `src/theme` 26 · `src/text` 10 · the root of `src` 4.
+  - By kind: complexity 222 · long functions 107 · cycles between folders 107 · no doc comment 99 · nested ternaries 85 · bare numbers 67 · module variables set in a function 55 · long files 35 · many parameters 34 · deep nesting 33 · boolean flags 24 · cycles between modules 15 · debug output 12 · broad catches 3 · dead code 3 · repeated lines 3 · type escapes 2.
+  - The worst are in the layout: `buildGrid` is 690 lines long with a complexity of 129, and `solve` in `src/layout/place.ts` has a complexity of 110.
+  - The names of the files of `src/layout/` do not say what each holds, as the review of 2026-11-12 found, so the files split by what they do take names that say it.
+    - `compose.ts` holds about twenty helpers with nothing in common, `side.ts` and `route/sides.ts` do different work under one name, and so do `placeAcross` in `place.ts` and the stage `compute/across.ts`.
+    - `src/check/taste.ts` keeps its name only because `pnpm bench diff` loads it by its path from older engines.
+  - Issues that clear a part of them stay their own: I6: One function for each sort of fact of the drawing · I63: The operations of the model load one another · I64: The column grid's builder in parts · I66: The router's steps load one another.
+- found: `broom diagnose`, 2026-11-19
 
 ## I73: A test that each built-in stylesheet reads on its ground
 
