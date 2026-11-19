@@ -12,10 +12,18 @@ import { isReport, loadDiagram } from "../src/cli/pipeline.ts";
 import { layout } from "../src/layout/index.ts";
 import { routeStats } from "../src/layout/stats.ts";
 import { renderPng, renderSvg } from "../src/render/index.ts";
+import type { Scene } from "../src/scene.ts";
 import { createMeasurer } from "../src/text/index.ts";
+import type { Measurer } from "../src/text/types.ts";
+import { out } from "./out.ts";
 
 const HOME = join(import.meta.dirname, "routes");
 const BASELINE = join(HOME, "baseline.yaml");
+
+/** A detour is kept to two decimals: this many steps in one unit. */
+const DETOUR_STEPS = 100;
+/** The scale of the PNG that `--render` writes: one pixel to one unit of the picture. */
+const RENDER_SCALE = 1;
 
 interface Case {
   name: string;
@@ -34,66 +42,93 @@ interface Numbers {
   defects: number;
 }
 
-const FIELDS = ["crossings", "bends", "length", "detour", "defects"] as const;
+interface Pt {
+  x: number;
+  y: number;
+}
 
-function detourOf(edges: readonly { points: { x: number; y: number }[] }[]): number {
+const FIELDS = ["crossings", "bends", "length", "detour", "defects"] as const;
+type Field = (typeof FIELDS)[number];
+
+/** The length of a route that runs along the axes. */
+function routeLength(points: readonly Pt[]): number {
+  let length = 0;
+  for (let i = 1; i < points.length; i++) {
+    const p = points[i - 1] as Pt;
+    const q = points[i] as Pt;
+    length += Math.abs(p.x - q.x) + Math.abs(p.y - q.y);
+  }
+  return length;
+}
+
+function detourOf(edges: readonly { points: readonly Pt[] }[]): number {
   let worst = 1;
   for (const e of edges) {
     const a = e.points[0];
     const b = e.points.at(-1);
     if (a === undefined || b === undefined) continue;
-    let length = 0;
-    for (let i = 1; i < e.points.length; i++) {
-      const p = e.points[i - 1] as { x: number; y: number };
-      const q = e.points[i] as { x: number; y: number };
-      length += Math.abs(p.x - q.x) + Math.abs(p.y - q.y);
-    }
     const direct = Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
-    if (direct > 0) worst = Math.max(worst, length / direct);
+    if (direct > 0) worst = Math.max(worst, routeLength(e.points) / direct);
   }
-  return Math.round(worst * 100) / 100;
+  return Math.round(worst * DETOUR_STEPS) / DETOUR_STEPS;
 }
 
+/** Lays out one case and counts what its routes cost. */
+function measureCase(c: Case, m: Measurer): { numbers: Numbers; scene: Scene } {
+  const d = loadDiagram(c.file ?? join(HOME, `${c.name}.grafical`));
+  if (isReport(d)) throw new Error(`${c.name}: ${d.errors?.[0]?.code ?? "unreadable"}`);
+  const scene = layout(d, m);
+  const stats = routeStats(scene.edges.map((e) => e.points));
+  const numbers: Numbers = {
+    crossings: countCrossings(scene.edges),
+    bends: stats.bends,
+    length: stats.length,
+    detour: detourOf(scene.edges),
+    defects: check(d, scene, m).length,
+  };
+  return { numbers, scene };
+}
+
+/** The record of one case: each number, or `was->now` where it moved from the baseline. */
+function caseRecord(c: Case, now: Numbers, was: Numbers | undefined): string {
+  const moved = FIELDS.filter((f) => was !== undefined && was[f] !== now[f]);
+  const shown = FIELDS.map(
+    (f) => `${f}=${moved.includes(f) ? `${was?.[f]}->${now[f]}` : now[f]}`,
+  ).join(" ");
+  const floor = c.floor === undefined ? "" : ` floor=${c.floor}`;
+  return `case name=${c.name} standard=${c.standard}${floor} ${shown}`;
+}
+
+/** Against the baseline, a case is better when nothing grew and something shrank, and worse when anything grew. */
+function against(now: Numbers, was: Numbers): "better" | "worse" | "same" {
+  if (FIELDS.some((f) => now[f] > was[f])) return "worse";
+  return FIELDS.some((f) => now[f] < was[f]) ? "better" : "same";
+}
+
+/** Runs every case, prints its record and the totals, and with `write` saves the numbers as the baseline. */
 export async function runRoutes(options: { write: boolean; render?: string }): Promise<void> {
   const cases = parse(readFileSync(join(HOME, "cases.yaml"), "utf8")) as Case[];
   const saved: Record<string, Numbers> = options.write ? {} : parse(readFileSync(BASELINE, "utf8"));
   const m = await createMeasurer();
   if (options.render !== undefined) mkdirSync(options.render, { recursive: true });
   const now: Record<string, Numbers> = {};
-  let better = 0;
-  let worse = 0;
+  const verdicts = { better: 0, worse: 0, same: 0 };
   for (const c of cases) {
-    const d = loadDiagram(c.file ?? join(HOME, `${c.name}.grafical`));
-    if (isReport(d)) throw new Error(`${c.name}: ${d.errors?.[0]?.code ?? "unreadable"}`);
-    const scene = layout(d, m);
-    const stats = routeStats(scene.edges.map((e) => e.points));
-    const n: Numbers = {
-      crossings: countCrossings(scene.edges),
-      bends: stats.bends,
-      length: stats.length,
-      detour: detourOf(scene.edges),
-      defects: check(d, scene, m).length,
-    };
-    now[c.name] = n;
+    const { numbers, scene } = measureCase(c, m);
+    now[c.name] = numbers;
     const was = saved[c.name];
-    const moved = FIELDS.filter((f) => was !== undefined && was[f] !== n[f]);
-    const shown = FIELDS.map(
-      (f) => `${f}=${moved.includes(f) ? `${was?.[f]}->${n[f]}` : n[f]}`,
-    ).join(" ");
-    const floor = c.floor === undefined ? "" : ` floor=${c.floor}`;
-    console.log(`case name=${c.name} standard=${c.standard}${floor} ${shown}`);
-    if (was !== undefined) {
-      if (FIELDS.some((f) => n[f] < was[f]) && FIELDS.every((f) => n[f] <= was[f])) better++;
-      if (FIELDS.some((f) => n[f] > was[f])) worse++;
-    }
+    out(caseRecord(c, numbers, was));
+    if (was !== undefined) verdicts[against(numbers, was)]++;
     if (options.render !== undefined) {
-      writeFileSync(join(options.render, `${c.name}.png`), renderPng(renderSvg(scene), 1));
+      writeFileSync(
+        join(options.render, `${c.name}.png`),
+        renderPng(renderSvg(scene), RENDER_SCALE),
+      );
     }
   }
-  const sum = (f: (typeof FIELDS)[number]) =>
-    Object.values(now).reduce((total, n) => total + n[f], 0);
-  console.log(
-    `total cases=${cases.length} better=${better} worse=${worse} crossings=${sum("crossings")} bends=${sum("bends")} length=${Math.round(sum("length"))} defects=${sum("defects")}`,
+  const sum = (f: Field) => Object.values(now).reduce((total, n) => total + n[f], 0);
+  out(
+    `total cases=${cases.length} better=${verdicts.better} worse=${verdicts.worse} crossings=${sum("crossings")} bends=${sum("bends")} length=${Math.round(sum("length"))} defects=${sum("defects")}`,
   );
   if (options.write) writeFileSync(BASELINE, stringify(now));
 }
