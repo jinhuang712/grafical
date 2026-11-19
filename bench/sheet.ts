@@ -18,120 +18,7 @@ import { escapeXml } from "../src/render/draw.ts";
 import { renderPng, renderSvg } from "../src/render/index.ts";
 import { createMeasurer, type Measurer } from "../src/text/index.ts";
 import { shuffle } from "./gallery.ts";
-
-/** x, y, width, height, in a picture's own units. */
-export type Crop = [number, number, number, number];
-
-export interface Cell {
-  label: string;
-  file: string;
-}
-
-export interface Row {
-  title: string;
-  note: string;
-  crop: Crop | null;
-  cells: Cell[];
-}
-
-/** What the command line asks for, with no file read yet. */
-export interface SheetSpec {
-  out: string;
-  title: string;
-  blind: boolean;
-  rows: Row[];
-}
-
-/** A wrong command line (code 2) or a file that cannot be had (code 1). */
-export class SheetError extends Error {
-  code: 1 | 2;
-  constructor(message: string, code: 1 | 2) {
-    super(message);
-    this.code = code;
-  }
-}
-
-const USAGE =
-  "usage: pnpm bench sheet --out <png> [--title <text>] [--blind] --row [<title>] [--note <text>] [--crop x,y,w,h] <label>=<file> ... [--row ...]";
-
-const usage = (problem: string) => new SheetError(`sheet: ${problem}. ${USAGE}`, 2);
-
-/** The word after an option, which must exist and is not another option. */
-function optionValue(args: string[], i: number): string {
-  const v = args[i + 1];
-  if (v === undefined || v.startsWith("--")) throw usage(`${args[i]} needs a value`);
-  return v;
-}
-
-function parseCrop(text: string): Crop {
-  const n = text.split(",").map((s) => (s.trim() === "" ? Number.NaN : Number(s)));
-  const [x, y, w, h] = n;
-  if (n.length !== 4 || n.some((v) => !Number.isFinite(v)) || (w ?? 0) <= 0 || (h ?? 0) <= 0) {
-    throw usage(`--crop needs x,y,w,h with a width and a height above 0, got ${text}`);
-  }
-  return [x as number, y as number, w as number, h as number];
-}
-
-/** One word of a row after its title: an option of the row, or a cell. Returns the index after it. */
-function rowWord(row: Row, args: string[], i: number): number {
-  const a = args[i] as string;
-  if (a === "--note") {
-    row.note = optionValue(args, i);
-    return i + 2;
-  }
-  if (a === "--crop") {
-    row.crop = parseCrop(optionValue(args, i));
-    return i + 2;
-  }
-  if (a.startsWith("--")) throw usage(`unknown option ${a} in a row`);
-  const eq = a.indexOf("=");
-  if (eq <= 0 || eq === a.length - 1) throw usage(`a cell is <label>=<file>, got ${a}`);
-  row.cells.push({ label: a.slice(0, eq), file: a.slice(eq + 1) });
-  return i + 1;
-}
-
-/** The row that starts at `args[start]`, which is `--row`. Returns it and the index after its last word. */
-function parseRow(args: string[], start: number, n: number): [Row, number] {
-  const row: Row = { title: "", note: "", crop: null, cells: [] };
-  let i = start + 1;
-  const first = args[i];
-  if (first !== undefined && !first.startsWith("--") && !first.includes("=")) {
-    row.title = first;
-    i++;
-  }
-  while (i < args.length && args[i] !== "--row") i = rowWord(row, args, i);
-  if (row.cells.length === 0) throw usage(`row ${n} has no cell`);
-  return [row, i];
-}
-
-/** The options of the sheet itself, up to the first `--row`. Returns the index after the option at `i`. */
-function sheetWord(spec: SheetSpec, args: string[], i: number): number {
-  const a = args[i];
-  if (a === "--blind") {
-    spec.blind = true;
-    return i + 1;
-  }
-  if (a === "--out" || a === "--title") {
-    spec[a === "--out" ? "out" : "title"] = optionValue(args, i);
-    return i + 2;
-  }
-  throw usage(`unknown option ${a} before the first --row`);
-}
-
-/** The command line as a plain structure. */
-export function parseSheet(args: string[]): SheetSpec {
-  const spec: SheetSpec = { out: "", title: "", blind: false, rows: [] };
-  let i = 0;
-  while (i < args.length && args[i] !== "--row") i = sheetWord(spec, args, i);
-  if (spec.out === "") throw usage("--out <png> is missing");
-  if (i >= args.length) throw usage("there is no --row");
-  while (i < args.length) {
-    const [row, next] = parseRow(args, i, spec.rows.length + 1);
-    spec.rows.push(row);
-    i = next;
-  }
-  return spec;
-}
+import { type Crop, parseSheet, type Row, SheetError, type SheetSpec } from "./sheet-args.ts";
 
 // The sheet, in its own units (the PNG is drawn at 2 pixels to a unit).
 
@@ -192,9 +79,15 @@ interface Line {
   cells: Slot[];
 }
 
+/** The code of the letter A. */
+const FIRST_LETTER = "A".charCodeAt(0);
+/** The letters of the alphabet: a blind sheet names its cells A to Z, then AA, AB and on. */
+const ALPHABET = 26;
+
+/** The name of the i-th cell of a blind sheet: A, B, ... Z, AA, AB, ... */
 export function letter(i: number): string {
-  const one = (n: number) => String.fromCharCode(65 + n);
-  return i < 26 ? one(i) : letter(Math.floor(i / 26) - 1) + one(i % 26);
+  const one = (n: number) => String.fromCharCode(FIRST_LETTER + n);
+  return i < ALPHABET ? one(i) : letter(Math.floor(i / ALPHABET) - 1) + one(i % ALPHABET);
 }
 
 function sizeOf(sizes: ReadonlyMap<string, Size>, file: string): Size {
@@ -303,24 +196,42 @@ const INK = "#101828";
 const GREY = "#667085";
 const FRAME = "#d0d5dd";
 
-const text = (x: number, y: number, size: number, weight: number, fill: string, body: string) =>
-  `<text x="${x}" y="${y}" font-size="${size}" font-weight="${weight}" fill="${fill}">${body}</text>`;
+/** How a text is set: its size in units, its weight and its colour. */
+interface Font {
+  size: number;
+  weight: number;
+  fill: string;
+}
+
+const TITLE_FONT: Font = { size: 30, weight: 600, fill: INK };
+const HEAD_FONT: Font = { size: 22, weight: 600, fill: INK };
+const BLIND_LABEL_FONT: Font = { size: 24, weight: 600, fill: INK };
+const LABEL_FONT: Font = { size: 18, weight: 400, fill: GREY };
+/** The gap before a row's note, and the note's size: smaller than the title it follows. */
+const NOTE_GAP = 16;
+const NOTE_SIZE = 18;
+/** How far below its top a title's baseline sits, and a sheet title's. */
+const HEAD_BASELINE = 28;
+const TITLE_BASELINE = 30;
+/** How far above its cell a label sits. */
+const LABEL_RISE = 8;
+
+const text = (x: number, y: number, font: Font, body: string) =>
+  `<text x="${x}" y="${y}" font-size="${font.size}" font-weight="${font.weight}" fill="${font.fill}">${body}</text>`;
 
 function headSvg(h: Head): string {
   const note =
     h.note === ""
       ? ""
-      : `<tspan dx="16" font-size="18" font-weight="400" fill="${GREY}">${escapeXml(h.note)}</tspan>`;
-  return text(PAD, h.y + 28, 22, 600, INK, escapeXml(h.title) + note);
+      : `<tspan dx="${NOTE_GAP}" font-size="${NOTE_SIZE}" font-weight="400" fill="${GREY}">${escapeXml(h.note)}</tspan>`;
+  return text(PAD, h.y + HEAD_BASELINE, HEAD_FONT, escapeXml(h.title) + note);
 }
 
-function cellSvg(c: Placed, blind: boolean, picture: Picture): string {
+/** A cell as SVG: its label in `font` above it, its picture cut to its view, and its frame. */
+function cellSvg(c: Placed, font: Font, picture: Picture): string {
   const [vx, vy, vw, vh] = c.view;
-  const label = blind
-    ? text(c.x, c.y - 8, 24, 600, INK, escapeXml(c.label))
-    : text(c.x, c.y - 8, 18, 400, GREY, escapeXml(c.label));
   return (
-    label +
+    text(c.x, c.y - LABEL_RISE, font, escapeXml(c.label)) +
     `<svg x="${c.x}" y="${c.y}" width="${c.w}" height="${c.h}" viewBox="${vx} ${vy} ${vw} ${vh}">` +
     `<image width="${picture.w}" height="${picture.h}" href="data:image/png;base64,${picture.png.toString("base64")}"/></svg>` +
     `<rect x="${c.x}" y="${c.y}" width="${c.w}" height="${c.h}" fill="none" stroke="${FRAME}"/>`
@@ -329,11 +240,13 @@ function cellSvg(c: Placed, blind: boolean, picture: Picture): string {
 
 /** The sheet as SVG. Text is one family, Noto Sans SC, which also holds the Latin letters. */
 export function sheetSvg(sheet: Sheet, pictures: ReadonlyMap<string, Picture>): string {
-  const title = sheet.title === "" ? "" : text(PAD, PAD + 30, 30, 600, INK, escapeXml(sheet.title));
+  const title =
+    sheet.title === "" ? "" : text(PAD, PAD + TITLE_BASELINE, TITLE_FONT, escapeXml(sheet.title));
+  const labelFont = sheet.blind ? BLIND_LABEL_FONT : LABEL_FONT;
   const cells = sheet.cells.map((c) => {
     const picture = pictures.get(c.file);
     if (picture === undefined) throw new Error(`no picture for ${c.file}`);
-    return cellSvg(c, sheet.blind, picture);
+    return cellSvg(c, labelFont, picture);
   });
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" width="${sheet.width}" height="${sheet.height}" font-family="Noto Sans SC">` +
@@ -343,11 +256,22 @@ export function sheetSvg(sheet: Sheet, pictures: ReadonlyMap<string, Picture>): 
 
 // The pictures.
 
-const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+const PNG_SIGNATURE = Buffer.from("89504e470d0a1a0a", "hex");
+
+/** The pixels to a unit of the picture's own: every picture is drawn at scale 2. */
+const PNG_SCALE = 2;
+/** Where a PNG's width and height sit in its bytes, after the signature and the header's tag. */
+const PNG_WIDTH_AT = 16;
+const PNG_HEIGHT_AT = 20;
+/** The bytes a PNG needs to hold its signature and its size. */
+const PNG_HEADER = 24;
 
 /** A PNG's size in the picture's own units, which is half its pixels. */
 function unitsOf(png: Buffer): Size {
-  return { w: png.readUInt32BE(16) / 2, h: png.readUInt32BE(20) / 2 };
+  return {
+    w: png.readUInt32BE(PNG_WIDTH_AT) / PNG_SCALE,
+    h: png.readUInt32BE(PNG_HEIGHT_AT) / PNG_SCALE,
+  };
 }
 
 function readPng(file: string): Buffer {
@@ -357,7 +281,7 @@ function readPng(file: string): Buffer {
   } catch {
     throw new SheetError(`sheet: ${file}: cannot be read`, 1);
   }
-  if (png.length < 24 || !png.subarray(0, 8).equals(PNG_SIGNATURE)) {
+  if (png.length < PNG_HEADER || !png.subarray(0, PNG_SIGNATURE.length).equals(PNG_SIGNATURE)) {
     throw new SheetError(`sheet: ${file}: not a PNG`, 1);
   }
   return png;
@@ -372,7 +296,7 @@ function renderGrafical(file: string, m: Measurer): Buffer {
   const scene = layout(d, m);
   const defects = inspect(d, m);
   if (defects.length > 0) throw refusal(defects.map((x) => x.code));
-  return Buffer.from(renderPng(renderSvg(scene), 2));
+  return Buffer.from(renderPng(renderSvg(scene), PNG_SCALE));
 }
 
 /** Every distinct file of the sheet, read or drawn once. */
@@ -400,11 +324,11 @@ export async function runSheet(args: string[]): Promise<string> {
   const spec = parseSheet(args);
   const pictures = await loadPictures(spec);
   const sheet = layoutSheet(spec, pictures);
-  const png = Buffer.from(renderPng(sheetSvg(sheet, pictures), 2));
+  const png = Buffer.from(renderPng(sheetSvg(sheet, pictures), PNG_SCALE));
   mkdirSync(dirname(spec.out), { recursive: true });
   writeFileSync(spec.out, png);
   const { w, h } = unitsOf(png);
-  const said = `${spec.out} ${w * 2}x${h * 2} px`;
+  const said = `${spec.out} ${w * PNG_SCALE}x${h * PNG_SCALE} px`;
   if (!spec.blind) return said;
   const keyFile = keyPath(spec.out);
   writeFileSync(keyFile, `${sheet.key.join("\n")}\n`);

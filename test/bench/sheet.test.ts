@@ -1,15 +1,8 @@
 // `pnpm bench sheet` (specs/benchmark.md): pictures side by side on one sheet, a row each, blind when asked.
 
 import { describe, expect, it } from "vitest";
-import {
-  keyPath,
-  layoutSheet,
-  MAX_ZOOM,
-  parseSheet,
-  rowScale,
-  SHEET_WIDTH,
-  SheetError,
-} from "../../bench/sheet.ts";
+import { keyPath, layoutSheet, MAX_ZOOM, rowScale, SHEET_WIDTH } from "../../bench/sheet.ts";
+import { parseSheet, SheetError } from "../../bench/sheet-args.ts";
 
 const sizes = new Map([
   ["a.png", { w: 400, h: 300 }],

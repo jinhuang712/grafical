@@ -69,6 +69,7 @@ export interface GalleryRound {
   tasks: GalleryTask[];
 }
 
+/** The items in a random order. */
 export function shuffle<T>(items: T[]): T[] {
   const out = [...items];
   for (let i = out.length - 1; i > 0; i--) {
