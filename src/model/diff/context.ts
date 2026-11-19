@@ -5,12 +5,13 @@ import type { Lane } from "../objects/lane.ts";
 import { legendOf } from "../objects/legend.ts";
 import type { DiagramNode } from "../objects/node.ts";
 import type { DiagramText } from "../objects/text.ts";
-import type { Wall } from "../objects/wall.ts";
 import type { Op } from "../ops.ts";
 import { entry } from "./legend.ts";
 import { nodesOf, type Placed } from "./node.ts";
-import { keptStart, lcs, ownFlags } from "./shared.ts";
-import { sameWall } from "./wall.ts";
+import { keptNotesOf } from "./note.ts";
+import { keptStart, lcs } from "./shared.ts";
+import { textsOf } from "./text.ts";
+import { keptWallsOf } from "./wall.ts";
 
 /** What the diff keeps while it walks its steps: both sides, the sets of what stays, and what a step tells a later one. */
 export interface Ctx {
@@ -166,63 +167,6 @@ function keptEdgesOf(s: EdgeSides): Set<string> {
     else if (fresh) keptEdges.delete(e.id);
   }
   return keptEdges;
-}
-
-/**
- * The walls that keep their entry (specs/decisions, "Walls as space"): one that changes goes first and comes back
- * last, once all it names exists, and so does one that names something `removed` and added again, which would forget it.
- */
-function keptWallsOf(b: Diagram, a: Diagram, removed: ReadonlySet<string>): Set<string> {
-  const aWalls = new Map((a.walls ?? []).map((w) => [w.id, w]));
-  const steady = (w: Wall) =>
-    sameWall(w, aWalls.get(w.id)) &&
-    ![...w.between, ...w.and, ...(w.allow ?? [])].some((id) => removed.has(id));
-  return keptStart(
-    (b.walls ?? []).filter(steady).map((w) => w.id),
-    (a.walls ?? []).map((w) => w.id),
-  );
-}
-
-/**
- * The notes that keep their entry (specs/decisions, "Notes as callouts or footnotes"), the way walls do: one that
- * changes, or whose target is removed and added again, goes first and comes back last.
- */
-function keptNotesOf(b: Diagram, a: Diagram, removed: ReadonlySet<string>): Set<string> {
-  const aNotes = new Map((a.notes ?? []).map((x) => [x.on, x]));
-  return keptStart(
-    (b.notes ?? [])
-      .filter(
-        (x) =>
-          aNotes.get(x.on)?.text === x.text &&
-          aNotes.get(x.on)?.footnote === x.footnote &&
-          !removed.has(x.on),
-      )
-      .map((x) => x.on),
-    (a.notes ?? []).map((x) => x.on),
-  );
-}
-
-/**
- * The texts that keep their entry (specs/decisions, "A text is the picture's own words, and a note is words about one
- * object"), the way notes do: the longest start of the texts that stay as they are. Every other text goes now and is
- * said again once the layers and nodes have their places. A kept text whose layer goes waits at the foot.
- */
-function textsOf(b: Diagram, a: Diagram): Pick<Ctx, "bTexts" | "aTexts" | "keptTexts" | "parked"> {
-  const bTexts = b.texts ?? [];
-  const aTexts = a.texts ?? [];
-  const aTextById = new Map(aTexts.map((t) => [t.id, t]));
-  const keptTexts = keptStart(
-    bTexts
-      .filter((t) => {
-        const u = aTextById.get(t.id);
-        return (
-          u !== undefined && u.text === t.text && Object.keys(ownFlags("text", t, u)).length === 0
-        );
-      })
-      .map((t) => t.id),
-    aTexts.map((t) => t.id),
-  );
-  return { bTexts, aTexts, keptTexts, parked: new Set<string>() };
 }
 
 /**
