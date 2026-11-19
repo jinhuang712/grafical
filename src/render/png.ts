@@ -6,6 +6,7 @@ import { FONT_FILES } from "../text/fonts.ts";
 
 const fontFiles = Object.values(FONT_FILES);
 
+/** An SVG as a PNG, zoomed by `scale`, in the bundled fonts alone. */
 export function renderPng(svg: string, scale: number): Uint8Array {
   const resvg = new Resvg(svg, {
     fitTo: { mode: "zoom", value: scale },
