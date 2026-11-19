@@ -4,6 +4,7 @@ import type { Ctx } from "./context.ts";
 
 /** The id a legend entry goes by. */
 export const entry = (e: { sort: LegendSort; id: string }) => entryId(e.sort, e.id);
+/** Removes every legend entry that goes, before anything it names changes or goes. */
 export function legendGoes(cx: Ctx): void {
   const { ops, bEntries, wanted } = cx;
   // A legend entry that goes is removed before anything it names changes or goes (specs/decisions, "The legend says
@@ -14,6 +15,7 @@ export function legendGoes(cx: Ctx): void {
   }
 }
 
+/** Says the legend's words that changed, and moves each entry out of place to its own in its list. */
 export function legendSays(cx: Ctx): void {
   const { ops, bEntries, aEntries, wanted } = cx;
   // The legend's words, and each list in the order the agent gave (specs/decisions, "The legend says only what the agent

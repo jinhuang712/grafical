@@ -3,8 +3,11 @@ import type { LabelAlign } from "../objects/label.ts";
 import { OWN_KEYS, type OwnSort } from "../objects/style.ts";
 import type { Op } from "../ops.ts";
 
+/** A value as a command's flag says it, and a reset when there is none. */
 export const str = (v: unknown) => (v === undefined ? RESET : String(v));
+/** A list as a command's flag says it, comma-joined, and a reset when there is none. */
 export const joined = (v: readonly string[] | undefined) => (v === undefined ? RESET : v.join(","));
+/** A switch as a command's flag says it. */
 export const onOff = (on: boolean | undefined) => (on === true ? "on" : "off");
 /** The longest common subsequence of two lists of ids, as a set. */
 export function lcs(a: readonly string[], b: readonly string[]): Set<string> {
@@ -74,11 +77,14 @@ export function resets(
   }
   return out;
 }
+/** Whether two lists of ids hold the same ids in the same order, an absent list counting as an empty one. */
 export const same = (x?: readonly string[], y?: readonly string[]) =>
   JSON.stringify(x ?? []) === JSON.stringify(y ?? []);
 export type Noun = "node" | "edge" | "group" | "lane" | "layer" | "column";
+/** The `--set` command of a noun that sets the given flags of one object. */
 export const said = (noun: Noun, id: string, flags: Record<string, string>) =>
   ({ op: `${noun}.set`, ids: [id], ...flags }) as Op;
+/** An object as a record of its fields, to read them by name. */
 export const fields = (x: object) => x as Record<string, unknown>;
 /** Says the label alignment of what changed, for each object whose own differs. */
 export const aligns = <T extends { id: string; labelAlign?: LabelAlign }>(

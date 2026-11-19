@@ -2,6 +2,7 @@ import type { Ctx } from "./context.ts";
 import { fields, resets } from "./shared.ts";
 
 const TYPE_FIELDS = ["base", "shape", "fill", "border", "borderWidth", "color"];
+/** Makes the new types and resets or sets what changed of those that stay, before anything marks them. */
 export function typesSet(cx: Ctx): void {
   const { b, a, ops } = cx;
   // Types and styles come before what marks them.
@@ -14,6 +15,7 @@ export function typesSet(cx: Ctx): void {
   }
 }
 
+/** Removes the types that went, once nothing is of them. */
 export function typesGo(cx: Ctx): void {
   const { b, a, ops } = cx;
   const keptTypes = new Set((a.types ?? []).map((x) => x.id));

@@ -3,11 +3,13 @@ import type { Ctx } from "./context.ts";
 import type { Members } from "./members.ts";
 import { ownFlags, str, styleFlag } from "./shared.ts";
 
+/** Removes every column that does not keep its entry. */
 export function columnsGo(cx: Ctx): void {
   const { ops, goneColumns } = cx;
   for (const c of goneColumns) ops.push({ op: "column.remove", ids: [c] });
 }
 
+/** Makes the new columns and says the new heading of those that stay. */
 export function columnsSay(cx: Ctx): void {
   const { b, a, ops, keptColumns } = cx;
   // A column is made once the lanes that ran as columns are left: a diagram has one or the other.
@@ -27,6 +29,7 @@ export function columnsSay(cx: Ctx): void {
   }
 }
 
+/** Takes the nodes that leave a column out of it, then puts those that join each column in it. */
 export function columnsJoin(cx: Ctx, m: Members): void {
   const { ops, aColumns } = cx;
   const { columnLeave, columnJoin } = m;

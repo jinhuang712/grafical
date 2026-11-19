@@ -3,6 +3,7 @@ import { everyNode } from "../objects/node.ts";
 import type { Ctx } from "./context.ts";
 import { type Noun, said } from "./shared.ts";
 
+/** Says who follows whose look where that changed, letting go before taking on (step 10). */
 export function likesSay(cx: Ctx): void {
   const { b, a, ops } = cx;
   // 10. Who follows whose look, then the types and styles that went.
