@@ -1,5 +1,6 @@
 import type { OpError } from "../../errors.ts";
 
+/** A block of the file: its sort, its id, the line it opens on and its attributes. */
 export interface Block {
   sort: string;
   id: string | undefined;
@@ -19,6 +20,10 @@ export function bad(text: string, line: number): OpError {
   };
 }
 
+/** How deep a list's items sit, one on each line, under their attribute: four spaces. */
+const LIST_INDENT = "    ";
+
+/** The blocks of a .grafical file in file order, or the refusal of the first line the form cannot read. */
 export function parseBlocks(text: string): Block[] | OpError {
   const blocks: Block[] = [];
   const lines = text.split("\n");
@@ -28,34 +33,51 @@ export function parseBlocks(text: string): Block[] | OpError {
     const line = lines[i] as string;
     if (line.trim() === "") continue;
     if (at === undefined) {
-      const m = /^<([a-z]+)>(?: (\S+))? \{$/.exec(line);
-      if (m === null) return bad(text, i + 1);
-      at = { sort: m[1] as string, id: m[2], line: i + 1, attrs: new Map(), at: new Map() };
+      at = blockStart(line, i + 1);
+      if (at === undefined) return bad(text, i + 1);
       list = undefined;
-      continue;
-    }
-    if (line === "}") {
+    } else if (line === "}") {
       blocks.push(at);
       at = undefined;
-      continue;
-    }
-    if (line.startsWith("    ") && list !== undefined) {
-      list.push(line.slice(4));
-      continue;
-    }
-    const m = /^ {2}([a-zA-Z-]+):(?: (.*))?$/.exec(line);
-    if (m === null || at.attrs.has(m[1] as string)) return bad(text, i + 1);
-    at.at.set(m[1] as string, i + 1);
-    if (m[2] === undefined) {
-      list = [];
-      at.attrs.set(m[1] as string, list);
+    } else if (line.startsWith(LIST_INDENT) && list !== undefined) {
+      list.push(line.slice(LIST_INDENT.length));
     } else {
-      list = undefined;
-      at.attrs.set(m[1] as string, m[2]);
+      const read = attributeLine(at, line, i + 1);
+      if (read === undefined) return bad(text, i + 1);
+      list = read.list;
     }
   }
   if (at !== undefined) return bad(text, at.line);
   return blocks;
+}
+
+/** The block a line opens, `<sort> id {`, on line `n`, or nothing when the line opens none. */
+function blockStart(line: string, n: number): Block | undefined {
+  const m = /^<([a-z]+)>(?: (\S+))? \{$/.exec(line);
+  if (m === null) return undefined;
+  return { sort: m[1] as string, id: m[2], line: n, attrs: new Map(), at: new Map() };
+}
+
+/**
+ * Reads an attribute's line, on line `n`, into its block: a value after the colon, or nothing there for a list whose
+ * items follow. Gives the list to fill, or nothing when the line is no attribute or names one the block already has.
+ */
+function attributeLine(
+  at: Block,
+  line: string,
+  n: number,
+): { list: string[] | undefined } | undefined {
+  const m = /^ {2}([a-zA-Z-]+):(?: (.*))?$/.exec(line);
+  if (m === null || at.attrs.has(m[1] as string)) return undefined;
+  const name = m[1] as string;
+  at.at.set(name, n);
+  if (m[2] !== undefined) {
+    at.attrs.set(name, m[2]);
+    return { list: undefined };
+  }
+  const list: string[] = [];
+  at.attrs.set(name, list);
+  return { list };
 }
 
 /** A value as the plain object holds it: a reference's ID, text, a number or a word. */
@@ -67,6 +89,7 @@ export function value(v: string): unknown {
   return v;
 }
 
+/** A list attribute's items as values, or nothing when the attribute is not a list. */
 export const list = (v: string | string[] | undefined) =>
   Array.isArray(v) ? v.map((x) => value(x) as string) : undefined;
 
@@ -76,6 +99,7 @@ export function styles(b: Block, o: Record<string, unknown>): void {
   if (typeof v === "string") o.style = v.split(" ").map((x) => x.slice(1));
 }
 
+/** Copies the attributes `map` names, by their names in the file, into the fields it gives them. */
 export function take(b: Block, map: Record<string, string>, o: Record<string, unknown>): void {
   for (const [key, field] of Object.entries(map)) {
     const v = b.attrs.get(key);
@@ -96,6 +120,7 @@ export interface Read {
   labels: Map<string, Block>;
 }
 
+/** The readers' shared view of a parsed file: its text, its blocks by sort, the types and the labels. */
 export function reading(
   text: string,
   blocks: Block[],
