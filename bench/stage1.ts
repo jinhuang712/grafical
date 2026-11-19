@@ -99,89 +99,100 @@ function helpTasks(): Task[] {
   ];
 }
 
-const SCALE: Task[] = [10, 25, 50].map((n) => ({ id: `scale-${n}`, brief: `scale-${n}.md` }));
+/** The runs of a chain that most parts make: three, so that a cell has a mean and a range. */
+const RUNS_OF_A_PART = 3;
+/** The runs of the brief part: six, after the refusals learned to say how to fix. */
+const RUNS_OF_BRIEF = 6;
+/** The size of the small brief of the scale part, in components. */
+const SMALL_SCALE = 10;
+/** The size of the medium brief of the scale part, in components. */
+const MEDIUM_SCALE = 25;
+/** The size of the large brief of the scale part, in components. */
+const LARGE_SCALE = 50;
+const SCALE_SIZES = [SMALL_SCALE, MEDIUM_SCALE, LARGE_SCALE];
 
+/** The runs 1 to n. */
+const runsUpTo = (n: number): number[] => Array.from({ length: n }, (_, i) => i + 1);
+
+const SCALE: Task[] = SCALE_SIZES.map((n) => ({ id: `scale-${n}`, brief: `scale-${n}.md` }));
+const CATALOG_SYNC: Task = { id: "catalog-sync", brief: "catalog-sync.md" };
+
+/** What a part runs. The plan of a part is its chains: each task, then each arm, then each run. */
+interface PartSpec {
+  round: string;
+  arms: Arm[];
+  model: string;
+  runs: number[];
+  /** The tasks to draw; undefined stands for the public catalog-sync brief of E1 and E2. */
+  tasks: () => (Task | undefined)[];
+  /** The change requests after each draft, none by default. */
+  changes?: () => Change[];
+  /** Where the round's directory lives, under bench/runs by default. */
+  runsDir?: string;
+  /** false: the grafical tool prints no hints. */
+  hints?: false;
+}
+
+/** A part of the grafical arm on Haiku, three runs of each task. */
+const graficalOn = (round: string, tasks: () => (Task | undefined)[]): PartSpec => ({
+  round,
+  arms: ["grafical"],
+  model: "haiku",
+  runs: runsUpTo(RUNS_OF_A_PART),
+  tasks,
+});
+
+const SPECS: Record<Part, PartSpec> = {
+  e1e2: { ...graficalOn("stage1", () => [undefined]), arms: ARMS, changes: loadChanges },
+  opus: {
+    ...graficalOn("stage1-opus", () => [undefined]),
+    arms: ["grafical", "raw"],
+    model: "opus",
+  },
+  scale: { ...graficalOn("stage1-scale", () => SCALE), arms: ARMS },
+  intent: { ...graficalOn("stage1-intent", loadIntents), runs: runsUpTo(1) },
+  mvp: {
+    ...graficalOn("stage1-mvp", () => [
+      { id: "reference", briefFile: join(PRIVATE, "briefs", "reference.md") },
+    ]),
+    runsDir: join(PRIVATE, "runs"),
+  },
+  hints: graficalOn("p1d-hints", hintTasks),
+  nohints: { ...graficalOn("p1d-nohints", hintTasks), hints: false },
+  hints2: graficalOn("p1d-hints2", hintTasks),
+  hints3: graficalOn("p1d-hints3", hintTasks),
+  hints4: graficalOn("p1d-hints4", hintTasks),
+  help: graficalOn("p1d-help", helpTasks),
+  brief: {
+    ...graficalOn("p1d-brief", () => [CATALOG_SYNC]),
+    runs: runsUpTo(RUNS_OF_BRIEF),
+  },
+  help2: graficalOn("p1d-help2", helpTasks),
+  help3: graficalOn("p1d-help3", helpTasks),
+  records: graficalOn("p1e-records", helpTasks),
+  // The same 33 tasks on everything built since p1e-records, each chain ending with a
+  // reflection (bench/results/p1f-reflect.md says what it is for).
+  reflect: graficalOn("p1f-reflect", helpTasks),
+};
+
+/** The chains and the round of a part. */
 export function planPart(part: Part): PartPlan {
-  const runs3 = [1, 2, 3];
+  const spec = SPECS[part];
+  const changes = spec.changes?.() ?? [];
   const chains: Chain[] = [];
-  const add = (
-    arms: Arm[],
-    model: string,
-    runs: number[],
-    tasks: (Task | undefined)[],
-    changes: Change[],
-  ) => {
-    for (const task of tasks) {
-      for (const arm of arms) {
-        for (const run of runs)
-          chains.push({ arm, model, run, ...(task ? { task } : {}), changes });
-      }
+  for (const task of spec.tasks()) {
+    for (const arm of spec.arms) {
+      for (const run of spec.runs)
+        chains.push({ arm, model: spec.model, run, ...(task ? { task } : {}), changes });
     }
-  };
-  switch (part) {
-    case "e1e2":
-      add(ARMS, "haiku", runs3, [undefined], loadChanges());
-      return { part, round: "stage1", runs: RUNS, chains };
-    case "opus":
-      add(["grafical", "raw"], "opus", runs3, [undefined], []);
-      return { part, round: "stage1-opus", runs: RUNS, chains };
-    case "scale":
-      add(ARMS, "haiku", runs3, SCALE, []);
-      return { part, round: "stage1-scale", runs: RUNS, chains };
-    case "intent":
-      add(["grafical"], "haiku", [1], loadIntents(), []);
-      return { part, round: "stage1-intent", runs: RUNS, chains };
-    case "mvp":
-      add(
-        ["grafical"],
-        "haiku",
-        runs3,
-        [{ id: "reference", briefFile: join(PRIVATE, "briefs", "reference.md") }],
-        [],
-      );
-      return { part, round: "stage1-mvp", runs: join(PRIVATE, "runs"), chains };
-    case "hints":
-      add(["grafical"], "haiku", runs3, hintTasks(), []);
-      return { part, round: "p1d-hints", runs: RUNS, chains };
-    case "nohints":
-      add(["grafical"], "haiku", runs3, hintTasks(), []);
-      return { part, round: "p1d-nohints", runs: RUNS, chains, hints: false };
-    case "hints2":
-      add(["grafical"], "haiku", runs3, hintTasks(), []);
-      return { part, round: "p1d-hints2", runs: RUNS, chains };
-    case "hints3":
-      add(["grafical"], "haiku", runs3, hintTasks(), []);
-      return { part, round: "p1d-hints3", runs: RUNS, chains };
-    case "hints4":
-      add(["grafical"], "haiku", runs3, hintTasks(), []);
-      return { part, round: "p1d-hints4", runs: RUNS, chains };
-    case "help":
-      add(["grafical"], "haiku", runs3, helpTasks(), []);
-      return { part, round: "p1d-help", runs: RUNS, chains };
-    case "brief":
-      add(
-        ["grafical"],
-        "haiku",
-        [1, 2, 3, 4, 5, 6],
-        [{ id: "catalog-sync", brief: "catalog-sync.md" }],
-        [],
-      );
-      return { part, round: "p1d-brief", runs: RUNS, chains };
-    case "help2":
-      add(["grafical"], "haiku", runs3, helpTasks(), []);
-      return { part, round: "p1d-help2", runs: RUNS, chains };
-    case "help3":
-      add(["grafical"], "haiku", runs3, helpTasks(), []);
-      return { part, round: "p1d-help3", runs: RUNS, chains };
-    case "records":
-      add(["grafical"], "haiku", runs3, helpTasks(), []);
-      return { part, round: "p1e-records", runs: RUNS, chains };
-    // The same 33 tasks on everything built since p1e-records, each chain ending with a
-    // reflection (bench/results/p1f-reflect.md says what it is for).
-    case "reflect":
-      add(["grafical"], "haiku", runs3, helpTasks(), []);
-      return { part, round: "p1f-reflect", runs: RUNS, chains };
   }
+  return {
+    part,
+    round: spec.round,
+    runs: spec.runsDir ?? RUNS,
+    chains,
+    ...(spec.hints === false ? { hints: false } : {}),
+  };
 }
 
 /** Every claude call of a part, as the dry run prints it. */
@@ -209,6 +220,7 @@ export function partCommands(plan: PartPlan): { chain: string; step: string; arg
   });
 }
 
+/** The dry run of a part: its chains, their calls and the most they can cost. */
 export function formatPart(plan: PartPlan): string {
   const calls = partCommands(plan);
   const byChain = new Map<string, number>();
