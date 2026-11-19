@@ -6,7 +6,6 @@ function src/layout/compute/across.ts 242
 function src/layout/compute/bars.ts 108
 function src/layout/compute/edges.ts 221
 function src/layout/compute/finish.ts 200
-function src/layout/compute/frame.ts 402
 function src/layout/compute/measure.ts 102
 function src/layout/compute/scene.ts 235
 function src/layout/gutter.ts 214
@@ -20,7 +19,6 @@ numbers src/layout/compose.ts 17
 numbers src/layout/compute/across.ts 3
 numbers src/layout/compute/edges.ts 2
 numbers src/layout/compute/finish.ts 1
-numbers src/layout/compute/frame.ts 5
 numbers src/layout/compute/measure.ts 1
 numbers src/layout/compute/scene.ts 5
 numbers src/layout/ends.ts 5
