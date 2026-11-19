@@ -39,5 +39,4 @@ numbers src/layout/text.ts 1
 numbers src/model/apply/index.ts 2
 numbers src/model/apply/legend.ts 1
 numbers src/model/objects/edge.ts 5
-numbers src/model/objects/legend.ts 1
 numbers src/model/objects/style.ts 6

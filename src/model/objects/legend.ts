@@ -122,7 +122,7 @@ export function checkLegend(d: Diagram, index: number): OpError[] {
           index,
           field,
           found: id,
-          facts: { near: closest(id, typeNames(d), 3) },
+          facts: { near: closest(id, typeNames(d)) },
         });
       }
       if (sort === "weight") {
@@ -212,8 +212,10 @@ export function withWords(
   );
 }
 
+/** The attribute names the legend block takes in the file: one per list. */
 export const LEGEND_ATTRS = Object.values(LEGEND_LISTS);
 
+/** The legend's file block, or none when it names nothing. */
 export function writeLegend(d: Diagram): string[] {
   if (d.legend === undefined || Object.keys(d.legend).length === 0) return [];
   // A type or a style is a reference; a weight or a mark, the text that names it. Each list keeps the agent's order.
@@ -243,24 +245,43 @@ export function readLegend(r: Read): Record<string, unknown> | OpError[] | undef
     const key = LEGEND_LISTS[sort];
     const lines = legend.attrs.get(key);
     if (!Array.isArray(lines)) continue;
-    const keyPart = sort === "type" || sort === "style" ? "@(\\S+)" : '("(?:[^"\\\\]|\\\\.)*")';
-    const entry = new RegExp(`^${keyPart} ("(?:[^"\\\\]|\\\\.)*")$`);
-    const items: { id: string; text: string }[] = [];
-    for (const [k, line] of lines.entries()) {
-      const m = entry.exec(line);
-      const at = (legend.at.get(key) ?? legend.line) + 1 + k;
-      if (m === null) return [bad(r.text, at)];
-      try {
-        const id =
-          sort === "type" || sort === "style" ? (m[1] as string) : JSON.parse(m[1] as string);
-        items.push({ id, text: JSON.parse(m[2] as string) as string });
-      } catch {
-        return [bad(r.text, at)];
-      }
-    }
+    const items = readList(r, sort, lines, legend.at.get(key) ?? legend.line);
+    if (!Array.isArray(items)) return [items];
     o[key] = items;
   }
   return o;
+}
+
+/** A quoted string as the file writes it, escapes included. */
+const QUOTED = '("(?:[^"\\\\]|\\\\.)*")';
+
+/**
+ * The entries of one list, whose first line follows the file line `start`, or the refusal
+ * of the first line that is no entry. A type or a style is named by its reference, a weight
+ * or a mark by a quoted string.
+ */
+function readList(
+  r: Read,
+  sort: LegendSort,
+  lines: string[],
+  start: number,
+): LegendWords[] | OpError {
+  const byRef = sort === "type" || sort === "style";
+  const entry = new RegExp(`^${byRef ? "@(\\S+)" : QUOTED} ${QUOTED}$`);
+  const items: LegendWords[] = [];
+  for (const [k, line] of lines.entries()) {
+    const m = entry.exec(line);
+    const at = start + 1 + k;
+    if (m === null) return bad(r.text, at);
+    try {
+      const id = byRef ? (m[1] as string) : JSON.parse(m[1] as string);
+      items.push({ id, text: JSON.parse(m[2] as string) as string });
+    } catch (e) {
+      if (!(e instanceof SyntaxError)) throw e;
+      return bad(r.text, at);
+    }
+  }
+  return items;
 }
 
 /** A place among a legend's entries, which are named by their addresses. */
