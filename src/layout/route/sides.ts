@@ -5,37 +5,112 @@ import { sidePitch } from "../side.ts";
 import { nearestFree, spreadOf } from "./assign.ts";
 import { inSpans } from "./gaps.ts";
 import { direct, mayEnter, mayExit, sideways, statedFirst } from "./traits.ts";
-import { EPS, type Plan, type Side, TRACK_MIN } from "./types.ts";
+import {
+  addRun,
+  type Beside,
+  besideOf,
+  corridorOf,
+  corridorTurn,
+  type GapRuns,
+  nearEnd,
+  neighbourSides,
+  runFits,
+  runsAcross,
+  type Turning,
+  trackCrossed,
+} from "./turns.ts";
+import { EPS, GRID, type Plan, type Side, TRACK_MIN } from "./types.ts";
+
+/** The open space beside a node's left or right side, a corridor's pad clear of it and of its neighbour. */
+const besideSide = (layers: PLayer[], n: PNode, side: Side) =>
+  besideOf(layers, n, { side, pad: ROUTE.corridorPad });
 
 // Pass 2a': side exits ------------------------------------------------------
 
-/**
- * Whether an edge other than pl runs across x in gutter g, judged from where the
- * placement puts its ends and gaps. A side exit or side entry runs down the whole
- * gutter at x, so such an edge would cross it.
- */
-function runsAcross(plans: Plan[], pl: Plan, g: number, x: number): boolean {
-  return plans.some((o) => {
-    if (o === pl || o.turn !== undefined || o.turnIn !== undefined) return false;
-    const j = o.gutters.indexOf(g);
-    if (j < 0) return false;
-    const a = o.ideal[j] ?? x;
-    const b = o.ideal[j + 1] ?? x;
-    return Math.min(a, b) < x - EPS && Math.max(a, b) > x + EPS;
-  });
+/** The side of its source a side exit leaves by: the one that faces the target or the corridor, or a stated side away. */
+function exitSide(pl: Plan, corridor: number | undefined): Turning | undefined {
+  const { u, v } = pl;
+  let left = corridor !== undefined ? corridor < u.x : v.x + v.w <= u.x;
+  let right = corridor !== undefined ? corridor > u.x + u.w : v.x >= u.x + u.w;
+  const out = pl.edge.out;
+  const away = sideways(out) && corridor === undefined && !(out === "left" ? left : right);
+  if (away) {
+    left = out === "left";
+    right = !left;
+  }
+  if (!left && !right) return undefined;
+  return { side: left ? "left" : "right", away };
+}
+
+/** What every side exit is chosen against. */
+interface ExitContext {
+  plans: Plan[];
+  layers: PLayer[];
+  forbidTop: Map<number, [number, number][]>;
+  taken: Set<string>;
+  gapRuns: GapRuns;
+}
+
+/** May pl leave by a side at all: an edge between layers of its own, left open by the agent? */
+function mayLeaveBySide(pl: Plan, noSideExit: Set<string>): boolean {
+  if (pl.kind !== "down" && pl.kind !== "up") return false;
+  if (pl.bundle !== undefined || pl.fanIn !== undefined) return false;
+  return !noSideExit.has(pl.edge.id) && mayExit(pl);
+}
+
+/** Where a side exit's turn into the target's centre stands, past the band labels above the lower of the two layers. */
+function intoTarget(pl: Plan, at: Beside, ctx: ExitContext): number | undefined {
+  const { u, v } = pl;
+  const plo = Math.max(at.lo, v.x + portInset(v.w));
+  const phi = Math.min(at.hi, v.x + v.w - portInset(v.w));
+  if (phi < plo) return undefined;
+  const spans = ctx.forbidTop.get(Math.max(u.layer, v.layer)) ?? [];
+  const x = nearestFree(centreX(v), plo, phi, spans);
+  if (x < plo - EPS || x > phi + EPS || inSpans(x, spans)) return undefined;
+  return x;
 }
 
 /**
- * The runs of side turns along the middle of a layer, by gap (`${row}:${k}`). A gap may hold
- * several, so long as their runs keep apart: then no two run along one line, and no
- * turn's vertical part crosses another's run.
+ * The x a side exit turns at: the corridor's track, where it lies in the open beside the
+ * source and an edge that goes up passes the labels at the top of the source's layer; for a
+ * stated side away, the near end of the open space; else into the target's centre.
  */
-type GapRuns = Map<string, [number, number][]>;
-function runFits(runs: GapRuns, gap: string, a: number, b: number): boolean {
-  return (runs.get(gap) ?? []).every(([lo, hi]) => b + TRACK_MIN <= lo || a - TRACK_MIN >= hi);
+function exitX(pl: Plan, turning: Turning, at: Beside, ctx: ExitContext): number | undefined {
+  const corridor = pl.between.length > 0 ? pl.gapX[0] : undefined;
+  if (corridor !== undefined) {
+    const labels = pl.kind === "up" ? (ctx.forbidTop.get(pl.u.layer) ?? []) : [];
+    return corridorTurn(corridor, at, labels);
+  }
+  if (turning.away) return nearEnd(at, turning.side);
+  return intoTarget(pl, at, ctx);
 }
-function addRun(runs: GapRuns, gap: string, a: number, b: number): void {
-  runs.set(gap, [...(runs.get(gap) ?? []), [Math.min(a, b), Math.max(a, b)]]);
+
+/** The side pl may leave its source by: undefined when it may leave by none. */
+function exitTurning(pl: Plan, ctx: ExitContext): Turning | undefined {
+  const corridor = corridorOf(pl, 0);
+  if (corridor === null) return undefined;
+  const turning = exitSide(pl, corridor);
+  if (turning === undefined || ctx.taken.has(`${pl.u.id}:${turning.side}`)) return undefined;
+  if (pl.edge.out !== undefined && pl.edge.out !== turning.side) return undefined;
+  return turning;
+}
+
+/** The side exit pl may take, and where it turns: undefined when it may take none. */
+function sideExitOf(
+  pl: Plan,
+  ctx: ExitContext,
+): { turning: Turning; at: Beside; x: number } | undefined {
+  const { u } = pl;
+  const turning = exitTurning(pl, ctx);
+  if (turning === undefined) return undefined;
+  const at = besideSide(ctx.layers, u, turning.side);
+  const x = exitX(pl, turning, at, ctx);
+  if (x === undefined) return undefined;
+  // No edge runs up or down through the source's layer between it and the turn.
+  if (!runFits(ctx.gapRuns, at.gap, Math.min(x, at.edge), Math.max(x, at.edge))) return undefined;
+  if (trackCrossed(ctx.plans, u.layer, at, x)) return undefined;
+  if (runsAcross(ctx.plans, pl, pl.gutters[0] ?? u.layer, x)) return undefined;
+  return { turning, at, x };
 }
 
 /**
@@ -56,84 +131,221 @@ export function chooseSideExits(
   forbidTop: Map<number, [number, number][]>,
   noSideExit: Set<string>,
 ): void {
-  const taken = new Set<string>();
-  for (const pl of plans) {
-    if (pl.kind !== "neighbour") continue;
-    taken.add(`${pl.u.id}:${pl.srcSide}`);
-    taken.add(`${pl.v.id}:${pl.dstSide}`);
-  }
-  const pad = ROUTE.corridorPad;
-  const gapRuns: GapRuns = new Map();
+  const ctx: ExitContext = {
+    plans,
+    layers,
+    forbidTop,
+    taken: neighbourSides(plans),
+    gapRuns: new Map(),
+  };
   for (const pl of statedFirst(plans)) {
-    const { u, v } = pl;
-    if (pl.kind !== "down" && pl.kind !== "up") continue;
-    if (pl.bundle !== undefined || pl.fanIn !== undefined) continue;
-    if (noSideExit.has(pl.edge.id)) continue;
-    if (!mayExit(pl)) continue;
-    // An edge that skips layers turns into its corridor at its first gap track; any
-    // other turns above or below its target.
-    const corridor = pl.between.length > 0 ? pl.gapX[0] : undefined;
-    if (pl.between.length > 0 && corridor === undefined) continue;
-    let left = corridor !== undefined ? corridor < u.x : v.x + v.w <= u.x;
-    let right = corridor !== undefined ? corridor > u.x + u.w : v.x >= u.x + u.w;
-    const out = pl.edge.out;
-    const away = sideways(out) && corridor === undefined && !(out === "left" ? left : right);
-    if (away) {
-      left = out === "left";
-      right = !left;
-    }
-    if (!left && !right) continue;
-    const side: Side = left ? "left" : "right";
-    if (taken.has(`${u.id}:${side}`)) continue;
-    if (pl.edge.out !== undefined && pl.edge.out !== side) continue;
-    const layerNodes = layers[u.layer]?.nodes ?? [];
-    const k = layerNodes.indexOf(u);
-    const next = layerNodes[left ? k - 1 : k + 1];
-    const lo = left
-      ? next === undefined
-        ? Number.NEGATIVE_INFINITY
-        : next.x + next.w + pad
-      : u.x + u.w + pad;
-    const hi = left ? u.x - pad : next === undefined ? Number.POSITIVE_INFINITY : next.x - pad;
-    let x: number;
-    if (corridor !== undefined) {
-      // The corridor's track must lie in the open beside the source, and an edge that
-      // goes up passes the labels at the top of the source's layer.
-      if (corridor < lo - EPS || corridor > hi + EPS) continue;
-      if (pl.kind === "up" && inSpans(corridor, forbidTop.get(u.layer) ?? [])) continue;
-      x = corridor;
-    } else if (away) {
-      if (hi < lo) continue;
-      x = left ? hi : lo;
-    } else {
-      const plo = Math.max(lo, v.x + portInset(v.w));
-      const phi = Math.min(hi, v.x + v.w - portInset(v.w));
-      if (phi < plo) continue;
-      // The vertical part passes the band labels above the lower of the two layers.
-      const spans = forbidTop.get(Math.max(u.layer, v.layer)) ?? [];
-      x = nearestFree(centreX(v), plo, phi, spans);
-      if (x < plo - EPS || x > phi + EPS || inSpans(x, spans)) continue;
-    }
-    // No edge runs up or down through the source's layer between it and the turn.
-    const gk = left ? k : k + 1;
-    const edge = left ? u.x : u.x + u.w;
-    if (!runFits(gapRuns, `${u.layer}:${gk}`, Math.min(x, edge), Math.max(x, edge))) continue;
-    const a = Math.min(x, edge) - TRACK_MIN;
-    const b = Math.max(x, edge) + TRACK_MIN;
-    const crossed = plans.some((o) =>
-      o.gaps.some((g, j) => {
-        const gx = o.gapX[j];
-        return g.layer === u.layer && g.k === gk && gx !== undefined && gx > a && gx < b;
-      }),
-    );
-    if (crossed) continue;
-    if (runsAcross(plans, pl, pl.gutters[0] ?? u.layer, x)) continue;
-    pl.srcSide = side;
-    pl.turn = x;
-    if (away) pl.away = true;
-    taken.add(`${u.id}:${side}`);
-    addRun(gapRuns, `${u.layer}:${gk}`, x, edge);
+    if (!mayLeaveBySide(pl, noSideExit)) continue;
+    const exit = sideExitOf(pl, ctx);
+    if (exit === undefined) continue;
+    pl.srcSide = exit.turning.side;
+    pl.turn = exit.x;
+    if (exit.turning.away) pl.away = true;
+    ctx.taken.add(`${pl.u.id}:${exit.turning.side}`);
+    addRun(ctx.gapRuns, exit.at.gap, exit.x, exit.at.edge);
   }
+}
+
+/** The side of its target a side entry arrives by: the one that faces the source or the corridor, or a stated side away. */
+function entrySide(pl: Plan, corridor: number | undefined): Turning | undefined {
+  const { u, v } = pl;
+  let left = corridor !== undefined ? corridor > v.x + v.w : u.x >= v.x + v.w;
+  let right = corridor !== undefined ? corridor < v.x : u.x + u.w <= v.x;
+  const into = pl.edge.in;
+  const away = sideways(into) && corridor === undefined && !(into === "right" ? left : right);
+  if (away) {
+    left = into === "right";
+    right = !left;
+  }
+  if (!left && !right) return undefined;
+  // The side of the target that faces the source.
+  return { side: left ? "right" : "left", away };
+}
+
+/** A side entry's run along the middle of a layer, and the target side it enters. */
+interface EntryRun {
+  side: string;
+  lo: number;
+  hi: number;
+}
+
+/** What every side entry is chosen against, and what the entries chosen so far hold. */
+interface EntryContext {
+  plans: Plan[];
+  layers: PLayer[];
+  forbidTop: Map<number, [number, number][]>;
+  taken: Set<string>;
+  /** The runs of the side exits, by gap. */
+  gapRuns: GapRuns;
+  /** Entries by target side; entries into one side run at heights of their own. */
+  entering: Map<string, Plan[]>;
+  /** The runs of the entries by gap, which other sides' turns keep apart from. */
+  entryRuns: Map<string, EntryRun[]>;
+  /** Ports that must sit where a turn is, by node side: they keep the side's spread apart. */
+  fixed: Map<string, number[]>;
+}
+
+/** A side entry pl may take: its side, its target side's key, the open space beside it and the entries it already holds. */
+interface Entry {
+  turning: Turning;
+  key: string;
+  at: Beside;
+  already: Plan[];
+}
+
+/** May pl enter by a side at all: an edge between two nodes of its own, in layers of its own, left open by the agent? */
+function mayEnterBySide(pl: Plan, noSideExit: Set<string>): boolean {
+  if (pl.turnIn !== undefined || !mayEnter(pl)) return false;
+  if (pl.kind !== "down" && pl.kind !== "up") return false;
+  if (pl.bundle !== undefined) return false;
+  // An edge between neighbouring layers turns once: by a side exit or a side entry.
+  if (pl.between.length === 0 && pl.turn !== undefined) return false;
+  // Only between two nodes: a container end is cut at the container's node (specs/decisions, "Edges that end at containers").
+  return pl.edge.from === pl.u.id && pl.edge.to === pl.v.id && !noSideExit.has(pl.edge.id);
+}
+
+/** Does a turn at x keep clear of the gap's other runs and of the other entries into its side? */
+function entryFits(entry: Entry, x: number, ctx: EntryContext): boolean {
+  const a = Math.min(x, entry.at.edge);
+  const b = Math.max(x, entry.at.edge);
+  return (
+    runFits(ctx.gapRuns, entry.at.gap, a, b) &&
+    (ctx.entryRuns.get(entry.at.gap) ?? []).every(
+      (r) => r.side === entry.key || b + TRACK_MIN <= r.lo || a - TRACK_MIN >= r.hi,
+    ) &&
+    entry.already.every((o) => Math.abs((o.turnIn ?? 0) - x) >= TRACK_MIN - EPS)
+  );
+}
+
+/** The pitch the ports of a node side keep: the port pitch, or wider where its ends spread. */
+function pitchOn(plans: Plan[], n: PNode, side: Side): number {
+  const ends = plans.filter(
+    (o) => (o.u === n && o.srcSide === side) || (o.v === n && o.dstSide === side),
+  ).length;
+  return Math.max(ROUTE.portPitch, spreadOf(n, ends));
+}
+
+/**
+ * Where a side entry that comes from its source's top or bottom turns: below the source's
+ * centre, or moved toward the target until it keeps clear of the other turns' runs and of
+ * the ports a turn fixed on the source's side. A port on the source's top keeps clear of
+ * band labels there, and the edge into a lower layer passes the band labels above it.
+ */
+function searchedX(pl: Plan, entry: Entry, ctx: EntryContext): number | undefined {
+  const { u, v } = pl;
+  const plo = Math.max(entry.at.lo, u.x + portInset(u.w));
+  const phi = Math.min(entry.at.hi, u.x + u.w - portInset(u.w));
+  if (phi < plo) return undefined;
+  const spans = ctx.forbidTop.get(pl.kind === "up" ? u.layer : v.layer) ?? [];
+  const ports = ctx.fixed.get(`${u.id}:${pl.srcSide}`) ?? [];
+  const pitch = pitchOn(ctx.plans, u, pl.srcSide);
+  const clear = (c: number) =>
+    !inSpans(c, spans) &&
+    entryFits(entry, c, ctx) &&
+    ports.every((p) => Math.abs(p - c) >= pitch - EPS);
+  const outside = (c: number) => c < plo - EPS || c > phi + EPS;
+  let x = nearestFree(centreX(u), plo, phi, spans);
+  const dir = entry.at.edge > x ? GRID : -GRID;
+  while (!outside(x) && !clear(x)) x += dir;
+  return outside(x) ? undefined : x;
+}
+
+/**
+ * The x a side entry turns at: the corridor's track, where it lies in the open beside the
+ * target and an edge that comes down passes the labels at the top of the target's layer;
+ * for a stated side away, the near end of the open space; else searched for.
+ */
+function entryX(pl: Plan, entry: Entry, ctx: EntryContext): number | undefined {
+  const corridor = pl.between.length > 0 ? pl.gapX[pl.gapX.length - 1] : undefined;
+  if (corridor !== undefined) {
+    const labels = pl.kind === "down" ? (ctx.forbidTop.get(pl.v.layer) ?? []) : [];
+    return corridorTurn(corridor, entry.at, labels);
+  }
+  if (entry.turning.away) return nearEnd(entry.at, entry.turning.side);
+  return searchedX(pl, entry, ctx);
+}
+
+/** The side of its target pl may enter by, before where it turns is known. */
+function entryOf(pl: Plan, ctx: EntryContext): Entry | undefined {
+  const { v } = pl;
+  const corridor = corridorOf(pl, pl.gapX.length - 1);
+  if (corridor === null) return undefined;
+  const turning = entrySide(pl, corridor);
+  if (turning === undefined) return undefined;
+  const key = `${v.id}:${turning.side}`;
+  if (ctx.taken.has(key)) return undefined;
+  if (pl.edge.in !== undefined && pl.edge.in !== turning.side) return undefined;
+  const already = ctx.entering.get(key) ?? [];
+  if (already.length > 0 && sidePitch(already.length + 1, v.h) === undefined) return undefined;
+  return { turning, key, at: besideSide(ctx.layers, v, turning.side), already };
+}
+
+/** The side entry pl may take, and where it turns: undefined when it may take none. */
+function sideEntryOf(pl: Plan, ctx: EntryContext): { entry: Entry; x: number } | undefined {
+  const entry = entryOf(pl, ctx);
+  if (entry === undefined) return undefined;
+  const x = entryX(pl, entry, ctx);
+  if (x === undefined || !entryFits(entry, x, ctx)) return undefined;
+  // No edge runs up or down through the target's layer between it and the turn.
+  if (trackCrossed(ctx.plans, pl.v.layer, entry.at, x)) return undefined;
+  if (runsAcross(ctx.plans, pl, pl.gutters[pl.gutters.length - 1] ?? pl.v.layer, x))
+    return undefined;
+  return { entry, x };
+}
+
+/** pl enters by its side entry at x, and leaves the fan-in it would have joined. */
+function enter(pl: Plan, chosen: { entry: Entry; x: number }, ctx: EntryContext): void {
+  const { entry, x } = chosen;
+  const fan = pl.fanIn;
+  if (fan !== undefined) {
+    fan.members = fan.members.filter((m) => m !== pl);
+    if (fan.members.length < ROUTE.bundleMin) for (const m of fan.members) m.fanIn = undefined;
+    pl.fanIn = undefined;
+  }
+  pl.dstSide = entry.turning.side;
+  pl.turnIn = x;
+  if (entry.turning.away) pl.away = true;
+  ctx.entering.set(entry.key, [...entry.already, pl]);
+  const run = { side: entry.key, lo: Math.min(x, entry.at.edge), hi: Math.max(x, entry.at.edge) };
+  ctx.entryRuns.set(entry.at.gap, [...(ctx.entryRuns.get(entry.at.gap) ?? []), run]);
+  if (direct(pl)) fix(ctx.fixed, `${pl.u.id}:${pl.srcSide}`, x);
+}
+
+/** Adds a port that must sit at x to a node side. */
+function fix(fixed: Map<string, number[]>, k: string, x: number): void {
+  fixed.set(k, [...(fixed.get(k) ?? []), x]);
+}
+
+/** What side entries start from: the sides the side exits and the edges to neighbours took, and the exits' runs and ports. */
+function entryContext(
+  plans: Plan[],
+  layers: PLayer[],
+  forbidTop: Map<number, [number, number][]>,
+): EntryContext {
+  const ctx: EntryContext = {
+    plans,
+    layers,
+    forbidTop,
+    taken: neighbourSides(plans),
+    gapRuns: new Map(),
+    entering: new Map(),
+    entryRuns: new Map(),
+    fixed: new Map(),
+  };
+  for (const pl of plans) {
+    if (pl.turn === undefined) continue;
+    ctx.taken.add(`${pl.u.id}:${pl.srcSide}`);
+    const at = besideSide(layers, pl.u, pl.srcSide);
+    addRun(ctx.gapRuns, at.gap, pl.turn, at.edge);
+  }
+  for (const pl of plans) {
+    if (pl.turn !== undefined && direct(pl)) fix(ctx.fixed, `${pl.v.id}:${pl.dstSide}`, pl.turn);
+  }
+  return ctx;
 }
 
 /**
@@ -156,152 +368,16 @@ export function chooseSideEntries(
   forbidTop: Map<number, [number, number][]>,
   noSideExit: Set<string>,
 ): void {
-  const taken = new Set<string>();
-  const gapRuns: GapRuns = new Map();
-  // Entries by target side, and their runs by gap: entries into one side run at heights
-  // of their own, so only the runs of other sides' turns must keep apart from them.
-  const entering = new Map<string, Plan[]>();
-  const entryRuns = new Map<string, { side: string; lo: number; hi: number }[]>();
-  const gapOf = (n: PNode, side: Side) => {
-    const layerNodes = layers[n.layer]?.nodes ?? [];
-    const k = layerNodes.indexOf(n);
-    return `${n.layer}:${side === "left" ? k : k + 1}`;
-  };
-  for (const pl of plans) {
-    if (pl.kind === "neighbour") {
-      taken.add(`${pl.u.id}:${pl.srcSide}`);
-      taken.add(`${pl.v.id}:${pl.dstSide}`);
-    }
-    if (pl.turn !== undefined) {
-      taken.add(`${pl.u.id}:${pl.srcSide}`);
-      addRun(
-        gapRuns,
-        gapOf(pl.u, pl.srcSide),
-        pl.turn,
-        pl.srcSide === "left" ? pl.u.x : pl.u.x + pl.u.w,
-      );
-    }
-  }
-  // Ports that must sit where a turn is, by node side: they keep the side's spread apart.
-  const fixed = new Map<string, number[]>();
-  const fix = (n: PNode, side: Side, x: number) => {
-    const k = `${n.id}:${side}`;
-    fixed.set(k, [...(fixed.get(k) ?? []), x]);
-  };
-  for (const pl of plans) {
-    if (pl.turn !== undefined && direct(pl)) fix(pl.v, pl.dstSide, pl.turn);
-  }
-  const endsOn = (n: PNode, side: Side) =>
-    plans.filter((o) => (o.u === n && o.srcSide === side) || (o.v === n && o.dstSide === side))
-      .length;
-  const pad = ROUTE.corridorPad;
+  const ctx = entryContext(plans, layers, forbidTop);
   // An edge's run across the gutter can stop another's turn until that edge enters by a
   // side too, so the pass repeats while it adds an entry.
   for (let added = true; added; ) {
     added = false;
     for (const pl of statedFirst(plans)) {
-      const { u, v } = pl;
-      if (pl.turnIn !== undefined || !mayEnter(pl)) continue;
-      if (pl.kind !== "down" && pl.kind !== "up") continue;
-      if (pl.bundle !== undefined) continue;
-      // An edge between neighbouring layers turns once: by a side exit or a side entry.
-      if (pl.between.length === 0 && pl.turn !== undefined) continue;
-      // Only between two nodes: a container end is cut at the container's node (specs/decisions, "Edges that end at containers").
-      if (pl.edge.from !== u.id || pl.edge.to !== v.id || noSideExit.has(pl.edge.id)) continue;
-      // An edge that skips layers turns out of its corridor at its last gap track.
-      const corridor = pl.between.length > 0 ? pl.gapX[pl.gapX.length - 1] : undefined;
-      if (pl.between.length > 0 && corridor === undefined) continue;
-      let left = corridor !== undefined ? corridor > v.x + v.w : u.x >= v.x + v.w;
-      let right = corridor !== undefined ? corridor < v.x : u.x + u.w <= v.x;
-      const into = pl.edge.in;
-      const away = sideways(into) && corridor === undefined && !(into === "right" ? left : right);
-      if (away) {
-        left = into === "right";
-        right = !left;
-      }
-      if (!left && !right) continue;
-      // The side of the target that faces the source.
-      const side: Side = left ? "right" : "left";
-      const sideKey = `${v.id}:${side}`;
-      if (taken.has(sideKey)) continue;
-      if (pl.edge.in !== undefined && pl.edge.in !== side) continue;
-      const already = entering.get(sideKey) ?? [];
-      if (already.length > 0 && sidePitch(already.length + 1, v.h) === undefined) continue;
-      const gap = gapOf(v, side);
-      const layerNodes = layers[v.layer]?.nodes ?? [];
-      const k = layerNodes.indexOf(v);
-      const next = layerNodes[side === "right" ? k + 1 : k - 1];
-      const lo =
-        side === "right" ? v.x + v.w + pad : next === undefined ? -Infinity : next.x + next.w + pad;
-      const hi = side === "right" ? (next === undefined ? Infinity : next.x - pad) : v.x - pad;
-      // No edge runs up or down through the target's layer between it and the turn.
-      const gk = side === "right" ? k + 1 : k;
-      const edge = side === "right" ? v.x + v.w : v.x;
-      const fits = (x: number) => {
-        const a = Math.min(x, edge);
-        const b = Math.max(x, edge);
-        return (
-          runFits(gapRuns, gap, a, b) &&
-          (entryRuns.get(gap) ?? []).every(
-            (r) => r.side === sideKey || b + TRACK_MIN <= r.lo || a - TRACK_MIN >= r.hi,
-          ) &&
-          already.every((o) => Math.abs((o.turnIn ?? 0) - x) >= TRACK_MIN - EPS)
-        );
-      };
-      let x: number;
-      if (corridor !== undefined) {
-        // The corridor's track must lie in the open beside the target, and an edge that
-        // comes down passes the labels at the top of the target's layer.
-        if (corridor < lo - EPS || corridor > hi + EPS) continue;
-        if (pl.kind === "down" && inSpans(corridor, forbidTop.get(v.layer) ?? [])) continue;
-        x = corridor;
-      } else if (away) {
-        if (hi < lo) continue;
-        x = side === "right" ? lo : hi;
-      } else {
-        const plo = Math.max(lo, u.x + portInset(u.w));
-        const phi = Math.min(hi, u.x + u.w - portInset(u.w));
-        if (phi < plo) continue;
-        // A port on the source's top keeps clear of band labels there, and the edge into
-        // a lower layer passes the band labels above it.
-        const spans = forbidTop.get(pl.kind === "up" ? u.layer : v.layer) ?? [];
-        // A turn beside another turn's run in the gap, or by another turn's port on the
-        // source's side, moves toward its target until it keeps clear of both.
-        const ports = fixed.get(`${u.id}:${pl.srcSide}`) ?? [];
-        const pitch = Math.max(ROUTE.portPitch, spreadOf(u, endsOn(u, pl.srcSide)));
-        const clear = (c: number) =>
-          !inSpans(c, spans) && fits(c) && ports.every((p) => Math.abs(p - c) >= pitch - EPS);
-        x = nearestFree(centreX(u), plo, phi, spans);
-        const dir = edge > x ? 4 : -4;
-        while (x >= plo - EPS && x <= phi + EPS && !clear(x)) x += dir;
-        if (x < plo - EPS || x > phi + EPS) continue;
-      }
-      if (!fits(x)) continue;
-      const a = Math.min(x, edge) - TRACK_MIN;
-      const b = Math.max(x, edge) + TRACK_MIN;
-      const crossed = plans.some((o) =>
-        o.gaps.some((g, j) => {
-          const gx = o.gapX[j];
-          return g.layer === v.layer && g.k === gk && gx !== undefined && gx > a && gx < b;
-        }),
-      );
-      if (crossed) continue;
-      if (runsAcross(plans, pl, pl.gutters[pl.gutters.length - 1] ?? v.layer, x)) continue;
-      const fan = pl.fanIn;
-      if (fan !== undefined) {
-        fan.members = fan.members.filter((m) => m !== pl);
-        if (fan.members.length < ROUTE.bundleMin) for (const m of fan.members) m.fanIn = undefined;
-        pl.fanIn = undefined;
-      }
-      pl.dstSide = side;
-      pl.turnIn = x;
-      if (away) pl.away = true;
-      entering.set(sideKey, [...already, pl]);
-      entryRuns.set(gap, [
-        ...(entryRuns.get(gap) ?? []),
-        { side: sideKey, lo: Math.min(x, edge), hi: Math.max(x, edge) },
-      ]);
-      if (direct(pl)) fix(u, pl.srcSide, x);
+      if (!mayEnterBySide(pl, noSideExit)) continue;
+      const chosen = sideEntryOf(pl, ctx);
+      if (chosen === undefined) continue;
+      enter(pl, chosen, ctx);
       added = true;
     }
   }

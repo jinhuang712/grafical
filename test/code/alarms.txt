@@ -14,7 +14,6 @@ function src/layout/compute/scene.ts 235
 function src/layout/gutter.ts 214
 function src/layout/place.ts 467
 function src/layout/place.ts 238
-function src/layout/route/sides.ts 133
 function src/layout/seat/badge.ts 126
 function src/layout/seat/badge.ts 108
 function src/layout/seat/legend.ts 147
@@ -34,7 +33,6 @@ numbers src/layout/gutter.ts 11
 numbers src/layout/place.ts 5
 numbers src/layout/route/assemble.ts 4
 numbers src/layout/route/gaps.ts 4
-numbers src/layout/route/sides.ts 2
 numbers src/layout/seat/badge.ts 3
 numbers src/layout/seat/note.ts 14
 numbers src/layout/seat/text.ts 3
