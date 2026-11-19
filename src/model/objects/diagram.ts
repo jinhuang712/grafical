@@ -168,12 +168,23 @@ export function build(p: Parsed): Diagram {
     edges: p.edges.map(buildEdge),
   };
   copyAttributes(DIAGRAM_FIELDS, p, d);
+  buildLooks(p, d);
+  buildPlaces(p, d);
+  return d;
+}
+
+/** Puts in the diagram what its objects look like: its types, its styles and its legend, each when it has any. */
+function buildLooks(p: Parsed, d: Diagram): void {
   if (p.types.length > 0) d.types = p.types.map(buildType);
   if (p.styles.length > 0) d.styles = p.styles.map(buildStyle);
   if (p.legend !== undefined) {
     const legend = buildLegend(p.legend);
     if (legend !== undefined) d.legend = legend;
   }
+}
+
+/** Puts in the diagram its groups, placed nodes, lanes, columns, walls, notes and texts, each when it has any. */
+function buildPlaces(p: Parsed, d: Diagram): void {
   if (p.groups.length > 0) d.groups = p.groups.map(buildGroup);
   if (p.nodes.length > 0) d.nodes = p.nodes.map(buildNode);
   if (p.lanes.length > 0) d.lanes = p.lanes.map(buildLane);
@@ -181,7 +192,6 @@ export function build(p: Parsed): Diagram {
   if (p.walls.length > 0) d.walls = p.walls.map(buildWall);
   if (p.notes.length > 0) d.notes = p.notes.map(buildNote);
   if (p.texts.length > 0) d.texts = p.texts.map(buildText);
-  return d;
 }
 
 /** The stylesheet the diagram names must be one that exists. */
