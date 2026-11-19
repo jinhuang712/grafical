@@ -17,6 +17,7 @@ import type { DiagramText } from "../model/objects/index.ts";
 import { record } from "../records.ts";
 import type { Point, Rect, Scene, SceneEdge, SceneText } from "../scene.ts";
 import { themeOf } from "../theme/themes.ts";
+import { rectsOf } from "./boxes.ts";
 import { type Composition, composition, type Gutter, gutterOf } from "./composition.ts";
 import { barsOf, bentEdges, countsOf, passedAmongNodes } from "./counts.ts";
 import type {
@@ -36,7 +37,6 @@ import {
   bundlesOf,
   crossedBy,
   gapOf,
-  rectsOf,
   routeLength,
   runsThrough,
   type Span,

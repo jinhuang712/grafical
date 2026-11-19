@@ -1,6 +1,5 @@
-// What the drawing's facts are read from in a scene: the box of each element an edge can end at, the span of each
-// layer, the bundles and crossings of the edges, the sides, gaps and lengths of routes, the sides edges meet and the
-// ports they share. Pure.
+// What the drawing's facts are read from in a scene: the span of each layer, the bundles and crossings of the edges,
+// the sides, gaps and lengths of routes, the sides edges meet and the ports they share. Pure.
 
 import type { Point, Rect, Scene, SceneEdge, SceneNode } from "../scene.ts";
 import { type DrawnEdge, SIDES, type Side } from "./drawn.ts";
@@ -29,16 +28,6 @@ export function gapOf(a: Rect, b: Rect): number {
   const dx = Math.max(0, Math.max(a.x, b.x) - Math.min(a.x + a.w, b.x + b.w));
   const dy = Math.max(0, Math.max(a.y, b.y) - Math.min(a.y + a.h, b.y + b.h));
   return dx + dy;
-}
-
-/** Every element an edge can end at, with the node it is drawn in: nodes, groups, bands and lanes. */
-export function rectsOf(scene: Scene): Map<string, Rect> {
-  const rects = new Map<string, Rect>();
-  for (const n of scene.nodes) rects.set(n.id, n.rect);
-  for (const g of scene.groups ?? []) rects.set(g.id, g.rect);
-  for (const b of scene.bands ?? []) rects.set(b.id, b.rect);
-  for (const l of scene.lanes ?? []) rects.set(l.id, l.rect);
-  return rects;
 }
 
 /** The span of each layer's nodes, and of each bar: a bar holds no node, and an edge that runs over it passes its layer. */

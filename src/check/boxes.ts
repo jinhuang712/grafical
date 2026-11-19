@@ -225,3 +225,13 @@ export function crossingTargets(scene: Scene): OwnedText[] {
     ...legendLabels(scene).map((x) => ({ id: x.id, is: "legend", text: x.text })),
   ];
 }
+
+/** Every element an edge can end at, with the node it is drawn in: nodes, groups, bands and lanes. */
+export function rectsOf(scene: Scene): Map<string, Rect> {
+  const rects = new Map<string, Rect>();
+  for (const n of scene.nodes) rects.set(n.id, n.rect);
+  for (const g of scene.groups ?? []) rects.set(g.id, g.rect);
+  for (const b of scene.bands ?? []) rects.set(b.id, b.rect);
+  for (const l of scene.lanes ?? []) rects.set(l.id, l.rect);
+  return rects;
+}
