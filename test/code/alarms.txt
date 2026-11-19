@@ -3,7 +3,6 @@ file src/cli/problems.ts 517
 file src/layout/gutter.ts 621
 file src/layout/place.ts 772
 file src/model/apply/node.ts 662
-function src/cli/view.ts 114
 function src/layout/compose.ts 102
 function src/layout/compute/across.ts 242
 function src/layout/compute/bars.ts 108
@@ -27,7 +26,6 @@ function src/model/diff/context.ts 197
 function src/model/issues.ts 103
 numbers src/cli/guides.ts 1
 numbers src/cli/marks.ts 11
-numbers src/cli/view.ts 16
 numbers src/layout/compose.ts 17
 numbers src/layout/compute/across.ts 3
 numbers src/layout/compute/edges.ts 2
