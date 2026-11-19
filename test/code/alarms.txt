@@ -48,7 +48,6 @@ numbers src/layout/compute/measure.ts 1
 numbers src/layout/compute/scene.ts 5
 numbers src/layout/ends.ts 5
 numbers src/layout/grid/index.ts 4
-numbers src/layout/grid/shared.ts 5
 numbers src/layout/grid/solve.ts 2
 numbers src/layout/gutter.ts 11
 numbers src/layout/place.ts 5
