@@ -2,13 +2,8 @@ import { describe, expect, it } from "vitest";
 import { check } from "../../src/check/index.ts";
 import { layout } from "../../src/layout/index.ts";
 import { fits } from "../../src/layout/size.ts";
-import {
-  applyOps,
-  type Diagram,
-  type OpOf,
-  readDiagram,
-  writeDiagram,
-} from "../../src/model/index.ts";
+import { applyOps } from "../../src/model/apply/index.ts";
+import { type Diagram, type OpOf, readDiagram, writeDiagram } from "../../src/model/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { BOX } from "../../src/theme/geometry.ts";
 import { ok } from "../fixtures/apply.ts";

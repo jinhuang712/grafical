@@ -6,7 +6,8 @@ import { parse } from "yaml";
 import { CODES, DESCRIPTIONS } from "../../src/cli/codes.ts";
 import { defectBlock, errorBlock, NEXT, nextOf } from "../../src/cli/problems.ts";
 import { surfaceName } from "../../src/cli/surface.ts";
-import { applyOps, type Diagram, type Op, validateDiagram } from "../../src/model/index.ts";
+import { applyOps } from "../../src/model/apply/index.ts";
+import { type Diagram, type Op, validateDiagram } from "../../src/model/index.ts";
 import { commandOrder } from "./commands.ts";
 
 /** Every list of commands NEXT holds, with the code and variant it is for. */

@@ -4,8 +4,9 @@ import { describe, expect, it } from "vitest";
 import { check } from "../../src/check/index.ts";
 import type { OpError } from "../../src/errors.ts";
 import { layout } from "../../src/layout/index.ts";
+import { applyOps } from "../../src/model/apply/index.ts";
 import { diffDiagrams } from "../../src/model/diff/index.ts";
-import { applyOps, type Diagram, type Op, parseOp, writeDiagram } from "../../src/model/index.ts";
+import { type Diagram, type Op, parseOp, writeDiagram } from "../../src/model/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { fail } from "../fixtures/apply.ts";
 

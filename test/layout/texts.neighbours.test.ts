@@ -4,7 +4,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { drawing, drawingText, warningsOf } from "../../src/check/drawing.ts";
 import { check } from "../../src/check/index.ts";
 import { layout, layoutFramed } from "../../src/layout/index.ts";
-import { applyOps } from "../../src/model/index.ts";
+import { applyOps } from "../../src/model/apply/index.ts";
 import { renderSvg } from "../../src/render/svg.ts";
 import type { Rect, Scene } from "../../src/scene.ts";
 import { THEMES } from "../../src/theme/themes.ts";

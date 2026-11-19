@@ -1,12 +1,7 @@
 import { describe, expect, it } from "vitest";
+import { applyOps } from "../../src/model/apply/index.ts";
 import { diffDiagrams } from "../../src/model/diff/index.ts";
-import {
-  applyOps,
-  type Diagram,
-  type Op,
-  readDiagram,
-  writeDiagram,
-} from "../../src/model/index.ts";
+import { type Diagram, type Op, readDiagram, writeDiagram } from "../../src/model/index.ts";
 
 const HASH = "a".repeat(64);
 

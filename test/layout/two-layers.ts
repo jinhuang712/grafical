@@ -1,6 +1,7 @@
 // A diagram of two layers, a and b, built by operations: what the tests of an edge's label and sides share.
 
-import { applyOps, type Diagram, type Op } from "../../src/model/index.ts";
+import { applyOps } from "../../src/model/apply/index.ts";
+import type { Diagram, Op } from "../../src/model/index.ts";
 
 /** The operation that sets node `id` in `layer`, labelled by its id, with the fields in `more`. */
 export const node = (id: string, layer: string, more: object = {}): Op =>

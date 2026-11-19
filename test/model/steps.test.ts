@@ -6,14 +6,9 @@ import { showDiagram } from "../../src/cli/show.ts";
 import type { OpError } from "../../src/errors.ts";
 import { buildGrid } from "../../src/layout/grid/index.ts";
 import { layout, placeSteps } from "../../src/layout/index.ts";
+import { applyOps } from "../../src/model/apply/index.ts";
 import { diffDiagrams } from "../../src/model/diff/index.ts";
-import {
-  applyOps,
-  type Diagram,
-  type Op,
-  readDiagram,
-  writeDiagram,
-} from "../../src/model/index.ts";
+import { type Diagram, type Op, readDiagram, writeDiagram } from "../../src/model/index.ts";
 import { createStubMeasurer } from "../../src/text/stub.ts";
 import { fail, ok } from "../fixtures/apply.ts";
 import { e, n, twoRows } from "../fixtures/build.ts";

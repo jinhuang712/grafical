@@ -3,10 +3,10 @@
 import { describe, expect, it } from "vitest";
 import type { OpError } from "../../src/errors.ts";
 import { layout } from "../../src/layout/index.ts";
+import { applyOps } from "../../src/model/apply/index.ts";
 import { diffDiagrams } from "../../src/model/diff/index.ts";
 import { writeGrafical } from "../../src/model/file/index.ts";
 import {
-  applyOps,
   type Diagram,
   type Op,
   parseOp,

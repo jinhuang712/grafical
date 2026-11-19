@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
+import { applyOps } from "../../src/model/apply/index.ts";
 import { diffDiagrams } from "../../src/model/diff/index.ts";
-import { applyOps, type Diagram, type Op } from "../../src/model/index.ts";
+import type { Diagram, Op } from "../../src/model/index.ts";
 import { writeDiagram } from "../../src/model/io.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { catalogSyncGrouped, nested } from "../fixtures/diagrams.ts";

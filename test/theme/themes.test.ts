@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import { PAGES } from "../../src/cli/help.ts";
 import type { OpError } from "../../src/errors.ts";
 import { layout } from "../../src/layout/index.ts";
-import { applyOps, type Diagram, readDiagram, writeDiagram } from "../../src/model/index.ts";
+import { applyOps } from "../../src/model/apply/index.ts";
+import { type Diagram, readDiagram, writeDiagram } from "../../src/model/index.ts";
 import { renderSvg } from "../../src/render/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import {

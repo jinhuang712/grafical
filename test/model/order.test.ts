@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { Op } from "../../src/model/index.ts";
-import { applyOps, type Diagram } from "../../src/model/index.ts";
+import { applyOps } from "../../src/model/apply/index.ts";
+import type { Diagram, Op } from "../../src/model/index.ts";
 
 const empty: Diagram = { grafical: 1, title: "T", layers: [], edges: [] };
 

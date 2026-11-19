@@ -4,7 +4,8 @@ import { describe, expect, it } from "vitest";
 import { drawing } from "../../src/check/drawing.ts";
 import { check } from "../../src/check/index.ts";
 import { layout } from "../../src/layout/index.ts";
-import { applyOps, type Diagram, readDiagram, writeDiagram } from "../../src/model/index.ts";
+import { applyOps } from "../../src/model/apply/index.ts";
+import { type Diagram, readDiagram, writeDiagram } from "../../src/model/index.ts";
 import { fromYaml, m, node } from "./bands.shared.ts";
 
 describe('a layer with a look (specs/decisions, "Layers unseen, groups as systems")', () => {

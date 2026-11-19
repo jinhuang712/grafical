@@ -4,10 +4,10 @@ import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
 import { check } from "../../src/check/index.ts";
 import { layout } from "../../src/layout/index.ts";
+import { applyOps } from "../../src/model/apply/index.ts";
 import { diffDiagrams } from "../../src/model/diff/index.ts";
 import { writeGrafical } from "../../src/model/file/index.ts";
 import {
-  applyOps,
   type Diagram,
   type GroupTitle,
   type Op,

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { check } from "../../src/check/index.ts";
 import type { OpError } from "../../src/errors.ts";
 import { layout } from "../../src/layout/index.ts";
+import { applyOps } from "../../src/model/apply/index.ts";
 import {
   type Diagram,
   type Op,

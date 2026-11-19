@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { layout } from "../../src/layout/index.ts";
-import { applyOps, type Diagram, type Op } from "../../src/model/index.ts";
+import { applyOps } from "../../src/model/apply/index.ts";
+import type { Diagram, Op } from "../../src/model/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 
 const m = await createMeasurer();
