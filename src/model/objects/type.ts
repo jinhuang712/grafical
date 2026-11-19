@@ -118,14 +118,17 @@ export function typesOf(d: Pick<Diagram, "types">, o: { type?: string; kind?: st
   return out;
 }
 
+/** The attribute names a type block takes in the file. */
 export const TYPE_ATTRS = ["base", ...attributeNames(TYPE_FIELDS)];
 
+/** The type blocks of the file, in the diagram's order of types. */
 export function writeTypes(d: Diagram): string[] {
   return (d.types ?? []).map((s) =>
     block("type", s.id, [["base", ref(s.base)], ...writeAttributes(TYPE_FIELDS, s)]),
   );
 }
 
+/** The types of a file, as raw objects for the schema to check. */
 export function readTypes(r: Read): Record<string, unknown>[] {
   return r.types.map((b) => {
     const o: Record<string, unknown> = { id: b.id };

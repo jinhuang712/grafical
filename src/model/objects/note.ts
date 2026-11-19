@@ -104,8 +104,10 @@ export function pruneNotes(d: Diagram, gone: ReadonlySet<string>): string[] {
   return removed;
 }
 
+/** The attribute names a note block takes in the file. */
 export const NOTE_ATTRS = ["on", "text", ...attributeNames(NOTE_FIELDS)];
 
+/** The note blocks of the file, numbered in the diagram's order of notes. */
 export function writeNotes(d: Diagram): string[] {
   return (d.notes ?? []).map((n, i) =>
     block("note", `note-${i + 1}`, [
@@ -116,6 +118,7 @@ export function writeNotes(d: Diagram): string[] {
   );
 }
 
+/** The notes of a file, as raw objects for the schema to check. */
 export function readNotes(r: Read): Record<string, unknown>[] {
   return r.of("note").map((b) => {
     const o: Record<string, unknown> = {};
