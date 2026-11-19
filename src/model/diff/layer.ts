@@ -1,44 +1,65 @@
+import type { Layer } from "../objects/layer.ts";
+import type { Op } from "../ops.ts";
 import type { Ctx } from "./context.ts";
 import { ownFlags, str, styleFlag } from "./shared.ts";
 
+/** Where a new layer goes: after the layer before it, else before the first layer there is, else anywhere. */
+function newLayerPlace(prev: string | undefined, order: readonly string[]): Record<string, string> {
+  if (prev !== undefined) return { after: prev };
+  if (order.length > 0) return { before: order[0] as string };
+  return {};
+}
+
+/** The command that makes a new layer, with its label, styles, own look and place. */
+function layerMade(l: Layer, prev: string | undefined, order: readonly string[]): Op {
+  return {
+    op: "layer.set",
+    ids: [l.id],
+    ...(l.label === undefined ? {} : { label: l.label }),
+    ...styleFlag(l.style),
+    ...ownFlags("layer", undefined, l),
+    ...newLayerPlace(prev, order),
+  };
+}
+
+/** The command that moves a layer after the one before it, or first. */
+function layerMoved(id: string, prev: string | undefined): Op {
+  return prev === undefined
+    ? { op: "layer.move", ids: [id], first: true }
+    : { op: "layer.move", ids: [id], after: prev };
+}
+
+/** Notes the lane a new layer sits in: the one of the layers above and below it, when they share one. */
+function newLayerLane(cx: Ctx, id: string, prev: string | undefined): void {
+  const { order, laneOfLayer } = cx;
+  const at = prev === undefined ? 0 : order.indexOf(prev) + 1;
+  const above = laneOfLayer.get(order[at - 1] ?? "");
+  laneOfLayer.set(
+    id,
+    above !== undefined && above === laneOfLayer.get(order[at] ?? "") ? above : undefined,
+  );
+}
+
+/** Moves the layers out of step and makes the new ones, in their new order (step 4). */
 export function layersMove(cx: Ctx): void {
-  const { a, ops, order, laneOfLayer, aLayerIds, stay } = cx;
+  const { a, ops, order, aLayerIds, stay } = cx;
   a.layers.forEach((l, k) => {
     const prev = aLayerIds[k - 1];
     const known = order.includes(l.id);
     if (known && stay.has(l.id)) return;
     if (known) {
       order.splice(order.indexOf(l.id), 1);
-      ops.push(
-        prev === undefined
-          ? { op: "layer.move", ids: [l.id], first: true }
-          : { op: "layer.move", ids: [l.id], after: prev },
-      );
+      ops.push(layerMoved(l.id, prev));
     } else {
-      ops.push({
-        op: "layer.set",
-        ids: [l.id],
-        ...(l.label === undefined ? {} : { label: l.label }),
-        ...styleFlag(l.style),
-        ...ownFlags("layer", undefined, l),
-        ...(prev !== undefined
-          ? { after: prev }
-          : order.length > 0
-            ? { before: order[0] as string }
-            : {}),
-      });
-      const at = prev === undefined ? 0 : order.indexOf(prev) + 1;
-      const above = laneOfLayer.get(order[at - 1] ?? "");
-      laneOfLayer.set(
-        l.id,
-        above !== undefined && above === laneOfLayer.get(order[at] ?? "") ? above : undefined,
-      );
+      ops.push(layerMade(l, prev, order));
+      newLayerLane(cx, l.id, prev);
     }
     const at = prev === undefined ? 0 : order.indexOf(prev) + 1;
     order.splice(at, 0, l.id);
   });
 }
 
+/** Says what changed of the label and look of each layer. */
 export function layersSay(cx: Ctx): void {
   const { b, a, ops } = cx;
   for (const l of a.layers) {
@@ -51,6 +72,7 @@ export function layersSay(cx: Ctx): void {
   }
 }
 
+/** Removes the layers that go, now empty (step 6). */
 export function layersGo(cx: Ctx): void {
   const { b, ops, aLayerIds } = cx;
   // 6. Layers that go, now empty.

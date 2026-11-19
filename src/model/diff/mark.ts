@@ -14,13 +14,13 @@ function markSet(id: string, now: Mark, before: Mark | undefined): Op {
     if (given[f] !== undefined) style[f] = given[f] as string;
     else if (was[f] !== undefined) style[f] = RESET;
   }
-  const what =
-    typeof now === "string"
-      ? { text: now }
-      : "file" in now
-        ? { file: now.file, sha256: now.sha256 }
-        : { text: now.text };
-  return { op: "mark.set", ids: [id], ...what, ...style };
+  return { op: "mark.set", ids: [id], ...markWhat(now), ...style };
+}
+/** What a mark shows, as `mark --set` takes it: its text, or its picture's file and checksum. */
+function markWhat(now: Mark): Record<string, string> {
+  if (typeof now === "string") return { text: now };
+  if ("file" in now) return { file: now.file, sha256: now.sha256 };
+  return { text: now.text };
 }
 /** The commands for the marks of one node that differ from those it had. */
 export function marksOf(ops: Op[], id: string, n: DiagramNode, was: DiagramNode | undefined): void {
