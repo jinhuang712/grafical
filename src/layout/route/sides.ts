@@ -2,8 +2,8 @@ import { ROUTE } from "../../theme/geometry.ts";
 import { portInset } from "../../theme/shapes/index.ts";
 import { centreX, type PLayer, type PNode } from "../place.ts";
 import { sidePitch } from "../side.ts";
-import { nearestFree, spreadOf } from "./assign.ts";
-import { inSpans } from "./gaps.ts";
+import { spreadOf } from "./assign.ts";
+import { inSpans, nearestFree } from "./spans.ts";
 import { direct, mayEnter, mayExit, sideways, statedFirst } from "./traits.ts";
 import {
   addRun,

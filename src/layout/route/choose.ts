@@ -1,8 +1,9 @@
 import { GROUP, ROUTE } from "../../theme/geometry.ts";
 import { portInset } from "../../theme/shapes/index.ts";
 import { centreX, type PNode } from "../place.ts";
-import { capacity, freeParts, gapKey } from "./gaps.ts";
-import { trackKey } from "./tracks.ts";
+import { capacity } from "./gaps.ts";
+import { gapKey, trackKey } from "./keys.ts";
+import { freeParts } from "./spans.ts";
 import { type Box, CLEAR, CROSS, EPS, type Gap, JOG, type Plan, type RouteExtra } from "./types.ts";
 import { clamp, dist, step } from "./util.ts";
 

@@ -1,5 +1,5 @@
 import type { PLayer, PNode } from "../place.ts";
-import { inSpans } from "./gaps.ts";
+import { inSpans } from "./spans.ts";
 import { EPS, type Plan, type Side, TRACK_MIN } from "./types.ts";
 
 // What side exits and side entries share -----------------------------------

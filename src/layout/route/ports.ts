@@ -2,7 +2,7 @@ import { ROUTE } from "../../theme/geometry.ts";
 import { centreX, type PNode } from "../place.ts";
 import { assignPorts } from "./assign.ts";
 import { margins } from "./choose.ts";
-import { inSpans } from "./gaps.ts";
+import { inSpans } from "./spans.ts";
 import { direct } from "./traits.ts";
 import { type Box, CLEAR, EPS, type Plan, type Side, TRACK_MIN } from "./types.ts";
 import { PORT_EDGE } from "./util.ts";

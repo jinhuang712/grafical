@@ -1,27 +1,12 @@
 import { ROUTE } from "../../theme/geometry.ts";
 import { evenly, onGrid } from "./arrange.ts";
 import { margins } from "./choose.ts";
-import { gapKey, inSpans } from "./gaps.ts";
+import { gapKey, trunkKey } from "./keys.ts";
+import { inSpans } from "./spans.ts";
 import { type Box, CLEAR, EPS, type Gap, type Plan, STRAIGHT, TRACK_MIN } from "./types.ts";
 import { clamp, cmp } from "./util.ts";
 
-/** The track a path takes through the last of `gaps`: shared by bundle members with the same way so far. */
-export function trackKey(pl: Plan, gaps: Gap[]): string {
-  if (pl.bundle === undefined) return pl.edge.id;
-  return `${pl.bundle.id}|${gaps.map(gapKey).join(",")}`;
-}
-
 // Pass 2a: gap tracks -------------------------------------------------------
-
-/**
- * The members of one bundle that have passed the same gaps before gutter j share the
- * run in gutter j, and the trunk through the next gap they share.
- */
-export function trunkKey(pl: Plan, j: number): string | undefined {
-  if (pl.bundle === undefined) return undefined;
-  const passed = pl.gaps.slice(0, j).map(gapKey);
-  return `${pl.bundle.id}|${passed.join(",")}`;
-}
 
 interface Track {
   gap: Gap;

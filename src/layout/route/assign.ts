@@ -2,24 +2,13 @@ import { ROUTE } from "../../theme/geometry.ts";
 import { portInset } from "../../theme/shapes/index.ts";
 import { centreX, type PNode } from "../place.ts";
 import { evenly, onGrid, type Wants } from "./arrange.ts";
-import { inSpans } from "./gaps.ts";
 import { allowedBy, type End, type Mark, type Seat, seatSlots, slotsOf } from "./slots.ts";
+import { nearestFree } from "./spans.ts";
 import { direct } from "./traits.ts";
-import { CLEAR, EPS, GRID, type Plan, type Side, STRAIGHT, TRACK_MIN } from "./types.ts";
+import { CLEAR, GRID, type Plan, type Side, STRAIGHT, TRACK_MIN } from "./types.ts";
 import { clamp, cmp, PORT_EDGE, snap, step } from "./util.ts";
 
 // Pass 2b: ports ------------------------------------------------------------
-
-/** The point on the grid nearest x, inside [lo, hi] and outside the spans; x if there is none. */
-export function nearestFree(x: number, lo: number, hi: number, spans: [number, number][]): number {
-  const start = snap(clamp(x, lo, hi));
-  for (let d = 0; d <= hi - lo + GRID; d += GRID) {
-    for (const c of d === 0 ? [start] : [start - d, start + d]) {
-      if (c >= lo - EPS && c <= hi + EPS && !inSpans(c, spans)) return c;
-    }
-  }
-  return start;
-}
 
 /** A self-loop's ends sit this many port pitches either side of its node's centre: wide enough that it reads as a loop. */
 const LOOP_PITCHES = 1.5;

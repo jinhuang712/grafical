@@ -1,6 +1,7 @@
 import { ROUTE } from "../../theme/geometry.ts";
 import { routeGutter } from "../gutter.ts";
 import type { PLayer } from "../place.ts";
+import { inSpans } from "./spans.ts";
 import { EPS, type Gap, GRID, type Plan, type RouteExtra, TRACK_MIN, type Visit } from "./types.ts";
 import { buildVisits } from "./visits.ts";
 
@@ -101,28 +102,6 @@ export function gapsOf(l: PLayer, extra: RouteExtra): Gap[] {
   return gaps;
 }
 
-/** Is x inside one of the spans? */
-export function inSpans(x: number, spans: [number, number][]): boolean {
-  return spans.some(([a, b]) => x > a - EPS && x < b + EPS);
-}
-
-/** The parts of [lo, hi] outside the spans, in order. */
-export function freeParts(lo: number, hi: number, spans: [number, number][]): [number, number][] {
-  let parts: [number, number][] = [[lo, hi]];
-  for (const [a, b] of spans) {
-    const next: [number, number][] = [];
-    for (const [p, q] of parts) {
-      if (b <= p || a >= q) next.push([p, q]);
-      else {
-        if (a > p) next.push([p, a]);
-        if (b < q) next.push([b, q]);
-      }
-    }
-    parts = next;
-  }
-  return parts;
-}
-
 /** How many vertical tracks a gap holds. Outer gaps are open, so they hold any number. */
 export function capacity(gap: Gap): number {
   if (!Number.isFinite(gap.lo) || !Number.isFinite(gap.hi)) return Number.POSITIVE_INFINITY;
@@ -137,6 +116,3 @@ export function capacity(gap: Gap): number {
   }
   return n;
 }
-
-/** The key of a gap: its layer and the node it lies left of. */
-export const gapKey = (g: Gap) => `${g.layer}:${g.k}`;
