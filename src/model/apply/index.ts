@@ -31,7 +31,8 @@ import { laneSet, moveLanes, removeLane } from "./lane.ts";
 import { layerSet, moveLayer, removeLayer, splitLayer } from "./layer.ts";
 import { moveLegend, setLegend } from "./legend.ts";
 import { markRemove, markSet } from "./mark.ts";
-import { mergeNodes, nodeMove, nodeSet, removeNode } from "./node.ts";
+import { mergeNodes } from "./merge.ts";
+import { nodeMove, nodeSet, removeNode } from "./node.ts";
 import { noteSet, removeNote } from "./note.ts";
 import { type Place, placeOf } from "./place.ts";
 import { type ApplyResult, missingField, type Run, type State, touch } from "./shared.ts";
@@ -113,62 +114,75 @@ const RUNS: { [N in Op["op"]]: Run<N> } = {
   "style.remove": styleRemove,
 };
 
+/** Runs one operation on the state, or returns why it is refused. */
 export function run(s: State, op: Op, i: number): OpError[] {
   return (RUNS[op.op] as Run<Op["op"]>)(s, op as never, i);
 }
 
+/** An alignment that cannot hold with the order of its layers is an operation error (specs/decisions, "Layout computed again on every change"). */
+function alignmentErrors(s: State, index: number): OpError[] {
+  return layoutModule.validateAlignments(s.d).map((p) => ({
+    code: p.code,
+    index,
+    field: "align",
+    found: p.found,
+    facts: p.facts,
+  }));
+}
+
+/**
+ * A group the engine cannot draw without a non-member inside is an operation error (specs/decisions, "Layers unseen,
+ * groups as systems"). A layer between members that holds none is boxed over, its nodes beside the box. No field of an
+ * operation is at fault, so the facts name what is there.
+ */
+function groupErrors(s: State, index: number): OpError[] {
+  return layoutModule
+    .validateGroups(s.d)
+    .map((p) => ({ code: p.code, index, found: "", facts: p.facts }));
+}
+
+/**
+ * A node placed by steps whose cell another fact keeps is an operation error (specs/decisions, "Steps from another
+ * node"). Of two nodes in each other's way, the error names the one the operation moved.
+ */
+function stepPlaceErrors(s: State, index: number): OpError[] {
+  return layoutModule.validateSteps(s.d).map((p) => {
+    const other = typeof p.facts.node === "string" ? p.facts.node : undefined;
+    const swap =
+      p.code === "step-blocked" &&
+      other !== undefined &&
+      !s.changed.includes(p.found) &&
+      s.changed.includes(other);
+    if (!swap) return { code: p.code, index, field: "from", found: p.found, facts: p.facts };
+    return {
+      code: p.code,
+      index,
+      field: "from",
+      found: other,
+      facts: { ...p.facts, node: p.found },
+    };
+  });
+}
+
+/**
+ * What is found in the diagram an operation makes, by checks that run in this order: each stops the rest, and its
+ * errors say which it was (`stage`, its place here counted from 1), so that a diagram one check refuses is known to
+ * pass those before it.
+ */
+const WHOLE_CHECKS: readonly ((s: State, index: number) => OpError[])[] = [
+  (s, index) => checkIntegrity(s.d, index),
+  alignmentErrors,
+  groupErrors,
+  stepPlaceErrors,
+];
+
 /** The checks of the whole diagram the operation made, in turn; the diagram again when it passes them. */
 function checked(d: Diagram, changed: string[], index: number): ApplyResult {
   const s: State = { d, changed };
-  // What follows is found in the diagram the operation makes, by checks that run in turn: each stops the rest, and
-  // its errors say which it was (`stage`), so that a diagram one check refuses is known to pass those before it.
-  const whole = (errors: OpError[], stage: number): ApplyResult => ({
-    errors: errors.map((e) => ({ ...e, whole: true, stage })),
-  });
-  const broken = checkIntegrity(s.d, index);
-  if (broken.length > 0) return whole(broken, 1);
-  // An alignment that cannot hold with the order of its layers is an operation error (specs/decisions, "Layout computed again on every change").
-  const problems = layoutModule.validateAlignments(s.d);
-  if (problems.length > 0) {
-    return whole(
-      problems.map((p) => ({
-        code: p.code,
-        index,
-        field: "align",
-        found: p.found,
-        facts: p.facts,
-      })),
-      2,
-    );
-  }
-  // A group the engine cannot draw without a non-member inside is an operation error (specs/decisions, "Layers unseen, groups as systems").
-  // A layer between members that holds none is boxed over, its nodes beside the box. No field of an operation is at
-  // fault, so the facts name what is there.
-  const groupProblems = layoutModule.validateGroups(s.d);
-  if (groupProblems.length > 0) {
-    return whole(
-      groupProblems.map((p) => ({ code: p.code, index, found: "", facts: p.facts })),
-      3,
-    );
-  }
-  // A node placed by steps whose cell another fact keeps is an operation error (specs/decisions, "Steps from another node").
-  const stepProblems = layoutModule.validateSteps(s.d);
-  if (stepProblems.length > 0) {
-    return whole(
-      stepProblems.map((p) => {
-        // Two nodes in each other's way: the error names the one the operation moved.
-        const other = typeof p.facts.node === "string" ? p.facts.node : undefined;
-        const swap =
-          p.code === "step-blocked" &&
-          other !== undefined &&
-          !s.changed.includes(p.found) &&
-          s.changed.includes(other);
-        const found = swap ? (other as string) : p.found;
-        const facts = swap ? { ...p.facts, node: p.found } : p.facts;
-        return { code: p.code, index, field: "from", found, facts };
-      }),
-      4,
-    );
+  for (const [k, check] of WHOLE_CHECKS.entries()) {
+    const errors = check(s, index);
+    if (errors.length > 0)
+      return { errors: errors.map((e) => ({ ...e, whole: true, stage: k + 1 })) };
   }
   if (s.d.groups !== undefined && s.d.groups.length === 0) delete s.d.groups;
   if (s.d.lanes !== undefined && s.d.lanes.length === 0) delete s.d.lanes;
