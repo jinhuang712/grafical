@@ -112,7 +112,7 @@ function nodeTies(s: State, op: OpOf<"node.set">, at: Named, i: number): OpError
 function nodeGroup(s: State, op: OpOf<"node.set">, at: Named, i: number): OpError[] {
   if (op.group === undefined) return [];
   const group = orNone(op.group);
-  if (group !== undefined) return joinGroup(s, group, [at.id], i, "group", "id");
+  if (group !== undefined) return joinGroup(s, group, [at.id], i, "group");
   if (at.prev?.group !== undefined) leaveGroup(s, [at.id]);
   return [];
 }

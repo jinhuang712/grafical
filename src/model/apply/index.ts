@@ -87,7 +87,7 @@ const RUNS: { [N in Op["op"]]: Run<N> } = {
   "group.move": moveGroups,
   "group.copy": copyGroup,
   "group.remove": (s, op, i) =>
-    each((x, id, k) => removeGroup(x, id, op.out === true, k))(s, op, i),
+    each((x, id, k) => removeGroup(x, id, { out: op.out === true }, k))(s, op, i),
   "lane.set": laneSet,
   "lane.move": moveLanes,
   "lane.remove": each(removeLane),

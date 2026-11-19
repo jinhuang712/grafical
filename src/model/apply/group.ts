@@ -17,7 +17,16 @@ import type { OpOf } from "../ops.ts";
 import { findNode, missingNodes, unknownGroup, unknownType } from "./find.ts";
 import { follow } from "./like.ts";
 import { blockAt, onePlace } from "./place.ts";
-import { dupError, missingField, orNone, type Run, type State, touch } from "./shared.ts";
+import {
+  dupError,
+  firstRefusal,
+  missingField,
+  optional,
+  orNone,
+  type Run,
+  type State,
+  touch,
+} from "./shared.ts";
 import { ownOf, styleOf } from "./style.ts";
 
 // --- Groups (specs/decisions, "Every layered diagram type") ---
@@ -72,17 +81,21 @@ function nestError(
   };
 }
 
+/** Whether the diagram has the group `id`. */
 const isGroup = (d: Diagram, id: string) => (d.groups ?? []).some((x) => x.id === id);
 
-export function addGroup(
-  s: State,
-  id: string,
-  label: string,
-  sublabel: string | undefined,
-  parent: string | undefined,
-  i: number,
-): OpError[] {
+/** A new group's facts: its id, its words and the group it sits in. */
+interface NewGroup {
+  id: string;
+  label: string;
+  sublabel: string | undefined;
+  parent: string | undefined;
+}
+
+/** Adds a group, inside another when it names one, or returns why it cannot be added. */
+function addGroup(s: State, n: NewGroup, i: number): OpError[] {
   const d = s.d;
+  const { id, parent } = n;
   const errors: OpError[] = [];
   const dup = dupError(d, id, i);
   if (dup) errors.push(dup);
@@ -90,31 +103,33 @@ export function addGroup(
   if (errors.length > 0) return errors;
   const deep = parent === undefined ? undefined : nestError(d, id, parent, i, "in");
   if (deep) return [deep];
-  const group: Group = { id, label };
-  if (sublabel !== undefined) group.sublabel = sublabel;
+  const group: Group = { id, label: n.label };
+  if (n.sublabel !== undefined) group.sublabel = n.sublabel;
   if (parent !== undefined) group.in = parent;
   d.groups = [...(d.groups ?? []), group];
   touch(s, id);
   return [];
 }
 
-/** Nodes, and groups that move inside this one with everything in them, join a group. */
+/**
+ * Nodes, and groups that move inside this one with everything in them, join a group. `field` names the operation's
+ * field that gave the group; the members always come from `id`.
+ */
 export function joinGroup(
   s: State,
   group: string,
   members: readonly string[],
   i: number,
-  groupField: string,
-  memberField: string,
+  field: string,
 ): OpError[] {
   const d = s.d;
   const g = d.groups?.find((x) => x.id === group);
-  if (!g) return [unknownGroup(d, group, i, groupField)];
+  if (!g) return [unknownGroup(d, group, i, field)];
   const errors = missingNodes(
     d,
     members.filter((id) => !isGroup(d, id)),
     i,
-    memberField,
+    "id",
   );
   if (errors.length > 0) return errors;
   for (const id of members) {
@@ -122,7 +137,7 @@ export function joinGroup(
       setGroup(s, [id], g.id);
       continue;
     }
-    const wrong = nestError(d, id, g.id, i, memberField);
+    const wrong = nestError(d, id, g.id, i, "id");
     if (wrong) return [wrong];
     setParent(s, id, g.id);
   }
@@ -137,13 +152,16 @@ export function leaveGroup(s: State, members: readonly string[]) {
   }
 }
 
-export function removeGroup(s: State, id: string, out: boolean, i: number): OpError[] {
+/**
+ * Removes a group and the edges that end at it. Its nodes and inner groups move into the group around it, or out of
+ * every group with `out`.
+ */
+export function removeGroup(s: State, id: string, how: { out: boolean }, i: number): OpError[] {
   const d = s.d;
   const groups = d.groups ?? [];
   const g = groups.find((x) => x.id === id);
   if (!g) return [unknownGroup(d, id, i, "id")];
-  // Its nodes and inner groups move into the group around it, or out of every group.
-  const into = out ? undefined : g.in;
+  const into = how.out ? undefined : g.in;
   const members = everyNode(d)
     .filter((n) => n.group === g.id)
     .map((n) => n.id);
@@ -186,65 +204,60 @@ function groupType(s: State, g: Group, id: string, raw: string, i: number): OpEr
   return [];
 }
 
+/** Sets the facts of each group `group --set` names, and adds the ones that do not exist yet. */
 export const groupSet: Run<"group.set"> = (s, op, i) => {
-  const d = s.d;
   for (const id of op.ids) {
-    const g = d.groups?.find((x) => x.id === id);
-    if (g === undefined) {
-      if (op.label === undefined) return [missingField("label", i)];
-      const errors = addGroup(
-        s,
-        id,
-        op.label,
-        op.sublabel === undefined ? undefined : orNone(op.sublabel),
-        op.in === undefined ? undefined : orNone(op.in),
-        i,
-      );
-      if (errors.length > 0) return errors;
-    } else {
-      if (op.label !== undefined) {
-        g.label = op.label;
-        touch(s, id);
-      }
-      if (op.sublabel !== undefined) {
-        if (op.sublabel === RESET) delete g.sublabel;
-        else g.sublabel = op.sublabel;
-        touch(s, id);
-      }
-      if (op.in !== undefined) {
-        const parent = orNone(op.in);
-        if (parent === undefined) {
-          if (g.in !== undefined) leaveGroup(s, [id]);
-        } else if (parent !== g.in) {
-          const errors = joinGroup(s, parent, [id], i, "in", "id");
-          if (errors.length > 0) return errors;
-        }
-      }
-    }
-    const group = d.groups?.find((x) => x.id === id) as Group;
-    if (op.type !== undefined) {
-      const errors = groupType(s, group, id, op.type, i);
-      if (errors.length > 0) return errors;
-    }
-    if (op.style !== undefined) {
-      const errors = styleOf(s, group, id, op.style, i);
-      if (errors.length > 0) return errors;
-    }
-    ownOf(s, "group", group, id, op);
-    if (op.like !== undefined) {
-      const errors = follow(
-        s,
-        id,
-        op.like,
-        d.groups ?? [],
-        (x) => unknownGroup(d, x, i, "like"),
-        i,
-      );
-      if (errors.length > 0) return errors;
-    }
+    const g = s.d.groups?.find((x) => x.id === id);
+    const errors = firstRefusal([
+      () => (g === undefined ? createGroup(s, op, id, i) : groupFacts(s, op, g, i)),
+      () => groupLooks(s, op, id, i),
+    ]);
+    if (errors.length > 0) return errors;
   }
   return [];
 };
+
+/** Adds the group `group --set` names, which needs its label. */
+function createGroup(s: State, op: OpOf<"group.set">, id: string, i: number): OpError[] {
+  if (op.label === undefined) return [missingField("label", i)];
+  const n = { id, label: op.label, sublabel: optional(op.sublabel), parent: optional(op.in) };
+  return addGroup(s, n, i);
+}
+
+/** The facts `group --set` changes on a group that exists: its words and the group it sits in. */
+function groupFacts(s: State, op: OpOf<"group.set">, g: Group, i: number): OpError[] {
+  if (op.label !== undefined) {
+    g.label = op.label;
+    touch(s, g.id);
+  }
+  if (op.sublabel !== undefined) {
+    if (op.sublabel === RESET) delete g.sublabel;
+    else g.sublabel = op.sublabel;
+    touch(s, g.id);
+  }
+  if (op.in === undefined) return [];
+  const parent = orNone(op.in);
+  if (parent === undefined) {
+    if (g.in !== undefined) leaveGroup(s, [g.id]);
+    return [];
+  }
+  return parent === g.in ? [] : joinGroup(s, parent, [g.id], i, "in");
+}
+
+/** The type, style, own attributes and look to follow that `group --set` gives a group. */
+function groupLooks(s: State, op: OpOf<"group.set">, id: string, i: number): OpError[] {
+  const d = s.d;
+  const group = d.groups?.find((x) => x.id === id) as Group;
+  return firstRefusal([
+    () => (op.type === undefined ? [] : groupType(s, group, id, op.type, i)),
+    () => (op.style === undefined ? [] : styleOf(s, group, id, op.style, i)),
+    () => {
+      ownOf(s, "group", group, id, op);
+      if (op.like === undefined) return [];
+      return follow(s, id, op.like, d.groups ?? [], (x) => unknownGroup(d, x, i, "like"), i);
+    },
+  ]);
+}
 
 /**
  * Puts groups, each with its inner groups, as one block in the order given: before or after another group, or first or
@@ -256,37 +269,60 @@ export function moveGroups(s: State, op: OpOf<"group.move">, i: number): OpError
   const groups = d.groups ?? [];
   const placeErrors = onePlace(op, i);
   if (placeErrors.length > 0) return placeErrors;
-  for (const id of op.ids) {
-    if (!groups.some((g) => g.id === id)) return [unknownGroup(d, id, i, "id")];
-  }
-  const ref = op.before ?? op.after;
-  const field = op.before !== undefined ? "before" : "after";
-  if (ref !== undefined && !groups.some((g) => g.id === ref))
-    return [unknownGroup(d, ref, i, field)];
-  const spans = (id: string) => (l: Layer) => l.nodes.some((n) => inGroup(d, n, id));
-  // A group's borders are its own and its inner groups' (specs/decisions, "Every layered diagram type"), so a group
-  // cannot go beside itself or a group around or inside it, and no group of one move holds another.
-  for (const [k, id] of op.ids.entries()) {
-    const held = op.ids.find((x, m) => m !== k && (x === id || groupChain(d, id).includes(x)));
-    if (held !== undefined) {
-      return [{ code: "bad-reference", index: i, field: "id", found: held, facts: { group: id } }];
-    }
-    if (ref === undefined) continue;
-    if (groupChain(d, id).includes(ref) || groupChain(d, ref).includes(id)) {
-      return [{ code: "bad-reference", index: i, field, found: ref, facts: { group: id } }];
-    }
-    if (!d.layers.some((l) => spans(id)(l) && spans(ref)(l))) {
-      return [{ code: "no-shared-layer", index: i, field, found: ref, facts: { group: id } }];
-    }
-  }
+  const refused = unknownMoved(d, op, i) ?? wrongBeside(d, op, i);
+  if (refused !== undefined) return [refused];
   // First and last are among what lies in the same group: the group around the moved ones, or the whole layer.
   const around = groups.find((g) => g.id === op.ids[0])?.in;
   const stray = op.ids.find((id) => groups.find((g) => g.id === id)?.in !== around);
+  const ref = op.before ?? op.after;
   if (ref === undefined && stray !== undefined) {
     return [
       { code: "bad-reference", index: i, field: "id", found: stray, facts: { group: stray } },
     ];
   }
+  placeBlocks(s, op, around);
+  return [];
+}
+
+/** The refusal of a moved group, or of the group it goes before or after, that the diagram does not hold. */
+function unknownMoved(d: Diagram, op: OpOf<"group.move">, i: number): OpError | undefined {
+  const missing = op.ids.find((id) => !isGroup(d, id));
+  if (missing !== undefined) return unknownGroup(d, missing, i, "id");
+  const ref = op.before ?? op.after;
+  const field = op.before !== undefined ? "before" : "after";
+  if (ref !== undefined && !isGroup(d, ref)) return unknownGroup(d, ref, i, field);
+  return undefined;
+}
+
+/**
+ * A group's borders are its own and its inner groups' (specs/decisions, "Every layered diagram type"), so a group
+ * cannot go beside itself or a group around or inside it, and no group of one move holds another. The group it goes
+ * beside must share a layer with it.
+ */
+function wrongBeside(d: Diagram, op: OpOf<"group.move">, i: number): OpError | undefined {
+  const ref = op.before ?? op.after;
+  const field = op.before !== undefined ? "before" : "after";
+  const spans = (id: string) => (l: Layer) => l.nodes.some((n) => inGroup(d, n, id));
+  for (const [k, id] of op.ids.entries()) {
+    const held = op.ids.find((x, m) => m !== k && (x === id || groupChain(d, id).includes(x)));
+    if (held !== undefined) {
+      return { code: "bad-reference", index: i, field: "id", found: held, facts: { group: id } };
+    }
+    if (ref === undefined) continue;
+    if (groupChain(d, id).includes(ref) || groupChain(d, ref).includes(id)) {
+      return { code: "bad-reference", index: i, field, found: ref, facts: { group: id } };
+    }
+    if (!d.layers.some((l) => spans(id)(l) && spans(ref)(l))) {
+      return { code: "no-shared-layer", index: i, field, found: ref, facts: { group: id } };
+    }
+  }
+  return undefined;
+}
+
+/** Puts the moved groups' nodes as one block in each layer, among those in the group `around` or the whole layer. */
+function placeBlocks(s: State, op: OpOf<"group.move">, around: string | undefined) {
+  const d = s.d;
+  const ref = op.before ?? op.after;
   const scope = (n: DiagramNode) => around === undefined || inGroup(d, n, around);
   const anchor = ref === undefined ? undefined : (n: DiagramNode) => inGroup(d, n, ref);
   for (const l of d.layers) {
@@ -298,5 +334,4 @@ export function moveGroups(s: State, op: OpOf<"group.move">, i: number): OpError
     if (next.some((n, k) => n !== l.nodes[k])) touch(s, ...block.map((n) => n.id));
     l.nodes = next;
   }
-  return [];
 }
