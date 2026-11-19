@@ -25,8 +25,9 @@ import {
   nested,
   tiny,
 } from "../fixtures/diagrams.ts";
+import { defects, groupIntruders, mechanical, textCrossings } from "../geometry/checks.ts";
+import { taste } from "../geometry/taste.ts";
 import { say } from "../say.ts";
-import { defects, groupIntruders, mechanical, taste, textCrossings } from "./checks.ts";
 import {
   type Applied,
   addEdge,

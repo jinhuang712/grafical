@@ -3,7 +3,7 @@
 import { layout } from "../../src/layout/index.ts";
 import { createStubMeasurer } from "../../src/text/stub.ts";
 import { catalogSync, dense, edgeCases, tiny } from "../fixtures/diagrams.ts";
-import { defects, mechanical } from "../layout/checks.ts";
+import { defects, mechanical } from "../geometry/checks.ts";
 import { say } from "../say.ts";
 
 const m = createStubMeasurer();

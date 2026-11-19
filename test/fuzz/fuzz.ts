@@ -6,7 +6,7 @@
 
 import type { Defect, DefectCode } from "../../src/errors.ts";
 import type { Scene } from "../../src/scene.ts";
-import { groupIntruders, textCrossings } from "../layout/checks.ts";
+import { groupIntruders, textCrossings } from "../geometry/checks.ts";
 
 export const ENGINE_OWNED: readonly DefectCode[] = [
   "node-overlap",

@@ -13,7 +13,7 @@
 
 import type { Diagram } from "../../src/model/objects/diagram.ts";
 import type { Scene } from "../../src/scene.ts";
-import { rectsOverlap } from "./checks.ts";
+import { rectsOverlap } from "../geometry/checks.ts";
 
 export interface Framed {
   scene: Scene;

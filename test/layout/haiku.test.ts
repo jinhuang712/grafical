@@ -19,8 +19,8 @@ import { layout } from "../../src/layout/index.ts";
 import { applyOps, type Diagram, type Op } from "../../src/model/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { haikuCatalogSync } from "../fixtures/haiku-catalog-sync.ts";
+import { groupIntruders, textCrossings } from "../geometry/checks.ts";
 import { say } from "../say.ts";
-import { groupIntruders, textCrossings } from "./checks.ts";
 
 describe("Haiku's catalog-sync build", () => {
   it("leaves no defect the engine owns after any operation", async () => {

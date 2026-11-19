@@ -10,7 +10,8 @@ import { layout } from "../../src/layout/index.ts";
 import { readDiagram } from "../../src/model/io.ts";
 import { renderPng, renderSvg } from "../../src/render/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
-import { defects, groupIntruders, mechanical, taste, textCrossings } from "../layout/checks.ts";
+import { defects, groupIntruders, mechanical, textCrossings } from "../geometry/checks.ts";
+import { taste } from "../geometry/taste.ts";
 import { say } from "../say.ts";
 
 const FIXTURES = join(import.meta.dirname, "../fixtures");
