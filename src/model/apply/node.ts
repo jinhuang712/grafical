@@ -24,6 +24,7 @@ import {
   fromSteps,
   holds,
   missingField,
+  optional,
   orNone,
   type Run,
   type State,
@@ -61,11 +62,6 @@ function placeGiven(
 ): Omit<NodePlace, "id"> {
   if (stepped(op)) return { ...given(op), from: op.from, ...stepsGiven(op) };
   return { layer, ...placeOf(op, k, op.ids) };
-}
-
-/** A value an operation may give to reset an attribute, or nothing when it gives none or `-`. */
-function optional(v: string | undefined): string | undefined {
-  return v === undefined ? undefined : orNone(v);
 }
 
 /** Adds the node `node --set` names at the place it gives, then sets its type when that is not a built-in kind. */

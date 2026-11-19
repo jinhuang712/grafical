@@ -23,6 +23,11 @@ export function touch(s: State, ...ids: string[]) {
 /** Words that may reset an attribute: none for `-`. */
 export const orNone = (v: string): string | undefined => (v === RESET ? undefined : v);
 
+/** A value an operation may give to reset an attribute, or nothing when it gives none or `-`. */
+export function optional(v: string | undefined): string | undefined {
+  return v === undefined ? undefined : orNone(v);
+}
+
 /** Each sort of object an id may name, with the objects of that sort, in the order an id is looked up. */
 const SORTS: readonly (readonly [string, (d: Diagram) => readonly { id: string }[]])[] = [
   ["layer", (d) => d.layers],

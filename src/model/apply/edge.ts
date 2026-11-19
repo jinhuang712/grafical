@@ -19,7 +19,17 @@ import { endIds, endKind } from "../objects/ends.ts";
 import type { OpOf } from "../ops.ts";
 import { unknownEdge, unknownNode } from "./find.ts";
 import { follow } from "./like.ts";
-import { badValue, dupError, missingField, orNone, type Run, type State, touch } from "./shared.ts";
+import {
+  badValue,
+  dupError,
+  firstRefusal,
+  missingField,
+  optional,
+  orNone,
+  type Run,
+  type State,
+  touch,
+} from "./shared.ts";
 import { ownOf, styleOf } from "./style.ts";
 import { setType } from "./type.ts";
 
@@ -62,19 +72,19 @@ export function unknownEnds(
   return errors;
 }
 
-export function addEdge(
-  s: State,
-  e: {
-    id: string;
-    from: string;
-    to: string;
-    type?: string | undefined;
-    label?: string | undefined;
-    both: boolean;
-    pass: boolean;
-  },
-  i: number,
-): OpError[] {
+/** A new edge's facts. */
+interface NewEdge {
+  id: string;
+  from: string;
+  to: string;
+  type?: string | undefined;
+  label?: string | undefined;
+  both: boolean;
+  pass: boolean;
+}
+
+/** Adds an edge between two ends, with its type when that is not a built-in kind, or returns why it cannot be added. */
+export function addEdge(s: State, e: NewEdge, i: number): OpError[] {
   const d = s.d;
   const errors = unknownEnds(d, e, i);
   const dup = dupError(d, e.id, i);
@@ -82,14 +92,20 @@ export function addEdge(
   const kind = edgeKindOf(e.type) ?? DEFAULT_EDGE_KIND;
   if (e.both && kind === "link") errors.push(bothOnLink(e.id, i, "both", "on"));
   if (errors.length > 0) return errors;
-  const edge: Edge = { id: e.id, from: e.from, to: e.to, kind };
-  if (e.label !== undefined) edge.label = e.label;
-  if (e.both) edge.both = true;
-  if (e.pass) edge.pass = true;
+  const edge = newEdge(e, kind);
   d.edges.push(edge);
   touch(s, e.id);
   if (e.type === undefined || edgeKindOf(e.type)) return [];
   return setType(d, edge, e.type, EDGE_KINDS, i);
+}
+
+/** The edge a new edge's facts make, of the kind `kind`. */
+function newEdge(e: NewEdge, kind: EdgeKind): Edge {
+  const edge: Edge = { id: e.id, from: e.from, to: e.to, kind };
+  if (e.label !== undefined) edge.label = e.label;
+  if (e.both) edge.both = true;
+  if (e.pass) edge.pass = true;
+  return edge;
 }
 
 /** An edge's type: a built-in one, one of the diagram's own, or `-` for none of its own. */
@@ -134,76 +150,102 @@ export function edgeWeight(s: State, e: Edge, raw: string, i: number): OpError[]
   return [];
 }
 
+/** Sets the facts of each edge `edge --set` names, and adds the ones that do not exist yet. */
 export const edgeSet: Run<"edge.set"> = (s, op, i) => {
   const d = s.d;
   for (const id of op.ids) {
     const was = d.edges.find((x) => x.id === id);
-    if (was === undefined) {
-      const missing = (["from", "to"] as const).filter((f) => op[f] === undefined);
-      if (missing.length > 0) return missing.map((f) => missingField(f, i));
-      const errors = addEdge(
-        s,
-        {
-          id,
-          from: op.from as string,
-          to: op.to as string,
-          type: op.type === undefined ? undefined : orNone(op.type),
-          label: op.label === undefined ? undefined : orNone(op.label),
-          both: op.both === "on",
-          pass: op.pass === "on",
-        },
-        i,
-      );
-      if (errors.length > 0) return errors;
-    } else {
-      const errors = edgeFacts(s, was, op, i);
-      if (errors.length > 0) return errors;
-    }
-    const e = d.edges.find((x) => x.id === id) as Edge;
-    const errors = steering(s, e, op, i);
+    const errors = firstRefusal([
+      () => (was === undefined ? createEdge(s, op, id, i) : edgeFacts(s, was, op, i)),
+      () => {
+        const e = d.edges.find((x) => x.id === id) as Edge;
+        const steered = steering(s, e, op, i);
+        if (steered.length === 0) ownOf(s, "edge", e, id, op);
+        return steered;
+      },
+    ]);
     if (errors.length > 0) return errors;
-    ownOf(s, "edge", e, id, op);
   }
   return [];
 };
 
+/** Adds the edge `edge --set` names, which needs both its ends. */
+function createEdge(s: State, op: OpOf<"edge.set">, id: string, i: number): OpError[] {
+  const missing = (["from", "to"] as const).filter((f) => op[f] === undefined);
+  if (missing.length > 0) return missing.map((f) => missingField(f, i));
+  return addEdge(
+    s,
+    {
+      id,
+      from: op.from as string,
+      to: op.to as string,
+      type: optional(op.type),
+      label: optional(op.label),
+      both: op.both === "on",
+      pass: op.pass === "on",
+    },
+    i,
+  );
+}
+
 /** The facts `edge --set` changes on an edge that exists: its ends, type, label and arrowheads. */
 function edgeFacts(s: State, e: Edge, op: OpOf<"edge.set">, i: number): OpError[] {
+  return firstRefusal([
+    () => edgeEnds(s, e, op, i),
+    () => (op.type === undefined ? [] : edgeType(s, e, op.type, i)),
+    () => {
+      edgeLabel(s, e, op.label);
+      return edgeBoth(s, e, op.both, i);
+    },
+    () => {
+      edgePass(s, e, op.pass);
+      return [];
+    },
+  ]);
+}
+
+/** Moves an edge's ends to the ones the operation gives, when they differ. */
+function edgeEnds(s: State, e: Edge, op: OpOf<"edge.set">, i: number): OpError[] {
   const from = op.from !== undefined && op.from !== e.from ? op.from : undefined;
   const to = op.to !== undefined && op.to !== e.to ? op.to : undefined;
-  if (from !== undefined || to !== undefined) {
-    const errors = unknownEnds(s.d, { from, to }, i);
-    if (errors.length > 0) return errors;
-    if (from !== undefined) e.from = from;
-    if (to !== undefined) e.to = to;
-    touch(s, e.id);
-  }
-  if (op.type !== undefined) {
-    const errors = edgeType(s, e, op.type, i);
-    if (errors.length > 0) return errors;
-  }
-  if (op.label !== undefined) {
-    if (op.label === RESET) {
-      delete e.label;
-      delete e.seat;
-      delete e.labelAlign;
-      delete e.labelStyle;
-      delete e.labelLook;
-    } else e.label = op.label;
-    touch(s, e.id);
-  }
-  if (op.both !== undefined) {
-    if (op.both === "off") delete e.both;
-    else if (e.kind === "link") return [bothOnLink(e.id, i, "id", e.id)];
-    else e.both = true;
-    touch(s, e.id);
-  }
-  if (op.pass !== undefined) {
-    if (op.pass === "off") delete e.pass;
-    else e.pass = true;
-    touch(s, e.id);
-  }
+  if (from === undefined && to === undefined) return [];
+  const errors = unknownEnds(s.d, { from, to }, i);
+  if (errors.length > 0) return errors;
+  if (from !== undefined) e.from = from;
+  if (to !== undefined) e.to = to;
+  touch(s, e.id);
   return [];
+}
+
+/** An edge's label, or none with `-`, which takes how the label sits and looks too. */
+function edgeLabel(s: State, e: Edge, label: string | undefined) {
+  if (label === undefined) return;
+  if (label === RESET) {
+    delete e.label;
+    delete e.seat;
+    delete e.labelAlign;
+    delete e.labelStyle;
+    delete e.labelLook;
+  } else e.label = label;
+  touch(s, e.id);
+}
+
+/** Whether an edge has arrowheads at both ends, which a link refuses. */
+function edgeBoth(s: State, e: Edge, both: string | undefined, i: number): OpError[] {
+  if (both === undefined) return [];
+  if (both === "off") delete e.both;
+  else if (e.kind === "link") return [bothOnLink(e.id, i, "id", e.id)];
+  else e.both = true;
+  touch(s, e.id);
+  return [];
+}
+
+/** Whether an edge may pass through other objects. */
+function edgePass(s: State, e: Edge, pass: string | undefined) {
+  if (pass === undefined) return;
+  if (pass === "off") delete e.pass;
+  else e.pass = true;
+  touch(s, e.id);
 }
 
 /**
@@ -212,76 +254,97 @@ function edgeFacts(s: State, e: Edge, op: OpOf<"edge.set">, i: number): OpError[
  */
 function steering(s: State, e: Edge, op: OpOf<"edge.set">, i: number): OpError[] {
   const d = s.d;
-  if (op.weight !== undefined) {
-    const errors = edgeWeight(s, e, op.weight, i);
-    if (errors.length > 0) return errors;
+  return firstRefusal([
+    () => (op.weight === undefined ? [] : edgeWeight(s, e, op.weight, i)),
+    () => {
+      edgeSides(s, e, op);
+      return op.via === undefined ? [] : edgeVia(s, e, op.via, i);
+    },
+    () => {
+      edgeStraight(s, e, op.straight);
+      return op.with === undefined ? [] : edgeWith(s, e, op.with, i);
+    },
+    () => {
+      edgeNumber(s, e, "bendAt", op.bendAt);
+      edgeNumber(s, e, "stretch", op.stretch);
+      edgeNumber(s, e, "step", op.number);
+      return op.style === undefined ? [] : styleOf(s, e, e.id, op.style, i);
+    },
+    () =>
+      op.like === undefined
+        ? []
+        : follow(s, e.id, op.like, d.edges, (x) => unknownEdge(d, x, i, "like"), i),
+  ]);
+}
+
+/** The sides an edge leaves and enters by; a side not named keeps what it has. */
+function edgeSides(s: State, e: Edge, op: OpOf<"edge.set">) {
+  if (op.out === undefined && op.in === undefined) return;
+  const side = (given: string | undefined, now: EdgeSide | undefined) =>
+    given === undefined ? now : (orNone(given) as EdgeSide | undefined);
+  const out = side(op.out, e.out);
+  const into = side(op.in, e.in);
+  delete e.out;
+  delete e.in;
+  if (out !== undefined) e.out = out;
+  if (into !== undefined) e.in = into;
+  touch(s, e.id);
+}
+
+/** The object an edge passes on its left or right, `<object>:<side>`, or none with `-`. */
+function edgeVia(s: State, e: Edge, via: string, i: number): OpError[] {
+  const d = s.d;
+  if (via === RESET) delete e.via;
+  else {
+    const cut = via.lastIndexOf(":");
+    const allowed = ["<object>:left", "<object>:right", RESET];
+    if (cut <= 0) return [badValue("via", via, allowed, i)];
+    const object = via.slice(0, cut);
+    const side = via.slice(cut + 1);
+    if (side !== "left" && side !== "right") return [badValue("via", side, ["left", "right"], i)];
+    if (!passable(d, object)) return [unknownNode(d, object, i, "via")];
+    e.via = { object, side: side as ViaSide };
   }
-  if (op.out !== undefined || op.in !== undefined) {
-    // A side not named keeps what it has.
-    const side = (given: string | undefined, now: EdgeSide | undefined) =>
-      given === undefined ? now : (orNone(given) as EdgeSide | undefined);
-    const out = side(op.out, e.out);
-    const into = side(op.in, e.in);
-    delete e.out;
-    delete e.in;
-    if (out !== undefined) e.out = out;
-    if (into !== undefined) e.in = into;
-    touch(s, e.id);
-  }
-  if (op.via !== undefined) {
-    if (op.via === RESET) delete e.via;
-    else {
-      const cut = op.via.lastIndexOf(":");
-      const allowed = ["<object>:left", "<object>:right", RESET];
-      if (cut <= 0) return [badValue("via", op.via, allowed, i)];
-      const object = op.via.slice(0, cut);
-      const side = op.via.slice(cut + 1);
-      if (side !== "left" && side !== "right") return [badValue("via", side, ["left", "right"], i)];
-      if (!passable(d, object)) return [unknownNode(d, object, i, "via")];
-      e.via = { object, side: side as ViaSide };
-    }
-    touch(s, e.id);
-  }
-  if (op.straight !== undefined) {
-    if (op.straight === "on") e.straight = true;
-    else delete e.straight;
-    touch(s, e.id);
-  }
-  if (op.with !== undefined) {
-    const other = orNone(op.with);
-    if (other === undefined) delete e.with;
-    else {
-      if (!d.edges.some((x) => x.id === other)) return [unknownEdge(d, other, i, "with")];
-      e.with = other;
-    }
-    touch(s, e.id);
-  }
-  if (op.bendAt !== undefined) {
-    if (op.bendAt === RESET) delete e.bendAt;
-    else e.bendAt = Number(op.bendAt) as EdgeBend;
-    touch(s, e.id);
-  }
-  if (op.stretch !== undefined) {
-    if (op.stretch === RESET) delete e.stretch;
-    else e.stretch = Number(op.stretch) as EdgeStretch;
-    touch(s, e.id);
-  }
-  if (op.number !== undefined) {
-    if (op.number === RESET) delete e.step;
-    else e.step = Number(op.number);
-    touch(s, e.id);
-  }
-  if (op.style !== undefined) {
-    const errors = styleOf(s, e, e.id, op.style, i);
-    if (errors.length > 0) return errors;
-  }
-  if (op.like !== undefined) {
-    const errors = follow(s, e.id, op.like, d.edges, (x) => unknownEdge(d, x, i, "like"), i);
-    if (errors.length > 0) return errors;
-  }
+  touch(s, e.id);
   return [];
 }
 
+/** Whether an edge runs straight. */
+function edgeStraight(s: State, e: Edge, straight: string | undefined) {
+  if (straight === undefined) return;
+  if (straight === "on") e.straight = true;
+  else delete e.straight;
+  touch(s, e.id);
+}
+
+/** The edge another edge runs with, or none with `-`. */
+function edgeWith(s: State, e: Edge, raw: string, i: number): OpError[] {
+  const other = orNone(raw);
+  if (other === undefined) delete e.with;
+  else {
+    if (!s.d.edges.some((x) => x.id === other)) return [unknownEdge(s.d, other, i, "with")];
+    e.with = other;
+  }
+  touch(s, e.id);
+  return [];
+}
+
+/** A number an edge holds: where it bends, how far it stretches or its step; `-` takes it off. */
+function edgeNumber(
+  s: State,
+  e: Edge,
+  key: "bendAt" | "stretch" | "step",
+  raw: string | undefined,
+) {
+  if (raw === undefined) return;
+  if (raw === RESET) delete e[key];
+  else if (key === "bendAt") e.bendAt = Number(raw) as EdgeBend;
+  else if (key === "stretch") e.stretch = Number(raw) as EdgeStretch;
+  else e.step = Number(raw);
+  touch(s, e.id);
+}
+
+/** A type's built-in edge kind, when it names one. */
 export function edgeKindOf(type: string | undefined): EdgeKind | undefined {
   return (EDGE_KINDS as readonly (string | undefined)[]).includes(type)
     ? (type as EdgeKind)
