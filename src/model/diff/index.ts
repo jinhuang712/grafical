@@ -15,7 +15,7 @@
 import type { Diagram } from "../objects/diagram.ts";
 import type { Op } from "../ops.ts";
 import { columnsGo, columnsJoin, columnsSay } from "./column.ts";
-import { makeContext } from "./context.ts";
+import { type Ctx, makeContext } from "./context.ts";
 import { diagramCreated, diagramSettings, diagramStyled } from "./diagram.ts";
 import { edgesCome, edgesGo } from "./edge.ts";
 import { groupsGo, groupsJoin, groupsLeave, groupsSay } from "./group.ts";
@@ -32,13 +32,8 @@ import { textsGo, textsSay } from "./text.ts";
 import { typesGo, typesSet } from "./type.ts";
 import { wallsCome, wallsGo } from "./wall.ts";
 
-/** The commands that turn `before` into `after`. With no `before`, they build `after` from nothing. */
-function diffOps(before: Diagram | null, after: Diagram): Op[] {
-  if (before === null) {
-    const { created, empty } = diagramCreated(after);
-    return [created, ...diffOps(empty, after)];
-  }
-  const cx = makeContext(before, after);
+/** The diagram's settings, types and styles, and the styles of what stays, with what they would block gone first. */
+function settingsSay(cx: Ctx): void {
   legendGoes(cx);
   // 1. Diagram settings.
   diagramSettings(cx);
@@ -50,6 +45,10 @@ function diffOps(before: Diagram | null, after: Diagram): Op[] {
   legendSays(cx);
   diagramStyled(cx);
   stylesKept(cx);
+}
+
+/** What goes: edges, texts, then nodes, groups and columns, with the nodes that wait and the alignments a move would break. */
+function clearWay(cx: Ctx): void {
   // 2. Edges that go.
   edgesGo(cx);
   textsGo(cx);
@@ -59,6 +58,10 @@ function diffOps(before: Diagram | null, after: Diagram): Op[] {
   groupsGo(cx);
   columnsGo(cx);
   alignsClear(cx);
+}
+
+/** Members leave where staying would block a move; then layers and nodes take their new places, and empty layers go. */
+function placeAll(cx: Ctx): void {
   // 4. Layers in their new order. A layer added inside a layer lane joins it.
   groupsLeave(cx);
   lanesLeave(cx);
@@ -69,6 +72,10 @@ function diffOps(before: Diagram | null, after: Diagram): Op[] {
   nodesStep(cx);
   // 6. Layers that go, now empty.
   layersGo(cx);
+}
+
+/** The nodes' own facts, then groups, lanes and columns and who joins them, then the alignments. */
+function membershipsSay(cx: Ctx): void {
   // 7. The nodes' own facts. Accents go before others come, to stay within the limit.
   nodesFacts(cx);
   // 8. Groups and lanes, then who is in them: everyone leaves first, so that lanes
@@ -85,6 +92,19 @@ function diffOps(before: Diagram | null, after: Diagram): Op[] {
   // Alignments and the first nodes to stand out, once memberships have put every layer in its order: a lane or a
   // column orders a layer on every write, so an alignment set earlier may not hold yet.
   cx.ops.push(...cx.ons);
+}
+
+/** The commands that turn `before` into `after`. With no `before`, they build `after` from nothing. */
+function diffOps(before: Diagram | null, after: Diagram): Op[] {
+  if (before === null) {
+    const { created, empty } = diagramCreated(after);
+    return [created, ...diffOps(empty, after)];
+  }
+  const cx = makeContext(before, after);
+  settingsSay(cx);
+  clearWay(cx);
+  placeAll(cx);
+  membershipsSay(cx);
   labelsSay(cx);
   // 9. Edges that come, each made as it ends up, and the facts of the edges that stay. Their weights come last.
   edgesCome(cx);
