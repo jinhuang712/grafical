@@ -25,6 +25,9 @@
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { type Arm, chainName, RUNS } from "./arms.ts";
+import { prepareChainDir } from "./chain-dir.ts";
+import { loadChanges } from "./chain-script.ts";
 import { runDiff } from "./diff.ts";
 import { buildGallery, SITE } from "./gallery.ts";
 import { checkRound } from "./geometry.ts";
@@ -32,17 +35,7 @@ import { formatLines, measureLines } from "./lines.ts";
 import { err, out } from "./out.ts";
 import { formatReportPlan, planReport, reportRound, reportTask, runReport } from "./report.ts";
 import { runRoutes } from "./routes.ts";
-import {
-  type Arm,
-  type ChainResult,
-  chainName,
-  collectReflections,
-  loadChanges,
-  prepareChainDir,
-  RUNS,
-  runChain,
-  runStep,
-} from "./run.ts";
+import { type ChainResult, collectReflections, runChain, runStep } from "./run.ts";
 import { runSheet, SheetError } from "./sheet.ts";
 import { formatPlan, planSmoke } from "./smoke.ts";
 import { measureSpeed } from "./speed.ts";

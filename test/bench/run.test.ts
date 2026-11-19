@@ -3,6 +3,18 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, statSync, writeFileSy
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { ALLOWED_TOOLS, ARMS, chainName, MMDC_HOME, REPO } from "../../bench/arms.ts";
+import { prepareChainDir } from "../../bench/chain-dir.ts";
+import {
+  chainSteps,
+  claudeArgs,
+  draftPrompt,
+  loadChanges,
+  loadIntents,
+  parseChanges,
+  reflectArgs,
+  reflectPrompt,
+} from "../../bench/chain-script.ts";
 import {
   formatReport,
   formatReportPlan,
@@ -10,25 +22,7 @@ import {
   reportRound,
   reportTask,
 } from "../../bench/report.ts";
-import type { StepRecord } from "../../bench/run.ts";
-import {
-  ALLOWED_TOOLS,
-  ARMS,
-  chainName,
-  chainSteps,
-  claudeArgs,
-  collectReflections,
-  draftPrompt,
-  loadChanges,
-  loadIntents,
-  MMDC_HOME,
-  parseChanges,
-  parseCheckAll,
-  prepareChainDir,
-  REPO,
-  reflectArgs,
-  reflectPrompt,
-} from "../../bench/run.ts";
+import { collectReflections, parseCheckAll, type StepRecord } from "../../bench/run.ts";
 import { planSmoke } from "../../bench/smoke.ts";
 import { PARTS, PRIVATE, partCommands, planPart } from "../../bench/stage1.ts";
 import {

@@ -26,7 +26,8 @@ import {
 } from "node:fs";
 import { join } from "node:path";
 import { parse } from "yaml";
-import { loadChanges, loadIntents, REPO, RUNS } from "./run.ts";
+import { REPO, RUNS } from "./arms.ts";
+import { loadChanges, loadIntents } from "./chain-script.ts";
 
 export const SITE = join(RUNS, "gallery-site");
 

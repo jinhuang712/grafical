@@ -25,20 +25,15 @@
 
 import { homedir } from "node:os";
 import { join } from "node:path";
+import { ALLOWED_TOOLS, ARMS, type Arm, chainName, RUNS, type Task } from "./arms.ts";
 import {
-  ALLOWED_TOOLS,
-  ARMS,
-  type Arm,
   type Change,
-  chainName,
   chainSteps,
   claudeArgs,
   loadChanges,
   loadIntents,
-  RUNS,
   reflectArgs,
-  type Task,
-} from "./run.ts";
+} from "./chain-script.ts";
 
 export const PARTS = [
   "e1e2",

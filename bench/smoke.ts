@@ -2,15 +2,8 @@
 // brief, grafical against a raw model, Haiku only, 3 runs each. E2 sends the
 // four change types phase 1 supports.
 
-import {
-  ALLOWED_TOOLS,
-  type Arm,
-  chainDir,
-  chainSteps,
-  claudeArgs,
-  loadChanges,
-  reflectArgs,
-} from "./run.ts";
+import { ALLOWED_TOOLS, type Arm, chainDir } from "./arms.ts";
+import { chainSteps, claudeArgs, loadChanges, reflectArgs } from "./chain-script.ts";
 
 export const SMOKE_ARMS: Arm[] = ["grafical", "raw"];
 export const SMOKE_MODEL = "haiku";

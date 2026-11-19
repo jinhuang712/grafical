@@ -25,7 +25,7 @@ import { layout } from "../src/layout/index.ts";
 import { renderSvg } from "../src/render/index.ts";
 import { createMeasurer } from "../src/text/index.ts";
 import type { Measurer } from "../src/text/types.ts";
-import { RUNS } from "./run.ts";
+import { RUNS } from "./arms.ts";
 import {
   at,
   type Box,

@@ -8,10 +8,9 @@
 //   bench/runs/<round>/[<task>.]<arm>-<model>-r<n>/reflection/{prompt.txt,transcript.jsonl,reflection.md,cost.json}
 // The task prefix is left out for the public catalog-sync brief, the E1 and E2 task.
 
-import { execFileSync, spawnSync } from "node:child_process";
+import { execFileSync, type SpawnSyncReturns, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import {
-  chmodSync,
   copyFileSync,
   existsSync,
   mkdirSync,
@@ -19,268 +18,40 @@ import {
   readFileSync,
   writeFileSync,
 } from "node:fs";
-import { homedir } from "node:os";
-import { dirname, join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
-import { parse } from "yaml";
-import { computeMetrics, type Metrics, type StepKind, stepTotal } from "./metrics.ts";
+import { join } from "node:path";
+import { ALLOWED_TOOLS, type Arm, chainName, REPO, RUNS, SOURCE_FILE, type Task } from "./arms.ts";
+import { chainEnv, prepareChainDir } from "./chain-dir.ts";
+import {
+  type Change,
+  chainSteps,
+  claudeArgs,
+  reflectArgs,
+  reflectPrompt,
+  type StepSpec,
+} from "./chain-script.ts";
+import { computeMetrics, type Metrics, stepTotal } from "./metrics.ts";
 import { parseTranscript } from "./transcript.ts";
 
-export type Arm = "grafical" | "raw" | "mermaid";
-export const ARMS: Arm[] = ["grafical", "raw", "mermaid"];
+/** How long the defect check of a step's diagram may run: 2 minutes, in milliseconds. */
+const CHECK_TIMEOUT_MS = 120_000;
+/** How long one headless call may run before it is cut off: 15 minutes in milliseconds, since a step takes minutes. */
+const CALL_TIMEOUT_MS = 900_000;
+/** How much output of one headless call is kept: 256 MiB in bytes, for the transcript of a long step. */
+const CALL_MAX_BUFFER = 268_435_456;
+/** Decimals of a dollar amount in the heading of the reflections: a tenth of a cent. */
+const COST_DIGITS = 3;
 
-/**
- * What a chain draws. Without a task: the public catalog-sync brief (E1, E2).
- * With `brief`: another brief in bench/briefs/ (E4). With `request`: a loose
- * prompt and no brief at all (E3). `briefFile` is an absolute path to a brief
- * kept outside the repository, such as the private reference brief.
- */
-export interface Task {
-  id: string;
-  brief?: string;
-  briefFile?: string;
-  request?: string;
-}
-
-/** Where mermaid-cli is installed for the Mermaid arm: outside the repository, with a puppeteer config. */
-export const MMDC_HOME =
-  process.env.GRAFICAL_BENCH_MMDC ?? join(homedir(), ".cache", "grafical-bench", "mermaid");
-
-export const REPO = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-export const RUNS = join(REPO, "bench", "runs");
-const PROMPTS = join(REPO, "bench", "prompts");
-
-/**
- * The tools each arm may use: the same for both, so the comparison is fair. A narrower Bash
- * made don't-ask mode refuse a chain such as `grafical … ; echo $?`, and the agent fell back
- * to one command per call. The grafical arm's prompt says to draw only with grafical, and the
- * `offTool` metric audits that it did (hypothesis H4).
- */
-const BOTH_ARMS_TOOLS = ["Bash", "Read", "Write", "Edit"];
-export const ALLOWED_TOOLS: Record<Arm, string[]> = {
-  grafical: BOTH_ARMS_TOOLS,
-  raw: BOTH_ARMS_TOOLS,
-  mermaid: BOTH_ARMS_TOOLS,
-};
-
-/** The file each arm keeps its diagram in, whose change tells whether a change step edited it. */
-export const SOURCE_FILE: Record<Arm, string | null> = {
-  grafical: "diagram.grafical",
-  raw: null,
-  mermaid: "diagram.mmd",
-};
-
-export interface Change {
-  id: string;
-  type: string;
-  phase1: boolean;
-  request: string;
-}
-
-export interface StepSpec {
-  /** "e1", or "e2-<change id>". */
-  step: string;
-  kind: StepKind;
-  prompt: string;
-}
-
-export interface ClaudeCall {
-  args: string[];
-  /** The step must be resumable later, so sessions are saved to disk. */
-  persist: boolean;
-}
-
-/** The arguments of one `claude` call. Every flag here was checked against `claude --help` (2.1.296). */
-export function claudeArgs(o: {
-  prompt: string;
-  model: string;
-  tools: string[];
-  /** Session to continue. Set for E2 steps. */
-  resume?: string;
-  /** Keep the session on disk so a later step can resume it. */
-  persist: boolean;
-}): string[] {
-  // The prompt comes first: --allowedTools takes several values and must not swallow it.
-  const args = [
-    "-p",
-    o.prompt,
-    // stream-json in print mode is refused without --verbose.
-    "--output-format",
-    "stream-json",
-    "--verbose",
-    "--model",
-    o.model,
-    "--max-budget-usd",
-    "1",
-    "--effort",
-    "medium",
-    // No CLAUDE.md, skills, MCP servers or hooks from the host: every run sees the same setup.
-    "--safe-mode",
-    // Anything not in the allow list is denied: never asked, never auto-approved.
-    "--permission-mode",
-    "dontAsk",
-    "--permission-prompts",
-    "none",
-  ];
-  if (o.tools.length > 0) args.push("--allowedTools", o.tools.join(","));
-  if (o.resume) args.push("--resume", o.resume);
-  if (!o.persist) args.push("--no-session-persistence");
-  return args;
-}
-
-export function render(template: string, vars: Record<string, string>): string {
-  return template.replace(/\{\{(\w+)\}\}/g, (_, k: string) => vars[k] ?? `{{${k}}}`);
-}
-
-function prompt(name: string): string {
-  return readFileSync(join(PROMPTS, name), "utf8").trim();
-}
-
-/** The E1 prompt. The arms differ only in the line that names the tool. */
-export function draftPrompt(arm: Arm): string {
-  return render(prompt("first-draft.md"), { TOOL_LINE: prompt(`tool-${arm}.md`) });
-}
-
-/** The E3 prompt: the loose request, then the same tool line and deliverable as a draft. */
-export function intentPrompt(arm: Arm, request: string): string {
-  return render(prompt("intent.md"), { REQUEST: request, TOOL_LINE: prompt(`tool-${arm}.md`) });
-}
-
-/** The 10 loose prompts of E3, from bench/prompts/intent.yaml. */
-export function loadIntents(file = "intent.yaml"): Task[] {
-  const list = parse(readFileSync(join(PROMPTS, file), "utf8")) as {
-    id: string;
-    prompt: string;
-  }[];
-  return list.map((x) => ({ id: x.id, request: x.prompt }));
-}
-
-export function changePrompt(n: number, total: number, request: string): string {
-  return render(prompt("change.md"), { N: String(n), TOTAL: String(total), REQUEST: request });
-}
-
-/** What the reflection calls the arm's tool. */
-const TOOL_NAME: Record<Arm, string> = {
-  grafical: "grafical",
-  mermaid: "mmdc",
-  raw: "the tools you used",
-};
-
-/**
- * The reflection asked after a chain's last step: how the agent drew, why it changed its
- * draft, and where the tool got in the way (specs/benchmark.md).
- */
-export function reflectPrompt(arm: Arm): string {
-  return render(prompt("reflect.md"), { TOOL: TOOL_NAME[arm] });
-}
-
-/** The reflection's call: it resumes the chain's session with no tools, so nothing can change. */
-export function reflectArgs(arm: Arm, model: string, session: string): string[] {
-  return claudeArgs({
-    prompt: reflectPrompt(arm),
-    model,
-    tools: [],
-    persist: false,
-    resume: session,
-  });
-}
-
-/** Reads `bench/changes/<name>.yaml`: a flat list of `key: value` items. */
-export function parseChanges(text: string): Change[] {
-  const items: Record<string, string>[] = [];
-  for (const raw of text.split("\n")) {
-    const line = raw.trimEnd();
-    if (line === "" || line.trimStart().startsWith("#")) continue;
-    const m = /^(- | {2})(\w+): ?(.*)$/.exec(line);
-    if (!m) throw new Error(`cannot read changes line: ${line}`);
-    if (m[1] === "- ") items.push({});
-    const item = items[items.length - 1];
-    if (!item) throw new Error(`value before the first item: ${line}`);
-    item[m[2] as string] = (m[3] as string).trim();
-  }
-  return items.map((it) => {
-    const { id, type, phase1, request } = it;
-    if (!id || !type || !phase1 || !request) throw new Error(`incomplete change item: ${id}`);
-    return { id, type, phase1: phase1 === "true", request };
-  });
-}
-
-export function loadChanges(): Change[] {
-  return parseChanges(readFileSync(join(REPO, "bench", "changes", "catalog-sync.yaml"), "utf8"));
-}
-
-/** The steps of one chain: the draft, then the change requests (the E2 part), in order. */
-export function chainSteps(arm: Arm, changes: Change[], task?: Task): StepSpec[] {
-  const first = task?.request ? intentPrompt(arm, task.request) : draftPrompt(arm);
-  const steps: StepSpec[] = [{ step: "e1", kind: "draft", prompt: first }];
-  changes.forEach((c, i) => {
-    steps.push({
-      step: `e2-${c.id}`,
-      kind: "change",
-      prompt: changePrompt(i + 1, changes.length, c.request),
-    });
-  });
-  return steps;
-}
-
-/** A chain's directory name: `[<task>.]<arm>-<model>-r<run>`. */
-export function chainName(arm: Arm, model: string, run: number, task?: Task): string {
-  return `${task ? `${task.id}.` : ""}${arm}-${model}-r${run}`;
-}
-
-export function chainDir(round: string, arm: Arm, model: string, run: number, task?: Task): string {
-  return join(RUNS, round, chainName(arm, model, run, task));
-}
-
-function wrapper(dir: string, name: string, body: string): void {
-  mkdirSync(join(dir, "bin"), { recursive: true });
-  const file = join(dir, "bin", name);
-  writeFileSync(file, `#!/bin/sh\n${body}\n`);
-  chmodSync(file, 0o755);
-}
-
-/**
- * A new, empty directory with the task's brief and the arm's tool, and nothing else.
- * With `hints` false, the grafical arm's tool prints no hint lines (specs/decisions, "Records over prose"), for comparing.
- */
-export function prepareChainDir(dir: string, arm: Arm, task?: Task, hints = true): void {
-  if (existsSync(dir)) throw new Error(`run directory exists, refusing to reuse it: ${dir}`);
-  mkdirSync(dir, { recursive: true });
-  if (!task?.request) {
-    const brief =
-      task?.briefFile ?? join(REPO, "bench", "briefs", task?.brief ?? "catalog-sync.md");
-    copyFileSync(brief, join(dir, "brief.md"));
-  }
-  if (arm === "grafical" && hints)
-    wrapper(dir, "grafical", `exec node "${REPO}/src/cli/main.ts" "$@"`);
-  if (arm === "grafical" && !hints) {
-    wrapper(
-      dir,
-      "grafical",
-      `out=$(node "${REPO}/src/cli/main.ts" "$@"); code=$?\n[ -n "$out" ] && printf '%s\\n' "$out" | grep -v '^hint: '\nexit $code`,
-    );
-  }
-  if (arm === "mermaid") {
-    const mmdc = join(MMDC_HOME, "node_modules", ".bin", "mmdc");
-    if (!existsSync(mmdc)) {
-      throw new Error(
-        `mermaid-cli is not installed in ${MMDC_HOME}: PUPPETEER_SKIP_DOWNLOAD=true npm install --prefix ${MMDC_HOME} @mermaid-js/mermaid-cli, then write ${join(MMDC_HOME, "puppeteer.json")} with the Chrome executablePath`,
-      );
-    }
-    wrapper(dir, "mmdc", `exec "${mmdc}" -p "${join(MMDC_HOME, "puppeteer.json")}" "$@"`);
-  }
-}
-
-export function chainEnv(dir: string, arm: Arm): NodeJS.ProcessEnv {
-  const env = { ...process.env };
-  if (arm !== "raw") env.PATH = `${join(dir, "bin")}:${process.env.PATH ?? ""}`;
-  return env;
-}
-
+/** The SHA-256 of a file's bytes, in hex. */
 export function sha256(file: string): string {
   return createHash("sha256").update(readFileSync(file)).digest("hex");
 }
 
+/** The SHA-256 of a file, or null when there is none to read. */
+function hashOf(file: string | null): string | null {
+  return file !== null && existsSync(file) ? sha256(file) : null;
+}
+
+/** The versions of Claude Code and of grafical (its commit) that a step ran with. */
 export function versions(): { claude: string; grafical: string } {
   const claude = execFileSync("claude", ["--version"], { encoding: "utf8" }).trim();
   const grafical = execFileSync("git", ["rev-parse", "--short", "HEAD"], {
@@ -296,16 +67,23 @@ export interface DefectSplit {
   agentDefects: number;
 }
 
+/** The part of `grafical check <file> --all --json`'s answer that the split reads. */
+interface CheckAnswer {
+  outcome?: string;
+  problems?: { kind?: string; detail?: { owner?: string } }[];
+}
+
 /**
  * Reads the output of `grafical check <file> --all --json`: its problems of kind DEFECT, each with its owner in its
  * detail. An answer with no problems has none. null when it is not that answer.
  */
 export function parseCheckAll(stdout: string): DefectSplit | null {
-  let j: { outcome?: string; problems?: { kind?: string; detail?: { owner?: string } }[] };
+  let j: CheckAnswer;
   try {
     j = JSON.parse(stdout);
-  } catch {
-    return null;
+  } catch (e) {
+    if (e instanceof SyntaxError) return null;
+    throw e;
   }
   if (typeof j.outcome !== "string") return null;
   const defects = (j.problems ?? [])
@@ -316,18 +94,30 @@ export function parseCheckAll(stdout: string): DefectSplit | null {
   return { engineDefects, agentDefects: defects.length - engineDefects };
 }
 
+/** The defect counts of a step's diagram, or null and the reason when they cannot be had. */
+interface DefectCheck {
+  split: DefectSplit | null;
+  note: string | null;
+}
+
 /** Runs the check on the step's diagram. null counts, and the reason, when it cannot. */
-function checkAll(dir: string, file: string): { split: DefectSplit | null; note: string | null } {
+function checkAll(dir: string, file: string): DefectCheck {
   if (!existsSync(join(dir, file))) return { split: null, note: `no ${file}` };
   const res = spawnSync(join(dir, "bin", "grafical"), ["-f", file, "check", "--all", "--json"], {
     cwd: dir,
     encoding: "utf8",
-    timeout: 2 * 60 * 1000,
+    timeout: CHECK_TIMEOUT_MS,
   });
   const split = parseCheckAll(res.stdout ?? "");
   if (split) return { split, note: null };
   const why = (res.stderr ?? "").trim().split("\n")[0] ?? "";
   return { split: null, note: `check --all not available: ${why || `exit ${res.status}`}` };
+}
+
+/** The defects of a step's diagram: only the grafical arm keeps one to check. */
+function defectsOf(dir: string, arm: Arm | "baseline"): DefectCheck {
+  if (arm !== "grafical") return { split: null, note: "raw arm: no grafical diagram" };
+  return checkAll(dir, SOURCE_FILE.grafical as string);
 }
 
 export interface StepRecord extends Metrics {
@@ -357,8 +147,45 @@ export interface StepRecord extends Metrics {
   hashes: Record<string, string>;
 }
 
-/** Runs one headless call in `dir`, then stores its transcript, metrics, picture and hashes. */
-export function runStep(o: {
+/** One headless call of `claude` in a chain's directory. */
+function runClaude(dir: string, args: string[], env: NodeJS.ProcessEnv): SpawnSyncReturns<string> {
+  return spawnSync("claude", args, {
+    cwd: dir,
+    env,
+    encoding: "utf8",
+    maxBuffer: CALL_MAX_BUFFER,
+    timeout: CALL_TIMEOUT_MS,
+  });
+}
+
+/** Writes a call's transcript, and its standard error when it has any. Returns the transcript's path. */
+function writeCallOutput(dir: string, res: SpawnSyncReturns<string>): string {
+  const transcript = join(dir, "transcript.jsonl");
+  writeFileSync(transcript, res.stdout ?? "");
+  if (res.stderr) writeFileSync(join(dir, "stderr.txt"), res.stderr);
+  return transcript;
+}
+
+/**
+ * Keeps what the agent made at this step, since the next step overwrites diagram.png. An
+ * agent may name its grafical file as it likes, `<name>.grafical`. Returns the hash of each file kept.
+ */
+function keepStepFiles(dir: string, stepDir: string): Record<string, string> {
+  const hashes: Record<string, string> = {};
+  const named = readdirSync(dir).filter((f) => f.endsWith(".grafical"));
+  const kept = new Set(["diagram.png", "diagram.svg", "diagram.mmd", ...named]);
+  for (const f of kept) {
+    const src = join(dir, f);
+    if (existsSync(src)) {
+      copyFileSync(src, join(stepDir, f));
+      hashes[f] = sha256(src);
+    }
+  }
+  return hashes;
+}
+
+/** What one headless call is: where, with which arm and model, and what it says. */
+export interface StepOptions {
   dir: string;
   arm: Arm | "baseline";
   model: string;
@@ -367,71 +194,54 @@ export function runStep(o: {
   /** The session's running totals after the previous step; omit for a first step. */
   previous?: { costUsd: number; apiSeconds: number };
   persist: boolean;
-}): StepRecord {
-  const tools = o.arm === "baseline" ? [] : ALLOWED_TOOLS[o.arm];
+}
+
+/** The files a step may change, and their hashes before it runs: the picture and the arm's source file. */
+interface Watched {
+  pngFile: string;
+  pngBefore: string | null;
+  sourceFile: string | null;
+  sourceBefore: string | null;
+}
+
+function watch(o: StepOptions): Watched {
+  const pngFile = join(o.dir, "diagram.png");
+  const source = o.arm === "baseline" ? null : SOURCE_FILE[o.arm];
+  const sourceFile = source === null ? null : join(o.dir, source);
+  return { pngFile, pngBefore: hashOf(pngFile), sourceFile, sourceBefore: hashOf(sourceFile) };
+}
+
+/** Calls `claude` for a step and writes its transcript into the step's directory. Returns the transcript's path. */
+function callStep(o: StepOptions, stepDir: string): string {
   const args = claudeArgs({
     prompt: o.spec.prompt,
     model: o.model,
-    tools,
+    tools: o.arm === "baseline" ? [] : ALLOWED_TOOLS[o.arm],
     persist: o.persist,
     ...(o.resume ? { resume: o.resume } : {}),
   });
-  const pngFile = join(o.dir, "diagram.png");
-  const pngBefore = existsSync(pngFile) ? sha256(pngFile) : null;
-  const source = o.arm === "baseline" ? null : SOURCE_FILE[o.arm];
-  const sourceFile = source === null ? null : join(o.dir, source);
-  const sourceBefore = sourceFile && existsSync(sourceFile) ? sha256(sourceFile) : null;
-  const stepDir = join(o.dir, "steps", o.spec.step);
-  mkdirSync(stepDir, { recursive: true });
-  // The exact prompt, so the rating page can show the request as the agent saw it.
-  writeFileSync(join(stepDir, "prompt.txt"), o.spec.prompt);
   const env = o.arm === "baseline" ? process.env : chainEnv(o.dir, o.arm);
-  const res = spawnSync("claude", args, {
-    cwd: o.dir,
-    env,
-    encoding: "utf8",
-    maxBuffer: 256 * 1024 * 1024,
-    timeout: 15 * 60 * 1000,
-  });
-  const transcript = join(stepDir, "transcript.jsonl");
-  writeFileSync(transcript, res.stdout ?? "");
-  if (res.stderr) writeFileSync(join(stepDir, "stderr.txt"), res.stderr);
+  return writeCallOutput(stepDir, runClaude(o.dir, args, env));
+}
 
-  // Keep what the agent made at this step; the next step overwrites diagram.png. An
-  // agent may name its grafical file as it likes, `<name>.grafical`.
-  const hashes: Record<string, string> = { transcript: sha256(transcript) };
-  const named = readdirSync(o.dir).filter((f) => f.endsWith(".grafical"));
-  const kept = new Set(["diagram.png", "diagram.svg", "diagram.mmd", ...named]);
-  for (const f of kept) {
-    const src = join(o.dir, f);
-    if (existsSync(src)) {
-      copyFileSync(src, join(stepDir, f));
-      hashes[f] = sha256(src);
-    }
-  }
-
-  const events = parseTranscript(readFileSync(transcript, "utf8"));
-  const metrics = computeMetrics(events, {
-    arm: o.arm === "baseline" ? "raw" : o.arm,
-    kind: o.spec.kind,
-    ...(o.previous ? { previous: o.previous } : {}),
-  });
-  const diagramPng = existsSync(pngFile);
-  const diagramPngUpdated = diagramPng && sha256(pngFile) !== pngBefore;
-  const defects =
-    o.arm === "grafical"
-      ? checkAll(o.dir, SOURCE_FILE.grafical as string)
-      : { split: null, note: "raw arm: no grafical diagram" };
+/** The record of a finished step: its metrics, what became of the picture and the source file, and its defects. */
+function stepRecord(
+  o: StepOptions,
+  metrics: Metrics,
+  watched: Watched,
+  hashes: Record<string, string>,
+): StepRecord {
+  const diagramPng = existsSync(watched.pngFile);
+  const diagramPngUpdated = diagramPng && sha256(watched.pngFile) !== watched.pngBefore;
+  const defects = defectsOf(o.dir, o.arm);
   const v = versions();
-  const record: StepRecord = {
+  return {
     ...metrics,
     diagramPng,
     diagramPngUpdated,
     complete: metrics.finished && !metrics.isError && diagramPngUpdated,
     diagramChanged:
-      sourceFile === null
-        ? null
-        : (existsSync(sourceFile) ? sha256(sourceFile) : null) !== sourceBefore,
+      watched.sourceFile === null ? null : hashOf(watched.sourceFile) !== watched.sourceBefore,
     engineDefects: defects.split?.engineDefects ?? null,
     agentDefects: defects.split?.agentDefects ?? null,
     defectCheckNote: defects.note,
@@ -442,6 +252,24 @@ export function runStep(o: {
     graficalCommit: v.grafical,
     hashes,
   };
+}
+
+/** Runs one headless call in `dir`, then stores its transcript, metrics, picture and hashes. */
+export function runStep(o: StepOptions): StepRecord {
+  const watched = watch(o);
+  const stepDir = join(o.dir, "steps", o.spec.step);
+  mkdirSync(stepDir, { recursive: true });
+  // The exact prompt, so the rating page can show the request as the agent saw it.
+  writeFileSync(join(stepDir, "prompt.txt"), o.spec.prompt);
+  const transcript = callStep(o, stepDir);
+  const hashes = { transcript: sha256(transcript), ...keepStepFiles(o.dir, stepDir) };
+  const events = parseTranscript(readFileSync(transcript, "utf8"));
+  const metrics = computeMetrics(events, {
+    arm: o.arm === "baseline" ? "raw" : o.arm,
+    kind: o.spec.kind,
+    ...(o.previous ? { previous: o.previous } : {}),
+  });
+  const record = stepRecord(o, metrics, watched, hashes);
   writeFileSync(join(stepDir, "metrics.json"), `${JSON.stringify(record, null, 2)}\n`);
   return record;
 }
@@ -461,15 +289,8 @@ export function runReflection(o: {
   const out = join(o.dir, "reflection");
   mkdirSync(out, { recursive: true });
   writeFileSync(join(out, "prompt.txt"), reflectPrompt(o.arm));
-  const res = spawnSync("claude", reflectArgs(o.arm, o.model, o.session), {
-    cwd: o.dir,
-    env: chainEnv(o.dir, o.arm),
-    encoding: "utf8",
-    maxBuffer: 256 * 1024 * 1024,
-    timeout: 15 * 60 * 1000,
-  });
-  writeFileSync(join(out, "transcript.jsonl"), res.stdout ?? "");
-  if (res.stderr) writeFileSync(join(out, "stderr.txt"), res.stderr);
+  const res = runClaude(o.dir, reflectArgs(o.arm, o.model, o.session), chainEnv(o.dir, o.arm));
+  writeCallOutput(out, res);
   const result = [...parseTranscript(res.stdout ?? "")].reverse().find((e) => e.type === "result");
   const report: string = typeof result?.result === "string" ? result.result.trim() : "";
   writeFileSync(join(out, "reflection.md"), `${report}\n`);
@@ -500,7 +321,7 @@ export function collectReflections(roundDir: string): string {
     parts.push(`## ${chain}\n\n${report || "(no report)"}`);
   }
   return [
-    `# Reflections: ${parts.length} chain${parts.length === 1 ? "" : "s"}, $${cost.toFixed(3)}`,
+    `# Reflections: ${parts.length} chain${parts.length === 1 ? "" : "s"}, $${cost.toFixed(COST_DIGITS)}`,
     ...parts,
   ].join("\n\n");
 }
@@ -511,8 +332,8 @@ export interface ChainResult {
   reflectionUsd: number | null;
 }
 
-/** Runs the draft and then each change request, resuming the draft's session, then the reflection. */
-export function runChain(o: {
+/** What one chain is: its round, arm, model and run, the change requests after its draft, and its task. */
+export interface ChainOptions {
   round: string;
   arm: Arm;
   model: string;
@@ -523,9 +344,16 @@ export function runChain(o: {
   runs?: string;
   /** false: the grafical tool prints no hints (specs/decisions, "Records over prose"). */
   hints?: boolean;
-}): ChainResult {
-  const dir = join(o.runs ?? RUNS, o.round, chainName(o.arm, o.model, o.run, o.task));
-  prepareChainDir(dir, o.arm, o.task, o.hints ?? true);
+}
+
+/**
+ * Runs the draft and then each change request, resuming the draft's session. Stops at the first
+ * step that leaves no session id to resume. Returns the records, the session and its running cost.
+ */
+function runSteps(
+  dir: string,
+  o: ChainOptions,
+): { records: StepRecord[]; session: string | undefined; sessionCostUsd: number } {
   const records: StepRecord[] = [];
   let session: string | undefined;
   let previous: { costUsd: number; apiSeconds: number } | undefined;
@@ -545,6 +373,14 @@ export function runChain(o: {
     session ??= rec.sessionId ?? undefined;
     if (!session) break; // no session id: a resume is impossible, report the failure instead
   }
+  return { records, session, sessionCostUsd: previous?.costUsd ?? 0 };
+}
+
+/** Runs the draft and then each change request, resuming the draft's session, then the reflection. */
+export function runChain(o: ChainOptions): ChainResult {
+  const dir = join(o.runs ?? RUNS, o.round, chainName(o.arm, o.model, o.run, o.task));
+  prepareChainDir(dir, o.arm, o.task, o.hints === false ? "hidden" : "shown");
+  const { records, session, sessionCostUsd } = runSteps(dir, o);
   const reflectionUsd =
     session === undefined
       ? null
@@ -553,7 +389,7 @@ export function runChain(o: {
           arm: o.arm,
           model: o.model,
           session,
-          previousCostUsd: previous?.costUsd ?? 0,
+          previousCostUsd: sessionCostUsd,
         });
   return { steps: records, reflectionUsd };
 }
