@@ -63,7 +63,13 @@ export function countDefects(found: string[]): Map<string, number> {
   return out;
 }
 
-const sorted = (m: Map<string, number>) => [...m].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+/** Orders two keys by their code units, the same on every machine. */
+function byKey([a]: [string, number], [b]: [string, number]): number {
+  if (a < b) return -1;
+  return a > b ? 1 : 0;
+}
+
+const sorted = (m: Map<string, number>) => [...m].sort(byKey);
 
 const signed = (n: number) => (n > 0 ? `+${n}` : `${n}`);
 
@@ -98,22 +104,60 @@ export interface Summary {
   changedIds: string[];
 }
 
+const emptyTotals = (): Totals => ({
+  bends: 0,
+  crossings: 0,
+  width: 0,
+  height: 0,
+  defects: new Map(),
+});
+
+/** Adds one item's measure to a corpus's totals. */
+function addTo(t: Totals, x: Extract<Measure, { hash: string }>): void {
+  t.bends += x.bends;
+  t.crossings += x.crossings;
+  t.width += x.width;
+  t.height += x.height;
+  for (const [k, n] of countDefects(x.defects)) t.defects.set(k, (t.defects.get(k) ?? 0) + n);
+}
+
+/** The change of each defect from one engine to the other, where it is not zero. */
+function defectDeltas(was: string[], now: string[]): string {
+  const before = countDefects(was);
+  const after = countDefects(now);
+  const delta = new Map<string, number>();
+  for (const k of new Set([...before.keys(), ...after.keys()]))
+    delta.set(k, (after.get(k) ?? 0) - (before.get(k) ?? 0));
+  const deltas = sorted(delta).filter(([, n]) => n !== 0);
+  return deltas.length === 0 ? "none" : deltas.map(([k, n]) => `${k}:${signed(n)}`).join(",");
+}
+
+/** The record of one changed item: how each number moved. */
+function itemRecord(
+  corpus: string,
+  b: Extract<Measure, { hash: string }>,
+  a: Extract<Measure, { hash: string }>,
+): string {
+  return [
+    `item corpus=${corpus}`,
+    `name=${word(a.id)}`,
+    `bends=${signed(a.bends - b.bends)}`,
+    `crossings=${signed(a.crossings - b.crossings)}`,
+    `width=${signed(a.width - b.width)}`,
+    `height=${signed(a.height - b.height)}`,
+    `defects=${defectDeltas(b.defects, a.defects)}`,
+  ].join(" ");
+}
+
 /** Compares the two engines' measurements of one corpus, item by item. */
 export function summarize(corpus: string, before: Measure[], after: Measure[]): Summary {
-  const empty = (): Totals => ({
-    bends: 0,
-    crossings: 0,
-    width: 0,
-    height: 0,
-    defects: new Map(),
-  });
   const s: Summary = {
     corpus,
     laidOut: 0,
     changed: 0,
     errors: 0,
-    before: empty(),
-    after: empty(),
+    before: emptyTotals(),
+    after: emptyTotals(),
     items: [],
     changedIds: [],
   };
@@ -125,36 +169,12 @@ export function summarize(corpus: string, before: Measure[], after: Measure[]): 
       continue;
     }
     s.laidOut++;
-    for (const [t, x] of [
-      [s.before, b],
-      [s.after, a],
-    ] as const) {
-      t.bends += x.bends;
-      t.crossings += x.crossings;
-      t.width += x.width;
-      t.height += x.height;
-      for (const [k, n] of countDefects(x.defects)) t.defects.set(k, (t.defects.get(k) ?? 0) + n);
-    }
+    addTo(s.before, b);
+    addTo(s.after, a);
     if (a.hash === b.hash) continue;
     s.changed++;
     s.changedIds.push(a.id);
-    const was = countDefects(b.defects);
-    const now = countDefects(a.defects);
-    const delta = new Map<string, number>();
-    for (const k of new Set([...was.keys(), ...now.keys()]))
-      delta.set(k, (now.get(k) ?? 0) - (was.get(k) ?? 0));
-    const deltas = sorted(delta).filter(([, n]) => n !== 0);
-    s.items.push(
-      [
-        `item corpus=${corpus}`,
-        `name=${word(a.id)}`,
-        `bends=${signed(a.bends - b.bends)}`,
-        `crossings=${signed(a.crossings - b.crossings)}`,
-        `width=${signed(a.width - b.width)}`,
-        `height=${signed(a.height - b.height)}`,
-        `defects=${deltas.length === 0 ? "none" : deltas.map(([k, n]) => `${k}:${signed(n)}`).join(",")}`,
-      ].join(" "),
-    );
+    s.items.push(itemRecord(corpus, b, a));
   }
   return s;
 }
@@ -259,6 +279,9 @@ function fittedAt(root: string, seeds: number, tmp: string): Promise<Fitted | un
   );
 }
 
+/** How much output the measuring child may print: 256 MiB in bytes. */
+const MAX_BUFFER = 268_435_456;
+
 /** Runs the measuring child for the engine under `root`. */
 function measure(
   root: string,
@@ -279,9 +302,31 @@ function measure(
       out,
       ...(svgDir ? [svgDir] : []),
     ],
-    { stdio: ["ignore", "inherit", "inherit"], maxBuffer: 1 << 28 },
+    { stdio: ["ignore", "inherit", "inherit"], maxBuffer: MAX_BUFFER },
   );
   return JSON.parse(readFileSync(out, "utf8")) as Measure[];
+}
+
+/** The scale of the PNGs of `--render`: two pixels to one unit, so that a thin line shows. */
+const RENDER_SCALE = 2;
+
+/** Writes a before and an after PNG into `<render>/<corpus>/` for each changed item. */
+function renderChanged(o: {
+  render: string;
+  corpus: string;
+  tmp: string;
+  items: Item[];
+  ids: string[];
+}): void {
+  mkdirSync(join(o.render, o.corpus), { recursive: true });
+  for (const id of o.ids) {
+    const i = o.items.findIndex((x) => x.id === id);
+    for (const side of ["before", "after"]) {
+      const svg = readFileSync(join(o.tmp, `${o.corpus}-${side}`, `${i}.svg`), "utf8");
+      const name = id.replace(/[^\w.-]+/g, "_");
+      writeFileSync(join(o.render, o.corpus, `${name}.${side}.png`), renderPng(svg, RENDER_SCALE));
+    }
+  }
 }
 
 export interface DiffOptions {
@@ -317,17 +362,8 @@ export async function runDiff(o: DiffOptions): Promise<string[]> {
       const s = summarize(corpus, before, after);
       lines.push(...formatSummary(s));
       if (corpus === "fuzz") lines.push(formatFitted(await fittedBefore, fitted));
-      if (render && corpus !== "fuzz") {
-        mkdirSync(join(render, corpus), { recursive: true });
-        for (const id of s.changedIds) {
-          const i = items.findIndex((x) => x.id === id);
-          for (const side of ["before", "after"]) {
-            const svg = readFileSync(join(tmp, `${corpus}-${side}`, `${i}.svg`), "utf8");
-            const name = id.replace(/[^\w.-]+/g, "_");
-            writeFileSync(join(render, corpus, `${name}.${side}.png`), renderPng(svg, 2));
-          }
-        }
-      }
+      if (render && corpus !== "fuzz")
+        renderChanged({ render, corpus, tmp, items, ids: s.changedIds });
     }
     return lines;
   } finally {

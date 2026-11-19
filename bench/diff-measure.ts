@@ -20,6 +20,21 @@ const { createMeasurer } = await load("src/text/index.ts");
 const m = await createMeasurer();
 if (svgDir) mkdirSync(svgDir, { recursive: true });
 
+/** Two coordinates this close, in pixels, lie on one line. */
+const ON_LINE = 0.01;
+/** The hash of a scene is kept to this many hex digits: enough to tell whether anything moved. */
+const HASH_DIGITS = 12;
+/** An error message is kept to this many characters in the record. */
+const MESSAGE_CHARS = 60;
+
+type Pt = { x: number; y: number };
+
+/** The direction of a segment: horizontal, vertical or diagonal. */
+function directionOf(a: Pt, b: Pt): "h" | "v" | "d" {
+  if (Math.abs(a.y - b.y) < ON_LINE) return "h";
+  return Math.abs(a.x - b.x) < ON_LINE ? "v" : "d";
+}
+
 /** Corners over all edges: a run of horizontal or vertical runs counts once (src/check/taste.ts does the same). */
 function bendsOf(edges: { points: { x: number; y: number }[] }[]): number {
   let n = 0;
@@ -27,9 +42,9 @@ function bendsOf(edges: { points: { x: number; y: number }[] }[]): number {
     let last: "h" | "v" | "d" | undefined;
     let runs = 0;
     for (let i = 1; i < e.points.length; i++) {
-      const a = e.points[i - 1] as { x: number; y: number };
-      const b = e.points[i] as { x: number; y: number };
-      const dir = Math.abs(a.y - b.y) < 0.01 ? "h" : Math.abs(a.x - b.x) < 0.01 ? "v" : "d";
+      const a = e.points[i - 1] as Pt;
+      const b = e.points[i] as Pt;
+      const dir = directionOf(a, b);
       if (dir === "d" || dir !== last) runs++;
       last = dir;
     }
@@ -53,7 +68,7 @@ for (const [i, item] of items.entries()) {
     );
     result.push({
       id: item.id,
-      hash: createHash("sha1").update(JSON.stringify(scene)).digest("hex").slice(0, 12),
+      hash: createHash("sha1").update(JSON.stringify(scene)).digest("hex").slice(0, HASH_DIGITS),
       bends: bendsOf(scene.edges),
       crossings: countCrossings(scene.edges),
       width: scene.width,
@@ -62,7 +77,10 @@ for (const [i, item] of items.entries()) {
     });
     if (svgDir && item.render) writeFileSync(join(svgDir, `${i}.svg`), renderSvg(scene));
   } catch (e) {
-    result.push({ id: item.id, error: `threw:${String((e as Error).message).slice(0, 60)}` });
+    result.push({
+      id: item.id,
+      error: `threw:${String((e as Error).message).slice(0, MESSAGE_CHARS)}`,
+    });
   }
 }
 writeFileSync(out, JSON.stringify(result));
