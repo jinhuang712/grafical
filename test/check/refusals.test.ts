@@ -13,7 +13,8 @@ import type { Diagram } from "../../src/model/objects/diagram.ts";
 import { type Op, parseOp } from "../../src/model/ops.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { commandOrder } from "../cli/commands.ts";
-import { generate, rng } from "../fuzz/gen.ts";
+import { generate } from "../fuzz/gen.ts";
+import { rng } from "../fuzz/random.ts";
 
 vi.setConfig({ testTimeout: 300_000 });
 
