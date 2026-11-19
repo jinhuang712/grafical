@@ -4,10 +4,16 @@
 
 export type FontFace = "inter-400" | "inter-600" | "noto-400" | "noto-600";
 
+/** The two weights a text may take, in the CSS scale: regular and semibold, which the bundled fonts carry. */
+export const TEXT_WEIGHT = { regular: 400, semibold: 600 } as const;
+
+/** One of the two weights of text. */
+export type TextWeight = (typeof TEXT_WEIGHT)[keyof typeof TEXT_WEIGHT];
+
 export interface TextStyle {
   /** Font size in px. */
   size: number;
-  weight: 400 | 600;
+  weight: TextWeight;
 }
 
 /** A stretch of text drawn from one font face. */

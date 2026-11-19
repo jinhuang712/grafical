@@ -72,7 +72,6 @@ numbers src/render/edge.ts 8
 numbers src/render/group.ts 4
 numbers src/render/mark.ts 17
 numbers src/text/measurer.ts 4
-numbers src/text/stub.ts 5
 numbers src/theme/shapes/cylinder.ts 2
 numbers src/theme/shapes/draw.ts 2
 numbers src/theme/shapes/ring.ts 1

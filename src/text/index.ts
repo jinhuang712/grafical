@@ -10,13 +10,21 @@ export { createHarfbuzzMeasurer } from "./measurer.ts";
 export { createStubMeasurer } from "./stub.ts";
 export type { FontFace, Line, Measurer, Run, TextMetrics, TextStyle } from "./types.ts";
 
-let shared: Measurer | undefined;
+/** A function that runs `make` on its first call and gives that same result on every later one. */
+function memo<T>(make: () => T): () => T {
+  let made: { value: T } | undefined;
+  return () => {
+    made ??= { value: make() };
+    return made.value;
+  };
+}
+
+const sharedMeasurer = memo(() => createHarfbuzzMeasurer(loadFontBytes()));
 
 /**
  * The one measurer of a process. harfbuzzjs 1.6.3 frees nothing, so a measurer per write runs its memory out after a
  * few hundred, and a measurer gives the same sizes whichever texts it measured before.
  */
 export async function createMeasurer(): Promise<Measurer> {
-  shared ??= createHarfbuzzMeasurer(loadFontBytes());
-  return shared;
+  return sharedMeasurer();
 }
