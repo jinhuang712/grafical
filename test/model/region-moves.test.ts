@@ -6,16 +6,8 @@ import { describe, expect, it } from "vitest";
 import { diffDiagrams } from "../../src/model/diff/index.ts";
 import { applyOps, type Diagram, type Op } from "../../src/model/index.ts";
 import { writeDiagram } from "../../src/model/io.ts";
+import { go, refused } from "../fixtures/apply.ts";
 
-const go = (d: Diagram | null, ...ops: object[]) => {
-  const r = applyOps(d, ops as Op[]);
-  if ("errors" in r) throw new Error(JSON.stringify(r.errors));
-  return r.diagram;
-};
-const refused = (d: Diagram, ...ops: object[]) => {
-  const r = applyOps(d, ops as Op[]);
-  return "errors" in r ? r.errors : [];
-};
 const rows = (d: Diagram) => d.layers.map((l) => l.nodes.map((n) => n.id).join(" "));
 const lanes = (d: Diagram) => (d.lanes ?? []).map((x) => x.id);
 

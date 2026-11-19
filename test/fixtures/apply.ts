@@ -21,3 +21,12 @@ export function fail(d: Diagram | null, ops: Op[]): OpError[] {
   if (!("errors" in r)) throw new Error("expected errors");
   return r.errors;
 }
+
+/** The diagram the operations make, as operations a test writes as plain objects; a refusal fails the test. */
+export const go = (d: Diagram | null, ...ops: object[]): Diagram => ok(d, ops as Op[]);
+
+/** The errors that refuse the operations, written as plain objects; none when they are allowed. */
+export const refused = (d: Diagram, ...ops: object[]) => {
+  const r = applyOps(d, ops as Op[]);
+  return "errors" in r ? r.errors : [];
+};

@@ -1,20 +1,11 @@
 // What the tests of one subject share, split from one long file.
 
 import { layout } from "../../src/layout/index.ts";
-import { applyOps, type Diagram, type Op } from "../../src/model/index.ts";
+import type { Diagram } from "../../src/model/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
+import { go } from "../fixtures/apply.ts";
 
 export const m = await createMeasurer();
-
-export const go = (d: Diagram | null, ...ops: object[]) => {
-  const r = applyOps(d, ops as Op[]);
-  if ("errors" in r) throw new Error(JSON.stringify(r.errors));
-  return r.diagram;
-};
-export const refused = (d: Diagram, ...ops: object[]) => {
-  const r = applyOps(d, ops as Op[]);
-  return "errors" in r ? r.errors : [];
-};
 
 export const BASE = go(
   null,

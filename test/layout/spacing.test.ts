@@ -5,22 +5,12 @@
 import { describe, expect, it } from "vitest";
 import { layout } from "../../src/layout/index.ts";
 import { writeGrafical } from "../../src/model/file/index.ts";
-import { applyOps, type Diagram, type Op, parseOp, readDiagram } from "../../src/model/index.ts";
+import { type Diagram, parseOp, readDiagram } from "../../src/model/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { THEMES } from "../../src/theme/themes.ts";
+import { go } from "../fixtures/apply.ts";
 
 const m = await createMeasurer();
-
-const go = (d: Diagram | null, ...ops: object[]) => {
-  const r = applyOps(d, ops as Op[]);
-  if ("errors" in r) throw new Error(JSON.stringify(r.errors));
-  return r.diagram;
-};
-const run = (d: Diagram, ...ops: object[]) => {
-  const r = applyOps(d, ops as Op[]);
-  if ("errors" in r) throw new Error(JSON.stringify(r.errors));
-  return r.diagram;
-};
 
 const layered = go(
   null,
@@ -59,7 +49,7 @@ describe("the stylesheet's spacing", () => {
   });
 
   it("changes with a style the diagram marks", () => {
-    const d = run(
+    const d = go(
       layered,
       { op: "style.set", ids: ["roomy"], rowGap: "80", columnGap: "64" },
       { op: "diagram.set", style: "roomy" },
@@ -70,8 +60,8 @@ describe("the stylesheet's spacing", () => {
   });
 
   it("has the built-in styles compact and airy", () => {
-    const compact = run(layered, { op: "diagram.set", style: "compact" });
-    const airy = run(layered, { op: "diagram.set", style: "airy" });
+    const compact = go(layered, { op: "diagram.set", style: "compact" });
+    const airy = go(layered, { op: "diagram.set", style: "airy" });
     expect(gapAcross(compact, "x", "w")).toBe(24);
     expect(gapAcross(airy, "x", "w")).toBe(48);
   });
@@ -79,7 +69,7 @@ describe("the stylesheet's spacing", () => {
 
 describe("a margin", () => {
   it("of a node adds to the column gap, and widens its column in every layer", () => {
-    const d = run(
+    const d = go(
       layered,
       { op: "style.set", ids: ["wide"], marginRight: "16" },
       { op: "node.set", ids: ["x"], style: "wide" },
@@ -88,7 +78,7 @@ describe("a margin", () => {
   });
 
   it("of a layer adds to the gutters around it, the larger of two margins that meet", () => {
-    const d = run(
+    const d = go(
       layered,
       { op: "style.set", ids: ["below"], marginBottom: "24" },
       { op: "style.set", ids: ["above"], marginTop: "8" },
@@ -107,7 +97,7 @@ describe("a margin", () => {
       { op: "group.set", ids: ["h"], label: "h" },
       { op: "node.set", ids: ["w"], group: "h" },
     );
-    const d = run(
+    const d = go(
       base,
       { op: "style.set", ids: ["apart"], marginRight: "24" },
       { op: "group.set", ids: ["g"], style: "apart" },
@@ -123,7 +113,7 @@ describe("a margin", () => {
       { op: "node.set", ids: ["x"], column: "p" },
       { op: "node.set", ids: ["w"], column: "q" },
     );
-    const d = run(
+    const d = go(
       base,
       { op: "style.set", ids: ["apart"], marginLeft: "16" },
       { op: "column.set", ids: ["q"], style: "apart" },
@@ -134,14 +124,14 @@ describe("a margin", () => {
 
 describe("two styles that say one thing", () => {
   it("the one defined later wins, and style --move changes which", () => {
-    const d = run(
+    const d = go(
       layered,
       { op: "style.set", ids: ["one"], columnGap: "48" },
       { op: "style.set", ids: ["two"], columnGap: "64" },
       { op: "diagram.set", style: "two,one" },
     );
     expect(gapAcross(d, "x", "w")).toBe(64);
-    const moved = run(d, { op: "style.move", ids: ["two"], before: "one" });
+    const moved = go(d, { op: "style.move", ids: ["two"], before: "one" });
     expect(gapAcross(moved, "x", "w")).toBe(48);
   });
 });
@@ -156,7 +146,7 @@ describe("spacing in the file", () => {
   });
 
   it("survives a .grafical file", () => {
-    const d = run(
+    const d = go(
       layered,
       { op: "style.set", ids: ["s"], marginTop: "4", rowGap: "48" },
       { op: "diagram.set", style: "s" },

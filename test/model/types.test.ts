@@ -3,17 +3,8 @@
 
 import { describe, expect, it } from "vitest";
 import { writeGrafical } from "../../src/model/file/index.ts";
-import { applyOps, type Diagram, type Op, readDiagram } from "../../src/model/index.ts";
-
-const go = (d: Diagram | null, ...ops: object[]) => {
-  const r = applyOps(d, ops as Op[]);
-  if ("errors" in r) throw new Error(JSON.stringify(r.errors));
-  return r.diagram;
-};
-const refused = (d: Diagram, ...ops: object[]) => {
-  const r = applyOps(d, ops as Op[]);
-  return "errors" in r ? r.errors : [];
-};
+import { type Diagram, readDiagram } from "../../src/model/index.ts";
+import { go, refused } from "../fixtures/apply.ts";
 
 // A node of the type db above a node it sends an event of the type ev to.
 const BASE = go(

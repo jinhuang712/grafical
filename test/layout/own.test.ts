@@ -6,7 +6,8 @@ import { describe, expect, it } from "vitest";
 import { writeGrafical } from "../../src/model/file/index.ts";
 import { type Diagram, parseOp, readDiagram } from "../../src/model/index.ts";
 import { renderSvg } from "../../src/render/svg.ts";
-import { BASE, go, node, refused, scene } from "./own.shared.ts";
+import { go, refused } from "../fixtures/apply.ts";
+import { BASE, node, scene } from "./own.shared.ts";
 
 describe("a look an object holds itself", () => {
   it("beats the styles it marks, which beat what it follows", () => {

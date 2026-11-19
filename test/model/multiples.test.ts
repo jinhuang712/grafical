@@ -7,22 +7,13 @@ import { check } from "../../src/check/index.ts";
 import { layout } from "../../src/layout/index.ts";
 import { diffDiagrams } from "../../src/model/diff/index.ts";
 import { writeGrafical } from "../../src/model/file/index.ts";
-import { applyOps, type Diagram, type Op, parseOp, readDiagram } from "../../src/model/index.ts";
+import { type Diagram, parseOp, readDiagram } from "../../src/model/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { BOX } from "../../src/theme/geometry.ts";
 import { DIAMOND } from "../../src/theme/shapes/diamond.ts";
+import { go, refused } from "../fixtures/apply.ts";
 
 const m = await createMeasurer();
-
-const go = (d: Diagram | null, ...ops: object[]) => {
-  const r = applyOps(d, ops as Op[]);
-  if ("errors" in r) throw new Error(JSON.stringify(r.errors));
-  return r.diagram;
-};
-const refused = (d: Diagram, ...ops: object[]) => {
-  const r = applyOps(d, ops as Op[]);
-  return "errors" in r ? r.errors : [];
-};
 
 // Two layers: a, b and c side by side above y, which sits under b.
 const BASE = go(

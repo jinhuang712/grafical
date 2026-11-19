@@ -10,6 +10,15 @@ import { e, n } from "../fixtures/build.ts";
 
 const m = await createMeasurer();
 
+/** A drawn node of the layer, at a place, as a scene holds it. */
+const placed = (id: string, layer: string, x: number, y: number) => ({
+  id,
+  layer,
+  kind: "service" as const,
+  rect: { x, y, w: 100, h: 50 },
+  texts: [],
+});
+
 /** Two layers of two services whose edges cross. */
 const crossed: Diagram = {
   grafical: 1,
@@ -69,13 +78,6 @@ describe('the drawing as facts (specs/decisions, "Records over prose")', () => {
     const dr = drawing(skipping, layout(skipping, m));
     expect(dr.counts.busiest).toEqual({ id: "a", edges: 3 });
     // A drawn picture where a-z runs down through the middle layer, between m1 and m2.
-    const placed = (id: string, layer: string, x: number, y: number) => ({
-      id,
-      layer,
-      kind: "service" as const,
-      rect: { x, y, w: 100, h: 50 },
-      texts: [],
-    });
     const scene = {
       ...layout(skipping, m),
       nodes: [
@@ -109,13 +111,6 @@ describe('the drawing as facts (specs/decisions, "Records over prose")', () => {
   });
 
   it("gives each edge its length against the shortest it could be, and the layers it skips", () => {
-    const placed = (id: string, layer: string, x: number, y: number) => ({
-      id,
-      layer,
-      kind: "service" as const,
-      rect: { x, y, w: 100, h: 50 },
-      texts: [],
-    });
     // a sits above z, two layers apart, and its edge goes round to the right of the middle layer.
     const scene = {
       ...layout(skipping, m),
@@ -288,19 +283,20 @@ describe('composition counts (specs/decisions, "Composition counts")', () => {
 
   it("counts a label with under 8 px of room on two sides, not one", () => {
     const label = rect(100, 100, 40, 16);
+    const labelled = edge(
+      "l",
+      "a",
+      "b",
+      [
+        [0, 0],
+        [10, 0],
+      ],
+      label,
+    );
     const around = scene({
       nodes: [node("n", rect(100, 120, 80, 40))],
       edges: [
-        edge(
-          "l",
-          "a",
-          "b",
-          [
-            [0, 0],
-            [10, 0],
-          ],
-          label,
-        ),
+        labelled,
         edge("o", "c", "d", [
           [96, 90],
           [96, 130],
@@ -310,18 +306,7 @@ describe('composition counts (specs/decisions, "Composition counts")', () => {
     expect(composition(around, never).crowded.map((c) => c.id)).toEqual(["l"]);
     const one = scene({
       nodes: [node("n", rect(100, 120, 80, 40))],
-      edges: [
-        edge(
-          "l",
-          "a",
-          "b",
-          [
-            [0, 0],
-            [10, 0],
-          ],
-          label,
-        ),
-      ],
+      edges: [labelled],
     });
     expect(composition(one, never).crowded).toEqual([]);
   });

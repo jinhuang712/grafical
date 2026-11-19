@@ -4,7 +4,8 @@ import { describe, expect, it } from "vitest";
 import { diffDiagrams } from "../../src/model/diff/index.ts";
 import { writeGrafical } from "../../src/model/file/index.ts";
 import { type Diagram, readDiagram } from "../../src/model/index.ts";
-import { BASE, go } from "./own.shared.ts";
+import { go } from "../fixtures/apply.ts";
+import { BASE } from "./own.shared.ts";
 
 describe("the file", () => {
   const full = go(
