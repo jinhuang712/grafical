@@ -23,13 +23,8 @@ import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse } from "yaml";
-import {
-  computeMetrics,
-  type Metrics,
-  parseTranscript,
-  type StepKind,
-  stepTotal,
-} from "./metrics.ts";
+import { computeMetrics, type Metrics, type StepKind, stepTotal } from "./metrics.ts";
+import { parseTranscript } from "./transcript.ts";
 
 export type Arm = "grafical" | "raw" | "mermaid";
 export const ARMS: Arm[] = ["grafical", "raw", "mermaid"];

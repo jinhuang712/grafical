@@ -2,7 +2,8 @@
 
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { type BeforeWrite, stepTotal } from "./metrics.ts";
+import type { BeforeWrite } from "./grafical-calls.ts";
+import { stepTotal } from "./metrics.ts";
 import { loadChanges, REPO, RUNS, type StepRecord } from "./run.ts";
 
 /** Everything above this line in an existing results file (the expectation) is kept. */
