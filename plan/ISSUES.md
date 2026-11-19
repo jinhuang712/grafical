@@ -31,7 +31,6 @@ Issues
 │   └── I62: A node placed by steps vanishes on a text's cell
 ├── refactor
 │   ├── I3: One declaration for each attribute
-│   ├── I6: One function for each sort of fact of the drawing
 │   ├── I21: The code's names as on the command line
 │   ├── I22: One context for the layout's stages
 │   ├── I23: Fewer repeated tries in the router
@@ -39,9 +38,7 @@ Issues
 │   ├── I25: The model in memory holds objects as the file does
 │   ├── I57: A name for a diagram's type
 │   ├── I63: The operations of the model load one another
-│   ├── I64: The column grid's builder in parts
 │   ├── I65: Where nodes land is found once for each write
-│   ├── I66: The router's steps load one another
 │   └── I68: Every smell `broom` finds is cleared
 ├── perf
 │   └── I31: Cut the cost of a first draft
@@ -114,12 +111,6 @@ Issues
 - why: The counts of a round drawn with today's commands.
   - The last full round on 2026-10-18 used the old form: 434 calls led by `apply` with a batch file · `render` · `check` · `try`.
   - A round with today's commands costs money, so its total goes to the owner first.
-
-## I6: One function for each sort of fact of the drawing
-
-- type: refactor
-- why: `drawing` in `src/check/drawing.ts` gathers the facts of the nodes · the edges · the legend · the totals in one function, 250 lines long on 2026-11-13.
-  - The owner asked for it on 2026-11-12 ahead of the checkpoint's work, since the warnings for a reader's faults add their facts there.
 
 ## I7: What clean edges leave open
 
@@ -267,7 +258,7 @@ Issues
 - type: refactor
 - why: Each stage hands the next all it holds, so a value one stage writes late can go stale in the next.
   - The owner asked for it on 2026-11-12 ahead of the layout's open work, since it stands in the way of every fix there.
-  - The column grid's builder, which shares the same state through its closures, has an issue of its own: I64: The column grid's builder in parts.
+  - The column grid's builder shared its state through closures until 2026-11-19, when it was split into named steps over one explicit state.
 
 ## I23: Fewer repeated tries in the router
 
@@ -514,16 +505,6 @@ Issues
   - A script over the imports of `src/` on 2026-11-13 found this cycle and one in the router, and none between the parts.
 - found: looking into how the model asks the layout, 2026-11-13
 
-## I64: The column grid's builder in parts
-
-- type: refactor
-- why: `buildGrid` in `src/layout/grid/index.ts` is one function of 690 lines on 2026-11-13.
-  - It holds 24 closures that share about 18 arrays read by index, and it casts 95 times with `as`.
-  - It does two jobs: it gives every node its column, and it finds the model's errors of alignments · groups · steps.
-  - No test calls it on its own, and the tests of the layout and the fuzz test reach it.
-- found: a review of the code, 2026-11-12, measured again on 2026-11-13
-- touches: [F2.1: Placing every node](../features/F2-layout.md#f21-placing-every-node)
-
 ## I65: Where nodes land is found once for each write
 
 - type: refactor
@@ -534,13 +515,6 @@ Issues
   - I62: A node placed by steps vanishes on a text's cell is one result of places found in two ways.
   - With the places found once, the model reads them and calls no layout of its own, as a review of 2026-11-12 asked.
 - found: looking into how the model asks the layout, 2026-11-13
-
-## I66: The router's steps load one another
-
-- type: refactor
-- why: Six files of `src/layout/route/` import one another at run time: `assign` · `choose` · `gaps` · `plan` · `tracks` · `visits`.
-  - Each of them reaches the other five again through the files it imports.
-- found: a script over the imports of `src/`, 2026-11-13
 
 ## I68: Every smell `broom` finds is cleared
 
@@ -553,7 +527,12 @@ Issues
   - The names of the files of `src/layout/` do not say what each holds, as the review of 2026-11-12 found, so the files split by what they do take names that say it.
     - `compose.ts` holds about twenty helpers with nothing in common, `side.ts` and `route/sides.ts` do different work under one name, and so do `placeAcross` in `place.ts` and the stage `compute/across.ts`.
     - `src/check/taste.ts` keeps its name only because `pnpm bench diff` loads it by its path from older engines.
-  - Issues that clear a part of them stay their own: I6: One function for each sort of fact of the drawing · I63: The operations of the model load one another · I64: The column grid's builder in parts · I66: The router's steps load one another.
+  - Issues that clear a part of them stay their own: I63: The operations of the model load one another.
+  - On 2026-11-19 the clean-up of `test` · `bench` · `src/cli` · `src/check` · `src/render` · `src/theme` · `src/text` · `src/layout/grid` · `src/layout/route` landed with no picture changed, which took the count from 906 to 748 and on.
+  - What is left waits on three things:
+    - The cycles between folders and the files they keep long, such as `src/check/index.ts` at 873 lines, wait on the talk [Which layer of `src` may import which](TODO.md#p1discussion-which-layer-of-src-may-import-which).
+    - `CODES` in `src/cli/codes.ts` is used only by a test, which can check the codes through the functions that use them.
+    - The specs and specs/ARCHITECTURE.md do not yet name the files the clean-up split out.
 - found: `broom diagnose`, 2026-11-19
 
 ## I73: A test that each built-in stylesheet reads on its ground

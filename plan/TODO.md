@@ -100,7 +100,7 @@
   - Bends are counted in three more places, one of them in `bench/diff-measure.ts`.
   - The fixture grocer has 174 crossings counted by points and 166 by pairs, on 2026-11-13.
   - Proposed: one way only, by points as an agent reads them, with the bench following and the old values of M3: Routing cases marked as counted by pairs.
-  - Proposed issue: one way to count crossings and bends, beside I6: One function for each sort of fact of the drawing in CP3.3: Clean up.
+  - Proposed issue: one way to count crossings and bends, in CP3.3: Clean up.
 - created: 2026-11-13
 - status: OPEN
 - found: looking into the names of the layout's files, 2026-11-13.

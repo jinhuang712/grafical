@@ -123,9 +123,9 @@ Roadmap
 │       ├── ⬜ A node placed by steps vanishes on a text's cell
 │       ├── 🟨 One declaration for each attribute
 │       ├── ⬜ The operations of the model load one another
-│       ├── ⬜ The router's steps load one another
-│       ├── ⬜ The column grid's builder in parts
-│       ├── ⬜ One function for each sort of fact of the drawing
+│       ├── ✅ The router's steps load one another
+│       ├── ✅ The column grid's builder in parts
+│       ├── ✅ One function for each sort of fact of the drawing
 │       ├── ✅ A check of the code's bar
 │       └── ⬜ Every smell `broom` finds is cleared
 ├── ⬜ CP4: Knowing the picture — an agent sees its faults and knows what it drew
@@ -913,20 +913,20 @@ Once the work of CP3: A good picture with nothing tuned is done, its code is mad
 - ⬜ A node placed by steps vanishes on a text's cell: [I62: A node placed by steps vanishes on a text's cell](ISSUES.md#i62-a-node-placed-by-steps-vanishes-on-a-texts-cell)
 - 🟨 One declaration for each attribute: [I3: One declaration for each attribute](ISSUES.md#i3-one-declaration-for-each-attribute)
 - ⬜ The operations of the model load one another: [I63: The operations of the model load one another](ISSUES.md#i63-the-operations-of-the-model-load-one-another)
-- ⬜ The router's steps load one another: [I66: The router's steps load one another](ISSUES.md#i66-the-routers-steps-load-one-another)
-- ⬜ The column grid's builder in parts: [I64: The column grid's builder in parts](ISSUES.md#i64-the-column-grids-builder-in-parts)
-- ⬜ One function for each sort of fact of the drawing: [I6: One function for each sort of fact of the drawing](ISSUES.md#i6-one-function-for-each-sort-of-fact-of-the-drawing)
+- ✅ The router's steps load one another: the steps of `src/layout/route/` import shared helpers and no other step (2026-11-19).
+- ✅ The column grid's builder in parts: `buildGrid` is 14 files of named steps over one explicit state, and no picture changed (2026-11-19).
+- ✅ One function for each sort of fact of the drawing: `drawing` in `src/check/drawing.ts` gathers each sort of fact in a function of its own (2026-11-19).
 - ✅ A check of the code's bar: an alarm fails `pnpm test` through a baseline that may only shrink, and a warning prints on `pnpm lint` (2026-11-13).
 - ⬜ Every smell `broom` finds is cleared: [I68: Every smell `broom` finds is cleared](ISSUES.md#i68-every-smell-broom-finds-is-cleared)
 
 **Delivers:**
 
 - [I3: One declaration for each attribute](ISSUES.md#i3-one-declaration-for-each-attribute)
-- [I6: One function for each sort of fact of the drawing](ISSUES.md#i6-one-function-for-each-sort-of-fact-of-the-drawing)
+- One function for each sort of fact of the drawing, done on 2026-11-19.
 - [I62: A node placed by steps vanishes on a text's cell](ISSUES.md#i62-a-node-placed-by-steps-vanishes-on-a-texts-cell)
 - [I63: The operations of the model load one another](ISSUES.md#i63-the-operations-of-the-model-load-one-another)
-- [I64: The column grid's builder in parts](ISSUES.md#i64-the-column-grids-builder-in-parts)
-- [I66: The router's steps load one another](ISSUES.md#i66-the-routers-steps-load-one-another)
+- The column grid's builder in parts, done on 2026-11-19.
+- The router's steps load one another, done on 2026-11-19.
 - A check of the code's bar, done on 2026-11-13.
 - [I68: Every smell `broom` finds is cleared](ISSUES.md#i68-every-smell-broom-finds-is-cleared)
 
