@@ -15,6 +15,7 @@ export interface State {
   changed: string[];
 }
 
+/** Records that the objects `ids` changed, each once, in the order they first changed. */
 export function touch(s: State, ...ids: string[]) {
   for (const id of ids) if (!s.changed.includes(id)) s.changed.push(id);
 }
@@ -22,18 +23,24 @@ export function touch(s: State, ...ids: string[]) {
 /** Words that may reset an attribute: none for `-`. */
 export const orNone = (v: string): string | undefined => (v === RESET ? undefined : v);
 
+/** Each sort of object an id may name, with the objects of that sort, in the order an id is looked up. */
+const SORTS: readonly (readonly [string, (d: Diagram) => readonly { id: string }[]])[] = [
+  ["layer", (d) => d.layers],
+  ["group", (d) => d.groups ?? []],
+  ["lane", (d) => d.lanes ?? []],
+  ["wall", (d) => d.walls ?? []],
+  ["column", (d) => d.columns ?? []],
+  ["node", everyNode],
+  ["edge", (d) => d.edges],
+  ["text", (d) => d.texts ?? []],
+];
+
+/** The sort of the object that already has the id `id`, or nothing when the id is free. */
 export function unusedKind(d: Diagram, id: string): string | undefined {
-  if (d.layers.some((l) => l.id === id)) return "layer";
-  if ((d.groups ?? []).some((g) => g.id === id)) return "group";
-  if ((d.lanes ?? []).some((x) => x.id === id)) return "lane";
-  if ((d.walls ?? []).some((x) => x.id === id)) return "wall";
-  if ((d.columns ?? []).some((x) => x.id === id)) return "column";
-  if (everyNode(d).some((n) => n.id === id)) return "node";
-  if (d.edges.some((e) => e.id === id)) return "edge";
-  if ((d.texts ?? []).some((x) => x.id === id)) return "text";
-  return undefined;
+  return SORTS.find(([, all]) => all(d).some((x) => x.id === id))?.[0];
 }
 
+/** The refusal of an id another object has, with the first free id made from it. */
 export function dupError(d: Diagram, id: string, i: number): OpError | undefined {
   const kind = unusedKind(d, id);
   if (kind === undefined) return undefined;
@@ -48,10 +55,12 @@ export function dupError(d: Diagram, id: string, i: number): OpError | undefined
   };
 }
 
+/** The refusal of an operation that lacks the field `field`. */
 export function missingField(field: string, i: number): OpError {
   return { code: "missing-field", index: i, field, found: "" };
 }
 
+/** The refusal of a value that is not one of `allowed`. */
 export function badValue(field: string, found: string, allowed: string[], i: number): OpError {
   return { code: "bad-value", index: i, field, found, facts: { allowed } };
 }
@@ -82,4 +91,17 @@ export function holds(s: State, move: (x: State) => OpError[]): boolean {
   return writeDiagram(x.d) === writeDiagram(s.d);
 }
 
+/**
+ * Runs steps in order and returns the errors of the first that refuses, so that the steps after it never run.
+ * Nothing when every step passes.
+ */
+export function firstRefusal(steps: readonly (() => OpError[])[]): OpError[] {
+  for (const step of steps) {
+    const errors = step();
+    if (errors.length > 0) return errors;
+  }
+  return [];
+}
+
+/** How one operation of the sort `N` changes the state; the errors it returns refuse it. */
 export type Run<N extends Op["op"]> = (s: State, op: OpOf<N>, i: number) => OpError[];
