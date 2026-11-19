@@ -14,20 +14,23 @@ export type Value =
   | readonly string[]
   | { readonly [k: string]: number | string | undefined };
 
-function text(v: Value): string {
-  if (v === null || v === undefined) return "-";
-  if (typeof v === "number" || typeof v === "boolean") return String(v);
-  if (typeof v === "string") return v === "" ? "-" : quote(v, /[\s"=]/);
-  if (Array.isArray(v)) return v.length === 0 ? "-" : v.map((x) => quote(x, /[\s"=,]/)).join(",");
-  // A thing and its number, such as {id: "api", edges: 3}, prints as api:3; counts by
-  // name, such as {top: 1, bottom: 2}, as top:1,bottom:2.
-  const o = v as { readonly [k: string]: number | string | undefined };
+/** A thing and its number, such as {id: "api", edges: 3}, as api:3; counts by name, such as {top: 1, bottom: 2}, as top:1,bottom:2. */
+function countsText(o: { readonly [k: string]: number | string | undefined }): string {
   if (typeof o.id === "string") {
     const rest = Object.entries(o).filter(([k]) => k !== "id");
     return `${quote(o.id, /[\s"=,]/)}:${rest.map(([, x]) => String(x)).join(":")}`;
   }
   const parts = Object.entries(o).filter(([, x]) => x !== undefined);
   return parts.length === 0 ? "-" : parts.map(([k, x]) => `${k}:${String(x)}`).join(",");
+}
+
+/** A field's value as the line writes it. */
+function text(v: Value): string {
+  if (v === null || v === undefined) return "-";
+  if (typeof v === "number" || typeof v === "boolean") return String(v);
+  if (typeof v === "string") return v === "" ? "-" : quote(v, /[\s"=]/);
+  if (Array.isArray(v)) return v.length === 0 ? "-" : v.map((x) => quote(x, /[\s"=,]/)).join(",");
+  return countsText(v as { readonly [k: string]: number | string | undefined });
 }
 
 /**
