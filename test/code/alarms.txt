@@ -31,7 +31,6 @@ numbers src/layout/compute/scene.ts 5
 numbers src/layout/ends.ts 5
 numbers src/layout/gutter.ts 11
 numbers src/layout/place.ts 5
-numbers src/layout/route/assemble.ts 4
 numbers src/layout/seat/badge.ts 3
 numbers src/layout/seat/note.ts 14
 numbers src/layout/seat/text.ts 3
