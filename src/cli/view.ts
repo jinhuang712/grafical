@@ -11,6 +11,7 @@ import { createServer, type IncomingMessage, type Server, type ServerResponse } 
 import { basename, dirname } from "node:path";
 import { drawing } from "../check/drawing.ts";
 import type { Rect } from "../core/geometry.ts";
+import { inspect, isReport, kindsOf, loadDiagram, type Report } from "../engine/pipeline.ts";
 import { layout } from "../layout/index.ts";
 import { diffDiagrams } from "../model/diff/index.ts";
 import type { Diagram } from "../model/objects/diagram.ts";
@@ -23,9 +24,8 @@ import { FONT_FILES } from "../text/fonts.ts";
 import { createMeasurer } from "../text/index.ts";
 import type { FontFace, Measurer } from "../text/types.ts";
 import { answerText } from "./answer.ts";
-import { blocks, inspect, isReport, loadDiagram, type Report, refused } from "./pipeline.ts";
-import { kindsOf } from "./problems.ts";
 import { BARS, MIN_WINDOW, page, SIDE } from "./view-page.ts";
+import { blocks, refused } from "./write.ts";
 
 /** An answer's lines as the window lists them: without its word and without the blank lines between blocks. */
 const shown = (text: string) =>

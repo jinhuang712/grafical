@@ -3,13 +3,13 @@
 
 import { existsSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
-import { delta, drawing, warningsOf } from "../check/drawing.ts";
 import { check } from "../check/index.ts";
 import type { Defect, ErrorCode, Facts, OpError, Warning } from "../core/errors.ts";
 import { layout } from "../layout/index.ts";
 import { applyOps } from "../model/apply/index.ts";
-import { readDiagram, writeDiagram } from "../model/io.ts";
+import { readDiagram } from "../model/io.ts";
 import type { Diagram } from "../model/objects/diagram.ts";
+import { everyNode } from "../model/objects/node.ts";
 import type { Op } from "../model/ops.ts";
 import type { Scene } from "../scene/index.ts";
 import {
@@ -22,11 +22,8 @@ import {
 } from "../style/themes.ts";
 import { createMeasurer } from "../text/index.ts";
 import type { Measurer } from "../text/types.ts";
-import { type Answer, changesOf, warningMoves } from "./answer.ts";
 import { inFile, WEIGHTS } from "./in-file.ts";
 import { bindMarkOps, loadMarks, settingSlots } from "./marks.ts";
-import type { WriteMode } from "./nouns/shared.ts";
-import { type Block, defectBlock, errorBlock, kindsOf, warningBlock } from "./problems.ts";
 import { IN_FILE, type Origin } from "./source.ts";
 
 /** What is wrong: the errors and defects that refuse a command, and the warnings a read reports. */
@@ -38,21 +35,6 @@ export interface Report {
   warnings?: Warning[];
   /** What each id of the diagram the defects are found in names, so that their detail names each by its kind. */
   kinds?: ReadonlyMap<string, string>;
-}
-
-/** The report's problems as blocks: its errors, then its defects, then its warnings, which the file has. */
-export function blocks(r: Report): Block[] {
-  const kinds = r.kinds ?? new Map<string, string>();
-  return [
-    ...r.errors.map(errorBlock),
-    ...r.defects.map((d) => defectBlock(d, kinds)),
-    ...(r.warnings ?? []).map((w) => warningBlock(w, IN_FILE)),
-  ];
-}
-
-/** A refused command's answer: refused, and a block for each problem. Nothing is written. */
-export function refused(r: Report): Answer {
-  return { outcome: "REFUSED", problems: blocks(r) };
 }
 
 /** The report of a command that failed on these errors, with no defects. */
@@ -161,7 +143,7 @@ export function inspect(d: Diagram, m: Measurer, owners: "agent" | "all" = "agen
 }
 
 /** A change grafical would accept: the diagram before and after it, and the picture after it. */
-interface Planned {
+export interface Planned {
   base: Diagram | null;
   next: Diagram;
   m: Measurer;
@@ -188,7 +170,7 @@ function baseOf(file: string, op: Op, mode: WriteMode, origin: Origin): Diagram 
  * nothing. With mode `create`, there is no file yet: the operation is diagram.set,
  * and an existing file is refused. A refusal's problems carry their sources, from `origin`.
  */
-async function plan(
+export async function plan(
   file: string,
   op: Op,
   mode: WriteMode,
@@ -257,52 +239,22 @@ export function attempt(
   return { next: result.diagram, scene };
 }
 
-/**
- * Applies an operation to the file's diagram and writes it, or refuses and writes nothing
- * (specs/decisions, "An answer says what happened, and a write reports only what it changed"). It answers what it did
- * to each object, found by comparing the diagram before and after, and how the warnings moved: the ones it brought,
- * with the command as their source, and the ones it cleared. A file it would leave byte for byte as it is stays
- * unwritten.
- */
-export async function runWrite(
-  file: string,
-  op: Op,
-  origin: Origin,
-  mode: WriteMode = "change",
-): Promise<Answer> {
-  const p = await plan(file, op, mode, origin);
-  if (isReport(p)) return refused(p);
-  const text = writeDiagram(p.next);
-  if (p.base !== null && readFileSync(file, "utf8") === text) return { outcome: "UNCHANGED" };
-  writeAtomic(file, text);
-  const after = warningsOf(drawing(p.next, p.scene), p.next);
-  // The file's own warnings, which the diagram before the write is laid out for.
-  const before = p.base === null ? [] : warningsOf(drawing(p.base, layout(p.base, p.m)), p.base);
-  const { added, moves } = warningMoves(before, after);
-  return {
-    outcome: "WRITTEN",
-    changes: changesOf(p.base, p.next, op),
-    warnings: moves,
-    problems: added.map((w) => warningBlock(w, origin.command)),
-  };
-}
+/** Whether a write makes a new file, as diagram set does with no file yet, or changes the file there is. */
+export type WriteMode = "create" | "change";
 
-/**
- * What a command would do, with --try (specs/decisions, "Records over prose"): what it would do to each object, and
- * the counts of the drawing before and after it, with nothing written. The agent decides what to try; grafical
- * measures.
- */
-export async function tryWrite(file: string, op: Op, origin: Origin): Promise<Answer> {
-  const p = await plan(file, op, "change", origin);
-  if (isReport(p)) return refused(p);
-  const base = p.base as Diagram;
-  const before = drawing(base, layout(base, p.m)).counts;
-  const after = drawing(p.next, p.scene).counts;
-  return {
-    outcome: "TRIED",
-    changes: changesOf(base, p.next, op),
-    before,
-    after,
-    delta: delta(before, after),
-  };
+/** What each id of a diagram names, by the key its facts take: layer, node, group, lane, edge, wall or column. */
+export function kindsOf(d: Diagram): Map<string, string> {
+  const sorts: [string, { id: string }[] | undefined][] = [
+    ["layer", d.layers],
+    ["node", everyNode(d)],
+    ["group", d.groups],
+    ["lane", d.lanes],
+    ["wall", d.walls],
+    ["column", d.columns],
+    ["edge", d.edges],
+    ["text", d.texts],
+  ];
+  const out = new Map<string, string>();
+  for (const [kind, list] of sorts) for (const x of list ?? []) out.set(x.id, kind);
+  return out;
 }

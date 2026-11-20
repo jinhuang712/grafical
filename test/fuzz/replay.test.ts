@@ -4,7 +4,7 @@
 
 import { describe, expect, it } from "vitest";
 import { check } from "../../src/check/index.ts";
-import { attempt, isReport } from "../../src/cli/pipeline.ts";
+import { attempt, isReport } from "../../src/engine/pipeline.ts";
 import { layout } from "../../src/layout/index.ts";
 import { diffDiagrams } from "../../src/model/diff/index.ts";
 import { writeDiagram } from "../../src/model/io.ts";

@@ -17,6 +17,7 @@ const SAVED = join(import.meta.dirname, "layers.txt");
 /** The layers of src from the top down. Folders of one level read neither one another nor a level above. */
 const SRC: readonly (readonly string[])[] = [
   ["cli"],
+  ["engine"],
   ["render", "check"],
   ["layout"],
   ["scene"],

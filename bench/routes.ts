@@ -8,7 +8,7 @@ import { join } from "node:path";
 import { parse, stringify } from "yaml";
 import { check } from "../src/check/index.ts";
 import { countCrossings } from "../src/check/measures.ts";
-import { isReport, loadDiagram } from "../src/cli/pipeline.ts";
+import { isReport, loadDiagram } from "../src/engine/pipeline.ts";
 import { layout } from "../src/layout/index.ts";
 import { routeStats } from "../src/layout/stats.ts";
 import { renderPng, renderSvg } from "../src/render/index.ts";

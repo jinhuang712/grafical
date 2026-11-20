@@ -4,8 +4,9 @@
 import { describe, expect, it } from "vitest";
 import { drawing, drawingText } from "../../src/check/drawing.ts";
 import { check } from "../../src/check/index.ts";
-import { defectBlock, kindsOf } from "../../src/cli/problems.ts";
+import { defectBlock } from "../../src/cli/problems.ts";
 import type { Rect } from "../../src/core/geometry.ts";
+import { kindsOf } from "../../src/engine/pipeline.ts";
 import { layout } from "../../src/layout/index.ts";
 import type { OpOf } from "../../src/model/ops.ts";
 import { NOTE } from "../../src/style/geometry.ts";

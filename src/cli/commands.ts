@@ -7,6 +7,18 @@ import { type Command, CommanderError } from "commander";
 import { drawing, drawingText, warningsOf } from "../check/drawing.ts";
 import type { Facts, UsageCode } from "../core/errors.ts";
 import { record } from "../core/records.ts";
+import type { WriteMode } from "../engine/pipeline.ts";
+import {
+  failure,
+  fileErrors,
+  inspect,
+  isReport,
+  kindsOf,
+  loadDiagram,
+  type Report,
+  writeAtomic,
+} from "../engine/pipeline.ts";
+import { commandLine, type Origin } from "../engine/source.ts";
 import { layout } from "../layout/index.ts";
 import { diffDiagrams } from "../model/diff/index.ts";
 import { closest } from "../model/file/suggest.ts";
@@ -18,24 +30,11 @@ import { createMeasurer } from "../text/index.ts";
 import { type Answer, answerJson, answerText, exitOf } from "./answer.ts";
 import { atRevision, commandLines } from "./diff.ts";
 import { GUIDES, guideList, guideNamed } from "./guides.ts";
-import type { Opts, WriteMode } from "./nouns/shared.ts";
-import {
-  blocks,
-  failure,
-  fileErrors,
-  inspect,
-  isReport,
-  loadDiagram,
-  type Report,
-  refused,
-  runWrite,
-  tryWrite,
-  writeAtomic,
-} from "./pipeline.ts";
-import { type Block, kindsOf, usageBlock } from "./problems.ts";
+import type { Opts } from "./nouns/shared.ts";
+import { type Block, usageBlock } from "./problems.ts";
 import { showDiagram, showObject } from "./show.ts";
-import { commandLine, type Origin } from "./source.ts";
 import { openWindow, startViewer, windowSize } from "./view.ts";
+import { blocks, refused, runWrite, tryWrite } from "./write.ts";
 
 /** How an answer is printed: as text, or as one JSON object with --json. */
 export type Format = "text" | "json";

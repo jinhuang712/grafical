@@ -4,10 +4,10 @@
 import { spawnSync } from "node:child_process";
 import { basename, dirname } from "node:path";
 import type { Command } from "commander";
+import { failure, fileError, type Report } from "../engine/pipeline.ts";
 import { readDiagram } from "../model/io.ts";
 import type { Diagram } from "../model/objects/diagram.ts";
 import { OP_NAMES, type Op, type OpName } from "../model/ops.ts";
-import { failure, fileError, type Report } from "./pipeline.ts";
 import { surfaceName } from "./surface.ts";
 
 /** The diagram as the revision holds it, or null when the revision has no such file. */

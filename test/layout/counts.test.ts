@@ -11,8 +11,8 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { drawing, warningsOf } from "../../src/check/drawing.ts";
 import { check } from "../../src/check/index.ts";
-import { isReport, loadDiagram } from "../../src/cli/pipeline.ts";
 import { record } from "../../src/core/records.ts";
+import { isReport, loadDiagram } from "../../src/engine/pipeline.ts";
 import { layout } from "../../src/layout/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 

@@ -20,7 +20,8 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { answerText } from "../src/cli/answer.ts";
-import { isReport, loadDiagram, refused } from "../src/cli/pipeline.ts";
+import { refused } from "../src/cli/write.ts";
+import { isReport, loadDiagram } from "../src/engine/pipeline.ts";
 import { layout } from "../src/layout/index.ts";
 import { renderSvg } from "../src/render/index.ts";
 import { createMeasurer } from "../src/text/index.ts";

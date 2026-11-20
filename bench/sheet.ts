@@ -12,7 +12,7 @@
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, extname } from "node:path";
-import { inspect, isReport, loadDiagram } from "../src/cli/pipeline.ts";
+import { inspect, isReport, loadDiagram } from "../src/engine/pipeline.ts";
 import { layout } from "../src/layout/index.ts";
 import { escapeXml } from "../src/render/draw.ts";
 import { renderPng, renderSvg } from "../src/render/index.ts";

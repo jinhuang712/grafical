@@ -1,8 +1,6 @@
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
-import { runWrite } from "../../src/cli/pipeline.ts";
-import type { Origin } from "../../src/cli/source.ts";
 import {
   changedParts,
   describeOp,
@@ -11,6 +9,8 @@ import {
   type ViewEvent,
   windowSize,
 } from "../../src/cli/view.ts";
+import { runWrite } from "../../src/cli/write.ts";
+import type { Origin } from "../../src/engine/source.ts";
 import { layout } from "../../src/layout/index.ts";
 import { applyOps } from "../../src/model/apply/index.ts";
 import { writeDiagram } from "../../src/model/io.ts";

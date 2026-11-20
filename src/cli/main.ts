@@ -4,6 +4,7 @@
 
 import { Command, CommanderError } from "commander";
 import { USAGE_CODES, type UsageCode } from "../core/errors.ts";
+import { commandLine } from "../engine/source.ts";
 import { closest, editDistance } from "../model/file/suggest.ts";
 import { type Answer, answerJson, answerText } from "./answer.ts";
 import {
@@ -22,7 +23,6 @@ import { opCommands } from "./diff.ts";
 import { PAGES, PROGRAM_ABOUT, PROGRAM_AFTER } from "./help.ts";
 import { addNouns } from "./nouns/index.ts";
 import { type Block, usageBlock } from "./problems.ts";
-import { commandLine } from "./source.ts";
 import { inward, learn, SURFACE_HELP, surfaceName } from "./surface.ts";
 
 /** A page's paragraph as the agent reads it: one line a paragraph, so that the help wraps it at 80 columns as it prints it. */

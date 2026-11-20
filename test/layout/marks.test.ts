@@ -3,7 +3,8 @@
 
 import { describe, expect, it } from "vitest";
 import { check } from "../../src/check/index.ts";
-import { defectBlock, kindsOf } from "../../src/cli/problems.ts";
+import { defectBlock } from "../../src/cli/problems.ts";
+import { kindsOf } from "../../src/engine/pipeline.ts";
 import { layout } from "../../src/layout/index.ts";
 import type { Diagram } from "../../src/model/objects/diagram.ts";
 import type { DiagramNode } from "../../src/model/objects/node.ts";

@@ -4,8 +4,6 @@
 
 import type { Defect, Facts, OpError, UsageCode, Warning } from "../core/errors.ts";
 import type { Value } from "../core/records.ts";
-import type { Diagram } from "../model/objects/diagram.ts";
-import { everyNode } from "../model/objects/node.ts";
 import { type Code, DESCRIPTIONS } from "./codes.ts";
 import { ordered, typedIds } from "./detail.ts";
 import { surfaceName } from "./surface.ts";
@@ -268,23 +266,6 @@ export interface Block {
   source?: string;
   detail: Record<string, Value>;
   next: readonly string[];
-}
-
-/** What each id of a diagram names, by the key its facts take: layer, node, group, lane, edge, wall or column. */
-export function kindsOf(d: Diagram): Map<string, string> {
-  const sorts: [string, { id: string }[] | undefined][] = [
-    ["layer", d.layers],
-    ["node", everyNode(d)],
-    ["group", d.groups],
-    ["lane", d.lanes],
-    ["wall", d.walls],
-    ["column", d.columns],
-    ["edge", d.edges],
-    ["text", d.texts],
-  ];
-  const out = new Map<string, string>();
-  for (const [kind, list] of sorts) for (const x of list ?? []) out.set(x.id, kind);
-  return out;
 }
 
 /** An operation's error as a block of the answer: its code, what it is about and its facts. */
