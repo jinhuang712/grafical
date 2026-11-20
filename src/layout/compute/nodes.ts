@@ -1,9 +1,9 @@
 import type { DiagramText } from "../../model/objects/text.ts";
 import type { PlacedText, Rect, SceneNode } from "../../scene.ts";
 import { isDot, textTop } from "../../theme/shapes/index.ts";
-import { lookPart } from "../compose.ts";
 import { seatText, type TextBox } from "../seat/text.ts";
 import { leftInset, markRects, nodeLines } from "../size.ts";
+import { lookPart } from "../space.ts";
 import { alignedIn, lineHeight, placeLines } from "../text.ts";
 import type { regions } from "./scene.ts";
 

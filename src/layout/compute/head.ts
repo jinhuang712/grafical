@@ -3,7 +3,6 @@ import type { PlacedText, Point, Rect, SceneLegendItem } from "../../scene.ts";
 import type { Line } from "../../text/types.ts";
 import { FRAME, TEXT } from "../../theme/geometry.ts";
 import type { TypeRamp } from "../../theme/themes.ts";
-import { ceil4, ceil8, empty } from "../compose.ts";
 import { outsideOf } from "../place.ts";
 import {
   type LegendGrid,
@@ -14,7 +13,8 @@ import {
   widestEntry,
 } from "../seat/legend.ts";
 import { measureText } from "../seat/text.ts";
-import { placeLine, placeLines } from "../text.ts";
+import { ceil4, ceil8 } from "../snap.ts";
+import { empty, placeLine, placeLines } from "../text.ts";
 import type { across } from "./across.ts";
 
 /** The least half width of a picture, so that one with little in it is still wide enough to read as a picture. */

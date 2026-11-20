@@ -1,6 +1,6 @@
 import { BAND, GROUP, LANE } from "../../theme/geometry.ts";
-import { ceil4 } from "../compose.ts";
 import { type PGroup, type PNode, reach } from "../place.ts";
+import { ceil4 } from "../snap.ts";
 import {
   layerSides,
   type Margin,

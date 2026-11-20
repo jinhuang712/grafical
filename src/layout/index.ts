@@ -11,12 +11,12 @@ export type { GroupCode, GroupProblem, StepProblem } from "./grid/index.ts";
 export { type LegendEntry, legendEntries } from "./seat/legend.ts";
 
 import type { Diagram } from "../model/objects/diagram.ts";
-import { cmpIds } from "./compose.ts";
 import { compute } from "./compute/index.ts";
+import { cmpIds } from "./ids.ts";
 
-export { gutterHeight } from "./compose.ts";
 export { type RouteStats, routeStats } from "./stats.ts";
 export { addedLayer, placeSteps, validateSteps } from "./steps.ts";
+export { gutterHeight } from "./tracks.ts";
 
 export function layout(diagram: Diagram, m: Measurer): Scene {
   return framed(diagram, m).scene;

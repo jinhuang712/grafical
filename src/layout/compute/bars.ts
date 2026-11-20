@@ -1,7 +1,7 @@
 import { laneRun } from "../../model/objects/lane.ts";
 import { wallRun } from "../../model/objects/wall.ts";
 import { BAND, BAR, GROUP, LANE, WALL } from "../../theme/geometry.ts";
-import { cmpIds } from "../compose.ts";
+import { cmpIds } from "../ids.ts";
 import { centreX, type PLayer, type PNode, reach } from "../place.ts";
 import { routeAcross } from "../route/index.ts";
 import type { RouteExtra } from "../route/types.ts";

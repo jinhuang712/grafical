@@ -4,7 +4,8 @@
 import { inset, type Segment, segmentsOf, toBorder, toRect, toSegment } from "../../geometry.ts";
 import type { PlacedText, Point, Rect, SceneBadge, SceneEdge } from "../../scene.ts";
 import { ROUTE, STEP } from "../../theme/geometry.ts";
-import { alongRun, overlaps, segmentHits } from "../compose.ts";
+import { alongRun } from "../edge-label.ts";
+import { overlaps, segmentHits } from "../rects.ts";
 import { arrowheads, EPS, type Heads, type Inside, span, walk } from "./ride.ts";
 
 /** What every badge keeps clear of, besides the edges, labels and badges of the edges. */

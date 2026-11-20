@@ -100,3 +100,10 @@ export function placeLine(
     bbox: { x, y: top, w: line.width, h: mt.ascent + mt.descent },
   };
 }
+
+/** A text with no words, at (x, y): where a label would sit when there is none to draw. */
+export const empty = (role: PlacedText["role"], x: number, y: number): PlacedText => ({
+  role,
+  runs: [],
+  bbox: { x, y, w: 0, h: 0 },
+});

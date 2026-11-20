@@ -1,8 +1,8 @@
 import type { PlacedText, Rect, SceneLegendItem } from "../../scene.ts";
 import { FRAME, TEXT } from "../../theme/geometry.ts";
-import { ceil4 } from "../compose.ts";
 import { footnotesHeight } from "../seat/note.ts";
 import { measureText, seatText, type TextBox } from "../seat/text.ts";
+import { ceil4 } from "../snap.ts";
 import { placeLines } from "../text.ts";
 import type { down } from "./down.ts";
 import { seatBeside, seatedParts, seatLegend, subtitleAt, titleLine } from "./head.ts";

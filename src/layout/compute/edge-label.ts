@@ -1,7 +1,9 @@
 import type { Point, Rect, SceneEdge } from "../../scene.ts";
 import { ROUTE, STEP, WALL } from "../../theme/geometry.ts";
 import { edgeWidth, hasHead, strokeLook } from "../../theme/paint.ts";
-import { besideRoute, centred, ontoEdge, overlaps, segmentHits } from "../compose.ts";
+import { centred, ontoEdge } from "../edge-label.ts";
+import { besideRoute } from "../label-beside.ts";
+import { overlaps, segmentHits } from "../rects.ts";
 import type { AssembledLabel } from "../route/index.ts";
 import { stepPlace } from "../seat/badge.ts";
 import { numberBadge } from "../seat/note.ts";

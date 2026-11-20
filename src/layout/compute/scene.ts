@@ -13,11 +13,13 @@ import type {
 } from "../../scene.ts";
 import type { Line } from "../../text/types.ts";
 import { BAND, GROUP, LANE } from "../../theme/geometry.ts";
-import { ceil4, empty, lookPart, overlaps, trackLead } from "../compose.ts";
 import { atSide, outsideOf } from "../place.ts";
+import { overlaps } from "../rects.ts";
 import { assemble } from "../route/index.ts";
-import { lookOf } from "../space.ts";
-import { alignedIn, lineHeight, placeLine, placeLines } from "../text.ts";
+import { ceil4 } from "../snap.ts";
+import { lookOf, lookPart } from "../space.ts";
+import { alignedIn, empty, lineHeight, placeLine, placeLines } from "../text.ts";
+import { trackLead } from "../tracks.ts";
 import type { frame } from "./frame.ts";
 
 type Framed = ReturnType<typeof frame>;

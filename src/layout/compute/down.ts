@@ -1,10 +1,11 @@
 import type { SceneText } from "../../scene.ts";
 import { BAND, FRAME, GROUP, HEADING, LANE, TEXT, WALL } from "../../theme/geometry.ts";
 import { shapeOf } from "../../theme/shapes/index.ts";
-import { ceil4, gutterHeight } from "../compose.ts";
 import { outsideOf, type PGroup } from "../place.ts";
 import { seatText, type TextBox } from "../seat/text.ts";
+import { ceil4 } from "../snap.ts";
 import { NO_MARGIN, widest as widestMargin } from "../space.ts";
+import { gutterHeight } from "../tracks.ts";
 import type { head } from "./head.ts";
 
 type Framed = ReturnType<typeof head>;

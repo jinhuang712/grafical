@@ -1,12 +1,21 @@
-// Rounding up to the steps of the picture's grid (src/theme/geometry.ts): node centres and edges stay on it.
+// Lengths snapped to the grid the layout keeps: 4 px for every height and position, 8 px for a width, so that
+// the centre of what it measures stays on the 4 px grid too. Pure.
 
-/** The step every side, centre and track of the picture sits on, in px. */
+/** What a length may lie past a step and still round down to it: float error, never a real pixel. */
+export const ROUNDING_SLACK = 1e-9;
+/** The grid, in px, that every position and height of the layout keeps. */
 export const GRID = 4;
+/** A width snaps to twice the grid, so that half of it, where its centre lies, stays on the grid. */
+const WIDTH_STEP = 2 * GRID;
 
-/** How far past a multiple a value may lie and still round to it: room for float error, far below a pixel. */
-const ON_STEP = 1e-9;
+/** The length rounded up to a multiple of `step`. */
+export const ceilTo = (x: number, step: number) => Math.ceil(x / step - ROUNDING_SLACK) * step;
 
-/** x rounded up to a multiple of step, a value a float error past a multiple staying on it. */
-export function ceilTo(x: number, step: number): number {
-  return Math.ceil(x / step - ON_STEP) * step;
-}
+/** The length rounded up to the 4 px grid. */
+export const ceil4 = (x: number) => ceilTo(x, GRID);
+
+/** The width rounded up to 8 px, so that its centre stays on the 4 px grid. */
+export const ceil8 = (x: number) => ceilTo(x, WIDTH_STEP);
+
+/** The position rounded to the nearest point of the 4 px grid. */
+export const round4 = (x: number) => Math.round(x / GRID) * GRID;

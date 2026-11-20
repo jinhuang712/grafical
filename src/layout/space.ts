@@ -202,3 +202,13 @@ export function lookOf(
   }
   return Object.keys(look).length > 0 ? look : undefined;
 }
+
+/** An object's look as a part to spread into what is drawn of it: none where it has no look. */
+export function lookPart(
+  d: Diagram,
+  o: Looking | undefined,
+  among: readonly Looking[] = [],
+): { look?: Look } {
+  const look = lookOf(d, o, among);
+  return look === undefined ? {} : { look };
+}

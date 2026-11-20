@@ -5,6 +5,7 @@
 import type { Edge, EdgeBend } from "../model/objects/edge.ts";
 import type { Point, Rect, SceneEdge } from "../scene.ts";
 import { simplify } from "./route/index.ts";
+import { round4 } from "./snap.ts";
 import { clear, EPS, flat, type Steering, type World } from "./steer-clear.ts";
 
 export type SteerCode =
@@ -19,10 +20,6 @@ interface Entry {
   p: Point;
   across: boolean;
 }
-
-/** A steered run lands on the 4 px grid that every coordinate of the layout keeps. */
-const GRID = 4;
-const onGrid = (n: number) => Math.round(n / GRID) * GRID;
 
 /** The side of its node a route's end lies on. */
 function sideAt(end: Point, r: Rect): string {
@@ -158,7 +155,7 @@ function bent(w: World, e: SceneEdge, at: EdgeBend): Point[] | undefined {
   const axis = flat(points[i] as Point, points[i + 1] as Point) ? "y" : "x";
   const from = (points[i - 1] as Point)[axis];
   const to = (points[i + 2] as Point)[axis];
-  const line = moved(points, i, onGrid(from + (to - from) * at));
+  const line = moved(points, i, round4(from + (to - from) * at));
   return clear({ w, e, kin: new Set() }, line) ? line : undefined;
 }
 
@@ -173,7 +170,7 @@ function stretched(w: World, e: SceneEdge, magnified: number): Point[] | undefin
   const near = [(points[i - 1] as Point)[axis] - at, (points[i + 2] as Point)[axis] - at];
   const reach = Math.min(...near.map(Math.abs));
   const outward = (near[0] as number) > 0 ? -1 : 1;
-  const line = moved(points, i, onGrid(at + outward * reach * (magnified - 1)));
+  const line = moved(points, i, round4(at + outward * reach * (magnified - 1)));
   return clear({ w, e, kin: new Set() }, line) ? line : undefined;
 }
 
