@@ -1,15 +1,11 @@
 // The answers of a write (specs/decisions, "An answer says what happened, and a write reports only what it changed"):
-// what the engine planned (src/pipeline/pipeline.ts) is written, and said back as the outcome, the changes and the
-// warnings that moved. A refusal becomes a block for each problem.
+// what the pipeline did (src/pipeline/write.ts) is said back as the outcome, the changes and the warnings that moved.
+// A refusal becomes a block for each problem.
 
-import { readFileSync } from "node:fs";
-import { delta, drawing, warningsOf } from "../check/drawing.ts";
-import { layout } from "../layout/index.ts";
-import type { Diagram } from "../objects/diagram.ts";
-import { writeDiagram } from "../objects/io.ts";
 import type { Op } from "../operations/ops.ts";
-import { isReport, plan, type Report, type WriteMode, writeAtomic } from "../pipeline/pipeline.ts";
+import { isReport, type Report, type WriteMode } from "../pipeline/pipeline.ts";
 import { IN_FILE, type Origin } from "../pipeline/source.ts";
+import { tryOp, write } from "../pipeline/write.ts";
 import { type Answer, changesOf, warningMoves } from "./answer.ts";
 import { type Block, defectBlock, errorBlock, warningBlock } from "./problems.ts";
 
@@ -41,20 +37,15 @@ export async function runWrite(
   origin: Origin,
   mode: WriteMode = "change",
 ): Promise<Answer> {
-  const p = await plan(file, op, mode, origin);
-  if (isReport(p)) return refused(p);
-  const text = writeDiagram(p.next);
-  if (p.base !== null && readFileSync(file, "utf8") === text) return { outcome: "UNCHANGED" };
-  writeAtomic(file, text);
-  const after = warningsOf(drawing(p.next, p.scene), p.next);
-  // The file's own warnings, which the diagram before the write is laid out for.
-  const before = p.base === null ? [] : warningsOf(drawing(p.base, layout(p.base, p.m)), p.base);
-  const { added, moves } = warningMoves(before, after);
+  const w = await write(file, op, origin, mode);
+  if (isReport(w)) return refused(w);
+  if (w.outcome === "UNCHANGED") return { outcome: "UNCHANGED" };
+  const { added, moves } = warningMoves(w.before, w.after);
   return {
     outcome: "WRITTEN",
-    changes: changesOf(p.base, p.next, op),
+    changes: changesOf(w.base, w.next, op),
     warnings: moves,
-    problems: added.map((w) => warningBlock(w, origin.command)),
+    problems: added.map((x) => warningBlock(x, origin.command)),
   };
 }
 
@@ -64,16 +55,13 @@ export async function runWrite(
  * measures.
  */
 export async function tryWrite(file: string, op: Op, origin: Origin): Promise<Answer> {
-  const p = await plan(file, op, "change", origin);
-  if (isReport(p)) return refused(p);
-  const base = p.base as Diagram;
-  const before = drawing(base, layout(base, p.m)).counts;
-  const after = drawing(p.next, p.scene).counts;
+  const t = await tryOp(file, op, origin);
+  if (isReport(t)) return refused(t);
   return {
     outcome: "TRIED",
-    changes: changesOf(base, p.next, op),
-    before,
-    after,
-    delta: delta(before, after),
+    changes: changesOf(t.base, t.next, op),
+    before: t.before,
+    after: t.after,
+    delta: t.delta,
   };
 }
