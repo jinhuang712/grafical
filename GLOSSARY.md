@@ -16,6 +16,7 @@ The words `grafical` uses, one name for each thing. Each entry gives the meaning
   - It holds when that thing moves or grows.
 - **Position:** a coordinate on the canvas, which the engine works out from the facts.
   - No agent states one and no file holds one.
+- **Layout:** the work that turns a diagram's objects into positions: placing every node · routing every edge · seating every text.
 - **Object:** one thing a diagram holds, written as one block of its file.
   - Its sort says which thing it is, such as a node or an edge, and its type says how it is drawn.
 - **Look:** how an object is drawn apart from its shape and its dash, such as its fill, its border and the color of its text.

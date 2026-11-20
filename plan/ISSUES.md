@@ -38,7 +38,14 @@ Issues
 │   ├── I25: The model in memory holds objects as the file does
 │   ├── I57: A name for a diagram's type
 │   ├── I65: Where nodes land is found once for each write
-│   └── I68: Every smell `broom` finds is cleared
+│   ├── I68: Every smell `broom` finds is cleared
+│   ├── I80: The folders of `src` follow what a diagram is
+│   ├── I81: A shape is one file and a type of node is data
+│   ├── I82: One registry of the sorts of object
+│   ├── I83: Each sort is turned into geometry in one place
+│   ├── I84: A type of diagram has fixed places
+│   ├── I85: A loaded diagram is one value
+│   └── I86: A weight level is checked in one place
 ├── perf
 │   └── I31: Cut the cost of a first draft
 ├── test
@@ -101,6 +108,11 @@ Issues
   - What a command does · the difference as commands · a flag's help · `show` still write each attribute out, and they differ by attribute.
     - A difference resets `lines` with `square`, `sizing` with `auto` and the legend's run with `-`.
   - The help's list of flags and the line of `show` follow the block's order too, as the owner said on 2026-11-12.
+  - Decision 148 "Objects say what a diagram is, the layout says where things go, and each thing has one home" widens it on 2026-11-20.
+    - The flags with their help and the line of `show` come from the declaration, with the regular part of setting and comparing.
+  - A survey of 2026-11-20 found that a table holds only the attributes after an object's first ones.
+    - Its ID, label, type, sublabel, group and ends are written out in every place.
+  - The survey estimated 3,000 to 3,500 of about 10,200 lines in the files of the sorts as plumbing a declaration could give.
   - Related: decision 133 "One file for each sort of object in every part of the code".
 - found: a review of the code, 2026-11-11 to 2026-11-12
 
@@ -583,3 +595,87 @@ Issues
 - why: Each kind of diagram that a guide covers is drawn in a round from its loose prompt, so that the hardest pictures are measured kind by kind.
   - The prompts: `order-states` · `refund-flow` · `checkout-dependencies` · the public brief with groups · `laptop-swimlane` · `steps-data-flow` · `delivery-events` · `booking-c4` · `photo-cloud` · `catalog-deployment`.
 - found: the roadmap's CP8.5: Every kind of diagram, merged on 2026-11-13
+
+## I80: The folders of `src` follow what a diagram is
+
+- type: refactor
+- why: The first cut of `src` follows what a diagram is, as decision 148 "Objects say what a diagram is, the layout says where things go, and each thing has one home" says, and today's folders do not.
+  - `src/model/` parts into `src/objects/` and `src/operations/`.
+    - No file of the objects reads the operations.
+    - From outside the model 161 imports reach the objects and 14 the operations.
+  - The column grid and the placing by steps move out of the layout into `src/objects/cells/`: about 2,100 lines that import only the model and the core.
+  - `src/engine/` becomes `src/pipeline/` and takes the writing of the file from `src/cli/write.ts`.
+  - The sorts lie in families under `src/objects/`: nodes · edges · regions · cells · texts · looks.
+  - Decision 147 says that only the layout can make the checks of alignments, groups and steps, which the code contradicts, so it is written again in this change.
+  - No answer and no picture changes.
+- found: the owner's talk on the code's structure, 2026-11-20
+- next: [What the structure of 2026-11-20 leaves open](TODO.md#p1discussion-what-the-structure-of-2026-11-20-leaves-open), a discussion in TODO
+
+## I81: A shape is one file and a type of node is data
+
+- type: refactor
+- why: A shape is reached only through a type of node, so a new shape or a new built-in type is written in many places.
+  - 9 files name the built-in types of node, among them `NODE_KINDS` · `KIND_SHAPE` · the three built-in stylesheets · the help of `node --set`.
+  - 6 files name the shape `cylinder`, and three of its sizes lie in `src/style/geometry.ts` apart from its own file.
+  - `SHAPE_KINDS` gives each shape a built-in type that draws it, so a new shape forces a new built-in type.
+  - `NO_LEFT_SLOT` in `src/model/objects/mark.ts` lists the types with no left slot for a mark, a fact of the shape that the clean-up wrote a second time on 2026-11-20.
+  - A type of the diagram's own loses its base's paint and dash, since a drawn node carries a built-in type's name in place of its shape and its look.
+- found: a survey of the code, 2026-11-20
+- touches:
+  - [F1.1.1: Types and shapes](../features/F1-elements.md#f111-types-and-shapes)
+  - [F1.1.9: More shapes](../features/F1-elements.md#f119-more-shapes)
+
+## I82: One registry of the sorts of object
+
+- type: refactor
+- why: The sorts of object are listed in about 20 places of the code, and none of them is the source.
+  - Four lists say which sort an ID names: `everyId` in `src/model/schema.ts` · `SORTS` in `src/model/apply/shared.ts` · `kindsOf` in `src/engine/pipeline.ts` · `showObject` in `src/cli/show.ts`.
+  - The nouns of the command line are listed twice: in `src/cli/nouns/index.ts` and in `src/cli/surface.ts`.
+  - Ten files import the file of each sort, among them `src/model/ops.ts` · `src/model/io.ts` · `src/model/apply/index.ts` · `src/model/diff/index.ts`.
+  - A label, a note, a mark and a legend entry are facts of their owner under names that differ by sort, so the registry has to hold a part that a sort owns.
+  - The order of a difference across the sorts is behaviour of the whole diagram and stays code.
+- found: a survey of the code, 2026-11-20
+
+## I83: Each sort is turned into geometry in one place
+
+- type: refactor
+- why: The layout and the checker ask one question of the objects in many lists of sorts, and the lists do not agree.
+  - About 15 lists say what is solid, what is a border and which text an edge may not cross, in `src/check/boxes.ts` · `src/layout/stages/` · `src/render/edge.ts`.
+    - A text of a cell is solid in `solidsOf` and missing from `roomOf`, which a rounded corner keeps off.
+    - A lane's frame is in `bordersOf` and missing from `regionFrames`.
+  - The search for the first clear place along a run is written about 6 times.
+  - A text of a cell and an edge's end at a bar are each handed on as a made-up node of the type `service` and told apart again later.
+  - The router names no type of node and no shape, and what closes its way is built in `forbidden` of `src/layout/stages/bars.ts`.
+  - The stages hand on one object that grows to about 100 fields, which I22: One context for the layout's stages is to end.
+  - One write places the nodes by steps and builds the column grid several times, which I65: Where nodes land is found once for each write is to end.
+  - A list that changes may change pictures, and the owner sees each such change with its picture before and after.
+- found: four surveys of the code, 2026-11-20
+
+## I84: A type of diagram has fixed places
+
+- type: refactor
+- why: A type of diagram is to bring its own regions, cells and layout at fixed places and share the rest, as decision 148 says, and today nothing parts what belongs to a layered diagram.
+  - 69 files of `src` read a diagram's layers: 33 of the model · 25 of the layout · 5 of the command line · 4 of the checker · 2 others.
+  - A diagram has no type in the code, and `Diagram.layers` is required.
+  - About 1,800 lines of the router work on plain geometry, and about 2,900 on layers and gutters by their numbers.
+  - The drawn picture requires layers, and a blocked label names its gutters.
+  - Decision 049 "An optional type sets the diagram's space" names what a type gives a meaning: a place across · a place down · an edge · a frame around nodes.
+  - That nodes and edges are shared by every type is an assumption until a second type is built.
+- found: four surveys of the code, 2026-11-20
+- touches: [F8: Diagram types](../features/F8-diagram-types.md)
+
+## I85: A loaded diagram is one value
+
+- type: refactor
+- why: Reading a diagram's stylesheet and the pictures of its marks fills tables that the layout, the checker and the renderer read behind their arguments.
+  - `provideStylesheet` fills a table in `src/style/themes.ts`, and `themeOf` reads it from 6 places outside the looks.
+  - `provideMarkImage` fills one in `src/render/mark.ts`, and a mark whose picture nobody provided draws nothing.
+  - The built-in stylesheets are read from disk when `src/style/themes.ts` loads, so the SVG writer imports a module that reads files.
+- found: reading the path of a write, 2026-11-20
+
+## I86: A weight level is checked in one place
+
+- type: refactor
+- why: Whether a stylesheet knows a weight level is judged twice: by the model when an operation sets one, and by `unknownWeights` of `src/style/themes.ts` when a file is loaded and after every operation.
+  - The second is the fifth check of a whole diagram, and its number is the constant `WEIGHTS` in `src/engine/in-file.ts`, apart from the model's list of the first four.
+- found: reading the path of a write, 2026-11-20

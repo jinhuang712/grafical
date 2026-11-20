@@ -127,3 +127,4 @@ Only decisions in force are kept, and git keeps the rest. A decision that anothe
 - [145. Every smell `broom` finds is cleared before the work goes on](145-every-smell-broom-finds-is-cleared-before-the-work-goes-on.md) (2026-11-19)
 - [146. The parts of src are layers, and a part reads only the parts under it](146-the-parts-of-src-are-layers-and-a-part-reads-only-the-parts-under-it.md) (2026-11-20)
 - [147. The model judges a diagram by its own file and is handed what lies outside it](147-the-model-judges-a-diagram-by-its-own-file-and-is-handed-what-lies-outside-it.md) (2026-11-20)
+- [148. Objects say what a diagram is, the layout says where things go, and each thing has one home](148-objects-say-what-a-diagram-is-the-layout-says-where-things-go-and-each-thing-has-one-home.md) (2026-11-20)

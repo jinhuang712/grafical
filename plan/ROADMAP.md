@@ -127,7 +127,14 @@ Roadmap
 │       ├── ✅ The column grid's builder in parts
 │       ├── ✅ One function for each sort of fact of the drawing
 │       ├── ✅ A check of the code's bar
-│       └── 🟨 Every smell `broom` finds is cleared
+│       ├── 🟨 Every smell `broom` finds is cleared
+│       ├── ⬜ The folders of `src` follow what a diagram is
+│       ├── ⬜ A shape is one file and a type of node is data
+│       ├── ⬜ One registry of the sorts of object
+│       ├── ⬜ Each sort is turned into geometry in one place
+│       ├── ⬜ A type of diagram has fixed places
+│       ├── ⬜ A loaded diagram is one value
+│       └── ⬜ A weight level is checked in one place
 ├── ⬜ CP4: Knowing the picture — an agent sees its faults and knows what it drew
 │   ├── ⬜ CP4.1: A check before stopping — the agent knows its picture and checks it against a list
 │   │   ├── ⬜ Warnings for the faults a reader meets
@@ -905,7 +912,7 @@ A node takes more of the shapes that diagrams use by convention, each read apart
 
 **Status:** 🟨
 
-Once the work of CP3: A good picture with nothing tuned is done, its code is made easy to keep and to extend, which is the only aim of a clean-up. One task began ahead of that work on 2026-11-12, when the owner found that the code's design stood in the way of every fix. On 2026-11-19 the owner put the whole clean-up ahead of the checkpoint's work and asked that every smell `broom` finds be cleared, as decision 145 records.
+Once the work of CP3: A good picture with nothing tuned is done, its code is made easy to keep and to extend, which is the only aim of a clean-up. One task began ahead of that work on 2026-11-12, when the owner found that the code's design stood in the way of every fix. On 2026-11-19 the owner put the whole clean-up ahead of the checkpoint's work and asked that every smell `broom` finds be cleared, as decision 145 records. On 2026-11-20 the owner chose the structure the code is to take and asked for all of it, as decision 148 records, and the last seven tasks carry it out.
 
 **Tasks:**
 
@@ -918,6 +925,13 @@ Once the work of CP3: A good picture with nothing tuned is done, its code is mad
 - ✅ One function for each sort of fact of the drawing: `drawing` in `src/check/drawing.ts` gathers each sort of fact in a function of its own (2026-11-19).
 - ✅ A check of the code's bar: an alarm fails `pnpm test` through a baseline that may only shrink, and a warning prints on `pnpm lint` (2026-11-13).
 - 🟨 Every smell `broom` finds is cleared: [I68: Every smell `broom` finds is cleared](ISSUES.md#i68-every-smell-broom-finds-is-cleared)
+- ⬜ The folders of `src` follow what a diagram is: [I80: The folders of `src` follow what a diagram is](ISSUES.md#i80-the-folders-of-src-follow-what-a-diagram-is)
+- ⬜ A shape is one file and a type of node is data: [I81: A shape is one file and a type of node is data](ISSUES.md#i81-a-shape-is-one-file-and-a-type-of-node-is-data)
+- ⬜ One registry of the sorts of object: [I82: One registry of the sorts of object](ISSUES.md#i82-one-registry-of-the-sorts-of-object)
+- ⬜ Each sort is turned into geometry in one place: [I83: Each sort is turned into geometry in one place](ISSUES.md#i83-each-sort-is-turned-into-geometry-in-one-place)
+- ⬜ A type of diagram has fixed places: [I84: A type of diagram has fixed places](ISSUES.md#i84-a-type-of-diagram-has-fixed-places)
+- ⬜ A loaded diagram is one value: [I85: A loaded diagram is one value](ISSUES.md#i85-a-loaded-diagram-is-one-value)
+- ⬜ A weight level is checked in one place: [I86: A weight level is checked in one place](ISSUES.md#i86-a-weight-level-is-checked-in-one-place)
 
 **Delivers:**
 
@@ -929,6 +943,13 @@ Once the work of CP3: A good picture with nothing tuned is done, its code is mad
 - The router's steps load one another, done on 2026-11-19.
 - A check of the code's bar, done on 2026-11-13.
 - [I68: Every smell `broom` finds is cleared](ISSUES.md#i68-every-smell-broom-finds-is-cleared)
+- [I80: The folders of `src` follow what a diagram is](ISSUES.md#i80-the-folders-of-src-follow-what-a-diagram-is)
+- [I81: A shape is one file and a type of node is data](ISSUES.md#i81-a-shape-is-one-file-and-a-type-of-node-is-data)
+- [I82: One registry of the sorts of object](ISSUES.md#i82-one-registry-of-the-sorts-of-object)
+- [I83: Each sort is turned into geometry in one place](ISSUES.md#i83-each-sort-is-turned-into-geometry-in-one-place)
+- [I84: A type of diagram has fixed places](ISSUES.md#i84-a-type-of-diagram-has-fixed-places)
+- [I85: A loaded diagram is one value](ISSUES.md#i85-a-loaded-diagram-is-one-value)
+- [I86: A weight level is checked in one place](ISSUES.md#i86-a-weight-level-is-checked-in-one-place)
 
 **Exit criteria:**
 

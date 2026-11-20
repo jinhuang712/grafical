@@ -4,9 +4,7 @@
 
 ### [P1][DISCUSSION] What the clean-up of 2026-11-19 left for the owner to say
 
-- description: The clean-up of I68: Every smell `broom` finds is cleared landed on 2026-11-20, and six points of it need the owner's word.
-  - What the folder `src/engine/` is called, since GLOSSARY gives Engine to the whole of `grafical` that places, routes, checks and draws, and the folder holds only the path of one write.
-    - Proposed: `write`, and `pipeline` or `run` were named beside it.
+- description: The clean-up of I68: Every smell `broom` finds is cleared landed on 2026-11-20, and five points of it need the owner's word.
   - Whether `CODES` in `src/cli/codes.ts` goes, since only a test uses it and the test can read the codes of `DESCRIPTIONS`.
   - What the reason is of each number the clean-up named and could not explain, since CONTRIBUTING asks that a named number says why it has its value.
     - `src/layout/labels/`: `INTO_RADII` · `PAIR_RADII` · `NUMBER_OFF_NEAR` · `NUMBER_OFF_FAR` · `NUMBER_NEAR_END` · `NUMBER_FAR_END` · `NUMBER_CLEAR`.
@@ -23,6 +21,21 @@
 - created: 2026-11-20
 - status: OPEN
 - found: landing the clean-up, 2026-11-20.
+
+### [P1][DISCUSSION] What the structure of 2026-11-20 leaves open
+
+- description: Decision 148 "Objects say what a diagram is, the layout says where things go, and each thing has one home" sets the structure of the code, and five points of it are not settled.
+  - Where a wall lies among the families of `src/objects/`, since GLOSSARY counts no wall among the regions.
+    - Proposed: with the regions, as the space between two of them.
+  - The names the owner has not confirmed: the families `edges` · `texts` · `looks`, and `geometry` for what the layout of every type of diagram shares.
+  - How far setting and comparing an attribute come from its declaration, since decision 139 found a table of what a command does no shorter than the code.
+    - Proposed: the regular part only, and what one attribute does alone stays in its entry.
+  - Which list holds where two of today's lists of sorts disagree, such as whether a text of a cell is solid for a rounded corner.
+  - Whether nodes and edges are shared by every type of diagram, which only a second type can show.
+- created: 2026-11-20
+- status: OPEN
+- found: the owner's talk on the code's structure, 2026-11-20.
+- blocks: I80: The folders of `src` follow what a diagram is · I3: One declaration for each attribute · I83: Each sort is turned into geometry in one place · I84: A type of diagram has fixed places.
 
 ### [P2][DISCUSSION] How the help, the guides and what comes next fit together
 
