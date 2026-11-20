@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { record } from "../src/core/records.ts";
+import { record } from "../../src/core/records.ts";
 
 describe('records (specs/decisions, "Records over prose")', () => {
   it("prints a name, then each field as key=value in the order given", () => {

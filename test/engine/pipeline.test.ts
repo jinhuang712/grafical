@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { check, type Diagram, layout, renderPng, renderSvg } from "../src/index.ts";
-import { createStubMeasurer } from "../src/text/index.ts";
+import { check, type Diagram, layout, renderPng, renderSvg } from "../../src/index.ts";
+import { createStubMeasurer } from "../../src/text/index.ts";
 
 const tiny: Diagram = {
   grafical: 1,

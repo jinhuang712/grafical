@@ -7,7 +7,7 @@ import { describe, expect, it } from "vitest";
 import { commandLine } from "../../src/engine/source.ts";
 import { writeDiagram } from "../../src/model/io.ts";
 import type { Diagram } from "../../src/model/objects/diagram.ts";
-import { runTyped, sandbox } from "./sandbox.ts";
+import { runTyped, sandbox } from "../cli/sandbox.ts";
 
 const dir = sandbox("source");
 
