@@ -64,17 +64,29 @@ export function measureText(
   };
 }
 
-/** The scene's text for a box seated with its top left corner at (x, y). */
+/** Where a text's box is seated: the sort of place, and its top left corner. */
+export interface TextSeat {
+  place: SceneText["place"];
+  x: number;
+  y: number;
+}
+
+/** What a text's words are set with, and whether they are set at all: a layout without text leaves them out. */
+export interface TextSetting {
+  m: Measurer;
+  T: TypeRamp;
+  withText: boolean;
+}
+
+/** The scene's text for a box at its seat. */
 export function seatText(
   t: DiagramText,
   box: TextBox,
-  place: SceneText["place"],
-  x: number,
-  y: number,
-  m: Measurer,
-  T: TypeRamp,
-  withText: boolean,
+  seat: TextSeat,
+  setting: TextSetting,
 ): SceneText {
+  const { place, x, y } = seat;
+  const { m, T, withText } = setting;
   const rect: Rect = { x, y, w: box.w, h: box.h };
   const pad = box.boxed ? TEXT.pad : 0;
   const words: PlacedText = withText

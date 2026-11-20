@@ -189,12 +189,12 @@ function layerDown(w: Walk, i: number, from: number): number {
 
 /** Texts at the top sit below the header and above the drawing, one row each, in the order they were made. */
 function topTexts(c: Framed, sceneTexts: SceneText[], from: number): number {
-  const { sp, m, T, withText } = c;
+  const { sp } = c;
   let y = from;
   for (const t of c.textsAt("top")) {
     const box = c.textBoxes.get(t.id) as TextBox;
     const x = sp.margin.left + (t.at ?? 0) * (c.width - c.sides - box.w);
-    sceneTexts.push(seatText(t, box, "side", x, y, m, T, withText));
+    sceneTexts.push(seatText(t, box, { place: "side", x, y }, c));
     y = ceil4(y + box.h + TEXT.footGap);
   }
   return c.textsAt("top").length > 0 ? ceil4(y - TEXT.footGap + TEXT.gap) : y;
@@ -258,7 +258,6 @@ function sideColumn(
   span: Span,
   from: number,
 ): number {
-  const { m, T, withText } = c;
   let y = from;
   let floor = span.top;
   for (const t of [...c.textsAt(side)].sort((a, b) => (a.at ?? 0) - (b.at ?? 0))) {
@@ -267,7 +266,7 @@ function sideColumn(
     const top = ceil4(Math.max(floor, span.top + (t.at ?? 0) * along));
     const x =
       side === "left" ? c.centre + c.drawLo - TEXT.gap - box.w : c.centre + c.drawHi + TEXT.gap;
-    c.sceneTexts.push(seatText(t, box, "side", x, top, m, T, withText));
+    c.sceneTexts.push(seatText(t, box, { place: "side", x, y: top }, c));
     floor = top + box.h + TEXT.footGap;
     y = Math.max(y, top + box.h);
   }

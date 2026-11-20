@@ -59,7 +59,7 @@ function nodeScene(c: Regioned, layer: string, n: PlacedNode, rect: Rect): Scene
 
 /** The scene's nodes, and the cell texts seated where their cells are. */
 export function nodes(c: Regioned) {
-  const { centre, sceneTexts, nodeTop, m, T } = c;
+  const { centre, sceneTexts, nodeTop } = c;
   const factsById = new Map(c.facts.edges.map((e) => [e.id, e]));
   const sceneNodes: SceneNode[] = [];
   for (const l of c.layers) {
@@ -69,7 +69,7 @@ export function nodes(c: Regioned) {
       if (n.node.box !== undefined) {
         const t = c.diagramTexts.find((x) => x.id === n.id) as DiagramText;
         const box = c.textBoxes.get(n.id) as TextBox;
-        sceneTexts.push(seatText(t, box, "cell", rect.x, rect.y, m, T, c.withText));
+        sceneTexts.push(seatText(t, box, { place: "cell", x: rect.x, y: rect.y }, c));
         continue;
       }
       sceneNodes.push(nodeScene(c, l.id, n, rect));

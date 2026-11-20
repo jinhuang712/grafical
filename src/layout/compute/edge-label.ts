@@ -159,7 +159,7 @@ export function labelEdge(w: EdgeWork, job: LabelJob): void {
   let top = { x: at.x, y: at.y };
   if (e.step !== undefined) {
     const place = stepIn(at);
-    edge.step = numberBadge(e.step, place.at.x, place.at.y, STEP.r, m, T);
+    edge.step = numberBadge(e.step, { x: place.at.x, y: place.at.y }, STEP.r, m, T);
     top = place.text;
   }
   if (lines.length > 1) {

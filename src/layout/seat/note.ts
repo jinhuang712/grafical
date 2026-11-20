@@ -274,7 +274,7 @@ function markOn(s: Seating, on: string, n: number): SceneBadge | undefined {
   const p = numberSpots(s, on).find((q) => numberFree(s, on, q));
   if (p === undefined) return undefined;
   s.taken.push({ x: p.x - r, y: p.y - r, w: 2 * r, h: 2 * r });
-  return numberBadge(n, p.x, p.y, r, s.m, s.T);
+  return numberBadge(n, { x: p.x, y: p.y }, r, s.m, s.T);
 }
 
 /** The footnotes, numbered in reading order of their targets and listed in that order, into `out`. */
@@ -289,7 +289,7 @@ function placeFootnotes(s: Seating, d: Diagram, keyed: Keyed[], out: Map<string,
     const layerH = Math.max(lines.length * lh, 2 * r);
     // The number sits level with the first line of its text.
     const first = Math.max(lh, 2 * r);
-    const key = numberBadge(n, room.list.x + r, y + first / 2, r, m, T);
+    const key = numberBadge(n, { x: room.list.x + r, y: y + first / 2 }, r, m, T);
     const top = y + (first - lh) / 2;
     const text = placeLines("note", lines, room.list.x + 2 * r + NOTE.keyGap, top, "start", m, T);
     const mark = markOn(s, k.on, n);
@@ -328,14 +328,8 @@ export function placeNotes(
 }
 
 /** A numbered circle of radius r centred at (x, y): a footnote's number, or an edge's step (specs/decisions, "Step badges ride the edge"). */
-export function numberBadge(
-  n: number,
-  x: number,
-  y: number,
-  r: number,
-  m: Measurer,
-  T: TypeRamp,
-): SceneBadge {
+export function numberBadge(n: number, at: Point, r: number, m: Measurer, T: TypeRamp): SceneBadge {
+  const { x, y } = at;
   const lines = m.wrap(String(n), T.note, NUMBER_WRAP);
   const lh = lineHeight("note", m, T);
   const label: PlacedText = placeLines("note", lines, x, y - lh / 2, "middle", m, T);

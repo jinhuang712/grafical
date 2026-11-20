@@ -11,13 +11,13 @@ type Drawn = ReturnType<typeof down>;
 
 /** The texts at the bottom, right under the drawing, one row each; gives the bottom of the last. */
 function bottomTexts(c: Drawn): number {
-  const { sp, m, T, withText } = c;
+  const { sp } = c;
   let y = c.y;
   for (const [k, t] of c.textsAt("bottom").entries()) {
     const box = c.textBoxes.get(t.id) as TextBox;
     const x = sp.margin.left + (t.at ?? 0) * (c.width - c.sides - box.w);
     const top = ceil4(y + (k === 0 ? TEXT.gap : TEXT.footGap));
-    c.sceneTexts.push(seatText(t, box, "side", x, top, m, T, withText));
+    c.sceneTexts.push(seatText(t, box, { place: "side", x, y: top }, c));
     y = top + box.h;
   }
   return y;
@@ -25,12 +25,12 @@ function bottomTexts(c: Drawn): number {
 
 /** The texts at the foot, after the footnotes, in the order they were made; gives the bottom of the last. */
 function footTexts(c: Drawn, from: number): number {
-  const { sp, m, T, withText } = c;
+  const { sp, m, T } = c;
   let y = from;
   for (const [k, t] of c.footTexts.entries()) {
     const box = measureText(c.stepped, t, m, T, c.textW);
     const top = ceil4(y + (k === 0 ? FRAME.noteGap : TEXT.footGap));
-    c.sceneTexts.push(seatText(t, box, "foot", sp.margin.left, top, m, T, withText));
+    c.sceneTexts.push(seatText(t, box, { place: "foot", x: sp.margin.left, y: top }, c));
     y = top + box.h;
   }
   return y;
