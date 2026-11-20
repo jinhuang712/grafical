@@ -110,7 +110,8 @@ export function edgeWidth(e: { weight?: string | number }, P: Paint): number | u
   if (typeof w === "number") return w;
   if (w === "thin") return P.edge.strokeWidth;
   if (w === "thick") return P.edge.main.strokeWidth;
-  return P.edge.weights[w];
+  // A level is a name the stylesheet gives, and never a word every object answers to, such as constructor.
+  return Object.hasOwn(P.edge.weights, w) ? P.edge.weights[w] : undefined;
 }
 
 /**

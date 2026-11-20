@@ -89,6 +89,16 @@ describe('edge weights (specs/decisions, "Edge weights")', () => {
     expect(unknownWeights(fx)).toEqual([]);
   });
 
+  it("takes no word every object answers to for a level, in an operation or in a file", () => {
+    const weight = "constructor";
+    expect(fail(fx, [{ op: "edge.set", ids: [EDGE], weight }])[0]).toMatchObject({
+      code: "unknown-weight",
+      found: weight,
+    });
+    const d = { ...fx, edges: fx.edges.map((e) => (e.id === EDGE ? { ...e, weight } : e)) };
+    expect(unknownWeights(d)[0]).toMatchObject({ code: "unknown-weight", found: weight });
+  });
+
   it("the legend names a width heavier than thin once the agent names it", () => {
     const d = ok(fx, [{ op: "edge.set", ids: [EDGE], weight: "heavy" }]);
     expect(layout(d, m).legend).toEqual([]);

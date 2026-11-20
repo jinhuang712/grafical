@@ -133,6 +133,8 @@ describe('stylesheets (specs/decisions, "A stylesheet is a .grafical file, and t
     expect(stylesheetProblem("brand.grafical", OUTSIDE.builtIn)).toBeUndefined();
     expect(stylesheetProblem("styles/brand.grafical", OUTSIDE.builtIn)).toBeUndefined();
     expect(stylesheetProblem("neon", OUTSIDE.builtIn)).toBe("bad-value");
+    // A word every object answers to names no stylesheet.
+    expect(stylesheetProblem("constructor", OUTSIDE.builtIn)).toBe("bad-value");
     expect(stylesheetProblem("../looks/brand.grafical", OUTSIDE.builtIn)).toBeUndefined();
   });
 
