@@ -18,6 +18,7 @@ export { type RouteStats, routeStats } from "./stats.ts";
 export { addedLayer, placeSteps, validateSteps } from "./steps.ts";
 export { gutterHeight } from "./tracks.ts";
 
+/** The diagram laid out with its text: the scene a picture is drawn from. */
 export function layout(diagram: Diagram, m: Measurer): Scene {
   return framed(diagram, m).scene;
 }
@@ -98,19 +99,7 @@ export function asideNodes(scene: Scene): { node: string; users: string[] }[] {
  * crossings, then bends, then length.
  */
 function routeCost(scene: Scene): number[] {
-  let over = 0;
-  for (const e of scene.edges) {
-    let bends = 0;
-    for (let i = 2; i < e.points.length; i++) {
-      const a = e.points[i - 2];
-      const b = e.points[i - 1];
-      const c = e.points[i];
-      if (a === undefined || b === undefined || c === undefined) continue;
-      const straight = (a.x === b.x && b.x === c.x) || (a.y === b.y && b.y === c.y);
-      if (!straight) bends++;
-    }
-    if (bends > 2) over++;
-  }
+  const over = scene.edges.filter((e) => bendsOf(e.points) > 2).length;
   const s = routeStats(scene.edges.map((e) => e.points));
   return [s.crossings + over + asideNodes(scene).length, s.crossings, s.bends, s.length];
 }
@@ -130,14 +119,18 @@ export interface EdgeTrouble {
   bent: { edge: string; bends: number }[];
 }
 
-/** Every point where two routes cross, and the pairs of edges, each pair once, in id order. */
-export function crossingsOf(edges: SceneEdge[]): {
-  points: number;
-  pairs: [string, string][];
-  /** Where each crossing lies. */
-  at: Point[];
-} {
-  const segs: { id: string; v: boolean; at: number; lo: number; hi: number }[] = [];
+/** A straight run of an edge: down (`v`) or across, at a fixed coordinate, from lo to hi. */
+interface Run {
+  id: string;
+  v: boolean;
+  at: number;
+  lo: number;
+  hi: number;
+}
+
+/** The runs down and across of every edge, in order. */
+function runsOf(edges: SceneEdge[]): Run[] {
+  const segs: Run[] = [];
   for (const e of edges) {
     for (let i = 1; i < e.points.length; i++) {
       const a = e.points[i - 1] as Point;
@@ -148,27 +141,41 @@ export function crossingsOf(edges: SceneEdge[]): {
         segs.push({ id: e.id, v: false, at: a.y, lo: Math.min(a.x, b.x), hi: Math.max(a.x, b.x) });
     }
   }
+  return segs;
+}
+
+/** Whether a run down of another edge crosses the run across `h` inside both. */
+function crosses(h: Run, v: Run): boolean {
+  return v.v && v.id !== h.id && v.at > h.lo && v.at < h.hi && h.at > v.lo && h.at < v.hi;
+}
+
+/** Every point where two routes cross, and the pairs of edges, each pair once, in id order. */
+export function crossingsOf(edges: SceneEdge[]): {
+  points: number;
+  pairs: [string, string][];
+  /** Where each crossing lies. */
+  at: Point[];
+} {
+  const segs = runsOf(edges);
   let points = 0;
   const at: Point[] = [];
   const pairs = new Set<string>();
   for (const h of segs) {
     if (h.v) continue;
     for (const v of segs) {
-      if (!v.v || v.id === h.id) continue;
-      if (v.at > h.lo && v.at < h.hi && h.at > v.lo && h.at < v.hi) {
+      if (crosses(h, v)) {
         points++;
         at.push({ x: v.at, y: h.at });
         pairs.add(JSON.stringify(h.id < v.id ? [h.id, v.id] : [v.id, h.id]));
       }
     }
   }
-  const byId = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
   return {
     points,
     at,
     pairs: [...pairs]
       .map((p) => JSON.parse(p) as [string, string])
-      .sort((a, b) => byId(a[0], b[0]) || byId(a[1], b[1])),
+      .sort((a, b) => cmpIds(a[0], b[0]) || cmpIds(a[1], b[1])),
   };
 }
 
@@ -191,7 +198,7 @@ export function edgeTrouble(diagram: Diagram, m: Measurer): EdgeTrouble {
   const bent = scene.edges
     .map((e) => ({ edge: e.id, bends: bendsOf(e.points) }))
     .filter((b) => b.bends > 2)
-    .sort((a, b) => (a.edge < b.edge ? -1 : a.edge > b.edge ? 1 : 0));
+    .sort((a, b) => cmpIds(a.edge, b.edge));
   return { points, crossings: pairs, bent };
 }
 
