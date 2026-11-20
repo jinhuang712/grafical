@@ -138,7 +138,7 @@
 - description: The code counts crossings in three places and two ways, and the two give different numbers.
   - `crossingsOf` in `src/layout/index.ts` counts the points where edges cross, and the counts an agent reads use it.
   - `routeStats` in `src/layout/stats.ts` counts points too, for the layout and the tests.
-  - `countCrossings` in `src/check/taste.ts` counts the pairs of edges that cross, and only `pnpm bench` and the tests use it, so M3: Routing cases is counted by pairs.
+  - `countCrossings` in `src/check/measures.ts` counts the pairs of edges that cross, and only `pnpm bench` and the tests use it, so M3: Routing cases is counted by pairs.
   - Bends are counted in three more places, one of them in `bench/diff-measure.ts`.
   - The fixture grocer has 174 crossings counted by points and 166 by pairs, on 2026-11-13.
   - Proposed: one way only, by points as an agent reads them, with the bench following and the old values of M3: Routing cases marked as counted by pairs.

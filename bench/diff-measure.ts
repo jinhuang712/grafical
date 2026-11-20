@@ -6,15 +6,15 @@
 import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { pathToFileURL } from "node:url";
 import type { Item, Measure } from "./diff.ts";
+import { loaderOf } from "./diff-load.ts";
 
 const [root, manifest, out, svgDir] = process.argv.slice(2) as [string, string, string, string?];
-const load = (rel: string) => import(pathToFileURL(join(root, rel)).href);
+const load = loaderOf(root);
 const pipeline = await load("src/cli/pipeline.ts");
 const { layout } = await load("src/layout/index.ts");
 const { check } = await load("src/check/index.ts");
-const { countCrossings } = await load("src/check/taste.ts");
+const { countCrossings } = await load("src/check/measures.ts", "src/check/taste.ts");
 const { renderSvg } = await load("src/render/index.ts");
 const { createMeasurer } = await load("src/text/index.ts");
 const m = await createMeasurer();
@@ -35,7 +35,7 @@ function directionOf(a: Pt, b: Pt): "h" | "v" | "d" {
   return Math.abs(a.x - b.x) < ON_LINE ? "v" : "d";
 }
 
-/** Corners over all edges: a run of horizontal or vertical runs counts once (src/check/taste.ts does the same). */
+/** Corners over all edges: a run of horizontal or vertical runs counts once (src/check/measures.ts does the same). */
 function bendsOf(edges: { points: { x: number; y: number }[] }[]): number {
   let n = 0;
   for (const e of edges) {

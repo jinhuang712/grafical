@@ -7,7 +7,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { parse, stringify } from "yaml";
 import { check } from "../src/check/index.ts";
-import { countCrossings } from "../src/check/taste.ts";
+import { countCrossings } from "../src/check/measures.ts";
 import { isReport, loadDiagram } from "../src/cli/pipeline.ts";
 import { layout } from "../src/layout/index.ts";
 import { routeStats } from "../src/layout/stats.ts";

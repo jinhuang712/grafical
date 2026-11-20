@@ -4,12 +4,11 @@
 //   node bench/diff-fitted.ts <root> <n> <out.json>
 
 import { writeFileSync } from "node:fs";
-import { join } from "node:path";
-import { pathToFileURL } from "node:url";
 import { type Fitted, sortOf } from "./diff.ts";
+import { loaderOf } from "./diff-load.ts";
 
 const [root, seeds, out] = process.argv.slice(2) as [string, string, string];
-const load = (rel: string) => import(pathToFileURL(join(root, rel)).href);
+const load = loaderOf(root);
 const { generate } = await load("test/fuzz/gen.ts");
 const { createMeasurer } = await load("src/text/index.ts");
 const m = await createMeasurer();

@@ -5,7 +5,7 @@ import type { Diagram } from "../model/index.ts";
 import type { Scene } from "../scene.ts";
 import type { Composition } from "./composition.ts";
 import type { Counts, DrawnEdge, DrawnNode } from "./drawn.ts";
-import { MAX_BENDS } from "./taste.ts";
+import { MAX_BENDS } from "./measures.ts";
 
 /** The edges drawn with more than two bends (specs/decisions, "Who chose is punished"), in drawing order. */
 export function bentEdges(drawnAll: DrawnEdge[]): DrawnEdge[] {

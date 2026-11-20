@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { check } from "../../src/check/index.ts";
-import { countCrossings } from "../../src/check/taste.ts";
+import { countCrossings } from "../../src/check/measures.ts";
 import { layout } from "../../src/layout/index.ts";
 import { type Diagram, readDiagram } from "../../src/model/index.ts";
 import type { Scene } from "../../src/scene.ts";
