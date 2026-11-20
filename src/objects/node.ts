@@ -1,5 +1,6 @@
 // A node: its fields, its schema, its form in the .grafical file, its checks and the table of its operations.
-// Its operations run in operations/apply/node.ts and its difference in operations/diff/node.ts.
+// Its operations run in operations/apply/node.ts, its difference in operations/diff/node.ts
+// and its rules over the whole diagram in operations/checks/aligns.ts and steps.ts.
 
 import { z } from "zod";
 import type { OpError } from "../core/errors.ts";

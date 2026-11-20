@@ -1,5 +1,6 @@
-// A column: its fields, its schema, its form in the .grafical file, its checks and the table of its operations.
-// Its operations run in operations/apply/column.ts and its difference in operations/diff/column.ts.
+// A column: its fields, its schema, its form in the .grafical file and the table of its operations.
+// Its operations run in operations/apply/column.ts, its difference in operations/diff/column.ts
+// and its rules over the whole diagram in operations/checks/columns.ts.
 
 import { z } from "zod";
 import type { Diagram } from "./diagram.ts";

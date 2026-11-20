@@ -1,5 +1,6 @@
-// A lane: its fields, its schema, its form in the .grafical file, its checks and the table of its operations.
-// Its operations run in operations/apply/lane.ts and its difference in operations/diff/lane.ts.
+// A lane: its fields, its schema, its form in the .grafical file and the table of its operations.
+// Its operations run in operations/apply/lane.ts, its difference in operations/diff/lane.ts
+// and its rules over the whole diagram in operations/checks/lanes.ts.
 
 import { z } from "zod";
 import type { Diagram } from "./diagram.ts";

@@ -1,5 +1,6 @@
-// A text: its fields, its schema, its form in the .grafical file, its checks and the table of its operations.
-// Its operations run in operations/apply/text.ts and its difference in operations/diff/text.ts.
+// A text: its fields, its schema, its form in the .grafical file and the table of its operations.
+// Its operations run in operations/apply/text.ts, its difference in operations/diff/text.ts
+// and its rules over the whole diagram in operations/checks/texts.ts.
 
 import { z } from "zod";
 import type { Diagram } from "./diagram.ts";

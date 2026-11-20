@@ -1,5 +1,6 @@
-// The legend: its fields, its schema, its form in the .grafical file, its checks and the table of its operations.
-// Its operations run in operations/apply/legend.ts and its difference in operations/diff/legend.ts.
+// The legend: its fields, its schema, its form in the .grafical file and the table of its operations.
+// Its operations run in operations/apply/legend.ts, its difference in operations/diff/legend.ts
+// and its rules over the whole diagram in operations/checks/legend.ts.
 
 import { z } from "zod";
 import type { OpError } from "../core/errors.ts";

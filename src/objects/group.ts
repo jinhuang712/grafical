@@ -1,5 +1,6 @@
-// A group: its fields, its schema, its form in the .grafical file, its checks and the table of its operations.
-// Its operations run in operations/apply/group.ts and its difference in operations/diff/group.ts.
+// A group: its fields, its schema, its form in the .grafical file and the table of its operations.
+// Its operations run in operations/apply/group.ts, its difference in operations/diff/group.ts
+// and its rules over the whole diagram in operations/checks/groups.ts.
 
 import { z } from "zod";
 import type { Diagram } from "./diagram.ts";

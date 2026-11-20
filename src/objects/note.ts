@@ -1,5 +1,6 @@
-// A note: its fields, its schema, its form in the .grafical file, its checks and the table of its operations.
-// Its operations run in operations/apply/note.ts and its difference in operations/diff/note.ts.
+// A note: its fields, its schema, its form in the .grafical file and the table of its operations.
+// Its operations run in operations/apply/note.ts, its difference in operations/diff/note.ts
+// and its rules over the whole diagram in operations/checks/notes.ts.
 
 import { z } from "zod";
 import type { Diagram } from "./diagram.ts";

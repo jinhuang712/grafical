@@ -1,5 +1,6 @@
-// An edge: its fields, its schema, its form in the .grafical file, its checks and the table of its operations.
-// Its operations run in operations/apply/edge.ts and its difference in operations/diff/edge.ts.
+// An edge: its fields, its schema, its form in the .grafical file and the table of its operations.
+// Its operations run in operations/apply/edge.ts, its difference in operations/diff/edge.ts
+// and its rules over the whole diagram in operations/checks/steer.ts.
 
 import { z } from "zod";
 import type { Diagram } from "./diagram.ts";
