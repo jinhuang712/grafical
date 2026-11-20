@@ -1,6 +1,5 @@
 // An object may follow another object's look (specs/decisions, "`like` follows an object's look and nothing else").
 
-import type { OpError } from "../core/errors.ts";
 import type { Diagram } from "./diagram.ts";
 import { everyNode } from "./node.ts";
 
@@ -9,7 +8,8 @@ export interface Follower {
   like?: string;
 }
 
-const SORTS = [
+/** The sorts whose objects may follow a look, each with the code that refuses a name it does not hold. */
+export const LIKE_SORTS = [
   { code: "unknown-node", all: (d: Diagram): readonly Follower[] => everyNode(d) },
   { code: "unknown-edge", all: (d: Diagram): readonly Follower[] => d.edges },
   { code: "unknown-group", all: (d: Diagram): readonly Follower[] => d.groups ?? [] },
@@ -33,30 +33,10 @@ export function likeCircle(
   return undefined;
 }
 
-/** What a file's `like` attributes break: a name nothing holds, or a circle. */
-export function likeProblems(d: Diagram, index: number): OpError[] {
-  const errors: OpError[] = [];
-  for (const { code, all } of SORTS) {
-    const list = all(d);
-    for (const o of list) {
-      if (o.like === undefined) continue;
-      if (!list.some((x) => x.id === o.like)) {
-        errors.push({ code, index, field: "like", found: o.like, facts: {} });
-        continue;
-      }
-      const chain = likeCircle(list, o.id, o.like);
-      if (chain !== undefined) {
-        errors.push({ code: "like-cycle", index, field: "like", found: o.id, facts: { chain } });
-      }
-    }
-  }
-  return errors;
-}
-
 /** After operations removed an object, its followers let go of it. Returns who let go. */
 export function pruneLikes(d: Diagram): string[] {
   const gone: string[] = [];
-  for (const { all } of SORTS) {
+  for (const { all } of LIKE_SORTS) {
     const list = all(d);
     for (const o of list) {
       if (o.like === undefined || list.some((x) => x.id === o.like)) continue;
