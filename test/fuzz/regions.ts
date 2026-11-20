@@ -1,7 +1,6 @@
 // What the fuzz generator draws on a diagram after its operations: groups, lanes, walls and the edges that end at containers.
 
 import { check } from "../../src/check/index.ts";
-import { OUTSIDE } from "../../src/engine/apply.ts";
 import { layout } from "../../src/layout/index.ts";
 import { validateAlignments, validateGroups } from "../../src/objects/cells/checks.ts";
 import type { Diagram } from "../../src/objects/diagram.ts";
@@ -12,6 +11,7 @@ import { checkLanes, orderByLanes } from "../../src/objects/lane.ts";
 import type { Wall } from "../../src/objects/wall.ts";
 import { checkWalls } from "../../src/objects/wall.ts";
 import { checkIntegrity } from "../../src/operations/schema.ts";
+import { OUTSIDE } from "../../src/pipeline/apply.ts";
 import type { Measurer } from "../../src/text/types.ts";
 import { draws, type Text } from "./random.ts";
 

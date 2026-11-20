@@ -74,7 +74,7 @@ Folder: `src/cli/`.
 
 Carries one write from the file to a checked picture: it reads the diagram with the files of its marks and stylesheets, applies the operation through the operations, lays the result out and checks it. It hands the operations the words of the diagram's stylesheet, and it says where each problem came from, the command or the file as it was.
 
-Folder: `src/engine/`.
+Folder: `src/pipeline/`.
 
 ## The operations
 

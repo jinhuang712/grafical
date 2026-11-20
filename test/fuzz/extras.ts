@@ -1,4 +1,3 @@
-import { applyOps, OUTSIDE } from "../../src/engine/apply.ts";
 import { fits } from "../../src/layout/place/size.ts";
 import {
   validateAlignments,
@@ -14,6 +13,7 @@ import { laneRun } from "../../src/objects/lane.ts";
 import type { DiagramNode } from "../../src/objects/node.ts";
 import type { Op } from "../../src/operations/ops.ts";
 import { checkIntegrity } from "../../src/operations/schema.ts";
+import { applyOps, OUTSIDE } from "../../src/pipeline/apply.ts";
 import type { Measurer } from "../../src/text/types.ts";
 import { draws, type Text } from "./random.ts";
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { applyOps } from "../../src/engine/apply.ts";
 import type { Diagram } from "../../src/objects/index.ts";
 import type { Op } from "../../src/operations/ops.ts";
+import { applyOps } from "../../src/pipeline/apply.ts";
 
 const empty: Diagram = { grafical: 1, title: "T", layers: [], edges: [] };
 

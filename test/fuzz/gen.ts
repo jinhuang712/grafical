@@ -3,10 +3,10 @@
 // model rejects (an alignment that cannot hold, say) is dropped, as an agent
 // would drop it, so every diagram that comes out is valid.
 
-import { applyOps } from "../../src/engine/apply.ts";
 import type { Diagram } from "../../src/objects/diagram.ts";
 import { SIZE_STEPS } from "../../src/objects/style.ts";
 import type { Op, OpOf } from "../../src/operations/ops.ts";
+import { applyOps } from "../../src/pipeline/apply.ts";
 import type { Measurer } from "../../src/text/types.ts";
 import {
   addBars,

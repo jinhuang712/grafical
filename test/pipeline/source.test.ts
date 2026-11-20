@@ -4,9 +4,9 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { commandLine } from "../../src/engine/source.ts";
 import type { Diagram } from "../../src/objects/diagram.ts";
 import { writeDiagram } from "../../src/objects/io.ts";
+import { commandLine } from "../../src/pipeline/source.ts";
 import { runTyped, sandbox } from "../cli/sandbox.ts";
 
 const dir = sandbox("source");

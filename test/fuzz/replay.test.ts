@@ -4,11 +4,11 @@
 
 import { describe, expect, it } from "vitest";
 import { check } from "../../src/check/index.ts";
-import { attempt, isReport } from "../../src/engine/pipeline.ts";
 import { layout } from "../../src/layout/index.ts";
 import type { Diagram } from "../../src/objects/diagram.ts";
 import { writeDiagram } from "../../src/objects/io.ts";
 import { diffDiagrams } from "../../src/operations/diff/index.ts";
+import { attempt, isReport } from "../../src/pipeline/pipeline.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { generate } from "./gen.ts";
 

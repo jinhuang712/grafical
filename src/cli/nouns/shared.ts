@@ -1,8 +1,8 @@
 // What every noun's file uses: the shape of a noun and its verbs, the flags that many verbs share, and the pieces
 // of a `show` line.
 
-import type { WriteMode } from "../../engine/pipeline.ts";
 import { OWN_KEYS, type OwnSort } from "../../objects/style.ts";
+import type { WriteMode } from "../../pipeline/pipeline.ts";
 
 /** A command's options, by name. */
 export type Opts = Record<string, unknown>;

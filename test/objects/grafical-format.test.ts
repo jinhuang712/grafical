@@ -3,9 +3,9 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { readDiagram } from "../../src/engine/apply.ts";
 import type { Diagram } from "../../src/objects/index.ts";
 import { parseGrafical, writeDiagram, writeGrafical } from "../../src/objects/io.ts";
+import { readDiagram } from "../../src/pipeline/apply.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { generate } from "../fuzz/gen.ts";
 

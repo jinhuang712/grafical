@@ -12,8 +12,8 @@
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, extname } from "node:path";
-import { inspect, isReport, loadDiagram } from "../src/engine/pipeline.ts";
 import { layout } from "../src/layout/index.ts";
+import { inspect, isReport, loadDiagram } from "../src/pipeline/pipeline.ts";
 import { escapeXml } from "../src/render/draw.ts";
 import { renderPng, renderSvg } from "../src/render/index.ts";
 import { createMeasurer, type Measurer } from "../src/text/index.ts";

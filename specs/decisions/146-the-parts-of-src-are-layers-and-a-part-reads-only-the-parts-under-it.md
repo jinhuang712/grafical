@@ -11,7 +11,7 @@ The folders of `src` read one another in one ring, so `broom` counted 48 files t
 - The parts are layers in this order, and a part reads only the parts under it: command line · engine · checker and renderer · layout · scene · looks · operations · objects · text measurer · core.
 - `src/core/` holds what reads no part: problem codes · records · points and boxes with their geometry.
 - `src/scene/` holds the drawn picture's types, under the layout that makes it.
-- `src/engine/` holds one write from the file to a checked picture, and the command line keeps what turns it into an answer.
+- `src/pipeline/` holds one write from the file to a checked picture, and the command line keeps what turns it into an answer.
 - The layout's files lie in folders by its parts, which keep an order of their own: stages · text placement · routing · placement · what they share.
 - The folder of the looks is `src/style/`, as the owner chose over `look`.
 - A test holds both orders, and an import against them is a record in a list that may only shrink.

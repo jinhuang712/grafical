@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
 import type { OpError } from "../../src/core/errors.ts";
-import { applyOps, readDiagram } from "../../src/engine/apply.ts";
 import { layout } from "../../src/layout/index.ts";
 import type { Diagram } from "../../src/objects/index.ts";
 import { writeDiagram } from "../../src/objects/io.ts";
 import { diffDiagrams } from "../../src/operations/diff/index.ts";
 import { parseOp } from "../../src/operations/ops.ts";
+import { applyOps, readDiagram } from "../../src/pipeline/apply.ts";
 import { renderSvg } from "../../src/render/index.ts";
 import { edgeWidth, strokeLook } from "../../src/style/paint.ts";
 import {

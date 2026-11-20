@@ -2,10 +2,10 @@
 
 import { describe, expect, it } from "vitest";
 import { answerText, changesOf } from "../../src/cli/answer.ts";
-import { readDiagram, validateDiagram } from "../../src/engine/apply.ts";
 import type { Diagram } from "../../src/objects/index.ts";
 import { writeDiagram } from "../../src/objects/io.ts";
 import { type Op, parseOp } from "../../src/operations/ops.ts";
+import { readDiagram, validateDiagram } from "../../src/pipeline/apply.ts";
 import { unknownStyles } from "../../src/style/themes.ts";
 import { fail, ok } from "../fixtures/apply.ts";
 import { catalogSyncGrouped as fx } from "../fixtures/diagrams.ts";

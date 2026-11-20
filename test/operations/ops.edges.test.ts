@@ -2,9 +2,9 @@
 
 import { describe, expect, it } from "vitest";
 import type { OpError } from "../../src/core/errors.ts";
-import { applyOps } from "../../src/engine/apply.ts";
 import { writeDiagram } from "../../src/objects/io.ts";
 import { parseOp } from "../../src/operations/ops.ts";
+import { applyOps } from "../../src/pipeline/apply.ts";
 import { fail, applied as ok } from "../fixtures/apply.ts";
 import { base, empty } from "./ops.shared.ts";
 

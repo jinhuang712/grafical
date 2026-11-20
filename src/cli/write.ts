@@ -1,15 +1,15 @@
 // The answers of a write (specs/decisions, "An answer says what happened, and a write reports only what it changed"):
-// what the engine planned (src/engine/pipeline.ts) is written, and said back as the outcome, the changes and the
+// what the engine planned (src/pipeline/pipeline.ts) is written, and said back as the outcome, the changes and the
 // warnings that moved. A refusal becomes a block for each problem.
 
 import { readFileSync } from "node:fs";
 import { delta, drawing, warningsOf } from "../check/drawing.ts";
-import { isReport, plan, type Report, type WriteMode, writeAtomic } from "../engine/pipeline.ts";
-import { IN_FILE, type Origin } from "../engine/source.ts";
 import { layout } from "../layout/index.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import { writeDiagram } from "../objects/io.ts";
 import type { Op } from "../operations/ops.ts";
+import { isReport, plan, type Report, type WriteMode, writeAtomic } from "../pipeline/pipeline.ts";
+import { IN_FILE, type Origin } from "../pipeline/source.ts";
 import { type Answer, changesOf, warningMoves } from "./answer.ts";
 import { type Block, defectBlock, errorBlock, warningBlock } from "./problems.ts";
 

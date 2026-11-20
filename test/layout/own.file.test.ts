@@ -1,8 +1,8 @@
 // A style's attributes set on the object itself, read from and written to a file (specs/decisions, "Every attribute of a style may be set on the object itself").
 
 import { describe, expect, it } from "vitest";
-import { readDiagram } from "../../src/engine/apply.ts";
 import { writeGrafical } from "../../src/objects/io.ts";
+import { readDiagram } from "../../src/pipeline/apply.ts";
 import { expectDiffsReplay, go } from "../fixtures/apply.ts";
 import { BASE } from "./own.shared.ts";
 

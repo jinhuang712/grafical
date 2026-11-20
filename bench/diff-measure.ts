@@ -11,7 +11,11 @@ import { loaderOf } from "./diff-load.ts";
 
 const [root, manifest, out, svgDir] = process.argv.slice(2) as [string, string, string, string?];
 const load = loaderOf(root);
-const pipeline = await load("src/engine/pipeline.ts", "src/cli/pipeline.ts");
+const pipeline = await load(
+  "src/pipeline/pipeline.ts",
+  "src/engine/pipeline.ts",
+  "src/cli/pipeline.ts",
+);
 const { layout } = await load("src/layout/index.ts");
 const { check } = await load("src/check/index.ts");
 const { countCrossings } = await load("src/check/measures.ts", "src/check/taste.ts");

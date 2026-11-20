@@ -3,12 +3,12 @@
 import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
 import { check } from "../../src/check/index.ts";
-import { applyOps, readDiagram, validateDiagram } from "../../src/engine/apply.ts";
 import { layout } from "../../src/layout/index.ts";
 import type { Diagram, GroupTitle } from "../../src/objects/index.ts";
 import { writeDiagram, writeGrafical } from "../../src/objects/io.ts";
 import { diffDiagrams } from "../../src/operations/diff/index.ts";
 import { type Op, parseOp } from "../../src/operations/ops.ts";
+import { applyOps, readDiagram, validateDiagram } from "../../src/pipeline/apply.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { fail, ok } from "../fixtures/apply.ts";
 import { booking } from "./titles.booking.ts";

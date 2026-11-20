@@ -10,11 +10,11 @@ import {
   windowSize,
 } from "../../src/cli/view.ts";
 import { runWrite } from "../../src/cli/write.ts";
-import { applyOps } from "../../src/engine/apply.ts";
-import type { Origin } from "../../src/engine/source.ts";
 import { layout } from "../../src/layout/index.ts";
 import type { Diagram } from "../../src/objects/diagram.ts";
 import { writeDiagram } from "../../src/objects/io.ts";
+import { applyOps } from "../../src/pipeline/apply.ts";
+import type { Origin } from "../../src/pipeline/source.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { tiny } from "../fixtures/diagrams.ts";
 import { tempDir } from "./sandbox.ts";

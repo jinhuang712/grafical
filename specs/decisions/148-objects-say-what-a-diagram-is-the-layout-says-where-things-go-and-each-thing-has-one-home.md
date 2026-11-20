@@ -20,7 +20,7 @@ The owner asked three things of the code on 2026-11-20: a new shape or type of n
 - The first cut of `src` follows what a diagram is: `objects` holds what a diagram holds and no pixel, and `layout` turns objects into positions.
   - `objects` holds the sorts in families: nodes · edges · regions · cells · texts · looks.
   - `operations` holds how objects change, which was the other half of the model.
-  - `pipeline` carries one command from the file to its result, which was `src/engine/` and the writing of the file.
+  - `pipeline` carries one command from the file to its result, which was `src/pipeline/` and the writing of the file.
   - `layout` stays the name for placing, routing and seating text.
   - `geometry` inside it holds what the layout of every type of diagram shares.
 - A sort of object is declared once, and every sort is registered in one place.

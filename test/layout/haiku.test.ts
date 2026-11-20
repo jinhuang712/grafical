@@ -15,10 +15,10 @@
 import { describe, expect, it } from "vitest";
 import { check } from "../../src/check/index.ts";
 import { DEFECT_OWNER } from "../../src/core/errors.ts";
-import { applyOps } from "../../src/engine/apply.ts";
 import { layout } from "../../src/layout/index.ts";
 import type { Diagram } from "../../src/objects/index.ts";
 import type { Op } from "../../src/operations/ops.ts";
+import { applyOps } from "../../src/pipeline/apply.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { haikuCatalogSync } from "../fixtures/haiku-catalog-sync.ts";
 import { groupIntruders, textCrossings } from "../geometry/checks.ts";

@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { check } from "../../src/check/index.ts";
-import { applyOps, readDiagram } from "../../src/engine/apply.ts";
 import { layout } from "../../src/layout/index.ts";
 import { fits } from "../../src/layout/place/size.ts";
 import type { Diagram } from "../../src/objects/index.ts";
 import { writeDiagram } from "../../src/objects/io.ts";
 import type { OpOf } from "../../src/operations/ops.ts";
+import { applyOps, readDiagram } from "../../src/pipeline/apply.ts";
 import { BOX } from "../../src/style/geometry.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { ok } from "../fixtures/apply.ts";

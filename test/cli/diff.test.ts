@@ -13,9 +13,9 @@ import { describe, expect, it } from "vitest";
 import { commandLines } from "../../src/cli/diff.ts";
 import { build } from "../../src/cli/main.ts";
 import { inward } from "../../src/cli/surface.ts";
-import { readDiagram } from "../../src/engine/apply.ts";
 import type { Diagram } from "../../src/objects/diagram.ts";
 import { diffDiagrams } from "../../src/operations/diff/index.ts";
+import { readDiagram } from "../../src/pipeline/apply.ts";
 import { GIT_FREE_ENV, MAIN, runTyped, sandbox } from "./sandbox.ts";
 
 const dir = sandbox("diff");

@@ -2,11 +2,11 @@
 
 import { expect } from "vitest";
 import type { OpError } from "../../src/core/errors.ts";
-import { applyOps } from "../../src/engine/apply.ts";
 import type { Diagram } from "../../src/objects/index.ts";
 import { writeGrafical } from "../../src/objects/io.ts";
 import { diffDiagrams } from "../../src/operations/diff/index.ts";
 import type { Op } from "../../src/operations/ops.ts";
+import { applyOps } from "../../src/pipeline/apply.ts";
 
 /** The diagram the operations make and the ids they changed; a refusal fails the test. */
 export function applied(d: Diagram | null, ops: Op[]) {

@@ -2,10 +2,10 @@
 // each stylesheet draws them its own way"): every built-in stylesheet holds it, any number of nodes mark it, and a node holds no flag of its own.
 
 import { describe, expect, it } from "vitest";
-import { applyOps, readDiagram } from "../../src/engine/apply.ts";
 import { layout } from "../../src/layout/index.ts";
 import type { Diagram } from "../../src/objects/index.ts";
 import type { Op } from "../../src/operations/ops.ts";
+import { applyOps, readDiagram } from "../../src/pipeline/apply.ts";
 import { THEMES } from "../../src/style/themes.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 

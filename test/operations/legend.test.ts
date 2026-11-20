@@ -2,9 +2,9 @@
 // marks, through the operation and the file.
 
 import { describe, expect, it } from "vitest";
-import { validateDiagram } from "../../src/engine/apply.ts";
 import { writeDiagram } from "../../src/objects/io.ts";
 import { diffDiagrams } from "../../src/operations/diff/index.ts";
+import { validateDiagram } from "../../src/pipeline/apply.ts";
 import { fail, ok } from "../fixtures/apply.ts";
 import { catalogSyncGrouped as fx } from "../fixtures/diagrams.ts";
 import { addresses, entries, markEntries, marked, reread, weighted } from "./legend.shared.ts";

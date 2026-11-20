@@ -602,7 +602,7 @@ Issues
 - why: The first cut of `src` follows what a diagram is, as decision 148 "Objects say what a diagram is, the layout says where things go, and each thing has one home" says, and today's folders do not.
   - Done on 2026-11-20 at `86a6594`: the model parted into `src/objects/` and `src/operations/`, and the column grid with the placing by steps lies in `src/objects/cells/`.
     - `pnpm bench diff 74a2d36 --seeds 200` laid out 20 fixtures and 200 fuzz seeds with 0 changed, and `pnpm bench routes` found 0 cases better and 0 worse.
-  - `src/engine/` becomes `src/pipeline/` and takes the writing of the file from `src/cli/write.ts`.
+  - `src/pipeline/` becomes `src/pipeline/` and takes the writing of the file from `src/cli/write.ts`.
   - The sorts lie in families under `src/objects/`: nodes · edges · regions · cells · texts · looks.
   - `specs/model.md` takes the name of the operations, with every link to it.
   - `broom` counts one smell more since the first half: the imports of `src/objects/edge.ts` repeat those of `src/objects/group.ts` for 14 lines.
@@ -628,7 +628,7 @@ Issues
 
 - type: refactor
 - why: The sorts of object are listed in about 20 places of the code, and none of them is the source.
-  - Four lists say which sort an ID names: `everyId` in `src/operations/schema.ts` · `SORTS` in `src/operations/apply/shared.ts` · `kindsOf` in `src/engine/pipeline.ts` · `showObject` in `src/cli/show.ts`.
+  - Four lists say which sort an ID names: `everyId` in `src/operations/schema.ts` · `SORTS` in `src/operations/apply/shared.ts` · `kindsOf` in `src/pipeline/pipeline.ts` · `showObject` in `src/cli/show.ts`.
   - The nouns of the command line are listed twice: in `src/cli/nouns/index.ts` and in `src/cli/surface.ts`.
   - Ten files import the file of each sort, among them `src/operations/ops.ts` · `src/objects/io.ts` · `src/operations/apply/index.ts` · `src/operations/diff/index.ts`.
   - A label, a note, a mark and a legend entry are facts of their owner under names that differ by sort, so the registry has to hold a part that a sort owns.
@@ -676,5 +676,5 @@ Issues
 
 - type: refactor
 - why: Whether a stylesheet knows a weight level is judged twice: by the model when an operation sets one, and by `unknownWeights` of `src/style/themes.ts` when a file is loaded and after every operation.
-  - The second is the fifth check of a whole diagram, and its number is the constant `WEIGHTS` in `src/engine/in-file.ts`, apart from the model's list of the first four.
+  - The second is the fifth check of a whole diagram, and its number is the constant `WEIGHTS` in `src/pipeline/in-file.ts`, apart from the model's list of the first four.
 - found: reading the path of a write, 2026-11-20

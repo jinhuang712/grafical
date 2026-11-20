@@ -11,13 +11,13 @@ import { createServer, type IncomingMessage, type Server, type ServerResponse } 
 import { basename, dirname } from "node:path";
 import { drawing } from "../check/drawing.ts";
 import type { Rect } from "../core/geometry.ts";
-import { inspect, isReport, kindsOf, loadDiagram, type Report } from "../engine/pipeline.ts";
 import { layout } from "../layout/index.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import { STYLESHEET_SUFFIX } from "../objects/file/fields.ts";
 import { everyNode } from "../objects/node.ts";
 import { diffDiagrams } from "../operations/diff/index.ts";
 import type { Op } from "../operations/ops.ts";
+import { inspect, isReport, kindsOf, loadDiagram, type Report } from "../pipeline/pipeline.ts";
 import { renderSvg } from "../render/index.ts";
 import type { Scene, SceneEdge, SceneNode } from "../scene/index.ts";
 import { FONT_FILES } from "../text/fonts.ts";

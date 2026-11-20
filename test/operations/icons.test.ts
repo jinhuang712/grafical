@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { applyOps, readDiagram } from "../../src/engine/apply.ts";
 import type { Diagram } from "../../src/objects/index.ts";
 import { writeDiagram } from "../../src/objects/io.ts";
 import { diffDiagrams } from "../../src/operations/diff/index.ts";
 import type { Op } from "../../src/operations/ops.ts";
+import { applyOps, readDiagram } from "../../src/pipeline/apply.ts";
 
 const HASH = "a".repeat(64);
 

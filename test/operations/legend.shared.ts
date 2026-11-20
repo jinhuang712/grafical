@@ -1,9 +1,9 @@
 // What the tests of one subject share, split from one long file.
 
-import { readDiagram } from "../../src/engine/apply.ts";
 import { layout } from "../../src/layout/index.ts";
 import type { Diagram } from "../../src/objects/index.ts";
 import { writeDiagram } from "../../src/objects/io.ts";
+import { readDiagram } from "../../src/pipeline/apply.ts";
 import { createStubMeasurer } from "../../src/text/stub.ts";
 import { ok } from "../fixtures/apply.ts";
 import { catalogSyncGrouped as fx } from "../fixtures/diagrams.ts";

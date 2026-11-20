@@ -3,11 +3,11 @@
 // several ids keep the order given, and a move changes nothing but an order.
 
 import { describe, expect, it } from "vitest";
-import { applyOps } from "../../src/engine/apply.ts";
 import type { Diagram } from "../../src/objects/index.ts";
 import { writeDiagram } from "../../src/objects/io.ts";
 import { diffDiagrams } from "../../src/operations/diff/index.ts";
 import type { Op } from "../../src/operations/ops.ts";
+import { applyOps } from "../../src/pipeline/apply.ts";
 import { go, refused } from "../fixtures/apply.ts";
 
 const rows = (d: Diagram) => d.layers.map((l) => l.nodes.map((n) => n.id).join(" "));

@@ -3,12 +3,12 @@
 import { describe, expect, it } from "vitest";
 import type { OpError } from "../../src/core/errors.ts";
 import type { Rect } from "../../src/core/geometry.ts";
-import { applyOps, readDiagram } from "../../src/engine/apply.ts";
 import { layout } from "../../src/layout/index.ts";
 import type { Diagram } from "../../src/objects/index.ts";
 import { writeDiagram, writeGrafical } from "../../src/objects/io.ts";
 import { diffDiagrams } from "../../src/operations/diff/index.ts";
 import { type Op, parseOp } from "../../src/operations/ops.ts";
+import { applyOps, readDiagram } from "../../src/pipeline/apply.ts";
 import { renderSvg } from "../../src/render/svg.ts";
 import type { Scene } from "../../src/scene/index.ts";
 import { PAINT } from "../../src/style/themes.ts";

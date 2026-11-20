@@ -3,8 +3,8 @@
 
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { isReport, loadDiagram } from "../src/engine/pipeline.ts";
 import { arrangementCost, troubledEdges } from "../src/layout/index.ts";
+import { isReport, loadDiagram } from "../src/pipeline/pipeline.ts";
 import { createMeasurer } from "../src/text/index.ts";
 import { RUNS } from "./arms.ts";
 

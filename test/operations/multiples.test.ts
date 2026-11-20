@@ -4,12 +4,12 @@
 
 import { describe, expect, it } from "vitest";
 import { check } from "../../src/check/index.ts";
-import { readDiagram } from "../../src/engine/apply.ts";
 import { layout } from "../../src/layout/index.ts";
 import type { Diagram } from "../../src/objects/index.ts";
 import { writeGrafical } from "../../src/objects/io.ts";
 import { diffDiagrams } from "../../src/operations/diff/index.ts";
 import { parseOp } from "../../src/operations/ops.ts";
+import { readDiagram } from "../../src/pipeline/apply.ts";
 import { BOX } from "../../src/style/geometry.ts";
 import { DIAMOND } from "../../src/style/shapes/diamond.ts";
 import { createMeasurer } from "../../src/text/index.ts";

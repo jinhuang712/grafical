@@ -1,4 +1,4 @@
-import { readDiagram } from "../../src/engine/apply.ts";
+import { readDiagram } from "../../src/pipeline/apply.ts";
 // The diagram the warning tests name members and groups by: groups of nodes with an edge to a hub, and a group with a node
 // that has none.
 

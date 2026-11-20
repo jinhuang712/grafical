@@ -7,7 +7,12 @@ import { type Command, CommanderError } from "commander";
 import { drawing, drawingText, warningsOf } from "../check/drawing.ts";
 import type { Facts, UsageCode } from "../core/errors.ts";
 import { record } from "../core/records.ts";
-import type { WriteMode } from "../engine/pipeline.ts";
+import { layout } from "../layout/index.ts";
+import type { Diagram } from "../objects/diagram.ts";
+import { closest } from "../objects/file/suggest.ts";
+import { diffDiagrams } from "../operations/diff/index.ts";
+import { parseOp } from "../operations/ops.ts";
+import type { WriteMode } from "../pipeline/pipeline.ts";
 import {
   failure,
   fileErrors,
@@ -17,13 +22,8 @@ import {
   loadDiagram,
   type Report,
   writeAtomic,
-} from "../engine/pipeline.ts";
-import { commandLine, type Origin } from "../engine/source.ts";
-import { layout } from "../layout/index.ts";
-import type { Diagram } from "../objects/diagram.ts";
-import { closest } from "../objects/file/suggest.ts";
-import { diffDiagrams } from "../operations/diff/index.ts";
-import { parseOp } from "../operations/ops.ts";
+} from "../pipeline/pipeline.ts";
+import { commandLine, type Origin } from "../pipeline/source.ts";
 import { renderPng, renderSvg } from "../render/index.ts";
 import { THEMES } from "../style/themes.ts";
 import { createMeasurer } from "../text/index.ts";
