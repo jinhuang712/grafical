@@ -9,7 +9,15 @@
 
 import type { Diagram } from "../model/objects/diagram.ts";
 import type { Edge } from "../model/objects/edge.ts";
-import { endKind, endLayers, endNodes, isBar, meeting } from "../model/objects/ends.ts";
+import {
+  type EndKind,
+  endKind,
+  endLayers,
+  endNodes,
+  isBar,
+  type Meeting,
+  meeting,
+} from "../model/objects/ends.ts";
 import type { Point, Rect } from "../scene.ts";
 import { centreX, type PNode } from "./place.ts";
 
@@ -34,6 +42,10 @@ export interface EndPlan {
   bars: Set<string>;
 }
 
+/** How near, in px, two coordinates may lie and still count as one: float noise. */
+const FLOAT_NOISE = 1e-6;
+
+/** The middle item, or the earlier of the two middle ones. */
 function median<T>(xs: T[]): T | undefined {
   return xs[Math.floor((xs.length - 1) / 2)];
 }
@@ -44,46 +56,71 @@ function facing(d: Diagram, end: ContainerEnd): string[] {
   return (d.layers[end.layer]?.nodes ?? []).filter((n) => inside.has(n.id)).map((n) => n.id);
 }
 
+/** The container ends of one edge. */
+type Ends = { from?: ContainerEnd; to?: ContainerEnd };
+
+/** The node a container end stands in by: the member beside the other end, or the middle of the facing layer. */
+function standIn(d: Diagram, end: ContainerEnd, meet: Meeting, side: "from" | "to"): string {
+  if (meet.kind === "beside") return side === "from" ? meet.a : meet.b;
+  return median(facing(d, end)) ?? end.id;
+}
+
+/** A container end: met beside in a shared layer, or across at its own layer that faces the other end. */
+function containerEnd(
+  id: string,
+  kind: ContainerEnd["kind"],
+  meet: Meeting,
+  [own, other]: [[number, number], [number, number]],
+): ContainerEnd {
+  if (meet.kind === "beside") return { id, kind, layer: meet.layer, across: false };
+  const below = own[0] > other[1];
+  return { id, kind, layer: below ? own[0] : own[1], across: true };
+}
+
+/** Whether an end is a group, a layer or a lane. */
+function isContainer(kind: EndKind | undefined): kind is ContainerEnd["kind"] {
+  return kind === "group" || kind === "layer" || kind === "lane";
+}
+
+/** An edge with each container end replaced by its stand-in, and its ends; undefined where it has none. */
+function standIns(d: Diagram, e: Edge): { edge: Edge; plan: Ends } | undefined {
+  const kinds = { from: endKind(d, e.from), to: endKind(d, e.to) };
+  if (kinds.from === "node" && kinds.to === "node") return undefined;
+  const meet = meeting(d, e.from, e.to);
+  const rf = endLayers(d, e.from);
+  const rt = endLayers(d, e.to);
+  if (meet === undefined || rf === undefined || rt === undefined) return undefined;
+  const edge: Edge = { ...e };
+  const plan: Ends = {};
+  for (const side of ["from", "to"] as const) {
+    const kind = kinds[side];
+    if (!isContainer(kind)) continue;
+    const end = containerEnd(e[side], kind, meet, side === "from" ? [rf, rt] : [rt, rf]);
+    edge[side] = standIn(d, end, meet, side);
+    plan[side] = end;
+  }
+  return { edge, plan };
+}
+
 /**
  * Stand-ins for every container end, before placement: the middle node of the
  * facing layer, or for a side meeting the member beside the other end. Edges the
  * model refused never reach the layout, so every end here is valid (specs/decisions, "Edges that end at containers").
  */
 export function planEnds(d: Diagram): EndPlan {
-  const ends = new Map<string, { from?: ContainerEnd; to?: ContainerEnd }>();
+  const ends = new Map<string, Ends>();
   const bands = new Set<string>();
   const bars = new Set<string>();
   const edges = d.edges.map((e) => {
-    const fk = endKind(d, e.from);
-    const tk = endKind(d, e.to);
-    if (fk === "node" && tk === "node") return e;
-    const meet = meeting(d, e.from, e.to);
-    const rf = endLayers(d, e.from);
-    const rt = endLayers(d, e.to);
-    if (meet === undefined || rf === undefined || rt === undefined) return e;
-    const out: Edge = { ...e };
-    const plan: { from?: ContainerEnd; to?: ContainerEnd } = {};
-    for (const side of ["from", "to"] as const) {
-      const id = e[side];
-      const kind = side === "from" ? fk : tk;
-      if (kind !== "group" && kind !== "layer" && kind !== "lane") continue;
-      if (kind === "layer") bands.add(id);
-      if (kind === "layer" && isBar(d, id)) bars.add(id);
-      const own = side === "from" ? rf : rt;
-      const other = side === "from" ? rt : rf;
-      let end: ContainerEnd;
-      if (meet.kind === "beside") {
-        end = { id, kind, layer: meet.layer, across: false };
-        out[side] = side === "from" ? meet.a : meet.b;
-      } else {
-        const below = own[0] > other[1];
-        end = { id, kind, layer: below ? own[0] : own[1], across: true };
-        out[side] = median(facing(d, end)) ?? id;
-      }
-      plan[side] = end;
+    const s = standIns(d, e);
+    if (s === undefined) return e;
+    for (const end of [s.plan.from, s.plan.to]) {
+      if (end?.kind !== "layer") continue;
+      bands.add(end.id);
+      if (isBar(d, end.id)) bars.add(end.id);
     }
-    ends.set(e.id, plan);
-    return out;
+    ends.set(e.id, s.plan);
+    return s.edge;
   });
   for (const l of d.layers) {
     if (l.look === undefined) continue;
@@ -91,6 +128,27 @@ export function planEnds(d: Diagram): EndPlan {
     if (l.nodes.length === 0) bars.add(l.id);
   }
   return { edges, ends, bands, bars };
+}
+
+/** The node of an end's facing layer nearest x; ties go to the first in order. */
+function nearestFacing(
+  d: Diagram,
+  end: ContainerEnd,
+  nodes: Map<string, PNode>,
+  x: number,
+): string | undefined {
+  let best: string | undefined;
+  let bestD = Number.POSITIVE_INFINITY;
+  for (const id of facing(d, end)) {
+    const n = nodes.get(id);
+    if (n === undefined) continue;
+    const dist = Math.abs(centreX(n) - x);
+    if (dist < bestD - FLOAT_NOISE) {
+      best = id;
+      bestD = dist;
+    }
+  }
+  return best;
 }
 
 /**
@@ -108,18 +166,7 @@ export function refineEnds(d: Diagram, plan: EndPlan, nodes: Map<string, PNode>)
       if (end === undefined || !end.across) continue;
       const other = nodes.get(side === "from" ? e.to : e.from);
       if (other === undefined) continue;
-      const x = centreX(other);
-      let best: string | undefined;
-      let bestD = Number.POSITIVE_INFINITY;
-      for (const id of facing(d, end)) {
-        const n = nodes.get(id);
-        if (n === undefined) continue;
-        const dist = Math.abs(centreX(n) - x);
-        if (dist < bestD - 1e-6) {
-          best = id;
-          bestD = dist;
-        }
-      }
+      const best = nearestFacing(d, end, nodes, centreX(other));
       if (best !== undefined) out[side] = best;
     }
     return out;
@@ -127,7 +174,34 @@ export function refineEnds(d: Diagram, plan: EndPlan, nodes: Map<string, PNode>)
 }
 
 const inside = (p: Point, r: Rect) =>
-  p.x > r.x + 1e-6 && p.x < r.x + r.w - 1e-6 && p.y > r.y + 1e-6 && p.y < r.y + r.h - 1e-6;
+  p.x > r.x + FLOAT_NOISE &&
+  p.x < r.x + r.w - FLOAT_NOISE &&
+  p.y > r.y + FLOAT_NOISE &&
+  p.y < r.y + r.h - FLOAT_NOISE;
+
+/** Whether the orthogonal run a-b crosses into the box: through its inside, not along its border. */
+function enters(a: Point, b: Point, box: Rect): boolean {
+  if (a.x === b.x) {
+    return (
+      a.x > box.x &&
+      a.x < box.x + box.w &&
+      Math.min(a.y, b.y) < box.y + box.h &&
+      Math.max(a.y, b.y) > box.y
+    );
+  }
+  return (
+    a.y > box.y &&
+    a.y < box.y + box.h &&
+    Math.min(a.x, b.x) < box.x + box.w &&
+    Math.max(a.x, b.x) > box.x
+  );
+}
+
+/** Where the run from a toward b meets the box's border. */
+function borderHit(a: Point, b: Point, box: Rect): Point {
+  if (a.x === b.x) return { x: a.x, y: b.y > a.y ? box.y : box.y + box.h };
+  return { x: b.x > a.x ? box.x : box.x + box.w, y: a.y };
+}
 
 /**
  * The route cut where it first enters the node, walking from its start. The
@@ -138,22 +212,7 @@ function cutAtEntry(points: Point[], box: Rect): Point[] {
     const a = points[i - 1] as Point;
     const b = points[i] as Point;
     if (inside(a, box)) return points.slice(0, i);
-    const enters =
-      a.x === b.x
-        ? a.x > box.x &&
-          a.x < box.x + box.w &&
-          Math.min(a.y, b.y) < box.y + box.h &&
-          Math.max(a.y, b.y) > box.y
-        : a.y > box.y &&
-          a.y < box.y + box.h &&
-          Math.min(a.x, b.x) < box.x + box.w &&
-          Math.max(a.x, b.x) > box.x;
-    if (!enters) continue;
-    const at: Point =
-      a.x === b.x
-        ? { x: a.x, y: b.y > a.y ? box.y : box.y + box.h }
-        : { x: b.x > a.x ? box.x : box.x + box.w, y: a.y };
-    return [...points.slice(0, i), at];
+    if (enters(a, b, box)) return [...points.slice(0, i), borderHit(a, b, box)];
   }
   return points;
 }

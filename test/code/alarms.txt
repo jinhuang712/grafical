@@ -1,3 +1,2 @@
-numbers src/layout/ends.ts 5
 numbers src/layout/size.ts 6
 numbers src/layout/stats.ts 2
