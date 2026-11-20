@@ -605,13 +605,14 @@ Issues
   - Done on 2026-11-20 at `2444af62`: `src/engine/` became `src/pipeline/`, and a write and a try end in `src/pipeline/write.ts`, so `src/cli/write.ts` imports no layout and no checker.
     - `pnpm bench diff ff484f78 --seeds 200` laid out 20 fixtures and 200 fuzz seeds with 0 changed.
   - The commands that only read still call the layout and the checker from the command line: `show` · `check` · `render` · `view`.
+  - Done on 2026-11-20 at `a4d03daf`: the 13 checks that `checkIntegrity` calls lie in `src/operations/checks/` with one file and one test file for each rule, as the owner said the same day.
+    - `pnpm bench diff 0f1c45df --seeds 200` laid out 20 fixtures and 200 fuzz seeds with 0 changed, and `pnpm bench routes` found 0 cases better and 0 worse.
+    - A sort's file keeps the facts that others ask of it, such as `endNodes` · `wallRun` · `laneNodes` · `groupNodes`.
   - The sorts lie in families under `src/objects/`: nodes · edges · regions · cells · texts · looks.
-    - Six pairs of the families import one another today, such as the looks and the edges, so folders now would bring rings between folders.
-    - Ten imports in six files make every ring, and each serves a rule that links two sorts: `ends.ts` · `wall.ts` · `text.ts` · `note.ts` · `legend.ts` · `type.ts`.
-    - The 13 checks that `checkIntegrity` calls have their bodies in the files of the sorts, and they move up beside it in `src/operations/`, as the owner said on 2026-11-20.
-    - The three imports of `type.ts` list the built-in types of each sort and wait on I81: A shape is one file and a type of node is data.
+    - Four pairs of the families still import one another where six did before the checks moved, so folders now would bring rings between folders.
+    - The looks and each of the nodes · the edges · the regions: `type.ts` lists the built-in types of each sort, which waits on I81: A shape is one file and a type of node is data.
+    - The edges and the regions: a wall reads the ends of edges for the nodes of its sides, while an end reads the nodes of a group and of a lane.
   - `specs/model.md` takes the name of the operations, with every link to it.
-  - `broom` counts one smell more since the first half: the imports of `src/objects/edge.ts` repeat those of `src/objects/group.ts` for 14 lines.
   - No answer and no picture changes.
 - found: the owner's talk on the code's structure, 2026-11-20
 - next: [What the structure of 2026-11-20 leaves open](TODO.md#p1discussion-what-the-structure-of-2026-11-20-leaves-open), a discussion in TODO

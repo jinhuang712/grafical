@@ -40,6 +40,8 @@ An operation can only check what it touches. Some problems can only be seen in t
 3. Groups: every group can be boxed without a node inside it that is not a member.
 4. Steps: no node placed by steps lands on a cell that another fact keeps.
 
+The rules of the integrity check lie in `src/operations/checks/`, one file for each. A rule that links two sorts of object belongs to neither, so the file of a sort holds only its fields, its form in the file and the facts that other parts ask of it, such as the nodes an edge's end stands for.
+
 The last three ask the column grid, which lies with the objects in `src/objects/cells/` and reads only the facts of the file. Each gives back its problems with the nodes in the way, and no position. The integrity check reads every node placed by steps in its layer: the layer follows from the steps, but where the node stands in it only the column grid says, and the rules of walls, edge ends and lanes read that order.
 
 On the write path a fifth check follows them: every weight an edge names is a level the stylesheet knows. Each error from these checks carries the number of the check that found it. A diagram refused by a later check has passed the earlier ones, and telling whether the file already had a problem relies on that.
@@ -107,3 +109,4 @@ An alignment that a move would break is cleared before the move and set again af
 - [107. Every noun is changed by `--set`, `--move` and `--remove`](decisions/107-every-noun-is-changed-by-set-move-and-remove.md)
 - [146. The parts of src are layers, and a part reads only the parts under it](decisions/146-the-parts-of-src-are-layers-and-a-part-reads-only-the-parts-under-it.md)
 - [147. A diagram is judged by its own file, and only a stylesheet's words are handed in](decisions/147-a-diagram-is-judged-by-its-own-file-and-only-a-stylesheet-s-words-are-handed-in.md)
+- [148. Objects say what a diagram is, the layout says where things go, and each thing has one home](decisions/148-objects-say-what-a-diagram-is-the-layout-says-where-things-go-and-each-thing-has-one-home.md)

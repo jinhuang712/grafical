@@ -78,13 +78,13 @@ Folder: `src/pipeline/`.
 
 ## The operations
 
-Turn an operation into a change of the facts, check the whole diagram an operation makes or a file holds, and compare two files as operations. How they work is in [the model](model.md).
+Turn an operation into a change of the facts, check the whole diagram an operation makes or a file holds, and compare two files as operations. A rule that links two sorts of object lies here and in neither sort's file. How they work is in [the model](model.md).
 
-Folder: `src/operations/`.
+Folder: `src/operations/`, with the rules of the whole diagram in `src/operations/checks/`.
 
 ## The objects
 
-Define what a diagram holds: layers, nodes, edges, groups, lanes, columns, walls, notes, marks, texts and the legend, with the types and styles they name. They hold each sort's form in the file and the column grid, which says the cell each node takes and whether the stated places can hold together. How the file is laid out is in [the .grafical file](grafical-file.md).
+Define what a diagram holds: layers, nodes, edges, groups, lanes, columns, walls, notes, marks, texts and the legend, with the types and styles they name. They hold each sort's form in the file, the facts of a sort that other parts ask for and the column grid, which says the cell each node takes and whether the stated places can hold together. How the file is laid out is in [the .grafical file](grafical-file.md).
 
 Folder: `src/objects/`, with the column grid in `src/objects/cells/`.
 
