@@ -2,7 +2,7 @@
 // lane's label out of its head, a note over its lines, and characters no bundled font has. Pure.
 
 import { rectInside } from "../core/geometry.ts";
-import { addedLayer } from "../layout/place/steps.ts";
+import { addedLayer } from "../objects/cells/place-steps.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import { entryId, legendOf } from "../objects/legend.ts";
 import { isEmoji, MARK_SLOTS, markText } from "../objects/mark.ts";

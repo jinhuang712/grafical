@@ -1,8 +1,8 @@
 // The second job of the grid: naming the facts that cannot hold. The steps that give the
 // nodes their columns say where a fact failed; these turn it into the problem a write refuses.
 
-import type { Facts } from "../../../core/errors.ts";
-import type { Diagram } from "../../../objects/diagram.ts";
+import type { Facts } from "../../core/errors.ts";
+import type { Diagram } from "../diagram.ts";
 
 import type { AlignmentCode, AlignmentProblem } from "./align.ts";
 import { type GridNodes, groupsAround, idOf, inGroup, layerIdOf } from "./nodes.ts";

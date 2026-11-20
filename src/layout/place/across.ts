@@ -1,5 +1,5 @@
 // Placement across (specs/decisions, "Layers unseen, groups as systems", "Layout computed again on every change"): every node sits on a column of one grid
-// shared by all layers (grid/). Each column gets an x from the room its nodes need:
+// shared by all layers (src/objects/cells/). Each column gets an x from the room its nodes need:
 // box widths and the gap between neighbours, group boxes and the space between a
 // node and the nodes outside it, the space between column lanes (specs/decisions, "Lanes run one way"), labels of
 // edges that run sideways between neighbours, and edges that pass a layer through
@@ -7,6 +7,8 @@
 // packed from the left, as close as that room allows, and the picture is centred
 // on one centre line. Every x here is relative to that line.
 
+import type { AlignmentProblem } from "../../objects/cells/align.ts";
+import { buildGrid, type Grid, type GroupProblem } from "../../objects/cells/index.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import type { GroupTitle } from "../../objects/label.ts";
 import type { DiagramNode } from "../../objects/node.ts";
@@ -14,8 +16,6 @@ import { BOX, GROUP } from "../../style/geometry.ts";
 import { ceilTo, GRID } from "../base/snap.ts";
 import { type Across, columnXs, type TitleRoom } from "./column-room.ts";
 import { spacesOf } from "./column-spaces.ts";
-import type { AlignmentProblem } from "./grid/align.ts";
-import { buildGrid, type Grid, type GroupProblem } from "./grid/index.ts";
 import { type GroupTree, groupTree } from "./group-tree.ts";
 import { columnBlocks, keptClose, laneBlocks, laneSides } from "./lane-blocks.ts";
 import { seatSideLabels } from "./side-labels.ts";

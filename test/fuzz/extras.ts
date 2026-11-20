@@ -1,11 +1,11 @@
 import { applyOps, OUTSIDE } from "../../src/engine/apply.ts";
+import { fits } from "../../src/layout/place/size.ts";
 import {
-  placeSteps,
   validateAlignments,
   validateGroups,
   validateSteps,
-} from "../../src/layout/index.ts";
-import { fits } from "../../src/layout/place/size.ts";
+} from "../../src/objects/cells/checks.ts";
+import { placeSteps } from "../../src/objects/cells/place-steps.ts";
 import { orderByColumns } from "../../src/objects/column.ts";
 import type { Diagram } from "../../src/objects/diagram.ts";
 import { EDGE_KINDS, type Edge, STEP_NUMBER_MAX } from "../../src/objects/edge.ts";

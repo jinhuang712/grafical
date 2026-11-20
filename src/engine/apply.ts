@@ -3,7 +3,8 @@
 // read and check of a diagram goes through here.
 
 import type { OpError } from "../core/errors.ts";
-import { placeSteps, validateAlignments, validateGroups, validateSteps } from "../layout/index.ts";
+import { validateAlignments, validateGroups, validateSteps } from "../objects/cells/checks.ts";
+import { placeSteps } from "../objects/cells/place-steps.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import { type ApplyResult, applyOps as applyModel } from "../operations/apply/index.ts";
 import type { Op } from "../operations/ops.ts";

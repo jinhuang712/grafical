@@ -16,15 +16,15 @@
 // 3. Packing: each class takes the leftmost column its constraints allow.
 // 4. Balance: each class then moves, within its room, toward the columns of the
 //    nodes it connects to.
-// Pure: no measurement and no pixels. place/across.ts turns columns into x.
+// Pure: no measurement and no pixels. src/layout/place/across.ts turns columns into x.
 
-import { columnRanks } from "../../../objects/column.ts";
-import type { Diagram } from "../../../objects/diagram.ts";
-import { closest } from "../../../objects/file/suggest.ts";
-import { groupChain } from "../../../objects/group.ts";
-import { laneRanks, laneRun } from "../../../objects/lane.ts";
-import { stepOf } from "../../../objects/node.ts";
-import { wallRun, wallSplit } from "../../../objects/wall.ts";
+import { columnRanks } from "../column.ts";
+import type { Diagram } from "../diagram.ts";
+import { closest } from "../file/suggest.ts";
+import { groupChain } from "../group.ts";
+import { laneRanks, laneRun } from "../lane.ts";
+import { stepOf } from "../node.ts";
+import { wallRun, wallSplit } from "../wall.ts";
 import { joinAlignments } from "./alignments.ts";
 import { candidates, edgePairs, joinEdges } from "./edges.ts";
 import { type GridNodes, type ModelFacts, readNodes, type WallSides } from "./nodes.ts";

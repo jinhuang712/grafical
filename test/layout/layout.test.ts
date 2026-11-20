@@ -1,13 +1,8 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { check as checker } from "../../src/check/index.ts";
 import type { Point, Rect } from "../../src/core/geometry.ts";
-import {
-  edgeTrouble,
-  layout,
-  routeStats,
-  validateAlignments,
-  validateGroups,
-} from "../../src/layout/index.ts";
+import { edgeTrouble, layout, routeStats } from "../../src/layout/index.ts";
+import { validateAlignments, validateGroups } from "../../src/objects/cells/checks.ts";
 import type { Diagram } from "../../src/objects/diagram.ts";
 import type { Scene, SceneEdge } from "../../src/scene/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";

@@ -1,3 +1,5 @@
+import { placeSteps } from "../../objects/cells/place-steps.ts";
+import { withCellTexts } from "../../objects/cells/texts.ts";
 import { orderByColumns } from "../../objects/column.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import { laneRun, orderByLanes } from "../../objects/lane.ts";
@@ -10,11 +12,10 @@ import { type Theme, themeOf } from "../../style/themes.ts";
 import { ceil4 } from "../base/snap.ts";
 import { layerMargins, spacingOf } from "../base/space.ts";
 import { narrower } from "../labels/edge-label.ts";
-import { measureText, withCellTexts } from "../labels/text.ts";
+import { measureText } from "../labels/text.ts";
 import { type Placement, placeAcross } from "../place/across.ts";
 import { planSideways } from "../place/sideways.ts";
 import { withSizes } from "../place/size.ts";
-import { placeSteps } from "../place/steps.ts";
 import { planEnds, refineEnds } from "../route/ends.ts";
 import type { LabelBox, LabelForm } from "../route/index.ts";
 import type { StageInput } from "./input.ts";

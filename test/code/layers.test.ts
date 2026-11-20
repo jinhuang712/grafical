@@ -34,7 +34,6 @@ const LAYOUT: readonly (readonly string[])[] = [
   ["labels"],
   ["route"],
   ["place"],
-  ["place/grid"],
   ["base"],
 ];
 
@@ -53,10 +52,9 @@ function srcFolder(file: string): string {
   return file.split("/")[1] ?? "";
 }
 
-/** The folder of the layout a file lies in: the column grid is a folder of its own under placement. */
+/** The folder of the layout a file lies in, by its first folder under src/layout. */
 function layoutFolder(file: string): string {
-  const parts = file.split("/").slice(2, -1);
-  return parts[0] === "place" && parts[1] === "grid" ? "place/grid" : (parts[0] ?? "");
+  return file.split("/").slice(2, -1)[0] ?? "";
 }
 
 /** Whether an import from one folder to another runs against an order: to its own level or to one above. */

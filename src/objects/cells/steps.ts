@@ -1,7 +1,7 @@
 // Step 2a, nodes placed by steps (specs/decisions, "Steps from another node"): each joins the class of the node it
 // steps from, its steps across right of it, the node stepped from first. The join must hold.
 
-import type { Diagram } from "../../../objects/diagram.ts";
+import type { Diagram } from "../diagram.ts";
 import type { GridNodes, StepFact } from "./nodes.ts";
 import { stepProblem } from "./problems.ts";
 import { cellKey } from "./shared.ts";

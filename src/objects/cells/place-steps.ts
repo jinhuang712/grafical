@@ -2,14 +2,14 @@
 // of the node it steps from, its steps down; past the first or last layer it lands in a
 // layer the engine adds there. In that layer it goes where its column falls among the
 // column grid the other nodes take before it arrives: a node in its cell stands aside,
-// away from the node it steps from. The grid (grid/) then holds it in its cell.
+// away from the node it steps from. The grid (index.ts) then holds it in its cell.
 
 import type { Facts } from "../../core/errors.ts";
-import type { Diagram } from "../../objects/diagram.ts";
-import type { Layer } from "../../objects/layer.ts";
-import type { DiagramNode } from "../../objects/node.ts";
-import { stepOf } from "../../objects/node.ts";
-import { buildGrid, type StepProblem } from "./grid/index.ts";
+import type { Diagram } from "../diagram.ts";
+import type { Layer } from "../layer.ts";
+import type { DiagramNode } from "../node.ts";
+import { stepOf } from "../node.ts";
+import { buildGrid } from "./index.ts";
 
 /**
  * Whether a layer is one the engine adds for nodes placed past the first or last layer. Its
@@ -127,11 +127,4 @@ export function placeSteps(d: Diagram): { d: Diagram; problems: StepPlaceProblem
   for (const p of placed) insert((layers[p.r - top] as Layer).nodes, p, cells.colOf);
   (layers[layers.length - 1] as Layer).nodes.push(...stray);
   return { d: { ...base, layers }, problems };
-}
-
-/** Every node placed by steps that cannot be placed, or whose cell another fact keeps (specs/decisions, "Steps from another node"). */
-export function validateSteps(d: Diagram): (StepPlaceProblem | StepProblem)[] {
-  if ((d.nodes ?? []).length === 0) return [];
-  const placed = placeSteps(d);
-  return [...placed.problems, ...buildGrid(placed.d).stepProblems];
 }

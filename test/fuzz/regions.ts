@@ -2,7 +2,8 @@
 
 import { check } from "../../src/check/index.ts";
 import { OUTSIDE } from "../../src/engine/apply.ts";
-import { layout, validateAlignments, validateGroups } from "../../src/layout/index.ts";
+import { layout } from "../../src/layout/index.ts";
+import { validateAlignments, validateGroups } from "../../src/objects/cells/checks.ts";
 import type { Diagram } from "../../src/objects/diagram.ts";
 import { EDGE_KINDS, type Edge } from "../../src/objects/edge.ts";
 import { checkEnds } from "../../src/objects/ends.ts";

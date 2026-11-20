@@ -10,7 +10,7 @@ import type { Point, Rect } from "../core/geometry.ts";
 import { segmentCrossesRect, segmentsOf } from "../core/geometry.ts";
 import { record } from "../core/records.ts";
 import { asideNodes, bendsOf, crossingsOf, legendEntries } from "../layout/index.ts";
-import { addedLayer, placeSteps } from "../layout/place/steps.ts";
+import { addedLayer, placeSteps } from "../objects/cells/place-steps.ts";
 import { endKind, endLayers, endNodes } from "../objects/ends.ts";
 import { groupChain } from "../objects/group.ts";
 import type { Diagram, DiagramText } from "../objects/index.ts";

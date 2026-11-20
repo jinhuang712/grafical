@@ -1,10 +1,6 @@
 import { describe, expect, it } from "vitest";
-import {
-  layout,
-  layoutFramed,
-  validateAlignments,
-  validateGroups,
-} from "../../src/layout/index.ts";
+import { layout, layoutFramed } from "../../src/layout/index.ts";
+import { validateAlignments, validateGroups } from "../../src/objects/cells/checks.ts";
 import type { Diagram } from "../../src/objects/diagram.ts";
 import type { DiagramNode } from "../../src/objects/node.ts";
 import { createStubMeasurer } from "../../src/text/stub.ts";

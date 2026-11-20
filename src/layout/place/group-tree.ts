@@ -1,10 +1,10 @@
 // The groups placement boxes, and how their boxes nest (specs/decisions, "Every layered diagram type"): a group's
 // members are its own nodes and those of its inner groups, and a group the grid cannot box draws no box.
 
+import type { GroupProblem } from "../../objects/cells/index.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import { groupChain } from "../../objects/group.ts";
 import type { PLayer, PNode } from "./across.ts";
-import type { GroupProblem } from "./grid/index.ts";
 
 /** The groups that can be boxed, their members, and how their boxes nest. */
 export interface GroupTree {

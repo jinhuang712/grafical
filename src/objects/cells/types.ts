@@ -1,4 +1,4 @@
-import type { Facts } from "../../../core/errors.ts";
+import type { Facts } from "../../core/errors.ts";
 import type { AlignmentProblem } from "./align.ts";
 
 export type GroupCode = "group-split" | "group-conflict" | "wall-sides" | "column-order";
