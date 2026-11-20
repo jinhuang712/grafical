@@ -125,3 +125,4 @@ Only decisions in force are kept, and git keeps the rest. A decision that anothe
 - [139. An attribute is declared once, and its order is its block's](139-an-attribute-is-declared-once-and-its-order-is-its-block-s.md) (2026-11-12)
 - [140. Speed is held by its goal, and no guideline rules how a search ends](140-speed-is-held-by-its-goal-and-no-guideline-rules-how-a-search-ends.md) (2026-11-12)
 - [145. Every smell `broom` finds is cleared before the work goes on](145-every-smell-broom-finds-is-cleared-before-the-work-goes-on.md) (2026-11-19)
+- [146. The parts of src are layers, and a part reads only the parts under it](146-the-parts-of-src-are-layers-and-a-part-reads-only-the-parts-under-it.md) (2026-11-20)

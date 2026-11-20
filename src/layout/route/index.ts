@@ -16,7 +16,7 @@
 // counted here; their heights and every y come later, in assembly.
 //
 // For the target look: edges between neighbours run straight sideways
-// (side.ts); every edge meets its node side at a port of its own, unless the side
+// (place/sideways.ts); every edge meets its node side at a port of its own, unless the side
 // has more edges than room, where unlabelled edges of one kind that leave it share
 // a trunk and those that arrive at it share a port (specs/decisions, "Edges meet any side"); a path that skips layers
 // takes one corridor, an x that is free in every layer it passes; and no vertical

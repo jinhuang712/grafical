@@ -191,6 +191,9 @@ Source, documents, fixtures and the records that tests compare against are track
   - Run more with `REFUSAL_SEEDS=150 pnpm test test/check/refusals.test.ts`.
 - A new refusal code needs its sentence in `src/cli/codes.ts` and its commands in `src/cli/problems.ts`.
   - `test/cli/problems.test.ts` holds that list.
+- The layers of `src` are held by `test/code/layers.test.ts`, as specs/decisions, "The parts of src are layers, and a part reads only the parts under it" says.
+  - An import against the order is a record in `test/code/layers.txt`, and the list may only shrink.
+  - Save the shorter list with `UPDATE_LAYERS=1 pnpm test test/code/layers.test.ts` in the commit that clears a record.
 - A change to layout or routing keeps three tests passing.
   - The fuzz test.
   - The stability tests.

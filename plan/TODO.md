@@ -4,73 +4,36 @@
 
 ### [P1][DISCUSSION] Which layer of `src` may import which
 
-- description: The folders of `src` import one another in one ring, so the cycles between folders that `broom` counts cannot be cleared folder by folder, and I68: Every smell `broom` finds is cleared cannot reach zero without an order of layers.
-  - `broom smells --only folder_cycle` counted 104 on 2026-11-19 at `29bdb8e`: `src/model` 42 · `src/layout` 32 · `src/render` 15 · `src/theme` 7 · `src/check` 4 · `test/layout` 2 · the root of `src` 1 · `test/fuzz` 1.
-  - The workers of the clean-up found the ring on their own, each from its own folder: `render` · `theme` · `theme/shapes` · every folder of `model` and of `layout` · `check` · the root of `src`.
-  - On 2026-11-20 at `3899945` 48 files hold such imports, after the clean-up split the long files: `src/layout` 30 · `src/check` 11 · `src/model` 4 · `src/render` 1 · `src/theme` 1 · the root of `src` 1.
-  - `broom`'s check refuses a commit that changes a line importing across the ring, so a split that carried such a line into a new file accepted it as known, with the reason that it waits on this talk.
-  - Only 28 import lines run against the order proposed below: the model to the layout 2 · the model to the looks 11 · the root of `src` to the folders 15.
-  - Three knots hold the ring:
-    - The root of `src`: `src/index.ts` exports from `check` · `layout` · `render` · `model` · `text`, while 71 files import `scene.ts`, 60 import `errors.ts`, 16 import `geometry.ts` and 5 import `records.ts`, counted on 2026-11-20.
-      - `src/scene/index.ts` takes six types from `src/model/objects/` and one from `src/layout/route/steer.ts`, so the scene cannot move under the model as it stands.
-    - The model with the looks: 9 files of `src/model` import from `src/theme`, and 7 files of `src/theme` import from `src/model`.
-      - The model takes the weights from `theme/paint.ts`: `WEIGHT_MIN` · `WEIGHT_MAX` · `WEIGHT_LEVEL` · `edgeWidth`.
-      - It takes the names of the stylesheets and their checks from `theme/themes.ts`: `THEMES` · `themeOf` · `stylesOf` · `stylesheetProblem` · `STYLESHEET_SUFFIX`.
-      - It takes `shapeOf` from `theme/shapes/index.ts`, so that a node's type is refused when it names no shape.
-    - The model with the layout: `src/model/schema.ts` imports `layout/steps.ts`, and `src/model/apply/index.ts` imports `layout/index.ts`, since the model asks the layout where nodes land for its checks.
-      - I65: Where nodes land is found once for each write measured that these checks cost about a fifth of one layout.
-      - I62: A node placed by steps vanishes on a text's cell comes from places found in two ways.
-  - Proposed on 2026-11-20, after the owner asked for the best structure and not only an order: nine layers that follow one write, where a layer imports only the layers under it.
-
-    ```
-    cli        a command read and its answer printed
-    engine     new: one write from reading the file to writing it
-    render     the scene as SVG and PNG
-    check      defects and every measure of a scene
-    layout     stages · place · route · labels · the fixed sizes
-    scene      the drawn picture's types
-    look       stylesheets · paint · the outlines of shapes
-    model      objects · the file · operations · the difference
-    text       the text measurer
-    core       new: points and boxes · problem codes · records
-    ```
-
-    - The owner found it much more reasonable on 2026-11-20, and nothing of it is decided yet.
-    - Six changes carry it, and all but the third only move code:
-      - `core` takes `errors.ts` · `records.ts` · `geometry.ts` with `Point` and `Rect`, and the scene becomes a layer of its own under the layout.
-      - `src/style/` splits three ways: its fixed sizes in `geometry.ts` go to the layout, the ranges and names the model checks against go to the model, and the rest is the look.
-        - 43 files of the layout import `theme/geometry.ts`.
-        - The name `look` for the rest is open, since I21: The code's names as on the command line holds the renames.
-      - The three checks that ask whether a diagram can be placed are called by the engine, and the model checks what facts alone can say.
-        - `src/model/apply/index.ts` calls `validateAlignments` · `validateGroups` · `validateSteps` of the layout after each operation.
-        - `checkIntegrity` in `src/model/schema.ts` calls `placeSteps` to learn the layer of each node placed by steps.
-        - Not yet checked: whether that layer follows from the steps down and up alone, without the column grid.
-        - This is where I65: Where nodes land is found once for each write would land, and it takes away the cause of I62: A node placed by steps vanishes on a text's cell.
-      - `engine` takes the write path of `src/cli/pipeline.ts`, which 5 files of `bench/` and 4 tests import from the command line today.
-      - The files of the layout go into folders by its three parts, which specs/ARCHITECTURE.md names: placement · routing · text placement.
-      - Every measure of a scene goes to the checker, once the talk on which crossings the counts count is settled.
-  - The decision touches specs/ARCHITECTURE.md, which states how the parts fit.
+- description: The order of the layers is decided, as decision 146 "The parts of src are layers, and a part reads only the parts under it" records, and 13 imports of the model still run against it, which `test/code/layers.txt` lists.
+  - Eleven read the looks, from 9 files of `src/model/`:
+    - The weights of `style/paint.ts`: `WEIGHT_MIN` · `WEIGHT_MAX` · `WEIGHT_LEVEL` · `edgeWidth`.
+    - The names of the stylesheets and their checks of `style/themes.ts`: `THEMES` · `themeOf` · `stylesOf` · `stylesheetProblem` · `STYLESHEET_SUFFIX`.
+    - `shapeOf` of `style/shapes/index.ts`, so that a node's type is refused when it names no shape.
+  - Two read the layout:
+    - `src/model/apply/index.ts` calls `validateAlignments` · `validateGroups` · `validateSteps` after each operation.
+    - `checkIntegrity` in `src/model/schema.ts` calls `placeSteps` to learn the layer of each node placed by steps.
+    - Not yet checked: whether that layer follows from the steps down and up alone, without the column grid.
+  - Proposed: the engine calls the checks that need a stylesheet or a placed diagram, and the model checks what facts alone can say.
+    - `loadDiagram` in `src/engine/pipeline.ts` already checks a file's weights and styles against its stylesheet once the model has read it.
+    - This is where I65: Where nodes land is found once for each write would land, and it takes away the cause of I62: A node placed by steps vanishes on a text's cell.
+    - A refusal keeps its code and its words, and only the part that finds it changes.
+  - `broom` counts 4 files that import across a cycle between folders on 2026-11-20 at `cabf8e0`, against 48 before the move: `src/model` 3 · `src/style` 1.
+    - It counts cycles between leaf folders, so it no longer sees the model reading the layout, and the test's list is the whole of it.
 - created: 2026-11-19
 - updated: 2026-11-20
 - status: OPEN
 - found: the workers of the clean-up of 2026-11-19, each from its own folder.
-- next: the owner's talk, saved for later on 2026-11-19; the last batch of I68: Every smell `broom` finds is cleared waits on it.
+- next: the owner's talk, with the code of each check before and after.
 
 ### [P1][DISCUSSION] What the clean-up of 2026-11-19 left for the owner to say
 
-- description: The clean-up of I68: Every smell `broom` finds is cleared landed on 2026-11-20, and six points of it need the owner's word.
-  - Whether the files split out of the layout go into folders.
-    - The root of `src/layout/` holds 29 files, among them five of the gutter and seven of placement across.
-    - Decision 133 "One file for each sort of object in every part of the code" gave the router and the column grid a folder each.
-    - Two files are named `edge-label.ts`, one at the root of `src/layout/` and one in `src/layout/stages/`.
-    - `BESIDE_SLACK` names 4 px in `label-beside.ts` and half a pixel in `seat/badge-place.ts`.
-    - Recommended: a folder each for the gutter and for placement across, which only moves files.
+- description: The clean-up of I68: Every smell `broom` finds is cleared landed on 2026-11-20, and five points of it need the owner's word.
   - Whether `CODES` in `src/cli/codes.ts` goes, since only a test uses it and the test can read the codes of `DESCRIPTIONS`.
   - What the reason is of each number the clean-up named and could not explain, since CONTRIBUTING asks that a named number says why it has its value.
     - `src/layout/labels/`: `INTO_RADII` · `PAIR_RADII` · `NUMBER_OFF_NEAR` · `NUMBER_OFF_FAR` · `NUMBER_NEAR_END` · `NUMBER_FAR_END` · `NUMBER_CLEAR`.
     - `src/layout/stages/`: `ON_LINE_ROOM` · `RUN_TOUCH` · `BAR_PASSES` · `ROUTE_REACH`.
     - The root of `src/layout/`: `BESIDE_SLACK` · `WIDTH_HALVINGS` · `REWRAPS` · `CANVAS_CLEAR`.
-    - Five more carry a reason that was inferred and not confirmed: `LINK_INSET` · `BESIDE_EXTRA` · `BESIDE_SLACK` of `seat/badge-place.ts` · `SPACE_MAX` · `BORDER_WIDTH_MAX`.
+    - Five more carry a reason that was inferred and not confirmed: `LINK_INSET` · `BESIDE_EXTRA` · `BESIDE_SLACK` of `labels/badge-place.ts` · `SPACE_MAX` · `BORDER_WIDTH_MAX`.
   - Whether the modules the clean-up split out get tests of their own, since the tests of the layout and the fuzz test reach them and none calls the column grid or the gutter directly.
   - Whether the tenth of speed the clean-up cost is won back now or in CP7.1: Speed.
     - `pnpm bench speed` measured a median of 23.0 ms an operation against 20.4 ms at `9b1abd2`, one run each on 2026-11-20.

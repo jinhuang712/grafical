@@ -511,11 +511,10 @@ Issues
 - type: refactor
 - why: The owner judged on 2026-11-19 that the code's quality stops the work, and asked that every smell `broom` finds be cleared, as decision 145 "Every smell `broom` finds is cleared before the work goes on" records.
   - `broom diagnose` found 906 smells in 322 files at `9b1abd2` on 2026-11-19, and 195 of them past a hard limit.
-  - On 2026-11-20 at `3899945` `broom compare 9b1abd2` counts 46 and none past a hard limit, and 3 more stand accepted as known.
+  - On 2026-11-20 at `cabf8e0` `broom compare 9b1abd2` counts 5 and none past a hard limit, after `src` moved to its layers.
   - No picture changed: `pnpm bench diff 9b1abd2 --seeds 200` laid out 20 fixtures and 200 fuzz seeds with 0 changed, and `pnpm bench routes` found 0 cases better and 0 worse.
   - Two things are left:
-    - 48 files import across a cycle between folders: `src/layout` 30 · `src/check` 11 · `src/model` 4 · `src/render` 1 · `src/theme` 1 · the root of `src` 1.
-      - Three of them in `src/layout/stages/` were accepted with `broom known`, so `broom smells` lists 45.
+    - 13 imports of the model run against the order of the layers, which `test/code/layers.txt` lists, and `broom` counts 4 of their files as cycles between folders.
     - `CODES` in `src/cli/codes.ts` is used only by a test.
   - The clean-up made one operation about a tenth slower, as T1: Speed records.
 - found: `broom diagnose`, 2026-11-19

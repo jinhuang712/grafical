@@ -16,7 +16,7 @@
 // 3. Packing: each class takes the leftmost column its constraints allow.
 // 4. Balance: each class then moves, within its room, toward the columns of the
 //    nodes it connects to.
-// Pure: no measurement and no pixels. place.ts turns columns into x.
+// Pure: no measurement and no pixels. place/across.ts turns columns into x.
 
 import { closest } from "../../../model/file/suggest.ts";
 import { columnRanks } from "../../../model/objects/column.ts";

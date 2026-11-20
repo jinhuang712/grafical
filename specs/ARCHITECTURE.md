@@ -5,9 +5,12 @@
 ```text
 agent ──────command───────> command line ──records──> agent
                               │    └──writes──> diagram file (.grafical, in git)
+                              │ one write
+                              ▼
+                            engine ── problems ──> command line
                               │ operations
                               ▼
-                            model ── refusals ──> command line
+                            model ── refusals ──> engine
                               │ facts
                               ▼
   text measurer ──> layout: placement ⇄ routing ──> text placement <── theme
@@ -19,10 +22,12 @@ agent ──────command───────> command line ──records
 ## How a write moves through the parts
 
 ```text
-command line   reads the command and the file
+command line   reads the command
+engine         reads the file with its marks and stylesheets
 model          applies the operation to a copy and checks the whole diagram
 layout         placement, routing and text placement take turns (below)
 checker        finds defects, warnings and counts in the laid-out picture
+engine         says which problems the command brought and which the file already had
 command line   writes the file, unless a defect the agent owns refuses it
 command line   prints the outcome and a block per problem
 ```
@@ -42,11 +47,33 @@ text        lane labels, group titles, wall labels, step badges and notes
 
 The text measurer gives every part the size of its text. The theme gives the layout its type sizes and fixed sizes, and the renderer its paint.
 
+## The layers
+
+A part reads only the parts under it, and `test/code/layers.test.ts` holds the order:
+
+```text
+command line
+engine
+checker · renderer
+layout: stages, then text placement, routing, placement, the column grid and what they share
+scene
+theme
+model
+text measurer
+core
+```
+
 ## The command line
 
-Reads a command, runs the write through the parts, and prints the answer as records. It also holds the help, the guides, the refusal texts, the live viewer, `show`, `diff` and `--try`, and reads the files of marks and stylesheets. How it answers is in [how `grafical` answers](answers.md).
+Reads a command, runs the write through the engine, and prints the answer as records. It also holds the help, the guides, the refusal texts, the live viewer, `show`, `diff` and `--try`. How it answers is in [how `grafical` answers](answers.md).
 
 Folder: `src/cli/`.
+
+## The engine
+
+Carries one write from the file to a checked picture: it reads the diagram with the files of its marks and stylesheets, applies the operation through the model, lays the result out and checks it. It says where each problem came from, the command or the file as it was.
+
+Folder: `src/engine/`.
 
 ## The model
 
@@ -58,19 +85,25 @@ Folder: `src/model/`.
 
 Places and sizes every node on one column grid, spaces the layers, and sizes groups, lanes, bands, bars, walls and the canvas. It stores no position. How it works is in [placement](placement.md).
 
-Folder: `src/layout/`.
+Folder: `src/layout/place/`.
 
 ## Routing
 
 Routes every edge through the gutters between layers and the gaps between nodes, and picks each edge's sides, ports and tracks. How it works is in [routing](routing.md).
 
-Folder: `src/layout/`.
+Folder: `src/layout/route/`.
 
 ## Text placement
 
 Seats every text outside a node: the labels of edges, step badges, group titles, column headings, notes, texts, the labels of walls, bands, bars and lanes, and the legend. How it works is in [text placement](labels.md).
 
-Folder: `src/layout/`.
+Folder: `src/layout/labels/`.
+
+## The stages of the layout
+
+Run the turns that placement, routing and text placement take, and hand each the picture so far. What the three share is beside them: the grid lengths snap to, the room between things and the lines of a text.
+
+Folder: `src/layout/stages/`, and `src/layout/base/` for what the three share.
 
 ## The text measurer
 
@@ -96,11 +129,17 @@ Writes the SVG from the laid-out picture and turns it into a PNG with `resvg`, w
 
 Folder: `src/render/`.
 
-## The shared records
+## The scene
 
-What the parts pass to each other and back to the caller: the scene the layout computes, the checker reads and the renderer draws; the problems, with their codes and facts; and the records `grafical` prints. The small geometry helpers that the layout and the checker share sit here, and so does the library entry point that the command line is built on.
+What the layout computes, the checker reads and the renderer draws: every node, edge, region and text of the picture with its position.
 
-Folder: the files at the top of `src/`.
+Folder: `src/scene/`.
+
+## The core
+
+What every part reads and that reads no part: the problems with their codes and facts, the records `grafical` prints, and points and boxes with the small geometry helpers the layout and the checker share. The library entry point that the command line is built on is `src/index.ts`.
+
+Folder: `src/core/`.
 
 ## The benchmark harness
 

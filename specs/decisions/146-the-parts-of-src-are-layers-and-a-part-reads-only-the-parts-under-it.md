@@ -1,0 +1,28 @@
+# 146. The parts of src are layers, and a part reads only the parts under it
+
+Decided: 2026-11-20
+
+## The problem
+
+The folders of `src` read one another in one ring, so `broom` counted 48 files that import across a cycle between folders, and no folder could be cleared on its own. Three things held the ring. The root of `src` held the files every part reads beside the entry that reads every part. The model read the looks and the layout to check a diagram. The layout's root held 29 files beside four folders, and no folder said which of its three parts it was. The write path stood in the command line, and the benchmark and the tests imported it from there.
+
+## The choice
+
+- The parts are layers in this order, and a part reads only the parts under it: command line · engine · checker and renderer · layout · scene · looks · model · text measurer · core.
+- `src/core/` holds what reads no part: problem codes · records · points and boxes with their geometry.
+- `src/scene/` holds the drawn picture's types, under the layout that makes it.
+- `src/engine/` holds one write from the file to a checked picture, and the command line keeps what turns it into an answer.
+- The layout's files lie in folders by its parts, which keep an order of their own: stages · text placement · routing · placement · the column grid · what they share.
+- The folder of the looks is `src/style/`, as the owner chose over `look`.
+- A test holds both orders, and an import against them is a record in a list that may only shrink.
+
+## Not chosen
+
+- The scene in the core: the scene reads the model's words for a node's type and its look, so it lies above the model.
+- The fixed sizes of the looks moved to the layout: the outlines of shapes read them too, and the looks lie under the layout.
+- The files of the root left where they were: the root would stay in a ring with every part, since the entry reads them all.
+- An order kept by `broom` alone: it counts cycles between leaf folders, so it no longer sees the model reading the layout, and it runs only on the owner's machine.
+
+## Consequences
+
+Thirteen imports still run against the order, all from the model: eleven to the looks and two to the layout. They stay in the test's list until the checks that need a stylesheet or a placed diagram leave the model. The names inside the code that say theme stay as they are, and a file of the looks and an object of the model are both called style.
