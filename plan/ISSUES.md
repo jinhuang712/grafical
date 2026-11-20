@@ -515,7 +515,7 @@ Issues
   - No picture changed: `pnpm bench diff 9b1abd2 --seeds 200` laid out 20 fixtures and 200 fuzz seeds with 0 changed, and `pnpm bench routes` found 0 cases better and 0 worse.
   - Two things are left:
     - 48 files import across a cycle between folders: `src/layout` 30 · `src/check` 11 · `src/model` 4 · `src/render` 1 · `src/theme` 1 · the root of `src` 1.
-      - Three of them in `src/layout/compute/` were accepted with `broom known`, so `broom smells` lists 45.
+      - Three of them in `src/layout/stages/` were accepted with `broom known`, so `broom smells` lists 45.
     - `CODES` in `src/cli/codes.ts` is used only by a test.
   - The clean-up made one operation about a tenth slower, as T1: Speed records.
 - found: `broom diagnose`, 2026-11-19

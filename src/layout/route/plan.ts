@@ -2,7 +2,7 @@ import type { Edge } from "../../model/objects/edge.ts";
 import { ROUTE } from "../../style/geometry.ts";
 import { edgeStyle } from "../../style/paint.ts";
 import { portInset } from "../../style/shapes/index.ts";
-import { centreX, type PLayer, type PNode } from "../place.ts";
+import { centreX, type PLayer, type PNode } from "../place/across.ts";
 import { inSpans, nearestFree } from "./spans.ts";
 import { sideways } from "./traits.ts";
 import type { LabelBox, Plan, RouteExtra, Side } from "./types.ts";

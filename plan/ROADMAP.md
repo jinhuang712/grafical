@@ -805,7 +805,7 @@ Once the work of CP2: Drawing more is done, its code is made easy to keep and to
 **Tasks:**
 
 - ✅ Keep and extend: Refactor what the checkpoint's work made tangled · delete what it made dead · settle what it left open (2026-11-11).
-  - The function that lays out a picture had grown to 1,663 lines, and every feature of CP2: Drawing more went into it: it is now twelve stages in `src/layout/compute/`.
+  - The function that lays out a picture had grown to 1,663 lines, and every feature of CP2: Drawing more went into it: it is now twelve stages in `src/layout/stages/`.
   - The 3,654 lines of operations split into one file for each sort of object in `src/model/apply/`.
   - Repeated code became one helper each: an object's paint · a type by its ID · the texts of each side · a missing place and its refusal.
   - A text between the members of a group is refused as a text and no longer as a node.

@@ -1,6 +1,6 @@
 import type { Edge } from "../../model/objects/edge.ts";
-import type { PNode } from "../place.ts";
-import type { SideSlot } from "../side.ts";
+import type { PNode } from "../place/across.ts";
+import type { SideSlot } from "../place/sideways.ts";
 
 /** What the router must keep clear of, from placement. */
 export interface RouteExtra {

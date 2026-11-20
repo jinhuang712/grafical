@@ -1,5 +1,5 @@
 import type { Point, Rect } from "../core/geometry.ts";
-import { badgeRect } from "../layout/seat/badge.ts";
+import { badgeRect } from "../layout/labels/badge.ts";
 import type { Scene, SceneEdge, SceneNode } from "../scene/index.ts";
 import { hasHead, type Paint, strokeLook } from "../style/paint.ts";
 import { dashAttr, num } from "../style/shapes/draw.ts";

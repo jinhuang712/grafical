@@ -1,6 +1,6 @@
 import { ROUTE } from "../../style/geometry.ts";
-import { routeGutter } from "../gutter.ts";
-import type { PLayer } from "../place.ts";
+import type { PLayer } from "../place/across.ts";
+import { routeGutter } from "./gutter.ts";
 import { inSpans } from "./spans.ts";
 import { EPS, type Gap, GRID, type Plan, type RouteExtra, TRACK_MIN, type Visit } from "./types.ts";
 import { buildVisits } from "./visits.ts";

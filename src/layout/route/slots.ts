@@ -1,4 +1,4 @@
-import type { PNode } from "../place.ts";
+import type { PNode } from "../place/across.ts";
 import { inSpans } from "./spans.ts";
 import { type Bundle, type Plan, type Side, STRAIGHT } from "./types.ts";
 import { cmp } from "./util.ts";

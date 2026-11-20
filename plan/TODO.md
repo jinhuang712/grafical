@@ -12,7 +12,7 @@
   - Only 28 import lines run against the order proposed below: the model to the layout 2 · the model to the looks 11 · the root of `src` to the folders 15.
   - Three knots hold the ring:
     - The root of `src`: `src/index.ts` exports from `check` · `layout` · `render` · `model` · `text`, while 71 files import `scene.ts`, 60 import `errors.ts`, 16 import `geometry.ts` and 5 import `records.ts`, counted on 2026-11-20.
-      - `src/scene/index.ts` takes six types from `src/model/objects/` and one from `src/layout/steer.ts`, so the scene cannot move under the model as it stands.
+      - `src/scene/index.ts` takes six types from `src/model/objects/` and one from `src/layout/route/steer.ts`, so the scene cannot move under the model as it stands.
     - The model with the looks: 9 files of `src/model` import from `src/theme`, and 7 files of `src/theme` import from `src/model`.
       - The model takes the weights from `theme/paint.ts`: `WEIGHT_MIN` · `WEIGHT_MAX` · `WEIGHT_LEVEL` · `edgeWidth`.
       - It takes the names of the stylesheets and their checks from `theme/themes.ts`: `THEMES` · `themeOf` · `stylesOf` · `stylesheetProblem` · `STYLESHEET_SUFFIX`.
@@ -62,13 +62,13 @@
   - Whether the files split out of the layout go into folders.
     - The root of `src/layout/` holds 29 files, among them five of the gutter and seven of placement across.
     - Decision 133 "One file for each sort of object in every part of the code" gave the router and the column grid a folder each.
-    - Two files are named `edge-label.ts`, one at the root of `src/layout/` and one in `src/layout/compute/`.
+    - Two files are named `edge-label.ts`, one at the root of `src/layout/` and one in `src/layout/stages/`.
     - `BESIDE_SLACK` names 4 px in `label-beside.ts` and half a pixel in `seat/badge-place.ts`.
     - Recommended: a folder each for the gutter and for placement across, which only moves files.
   - Whether `CODES` in `src/cli/codes.ts` goes, since only a test uses it and the test can read the codes of `DESCRIPTIONS`.
   - What the reason is of each number the clean-up named and could not explain, since CONTRIBUTING asks that a named number says why it has its value.
-    - `src/layout/seat/`: `INTO_RADII` · `PAIR_RADII` · `NUMBER_OFF_NEAR` · `NUMBER_OFF_FAR` · `NUMBER_NEAR_END` · `NUMBER_FAR_END` · `NUMBER_CLEAR`.
-    - `src/layout/compute/`: `ON_LINE_ROOM` · `RUN_TOUCH` · `BAR_PASSES` · `ROUTE_REACH`.
+    - `src/layout/labels/`: `INTO_RADII` · `PAIR_RADII` · `NUMBER_OFF_NEAR` · `NUMBER_OFF_FAR` · `NUMBER_NEAR_END` · `NUMBER_FAR_END` · `NUMBER_CLEAR`.
+    - `src/layout/stages/`: `ON_LINE_ROOM` · `RUN_TOUCH` · `BAR_PASSES` · `ROUTE_REACH`.
     - The root of `src/layout/`: `BESIDE_SLACK` · `WIDTH_HALVINGS` · `REWRAPS` · `CANVAS_CLEAR`.
     - Five more carry a reason that was inferred and not confirmed: `LINK_INSET` · `BESIDE_EXTRA` · `BESIDE_SLACK` of `seat/badge-place.ts` · `SPACE_MAX` · `BORDER_WIDTH_MAX`.
   - Whether the modules the clean-up split out get tests of their own, since the tests of the layout and the fuzz test reach them and none calls the column grid or the gutter directly.
@@ -360,7 +360,7 @@
   - A write lays out the diagram as it was before to tell new warnings from old.
   - A command took a median of 253 to 277 ms against its 400 ms.
   - The slowest diagram of `pnpm bench speed` is fuzz seed 31 with 65 edges: one layout takes 39 ms, so its two take the 83 ms of an operation.
-  - A CPU profile of that layout puts 79% of its time in `src/layout/gutter.ts`, where each label weighs its seats in a gutter.
+  - A CPU profile of that layout puts 79% of its time in `src/layout/route/gutter.ts`, where each label weighs its seats in a gutter.
   - A layout without text is no faster: 36.6 ms against 37.1 ms on that diagram.
   - A review of 2026-11-12 offered one more way: keep the last write's warnings in a cache under the file's hash, outside the file.
   - The same review proposed a looser target for one operation, with two goals in its place: a command's time with its start · layouts a second in a process that stays up.

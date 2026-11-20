@@ -1,5 +1,5 @@
 import { ROUTE } from "../../style/geometry.ts";
-import { centreX, type PNode } from "../place.ts";
+import { centreX, type PNode } from "../place/across.ts";
 import { assignPorts } from "./assign.ts";
 import { margins } from "./choose.ts";
 import { inSpans } from "./spans.ts";

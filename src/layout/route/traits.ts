@@ -1,4 +1,4 @@
-import type { PNode } from "../place.ts";
+import type { PNode } from "../place/across.ts";
 import { EPS, type Plan, type Side } from "./types.ts";
 import { PORT_EDGE } from "./util.ts";
 

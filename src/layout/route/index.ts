@@ -23,7 +23,7 @@
 // edge passes a band's label or the label of a sideways edge.
 
 import type { Edge } from "../../model/objects/edge.ts";
-import type { PLayer, PNode } from "../place.ts";
+import type { PLayer, PNode } from "../place/across.ts";
 import { chooseGaps } from "./choose.ts";
 import { channels, gapsOf } from "./gaps.ts";
 import { assignBundles, chooseUturnGutters, makePlan } from "./plan.ts";

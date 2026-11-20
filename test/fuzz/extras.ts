@@ -4,7 +4,7 @@ import {
   validateGroups,
   validateSteps,
 } from "../../src/layout/index.ts";
-import { fits } from "../../src/layout/size.ts";
+import { fits } from "../../src/layout/place/size.ts";
 import { applyOps } from "../../src/model/apply/index.ts";
 import type { Op } from "../../src/model/index.ts";
 import { orderByColumns } from "../../src/model/objects/column.ts";

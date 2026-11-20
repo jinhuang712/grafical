@@ -1,4 +1,4 @@
-import type { PLayer, PNode } from "../place.ts";
+import type { PLayer, PNode } from "../place/across.ts";
 import { inSpans } from "./spans.ts";
 import { EPS, type Plan, type Side, TRACK_MIN } from "./types.ts";
 

@@ -1,23 +1,23 @@
 import type { Point } from "../core/geometry.ts";
 import type { Scene, SceneEdge, SceneNode } from "../scene/index.ts";
 import type { Measurer } from "../text/types.ts";
-import type { AlignmentProblem } from "./align.ts";
-import { buildGrid, type GroupProblem } from "./grid/index.ts";
-import { withCellTexts } from "./seat/text.ts";
+import { withCellTexts } from "./labels/text.ts";
+import type { AlignmentProblem } from "./place/grid/align.ts";
+import { buildGrid, type GroupProblem } from "./place/grid/index.ts";
+import { placeSteps } from "./place/steps.ts";
 import { routeStats } from "./stats.ts";
-import { placeSteps } from "./steps.ts";
 
-export type { AlignmentCode, AlignmentProblem } from "./align.ts";
-export type { GroupCode, GroupProblem, StepProblem } from "./grid/index.ts";
-export { type LegendEntry, legendEntries } from "./seat/legend.ts";
+export { type LegendEntry, legendEntries } from "./labels/legend.ts";
+export type { AlignmentCode, AlignmentProblem } from "./place/grid/align.ts";
+export type { GroupCode, GroupProblem, StepProblem } from "./place/grid/index.ts";
 
 import type { Diagram } from "../model/objects/diagram.ts";
-import { compute } from "./compute/index.ts";
-import { cmpIds } from "./ids.ts";
+import { cmpIds } from "./base/ids.ts";
+import { compute } from "./stages/index.ts";
 
+export { addedLayer, placeSteps, validateSteps } from "./place/steps.ts";
+export { gutterHeight } from "./route/gutter-height.ts";
 export { type RouteStats, routeStats } from "./stats.ts";
-export { addedLayer, placeSteps, validateSteps } from "./steps.ts";
-export { gutterHeight } from "./tracks.ts";
 
 /** The diagram laid out with its text: the scene a picture is drawn from. */
 export function layout(diagram: Diagram, m: Measurer): Scene {
