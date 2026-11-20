@@ -2,14 +2,9 @@
 
 import { describe, expect, it } from "vitest";
 import { showDiagram } from "../../src/cli/show.ts";
+import { readDiagram } from "../../src/engine/apply.ts";
 import { diffDiagrams } from "../../src/model/diff/index.ts";
-import {
-  type Diagram,
-  type Op,
-  type OpOf,
-  readDiagram,
-  writeDiagram,
-} from "../../src/model/index.ts";
+import { type Diagram, type Op, type OpOf, writeDiagram } from "../../src/model/index.ts";
 import { fail, applied as ok } from "../fixtures/apply.ts";
 import { catalogSyncGrouped as fx } from "../fixtures/diagrams.ts";
 

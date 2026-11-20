@@ -1,9 +1,9 @@
 // An object follows another's look (specs/decisions, "`like` follows an object's look and nothing else").
 
 import { describe, expect, it } from "vitest";
+import { applyOps, readDiagram } from "../../src/engine/apply.ts";
 import { layout } from "../../src/layout/index.ts";
-import { applyOps } from "../../src/model/apply/index.ts";
-import { type Diagram, type Op, readDiagram } from "../../src/model/index.ts";
+import type { Diagram, Op } from "../../src/model/index.ts";
 import { writeGrafical } from "../../src/model/io.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 

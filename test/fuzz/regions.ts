@@ -1,6 +1,7 @@
 // What the fuzz generator draws on a diagram after its operations: groups, lanes, walls and the edges that end at containers.
 
 import { check } from "../../src/check/index.ts";
+import { OUTSIDE } from "../../src/engine/apply.ts";
 import { layout, validateAlignments, validateGroups } from "../../src/layout/index.ts";
 import type { Diagram } from "../../src/model/objects/diagram.ts";
 import { EDGE_KINDS, type Edge } from "../../src/model/objects/edge.ts";
@@ -124,7 +125,7 @@ export function addNesting(d: Diagram, r: () => number, text: Text): void {
       const beside = r() < 0.5 ? freeNodeBeside(d, inner) : undefined;
       const trial: Diagram = wrapped(d, inner, id, beside, text(3, 14));
       if (
-        checkIntegrity(trial).length > 0 ||
+        checkIntegrity(trial, OUTSIDE).length > 0 ||
         validateGroups(trial).length > 0 ||
         validateAlignments(trial).length > 0
       )

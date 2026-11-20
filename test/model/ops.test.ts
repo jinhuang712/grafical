@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { OpError } from "../../src/core/errors.ts";
-import { applyOps } from "../../src/model/apply/index.ts";
+import { applyOps } from "../../src/engine/apply.ts";
 import { type Diagram, type Op, parseOp } from "../../src/model/index.ts";
 import { NODE_KINDS } from "../../src/model/objects/node.ts";
 import { fail, applied as ok } from "../fixtures/apply.ts";

@@ -2,14 +2,8 @@
 
 import { describe, expect, it } from "vitest";
 import { answerText, changesOf } from "../../src/cli/answer.ts";
-import {
-  type Diagram,
-  type Op,
-  parseOp,
-  readDiagram,
-  validateDiagram,
-  writeDiagram,
-} from "../../src/model/index.ts";
+import { readDiagram, validateDiagram } from "../../src/engine/apply.ts";
+import { type Diagram, type Op, parseOp, writeDiagram } from "../../src/model/index.ts";
 import { unknownStyles } from "../../src/style/themes.ts";
 import { fail, ok } from "../fixtures/apply.ts";
 import { catalogSyncGrouped as fx } from "../fixtures/diagrams.ts";

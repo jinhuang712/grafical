@@ -1,7 +1,6 @@
+import { readDiagram } from "../../src/engine/apply.ts";
 // The diagram the warning tests name members and groups by: groups of nodes with an edge to a hub, and a group with a node
 // that has none.
-
-import { readDiagram } from "../../src/model/index.ts";
 
 /**
  * A group of three nodes, each with an edge to the hub, inside a group with one more node that has none; a second group

@@ -3,7 +3,7 @@
 // several ids keep the order given, and a move changes nothing but an order.
 
 import { describe, expect, it } from "vitest";
-import { applyOps } from "../../src/model/apply/index.ts";
+import { applyOps } from "../../src/engine/apply.ts";
 import { diffDiagrams } from "../../src/model/diff/index.ts";
 import type { Diagram, Op } from "../../src/model/index.ts";
 import { writeDiagram } from "../../src/model/io.ts";

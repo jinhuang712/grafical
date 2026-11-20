@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import { answerJson, answerText, changesOf, warningMoves } from "../../src/cli/answer.ts";
 import { warningBlock } from "../../src/cli/problems.ts";
 import type { Warning } from "../../src/core/errors.ts";
-import { applyOps } from "../../src/model/apply/index.ts";
+import { applyOps } from "../../src/engine/apply.ts";
 import type { Diagram, Op } from "../../src/model/index.ts";
 import { catalogSyncGrouped } from "../fixtures/diagrams.ts";
 

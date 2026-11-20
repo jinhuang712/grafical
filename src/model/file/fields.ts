@@ -11,6 +11,23 @@ export const STEP_NUMBER = "STEP_NUMBER";
 /** What the name of a stylesheet that is a file ends with: it is a .grafical file of its own. */
 export const STYLESHEET_SUFFIX = ".grafical";
 
+/**
+ * Why a diagram may not name this stylesheet, as an error code: none for one of the built-in ones the engine hands
+ * in, or a path to a file, which may lie anywhere.
+ */
+export function stylesheetProblem(
+  style: string,
+  builtIn: readonly string[],
+): "bad-value" | undefined {
+  if (builtIn.includes(style)) return undefined;
+  return style.endsWith(STYLESHEET_SUFFIX) ? undefined : "bad-value";
+}
+
+/** The stylesheets a diagram may name, as a refusal lists them: the built-in ones, then any file. */
+export function stylesheetsAllowed(builtIn: readonly string[]): string[] {
+  return [...builtIn, `<name>${STYLESHEET_SUFFIX}`];
+}
+
 /** The characters of every id, an edge's too. */
 const ID_RE = /^[a-z0-9][a-z0-9._-]*$/;
 

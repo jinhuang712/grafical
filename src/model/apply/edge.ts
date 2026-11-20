@@ -1,7 +1,8 @@
 import type { ErrorCode, OpError } from "../../core/errors.ts";
 import { edgeWidth } from "../../style/paint.ts";
-import { THEMES, themeOf } from "../../style/themes.ts";
-import { type EdgeSide, STYLESHEET_SUFFIX } from "../file/fields.ts";
+import { themeOf } from "../../style/themes.ts";
+import type { EdgeSide } from "../file/fields.ts";
+import { stylesheetsAllowed } from "../file/fields.ts";
 import { closest } from "../file/suggest.ts";
 import { numberOf, RESET } from "../file/words.ts";
 import type { Diagram } from "../objects/diagram.ts";
@@ -41,13 +42,19 @@ export function bothOnLink(id: string, i: number, field: string, found: string):
 }
 
 /** A style that names no built-in stylesheet and no .grafical file (specs/decisions, "A stylesheet is a .grafical file, and the built-in ones form a library"). */
-export function badStyle(style: string, problem: ErrorCode, i: number, field = "style"): OpError {
+export function badStyle(
+  style: string,
+  problem: ErrorCode,
+  builtIn: readonly string[],
+  i: number,
+  field = "style",
+): OpError {
   return {
     code: problem,
     index: i,
     field,
     found: style,
-    facts: { allowed: [...Object.keys(THEMES), `<name>${STYLESHEET_SUFFIX}`] },
+    facts: { allowed: stylesheetsAllowed(builtIn) },
   };
 }
 

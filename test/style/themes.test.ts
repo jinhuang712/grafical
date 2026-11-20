@@ -1,15 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { PAGES } from "../../src/cli/help.ts";
 import type { OpError } from "../../src/core/errors.ts";
+import { applyOps, OUTSIDE, readDiagram } from "../../src/engine/apply.ts";
 import { layout } from "../../src/layout/index.ts";
-import { applyOps } from "../../src/model/apply/index.ts";
-import { type Diagram, readDiagram, writeDiagram } from "../../src/model/index.ts";
+import { stylesheetProblem } from "../../src/model/file/fields.ts";
+import { type Diagram, writeDiagram } from "../../src/model/index.ts";
 import { renderSvg } from "../../src/render/index.ts";
 import {
   PAINT,
   parseStylesheet,
   provideStylesheet,
-  stylesheetProblem,
   THEMES,
   type Theme,
   themeOf,
@@ -129,11 +129,11 @@ describe('stylesheets (specs/decisions, "A stylesheet is a .grafical file, and t
   });
 
   it("a diagram names a built-in theme or a stylesheet beside it", () => {
-    expect(stylesheetProblem("dark")).toBeUndefined();
-    expect(stylesheetProblem("brand.grafical")).toBeUndefined();
-    expect(stylesheetProblem("styles/brand.grafical")).toBeUndefined();
-    expect(stylesheetProblem("neon")).toBe("bad-value");
-    expect(stylesheetProblem("../looks/brand.grafical")).toBeUndefined();
+    expect(stylesheetProblem("dark", OUTSIDE.builtIn)).toBeUndefined();
+    expect(stylesheetProblem("brand.grafical", OUTSIDE.builtIn)).toBeUndefined();
+    expect(stylesheetProblem("styles/brand.grafical", OUTSIDE.builtIn)).toBeUndefined();
+    expect(stylesheetProblem("neon", OUTSIDE.builtIn)).toBe("bad-value");
+    expect(stylesheetProblem("../looks/brand.grafical", OUTSIDE.builtIn)).toBeUndefined();
   });
 
   it("the example in library's help is a stylesheet", () => {

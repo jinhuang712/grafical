@@ -2,9 +2,9 @@
 
 import { describe, expect, it } from "vitest";
 import { showDiagram } from "../../src/cli/show.ts";
-import { applyOps } from "../../src/model/apply/index.ts";
+import { applyOps, readDiagram } from "../../src/engine/apply.ts";
 import { diffDiagrams } from "../../src/model/diff/index.ts";
-import { type Diagram, type Op, readDiagram, writeDiagram } from "../../src/model/index.ts";
+import { type Diagram, type Op, writeDiagram } from "../../src/model/index.ts";
 import { fail, applied as ok } from "../fixtures/apply.ts";
 import { catalogSyncGrouped as fx } from "../fixtures/diagrams.ts";
 import { base, order, utc, words } from "./texts.shared.ts";

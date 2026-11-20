@@ -3,7 +3,6 @@
 
 import { z } from "zod";
 import type { OpError } from "../../core/errors.ts";
-import { stylesheetProblem, THEMES } from "../../style/themes.ts";
 import {
   attribute,
   attributeFields,
@@ -14,7 +13,7 @@ import {
   takeAttributes,
   writeAttributes,
 } from "../file/attribute.ts";
-import { STYLESHEET_SUFFIX, text } from "../file/fields.ts";
+import { stylesheetProblem, stylesheetsAllowed, text } from "../file/fields.ts";
 import { type Block, take } from "../file/read.ts";
 import { one, resettable, resettableNumber, TEXT } from "../file/words.ts";
 import { block, quote } from "../file/write.ts";
@@ -195,17 +194,17 @@ function buildPlaces(p: Parsed, d: Diagram): void {
 }
 
 /** The stylesheet the diagram names must be one that exists. */
-export function checkStylesheet(d: Diagram, index: number): OpError[] {
+export function checkStylesheet(d: Diagram, builtIn: readonly string[], index: number): OpError[] {
   const errors: OpError[] = [];
   if (d.stylesheet !== undefined) {
-    const problem = stylesheetProblem(d.stylesheet);
+    const problem = stylesheetProblem(d.stylesheet, builtIn);
     if (problem !== undefined) {
       errors.push({
         code: problem,
         index,
         field: "stylesheet",
         found: d.stylesheet,
-        facts: { allowed: [...Object.keys(THEMES), `<name>${STYLESHEET_SUFFIX}`] },
+        facts: { allowed: stylesheetsAllowed(builtIn) },
       });
     }
   }

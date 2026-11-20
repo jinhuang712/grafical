@@ -1,3 +1,4 @@
+import { applyOps, OUTSIDE } from "../../src/engine/apply.ts";
 import {
   placeSteps,
   validateAlignments,
@@ -5,7 +6,6 @@ import {
   validateSteps,
 } from "../../src/layout/index.ts";
 import { fits } from "../../src/layout/place/size.ts";
-import { applyOps } from "../../src/model/apply/index.ts";
 import type { Op } from "../../src/model/index.ts";
 import { orderByColumns } from "../../src/model/objects/column.ts";
 import type { Diagram } from "../../src/model/objects/diagram.ts";
@@ -56,7 +56,7 @@ export function addBars(d: Diagram, r: () => number): void {
     if (x.code === "bar-crossed" && e !== undefined) e.pass = true;
   }
   const refused =
-    checkIntegrity(trial).length > 0 ||
+    checkIntegrity(trial, OUTSIDE).length > 0 ||
     validateGroups(trial).length > 0 ||
     validateAlignments(trial).length > 0 ||
     validateSteps(trial).length > 0;
@@ -102,7 +102,7 @@ export function addLayerLooks(d: Diagram, r: () => number): void {
   }
   const refused =
     errors.some((x) => x.code !== "bar-crossed") ||
-    checkIntegrity(trial).length > 0 ||
+    checkIntegrity(trial, OUTSIDE).length > 0 ||
     validateGroups(trial).length > 0 ||
     validateAlignments(trial).length > 0 ||
     validateSteps(trial).length > 0;
@@ -158,7 +158,7 @@ export function addSteps(d: Diagram, r: () => number): void {
     if (dy < 0) moved.up = -dy;
     trial.nodes = [...(trial.nodes ?? []), moved];
     const refused =
-      checkIntegrity(trial).length > 0 ||
+      checkIntegrity(trial, OUTSIDE).length > 0 ||
       validateGroups(trial).length > 0 ||
       validateAlignments(trial).length > 0 ||
       validateSteps(trial).length > 0;
@@ -186,7 +186,7 @@ export function addColumns(d: Diagram, r: () => number): void {
   }
   orderByColumns(trial);
   const refused =
-    checkIntegrity(trial).length > 0 ||
+    checkIntegrity(trial, OUTSIDE).length > 0 ||
     validateGroups(trial).length > 0 ||
     validateAlignments(trial).length > 0;
   if (refused) return;

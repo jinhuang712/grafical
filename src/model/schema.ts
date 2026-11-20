@@ -21,13 +21,14 @@ import { checkAligns, checkSteps, fixedSizeProblems } from "./objects/node.ts";
 import { checkNotes } from "./objects/note.ts";
 import { checkTexts } from "./objects/text.ts";
 import { checkWalls } from "./objects/wall.ts";
+import type { Outside } from "./outside.ts";
 
 /**
  * The rules a schema cannot state: unique ids across layers, nodes and edges,
  * edges that point at nodes, alignments across layers, and at most two emphases.
  * `index` is the operation index to put on each error.
  */
-export function checkIntegrity(d: Diagram, index = 0): OpError[] {
+export function checkIntegrity(d: Diagram, out: Outside, index = 0): OpError[] {
   // Rules that depend on layers see each node placed by steps in its layer (specs/decisions, "Steps from another node").
   const placed = placeSteps(d).d;
   const layerOf = new Map(placed.layers.flatMap((l) => l.nodes.map((n) => [n.id, l.id] as const)));
@@ -44,7 +45,7 @@ export function checkIntegrity(d: Diagram, index = 0): OpError[] {
     ...likeProblems(d, index),
     ...steerProblems(d, index),
     ...fixedSizeProblems(d, index),
-    ...checkStylesheet(d, index),
+    ...checkStylesheet(d, out.builtIn, index),
     ...checkLegend(d, index),
     ...checkAligns(d, index, layerOf, everyNodeId(d)),
   ];
@@ -91,8 +92,8 @@ const everyNodeId = (d: Diagram): string[] => [
   ...(d.nodes ?? []).map((n) => n.id),
 ];
 
-/** Validates a parsed file. Returns the diagram, or every error found. */
-export function validateDiagram(raw: unknown): Diagram | OpError[] {
+/** Validates a parsed file, told what lies outside it. Returns the diagram, or every error found. */
+export function validateDiagram(raw: unknown, out: Outside): Diagram | OpError[] {
   if (raw === null || typeof raw !== "object" || Array.isArray(raw)) {
     return [
       {
@@ -119,7 +120,7 @@ export function validateDiagram(raw: unknown): Diagram | OpError[] {
   const parsed = diagramSchema.safeParse(raw);
   if (!parsed.success) return issuesToErrors(parsed.error.issues, raw, 0);
   const diagram = build(parsed.data);
-  const errors = checkIntegrity(diagram);
+  const errors = checkIntegrity(diagram, out);
   return errors.length > 0 ? errors : diagram;
 }
 

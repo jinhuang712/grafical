@@ -4,8 +4,8 @@
 import { describe, expect, it } from "vitest";
 import { drawing } from "../../src/check/drawing.ts";
 import { check } from "../../src/check/index.ts";
+import { applyOps } from "../../src/engine/apply.ts";
 import { layout } from "../../src/layout/index.ts";
-import { applyOps } from "../../src/model/apply/index.ts";
 import type { Diagram } from "../../src/model/index.ts";
 import { THEMES } from "../../src/style/themes.ts";
 import { createMeasurer } from "../../src/text/index.ts";

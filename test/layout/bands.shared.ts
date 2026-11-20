@@ -2,7 +2,7 @@
 
 import { parse } from "yaml";
 import type { Point } from "../../src/core/geometry.ts";
-import { validateDiagram } from "../../src/model/index.ts";
+import { validateDiagram } from "../../src/engine/apply.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 
 /** The plain object a file holds, checked as the schema checks it. */

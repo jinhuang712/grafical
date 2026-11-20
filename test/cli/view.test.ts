@@ -10,9 +10,9 @@ import {
   windowSize,
 } from "../../src/cli/view.ts";
 import { runWrite } from "../../src/cli/write.ts";
+import { applyOps } from "../../src/engine/apply.ts";
 import type { Origin } from "../../src/engine/source.ts";
 import { layout } from "../../src/layout/index.ts";
-import { applyOps } from "../../src/model/apply/index.ts";
 import { writeDiagram } from "../../src/model/io.ts";
 import type { Diagram } from "../../src/model/objects/diagram.ts";
 import { createMeasurer } from "../../src/text/index.ts";

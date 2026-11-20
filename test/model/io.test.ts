@@ -1,12 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
+import { readDiagram, validateDiagram } from "../../src/engine/apply.ts";
 import type { Diagram } from "../../src/model/index.ts";
-import {
-  FORMAT_VERSION,
-  readDiagram,
-  validateDiagram,
-  writeDiagram,
-} from "../../src/model/index.ts";
+import { FORMAT_VERSION, writeDiagram } from "../../src/model/index.ts";
 
 const FILE = `<diagram> {
   format: 1

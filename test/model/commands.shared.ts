@@ -1,8 +1,8 @@
 // What the tests of one subject share, split from one long file.
 
 import { expect } from "vitest";
-import { applyOps } from "../../src/model/apply/index.ts";
-import { type Diagram, type Op, readDiagram, writeDiagram } from "../../src/model/index.ts";
+import { applyOps, readDiagram } from "../../src/engine/apply.ts";
+import { type Diagram, type Op, writeDiagram } from "../../src/model/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 
 export const m = await createMeasurer();

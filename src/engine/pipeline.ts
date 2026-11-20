@@ -6,8 +6,7 @@ import { dirname, resolve } from "node:path";
 import { check } from "../check/index.ts";
 import type { Defect, ErrorCode, Facts, OpError, Warning } from "../core/errors.ts";
 import { layout } from "../layout/index.ts";
-import { applyOps } from "../model/apply/index.ts";
-import { readDiagram } from "../model/io.ts";
+import { stylesheetProblem } from "../model/file/fields.ts";
 import type { Diagram } from "../model/objects/diagram.ts";
 import { everyNode } from "../model/objects/node.ts";
 import type { Op } from "../model/ops.ts";
@@ -15,13 +14,13 @@ import type { Scene } from "../scene/index.ts";
 import {
   parseStylesheet,
   provideStylesheet,
-  stylesheetProblem,
   stylesheetRefs,
   unknownStyles,
   unknownWeights,
 } from "../style/themes.ts";
 import { createMeasurer } from "../text/index.ts";
 import type { Measurer } from "../text/types.ts";
+import { applyOps, OUTSIDE, readDiagram } from "./apply.ts";
 import { inFile, WEIGHTS } from "./in-file.ts";
 import { bindMarkOps, loadMarks, settingSlots } from "./marks.ts";
 import { IN_FILE, type Origin } from "./source.ts";
@@ -102,7 +101,7 @@ export function loadStyles(
   const of = (ref: string, r: Report) =>
     sourceOf === undefined ? r : failure(r.errors.map((e) => ({ ...e, ...sourceOf(ref) })));
   for (const ref of refs) {
-    if (stylesheetProblem(ref) !== undefined) continue;
+    if (stylesheetProblem(ref, OUTSIDE.builtIn) !== undefined) continue;
     const path = resolve(dirname(file), ref);
     if (!existsSync(path)) {
       return of(ref, fileError("style-not-found", path));

@@ -4,9 +4,10 @@
 
 import { describe, expect, it } from "vitest";
 import { check } from "../../src/check/index.ts";
+import { readDiagram } from "../../src/engine/apply.ts";
 import { layout } from "../../src/layout/index.ts";
 import { diffDiagrams } from "../../src/model/diff/index.ts";
-import { type Diagram, parseOp, readDiagram } from "../../src/model/index.ts";
+import { type Diagram, parseOp } from "../../src/model/index.ts";
 import { writeGrafical } from "../../src/model/io.ts";
 import { BOX } from "../../src/style/geometry.ts";
 import { DIAMOND } from "../../src/style/shapes/diamond.ts";

@@ -2,9 +2,10 @@
 
 import { describe, expect, it } from "vitest";
 import { drawing, drawingText } from "../../src/check/drawing.ts";
+import { validateDiagram } from "../../src/engine/apply.ts";
 import { layout } from "../../src/layout/index.ts";
 import { diffDiagrams } from "../../src/model/diff/index.ts";
-import { type Diagram, type Op, validateDiagram, writeDiagram } from "../../src/model/index.ts";
+import { type Diagram, type Op, writeDiagram } from "../../src/model/index.ts";
 import { fail, ok } from "../fixtures/apply.ts";
 import { catalogSyncGrouped as fx } from "../fixtures/diagrams.ts";
 import { addresses, entries, m, marked, reread, weighted } from "./legend.shared.ts";

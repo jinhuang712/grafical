@@ -3,7 +3,7 @@
 import { expect } from "vitest";
 import type { Rect } from "../../src/core/geometry.ts";
 import { segmentCrossesRect, segmentsOf } from "../../src/core/geometry.ts";
-import { applyOps } from "../../src/model/apply/index.ts";
+import { applyOps } from "../../src/engine/apply.ts";
 import type { Diagram, Op } from "../../src/model/index.ts";
 import type { Scene, SceneText } from "../../src/scene/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";

@@ -5,8 +5,9 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { drawing } from "../../src/check/drawing.ts";
 import { check } from "../../src/check/index.ts";
+import { readDiagram } from "../../src/engine/apply.ts";
 import { layout } from "../../src/layout/index.ts";
-import { type Diagram, readDiagram } from "../../src/model/index.ts";
+import type { Diagram } from "../../src/model/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 
 const m = await createMeasurer();

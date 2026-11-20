@@ -1,9 +1,7 @@
-src/model/apply/diagram.ts -> src/style/themes.ts
 src/model/apply/edge.ts -> src/style/paint.ts
 src/model/apply/edge.ts -> src/style/themes.ts
 src/model/apply/find.ts -> src/style/themes.ts
 src/model/apply/index.ts -> src/layout/index.ts
 src/model/apply/legend.ts -> src/style/paint.ts
 src/model/apply/legend.ts -> src/style/themes.ts
-src/model/objects/diagram.ts -> src/style/themes.ts
 src/model/schema.ts -> src/layout/place/steps.ts

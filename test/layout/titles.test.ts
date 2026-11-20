@@ -3,16 +3,14 @@
 import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
 import { check } from "../../src/check/index.ts";
+import { applyOps, readDiagram, validateDiagram } from "../../src/engine/apply.ts";
 import { layout } from "../../src/layout/index.ts";
-import { applyOps } from "../../src/model/apply/index.ts";
 import { diffDiagrams } from "../../src/model/diff/index.ts";
 import {
   type Diagram,
   type GroupTitle,
   type Op,
   parseOp,
-  readDiagram,
-  validateDiagram,
   writeDiagram,
 } from "../../src/model/index.ts";
 import { writeGrafical } from "../../src/model/io.ts";

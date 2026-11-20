@@ -1,6 +1,6 @@
 // What the tests of one subject share, split from one long file.
 
-import { applyOps } from "../../src/model/apply/index.ts";
+import { applyOps } from "../../src/engine/apply.ts";
 import type { Diagram, Op } from "../../src/model/index.ts";
 import type { Scene } from "../../src/scene/index.ts";
 import { createStubMeasurer } from "../../src/text/stub.ts";

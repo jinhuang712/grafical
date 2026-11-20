@@ -7,12 +7,15 @@ import { orderByLanes } from "../objects/lane.ts";
 import { syncOrders } from "../objects/layer.ts";
 import { everyNode } from "../objects/node.ts";
 import type { Op, OpOf } from "../ops.ts";
+import type { Outside } from "../outside.ts";
 
 export type ApplyResult = { diagram: Diagram; changed: string[] } | { errors: OpError[] };
 
 export interface State {
   d: Diagram;
   changed: string[];
+  /** What the model is told from outside the diagram's file. */
+  out: Outside;
 }
 
 /** Records that the objects `ids` changed, each once, in the order they first changed. */
@@ -88,7 +91,7 @@ export function fromSteps(id: string, i: number, field: string, found: string): 
 
 /** Whether a move leaves the file as it is: a place on `set` that already holds. */
 export function holds(s: State, move: (x: State) => OpError[]): boolean {
-  const x: State = { d: structuredClone(s.d), changed: [] };
+  const x: State = { d: structuredClone(s.d), changed: [], out: s.out };
   if (move(x).length > 0) return false;
   orderByLanes(x.d);
   orderByColumns(x.d);

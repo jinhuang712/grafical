@@ -34,12 +34,13 @@ import { readStyles, STYLE_ATTRS, writeStyles } from "./objects/style.ts";
 import { readTexts, TEXT_ATTRS, writeTexts } from "./objects/text.ts";
 import { readTypes, TYPE_ATTRS, typed, writeTypes } from "./objects/type.ts";
 import { readWalls, WALL_ATTRS, writeWalls } from "./objects/wall.ts";
+import type { Outside } from "./outside.ts";
 import { validateDiagram } from "./schema.ts";
 
-/** A diagram from the text of a .grafical file, or the errors that refuse it. */
-export function readDiagram(text: string): Diagram | OpError[] {
+/** A diagram from the text of a .grafical file, told what lies outside it, or the errors that refuse it. */
+export function readDiagram(text: string, out: Outside): Diagram | OpError[] {
   const plain = parseGrafical(text);
-  return Array.isArray(plain) ? plain : validateDiagram(plain);
+  return Array.isArray(plain) ? plain : validateDiagram(plain, out);
 }
 
 /** The text of a .grafical file. */

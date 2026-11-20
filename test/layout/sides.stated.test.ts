@@ -2,9 +2,9 @@
 
 import { describe, expect, it } from "vitest";
 import { check } from "../../src/check/index.ts";
+import { applyOps, readDiagram } from "../../src/engine/apply.ts";
 import { layout } from "../../src/layout/index.ts";
-import { applyOps } from "../../src/model/apply/index.ts";
-import { type Op, readDiagram } from "../../src/model/index.ts";
+import type { Op } from "../../src/model/index.ts";
 import { writeGrafical } from "../../src/model/io.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { build, node } from "./two-layers.ts";

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
 import type { OpError } from "../../src/core/errors.ts";
-import { validateDiagram } from "../../src/model/index.ts";
+import { validateDiagram } from "../../src/engine/apply.ts";
 import { NODE_KINDS } from "../../src/model/objects/node.ts";
 
 function errorsOf(text: string): OpError[] {

@@ -1,6 +1,7 @@
 // The booking diagram the title tests read, where the owner found a label seated in a weird spot.
 
-import { type Diagram, readDiagram } from "../../src/model/index.ts";
+import { readDiagram } from "../../src/engine/apply.ts";
+import type { Diagram } from "../../src/model/index.ts";
 
 export const booking = readDiagram(`<diagram> {
   format: 1

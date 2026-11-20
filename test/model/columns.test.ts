@@ -2,8 +2,9 @@
 
 import { describe, expect, it } from "vitest";
 import { showDiagram } from "../../src/cli/show.ts";
+import { readDiagram } from "../../src/engine/apply.ts";
 import { diffDiagrams } from "../../src/model/diff/index.ts";
-import { type Diagram, readDiagram, writeDiagram } from "../../src/model/index.ts";
+import { type Diagram, writeDiagram } from "../../src/model/index.ts";
 import { fail, applied as ok } from "../fixtures/apply.ts";
 import { e, n, twoRows } from "../fixtures/build.ts";
 

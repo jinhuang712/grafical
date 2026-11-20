@@ -2,7 +2,7 @@ import { spawnSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { applyOps } from "../../src/model/apply/index.ts";
+import { applyOps } from "../../src/engine/apply.ts";
 import type { Op } from "../../src/model/index.ts";
 import { writeDiagram } from "../../src/model/io.ts";
 import { nested } from "../fixtures/diagrams.ts";

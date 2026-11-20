@@ -3,7 +3,7 @@
 
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { readDiagram } from "../../src/model/io.ts";
+import { readDiagram } from "../../src/engine/apply.ts";
 import type { Diagram } from "../../src/model/objects/diagram.ts";
 
 function load(name: string): Diagram {

@@ -97,12 +97,6 @@ export const DEFAULT_THEME = THEMES.default as Theme;
 export const PAINT: Paint = DEFAULT_THEME.paint;
 export const TYPE_RAMP: TypeRamp = DEFAULT_THEME.type;
 
-/** Why a diagram may not name this style, as an error code: undefined for a built-in stylesheet or a path to one, which may lie anywhere. */
-export function stylesheetProblem(style: string): "bad-value" | undefined {
-  if (style in THEMES) return undefined;
-  return style.endsWith(STYLESHEET_SUFFIX) ? undefined : "bad-value";
-}
-
 // Stylesheets the command line has read, by the path the diagram names them by.
 const provided = new Map<string, Theme>();
 

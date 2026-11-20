@@ -1,5 +1,5 @@
 import type { OpError } from "../../core/errors.ts";
-import { stylesheetProblem } from "../../style/themes.ts";
+import { stylesheetProblem } from "../file/fields.ts";
 import { RESET } from "../file/words.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import type { OpOf } from "../ops.ts";
@@ -29,7 +29,7 @@ function diagramWords(d: Diagram, op: OpOf<"diagram.set">, said: Said) {
 function diagramLook(s: State, op: OpOf<"diagram.set">, i: number, said: Said): OpError[] {
   const d = s.d;
   if (op.stylesheet !== undefined) {
-    const errors = diagramStylesheet(d, op.stylesheet, i);
+    const errors = diagramStylesheet(d, op.stylesheet, s.out.builtIn, i);
     if (errors.length > 0) return errors;
     said("stylesheet");
   }
@@ -55,13 +55,18 @@ function diagramLook(s: State, op: OpOf<"diagram.set">, i: number, said: Said): 
 }
 
 /** The stylesheet the diagram uses, or none with `-`: a built-in one or a .grafical file. */
-function diagramStylesheet(d: Diagram, stylesheet: string, i: number): OpError[] {
+function diagramStylesheet(
+  d: Diagram,
+  stylesheet: string,
+  builtIn: readonly string[],
+  i: number,
+): OpError[] {
   if (stylesheet === RESET) {
     delete d.stylesheet;
     return [];
   }
-  const problem = stylesheetProblem(stylesheet);
-  if (problem !== undefined) return [badStyle(stylesheet, problem, i, "stylesheet")];
+  const problem = stylesheetProblem(stylesheet, builtIn);
+  if (problem !== undefined) return [badStyle(stylesheet, problem, builtIn, i, "stylesheet")];
   d.stylesheet = stylesheet;
   return [];
 }

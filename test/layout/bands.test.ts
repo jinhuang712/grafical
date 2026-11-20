@@ -6,9 +6,9 @@ import { describe, expect, it } from "vitest";
 import { drawing } from "../../src/check/drawing.ts";
 import { check } from "../../src/check/index.ts";
 import type { Point } from "../../src/core/geometry.ts";
+import { applyOps, readDiagram } from "../../src/engine/apply.ts";
 import { layout } from "../../src/layout/index.ts";
-import { applyOps } from "../../src/model/apply/index.ts";
-import { type Diagram, type Op, readDiagram } from "../../src/model/index.ts";
+import type { Diagram, Op } from "../../src/model/index.ts";
 import { renderSvg } from "../../src/render/index.ts";
 import { bends, fromYaml, m, node } from "./bands.shared.ts";
 

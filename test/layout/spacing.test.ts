@@ -3,8 +3,9 @@
 // margin of its own. Where two styles say one thing, the one defined later wins.
 
 import { describe, expect, it } from "vitest";
+import { readDiagram } from "../../src/engine/apply.ts";
 import { layout } from "../../src/layout/index.ts";
-import { type Diagram, parseOp, readDiagram } from "../../src/model/index.ts";
+import { type Diagram, parseOp } from "../../src/model/index.ts";
 import { writeGrafical } from "../../src/model/io.ts";
 import { THEMES } from "../../src/style/themes.ts";
 import { createMeasurer } from "../../src/text/index.ts";

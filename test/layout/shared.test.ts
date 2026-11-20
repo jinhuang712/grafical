@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { applyOps } from "../../src/engine/apply.ts";
 import { layout } from "../../src/layout/index.ts";
-import { applyOps } from "../../src/model/apply/index.ts";
 import type { Diagram, Op } from "../../src/model/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 
