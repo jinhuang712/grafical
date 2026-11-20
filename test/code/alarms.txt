@@ -1,5 +1,4 @@
 file src/check/index.ts 819
-file src/layout/gutter.ts 621
 function src/layout/compose.ts 102
 function src/layout/compute/across.ts 242
 function src/layout/compute/bars.ts 108
@@ -7,7 +6,6 @@ function src/layout/compute/edges.ts 221
 function src/layout/compute/finish.ts 200
 function src/layout/compute/measure.ts 102
 function src/layout/compute/scene.ts 235
-function src/layout/gutter.ts 214
 function src/layout/seat/badge.ts 126
 function src/layout/seat/badge.ts 108
 function src/layout/seat/legend.ts 147
@@ -19,7 +17,6 @@ numbers src/layout/compute/finish.ts 1
 numbers src/layout/compute/measure.ts 1
 numbers src/layout/compute/scene.ts 5
 numbers src/layout/ends.ts 5
-numbers src/layout/gutter.ts 11
 numbers src/layout/seat/badge.ts 3
 numbers src/layout/seat/note.ts 14
 numbers src/layout/side.ts 2
