@@ -156,15 +156,27 @@ function extentOf(gutters: Visit[][]): { minX: number; maxX: number } {
   return { minX, maxX };
 }
 
+/** What the router routes: the placed layers and nodes, the edges, their labels' sizes, the track pitch, and what to keep clear of. */
+export interface RouteInput {
+  layers: PLayer[];
+  nodes: Map<string, PNode>;
+  edges: Edge[];
+  labels: Map<string, LabelBox>;
+  /** The distance between two tracks of a gutter. */
+  pitch: number;
+  /** What to keep clear of; nothing when left out. */
+  extra?: RouteExtra;
+}
+
 /** Routes every edge across the placed layers: every x of every route, and how many rows each gutter holds. */
-export function routeAcross(
-  layers: PLayer[],
-  nodes: Map<string, PNode>,
-  edges: Edge[],
-  labels: Map<string, LabelBox>,
-  pitch: number,
-  extra: RouteExtra = NO_EXTRA,
-): Routing {
+export function routeAcross({
+  layers,
+  nodes,
+  edges,
+  labels,
+  pitch,
+  extra = NO_EXTRA,
+}: RouteInput): Routing {
   const pass: Pass = {
     layers,
     nodes,

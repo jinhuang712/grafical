@@ -1,5 +1,4 @@
 function src/layout/compose.ts 102
-function src/layout/compute/bars.ts 108
 function src/layout/compute/measure.ts 102
 numbers src/layout/compose.ts 17
 numbers src/layout/compute/measure.ts 1
