@@ -20,23 +20,35 @@
     - The model with the layout: `src/model/schema.ts` imports `layout/steps.ts`, and `src/model/apply/index.ts` imports `layout/index.ts`, since the model asks the layout where nodes land for its checks.
       - I65: Where nodes land is found once for each write measured that these checks cost about a fifth of one layout.
       - I62: A node placed by steps vanishes on a text's cell comes from places found in two ways.
-  - Proposed order, where a layer imports only the layers under it:
+  - Proposed on 2026-11-20, after the owner asked for the best structure and not only an order: nine layers that follow one write, where a layer imports only the layers under it.
 
     ```
-    cli
-     └── check · render
-          └── layout
-               └── theme
-                    └── model
-                         └── core     (new: scene · errors · geometry · records)
+    cli        a command read and its answer printed
+    engine     new: one write from reading the file to writing it
+    render     the scene as SVG and PNG
+    check      defects and every measure of a scene
+    layout     stages · place · route · labels · the fixed sizes
+    scene      the drawn picture's types
+    look       stylesheets · paint · the outlines of shapes
+    model      objects · the file · operations · the difference
+    text       the text measurer
+    core       new: points and boxes · problem codes · records
     ```
 
-    - `src/index.ts` stays the package's entry, above every layer, and nothing in `src` imports it.
-    - The weights and the names of shapes and stylesheets the model checks against move down into the model or into `core`, and `theme` keeps how each looks.
-  - Two ways proposed for the model and the layout:
-    - A: I65: Where nodes land is found once for each write moves into CP3.3: Clean up, so that where nodes land is found once and the model reads it and calls no layout. This also takes away the cause of I62: A node placed by steps vanishes on a text's cell, and it is the larger change.
-    - B: the caller hands the model the layout's checks as a function, and I65: Where nodes land is found once for each write stays in CP5.5: Clean up. The import goes, but the model still calls the layout when it runs.
-    - Recommended on 2026-11-19: A, since the owner asked for a strict clean-up and B only hides the knot.
+    - The owner found it much more reasonable on 2026-11-20, and nothing of it is decided yet.
+    - Six changes carry it, and all but the third only move code:
+      - `core` takes `errors.ts` · `records.ts` · `geometry.ts` with `Point` and `Rect`, and the scene becomes a layer of its own under the layout.
+      - `src/theme/` splits three ways: its fixed sizes in `geometry.ts` go to the layout, the ranges and names the model checks against go to the model, and the rest is the look.
+        - 43 files of the layout import `theme/geometry.ts`.
+        - The name `look` for the rest is open, since I21: The code's names as on the command line holds the renames.
+      - The three checks that ask whether a diagram can be placed are called by the engine, and the model checks what facts alone can say.
+        - `src/model/apply/index.ts` calls `validateAlignments` · `validateGroups` · `validateSteps` of the layout after each operation.
+        - `checkIntegrity` in `src/model/schema.ts` calls `placeSteps` to learn the layer of each node placed by steps.
+        - Not yet checked: whether that layer follows from the steps down and up alone, without the column grid.
+        - This is where I65: Where nodes land is found once for each write would land, and it takes away the cause of I62: A node placed by steps vanishes on a text's cell.
+      - `engine` takes the write path of `src/cli/pipeline.ts`, which 5 files of `bench/` and 4 tests import from the command line today.
+      - The files of the layout go into folders by its three parts, which specs/ARCHITECTURE.md names: placement · routing · text placement.
+      - Every measure of a scene goes to the checker, once the talk on which crossings the counts count is settled.
   - The decision touches specs/ARCHITECTURE.md, which states how the parts fit.
 - created: 2026-11-19
 - updated: 2026-11-20
