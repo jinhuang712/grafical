@@ -10,20 +10,20 @@ import {
   FORMAT_VERSION,
 } from "../objects/diagram.ts";
 import { steerProblems } from "../objects/edge.ts";
-import { checkEnds } from "../objects/ends.ts";
 import { parseGrafical } from "../objects/io.ts";
 import { issuesToErrors } from "../objects/issues.ts";
-import { checkLanes } from "../objects/lane.ts";
 import { checkLegend } from "../objects/legend.ts";
 import { likeProblems } from "../objects/like.ts";
 import { fixedSizeProblems } from "../objects/node.ts";
 import { checkNotes } from "../objects/note.ts";
 import { checkTexts } from "../objects/text.ts";
-import { checkWalls } from "../objects/wall.ts";
 import { checkAligns } from "./checks/aligns.ts";
 import { checkColumns } from "./checks/columns.ts";
+import { checkEnds } from "./checks/ends.ts";
 import { checkGroups } from "./checks/groups.ts";
+import { checkLanes } from "./checks/lanes.ts";
 import { checkSteps } from "./checks/steps.ts";
+import { checkWalls } from "./checks/walls.ts";
 import type { Outside } from "./outside.ts";
 
 /**
