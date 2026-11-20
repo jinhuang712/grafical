@@ -9,7 +9,7 @@ import { fail, ok } from "../fixtures/apply.ts";
 import { catalogSyncGrouped as fx } from "../fixtures/diagrams.ts";
 import { addresses, entries, m, marked, reread, weighted } from "./legend.shared.ts";
 
-describe('the entries keep the order the agent gives (specs/decisions, "A legend\'s entries keep the order the agent gives them")', () => {
+describe('the entries keep the order the agent gives (specs/decisions, "The legend says only what the agent named")', () => {
   const base = ok(fx, [
     { op: "legend.set", ids: ["type:store"], text: "Database" },
     { op: "legend.set", ids: ["type:async"], text: "Async" },
