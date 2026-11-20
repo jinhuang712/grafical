@@ -10,7 +10,7 @@ agent ──────command───────> command line ──records
                             engine ── problems ──> command line
                               │ operations
                               ▼
-                            model ── refusals ──> engine
+                            operations ── refusals ──> engine
                               │ facts
                               ▼
   text measurer ──> layout: placement ⇄ routing ──> text placement <── theme
@@ -24,7 +24,7 @@ agent ──────command───────> command line ──records
 ```text
 command line   reads the command
 engine         reads the file with its marks and stylesheets
-model          applies the operation to a copy and checks the whole diagram
+operations     apply the operation to a copy and check the whole diagram
 layout         placement, routing and text placement take turns (below)
 checker        finds defects, warnings and counts in the laid-out picture
 engine         says which problems the command brought and which the file already had
@@ -55,10 +55,11 @@ A part reads only the parts under it, and `test/code/layers.test.ts` holds the o
 command line
 engine
 checker · renderer
-layout: stages, then text placement, routing, placement, the column grid and what they share
+layout: stages, then text placement, routing, placement and what they share
 scene
 theme
-model
+operations
+objects
 text measurer
 core
 ```
@@ -71,19 +72,25 @@ Folder: `src/cli/`.
 
 ## The engine
 
-Carries one write from the file to a checked picture: it reads the diagram with the files of its marks and stylesheets, applies the operation through the model, lays the result out and checks it. It hands the model what the diagram's own file cannot say, and it says where each problem came from, the command or the file as it was.
+Carries one write from the file to a checked picture: it reads the diagram with the files of its marks and stylesheets, applies the operation through the operations, lays the result out and checks it. It hands the operations the words of the diagram's stylesheet, and it says where each problem came from, the command or the file as it was.
 
 Folder: `src/engine/`.
 
-## The model
+## The operations
 
-Defines the diagram: layers, nodes, edges, groups, lanes, columns, walls, notes, marks, texts and the legend, with the types and styles they name. Turns an operation into a change of the facts, validates every file it loads, and compares two files as operations. How it works is in [the model](model.md), and how the file is laid out in [the .grafical file](grafical-file.md).
+Turn an operation into a change of the facts, check the whole diagram an operation makes or a file holds, and compare two files as operations. How they work is in [the model](model.md).
 
-Folder: `src/model/`.
+Folder: `src/operations/`.
+
+## The objects
+
+Define what a diagram holds: layers, nodes, edges, groups, lanes, columns, walls, notes, marks, texts and the legend, with the types and styles they name. They hold each sort's form in the file and the column grid, which says the cell each node takes and whether the stated places can hold together. How the file is laid out is in [the .grafical file](grafical-file.md).
+
+Folder: `src/objects/`, with the column grid in `src/objects/cells/`.
 
 ## Placement
 
-Places and sizes every node on one column grid, spaces the layers, and sizes groups, lanes, bands, bars, walls and the canvas. It stores no position. How it works is in [placement](placement.md).
+Sizes every node and gives it its place from the column grid of the objects, spaces the layers, and sizes groups, lanes, bands, bars, walls and the canvas. It stores no position. How it works is in [placement](placement.md).
 
 Folder: `src/layout/place/`.
 

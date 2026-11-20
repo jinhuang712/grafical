@@ -511,12 +511,12 @@ Issues
 
 - type: refactor
 - why: Five files find where each node lands on their own, some with the texts of cells and some without.
-  - They are `src/operations/schema.ts` · the checks in `src/layout/index.ts` · the layout · `src/check/index.ts` · `src/check/drawing.ts`.
+  - They are `src/operations/schema.ts` · the checks in `src/objects/cells/checks.ts` · the layout · `src/check/index.ts` · `src/check/drawing.ts`.
   - A write on the fixture dispatch builds the column grid 4 times and places nodes by steps 11 times, and with one node placed by steps it builds the grid 17 times.
   - The three checks the model asks of the layout cost about a fifth of one layout: 3.8 ms against 14.8 ms on the fixture grocer, the median of 15 runs on one Mac.
   - I62: A node placed by steps vanishes on a text's cell is one result of places found in two ways.
   - With the places found once, the model reads them and calls no layout of its own, as a review of 2026-11-12 asked.
-  - Since 2026-11-20 the model imports no layout: it is handed the diagram with its steps placed and the layout's three checks, and still runs each of them in one write.
+  - Since 2026-11-20 the column grid lies with the objects, and the operations still place the steps and build the grid for each of their checks in one write.
 - found: looking into how the model asks the layout, 2026-11-13
 
 ## I68: Every smell `broom` finds is cleared
@@ -526,7 +526,7 @@ Issues
   - `broom diagnose` found 906 smells in 322 files at `9b1abd2` on 2026-11-19, and 195 of them past a hard limit.
   - On 2026-11-20 at `cabf8e0` `broom compare 9b1abd2` counts 5 and none past a hard limit, after `src` moved to its layers.
   - No picture changed: `pnpm bench diff 9b1abd2 --seeds 200` laid out 20 fixtures and 200 fuzz seeds with 0 changed, and `pnpm bench routes` found 0 cases better and 0 worse.
-  - On 2026-11-20 at `1e0028e` the model reads no part above it and the list of `test/code/layers.txt` is empty, as decision 147 "The model judges a diagram by its own file and is handed what lies outside it" records.
+  - On 2026-11-20 at `1e0028e` the model reads no part above it and the list of `test/code/layers.txt` is empty, as decision 147 "A diagram is judged by its own file, and only a stylesheet's words are handed in" records.
   - One smell is left: `CODES` in `src/cli/codes.ts` is used only by a test.
   - The clean-up made one operation about a tenth slower, as T1: Speed records.
 - found: `broom diagnose`, 2026-11-19
@@ -600,13 +600,12 @@ Issues
 
 - type: refactor
 - why: The first cut of `src` follows what a diagram is, as decision 148 "Objects say what a diagram is, the layout says where things go, and each thing has one home" says, and today's folders do not.
-  - `src/model/` parts into `src/objects/` and `src/operations/`.
-    - No file of the objects reads the operations.
-    - From outside the model 161 imports reach the objects and 14 the operations.
-  - The column grid and the placing by steps move out of the layout into `src/objects/cells/`: about 2,100 lines that import only the model and the core.
+  - Done on 2026-11-20 at `86a6594`: the model parted into `src/objects/` and `src/operations/`, and the column grid with the placing by steps lies in `src/objects/cells/`.
+    - `pnpm bench diff 74a2d36 --seeds 200` laid out 20 fixtures and 200 fuzz seeds with 0 changed, and `pnpm bench routes` found 0 cases better and 0 worse.
   - `src/engine/` becomes `src/pipeline/` and takes the writing of the file from `src/cli/write.ts`.
   - The sorts lie in families under `src/objects/`: nodes · edges · regions · cells · texts · looks.
-  - Decision 147 says that only the layout can make the checks of alignments, groups and steps, which the code contradicts, so it is written again in this change.
+  - `specs/model.md` takes the name of the operations, with every link to it.
+  - `broom` counts one smell more since the first half: the imports of `src/objects/edge.ts` repeat those of `src/objects/group.ts` for 14 lines.
   - No answer and no picture changes.
 - found: the owner's talk on the code's structure, 2026-11-20
 - next: [What the structure of 2026-11-20 leaves open](TODO.md#p1discussion-what-the-structure-of-2026-11-20-leaves-open), a discussion in TODO
