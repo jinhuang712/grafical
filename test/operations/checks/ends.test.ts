@@ -1,0 +1,53 @@
+import { describe, expect, it } from "vitest";
+import type { Diagram } from "../../../src/objects/diagram.ts";
+import type { Edge } from "../../../src/objects/edge.ts";
+import { checkEnds } from "../../../src/operations/checks/ends.ts";
+import { e, n } from "../../fixtures/build.ts";
+
+/** Three layers: a and b in group g on top, an empty layer in the middle, c below. */
+const ends = (...edges: Edge[]): Diagram => ({
+  grafical: 1,
+  title: "T",
+  layers: [
+    {
+      id: "top",
+      label: "Top",
+      nodes: [
+        n("a", "A", "service", "m", { group: "g" }),
+        n("b", "B", "service", "m", { group: "g" }),
+      ],
+    },
+    { id: "mid", label: "Mid", nodes: [] },
+    { id: "low", label: "Low", nodes: [n("c", "C", "service", "m")] },
+  ],
+  groups: [
+    { id: "g", label: "G" },
+    { id: "none", label: "None" },
+  ],
+  edges,
+});
+
+describe("checkEnds", () => {
+  it("takes an edge between nodes, and one from a node to a group beside it", () => {
+    expect(checkEnds(ends(e("a", "b", "call"), e("c", "g", "call")), 0)).toEqual([]);
+  });
+
+  it("refuses an end that is not there, and a group that holds no node", () => {
+    const errors = checkEnds(ends(e("a", "zzz", "call"), e("c", "none", "call")), 4);
+    expect(errors.map((x) => [x.code, x.index, x.field, x.found])).toEqual([
+      ["unknown-node", 4, "edges[0].to", "zzz"],
+      ["empty-container", 4, "edges[1].to", "none"],
+    ]);
+    expect(errors[1]?.facts).toEqual({ is: "group", count: 0, min: 1, edge: "c-none" });
+  });
+
+  it("refuses an end inside the other, and an edge that passes a bar", () => {
+    const bar = ends(e("a", "g", "call"), e("a", "c", "call"), e("b", "mid", "call"));
+    expect(checkEnds(bar, 0).map((x) => [x.code, x.field, x.facts])).toEqual([
+      ["edge-inside", "edges[0]", { ends: ["a", "g"], nodes: ["a"] }],
+      ["bar-crossed", "edges[1]", { ends: ["a", "c"], layer: "mid" }],
+    ]);
+    const passing = ends({ ...e("a", "c", "call"), pass: true }, e("b", "mid", "call"));
+    expect(checkEnds(passing, 0)).toEqual([]);
+  });
+});
