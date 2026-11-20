@@ -19,7 +19,6 @@ export function roundedBox(
   return {
     name,
     dot: false,
-    leftSlot: true,
     narrowsWithText: false,
     ownHeight: false,
     roomBeside: 0,

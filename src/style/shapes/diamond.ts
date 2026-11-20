@@ -58,7 +58,6 @@ export function diamondSample(s: SampleOf, hw: number): string[] {
 export const diamond: ShapeDef = {
   name: "diamond",
   dot: false,
-  leftSlot: false,
   narrowsWithText: true,
   ownHeight: true,
   roomBeside: 0,

@@ -55,7 +55,6 @@ const ON_SIDE = 0.01;
 export const cylinder: ShapeDef = {
   name: "cylinder",
   dot: false,
-  leftSlot: true,
   narrowsWithText: false,
   ownHeight: false,
   roomBeside: ROUTE.storeRoom,

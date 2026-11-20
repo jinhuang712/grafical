@@ -29,7 +29,6 @@ export function circleMeet(r: Rect, end: Point, next: Point): Point {
 export const dot: ShapeDef = {
   name: "dot",
   dot: true,
-  leftSlot: false,
   narrowsWithText: false,
   ownHeight: true,
   roomBeside: 0,

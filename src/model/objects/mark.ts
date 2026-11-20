@@ -15,7 +15,7 @@ import { text } from "../file/fields.ts";
 import { type Read, take, value } from "../file/read.ts";
 import { many, resettable, TEXT, words } from "../file/words.ts";
 import { type Attr, block, quote, ref } from "../file/write.ts";
-import type { DiagramNode } from "./node.ts";
+import type { DiagramNode, NodeKind } from "./node.ts";
 
 /**
  * Where a mark sits on a node (specs/decisions, "Marks of any kind"): over one of its four corners, or in a column
@@ -23,6 +23,14 @@ import type { DiagramNode } from "./node.ts";
  */
 export const MARK_SLOTS = ["top-left", "top-right", "bottom-left", "bottom-right", "left"] as const;
 export type MarkSlot = (typeof MARK_SLOTS)[number];
+
+/** The kinds of node whose shape has no left slot for a mark: a diamond, a small diamond, a dot and a ring. */
+const NO_LEFT_SLOT: ReadonlySet<NodeKind> = new Set(["decision", "choice", "initial", "final"]);
+
+/** Whether a node of this kind has a slot for a mark left of its text (specs/decisions, "Marks of any kind"). */
+export function hasLeftSlot(kind: NodeKind): boolean {
+  return !NO_LEFT_SLOT.has(kind);
+}
 
 /**
  * A mark: an emoji or a short text, or an SVG or PNG file next to the diagram file.

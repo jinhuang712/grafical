@@ -8,6 +8,7 @@ import type { Rect } from "../../core/geometry.ts";
 import type { Diagram } from "../../model/objects/diagram.ts";
 import {
   DEFAULT_MARK_SIZE,
+  hasLeftSlot,
   isEmoji,
   MARK_SLOTS,
   type Mark,
@@ -45,7 +46,7 @@ export function markHeight(mark: Mark): number {
 /** The width a node's text gives up for its left mark (specs/decisions, "Marks of any kind"). A diamond and a dot have no left slot. */
 export function leftInset(node: DiagramNode, m: Measurer): number {
   const mark = node.marks?.left;
-  if (mark === undefined || !shapeOf(node.kind).leftSlot) return 0;
+  if (mark === undefined || !hasLeftSlot(node.kind)) return 0;
   return markWidth(mark, m) + MARK.leftGap;
 }
 

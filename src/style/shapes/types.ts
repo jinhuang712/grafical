@@ -30,8 +30,6 @@ export interface ShapeDef {
   name: Shape;
   /** A dot has one size, a small box of no step, and draws no label. */
   dot: boolean;
-  /** Does a left mark have a slot? A diamond and a dot have none. */
-  leftSlot: boolean;
   /** Does the room for text narrow as the text block grows? Only a diamond's does. */
   narrowsWithText: boolean;
   /** Does the node keep its own height in a layer, so that the layer's plain nodes do not take it? */

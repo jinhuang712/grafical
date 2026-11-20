@@ -1,11 +1,11 @@
 import type { ErrorCode, Facts, OpError } from "../../core/errors.ts";
-import { shapeOf } from "../../style/shapes/index.ts";
 import { closest } from "../file/suggest.ts";
 import { RESET } from "../file/words.ts";
 import {
   DEFAULT_MARK_SHAPE,
   DEFAULT_MARK_SIZE,
   graphemes,
+  hasLeftSlot,
   isEmoji,
   isMarkFile,
   MARK_COLORS,
@@ -132,7 +132,7 @@ function specGiven(op: OpOf<"mark.set">, spec: MarkDraft): MarkDraft {
 
 /** The refusal of a mark in the left slot of a node whose shape has none. */
 function leftSlotError(n: DiagramNode, slot: MarkSlot, i: number): OpError | undefined {
-  if (slot !== "left" || shapeOf(n.kind).leftSlot) return undefined;
+  if (slot !== "left" || hasLeftSlot(n.kind)) return undefined;
   return {
     code: "bad-value",
     index: i,
