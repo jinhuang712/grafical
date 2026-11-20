@@ -2,15 +2,12 @@
 // Its operations run in operations/apply/column.ts and its difference in operations/diff/column.ts.
 
 import { z } from "zod";
-import type { OpError } from "../core/errors.ts";
 import type { Diagram } from "./diagram.ts";
 import { attributeFields, attributeNames, attributeWords, type Held } from "./file/attribute.ts";
 import { nodeId, text } from "./file/fields.ts";
 import type { Read } from "./file/read.ts";
-import { closest } from "./file/suggest.ts";
 import { ID, many, PLACE, resettable } from "./file/words.ts";
 import { buildHead, readHeads, writeHeads } from "./label.ts";
-import { laneRun } from "./lane.ts";
 import type { DiagramNode } from "./node.ts";
 import { ownTable, STYLE_MARKS } from "./style.ts";
 
@@ -97,34 +94,6 @@ export function orderByColumns(d: Diagram): string[] {
     l.nodes = next;
   }
   return moved;
-}
-
-/** Column rules: a node's column exists, and columns and column lanes do not mix. */
-export function checkColumns(d: Diagram, index: number): OpError[] {
-  const errors: OpError[] = [];
-  const ids = (d.columns ?? []).map((c) => c.id);
-  d.layers.forEach((l, li) => {
-    l.nodes.forEach((n, ni) => {
-      if (n.column === undefined || ids.includes(n.column)) return;
-      errors.push({
-        code: "unknown-column",
-        index,
-        field: `layers[${li}].nodes[${ni}].column`,
-        found: n.column,
-        facts: { near: closest(n.column, ids) },
-      });
-    });
-  });
-  if (ids.length > 0 && laneRun(d) === "columns") {
-    errors.push({
-      code: "column-lanes",
-      index,
-      field: "columns",
-      found: ids[0] as string,
-      facts: { lanes: (d.lanes ?? []).map((x) => x.id) },
-    });
-  }
-  return errors;
 }
 
 export const COLUMN_ATTRS = attributeNames(COLUMN_FIELDS);

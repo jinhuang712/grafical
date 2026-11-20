@@ -16,7 +16,6 @@ import {
 } from "./file/attribute.ts";
 import { nodeId, text } from "./file/fields.ts";
 import { type Block, type Read, take } from "./file/read.ts";
-import { closest } from "./file/suggest.ts";
 import { ID, many, one, PLACE, resettable, TEXT, words } from "./file/words.ts";
 import { type Attr, block, num, opt, quote, ref } from "./file/write.ts";
 import type { LabelAlign } from "./label.ts";
@@ -175,41 +174,6 @@ function setMarks(node: DiagramNode, parsed: z.output<typeof iconsSchema>): void
   if (Object.keys(marks).length > 0) node.marks = marks;
 }
 
-/** A node's `align` names a node that exists, in a layer other than its own. */
-export function checkAligns(
-  d: Diagram,
-  index: number,
-  layerOf: ReadonlyMap<string, string>,
-  nodeIds: readonly string[],
-): OpError[] {
-  const errors: OpError[] = [];
-  d.layers.forEach((l, li) => {
-    l.nodes.forEach((n, ni) => {
-      if (n.align === undefined) return;
-      const field = `layers[${li}].nodes[${ni}].align`;
-      const other = layerOf.get(n.align);
-      if (other === undefined) {
-        errors.push({
-          code: "unknown-node",
-          index,
-          field,
-          found: n.align,
-          facts: { near: closest(n.align, nodeIds) },
-        });
-      } else if (other === l.id) {
-        errors.push({
-          code: "align-same-layer",
-          index,
-          field,
-          found: n.align,
-          facts: { node: n.id, layer: l.id },
-        });
-      }
-    });
-  });
-  return errors;
-}
-
 // Nodes placed by steps (specs/decisions, "Steps from another node"): a node in no layer, placed some cells of the
 // column grid from another node, which it moves with. The agent states the steps; the
 // engine puts the node in its cell, and the nodes of the layer it lands in stand aside.
@@ -242,62 +206,6 @@ export function stepChain(d: Diagram, id: string): string[] {
 /** The nodes that step from a node. */
 export function steppedFrom(d: Diagram, id: string): string[] {
   return (d.nodes ?? []).filter((n) => n.from === id).map((n) => n.id);
-}
-
-/**
- * Step rules: each node in no layer steps from a node that exists, never from itself
- * through others, by at least one step, and not both ways at once.
- */
-export function checkSteps(d: Diagram, index: number): OpError[] {
-  const ids = everyNode(d).map((n) => n.id);
-  return (d.nodes ?? []).flatMap(
-    (n, ni) => fromError(d, n, `nodes[${ni}].from`, ids, index) ?? amountErrors(n, index),
-  );
-}
-
-/** The error of a placed node's `from`, if any: missing, unknown, or leading back to the node itself. */
-function fromError(
-  d: Diagram,
-  n: DiagramNode,
-  field: string,
-  ids: readonly string[],
-  index: number,
-): OpError[] | undefined {
-  const from = n.from;
-  if (from === undefined) return [{ code: "missing-field", index, field, found: "" }];
-  if (!ids.includes(from)) {
-    return [
-      { code: "unknown-node", index, field, found: from, facts: { near: closest(from, ids) } },
-    ];
-  }
-  const chain = stepChain(d, n.id);
-  if (!chain.includes(n.id)) return undefined;
-  return [{ code: "step-cycle", index, field, found: from, facts: { chain: [n.id, ...chain] } }];
-}
-
-/** The errors of a placed node's steps: none at all, or both ways along one axis. */
-function amountErrors(n: DiagramNode, index: number): OpError[] {
-  const errors: OpError[] = [];
-  if (STEP_KEYS.every((k) => n[k] === undefined)) {
-    errors.push({
-      code: "missing-field",
-      index,
-      field: STEP_KEYS.join(","),
-      found: "",
-      facts: { node: n.id },
-    });
-  }
-  for (const pair of [["down", "up"] as const, ["left", "right"] as const]) {
-    if (n[pair[0]] === undefined || n[pair[1]] === undefined) continue;
-    errors.push({
-      code: "conflicting-position",
-      index,
-      field: pair.join(","),
-      found: pair.join(","),
-      facts: { node: n.id, max: 1 },
-    });
-  }
-  return errors;
 }
 
 /** The attribute names a node block takes in the file. */
