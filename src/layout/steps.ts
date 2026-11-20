@@ -27,15 +27,22 @@ export interface StepPlaceProblem {
   facts: Facts;
 }
 
-/**
- * The diagram with every node placed by steps in a layer, and no `nodes`; the same diagram
- * when it has none. A node that cannot be placed goes into a layer added at the bottom.
- */
-export function placeSteps(d: Diagram): { d: Diagram; problems: StepPlaceProblem[] } {
-  const free = d.nodes ?? [];
-  if (free.length === 0) return { d, problems: [] };
-  const { nodes: _nodes, ...rest } = d;
-  const base: Diagram = { ...rest, layers: d.layers.map((l) => ({ ...l, nodes: [...l.nodes] })) };
+/** A node placed by steps: the layer and the column it lands in, and its step across. */
+interface Placed {
+  n: DiagramNode;
+  r: number;
+  c: number;
+  dx: number;
+}
+
+/** Where each node of the layers stands: its layer and its column in the grid. */
+interface Cells {
+  layerOf: Map<string, number>;
+  colOf: Map<string, number>;
+}
+
+/** The layer and the column of every node in the diagram's layers. */
+function cellsOf(base: Diagram): Cells {
   const grid = buildGrid(base);
   const layerOf = new Map<string, number>();
   const colOf = new Map<string, number>();
@@ -45,8 +52,18 @@ export function placeSteps(d: Diagram): { d: Diagram; problems: StepPlaceProblem
       colOf.set(n.id, grid.col.get(n.id) ?? 0);
     }
   });
-  // The node stepped from first.
-  const placed: { n: DiagramNode; r: number; c: number; dx: number }[] = [];
+  return { layerOf, colOf };
+}
+
+/**
+ * Places every node it can by its steps, the node stepped from first, and records its cell. Returns the nodes
+ * placed in order and the ids of those left over.
+ */
+function stepAll(
+  free: DiagramNode[],
+  { layerOf, colOf }: Cells,
+): { placed: Placed[]; left: Set<string> } {
+  const placed: Placed[] = [];
   const left = new Set(free.map((n) => n.id));
   for (let grew = true; grew; ) {
     grew = false;
@@ -63,17 +80,42 @@ export function placeSteps(d: Diagram): { d: Diagram; problems: StepPlaceProblem
       grew = true;
     }
   }
-  const problems: StepPlaceProblem[] = [];
-  const known = new Set([...layerOf.keys(), ...left]);
-  const stray = free.filter((n) => left.has(n.id));
-  for (const n of stray) {
+  return { placed, left };
+}
+
+/** Why each node that could not be placed could not: it steps from itself, round a cycle, or from an unknown node. */
+function strayProblems(stray: DiagramNode[], known: Set<string>): StepPlaceProblem[] {
+  return stray.map((n) => {
     const from = n.from ?? "";
-    problems.push(
-      known.has(from)
-        ? { code: "step-cycle", node: n.id, found: from, facts: { node: n.id } }
-        : { code: "unknown-node", node: n.id, found: from, facts: { node: n.id } },
-    );
-  }
+    const code = known.has(from) ? "step-cycle" : "unknown-node";
+    return { code, node: n.id, found: from, facts: { node: n.id } };
+  });
+}
+
+/** Puts a placed node into its layer where its column falls; in a cell taken, aside, away from the node it steps from. */
+function insert(list: DiagramNode[], { n, c, dx }: Placed, colOf: Map<string, number>): void {
+  let at = 0;
+  list.forEach((x, k) => {
+    const xc = colOf.get(x.id) ?? 0;
+    if (xc < c || (xc === c && dx < 0)) at = k + 1;
+  });
+  list.splice(at, 0, n);
+}
+
+/**
+ * The diagram with every node placed by steps in a layer, and no `nodes`; the same diagram
+ * when it has none. A node that cannot be placed goes into a layer added at the bottom.
+ */
+export function placeSteps(d: Diagram): { d: Diagram; problems: StepPlaceProblem[] } {
+  const free = d.nodes ?? [];
+  if (free.length === 0) return { d, problems: [] };
+  const { nodes: _nodes, ...rest } = d;
+  const base: Diagram = { ...rest, layers: d.layers.map((l) => ({ ...l, nodes: [...l.nodes] })) };
+  const cells = cellsOf(base);
+  const { placed, left } = stepAll(free, cells);
+  const known = new Set([...cells.layerOf.keys(), ...left]);
+  const stray = free.filter((n) => left.has(n.id));
+  const problems = strayProblems(stray, known);
   const R = base.layers.length;
   const rs = placed.map((x) => x.r);
   const top = Math.min(0, ...rs);
@@ -82,15 +124,7 @@ export function placeSteps(d: Diagram): { d: Diagram; problems: StepPlaceProblem
   for (let r = top; r <= bottom; r++) {
     layers.push(base.layers[r] ?? { id: `-${layers.length}`, label: "", nodes: [] });
   }
-  for (const { n, r, c, dx } of placed) {
-    const list = (layers[r - top] as Layer).nodes;
-    let at = 0;
-    list.forEach((x, k) => {
-      const xc = colOf.get(x.id) ?? 0;
-      if (xc < c || (xc === c && dx < 0)) at = k + 1;
-    });
-    list.splice(at, 0, n);
-  }
+  for (const p of placed) insert((layers[p.r - top] as Layer).nodes, p, cells.colOf);
   (layers[layers.length - 1] as Layer).nodes.push(...stray);
   return { d: { ...base, layers }, problems };
 }
