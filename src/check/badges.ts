@@ -2,7 +2,7 @@
 // arrowheads. Pure.
 
 import { segmentsOf, toBorder, toRect, toSegment } from "../geometry.ts";
-import { arrowheads } from "../layout/seat/badge.ts";
+import { arrowheads } from "../layout/seat/ride.ts";
 import type { Scene } from "../scene.ts";
 import { hasHead, strokeLook } from "../theme/paint.ts";
 import { PAINT } from "../theme/themes.ts";
