@@ -606,8 +606,10 @@ Issues
     - `pnpm bench diff ff484f78 --seeds 200` laid out 20 fixtures and 200 fuzz seeds with 0 changed.
   - The commands that only read still call the layout and the checker from the command line: `show` · `check` · `render` · `view`.
   - The sorts lie in families under `src/objects/`: nodes · edges · regions · cells · texts · looks.
-    - Seven pairs of the families import one another today, such as the looks and the edges, so folders now would bring rings between folders.
-    - It waits on I81: A shape is one file and a type of node is data and on I82: One registry of the sorts of object, which cut those imports.
+    - Six pairs of the families import one another today, such as the looks and the edges, so folders now would bring rings between folders.
+    - Ten imports in six files make every ring, and each serves a rule that links two sorts: `ends.ts` · `wall.ts` · `text.ts` · `note.ts` · `legend.ts` · `type.ts`.
+    - The 13 checks that `checkIntegrity` calls have their bodies in the files of the sorts, and they move up beside it in `src/operations/`, as the owner said on 2026-11-20.
+    - The three imports of `type.ts` list the built-in types of each sort and wait on I81: A shape is one file and a type of node is data.
   - `specs/model.md` takes the name of the operations, with every link to it.
   - `broom` counts one smell more since the first half: the imports of `src/objects/edge.ts` repeat those of `src/objects/group.ts` for 14 lines.
   - No answer and no picture changes.

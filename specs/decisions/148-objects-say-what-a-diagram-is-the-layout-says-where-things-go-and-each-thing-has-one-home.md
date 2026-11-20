@@ -26,6 +26,9 @@ The owner asked three things of the code on 2026-11-20: a new shape or type of n
 - A sort of object is declared once, and every sort is registered in one place.
   - The file form, the flags with their help and the line of `show` come from the declaration, with the regular part of setting and comparing.
   - What only one sort does stays code in one place.
+- A sort's file holds only what is its own, and what links two sorts belongs to neither.
+  - A rule that links sorts, such as whether an edge may cross a wall, lies a layer above the objects, with the checks of the whole diagram in the operations.
+  - An operation that links sorts, such as merging nodes or copying a group, lies apart from the operations of each sort.
 - A shape is one file and a type of node is data, so no list in the code names the built-in types.
 - A sort is turned into geometry in one place, and the algorithms of the layout and the checker take geometry and name no sort.
 - A type of diagram brings its own regions, cells and layout with the checks and the help only it can state, each at a fixed place, and shares everything else.
