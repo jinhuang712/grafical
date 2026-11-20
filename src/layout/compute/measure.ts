@@ -6,10 +6,10 @@ import { everyNode } from "../../model/objects/node.ts";
 import { wallRun, wallSplit } from "../../model/objects/wall.ts";
 import { GROUP, ROUTE, STEP, WALL } from "../../theme/geometry.ts";
 import { edgeWidth, hasHead, strokeLook } from "../../theme/paint.ts";
-import { themeOf } from "../../theme/themes.ts";
+import { type Theme, themeOf } from "../../theme/themes.ts";
 import { ceil4, narrower } from "../compose.ts";
 import { planEnds, refineEnds } from "../ends.ts";
-import { placeAcross } from "../place.ts";
+import { type Placement, placeAcross } from "../place.ts";
 import type { LabelBox, LabelForm } from "../route/index.ts";
 import { measureText, withCellTexts } from "../seat/text.ts";
 import { planSideways } from "../side.ts";
@@ -18,12 +18,14 @@ import { layerMargins, spacingOf } from "../space.ts";
 import { placeSteps } from "../steps.ts";
 import type { StageInput } from "./input.ts";
 
-/** The type sizes, the nodes as they sit in layers, the margins and the room each label asks for. */
-export function measure(c: StageInput) {
+type DiagramEdge = Diagram["edges"][number];
+
+/** The width of a step's badge: its diameter. */
+const BADGE_W = 2 * STEP.r;
+
+/** The diagram as the layout works on it: steps placed, lanes and columns in order, cell texts sized, ends planned. */
+function prepared(c: StageInput, T: Theme["type"]) {
   const { facts, m } = c;
-  // The diagram's theme decides the type sizes here and the paint in the scene (specs/decisions, "A stylesheet is a .grafical file, and the built-in ones form a library").
-  const theme = themeOf(facts);
-  const T = theme.type;
   // Nodes placed by steps sit in layers from here on (specs/decisions, "Steps from another node").
   const stepped = withSizes(placeSteps(withFollowedWeights(facts)).d, m);
   // Column lanes keep each layer in lane order (specs/decisions, "Lanes run one way"); a file edited by hand may not.
@@ -37,54 +39,31 @@ export function measure(c: StageInput) {
   // Container ends route to a stand-in node and are cut at the container (specs/decisions, "Edges that end at containers").
   const ends = planEnds(sized);
   const d: Diagram = { ...sized, edges: ends.edges };
-  const sp = spacingOf(d);
-  // A layer's margins: its own, its nodes', its lane's and those of the groups that start or end in it (specs/decisions,
-  // "Styles set spacing as CSS does, and a later style wins").
-  const marginAt = layerMargins(d);
+  return { stepped, sized, ends, d };
+}
 
-  const followable = everyNode(d);
+/** The type sizes, the nodes as they sit in layers, the margins and the room each label asks for. */
+export function measure(c: StageInput) {
+  const { facts, m } = c;
+  // The diagram's theme decides the type sizes here and the paint in the scene (specs/decisions, "A stylesheet is a .grafical file, and the built-in ones form a library").
+  const theme = themeOf(facts);
+  const T = theme.type;
+  const { stepped, sized, ends, d } = prepared(c, T);
   const labelStyle = T["edge-label"];
   const labelMetrics = m.metrics(labelStyle);
   const labelH = labelMetrics.ascent + labelMetrics.descent;
-  const labelSizes = new Map<string, LabelBox>();
   // How far an edge's arrowheads reach, at its start and its end.
-  const headsOf = (e: Diagram["edges"][number]) => {
+  const headsOf = (e: DiagramEdge) => {
     const head = strokeLook(edgeWidth(e, theme.paint), theme.paint).arrow.length;
     return { start: e.both === true ? head : 0, end: hasHead(e.kind) ? head : 0 };
   };
+  const labels: Labels = { c, T, labelStyle, labelMetrics, labelH, headsOf };
+  const labelSizes = new Map<string, LabelBox>();
   for (const e of d.edges) {
-    const text = e.label === "" ? undefined : e.label;
-    if (text === undefined && e.step === undefined) continue;
-    // A step's badge rides the edge under one end of its label's text, and the text stands
-    // off it (specs/decisions, "Step badges ride the edge"): the router finds room for both.
-    const step = e.step !== undefined;
-    const size = (w: number, h: number) =>
-      !step
-        ? { w, h }
-        : text === undefined
-          ? { w: 2 * STEP.r, h: STEP.r - ROUTE.labelGap }
-          : { w: w + STEP.r, h: h + STEP.lift };
-    // A stated break holds on every form (specs/decisions, "An agent sets a label's breaks and its alignment").
-    const stated = text === undefined ? [] : m.wrap(text, labelStyle, Number.POSITIVE_INFINITY);
-    const w = Math.max(0, ...stated.map((l) => l.width));
-    const h = labelH + Math.max(0, stated.length - 1) * labelMetrics.lineHeight;
-    let forms: LabelForm[] | undefined;
-    labelSizes.set(e.id, {
-      ...size(w, h),
-      ...(step ? { badge: headsOf(e) } : {}),
-      ...(e.seat === "beside" ? { beside: true } : {}),
-      narrower: () => {
-        forms ??=
-          text === undefined
-            ? []
-            : narrower(text, w, m, T).map((f) => ({ ...f, ...size(f.w, f.h) }));
-        return forms;
-      },
-    });
+    const box = labelBox(labels, e);
+    if (box !== undefined) labelSizes.set(e.id, box);
   }
   const groupStyle = T["group-label"];
-  const groupSubStyle = T["group-sublabel"];
-  const labelW = (g: { label: string }) => m.measure(g.label, groupStyle).width;
   return {
     ...c,
     theme,
@@ -93,24 +72,72 @@ export function measure(c: StageInput) {
     sized,
     ends,
     d,
-    sp,
-    marginAt,
-    followable,
+    sp: spacingOf(d),
+    // A layer's margins: its own, its nodes', its lane's and those of the groups that start or end in it (specs/decisions,
+    // "Styles set spacing as CSS does, and a later style wins").
+    marginAt: layerMargins(d),
+    followable: everyNode(d),
     labelStyle,
     labelMetrics,
     labelH,
     labelSizes,
     headsOf,
-    groupSubStyle,
-    labelW,
+    groupSubStyle: T["group-sublabel"],
+    labelW: (g: { label: string }) => m.measure(g.label, groupStyle).width,
   };
 }
 
-/** What walls and column lanes take from the sides, and where each wall runs. */
-export function sides(c: ReturnType<typeof measure>) {
-  const { T, sized, ends, d, labelH, labelSizes, headsOf, groupSubStyle, labelW, m } = c;
-  // A group's label and its quieter second part take one span: edges keep clear of both.
-  const groupW = new Map(
+/** What sizing an edge's label reads: the measurer, the type sizes, the label's style and metrics, and the arrowheads. */
+interface Labels {
+  c: StageInput;
+  T: Theme["type"];
+  labelStyle: Theme["type"]["edge-label"];
+  labelMetrics: ReturnType<StageInput["m"]["metrics"]>;
+  labelH: number;
+  headsOf: (e: DiagramEdge) => { start: number; end: number };
+}
+
+/**
+ * The room a label asks for, w by h: as it is, or with a step's badge. A step's badge rides the edge under one end of
+ * its label's text, and the text stands off it (specs/decisions, "Step badges ride the edge"): the router finds room
+ * for both. A badge with no text takes its own width and less than a line.
+ */
+function withBadge(e: DiagramEdge, text: string | undefined, w: number, h: number) {
+  if (e.step === undefined) return { w, h };
+  if (text === undefined) return { w: BADGE_W, h: STEP.r - ROUTE.labelGap };
+  return { w: w + STEP.r, h: h + STEP.lift };
+}
+
+/** The room an edge's label and badge ask of the router, or undefined for an edge with neither. */
+function labelBox(l: Labels, e: DiagramEdge): LabelBox | undefined {
+  const { m } = l.c;
+  const text = e.label === "" ? undefined : e.label;
+  if (text === undefined && e.step === undefined) return undefined;
+  // A stated break holds on every form (specs/decisions, "An agent sets a label's breaks and its alignment").
+  const stated = text === undefined ? [] : m.wrap(text, l.labelStyle, Number.POSITIVE_INFINITY);
+  const w = Math.max(0, ...stated.map((x) => x.width));
+  const h = l.labelH + Math.max(0, stated.length - 1) * l.labelMetrics.lineHeight;
+  let forms: LabelForm[] | undefined;
+  return {
+    ...withBadge(e, text, w, h),
+    ...(e.step !== undefined ? { badge: l.headsOf(e) } : {}),
+    ...(e.seat === "beside" ? { beside: true } : {}),
+    narrower: () => {
+      forms ??=
+        text === undefined
+          ? []
+          : narrower(text, w, m, l.T).map((f) => ({ ...f, ...withBadge(e, text, f.w, f.h) }));
+      return forms;
+    },
+  };
+}
+
+type Measured = ReturnType<typeof measure>;
+
+/** A group's label and its quieter second part take one span: edges keep clear of both. */
+function groupWidths(c: Measured): Map<string, number> {
+  const { d, m, labelW, groupSubStyle } = c;
+  return new Map(
     (d.groups ?? []).map((g) => [
       g.id,
       labelW(g) +
@@ -119,45 +146,31 @@ export function sides(c: ReturnType<typeof measure>) {
           : GROUP.sublabelGap + m.measure(g.sublabel, groupSubStyle).width),
     ]),
   );
-  const sideways = planSideways(
-    d,
-    (id) => labelSizes.get(id)?.w,
-    (id) => labelSizes.get(id)?.h ?? labelH,
-    (id) => {
-      const s = labelSizes.get(id);
-      return s?.badge === undefined && s?.beside !== true;
-    },
-  );
-  // Edges that meet a column lane beside it (specs/decisions, "Lanes run one way"), and the node at their other end.
+}
+
+/** Edges that meet a column lane beside it (specs/decisions, "Lanes run one way"), and the node at their other end. */
+function laneEndsOf(c: Measured): Map<string, { lane: string; node: string }> {
   const laneEnds = new Map<string, { lane: string; node: string }>();
-  if (laneRun(d) === "columns") {
-    for (const e of d.edges) {
-      const plan = ends.ends.get(e.id);
-      for (const side of ["from", "to"] as const) {
-        const end = plan?.[side];
-        if (end?.kind !== "lane" || end.across) continue;
-        laneEnds.set(e.id, { lane: end.id, node: side === "from" ? e.to : e.from });
-      }
+  if (laneRun(c.d) !== "columns") return laneEnds;
+  for (const e of c.d.edges) {
+    const plan = c.ends.ends.get(e.id);
+    for (const side of ["from", "to"] as const) {
+      const end = plan?.[side];
+      if (end?.kind !== "lane" || end.across) continue;
+      laneEnds.set(e.id, { lane: end.id, node: side === "from" ? e.to : e.from });
     }
   }
-  // Walls up and down (specs/decisions, "Walls as space"): each label wraps to a few words, and the wall is as wide as
-  // its widest line, or its least space.
-  const wallStyle = T["layer-label"];
-  const wallLines = new Map(
-    (d.walls ?? []).map((w) => [
-      w.id,
-      w.label === undefined ? [] : m.wrap(w.label, wallStyle, WALL.labelWrap),
-    ]),
-  );
-  const wallSpace = (id: string) =>
-    Math.max(
-      WALL.space,
-      ceil4(Math.max(0, ...(wallLines.get(id) ?? []).map((l) => l.width)) + 2 * WALL.labelClear),
-    );
-  // Two numbered edges between the same neighbours need room for both badges side by
-  // side, each clear of its edge's arrowheads (specs/decisions, "Step badges ride the edge").
+  return laneEnds;
+}
+
+/**
+ * The room a sideways edge asks of its gap. Two numbered edges between the same neighbours need room for both badges
+ * side by side, each clear of its edge's arrowheads (specs/decisions, "Step badges ride the edge").
+ */
+function sideRooms(c: Measured, sideways: ReturnType<typeof planSideways>) {
+  const { headsOf } = c;
   const numbered = new Map<string, number>();
-  const factOf = new Map(d.edges.map((e) => [e.id, e]));
+  const factOf = new Map(c.d.edges.map((e) => [e.id, e]));
   for (const [id, slot] of sideways) {
     if (factOf.get(id)?.step === undefined) continue;
     const key = `${slot.left}\u0000${slot.right}`;
@@ -169,7 +182,7 @@ export function sides(c: ReturnType<typeof measure>) {
     if (e?.step === undefined || slot === undefined) return 0;
     if ((numbered.get(`${slot.left}\u0000${slot.right}`) ?? 0) < 2) return 0;
     const heads = headsOf(e);
-    return 4 * STEP.r + heads.start + heads.end + 2 * STEP.arrowClear + 2 * STEP.r + STEP.clear;
+    return 2 * BADGE_W + heads.start + heads.end + 2 * STEP.arrowClear + 2 * STEP.r + STEP.clear;
   };
   const sideHead = (id: string): number => {
     const e = factOf.get(id);
@@ -177,19 +190,15 @@ export function sides(c: ReturnType<typeof measure>) {
     const heads = headsOf(e);
     return Math.max(heads.start, heads.end);
   };
-  const placement = placeAcross(d, {
-    sideways,
-    edgeLabelW: (id) => labelSizes.get(id)?.w,
-    sideRoom,
-    sideHead,
-    groupLabelW: (id) => groupW.get(id) ?? 0,
-    laneEnds,
-    wallSpace,
-  });
-  const { layers, nodes, groups } = placement;
-  // Where each wall up and down runs across: from the right of what lies left of it to
-  // the left of what lies right, nodes included; and the layers it spans.
-  const besideWalls = (d.walls ?? []).flatMap((w) => {
+  return { numbered, sideRoom, sideHead };
+}
+
+/**
+ * Where each wall up and down runs across: from the right of what lies left of it to the left of what lies right,
+ * nodes included; and the layers it spans.
+ */
+function besideWallsOf(d: Diagram, { nodes, groups }: Placement) {
+  return (d.walls ?? []).flatMap((w) => {
     const way = wallRun(d, w);
     const split = way?.run === "beside" ? wallSplit(d, way) : undefined;
     if (split === undefined || "layer" in split) return [];
@@ -208,7 +217,46 @@ export function sides(c: ReturnType<typeof measure>) {
     const x1 = Math.min(...edges(right, "left"));
     return [{ wall: w, x0, x1, top: split.top, bottom: split.bottom }];
   });
-  const refined = refineEnds(sized, ends, nodes);
+}
+
+/** What walls and column lanes take from the sides, and where each wall runs. */
+export function sides(c: Measured) {
+  const { T, sized, ends, d, labelH, labelSizes, m } = c;
+  const groupW = groupWidths(c);
+  const sideways = planSideways(
+    d,
+    (id) => labelSizes.get(id)?.w,
+    (id) => labelSizes.get(id)?.h ?? labelH,
+    (id) => {
+      const s = labelSizes.get(id);
+      return s?.badge === undefined && s?.beside !== true;
+    },
+  );
+  // Walls up and down (specs/decisions, "Walls as space"): each label wraps to a few words, and the wall is as wide as
+  // its widest line, or its least space.
+  const wallStyle = T["layer-label"];
+  const wallLines = new Map(
+    (d.walls ?? []).map((w) => [
+      w.id,
+      w.label === undefined ? [] : m.wrap(w.label, wallStyle, WALL.labelWrap),
+    ]),
+  );
+  const wallSpace = (id: string) =>
+    Math.max(
+      WALL.space,
+      ceil4(Math.max(0, ...(wallLines.get(id) ?? []).map((l) => l.width)) + 2 * WALL.labelClear),
+    );
+  const { numbered, sideRoom, sideHead } = sideRooms(c, sideways);
+  const placement = placeAcross(d, {
+    sideways,
+    edgeLabelW: (id) => labelSizes.get(id)?.w,
+    sideRoom,
+    sideHead,
+    groupLabelW: (id) => groupW.get(id) ?? 0,
+    laneEnds: laneEndsOf(c),
+    wallSpace,
+  });
+  const { layers, nodes, groups } = placement;
   return {
     ...c,
     sideways,
@@ -218,7 +266,7 @@ export function sides(c: ReturnType<typeof measure>) {
     layers,
     nodes,
     groups,
-    besideWalls,
-    refined,
+    besideWalls: besideWallsOf(d, placement),
+    refined: refineEnds(sized, ends, nodes),
   };
 }
