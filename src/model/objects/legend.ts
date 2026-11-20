@@ -3,13 +3,13 @@
 
 import { z } from "zod";
 import type { Facts, OpError } from "../../core/errors.ts";
-import { WEIGHT_LEVEL, WEIGHT_MAX, WEIGHT_MIN } from "../../style/paint.ts";
 import { nodeId, text } from "../file/fields.ts";
 import { bad, type Read } from "../file/read.ts";
 import { closest } from "../file/suggest.ts";
 import { many, TEXT } from "../file/words.ts";
 import { type Attr, block, quote, ref } from "../file/write.ts";
 import type { Diagram } from "./diagram.ts";
+import { WEIGHT_LEVEL, WEIGHT_MAX, WEIGHT_MIN } from "./edge.ts";
 import { MARK_TEXT_MAX, markNameTooLong } from "./mark.ts";
 import { typeNames } from "./type.ts";
 

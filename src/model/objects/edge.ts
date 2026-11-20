@@ -3,7 +3,6 @@
 
 import { z } from "zod";
 import type { OpError } from "../../core/errors.ts";
-import { WEIGHT_LEVEL, WEIGHT_MAX, WEIGHT_MIN } from "../../style/paint.ts";
 import {
   attribute,
   attributeFields,
@@ -85,6 +84,12 @@ export const EDGE_STRETCHES = [STRETCH_A_QUARTER_MORE, STRETCH_A_HALF_MORE, 2] a
 export type EdgeStretch = (typeof EDGE_STRETCHES)[number];
 
 export const DEFAULT_EDGE_KIND: EdgeKind = "call";
+
+/** The narrowest and widest width of one edge, in pixels (specs/decisions, "Edge weights"). */
+export const WEIGHT_MIN = 0.5;
+export const WEIGHT_MAX = 8;
+/** A weight level's name (specs/decisions, "Edge weights"). */
+export const WEIGHT_LEVEL = /^[a-z][a-z0-9-]*$/;
 
 /** An edge weight: a level name, or a width in pixels (specs/decisions, "Edge weights"). Whether the level exists is checked once the stylesheet is read. */
 export const weightValue = z.union([

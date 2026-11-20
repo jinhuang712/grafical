@@ -8,6 +8,9 @@ export const WEIGHT = "WEIGHT";
 /** A step number that is not a whole number within the limits (specs/decisions, "Step badges ride the edge"). */
 export const STEP_NUMBER = "STEP_NUMBER";
 
+/** What the name of a stylesheet that is a file ends with: it is a .grafical file of its own. */
+export const STYLESHEET_SUFFIX = ".grafical";
+
 /** The characters of every id, an edge's too. */
 const ID_RE = /^[a-z0-9][a-z0-9._-]*$/;
 

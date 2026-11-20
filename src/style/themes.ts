@@ -9,11 +9,13 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import type { OpError } from "../core/errors.ts";
+import { STYLESHEET_SUFFIX } from "../model/file/fields.ts";
 import { closest } from "../model/file/suggest.ts";
 import type { Diagram } from "../model/objects/diagram.ts";
+import { WEIGHT_LEVEL } from "../model/objects/edge.ts";
 import type { Style } from "../model/objects/style.ts";
 import type { TextStyle } from "../text/types.ts";
-import { edgeWidth, type Paint, WEIGHT_LEVEL } from "./paint.ts";
+import { edgeWidth, type Paint } from "./paint.ts";
 import { readSheet, type Sheet, themeFrom } from "./stylesheet.ts";
 
 /** What a text of the picture is, which sets its type size: every text the layout places takes one. */
@@ -54,8 +56,6 @@ export interface Theme {
   /** The styles the stylesheet names, in their order: they come before the diagram's own. */
   styles: Style[];
 }
-
-export const STYLESHEET_SUFFIX = ".grafical";
 
 const PRESETS = fileURLToPath(new URL("./presets/", import.meta.url));
 

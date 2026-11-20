@@ -3,7 +3,7 @@
 
 import { z } from "zod";
 import type { OpError } from "../../core/errors.ts";
-import { STYLESHEET_SUFFIX, stylesheetProblem, THEMES } from "../../style/themes.ts";
+import { stylesheetProblem, THEMES } from "../../style/themes.ts";
 import {
   attribute,
   attributeFields,
@@ -14,7 +14,7 @@ import {
   takeAttributes,
   writeAttributes,
 } from "../file/attribute.ts";
-import { text } from "../file/fields.ts";
+import { STYLESHEET_SUFFIX, text } from "../file/fields.ts";
 import { type Block, take } from "../file/read.ts";
 import { one, resettable, resettableNumber, TEXT } from "../file/words.ts";
 import { block, quote } from "../file/write.ts";

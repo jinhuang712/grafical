@@ -2,10 +2,9 @@
 
 import type { z } from "zod";
 import type { Facts, OpError } from "../core/errors.ts";
-import { WEIGHT_MAX, WEIGHT_MIN } from "../style/paint.ts";
 import { ID_NODE, ID_SUFFIX, STEP_NUMBER, WEIGHT } from "./file/fields.ts";
 import { closest, editDistance } from "./file/suggest.ts";
-import { STEP_NUMBER_MAX } from "./objects/edge.ts";
+import { STEP_NUMBER_MAX, WEIGHT_MAX, WEIGHT_MIN } from "./objects/edge.ts";
 import { MARK_TEXT_MAX } from "./objects/mark.ts";
 
 /** The characters an id may hold. */

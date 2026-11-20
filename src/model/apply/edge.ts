@@ -1,7 +1,7 @@
 import type { ErrorCode, OpError } from "../../core/errors.ts";
 import { edgeWidth } from "../../style/paint.ts";
-import { STYLESHEET_SUFFIX, THEMES, themeOf } from "../../style/themes.ts";
-import type { EdgeSide } from "../file/fields.ts";
+import { THEMES, themeOf } from "../../style/themes.ts";
+import { type EdgeSide, STYLESHEET_SUFFIX } from "../file/fields.ts";
 import { closest } from "../file/suggest.ts";
 import { numberOf, RESET } from "../file/words.ts";
 import type { Diagram } from "../objects/diagram.ts";

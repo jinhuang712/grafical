@@ -1,10 +1,10 @@
 import type { OpError } from "../../core/errors.ts";
-import { edgeWidth, WEIGHT_MAX, WEIGHT_MIN } from "../../style/paint.ts";
+import { edgeWidth } from "../../style/paint.ts";
 import { themeOf } from "../../style/themes.ts";
 import { closest } from "../file/suggest.ts";
 import { numberOf } from "../file/words.ts";
 import type { Diagram } from "../objects/diagram.ts";
-import { weightValue } from "../objects/edge.ts";
+import { WEIGHT_MAX, WEIGHT_MIN, weightValue } from "../objects/edge.ts";
 import {
   type Legend,
   type LegendSort,

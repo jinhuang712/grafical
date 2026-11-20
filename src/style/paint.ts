@@ -101,11 +101,6 @@ export function edgeStyle(kind: EdgeKind): EdgeStyleName {
   return STYLES[kind];
 }
 
-/** The narrowest and widest width of one edge, in pixels (specs/decisions, "Edge weights"). */
-export const WEIGHT_MIN = 0.5;
-export const WEIGHT_MAX = 8;
-/** A weight level's name (specs/decisions, "Edge weights"). */
-export const WEIGHT_LEVEL = /^[a-z][a-z0-9-]*$/;
 /** The longest arrowhead a heavy edge grows to, unless the thick one is longer (specs/decisions, "Edge weights"). */
 const ARROW_MAX = 12;
 
