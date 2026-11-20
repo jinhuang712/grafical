@@ -5,7 +5,6 @@ function src/layout/compute/edges.ts 221
 function src/layout/compute/finish.ts 200
 function src/layout/compute/measure.ts 102
 function src/layout/compute/scene.ts 235
-function src/layout/seat/legend.ts 147
 numbers src/layout/compose.ts 17
 numbers src/layout/compute/across.ts 3
 numbers src/layout/compute/edges.ts 2
