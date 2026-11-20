@@ -2,27 +2,22 @@
 
 import type { OpError } from "../core/errors.ts";
 import { placeSteps } from "../objects/cells/place-steps.ts";
-import {
-  build,
-  checkStylesheet,
-  type Diagram,
-  diagramSchema,
-  FORMAT_VERSION,
-} from "../objects/diagram.ts";
+import { build, type Diagram, diagramSchema, FORMAT_VERSION } from "../objects/diagram.ts";
 import { steerProblems } from "../objects/edge.ts";
 import { parseGrafical } from "../objects/io.ts";
 import { issuesToErrors } from "../objects/issues.ts";
-import { checkLegend } from "../objects/legend.ts";
 import { likeProblems } from "../objects/like.ts";
 import { fixedSizeProblems } from "../objects/node.ts";
-import { checkNotes } from "../objects/note.ts";
-import { checkTexts } from "../objects/text.ts";
 import { checkAligns } from "./checks/aligns.ts";
 import { checkColumns } from "./checks/columns.ts";
 import { checkEnds } from "./checks/ends.ts";
 import { checkGroups } from "./checks/groups.ts";
 import { checkLanes } from "./checks/lanes.ts";
+import { checkLegend } from "./checks/legend.ts";
+import { checkNotes } from "./checks/notes.ts";
 import { checkSteps } from "./checks/steps.ts";
+import { checkStylesheet } from "./checks/stylesheet.ts";
+import { checkTexts } from "./checks/texts.ts";
 import { checkWalls } from "./checks/walls.ts";
 import type { Outside } from "./outside.ts";
 

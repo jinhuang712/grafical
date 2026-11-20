@@ -2,16 +2,12 @@
 // Its operations run in operations/apply/legend.ts and its difference in operations/diff/legend.ts.
 
 import { z } from "zod";
-import type { Facts, OpError } from "../core/errors.ts";
+import type { OpError } from "../core/errors.ts";
 import type { Diagram } from "./diagram.ts";
-import { WEIGHT_LEVEL, WEIGHT_MAX, WEIGHT_MIN } from "./edge.ts";
 import { nodeId, text } from "./file/fields.ts";
 import { bad, type Read } from "./file/read.ts";
-import { closest } from "./file/suggest.ts";
 import { many, TEXT } from "./file/words.ts";
 import { type Attr, block, quote, ref } from "./file/write.ts";
-import { MARK_TEXT_MAX, markNameTooLong } from "./mark.ts";
-import { typeNames } from "./type.ts";
 
 /** One legend entry: what it names and the agent's words. */
 export interface LegendWords {
@@ -60,27 +56,6 @@ export const legendList = (key: z.ZodType<string>) =>
 /** A width in pixels, written as a legend's key (specs/decisions, "The legend says only what the agent named"). */
 export const WIDTH_KEY = /^[0-9]+(\.[0-9]+)?$/;
 
-/**
- * What a legend may name as a weight (specs/decisions, "The legend says only what the agent named"): a level other than thin, or a width in
- * pixels within the limits. Returns the facts of a refusal, or undefined. `levels` are
- * the levels the stylesheet has; whether a level exists is checked once it is read.
- */
-export function legendWeightProblem(
-  key: string,
-  levels: readonly string[] = ["thick", "heavy"],
-): Facts | undefined {
-  const facts: Facts = {
-    allowed: levels.filter((l) => l !== "thin"),
-    min: WEIGHT_MIN,
-    max: WEIGHT_MAX,
-  };
-  if (WIDTH_KEY.test(key)) {
-    const w = Number(key);
-    return w >= WEIGHT_MIN && w <= WEIGHT_MAX ? undefined : facts;
-  }
-  return key !== "thin" && WEIGHT_LEVEL.test(key) ? undefined : facts;
-}
-
 export const legendSchema = z.strictObject({
   types: legendList(nodeId).optional(),
   styles: legendList(nodeId).optional(),
@@ -102,45 +77,6 @@ export function buildLegend(p: z.output<typeof legendSchema>): Legend | undefine
     }));
   }
   return Object.keys(legend).length > 0 ? legend : undefined;
-}
-
-/** Legend rules: no name twice in a list, a type that exists, a weight within limits and a mark no longer than a mark may be. */
-export function checkLegend(d: Diagram, index: number): OpError[] {
-  const errors: OpError[] = [];
-  for (const sort of LEGEND_SORTS) {
-    const list = wordsOf(d.legend, sort);
-    const field = `legend.${LEGEND_LISTS[sort]}`;
-    const again = new Set<string>();
-    for (const { id } of list) {
-      if (again.has(id)) {
-        errors.push({ code: "duplicate-id", index, field, found: id, facts: { is: "legend" } });
-      }
-      again.add(id);
-      if (sort === "type" && !typeNames(d).includes(id)) {
-        errors.push({
-          code: "unknown-type",
-          index,
-          field,
-          found: id,
-          facts: { near: closest(id, typeNames(d)) },
-        });
-      }
-      if (sort === "weight") {
-        const facts = legendWeightProblem(id);
-        if (facts !== undefined) errors.push({ code: "bad-value", index, field, found: id, facts });
-      }
-      if (sort === "mark" && markNameTooLong(id)) {
-        errors.push({
-          code: "mark-too-long",
-          index,
-          field,
-          found: id,
-          facts: { max: MARK_TEXT_MAX },
-        });
-      }
-    }
-  }
-  return errors;
 }
 
 // The legend's entries (specs/decisions, "The legend says only what the agent named"): each is named by its address,

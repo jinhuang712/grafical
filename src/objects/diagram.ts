@@ -2,7 +2,6 @@
 // Its operations run in operations/apply/diagram.ts and its difference in operations/diff/diagram.ts.
 
 import { z } from "zod";
-import type { OpError } from "../core/errors.ts";
 import type { Column } from "./column.ts";
 import { buildColumn, columnSchema } from "./column.ts";
 import type { Edge } from "./edge.ts";
@@ -17,7 +16,7 @@ import {
   takeAttributes,
   writeAttributes,
 } from "./file/attribute.ts";
-import { stylesheetProblem, stylesheetsAllowed, text } from "./file/fields.ts";
+import { text } from "./file/fields.ts";
 import { type Block, take } from "./file/read.ts";
 import { one, resettable, resettableNumber, TEXT } from "./file/words.ts";
 import { block, quote } from "./file/write.ts";
@@ -191,24 +190,6 @@ function buildPlaces(p: Parsed, d: Diagram): void {
   if (p.walls.length > 0) d.walls = p.walls.map(buildWall);
   if (p.notes.length > 0) d.notes = p.notes.map(buildNote);
   if (p.texts.length > 0) d.texts = p.texts.map(buildText);
-}
-
-/** The stylesheet the diagram names must be one that exists. */
-export function checkStylesheet(d: Diagram, builtIn: readonly string[], index: number): OpError[] {
-  const errors: OpError[] = [];
-  if (d.stylesheet !== undefined) {
-    const problem = stylesheetProblem(d.stylesheet, builtIn);
-    if (problem !== undefined) {
-      errors.push({
-        code: problem,
-        index,
-        field: "stylesheet",
-        found: d.stylesheet,
-        facts: { allowed: stylesheetsAllowed(builtIn) },
-      });
-    }
-  }
-  return errors;
 }
 
 /** The attributes the diagram's block may hold: anything else is refused (DESIGNS.md, "What `grafical` cannot fully read, it refuses"). */

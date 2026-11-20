@@ -1,17 +1,7 @@
 // Edge ends (specs/decisions, "Edges that end at containers"). An edge joins two nodes, or a node and a container,
 // or two containers. A container is a group, drawn as its system box, a layer,
 // drawn as a band across the diagram once an edge ends at it, or a lane (specs/decisions, "Lanes run one way").
-// The rules here are facts, decided from layers and order alone, so they are
-// operation errors:
-// - an end must exist, and a group or lane end must hold at least one node. A layer
-//   with no node may be an end, drawn as a bar, when the other end holds one. A bar may
-//   cross a group's frame (specs/decisions, "A layer with no node as one bar"); the layout's check
-//   refuses one that would cover the group's title;
-// - an edge passes a bar between its ends only when it says it may;
-// - neither end may lie inside the other, and a layer may not cross a column lane;
-// - two lanes are never the ends of one edge: neighbouring lanes share a border;
-// - an end that shares a layer with a group meets the group's side, so nothing may
-//   stand between them in that layer.
+// What an end is and holds lies here; the rules for the two ends of one edge lie in operations/checks/ends.ts.
 
 import type { Diagram } from "./diagram.ts";
 import { groupNodes } from "./group.ts";

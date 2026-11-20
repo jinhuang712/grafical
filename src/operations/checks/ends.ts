@@ -1,5 +1,16 @@
 // The ends of each edge (specs/decisions, "Edges that end at containers"), checked over the whole diagram: what
 // objects/ends.ts says of an end, held against the rules for the two ends of one edge.
+// The rules here are facts, decided from layers and order alone, so they are
+// operation errors:
+// - an end must exist, and a group or lane end must hold at least one node. A layer
+//   with no node may be an end, drawn as a bar, when the other end holds one. A bar may
+//   cross a group's frame (specs/decisions, "A layer with no node as one bar"); the layout's check
+//   refuses one that would cover the group's title;
+// - an edge passes a bar between its ends only when it says it may;
+// - neither end may lie inside the other, and a layer may not cross a column lane;
+// - two lanes are never the ends of one edge: neighbouring lanes share a border;
+// - an end that shares a layer with a group meets the group's side, so nothing may
+//   stand between them in that layer.
 
 import type { Facts, OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";

@@ -2,7 +2,6 @@
 // Its operations run in operations/apply/note.ts and its difference in operations/diff/note.ts.
 
 import { z } from "zod";
-import type { OpError } from "../core/errors.ts";
 import type { Diagram } from "./diagram.ts";
 import {
   attribute,
@@ -16,11 +15,9 @@ import {
 } from "./file/attribute.ts";
 import { text } from "./file/fields.ts";
 import { type Read, take } from "./file/read.ts";
-import { closest } from "./file/suggest.ts";
 import { ID, many, ON_OFF, TEXT } from "./file/words.ts";
 import { block, quote, ref } from "./file/write.ts";
 import { LABEL_ALIGNS } from "./label.ts";
-import { everyNode } from "./node.ts";
 
 /** The note's attributes after what it is on and its text, in the order of its block (specs/decisions, "An attribute is declared once, and its order is its block's"). */
 const NOTE_FIELDS = {
@@ -40,34 +37,6 @@ export interface Note extends Held<typeof NOTE_FIELDS> {
   text: string;
 }
 
-/** Note rules (specs/decisions, "Notes as callouts or footnotes"): a note is about a node, a group or an edge that exists, one note each. */
-export function checkNotes(d: Diagram, index: number): OpError[] {
-  const errors: OpError[] = [];
-  const targets = noteTargets(d);
-  const seen = new Set<string>();
-  (d.notes ?? []).forEach((x, i) => {
-    if (!targets.includes(x.on)) {
-      errors.push({
-        code: "unknown-node",
-        index,
-        field: `notes[${i}].on`,
-        found: x.on,
-        facts: { near: closest(x.on, targets) },
-      });
-    } else if (seen.has(x.on)) {
-      errors.push({
-        code: "duplicate-id",
-        index,
-        field: `notes[${i}].on`,
-        found: x.on,
-        facts: { is: "note" },
-      });
-    }
-    seen.add(x.on);
-  });
-  return errors;
-}
-
 export const noteSchema = z.strictObject({
   on: z.string().min(1),
   text,
@@ -84,15 +53,6 @@ export function buildNote(x: z.output<typeof noteSchema>): Note {
 // Notes (specs/decisions, "Notes as callouts or footnotes"): a short text about a node, a group or an edge. The agent
 // states only what it is about and its words; the layout draws it as a callout
 // beside its target, or as a numbered footnote.
-
-/** Every id a note may be about: nodes, groups and edges. */
-export function noteTargets(d: Diagram): string[] {
-  return [
-    ...everyNode(d).map((n) => n.id),
-    ...(d.groups ?? []).map((g) => g.id),
-    ...d.edges.map((e) => e.id),
-  ];
-}
 
 /** After an operation removed nodes, groups or edges, their notes go too. Returns their ids. */
 export function pruneNotes(d: Diagram, gone: ReadonlySet<string>): string[] {

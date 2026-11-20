@@ -7,7 +7,6 @@ import {
   type Legend,
   type LegendSort,
   type LegendWords,
-  legendWeightProblem,
   parseEntryId,
   weightKey,
   withList,
@@ -16,6 +15,7 @@ import {
 } from "../../objects/legend.ts";
 import { MARK_TEXT_MAX, markNameTooLong } from "../../objects/mark.ts";
 import { typeNames } from "../../objects/type.ts";
+import { legendWeightProblem } from "../checks/legend.ts";
 import type { OpOf } from "../ops.ts";
 import { knownStyle, unknownStyle } from "./find.ts";
 import { onePlace } from "./place.ts";
