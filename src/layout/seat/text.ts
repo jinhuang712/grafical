@@ -90,7 +90,7 @@ export function seatText(
   const rect: Rect = { x, y, w: box.w, h: box.h };
   const pad = box.boxed ? TEXT.pad : 0;
   const words: PlacedText = withText
-    ? placeLines("text", box.lines, x + pad, y + pad, "start", m, T)
+    ? placeLines("text", box.lines, { x: x + pad, top: y + pad, align: "start" }, m, T)
     : { role: "text", runs: [], bbox: { x: x + pad, y: y + pad, w: 0, h: 0 } };
   return {
     id: t.id,

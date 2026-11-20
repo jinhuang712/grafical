@@ -132,7 +132,7 @@ function wrapped(
 function headWords(c: ReturnType<typeof across>, half: number) {
   const { d, sp, m, T } = c;
   const title = c.withText
-    ? placeLine("title", d.title, sp.margin.left, sp.margin.top, m, T)
+    ? placeLine("title", d.title, { x: sp.margin.left, top: sp.margin.top }, m, T)
     : empty("title", sp.margin.left, sp.margin.top);
   const textW = Math.max(2 * half, FRAME.minTextWidth);
   const subLines = wrapped(c, d.subtitle, T.subtitle, textW);
@@ -230,8 +230,7 @@ export function titleLine(c: Titling, y: number): PlacedText {
   return placeLine(
     "title",
     d.title,
-    sp.margin.left + c.along * (c.titleRoom - c.title.bbox.w),
-    y,
+    { x: sp.margin.left + c.along * (c.titleRoom - c.title.bbox.w), top: y },
     m,
     T,
   );
@@ -241,7 +240,7 @@ export function titleLine(c: Titling, y: number): PlacedText {
 export function subtitleAt(c: Titling, y: number): PlacedText | undefined {
   if (c.subLines.length === 0) return undefined;
   const x = c.sp.margin.left + c.along * c.titleRoom;
-  return placeLines("subtitle", c.subLines, x, y, c.along, c.m, c.T);
+  return placeLines("subtitle", c.subLines, { x, top: y, align: c.along }, c.m, c.T);
 }
 
 /**

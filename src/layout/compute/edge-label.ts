@@ -168,9 +168,9 @@ export function labelEdge(w: EdgeWork, job: LabelJob): void {
     // A wrapped label: its lines centred on each other, its ink box at its place.
     const lead = (labelMetrics.lineHeight - ink) / 2;
     const place = alignedIn(e.labelAlign, top.x, tw);
-    edge.label = placeLines("edge-label", lines, place.x, top.y - lead, place.align, m, T);
+    edge.label = placeLines("edge-label", lines, { ...place, top: top.y - lead }, m, T);
   } else if (text !== undefined) {
-    edge.label = placeLine("edge-label", text, top.x, top.y, m, T);
+    edge.label = placeLine("edge-label", text, { x: top.x, top: top.y }, m, T);
   }
 }
 

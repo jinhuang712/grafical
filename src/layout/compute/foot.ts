@@ -88,7 +88,13 @@ export function foot(c: Drawn) {
   const y = footTexts(c, listH > 0 ? listTop + listH : above.bottom);
   const note =
     c.noteLines.length > 0
-      ? placeLines("note", c.noteLines, sp.margin.left, ceil4(y + FRAME.noteGap), "start", m, T)
+      ? placeLines(
+          "note",
+          c.noteLines,
+          { x: sp.margin.left, top: ceil4(y + FRAME.noteGap), align: "start" },
+          m,
+          T,
+        )
       : undefined;
   const seated = { ...above, bottom: note === undefined ? y : note.bbox.y + note.bbox.h };
   return { ...c, ...(c.below ? titleBelow(c, seated) : seated), listTop, footnotes, note };

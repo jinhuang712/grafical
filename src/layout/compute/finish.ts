@@ -111,7 +111,7 @@ function labelAcross(c: Edged, out: SceneWall, label: string, [x0, x1]: [number,
   const crossing = crossingXs(c.sceneEdges, top, mid);
   const placed = firstFree(crossing, w, x0 + WALL.reach, x1 - WALL.reach);
   if (placed === undefined) out.blocked = true;
-  out.label = placeLine("layer-label", label, placed ?? x0 + WALL.reach, top, m, T);
+  out.label = placeLine("layer-label", label, { x: placed ?? x0 + WALL.reach, top }, m, T);
 }
 
 /** The x of every edge that runs down or up through the height from top to bottom, from left to right. */
@@ -202,7 +202,7 @@ function labelBeside(
   const y = placed ?? y0;
   if (withText) {
     const place = alignedIn(b.wall.labelAlign, mid - w / 2, w);
-    out.label = placeLines("layer-label", lines, place.x, y, place.align, m, T);
+    out.label = placeLines("layer-label", lines, { ...place, top: y }, m, T);
   }
   out.line = { a: { x: mid, y: y + h + WALL.labelGap }, b: { x: mid, y: y1 } };
 }

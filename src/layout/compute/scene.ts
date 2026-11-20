@@ -87,7 +87,13 @@ function layerScenes(c: Framed): SceneLayer[] {
     const top = c.layerTops[i] ?? 0;
     const lines =
       c.withText && l.label !== undefined ? m.wrap(l.label, layerLabelStyle, 2 * c.half) : [];
-    const label = placeLines("layer-label", lines, sp.margin.left, top, "start", m, T);
+    const label = placeLines(
+      "layer-label",
+      lines,
+      { x: sp.margin.left, top, align: "start" },
+      m,
+      T,
+    );
     return {
       id: l.id,
       band: { x: sp.margin.left, y: top, w: c.width - c.sides, h: layerH(c, i) },
@@ -113,7 +119,7 @@ function groupScenes(c: Framed, assembled: Assembled): SceneGroup[] {
 
 /** How far below where a label is placed its ink's middle lies. */
 function middleOf(c: Framed, text: string): number {
-  const b = placeLine("group-label", text, 0, 0, c.m, c.T).bbox;
+  const b = placeLine("group-label", text, { x: 0, top: 0 }, c.m, c.T).bbox;
   return b.y + b.h / 2;
 }
 
@@ -132,7 +138,7 @@ function groupSeat(c: Framed, assembled: Assembled, g: FGroup, ly: number): numb
   for (let x = first; x <= last + SEAT_SLACK; x += SEAT_STEP) xs.push(x);
   if (xs.length > 0 && (xs[xs.length - 1] as number) < last - SEAT_SLACK) xs.push(last);
   // The label and its sublabel take one span, as high as the label.
-  const ink = placeLine("group-label", g.label, first, ly, m, T).bbox;
+  const ink = placeLine("group-label", g.label, { x: first, top: ly }, m, T).bbox;
   const clr = GROUP.labelClear;
   const clear = (x: number) => {
     const r = { x: x - clr, y: ink.y - clr, w: g.labelW + 2 * clr, h: ink.h + 2 * clr };
@@ -172,11 +178,11 @@ function groupLabels(
   const ly = groupLabelY(c, g, y0, y1);
   const lx = g.titleAt === undefined ? groupSeat(c, assembled, g, ly) : c.centre + g.labelX;
   if (!c.withText) return { label: empty("group-label", lx, ly) };
-  const label = placeLine("group-label", g.label, lx, ly, m, T);
+  const label = placeLine("group-label", g.label, { x: lx, top: ly }, m, T);
   const sub = c.d.groups?.find((x) => x.id === g.id)?.sublabel;
   if (sub === undefined) return { label };
   const x = lx + c.labelW(g) + GROUP.sublabelGap;
-  return { label, sublabel: placeLine("group-sublabel", sub, x, ly, m, T) };
+  return { label, sublabel: placeLine("group-sublabel", sub, { x, top: ly }, m, T) };
 }
 
 /** One group's box, its label and sublabel, its look and its depth. */
@@ -211,7 +217,7 @@ function barScene(c: Framed, i: number, b: FBand): SceneBand {
   const top = y0 + (layerH(c, i) - lineHeight("layer-label", m, T)) / 2;
   if (b.label === undefined) return { id: b.id, rect, bar: true, ...box };
   const label = c.withText
-    ? placeLine("layer-label", b.label, centre + b.labelX, top, m, T)
+    ? placeLine("layer-label", b.label, { x: centre + b.labelX, top }, m, T)
     : empty("layer-label", centre + b.labelX, top);
   const blocked = b.blocked === true ? { blocked: true as const } : {};
   return { id: b.id, rect, label, bar: true, ...box, ...blocked };
@@ -227,7 +233,7 @@ function bandScene(c: Framed, i: number, b: FBand): SceneBand {
   const rect: Rect = { x: x0, y: y0, w: c.contentRight + BAND.padX - c.bandLeft, h: y1 - y0 };
   if (b.label === undefined) return { id: b.id, rect, ...box };
   const label = c.withText
-    ? placeLine("layer-label", b.label, centre + b.labelX, y0 + BAND.labelTop, m, T)
+    ? placeLine("layer-label", b.label, { x: centre + b.labelX, top: y0 + BAND.labelTop }, m, T)
     : empty("layer-label", centre + b.labelX, y0 + BAND.labelTop);
   return { id: b.id, rect, label, ...box };
 }
@@ -251,10 +257,16 @@ function laneLabel(c: Framed, { id, lines, x, w, y, plain, spare = 0 }: LaneLabe
   const at = alignedIn(lane?.labelAlign ?? plain, x, w);
   const along = lane?.labelAt;
   if (along !== undefined && spare === 0 && plain === "center") {
-    return placeLines("lane-label", lines, x + along * w, y + LANE.labelTop, along, m, T);
+    return placeLines(
+      "lane-label",
+      lines,
+      { x: x + along * w, top: y + LANE.labelTop, align: along },
+      m,
+      T,
+    );
   }
   const down = along === undefined ? 0 : along * spare;
-  return placeLines("lane-label", lines, at.x, y + LANE.labelTop + down, at.align, m, T);
+  return placeLines("lane-label", lines, { ...at, top: y + LANE.labelTop + down }, m, T);
 }
 
 /** The lanes that run down the layers, each with its head at the left. */
@@ -329,7 +341,7 @@ function headingScenes(c: Framed): SceneHeading[] {
     return {
       id: h.id,
       label: c.withText
-        ? placeLines("lane-label", c.headLines[k] ?? [], x, headingTop, along, m, T)
+        ? placeLines("lane-label", c.headLines[k] ?? [], { x, top: headingTop, align: along }, m, T)
         : empty("lane-label", x, headingTop),
     };
   });

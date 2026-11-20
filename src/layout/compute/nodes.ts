@@ -24,19 +24,15 @@ function nodeTexts(c: Regioned, n: PlacedNode, rect: Rect): PlacedText[] {
   const { m, T } = c;
   const nodeLh = lineHeight("node-label", m, T);
   const inset = leftInset(n.node, m);
-  const {
-    label: lines,
-    sub,
-    room,
-  } = nodeLines(n.node.kind, n.w, n.h, n.node.label, n.node.sublabel, m, T, inset);
+  const { label: lines, sub, room } = nodeLines(n.node, n, m, T, inset);
   const block = lines.length * nodeLh + sub.length * lineHeight("node-sublabel", m, T);
   const top = textTop(n.node.kind, rect, block);
   // A left mark takes a column, so the text centres in what is left.
   const cx = rect.x + rect.w / 2 + inset / 2;
   const at = alignedIn(n.node.labelAlign, cx - room / 2, room);
-  const texts = [placeLines("node-label", lines, at.x, top, at.align, m, T)];
+  const texts = [placeLines("node-label", lines, { ...at, top }, m, T)];
   if (sub.length > 0) {
-    texts.push(placeLines("node-sublabel", sub, at.x, top + lines.length * nodeLh, at.align, m, T));
+    texts.push(placeLines("node-sublabel", sub, { ...at, top: top + lines.length * nodeLh }, m, T));
   }
   return texts;
 }

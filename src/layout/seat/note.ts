@@ -235,7 +235,7 @@ function placeCard(s: Seating, x: Note, target: Target, at: Point): SceneNote {
     as: "callout",
     card: spot.card,
     link: { a: spot.link[0], b: spot.link[1] },
-    text: placeLines("note", lines, inCard.x, spot.card.y + NOTE.padY, inCard.align, s.m, s.T),
+    text: placeLines("note", lines, { ...inCard, top: spot.card.y + NOTE.padY }, s.m, s.T),
     ...(free === undefined ? { blocked: true as const } : {}),
   };
 }
@@ -291,7 +291,13 @@ function placeFootnotes(s: Seating, d: Diagram, keyed: Keyed[], out: Map<string,
     const first = Math.max(lh, 2 * r);
     const key = numberBadge(n, { x: room.list.x + r, y: y + first / 2 }, r, m, T);
     const top = y + (first - lh) / 2;
-    const text = placeLines("note", lines, room.list.x + 2 * r + NOTE.keyGap, top, "start", m, T);
+    const text = placeLines(
+      "note",
+      lines,
+      { x: room.list.x + 2 * r + NOTE.keyGap, top, align: "start" },
+      m,
+      T,
+    );
     const mark = markOn(s, k.on, n);
     out.set(k.on, { on: k.on, as: "footnote", number: n, ...(mark ? { mark } : {}), key, text });
     y += layerH + NOTE.keyGap;
@@ -332,6 +338,12 @@ export function numberBadge(n: number, at: Point, r: number, m: Measurer, T: Typ
   const { x, y } = at;
   const lines = m.wrap(String(n), T.note, NUMBER_WRAP);
   const lh = lineHeight("note", m, T);
-  const label: PlacedText = placeLines("note", lines, x, y - lh / 2, "middle", m, T);
+  const label: PlacedText = placeLines(
+    "note",
+    lines,
+    { x, top: y - lh / 2, align: "middle" },
+    m,
+    T,
+  );
   return { x, y, r, label };
 }

@@ -322,8 +322,7 @@ export function placeLegend(
     const label: PlacedText = placeLine(
       "legend",
       it.text,
-      rect.x + rect.w + FRAME.legendLabelGap,
-      mid - lh / 2,
+      { x: rect.x + rect.w + FRAME.legendLabelGap, top: mid - lh / 2 },
       m,
       T,
     );

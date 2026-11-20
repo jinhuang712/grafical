@@ -21,6 +21,14 @@ export function lineBox(role: TextRole, m: Measurer, ramp: TypeRamp = TYPE_RAMP)
 /** Where a line meets its anchor: its start, its middle or its end, as a share of its width. */
 const SHARE = { start: 0, middle: 0.5, end: 1 } as const;
 
+/** Where stacked lines are placed. */
+export interface LinesAt {
+  x: number;
+  top: number;
+  /** The part of each line that meets `x`. A number is the fraction of the line there. */
+  align: "start" | "middle" | "end" | number;
+}
+
 /**
  * Lines stacked from `top`, each taking one line height, and each starting at `x`,
  * centred on it or ending at it. The bbox is the union of the lines' ink boxes.
@@ -28,13 +36,11 @@ const SHARE = { start: 0, middle: 0.5, end: 1 } as const;
 export function placeLines(
   role: TextRole,
   lines: Line[],
-  x: number,
-  top: number,
-  /** A number is the fraction of each line that meets `x`. */
-  align: "start" | "middle" | "end" | number,
+  at: LinesAt,
   m: Measurer,
   ramp: TypeRamp = TYPE_RAMP,
 ): PlacedText {
+  const { x, top, align } = at;
   const share = typeof align === "number" ? align : SHARE[align];
   const style = ramp[role];
   const mt = m.metrics(style);
@@ -80,11 +86,11 @@ export function alignedIn(
 export function placeLine(
   role: TextRole,
   text: string,
-  x: number,
-  top: number,
+  at: { x: number; top: number },
   m: Measurer,
   ramp: TypeRamp = TYPE_RAMP,
 ): PlacedText {
+  const { x, top } = at;
   const style = ramp[role];
   const mt = m.metrics(style);
   const line = m.measure(text, style);

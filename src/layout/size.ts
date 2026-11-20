@@ -13,7 +13,7 @@ import {
   markStyle,
   markText,
 } from "../model/objects/mark.ts";
-import type { DiagramNode, NodeKind } from "../model/objects/node.ts";
+import type { DiagramNode } from "../model/objects/node.ts";
 import type { SizeStep } from "../model/objects/style.ts";
 import type { Rect, SceneMark } from "../scene.ts";
 import type { Line, Measurer } from "../text/types.ts";
@@ -84,16 +84,15 @@ const FIT_SLACK = 1e-6;
 
 /** A node's label and sublabel, wrapped to the room its shape gives its text (specs/decisions, "Every layered diagram type"). */
 export function nodeLines(
-  kind: NodeKind,
-  w: number,
-  h: number,
-  label: string,
-  sublabel: string | undefined,
+  node: Pick<DiagramNode, "kind" | "label" | "sublabel">,
+  box: { w: number; h: number },
   m: Measurer,
   T: TypeRamp,
   /** Width the text gives up on the left, for a left mark (specs/decisions, "Marks of any kind"). */
   inset = 0,
 ): { label: Line[]; sub: Line[]; room: number } {
+  const { kind, label, sublabel } = node;
+  const { w, h } = box;
   const wrap = (room: number) => ({
     label: m.wrap(label, T["node-label"], room),
     sub:
@@ -126,16 +125,7 @@ export function fits(
   // A dot draws no text, so any label fits it.
   if (isDot(node.kind)) return true;
   const box = nodeBox(node.kind, step);
-  const { label, sub, room } = nodeLines(
-    node.kind,
-    box.w,
-    box.h,
-    node.label,
-    node.sublabel,
-    m,
-    T,
-    leftInset(node, m),
-  );
+  const { label, sub, room } = nodeLines(node, box, m, T, leftInset(node, m));
   if (label.length > FRAME.labelLines || sub.length > FRAME.sublabelLines) return false;
   if ([...label, ...sub].some((l) => l.width > room + FIT_SLACK)) return false;
   const block =
