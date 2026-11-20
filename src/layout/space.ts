@@ -6,8 +6,8 @@
 import type { Diagram } from "../model/objects/diagram.ts";
 import type { Look } from "../model/objects/style.ts";
 import { typeOf } from "../model/objects/type.ts";
-import { GUTTER_STEPS, TRACK_PITCH } from "../theme/geometry.ts";
-import { stylesOf, themeOf } from "../theme/themes.ts";
+import { GUTTER_STEPS, TRACK_PITCH } from "../style/geometry.ts";
+import { stylesOf, themeOf } from "../style/themes.ts";
 
 export interface Margin {
   top: number;

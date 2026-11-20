@@ -11,7 +11,7 @@ import {
   toSegment,
 } from "../../core/geometry.ts";
 import type { PlacedText, SceneBadge, SceneEdge } from "../../scene/index.ts";
-import { ROUTE, STEP } from "../../theme/geometry.ts";
+import { ROUTE, STEP } from "../../style/geometry.ts";
 import { alongRun } from "../edge-label.ts";
 import { overlaps, segmentHits } from "../rects.ts";
 import { arrowheads, EPS, type Heads, type Inside, span, walk } from "./ride.ts";

@@ -11,8 +11,8 @@ import type {
   SceneLane,
   SceneLayer,
 } from "../../scene/index.ts";
+import { BAND, GROUP, LANE } from "../../style/geometry.ts";
 import type { Line } from "../../text/types.ts";
-import { BAND, GROUP, LANE } from "../../theme/geometry.ts";
 import { atSide, outsideOf } from "../place.ts";
 import { overlaps } from "../rects.ts";
 import { assemble } from "../route/index.ts";

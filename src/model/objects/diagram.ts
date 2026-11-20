@@ -3,7 +3,7 @@
 
 import { z } from "zod";
 import type { OpError } from "../../core/errors.ts";
-import { STYLESHEET_SUFFIX, stylesheetProblem, THEMES } from "../../theme/themes.ts";
+import { STYLESHEET_SUFFIX, stylesheetProblem, THEMES } from "../../style/themes.ts";
 import {
   attribute,
   attributeFields,

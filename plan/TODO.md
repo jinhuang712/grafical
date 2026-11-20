@@ -12,7 +12,7 @@
   - Only 28 import lines run against the order proposed below: the model to the layout 2 · the model to the looks 11 · the root of `src` to the folders 15.
   - Three knots hold the ring:
     - The root of `src`: `src/index.ts` exports from `check` · `layout` · `render` · `model` · `text`, while 71 files import `scene.ts`, 60 import `errors.ts`, 16 import `geometry.ts` and 5 import `records.ts`, counted on 2026-11-20.
-      - `src/scene.ts` takes six types from `src/model/objects/` and one from `src/layout/steer.ts`, so the scene cannot move under the model as it stands.
+      - `src/scene/index.ts` takes six types from `src/model/objects/` and one from `src/layout/steer.ts`, so the scene cannot move under the model as it stands.
     - The model with the looks: 9 files of `src/model` import from `src/theme`, and 7 files of `src/theme` import from `src/model`.
       - The model takes the weights from `theme/paint.ts`: `WEIGHT_MIN` · `WEIGHT_MAX` · `WEIGHT_LEVEL` · `edgeWidth`.
       - It takes the names of the stylesheets and their checks from `theme/themes.ts`: `THEMES` · `themeOf` · `stylesOf` · `stylesheetProblem` · `STYLESHEET_SUFFIX`.
@@ -38,7 +38,7 @@
     - The owner found it much more reasonable on 2026-11-20, and nothing of it is decided yet.
     - Six changes carry it, and all but the third only move code:
       - `core` takes `errors.ts` · `records.ts` · `geometry.ts` with `Point` and `Rect`, and the scene becomes a layer of its own under the layout.
-      - `src/theme/` splits three ways: its fixed sizes in `geometry.ts` go to the layout, the ranges and names the model checks against go to the model, and the rest is the look.
+      - `src/style/` splits three ways: its fixed sizes in `geometry.ts` go to the layout, the ranges and names the model checks against go to the model, and the rest is the look.
         - 43 files of the layout import `theme/geometry.ts`.
         - The name `look` for the rest is open, since I21: The code's names as on the command line holds the renames.
       - The three checks that ask whether a diagram can be placed are called by the engine, and the model checks what facts alone can say.

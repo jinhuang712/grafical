@@ -10,9 +10,9 @@ import type { DiagramNode } from "../../model/objects/node.ts";
 import type { Look } from "../../model/objects/style.ts";
 import type { DiagramText } from "../../model/objects/text.ts";
 import type { PlacedText, SceneText } from "../../scene/index.ts";
+import { TEXT } from "../../style/geometry.ts";
+import type { TypeRamp } from "../../style/themes.ts";
 import type { Line, Measurer } from "../../text/types.ts";
-import { TEXT } from "../../theme/geometry.ts";
-import type { TypeRamp } from "../../theme/themes.ts";
 import { lookOf } from "../space.ts";
 import { lineHeight, placeLines } from "../text.ts";
 

@@ -1,8 +1,8 @@
 import type { Scene, SceneGroup } from "../scene/index.ts";
+import type { Paint } from "../style/paint.ts";
+import { dashAttr, num, rectAttrs } from "../style/shapes/draw.ts";
 import { FONT_FAMILY } from "../text/faces.ts";
 import { TEXT_WEIGHT } from "../text/types.ts";
-import type { Paint } from "../theme/paint.ts";
-import { dashAttr, num, rectAttrs } from "../theme/shapes/draw.ts";
 import { texts } from "./draw.ts";
 
 /** A channel of a `#rrggbb` colour is two hex digits. */

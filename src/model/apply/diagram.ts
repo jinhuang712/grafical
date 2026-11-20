@@ -1,5 +1,5 @@
 import type { OpError } from "../../core/errors.ts";
-import { stylesheetProblem } from "../../theme/themes.ts";
+import { stylesheetProblem } from "../../style/themes.ts";
 import { RESET } from "../file/words.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import type { OpOf } from "../ops.ts";

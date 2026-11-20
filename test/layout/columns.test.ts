@@ -7,8 +7,8 @@ import { check } from "../../src/check/index.ts";
 import { layout } from "../../src/layout/index.ts";
 import { applyOps } from "../../src/model/apply/index.ts";
 import type { Diagram } from "../../src/model/index.ts";
+import { THEMES } from "../../src/style/themes.ts";
 import { createMeasurer } from "../../src/text/index.ts";
-import { THEMES } from "../../src/theme/themes.ts";
 import { edgeLooks } from "../fixtures/diagrams.ts";
 
 const m = await createMeasurer();

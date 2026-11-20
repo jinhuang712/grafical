@@ -5,7 +5,6 @@ import { layout } from "../../src/layout/index.ts";
 import { applyOps } from "../../src/model/apply/index.ts";
 import { type Diagram, readDiagram, writeDiagram } from "../../src/model/index.ts";
 import { renderSvg } from "../../src/render/index.ts";
-import { createMeasurer } from "../../src/text/index.ts";
 import {
   PAINT,
   parseStylesheet,
@@ -14,7 +13,8 @@ import {
   THEMES,
   type Theme,
   themeOf,
-} from "../../src/theme/themes.ts";
+} from "../../src/style/themes.ts";
+import { createMeasurer } from "../../src/text/index.ts";
 import { catalogSyncGrouped } from "../fixtures/diagrams.ts";
 
 const m = await createMeasurer();

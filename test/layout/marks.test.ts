@@ -7,8 +7,8 @@ import { defectBlock, kindsOf } from "../../src/cli/problems.ts";
 import { layout } from "../../src/layout/index.ts";
 import type { Diagram } from "../../src/model/objects/diagram.ts";
 import type { DiagramNode } from "../../src/model/objects/node.ts";
+import { MARK, MARK_STEP } from "../../src/style/geometry.ts";
 import { createMeasurer } from "../../src/text/index.ts";
-import { MARK, MARK_STEP } from "../../src/theme/geometry.ts";
 import { tiny } from "../fixtures/diagrams.ts";
 
 const m = await createMeasurer();

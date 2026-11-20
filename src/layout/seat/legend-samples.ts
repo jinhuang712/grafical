@@ -8,7 +8,7 @@ import type { NodeKind } from "../../model/objects/node.ts";
 import type { Look } from "../../model/objects/style.ts";
 import { drawnKind } from "../../model/objects/type.ts";
 import type { LegendSample } from "../../scene/index.ts";
-import { hasHead, type Paint } from "../../theme/paint.ts";
+import { hasHead, type Paint } from "../../style/paint.ts";
 import { markedLook } from "../space.ts";
 
 /** What a sample is drawn from: the diagram with its weights followed, the paint, and the look each type sets itself. */

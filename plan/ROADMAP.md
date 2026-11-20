@@ -813,7 +813,7 @@ Once the work of CP2: Drawing more is done, its code is made easy to keep and to
   - `bench diff` after each step changed 0 of 19 fixtures and 0 of 2,000 fuzz seeds.
   - The owner then chose a tree of the code with one file for each sort of object in each part, and each shape of a node in a file of its own.
   - Three files split into folders: the router into `route/` · the diff into `diff/` with a file for each sort of object · the column grid into `grid/`.
-  - Each shape of a node took a file in `src/theme/shapes/`.
+  - Each shape of a node took a file in `src/style/shapes/`.
   - `bench diff` over that series with 200 fuzz seeds changed 0 of 19 fixtures and 0 of 200 seeds.
   - The code then moved to that tree.
     - The model keeps one file for each sort in `objects/` · `apply/` · `diff/`.

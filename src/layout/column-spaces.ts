@@ -2,7 +2,7 @@
 // page"): the diagram's column gap, and the margins of nodes, layers, columns, lanes and groups.
 
 import type { Diagram } from "../model/objects/diagram.ts";
-import { BOX } from "../theme/geometry.ts";
+import { BOX } from "../style/geometry.ts";
 import type { PLayer, PNode } from "./place.ts";
 import {
   layerSides,

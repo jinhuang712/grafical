@@ -4,7 +4,7 @@
 import type { Diagram } from "../model/objects/diagram.ts";
 import type { Edge } from "../model/objects/edge.ts";
 import { type Wall, wallRun, wallSplit } from "../model/objects/wall.ts";
-import { GROUP, LANE, ROUTE, STEP, WALL } from "../theme/geometry.ts";
+import { GROUP, LANE, ROUTE, STEP, WALL } from "../style/geometry.ts";
 import type { Spaces } from "./column-spaces.ts";
 import type { Grid } from "./grid/index.ts";
 import type { GroupTree } from "./group-tree.ts";

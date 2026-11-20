@@ -7,8 +7,8 @@ import type { Rect } from "../../src/core/geometry.ts";
 import { layout } from "../../src/layout/index.ts";
 import { renderSvg } from "../../src/render/svg.ts";
 import type { Scene } from "../../src/scene/index.ts";
-import { TEXT } from "../../src/theme/geometry.ts";
-import { PAINT } from "../../src/theme/themes.ts";
+import { TEXT } from "../../src/style/geometry.ts";
+import { PAINT } from "../../src/style/themes.ts";
 import { base, clear, m, ok, only, overlap, text } from "./texts.shared.ts";
 
 describe("a text in a cell", () => {

@@ -3,7 +3,7 @@
 
 import type { Point, Rect } from "../../core/geometry.ts";
 import type { SceneGroup } from "../../scene/index.ts";
-import { NOTE } from "../../theme/geometry.ts";
+import { NOTE } from "../../style/geometry.ts";
 
 /** A straight part of an edge, from one point to the next. */
 export type Seg = [Point, Point];

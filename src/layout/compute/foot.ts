@@ -1,6 +1,6 @@
 import type { Rect } from "../../core/geometry.ts";
 import type { PlacedText, SceneLegendItem } from "../../scene/index.ts";
-import { FRAME, TEXT } from "../../theme/geometry.ts";
+import { FRAME, TEXT } from "../../style/geometry.ts";
 import { footnotesHeight } from "../seat/note.ts";
 import { measureText, seatText, type TextBox } from "../seat/text.ts";
 import { ceil4 } from "../snap.ts";

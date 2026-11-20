@@ -2,7 +2,7 @@
 
 import type { Rect } from "../core/geometry.ts";
 import type { Scene, SceneBand } from "../scene/index.ts";
-import type { Paint } from "../theme/paint.ts";
+import type { Paint } from "../style/paint.ts";
 import { groupFill } from "./group.ts";
 
 /** The fill of what lies behind a point: the innermost group, band or lane it sits in, or the page. */

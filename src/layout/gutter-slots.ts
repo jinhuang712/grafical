@@ -1,7 +1,7 @@
 // The slots a label of a gutter's run may take (gutter.ts), best first, and what each slot costs: whether an edge
 // crosses it from top to bottom, and the order of runs it fixes.
 
-import { ROUTE, STEP } from "../theme/geometry.ts";
+import { ROUTE, STEP } from "../style/geometry.ts";
 import { BESIDE_GAP, badgeBox, EPS, inside, ON_CLEAR, onRun } from "./gutter-boxes.ts";
 import { type FixedOrder, pairCost } from "./gutter-order.ts";
 import type { LabelForm, Visit, VisitLabel } from "./route/index.ts";

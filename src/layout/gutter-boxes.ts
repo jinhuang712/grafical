@@ -1,6 +1,6 @@
 // The boxes one gutter's labels and step badges take (gutter.ts), in row px: row t lies at t * pitch.
 
-import { ROUTE, STEP } from "../theme/geometry.ts";
+import { ROUTE, STEP } from "../style/geometry.ts";
 import type { Visit, VisitLabel } from "./route/index.ts";
 
 /** Below this, two positions count as one. */

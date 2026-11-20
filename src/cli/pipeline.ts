@@ -12,8 +12,6 @@ import { readDiagram, writeDiagram } from "../model/io.ts";
 import type { Diagram } from "../model/objects/diagram.ts";
 import type { Op } from "../model/ops.ts";
 import type { Scene } from "../scene/index.ts";
-import { createMeasurer } from "../text/index.ts";
-import type { Measurer } from "../text/types.ts";
 import {
   parseStylesheet,
   provideStylesheet,
@@ -21,7 +19,9 @@ import {
   stylesheetRefs,
   unknownStyles,
   unknownWeights,
-} from "../theme/themes.ts";
+} from "../style/themes.ts";
+import { createMeasurer } from "../text/index.ts";
+import type { Measurer } from "../text/types.ts";
 import { type Answer, changesOf, warningMoves } from "./answer.ts";
 import { inFile, WEIGHTS } from "./in-file.ts";
 import { bindMarkOps, loadMarks, settingSlots } from "./marks.ts";

@@ -1,8 +1,8 @@
 import type { Scene, SceneLegendItem } from "../scene/index.ts";
-import { FRAME } from "../theme/geometry.ts";
-import { type Paint, strokeLook } from "../theme/paint.ts";
-import { dashAttr, num, rectAttrs } from "../theme/shapes/draw.ts";
-import { shapeOf } from "../theme/shapes/index.ts";
+import { FRAME } from "../style/geometry.ts";
+import { type Paint, strokeLook } from "../style/paint.ts";
+import { dashAttr, num, rectAttrs } from "../style/shapes/draw.ts";
+import { shapeOf } from "../style/shapes/index.ts";
 import { texts } from "./draw.ts";
 import { arrowHead } from "./edge.ts";
 import { markShape } from "./mark.ts";

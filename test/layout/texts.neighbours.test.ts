@@ -8,7 +8,7 @@ import { layout, layoutFramed } from "../../src/layout/index.ts";
 import { applyOps } from "../../src/model/apply/index.ts";
 import { renderSvg } from "../../src/render/svg.ts";
 import type { Scene } from "../../src/scene/index.ts";
-import { THEMES } from "../../src/theme/themes.ts";
+import { THEMES } from "../../src/style/themes.ts";
 import { catalogSync, catalogSyncGrouped, nested } from "../fixtures/diagrams.ts";
 import { d10 } from "./stability.ts";
 import { base, m, ok, only, overlap, text } from "./texts.shared.ts";

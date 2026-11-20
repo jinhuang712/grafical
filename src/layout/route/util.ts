@@ -1,4 +1,4 @@
-import { ROUTE } from "../../theme/geometry.ts";
+import { ROUTE } from "../../style/geometry.ts";
 import { GRID } from "./types.ts";
 
 /** Orders two strings by their code units, the same on every machine and in every locale. */

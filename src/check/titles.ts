@@ -6,8 +6,8 @@ import { layout } from "../layout/index.ts";
 import type { Diagram } from "../model/objects/diagram.ts";
 import { GROUP_TITLES, type GroupTitle } from "../model/objects/label.ts";
 import type { Scene } from "../scene/index.ts";
+import { GROUP, HEADING } from "../style/geometry.ts";
 import type { Measurer } from "../text/types.ts";
-import { GROUP, HEADING } from "../theme/geometry.ts";
 import type { Found } from "./found.ts";
 
 /** The edges that pass a group's label or its sublabel nearer than the engine keeps its own edges, by id. */

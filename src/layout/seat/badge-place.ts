@@ -3,7 +3,7 @@
 
 import type { Point, Rect } from "../../core/geometry.ts";
 import { toSegment } from "../../core/geometry.ts";
-import { ROUTE, STEP } from "../../theme/geometry.ts";
+import { ROUTE, STEP } from "../../style/geometry.ts";
 import { arrowheads, EPS, type Heads, type Inside, span, walk } from "./ride.ts";
 
 /** Where a badge and its label's text go. */

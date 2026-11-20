@@ -8,8 +8,8 @@ import { layout } from "../../src/layout/index.ts";
 import { readDiagram } from "../../src/model/index.ts";
 import type { Diagram } from "../../src/model/objects/diagram.ts";
 import type { SceneBadge, SceneEdge } from "../../src/scene/index.ts";
+import { STEP } from "../../src/style/geometry.ts";
 import { createMeasurer } from "../../src/text/index.ts";
-import { STEP } from "../../src/theme/geometry.ts";
 import {
   catalogSync,
   catalogSyncGrouped,

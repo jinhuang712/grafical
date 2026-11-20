@@ -1,9 +1,9 @@
 import type { Point, Rect } from "../../core/geometry.ts";
 import type { DiagramText } from "../../model/objects/text.ts";
 import type { PlacedText, SceneLegendItem } from "../../scene/index.ts";
+import { FRAME, TEXT } from "../../style/geometry.ts";
+import type { TypeRamp } from "../../style/themes.ts";
 import type { Line } from "../../text/types.ts";
-import { FRAME, TEXT } from "../../theme/geometry.ts";
-import type { TypeRamp } from "../../theme/themes.ts";
 import { outsideOf } from "../place.ts";
 import {
   type LegendGrid,

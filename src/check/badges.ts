@@ -4,8 +4,8 @@
 import { segmentsOf, toBorder, toRect, toSegment } from "../core/geometry.ts";
 import { arrowheads } from "../layout/seat/ride.ts";
 import type { Scene } from "../scene/index.ts";
-import { hasHead, strokeLook } from "../theme/paint.ts";
-import { PAINT } from "../theme/themes.ts";
+import { hasHead, strokeLook } from "../style/paint.ts";
+import { PAINT } from "../style/themes.ts";
 import { type Badged, type BadgeRoom, badgeTexts, otherLines, regionFrames } from "./boxes.ts";
 import type { Found } from "./found.ts";
 

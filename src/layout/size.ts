@@ -17,10 +17,10 @@ import {
 import type { DiagramNode } from "../model/objects/node.ts";
 import type { SizeStep } from "../model/objects/style.ts";
 import type { SceneMark } from "../scene/index.ts";
+import { FRAME, MARK, MARK_STEP, markTextSize } from "../style/geometry.ts";
+import { isDot, lineRoom, nodeBox, shapeOf } from "../style/shapes/index.ts";
+import { TYPE_RAMP, type TypeRamp, themeOf } from "../style/themes.ts";
 import type { Line, Measurer } from "../text/types.ts";
-import { FRAME, MARK, MARK_STEP, markTextSize } from "../theme/geometry.ts";
-import { isDot, lineRoom, nodeBox, shapeOf } from "../theme/shapes/index.ts";
-import { TYPE_RAMP, type TypeRamp, themeOf } from "../theme/themes.ts";
 import { ceil4, ceil8 } from "./snap.ts";
 import { markedLook } from "./space.ts";
 import { lineHeight } from "./text.ts";

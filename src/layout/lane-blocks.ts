@@ -4,7 +4,7 @@
 import { columnRanks } from "../model/objects/column.ts";
 import type { Diagram } from "../model/objects/diagram.ts";
 import { laneRanks, laneRun } from "../model/objects/lane.ts";
-import { LANE } from "../theme/geometry.ts";
+import { LANE } from "../style/geometry.ts";
 import type { PLane, PlaceText, PNode } from "./place.ts";
 import type { SideSlot } from "./side.ts";
 import { regionMargins } from "./space.ts";

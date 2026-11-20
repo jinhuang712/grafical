@@ -8,9 +8,9 @@ import { layout } from "../../src/layout/index.ts";
 import { diffDiagrams } from "../../src/model/diff/index.ts";
 import { type Diagram, parseOp, readDiagram } from "../../src/model/index.ts";
 import { writeGrafical } from "../../src/model/io.ts";
+import { BOX } from "../../src/style/geometry.ts";
+import { DIAMOND } from "../../src/style/shapes/diamond.ts";
 import { createMeasurer } from "../../src/text/index.ts";
-import { BOX } from "../../src/theme/geometry.ts";
-import { DIAMOND } from "../../src/theme/shapes/diamond.ts";
 import { expectDiffsReplay, go, refused } from "../fixtures/apply.ts";
 
 const m = await createMeasurer();

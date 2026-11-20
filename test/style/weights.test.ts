@@ -5,15 +5,15 @@ import { applyOps } from "../../src/model/apply/index.ts";
 import { diffDiagrams } from "../../src/model/diff/index.ts";
 import { type Diagram, parseOp, readDiagram, writeDiagram } from "../../src/model/index.ts";
 import { renderSvg } from "../../src/render/index.ts";
-import { createMeasurer } from "../../src/text/index.ts";
-import { edgeWidth, strokeLook } from "../../src/theme/paint.ts";
+import { edgeWidth, strokeLook } from "../../src/style/paint.ts";
 import {
   PAINT,
   parseStylesheet,
   provideStylesheet,
   type Theme,
   unknownWeights,
-} from "../../src/theme/themes.ts";
+} from "../../src/style/themes.ts";
+import { createMeasurer } from "../../src/text/index.ts";
 import { fail, ok } from "../fixtures/apply.ts";
 import { catalogSyncGrouped as fx } from "../fixtures/diagrams.ts";
 

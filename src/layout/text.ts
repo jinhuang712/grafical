@@ -5,9 +5,9 @@
 import type { Rect } from "../core/geometry.ts";
 import type { LabelAlign } from "../model/objects/label.ts";
 import type { PlacedText } from "../scene/index.ts";
+import type { TextRole } from "../style/themes.ts";
+import { TYPE_RAMP, type TypeRamp } from "../style/themes.ts";
 import type { Line, Measurer } from "../text/types.ts";
-import type { TextRole } from "../theme/themes.ts";
-import { TYPE_RAMP, type TypeRamp } from "../theme/themes.ts";
 
 /** The height one line of a role takes in a stack of lines. */
 export function lineHeight(role: TextRole, m: Measurer, ramp: TypeRamp = TYPE_RAMP): number {

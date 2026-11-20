@@ -7,8 +7,8 @@ import { check } from "../../src/check/index.ts";
 import type { Rect } from "../../src/core/geometry.ts";
 import { layout } from "../../src/layout/index.ts";
 import type { Op } from "../../src/model/index.ts";
+import { WALL } from "../../src/style/geometry.ts";
 import { createMeasurer } from "../../src/text/index.ts";
-import { WALL } from "../../src/theme/geometry.ts";
 import { ok } from "../fixtures/apply.ts";
 import { catalogSyncGrouped as fx } from "../fixtures/diagrams.ts";
 

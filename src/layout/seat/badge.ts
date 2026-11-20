@@ -7,7 +7,7 @@
 
 import type { Point, Rect } from "../../core/geometry.ts";
 import type { SceneBadge, SceneEdge } from "../../scene/index.ts";
-import { STEP } from "../../theme/geometry.ts";
+import { STEP } from "../../style/geometry.ts";
 import {
   besideAt,
   intoContainer,

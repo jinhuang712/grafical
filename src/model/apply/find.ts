@@ -2,7 +2,7 @@
 // the operations reads these, so they sit below all of them and import none.
 
 import type { OpError } from "../../core/errors.ts";
-import { stylesOf } from "../../theme/themes.ts";
+import { stylesOf } from "../../style/themes.ts";
 import { closest } from "../file/suggest.ts";
 import { likelyType } from "../issues.ts";
 import type { Diagram } from "../objects/diagram.ts";

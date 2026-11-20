@@ -3,7 +3,7 @@
 
 import { z } from "zod";
 import type { OpError } from "../../core/errors.ts";
-import { WEIGHT_LEVEL, WEIGHT_MAX, WEIGHT_MIN } from "../../theme/paint.ts";
+import { WEIGHT_LEVEL, WEIGHT_MAX, WEIGHT_MIN } from "../../style/paint.ts";
 import {
   attribute,
   attributeFields,

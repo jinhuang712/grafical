@@ -13,9 +13,9 @@ import {
   markText,
 } from "../model/objects/mark.ts";
 import type { SceneMark } from "../scene/index.ts";
+import { markRadius, markTextSize } from "../style/geometry.ts";
+import { num } from "../style/shapes/draw.ts";
 import { FONT_FAMILY } from "../text/faces.ts";
-import { markRadius, markTextSize } from "../theme/geometry.ts";
-import { num } from "../theme/shapes/draw.ts";
 import { escapeXml } from "./draw.ts";
 
 /** A mark and the rect it is drawn in: on a node, or in the legend (specs/decisions, "Marks of any kind", "The legend says only what the agent named"). */

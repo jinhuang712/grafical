@@ -9,9 +9,9 @@ import type { Mark, MarkSlot } from "../model/objects/mark.ts";
 import type { NodeKind } from "../model/objects/node.ts";
 import type { Look } from "../model/objects/style.ts";
 import type { TextPlace } from "../model/objects/text.ts";
+import type { Paint } from "../style/paint.ts";
+import type { TextRole } from "../style/themes.ts";
 import type { FontFace } from "../text/types.ts";
-import type { Paint } from "../theme/paint.ts";
-import type { TextRole } from "../theme/themes.ts";
 
 /** A fact stated to steer an edge that could not hold, by what stood in its way. */
 export type SteerCode =

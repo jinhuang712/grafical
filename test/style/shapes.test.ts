@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DIAMOND } from "../../src/theme/shapes/diamond.ts";
+import { DIAMOND } from "../../src/style/shapes/diamond.ts";
 import {
   isDot,
   lineRoom,
@@ -8,7 +8,7 @@ import {
   portInset,
   portReach,
   textInside,
-} from "../../src/theme/shapes/index.ts";
+} from "../../src/style/shapes/index.ts";
 
 describe('node shapes (specs/decisions, "Every layered diagram type")', () => {
   const r = { x: 0, y: 0, w: 184, h: 80 };

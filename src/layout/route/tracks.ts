@@ -1,4 +1,4 @@
-import { ROUTE } from "../../theme/geometry.ts";
+import { ROUTE } from "../../style/geometry.ts";
 import { evenly, onGrid } from "./arrange.ts";
 import { margins } from "./choose.ts";
 import { gapKey, trunkKey } from "./keys.ts";

@@ -1,6 +1,6 @@
 import type { Scene, SceneBadge } from "../scene/index.ts";
-import type { Paint } from "../theme/paint.ts";
-import { num, rectAttrs } from "../theme/shapes/draw.ts";
+import type { Paint } from "../style/paint.ts";
+import { num, rectAttrs } from "../style/shapes/draw.ts";
 import { texts } from "./draw.ts";
 
 /**

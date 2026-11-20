@@ -15,9 +15,9 @@ import type {
   SceneNode,
   SceneNote,
 } from "../../scene/index.ts";
+import { NOTE } from "../../style/geometry.ts";
+import type { TypeRamp } from "../../style/themes.ts";
 import type { Line, Measurer } from "../../text/types.ts";
-import { NOTE } from "../../theme/geometry.ts";
-import type { TypeRamp } from "../../theme/themes.ts";
 import { alignedIn, lineHeight, placeLines } from "../text.ts";
 import {
   besideBox,

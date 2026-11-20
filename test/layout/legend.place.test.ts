@@ -16,7 +16,7 @@ import {
 import { writeGrafical } from "../../src/model/io.ts";
 import { renderSvg } from "../../src/render/svg.ts";
 import type { Scene } from "../../src/scene/index.ts";
-import { PAINT } from "../../src/theme/themes.ts";
+import { PAINT } from "../../src/style/themes.ts";
 import { base, m, named, ok, rows } from "./legend.shared.ts";
 
 describe("beside the title", () => {

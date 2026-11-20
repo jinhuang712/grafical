@@ -1,5 +1,5 @@
 import type { ErrorCode, Facts, OpError } from "../../core/errors.ts";
-import { shapeOf } from "../../theme/shapes/index.ts";
+import { shapeOf } from "../../style/shapes/index.ts";
 import { closest } from "../file/suggest.ts";
 import { RESET } from "../file/words.ts";
 import {

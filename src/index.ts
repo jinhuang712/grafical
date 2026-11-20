@@ -7,6 +7,6 @@ export { layout } from "./layout/index.ts";
 export * from "./model/objects/index.ts";
 export { renderPng, renderSvg } from "./render/index.ts";
 export type * from "./scene/index.ts";
+export type { TextRole } from "./style/themes.ts";
 export { createMeasurer, createStubMeasurer } from "./text/index.ts";
 export type * from "./text/types.ts";
-export type { TextRole } from "./theme/themes.ts";

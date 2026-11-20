@@ -1,6 +1,6 @@
 import type { SceneText } from "../../scene/index.ts";
-import { BAND, FRAME, GROUP, HEADING, LANE, TEXT, WALL } from "../../theme/geometry.ts";
-import { shapeOf } from "../../theme/shapes/index.ts";
+import { BAND, FRAME, GROUP, HEADING, LANE, TEXT, WALL } from "../../style/geometry.ts";
+import { shapeOf } from "../../style/shapes/index.ts";
 import { outsideOf, type PGroup } from "../place.ts";
 import { seatText, type TextBox } from "../seat/text.ts";
 import { ceil4 } from "../snap.ts";

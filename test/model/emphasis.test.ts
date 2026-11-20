@@ -5,8 +5,8 @@ import { describe, expect, it } from "vitest";
 import { layout } from "../../src/layout/index.ts";
 import { applyOps } from "../../src/model/apply/index.ts";
 import { type Diagram, type Op, readDiagram } from "../../src/model/index.ts";
+import { THEMES } from "../../src/style/themes.ts";
 import { createMeasurer } from "../../src/text/index.ts";
-import { THEMES } from "../../src/theme/themes.ts";
 
 const m = await createMeasurer();
 

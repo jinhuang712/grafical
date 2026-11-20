@@ -2,7 +2,7 @@
 
 import type { z } from "zod";
 import type { Facts, OpError } from "../core/errors.ts";
-import { WEIGHT_MAX, WEIGHT_MIN } from "../theme/paint.ts";
+import { WEIGHT_MAX, WEIGHT_MIN } from "../style/paint.ts";
 import { ID_NODE, ID_SUFFIX, STEP_NUMBER, WEIGHT } from "./file/fields.ts";
 import { closest, editDistance } from "./file/suggest.ts";
 import { STEP_NUMBER_MAX } from "./objects/edge.ts";

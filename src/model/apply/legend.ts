@@ -1,6 +1,6 @@
 import type { OpError } from "../../core/errors.ts";
-import { edgeWidth, WEIGHT_MAX, WEIGHT_MIN } from "../../theme/paint.ts";
-import { themeOf } from "../../theme/themes.ts";
+import { edgeWidth, WEIGHT_MAX, WEIGHT_MIN } from "../../style/paint.ts";
+import { themeOf } from "../../style/themes.ts";
 import { closest } from "../file/suggest.ts";
 import { numberOf } from "../file/words.ts";
 import type { Diagram } from "../objects/diagram.ts";

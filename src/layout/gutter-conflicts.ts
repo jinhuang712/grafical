@@ -1,7 +1,7 @@
 // Exact conflicts between the edges, labels and step badges of one gutter (gutter.ts), in row px, for a run on a
 // given row: what makes a row unclear for a run.
 
-import { ROUTE, STEP } from "../theme/geometry.ts";
+import { ROUTE, STEP } from "../style/geometry.ts";
 import { type Box, badgeBox, EPS, inside, labelBox, spanAt } from "./gutter-boxes.ts";
 import { NEAR } from "./gutter-order.ts";
 import type { Visit } from "./route/index.ts";

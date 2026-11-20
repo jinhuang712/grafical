@@ -10,7 +10,7 @@
 import type { Diagram } from "../model/objects/diagram.ts";
 import type { GroupTitle } from "../model/objects/label.ts";
 import type { DiagramNode } from "../model/objects/node.ts";
-import { BOX, GROUP } from "../theme/geometry.ts";
+import { BOX, GROUP } from "../style/geometry.ts";
 import type { AlignmentProblem } from "./align.ts";
 import { type Across, columnXs, type TitleRoom } from "./column-room.ts";
 import { spacesOf } from "./column-spaces.ts";

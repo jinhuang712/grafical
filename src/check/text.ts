@@ -7,10 +7,10 @@ import type { Diagram } from "../model/objects/diagram.ts";
 import { entryId, legendOf } from "../model/objects/legend.ts";
 import { isEmoji, MARK_SLOTS, markText } from "../model/objects/mark.ts";
 import type { PlacedText, Scene } from "../scene/index.ts";
+import { NOTE } from "../style/geometry.ts";
+import { textInside } from "../style/shapes/index.ts";
+import { themeOf } from "../style/themes.ts";
 import type { Measurer } from "../text/types.ts";
-import { NOTE } from "../theme/geometry.ts";
-import { textInside } from "../theme/shapes/index.ts";
-import { themeOf } from "../theme/themes.ts";
 import type { Found } from "./found.ts";
 
 export const MAX_LABEL_LINES = 2;

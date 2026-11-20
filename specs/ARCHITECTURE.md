@@ -82,7 +82,7 @@ Folder: `src/text/`.
 
 Reads the built-in stylesheets and a diagram's own stylesheet into the look, and holds the fixed sizes and the outline of each type of node. How it works is in [the theme](theme.md).
 
-Folder: `src/theme/`.
+Folder: `src/style/`.
 
 ## The checker
 

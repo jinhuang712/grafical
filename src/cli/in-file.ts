@@ -6,8 +6,8 @@ import type { Defect, Facts, OpError } from "../core/errors.ts";
 import { layout } from "../layout/index.ts";
 import { applyOps } from "../model/apply/index.ts";
 import type { Diagram } from "../model/objects/diagram.ts";
+import { unknownWeights } from "../style/themes.ts";
 import type { Measurer } from "../text/types.ts";
-import { unknownWeights } from "../theme/themes.ts";
 
 /**
  * The facts that name what a problem is about, which its block prints: two problems are the same only when these

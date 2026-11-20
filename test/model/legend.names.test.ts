@@ -10,7 +10,7 @@ import {
   validateDiagram,
   writeDiagram,
 } from "../../src/model/index.ts";
-import { unknownStyles } from "../../src/theme/themes.ts";
+import { unknownStyles } from "../../src/style/themes.ts";
 import { fail, ok } from "../fixtures/apply.ts";
 import { catalogSyncGrouped as fx } from "../fixtures/diagrams.ts";
 import { addresses, reread } from "./legend.shared.ts";

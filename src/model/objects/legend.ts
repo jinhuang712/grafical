@@ -3,7 +3,7 @@
 
 import { z } from "zod";
 import type { Facts, OpError } from "../../core/errors.ts";
-import { WEIGHT_LEVEL, WEIGHT_MAX, WEIGHT_MIN } from "../../theme/paint.ts";
+import { WEIGHT_LEVEL, WEIGHT_MAX, WEIGHT_MIN } from "../../style/paint.ts";
 import { nodeId, text } from "../file/fields.ts";
 import { bad, type Read } from "../file/read.ts";
 import { closest } from "../file/suggest.ts";

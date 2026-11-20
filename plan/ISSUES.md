@@ -475,7 +475,7 @@ Issues
 ## I61: A heavy arrowhead hardly larger than a thick one
 
 - type: fix
-- why: `ARROW_MAX` in `src/theme/paint.ts` stops an arrowhead at 12 px long, so every edge from about 3.1 px to 8 px wide takes the same head of 12 by 11.
+- why: `ARROW_MAX` in `src/style/paint.ts` stops an arrowhead at 12 px long, so every edge from about 3.1 px to 8 px wide takes the same head of 12 by 11.
   - Since the larger arrowheads of 2026-11-12 a thick edge's head is 11 by 10, so a heavy edge of 4 px gets 1 px more.
   - Related: decision 026 "Edge weights".
 - found: making the default arrowheads larger, 2026-11-12

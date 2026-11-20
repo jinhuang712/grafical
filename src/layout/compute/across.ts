@@ -1,4 +1,4 @@
-import { BAND, GROUP, LANE } from "../../theme/geometry.ts";
+import { BAND, GROUP, LANE } from "../../style/geometry.ts";
 import { type PGroup, type PNode, reach } from "../place.ts";
 import { ceil4 } from "../snap.ts";
 import {

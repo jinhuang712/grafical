@@ -1,7 +1,7 @@
 // How tall a gutter is for the tracks it holds (specs/decisions, "Styles set spacing as CSS does, and a later style
 // wins"). Pure.
 
-import { ROUTE } from "../theme/geometry.ts";
+import { ROUTE } from "../style/geometry.ts";
 import { GRID } from "./snap.ts";
 import type { Spacing } from "./space.ts";
 
