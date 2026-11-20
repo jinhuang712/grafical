@@ -24,10 +24,9 @@
 
 ### [P1][DISCUSSION] What the structure of 2026-11-20 leaves open
 
-- description: Decision 148 "Objects say what a diagram is, the layout says where things go, and each thing has one home" sets the structure of the code, and five points of it are not settled.
+- description: Decision 148 "Objects say what a diagram is, the layout says where things go, and each thing has one home" sets the structure of the code, and four points of it are not settled.
   - Where a wall lies among the families of `src/objects/`, since GLOSSARY counts no wall among the regions.
     - Proposed: with the regions, as the space between two of them.
-  - The names the owner has not confirmed: the families `edges` · `texts` · `looks`, and `geometry` for what the layout of every type of diagram shares.
   - How far setting and comparing an attribute come from its declaration, since decision 139 found a table of what a command does no shorter than the code.
     - Proposed: the regular part only, and what one attribute does alone stays in its entry.
   - Which list holds where two of today's lists of sorts disagree, such as whether a text of a cell is solid for a rounded corner.
