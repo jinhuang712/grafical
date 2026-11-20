@@ -1,9 +1,9 @@
 // Shorthand for writing fixture diagrams. Fixtures use fictional systems only.
 
-import type { Diagram } from "../../src/model/objects/diagram.ts";
-import type { Edge, EdgeKind } from "../../src/model/objects/edge.ts";
-import type { DiagramNode, NodeKind } from "../../src/model/objects/node.ts";
-import type { SizeStep } from "../../src/model/objects/style.ts";
+import type { Diagram } from "../../src/objects/diagram.ts";
+import type { Edge, EdgeKind } from "../../src/objects/edge.ts";
+import type { DiagramNode, NodeKind } from "../../src/objects/node.ts";
+import type { SizeStep } from "../../src/objects/style.ts";
 
 /** An edge with the id `<from>-<to>`, as the fixtures name their edges. */
 export function e(from: string, to: string, kind: EdgeKind, label?: string): Edge {

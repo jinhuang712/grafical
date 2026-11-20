@@ -1,7 +1,7 @@
 // What the tests of one subject share, split from one long file.
 
 import { layout } from "../../src/layout/index.ts";
-import type { Diagram } from "../../src/model/index.ts";
+import type { Diagram } from "../../src/objects/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { go } from "../fixtures/apply.ts";
 

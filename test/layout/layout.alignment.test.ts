@@ -5,8 +5,8 @@ import {
   validateAlignments,
   validateGroups,
 } from "../../src/layout/index.ts";
-import type { Diagram } from "../../src/model/objects/diagram.ts";
-import type { DiagramNode } from "../../src/model/objects/node.ts";
+import type { Diagram } from "../../src/objects/diagram.ts";
+import type { DiagramNode } from "../../src/objects/node.ts";
 import { createStubMeasurer } from "../../src/text/stub.ts";
 import { n } from "../fixtures/build.ts";
 import { catalogSync, dense, tiny } from "../fixtures/diagrams.ts";

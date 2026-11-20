@@ -9,11 +9,11 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import type { OpError } from "../core/errors.ts";
-import { STYLESHEET_SUFFIX } from "../model/file/fields.ts";
-import { closest } from "../model/file/suggest.ts";
-import type { Diagram } from "../model/objects/diagram.ts";
-import { WEIGHT_LEVEL } from "../model/objects/edge.ts";
-import type { Style } from "../model/objects/style.ts";
+import type { Diagram } from "../objects/diagram.ts";
+import { WEIGHT_LEVEL } from "../objects/edge.ts";
+import { STYLESHEET_SUFFIX } from "../objects/file/fields.ts";
+import { closest } from "../objects/file/suggest.ts";
+import type { Style } from "../objects/style.ts";
 import type { TextStyle } from "../text/types.ts";
 import { edgeWidth, type Paint } from "./paint.ts";
 import { readSheet, type Sheet, themeFrom } from "./stylesheet.ts";

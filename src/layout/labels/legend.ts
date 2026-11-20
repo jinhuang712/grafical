@@ -3,12 +3,12 @@
 // grid they sit in. Pure.
 
 import type { Rect } from "../../core/geometry.ts";
-import { withFollowedWeights } from "../../model/like.ts";
-import type { Diagram } from "../../model/objects/diagram.ts";
-import { entryId, type LegendRun, weightKey, wordsOf } from "../../model/objects/legend.ts";
-import { MARK_SLOTS, type Mark, markName } from "../../model/objects/mark.ts";
-import { everyNode } from "../../model/objects/node.ts";
-import { typesOf } from "../../model/objects/type.ts";
+import type { Diagram } from "../../objects/diagram.ts";
+import { entryId, type LegendRun, weightKey, wordsOf } from "../../objects/legend.ts";
+import { withFollowedWeights } from "../../objects/like.ts";
+import { MARK_SLOTS, type Mark, markName } from "../../objects/mark.ts";
+import { everyNode } from "../../objects/node.ts";
+import { typesOf } from "../../objects/type.ts";
 import type { LegendSample, PlacedText, SceneLegendItem } from "../../scene/index.ts";
 import { FRAME, MARK_STEP } from "../../style/geometry.ts";
 import { edgeWidth, type Paint } from "../../style/paint.ts";

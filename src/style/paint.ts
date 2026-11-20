@@ -2,8 +2,8 @@
 // The SVG writer reads roles from a scene's paint and never holds a hex code itself.
 // The values of each theme live in its stylesheet in presets/ (themes.ts).
 
-import type { EdgeKind, EdgeStyleName } from "../model/objects/edge.ts";
-import type { NodeKind } from "../model/objects/node.ts";
+import type { EdgeKind, EdgeStyleName } from "../objects/edge.ts";
+import type { NodeKind } from "../objects/node.ts";
 
 export interface NodePaint {
   fill: string;

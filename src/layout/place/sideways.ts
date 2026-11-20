@@ -8,7 +8,7 @@
 // above the upper edge and below the lower one, inside the layer. The others go round
 // through the gutter below the layer.
 
-import type { Diagram } from "../../model/objects/diagram.ts";
+import type { Diagram } from "../../objects/diagram.ts";
 import { ROUTE } from "../../style/geometry.ts";
 import { cmpIds } from "../base/ids.ts";
 import { round4 } from "../base/snap.ts";

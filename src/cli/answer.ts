@@ -8,8 +8,8 @@
 import type { Counts } from "../check/drawn.ts";
 import type { Warning } from "../core/errors.ts";
 import { block, fields, record, section, type Value } from "../core/records.ts";
-import type { Diagram } from "../model/objects/diagram.ts";
-import type { Op } from "../model/ops.ts";
+import type { Diagram } from "../objects/diagram.ts";
+import type { Op } from "../operations/ops.ts";
 import {
   blame,
   bySortAndId,

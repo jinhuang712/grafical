@@ -8,8 +8,8 @@ import {
   segmentCrossesRect,
   segmentsOf,
 } from "../core/geometry.ts";
-import type { Diagram } from "../model/objects/diagram.ts";
-import { laneNodes } from "../model/objects/lane.ts";
+import type { Diagram } from "../objects/diagram.ts";
+import { laneNodes } from "../objects/lane.ts";
 import type { Scene } from "../scene/index.ts";
 import { solidsOf } from "./boxes.ts";
 import type { Found } from "./found.ts";

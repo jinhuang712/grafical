@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import type { Point } from "../../src/core/geometry.ts";
 import { applyOps } from "../../src/engine/apply.ts";
 import { layout } from "../../src/layout/index.ts";
-import type { Op } from "../../src/model/index.ts";
+import type { Op } from "../../src/operations/ops.ts";
 import { renderPng, renderSvg } from "../../src/render/index.ts";
 import type { SceneEdge, SceneNode } from "../../src/scene/index.ts";
 import { PAINT } from "../../src/style/themes.ts";

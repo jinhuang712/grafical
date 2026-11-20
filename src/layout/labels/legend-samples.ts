@@ -1,12 +1,12 @@
 // What each entry of the legend shows as its sample (specs/labels.md, "The legend"): a short edge, a swatch, a shape,
 // a frame or a mark, each drawn as what it explains. Pure.
 
-import type { Diagram } from "../../model/objects/diagram.ts";
-import type { EdgeKind } from "../../model/objects/edge.ts";
-import type { Mark } from "../../model/objects/mark.ts";
-import type { NodeKind } from "../../model/objects/node.ts";
-import type { Look } from "../../model/objects/style.ts";
-import { drawnKind } from "../../model/objects/type.ts";
+import type { Diagram } from "../../objects/diagram.ts";
+import type { EdgeKind } from "../../objects/edge.ts";
+import type { Mark } from "../../objects/mark.ts";
+import type { NodeKind } from "../../objects/node.ts";
+import type { Look } from "../../objects/style.ts";
+import { drawnKind } from "../../objects/type.ts";
 import type { LegendSample } from "../../scene/index.ts";
 import { hasHead, type Paint } from "../../style/paint.ts";
 import { markedLook } from "../base/space.ts";

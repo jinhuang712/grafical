@@ -3,8 +3,8 @@
 // shape and never branch on the kind.
 
 import type { Point, Rect } from "../../core/geometry.ts";
-import type { SizeStep } from "../../model/objects/style.ts";
-import type { Shape } from "../../model/objects/type.ts";
+import type { SizeStep } from "../../objects/style.ts";
+import type { Shape } from "../../objects/type.ts";
 
 /** A node as the renderer draws it: its box, its paint, and the corner radii the theme gives a box and a state. */
 export interface DrawnNode {

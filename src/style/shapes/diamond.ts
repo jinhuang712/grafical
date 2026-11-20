@@ -1,7 +1,7 @@
 // A diamond: a decision. Its text lies inside the slanted sides, so its room narrows as the text block grows.
 
 import type { Point, Rect } from "../../core/geometry.ts";
-import type { SizeStep } from "../../model/objects/style.ts";
+import type { SizeStep } from "../../objects/style.ts";
 import { FRAME } from "../geometry.ts";
 import { textTop } from "./common.ts";
 import { dashAttr, num } from "./draw.ts";

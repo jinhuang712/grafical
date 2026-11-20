@@ -3,8 +3,8 @@
 
 import { inset, rectsOverlap, segmentCrossesRect, segmentsOf } from "../core/geometry.ts";
 import { layout } from "../layout/index.ts";
-import type { Diagram } from "../model/objects/diagram.ts";
-import { GROUP_TITLES, type GroupTitle } from "../model/objects/label.ts";
+import type { Diagram } from "../objects/diagram.ts";
+import { GROUP_TITLES, type GroupTitle } from "../objects/label.ts";
 import type { Scene } from "../scene/index.ts";
 import { GROUP, HEADING } from "../style/geometry.ts";
 import type { Measurer } from "../text/types.ts";

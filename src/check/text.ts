@@ -3,9 +3,9 @@
 
 import { rectInside } from "../core/geometry.ts";
 import { addedLayer } from "../layout/place/steps.ts";
-import type { Diagram } from "../model/objects/diagram.ts";
-import { entryId, legendOf } from "../model/objects/legend.ts";
-import { isEmoji, MARK_SLOTS, markText } from "../model/objects/mark.ts";
+import type { Diagram } from "../objects/diagram.ts";
+import { entryId, legendOf } from "../objects/legend.ts";
+import { isEmoji, MARK_SLOTS, markText } from "../objects/mark.ts";
 import type { PlacedText, Scene } from "../scene/index.ts";
 import { NOTE } from "../style/geometry.ts";
 import { textInside } from "../style/shapes/index.ts";

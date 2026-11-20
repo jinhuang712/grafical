@@ -1,7 +1,7 @@
 // Two more diagrams the title tests read: the booking with one more layer below it, and a single row.
 
 import { readDiagram } from "../../src/engine/apply.ts";
-import type { Diagram } from "../../src/model/index.ts";
+import type { Diagram } from "../../src/objects/index.ts";
 
 // Edges leave the last layer by the bottom, through the foot the label sits in.
 export const below = readDiagram(`<diagram> {

@@ -4,8 +4,8 @@
 
 import { existsSync } from "node:fs";
 import { type Command, Option } from "commander";
-import { OWN_KEYS, type OwnSort } from "../../model/objects/style.ts";
-import type { OpName } from "../../model/ops.ts";
+import { OWN_KEYS, type OwnSort } from "../../objects/style.ts";
+import type { OpName } from "../../operations/ops.ts";
 import { column } from "./column.ts";
 import { diagram } from "./diagram.ts";
 import { edge } from "./edge.ts";

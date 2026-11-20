@@ -6,7 +6,7 @@ import { check } from "../../src/check/index.ts";
 import { segmentsOf, toRect, toSegment } from "../../src/core/geometry.ts";
 import { readDiagram } from "../../src/engine/apply.ts";
 import { layout } from "../../src/layout/index.ts";
-import type { Diagram } from "../../src/model/objects/diagram.ts";
+import type { Diagram } from "../../src/objects/diagram.ts";
 import type { SceneBadge, SceneEdge } from "../../src/scene/index.ts";
 import { STEP } from "../../src/style/geometry.ts";
 import { createMeasurer } from "../../src/text/index.ts";

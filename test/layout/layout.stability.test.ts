@@ -1,8 +1,8 @@
 import { createHash } from "node:crypto";
 import { afterAll, describe, expect, it } from "vitest";
 import { layout, layoutFramed } from "../../src/layout/index.ts";
-import type { Diagram } from "../../src/model/objects/diagram.ts";
-import type { Edge } from "../../src/model/objects/edge.ts";
+import type { Diagram } from "../../src/objects/diagram.ts";
+import type { Edge } from "../../src/objects/edge.ts";
 import { createStubMeasurer } from "../../src/text/stub.ts";
 import { e, n } from "../fixtures/build.ts";
 import {

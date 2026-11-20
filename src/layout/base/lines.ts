@@ -3,7 +3,7 @@
 // checker to report as overflow.
 
 import type { Rect } from "../../core/geometry.ts";
-import type { LabelAlign } from "../../model/objects/label.ts";
+import type { LabelAlign } from "../../objects/label.ts";
 import type { PlacedText } from "../../scene/index.ts";
 import type { TextRole } from "../../style/themes.ts";
 import { TYPE_RAMP, type TypeRamp } from "../../style/themes.ts";

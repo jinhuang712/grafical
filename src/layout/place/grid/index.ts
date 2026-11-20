@@ -18,13 +18,13 @@
 //    nodes it connects to.
 // Pure: no measurement and no pixels. place/across.ts turns columns into x.
 
-import { closest } from "../../../model/file/suggest.ts";
-import { columnRanks } from "../../../model/objects/column.ts";
-import type { Diagram } from "../../../model/objects/diagram.ts";
-import { groupChain } from "../../../model/objects/group.ts";
-import { laneRanks, laneRun } from "../../../model/objects/lane.ts";
-import { stepOf } from "../../../model/objects/node.ts";
-import { wallRun, wallSplit } from "../../../model/objects/wall.ts";
+import { columnRanks } from "../../../objects/column.ts";
+import type { Diagram } from "../../../objects/diagram.ts";
+import { closest } from "../../../objects/file/suggest.ts";
+import { groupChain } from "../../../objects/group.ts";
+import { laneRanks, laneRun } from "../../../objects/lane.ts";
+import { stepOf } from "../../../objects/node.ts";
+import { wallRun, wallSplit } from "../../../objects/wall.ts";
 import { joinAlignments } from "./alignments.ts";
 import { candidates, edgePairs, joinEdges } from "./edges.ts";
 import { type GridNodes, type ModelFacts, readNodes, type WallSides } from "./nodes.ts";

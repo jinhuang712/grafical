@@ -3,14 +3,14 @@
 import { check } from "../../src/check/index.ts";
 import { OUTSIDE } from "../../src/engine/apply.ts";
 import { layout, validateAlignments, validateGroups } from "../../src/layout/index.ts";
-import type { Diagram } from "../../src/model/objects/diagram.ts";
-import { EDGE_KINDS, type Edge } from "../../src/model/objects/edge.ts";
-import { checkEnds } from "../../src/model/objects/ends.ts";
-import { MAX_GROUP_DEPTH } from "../../src/model/objects/group.ts";
-import { checkLanes, orderByLanes } from "../../src/model/objects/lane.ts";
-import type { Wall } from "../../src/model/objects/wall.ts";
-import { checkWalls } from "../../src/model/objects/wall.ts";
-import { checkIntegrity } from "../../src/model/schema.ts";
+import type { Diagram } from "../../src/objects/diagram.ts";
+import { EDGE_KINDS, type Edge } from "../../src/objects/edge.ts";
+import { checkEnds } from "../../src/objects/ends.ts";
+import { MAX_GROUP_DEPTH } from "../../src/objects/group.ts";
+import { checkLanes, orderByLanes } from "../../src/objects/lane.ts";
+import type { Wall } from "../../src/objects/wall.ts";
+import { checkWalls } from "../../src/objects/wall.ts";
+import { checkIntegrity } from "../../src/operations/schema.ts";
 import type { Measurer } from "../../src/text/types.ts";
 import { draws, type Text } from "./random.ts";
 

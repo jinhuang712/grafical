@@ -1,8 +1,8 @@
 import type { Rect } from "../../core/geometry.ts";
 import { segmentCrossesRect, segmentsOf } from "../../core/geometry.ts";
-import type { Diagram } from "../../model/objects/diagram.ts";
-import type { LabelAlign } from "../../model/objects/label.ts";
-import type { Layer } from "../../model/objects/layer.ts";
+import type { Diagram } from "../../objects/diagram.ts";
+import type { LabelAlign } from "../../objects/label.ts";
+import type { Layer } from "../../objects/layer.ts";
 import type {
   PlacedText,
   SceneBand,

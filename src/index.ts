@@ -4,7 +4,7 @@ export { check } from "./check/index.ts";
 export type { Defect, DefectCode, OpError } from "./core/errors.ts";
 export type { Point, Rect } from "./core/geometry.ts";
 export { layout } from "./layout/index.ts";
-export * from "./model/objects/index.ts";
+export * from "./objects/index.ts";
 export { renderPng, renderSvg } from "./render/index.ts";
 export type * from "./scene/index.ts";
 export type { TextRole } from "./style/themes.ts";

@@ -1,4 +1,4 @@
-import type { Edge } from "../../model/objects/edge.ts";
+import type { Edge } from "../../objects/edge.ts";
 import { ROUTE } from "../../style/geometry.ts";
 import { edgeStyle } from "../../style/paint.ts";
 import { portInset } from "../../style/shapes/index.ts";

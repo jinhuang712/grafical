@@ -8,7 +8,7 @@ import { defectBlock } from "../../src/cli/problems.ts";
 import type { Rect } from "../../src/core/geometry.ts";
 import { kindsOf } from "../../src/engine/pipeline.ts";
 import { layout } from "../../src/layout/index.ts";
-import type { OpOf } from "../../src/model/ops.ts";
+import type { OpOf } from "../../src/operations/ops.ts";
 import { NOTE } from "../../src/style/geometry.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { ok } from "../fixtures/apply.ts";

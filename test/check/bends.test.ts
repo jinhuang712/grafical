@@ -7,7 +7,7 @@ import { describe, expect, it } from "vitest";
 import { check } from "../../src/check/index.ts";
 import { readDiagram } from "../../src/engine/apply.ts";
 import { layout } from "../../src/layout/index.ts";
-import type { Diagram } from "../../src/model/index.ts";
+import type { Diagram } from "../../src/objects/index.ts";
 import type { PlacedText, Scene, SceneEdge, SceneNode } from "../../src/scene/index.ts";
 import { createMeasurer, createStubMeasurer } from "../../src/text/index.ts";
 

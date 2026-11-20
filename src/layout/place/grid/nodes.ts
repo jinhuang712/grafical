@@ -1,5 +1,5 @@
-import type { Diagram } from "../../../model/objects/diagram.ts";
-import type { DiagramNode } from "../../../model/objects/node.ts";
+import type { Diagram } from "../../../objects/diagram.ts";
+import type { DiagramNode } from "../../../objects/node.ts";
 
 /** The nodes left and right of a wall that runs beside layers. */
 export interface WallSides {

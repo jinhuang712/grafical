@@ -3,12 +3,12 @@
 // Coordinates are px, origin top left, y down.
 
 import type { Point, Rect } from "../core/geometry.ts";
-import type { EdgeKind } from "../model/objects/edge.ts";
-import type { Group } from "../model/objects/group.ts";
-import type { Mark, MarkSlot } from "../model/objects/mark.ts";
-import type { NodeKind } from "../model/objects/node.ts";
-import type { Look } from "../model/objects/style.ts";
-import type { TextPlace } from "../model/objects/text.ts";
+import type { EdgeKind } from "../objects/edge.ts";
+import type { Group } from "../objects/group.ts";
+import type { Mark, MarkSlot } from "../objects/mark.ts";
+import type { NodeKind } from "../objects/node.ts";
+import type { Look } from "../objects/style.ts";
+import type { TextPlace } from "../objects/text.ts";
 import type { Paint } from "../style/paint.ts";
 import type { TextRole } from "../style/themes.ts";
 import type { FontFace } from "../text/types.ts";

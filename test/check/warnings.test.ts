@@ -8,7 +8,7 @@ import { drawing, warningsOf } from "../../src/check/drawing.ts";
 import { WARNING_CODES, type Warning, type WarningCode } from "../../src/core/errors.ts";
 import { readDiagram } from "../../src/engine/apply.ts";
 import { layout } from "../../src/layout/index.ts";
-import type { Diagram } from "../../src/model/index.ts";
+import type { Diagram } from "../../src/objects/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { e, n } from "../fixtures/build.ts";
 import { catalogSync, dense } from "../fixtures/diagrams.ts";

@@ -5,7 +5,7 @@
 import { Command, CommanderError } from "commander";
 import { USAGE_CODES, type UsageCode } from "../core/errors.ts";
 import { commandLine } from "../engine/source.ts";
-import { closest, editDistance } from "../model/file/suggest.ts";
+import { closest, editDistance } from "../objects/file/suggest.ts";
 import { type Answer, answerJson, answerText } from "./answer.ts";
 import {
   addCheck,

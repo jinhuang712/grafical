@@ -1,9 +1,9 @@
-import { withFollowedWeights } from "../../model/like.ts";
-import { orderByColumns } from "../../model/objects/column.ts";
-import type { Diagram } from "../../model/objects/diagram.ts";
-import { laneRun, orderByLanes } from "../../model/objects/lane.ts";
-import { everyNode } from "../../model/objects/node.ts";
-import { wallRun, wallSplit } from "../../model/objects/wall.ts";
+import { orderByColumns } from "../../objects/column.ts";
+import type { Diagram } from "../../objects/diagram.ts";
+import { laneRun, orderByLanes } from "../../objects/lane.ts";
+import { withFollowedWeights } from "../../objects/like.ts";
+import { everyNode } from "../../objects/node.ts";
+import { wallRun, wallSplit } from "../../objects/wall.ts";
 import { GROUP, ROUTE, STEP, WALL } from "../../style/geometry.ts";
 import { edgeWidth, hasHead, strokeLook } from "../../style/paint.ts";
 import { type Theme, themeOf } from "../../style/themes.ts";

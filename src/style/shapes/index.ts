@@ -7,9 +7,9 @@
 // KIND_SHAPE, and its name in the model's SHAPE_KINDS.
 
 import type { Point, Rect } from "../../core/geometry.ts";
-import type { NodeKind } from "../../model/objects/node.ts";
-import type { SizeStep } from "../../model/objects/style.ts";
-import type { Shape } from "../../model/objects/type.ts";
+import type { NodeKind } from "../../objects/node.ts";
+import type { SizeStep } from "../../objects/style.ts";
+import type { Shape } from "../../objects/type.ts";
 import { ROUTE } from "../geometry.ts";
 import { box } from "./box.ts";
 import { cylinder } from "./cylinder.ts";

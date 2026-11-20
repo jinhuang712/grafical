@@ -2,10 +2,10 @@
 // them, for the stability tests. A node added or moved goes last in its layer, a place
 // the agent states (specs/decisions, "The agent states every order").
 
-import type { Diagram } from "../../src/model/objects/diagram.ts";
-import type { Edge } from "../../src/model/objects/edge.ts";
-import type { LayerLook } from "../../src/model/objects/layer.ts";
-import type { DiagramNode } from "../../src/model/objects/node.ts";
+import type { Diagram } from "../../src/objects/diagram.ts";
+import type { Edge } from "../../src/objects/edge.ts";
+import type { LayerLook } from "../../src/objects/layer.ts";
+import type { DiagramNode } from "../../src/objects/node.ts";
 import type { Named } from "./stability.ts";
 
 export interface Applied {

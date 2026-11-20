@@ -7,7 +7,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, isAbsolute, join, normalize } from "node:path";
 import type { ErrorCode, OpError } from "../core/errors.ts";
-import type { Diagram } from "../model/objects/diagram.ts";
+import type { Diagram } from "../objects/diagram.ts";
 import {
   isEmoji,
   isMarkFile,
@@ -15,9 +15,9 @@ import {
   type Mark,
   type MarkSlot,
   markText,
-} from "../model/objects/mark.ts";
-import { everyNode } from "../model/objects/node.ts";
-import type { Op } from "../model/ops.ts";
+} from "../objects/mark.ts";
+import { everyNode } from "../objects/node.ts";
+import type { Op } from "../operations/ops.ts";
 import { markKey, provideMarkImage } from "../render/mark.ts";
 
 const require = createRequire(import.meta.url);

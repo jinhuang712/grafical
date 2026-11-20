@@ -5,15 +5,10 @@ import { parse } from "yaml";
 import { check } from "../../src/check/index.ts";
 import { applyOps, readDiagram, validateDiagram } from "../../src/engine/apply.ts";
 import { layout } from "../../src/layout/index.ts";
-import { diffDiagrams } from "../../src/model/diff/index.ts";
-import {
-  type Diagram,
-  type GroupTitle,
-  type Op,
-  parseOp,
-  writeDiagram,
-} from "../../src/model/index.ts";
-import { writeGrafical } from "../../src/model/io.ts";
+import type { Diagram, GroupTitle } from "../../src/objects/index.ts";
+import { writeDiagram, writeGrafical } from "../../src/objects/io.ts";
+import { diffDiagrams } from "../../src/operations/diff/index.ts";
+import { type Op, parseOp } from "../../src/operations/ops.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { fail, ok } from "../fixtures/apply.ts";
 import { booking } from "./titles.booking.ts";

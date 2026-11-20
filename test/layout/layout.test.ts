@@ -8,7 +8,7 @@ import {
   validateAlignments,
   validateGroups,
 } from "../../src/layout/index.ts";
-import type { Diagram } from "../../src/model/objects/diagram.ts";
+import type { Diagram } from "../../src/objects/diagram.ts";
 import type { Scene, SceneEdge } from "../../src/scene/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { createStubMeasurer } from "../../src/text/stub.ts";

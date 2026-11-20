@@ -1,7 +1,7 @@
 // The lane noun: its flags, its help pages and its line in `show`.
 
-import type { Diagram } from "../../model/objects/diagram.ts";
-import { laneNodes, laneRun } from "../../model/objects/lane.ts";
+import type { Diagram } from "../../objects/diagram.ts";
+import { laneNodes, laneRun } from "../../objects/lane.ts";
 import { IDS, like, type Noun, owned, place, STYLE, styled } from "./shared.ts";
 
 export const lane: Noun = {

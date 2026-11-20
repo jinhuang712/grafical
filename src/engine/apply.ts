@@ -4,12 +4,14 @@
 
 import type { OpError } from "../core/errors.ts";
 import { placeSteps, validateAlignments, validateGroups, validateSteps } from "../layout/index.ts";
-import { type ApplyResult, applyOps as applyModel } from "../model/apply/index.ts";
-import { readDiagram as readModel } from "../model/io.ts";
-import type { Diagram } from "../model/objects/diagram.ts";
-import type { Op } from "../model/ops.ts";
-import type { Outside, WholeCheck } from "../model/outside.ts";
-import { validateDiagram as validateModel } from "../model/schema.ts";
+import type { Diagram } from "../objects/diagram.ts";
+import { type ApplyResult, applyOps as applyModel } from "../operations/apply/index.ts";
+import type { Op } from "../operations/ops.ts";
+import type { Outside, WholeCheck } from "../operations/outside.ts";
+import {
+  readDiagram as readModel,
+  validateDiagram as validateModel,
+} from "../operations/schema.ts";
 import { THEMES, themeOf } from "../style/themes.ts";
 
 /** An alignment that cannot hold with the order of its layers is an operation error (specs/decisions, "Layout computed again on every change"). */

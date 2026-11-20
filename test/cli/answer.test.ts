@@ -7,7 +7,8 @@ import { answerJson, answerText, changesOf, warningMoves } from "../../src/cli/a
 import { warningBlock } from "../../src/cli/problems.ts";
 import type { Warning } from "../../src/core/errors.ts";
 import { applyOps } from "../../src/engine/apply.ts";
-import type { Diagram, Op } from "../../src/model/index.ts";
+import type { Diagram } from "../../src/objects/index.ts";
+import type { Op } from "../../src/operations/ops.ts";
 import { catalogSyncGrouped } from "../fixtures/diagrams.ts";
 
 function edited(d: Diagram | null, op: Op): Diagram {

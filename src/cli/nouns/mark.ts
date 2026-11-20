@@ -1,6 +1,6 @@
 // The mark noun: its flags, its help pages and its line in `show`.
 
-import { MARK_COLORS, MARK_SHAPES, MARK_SIZES } from "../../model/objects/mark.ts";
+import { MARK_COLORS, MARK_SHAPES, MARK_SIZES } from "../../objects/mark.ts";
 import { IDS, type Noun } from "./shared.ts";
 
 export const mark: Noun = {

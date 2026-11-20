@@ -2,7 +2,7 @@
 // so that the edge becomes one straight vertical edge. An edge that skips layers also
 // reserves its column in the layers it passes. A join must not widen the grid.
 
-import type { Diagram } from "../../../model/objects/diagram.ts";
+import type { Diagram } from "../../../objects/diagram.ts";
 import { type GridNodes, idOf, rowOf } from "./nodes.ts";
 import { reserveRows } from "./reserve.ts";
 import { type Cand, cmp, FIRST, SLACK } from "./shared.ts";

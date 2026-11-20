@@ -5,7 +5,7 @@
 // edge overlaps between opposite edges in one gutter, and a label that later
 // edges crossed.
 
-import type { Op } from "../../src/model/index.ts";
+import type { Op } from "../../src/operations/ops.ts";
 
 export const haikuCatalogSync: Op[] = [
   { op: "diagram.set", title: "catalog-sync and catalog-api" },

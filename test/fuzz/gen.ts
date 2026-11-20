@@ -4,10 +4,9 @@
 // would drop it, so every diagram that comes out is valid.
 
 import { applyOps } from "../../src/engine/apply.ts";
-import type { Op } from "../../src/model/index.ts";
-import type { Diagram } from "../../src/model/objects/diagram.ts";
-import { SIZE_STEPS } from "../../src/model/objects/style.ts";
-import type { OpOf } from "../../src/model/ops.ts";
+import type { Diagram } from "../../src/objects/diagram.ts";
+import { SIZE_STEPS } from "../../src/objects/style.ts";
+import type { Op, OpOf } from "../../src/operations/ops.ts";
 import type { Measurer } from "../../src/text/types.ts";
 import {
   addBars,

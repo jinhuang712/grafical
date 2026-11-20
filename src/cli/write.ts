@@ -7,9 +7,9 @@ import { delta, drawing, warningsOf } from "../check/drawing.ts";
 import { isReport, plan, type Report, type WriteMode, writeAtomic } from "../engine/pipeline.ts";
 import { IN_FILE, type Origin } from "../engine/source.ts";
 import { layout } from "../layout/index.ts";
-import { writeDiagram } from "../model/io.ts";
-import type { Diagram } from "../model/objects/diagram.ts";
-import type { Op } from "../model/ops.ts";
+import type { Diagram } from "../objects/diagram.ts";
+import { writeDiagram } from "../objects/io.ts";
+import type { Op } from "../operations/ops.ts";
 import { type Answer, changesOf, warningMoves } from "./answer.ts";
 import { type Block, defectBlock, errorBlock, warningBlock } from "./problems.ts";
 

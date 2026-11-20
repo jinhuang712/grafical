@@ -5,7 +5,7 @@
 // does not fit the large box either.
 
 import type { Rect } from "../../core/geometry.ts";
-import type { Diagram } from "../../model/objects/diagram.ts";
+import type { Diagram } from "../../objects/diagram.ts";
 import {
   DEFAULT_MARK_SIZE,
   hasLeftSlot,
@@ -14,9 +14,9 @@ import {
   type Mark,
   markStyle,
   markText,
-} from "../../model/objects/mark.ts";
-import type { DiagramNode } from "../../model/objects/node.ts";
-import type { SizeStep } from "../../model/objects/style.ts";
+} from "../../objects/mark.ts";
+import type { DiagramNode } from "../../objects/node.ts";
+import type { SizeStep } from "../../objects/style.ts";
 import type { SceneMark } from "../../scene/index.ts";
 import { FRAME, MARK, MARK_STEP, markTextSize } from "../../style/geometry.ts";
 import { isDot, lineRoom, nodeBox, shapeOf } from "../../style/shapes/index.ts";

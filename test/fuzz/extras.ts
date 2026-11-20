@@ -6,14 +6,14 @@ import {
   validateSteps,
 } from "../../src/layout/index.ts";
 import { fits } from "../../src/layout/place/size.ts";
-import type { Op } from "../../src/model/index.ts";
-import { orderByColumns } from "../../src/model/objects/column.ts";
-import type { Diagram } from "../../src/model/objects/diagram.ts";
-import { EDGE_KINDS, type Edge, STEP_NUMBER_MAX } from "../../src/model/objects/edge.ts";
-import { checkEnds } from "../../src/model/objects/ends.ts";
-import { laneRun } from "../../src/model/objects/lane.ts";
-import type { DiagramNode } from "../../src/model/objects/node.ts";
-import { checkIntegrity } from "../../src/model/schema.ts";
+import { orderByColumns } from "../../src/objects/column.ts";
+import type { Diagram } from "../../src/objects/diagram.ts";
+import { EDGE_KINDS, type Edge, STEP_NUMBER_MAX } from "../../src/objects/edge.ts";
+import { checkEnds } from "../../src/objects/ends.ts";
+import { laneRun } from "../../src/objects/lane.ts";
+import type { DiagramNode } from "../../src/objects/node.ts";
+import type { Op } from "../../src/operations/ops.ts";
+import { checkIntegrity } from "../../src/operations/schema.ts";
 import type { Measurer } from "../../src/text/types.ts";
 import { draws, type Text } from "./random.ts";
 

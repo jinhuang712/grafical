@@ -7,9 +7,9 @@
 // packed from the left, as close as that room allows, and the picture is centred
 // on one centre line. Every x here is relative to that line.
 
-import type { Diagram } from "../../model/objects/diagram.ts";
-import type { GroupTitle } from "../../model/objects/label.ts";
-import type { DiagramNode } from "../../model/objects/node.ts";
+import type { Diagram } from "../../objects/diagram.ts";
+import type { GroupTitle } from "../../objects/label.ts";
+import type { DiagramNode } from "../../objects/node.ts";
 import { BOX, GROUP } from "../../style/geometry.ts";
 import { ceilTo, GRID } from "../base/snap.ts";
 import { type Across, columnXs, type TitleRoom } from "./column-room.ts";

@@ -4,11 +4,11 @@
 // or at the foot is placed around the drawing by the layout.
 
 import type { Rect } from "../../core/geometry.ts";
-import type { Diagram } from "../../model/objects/diagram.ts";
-import { members } from "../../model/objects/layer.ts";
-import type { DiagramNode } from "../../model/objects/node.ts";
-import type { Look } from "../../model/objects/style.ts";
-import type { DiagramText } from "../../model/objects/text.ts";
+import type { Diagram } from "../../objects/diagram.ts";
+import { members } from "../../objects/layer.ts";
+import type { DiagramNode } from "../../objects/node.ts";
+import type { Look } from "../../objects/style.ts";
+import type { DiagramText } from "../../objects/text.ts";
 import type { PlacedText, SceneText } from "../../scene/index.ts";
 import { TEXT } from "../../style/geometry.ts";
 import type { TypeRamp } from "../../style/themes.ts";

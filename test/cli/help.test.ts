@@ -9,11 +9,11 @@ import { PAGES } from "../../src/cli/help.ts";
 import { build, wrongCommand } from "../../src/cli/main.ts";
 import { FILE_COMMANDS, NOUNS } from "../../src/cli/surface.ts";
 import { DEFECT_CODES, ERROR_CODES, WARNING_CODES } from "../../src/core/errors.ts";
-import { writeDiagram } from "../../src/model/io.ts";
-import { OP_KEYS } from "../../src/model/issues.ts";
-import { EDGE_KINDS } from "../../src/model/objects/edge.ts";
-import { NODE_KINDS } from "../../src/model/objects/node.ts";
-import { OP_NAMES } from "../../src/model/ops.ts";
+import { EDGE_KINDS } from "../../src/objects/edge.ts";
+import { writeDiagram } from "../../src/objects/io.ts";
+import { OP_KEYS } from "../../src/objects/issues.ts";
+import { NODE_KINDS } from "../../src/objects/node.ts";
+import { OP_NAMES } from "../../src/operations/ops.ts";
 import { edgeLooks } from "../fixtures/diagrams.ts";
 import { MAIN, runTyped, sandbox } from "./sandbox.ts";
 

@@ -5,8 +5,8 @@
 // moves to make room for one, and a card with no room refuses the write.
 
 import type { Point, Rect } from "../../core/geometry.ts";
-import type { Diagram } from "../../model/objects/diagram.ts";
-import type { Note } from "../../model/objects/note.ts";
+import type { Diagram } from "../../objects/diagram.ts";
+import type { Note } from "../../objects/note.ts";
 import type {
   PlacedText,
   SceneBadge,

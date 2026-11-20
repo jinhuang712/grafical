@@ -1,8 +1,8 @@
 // The group noun: its flags, its help pages and its line in `show`.
 
-import type { Diagram } from "../../model/objects/diagram.ts";
-import { MAX_GROUP_DEPTH } from "../../model/objects/group.ts";
-import { everyNode } from "../../model/objects/node.ts";
+import type { Diagram } from "../../objects/diagram.ts";
+import { MAX_GROUP_DEPTH } from "../../objects/group.ts";
+import { everyNode } from "../../objects/node.ts";
 import { IDS, like, type Noun, owned, place, STYLE, styled } from "./shared.ts";
 
 export const group: Noun = {

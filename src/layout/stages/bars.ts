@@ -1,5 +1,5 @@
-import { laneRun } from "../../model/objects/lane.ts";
-import { wallRun } from "../../model/objects/wall.ts";
+import { laneRun } from "../../objects/lane.ts";
+import { wallRun } from "../../objects/wall.ts";
 import { BAND, BAR, GROUP, LANE, WALL } from "../../style/geometry.ts";
 import { cmpIds } from "../base/ids.ts";
 import { centreX, type PLayer, type PNode, reach } from "../place/across.ts";

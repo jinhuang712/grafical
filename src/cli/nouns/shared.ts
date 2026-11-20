@@ -2,7 +2,7 @@
 // of a `show` line.
 
 import type { WriteMode } from "../../engine/pipeline.ts";
-import { OWN_KEYS, type OwnSort } from "../../model/objects/style.ts";
+import { OWN_KEYS, type OwnSort } from "../../objects/style.ts";
 
 /** A command's options, by name. */
 export type Opts = Record<string, unknown>;

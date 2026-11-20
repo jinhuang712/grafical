@@ -1,5 +1,5 @@
 import type { Rect } from "../../core/geometry.ts";
-import type { DiagramText } from "../../model/objects/text.ts";
+import type { DiagramText } from "../../objects/text.ts";
 import type { PlacedText, SceneNode } from "../../scene/index.ts";
 import { isDot, textTop } from "../../style/shapes/index.ts";
 import { alignedIn, lineHeight, placeLines } from "../base/lines.ts";

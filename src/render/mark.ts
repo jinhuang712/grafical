@@ -11,7 +11,7 @@ import {
   type Mark,
   markStyle,
   markText,
-} from "../model/objects/mark.ts";
+} from "../objects/mark.ts";
 import type { SceneMark } from "../scene/index.ts";
 import { markRadius, markTextSize } from "../style/geometry.ts";
 import { num } from "../style/shapes/draw.ts";

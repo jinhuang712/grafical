@@ -11,7 +11,7 @@ export { type LegendEntry, legendEntries } from "./labels/legend.ts";
 export type { AlignmentCode, AlignmentProblem } from "./place/grid/align.ts";
 export type { GroupCode, GroupProblem, StepProblem } from "./place/grid/index.ts";
 
-import type { Diagram } from "../model/objects/diagram.ts";
+import type { Diagram } from "../objects/diagram.ts";
 import { cmpIds } from "./base/ids.ts";
 import { compute } from "./stages/index.ts";
 

@@ -1,7 +1,7 @@
 // The text noun: its flags, its help pages and its line in `show`.
 
-import type { Diagram } from "../../model/objects/diagram.ts";
-import type { DiagramText } from "../../model/objects/text.ts";
+import type { Diagram } from "../../objects/diagram.ts";
+import type { DiagramText } from "../../objects/text.ts";
 import { IDS, type Noun, owned, place } from "./shared.ts";
 
 export const text: Noun = {

@@ -8,8 +8,8 @@
 // A lane (specs/decisions, "Lanes run one way") is met like a group: at its border across layers, or at its side.
 
 import type { Point, Rect } from "../../core/geometry.ts";
-import type { Diagram } from "../../model/objects/diagram.ts";
-import type { Edge } from "../../model/objects/edge.ts";
+import type { Diagram } from "../../objects/diagram.ts";
+import type { Edge } from "../../objects/edge.ts";
 import {
   type EndKind,
   endKind,
@@ -18,7 +18,7 @@ import {
   isBar,
   type Meeting,
   meeting,
-} from "../../model/objects/ends.ts";
+} from "../../objects/ends.ts";
 import { centreX, type PNode } from "../place/across.ts";
 
 export interface ContainerEnd {

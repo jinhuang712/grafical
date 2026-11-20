@@ -1,7 +1,7 @@
 // The room placement keeps between neighbours across (specs/placement.md, "The column grid", "Layers down the
 // page"): the diagram's column gap, and the margins of nodes, layers, columns, lanes and groups.
 
-import type { Diagram } from "../../model/objects/diagram.ts";
+import type { Diagram } from "../../objects/diagram.ts";
 import { BOX } from "../../style/geometry.ts";
 import {
   layerSides,

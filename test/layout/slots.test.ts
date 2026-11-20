@@ -8,7 +8,7 @@ import { check } from "../../src/check/index.ts";
 import { countCrossings } from "../../src/check/measures.ts";
 import { readDiagram } from "../../src/engine/apply.ts";
 import { layout } from "../../src/layout/index.ts";
-import type { Diagram } from "../../src/model/index.ts";
+import type { Diagram } from "../../src/objects/index.ts";
 import type { Scene } from "../../src/scene/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { dense } from "../fixtures/diagrams.ts";

@@ -813,7 +813,7 @@ Once the work of CP2: Drawing more is done, its code is made easy to keep and to
 
 - ✅ Keep and extend: Refactor what the checkpoint's work made tangled · delete what it made dead · settle what it left open (2026-11-11).
   - The function that lays out a picture had grown to 1,663 lines, and every feature of CP2: Drawing more went into it: it is now twelve stages in `src/layout/stages/`.
-  - The 3,654 lines of operations split into one file for each sort of object in `src/model/apply/`.
+  - The 3,654 lines of operations split into one file for each sort of object in `src/operations/apply/`.
   - Repeated code became one helper each: an object's paint · a type by its ID · the texts of each side · a missing place and its refusal.
   - A text between the members of a group is refused as a text and no longer as a node.
   - A scan found no export that nothing imports and no unused local.
@@ -919,7 +919,7 @@ Once the work of CP3: A good picture with nothing tuned is done, its code is mad
 - ⬜ Keep and extend: Refactor what the checkpoint's work made tangled · delete what it made dead · settle what it left open.
 - ⬜ A node placed by steps vanishes on a text's cell: [I62: A node placed by steps vanishes on a text's cell](ISSUES.md#i62-a-node-placed-by-steps-vanishes-on-a-texts-cell)
 - 🟨 One declaration for each attribute: [I3: One declaration for each attribute](ISSUES.md#i3-one-declaration-for-each-attribute)
-- ✅ The operations of the model load one another: the operations of `src/model/apply/` import the helpers they share and never one another in a ring (2026-11-19).
+- ✅ The operations of the model load one another: the operations of `src/operations/apply/` import the helpers they share and never one another in a ring (2026-11-19).
 - ✅ The router's steps load one another: the steps of `src/layout/route/` import shared helpers and no other step (2026-11-19).
 - ✅ The column grid's builder in parts: `buildGrid` is 14 files of named steps over one explicit state, and no picture changed (2026-11-19).
 - ✅ One function for each sort of fact of the drawing: `drawing` in `src/check/drawing.ts` gathers each sort of fact in a function of its own (2026-11-19).

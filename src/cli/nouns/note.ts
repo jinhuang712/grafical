@@ -1,6 +1,6 @@
 // The note noun: its flags, its help pages and its line in `show`.
 
-import type { Diagram } from "../../model/objects/diagram.ts";
+import type { Diagram } from "../../objects/diagram.ts";
 import { IDS, type Noun } from "./shared.ts";
 
 export const note: Noun = {

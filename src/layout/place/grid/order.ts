@@ -1,7 +1,7 @@
 // Step 1 of the grid: the "left of" constraints between nodes, from the order of each
 // layer, lanes, groups, columns and walls.
 
-import type { Diagram } from "../../../model/objects/diagram.ts";
+import type { Diagram } from "../../../objects/diagram.ts";
 import { groupConstraints } from "./groups.ts";
 import { type GridNodes, idOf, type ModelFacts } from "./nodes.ts";
 import { columnOrderProblem, wallSidesProblem } from "./problems.ts";

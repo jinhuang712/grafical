@@ -20,10 +20,10 @@ import {
 } from "../engine/pipeline.ts";
 import { commandLine, type Origin } from "../engine/source.ts";
 import { layout } from "../layout/index.ts";
-import { diffDiagrams } from "../model/diff/index.ts";
-import { closest } from "../model/file/suggest.ts";
-import type { Diagram } from "../model/objects/diagram.ts";
-import { parseOp } from "../model/ops.ts";
+import type { Diagram } from "../objects/diagram.ts";
+import { closest } from "../objects/file/suggest.ts";
+import { diffDiagrams } from "../operations/diff/index.ts";
+import { parseOp } from "../operations/ops.ts";
 import { renderPng, renderSvg } from "../render/index.ts";
 import { THEMES } from "../style/themes.ts";
 import { createMeasurer } from "../text/index.ts";

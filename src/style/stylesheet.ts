@@ -3,11 +3,11 @@
 // The built-in themes are stylesheets too, and a stylesheet an agent writes starts from one of them.
 
 import type { OpError } from "../core/errors.ts";
-import { type Block, parseBlocks, value } from "../model/file/read.ts";
-import { EDGE_KINDS } from "../model/objects/edge.ts";
-import { NODE_KINDS } from "../model/objects/node.ts";
-import type { Style } from "../model/objects/style.ts";
-import { SIZE_MULTIPLES, SIZE_STEPS } from "../model/objects/style.ts";
+import { EDGE_KINDS } from "../objects/edge.ts";
+import { type Block, parseBlocks, value } from "../objects/file/read.ts";
+import { NODE_KINDS } from "../objects/node.ts";
+import type { Style } from "../objects/style.ts";
+import { SIZE_MULTIPLES, SIZE_STEPS } from "../objects/style.ts";
 import {
   type Attr,
   check,

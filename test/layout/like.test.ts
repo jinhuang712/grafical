@@ -3,8 +3,9 @@
 import { describe, expect, it } from "vitest";
 import { applyOps, readDiagram } from "../../src/engine/apply.ts";
 import { layout } from "../../src/layout/index.ts";
-import type { Diagram, Op } from "../../src/model/index.ts";
-import { writeGrafical } from "../../src/model/io.ts";
+import type { Diagram } from "../../src/objects/index.ts";
+import { writeGrafical } from "../../src/objects/io.ts";
+import type { Op } from "../../src/operations/ops.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 
 const m = await createMeasurer();

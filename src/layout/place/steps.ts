@@ -5,10 +5,10 @@
 // away from the node it steps from. The grid (grid/) then holds it in its cell.
 
 import type { Facts } from "../../core/errors.ts";
-import type { Diagram } from "../../model/objects/diagram.ts";
-import type { Layer } from "../../model/objects/layer.ts";
-import type { DiagramNode } from "../../model/objects/node.ts";
-import { stepOf } from "../../model/objects/node.ts";
+import type { Diagram } from "../../objects/diagram.ts";
+import type { Layer } from "../../objects/layer.ts";
+import type { DiagramNode } from "../../objects/node.ts";
+import { stepOf } from "../../objects/node.ts";
 import { buildGrid, type StepProblem } from "./grid/index.ts";
 
 /**

@@ -2,11 +2,11 @@
 // changed"): every object of the diagram before and after it as the commands that build it say it, their places, and
 // what caused each change the command did not name.
 
-import { diffDiagrams } from "../model/diff/index.ts";
-import type { Diagram } from "../model/objects/diagram.ts";
-import { members } from "../model/objects/layer.ts";
-import { entryId, LEGEND_SORTS, wordsOf } from "../model/objects/legend.ts";
-import type { Op } from "../model/ops.ts";
+import type { Diagram } from "../objects/diagram.ts";
+import { members } from "../objects/layer.ts";
+import { entryId, LEGEND_SORTS, wordsOf } from "../objects/legend.ts";
+import { diffDiagrams } from "../operations/diff/index.ts";
+import type { Op } from "../operations/ops.ts";
 
 /** The sorts of object a change names, in the order the diagram file holds their blocks. */
 const SORTS = [

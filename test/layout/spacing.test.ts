@@ -5,8 +5,9 @@
 import { describe, expect, it } from "vitest";
 import { readDiagram } from "../../src/engine/apply.ts";
 import { layout } from "../../src/layout/index.ts";
-import { type Diagram, parseOp } from "../../src/model/index.ts";
-import { writeGrafical } from "../../src/model/io.ts";
+import type { Diagram } from "../../src/objects/index.ts";
+import { writeGrafical } from "../../src/objects/io.ts";
+import { parseOp } from "../../src/operations/ops.ts";
 import { THEMES } from "../../src/style/themes.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { go } from "../fixtures/apply.ts";

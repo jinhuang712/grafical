@@ -2,7 +2,7 @@
 
 import { describe, expect, it } from "vitest";
 import { readDiagram } from "../../src/engine/apply.ts";
-import { writeGrafical } from "../../src/model/io.ts";
+import { writeGrafical } from "../../src/objects/io.ts";
 import { expectDiffsReplay, go } from "../fixtures/apply.ts";
 import { BASE } from "./own.shared.ts";
 

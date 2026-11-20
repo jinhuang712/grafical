@@ -21,7 +21,7 @@ import {
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { promisify } from "node:util";
-import type { Diagram } from "../src/model/objects/diagram.ts";
+import type { Diagram } from "../src/objects/diagram.ts";
 import { renderPng } from "../src/render/index.ts";
 import { createMeasurer } from "../src/text/index.ts";
 import { generate } from "../test/fuzz/gen.ts";

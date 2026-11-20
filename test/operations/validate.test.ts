@@ -1,0 +1,123 @@
+import { describe, expect, it } from "vitest";
+import { parse } from "yaml";
+import type { OpError } from "../../src/core/errors.ts";
+import { validateDiagram } from "../../src/engine/apply.ts";
+import { NODE_KINDS } from "../../src/objects/node.ts";
+
+function errorsOf(text: string): OpError[] {
+  const r = validateDiagram(parse(text));
+  if (!Array.isArray(r)) throw new Error("expected errors");
+  return r;
+}
+
+const head = "grafical: 1\ntitle: T\n";
+const layers = (nodes: string, more = "") =>
+  `${head}layers:\n  - id: a\n    label: A\n    nodes:\n${nodes}${more}`;
+
+describe("file validation", () => {
+  it("rejects an unknown kind and lists the allowed values", () => {
+    const [e] = errorsOf(layers("      - id: n\n        label: N\n        kind: database\n"));
+    expect(e).toMatchObject({
+      code: "bad-value",
+      field: "layers[0].nodes[0].kind",
+      found: "database",
+    });
+    expect(e?.facts?.likely).toEqual(["store"]);
+    expect(e?.facts?.allowed).toEqual(NODE_KINDS);
+  });
+
+  it("rejects an unknown size", () => {
+    const [e] = errorsOf(layers("      - id: n\n        label: N\n        size: xl\n"));
+    expect(e).toMatchObject({ code: "bad-value", field: "layers[0].nodes[0].size" });
+    expect(e?.facts?.allowed).toEqual(["s", "m", "l"]);
+  });
+
+  it("rejects an unknown sizing", () => {
+    const [e] = errorsOf(`${head}sizing: tight\n`);
+    expect(e).toMatchObject({ code: "bad-value", field: "sizing", found: "tight" });
+    expect(e?.facts?.allowed).toEqual(["fixed"]);
+  });
+
+  it("rejects a default written in the diagram's block, which the file leaves out", () => {
+    for (const [line, field] of [
+      ["sizing: auto", "sizing"],
+      ["lines: square", "lines"],
+      ["legendRun: grid", "legendRun"],
+      ["legendPlace: beside-title", "legendPlace"],
+    ] as const) {
+      const [e] = errorsOf(`${head}${line}\n`);
+      expect(e, line).toMatchObject({ code: "bad-value", field });
+    }
+  });
+
+  it("rejects a bad id", () => {
+    const [e] = errorsOf(layers("      - id: Bad_Id\n        label: N\n"));
+    expect(e).toMatchObject({ code: "bad-id", found: "Bad_Id" });
+    expect(e?.facts?.likely).toEqual(["bad_id"]);
+    expect(e?.facts?.allowed).toEqual(["a-z", "0-9", ".", "_", "-"]);
+  });
+
+  it("rejects a duplicate id across layers, nodes and edges", () => {
+    const text = `${layers("      - id: n\n        label: N\n      - id: a\n        label: Same as layer\n")}`;
+    const [e] = errorsOf(text);
+    expect(e).toMatchObject({ code: "duplicate-id", found: "a", field: "layers[0].nodes[1].id" });
+    expect(e?.facts).toEqual({ is: "layer" });
+  });
+
+  it("rejects an edge that points at a missing node and suggests the closest", () => {
+    const text = layers(
+      "      - id: relay\n        label: R\n      - id: kafka\n        label: K\n",
+      "edges:\n  - id: e\n    from: relay\n    to: kafak\n",
+    );
+    const [e] = errorsOf(text);
+    expect(e).toMatchObject({ code: "unknown-node", field: "edges[0].to", found: "kafak" });
+    expect(e?.facts?.near).toEqual(["kafka", "relay", "a"]);
+  });
+
+  it("rejects an align to a node in the same layer", () => {
+    const text = layers(
+      "      - id: n\n        label: N\n        align: m\n      - id: m\n        label: M\n",
+    );
+    expect(errorsOf(text)[0]).toMatchObject({
+      code: "align-same-layer",
+      field: "layers[0].nodes[0].align",
+      facts: { node: "n" },
+    });
+  });
+
+  it("rejects an align to a missing node", () => {
+    const text = layers("      - id: n\n        label: N\n        align: zzz\n");
+    expect(errorsOf(text)[0]).toMatchObject({ code: "unknown-node", found: "zzz" });
+  });
+
+  it("refuses emphasis on a node, which is a style now", () => {
+    const [e] = errorsOf(layers("      - id: n\n        label: N\n        emphasis: true\n"));
+    expect(e).toMatchObject({ code: "unknown-field", found: "emphasis" });
+  });
+
+  it("rejects unknown fields and suggests the nearest", () => {
+    const [e] = errorsOf(layers("      - id: n\n        label: N\n        sublable: x\n"));
+    expect(e).toMatchObject({ code: "unknown-field", found: "sublable" });
+    expect(e?.facts?.likely).toEqual(["sublabel", "label"]);
+  });
+
+  it("rejects a missing title and a wrong type", () => {
+    const missing = errorsOf("grafical: 1\n");
+    expect(missing[0]).toMatchObject({ code: "missing-field", field: "title" });
+    const wrong = errorsOf("grafical: 1\ntitle: T\nlayers: nope\n");
+    expect(wrong[0]).toMatchObject({ code: "bad-type", field: "layers" });
+  });
+
+  it("rejects an empty label and a missing version", () => {
+    expect(errorsOf(layers("      - id: n\n        label: ''\n"))[0]?.code).toBe("empty-value");
+    expect(errorsOf("title: T\n")[0]).toMatchObject({ code: "missing-field", field: "grafical" });
+  });
+
+  it("allows edge ids with -> and a #n suffix", () => {
+    const text = layers(
+      "      - id: a1\n        label: A\n      - id: b1\n        label: B\n",
+      "edges:\n  - id: a1-b1-2\n    from: a1\n    to: b1\n",
+    );
+    expect(Array.isArray(validateDiagram(parse(text)))).toBe(false);
+  });
+});

@@ -22,7 +22,7 @@
 // takes one corridor, an x that is free in every layer it passes; and no vertical
 // edge passes a band's label or the label of a sideways edge.
 
-import type { Edge } from "../../model/objects/edge.ts";
+import type { Edge } from "../../objects/edge.ts";
 import type { PLayer, PNode } from "../place/across.ts";
 import { chooseGaps } from "./choose.ts";
 import { channels, gapsOf } from "./gaps.ts";

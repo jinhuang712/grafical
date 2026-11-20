@@ -1,0 +1,245 @@
+// Where a node goes: a new node takes its place in a layer or by steps, and a node that exists moves to another.
+
+import type { OpError } from "../../core/errors.ts";
+import type { Diagram } from "../../objects/diagram.ts";
+import { groupChain } from "../../objects/group.ts";
+import { insertMember, type Layer, members } from "../../objects/layer.ts";
+import {
+  DEFAULT_NODE_KIND,
+  type DiagramNode,
+  NODE_KINDS,
+  type NodeKind,
+} from "../../objects/node.ts";
+import type { SizeStep } from "../../objects/style.ts";
+import { type Found, findNode, unknownLayer, unknownNode } from "./find.ts";
+import { missingPlace, POSITION_FIELDS, placed, resolveSlot, type Slot } from "./place.ts";
+import { dupError, type State, touch } from "./shared.ts";
+import {
+  givesSteps,
+  type NodePlace,
+  placeOptions,
+  setSteps,
+  stepErrors,
+  stepsOf,
+} from "./steps.ts";
+
+/** A new node's facts. */
+export interface NewNode extends NodePlace {
+  label: string;
+  type?: string | undefined;
+  sublabel?: string | undefined;
+  size?: SizeStep | undefined;
+  align?: string | undefined;
+}
+
+/** Takes a node out of the list that holds it; the steps list goes when it empties. */
+export function unlist(d: Diagram, at: Found) {
+  at.list.splice(at.index, 1);
+  if (d.nodes !== undefined && d.nodes.length === 0) delete d.nodes;
+}
+
+/** A type's built-in kind, when it names one. */
+export function nodeKindOf(type: string | undefined): NodeKind | undefined {
+  return (NODE_KINDS as readonly (string | undefined)[]).includes(type)
+    ? (type as NodeKind)
+    : undefined;
+}
+
+/** The refusal of aligning a node of the layer `nodeLayer` to `target`: a node the diagram lacks, or one of the same layer. */
+export function checkAlign(
+  d: Diagram,
+  nodeLayer: string,
+  target: string,
+  i: number,
+): OpError | undefined {
+  const at = findNode(d, target);
+  if (!at) return unknownNode(d, target, i, "align");
+  // Whether a node placed by steps lands in the same layer is known once it is placed.
+  if (at.layer?.id === nodeLayer) {
+    return {
+      code: "align-same-layer",
+      index: i,
+      field: "align",
+      found: target,
+      facts: { layer: nodeLayer },
+    };
+  }
+  return undefined;
+}
+
+/** A node with a new node's own facts, in no place yet. */
+function newNode(n: NewNode): DiagramNode {
+  const node: DiagramNode = {
+    id: n.id,
+    label: n.label,
+    kind: nodeKindOf(n.type) ?? DEFAULT_NODE_KIND,
+  };
+  if (n.size !== undefined) node.size = n.size;
+  if (n.sublabel !== undefined) node.sublabel = n.sublabel;
+  return node;
+}
+
+/** Adds a new node at its place, in a layer or by steps, or returns why it cannot be added. */
+export function addNode(s: State, n: NewNode, i: number): OpError[] {
+  const errors: OpError[] = [];
+  const dup = dupError(s.d, n.id, i);
+  if (dup) errors.push(dup);
+  if (givesSteps(n)) return addStepped(s, n, errors, i);
+  if (n.layer === undefined) {
+    return [...errors, missingPlace(i, { allowed: ["layer", "from"] }, "layer")];
+  }
+  const layer = s.d.layers.find((l) => l.id === n.layer);
+  if (!layer) return [...errors, unknownLayer(s.d, n.layer, i, "layer")];
+  return addToLayer(s, n, layer, errors, i);
+}
+
+/** Adds a new node placed by steps, unless `errors` or the steps refuse it. */
+function addStepped(s: State, n: NewNode, errors: OpError[], i: number): OpError[] {
+  const d = s.d;
+  const steps = stepsOf(n, {});
+  errors.push(...stepErrors(d, { id: n.id, from: n.from, steps }, placeOptions(n), i));
+  if (errors.length > 0) return errors;
+  const node = newNode(n);
+  setSteps(node, n.from, steps);
+  d.nodes = [...(d.nodes ?? []), node];
+  touch(s, n.id);
+  return [];
+}
+
+/** Adds a new node at its place in `layer`, unless `errors`, its alignment or its place refuse it. */
+function addToLayer(s: State, n: NewNode, layer: Layer, errors: OpError[], i: number): OpError[] {
+  const d = s.d;
+  if (n.align !== undefined) {
+    const e = checkAlign(d, layer.id, n.align, i);
+    if (e) errors.push(e);
+  }
+  const list = members(layer).map((id) => ({ id }));
+  const slot = resolveSlot(d, { list, layer: layer.id, pos: n, self: n.id, noun: "node" }, i);
+  if ("error" in slot) errors.push(slot.error);
+  if (errors.length > 0) return errors;
+  const node = newNode(n);
+  if (n.align !== undefined) node.align = n.align;
+  if ("at" in slot) insertMember(d, layer, node, slot.at);
+  touch(s, n.id);
+  return [];
+}
+
+/** A move with steps: the node leaves its layer, or keeps its place in the list of such nodes (specs/decisions, "Steps from another node"). */
+function moveStepped(s: State, p: NodePlace, at: Found, i: number): OpError[] {
+  const d = s.d;
+  const from = p.from ?? at.node.from;
+  const steps = stepsOf(p, at.node);
+  const errors = stepErrors(d, { id: p.id, from, steps }, placeOptions(p), i);
+  // A fact that ties a node to a node in another layer or to a column goes first. A node in a group shares its
+  // lane with the whole group, so the group around it all leaves the lane.
+  const outer = groupChain(d, at.node.group).at(-1);
+  for (const k of ["align", "column", "lane"] as const) {
+    const v = at.node[k];
+    if (v === undefined) continue;
+    errors.push({
+      code: "conflicting-position",
+      index: i,
+      field: `from,${k}`,
+      found: v,
+      facts: { node: p.id, ...(k === "lane" && outer !== undefined ? { group: outer } : {}) },
+    });
+  }
+  if (errors.length > 0) return errors;
+  if (at.layer !== undefined) {
+    unlist(d, at);
+    d.nodes = [...(d.nodes ?? []), at.node];
+  }
+  setSteps(at.node, from, steps);
+  touch(s, p.id);
+  return [];
+}
+
+/** Moves a node to a place in a layer or by steps, or returns why it cannot move there. */
+export function moveNode(s: State, p: NodePlace, i: number): OpError[] {
+  const d = s.d;
+  const at = findNode(d, p.id);
+  if (!at) return [unknownNode(d, p.id, i, "id")];
+  if (givesSteps(p)) return moveStepped(s, p, at, i);
+  const target = targetLayer(d, at, p, i);
+  if ("error" in target) return [target.error];
+  const layer = target.layer;
+  const errors = layer.id === at.layer?.id ? [] : alignClashes(d, at, layer, i);
+  const slot = slotIn(d, layer, at, p, i);
+  if ("error" in slot) errors.push(slot.error);
+  if (errors.length > 0) return errors;
+  takeSlot(s, at, layer, slot);
+  return [];
+}
+
+/** The layer a move puts a node in: the one it names, or the node's own when it names a place and no layer. */
+function targetLayer(
+  d: Diagram,
+  at: Found,
+  p: NodePlace,
+  i: number,
+): { layer: Layer } | { error: OpError } {
+  // A node placed by steps has no layer to take a position in: --layer puts it back in one.
+  if (p.layer === undefined && (!placed(p) || at.layer === undefined)) {
+    return { error: noLayerGiven(at, i) };
+  }
+  const layer = p.layer === undefined ? at.layer : d.layers.find((l) => l.id === p.layer);
+  if (!layer) return { error: unknownLayer(d, p.layer as string, i, "layer") };
+  return { layer };
+}
+
+/** The node leaves the members it stood among and its steps, then takes its slot in `layer` among the rest. */
+function takeSlot(s: State, at: Found, layer: Layer, slot: Slot) {
+  const id = at.node.id;
+  if (at.layer !== undefined && at.layer.order !== undefined) {
+    at.layer.order = at.layer.order.filter((x) => x !== id);
+  }
+  unlist(s.d, at);
+  setSteps(at.node, undefined, {});
+  if ("at" in slot) insertMember(s.d, layer, at.node, slot.at);
+  touch(s, id);
+}
+
+/** The refusal of a move that names no layer where one is needed: for a node placed by steps, or a move with no place. */
+function noLayerGiven(at: Found, i: number): OpError {
+  if (at.layer === undefined) return missingPlace(i, { allowed: ["layer", "from"] }, "layer");
+  return missingPlace(i, { allowed: ["layer", ...POSITION_FIELDS] });
+}
+
+/**
+ * The refusals of moving a node into the other layer `target`. An alignment holds only between layers: the one that
+ * would join the node to a node of its new layer goes first, then a node of that layer aligned to it.
+ */
+function alignClashes(d: Diagram, at: Found, target: Layer, i: number): OpError[] {
+  const errors: OpError[] = [];
+  const own = at.node.align;
+  const ownLayer = own === undefined ? undefined : findNode(d, own)?.layer?.id;
+  if (ownLayer === target.id) {
+    errors.push({
+      code: "align-same-layer",
+      index: i,
+      field: "layer",
+      found: target.id,
+      facts: { node: own as string },
+    });
+  }
+  const clash = target.nodes.find((n) => n.align === at.node.id);
+  if (clash) {
+    errors.push({
+      code: "align-same-layer",
+      index: i,
+      field: "layer",
+      found: target.id,
+      facts: { node: clash.id },
+    });
+  }
+  return errors;
+}
+
+/** Where a moved node goes among the other members of `target`; a node already there, with no place given, stays. */
+function slotIn(d: Diagram, target: Layer, at: Found, p: NodePlace, i: number): Slot {
+  if (target.id === at.layer?.id && !placed(p)) return { at: members(target).indexOf(p.id) };
+  const rest = members(target)
+    .filter((id) => id !== p.id)
+    .map((id) => ({ id }));
+  return resolveSlot(d, { list: rest, layer: target.id, pos: p, self: p.id, noun: "node" }, i);
+}

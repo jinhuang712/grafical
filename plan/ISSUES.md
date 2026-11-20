@@ -511,7 +511,7 @@ Issues
 
 - type: refactor
 - why: Five files find where each node lands on their own, some with the texts of cells and some without.
-  - They are `src/model/schema.ts` · the checks in `src/layout/index.ts` · the layout · `src/check/index.ts` · `src/check/drawing.ts`.
+  - They are `src/operations/schema.ts` · the checks in `src/layout/index.ts` · the layout · `src/check/index.ts` · `src/check/drawing.ts`.
   - A write on the fixture dispatch builds the column grid 4 times and places nodes by steps 11 times, and with one node placed by steps it builds the grid 17 times.
   - The three checks the model asks of the layout cost about a fifth of one layout: 3.8 ms against 14.8 ms on the fixture grocer, the median of 15 runs on one Mac.
   - I62: A node placed by steps vanishes on a text's cell is one result of places found in two ways.
@@ -618,7 +618,7 @@ Issues
   - 9 files name the built-in types of node, among them `NODE_KINDS` · `KIND_SHAPE` · the three built-in stylesheets · the help of `node --set`.
   - 6 files name the shape `cylinder`, and three of its sizes lie in `src/style/geometry.ts` apart from its own file.
   - `SHAPE_KINDS` gives each shape a built-in type that draws it, so a new shape forces a new built-in type.
-  - `NO_LEFT_SLOT` in `src/model/objects/mark.ts` lists the types with no left slot for a mark, a fact of the shape that the clean-up wrote a second time on 2026-11-20.
+  - `NO_LEFT_SLOT` in `src/objects/mark.ts` lists the types with no left slot for a mark, a fact of the shape that the clean-up wrote a second time on 2026-11-20.
   - A type of the diagram's own loses its base's paint and dash, since a drawn node carries a built-in type's name in place of its shape and its look.
 - found: a survey of the code, 2026-11-20
 - touches:
@@ -629,9 +629,9 @@ Issues
 
 - type: refactor
 - why: The sorts of object are listed in about 20 places of the code, and none of them is the source.
-  - Four lists say which sort an ID names: `everyId` in `src/model/schema.ts` · `SORTS` in `src/model/apply/shared.ts` · `kindsOf` in `src/engine/pipeline.ts` · `showObject` in `src/cli/show.ts`.
+  - Four lists say which sort an ID names: `everyId` in `src/operations/schema.ts` · `SORTS` in `src/operations/apply/shared.ts` · `kindsOf` in `src/engine/pipeline.ts` · `showObject` in `src/cli/show.ts`.
   - The nouns of the command line are listed twice: in `src/cli/nouns/index.ts` and in `src/cli/surface.ts`.
-  - Ten files import the file of each sort, among them `src/model/ops.ts` · `src/model/io.ts` · `src/model/apply/index.ts` · `src/model/diff/index.ts`.
+  - Ten files import the file of each sort, among them `src/operations/ops.ts` · `src/objects/io.ts` · `src/operations/apply/index.ts` · `src/operations/diff/index.ts`.
   - A label, a note, a mark and a legend entry are facts of their owner under names that differ by sort, so the registry has to hold a part that a sort owns.
   - The order of a difference across the sorts is behaviour of the whole diagram and stays code.
 - found: a survey of the code, 2026-11-20

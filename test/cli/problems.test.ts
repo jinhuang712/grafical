@@ -7,7 +7,8 @@ import { CODES, DESCRIPTIONS } from "../../src/cli/codes.ts";
 import { defectBlock, errorBlock, NEXT, nextOf } from "../../src/cli/problems.ts";
 import { surfaceName } from "../../src/cli/surface.ts";
 import { applyOps, validateDiagram } from "../../src/engine/apply.ts";
-import type { Diagram, Op } from "../../src/model/index.ts";
+import type { Diagram } from "../../src/objects/index.ts";
+import type { Op } from "../../src/operations/ops.ts";
 import { commandOrder } from "./commands.ts";
 
 /** Every list of commands NEXT holds, with the code and variant it is for. */

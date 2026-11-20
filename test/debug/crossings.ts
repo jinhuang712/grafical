@@ -4,7 +4,7 @@
 
 import type { Point } from "../../src/core/geometry.ts";
 import { layout } from "../../src/layout/index.ts";
-import type { Diagram } from "../../src/model/objects/diagram.ts";
+import type { Diagram } from "../../src/objects/diagram.ts";
 import { createStubMeasurer } from "../../src/text/stub.ts";
 import { catalogSync, catalogSyncGrouped, dense } from "../fixtures/diagrams.ts";
 import { say } from "../say.ts";

@@ -1,5 +1,5 @@
 import type { Facts } from "../../../core/errors.ts";
-import type { Diagram } from "../../../model/objects/diagram.ts";
+import type { Diagram } from "../../../objects/diagram.ts";
 
 import { type GridNodes, groupsAround, idOf, inGroup, rowOf } from "./nodes.ts";
 import { groupConflict, groupSplitProblem } from "./problems.ts";
