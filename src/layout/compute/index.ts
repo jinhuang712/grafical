@@ -7,7 +7,8 @@ import { edges } from "./edges.ts";
 import { finish, walls } from "./finish.ts";
 import { frame } from "./frame.ts";
 import { measure, sides } from "./measure.ts";
-import { nodes, regions } from "./scene.ts";
+import { nodes } from "./nodes.ts";
+import { regions } from "./scene.ts";
 
 export function compute(
   facts: Diagram,

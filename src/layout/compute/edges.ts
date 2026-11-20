@@ -7,7 +7,7 @@ import { stepPlace } from "../seat/badge.ts";
 import { numberBadge } from "../seat/note.ts";
 import { lookOf } from "../space.ts";
 import { alignedIn, placeLine, placeLines } from "../text.ts";
-import type { nodes } from "./scene.ts";
+import type { nodes } from "./nodes.ts";
 
 /**
  * The bars among the bands. A bar is one thing across the picture, as a node is: no label lies on it, though an edge
