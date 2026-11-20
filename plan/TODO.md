@@ -2,32 +2,11 @@
 
 ## ongoing
 
-### [P1][DISCUSSION] Which layer of `src` may import which
-
-- description: The order of the layers is decided, as decision 146 "The parts of src are layers, and a part reads only the parts under it" records, and 13 imports of the model still run against it, which `test/code/layers.txt` lists.
-  - Eleven read the looks, from 9 files of `src/model/`:
-    - The weights of `style/paint.ts`: `WEIGHT_MIN` · `WEIGHT_MAX` · `WEIGHT_LEVEL` · `edgeWidth`.
-    - The names of the stylesheets and their checks of `style/themes.ts`: `THEMES` · `themeOf` · `stylesOf` · `stylesheetProblem` · `STYLESHEET_SUFFIX`.
-    - `shapeOf` of `style/shapes/index.ts`, so that a node's type is refused when it names no shape.
-  - Two read the layout:
-    - `src/model/apply/index.ts` calls `validateAlignments` · `validateGroups` · `validateSteps` after each operation.
-    - `checkIntegrity` in `src/model/schema.ts` calls `placeSteps` to learn the layer of each node placed by steps.
-    - Not yet checked: whether that layer follows from the steps down and up alone, without the column grid.
-  - Proposed: the engine calls the checks that need a stylesheet or a placed diagram, and the model checks what facts alone can say.
-    - `loadDiagram` in `src/engine/pipeline.ts` already checks a file's weights and styles against its stylesheet once the model has read it.
-    - This is where I65: Where nodes land is found once for each write would land, and it takes away the cause of I62: A node placed by steps vanishes on a text's cell.
-    - A refusal keeps its code and its words, and only the part that finds it changes.
-  - `broom` counts 4 files that import across a cycle between folders on 2026-11-20 at `cabf8e0`, against 48 before the move: `src/model` 3 · `src/style` 1.
-    - It counts cycles between leaf folders, so it no longer sees the model reading the layout, and the test's list is the whole of it.
-- created: 2026-11-19
-- updated: 2026-11-20
-- status: OPEN
-- found: the workers of the clean-up of 2026-11-19, each from its own folder.
-- next: the owner's talk, with the code of each check before and after.
-
 ### [P1][DISCUSSION] What the clean-up of 2026-11-19 left for the owner to say
 
-- description: The clean-up of I68: Every smell `broom` finds is cleared landed on 2026-11-20, and five points of it need the owner's word.
+- description: The clean-up of I68: Every smell `broom` finds is cleared landed on 2026-11-20, and six points of it need the owner's word.
+  - What the folder `src/engine/` is called, since GLOSSARY gives Engine to the whole of `grafical` that places, routes, checks and draws, and the folder holds only the path of one write.
+    - Proposed: `write`, and `pipeline` or `run` were named beside it.
   - Whether `CODES` in `src/cli/codes.ts` goes, since only a test uses it and the test can read the codes of `DESCRIPTIONS`.
   - What the reason is of each number the clean-up named and could not explain, since CONTRIBUTING asks that a named number says why it has its value.
     - `src/layout/labels/`: `INTO_RADII` · `PAIR_RADII` · `NUMBER_OFF_NEAR` · `NUMBER_OFF_FAR` · `NUMBER_NEAR_END` · `NUMBER_FAR_END` · `NUMBER_CLEAR`.

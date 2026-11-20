@@ -25,4 +25,4 @@ The folders of `src` read one another in one ring, so `broom` counted 48 files t
 
 ## Consequences
 
-Thirteen imports still run against the order, all from the model: eleven to the looks and two to the layout. They stay in the test's list until the checks that need a stylesheet or a placed diagram leave the model. The names inside the code that say theme stay as they are, and a file of the looks and an object of the model are both called style.
+Thirteen imports of the model ran against the order when it was set, eleven to the looks and two to the layout. They were cleared the same day ("The model judges a diagram by its own file and is handed what lies outside it"), and the test's list is empty. The names inside the code that say theme stay as they are, and a file of the looks and an object of the model are both called style.

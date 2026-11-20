@@ -504,6 +504,7 @@ Issues
   - The three checks the model asks of the layout cost about a fifth of one layout: 3.8 ms against 14.8 ms on the fixture grocer, the median of 15 runs on one Mac.
   - I62: A node placed by steps vanishes on a text's cell is one result of places found in two ways.
   - With the places found once, the model reads them and calls no layout of its own, as a review of 2026-11-12 asked.
+  - Since 2026-11-20 the model imports no layout: it is handed the diagram with its steps placed and the layout's three checks, and still runs each of them in one write.
 - found: looking into how the model asks the layout, 2026-11-13
 
 ## I68: Every smell `broom` finds is cleared
@@ -513,15 +514,11 @@ Issues
   - `broom diagnose` found 906 smells in 322 files at `9b1abd2` on 2026-11-19, and 195 of them past a hard limit.
   - On 2026-11-20 at `cabf8e0` `broom compare 9b1abd2` counts 5 and none past a hard limit, after `src` moved to its layers.
   - No picture changed: `pnpm bench diff 9b1abd2 --seeds 200` laid out 20 fixtures and 200 fuzz seeds with 0 changed, and `pnpm bench routes` found 0 cases better and 0 worse.
-  - Two things are left:
-    - 13 imports of the model run against the order of the layers, which `test/code/layers.txt` lists, and `broom` counts 4 of their files as cycles between folders.
-    - `CODES` in `src/cli/codes.ts` is used only by a test.
+  - On 2026-11-20 at `1e0028e` the model reads no part above it and the list of `test/code/layers.txt` is empty, as decision 147 "The model judges a diagram by its own file and is handed what lies outside it" records.
+  - One smell is left: `CODES` in `src/cli/codes.ts` is used only by a test.
   - The clean-up made one operation about a tenth slower, as T1: Speed records.
 - found: `broom diagnose`, 2026-11-19
-- next: two discussions in TODO
-  - [Which layer of `src` may import which](TODO.md#p1discussion-which-layer-of-src-may-import-which)
-  - [What the clean-up of 2026-11-19 left for the owner to say](TODO.md#p1discussion-what-the-clean-up-of-2026-11-19-left-for-the-owner-to-say)
-
+- next: [What the clean-up of 2026-11-19 left for the owner to say](TODO.md#p1discussion-what-the-clean-up-of-2026-11-19-left-for-the-owner-to-say), a discussion in TODO
 ## I73: A test that each built-in stylesheet reads on its ground
 
 - type: test

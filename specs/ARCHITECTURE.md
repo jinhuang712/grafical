@@ -71,7 +71,7 @@ Folder: `src/cli/`.
 
 ## The engine
 
-Carries one write from the file to a checked picture: it reads the diagram with the files of its marks and stylesheets, applies the operation through the model, lays the result out and checks it. It says where each problem came from, the command or the file as it was.
+Carries one write from the file to a checked picture: it reads the diagram with the files of its marks and stylesheets, applies the operation through the model, lays the result out and checks it. It hands the model what the diagram's own file cannot say, and it says where each problem came from, the command or the file as it was.
 
 Folder: `src/engine/`.
 

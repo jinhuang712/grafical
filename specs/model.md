@@ -1,6 +1,6 @@
 # The model
 
-The model holds the facts of a diagram and is the only part that changes them. An agent never edits the file: it sends an operation, and the model turns it into a new diagram, or refuses it and changes nothing. It also checks that every diagram it makes can be laid out, and it can say how two diagrams differ as operations. It never computes a position, which is the layout's work. It lives in `src/model/`.
+The model holds the facts of a diagram and is the only part that changes them. An agent never edits the file: it sends an operation, and the model turns it into a new diagram, or refuses it and changes nothing. It judges a diagram by what its own file says, and it is handed what only a stylesheet or the layout can say: the names and the words of the stylesheets, each node placed by steps in its layer, and the checks only the column grid can make. It can say how two diagrams differ as operations. It never computes a position, which is the layout's work, and it reads no part above it. It lives in `src/model/`.
 
 ## A write, from operation to file
 
@@ -40,7 +40,7 @@ An operation can only check what it touches. Some problems can only be seen in t
 3. Groups: every group can be boxed without a node inside it that is not a member.
 4. Steps: no node placed by steps lands on a cell that another fact keeps.
 
-The model asks placement for the last three, since only the column grid can say whether an alignment, a group or a step can hold. It gets back each problem with the nodes in the way, and no position.
+The last three are the layout's, since only the column grid can say whether an alignment, a group or a step can hold. The model is handed them and runs them after its own, and each gives back its problems with the nodes in the way, and no position. The integrity check reads every node placed by steps in its layer, which the model is handed too: the layer follows from the steps, but where the node stands in it only the column grid says, and the rules of walls, edge ends and lanes read that order.
 
 On the write path a fifth check follows them: every weight an edge names is a level the stylesheet knows. Each error from these checks carries the number of the check that found it. A diagram refused by a later check has passed the earlier ones, and telling whether the file already had a problem relies on that.
 
@@ -105,3 +105,5 @@ An alignment that a move would break is cleared before the move and set again af
 - [037. A group copy holds its inside](decisions/037-a-group-copy-holds-its-inside.md)
 - [105. One command is one write, and running it twice changes nothing](decisions/105-one-command-is-one-write-and-running-it-twice-changes-nothing.md)
 - [107. Every noun is changed by `--set`, `--move` and `--remove`](decisions/107-every-noun-is-changed-by-set-move-and-remove.md)
+- [146. The parts of src are layers, and a part reads only the parts under it](decisions/146-the-parts-of-src-are-layers-and-a-part-reads-only-the-parts-under-it.md)
+- [147. The model judges a diagram by its own file and is handed what lies outside it](decisions/147-the-model-judges-a-diagram-by-its-own-file-and-is-handed-what-lies-outside-it.md)
