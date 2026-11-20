@@ -24,7 +24,7 @@ export function layout(diagram: Diagram, m: Measurer): Scene {
 
 /** Laid out with text. */
 function framed(diagram: Diagram, m: Measurer): { scene: Scene; centre: number } {
-  return compute(diagram, m, true);
+  return compute({ facts: diagram, m, withText: true });
 }
 
 /**
@@ -117,7 +117,7 @@ function routeCost(scene: Scene): number[] {
 
 /** A diagram's route cost (see routeCost), laid out without text: for comparing arrangements (specs/decisions, "Who chose is punished", "Records over prose"). */
 export function arrangementCost(diagram: Diagram, m: Measurer): number[] {
-  return routeCost(compute(diagram, m, false).scene);
+  return routeCost(compute({ facts: diagram, m, withText: false }).scene);
 }
 
 /** What makes a diagram's edges hard to read: pairs that cross, and edges over two bends. */
@@ -186,7 +186,7 @@ export function bendsOf(points: Point[]): number {
 
 /** The pairs of edges that cross, and the edges that bend more than twice (specs/decisions, "Records over prose"). */
 export function edgeTrouble(diagram: Diagram, m: Measurer): EdgeTrouble {
-  const { scene } = compute(diagram, m, false);
+  const { scene } = compute({ facts: diagram, m, withText: false });
   const { points, pairs } = crossingsOf(scene.edges);
   const bent = scene.edges
     .map((e) => ({ edge: e.id, bends: bendsOf(e.points) }))
