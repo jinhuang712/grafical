@@ -3,6 +3,9 @@
 
 import type { Point } from "../scene.ts";
 
+/** Hundredths of a px: the length is reported to 2 decimals, as every coordinate of a scene is rounded. */
+const PARTS_PER_PX = 100;
+
 export interface RouteStats {
   crossings: number;
   bends: number;
@@ -44,5 +47,5 @@ export function routeStats(routes: Point[][]): RouteStats {
       if (v.at > h.lo && v.at < h.hi && h.at > v.lo && h.at < v.hi) crossings++;
     }
   }
-  return { crossings, bends, length: Math.round(length * 100) / 100 };
+  return { crossings, bends, length: Math.round(length * PARTS_PER_PX) / PARTS_PER_PX };
 }
