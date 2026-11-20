@@ -18,6 +18,9 @@ export function lineBox(role: TextRole, m: Measurer, ramp: TypeRamp = TYPE_RAMP)
   return mt.ascent + mt.descent;
 }
 
+/** Where a line meets its anchor: its start, its middle or its end, as a share of its width. */
+const SHARE = { start: 0, middle: 0.5, end: 1 } as const;
+
 /**
  * Lines stacked from `top`, each taking one line height, and each starting at `x`,
  * centred on it or ending at it. The bbox is the union of the lines' ink boxes.
@@ -32,6 +35,7 @@ export function placeLines(
   m: Measurer,
   ramp: TypeRamp = TYPE_RAMP,
 ): PlacedText {
+  const share = typeof align === "number" ? align : SHARE[align];
   const style = ramp[role];
   const mt = m.metrics(style);
   const ink = mt.ascent + mt.descent;
@@ -40,8 +44,6 @@ export function placeLines(
   let x0 = Number.POSITIVE_INFINITY;
   let x1 = Number.NEGATIVE_INFINITY;
   lines.forEach((line, i) => {
-    const share =
-      typeof align === "number" ? align : align === "middle" ? 0.5 : align === "end" ? 1 : 0;
     const left = x - share * line.width;
     x0 = Math.min(x0, left);
     x1 = Math.max(x1, left + line.width);
