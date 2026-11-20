@@ -1,4 +1,4 @@
-import type { ErrorCode, OpError } from "../../errors.ts";
+import type { ErrorCode, OpError } from "../../core/errors.ts";
 import { edgeWidth } from "../../theme/paint.ts";
 import { STYLESHEET_SUFFIX, THEMES, themeOf } from "../../theme/themes.ts";
 import type { EdgeSide } from "../file/fields.ts";

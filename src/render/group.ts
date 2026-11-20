@@ -1,4 +1,4 @@
-import type { Scene, SceneGroup } from "../scene.ts";
+import type { Scene, SceneGroup } from "../scene/index.ts";
 import { FONT_FAMILY } from "../text/faces.ts";
 import { TEXT_WEIGHT } from "../text/types.ts";
 import type { Paint } from "../theme/paint.ts";

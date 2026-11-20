@@ -2,7 +2,7 @@
 // Its operations run in apply/legend.ts and its difference in diff/legend.ts.
 
 import { z } from "zod";
-import type { Facts, OpError } from "../../errors.ts";
+import type { Facts, OpError } from "../../core/errors.ts";
 import { WEIGHT_LEVEL, WEIGHT_MAX, WEIGHT_MIN } from "../../theme/paint.ts";
 import { nodeId, text } from "../file/fields.ts";
 import { bad, type Read } from "../file/read.ts";

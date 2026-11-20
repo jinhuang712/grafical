@@ -1,5 +1,6 @@
-import { inset, rectInside } from "../../geometry.ts";
-import type { Point, Rect, Scene, SceneWall } from "../../scene.ts";
+import type { Point, Rect } from "../../core/geometry.ts";
+import { inset, rectInside } from "../../core/geometry.ts";
+import type { Scene, SceneWall } from "../../scene/index.ts";
 import { FRAME, ROUTE, STEP, WALL } from "../../theme/geometry.ts";
 import { hasHead, strokeLook } from "../../theme/paint.ts";
 import { DEFAULT_THEME } from "../../theme/themes.ts";

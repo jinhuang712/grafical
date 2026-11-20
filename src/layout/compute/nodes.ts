@@ -1,5 +1,6 @@
+import type { Rect } from "../../core/geometry.ts";
 import type { DiagramText } from "../../model/objects/text.ts";
-import type { PlacedText, Rect, SceneNode } from "../../scene.ts";
+import type { PlacedText, SceneNode } from "../../scene/index.ts";
 import { isDot, textTop } from "../../theme/shapes/index.ts";
 import { seatText, type TextBox } from "../seat/text.ts";
 import { leftInset, markRects, nodeLines } from "../size.ts";

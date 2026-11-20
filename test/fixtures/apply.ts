@@ -1,7 +1,7 @@
 // Operations applied for a test: the result, the diagram, or the errors that refused them.
 
 import { expect } from "vitest";
-import type { OpError } from "../../src/errors.ts";
+import type { OpError } from "../../src/core/errors.ts";
 import { applyOps } from "../../src/model/apply/index.ts";
 import { diffDiagrams } from "../../src/model/diff/index.ts";
 import type { Diagram, Op } from "../../src/model/index.ts";

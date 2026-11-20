@@ -1,11 +1,11 @@
 // The titles an edge comes near or a bar covers: a group's title, a column's heading, and the places where a blocked
 // group title would be clear. Pure but for those places, each of which lays the diagram out again.
 
-import { inset, rectsOverlap, segmentCrossesRect, segmentsOf } from "../geometry.ts";
+import { inset, rectsOverlap, segmentCrossesRect, segmentsOf } from "../core/geometry.ts";
 import { layout } from "../layout/index.ts";
 import type { Diagram } from "../model/objects/diagram.ts";
 import { GROUP_TITLES, type GroupTitle } from "../model/objects/label.ts";
-import type { Scene } from "../scene.ts";
+import type { Scene } from "../scene/index.ts";
 import type { Measurer } from "../text/types.ts";
 import { GROUP, HEADING } from "../theme/geometry.ts";
 import type { Found } from "./found.ts";

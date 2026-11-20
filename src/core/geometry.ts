@@ -1,6 +1,18 @@
 // Small geometry helpers that the layout and the checker share, so that both keep to the same rule. Pure.
 
-import type { Point, Rect } from "./scene.ts";
+/** A point of the picture in px: the origin is the top left, and y grows down. */
+export interface Point {
+  x: number;
+  y: number;
+}
+
+/** A box of the picture in px, by its top left corner and its size. */
+export interface Rect {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
 
 /** A straight run from one point to another. */
 /** A straight run from one point to another. */

@@ -4,6 +4,7 @@
 // overflow rule (specs/decisions, "Defects owned by who can fix them"), so a node the engine sizes overflows only when its text
 // does not fit the large box either.
 
+import type { Rect } from "../core/geometry.ts";
 import type { Diagram } from "../model/objects/diagram.ts";
 import {
   DEFAULT_MARK_SIZE,
@@ -15,7 +16,7 @@ import {
 } from "../model/objects/mark.ts";
 import type { DiagramNode } from "../model/objects/node.ts";
 import type { SizeStep } from "../model/objects/style.ts";
-import type { Rect, SceneMark } from "../scene.ts";
+import type { SceneMark } from "../scene/index.ts";
 import type { Line, Measurer } from "../text/types.ts";
 import { FRAME, MARK, MARK_STEP, markTextSize } from "../theme/geometry.ts";
 import { isDot, lineRoom, nodeBox, shapeOf } from "../theme/shapes/index.ts";

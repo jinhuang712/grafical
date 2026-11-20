@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { check } from "../../src/check/index.ts";
-import type { OpError } from "../../src/errors.ts";
+import type { OpError } from "../../src/core/errors.ts";
 import { layout } from "../../src/layout/index.ts";
 import { type Op, parseOp, writeDiagram } from "../../src/model/index.ts";
 import { fail } from "../fixtures/apply.ts";

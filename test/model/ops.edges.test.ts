@@ -1,7 +1,7 @@
 // Edge operations, operations applied together, and the parsing of operations.
 
 import { describe, expect, it } from "vitest";
-import type { OpError } from "../../src/errors.ts";
+import type { OpError } from "../../src/core/errors.ts";
 import { applyOps } from "../../src/model/apply/index.ts";
 import { parseOp, writeDiagram } from "../../src/model/index.ts";
 import { fail, applied as ok } from "../fixtures/apply.ts";

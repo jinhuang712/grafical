@@ -1,4 +1,4 @@
-import type { Facts, OpError } from "../../errors.ts";
+import type { Facts, OpError } from "../../core/errors.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import { findNode, unknownNode } from "./find.ts";
 import { missingField } from "./shared.ts";

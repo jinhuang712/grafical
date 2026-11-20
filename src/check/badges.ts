@@ -1,9 +1,9 @@
 // The step badges that touch anything: a node, an edge or its badge, a text, a line, a border or their own
 // arrowheads. Pure.
 
-import { segmentsOf, toBorder, toRect, toSegment } from "../geometry.ts";
+import { segmentsOf, toBorder, toRect, toSegment } from "../core/geometry.ts";
 import { arrowheads } from "../layout/seat/ride.ts";
-import type { Scene } from "../scene.ts";
+import type { Scene } from "../scene/index.ts";
 import { hasHead, strokeLook } from "../theme/paint.ts";
 import { PAINT } from "../theme/themes.ts";
 import { type Badged, type BadgeRoom, badgeTexts, otherLines, regionFrames } from "./boxes.ts";

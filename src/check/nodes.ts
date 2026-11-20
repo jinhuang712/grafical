@@ -1,10 +1,16 @@
 // What lies where a node is: nodes that overlap, a mark over text or another node, an edge through a node, a node in
 // a group it is not in, and a node out of its lane. Pure.
 
-import { inset, rectInside, rectsOverlap, segmentCrossesRect, segmentsOf } from "../geometry.ts";
+import {
+  inset,
+  rectInside,
+  rectsOverlap,
+  segmentCrossesRect,
+  segmentsOf,
+} from "../core/geometry.ts";
 import type { Diagram } from "../model/objects/diagram.ts";
 import { laneNodes } from "../model/objects/lane.ts";
-import type { Scene } from "../scene.ts";
+import type { Scene } from "../scene/index.ts";
 import { solidsOf } from "./boxes.ts";
 import type { Found } from "./found.ts";
 

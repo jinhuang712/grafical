@@ -8,7 +8,7 @@ import { GUIDES } from "../../src/cli/guides.ts";
 import { PAGES } from "../../src/cli/help.ts";
 import { build, wrongCommand } from "../../src/cli/main.ts";
 import { FILE_COMMANDS, NOUNS } from "../../src/cli/surface.ts";
-import { DEFECT_CODES, ERROR_CODES, WARNING_CODES } from "../../src/errors.ts";
+import { DEFECT_CODES, ERROR_CODES, WARNING_CODES } from "../../src/core/errors.ts";
 import { writeDiagram } from "../../src/model/io.ts";
 import { OP_KEYS } from "../../src/model/issues.ts";
 import { EDGE_KINDS } from "../../src/model/objects/edge.ts";

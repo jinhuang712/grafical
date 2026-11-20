@@ -2,7 +2,7 @@
 // blocks that say every value of a theme (specs/decisions, "A stylesheet is a .grafical file, and the built-in ones form a library").
 // The built-in themes are stylesheets too, and a stylesheet an agent writes starts from one of them.
 
-import type { OpError } from "../errors.ts";
+import type { OpError } from "../core/errors.ts";
 import { type Block, parseBlocks, value } from "../model/file/read.ts";
 import { EDGE_KINDS } from "../model/objects/edge.ts";
 import { NODE_KINDS } from "../model/objects/node.ts";

@@ -1,7 +1,8 @@
 // The legend beside the title, and where it sits, how it runs and its frame (specs/decisions, "A legend is a grid beside the title unless the agent states otherwise").
 
 import { describe, expect, it } from "vitest";
-import type { OpError } from "../../src/errors.ts";
+import type { OpError } from "../../src/core/errors.ts";
+import type { Rect } from "../../src/core/geometry.ts";
 import { layout } from "../../src/layout/index.ts";
 import { applyOps } from "../../src/model/apply/index.ts";
 import { diffDiagrams } from "../../src/model/diff/index.ts";
@@ -14,7 +15,7 @@ import {
 } from "../../src/model/index.ts";
 import { writeGrafical } from "../../src/model/io.ts";
 import { renderSvg } from "../../src/render/svg.ts";
-import type { Rect, Scene } from "../../src/scene.ts";
+import type { Scene } from "../../src/scene/index.ts";
 import { PAINT } from "../../src/theme/themes.ts";
 import { base, m, named, ok, rows } from "./legend.shared.ts";
 

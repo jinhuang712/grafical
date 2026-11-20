@@ -2,41 +2,24 @@
 // The layout produces it, the checker inspects it, the renderer draws it.
 // Coordinates are px, origin top left, y down.
 
-import type { SteerCode } from "./layout/steer.ts";
-import type { EdgeKind } from "./model/objects/edge.ts";
-import type { Group } from "./model/objects/group.ts";
-import type { Mark, MarkSlot } from "./model/objects/mark.ts";
-import type { NodeKind } from "./model/objects/node.ts";
-import type { Look } from "./model/objects/style.ts";
-import type { TextPlace } from "./model/objects/text.ts";
-import type { FontFace } from "./text/types.ts";
-import type { Paint } from "./theme/paint.ts";
+import type { Point, Rect } from "../core/geometry.ts";
+import type { EdgeKind } from "../model/objects/edge.ts";
+import type { Group } from "../model/objects/group.ts";
+import type { Mark, MarkSlot } from "../model/objects/mark.ts";
+import type { NodeKind } from "../model/objects/node.ts";
+import type { Look } from "../model/objects/style.ts";
+import type { TextPlace } from "../model/objects/text.ts";
+import type { FontFace } from "../text/types.ts";
+import type { Paint } from "../theme/paint.ts";
+import type { TextRole } from "../theme/themes.ts";
 
-export interface Point {
-  x: number;
-  y: number;
-}
-
-export interface Rect {
-  x: number;
-  y: number;
-  w: number;
-  h: number;
-}
-
-export type TextRole =
-  | "title"
-  | "subtitle"
-  | "note"
-  | "text"
-  | "legend"
-  | "group-label"
-  | "group-sublabel"
-  | "layer-label"
-  | "lane-label"
-  | "node-label"
-  | "node-sublabel"
-  | "edge-label";
+/** A fact stated to steer an edge that could not hold, by what stood in its way. */
+export type SteerCode =
+  | "via-blocked"
+  | "not-straight"
+  | "no-trunk"
+  | "bend-blocked"
+  | "stretch-blocked";
 
 export interface PlacedRun {
   text: string;

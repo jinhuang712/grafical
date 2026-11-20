@@ -1,10 +1,10 @@
 // Defect checker (specs/decisions, "Defects owned by who can fix them"). Pure: it reads the diagram, the scene and a
 // measurer, and returns every mechanical flaw, in a deterministic order.
 
-import { DEFECT_CODES, DEFECT_OWNER, type Defect } from "../errors.ts";
+import { DEFECT_CODES, DEFECT_OWNER, type Defect } from "../core/errors.ts";
 import { placeSteps } from "../layout/steps.ts";
 import type { Diagram } from "../model/objects/diagram.ts";
-import type { Scene } from "../scene.ts";
+import type { Scene } from "../scene/index.ts";
 import type { Measurer } from "../text/types.ts";
 import { checkSteps } from "./badges.ts";
 import { checkLabelRoom } from "./blocked.ts";

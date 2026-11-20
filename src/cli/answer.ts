@@ -6,10 +6,10 @@
 // (specs/decisions, "Records over prose") (specs/decisions, "Refusals say what happened and which commands can change it").
 
 import type { Counts } from "../check/drawn.ts";
-import type { Warning } from "../errors.ts";
+import type { Warning } from "../core/errors.ts";
+import { block, fields, record, section, type Value } from "../core/records.ts";
 import type { Diagram } from "../model/objects/diagram.ts";
 import type { Op } from "../model/ops.ts";
-import { block, fields, record, section, type Value } from "../records.ts";
 import {
   blame,
   bySortAndId,

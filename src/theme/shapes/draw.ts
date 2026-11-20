@@ -1,6 +1,6 @@
 // The pieces of SVG that every shape's drawing is made of.
 
-import type { Rect } from "../../scene.ts";
+import type { Rect } from "../../core/geometry.ts";
 
 /** What a number is multiplied by before it is rounded to a whole and divided again: 100 keeps 2 decimals. */
 const DECIMALS = 100;

@@ -12,7 +12,7 @@ import { isReport, loadDiagram } from "../src/cli/pipeline.ts";
 import { layout } from "../src/layout/index.ts";
 import { routeStats } from "../src/layout/stats.ts";
 import { renderPng, renderSvg } from "../src/render/index.ts";
-import type { Scene } from "../src/scene.ts";
+import type { Scene } from "../src/scene/index.ts";
 import { createMeasurer } from "../src/text/index.ts";
 import type { Measurer } from "../src/text/types.ts";
 import { out } from "./out.ts";

@@ -2,9 +2,11 @@
 // wrapped to the room it is given, and whatever does not fit is left for the
 // checker to report as overflow.
 
+import type { Rect } from "../core/geometry.ts";
 import type { LabelAlign } from "../model/objects/label.ts";
-import type { PlacedText, Rect, TextRole } from "../scene.ts";
+import type { PlacedText } from "../scene/index.ts";
 import type { Line, Measurer } from "../text/types.ts";
+import type { TextRole } from "../theme/themes.ts";
 import { TYPE_RAMP, type TypeRamp } from "../theme/themes.ts";
 
 /** The height one line of a role takes in a stack of lines. */

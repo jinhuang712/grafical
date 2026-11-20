@@ -2,7 +2,7 @@
 // which commands can change it"): a problem's identity across two diagrams, and the file checked once for all of them.
 
 import { check } from "../check/index.ts";
-import type { Defect, Facts, OpError } from "../errors.ts";
+import type { Defect, Facts, OpError } from "../core/errors.ts";
 import { layout } from "../layout/index.ts";
 import { applyOps } from "../model/apply/index.ts";
 import type { Diagram } from "../model/objects/diagram.ts";

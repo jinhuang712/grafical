@@ -8,14 +8,28 @@
 
 import { readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import type { OpError } from "../errors.ts";
+import type { OpError } from "../core/errors.ts";
 import { closest } from "../model/file/suggest.ts";
 import type { Diagram } from "../model/objects/diagram.ts";
 import type { Style } from "../model/objects/style.ts";
-import type { TextRole } from "../scene.ts";
 import type { TextStyle } from "../text/types.ts";
 import { edgeWidth, type Paint, WEIGHT_LEVEL } from "./paint.ts";
 import { readSheet, type Sheet, themeFrom } from "./stylesheet.ts";
+
+/** What a text of the picture is, which sets its type size: every text the layout places takes one. */
+export type TextRole =
+  | "title"
+  | "subtitle"
+  | "note"
+  | "text"
+  | "legend"
+  | "group-label"
+  | "group-sublabel"
+  | "layer-label"
+  | "lane-label"
+  | "node-label"
+  | "node-sublabel"
+  | "edge-label";
 
 export type TypeRamp = Record<TextRole, TextStyle>;
 

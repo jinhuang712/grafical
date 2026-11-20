@@ -10,7 +10,7 @@ import {
   type UsageCode,
   WARNING_CODES,
   type WarningCode,
-} from "../errors.ts";
+} from "../core/errors.ts";
 
 /** Every code a problem may carry. */
 export type Code = ErrorCode | DefectCode | UsageCode | WarningCode;

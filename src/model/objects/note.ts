@@ -2,7 +2,7 @@
 // Its operations run in apply/note.ts and its difference in diff/note.ts.
 
 import { z } from "zod";
-import type { OpError } from "../../errors.ts";
+import type { OpError } from "../../core/errors.ts";
 import {
   attribute,
   attributeFields,

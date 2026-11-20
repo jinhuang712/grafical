@@ -2,7 +2,7 @@
 // Its operations run in apply/diagram.ts and its difference in diff/diagram.ts.
 
 import { z } from "zod";
-import type { OpError } from "../../errors.ts";
+import type { OpError } from "../../core/errors.ts";
 import { STYLESHEET_SUFFIX, stylesheetProblem, THEMES } from "../../theme/themes.ts";
 import {
   attribute,

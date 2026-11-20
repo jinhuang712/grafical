@@ -1,8 +1,7 @@
 // How a step's badge rides its edge (specs/decisions, "Step badges ride the edge"): how far each arrowhead reaches, the
 // stretch of each part a whole badge lies on, and the stretch each arrowhead covers. Pure.
 
-import type { Segment } from "../../geometry.ts";
-import type { Point } from "../../scene.ts";
+import type { Point, Segment } from "../../core/geometry.ts";
 import { STEP } from "../../theme/geometry.ts";
 
 /** How near two positions count as one, in px. */

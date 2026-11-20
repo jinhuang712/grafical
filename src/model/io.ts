@@ -4,7 +4,7 @@
 // Each object writes and reads its own blocks (model/objects/); this is the order they run in, and what no single
 // object sees: the sorts and attributes a file may hold, and the objects that must name something that exists.
 
-import type { OpError } from "../errors.ts";
+import type { OpError } from "../core/errors.ts";
 import { type Block, bad, parseBlocks, type Read, reading, value } from "./file/read.ts";
 import { COLUMN_ATTRS, readColumns, writeColumns } from "./objects/column.ts";
 import {

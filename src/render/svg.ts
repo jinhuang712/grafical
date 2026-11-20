@@ -6,7 +6,7 @@
 // not drawn (specs/decisions, "Layers unseen, groups as systems").
 // Nodes come after edges so that ports look clean.
 
-import type { Scene } from "../scene.ts";
+import type { Scene } from "../scene/index.ts";
 import { PAINT } from "../theme/themes.ts";
 import { drawSteps } from "./badge.ts";
 import { behindOf } from "./behind.ts";

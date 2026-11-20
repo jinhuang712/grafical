@@ -1,4 +1,4 @@
-import type { OpError } from "../../errors.ts";
+import type { OpError } from "../../core/errors.ts";
 import { RESET } from "../file/words.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import type { Group } from "../objects/group.ts";

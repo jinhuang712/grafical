@@ -4,18 +4,17 @@
 // other card, and lies wholly inside or outside each group, lane and band. Nothing
 // moves to make room for one, and a card with no room refuses the write.
 
+import type { Point, Rect } from "../../core/geometry.ts";
 import type { Diagram } from "../../model/objects/diagram.ts";
 import type { Note } from "../../model/objects/note.ts";
 import type {
   PlacedText,
-  Point,
-  Rect,
   SceneBadge,
   SceneEdge,
   SceneGroup,
   SceneNode,
   SceneNote,
-} from "../../scene.ts";
+} from "../../scene/index.ts";
 import type { Line, Measurer } from "../../text/types.ts";
 import { NOTE } from "../../theme/geometry.ts";
 import type { TypeRamp } from "../../theme/themes.ts";

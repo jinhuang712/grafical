@@ -5,13 +5,13 @@ import { existsSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { delta, drawing, warningsOf } from "../check/drawing.ts";
 import { check } from "../check/index.ts";
-import type { Defect, ErrorCode, Facts, OpError, Warning } from "../errors.ts";
+import type { Defect, ErrorCode, Facts, OpError, Warning } from "../core/errors.ts";
 import { layout } from "../layout/index.ts";
 import { applyOps } from "../model/apply/index.ts";
 import { readDiagram, writeDiagram } from "../model/io.ts";
 import type { Diagram } from "../model/objects/diagram.ts";
 import type { Op } from "../model/ops.ts";
-import type { Scene } from "../scene.ts";
+import type { Scene } from "../scene/index.ts";
 import { createMeasurer } from "../text/index.ts";
 import type { Measurer } from "../text/types.ts";
 import {

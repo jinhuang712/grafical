@@ -3,8 +3,8 @@
 // and how its grid sits.
 
 import { describe, expect, it } from "vitest";
+import type { Rect } from "../../src/core/geometry.ts";
 import { layout } from "../../src/layout/index.ts";
-import type { Rect } from "../../src/scene.ts";
 import { m, named, ok, rows } from "./legend.shared.ts";
 
 describe("what the legend draws", () => {

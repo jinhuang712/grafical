@@ -7,7 +7,7 @@ import type { Mark } from "../../model/objects/mark.ts";
 import type { NodeKind } from "../../model/objects/node.ts";
 import type { Look } from "../../model/objects/style.ts";
 import { drawnKind } from "../../model/objects/type.ts";
-import type { LegendSample } from "../../scene.ts";
+import type { LegendSample } from "../../scene/index.ts";
 import { hasHead, type Paint } from "../../theme/paint.ts";
 import { markedLook } from "../space.ts";
 

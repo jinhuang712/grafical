@@ -4,7 +4,7 @@
 // of a layer, another alignment or a group puts the target's column on the other
 // side of the node's neighbours, and the operation that caused it fails.
 
-import type { Facts } from "../errors.ts";
+import type { Facts } from "../core/errors.ts";
 
 export type AlignmentCode = "unknown-node" | "same-layer" | "self-alignment" | "alignment-conflict";
 

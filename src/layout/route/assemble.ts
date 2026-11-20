@@ -1,4 +1,4 @@
-import type { Point, Rect } from "../../scene.ts";
+import type { Point, Rect } from "../../core/geometry.ts";
 import { ROUTE } from "../../theme/geometry.ts";
 import type { PNode } from "../place.ts";
 import { sidePitch } from "../side.ts";

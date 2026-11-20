@@ -1,8 +1,8 @@
 // A problem's detail (specs/decisions, "Refusals say what happened and which commands can change it"): its facts in
 // their fixed order, with the ids a defect names under the key of what each one is.
 
-import { type Defect, FACT_ORDER, type Facts } from "../errors.ts";
-import type { Value } from "../records.ts";
+import { type Defect, FACT_ORDER, type Facts } from "../core/errors.ts";
+import type { Value } from "../core/records.ts";
 
 /**
  * The keys that may name several things. Each holds a list, even of one; every other key holds one value

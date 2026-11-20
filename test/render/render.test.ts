@@ -1,11 +1,12 @@
 import { createHash } from "node:crypto";
 import { PNG } from "pngjs";
 import { describe, expect, it } from "vitest";
+import type { Point } from "../../src/core/geometry.ts";
 import { layout } from "../../src/layout/index.ts";
 import { applyOps } from "../../src/model/apply/index.ts";
 import type { Op } from "../../src/model/index.ts";
 import { renderPng, renderSvg } from "../../src/render/index.ts";
-import type { Point, SceneEdge, SceneNode } from "../../src/scene.ts";
+import type { SceneEdge, SceneNode } from "../../src/scene/index.ts";
 import { createStubMeasurer } from "../../src/text/stub.ts";
 import { PAINT } from "../../src/theme/themes.ts";
 import { nested } from "../fixtures/diagrams.ts";

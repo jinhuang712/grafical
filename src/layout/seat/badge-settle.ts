@@ -1,8 +1,16 @@
 // How settleBadges in badge.ts moves a badge that touches something along its edge: alone, with another badge, or
 // where one other edge's label makes way (specs/labels.md, "Step badges"). It changes the edges in place.
 
-import { inset, type Segment, segmentsOf, toBorder, toRect, toSegment } from "../../geometry.ts";
-import type { PlacedText, Point, Rect, SceneBadge, SceneEdge } from "../../scene.ts";
+import type { Point, Rect } from "../../core/geometry.ts";
+import {
+  inset,
+  type Segment,
+  segmentsOf,
+  toBorder,
+  toRect,
+  toSegment,
+} from "../../core/geometry.ts";
+import type { PlacedText, SceneBadge, SceneEdge } from "../../scene/index.ts";
 import { ROUTE, STEP } from "../../theme/geometry.ts";
 import { alongRun } from "../edge-label.ts";
 import { overlaps, segmentHits } from "../rects.ts";

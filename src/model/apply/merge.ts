@@ -1,6 +1,6 @@
 // Nodes merge into one new node that keeps their edges, and what pointed at them points at it.
 
-import type { OpError } from "../../errors.ts";
+import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import type { Edge } from "../objects/edge.ts";
 import type { DiagramNode } from "../objects/node.ts";

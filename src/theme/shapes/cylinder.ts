@@ -1,7 +1,7 @@
 // A cylinder: a store. Straight sides, an elliptical lid seen from a little above, and the curved front of its bottom.
 // Its text drops below the lid, and the gutters beside its layer keep more room from it.
 
-import type { Point, Rect } from "../../scene.ts";
+import type { Point, Rect } from "../../core/geometry.ts";
 import { BOX, FRAME, ROUTE } from "../geometry.ts";
 import { lineRoom, textInside } from "./common.ts";
 import { num } from "./draw.ts";

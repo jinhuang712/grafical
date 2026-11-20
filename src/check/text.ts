@@ -1,12 +1,12 @@
 // The texts a diagram states that do not fit or cannot be drawn: a node's text out of its shape or over its lines, a
 // lane's label out of its head, a note over its lines, and characters no bundled font has. Pure.
 
-import { rectInside } from "../geometry.ts";
+import { rectInside } from "../core/geometry.ts";
 import { addedLayer } from "../layout/steps.ts";
 import type { Diagram } from "../model/objects/diagram.ts";
 import { entryId, legendOf } from "../model/objects/legend.ts";
 import { isEmoji, MARK_SLOTS, markText } from "../model/objects/mark.ts";
-import type { PlacedText, Scene } from "../scene.ts";
+import type { PlacedText, Scene } from "../scene/index.ts";
 import type { Measurer } from "../text/types.ts";
 import { NOTE } from "../theme/geometry.ts";
 import { textInside } from "../theme/shapes/index.ts";

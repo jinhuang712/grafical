@@ -2,13 +2,14 @@
 // the agent states otherwise"): which entries the picture draws, each with its sample from legend-samples.ts, then the
 // grid they sit in. Pure.
 
+import type { Rect } from "../../core/geometry.ts";
 import { withFollowedWeights } from "../../model/like.ts";
 import type { Diagram } from "../../model/objects/diagram.ts";
 import { entryId, type LegendRun, weightKey, wordsOf } from "../../model/objects/legend.ts";
 import { MARK_SLOTS, type Mark, markName } from "../../model/objects/mark.ts";
 import { everyNode } from "../../model/objects/node.ts";
 import { typesOf } from "../../model/objects/type.ts";
-import type { LegendSample, PlacedText, Rect, SceneLegendItem } from "../../scene.ts";
+import type { LegendSample, PlacedText, SceneLegendItem } from "../../scene/index.ts";
 import type { Measurer } from "../../text/types.ts";
 import { FRAME, MARK_STEP } from "../../theme/geometry.ts";
 import { edgeWidth, type Paint } from "../../theme/paint.ts";

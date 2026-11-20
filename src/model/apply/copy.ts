@@ -1,7 +1,7 @@
 // Copying a group (specs/decisions, "A group copy holds its inside"): the copy, the groups inside it, its nodes and the
 // edges between them, and with `outside` its edges to everything else.
 
-import type { OpError } from "../../errors.ts";
+import type { OpError } from "../../core/errors.ts";
 import { orderByColumns } from "../objects/column.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import type { Edge } from "../objects/edge.ts";

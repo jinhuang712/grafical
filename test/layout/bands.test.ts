@@ -5,11 +5,11 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { drawing } from "../../src/check/drawing.ts";
 import { check } from "../../src/check/index.ts";
+import type { Point } from "../../src/core/geometry.ts";
 import { layout } from "../../src/layout/index.ts";
 import { applyOps } from "../../src/model/apply/index.ts";
 import { type Diagram, type Op, readDiagram } from "../../src/model/index.ts";
 import { renderSvg } from "../../src/render/index.ts";
-import type { Point } from "../../src/scene.ts";
 import { bends, fromYaml, m, node } from "./bands.shared.ts";
 
 describe("edges that end at a band", () => {

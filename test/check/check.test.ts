@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { defectBlock } from "../../src/cli/problems.ts";
-import type { PlacedText, SceneEdge, SceneNode } from "../../src/scene.ts";
+import type { PlacedText, SceneEdge, SceneNode } from "../../src/scene/index.ts";
 import { codes, edge, node, run, scene, text } from "./check.shared.ts";
 
 describe("a clean scene", () => {

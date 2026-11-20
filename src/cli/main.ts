@@ -3,7 +3,7 @@
 // operation error or a defect, 2 a usage error.
 
 import { Command, CommanderError } from "commander";
-import { USAGE_CODES, type UsageCode } from "../errors.ts";
+import { USAGE_CODES, type UsageCode } from "../core/errors.ts";
 import { closest, editDistance } from "../model/file/suggest.ts";
 import { type Answer, answerJson, answerText } from "./answer.ts";
 import {

@@ -3,6 +3,7 @@
 // a file (DESIGNS.md, "The same file gives the same picture on any machine"). The command line reads the files and gives their bytes in here
 // before it renders, the way it gives in stylesheets (specs/decisions, "A stylesheet is a .grafical file, and the built-in ones form a library").
 
+import type { Rect } from "../core/geometry.ts";
 import {
   DEFAULT_MARK_SHAPE,
   DEFAULT_MARK_SIZE,
@@ -11,7 +12,7 @@ import {
   markStyle,
   markText,
 } from "../model/objects/mark.ts";
-import type { Rect, SceneMark } from "../scene.ts";
+import type { SceneMark } from "../scene/index.ts";
 import { FONT_FAMILY } from "../text/faces.ts";
 import { markRadius, markTextSize } from "../theme/geometry.ts";
 import { num } from "../theme/shapes/draw.ts";

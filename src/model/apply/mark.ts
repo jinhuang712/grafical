@@ -1,4 +1,4 @@
-import type { ErrorCode, Facts, OpError } from "../../errors.ts";
+import type { ErrorCode, Facts, OpError } from "../../core/errors.ts";
 import { shapeOf } from "../../theme/shapes/index.ts";
 import { closest } from "../file/suggest.ts";
 import { RESET } from "../file/words.ts";

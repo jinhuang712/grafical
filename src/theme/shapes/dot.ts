@@ -1,6 +1,6 @@
 // A dot: a state machine's start, one size, filled, and no label drawn (specs/decisions, "Every layered diagram type").
 
-import type { Point, Rect } from "../../scene.ts";
+import type { Point, Rect } from "../../core/geometry.ts";
 import { lineRoom, textInside, textTop } from "./common.ts";
 import { num } from "./draw.ts";
 import type { ShapeDef } from "./types.ts";

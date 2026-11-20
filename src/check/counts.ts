@@ -2,7 +2,7 @@
 // bent and passing counts take. Pure.
 
 import type { Diagram } from "../model/index.ts";
-import type { Scene } from "../scene.ts";
+import type { Scene } from "../scene/index.ts";
 import type { Composition } from "./composition.ts";
 import type { Counts, DrawnEdge, DrawnNode } from "./drawn.ts";
 import { MAX_BENDS } from "./measures.ts";

@@ -1,7 +1,7 @@
 // Where an edge's label sits once the edges are drawn (specs/labels.md; specs/decisions, "An edge's label sits on
 // its edge"): the narrower forms of a label, and a place on its own run. Pure.
 
-import type { Point, Rect } from "../scene.ts";
+import type { Point, Rect } from "../core/geometry.ts";
 import type { Measurer } from "../text/types.ts";
 import { ROUTE } from "../theme/geometry.ts";
 import type { TypeRamp } from "../theme/themes.ts";

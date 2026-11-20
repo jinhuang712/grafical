@@ -1,6 +1,6 @@
 // The parts of a route, and whether boxes and runs meet, for the label and badge places that keep clear of them. Pure.
 
-import type { Point, Rect } from "../scene.ts";
+import type { Point, Rect } from "../core/geometry.ts";
 
 /** Whether two boxes share an area, not just an edge. */
 export const overlaps = (a: Rect, b: Rect) =>

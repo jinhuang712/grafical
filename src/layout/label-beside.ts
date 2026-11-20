@@ -1,7 +1,7 @@
 // Where an edge's label goes when the route it sat on was cut at a container (specs/decisions, "Edges that end at
 // containers"): beside a part of the route that remains, clear of the container's border. Pure.
 
-import type { Point, Rect } from "../scene.ts";
+import type { Point, Rect } from "../core/geometry.ts";
 import { ROUTE } from "../theme/geometry.ts";
 import { overlaps, type Part, partsOf } from "./rects.ts";
 import type { AssembledLabel } from "./route/index.ts";

@@ -1,7 +1,7 @@
 // Turns zod issues into OpErrors (DESIGNS.md, "Every write is checked, and each defect has an owner").
 
 import type { z } from "zod";
-import type { Facts, OpError } from "../errors.ts";
+import type { Facts, OpError } from "../core/errors.ts";
 import { WEIGHT_MAX, WEIGHT_MIN } from "../theme/paint.ts";
 import { ID_NODE, ID_SUFFIX, STEP_NUMBER, WEIGHT } from "./file/fields.ts";
 import { closest, editDistance } from "./file/suggest.ts";

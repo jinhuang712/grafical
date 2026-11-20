@@ -1,8 +1,15 @@
 // The labels that touch what they must not: a label on a node, a text, a bar, an edge or another label, a column's
 // heading on another text, and an edge across a text or a label across a border. Pure.
 
-import { inset, rectsOverlap, type Segment, segmentCrossesRect, segmentsOf } from "../geometry.ts";
-import type { Rect, Scene } from "../scene.ts";
+import type { Rect } from "../core/geometry.ts";
+import {
+  inset,
+  rectsOverlap,
+  type Segment,
+  segmentCrossesRect,
+  segmentsOf,
+} from "../core/geometry.ts";
+import type { Scene } from "../scene/index.ts";
 import {
   bordersOf,
   crossingTargets,

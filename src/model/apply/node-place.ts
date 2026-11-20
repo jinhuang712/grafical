@@ -1,6 +1,6 @@
 // Where a node goes: a new node takes its place in a layer or by steps, and a node that exists moves to another.
 
-import type { OpError } from "../../errors.ts";
+import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import { groupChain } from "../objects/group.ts";
 import { insertMember, type Layer, members } from "../objects/layer.ts";

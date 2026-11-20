@@ -1,16 +1,16 @@
-import { segmentCrossesRect, segmentsOf } from "../../geometry.ts";
+import type { Rect } from "../../core/geometry.ts";
+import { segmentCrossesRect, segmentsOf } from "../../core/geometry.ts";
 import type { Diagram } from "../../model/objects/diagram.ts";
 import type { LabelAlign } from "../../model/objects/label.ts";
 import type { Layer } from "../../model/objects/layer.ts";
 import type {
   PlacedText,
-  Rect,
   SceneBand,
   SceneGroup,
   SceneHeading,
   SceneLane,
   SceneLayer,
-} from "../../scene.ts";
+} from "../../scene/index.ts";
 import type { Line } from "../../text/types.ts";
 import { BAND, GROUP, LANE } from "../../theme/geometry.ts";
 import { atSide, outsideOf } from "../place.ts";

@@ -3,7 +3,7 @@
 import { describe, expect, it } from "vitest";
 import { drawing } from "../../src/check/drawing.ts";
 import { showDiagram } from "../../src/cli/show.ts";
-import type { OpError } from "../../src/errors.ts";
+import type { OpError } from "../../src/core/errors.ts";
 import { buildGrid } from "../../src/layout/grid/index.ts";
 import { layout, placeSteps } from "../../src/layout/index.ts";
 import { applyOps } from "../../src/model/apply/index.ts";

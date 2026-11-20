@@ -14,7 +14,7 @@
 
 import { describe, expect, it } from "vitest";
 import { check } from "../../src/check/index.ts";
-import { DEFECT_OWNER } from "../../src/errors.ts";
+import { DEFECT_OWNER } from "../../src/core/errors.ts";
 import { layout } from "../../src/layout/index.ts";
 import { applyOps } from "../../src/model/apply/index.ts";
 import type { Diagram, Op } from "../../src/model/index.ts";

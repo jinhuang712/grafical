@@ -5,8 +5,10 @@
 // legend's entries; and totals. The coding agent judges the drawing from them; grafical
 // judges nothing.
 
-import type { Warning } from "../errors.ts";
-import { segmentCrossesRect, segmentsOf } from "../geometry.ts";
+import type { Warning } from "../core/errors.ts";
+import type { Point, Rect } from "../core/geometry.ts";
+import { segmentCrossesRect, segmentsOf } from "../core/geometry.ts";
+import { record } from "../core/records.ts";
 import { asideNodes, bendsOf, crossingsOf, legendEntries } from "../layout/index.ts";
 import { addedLayer, placeSteps } from "../layout/steps.ts";
 import type { Diagram } from "../model/index.ts";
@@ -14,8 +16,7 @@ import { withFollowedWeights } from "../model/like.ts";
 import { endKind, endLayers, endNodes } from "../model/objects/ends.ts";
 import { groupChain } from "../model/objects/group.ts";
 import type { DiagramText } from "../model/objects/index.ts";
-import { record } from "../records.ts";
-import type { Point, Rect, Scene, SceneEdge, SceneText } from "../scene.ts";
+import type { Scene, SceneEdge, SceneText } from "../scene/index.ts";
 import { themeOf } from "../theme/themes.ts";
 import { rectsOf } from "./boxes.ts";
 import { type Composition, composition, type Gutter, gutterOf } from "./composition.ts";

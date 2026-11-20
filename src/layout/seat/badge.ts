@@ -5,7 +5,8 @@
 // touching something slides along its edge to the nearest clear place. Where none is
 // clear and one other edge's label alone stands in the way, that label slides along its run.
 
-import type { Point, Rect, SceneBadge, SceneEdge } from "../../scene.ts";
+import type { Point, Rect } from "../../core/geometry.ts";
+import type { SceneBadge, SceneEdge } from "../../scene/index.ts";
 import { STEP } from "../../theme/geometry.ts";
 import {
   besideAt,

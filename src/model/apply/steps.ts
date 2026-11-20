@@ -1,7 +1,7 @@
 // A node's steps from another node (specs/decisions, "Steps from another node"): what an operation gives, what refuses
 // them, and how they are set on a node.
 
-import type { OpError } from "../../errors.ts";
+import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import { type DiagramNode, STEP_KEYS, stepChain } from "../objects/node.ts";
 import { findNode, unknownNode } from "./find.ts";

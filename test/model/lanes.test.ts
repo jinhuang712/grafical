@@ -1,10 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { check } from "../../src/check/index.ts";
 import { showDiagram } from "../../src/cli/show.ts";
+import type { Rect } from "../../src/core/geometry.ts";
 import { layout } from "../../src/layout/index.ts";
 import type { Op } from "../../src/model/index.ts";
 import { readDiagram, writeDiagram } from "../../src/model/io.ts";
-import type { Rect, Scene } from "../../src/scene.ts";
+import type { Scene } from "../../src/scene/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { fail, applied as ok } from "../fixtures/apply.ts";
 

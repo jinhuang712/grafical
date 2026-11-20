@@ -2,8 +2,8 @@
 // lines that are not edges, each with the element it belongs to. The defect checks test edges and badges against
 // them. Pure.
 
-import type { Segment } from "../geometry.ts";
-import type { PlacedText, Rect, Scene, SceneBadge, SceneEdge } from "../scene.ts";
+import type { Rect, Segment } from "../core/geometry.ts";
+import type { PlacedText, Scene, SceneBadge, SceneEdge } from "../scene/index.ts";
 
 /** A box, with the element it belongs to and what that element is. */
 export interface Owned {

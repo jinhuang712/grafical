@@ -1,8 +1,8 @@
 // What the tests of one subject share, split from one long file.
 
 import { parse } from "yaml";
+import type { Point } from "../../src/core/geometry.ts";
 import { validateDiagram } from "../../src/model/index.ts";
-import type { Point } from "../../src/scene.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 
 /** The plain object a file holds, checked as the schema checks it. */

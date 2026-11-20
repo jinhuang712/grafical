@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { OpError } from "../../src/errors.ts";
+import type { OpError } from "../../src/core/errors.ts";
 import { applyOps } from "../../src/model/apply/index.ts";
 import { type Diagram, type Op, parseOp } from "../../src/model/index.ts";
 import { NODE_KINDS } from "../../src/model/objects/node.ts";

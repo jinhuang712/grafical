@@ -1,6 +1,7 @@
 // The measured rules of the target look, as the checker measures them, written as test helpers.
 
-import type { Point, Rect, Scene } from "../../src/scene.ts";
+import type { Point, Rect } from "../../src/core/geometry.ts";
+import type { Scene } from "../../src/scene/index.ts";
 import { type Seg, segments } from "./checks.ts";
 
 /** The measured rules of the target look, as the checker measures them. */

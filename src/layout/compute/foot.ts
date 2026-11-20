@@ -1,4 +1,5 @@
-import type { PlacedText, Rect, SceneLegendItem } from "../../scene.ts";
+import type { Rect } from "../../core/geometry.ts";
+import type { PlacedText, SceneLegendItem } from "../../scene/index.ts";
 import { FRAME, TEXT } from "../../theme/geometry.ts";
 import { footnotesHeight } from "../seat/note.ts";
 import { measureText, seatText, type TextBox } from "../seat/text.ts";

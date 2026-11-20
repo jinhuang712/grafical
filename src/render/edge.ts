@@ -1,5 +1,6 @@
+import type { Point, Rect } from "../core/geometry.ts";
 import { badgeRect } from "../layout/seat/badge.ts";
-import type { Point, Rect, Scene, SceneEdge, SceneNode } from "../scene.ts";
+import type { Scene, SceneEdge, SceneNode } from "../scene/index.ts";
 import { hasHead, type Paint, strokeLook } from "../theme/paint.ts";
 import { dashAttr, num } from "../theme/shapes/draw.ts";
 import { meetOutline } from "../theme/shapes/index.ts";

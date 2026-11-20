@@ -3,13 +3,13 @@
 import { describe, expect, it } from "vitest";
 import { check } from "../../src/check/index.ts";
 import { showDiagram } from "../../src/cli/show.ts";
+import type { Rect } from "../../src/core/geometry.ts";
 import { layout } from "../../src/layout/index.ts";
 import { applyOps } from "../../src/model/apply/index.ts";
 import { diffDiagrams } from "../../src/model/diff/index.ts";
 import { type Diagram, type Op, readDiagram, writeDiagram } from "../../src/model/index.ts";
 import { writeGrafical } from "../../src/model/io.ts";
 import { renderSvg } from "../../src/render/index.ts";
-import type { Rect } from "../../src/scene.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { fail, ok } from "../fixtures/apply.ts";
 import { e, n } from "../fixtures/build.ts";

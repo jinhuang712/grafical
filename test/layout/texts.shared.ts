@@ -1,10 +1,11 @@
 // What the tests of one subject share, split from one long file.
 
 import { expect } from "vitest";
-import { segmentCrossesRect, segmentsOf } from "../../src/geometry.ts";
+import type { Rect } from "../../src/core/geometry.ts";
+import { segmentCrossesRect, segmentsOf } from "../../src/core/geometry.ts";
 import { applyOps } from "../../src/model/apply/index.ts";
 import type { Diagram, Op } from "../../src/model/index.ts";
-import type { Rect, Scene, SceneText } from "../../src/scene.ts";
+import type { Scene, SceneText } from "../../src/scene/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 
 export const m = await createMeasurer();

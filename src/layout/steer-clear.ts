@@ -1,8 +1,9 @@
 // Whether a line an edge is steered to is clear (specs/decisions, "An edge is steered by facts and never by
 // coordinates"): of every node but its ends, of every label, of the runs of other edges, and of the canvas's edge.
 
+import type { Point, Rect } from "../core/geometry.ts";
 import type { Edge } from "../model/objects/edge.ts";
-import type { Point, Rect, SceneEdge } from "../scene.ts";
+import type { SceneEdge } from "../scene/index.ts";
 
 /** What edges are steered among: the drawn edges, their facts, and the boxes of nodes and groups by id. */
 export interface World {

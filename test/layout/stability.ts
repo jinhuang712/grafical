@@ -12,7 +12,7 @@
 // the centre line.
 
 import type { Diagram } from "../../src/model/objects/diagram.ts";
-import type { Scene } from "../../src/scene.ts";
+import type { Scene } from "../../src/scene/index.ts";
 import { rectsOverlap } from "../geometry/checks.ts";
 
 export interface Framed {

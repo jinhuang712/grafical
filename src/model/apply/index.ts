@@ -6,7 +6,7 @@
 // leaves the file as it is changes nothing. Pure and atomic: any error means the input diagram is untouched, and the
 // errors of the first operation refused are returned with its index.
 
-import type { OpError } from "../../errors.ts";
+import type { OpError } from "../../core/errors.ts";
 import * as layoutModule from "../../layout/index.ts";
 import { flagOf } from "../file/words.ts";
 import { writeDiagram } from "../io.ts";

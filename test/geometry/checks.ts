@@ -1,7 +1,8 @@
 // Geometry checks on a scene, written as test helpers. The real checker (specs/decisions, "Defects owned by who can fix them") is
 // another module's job; these only keep the layout honest.
 
-import type { Point, Rect, Scene, SceneEdge } from "../../src/scene.ts";
+import type { Point, Rect } from "../../src/core/geometry.ts";
+import type { Scene, SceneEdge } from "../../src/scene/index.ts";
 import { edgeStyle } from "../../src/theme/paint.ts";
 
 export interface Seg {

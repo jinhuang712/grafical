@@ -1,4 +1,5 @@
-import type { Point, Rect, SceneBand, SceneEdge } from "../../scene.ts";
+import type { Point, Rect } from "../../core/geometry.ts";
+import type { SceneBand, SceneEdge } from "../../scene/index.ts";
 import { ROUTE } from "../../theme/geometry.ts";
 import { edgeWidth } from "../../theme/paint.ts";
 import { cutRoute, straightIntoBand } from "../ends.ts";

@@ -2,7 +2,7 @@
 
 import { applyOps } from "../../src/model/apply/index.ts";
 import type { Diagram, Op } from "../../src/model/index.ts";
-import type { Scene } from "../../src/scene.ts";
+import type { Scene } from "../../src/scene/index.ts";
 import { createStubMeasurer } from "../../src/text/stub.ts";
 import { catalogSyncGrouped } from "../fixtures/diagrams.ts";
 

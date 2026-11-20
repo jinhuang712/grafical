@@ -2,8 +2,9 @@
 // label and a wall's label that lie across what is in their way, a stated side no route takes, and a refused steer.
 // Pure.
 
-import { inset, rectsOverlap, segmentCrossesRect, segmentsOf } from "../geometry.ts";
-import type { Rect, Scene, SceneEdge } from "../scene.ts";
+import type { Rect } from "../core/geometry.ts";
+import { inset, rectsOverlap, segmentCrossesRect, segmentsOf } from "../core/geometry.ts";
+import type { Scene, SceneEdge } from "../scene/index.ts";
 import { GROUP, NOTE, WALL } from "../theme/geometry.ts";
 import { badgeBox, bordersOf } from "./boxes.ts";
 import type { Found } from "./found.ts";

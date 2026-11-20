@@ -3,9 +3,10 @@
 
 import { beforeAll, describe, expect, it } from "vitest";
 import { check } from "../../src/check/index.ts";
+import type { Rect } from "../../src/core/geometry.ts";
 import { layout } from "../../src/layout/index.ts";
 import { renderSvg } from "../../src/render/svg.ts";
-import type { Rect, Scene } from "../../src/scene.ts";
+import type { Scene } from "../../src/scene/index.ts";
 import { TEXT } from "../../src/theme/geometry.ts";
 import { PAINT } from "../../src/theme/themes.ts";
 import { base, clear, m, ok, only, overlap, text } from "./texts.shared.ts";

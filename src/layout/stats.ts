@@ -1,7 +1,7 @@
 // Route measures: crossings, bends and length. The counts report them to the agent
 // (specs/decisions, "Records over prose"), and tests report them.
 
-import type { Point } from "../scene.ts";
+import type { Point } from "../core/geometry.ts";
 
 /** Hundredths of a px: the length is reported to 2 decimals, as every coordinate of a scene is rounded. */
 const PARTS_PER_PX = 100;

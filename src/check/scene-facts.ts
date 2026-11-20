@@ -1,7 +1,8 @@
 // What the drawing's facts are read from in a scene: the span of each layer, the bundles and crossings of the edges,
 // the sides, gaps and lengths of routes, the sides edges meet and the ports they share. Pure.
 
-import type { Point, Rect, Scene, SceneEdge, SceneNode } from "../scene.ts";
+import type { Point, Rect } from "../core/geometry.ts";
+import type { Scene, SceneEdge, SceneNode } from "../scene/index.ts";
 import { type DrawnEdge, SIDES, type Side } from "./drawn.ts";
 
 /** The span of a layer's nodes, or of a bar, top to bottom and left to right. */

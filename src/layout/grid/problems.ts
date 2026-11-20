@@ -1,7 +1,7 @@
 // The second job of the grid: naming the facts that cannot hold. The steps that give the
 // nodes their columns say where a fact failed; these turn it into the problem a write refuses.
 
-import type { Facts } from "../../errors.ts";
+import type { Facts } from "../../core/errors.ts";
 import type { Diagram } from "../../model/objects/diagram.ts";
 
 import type { AlignmentCode, AlignmentProblem } from "../align.ts";

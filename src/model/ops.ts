@@ -6,7 +6,7 @@
 // against the value they stand for, and apply.ts carries the operation out. No operation takes a coordinate.
 
 import { z } from "zod";
-import type { OpError } from "../errors.ts";
+import type { OpError } from "../core/errors.ts";
 import { closest } from "./file/suggest.ts";
 import { flagOf, isWords, listOf, numberOf, RESET, type Spec, type Words } from "./file/words.ts";
 import { OP_KEYS, opIssuesToErrors, show } from "./issues.ts";

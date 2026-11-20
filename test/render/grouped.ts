@@ -1,6 +1,6 @@
 // The grouped scene for the renderer tests: the target look with groups, a subtitle, a legend and a footnote.
 
-import type { PlacedText, Scene, SceneNode } from "../../src/scene.ts";
+import type { PlacedText, Scene, SceneNode } from "../../src/scene/index.ts";
 import { EMPHASIS, node, placed, run } from "./scenes.ts";
 
 /** What each role of text in this scene is set in: its face and its size. */

@@ -1,4 +1,4 @@
-import type { OpError } from "../../errors.ts";
+import type { OpError } from "../../core/errors.ts";
 import { edgeWidth, WEIGHT_MAX, WEIGHT_MIN } from "../../theme/paint.ts";
 import { themeOf } from "../../theme/themes.ts";
 import { closest } from "../file/suggest.ts";

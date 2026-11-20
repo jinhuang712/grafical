@@ -1,8 +1,9 @@
 // How the edges sit against each other and against the nodes, as three separate counts (specs/decisions, "Composition
 // counts"). Each is a count of places, never a score: grafical adds nothing up and judges nothing.
 
-import { EPS, type Segment, segmentCrossesRect, segmentsOf } from "../geometry.ts";
-import type { Point, Rect, Scene, SceneEdge } from "../scene.ts";
+import type { Point, Rect } from "../core/geometry.ts";
+import { EPS, type Segment, segmentCrossesRect, segmentsOf } from "../core/geometry.ts";
+import type { Scene, SceneEdge } from "../scene/index.ts";
 import { rectsOf } from "./boxes.ts";
 
 /** Two runs of different edges closer than this, for longer than TIGHT_OVER, are tight: a track is 12 px. */

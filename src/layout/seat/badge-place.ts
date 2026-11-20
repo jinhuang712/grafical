@@ -1,8 +1,8 @@
 // Where a step's badge goes on its edge as the router left its label's slot, each way to find it a function of its
 // own, tried in turn by stepPlace in badge.ts (specs/labels.md, "Step badges"). Pure.
 
-import { toSegment } from "../../geometry.ts";
-import type { Point, Rect } from "../../scene.ts";
+import type { Point, Rect } from "../../core/geometry.ts";
+import { toSegment } from "../../core/geometry.ts";
 import { ROUTE, STEP } from "../../theme/geometry.ts";
 import { arrowheads, EPS, type Heads, type Inside, span, walk } from "./ride.ts";
 

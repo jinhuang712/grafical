@@ -2,18 +2,12 @@
 // facts and never by coordinates"). A fact that cannot hold leaves the edge as it was and names itself, which refuses
 // the write. Nothing here moves a node or another edge.
 
+import type { Point, Rect } from "../core/geometry.ts";
 import type { Edge, EdgeBend } from "../model/objects/edge.ts";
-import type { Point, Rect, SceneEdge } from "../scene.ts";
+import type { SceneEdge, SteerCode } from "../scene/index.ts";
 import { simplify } from "./route/index.ts";
 import { round4 } from "./snap.ts";
 import { clear, EPS, flat, type Steering, type World } from "./steer-clear.ts";
-
-export type SteerCode =
-  | "via-blocked"
-  | "not-straight"
-  | "no-trunk"
-  | "bend-blocked"
-  | "stretch-blocked";
 
 /** Where an edge meets its node: a point on the node's border, and whether the edge comes in across, from a side. */
 interface Entry {

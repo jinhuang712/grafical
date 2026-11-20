@@ -3,10 +3,11 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { drawing, drawingText, warningsOf } from "../../src/check/drawing.ts";
 import { check } from "../../src/check/index.ts";
+import type { Rect } from "../../src/core/geometry.ts";
 import { layout, layoutFramed } from "../../src/layout/index.ts";
 import { applyOps } from "../../src/model/apply/index.ts";
 import { renderSvg } from "../../src/render/svg.ts";
-import type { Rect, Scene } from "../../src/scene.ts";
+import type { Scene } from "../../src/scene/index.ts";
 import { THEMES } from "../../src/theme/themes.ts";
 import { catalogSync, catalogSyncGrouped, nested } from "../fixtures/diagrams.ts";
 import { d10 } from "./stability.ts";

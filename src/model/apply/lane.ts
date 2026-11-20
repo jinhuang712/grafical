@@ -1,4 +1,4 @@
-import type { OpError } from "../../errors.ts";
+import type { OpError } from "../../core/errors.ts";
 import { closest } from "../file/suggest.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import { inGroup } from "../objects/group.ts";

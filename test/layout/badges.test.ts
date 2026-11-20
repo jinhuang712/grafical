@@ -3,11 +3,11 @@
 
 import { describe, expect, it } from "vitest";
 import { check } from "../../src/check/index.ts";
-import { segmentsOf, toRect, toSegment } from "../../src/geometry.ts";
+import { segmentsOf, toRect, toSegment } from "../../src/core/geometry.ts";
 import { layout } from "../../src/layout/index.ts";
 import { readDiagram } from "../../src/model/index.ts";
 import type { Diagram } from "../../src/model/objects/diagram.ts";
-import type { SceneBadge, SceneEdge } from "../../src/scene.ts";
+import type { SceneBadge, SceneEdge } from "../../src/scene/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { STEP } from "../../src/theme/geometry.ts";
 import {

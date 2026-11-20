@@ -2,7 +2,7 @@
 // Its operations run in apply/wall.ts and its difference in diff/wall.ts.
 
 import { z } from "zod";
-import type { Facts, OpError } from "../../errors.ts";
+import type { Facts, OpError } from "../../core/errors.ts";
 import {
   attribute,
   attributeFields,

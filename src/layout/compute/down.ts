@@ -1,4 +1,4 @@
-import type { SceneText } from "../../scene.ts";
+import type { SceneText } from "../../scene/index.ts";
 import { BAND, FRAME, GROUP, HEADING, LANE, TEXT, WALL } from "../../theme/geometry.ts";
 import { shapeOf } from "../../theme/shapes/index.ts";
 import { outsideOf, type PGroup } from "../place.ts";

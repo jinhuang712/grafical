@@ -1,4 +1,4 @@
-import type { Facts } from "../../errors.ts";
+import type { Facts } from "../../core/errors.ts";
 import type { Diagram } from "../../model/objects/diagram.ts";
 
 import { type GridNodes, groupsAround, idOf, inGroup, rowOf } from "./nodes.ts";

@@ -2,7 +2,7 @@
 // Its operations run in apply/column.ts and its difference in diff/column.ts.
 
 import { z } from "zod";
-import type { OpError } from "../../errors.ts";
+import type { OpError } from "../../core/errors.ts";
 import { attributeFields, attributeNames, attributeWords, type Held } from "../file/attribute.ts";
 import { nodeId, text } from "../file/fields.ts";
 import type { Read } from "../file/read.ts";

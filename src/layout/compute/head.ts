@@ -1,5 +1,6 @@
+import type { Point, Rect } from "../../core/geometry.ts";
 import type { DiagramText } from "../../model/objects/text.ts";
-import type { PlacedText, Point, Rect, SceneLegendItem } from "../../scene.ts";
+import type { PlacedText, SceneLegendItem } from "../../scene/index.ts";
 import type { Line } from "../../text/types.ts";
 import { FRAME, TEXT } from "../../theme/geometry.ts";
 import type { TypeRamp } from "../../theme/themes.ts";

@@ -1,4 +1,5 @@
-import type { Point, Scene, SceneEdge, SceneNode } from "../scene.ts";
+import type { Point } from "../core/geometry.ts";
+import type { Scene, SceneEdge, SceneNode } from "../scene/index.ts";
 import type { Measurer } from "../text/types.ts";
 import type { AlignmentProblem } from "./align.ts";
 import { buildGrid, type GroupProblem } from "./grid/index.ts";

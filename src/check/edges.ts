@@ -1,6 +1,7 @@
 // The edges drawn wrong: through a wall that does not allow them, overlapping another edge, or bent between
 // neighbouring layers where one straight run would join them. Pure.
 
+import type { Rect } from "../core/geometry.ts";
 import {
   collinearOverlap,
   length,
@@ -8,11 +9,11 @@ import {
   type Segment,
   segmentCrossesRect,
   segmentsOf,
-} from "../geometry.ts";
+} from "../core/geometry.ts";
 import { bendsOf } from "../layout/index.ts";
 import type { Diagram } from "../model/objects/diagram.ts";
 import { wallAllows } from "../model/objects/wall.ts";
-import type { Rect, Scene, SceneEdge } from "../scene.ts";
+import type { Scene, SceneEdge } from "../scene/index.ts";
 import { ROUTE } from "../theme/geometry.ts";
 import { edgeStyle } from "../theme/paint.ts";
 import type { Found } from "./found.ts";

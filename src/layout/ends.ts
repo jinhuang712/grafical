@@ -7,6 +7,7 @@
 // with a look is drawn as a band too, though no edge ends at it.
 // A lane (specs/decisions, "Lanes run one way") is met like a group: at its border across layers, or at its side.
 
+import type { Point, Rect } from "../core/geometry.ts";
 import type { Diagram } from "../model/objects/diagram.ts";
 import type { Edge } from "../model/objects/edge.ts";
 import {
@@ -18,7 +19,6 @@ import {
   type Meeting,
   meeting,
 } from "../model/objects/ends.ts";
-import type { Point, Rect } from "../scene.ts";
 import { centreX, type PNode } from "./place.ts";
 
 export interface ContainerEnd {

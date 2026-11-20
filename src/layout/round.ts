@@ -1,10 +1,9 @@
 // Every coordinate of a scene rounded to 2 decimals (DESIGNS.md, "The same file gives the same picture on any
 // machine"). Pure.
 
+import type { Point, Rect } from "../core/geometry.ts";
 import type {
   PlacedText,
-  Point,
-  Rect,
   Scene,
   SceneBadge,
   SceneBand,
@@ -15,7 +14,7 @@ import type {
   SceneNote,
   SceneText,
   SceneWall,
-} from "../scene.ts";
+} from "../scene/index.ts";
 import { round2 } from "./route/index.ts";
 
 /** A point with its coordinates rounded. */

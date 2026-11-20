@@ -1,7 +1,7 @@
 // How an operation finds the objects it names, and the refusal of each sort of object it does not find. Every file of
 // the operations reads these, so they sit below all of them and import none.
 
-import type { OpError } from "../../errors.ts";
+import type { OpError } from "../../core/errors.ts";
 import { stylesOf } from "../../theme/themes.ts";
 import { closest } from "../file/suggest.ts";
 import { likelyType } from "../issues.ts";

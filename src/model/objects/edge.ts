@@ -2,7 +2,7 @@
 // Its operations run in apply/edge.ts and its difference in diff/edge.ts.
 
 import { z } from "zod";
-import type { OpError } from "../../errors.ts";
+import type { OpError } from "../../core/errors.ts";
 import { WEIGHT_LEVEL, WEIGHT_MAX, WEIGHT_MIN } from "../../theme/paint.ts";
 import {
   attribute,

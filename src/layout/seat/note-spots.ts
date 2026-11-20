@@ -1,7 +1,8 @@
 // The places a note may take beside its target, in the order they are tried (specs/labels.md, "Notes"): a card's
 // places beside a node, a group or an edge, and a footnote's number's places on one. Pure.
 
-import type { Point, Rect, SceneGroup } from "../../scene.ts";
+import type { Point, Rect } from "../../core/geometry.ts";
+import type { SceneGroup } from "../../scene/index.ts";
 import { NOTE } from "../../theme/geometry.ts";
 
 /** A straight part of an edge, from one point to the next. */

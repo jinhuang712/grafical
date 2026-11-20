@@ -13,7 +13,7 @@
 // - an end that shares a layer with a group meets the group's side, so nothing may
 //   stand between them in that layer.
 
-import type { Facts, OpError } from "../../errors.ts";
+import type { Facts, OpError } from "../../core/errors.ts";
 import { closest } from "../file/suggest.ts";
 import type { Diagram } from "./diagram.ts";
 import type { Edge } from "./edge.ts";

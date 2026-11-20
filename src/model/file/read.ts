@@ -1,4 +1,4 @@
-import type { OpError } from "../../errors.ts";
+import type { OpError } from "../../core/errors.ts";
 
 /** A block of the file: its sort, its id, the line it opens on and its attributes. */
 export interface Block {
