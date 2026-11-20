@@ -6,7 +6,7 @@ import type { Diagram } from "../../objects/diagram.ts";
 import { type Edge, passable } from "../../objects/edge.ts";
 
 /** Two edges that may share a trunk: they share a start or an end. */
-export function shareEnd(a: Edge, b: Edge): boolean {
+function shareEnd(a: Edge, b: Edge): boolean {
   return a.from === b.from || a.to === b.to;
 }
 

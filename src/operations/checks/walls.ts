@@ -10,12 +10,7 @@ import { everyNode } from "../../objects/node.ts";
 import { sideNodes, type Wall, wallAllows, wallRun, wallSplit } from "../../objects/wall.ts";
 
 /** Whether an edge runs from one side of a wall to the other. */
-export function joinsSides(
-  d: Diagram,
-  e: Edge,
-  a: readonly string[],
-  b: readonly string[],
-): boolean {
+function joinsSides(d: Diagram, e: Edge, a: readonly string[], b: readonly string[]): boolean {
   const from = endNodes(d, e.from);
   const to = endNodes(d, e.to);
   const on = (ns: string[], side: readonly string[]) => ns.some((n) => side.includes(n));
