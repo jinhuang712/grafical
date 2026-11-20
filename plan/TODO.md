@@ -26,7 +26,7 @@
 
 - description: Decision 148 "Objects say what a diagram is, the layout says where things go, and each thing has one home" sets the structure of the code, and four points of it are not settled.
   - Where a wall lies among the families of `src/objects/`, since GLOSSARY counts no wall among the regions.
-    - With the regions it is the space between two of them, and the regions and the edges then import one another as I80 records.
+    - With the regions it is the space between two of them, and the regions and the edges then import one another, as I80: The folders of `src` follow what a diagram is records.
     - With the edges it is what an edge may cross, and no family then imports back.
     - A third way puts what derives a fact from two sorts in a layer of its own between the objects and the operations, such as `endNodes` and a wall's sides.
   - How far setting and comparing an attribute come from its declaration, since decision 139 found a table of what a command does no shorter than the code.
