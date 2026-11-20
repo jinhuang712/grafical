@@ -127,7 +127,7 @@ Roadmap
 │       ├── ✅ The column grid's builder in parts
 │       ├── ✅ One function for each sort of fact of the drawing
 │       ├── ✅ A check of the code's bar
-│       └── ⬜ Every smell `broom` finds is cleared
+│       └── 🟨 Every smell `broom` finds is cleared
 ├── ⬜ CP4: Knowing the picture — an agent sees its faults and knows what it drew
 │   ├── ⬜ CP4.1: A check before stopping — the agent knows its picture and checks it against a list
 │   │   ├── ⬜ Warnings for the faults a reader meets
@@ -917,7 +917,7 @@ Once the work of CP3: A good picture with nothing tuned is done, its code is mad
 - ✅ The column grid's builder in parts: `buildGrid` is 14 files of named steps over one explicit state, and no picture changed (2026-11-19).
 - ✅ One function for each sort of fact of the drawing: `drawing` in `src/check/drawing.ts` gathers each sort of fact in a function of its own (2026-11-19).
 - ✅ A check of the code's bar: an alarm fails `pnpm test` through a baseline that may only shrink, and a warning prints on `pnpm lint` (2026-11-13).
-- ⬜ Every smell `broom` finds is cleared: [I68: Every smell `broom` finds is cleared](ISSUES.md#i68-every-smell-broom-finds-is-cleared)
+- 🟨 Every smell `broom` finds is cleared: [I68: Every smell `broom` finds is cleared](ISSUES.md#i68-every-smell-broom-finds-is-cleared)
 
 **Delivers:**
 

@@ -189,7 +189,7 @@ Source, documents, fixtures and the records that tests compare against are track
   - It asserts that `next` names only commands that exist in the help's order.
   - CI runs 12 seeds.
   - Run more with `REFUSAL_SEEDS=150 pnpm test test/check/refusals.test.ts`.
-- A new refusal code needs its sentence and its commands in `src/cli/problems.ts`.
+- A new refusal code needs its sentence in `src/cli/codes.ts` and its commands in `src/cli/problems.ts`.
   - `test/cli/problems.test.ts` holds that list.
 - A change to layout or routing keeps three tests passing.
   - The fuzz test.

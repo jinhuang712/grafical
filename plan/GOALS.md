@@ -406,7 +406,7 @@ At most 50 ms in process to apply, lay out and check one operation at 50 nodes, 
 
 **How:** `pnpm bench speed`, on random diagrams of about 50 nodes.
 
-**Status:** ❌ not met on 2026-11-11. One operation took a median of 23.4 ms and at most 90.5 ms, since a write lays out the diagram as it was before to tell new warnings from old. A command took a median of 253 to 277 ms, and a render 473 ms.
+**Status:** ❌ not met on 2026-11-20. One operation took a median of 23.0 ms and at most 97.4 ms, since a write lays out the diagram as it was before to tell new warnings from old. A command took a median of 249 to 256 ms, and a render 437 ms. The clean-up of 2026-11-19 made an operation about a tenth slower: the engine before it took a median of 20.4 ms and at most 85.4 ms on the same machine the same day.
 
 **Open:** [How fast one operation must be once a write lays out the diagram twice](TODO.md#p2discussion-how-fast-one-operation-must-be-once-a-write-lays-out-the-diagram-twice)
 

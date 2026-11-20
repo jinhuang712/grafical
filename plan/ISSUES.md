@@ -511,18 +511,17 @@ Issues
 - type: refactor
 - why: The owner judged on 2026-11-19 that the code's quality stops the work, and asked that every smell `broom` finds be cleared, as decision 145 "Every smell `broom` finds is cleared before the work goes on" records.
   - `broom diagnose` found 906 smells in 322 files at `9b1abd2` on 2026-11-19, and 195 of them past a hard limit.
-  - By part: `src/layout` 296 · `src/model` 257 · `test` 113 · `bench` 70 · `src/cli` 56 · `src/check` 38 · `src/render` 36 · `src/theme` 26 · `src/text` 10 · the root of `src` 4.
-  - By kind: complexity 222 · long functions 107 · cycles between folders 107 · no doc comment 99 · nested ternaries 85 · bare numbers 67 · module variables set in a function 55 · long files 35 · many parameters 34 · deep nesting 33 · boolean flags 24 · cycles between modules 15 · debug output 12 · broad catches 3 · dead code 3 · repeated lines 3 · type escapes 2.
-  - The worst are in the layout: `buildGrid` is 690 lines long with a complexity of 129, and `solve` in `src/layout/place.ts` has a complexity of 110.
-  - The names of the files of `src/layout/` do not say what each holds, as the review of 2026-11-12 found, so the files split by what they do take names that say it.
-    - `compose.ts` holds about twenty helpers with nothing in common, `side.ts` and `route/sides.ts` do different work under one name, and so do `placeAcross` in `place.ts` and the stage `compute/across.ts`.
-    - `src/check/taste.ts` keeps its name only because `pnpm bench diff` loads it by its path from older engines.
-  - On 2026-11-19 the clean-up of `test` · `bench` · `src/cli` · `src/check` · `src/render` · `src/theme` · `src/text` · `src/layout/grid` · `src/layout/route` landed with no picture changed, which took the count from 906 to 748 and on.
-  - What is left waits on three things:
-    - The cycles between folders and the files they keep long, such as `src/check/index.ts` at 873 lines, wait on the talk [Which layer of `src` may import which](TODO.md#p1discussion-which-layer-of-src-may-import-which).
-    - `CODES` in `src/cli/codes.ts` is used only by a test, which can check the codes through the functions that use them.
-    - The specs and specs/ARCHITECTURE.md do not yet name the files the clean-up split out.
+  - On 2026-11-20 at `3899945` `broom compare 9b1abd2` counts 46 and none past a hard limit, and 3 more stand accepted as known.
+  - No picture changed: `pnpm bench diff 9b1abd2 --seeds 200` laid out 20 fixtures and 200 fuzz seeds with 0 changed, and `pnpm bench routes` found 0 cases better and 0 worse.
+  - Two things are left:
+    - 48 files import across a cycle between folders: `src/layout` 30 · `src/check` 11 · `src/model` 4 · `src/render` 1 · `src/theme` 1 · the root of `src` 1.
+      - Three of them in `src/layout/compute/` were accepted with `broom known`, so `broom smells` lists 45.
+    - `CODES` in `src/cli/codes.ts` is used only by a test.
+  - The clean-up made one operation about a tenth slower, as T1: Speed records.
 - found: `broom diagnose`, 2026-11-19
+- next: two discussions in TODO
+  - [Which layer of `src` may import which](TODO.md#p1discussion-which-layer-of-src-may-import-which)
+  - [What the clean-up of 2026-11-19 left for the owner to say](TODO.md#p1discussion-what-the-clean-up-of-2026-11-19-left-for-the-owner-to-say)
 
 ## I73: A test that each built-in stylesheet reads on its ground
 
