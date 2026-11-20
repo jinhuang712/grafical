@@ -1,5 +1,5 @@
 // Placement across (specs/decisions, "Layers unseen, groups as systems", "Layout computed again on every change"): every node sits on a column of one grid
-// shared by all layers (grid.ts). Each column gets an x from the room its nodes need:
+// shared by all layers (grid/). Each column gets an x from the room its nodes need:
 // box widths and the gap between neighbours, group boxes and the space between a
 // node and the nodes outside it, the space between column lanes (specs/decisions, "Lanes run one way"), labels of
 // edges that run sideways between neighbours, and edges that pass a layer through

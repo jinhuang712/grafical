@@ -2,7 +2,7 @@
 // of the node it steps from, its steps down; past the first or last layer it lands in a
 // layer the engine adds there. In that layer it goes where its column falls among the
 // column grid the other nodes take before it arrives: a node in its cell stands aside,
-// away from the node it steps from. The grid (grid.ts) then holds it in its cell.
+// away from the node it steps from. The grid (grid/) then holds it in its cell.
 
 import type { Facts } from "../errors.ts";
 import type { Diagram } from "../model/objects/diagram.ts";
