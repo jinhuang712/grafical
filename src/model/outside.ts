@@ -31,6 +31,11 @@ export interface Outside {
    * stylesheet, so they are asked for by its name.
    */
   sheet(name: string | undefined): SheetWords;
+  /**
+   * The diagram with every node placed by steps in a layer. Its layer follows from its steps alone, but where it
+   * stands in that layer only the column grid says, and the rules of walls, edge ends and lanes read that order.
+   */
+  placed(d: Diagram): Diagram;
   /** The checks of the whole diagram that only the layout can make, in the order they run after the model's own. */
   checks: readonly WholeCheck[];
 }

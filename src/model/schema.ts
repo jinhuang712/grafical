@@ -1,7 +1,6 @@
 // Validation of a diagram file (DESIGNS.md, "Every write is checked, and each defect has an owner", "What `grafical` cannot fully read, it refuses", specs/decisions, "Operations over whole-file rewrites").
 
 import type { OpError } from "../core/errors.ts";
-import { placeSteps } from "../layout/place/steps.ts";
 import { issuesToErrors } from "./issues.ts";
 import { likeProblems } from "./like.ts";
 import { checkColumns } from "./objects/column.ts";
@@ -29,8 +28,9 @@ import type { Outside } from "./outside.ts";
  * `index` is the operation index to put on each error.
  */
 export function checkIntegrity(d: Diagram, out: Outside, index = 0): OpError[] {
-  // Rules that depend on layers see each node placed by steps in its layer (specs/decisions, "Steps from another node").
-  const placed = placeSteps(d).d;
+  // Rules that depend on layers see each node placed by steps in its layer, in the order the column grid gives it
+  // there (specs/decisions, "Steps from another node").
+  const placed = out.placed(d);
   const layerOf = new Map(placed.layers.flatMap((l) => l.nodes.map((n) => [n.id, l.id] as const)));
   return [
     ...duplicateIds(d, index),

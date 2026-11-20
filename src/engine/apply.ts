@@ -3,7 +3,7 @@
 // read and check of a diagram goes through here.
 
 import type { OpError } from "../core/errors.ts";
-import { validateAlignments, validateGroups, validateSteps } from "../layout/index.ts";
+import { placeSteps, validateAlignments, validateGroups, validateSteps } from "../layout/index.ts";
 import { type ApplyResult, applyOps as applyModel } from "../model/apply/index.ts";
 import { readDiagram as readModel } from "../model/io.ts";
 import type { Diagram } from "../model/objects/diagram.ts";
@@ -62,6 +62,7 @@ export const OUTSIDE: Outside = {
       styles: theme.styles.map((x) => x.id),
     };
   },
+  placed: (d) => placeSteps(d).d,
   checks: [alignmentErrors, groupErrors, stepPlaceErrors],
 };
 
