@@ -14,7 +14,7 @@ export type ApplyResult = { diagram: Diagram; changed: string[] } | { errors: Op
 export interface State {
   d: Diagram;
   changed: string[];
-  /** What the model is told from outside the diagram's file. */
+  /** What the operations are told from outside the diagram's file. */
   out: Outside;
 }
 

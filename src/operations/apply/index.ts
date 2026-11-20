@@ -18,8 +18,7 @@ import { pruneLikes } from "../../objects/like.ts";
 import { pruneNotes } from "../../objects/note.ts";
 import { pruneWalls, wallNames } from "../../objects/wall.ts";
 import { type Op, parseOp } from "../ops.ts";
-import type { Outside, WholeCheck } from "../outside.ts";
-import { checkIntegrity } from "../schema.ts";
+import type { Outside } from "../outside.ts";
 import { columnSet, moveColumn, removeColumn } from "./column.ts";
 import { copyGroup } from "./copy.ts";
 import { diagramSet, makeDiagram } from "./diagram.ts";
@@ -40,6 +39,7 @@ import { styleMove, styleRemove, styleSet } from "./style.ts";
 import { textMove, textRemove, textSet } from "./text.ts";
 import { typeRemove, typeSet } from "./type.ts";
 import { removeWall, wallSet } from "./wall.ts";
+import { wholeChecks } from "./whole.ts";
 
 export type { ApplyResult } from "./shared.ts";
 
@@ -117,15 +117,6 @@ const RUNS: { [N in Op["op"]]: Run<N> } = {
 /** Runs one operation on the state, or returns why it is refused. */
 export function run(s: State, op: Op, i: number): OpError[] {
   return (RUNS[op.op] as Run<Op["op"]>)(s, op as never, i);
-}
-
-/**
- * What is found in the diagram an operation makes, by checks that run in this order: the model's own, then those only
- * the layout can make, which the engine hands in. Each stops the rest, and its errors say which it was (`stage`, its
- * place here counted from 1), so that a diagram one check refuses is known to pass those before it.
- */
-function wholeChecks(out: Outside): readonly WholeCheck[] {
-  return [(s, index) => checkIntegrity(s.d, out, index), ...out.checks];
 }
 
 /** The checks of the whole diagram the operation made, in turn; the diagram again when it passes them. */
