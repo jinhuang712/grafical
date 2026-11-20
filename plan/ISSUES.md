@@ -37,7 +37,6 @@ Issues
 │   ├── I24: A name for the form's version
 │   ├── I25: The model in memory holds objects as the file does
 │   ├── I57: A name for a diagram's type
-│   ├── I63: The operations of the model load one another
 │   ├── I65: Where nodes land is found once for each write
 │   └── I68: Every smell `broom` finds is cleared
 ├── perf
@@ -496,15 +495,6 @@ Issues
   - [F1.4: Texts](../features/F1-elements.md#f14-texts)
   - [3. The engine never chooses for the agent](../DESIGNS.md#3-the-engine-never-chooses-for-the-agent)
 
-## I63: The operations of the model load one another
-
-- type: refactor
-- why: Nine files of `src/model/apply/` import one another at run time, so loading any of them loads all nine in an order no file states.
-  - The file of a node's operations imports seven of the others, and five of those import it back.
-  - A cycle inside the model made it fail as it loaded on 2026-11-11, as decision 133 "One file for each sort of object in every part of the code" records.
-  - A script over the imports of `src/` on 2026-11-13 found this cycle and one in the router, and none between the parts.
-- found: looking into how the model asks the layout, 2026-11-13
-
 ## I65: Where nodes land is found once for each write
 
 - type: refactor
@@ -527,7 +517,6 @@ Issues
   - The names of the files of `src/layout/` do not say what each holds, as the review of 2026-11-12 found, so the files split by what they do take names that say it.
     - `compose.ts` holds about twenty helpers with nothing in common, `side.ts` and `route/sides.ts` do different work under one name, and so do `placeAcross` in `place.ts` and the stage `compute/across.ts`.
     - `src/check/taste.ts` keeps its name only because `pnpm bench diff` loads it by its path from older engines.
-  - Issues that clear a part of them stay their own: I63: The operations of the model load one another.
   - On 2026-11-19 the clean-up of `test` · `bench` · `src/cli` · `src/check` · `src/render` · `src/theme` · `src/text` · `src/layout/grid` · `src/layout/route` landed with no picture changed, which took the count from 906 to 748 and on.
   - What is left waits on three things:
     - The cycles between folders and the files they keep long, such as `src/check/index.ts` at 873 lines, wait on the talk [Which layer of `src` may import which](TODO.md#p1discussion-which-layer-of-src-may-import-which).

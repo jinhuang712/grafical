@@ -122,7 +122,7 @@ Roadmap
 │       ├── ⬜ Keep and extend
 │       ├── ⬜ A node placed by steps vanishes on a text's cell
 │       ├── 🟨 One declaration for each attribute
-│       ├── ⬜ The operations of the model load one another
+│       ├── ✅ The operations of the model load one another
 │       ├── ✅ The router's steps load one another
 │       ├── ✅ The column grid's builder in parts
 │       ├── ✅ One function for each sort of fact of the drawing
@@ -912,7 +912,7 @@ Once the work of CP3: A good picture with nothing tuned is done, its code is mad
 - ⬜ Keep and extend: Refactor what the checkpoint's work made tangled · delete what it made dead · settle what it left open.
 - ⬜ A node placed by steps vanishes on a text's cell: [I62: A node placed by steps vanishes on a text's cell](ISSUES.md#i62-a-node-placed-by-steps-vanishes-on-a-texts-cell)
 - 🟨 One declaration for each attribute: [I3: One declaration for each attribute](ISSUES.md#i3-one-declaration-for-each-attribute)
-- ⬜ The operations of the model load one another: [I63: The operations of the model load one another](ISSUES.md#i63-the-operations-of-the-model-load-one-another)
+- ✅ The operations of the model load one another: the operations of `src/model/apply/` import the helpers they share and never one another in a ring (2026-11-19).
 - ✅ The router's steps load one another: the steps of `src/layout/route/` import shared helpers and no other step (2026-11-19).
 - ✅ The column grid's builder in parts: `buildGrid` is 14 files of named steps over one explicit state, and no picture changed (2026-11-19).
 - ✅ One function for each sort of fact of the drawing: `drawing` in `src/check/drawing.ts` gathers each sort of fact in a function of its own (2026-11-19).
@@ -924,7 +924,7 @@ Once the work of CP3: A good picture with nothing tuned is done, its code is mad
 - [I3: One declaration for each attribute](ISSUES.md#i3-one-declaration-for-each-attribute)
 - One function for each sort of fact of the drawing, done on 2026-11-19.
 - [I62: A node placed by steps vanishes on a text's cell](ISSUES.md#i62-a-node-placed-by-steps-vanishes-on-a-texts-cell)
-- [I63: The operations of the model load one another](ISSUES.md#i63-the-operations-of-the-model-load-one-another)
+- The operations of the model load one another, done on 2026-11-19.
 - The column grid's builder in parts, done on 2026-11-19.
 - The router's steps load one another, done on 2026-11-19.
 - A check of the code's bar, done on 2026-11-13.
