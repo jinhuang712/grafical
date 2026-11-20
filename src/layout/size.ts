@@ -20,6 +20,7 @@ import type { Line, Measurer } from "../text/types.ts";
 import { FRAME, MARK, MARK_STEP, markTextSize } from "../theme/geometry.ts";
 import { isDot, lineRoom, nodeBox, shapeOf } from "../theme/shapes/index.ts";
 import { TYPE_RAMP, type TypeRamp, themeOf } from "../theme/themes.ts";
+import { ceil4, ceil8 } from "./snap.ts";
 import { markedLook } from "./space.ts";
 import { lineHeight } from "./text.ts";
 
@@ -76,6 +77,11 @@ export function markRects(node: DiagramNode, r: Rect, m: Measurer): SceneMark[] 
   return out;
 }
 
+/** How many times a diamond's lines are wrapped again at most, each for the taller block the last wrap needed. */
+const REWRAPS = 4;
+/** How far a line or a block may run past its room and still fit: float noise, never a real pixel. */
+const FIT_SLACK = 1e-6;
+
 /** A node's label and sublabel, wrapped to the room its shape gives its text (specs/decisions, "Every layered diagram type"). */
 export function nodeLines(
   kind: NodeKind,
@@ -101,7 +107,7 @@ export function nodeLines(
   const subLh = lineHeight("node-sublabel", m, T);
   let blockH = lh;
   let out = wrap(lineRoom(kind, w, h, blockH));
-  for (let k = 0; k < 4; k++) {
+  for (let k = 0; k < REWRAPS; k++) {
     const need = out.label.length * lh + out.sub.length * subLh;
     if (need <= blockH) break;
     blockH = need;
@@ -131,10 +137,10 @@ export function fits(
     leftInset(node, m),
   );
   if (label.length > FRAME.labelLines || sub.length > FRAME.sublabelLines) return false;
-  if ([...label, ...sub].some((l) => l.width > room + 1e-6)) return false;
+  if ([...label, ...sub].some((l) => l.width > room + FIT_SLACK)) return false;
   const block =
     label.length * lineHeight("node-label", m, T) + sub.length * lineHeight("node-sublabel", m, T);
-  return block <= box.h - 2 * FRAME.textPadY + 1e-6;
+  return block <= box.h - 2 * FRAME.textPadY + FIT_SLACK;
 }
 
 interface Sized {
@@ -186,8 +192,6 @@ export function sizeOf(node: DiagramNode, d: Diagram, m: Measurer): SizeStep {
   return autoSize(node, m, themeOf(d).type);
 }
 
-const ceilTo = (x: number, step: number) => Math.ceil(x / step - 1e-9) * step;
-
 /**
  * The box a node is laid out in: its step's, times its multiples of width and height, rounded up to 8 px across and
  * 4 px down so that its centre and sides stay on the 4 px grid (specs/decisions, "A node's width and height take a
@@ -199,8 +203,8 @@ export function boxOf(n: DiagramNode): { w: number; h: number } {
   const box = nodeBox(n.kind, n.size ?? "m");
   if (isDot(n.kind)) return box;
   return {
-    w: n.width === undefined ? box.w : ceilTo(box.w * n.width, 8),
-    h: n.height === undefined ? box.h : ceilTo(box.h * n.height, 4),
+    w: n.width === undefined ? box.w : ceil8(box.w * n.width),
+    h: n.height === undefined ? box.h : ceil4(box.h * n.height),
   };
 }
 
