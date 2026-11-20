@@ -47,14 +47,18 @@ export type Spaced = { style?: readonly string[] } & Pick<
   "marginTop" | "marginRight" | "marginBottom" | "marginLeft"
 >;
 
+/** The attribute of each side of a margin. */
+type MarginKey = "marginTop" | "marginRight" | "marginBottom" | "marginLeft";
+
 /** The margin an object holds itself, or else the styles it marks give it; none where neither gives one. */
 export function marginOf(d: Diagram, o: Spaced | undefined): Margin {
   const l = markedLook(d, o?.style);
+  const side = (k: MarginKey) => o?.[k] ?? l[k] ?? 0;
   return {
-    top: o?.marginTop ?? l.marginTop ?? 0,
-    right: o?.marginRight ?? l.marginRight ?? 0,
-    bottom: o?.marginBottom ?? l.marginBottom ?? 0,
-    left: o?.marginLeft ?? l.marginLeft ?? 0,
+    top: side("marginTop"),
+    right: side("marginRight"),
+    bottom: side("marginBottom"),
+    left: side("marginLeft"),
   };
 }
 
@@ -72,16 +76,17 @@ export function widest(a: Margin, b: Margin): Margin {
 export function spacingOf(d: Diagram): Spacing {
   const t = themeOf(d).space;
   const marked = markedLook(d, d.style);
-  const rowGap = d.rowGap ?? marked.rowGap ?? t.rowGap;
+  const set = (k: MarginKey | "rowGap" | "columnGap") => d[k] ?? marked[k] ?? t[k];
+  const rowGap = set("rowGap");
   return {
-    columnGap: d.columnGap ?? marked.columnGap ?? t.columnGap,
+    columnGap: set("columnGap"),
     gutterSteps: GUTTER_STEPS.map((s) => rowGap + s),
     trackPitch: TRACK_PITCH,
     margin: {
-      top: d.marginTop ?? marked.marginTop ?? t.marginTop,
-      right: d.marginRight ?? marked.marginRight ?? t.marginRight,
-      bottom: d.marginBottom ?? marked.marginBottom ?? t.marginBottom,
-      left: d.marginLeft ?? marked.marginLeft ?? t.marginLeft,
+      top: set("marginTop"),
+      right: set("marginRight"),
+      bottom: set("marginBottom"),
+      left: set("marginLeft"),
     },
   };
 }
@@ -177,6 +182,17 @@ function paintOf(from: Pick<Look, "fill" | "border" | "borderWidth" | "color">):
   };
 }
 
+/** The paint of a type, over the paint of the types it is based on. */
+function typeLook(d: Diagram, type: string | undefined): Look {
+  const look: Look = {};
+  const chain: string[] = [];
+  for (let at = type; at !== undefined; at = typeOf(d, at)?.base) chain.unshift(at);
+  for (const id of chain) {
+    Object.assign(look, paintOf(typeOf(d, id) ?? {}));
+  }
+  return look;
+}
+
 /**
  * What an object's look is: its type's, under what it follows, under the styles it marks, of which the one defined
  * later wins, under what it holds itself (specs/decisions, "An object names the styles it uses", "Styles set spacing
@@ -187,12 +203,7 @@ export function lookOf(
   o: Looking | undefined,
   among: readonly Looking[] = [],
 ): Look | undefined {
-  const look: Look = {};
-  const chain: string[] = [];
-  for (let at = o?.type; at !== undefined; at = typeOf(d, at)?.base) chain.unshift(at);
-  for (const id of chain) {
-    Object.assign(look, paintOf(typeOf(d, id) ?? {}));
-  }
+  const look = typeLook(d, o?.type);
   // A followed look sits over the type and under the object's own styles (specs/decisions, "`like` follows an object's look and nothing else").
   const followed = among.find((x) => x.id === o?.like);
   if (followed !== undefined) Object.assign(look, lookOf(d, followed, among));
