@@ -602,8 +602,12 @@ Issues
 - why: The first cut of `src` follows what a diagram is, as decision 148 "Objects say what a diagram is, the layout says where things go, and each thing has one home" says, and today's folders do not.
   - Done on 2026-11-20 at `86a6594`: the model parted into `src/objects/` and `src/operations/`, and the column grid with the placing by steps lies in `src/objects/cells/`.
     - `pnpm bench diff 74a2d36 --seeds 200` laid out 20 fixtures and 200 fuzz seeds with 0 changed, and `pnpm bench routes` found 0 cases better and 0 worse.
-  - `src/pipeline/` becomes `src/pipeline/` and takes the writing of the file from `src/cli/write.ts`.
+  - Done on 2026-11-20 at `2444af62`: `src/engine/` became `src/pipeline/`, and a write and a try end in `src/pipeline/write.ts`, so `src/cli/write.ts` imports no layout and no checker.
+    - `pnpm bench diff ff484f78 --seeds 200` laid out 20 fixtures and 200 fuzz seeds with 0 changed.
+  - The commands that only read still call the layout and the checker from the command line: `show` · `check` · `render` · `view`.
   - The sorts lie in families under `src/objects/`: nodes · edges · regions · cells · texts · looks.
+    - Seven pairs of the families import one another today, such as the looks and the edges, so folders now would bring rings between folders.
+    - It waits on I81: A shape is one file and a type of node is data and on I82: One registry of the sorts of object, which cut those imports.
   - `specs/model.md` takes the name of the operations, with every link to it.
   - `broom` counts one smell more since the first half: the imports of `src/objects/edge.ts` repeat those of `src/objects/group.ts` for 14 lines.
   - No answer and no picture changes.

@@ -8,7 +8,7 @@ The folders of `src` read one another in one ring, so `broom` counted 48 files t
 
 ## The choice
 
-- The parts are layers in this order, and a part reads only the parts under it: command line · engine · checker and renderer · layout · scene · looks · operations · objects · text measurer · core.
+- The parts are layers in this order, and a part reads only the parts under it: command line · pipeline · checker and renderer · layout · scene · looks · operations · objects · text measurer · core.
 - `src/core/` holds what reads no part: problem codes · records · points and boxes with their geometry.
 - `src/scene/` holds the drawn picture's types, under the layout that makes it.
 - `src/pipeline/` holds one write from the file to a checked picture, and the command line keeps what turns it into an answer.

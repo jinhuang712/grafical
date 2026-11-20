@@ -7,10 +7,10 @@ agent ──────command───────> command line ──records
                               │    └──writes──> diagram file (.grafical, in git)
                               │ one write
                               ▼
-                            engine ── problems ──> command line
+                            pipeline ── problems ──> command line
                               │ operations
                               ▼
-                            operations ── refusals ──> engine
+                            operations ── refusals ──> pipeline
                               │ facts
                               ▼
   text measurer ──> layout: placement ⇄ routing ──> text placement <── theme
@@ -23,12 +23,12 @@ agent ──────command───────> command line ──records
 
 ```text
 command line   reads the command
-engine         reads the file with its marks and stylesheets
+pipeline       reads the file with its marks and stylesheets
 operations     apply the operation to a copy and check the whole diagram
 layout         placement, routing and text placement take turns (below)
 checker        finds defects, warnings and counts in the laid-out picture
-engine         says which problems the command brought and which the file already had
-command line   writes the file, unless a defect the agent owns refuses it
+pipeline       says which problems the command brought and which the file already had
+pipeline       writes the file, unless a defect the agent owns refuses it
 command line   prints the outcome and a block per problem
 ```
 
@@ -53,7 +53,7 @@ A part reads only the parts under it, and `test/code/layers.test.ts` holds the o
 
 ```text
 command line
-engine
+pipeline
 checker · renderer
 layout: stages, then text placement, routing, placement and what they share
 scene
@@ -66,13 +66,13 @@ core
 
 ## The command line
 
-Reads a command, runs the write through the engine, and prints the answer as records. It also holds the help, the guides, the refusal texts, the live viewer, `show`, `diff` and `--try`. How it answers is in [how `grafical` answers](answers.md).
+Turns a command's words into an operation, hands a write to the pipeline, and prints what comes back as records. It also holds the help, the guides, the refusal texts, the live viewer, `show` and `diff`. How it answers is in [how `grafical` answers](answers.md).
 
 Folder: `src/cli/`.
 
-## The engine
+## The pipeline
 
-Carries one write from the file to a checked picture: it reads the diagram with the files of its marks and stylesheets, applies the operation through the operations, lays the result out and checks it. It hands the operations the words of the diagram's stylesheet, and it says where each problem came from, the command or the file as it was.
+Carries one write from the file to its end: it reads the diagram with the files of its marks and stylesheets, applies the operation through the operations, lays the result out, checks it and writes the file. It hands the operations the words of the diagram's stylesheet, and it says where each problem came from, the command or the file as it was. `--try` takes the same way and writes nothing. The commands that only read still call the layout and the checker from the command line.
 
 Folder: `src/pipeline/`.
 

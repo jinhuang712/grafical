@@ -111,6 +111,9 @@ The words `grafical` uses, one name for each thing. Each entry gives the meaning
 - **Operation:** a named change to a diagram, such as `node --set`.
   - In code: `node.set`.
   - The only way a diagram changes.
+- **Pipeline:** the part of the code that carries one command from the file to its result.
+  - It reads the files, runs the operations, the layout and the checker in turn, and writes the file.
+  - Not the engine, which is the whole of `grafical` that places, routes, checks and draws.
 - **Diagram file:** `<name>.grafical`.
   - It holds facts and never a coordinate.
 - **Stylesheet:** a `.grafical` file of `<type>`, `<style>` and `<weight>` blocks that sets every value of a diagram's look.
