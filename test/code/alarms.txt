@@ -1,4 +1,3 @@
-file src/check/index.ts 819
 function src/layout/compose.ts 102
 function src/layout/compute/across.ts 242
 function src/layout/compute/bars.ts 108

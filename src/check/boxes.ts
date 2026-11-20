@@ -1,5 +1,5 @@
 // Where the things a check looks at lie in the picture: the boxes of nodes and texts, of labels and badges, and the
-// lines that are not edges, each with the element it belongs to. The checks in index.ts test edges and badges against
+// lines that are not edges, each with the element it belongs to. The defect checks test edges and badges against
 // them. Pure.
 
 import type { Segment } from "../geometry.ts";
