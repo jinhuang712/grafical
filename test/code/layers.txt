@@ -1,2 +1,1 @@
-src/model/apply/index.ts -> src/layout/index.ts
 src/model/schema.ts -> src/layout/place/steps.ts

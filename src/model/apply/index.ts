@@ -7,7 +7,6 @@
 // errors of the first operation refused are returned with its index.
 
 import type { OpError } from "../../core/errors.ts";
-import * as layoutModule from "../../layout/index.ts";
 import { flagOf } from "../file/words.ts";
 import { writeDiagram } from "../io.ts";
 import { pruneLikes } from "../like.ts";
@@ -19,7 +18,7 @@ import { syncOrders } from "../objects/layer.ts";
 import { pruneNotes } from "../objects/note.ts";
 import { pruneWalls, wallNames } from "../objects/wall.ts";
 import { type Op, parseOp } from "../ops.ts";
-import type { Outside } from "../outside.ts";
+import type { Outside, WholeCheck } from "../outside.ts";
 import { checkIntegrity } from "../schema.ts";
 import { columnSet, moveColumn, removeColumn } from "./column.ts";
 import { copyGroup } from "./copy.ts";
@@ -120,67 +119,19 @@ export function run(s: State, op: Op, i: number): OpError[] {
   return (RUNS[op.op] as Run<Op["op"]>)(s, op as never, i);
 }
 
-/** An alignment that cannot hold with the order of its layers is an operation error (specs/decisions, "Layout computed again on every change"). */
-function alignmentErrors(s: State, index: number): OpError[] {
-  return layoutModule.validateAlignments(s.d).map((p) => ({
-    code: p.code,
-    index,
-    field: "align",
-    found: p.found,
-    facts: p.facts,
-  }));
-}
-
 /**
- * A group the engine cannot draw without a non-member inside is an operation error (specs/decisions, "Layers unseen,
- * groups as systems"). A layer between members that holds none is boxed over, its nodes beside the box. No field of an
- * operation is at fault, so the facts name what is there.
+ * What is found in the diagram an operation makes, by checks that run in this order: the model's own, then those only
+ * the layout can make, which the engine hands in. Each stops the rest, and its errors say which it was (`stage`, its
+ * place here counted from 1), so that a diagram one check refuses is known to pass those before it.
  */
-function groupErrors(s: State, index: number): OpError[] {
-  return layoutModule
-    .validateGroups(s.d)
-    .map((p) => ({ code: p.code, index, found: "", facts: p.facts }));
+function wholeChecks(out: Outside): readonly WholeCheck[] {
+  return [(s, index) => checkIntegrity(s.d, out, index), ...out.checks];
 }
-
-/**
- * A node placed by steps whose cell another fact keeps is an operation error (specs/decisions, "Steps from another
- * node"). Of two nodes in each other's way, the error names the one the operation moved.
- */
-function stepPlaceErrors(s: State, index: number): OpError[] {
-  return layoutModule.validateSteps(s.d).map((p) => {
-    const other = typeof p.facts.node === "string" ? p.facts.node : undefined;
-    const swap =
-      p.code === "step-blocked" &&
-      other !== undefined &&
-      !s.changed.includes(p.found) &&
-      s.changed.includes(other);
-    if (!swap) return { code: p.code, index, field: "from", found: p.found, facts: p.facts };
-    return {
-      code: p.code,
-      index,
-      field: "from",
-      found: other,
-      facts: { ...p.facts, node: p.found },
-    };
-  });
-}
-
-/**
- * What is found in the diagram an operation makes, by checks that run in this order: each stops the rest, and its
- * errors say which it was (`stage`, its place here counted from 1), so that a diagram one check refuses is known to
- * pass those before it.
- */
-const WHOLE_CHECKS: readonly ((s: State, index: number) => OpError[])[] = [
-  (s, index) => checkIntegrity(s.d, s.out, index),
-  alignmentErrors,
-  groupErrors,
-  stepPlaceErrors,
-];
 
 /** The checks of the whole diagram the operation made, in turn; the diagram again when it passes them. */
 function checked(d: Diagram, changed: string[], out: Outside, index: number): ApplyResult {
   const s: State = { d, changed, out };
-  for (const [k, check] of WHOLE_CHECKS.entries()) {
+  for (const [k, check] of wholeChecks(out).entries()) {
     const errors = check(s, index);
     if (errors.length > 0)
       return { errors: errors.map((e) => ({ ...e, whole: true, stage: k + 1 })) };
