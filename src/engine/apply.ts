@@ -9,11 +9,18 @@ import type { Diagram } from "../model/objects/diagram.ts";
 import type { Op } from "../model/ops.ts";
 import type { Outside } from "../model/outside.ts";
 import { validateDiagram as validateModel } from "../model/schema.ts";
-import { THEMES } from "../style/themes.ts";
+import { THEMES, themeOf } from "../style/themes.ts";
 
 /** What the model is told from outside the diagram's file. */
 export const OUTSIDE: Outside = {
   builtIn: Object.keys(THEMES),
+  sheet: (name) => {
+    const theme = themeOf(name === undefined ? {} : { stylesheet: name });
+    return {
+      weights: Object.keys(theme.paint.edge.weights),
+      styles: theme.styles.map((x) => x.id),
+    };
+  },
 };
 
 /** Applies operations in turn, as the model does, told what lies outside the file. */

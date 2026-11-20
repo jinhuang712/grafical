@@ -87,11 +87,11 @@ function moveStyle(
   const { before, after } = place;
   const list = d.styles ?? [];
   const at = list.findIndex((x) => x.id === id);
-  if (at < 0) return [unknownStyle(d, id, i, "id")];
+  if (at < 0) return [unknownStyle(s, id, i, "id")];
   const anchor = before ?? after;
   if (anchor === undefined) return [missingField("before,after", i)];
   if (anchor === id || !list.some((x) => x.id === anchor)) {
-    return [unknownStyle(d, anchor, i, before !== undefined ? "before" : "after")];
+    return [unknownStyle(s, anchor, i, before !== undefined ? "before" : "after")];
   }
   const [moved] = list.splice(at, 1);
   const to = list.findIndex((x) => x.id === anchor) + (after !== undefined ? 1 : 0);
@@ -120,7 +120,7 @@ function unmarkLabel(e: { labelStyle?: string[] }, id: string) {
 export const styleRemove: Run<"style.remove"> = (s, op, i) => {
   const d = s.d;
   for (const id of op.ids) {
-    if (!(d.styles ?? []).some((x) => x.id === id)) return [unknownStyle(d, id, i, "id")];
+    if (!(d.styles ?? []).some((x) => x.id === id)) return [unknownStyle(s, id, i, "id")];
     const left = (d.styles ?? []).filter((x) => x.id !== id);
     if (left.length > 0) d.styles = left;
     else delete d.styles;
@@ -167,14 +167,14 @@ function marked(raw: string, now: readonly string[] | undefined): string[] | und
 
 /** The styles an object marks, after `--style`; every one it names must exist. */
 export function markStyles(
-  d: Diagram,
+  s: State,
   raw: string,
   now: readonly string[] | undefined,
   i: number,
 ): string[] | undefined | OpError[] {
   const styles = marked(raw, now);
   for (const name of styles ?? []) {
-    if (!knownStyle(d, name)) return [unknownStyle(d, name, i, "style")];
+    if (!knownStyle(s, name)) return [unknownStyle(s, name, i, "style")];
   }
   return styles;
 }
@@ -187,7 +187,7 @@ export function styleOf(
   raw: string,
   i: number,
 ): OpError[] {
-  const styles = markStyles(s.d, raw, o.style, i);
+  const styles = markStyles(s, raw, o.style, i);
   if (isStyleErrors(styles)) return styles;
   if (styles === undefined) delete o.style;
   else o.style = styles;

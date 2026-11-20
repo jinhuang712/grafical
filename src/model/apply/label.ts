@@ -42,7 +42,7 @@ function labelStyle(s: State, op: LabelOp, id: string, i: number): OpError[] {
   if (op.style === undefined) return [];
   const edge = labelledEdge(s, id, i);
   if ("code" in edge) return [edge];
-  const styles = markStyles(s.d, op.style, edge.labelStyle, i);
+  const styles = markStyles(s, op.style, edge.labelStyle, i);
   if (isStyleErrors(styles)) return styles;
   if (styles === undefined) delete edge.labelStyle;
   else edge.labelStyle = styles;

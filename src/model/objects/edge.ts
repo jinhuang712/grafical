@@ -91,6 +91,11 @@ export const WEIGHT_MAX = 8;
 /** A weight level's name (specs/decisions, "Edge weights"). */
 export const WEIGHT_LEVEL = /^[a-z][a-z0-9-]*$/;
 
+/** Whether a stylesheet with these levels beyond thin and thick has the level `weight` (specs/decisions, "Edge weights"). */
+export function hasLevel(weight: string, levels: readonly string[]): boolean {
+  return weight === "thin" || weight === "thick" || levels.includes(weight);
+}
+
 /** An edge weight: a level name, or a width in pixels (specs/decisions, "Edge weights"). Whether the level exists is checked once the stylesheet is read. */
 export const weightValue = z.union([
   z.string().regex(WEIGHT_LEVEL, { message: WEIGHT }),

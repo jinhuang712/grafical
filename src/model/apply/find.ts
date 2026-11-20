@@ -2,7 +2,6 @@
 // the operations reads these, so they sit below all of them and import none.
 
 import type { OpError } from "../../core/errors.ts";
-import { stylesOf } from "../../style/themes.ts";
 import { closest } from "../file/suggest.ts";
 import { likelyType } from "../issues.ts";
 import type { Diagram } from "../objects/diagram.ts";
@@ -11,6 +10,7 @@ import { GROUP_KINDS } from "../objects/group.ts";
 import type { Layer } from "../objects/layer.ts";
 import { type DiagramNode, everyNode } from "../objects/node.ts";
 import { drawnKind } from "../objects/type.ts";
+import type { Outside } from "../outside.ts";
 
 /** Where a node is: its layer, or none for a node placed by steps (specs/decisions, "Steps from another node"), and the list that holds it. */
 export interface Found {
@@ -143,21 +143,28 @@ function sortOfKinds(kinds: readonly string[]): "edge" | "group" | "node" {
   return "node";
 }
 
+/** A diagram with what the model is told from outside its file. */
+type Told = { d: Diagram; out: Outside };
+
+/**
+ * Every style a diagram may mark, in the order that decides between them: its stylesheet's, then its own
+ * (specs/decisions, "Styles set spacing as CSS does, and a later style wins").
+ */
+const styleIds = ({ d, out }: Told): string[] => [
+  ...out.sheet(d.stylesheet).styles,
+  ...(d.styles ?? []).map((x) => x.id),
+];
+
 /** The refusal of a style neither the diagram nor its stylesheet names, with the names nearest to it. */
-export function unknownStyle(d: Diagram, id: string, i: number, field: string): OpError {
+export function unknownStyle(s: Told, id: string, i: number, field: string): OpError {
   return {
     code: "unknown-style",
     index: i,
     field,
     found: id,
-    facts: {
-      near: closest(
-        id,
-        stylesOf(d).map((x) => x.id),
-      ),
-    },
+    facts: { near: closest(id, styleIds(s)) },
   };
 }
 
 /** Whether the diagram or its stylesheet names a style (specs/decisions, "Styles set spacing as CSS does, and a later style wins"). */
-export const knownStyle = (d: Diagram, name: string) => stylesOf(d).some((x) => x.id === name);
+export const knownStyle = (s: Told, name: string) => styleIds(s).includes(name);

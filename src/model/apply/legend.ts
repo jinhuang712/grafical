@@ -1,10 +1,8 @@
 import type { OpError } from "../../core/errors.ts";
-import { edgeWidth } from "../../style/paint.ts";
-import { themeOf } from "../../style/themes.ts";
 import { closest } from "../file/suggest.ts";
 import { numberOf } from "../file/words.ts";
 import type { Diagram } from "../objects/diagram.ts";
-import { WEIGHT_MAX, WEIGHT_MIN, weightValue } from "../objects/edge.ts";
+import { hasLevel, WEIGHT_MAX, WEIGHT_MIN, weightValue } from "../objects/edge.ts";
 import {
   type Legend,
   type LegendSort,
@@ -39,15 +37,11 @@ const legendAddress = (id: string, i: number): OpError =>
  * named"): a type or a style the diagram or its stylesheet has, a weight its stylesheet has, or a mark's name
  * that a mark can have. The weight's key is as the legend writes it. An error names the address.
  */
-function legendName(
-  d: Diagram,
-  at: { sort: LegendSort; id: string },
-  i: number,
-): OpError[] | string {
+function legendName(s: State, at: { sort: LegendSort; id: string }, i: number): OpError[] | string {
   const { sort, id } = at;
-  if (sort === "type") return typeName(d, id, i);
-  if (sort === "style") return knownStyle(d, id) ? id : [unknownStyle(d, id, i, "id")];
-  if (sort === "weight") return weightName(d, id, i);
+  if (sort === "type") return typeName(s.d, id, i);
+  if (sort === "style") return knownStyle(s, id) ? id : [unknownStyle(s, id, i, "id")];
+  if (sort === "weight") return weightName(s, id, i);
   return markName(id, i);
 }
 
@@ -66,18 +60,18 @@ function typeName(d: Diagram, id: string, i: number): OpError[] | string {
 }
 
 /** A weight's key as the legend writes it, when it is a weight and the stylesheet has its level. */
-function weightName(d: Diagram, id: string, i: number): OpError[] | string {
+function weightName(s: State, id: string, i: number): OpError[] | string {
   const weight = numberOf(id);
   if (!weightValue.safeParse(weight).success) {
     const facts = { allowed: ["thick", "heavy"], min: WEIGHT_MIN, max: WEIGHT_MAX };
     return [{ code: "bad-value", index: i, field: "id", found: id, facts }];
   }
   const key = weightKey(weight);
-  const P = themeOf(d).paint;
-  const levels = ["thick", ...Object.keys(P.edge.weights)];
+  const sheet = s.out.sheet(s.d.stylesheet).weights;
+  const levels = ["thick", ...sheet];
   const facts = legendWeightProblem(key, levels);
   if (facts !== undefined) return [{ code: "bad-value", index: i, field: "id", found: key, facts }];
-  if (typeof weight === "string" && edgeWidth({ weight }, P) === undefined) {
+  if (typeof weight === "string" && !hasLevel(weight, sheet)) {
     return [
       {
         code: "unknown-weight",
@@ -114,7 +108,7 @@ function markName(id: string, i: number): OpError[] | string {
 export function setLegend(s: State, id: string, text: string | undefined, i: number): OpError[] {
   const at = parseEntryId(id);
   if (at === undefined) return [legendAddress(id, i)];
-  const name = legendName(s.d, at, i);
+  const name = legendName(s, at, i);
   if (typeof name !== "string") return name;
   const legend = withWords(s.d.legend, at.sort, name, text);
   if (legend === undefined) delete s.d.legend;

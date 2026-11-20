@@ -39,7 +39,7 @@ function diagramLook(s: State, op: OpOf<"diagram.set">, i: number, said: Said): 
     said("sizing");
   }
   if (op.style !== undefined) {
-    const styles = markStyles(d, op.style, d.style, i);
+    const styles = markStyles(s, op.style, d.style, i);
     if (isStyleErrors(styles)) return styles;
     if (styles === undefined) delete d.style;
     else d.style = styles;

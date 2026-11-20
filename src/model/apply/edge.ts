@@ -1,6 +1,4 @@
 import type { ErrorCode, OpError } from "../../core/errors.ts";
-import { edgeWidth } from "../../style/paint.ts";
-import { themeOf } from "../../style/themes.ts";
 import type { EdgeSide } from "../file/fields.ts";
 import { stylesheetsAllowed } from "../file/fields.ts";
 import { closest } from "../file/suggest.ts";
@@ -13,6 +11,7 @@ import {
   type EdgeBend,
   type EdgeKind,
   type EdgeStretch,
+  hasLevel,
   passable,
   type ViaSide,
 } from "../objects/edge.ts";
@@ -137,9 +136,9 @@ export function edgeType(s: State, e: Edge, raw: string, i: number): OpError[] {
 export function edgeWeight(s: State, e: Edge, raw: string, i: number): OpError[] {
   const weight = raw === RESET ? undefined : numberOf(raw);
   if (typeof weight === "string") {
-    const P = themeOf(s.d).paint;
-    if (edgeWidth({ weight }, P) === undefined) {
-      const allowed = ["thin", "thick", ...Object.keys(P.edge.weights)];
+    const levels = s.out.sheet(s.d.stylesheet).weights;
+    if (!hasLevel(weight, levels)) {
+      const allowed = ["thin", "thick", ...levels];
       return [
         {
           code: "unknown-weight",
