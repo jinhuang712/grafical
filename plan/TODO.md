@@ -4,8 +4,10 @@
 
 ### [P1][DISCUSSION] What the clean-up of 2026-11-19 left for the owner to say
 
-- description: The clean-up of I68: Every smell `broom` finds is cleared landed on 2026-11-20, and five points of it need the owner's word.
+- description: The clean-up of I68: Every smell `broom` finds is cleared landed on 2026-11-20, and six points of it need the owner's word.
   - Whether `CODES` in `src/cli/codes.ts` goes, since only a test uses it and the test can read the codes of `DESCRIPTIONS`.
+  - Whether the 14 lines that `src/objects/node.ts` and `src/objects/layer.ts` repeat stay until I3: One declaration for each attribute, since `broom` counts them as a smell since 2026-11-26.
+    - They are the two files' imports of the attribute table, which every sort's file repeats and that issue is to end.
   - What the reason is of each number the clean-up named and could not explain, since CONTRIBUTING asks that a named number says why it has its value.
     - `src/layout/labels/`: `INTO_RADII` · `PAIR_RADII` · `NUMBER_OFF_NEAR` · `NUMBER_OFF_FAR` · `NUMBER_NEAR_END` · `NUMBER_FAR_END` · `NUMBER_CLEAR`.
     - `src/layout/stages/`: `ON_LINE_ROOM` · `RUN_TOUCH` · `BAR_PASSES` · `ROUTE_REACH`.

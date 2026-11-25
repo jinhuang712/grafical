@@ -529,7 +529,7 @@ Issues
   - On 2026-11-20 at `cabf8e0` `broom compare 9b1abd2` counts 5 and none past a hard limit, after `src` moved to its layers.
   - No picture changed: `pnpm bench diff 9b1abd2 --seeds 200` laid out 20 fixtures and 200 fuzz seeds with 0 changed, and `pnpm bench routes` found 0 cases better and 0 worse.
   - On 2026-11-20 at `1e0028e` the model reads no part above it and the list of `test/code/layers.txt` is empty, as decision 147 "A diagram is judged by its own file, and only a stylesheet's words are handed in" records.
-  - One smell is left: `CODES` in `src/cli/codes.ts` is used only by a test.
+  - Two smells are left: `CODES` in `src/cli/codes.ts` is used only by a test, and since 2026-11-26 `src/objects/node.ts` and `src/objects/layer.ts` repeat 14 lines of imports.
   - The clean-up made one operation about a tenth slower, as T1: Speed records.
 - found: `broom diagnose`, 2026-11-19
 - next: [What the clean-up of 2026-11-19 left for the owner to say](TODO.md#p1discussion-what-the-clean-up-of-2026-11-19-left-for-the-owner-to-say), a discussion in TODO
@@ -634,12 +634,18 @@ Issues
 - type: refactor
 - why: A shape is reached only through a type of node, so a new shape or a new built-in type is written in many places.
   - Decision 149 "The code is cut by five concepts: element, shape, class, theme and layout" sets the cut on 2026-11-26: a shape states its own facts and names no type, and a built-in type is a `<type>` block of a built-in stylesheet that names its shape.
-  - `FIXED_SIZE` in `src/objects/node.ts` lists the types of one size, a second fact of the shape written as a list of types.
-  - 9 files name the built-in types of node, among them `NODE_KINDS` · `KIND_SHAPE` · the three built-in stylesheets · the help of `node --set`.
-  - 6 files name the shape `cylinder`, and three of its sizes lie in `src/style/geometry.ts` apart from its own file.
-  - `SHAPE_KINDS` gives each shape a built-in type that draws it, so a new shape forces a new built-in type.
-  - `NO_LEFT_SLOT` in `src/objects/mark.ts` lists the types with no left slot for a mark, a fact of the shape that the clean-up wrote a second time on 2026-11-20.
-  - A type of the diagram's own loses its base's paint and dash, since a drawn node carries a built-in type's name in place of its shape and its look.
+  - Done on 2026-11-26 at `6823faf0`: the shapes are a part of their own in `src/shapes/` that names no type of node, with their sizes beside them.
+    - Each shape says whether it has one size and a slot left of its text, so `FIXED_SIZE` and `NO_LEFT_SLOT` are gone.
+    - `pnpm bench diff 7829fc9d --seeds 200` laid out 20 fixtures and 200 fuzz seeds with 0 changed, and the SVG of every fixture kept its bytes.
+  - The built-in types of node are still lists in the code: `NODE_KINDS` in `src/objects/node.ts` · `KIND_SHAPE` and `SHAPE_KINDS` in `src/objects/type.ts`.
+    - `SHAPE_KINDS` gives each shape a built-in type that draws it, so a new shape forces a new built-in type.
+    - A drawn node carries a built-in type's name, and the renderer takes its shape and its paint from that one name.
+    - The reader of a stylesheet takes a `<type>` block only for a name of those lists, and `src/style/attrs.ts` gives the type `state` its radius by name.
+    - The help and the guides of the command line list the types by hand.
+  - A type of the diagram's own that names a shape loses its base's paint and dash, since it is drawn as the built-in type of that shape.
+    - A type with the base `queue` and the shape `cylinder` is drawn in the paint of `store`, and one with the base `external` and the shape `box` loses its dash.
+    - Mending it changes such pictures, and the owner sees each before and after.
+  - The types of edge and of group are lists in the code too: `EDGE_KINDS` · `GROUP_KINDS`, with a group's dash a comparison with the name `boundary`.
 - found: a survey of the code, 2026-11-20
 - touches:
   - [F1.1.1: Types and shapes](../features/F1-elements.md#f111-types-and-shapes)

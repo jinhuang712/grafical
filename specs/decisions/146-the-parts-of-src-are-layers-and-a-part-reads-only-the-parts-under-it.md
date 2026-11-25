@@ -8,7 +8,7 @@ The folders of `src` read one another in one ring, so `broom` counted 48 files t
 
 ## The choice
 
-- The parts are layers in this order, and a part reads only the parts under it: command line · pipeline · checker and renderer · layout · looks · operations · objects · text measurer · core.
+- The parts are layers in this order, and a part reads only the parts under it: command line · pipeline · checker and renderer · layout · looks · operations · objects · shapes · text measurer · core.
 - `src/core/` holds what reads no part: problem codes · records · points and boxes with their geometry.
 - The types of the laid-out picture lie in the layout that makes it, at `src/layout/scene.ts`.
 - `src/pipeline/` holds one write from the file to a checked picture, and the command line keeps what turns it into an answer.
@@ -26,4 +26,4 @@ The folders of `src` read one another in one ring, so `broom` counted 48 files t
 
 ## Consequences
 
-Thirteen imports of the model ran against the order when it was set, eleven to the looks and two to the layout. They were cleared the same day ("A diagram is judged by its own file, and only a stylesheet's words are handed in"), and the test's list is empty. The model then parted into the operations and the objects, and the column grid joined the objects ("Objects say what a diagram is, the layout says where things go, and each thing has one home"). On 2026-11-26 the owner took the scene back into the layout, where it had been a layer of its own. The names inside the code that say theme stay as they are, and a file of the looks and an object of the model are both called style.
+Thirteen imports of the model ran against the order when it was set, eleven to the looks and two to the layout. They were cleared the same day ("A diagram is judged by its own file, and only a stylesheet's words are handed in"), and the test's list is empty. The model then parted into the operations and the objects, and the column grid joined the objects ("Objects say what a diagram is, the layout says where things go, and each thing has one home"). On 2026-11-26 the owner took the scene back into the layout, where it had been a layer of its own, and the shapes took a layer of their own under the objects ("The code is cut by five concepts: element, shape, class, theme and layout"). The names inside the code that say theme stay as they are, and a file of the looks and an object of the model are both called style.

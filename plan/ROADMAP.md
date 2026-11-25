@@ -129,7 +129,7 @@ Roadmap
 │       ├── ✅ A check of the code's bar
 │       ├── 🟨 Every smell `broom` finds is cleared
 │       ├── 🟨 The folders of `src` follow what a diagram is
-│       ├── ⬜ A shape is one file and a type of node is data
+│       ├── 🟨 A shape is one file and a type of node is data
 │       ├── ⬜ One registry of the sorts of object
 │       ├── ⬜ Each sort is turned into geometry in one place
 │       ├── ⬜ A type of diagram has fixed places
@@ -928,7 +928,7 @@ Once the work of CP3: A good picture with nothing tuned is done, its code is mad
 - ✅ A check of the code's bar: an alarm fails `pnpm test` through a baseline that may only shrink, and a warning prints on `pnpm lint` (2026-11-13).
 - 🟨 Every smell `broom` finds is cleared: [I68: Every smell `broom` finds is cleared](ISSUES.md#i68-every-smell-broom-finds-is-cleared)
 - 🟨 The folders of `src` follow what a diagram is: [I80: The folders of `src` follow what a diagram is](ISSUES.md#i80-the-folders-of-src-follow-what-a-diagram-is)
-- ⬜ A shape is one file and a type of node is data: [I81: A shape is one file and a type of node is data](ISSUES.md#i81-a-shape-is-one-file-and-a-type-of-node-is-data)
+- 🟨 A shape is one file and a type of node is data: [I81: A shape is one file and a type of node is data](ISSUES.md#i81-a-shape-is-one-file-and-a-type-of-node-is-data)
 - ⬜ One registry of the sorts of object: [I82: One registry of the sorts of object](ISSUES.md#i82-one-registry-of-the-sorts-of-object)
 - ⬜ Each sort is turned into geometry in one place: [I83: Each sort is turned into geometry in one place](ISSUES.md#i83-each-sort-is-turned-into-geometry-in-one-place)
 - ⬜ A type of diagram has fixed places: [I84: A type of diagram has fixed places](ISSUES.md#i84-a-type-of-diagram-has-fixed-places)

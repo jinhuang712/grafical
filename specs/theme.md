@@ -1,6 +1,6 @@
 # The theme
 
-The theme holds every value of the look by role, read from a stylesheet. It also holds the fixed sizes the layout works with and the outline of each type of node, so that the layout, the checker and the renderer ask one place and agree. It lives in `src/style/`.
+The theme holds every value of the look by role, read from a stylesheet. It also holds the fixed sizes the layout works with. The outline of each shape lies in `src/shapes/`, so that the layout, the checker and the renderer ask one place and agree. The theme lives in `src/style/`.
 
 ```text
 presets/default.grafical ──> dark.grafical, print.grafical (each a base and what it changes)
@@ -22,9 +22,9 @@ The layout reads its type sizes from the result, so a stylesheet with larger typ
 
 ## Fixed sizes and outlines
 
-The sizes of nodes by size step, the steps a gutter grows by, the 12 px between tracks and the distances the router keeps are constants of the theme, and no stylesheet changes them. Spacing comes from the stylesheet, the styles an object marks and the object itself. The node sizes and the spacing are multiples of 4 px, and the widths of plain nodes, decision diamonds and dots multiples of 8, so that their centres and sides stay on the 4 px grid.
+The sizes of nodes by size step lie with the shapes. The steps a gutter grows by, the 12 px between tracks and the distances the router keeps are constants of the theme. No stylesheet changes any of them. Spacing comes from the stylesheet, the styles an object marks and the object itself. The node sizes and the spacing are multiples of 4 px, and the widths of plain nodes, decision diamonds and dots multiples of 8, so that their centres and sides stay on the 4 px grid.
 
-A node's type decides the outline drawn inside its node: how much room its text has, where the text sits, and where an edge that ends at its side meets the outline. The outline follows the node's box, so a multiple of its width or height stretches it, while a box's corners and a cylinder's lid keep the theme's fixed sizes. A dot or a small diamond has one size, and its label is not drawn.
+A node's type decides the shape drawn inside its node, and the shape says the rest: how much room its text has, where the text sits, and where an edge that ends at its side meets the outline. A shape is one file and names no type. The outline follows the node's box, so a multiple of its width or height stretches it, while a box's corners and a cylinder's lid keep the theme's fixed sizes. A dot or a small diamond has one size, and its label is not drawn.
 
 ## Edge weights
 

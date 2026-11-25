@@ -10,7 +10,7 @@ The code that applies an operation read the looks and the layout to check a diag
 
 - What the diagram's own file can say is judged with nothing handed in: ids · references · the form and range of a value · what an operation changes.
   - Whether alignments, groups and steps can hold is among it, since the column grid reads only the facts of the file and lies with the objects.
-- What a file's form fixes lies in the objects, and the looks read it there: the range of a width · the form of a level's name · the suffix of a stylesheet · which types of node have a left slot for a mark.
+- What a file's form fixes lies in the objects, and the looks read it there: the range of a width · the form of a level's name · the suffix of a stylesheet.
 - What another file says is handed in by the part that runs a command:
   - the names of the built-in stylesheets;
   - the weight levels and style names of a stylesheet, asked for by its name, since one write may change the stylesheet.
@@ -25,4 +25,4 @@ The code that applies an operation read the looks and the layout to check a diag
 
 ## Consequences
 
-The operations import no part above them, and the list of imports against the order is empty. One write still places the nodes by steps and builds the column grid more than once. A level or a stylesheet is found by a name its list holds and never by a word every object answers to: `--weight constructor` was written and is refused now, and a stylesheet named so made `grafical` throw.
+The operations import no part above them, and the list of imports against the order is empty. Which nodes have a slot for a mark left of their text was a list of types in the objects until 2026-11-26, and the shape says it since ("The code is cut by five concepts: element, shape, class, theme and layout"). One write still places the nodes by steps and builds the column grid more than once. A level or a stylesheet is found by a name its list holds and never by a word every object answers to: `--weight constructor` was written and is refused now, and a stylesheet named so made `grafical` throw.

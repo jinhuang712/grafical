@@ -45,7 +45,7 @@ placement   the y of every layer from the tracks each gutter holds, and the canv
 text        lane labels, group titles, wall labels, step badges and notes
 ```
 
-The text measurer gives every part the size of its text. The theme gives the layout its type sizes and fixed sizes, and the renderer its paint.
+The text measurer gives every part the size of its text, and the shapes give the layout, the checker and the renderer the outline of a node. The theme gives the layout its type sizes and fixed sizes, and the renderer its paint.
 
 ## The layers
 
@@ -59,6 +59,7 @@ layout: stages, then text placement, routing, placement and what they share
 theme
 operations
 objects
+shapes
 text measurer
 core
 ```
@@ -119,9 +120,15 @@ Folder: `src/text/`.
 
 ## The theme
 
-Reads the built-in stylesheets and a diagram's own stylesheet into the look, and holds the fixed sizes and the outline of each type of node. How it works is in [the theme](theme.md).
+Reads the built-in stylesheets and a diagram's own stylesheet into the look, and holds the fixed sizes of the layout. How it works is in [the theme](theme.md).
 
 Folder: `src/style/`.
+
+## The shapes
+
+Hold the outlines a node may take, one file for each: where its text sits, where an edge meets it, whether it has a slot for a mark left of its text and the sizes it comes in. A shape names no type of node, and which type draws which shape lies with the objects.
+
+Folder: `src/shapes/`.
 
 ## The checker
 
