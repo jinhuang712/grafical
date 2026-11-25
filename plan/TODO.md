@@ -24,11 +24,16 @@
 
 ### [P1][DISCUSSION] What the structure of 2026-11-20 leaves open
 
-- description: Decision 148 "Objects say what a diagram is, the layout says where things go, and each thing has one home" sets the structure of the code, and four points of it are not settled.
-  - Where a wall lies among the families of `src/objects/`, since GLOSSARY counts no wall among the regions.
-    - With the regions it is the space between two of them, and the regions and the edges then import one another, as I80: The folders of `src` follow what a diagram is records.
-    - With the edges it is what an edge may cross, and no family then imports back.
-    - A third way puts what derives a fact from two sorts in a layer of its own between the objects and the operations, such as `endNodes` and a wall's sides.
+- description: Decision 148 "Objects say what a diagram is, the layout says where things go, and each thing has one home" sets the structure of the code, and eight points of it are not settled.
+  - What a region is by its meaning, since GLOSSARY only lists the regions.
+    - Proposed: a part of the picture that the agent names and the engine sizes, which holds nodes or keeps them apart.
+  - Where the three things of `src/core/` lie, since the folder is named by who may read it: the problems · the records · points and boxes.
+    - Operations and objects read the problems and no geometry, and only the command line and one file of the checker read the records.
+  - Where the looks lie, since `src/objects/` holds the looks an agent states and `src/style/` holds what each object looks like in the end.
+    - `NO_LEFT_SLOT` in `src/objects/mark.ts` and the words that `Outside` hands the operations both come from that line.
+  - Whether the column grid's solver lies with the objects, since one of its steps joins columns to draw an edge straight.
+    - A node placed by steps stands in a layer only through the grid, so the grid cannot simply go back to the layout.
+  - Whether an operation's name and words lie with the operations, since each sort's file in `src/objects/` declares them today.
   - How far setting and comparing an attribute come from its declaration, since decision 139 found a table of what a command does no shorter than the code.
     - Proposed: the regular part only, and what one attribute does alone stays in its entry.
   - Which list holds where two of today's lists of sorts disagree, such as whether a text of a cell is solid for a rounded corner.

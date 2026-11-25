@@ -611,10 +611,18 @@ Issues
     - `pnpm bench diff 0f1c45df --seeds 200` laid out 20 fixtures and 200 fuzz seeds with 0 changed, and `pnpm bench routes` found 0 cases better and 0 worse.
     - A sort's file keeps the facts that others ask of it, such as `endNodes` · `wallRun` · `laneNodes` · `groupNodes`.
   - The sorts lie in families under `src/objects/`: nodes · edges · regions · cells · texts · looks.
-    - Four pairs of the families still import one another where six did before the checks moved, so folders now would bring rings between folders.
-    - The looks and each of the nodes · the edges · the regions: `type.ts` lists the built-in types of each sort, which waits on I81: A shape is one file and a type of node is data.
-    - The edges and the regions: a wall reads the ends of edges for the nodes of its sides, while an end reads the nodes of a group and of a lane.
+    - A thing lies where it is what it is, as the owner said on 2026-11-25.
+      - Whether two families import one another decides no place.
+    - A wall lies with the regions, since it is a space of the picture as a bar is.
+    - `src/objects/ends.ts` holds three things under the name of an edge's ends, and each goes to what it is.
+      - The nodes a name stands for go to the regions, since a wall's side asks for them as an edge's end does.
+      - A layer drawn as a bar goes to the layer.
+      - How the two ends of an edge face each other stays with the edges.
+    - `wallAllows` links a wall and an edge, so it goes to `src/operations/checks/`.
+    - `type.ts` lists the built-in types of each sort, which waits on I81: A shape is one file and a type of node is data.
   - Done on 2026-11-25: `specs/model.md` became `specs/operations.md`, with its title and the 11 links to it.
+  - Done on 2026-11-26 at `ed2b9c17`: the scene lies in the layout that makes it, at `src/layout/scene.ts`, and `src/scene/` is gone.
+    - `pnpm bench diff 89917f8a --seeds 200` laid out 20 fixtures and 200 fuzz seeds with 0 changed, and `pnpm bench routes` found 0 cases better and 0 worse.
   - No answer and no picture changes.
 - found: the owner's talk on the code's structure, 2026-11-20
 - next: [What the structure of 2026-11-20 leaves open](TODO.md#p1discussion-what-the-structure-of-2026-11-20-leaves-open), a discussion in TODO

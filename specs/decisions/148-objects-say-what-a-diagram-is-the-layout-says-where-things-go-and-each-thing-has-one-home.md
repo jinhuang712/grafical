@@ -26,6 +26,9 @@ The owner asked three things of the code on 2026-11-20: a new shape or type of n
 - A sort of object is declared once, and every sort is registered in one place.
   - The file form, the flags with their help and the line of `show` come from the declaration, with the regular part of setting and comparing.
   - What only one sort does stays code in one place.
+- A thing lies where it is what it is, and no folder or layer is made only to clear an import.
+  - A wall is a region, since it is a space of the picture as a bar is.
+  - What the layout gives back lies in the layout.
 - A sort's file holds only what is its own, and what links two sorts belongs to neither.
   - A rule that links sorts, such as whether an edge may cross a wall, lies a layer above the objects, with the checks of the whole diagram in the operations.
   - An operation that links sorts, such as merging nodes or copying a group, lies apart from the operations of each sort.
@@ -40,6 +43,10 @@ The owner asked three things of the code on 2026-11-20: a new shape or type of n
   - What sees every object at once would have no home, as "One file for each sort of object in every part of the code" found.
 - One folder for each type of diagram with its objects and its layout inside.
   - Nodes and edges would belong to one type, and objects would lie beside pixels.
+- A layer between the objects and the operations for what derives a fact from two sorts.
+  - It would have been made to clear a ring of imports, and it names no thing of a diagram.
+- A wall among the edges because it says what an edge may cross.
+  - A bar says the same of an edge and is a layer.
 - Another name for what a diagram holds.
   - `facts` read odd, `diagram` names the whole and `schema` names the check of a file's fields.
 - A narrower scope: the folders, the shapes and the declarations now, and the rest when a second type of diagram comes.

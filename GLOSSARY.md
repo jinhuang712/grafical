@@ -17,6 +17,8 @@ The words `grafical` uses, one name for each thing. Each entry gives the meaning
 - **Position:** a coordinate on the canvas, which the engine works out from the facts.
   - No agent states one and no file holds one.
 - **Layout:** the work that turns a diagram's objects into positions: placing every node · routing every edge · seating every text.
+  - It gives back the laid-out picture: every node, edge, region and text with its position and its paint.
+  - In code: `Scene`, for the laid-out picture.
 - **Object:** one thing a diagram holds, written as one block of its file.
   - Its sort says which thing it is, such as a node or an edge, and its type says how it is drawn.
 - **Look:** how an object is drawn apart from its shape and its dash, such as its fill, its border and the color of its text.
@@ -67,7 +69,7 @@ The words `grafical` uses, one name for each thing. Each entry gives the meaning
   - Each stylesheet draws it in a soft shade for a fill, a middle one for a border and a strong one for a text or a line, each set against its own ground.
   - A hex value is drawn as written and has no shades.
 - **Like:** one object follows the look of another of its sort.
-- **Region:** a diagram · a group · a layer · a lane · a column.
+- **Region:** a diagram · a group · a layer · a lane · a column · a wall.
 - **Margin:** room in pixels outside an object's own box on one side, set on the object or in a style it marks.
   - On the command line: `--margin-top` · `--margin-right` · `--margin-bottom` · `--margin-left`.
 - **Knot:** the point where a bundle splits.

@@ -56,7 +56,6 @@ command line
 pipeline
 checker · renderer
 layout: stages, then text placement, routing, placement and what they share
-scene
 theme
 operations
 objects
@@ -108,9 +107,9 @@ Folder: `src/layout/labels/`.
 
 ## The stages of the layout
 
-Run the turns that placement, routing and text placement take, and hand each the picture so far. What the three share is beside them: the grid lengths snap to, the room between things and the lines of a text.
+Run the turns that placement, routing and text placement take, and hand each the picture so far. What they give back is the laid-out picture, which the checker reads and the renderer draws: every node, edge, region and text with its position and its paint. What the three share is beside them: the grid lengths snap to, the room between things and the lines of a text.
 
-Folder: `src/layout/stages/`, and `src/layout/base/` for what the three share.
+Folder: `src/layout/stages/`, and `src/layout/base/` for what the three share. The form of the laid-out picture lies at the root of `src/layout/`.
 
 ## The text measurer
 
@@ -135,12 +134,6 @@ Folder: `src/check/`.
 Writes the SVG from the laid-out picture and turns it into a PNG with `resvg`, with no browser. How it works is in [the renderer](rendering.md).
 
 Folder: `src/render/`.
-
-## The scene
-
-What the layout computes, the checker reads and the renderer draws: every node, edge, region and text of the picture with its position.
-
-Folder: `src/scene/`.
 
 ## The core
 
