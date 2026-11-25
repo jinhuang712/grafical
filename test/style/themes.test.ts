@@ -5,7 +5,7 @@ import { layout } from "../../src/layout/index.ts";
 import { stylesheetProblem } from "../../src/objects/file/fields.ts";
 import type { Diagram } from "../../src/objects/index.ts";
 import { writeDiagram } from "../../src/objects/io.ts";
-import { applyOps, OUTSIDE, readDiagram } from "../../src/pipeline/apply.ts";
+import { applyOps, LOADED, readDiagram } from "../../src/pipeline/apply.ts";
 import { renderSvg } from "../../src/render/index.ts";
 import {
   PAINT,
@@ -130,13 +130,13 @@ describe('stylesheets (specs/decisions, "A stylesheet is a .grafical file, and t
   });
 
   it("a diagram names a built-in theme or a stylesheet beside it", () => {
-    expect(stylesheetProblem("dark", OUTSIDE.builtIn)).toBeUndefined();
-    expect(stylesheetProblem("brand.grafical", OUTSIDE.builtIn)).toBeUndefined();
-    expect(stylesheetProblem("styles/brand.grafical", OUTSIDE.builtIn)).toBeUndefined();
-    expect(stylesheetProblem("neon", OUTSIDE.builtIn)).toBe("bad-value");
+    expect(stylesheetProblem("dark", LOADED.builtIn)).toBeUndefined();
+    expect(stylesheetProblem("brand.grafical", LOADED.builtIn)).toBeUndefined();
+    expect(stylesheetProblem("styles/brand.grafical", LOADED.builtIn)).toBeUndefined();
+    expect(stylesheetProblem("neon", LOADED.builtIn)).toBe("bad-value");
     // A word every object answers to names no stylesheet.
-    expect(stylesheetProblem("constructor", OUTSIDE.builtIn)).toBe("bad-value");
-    expect(stylesheetProblem("../looks/brand.grafical", OUTSIDE.builtIn)).toBeUndefined();
+    expect(stylesheetProblem("constructor", LOADED.builtIn)).toBe("bad-value");
+    expect(stylesheetProblem("../looks/brand.grafical", LOADED.builtIn)).toBeUndefined();
   });
 
   it("the example in library's help is a stylesheet", () => {

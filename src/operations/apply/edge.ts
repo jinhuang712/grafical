@@ -16,6 +16,7 @@ import type { EdgeSide } from "../../objects/file/fields.ts";
 import { stylesheetsAllowed } from "../../objects/file/fields.ts";
 import { closest } from "../../objects/file/suggest.ts";
 import { numberOf, RESET } from "../../objects/file/words.ts";
+import { weightLevels } from "../../style/themes.ts";
 import type { OpOf } from "../ops.ts";
 import { unknownEdge, unknownNode } from "./find.ts";
 import { follow } from "./like.ts";
@@ -136,7 +137,7 @@ export function edgeType(s: State, e: Edge, raw: string, i: number): OpError[] {
 export function edgeWeight(s: State, e: Edge, raw: string, i: number): OpError[] {
   const weight = raw === RESET ? undefined : numberOf(raw);
   if (typeof weight === "string") {
-    const levels = s.out.sheet(s.d.stylesheet).weights;
+    const levels = weightLevels(s.themes.of(s.d.stylesheet));
     if (!hasLevel(weight, levels)) {
       const allowed = ["thin", "thick", ...levels];
       return [

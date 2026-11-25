@@ -15,6 +15,7 @@ import {
 } from "../../objects/legend.ts";
 import { MARK_TEXT_MAX, markNameTooLong } from "../../objects/mark.ts";
 import { typeNames } from "../../objects/type.ts";
+import { weightLevels } from "../../style/themes.ts";
 import { legendWeightProblem } from "../checks/legend.ts";
 import type { OpOf } from "../ops.ts";
 import { knownStyle, unknownStyle } from "./find.ts";
@@ -67,7 +68,7 @@ function weightName(s: State, id: string, i: number): OpError[] | string {
     return [{ code: "bad-value", index: i, field: "id", found: id, facts }];
   }
   const key = weightKey(weight);
-  const sheet = s.out.sheet(s.d.stylesheet).weights;
+  const sheet = weightLevels(s.themes.of(s.d.stylesheet));
   const levels = ["thick", ...sheet];
   const facts = legendWeightProblem(key, levels);
   if (facts !== undefined) return [{ code: "bad-value", index: i, field: "id", found: key, facts }];

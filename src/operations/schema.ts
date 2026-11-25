@@ -5,6 +5,7 @@ import { placeSteps } from "../objects/cells/place-steps.ts";
 import { build, type Diagram, diagramSchema, FORMAT_VERSION } from "../objects/diagram.ts";
 import { parseGrafical } from "../objects/io.ts";
 import { issuesToErrors } from "../objects/issues.ts";
+import type { Themes } from "../style/themes.ts";
 import { checkAligns } from "./checks/aligns.ts";
 import { checkColumns } from "./checks/columns.ts";
 import { checkEnds } from "./checks/ends.ts";
@@ -19,14 +20,13 @@ import { checkSteps } from "./checks/steps.ts";
 import { checkStylesheet } from "./checks/stylesheet.ts";
 import { checkTexts } from "./checks/texts.ts";
 import { checkWalls } from "./checks/walls.ts";
-import type { Outside } from "./outside.ts";
 
 /**
  * The rules a schema cannot state: unique ids across layers, nodes and edges,
  * edges that point at nodes, alignments across layers, and at most two emphases.
  * `index` is the operation index to put on each error.
  */
-export function checkIntegrity(d: Diagram, out: Outside, index = 0): OpError[] {
+export function checkIntegrity(d: Diagram, themes: Themes, index = 0): OpError[] {
   // Rules that depend on layers see each node placed by steps in its layer, in the order the column grid gives it
   // there (specs/decisions, "Steps from another node").
   const placed = placeSteps(d).d;
@@ -44,7 +44,7 @@ export function checkIntegrity(d: Diagram, out: Outside, index = 0): OpError[] {
     ...likeProblems(d, index),
     ...steerProblems(d, index),
     ...fixedSizeProblems(d, index),
-    ...checkStylesheet(d, out.builtIn, index),
+    ...checkStylesheet(d, themes.builtIn, index),
     ...checkLegend(d, index),
     ...checkAligns(d, index, layerOf, everyNodeId(d)),
   ];
@@ -91,8 +91,8 @@ const everyNodeId = (d: Diagram): string[] => [
   ...(d.nodes ?? []).map((n) => n.id),
 ];
 
-/** Validates a parsed file, told what lies outside it. Returns the diagram, or every error found. */
-export function validateDiagram(raw: unknown, out: Outside): Diagram | OpError[] {
+/** Validates a parsed file, handed the themes the pipeline read. Returns the diagram, or every error found. */
+export function validateDiagram(raw: unknown, themes: Themes): Diagram | OpError[] {
   if (raw === null || typeof raw !== "object" || Array.isArray(raw)) {
     return [
       {
@@ -119,14 +119,14 @@ export function validateDiagram(raw: unknown, out: Outside): Diagram | OpError[]
   const parsed = diagramSchema.safeParse(raw);
   if (!parsed.success) return issuesToErrors(parsed.error.issues, raw, 0);
   const diagram = build(parsed.data);
-  const errors = checkIntegrity(diagram, out);
+  const errors = checkIntegrity(diagram, themes);
   return errors.length > 0 ? errors : diagram;
 }
 
-/** A diagram from the text of a .grafical file, told what lies outside it, or the errors that refuse it. */
-export function readDiagram(text: string, out: Outside): Diagram | OpError[] {
+/** A diagram from the text of a .grafical file, handed the themes the pipeline read, or the errors that refuse it. */
+export function readDiagram(text: string, themes: Themes): Diagram | OpError[] {
   const plain = parseGrafical(text);
-  return Array.isArray(plain) ? plain : validateDiagram(plain, out);
+  return Array.isArray(plain) ? plain : validateDiagram(plain, themes);
 }
 
 /** What a file that holds no diagram holds instead, as the refusal shows it. */

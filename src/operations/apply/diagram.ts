@@ -29,7 +29,7 @@ function diagramWords(d: Diagram, op: OpOf<"diagram.set">, said: Said) {
 function diagramLook(s: State, op: OpOf<"diagram.set">, i: number, said: Said): OpError[] {
   const d = s.d;
   if (op.stylesheet !== undefined) {
-    const errors = diagramStylesheet(d, op.stylesheet, s.out.builtIn, i);
+    const errors = diagramStylesheet(d, op.stylesheet, s.themes.builtIn, i);
     if (errors.length > 0) return errors;
     said("stylesheet");
   }

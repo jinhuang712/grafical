@@ -4,7 +4,8 @@
 // A diagram names its stylesheet; layout and rendering read the result.
 //
 // Layout stays pure: it never reads a file of the diagram's. The command line reads a diagram's
-// stylesheet and hands it in with provideStylesheet() before laying out.
+// stylesheet and hands it in with provideStylesheet() before laying out. The operations ask a theme for the names it
+// gives, but a stylesheet is another file, so the pipeline hands them the themes it read as `Themes`.
 
 import { readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -109,6 +110,19 @@ export function provideStylesheet(ref: string, theme: Theme): void {
 export function themeOf(d: { stylesheet?: string }): Theme {
   if (d.stylesheet === undefined) return DEFAULT_THEME;
   return THEMES[d.stylesheet] ?? provided.get(d.stylesheet) ?? DEFAULT_THEME;
+}
+
+/** The themes a diagram may name, handed to the part that judges a diagram by the part that read them. */
+export interface Themes {
+  /** The names of the built-in stylesheets, in the order a refusal lists them. */
+  builtIn: readonly string[];
+  /** The theme of the stylesheet a diagram names, or of the default one when it names none. A write may change the stylesheet, so it is asked for by its name. */
+  of(name: string | undefined): Theme;
+}
+
+/** The weight levels a theme has beyond thin and thick, in its stylesheet's order. */
+export function weightLevels(theme: Theme): string[] {
+  return Object.keys(theme.paint.edge.weights);
 }
 
 /** The stylesheets a diagram and its operations name that are files. */

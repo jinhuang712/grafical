@@ -20,7 +20,7 @@ import {
 } from "../style/themes.ts";
 import { createMeasurer } from "../text/index.ts";
 import type { Measurer } from "../text/types.ts";
-import { applyOps, OUTSIDE, readDiagram } from "./apply.ts";
+import { applyOps, LOADED, readDiagram } from "./apply.ts";
 import { inFile, WEIGHTS } from "./in-file.ts";
 import { bindMarkOps, loadMarks, settingSlots } from "./marks.ts";
 import { IN_FILE, type Origin } from "./source.ts";
@@ -101,7 +101,7 @@ export function loadStyles(
   const of = (ref: string, r: Report) =>
     sourceOf === undefined ? r : failure(r.errors.map((e) => ({ ...e, ...sourceOf(ref) })));
   for (const ref of refs) {
-    if (stylesheetProblem(ref, OUTSIDE.builtIn) !== undefined) continue;
+    if (stylesheetProblem(ref, LOADED.builtIn) !== undefined) continue;
     const path = resolve(dirname(file), ref);
     if (!existsSync(path)) {
       return of(ref, fileError("style-not-found", path));

@@ -12,7 +12,7 @@ import { checkEnds } from "../../src/operations/checks/ends.ts";
 import { checkLanes } from "../../src/operations/checks/lanes.ts";
 import { checkWalls } from "../../src/operations/checks/walls.ts";
 import { checkIntegrity } from "../../src/operations/schema.ts";
-import { OUTSIDE } from "../../src/pipeline/apply.ts";
+import { LOADED } from "../../src/pipeline/apply.ts";
 import type { Measurer } from "../../src/text/types.ts";
 import { draws, type Text } from "./random.ts";
 
@@ -127,7 +127,7 @@ export function addNesting(d: Diagram, r: () => number, text: Text): void {
       const beside = r() < 0.5 ? freeNodeBeside(d, inner) : undefined;
       const trial: Diagram = wrapped(d, inner, id, beside, text(3, 14));
       if (
-        checkIntegrity(trial, OUTSIDE).length > 0 ||
+        checkIntegrity(trial, LOADED).length > 0 ||
         validateGroups(trial).length > 0 ||
         validateAlignments(trial).length > 0
       )

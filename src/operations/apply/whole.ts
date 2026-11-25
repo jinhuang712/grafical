@@ -4,7 +4,7 @@
 import type { OpError } from "../../core/errors.ts";
 import { validateAlignments, validateGroups, validateSteps } from "../../objects/cells/checks.ts";
 import type { Diagram } from "../../objects/diagram.ts";
-import type { Outside } from "../outside.ts";
+import type { Themes } from "../../style/themes.ts";
 import { checkIntegrity } from "../schema.ts";
 
 /**
@@ -61,9 +61,9 @@ const stepPlaceErrors: WholeCheck = (s, index) =>
  * and the nodes placed by steps that the column grid cannot hold. Each stops the rest, and its errors say which it was
  * (`stage`, its place here counted from 1), so that a diagram one check refuses is known to pass those before it.
  */
-export function wholeChecks(out: Outside): readonly WholeCheck[] {
+export function wholeChecks(themes: Themes): readonly WholeCheck[] {
   return [
-    (s, index) => checkIntegrity(s.d, out, index),
+    (s, index) => checkIntegrity(s.d, themes, index),
     alignmentErrors,
     groupErrors,
     stepPlaceErrors,

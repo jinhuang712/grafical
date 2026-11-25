@@ -17,8 +17,8 @@ import { syncOrders } from "../../objects/layer.ts";
 import { pruneLikes } from "../../objects/like.ts";
 import { pruneNotes } from "../../objects/note.ts";
 import { pruneWalls, wallNames } from "../../objects/wall.ts";
+import type { Themes } from "../../style/themes.ts";
 import { type Op, parseOp } from "../ops.ts";
-import type { Outside } from "../outside.ts";
 import { columnSet, moveColumn, removeColumn } from "./column.ts";
 import { copyGroup } from "./copy.ts";
 import { diagramSet, makeDiagram } from "./diagram.ts";
@@ -120,9 +120,9 @@ export function run(s: State, op: Op, i: number): OpError[] {
 }
 
 /** The checks of the whole diagram the operation made, in turn; the diagram again when it passes them. */
-function checked(d: Diagram, changed: string[], out: Outside, index: number): ApplyResult {
-  const s: State = { d, changed, out };
-  for (const [k, check] of wholeChecks(out).entries()) {
+function checked(d: Diagram, changed: string[], themes: Themes, index: number): ApplyResult {
+  const s: State = { d, changed, themes };
+  for (const [k, check] of wholeChecks(themes).entries()) {
     const errors = check(s, index);
     if (errors.length > 0)
       return { errors: errors.map((e) => ({ ...e, whole: true, stage: k + 1 })) };
@@ -133,7 +133,7 @@ function checked(d: Diagram, changed: string[], out: Outside, index: number): Ap
 }
 
 /** One operation as a write: what it makes, with what follows each change, checked whole. */
-function write(diagram: Diagram | null, op: Op, out: Outside, i: number): ApplyResult {
+function write(diagram: Diagram | null, op: Op, themes: Themes, i: number): ApplyResult {
   let s: State;
   let errors: OpError[];
   if (diagram === null) {
@@ -143,11 +143,11 @@ function write(diagram: Diagram | null, op: Op, out: Outside, i: number): ApplyR
     s = {
       d: { grafical: FORMAT_VERSION, title: op.title, layers: [], edges: [] },
       changed: [],
-      out,
+      themes,
     };
     errors = makeDiagram(s, op, i);
   } else {
-    s = { d: structuredClone(diagram), changed: [], out };
+    s = { d: structuredClone(diagram), changed: [], themes };
     const named = s.d.walls !== undefined || s.d.notes !== undefined;
     const before = named ? wallNames(s.d) : undefined;
     errors = run(s, op, i);
@@ -172,26 +172,26 @@ function write(diagram: Diagram | null, op: Op, out: Outside, i: number): ApplyR
   touch(s, ...orderByColumns(s.d));
   // Each layer's order lists its nodes and the texts in its cells (specs/decisions, "A text is the picture's own words, and a note is words about one object").
   syncOrders(s.d);
-  return checked(s.d, s.changed, out, i);
+  return checked(s.d, s.changed, themes, i);
 }
 
 /**
  * Applies operations in turn, each one a write of its own: the diagram after the last, or the errors of the first
  * that is refused, with its index. `diagram` is null before the file is made, which only `diagram.set` does. No
- * operation checks the diagram as it is; nothing is changed in the input. `out` is what the model is told from
- * outside the diagram's file.
+ * operation checks the diagram as it is; nothing is changed in the input. `themes` are the themes the
+ * pipeline read, since a stylesheet is another file than the diagram's.
  */
-export function applyOps(diagram: Diagram | null, ops: readonly Op[], out: Outside): ApplyResult {
+export function applyOps(diagram: Diagram | null, ops: readonly Op[], themes: Themes): ApplyResult {
   if (ops.length === 0) {
     if (diagram === null) return { errors: [{ code: "no-diagram", index: 0, found: "" }] };
-    return checked(structuredClone(diagram), [], out, 0);
+    return checked(structuredClone(diagram), [], themes, 0);
   }
   let d = diagram;
   let changed: string[] = [];
   for (const [i, given] of ops.entries()) {
     const op = parseOp(given, i);
     if (Array.isArray(op)) return { errors: op };
-    const r = write(d, op, out, i);
+    const r = write(d, op, themes, i);
     if ("errors" in r) return r;
     if (d !== null && writeDiagram(r.diagram) === writeDiagram(d)) continue;
     changed = [...new Set([...changed, ...r.changed])];

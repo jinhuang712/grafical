@@ -13,7 +13,7 @@ import type { DiagramNode } from "../../src/objects/node.ts";
 import { checkEnds } from "../../src/operations/checks/ends.ts";
 import type { Op } from "../../src/operations/ops.ts";
 import { checkIntegrity } from "../../src/operations/schema.ts";
-import { applyOps, OUTSIDE } from "../../src/pipeline/apply.ts";
+import { applyOps, LOADED } from "../../src/pipeline/apply.ts";
 import type { Measurer } from "../../src/text/types.ts";
 import { draws, type Text } from "./random.ts";
 
@@ -56,7 +56,7 @@ export function addBars(d: Diagram, r: () => number): void {
     if (x.code === "bar-crossed" && e !== undefined) e.pass = true;
   }
   const refused =
-    checkIntegrity(trial, OUTSIDE).length > 0 ||
+    checkIntegrity(trial, LOADED).length > 0 ||
     validateGroups(trial).length > 0 ||
     validateAlignments(trial).length > 0 ||
     validateSteps(trial).length > 0;
@@ -102,7 +102,7 @@ export function addLayerLooks(d: Diagram, r: () => number): void {
   }
   const refused =
     errors.some((x) => x.code !== "bar-crossed") ||
-    checkIntegrity(trial, OUTSIDE).length > 0 ||
+    checkIntegrity(trial, LOADED).length > 0 ||
     validateGroups(trial).length > 0 ||
     validateAlignments(trial).length > 0 ||
     validateSteps(trial).length > 0;
@@ -158,7 +158,7 @@ export function addSteps(d: Diagram, r: () => number): void {
     if (dy < 0) moved.up = -dy;
     trial.nodes = [...(trial.nodes ?? []), moved];
     const refused =
-      checkIntegrity(trial, OUTSIDE).length > 0 ||
+      checkIntegrity(trial, LOADED).length > 0 ||
       validateGroups(trial).length > 0 ||
       validateAlignments(trial).length > 0 ||
       validateSteps(trial).length > 0;
@@ -186,7 +186,7 @@ export function addColumns(d: Diagram, r: () => number): void {
   }
   orderByColumns(trial);
   const refused =
-    checkIntegrity(trial, OUTSIDE).length > 0 ||
+    checkIntegrity(trial, LOADED).length > 0 ||
     validateGroups(trial).length > 0 ||
     validateAlignments(trial).length > 0;
   if (refused) return;

@@ -10,7 +10,7 @@ import { likelyType } from "../../objects/issues.ts";
 import type { Layer } from "../../objects/layer.ts";
 import { type DiagramNode, everyNode } from "../../objects/node.ts";
 import { drawnKind } from "../../objects/type.ts";
-import type { Outside } from "../outside.ts";
+import type { Themes } from "../../style/themes.ts";
 
 /** Where a node is: its layer, or none for a node placed by steps (specs/decisions, "Steps from another node"), and the list that holds it. */
 export interface Found {
@@ -143,15 +143,15 @@ function sortOfKinds(kinds: readonly string[]): "edge" | "group" | "node" {
   return "node";
 }
 
-/** A diagram with what the model is told from outside its file. */
-type Told = { d: Diagram; out: Outside };
+/** A diagram with the themes it may name. */
+type Told = { d: Diagram; themes: Themes };
 
 /**
  * Every style a diagram may mark, in the order that decides between them: its stylesheet's, then its own
  * (specs/decisions, "Styles set spacing as CSS does, and a later style wins").
  */
-const styleIds = ({ d, out }: Told): string[] => [
-  ...out.sheet(d.stylesheet).styles,
+const styleIds = ({ d, themes }: Told): string[] => [
+  ...themes.of(d.stylesheet).styles.map((x) => x.id),
   ...(d.styles ?? []).map((x) => x.id),
 ];
 
