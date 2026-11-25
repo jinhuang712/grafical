@@ -21,6 +21,9 @@ The words `grafical` uses, one name for each thing. Each entry gives the meaning
   - In code: `Scene`, for the laid-out picture.
 - **Object:** one thing a diagram holds, written as one block of its file.
   - Its sort says which thing it is, such as a node or an edge, and its type says how it is drawn.
+  - An element and a class are both objects.
+- **Element:** one thing of the picture: a node · an edge · a region · a text.
+  - It names its classes and knows nothing of what they hold.
 - **Look:** how an object is drawn apart from its shape and its dash, such as its fill, its border and the color of its text.
 - **Attribute:** one named value of an object or a style, such as `fill` or `margin-top`.
 - **Cell:** the place where a layer and a column meet, which a node or a text takes.
@@ -59,10 +62,16 @@ The words `grafical` uses, one name for each thing. Each entry gives the meaning
 
 ## What a node or an edge carries
 
+- **Shape:** an outline built into `grafical`, such as a box or a cylinder.
+  - It says where its text sits, where an edge meets it, which slots it has for a mark and the sizes it comes in.
+  - It names no type.
+- **Class:** a named set of values that elements use again: a type or a style.
 - **Type:** says what a node, an edge or a group is and decides how it is drawn.
+  - A class that may name a shape, and an element has one.
   - Lost name: *kind*.
   - In code: `kind`, for the type and for the shape it draws.
 - **Style:** a named set of looks, spacing and sizes that an object marks.
+  - A class that names no shape, and an element marks many.
   - Where two styles say the same thing, the one defined later in the file wins.
   - Each of its attributes may also be set on the object itself, which beats its styles.
 - **Hue:** one of six colors a color attribute takes by name: `#red` · `#amber` · `#green` · `#blue` · `#purple` · `#gray`.
@@ -122,7 +131,9 @@ The words `grafical` uses, one name for each thing. Each entry gives the meaning
   - The built-in ones are `default`, `dark` and `print`.
   - One of the agent's starts from a built-in one.
   - A diagram names it with `--stylesheet`.
-  - Lost name: *theme*, which the code still uses for the look a stylesheet gives.
+  - Not the theme, which is what the file gives.
+- **Theme:** every default value of a diagram's look with the built-in classes, as a stylesheet states them.
+  - It holds the rule of which value wins, so it gives each element its final look.
 - **Library:** the built-in stylesheets, which `grafical library` lists and searches.
 - **Step:** a node is placed some steps from another node.
 - **Number:** what an edge carries as part of a process.

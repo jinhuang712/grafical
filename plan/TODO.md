@@ -24,13 +24,11 @@
 
 ### [P1][DISCUSSION] What the structure of 2026-11-20 leaves open
 
-- description: Decision 148 "Objects say what a diagram is, the layout says where things go, and each thing has one home" sets the structure of the code, and eight points of it are not settled.
+- description: Decision 148 "Objects say what a diagram is, the layout says where things go, and each thing has one home" sets the structure of the code, and seven points of it are not settled.
   - What a region is by its meaning, since GLOSSARY only lists the regions.
     - Proposed: a part of the picture that the agent names and the engine sizes, which holds nodes or keeps them apart.
   - Where the three things of `src/core/` lie, since the folder is named by who may read it: the problems · the records · points and boxes.
     - Operations and objects read the problems and no geometry, and only the command line and one file of the checker read the records.
-  - Where the looks lie, since `src/objects/` holds the looks an agent states and `src/style/` holds what each object looks like in the end.
-    - `NO_LEFT_SLOT` in `src/objects/mark.ts` and the words that `Outside` hands the operations both come from that line.
   - Whether the column grid's solver lies with the objects, since one of its steps joins columns to draw an edge straight.
     - A node placed by steps stands in a layer only through the grid, so the grid cannot simply go back to the layout.
   - Whether an operation's name and words lie with the operations, since each sort's file in `src/objects/` declares them today.

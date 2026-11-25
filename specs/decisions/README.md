@@ -128,3 +128,4 @@ Only decisions in force are kept, and git keeps the rest. A decision that anothe
 - [146. The parts of src are layers, and a part reads only the parts under it](146-the-parts-of-src-are-layers-and-a-part-reads-only-the-parts-under-it.md) (2026-11-20)
 - [147. A diagram is judged by its own file, and only a stylesheet's words are handed in](147-a-diagram-is-judged-by-its-own-file-and-only-a-stylesheet-s-words-are-handed-in.md) (2026-11-20)
 - [148. Objects say what a diagram is, the layout says where things go, and each thing has one home](148-objects-say-what-a-diagram-is-the-layout-says-where-things-go-and-each-thing-has-one-home.md) (2026-11-20)
+- [149. The code is cut by five concepts: element, shape, class, theme and layout](149-the-code-is-cut-by-five-concepts-element-shape-class-theme-and-layout.md) (2026-11-26)

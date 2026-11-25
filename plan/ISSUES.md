@@ -45,7 +45,9 @@ Issues
 │   ├── I83: Each sort is turned into geometry in one place
 │   ├── I84: A type of diagram has fixed places
 │   ├── I85: A loaded diagram is one value
-│   └── I86: A weight level is checked in one place
+│   ├── I86: A weight level is checked in one place
+│   ├── I87: The operations ask the theme and the shape
+│   └── I88: The theme holds which value wins, and the layout its own fixed sizes
 ├── perf
 │   └── I31: Cut the cost of a first draft
 ├── test
@@ -631,6 +633,8 @@ Issues
 
 - type: refactor
 - why: A shape is reached only through a type of node, so a new shape or a new built-in type is written in many places.
+  - Decision 149 "The code is cut by five concepts: element, shape, class, theme and layout" sets the cut on 2026-11-26: a shape states its own facts and names no type, and a built-in type is a `<type>` block of a built-in stylesheet that names its shape.
+  - `FIXED_SIZE` in `src/objects/node.ts` lists the types of one size, a second fact of the shape written as a list of types.
   - 9 files name the built-in types of node, among them `NODE_KINDS` · `KIND_SHAPE` · the three built-in stylesheets · the help of `node --set`.
   - 6 files name the shape `cylinder`, and three of its sizes lie in `src/style/geometry.ts` apart from its own file.
   - `SHAPE_KINDS` gives each shape a built-in type that draws it, so a new shape forces a new built-in type.
@@ -695,3 +699,22 @@ Issues
 - why: Whether a stylesheet knows a weight level is judged twice: by the model when an operation sets one, and by `unknownWeights` of `src/style/themes.ts` when a file is loaded and after every operation.
   - The second is the fifth check of a whole diagram, and its number is the constant `WEIGHTS` in `src/pipeline/in-file.ts`, apart from the model's list of the first four.
 - found: reading the path of a write, 2026-11-20
+
+## I87: The operations ask the theme and the shape
+
+- type: refactor
+- why: Whether a mark's slot exists is a question for the shape and whether a weight level or a style exists is one for the theme, and the operations may ask neither.
+  - `Outside` in `src/operations/outside.ts` hands the operations the names of the built-in stylesheets with the weight levels and the styles of a stylesheet.
+  - Decision 149 "The code is cut by five concepts: element, shape, class, theme and layout" lets a part that needs to know a look ask for it.
+  - It takes back what decision 147 "A diagram is judged by its own file, and only a stylesheet's words are handed in" chose for a stylesheet's words.
+  - A diagram's `type` can be judged only with its theme once a built-in type is data.
+- found: the owner's talk on the five concepts, 2026-11-26
+
+## I88: The theme holds which value wins, and the layout its own fixed sizes
+
+- type: refactor
+- why: Two things lie in the part of another, as decision 149 "The code is cut by five concepts: element, shape, class, theme and layout" found.
+  - `lookOf` and `markedLook` in `src/layout/base/space.ts` say which value of a look wins, which is the theme's rule.
+  - `src/style/geometry.ts` holds the layout's fixed sizes: 43 files of the layout read it, and its own header says the layout owns it.
+  - `src/style/` takes the name `src/theme/`, since a style is also an object.
+- found: the owner's talk on the five concepts, 2026-11-26
