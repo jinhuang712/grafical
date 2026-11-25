@@ -66,13 +66,13 @@ core
 
 ## The command line
 
-Turns a command's words into an operation, hands a write to the pipeline, and prints what comes back as records. It also holds the help, the guides, the refusal texts, the live viewer, `show` and `diff`. How it answers is in [how `grafical` answers](answers.md).
+Turns a command's words into an operation, hands a write or a read to the pipeline, and prints what comes back as records. It also holds the help, the guides, the refusal texts, the live viewer, `show` and `diff`. How it answers is in [how `grafical` answers](answers.md).
 
 Folder: `src/cli/`.
 
 ## The pipeline
 
-Carries one write from the file to its end: it reads the diagram with the files of its marks and stylesheets, applies the operation through the operations, lays the result out, checks it and writes the file. It hands the operations the words of the diagram's stylesheet, and it says where each problem came from, the command or the file as it was. `--try` takes the same way and writes nothing. The commands that only read still call the layout and the checker from the command line.
+Carries one command from the file to its end. For a write it reads the diagram with the files of its marks and stylesheets, applies the operation through the operations, lays the result out, checks it and writes the file. It hands the operations the words of the diagram's stylesheet, and it says where each problem came from, the command or the file as it was. `--try` takes the same way and writes nothing. For a command that only reads it lays the file's diagram out once, checks it and hands back the problems and the counts, and for `render` it writes the pictures.
 
 Folder: `src/pipeline/`.
 

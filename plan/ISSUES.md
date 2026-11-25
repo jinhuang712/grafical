@@ -604,7 +604,9 @@ Issues
     - `pnpm bench diff 74a2d36 --seeds 200` laid out 20 fixtures and 200 fuzz seeds with 0 changed, and `pnpm bench routes` found 0 cases better and 0 worse.
   - Done on 2026-11-20 at `2444af62`: `src/engine/` became `src/pipeline/`, and a write and a try end in `src/pipeline/write.ts`, so `src/cli/write.ts` imports no layout and no checker.
     - `pnpm bench diff ff484f78 --seeds 200` laid out 20 fixtures and 200 fuzz seeds with 0 changed.
-  - The commands that only read still call the layout and the checker from the command line: `show` · `check` · `render` · `view`.
+  - Done on 2026-11-25 at `1b2d5506`: `show --drawn` · `check` · `render` · `view` ask `src/pipeline/read.ts` for the diagram laid out and checked.
+    - No file of `src/cli/` imports the layout or the renderer, and of the checker only how a drawing prints.
+    - The old and the new command line print the same bytes on the 20 fixtures, and `pnpm bench diff aa185bba --seeds 200` laid out 20 fixtures and 200 fuzz seeds with 0 changed.
   - Done on 2026-11-20 at `a4d03daf`: the 13 checks that `checkIntegrity` calls lie in `src/operations/checks/` with one file and one test file for each rule, as the owner said the same day.
     - `pnpm bench diff 0f1c45df --seeds 200` laid out 20 fixtures and 200 fuzz seeds with 0 changed, and `pnpm bench routes` found 0 cases better and 0 worse.
     - A sort's file keeps the facts that others ask of it, such as `endNodes` · `wallRun` · `laneNodes` · `groupNodes`.
