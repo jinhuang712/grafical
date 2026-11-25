@@ -3,11 +3,10 @@
 
 import { z } from "zod";
 import type { Diagram } from "./diagram.ts";
-import { copyAttributes, takeAttributes, writeAttributes } from "./file/attribute.ts";
 import { EDGE_SIDES, type EdgeSide } from "./file/fields.ts";
-import { type Read, take, value } from "./file/read.ts";
+import { type Block, type Read, take, value } from "./file/read.ts";
 import { many, resettable, resettableNumber, STYLE, TEXT } from "./file/words.ts";
-import { block, marks, opt, quote, ref } from "./file/write.ts";
+import { type Attr, block, marks, opt, quote, ref } from "./file/write.ts";
 import { own, ownAttrs, ownWords } from "./style.ts";
 
 /**
@@ -145,16 +144,16 @@ export function along(r: Read, id: string, o: Record<string, unknown>): void {
 
 /**
  * The blocks of a sort whose label runs along its head, a column's or a lane's: what each holds of the table's
- * attributes, its label and the label's place along the head.
+ * attributes, its label and the label's place along the head. `t` is the sort's table, as `table` gives it.
  */
 export function readHeads(
   r: Read,
   sort: string,
-  t: Parameters<typeof takeAttributes>[1],
+  t: { take(b: Block, o: Record<string, unknown>): void },
 ): Record<string, unknown>[] {
   return r.of(sort).map((b) => {
     const o: Record<string, unknown> = { id: b.id };
-    takeAttributes(b, t, o);
+    t.take(b, o);
     named(r, b.id as string, o);
     along(r, b.id as string, o);
     return o;
@@ -162,12 +161,12 @@ export function readHeads(
 }
 
 /** The blocks of a sort whose label runs along its head, which hold its id and the table's attributes. */
-export function writeHeads(
+export function writeHeads<H extends { id: string }>(
   sort: string,
-  heads: readonly ({ id: string } & object)[],
-  t: Parameters<typeof writeAttributes>[0],
+  heads: readonly H[],
+  t: { write(o: NoInfer<H>): Attr[] },
 ): string[] {
-  return heads.map((h) => block(sort, h.id, writeAttributes(t, h)));
+  return heads.map((h) => block(sort, h.id, t.write(h)));
 }
 
 /** What a head's label holds in the model: its text, its alignment and its place along the head. */
@@ -181,13 +180,13 @@ type HeadLabel = {
 /** A column or a lane of a parsed file, as the model holds it: its id, its label's facts, then the table's attributes. */
 export function buildHead<H extends HeadLabel>(
   x: HeadLabel,
-  t: Parameters<typeof copyAttributes>[0],
+  t: { copy(from: object, to: H): void },
 ): H {
   const head: HeadLabel = { id: x.id };
   if (x.label !== undefined) head.label = x.label;
   if (x.labelAlign !== undefined) head.labelAlign = x.labelAlign;
   if (x.labelAt !== undefined) head.labelAt = x.labelAt;
-  copyAttributes(t, x, head);
+  t.copy(x, head as H);
   return head as H;
 }
 

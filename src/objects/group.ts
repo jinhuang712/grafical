@@ -4,16 +4,7 @@
 
 import { z } from "zod";
 import type { Diagram } from "./diagram.ts";
-import {
-  attribute,
-  attributeFields,
-  attributeNames,
-  attributeWords,
-  copyAttributes,
-  type Held,
-  takeAttributes,
-  writeAttributes,
-} from "./file/attribute.ts";
+import { attribute, type Held, table } from "./file/attribute.ts";
 import { EDGE_SIDES, idSuffix, nodeId, text } from "./file/fields.ts";
 import type { Read } from "./file/read.ts";
 import { ID, many, one, PLACE, resettable, TEXT, words } from "./file/words.ts";
@@ -36,6 +27,8 @@ const GROUP_FIELDS = {
   /** The styles it marks. */
   style: STYLE_MARKS,
 };
+
+const GROUP_ATTRIBUTES = table(GROUP_FIELDS);
 
 /** A system drawn as one box around its member nodes, which may sit in several layers (specs/decisions, "Layers unseen, groups as systems"). */
 export interface Group extends Held<typeof GROUP_FIELDS> {
@@ -65,7 +58,7 @@ export const groupSchema = z.strictObject({
   titleAt: groupTitle.optional(),
   kind: z.enum(GROUP_KINDS).optional(),
   type: nodeId.optional(),
-  ...attributeFields(GROUP_FIELDS),
+  ...GROUP_ATTRIBUTES.schema,
 });
 
 /** A group of a parsed file, as the model holds it. */
@@ -75,7 +68,7 @@ export function buildGroup(g: z.output<typeof groupSchema>): Group {
   if (g.titleAt !== undefined) group.titleAt = g.titleAt;
   if (g.kind !== undefined && g.kind !== "group") group.kind = g.kind;
   if (g.type !== undefined) group.type = g.type;
-  copyAttributes(GROUP_FIELDS, g, group);
+  GROUP_ATTRIBUTES.copy(g, group);
   return group;
 }
 
@@ -117,12 +110,12 @@ export function innerGroups(d: Diagram, id: string): string[] {
 }
 
 /** The attribute names a group block takes in the file. */
-export const GROUP_ATTRS = ["type", ...attributeNames(GROUP_FIELDS)];
+export const GROUP_ATTRS = ["type", ...GROUP_ATTRIBUTES.names];
 
 /** The group blocks of the file, in the diagram's order of groups. */
 export function writeGroups(d: Diagram): string[] {
   return (d.groups ?? []).map((g) =>
-    block("group", g.id, [["type", opt(g.type ?? g.kind)], ...writeAttributes(GROUP_FIELDS, g)]),
+    block("group", g.id, [["type", opt(g.type ?? g.kind)], ...GROUP_ATTRIBUTES.write(g)]),
   );
 }
 
@@ -131,7 +124,7 @@ export function readGroups(r: Read): Record<string, unknown>[] {
   return r.of("group").map((b) => {
     const o: Record<string, unknown> = { id: b.id };
     r.typed(b, o);
-    takeAttributes(b, GROUP_FIELDS, o);
+    GROUP_ATTRIBUTES.take(b, o);
     named(r, b.id as string, o);
     const title = r.labels.get(b.id as string)?.attrs;
     if (title?.has("at") === true) {
@@ -151,7 +144,7 @@ export const GROUP_OPS = {
     label: TEXT,
     sublabel: resettable(text),
     type: resettable(nodeId),
-    ...attributeWords(GROUP_FIELDS),
+    ...GROUP_ATTRIBUTES.words,
   }),
   "group.move": many(ID, PLACE),
   "group.copy": one(

@@ -4,16 +4,7 @@
 
 import { z } from "zod";
 import type { Diagram } from "./diagram.ts";
-import {
-  attribute,
-  attributeFields,
-  attributeNames,
-  attributeWords,
-  copyAttributes,
-  type Held,
-  takeAttributes,
-  writeAttributes,
-} from "./file/attribute.ts";
+import { attribute, type Held, table } from "./file/attribute.ts";
 import { EDGE_SIDES, nodeId, text } from "./file/fields.ts";
 import { type Read, take } from "./file/read.ts";
 import { ID, many, ON_OFF, PLACE, TEXT } from "./file/words.ts";
@@ -31,6 +22,8 @@ const TEXT_FIELDS = {
   foot: attribute({ value: z.literal(true), words: ON_OFF, write: () => "true" }),
   ...ownTable("text"),
 };
+
+const TEXT_ATTRIBUTES = table(TEXT_FIELDS);
 
 /**
  * A text (specs/decisions, "A text is the picture's own words, and a note is words about one object"): words of the picture's own about
@@ -57,13 +50,13 @@ export function textPlace(t: DiagramText): TextPlace {
 export const textSchema = z.strictObject({
   id: nodeId,
   text,
-  ...attributeFields(TEXT_FIELDS),
+  ...TEXT_ATTRIBUTES.schema,
 });
 
 /** A text of a parsed file, as the model holds it. */
 export function buildText(x: z.output<typeof textSchema>): DiagramText {
   const t: DiagramText = { id: x.id, text: x.text };
-  copyAttributes(TEXT_FIELDS, x, t);
+  TEXT_ATTRIBUTES.copy(x, t);
   return t;
 }
 
@@ -77,12 +70,12 @@ export function cellTexts(d: Diagram, layer: string): DiagramText[] {
 }
 
 /** The attribute names a text block takes in the file. */
-export const TEXT_ATTRS = ["text", ...attributeNames(TEXT_FIELDS)];
+export const TEXT_ATTRS = ["text", ...TEXT_ATTRIBUTES.names];
 
 /** The file blocks of the diagram's texts. */
 export function writeTexts(d: Diagram): string[] {
   return (d.texts ?? []).map((t) =>
-    block("text", t.id, [["text", quote(t.text)], ...writeAttributes(TEXT_FIELDS, t)]),
+    block("text", t.id, [["text", quote(t.text)], ...TEXT_ATTRIBUTES.write(t)]),
   );
 }
 
@@ -91,12 +84,12 @@ export function readTexts(r: Read): Record<string, unknown>[] {
   return r.of("text").map((b) => {
     const o: Record<string, unknown> = { id: b.id };
     take(b, { text: "text" }, o);
-    takeAttributes(b, TEXT_FIELDS, o);
+    TEXT_ATTRIBUTES.take(b, o);
     return o;
   });
 }
 
-const { layer, side, at, foot, ...own } = attributeWords(TEXT_FIELDS);
+const { layer, side, at, foot, ...own } = TEXT_ATTRIBUTES.words;
 
 /** The operations on a text, by name, as the command line takes them. */
 export const TEXT_OPS = {

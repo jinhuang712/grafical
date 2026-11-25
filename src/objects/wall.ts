@@ -6,16 +6,7 @@ import { z } from "zod";
 import type { Diagram } from "./diagram.ts";
 import type { Edge } from "./edge.ts";
 import { endNodes } from "./ends.ts";
-import {
-  attribute,
-  attributeFields,
-  attributeNames,
-  attributeWords,
-  copyAttributes,
-  type Held,
-  takeAttributes,
-  writeAttributes,
-} from "./file/attribute.ts";
+import { attribute, type Held, table } from "./file/attribute.ts";
 import { nodeId, text } from "./file/fields.ts";
 import { list, type Read } from "./file/read.ts";
 import { ID, many, resettable, words } from "./file/words.ts";
@@ -35,6 +26,8 @@ const WALL_FIELDS = {
     read: list,
   }),
 };
+
+const WALL_ATTRIBUTES = table(WALL_FIELDS);
 
 /**
  * A wall (specs/decisions, "Walls as space"): empty space between two sides, each a list of nodes and groups. An edge
@@ -58,7 +51,7 @@ export const wallSchema = z.strictObject({
   and: z.array(nodeId).min(1),
   label: text.optional(),
   labelAlign: z.enum(LABEL_ALIGNS).optional(),
-  ...attributeFields(WALL_FIELDS),
+  ...WALL_ATTRIBUTES.schema,
 });
 
 /** A wall of a parsed file, as the model holds it. */
@@ -66,7 +59,7 @@ export function buildWall(x: z.output<typeof wallSchema>): Wall {
   const wall: Wall = { id: x.id, between: [...x.between], and: [...x.and] };
   if (x.label !== undefined) wall.label = x.label;
   if (x.labelAlign !== undefined) wall.labelAlign = x.labelAlign;
-  copyAttributes(WALL_FIELDS, x, wall);
+  WALL_ATTRIBUTES.copy(x, wall);
   return wall;
 }
 
@@ -225,7 +218,7 @@ function pruneWall(w: Wall, gone: ReadonlySet<string>): { changed: boolean; wall
 }
 
 /** The attribute names a wall block takes in the file. */
-export const WALL_ATTRS = ["between", "and", ...attributeNames(WALL_FIELDS)];
+export const WALL_ATTRS = ["between", "and", ...WALL_ATTRIBUTES.names];
 
 /** The file blocks of the diagram's walls. */
 export function writeWalls(d: Diagram): string[] {
@@ -233,7 +226,7 @@ export function writeWalls(d: Diagram): string[] {
     block("wall", w.id, [
       ["between", w.between.map(ref)],
       ["and", w.and.map(ref)],
-      ...writeAttributes(WALL_FIELDS, w),
+      ...WALL_ATTRIBUTES.write(w),
     ]),
   );
 }
@@ -246,7 +239,7 @@ export function readWalls(r: Read): Record<string, unknown>[] {
       between: list(b.attrs.get("between")),
       and: list(b.attrs.get("and")),
     };
-    takeAttributes(b, WALL_FIELDS, o);
+    WALL_ATTRIBUTES.take(b, o);
     named(r, b.id as string, o);
     return o;
   });
@@ -257,7 +250,7 @@ export const WALL_OPS = {
   "wall.set": many(ID, {
     between: words(nodeId, { list: true }),
     and: words(nodeId, { list: true }),
-    ...attributeWords(WALL_FIELDS),
+    ...WALL_ATTRIBUTES.words,
     label: resettable(text),
   }),
   "wall.remove": many(ID, {}),

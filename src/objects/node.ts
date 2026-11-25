@@ -4,16 +4,7 @@
 
 import { z } from "zod";
 import type { Diagram } from "./diagram.ts";
-import {
-  attribute,
-  attributeFields,
-  attributeNames,
-  attributeWords,
-  copyAttributes,
-  type Held,
-  takeAttributes,
-  writeAttributes,
-} from "./file/attribute.ts";
+import { attribute, type Held, table } from "./file/attribute.ts";
 import { nodeId, text } from "./file/fields.ts";
 import { type Block, type Read, take } from "./file/read.ts";
 import { ID, many, one, PLACE, resettable, TEXT, words } from "./file/words.ts";
@@ -93,6 +84,8 @@ const NODE_FIELDS = {
   style: STYLE_MARKS,
 };
 
+const NODE_ATTRIBUTES = table(NODE_FIELDS);
+
 export const nodeSchema = z.strictObject({
   id: nodeId,
   label: text,
@@ -101,7 +94,7 @@ export const nodeSchema = z.strictObject({
   labelAlign: z.enum(LABEL_ALIGNS).optional(),
   group: nodeId.optional(),
   type: nodeId.optional(),
-  ...attributeFields(NODE_FIELDS),
+  ...NODE_ATTRIBUTES.schema,
   marks: iconsSchema.optional(),
 });
 
@@ -127,7 +120,7 @@ export function buildNode(
   if (n.group !== undefined) node.group = n.group;
   if (n.marks !== undefined) setMarks(node, n.marks);
   if (n.type !== undefined) node.type = n.type;
-  copyAttributes(NODE_FIELDS, n, node);
+  NODE_ATTRIBUTES.copy(n, node);
   if ("from" in n) {
     node.from = n.from;
     for (const k of STEP_KEYS) if (n[k] !== undefined) node[k] = n[k];
@@ -188,7 +181,7 @@ export const NODE_ATTRS = [
   "group",
   "from",
   ...STEP_KEYS,
-  ...attributeNames(NODE_FIELDS),
+  ...NODE_ATTRIBUTES.names,
 ];
 
 /** Every node with the layer it sits in, if any: the layers' nodes in order, then the nodes placed by steps. */
@@ -211,7 +204,7 @@ export function writeNodes(d: Diagram): string[] {
       ["group", opt(n.group)],
       ["from", opt(n.from)],
       ...STEP_KEYS.map((k): Attr => [k, num(n[k])]),
-      ...writeAttributes(NODE_FIELDS, n),
+      ...NODE_ATTRIBUTES.write(n),
     ]),
   );
 }
@@ -235,7 +228,7 @@ export function readNode(
     },
     o,
   );
-  takeAttributes(b, NODE_FIELDS, o);
+  NODE_ATTRIBUTES.take(b, o);
   r.typed(b, o);
   const onNode = marksOn.get(b.id as string);
   if (onNode !== undefined) o.marks = onNode;
@@ -264,7 +257,7 @@ export const NODE_OPS = {
     sublabel: resettable(text),
     type: resettable(nodeId),
     group: resettable(nodeId),
-    ...attributeWords(NODE_FIELDS),
+    ...NODE_ATTRIBUTES.words,
     layer: ID,
     ...PLACE,
     ...STEPS,

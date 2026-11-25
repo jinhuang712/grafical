@@ -3,16 +3,7 @@
 
 import { z } from "zod";
 import type { Diagram } from "./diagram.ts";
-import {
-  attribute,
-  attributeFields,
-  attributeNames,
-  attributeWords,
-  copyAttributes,
-  type Held,
-  takeAttributes,
-  writeAttributes,
-} from "./file/attribute.ts";
+import { attribute, type Held, table } from "./file/attribute.ts";
 import { nodeId, text } from "./file/fields.ts";
 import { type Block, list, type Read, value } from "./file/read.ts";
 import { ID, many, one, PLACE, resettable, TEXT } from "./file/words.ts";
@@ -41,6 +32,8 @@ const LAYER_FIELDS = {
   style: STYLE_MARKS,
 };
 
+const LAYER_ATTRIBUTES = table(LAYER_FIELDS);
+
 export interface Layer extends Held<typeof LAYER_FIELDS> {
   id: string;
   /** Where its label sits, from 0 to 1 along its head (specs/decisions, "A region's label sits at a fraction of a side"). */
@@ -60,7 +53,7 @@ export const layerSchema = z.strictObject({
   id: nodeId,
   label: text.optional(),
   labelAt: z.number().min(0).max(1).optional(),
-  ...attributeFields(LAYER_FIELDS),
+  ...LAYER_ATTRIBUTES.schema,
   nodes: z.array(nodeSchema).default([]),
   order: z.array(nodeId).optional(),
 });
@@ -73,7 +66,7 @@ export function buildLayer(l: z.output<typeof layerSchema>): Layer {
     ...(l.labelAt === undefined ? {} : { labelAt: l.labelAt }),
     nodes: [],
   };
-  copyAttributes(LAYER_FIELDS, l, layer);
+  LAYER_ATTRIBUTES.copy(l, layer);
   layer.nodes = l.nodes.map(buildNode);
   if (l.order !== undefined) layer.order = [...l.order];
   return layer;
@@ -125,14 +118,14 @@ export function insertMember(d: Diagram, l: Layer, node: Layer["nodes"][number],
 }
 
 /** The attribute names a layer block takes in the file. */
-export const LAYER_ATTRS = attributeNames(LAYER_FIELDS);
+export const LAYER_ATTRS = LAYER_ATTRIBUTES.names;
 
 /** The `<order>` blocks' attributes: the layers top to bottom, and the members of each layer across. */
 export const ORDER_ATTRS = ["of", "axis", "items"];
 
 /** The layer blocks of the file, top to bottom. */
 export function writeLayers(d: Diagram): string[] {
-  return d.layers.map((l) => block("layer", l.id, writeAttributes(LAYER_FIELDS, l)));
+  return d.layers.map((l) => block("layer", l.id, LAYER_ATTRIBUTES.write(l)));
 }
 
 /** The order of the layers, then the order of each layer's members. */
@@ -183,7 +176,7 @@ export function readLayers(
     const b = layerBlocks.get(id);
     const o: Record<string, unknown> = { id };
     if (b !== undefined) {
-      takeAttributes(b, LAYER_FIELDS, o);
+      LAYER_ATTRIBUTES.take(b, o);
     }
     named(r, id, o);
     along(r, id, o);
@@ -241,7 +234,7 @@ function strangers(
 export const LAYER_OPS = {
   "layer.set": many(ID, {
     label: resettable(text),
-    ...attributeWords(LAYER_FIELDS),
+    ...LAYER_ATTRIBUTES.words,
     ...PLACE,
   }),
   "layer.move": many(ID, PLACE),

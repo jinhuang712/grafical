@@ -6,16 +6,7 @@ import { z } from "zod";
 import { SHAPES, type Shape, type ShapeDef } from "../shapes/index.ts";
 import type { Diagram } from "./diagram.ts";
 import { EDGE_KINDS } from "./edge.ts";
-import {
-  attribute,
-  attributeFields,
-  attributeNames,
-  attributeWords,
-  copyAttributes,
-  type Held,
-  takeAttributes,
-  writeAttributes,
-} from "./file/attribute.ts";
+import { attribute, type Held, table } from "./file/attribute.ts";
 import { nodeId } from "./file/fields.ts";
 import { type Block, type Read, take, value } from "./file/read.ts";
 import { ID, many } from "./file/words.ts";
@@ -63,6 +54,8 @@ const TYPE_FIELDS = {
   ...LOOK_TABLE,
 };
 
+const TYPE_ATTRIBUTES = table(TYPE_FIELDS);
+
 /** A sort of node, edge or group an agent defines (specs/decisions, "A type holds attributes"). */
 export interface TypeDef extends Held<typeof TYPE_FIELDS> {
   id: string;
@@ -73,13 +66,13 @@ export interface TypeDef extends Held<typeof TYPE_FIELDS> {
 export const typeSchema = z.strictObject({
   id: nodeId,
   base: nodeId,
-  ...attributeFields(TYPE_FIELDS),
+  ...TYPE_ATTRIBUTES.schema,
 });
 
 /** A type of a parsed file, as the model holds it. */
 export function buildType(s: z.output<typeof typeSchema>): TypeDef {
   const t: TypeDef = { id: s.id, base: s.base };
-  copyAttributes(TYPE_FIELDS, s, t);
+  TYPE_ATTRIBUTES.copy(s, t);
   return t;
 }
 
@@ -141,12 +134,12 @@ export function typesOf(d: Pick<Diagram, "types">, o: { type?: string; kind?: st
 }
 
 /** The attribute names a type block takes in the file. */
-export const TYPE_ATTRS = ["base", ...attributeNames(TYPE_FIELDS)];
+export const TYPE_ATTRS = ["base", ...TYPE_ATTRIBUTES.names];
 
 /** The type blocks of the file, in the diagram's order of types. */
 export function writeTypes(d: Diagram): string[] {
   return (d.types ?? []).map((s) =>
-    block("type", s.id, [["base", ref(s.base)], ...writeAttributes(TYPE_FIELDS, s)]),
+    block("type", s.id, [["base", ref(s.base)], ...TYPE_ATTRIBUTES.write(s)]),
   );
 }
 
@@ -155,7 +148,7 @@ export function readTypes(r: Read): Record<string, unknown>[] {
   return r.types.map((b) => {
     const o: Record<string, unknown> = { id: b.id };
     take(b, { base: "base" }, o);
-    takeAttributes(b, TYPE_FIELDS, o);
+    TYPE_ATTRIBUTES.take(b, o);
     return o;
   });
 }
@@ -185,6 +178,6 @@ export function typed(b: Block, types: Block[], o: Record<string, unknown>): voi
 
 /** The operations on a type, by name, as the command line takes them. */
 export const TYPE_OPS = {
-  "type.set": many(ID, { base: ID, ...attributeWords(TYPE_FIELDS) }),
+  "type.set": many(ID, { base: ID, ...TYPE_ATTRIBUTES.words }),
   "type.remove": many(ID, {}),
 };

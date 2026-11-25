@@ -4,16 +4,7 @@
 
 import { z } from "zod";
 import type { Diagram } from "./diagram.ts";
-import {
-  attribute,
-  attributeFields,
-  attributeNames,
-  attributeWords,
-  copyAttributes,
-  type Held,
-  takeAttributes,
-  writeAttributes,
-} from "./file/attribute.ts";
+import { attribute, type Held, table } from "./file/attribute.ts";
 import { EDGE_SIDES, nodeId, STEP_NUMBER, styleNames, text, WEIGHT } from "./file/fields.ts";
 import { type Read, take, value } from "./file/read.ts";
 import { ID, many, ON_OFF, resettable } from "./file/words.ts";
@@ -148,6 +139,8 @@ const EDGE_FIELDS = {
   style: STYLE_MARKS,
 };
 
+const EDGE_ATTRIBUTES = table(EDGE_FIELDS);
+
 export const edgeSchema = z.strictObject({
   id: nodeId,
   from: nodeId,
@@ -159,7 +152,7 @@ export const edgeSchema = z.strictObject({
   labelLook: z.strictObject(ownFields("label")).optional(),
   seat: z.enum(["beside"]).optional(),
   type: nodeId.optional(),
-  ...attributeFields(EDGE_FIELDS),
+  ...EDGE_ATTRIBUTES.schema,
 });
 
 /** An edge of a parsed file, as the model holds it. */
@@ -175,7 +168,7 @@ export function buildEdge(e: z.output<typeof edgeSchema>): Edge {
   }
   if (e.seat !== undefined) edge.seat = e.seat;
   if (e.type !== undefined) edge.type = e.type;
-  copyAttributes(EDGE_FIELDS, e, edge);
+  EDGE_ATTRIBUTES.copy(e, edge);
   return edge;
 }
 
@@ -204,7 +197,7 @@ export function pruneSteer(d: Diagram): string[] {
 }
 
 /** The attribute names an edge block takes in the file. */
-export const EDGE_ATTRS = ["from", "to", "type", ...attributeNames(EDGE_FIELDS)];
+export const EDGE_ATTRS = ["from", "to", "type", ...EDGE_ATTRIBUTES.names];
 
 /** The edge blocks of the file, in the diagram's order of edges. */
 export function writeEdges(d: Diagram): string[] {
@@ -213,7 +206,7 @@ export function writeEdges(d: Diagram): string[] {
       ["from", ref(e.from)],
       ["to", ref(e.to)],
       ["type", ref(e.type ?? e.kind)],
-      ...writeAttributes(EDGE_FIELDS, e),
+      ...EDGE_ATTRIBUTES.write(e),
     ]),
   );
 }
@@ -224,7 +217,7 @@ export function readEdges(r: Read): Record<string, unknown>[] {
     const o: Record<string, unknown> = { id: b.id };
     take(b, { from: "from", to: "to" }, o);
     r.typed(b, o);
-    takeAttributes(b, EDGE_FIELDS, o);
+    EDGE_ATTRIBUTES.take(b, o);
     named(r, b.id as string, o);
     const tag = r.labels.get(b.id as string);
     if (tag !== undefined) {
@@ -247,7 +240,7 @@ export const EDGE_OPS = {
     to: ID,
     label: resettable(text),
     type: resettable(nodeId),
-    ...attributeWords(EDGE_FIELDS),
+    ...EDGE_ATTRIBUTES.words,
   }),
   "edge.remove": many(ID, {}),
 };

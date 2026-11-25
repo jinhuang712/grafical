@@ -4,7 +4,7 @@
 
 import { z } from "zod";
 import type { Diagram } from "./diagram.ts";
-import { attributeFields, attributeNames, attributeWords, type Held } from "./file/attribute.ts";
+import { type Held, table } from "./file/attribute.ts";
 import { nodeId, text } from "./file/fields.ts";
 import type { Read } from "./file/read.ts";
 import { ID, many, PLACE, resettable } from "./file/words.ts";
@@ -19,6 +19,8 @@ const COLUMN_FIELDS = {
   style: STYLE_MARKS,
 };
 
+const COLUMN_ATTRIBUTES = table(COLUMN_FIELDS);
+
 /** A column (specs/decisions, "Columns beside layers"): a guide that its nodes follow, left of the next column's in every layer. */
 export interface Column extends Held<typeof COLUMN_FIELDS> {
   id: string;
@@ -32,12 +34,12 @@ export const columnSchema = z.strictObject({
   id: nodeId,
   label: text.optional(),
   labelAt: z.number().min(0).max(1).optional(),
-  ...attributeFields(COLUMN_FIELDS),
+  ...COLUMN_ATTRIBUTES.schema,
 });
 
 /** A column of a parsed file, as the model holds it. */
 export function buildColumn(x: z.output<typeof columnSchema>): Column {
-  return buildHead<Column>(x, COLUMN_FIELDS);
+  return buildHead<Column>(x, COLUMN_ATTRIBUTES);
 }
 
 // Columns (specs/decisions, "Columns beside layers"): a guide that nodes follow beside their layers. Every node of
@@ -97,23 +99,23 @@ export function orderByColumns(d: Diagram): string[] {
   return moved;
 }
 
-export const COLUMN_ATTRS = attributeNames(COLUMN_FIELDS);
+export const COLUMN_ATTRS = COLUMN_ATTRIBUTES.names;
 
 /** The column blocks of the file, in the diagram's order of columns. */
 export function writeColumns(d: Diagram): string[] {
-  return writeHeads("column", d.columns ?? [], COLUMN_FIELDS);
+  return writeHeads("column", d.columns ?? [], COLUMN_ATTRIBUTES);
 }
 
 /** The columns the file holds, as plain objects for the schema to check. */
 export function readColumns(r: Read): Record<string, unknown>[] {
-  return readHeads(r, "column", COLUMN_FIELDS);
+  return readHeads(r, "column", COLUMN_ATTRIBUTES);
 }
 
 /** The operations on a column, by name, as the command line takes them. */
 export const COLUMN_OPS = {
   "column.set": many(ID, {
     label: resettable(text),
-    ...attributeWords(COLUMN_FIELDS),
+    ...COLUMN_ATTRIBUTES.words,
     ...PLACE,
   }),
   "column.move": many(ID, PLACE),

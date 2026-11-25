@@ -1,7 +1,8 @@
 // An attribute declared once (specs/decisions, "An attribute is declared once, and its order is its block's"). A table
 // names each attribute of a sort of object in the order of its block: what the model and the file hold, the words its
 // flag takes and how the file writes it. The object's type, its schema, its copy from a parsed file, its names in the
-// file, its block as written, its reading and its flags all come from the table.
+// file, its block as written, its reading and its flags all come from the table, which `table` gives a sort's file in
+// one bundle.
 
 import type { z } from "zod";
 import { type Block, take } from "./read.ts";
@@ -95,27 +96,25 @@ type All<U> = [U] extends [never]
     : never;
 
 /** The schema of each attribute, which a file may leave out. */
-export function attributeFields<T extends Table>(
-  t: T,
-): { [K in keyof T]: z.ZodOptional<T[K]["value"]> } {
+function attributeFields<T extends Table>(t: T): { [K in keyof T]: z.ZodOptional<T[K]["value"]> } {
   return Object.fromEntries(Object.entries(t).map(([k, a]) => [k, a.value.optional()])) as {
     [K in keyof T]: z.ZodOptional<T[K]["value"]>;
   };
 }
 
 /** Copies what a parsed object holds of a table's attributes, in the table's order. */
-export function copyAttributes<T extends Table>(t: T, from: object, to: Held<T>): void {
+function copyAttributes<T extends Table>(t: T, from: object, to: Held<T>): void {
   const src = from as Record<string, unknown>;
   const dst = to as Record<string, unknown>;
   for (const k of Object.keys(t)) if (src[k] !== undefined) dst[k] = src[k];
 }
 
 /** The file's names of a table's attributes. */
-export const attributeNames = (t: Table): string[] =>
+const attributeNames = (t: Table): string[] =>
   Object.entries(t).flatMap(([k, a]) => a.lines?.names ?? [kebab(a.name ?? k)]);
 
 /** A table's attributes as the file writes them, in the table's order. */
-export function writeAttributes<T extends Table>(t: T, o: Held<T>): Attr[] {
+function writeAttributes<T extends Table>(t: T, o: Held<T>): Attr[] {
   const held = o as Record<string, unknown>;
   return Object.entries(t).flatMap(([k, a]): Attr[] => {
     const v = held[k];
@@ -125,7 +124,7 @@ export function writeAttributes<T extends Table>(t: T, o: Held<T>): Attr[] {
 }
 
 /** What a block holds of a table's attributes, as the model names them. */
-export function takeAttributes(b: Block, t: Table, o: Record<string, unknown>): void {
+function takeAttributes(b: Block, t: Table, o: Record<string, unknown>): void {
   for (const [k, a] of Object.entries(t)) {
     const name = kebab(a.name ?? k);
     const raw = b.attrs.get(name);
@@ -141,7 +140,7 @@ export function takeAttributes(b: Block, t: Table, o: Record<string, unknown>): 
 }
 
 /** The flags of a table's attributes, in the table's order. */
-export const attributeWords = <T extends Table>(t: T) =>
+const attributeWords = <T extends Table>(t: T) =>
   Object.fromEntries(
     Object.entries(t).flatMap(([k, a]) =>
       a.flags === undefined
@@ -154,3 +153,27 @@ export const attributeWords = <T extends Table>(t: T) =>
         : Object.entries(a.flags),
     ),
   ) as Flags<T>;
+
+/**
+ * A sort's table of attributes with all that comes from it, so that the sort's file states its table once: the fields
+ * of the table, its schema, its names in the file, its flags, its copy from a parsed object, its reading from a block
+ * and its block as written.
+ */
+export function table<T extends Table>(fields: T) {
+  return {
+    /** The table itself, for the code that reads its attributes one by one. */
+    fields,
+    /** The schema of each attribute, which a file may leave out, to spread into the sort's object. */
+    schema: attributeFields(fields),
+    /** The file's names of the attributes. */
+    names: attributeNames(fields),
+    /** The flags of the attributes, in the table's order. */
+    words: attributeWords(fields),
+    /** Copies what a parsed object holds of the attributes, in the table's order. */
+    copy: (from: object, to: Held<T>): void => copyAttributes(fields, from, to),
+    /** What a block holds of the attributes, as the model names them. */
+    take: (b: Block, o: Record<string, unknown>): void => takeAttributes(b, fields, o),
+    /** The attributes of an object as the file writes them, in the table's order. */
+    write: (o: Held<T>): Attr[] => writeAttributes(fields, o),
+  };
+}

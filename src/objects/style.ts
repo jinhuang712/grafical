@@ -5,15 +5,7 @@
 import { z } from "zod";
 import { SIZE_STEPS } from "../shapes/sizes.ts";
 import type { Diagram } from "./diagram.ts";
-import {
-  attribute,
-  attributeFields,
-  attributeNames,
-  attributeWords,
-  type Held,
-  takeAttributes,
-  writeAttributes,
-} from "./file/attribute.ts";
+import { attribute, type Held, table } from "./file/attribute.ts";
 import { nodeId } from "./file/fields.ts";
 import { type Block, type Read, take } from "./file/read.ts";
 import { ID, many, STYLE, type Words } from "./file/words.ts";
@@ -78,6 +70,8 @@ const STYLE_TABLE = {
   /** A multiple of a node's height. */
   height: attribute({ value: sizeMultiple, number: true }),
 };
+
+const STYLE_ATTRIBUTES = table(STYLE_TABLE);
 
 /**
  * A named look that objects mark (specs/decisions, "An object names the styles it uses", "Styles set spacing as CSS
@@ -186,7 +180,7 @@ export const STYLE_MARKS = attribute({
 });
 
 /** Every attribute of a style, checked as `style --set` checks it. */
-export const styleFields = attributeFields(STYLE_TABLE);
+export const styleFields = STYLE_ATTRIBUTES.schema;
 
 /** A style's values (specs/decisions, "An object names the styles it uses"), which a type holds too, as attributes of a table. */
 export const LOOK_TABLE = {
@@ -229,18 +223,18 @@ export function buildStyle(s: z.output<typeof styleSchema>): Style {
 }
 
 /** The attribute names a style block takes in the file. */
-export const STYLE_ATTRS = attributeNames(STYLE_TABLE);
+export const STYLE_ATTRS = STYLE_ATTRIBUTES.names;
 
 /** The style blocks of the file, in the diagram's order of styles. */
 export function writeStyles(d: Diagram): string[] {
-  return (d.styles ?? []).map((s) => block("style", s.id, writeAttributes(STYLE_TABLE, s)));
+  return (d.styles ?? []).map((s) => block("style", s.id, STYLE_ATTRIBUTES.write(s)));
 }
 
 /** The styles of a file, as raw objects for the schema to check. */
 export function readStyles(r: Read): Record<string, unknown>[] {
   return r.of("style").map((b) => {
     const o: Record<string, unknown> = { id: b.id };
-    takeAttributes(b, STYLE_TABLE, o);
+    STYLE_ATTRIBUTES.take(b, o);
     return o;
   });
 }
@@ -263,7 +257,7 @@ export function takeOwn(b: Block, sort: OwnSort, o: Record<string, unknown>): vo
 }
 
 /** A style's attributes as flags, checked as the file's are; `-` takes one away. */
-export const STYLE_WORDS: Record<StyleKey, Words> = attributeWords(STYLE_TABLE);
+export const STYLE_WORDS: Record<StyleKey, Words> = STYLE_ATTRIBUTES.words;
 
 /**
  * The flags of a style's attributes that a sort holds itself (specs/decisions, "Every attribute of a style may be set

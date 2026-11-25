@@ -4,16 +4,7 @@
 
 import { z } from "zod";
 import type { Diagram } from "./diagram.ts";
-import {
-  attribute,
-  attributeFields,
-  attributeNames,
-  attributeWords,
-  copyAttributes,
-  type Held,
-  takeAttributes,
-  writeAttributes,
-} from "./file/attribute.ts";
+import { attribute, type Held, table } from "./file/attribute.ts";
 import { text } from "./file/fields.ts";
 import { type Read, take } from "./file/read.ts";
 import { ID, many, ON_OFF, TEXT } from "./file/words.ts";
@@ -31,6 +22,8 @@ const NOTE_FIELDS = {
   footnote: attribute({ value: z.literal(true), words: ON_OFF, write: () => "true" }),
 };
 
+const NOTE_ATTRIBUTES = table(NOTE_FIELDS);
+
 /** A note (specs/decisions, "Notes as callouts or footnotes"): a short text about a node, a group or an edge, drawn as a callout or a footnote. */
 export interface Note extends Held<typeof NOTE_FIELDS> {
   /** The id of the node, group or edge it is about. */
@@ -41,13 +34,13 @@ export interface Note extends Held<typeof NOTE_FIELDS> {
 export const noteSchema = z.strictObject({
   on: z.string().min(1),
   text,
-  ...attributeFields(NOTE_FIELDS),
+  ...NOTE_ATTRIBUTES.schema,
 });
 
 /** A note of a parsed file, as the model holds it. */
 export function buildNote(x: z.output<typeof noteSchema>): Note {
   const n: Note = { on: x.on, text: x.text };
-  copyAttributes(NOTE_FIELDS, x, n);
+  NOTE_ATTRIBUTES.copy(x, n);
   return n;
 }
 
@@ -66,7 +59,7 @@ export function pruneNotes(d: Diagram, gone: ReadonlySet<string>): string[] {
 }
 
 /** The attribute names a note block takes in the file. */
-export const NOTE_ATTRS = ["on", "text", ...attributeNames(NOTE_FIELDS)];
+export const NOTE_ATTRS = ["on", "text", ...NOTE_ATTRIBUTES.names];
 
 /** The note blocks of the file, numbered in the diagram's order of notes. */
 export function writeNotes(d: Diagram): string[] {
@@ -74,7 +67,7 @@ export function writeNotes(d: Diagram): string[] {
     block("note", `note-${i + 1}`, [
       ["on", ref(n.on)],
       ["text", quote(n.text)],
-      ...writeAttributes(NOTE_FIELDS, n),
+      ...NOTE_ATTRIBUTES.write(n),
     ]),
   );
 }
@@ -84,13 +77,13 @@ export function readNotes(r: Read): Record<string, unknown>[] {
   return r.of("note").map((b) => {
     const o: Record<string, unknown> = {};
     take(b, { on: "on", text: "text" }, o);
-    takeAttributes(b, NOTE_FIELDS, o);
+    NOTE_ATTRIBUTES.take(b, o);
     return o;
   });
 }
 
 /** The operations on a note, by name, as the command line takes them. */
 export const NOTE_OPS = {
-  "note.set": many(ID, { text: TEXT, ...attributeWords(NOTE_FIELDS) }),
+  "note.set": many(ID, { text: TEXT, ...NOTE_ATTRIBUTES.words }),
   "note.remove": many(ID, {}),
 };

@@ -7,16 +7,7 @@ import type { Column } from "./column.ts";
 import { buildColumn, columnSchema } from "./column.ts";
 import type { Edge } from "./edge.ts";
 import { buildEdge, edgeSchema } from "./edge.ts";
-import {
-  attribute,
-  attributeFields,
-  attributeNames,
-  attributeWords,
-  copyAttributes,
-  type Held,
-  takeAttributes,
-  writeAttributes,
-} from "./file/attribute.ts";
+import { attribute, type Held, table } from "./file/attribute.ts";
 import { text } from "./file/fields.ts";
 import { type Block, take } from "./file/read.ts";
 import { one, resettable, resettableNumber, TEXT } from "./file/words.ts";
@@ -106,6 +97,8 @@ export const DIAGRAM_FIELDS = {
   sizing: attribute({ value: z.enum(["fixed"]), words: resettable(z.enum(SIZINGS)) }),
 };
 
+const DIAGRAM_ATTRIBUTES = table(DIAGRAM_FIELDS);
+
 export type DiagramTitle = NonNullable<Diagram["titleAt"]>;
 
 export interface Diagram extends Held<typeof DIAGRAM_FIELDS> {
@@ -141,7 +134,7 @@ export interface Diagram extends Held<typeof DIAGRAM_FIELDS> {
 export const diagramSchema = z.strictObject({
   grafical: z.number().int().min(1),
   title: text,
-  ...attributeFields(DIAGRAM_FIELDS),
+  ...DIAGRAM_ATTRIBUTES.schema,
   types: z.array(typeSchema).default([]),
   styles: z.array(styleSchema).default([]),
   legend: legendSchema.optional(),
@@ -166,7 +159,7 @@ export function build(p: Parsed): Diagram {
     layers: p.layers.map(buildLayer),
     edges: p.edges.map(buildEdge),
   };
-  copyAttributes(DIAGRAM_FIELDS, p, d);
+  DIAGRAM_ATTRIBUTES.copy(p, d);
   buildLooks(p, d);
   buildPlaces(p, d);
   return d;
@@ -194,7 +187,7 @@ function buildPlaces(p: Parsed, d: Diagram): void {
 }
 
 /** The attributes the diagram's block may hold: anything else is refused (DESIGNS.md, "What `grafical` cannot fully read, it refuses"). */
-export const DIAGRAM_ATTRS = ["format", "title", ...attributeNames(DIAGRAM_FIELDS)];
+export const DIAGRAM_ATTRS = ["format", "title", ...DIAGRAM_ATTRIBUTES.names];
 
 /** The diagram's own block. */
 export function writeDiagramBlock(d: Diagram): string[] {
@@ -202,7 +195,7 @@ export function writeDiagramBlock(d: Diagram): string[] {
     block("diagram", undefined, [
       ["format", String(d.grafical)],
       ["title", quote(d.title)],
-      ...writeAttributes(DIAGRAM_FIELDS, d),
+      ...DIAGRAM_ATTRIBUTES.write(d),
     ]),
   ];
 }
@@ -210,10 +203,10 @@ export function writeDiagramBlock(d: Diagram): string[] {
 /** The diagram's block as the first fields of the plain object. */
 export function readDiagramBlock(root: Block, out: Record<string, unknown>): void {
   take(root, { format: "grafical", title: "title" }, out);
-  takeAttributes(root, DIAGRAM_FIELDS, out);
+  DIAGRAM_ATTRIBUTES.take(root, out);
 }
 
 /** The operations on the diagram, by name, as the command line takes them. */
 export const DIAGRAM_OPS = {
-  "diagram.set": one({ title: TEXT, ...attributeWords(DIAGRAM_FIELDS) }),
+  "diagram.set": one({ title: TEXT, ...DIAGRAM_ATTRIBUTES.words }),
 };

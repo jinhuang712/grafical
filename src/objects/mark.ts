@@ -2,15 +2,7 @@
 // Its operations run in operations/apply/mark.ts and its difference in operations/diff/mark.ts.
 
 import { z } from "zod";
-import {
-  attribute,
-  attributeFields,
-  attributeNames,
-  attributeWords,
-  type Held,
-  takeAttributes,
-  writeAttributes,
-} from "./file/attribute.ts";
+import { attribute, type Held, table } from "./file/attribute.ts";
 import { text } from "./file/fields.ts";
 import { type Read, take, value } from "./file/read.ts";
 import { many, resettable, TEXT, words } from "./file/words.ts";
@@ -53,6 +45,8 @@ const MARK_FIELDS = {
   shape: attribute({ value: z.enum(MARK_SHAPES), write: quote }),
   size: attribute({ value: z.enum(MARK_SIZES), write: quote }),
 };
+
+const MARK_ATTRIBUTES = table(MARK_FIELDS);
 
 /**
  * What a text mark may set beyond its text (specs/decisions, "Marks of any kind").
@@ -151,7 +145,7 @@ const markSchema = z.union([
   }),
   z.strictObject({
     text: markText1,
-    ...attributeFields(MARK_FIELDS),
+    ...MARK_ATTRIBUTES.schema,
   }),
 ]);
 
@@ -163,7 +157,7 @@ export const iconsSchema = z.strictObject({
   left: markSchema.optional(),
 });
 
-export const MARK_ATTRS = ["on", "slot", "file", "hash", ...attributeNames(MARK_FIELDS), "text"];
+export const MARK_ATTRS = ["on", "slot", "file", "hash", ...MARK_ATTRIBUTES.names, "text"];
 
 function markAttrs(m: Mark): Attr[] {
   if (typeof m === "string") return [["text", quote(m)]];
@@ -174,7 +168,7 @@ function markAttrs(m: Mark): Attr[] {
       ["size", m.size],
     ];
   }
-  return [...writeAttributes(MARK_FIELDS, m), ["text", quote(m.text)]];
+  return [...MARK_ATTRIBUTES.write(m), ["text", quote(m.text)]];
 }
 
 /** The marks of the nodes, each node's in the order of its slots. */
@@ -200,7 +194,7 @@ export function readMarks(r: Read): Map<string, Record<string, unknown>> {
     const slot = b.attrs.get("slot") as string;
     const o: Record<string, unknown> = {};
     take(b, { file: "file", hash: "sha256" }, o);
-    takeAttributes(b, MARK_FIELDS, o);
+    MARK_ATTRIBUTES.take(b, o);
     take(b, { text: "text" }, o);
     const keys = Object.keys(o);
     const onNode = marksOn.get(on) ?? {};
@@ -215,7 +209,7 @@ export const MARK_OPS = {
   "mark.set": many(TEXT, {
     text: TEXT,
     file: TEXT,
-    ...attributeWords(MARK_FIELDS),
+    ...MARK_ATTRIBUTES.words,
     /** The file's hash, which the command line reads before the operation is applied. */
     sha256: words(z.string().regex(/^[0-9a-f]{64}$/)),
   }),

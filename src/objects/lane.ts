@@ -4,7 +4,7 @@
 
 import { z } from "zod";
 import type { Diagram } from "./diagram.ts";
-import { attributeFields, attributeNames, attributeWords, type Held } from "./file/attribute.ts";
+import { type Held, table } from "./file/attribute.ts";
 import { nodeId, text } from "./file/fields.ts";
 import type { Read } from "./file/read.ts";
 import { ID, many, PLACE, TEXT } from "./file/words.ts";
@@ -19,6 +19,8 @@ const LANE_FIELDS = {
   /** The styles it marks. */
   style: STYLE_MARKS,
 };
+
+const LANE_ATTRIBUTES = table(LANE_FIELDS);
 
 /**
  * A lane: a labelled band that names who owns what (specs/decisions, "Lanes run one way"). Its members name
@@ -39,12 +41,12 @@ export const laneSchema = z.strictObject({
   label: text,
   labelAt: z.number().min(0).max(1).optional(),
   labelAlign: z.enum(LABEL_ALIGNS).optional(),
-  ...attributeFields(LANE_FIELDS),
+  ...LANE_ATTRIBUTES.schema,
 });
 
 /** A lane of a parsed file, as the model holds it. */
 export function buildLane(x: z.output<typeof laneSchema>): Lane {
-  return buildHead<Lane>(x, LANE_FIELDS);
+  return buildHead<Lane>(x, LANE_ATTRIBUTES);
 }
 
 // Lanes (specs/decisions, "Lanes run one way"). A lane's members name it: layers, when lanes run as
@@ -117,21 +119,21 @@ export function orderByLanes(d: Diagram): string[] {
 }
 
 /** The attribute names a lane block takes in the file. */
-export const LANE_ATTRS = attributeNames(LANE_FIELDS);
+export const LANE_ATTRS = LANE_ATTRIBUTES.names;
 
 /** The lane blocks of the file, in the diagram's order of lanes. */
 export function writeLanes(d: Diagram): string[] {
-  return writeHeads("lane", d.lanes ?? [], LANE_FIELDS);
+  return writeHeads("lane", d.lanes ?? [], LANE_ATTRIBUTES);
 }
 
 /** The lanes the file holds, as plain objects for the schema to check. */
 export function readLanes(r: Read): Record<string, unknown>[] {
-  return readHeads(r, "lane", LANE_FIELDS);
+  return readHeads(r, "lane", LANE_ATTRIBUTES);
 }
 
 /** The operations on a lane, by name, as the command line takes them. */
 export const LANE_OPS = {
-  "lane.set": many(ID, { label: TEXT, ...attributeWords(LANE_FIELDS) }),
+  "lane.set": many(ID, { label: TEXT, ...LANE_ATTRIBUTES.words }),
   "lane.move": many(ID, PLACE),
   "lane.remove": many(ID, {}),
 };
