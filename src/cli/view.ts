@@ -9,16 +9,14 @@ import { spawn } from "node:child_process";
 import { existsSync, readFileSync, watch } from "node:fs";
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 import { basename, dirname } from "node:path";
-import { drawing } from "../check/drawing.ts";
 import type { Rect } from "../core/geometry.ts";
-import { layout } from "../layout/index.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import { STYLESHEET_SUFFIX } from "../objects/file/fields.ts";
 import { everyNode } from "../objects/node.ts";
 import { diffDiagrams } from "../operations/diff/index.ts";
 import type { Op } from "../operations/ops.ts";
-import { inspect, isReport, kindsOf, loadDiagram, type Report } from "../pipeline/pipeline.ts";
-import { renderSvg } from "../render/index.ts";
+import { isReport, loadDiagram, type Report } from "../pipeline/pipeline.ts";
+import { type Viewed, viewFile } from "../pipeline/read.ts";
 import type { Scene, SceneEdge, SceneNode } from "../scene/index.ts";
 import { FONT_FILES } from "../text/fonts.ts";
 import { createMeasurer } from "../text/index.ts";
@@ -216,24 +214,23 @@ function brokenFrame(state: ViewState, err: unknown): boolean {
   return fresh;
 }
 
-/** The diagram laid out, with its defects and counts as the window lists them. */
-function drawn(d: Diagram, m: Measurer): { next: Scene; lines: string[] } {
-  const next = layout(d, m);
-  const report: Report = { ok: true, errors: [], defects: inspect(d, m), kinds: kindsOf(d) };
-  const counts = drawing(d, next).counts;
-  return { next, lines: shown(answerText({ outcome: "OK", counts, problems: blocks(report) })) };
+/** The diagram drawn, with its defects and counts as the window lists them. */
+function drawn(d: Diagram, m: Measurer): { view: Viewed; lines: string[] } {
+  const view = viewFile(d, m);
+  const { counts, report } = view;
+  return { view, lines: shown(answerText({ outcome: "OK", counts, problems: blocks(report) })) };
 }
 
 /** The frame for a file that drew: its picture, what changed and the problems, and an entry for what happened. */
 function drawnFrame(state: ViewState, file: string, d: Diagram, made: ReturnType<typeof drawn>) {
   const before = state.frame;
-  const { next, lines } = made;
+  const { scene: next, svg } = made.view;
   state.frame = {
-    svg: renderSvg(next),
+    svg,
     width: next.width,
     height: next.height,
     changed: changedParts(state.scene, next),
-    problems: lines,
+    problems: made.lines,
     stale: false,
   };
   state.scene = next;

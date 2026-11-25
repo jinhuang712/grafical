@@ -4,29 +4,18 @@
 import { existsSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { type Command, CommanderError } from "commander";
-import { drawing, drawingText, warningsOf } from "../check/drawing.ts";
+import { drawingText } from "../check/drawing.ts";
 import type { Facts, UsageCode } from "../core/errors.ts";
 import { record } from "../core/records.ts";
-import { layout } from "../layout/index.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import { closest } from "../objects/file/suggest.ts";
 import { diffDiagrams } from "../operations/diff/index.ts";
 import { parseOp } from "../operations/ops.ts";
 import type { WriteMode } from "../pipeline/pipeline.ts";
-import {
-  failure,
-  fileErrors,
-  inspect,
-  isReport,
-  kindsOf,
-  loadDiagram,
-  type Report,
-  writeAtomic,
-} from "../pipeline/pipeline.ts";
+import { failure, isReport, loadDiagram } from "../pipeline/pipeline.ts";
+import { checkFile, drawingOf, type Pictures, renderFile } from "../pipeline/read.ts";
 import { commandLine, type Origin } from "../pipeline/source.ts";
-import { renderPng, renderSvg } from "../render/index.ts";
 import { THEMES } from "../style/themes.ts";
-import { createMeasurer } from "../text/index.ts";
 import { type Answer, answerJson, answerText, exitOf } from "./answer.ts";
 import { atRevision, commandLines } from "./diff.ts";
 import { GUIDES, guideList, guideNamed } from "./guides.ts";
@@ -132,7 +121,7 @@ async function showBody(d: Diagram, id: string | undefined, opts: Opts): Promise
     return { outcome: "OK", body: { name: "object", lines: lines(text), json: lines(text) } };
   }
   if (opts.drawn === true) {
-    const dr = drawing(d, layout(d, await createMeasurer()));
+    const dr = await drawingOf(d);
     // The composition is what the warnings are read from, not a fact of the drawing.
     const data = JSON.parse(JSON.stringify(dr, (k, v) => (k === "composition" ? undefined : v)));
     return { outcome: "OK", body: { name: "drawing", lines: lines(drawingText(dr)), json: data } };
@@ -186,20 +175,13 @@ export function addDiff(program: Command, json: (c: Command) => Command, io: Spe
 
 /** What check answers of a diagram that loaded: its defects, refused when it has any, its warnings and its counts. */
 async function checkAnswer(d: Diagram, opts: Opts): Promise<Answer> {
-  const wrong = fileErrors(d);
-  if (wrong !== undefined) return refused(wrong);
-  const m = await createMeasurer();
-  const defects = inspect(d, m, opts.all === true ? "all" : "agent");
-  const dr = drawing(d, layout(d, m));
-  // A file with a defect is refused, as every write to it would be; its warnings and counts are still said.
-  const report: Report = {
-    ok: defects.length === 0,
-    errors: [],
-    defects,
-    warnings: warningsOf(dr, d),
-    kinds: kindsOf(d),
+  const c = await checkFile(d, opts.all === true ? "all" : "agent");
+  if (isReport(c)) return refused(c);
+  return {
+    outcome: c.report.ok ? "OK" : "REFUSED",
+    counts: c.counts,
+    problems: blocks(c.report),
   };
-  return { outcome: report.ok ? "OK" : "REFUSED", counts: dr.counts, problems: blocks(report) };
 }
 
 /** `check`: the defects the agent can fix, the warnings, and the counts. */
@@ -217,34 +199,22 @@ export function addCheck(program: Command, json: (c: Command) => Command, io: Sp
   });
 }
 
-/** Writes the picture's files that the options ask for, both when they name neither, and gives their paths. */
-function writePictures(file: string, svg: string, scale: number, opts: Opts): string[] {
+/** The pictures the options ask for, both when they name neither: each at the path given, or beside the file. */
+function picturesOf(file: string, opts: Opts): Pictures {
   const both = opts.svg === undefined && opts.png === undefined;
-  const files: string[] = [];
-  if (both || opts.svg !== undefined) {
-    const out = typeof opts.svg === "string" ? opts.svg : `${renderName(file)}.svg`;
-    writeAtomic(out, svg);
-    files.push(out);
-  }
-  if (both || opts.png !== undefined) {
-    const out = typeof opts.png === "string" ? opts.png : `${renderName(file)}.png`;
-    writeAtomic(out, renderPng(svg, scale));
-    files.push(out);
-  }
-  return files;
+  const at = (given: unknown, ext: string) =>
+    typeof given === "string" ? given : `${renderName(file)}.${ext}`;
+  return {
+    ...(both || opts.svg !== undefined ? { svg: at(opts.svg, "svg") } : {}),
+    ...(both || opts.png !== undefined ? { png: at(opts.png, "png") } : {}),
+  };
 }
 
 /** What render answers of a diagram that loaded: refused with its defects, or the files it wrote. */
 async function renderAnswer(file: string, d: Diagram, scale: number, opts: Opts): Promise<Answer> {
-  const m = await createMeasurer();
-  const scene = layout(d, m);
-  const defects = inspect(d, m);
-  // A picture that would draw wrong is not drawn: a refused render writes nothing.
-  if (defects.length > 0) return refused({ ok: false, errors: [], defects, kinds: kindsOf(d) });
-  const files = writePictures(file, renderSvg(scene), scale, opts);
-  const dr = drawing(d, scene);
-  const report: Report = { ok: true, errors: [], defects: [], warnings: warningsOf(dr, d) };
-  return { outcome: "OK", files, counts: dr.counts, problems: blocks(report) };
+  const r = await renderFile(d, picturesOf(file, opts), scale);
+  if (isReport(r)) return refused(r);
+  return { outcome: "OK", files: r.files, counts: r.counts, problems: blocks(r.report) };
 }
 
 /** `render`: write the SVG and the PNG. */

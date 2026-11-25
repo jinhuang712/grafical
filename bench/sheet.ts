@@ -294,7 +294,7 @@ function renderGrafical(file: string, m: Measurer): Buffer {
     new SheetError(`sheet: ${file}: render refused (${codes.join(", ")})`, 1);
   if (isReport(d)) throw refusal(d.errors.map((e) => e.code));
   const scene = layout(d, m);
-  const defects = inspect(d, m);
+  const defects = inspect(d, scene, m);
   if (defects.length > 0) throw refusal(defects.map((x) => x.code));
   return Buffer.from(renderPng(renderSvg(scene), PNG_SCALE));
 }
