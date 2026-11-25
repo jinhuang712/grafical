@@ -1,6 +1,6 @@
 # The operations
 
-The operations are the only part of the code that changes a diagram, whose facts the objects hold. An agent never edits the file: it sends an operation, and the operations turn it into a new diagram, or refuse it and change nothing. A diagram is judged by what its own file says, and only the names and the words of the stylesheets are handed in. The operations can say how two diagrams differ as operations. They compute no position, which is the layout's work, and they read no part above them. They live in `src/operations/`, over the objects in `src/objects/`.
+The operations are the only part of the code that changes a diagram, whose facts the objects hold. An agent never edits the file: it sends an operation, and the operations turn it into a new diagram, or refuse it and change nothing. A diagram is judged by what its own file says and by the themes the pipeline hands in, since a stylesheet is another file. The operations can say how two diagrams differ as operations. They compute no position, which is the layout's work, and they read no part above them. They live in `src/operations/`, over the objects in `src/objects/`.
 
 ## A write, from operation to file
 
@@ -108,5 +108,5 @@ An alignment that a move would break is cleared before the move and set again af
 - [105. One command is one write, and running it twice changes nothing](decisions/105-one-command-is-one-write-and-running-it-twice-changes-nothing.md)
 - [107. Every noun is changed by `--set`, `--move` and `--remove`](decisions/107-every-noun-is-changed-by-set-move-and-remove.md)
 - [146. The parts of src are layers, and a part reads only the parts under it](decisions/146-the-parts-of-src-are-layers-and-a-part-reads-only-the-parts-under-it.md)
-- [147. A diagram is judged by its own file, and only a stylesheet's words are handed in](decisions/147-a-diagram-is-judged-by-its-own-file-and-only-a-stylesheet-s-words-are-handed-in.md)
+- [147. A diagram is judged by its own file, and the themes are handed in](decisions/147-a-diagram-is-judged-by-its-own-file-and-the-themes-are-handed-in.md)
 - [148. Objects say what a diagram is, the layout says where things go, and each thing has one home](decisions/148-objects-say-what-a-diagram-is-the-layout-says-where-things-go-and-each-thing-has-one-home.md)

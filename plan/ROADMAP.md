@@ -135,7 +135,7 @@ Roadmap
 │       ├── ⬜ A type of diagram has fixed places
 │       ├── ⬜ A loaded diagram is one value
 │       ├── ⬜ A weight level is checked in one place
-│       ├── ⬜ The operations ask the theme and the shape
+│       ├── ✅ The operations ask the theme and the shape
 │       └── ⬜ The theme holds which value wins, and the layout its own fixed sizes
 ├── ⬜ CP4: Knowing the picture — an agent sees its faults and knows what it drew
 │   ├── ⬜ CP4.1: A check before stopping — the agent knows its picture and checks it against a list
@@ -934,7 +934,7 @@ Once the work of CP3: A good picture with nothing tuned is done, its code is mad
 - ⬜ A type of diagram has fixed places: [I84: A type of diagram has fixed places](ISSUES.md#i84-a-type-of-diagram-has-fixed-places)
 - ⬜ A loaded diagram is one value: [I85: A loaded diagram is one value](ISSUES.md#i85-a-loaded-diagram-is-one-value)
 - ⬜ A weight level is checked in one place: [I86: A weight level is checked in one place](ISSUES.md#i86-a-weight-level-is-checked-in-one-place)
-- ⬜ The operations ask the theme and the shape: [I87: The operations ask the theme and the shape](ISSUES.md#i87-the-operations-ask-the-theme-and-the-shape)
+- ✅ The operations ask the theme and the shape: the pipeline hands the operations the themes it read, and the lists of names copied out of a theme are gone (2026-11-26).
 - ⬜ The theme holds which value wins, and the layout its own fixed sizes: [I88: The theme holds which value wins, and the layout its own fixed sizes](ISSUES.md#i88-the-theme-holds-which-value-wins-and-the-layout-its-own-fixed-sizes)
 
 **Delivers:**
@@ -954,7 +954,7 @@ Once the work of CP3: A good picture with nothing tuned is done, its code is mad
 - [I84: A type of diagram has fixed places](ISSUES.md#i84-a-type-of-diagram-has-fixed-places)
 - [I85: A loaded diagram is one value](ISSUES.md#i85-a-loaded-diagram-is-one-value)
 - [I86: A weight level is checked in one place](ISSUES.md#i86-a-weight-level-is-checked-in-one-place)
-- [I87: The operations ask the theme and the shape](ISSUES.md#i87-the-operations-ask-the-theme-and-the-shape)
+- The operations ask the theme and the shape, done on 2026-11-26.
 - [I88: The theme holds which value wins, and the layout its own fixed sizes](ISSUES.md#i88-the-theme-holds-which-value-wins-and-the-layout-its-own-fixed-sizes)
 
 **Exit criteria:**

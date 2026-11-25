@@ -46,7 +46,6 @@ Issues
 │   ├── I84: A type of diagram has fixed places
 │   ├── I85: A loaded diagram is one value
 │   ├── I86: A weight level is checked in one place
-│   ├── I87: The operations ask the theme and the shape
 │   └── I88: The theme holds which value wins, and the layout its own fixed sizes
 ├── perf
 │   └── I31: Cut the cost of a first draft
@@ -529,7 +528,7 @@ Issues
   - `broom diagnose` found 906 smells in 322 files at `9b1abd2` on 2026-11-19, and 195 of them past a hard limit.
   - On 2026-11-20 at `cabf8e0` `broom compare 9b1abd2` counts 5 and none past a hard limit, after `src` moved to its layers.
   - No picture changed: `pnpm bench diff 9b1abd2 --seeds 200` laid out 20 fixtures and 200 fuzz seeds with 0 changed, and `pnpm bench routes` found 0 cases better and 0 worse.
-  - On 2026-11-20 at `1e0028e` the model reads no part above it and the list of `test/code/layers.txt` is empty, as decision 147 "A diagram is judged by its own file, and only a stylesheet's words are handed in" records.
+  - On 2026-11-20 at `1e0028e` the model reads no part above it and the list of `test/code/layers.txt` is empty, as decision 147 "A diagram is judged by its own file, and the themes are handed in" records.
   - One smell is left: `CODES` in `src/cli/codes.ts` is used only by a test.
   - The clean-up made one operation about a tenth slower, as T1: Speed records.
 - found: `broom diagnose`, 2026-11-19
@@ -706,16 +705,6 @@ Issues
 - why: Whether a stylesheet knows a weight level is judged twice: by the model when an operation sets one, and by `unknownWeights` of `src/style/themes.ts` when a file is loaded and after every operation.
   - The second is the fifth check of a whole diagram, and its number is the constant `WEIGHTS` in `src/pipeline/in-file.ts`, apart from the model's list of the first four.
 - found: reading the path of a write, 2026-11-20
-
-## I87: The operations ask the theme and the shape
-
-- type: refactor
-- why: Whether a mark's slot exists is a question for the shape and whether a weight level or a style exists is one for the theme, and the operations may ask neither.
-  - `Outside` in `src/operations/outside.ts` hands the operations the names of the built-in stylesheets with the weight levels and the styles of a stylesheet.
-  - Decision 149 "The code is cut by five concepts: element, shape, class, theme and layout" lets a part that needs to know a look ask for it.
-  - It takes back what decision 147 "A diagram is judged by its own file, and only a stylesheet's words are handed in" chose for a stylesheet's words.
-  - A diagram's `type` can be judged only with its theme once a built-in type is data.
-- found: the owner's talk on the five concepts, 2026-11-26
 
 ## I88: The theme holds which value wins, and the layout its own fixed sizes
 

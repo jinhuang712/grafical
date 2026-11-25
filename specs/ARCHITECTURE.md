@@ -55,14 +55,15 @@ A part reads only the parts under it, and `test/code/layers.test.ts` holds the o
 command line
 pipeline
 checker · renderer
-layout: stages, then text placement, routing, placement and what they share
+layout · operations
 theme
-operations
 objects
 shapes
 text measurer
 core
 ```
+
+The layout's folders keep an order of their own: the stages, then text placement, routing, placement and what they share.
 
 ## The command line
 
@@ -72,7 +73,7 @@ Folder: `src/cli/`.
 
 ## The pipeline
 
-Carries one command from the file to its end. For a write it reads the diagram with the files of its marks and stylesheets, applies the operation through the operations, lays the result out, checks it and writes the file. It hands the operations the words of the diagram's stylesheet, and it says where each problem came from, the command or the file as it was. `--try` takes the same way and writes nothing. For a command that only reads it lays the file's diagram out once, checks it and hands back the problems and the counts, and for `render` it writes the pictures.
+Carries one command from the file to its end. For a write it reads the diagram with the files of its marks and stylesheets, applies the operation through the operations, lays the result out, checks it and writes the file. It hands the operations the themes it read, since a stylesheet is another file, and it says where each problem came from, the command or the file as it was. `--try` takes the same way and writes nothing. For a command that only reads it lays the file's diagram out once, checks it and hands back the problems and the counts, and for `render` it writes the pictures.
 
 Folder: `src/pipeline/`.
 

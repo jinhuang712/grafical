@@ -42,9 +42,9 @@ Four drawing tools were read the same day for how they cut the same things: mxGr
   - A type and a style differ for an agent, and "One name for each thing, and a name says what it is" chose today's words.
 - `src/objects/` named for the elements.
   - A `<style>` block is an object and no element.
-- The operations kept from the looks, as "A diagram is judged by its own file, and only a stylesheet's words are handed in" held.
+- The operations kept from the looks, as "A diagram is judged by its own file, and the themes are handed in" held until this decision.
   - Whether a mark's slot exists is a question for the shape, and whether a weight level exists is one for the theme.
 
 ## Consequences
 
-The work comes in five steps: the shapes as a part of their own · the built-in types as data · the operations asking the theme and the shape · the rule of which value wins in the theme and the layout's fixed sizes in the layout · the families of the objects. A type of the diagram's own keeps its base's look once a drawn node carries its shape and its look, which changes such pictures, and the owner sees each. A diagram's `type` can be judged only with its theme, so the third step takes back what "A diagram is judged by its own file, and only a stylesheet's words are handed in" chose for a stylesheet's words.
+The work comes in five steps: the shapes as a part of their own · the built-in types as data · the operations asking the theme and the shape · the rule of which value wins in the theme and the layout's fixed sizes in the layout · the families of the objects. A type of the diagram's own keeps its base's look once a drawn node carries its shape and its look, which changes such pictures, and the owner sees each. A diagram's `type` can be judged only with its theme, so the operations are handed the themes and no longer lists of names, as "A diagram is judged by its own file, and the themes are handed in" records since.
