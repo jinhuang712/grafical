@@ -112,6 +112,7 @@ Issues
   - The help's list of flags and the line of `show` follow the block's order too, as the owner said on 2026-11-12.
   - Decision 148 "Objects say what a diagram is, the layout says where things go, and each thing has one home" widens it on 2026-11-20.
     - The flags with their help and the line of `show` come from the declaration, with the regular part of setting and comparing.
+  - Since 2026-11-26 a sort's file takes all that comes from its table through one call of `table` in `src/objects/file/attribute.ts`, where it called six helpers.
   - A survey of 2026-11-20 found that a table holds only the attributes after an object's first ones.
     - Its ID, label, type, sublabel, group and ends are written out in every place.
   - The survey estimated 3,000 to 3,500 of about 10,200 lines in the files of the sorts as plumbing a declaration could give.
@@ -529,7 +530,7 @@ Issues
   - On 2026-11-20 at `cabf8e0` `broom compare 9b1abd2` counts 5 and none past a hard limit, after `src` moved to its layers.
   - No picture changed: `pnpm bench diff 9b1abd2 --seeds 200` laid out 20 fixtures and 200 fuzz seeds with 0 changed, and `pnpm bench routes` found 0 cases better and 0 worse.
   - On 2026-11-20 at `1e0028e` the model reads no part above it and the list of `test/code/layers.txt` is empty, as decision 147 "A diagram is judged by its own file, and only a stylesheet's words are handed in" records.
-  - Two smells are left: `CODES` in `src/cli/codes.ts` is used only by a test, and since 2026-11-26 `src/objects/node.ts` and `src/objects/layer.ts` repeat 14 lines of imports.
+  - One smell is left: `CODES` in `src/cli/codes.ts` is used only by a test.
   - The clean-up made one operation about a tenth slower, as T1: Speed records.
 - found: `broom diagnose`, 2026-11-19
 - next: [What the clean-up of 2026-11-19 left for the owner to say](TODO.md#p1discussion-what-the-clean-up-of-2026-11-19-left-for-the-owner-to-say), a discussion in TODO
