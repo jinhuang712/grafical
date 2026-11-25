@@ -3,6 +3,8 @@
 import type { Rect } from "../../src/core/geometry.ts";
 import type { PlacedRun, PlacedText, Scene, SceneNode } from "../../src/layout/scene.ts";
 import type { Look } from "../../src/objects/style.ts";
+import { shapeOfKind } from "../../src/objects/type.ts";
+import { PAINT } from "../../src/style/themes.ts";
 import type { FontFace } from "../../src/text/types.ts";
 
 export function run(text: string, face: FontFace, x: number, y: number, size: number): PlacedRun {
@@ -24,7 +26,8 @@ export function node(
   texts: PlacedText[],
   look?: Look,
 ): SceneNode {
-  return { id, layer: "l", kind, ...(look ? { look } : {}), rect, texts };
+  const drawn = { shape: shapeOfKind(kind).name, paint: PAINT.node.kinds[kind] };
+  return { id, layer: "l", kind, ...drawn, ...(look ? { look } : {}), rect, texts };
 }
 
 const nodeLabel = (runs: PlacedRun[], r: Rect): PlacedText => placed("node-label", runs, r);

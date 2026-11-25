@@ -30,7 +30,7 @@ describe("what the legend draws", () => {
     const s = layout(named, m);
     expect(s.legend?.find((x) => x.id === "type:store")?.sample).toMatchObject({
       kind: "shape",
-      shape: "store",
+      shape: "cylinder",
       fill: "#f0f2f5",
       stroke: "#b4bac3",
     });
@@ -41,14 +41,14 @@ describe("what the legend draws", () => {
     ]);
     expect(layout(own, m).legend?.find((x) => x.id === "type:ledger")?.sample).toMatchObject({
       kind: "shape",
-      shape: "store",
+      shape: "cylinder",
       fill: "#ffeeaa",
       stroke: "#aa8800",
     });
     // A type that chooses a shape is drawn in it.
     const round = ok(own, [{ op: "type.set", ids: ["ledger"], shape: "ring" }]);
     expect(layout(round, m).legend?.find((x) => x.id === "type:ledger")?.sample).toMatchObject({
-      shape: "final",
+      shape: "ring",
     });
   });
 

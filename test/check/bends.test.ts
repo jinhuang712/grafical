@@ -9,6 +9,8 @@ import { layout } from "../../src/layout/index.ts";
 import type { PlacedText, Scene, SceneEdge, SceneNode } from "../../src/layout/scene.ts";
 import type { Diagram } from "../../src/objects/index.ts";
 import { readDiagram } from "../../src/pipeline/apply.ts";
+import { defaultNodePaint } from "../../src/style/paint.ts";
+import { PAINT } from "../../src/style/themes.ts";
 import { createMeasurer, createStubMeasurer } from "../../src/text/index.ts";
 
 const m = await createMeasurer();
@@ -22,6 +24,8 @@ const makeNode = (id: string, layer: string, x: number, y: number): SceneNode =>
   id,
   layer,
   kind: "service",
+  shape: "box",
+  paint: defaultNodePaint(PAINT),
   rect: { x, y, w: 160, h: 48 },
   texts: [],
 });

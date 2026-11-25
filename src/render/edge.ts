@@ -1,8 +1,8 @@
 import type { Point, Rect } from "../core/geometry.ts";
 import { badgeRect } from "../layout/labels/badge.ts";
 import type { Scene, SceneEdge, SceneNode } from "../layout/scene.ts";
-import { shapeOfKind } from "../objects/type.ts";
 import { dashAttr, num } from "../shapes/draw.ts";
+import { SHAPES } from "../shapes/index.ts";
 import { hasHead, type Paint, strokeLook } from "../style/paint.ts";
 import type { Behind } from "./behind.ts";
 import { drawEdgeLabel } from "./label.ts";
@@ -280,7 +280,7 @@ function joinsOf(edges: SceneEdge[]): { at: Point; edge: SceneEdge }[] {
 
 /** Moves a route's end from its node's side onto the drawn outline (specs/decisions, "Every layered diagram type"). */
 function ontoOutline(end: Point, next: Point, n: SceneNode | undefined): Point {
-  return n === undefined ? end : shapeOfKind(n.kind).meet(n.rect, end, next);
+  return n === undefined ? end : SHAPES[n.shape].meet(n.rect, end, next);
 }
 
 /** The stroke and dash an edge is drawn in: its kind's, with the colour of its own look where it has one. */

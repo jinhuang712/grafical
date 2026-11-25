@@ -6,8 +6,8 @@ import type { EdgeKind } from "../../objects/edge.ts";
 import type { Mark } from "../../objects/mark.ts";
 import type { NodeKind } from "../../objects/node.ts";
 import type { Look } from "../../objects/style.ts";
-import { drawnKind } from "../../objects/type.ts";
-import { hasHead, type Paint } from "../../style/paint.ts";
+import { drawnKind, shapeOfKind } from "../../objects/type.ts";
+import { defaultNodePaint, hasHead, type Paint } from "../../style/paint.ts";
 import { markedLook } from "../base/space.ts";
 import type { LegendSample } from "../scene.ts";
 
@@ -40,7 +40,7 @@ export function widthSample(f: Sampling, width: number): LegendSample {
 /** A style's sample where a node, a group, a lane or a region marks it: a swatch in its fill and border. */
 export function swatchSample(f: Sampling, id: string): LegendSample {
   const look = markedLook(f.d, [id]);
-  const node = f.P.node.kinds.service;
+  const node = defaultNodePaint(f.P);
   return {
     kind: "swatch",
     fill: look.fill ?? node.fill,
@@ -67,7 +67,7 @@ export function nodeTypeSample(f: Sampling, id: string): LegendSample {
   const look = f.own(id);
   return {
     kind: "shape",
-    shape: kind,
+    shape: shapeOfKind(kind).name,
     fill: look?.fill ?? paint.fill,
     stroke: look?.border ?? paint.stroke,
     strokeWidth: look?.borderWidth ?? f.P.node.strokeWidth,

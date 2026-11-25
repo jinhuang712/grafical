@@ -5,6 +5,8 @@ import type { Defect, DefectCode } from "../../src/core/errors.ts";
 import type { Rect } from "../../src/core/geometry.ts";
 import type { PlacedText, Scene, SceneEdge, SceneNode } from "../../src/layout/scene.ts";
 import type { Diagram } from "../../src/objects/diagram.ts";
+import { defaultNodePaint } from "../../src/style/paint.ts";
+import { PAINT } from "../../src/style/themes.ts";
 import { createStubMeasurer } from "../../src/text/index.ts";
 import type { Measurer } from "../../src/text/types.ts";
 
@@ -32,6 +34,8 @@ export function node(
     id,
     layer: "l",
     kind: "service",
+    shape: "box",
+    paint: defaultNodePaint(PAINT),
     rect,
     texts: [text("node-label", label, x + 12, y + 12)],
   };

@@ -7,7 +7,7 @@ import { addedLayer } from "../objects/cells/place-steps.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import { entryId, legendOf } from "../objects/legend.ts";
 import { isEmoji, MARK_SLOTS, markText } from "../objects/mark.ts";
-import { shapeOfKind } from "../objects/type.ts";
+import { SHAPES } from "../shapes/index.ts";
 import { NOTE } from "../style/geometry.ts";
 import { themeOf } from "../style/themes.ts";
 import type { Measurer } from "../text/types.ts";
@@ -38,7 +38,7 @@ function overflowOf(
   const found = (isSub ? fact?.sublabel : fact?.label) ?? "";
   if (lines > max)
     return { code: "overflow", elements: [n.id], field, found, facts: { lines, max } };
-  if (!shapeOfKind(n.kind).textInside(n.rect, t.bbox))
+  if (!SHAPES[n.shape].textInside(n.rect, t.bbox))
     return { code: "overflow", elements: [n.id], field, found, facts: { lines } };
   return undefined;
 }

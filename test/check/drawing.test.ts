@@ -5,6 +5,8 @@ import { answerText } from "../../src/cli/answer.ts";
 import { layout } from "../../src/layout/index.ts";
 import type { Scene } from "../../src/layout/scene.ts";
 import type { Diagram } from "../../src/objects/index.ts";
+import { defaultNodePaint } from "../../src/style/paint.ts";
+import { PAINT } from "../../src/style/themes.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { e, n } from "../fixtures/build.ts";
 
@@ -15,6 +17,8 @@ const placed = (id: string, layer: string, x: number, y: number) => ({
   id,
   layer,
   kind: "service" as const,
+  shape: "box" as const,
+  paint: defaultNodePaint(PAINT),
   rect: { x, y, w: 100, h: 50 },
   texts: [],
 });

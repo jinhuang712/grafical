@@ -9,7 +9,8 @@ import type { Mark, MarkSlot } from "../objects/mark.ts";
 import type { NodeKind } from "../objects/node.ts";
 import type { Look } from "../objects/style.ts";
 import type { TextPlace } from "../objects/text.ts";
-import type { Paint } from "../style/paint.ts";
+import type { Shape } from "../shapes/index.ts";
+import type { NodePaint, Paint } from "../style/paint.ts";
 import type { TextRole } from "../style/themes.ts";
 import type { FontFace } from "../text/types.ts";
 
@@ -178,7 +179,7 @@ export type LegendSample =
   | { kind: "edge"; stroke: string; width: number; dash?: string; head: boolean }
   | {
       kind: "shape";
-      shape: NodeKind;
+      shape: Shape;
       fill: string;
       stroke: string;
       strokeWidth: number;
@@ -208,8 +209,13 @@ export interface SceneMark {
 export interface SceneNode {
   id: string;
   layer: string;
+  /** Its type's built-in kind, which the viewer compares to see that a node changed. */
   kind: NodeKind;
-  /** What its styles set. Absent: its kind's look. */
+  /** The shape its type draws. */
+  shape: Shape;
+  /** Its type's paint, under what its styles set. */
+  paint: NodePaint;
+  /** What its styles set. Absent: its type's paint. */
   look?: Look;
   rect: Rect;
   /** Marks, in slot order. Absent: none. */

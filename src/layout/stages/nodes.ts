@@ -41,12 +41,15 @@ function nodeTexts(c: Regioned, n: PlacedNode, rect: Rect): PlacedText[] {
 /** One node of the scene, its marks and its texts. */
 function nodeScene(c: Regioned, layer: string, n: PlacedNode, rect: Rect): SceneNode {
   const marks = markRects(n.node, rect, c.m);
+  const shape = shapeOfKind(n.node.kind);
   // A dot's label stays in the file and in show, but is not drawn (specs/decisions, "Every layered diagram type").
-  const texts = c.withText && !shapeOfKind(n.node.kind).dot ? nodeTexts(c, n, rect) : [];
+  const texts = c.withText && !shape.dot ? nodeTexts(c, n, rect) : [];
   return {
     id: n.id,
     layer,
     kind: n.node.kind,
+    shape: shape.name,
+    paint: c.theme.paint.node.kinds[n.node.kind],
     ...lookPart(c.d, n.node, c.followable),
     rect,
     ...(marks.length > 0 ? { marks } : {}),
