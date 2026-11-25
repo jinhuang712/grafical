@@ -18,7 +18,7 @@ function outline(
   fill: string,
   stroke: string,
   sw: number,
-  ry: number = SHAPE.storeLid,
+  ry: number = SHAPE.cylinderLid,
 ): string[] {
   const hw = r.w / 2;
   const x0 = r.x;
@@ -43,7 +43,7 @@ function outline(
  * away from the middle.
  */
 function storeInset(r: Rect, x: number): number {
-  const ry = SHAPE.storeLid;
+  const ry = SHAPE.cylinderLid;
   const hw = r.w / 2;
   const d = Math.min(1, Math.abs(x - (r.x + hw)) / hw);
   return ry - ry * Math.sqrt(1 - d * d);
@@ -58,7 +58,7 @@ export const cylinder: ShapeDef = {
   leftSlot: true,
   narrowsWithText: false,
   ownHeight: false,
-  roomBeside: SHAPE.storeRoom,
+  roomBeside: SHAPE.cylinderRoom,
   box: (step) => BOX[step],
   lineRoom,
   textInside,
@@ -66,7 +66,7 @@ export const cylinder: ShapeDef = {
   textTop(r, blockH) {
     const slack = (r.h - blockH) / 2;
     // The text drops below the lid, but keeps a lid's height from the bottom.
-    const drop = Math.max(0, Math.min(SHAPE.storeLid / 2, slack - SHAPE.storeLid));
+    const drop = Math.max(0, Math.min(SHAPE.cylinderLid / 2, slack - SHAPE.cylinderLid));
     return r.y + slack + drop;
   },
   meet(r: Rect, end: Point, next: Point): Point {
@@ -79,5 +79,5 @@ export const cylinder: ShapeDef = {
     return end;
   },
   draw: (n) => outline(n.rect, n.fill, n.stroke, n.sw),
-  sample: (s) => outline(s.rect, s.fill, s.stroke, s.sw, SHAPE.legendLid),
+  sample: (s) => outline(s.rect, s.fill, s.stroke, s.sw, SHAPE.sampleLid),
 };

@@ -22,15 +22,12 @@ export const SHAPE = {
   textPad: 8,
   /** Vertical padding inside a node, the room the checker allows above and below text (specs/decisions, "Defects owned by who can fix them"). */
   textPadY: 4,
-  /**
-   * Half the height of a store's elliptical lid and bottom: a store is drawn as a
-   * cylinder in its node. Its text sits up to half this lower, below the lid.
-   */
-  storeLid: 7,
-  /** Half the height of a store sample's elliptical lid and bottom. */
-  legendLid: 3,
+  /** Half the height of a cylinder's elliptical lid and bottom. Its text sits up to half this lower, below the lid. */
+  cylinderLid: 7,
+  /** Half the height of the elliptical lid and bottom of a cylinder drawn as a legend sample. */
+  sampleLid: 3,
   /** Least distance from a node corner to a port. */
   portInset: 16,
-  /** Room a gutter adds on its side next to a layer that holds a store, past a cylinder's lid and base. */
-  storeRoom: 8,
+  /** Room a gutter adds on its side next to a layer that holds a cylinder, past its lid and base. */
+  cylinderRoom: 8,
 };
