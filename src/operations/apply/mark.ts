@@ -5,7 +5,6 @@ import {
   DEFAULT_MARK_SHAPE,
   DEFAULT_MARK_SIZE,
   graphemes,
-  hasLeftSlot,
   isEmoji,
   isMarkFile,
   MARK_COLORS,
@@ -19,6 +18,7 @@ import {
   markColor,
 } from "../../objects/mark.ts";
 import type { DiagramNode } from "../../objects/node.ts";
+import { shapeOfKind } from "../../objects/type.ts";
 import type { OpOf } from "../ops.ts";
 import { findNode, unknownNode } from "./find.ts";
 import { badValue, type Run, type State, touch } from "./shared.ts";
@@ -132,7 +132,7 @@ function specGiven(op: OpOf<"mark.set">, spec: MarkDraft): MarkDraft {
 
 /** The refusal of a mark in the left slot of a node whose shape has none. */
 function leftSlotError(n: DiagramNode, slot: MarkSlot, i: number): OpError | undefined {
-  if (slot !== "left" || hasLeftSlot(n.kind)) return undefined;
+  if (slot !== "left" || shapeOfKind(n.kind).leftSlot) return undefined;
   return {
     code: "bad-value",
     index: i,

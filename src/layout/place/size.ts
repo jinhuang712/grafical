@@ -8,7 +8,6 @@ import type { Rect } from "../../core/geometry.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import {
   DEFAULT_MARK_SIZE,
-  hasLeftSlot,
   isEmoji,
   MARK_SLOTS,
   type Mark,
@@ -17,8 +16,9 @@ import {
 } from "../../objects/mark.ts";
 import type { DiagramNode } from "../../objects/node.ts";
 import type { SizeStep } from "../../objects/style.ts";
+import { shapeOfKind } from "../../objects/type.ts";
+import { SHAPE } from "../../shapes/index.ts";
 import { FRAME, MARK, MARK_STEP, markTextSize } from "../../style/geometry.ts";
-import { isDot, lineRoom, nodeBox, shapeOf } from "../../style/shapes/index.ts";
 import { TYPE_RAMP, type TypeRamp, themeOf } from "../../style/themes.ts";
 import type { Line, Measurer } from "../../text/types.ts";
 import { lineHeight } from "../base/lines.ts";
@@ -46,7 +46,7 @@ export function markHeight(mark: Mark): number {
 /** The width a node's text gives up for its left mark (specs/decisions, "Marks of any kind"). A diamond and a dot have no left slot. */
 export function leftInset(node: DiagramNode, m: Measurer): number {
   const mark = node.marks?.left;
-  if (mark === undefined || !hasLeftSlot(node.kind)) return 0;
+  if (mark === undefined || !shapeOfKind(node.kind).leftSlot) return 0;
   return markWidth(mark, m) + MARK.leftGap;
 }
 
@@ -67,7 +67,7 @@ export function markRects(node: DiagramNode, r: Rect, m: Measurer): SceneMark[] 
     let rect: Rect;
     if (slot === "left") {
       if (leftInset(node, m) === 0) continue;
-      rect = { x: r.x + FRAME.textPad, y: r.y + (r.h - h) / 2, w, h };
+      rect = { x: r.x + SHAPE.textPad, y: r.y + (r.h - h) / 2, w, h };
     } else {
       // A corner mark grows away from its corner, so it stays over the same corner.
       const x = slot.endsWith("left") ? r.x - overhang : r.x + r.w - w + overhang;
@@ -93,7 +93,8 @@ export function nodeLines(
   /** Width the text gives up on the left, for a left mark (specs/decisions, "Marks of any kind"). */
   inset = 0,
 ): { label: Line[]; sub: Line[]; room: number } {
-  const { kind, label, sublabel } = node;
+  const { label, sublabel } = node;
+  const shape = shapeOfKind(node.kind);
   const { w, h } = box;
   const wrap = (room: number) => ({
     label: m.wrap(label, T["node-label"], room),
@@ -101,18 +102,18 @@ export function nodeLines(
       sublabel === undefined || sublabel === "" ? [] : m.wrap(sublabel, T["node-sublabel"], room),
     room,
   });
-  if (!shapeOf(kind).narrowsWithText) return wrap(lineRoom(kind, w, h, 0) - inset);
+  if (!shape.narrowsWithText) return wrap(shape.lineRoom(w, h, 0) - inset);
   // A diamond's lines narrow as its text block grows, so wrap again until the block
   // the lines were wrapped for holds them.
   const lh = lineHeight("node-label", m, T);
   const subLh = lineHeight("node-sublabel", m, T);
   let blockH = lh;
-  let out = wrap(lineRoom(kind, w, h, blockH));
+  let out = wrap(shape.lineRoom(w, h, blockH));
   for (let k = 0; k < REWRAPS; k++) {
     const need = out.label.length * lh + out.sub.length * subLh;
     if (need <= blockH) break;
     blockH = need;
-    out = wrap(lineRoom(kind, w, h, blockH));
+    out = wrap(shape.lineRoom(w, h, blockH));
   }
   return out;
 }
@@ -125,14 +126,14 @@ export function fits(
   T: TypeRamp = TYPE_RAMP,
 ): boolean {
   // A dot draws no text, so any label fits it.
-  if (isDot(node.kind)) return true;
-  const box = nodeBox(node.kind, step);
+  if (shapeOfKind(node.kind).dot) return true;
+  const box = shapeOfKind(node.kind).box(step);
   const { label, sub, room } = nodeLines(node, box, m, T, leftInset(node, m));
   if (label.length > FRAME.labelLines || sub.length > FRAME.sublabelLines) return false;
   if ([...label, ...sub].some((l) => l.width > room + FIT_SLACK)) return false;
   const block =
     label.length * lineHeight("node-label", m, T) + sub.length * lineHeight("node-sublabel", m, T);
-  return block <= box.h - 2 * FRAME.textPadY + FIT_SLACK;
+  return block <= box.h - 2 * SHAPE.textPadY + FIT_SLACK;
 }
 
 interface Sized {
@@ -192,8 +193,8 @@ export function sizeOf(node: DiagramNode, d: Diagram, m: Measurer): SizeStep {
 export function boxOf(n: DiagramNode): { w: number; h: number } {
   // A text in a cell is laid out as a node of the box its words need (specs/decisions, "A text is the picture's own words, and a note is words about one object").
   if (n.box !== undefined) return n.box;
-  const box = nodeBox(n.kind, n.size ?? "m");
-  if (isDot(n.kind)) return box;
+  const box = shapeOfKind(n.kind).box(n.size ?? "m");
+  if (shapeOfKind(n.kind).dot) return box;
   return {
     w: n.width === undefined ? box.w : ceil8(box.w * n.width),
     h: n.height === undefined ? box.h : ceil4(box.h * n.height),
@@ -209,7 +210,7 @@ export function layerHeights(d: Diagram): Map<string, number> {
   const out = new Map<string, number>();
   for (const l of d.layers) {
     const boxes = l.nodes.filter(
-      (n) => !shapeOf(n.kind).ownHeight && n.height === undefined && n.box === undefined,
+      (n) => !shapeOfKind(n.kind).ownHeight && n.height === undefined && n.box === undefined,
     );
     const tallest = Math.max(0, ...boxes.map((n) => boxOf(n).h));
     for (const n of l.nodes) {
@@ -232,7 +233,7 @@ export function withSizes(d: Diagram, m: Measurer): Diagram {
     const out: DiagramNode = { ...n, size: sizeOf(n, d, m) };
     delete out.width;
     delete out.height;
-    if (isDot(n.kind)) return out;
+    if (shapeOfKind(n.kind).dot) return out;
     if (width !== undefined) out.width = width;
     if (height !== undefined) out.height = height;
     return out;

@@ -1,6 +1,6 @@
 import type { Scene } from "../layout/scene.ts";
+import { num } from "../shapes/draw.ts";
 import type { Paint } from "../style/paint.ts";
-import { num } from "../style/shapes/draw.ts";
 import { escapeXml, plain, texts } from "./draw.ts";
 
 /** The head of the picture: the svg element, its title and description, and the page behind everything. */

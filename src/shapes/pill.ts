@@ -1,4 +1,4 @@
-// A pill: an actor or a terminal, its ends half as round as it is high.
+// A pill: a rectangle whose ends are half circles, as round as it is high.
 
 import { roundedBox } from "./box.ts";
 

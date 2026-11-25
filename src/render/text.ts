@@ -1,7 +1,7 @@
 import type { Scene, SceneText } from "../layout/scene.ts";
+import { num, rectAttrs } from "../shapes/draw.ts";
 import { TEXT } from "../style/geometry.ts";
 import type { Paint } from "../style/paint.ts";
-import { num, rectAttrs } from "../style/shapes/draw.ts";
 import { texts } from "./draw.ts";
 
 /** The border width of a boxed text that names a border colour and no width, in px. */

@@ -12,7 +12,8 @@ import { buildGrid, type Grid, type GroupProblem } from "../../objects/cells/ind
 import type { Diagram } from "../../objects/diagram.ts";
 import type { GroupTitle } from "../../objects/label.ts";
 import type { DiagramNode } from "../../objects/node.ts";
-import { BOX, GROUP } from "../../style/geometry.ts";
+import { BOX } from "../../shapes/index.ts";
+import { GROUP } from "../../style/geometry.ts";
 import { ceilTo, GRID } from "../base/snap.ts";
 import { type Across, columnXs, type TitleRoom } from "./column-room.ts";
 import { spacesOf } from "./column-spaces.ts";

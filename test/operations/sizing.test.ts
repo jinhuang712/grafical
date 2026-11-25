@@ -6,7 +6,7 @@ import type { Diagram } from "../../src/objects/index.ts";
 import { writeDiagram } from "../../src/objects/io.ts";
 import type { OpOf } from "../../src/operations/ops.ts";
 import { applyOps, readDiagram } from "../../src/pipeline/apply.ts";
-import { BOX } from "../../src/style/geometry.ts";
+import { BOX } from "../../src/shapes/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { ok } from "../fixtures/apply.ts";
 

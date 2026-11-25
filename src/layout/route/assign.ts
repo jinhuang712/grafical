@@ -1,5 +1,5 @@
+import { portInset, SHAPE } from "../../shapes/index.ts";
 import { ROUTE } from "../../style/geometry.ts";
-import { portInset } from "../../style/shapes/index.ts";
 import { centreX, type PNode } from "../place/across.ts";
 import { evenly, onGrid, type Wants } from "./arrange.ts";
 import { allowedBy, type End, type Mark, type Seat, seatSlots, slotsOf } from "./slots.ts";
@@ -254,7 +254,7 @@ export function assignPorts(plans: Plan[], forbidTop: Map<number, [number, numbe
 
 /** The ways ports may sit on a side, best first: pitch, corner inset, and clearance from the far boundary. */
 const PORT_TIERS: { pitch: number; inset: number; clear: number }[] = [
-  { pitch: ROUTE.portPitch, inset: ROUTE.portInset, clear: CLEAR },
+  { pitch: ROUTE.portPitch, inset: SHAPE.portInset, clear: CLEAR },
   { pitch: ROUTE.portPitch, inset: PORT_EDGE, clear: CLEAR },
   { pitch: ROUTE.portMin, inset: PORT_EDGE, clear: CLEAR },
   { pitch: ROUTE.portMin, inset: PORT_EDGE, clear: CLEAR / 2 },
@@ -267,7 +267,7 @@ const SPREAD_MAX = 48;
 
 /** The pitch that `count` ports spread to over a side of n. */
 export function spreadOf(n: PNode, count: number): number {
-  const each = (n.w - 2 * ROUTE.portInset) / Math.max(1, count);
+  const each = (n.w - 2 * SHAPE.portInset) / Math.max(1, count);
   return Math.min(SPREAD_MAX, Math.floor(each / GRID) * GRID);
 }
 
@@ -278,7 +278,7 @@ type Allowed = (i: number, x: number, radius: number) => boolean;
 function tiersFor(n: PNode, count: number) {
   const spread = spreadOf(n, count);
   if (count > 1 && spread > ROUTE.portPitch) {
-    return [{ pitch: spread, inset: ROUTE.portInset, clear: CLEAR }, ...PORT_TIERS];
+    return [{ pitch: spread, inset: SHAPE.portInset, clear: CLEAR }, ...PORT_TIERS];
   }
   return PORT_TIERS;
 }

@@ -1,11 +1,11 @@
-// A dot: a state machine's start, one size, filled, and no label drawn (specs/decisions, "Every layered diagram type").
+// A dot: a filled circle of one size, and no label drawn (specs/decisions, "Every layered diagram type").
 
-import type { Point, Rect } from "../../core/geometry.ts";
+import type { Point, Rect } from "../core/geometry.ts";
 import { lineRoom, textInside, textTop } from "./common.ts";
 import { num } from "./draw.ts";
 import type { ShapeDef } from "./types.ts";
 
-/** The one size of a state machine's start and end dots (specs/decisions, "Every layered diagram type"). */
+/** The one size of a dot and a ring (specs/decisions, "Every layered diagram type"). */
 export const DOT = 24;
 
 /** Where an edge along the node's side meets a dot's round outline. */
@@ -29,6 +29,7 @@ export function circleMeet(r: Rect, end: Point, next: Point): Point {
 export const dot: ShapeDef = {
   name: "dot",
   dot: true,
+  leftSlot: false,
   narrowsWithText: false,
   ownHeight: true,
   roomBeside: 0,
@@ -38,7 +39,6 @@ export const dot: ShapeDef = {
   textTop,
   meet: circleMeet,
   draw: (n) => {
-    // A start is a filled dot.
     const rad = n.rect.w / 2;
     const cx = num(n.rect.x + rad);
     const cy = num(n.rect.y + rad);

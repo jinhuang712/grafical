@@ -10,8 +10,8 @@ import { writeGrafical } from "../../src/objects/io.ts";
 import { diffDiagrams } from "../../src/operations/diff/index.ts";
 import { parseOp } from "../../src/operations/ops.ts";
 import { readDiagram } from "../../src/pipeline/apply.ts";
-import { BOX } from "../../src/style/geometry.ts";
-import { DIAMOND } from "../../src/style/shapes/diamond.ts";
+import { DIAMOND } from "../../src/shapes/diamond.ts";
+import { BOX } from "../../src/shapes/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { expectDiffsReplay, go, refused } from "../fixtures/apply.ts";
 

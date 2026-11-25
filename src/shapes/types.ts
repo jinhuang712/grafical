@@ -1,10 +1,10 @@
-// What a node shape answers (DESIGNS.md, "Looks are free, while shape and dash follow the type"). A shape is one file
-// that exports one ShapeDef; index.ts maps a node's kind to it, so that layout, the checker and the renderer ask the
-// shape and never branch on the kind.
+// What a shape answers (DESIGNS.md, "Looks are free, while shape and dash follow the type"). A shape is one file
+// that exports one ShapeDef, and index.ts holds them by name, so that layout, the checker and the renderer ask the
+// shape and never branch on what it is.
 
-import type { Point, Rect } from "../../core/geometry.ts";
-import type { SizeStep } from "../../objects/style.ts";
-import type { Shape } from "../../objects/type.ts";
+import type { Point, Rect } from "../core/geometry.ts";
+import type { Shape } from "./index.ts";
+import type { SizeStep } from "./sizes.ts";
 
 /** A node as the renderer draws it: its box, its paint, and the corner radii the theme gives a box and a state. */
 export interface DrawnNode {
@@ -31,6 +31,8 @@ export interface ShapeDef {
   name: Shape;
   /** A dot has one size, a small box of no step, and draws no label. */
   dot: boolean;
+  /** Has it a slot for a mark left of its text (specs/decisions, "Marks of any kind")? */
+  leftSlot: boolean;
   /** Does the room for text narrow as the text block grows? Only a diamond's does. */
   narrowsWithText: boolean;
   /** Does the node keep its own height in a layer, so that the layer's plain nodes do not take it? */

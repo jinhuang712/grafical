@@ -1,6 +1,6 @@
 import type { Scene, SceneWall } from "../layout/scene.ts";
+import { num } from "../shapes/draw.ts";
 import type { Paint } from "../style/paint.ts";
-import { num } from "../style/shapes/draw.ts";
 import { texts } from "./draw.ts";
 
 /** A wall's line: from a to b, with spans along it where it breaks around text. */

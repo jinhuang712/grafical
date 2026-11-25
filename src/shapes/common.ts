@@ -1,22 +1,22 @@
 // What a shape with a rectangular room for text answers the same way: a box, a round box, a pill, a cylinder and the
 // small shapes that draw no text.
 
-import type { Point, Rect } from "../../core/geometry.ts";
-import { FRAME } from "../geometry.ts";
+import type { Point, Rect } from "../core/geometry.ts";
+import { SHAPE } from "./sizes.ts";
 
 /** The widest a line of text may be: the node's width less its padding. */
 export function lineRoom(w: number): number {
-  return w - 2 * FRAME.textPad;
+  return w - 2 * SHAPE.textPad;
 }
 
 /** Does the text box `t` lie inside the node's padded box? */
 export function textInside(r: Rect, t: Rect): boolean {
   const e = 1e-6;
   return (
-    t.x >= r.x + FRAME.textPad - e &&
-    t.y >= r.y + FRAME.textPadY - e &&
-    t.x + t.w <= r.x + r.w - FRAME.textPad + e &&
-    t.y + t.h <= r.y + r.h - FRAME.textPadY + e
+    t.x >= r.x + SHAPE.textPad - e &&
+    t.y >= r.y + SHAPE.textPadY - e &&
+    t.x + t.w <= r.x + r.w - SHAPE.textPad + e &&
+    t.y + t.h <= r.y + r.h - SHAPE.textPadY + e
   );
 }
 

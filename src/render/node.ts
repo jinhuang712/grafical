@@ -1,13 +1,13 @@
 import type { Scene, SceneNode } from "../layout/scene.ts";
+import { shapeOfKind } from "../objects/type.ts";
 import type { Paint } from "../style/paint.ts";
-import { shapeOf } from "../style/shapes/index.ts";
 import { texts } from "./draw.ts";
 import { markShape } from "./mark.ts";
 
 function nodeShape(n: SceneNode, P: Paint): string[] {
   const p = P.node;
   const kind: { fill: string; stroke: string; dash?: string } = p.kinds[n.kind];
-  return shapeOf(n.kind).draw({
+  return shapeOfKind(n.kind).draw({
     rect: n.rect,
     fill: n.look?.fill ?? kind.fill,
     stroke: n.look?.border ?? kind.stroke,

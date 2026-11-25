@@ -1,9 +1,8 @@
 // A node: its fields, its schema, its form in the .grafical file, its checks and the table of its operations.
 // Its operations run in operations/apply/node.ts, its difference in operations/diff/node.ts
-// and its rules over the whole diagram in operations/checks/aligns.ts and steps.ts.
+// and its rules over the whole diagram in operations/checks/aligns.ts, sizes.ts and steps.ts.
 
 import { z } from "zod";
-import type { OpError } from "../core/errors.ts";
 import type { Diagram } from "./diagram.ts";
 import {
   attribute,
@@ -117,36 +116,6 @@ export const stepNodeSchema = nodeSchema.omit({ align: true, lane: true, column:
   left: steps.optional(),
   right: steps.optional(),
 });
-
-/** The kinds with one size: a state machine's dots and a choice (FEATURES.md, "Types and shapes"). */
-export const FIXED_SIZE = new Set<string>(["initial", "final", "choice"]);
-
-/**
- * A dot or a choice holds no multiple of its width or height, since it has one size (specs/decisions, "A node's width
- * and height take a multiple of its size"). One from a style leaves it as it is.
- */
-export function fixedSizeProblems(d: Diagram, index: number): OpError[] {
-  const out: OpError[] = [];
-  const check = (n: DiagramNode, at: string) => {
-    if (!FIXED_SIZE.has(n.kind)) return;
-    for (const k of ["width", "height"] as const) {
-      const v = n[k];
-      if (v === undefined) continue;
-      out.push({
-        code: "fixed-size",
-        index,
-        field: `${at}.${k}`,
-        found: String(v),
-        facts: { kind: n.kind, node: n.id },
-      });
-    }
-  };
-  for (const [li, l] of d.layers.entries()) {
-    for (const [ni, n] of l.nodes.entries()) check(n, `layers[${li}].nodes[${ni}]`);
-  }
-  for (const [ni, n] of (d.nodes ?? []).entries()) check(n, `nodes[${ni}]`);
-  return out;
-}
 
 /** A node of a parsed file, as the model holds it: one in a layer or one placed by steps. */
 export function buildNode(

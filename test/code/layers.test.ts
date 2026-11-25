@@ -23,6 +23,7 @@ const SRC: readonly (readonly string[])[] = [
   ["style"],
   ["operations"],
   ["objects"],
+  ["shapes"],
   ["text"],
   ["core"],
 ];

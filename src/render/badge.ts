@@ -1,6 +1,6 @@
 import type { Scene } from "../layout/scene.ts";
+import { num } from "../shapes/draw.ts";
 import type { Paint } from "../style/paint.ts";
-import { num } from "../style/shapes/draw.ts";
 import type { Behind } from "./behind.ts";
 import { texts } from "./draw.ts";
 

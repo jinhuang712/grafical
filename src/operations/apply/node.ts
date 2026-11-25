@@ -3,12 +3,12 @@ import { RESET } from "../../objects/file/words.ts";
 import {
   type DiagramNode,
   everyNode,
-  FIXED_SIZE,
   NODE_KINDS,
   type NodeKind,
   steppedFrom,
 } from "../../objects/node.ts";
 import type { SizeMultiple, SizeStep } from "../../objects/style.ts";
+import { shapeOfKind } from "../../objects/type.ts";
 import type { OpOf } from "../ops.ts";
 import { columnOf } from "./column.ts";
 import { type Found, findNode, unknownNode } from "./find.ts";
@@ -152,11 +152,11 @@ function multiplesOf(s: State, n: DiagramNode, op: OpOf<"node.set">, i: number):
     const v = op[k];
     if (v === undefined) continue;
     if (v === RESET) delete n[k];
-    else if (FIXED_SIZE.has(n.kind)) return fixed(k, v);
+    else if (shapeOfKind(n.kind).dot) return fixed(k, v);
     else n[k] = Number(v) as SizeMultiple;
     touch(s, n.id);
   }
-  if (op.type !== undefined && FIXED_SIZE.has(n.kind)) {
+  if (op.type !== undefined && shapeOfKind(n.kind).dot) {
     if (n.width !== undefined || n.height !== undefined) return fixed("type", op.type);
   }
   return [];

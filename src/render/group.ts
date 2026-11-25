@@ -1,6 +1,6 @@
 import type { Scene, SceneGroup } from "../layout/scene.ts";
+import { dashAttr, num, rectAttrs } from "../shapes/draw.ts";
 import type { Paint } from "../style/paint.ts";
-import { dashAttr, num, rectAttrs } from "../style/shapes/draw.ts";
 import { FONT_FAMILY } from "../text/faces.ts";
 import { TEXT_WEIGHT } from "../text/types.ts";
 import { texts } from "./draw.ts";

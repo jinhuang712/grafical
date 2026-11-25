@@ -1,5 +1,5 @@
+import { portInset } from "../../shapes/index.ts";
 import { ROUTE } from "../../style/geometry.ts";
-import { portInset } from "../../style/shapes/index.ts";
 import { centreX, type PLayer, type PNode } from "../place/across.ts";
 import { sidePitch } from "../place/sideways.ts";
 import { spreadOf } from "./assign.ts";

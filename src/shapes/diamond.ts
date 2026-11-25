@@ -1,14 +1,13 @@
-// A diamond: a decision. Its text lies inside the slanted sides, so its room narrows as the text block grows.
+// A diamond: four slanted sides. Its text lies inside them, so its room narrows as the text block grows.
 
-import type { Point, Rect } from "../../core/geometry.ts";
-import type { SizeStep } from "../../objects/style.ts";
-import { FRAME } from "../geometry.ts";
+import type { Point, Rect } from "../core/geometry.ts";
 import { textTop } from "./common.ts";
 import { dashAttr, num } from "./draw.ts";
+import { SHAPE, type SizeStep } from "./sizes.ts";
 import type { DrawnNode, SampleOf, ShapeDef } from "./types.ts";
 
 /**
- * A decision's box per size step (specs/decisions, "Every layered diagram type"). A diamond holds text only in its middle, so
+ * A diamond's box per size step (specs/decisions, "Every layered diagram type"). A diamond holds text only in its middle, so
  * its box is larger than a plain box of the same step: medium fits "Within 30
  * days?" on one line, large two short lines of about 115 px.
  */
@@ -58,6 +57,7 @@ export function diamondSample(s: SampleOf, hw: number): string[] {
 export const diamond: ShapeDef = {
   name: "diamond",
   dot: false,
+  leftSlot: false,
   narrowsWithText: true,
   ownHeight: true,
   roomBeside: 0,
@@ -68,19 +68,19 @@ export const diamond: ShapeDef = {
    * so a taller block leaves narrower lines.
    */
   lineRoom: (w, h, blockH) =>
-    Math.max(0, w * (1 - (blockH + 2 * FRAME.textPadY) / h) - 2 * FRAME.textPad),
+    Math.max(0, w * (1 - (blockH + 2 * SHAPE.textPadY) / h) - 2 * SHAPE.textPad),
   textInside(r, t) {
     const e = 1e-6;
     // The corner of the node farthest from the middle, padded, stays inside the diamond.
     const cx = r.x + r.w / 2;
     const cy = r.y + r.h / 2;
-    const dx = Math.max(Math.abs(t.x - cx), Math.abs(t.x + t.w - cx)) + FRAME.textPad;
-    const dy = Math.max(Math.abs(t.y - cy), Math.abs(t.y + t.h - cy)) + FRAME.textPadY;
+    const dx = Math.max(Math.abs(t.x - cx), Math.abs(t.x + t.w - cx)) + SHAPE.textPad;
+    const dy = Math.max(Math.abs(t.y - cy), Math.abs(t.y + t.h - cy)) + SHAPE.textPadY;
     return dx / (r.w / 2) + dy / (r.h / 2) <= 1 + e;
   },
   textTop,
   meet: diamondMeet,
   draw: diamondDraw,
-  // The diamond a decision draws is as wide as its node.
+  // The diamond is as wide as its node.
   sample: (s) => diamondSample(s, s.rect.w / 2),
 };

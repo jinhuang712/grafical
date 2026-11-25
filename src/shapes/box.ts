@@ -1,9 +1,9 @@
-// A box: a node, a queue or an external system. The corners take the theme's node radius.
+// A box: a rectangle whose corners take the theme's node radius.
 // A round box and a pill are boxes with other corners, so this file also holds what the three share.
 
-import { BOX } from "../geometry.ts";
 import { lineRoom, meetAtEnd, textInside, textTop } from "./common.ts";
 import { rectOutline } from "./draw.ts";
+import { BOX } from "./sizes.ts";
 import type { DrawnNode, SampleOf, ShapeDef } from "./types.ts";
 
 /**
@@ -19,6 +19,7 @@ export function roundedBox(
   return {
     name,
     dot: false,
+    leftSlot: true,
     narrowsWithText: false,
     ownHeight: false,
     roomBeside: 0,

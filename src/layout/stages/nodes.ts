@@ -1,6 +1,6 @@
 import type { Rect } from "../../core/geometry.ts";
 import type { DiagramText } from "../../objects/text.ts";
-import { isDot, textTop } from "../../style/shapes/index.ts";
+import { shapeOfKind } from "../../objects/type.ts";
 import { alignedIn, lineHeight, placeLines } from "../base/lines.ts";
 import { lookPart } from "../base/space.ts";
 import { seatText, type TextBox } from "../labels/text.ts";
@@ -27,7 +27,7 @@ function nodeTexts(c: Regioned, n: PlacedNode, rect: Rect): PlacedText[] {
   const inset = leftInset(n.node, m);
   const { label: lines, sub, room } = nodeLines(n.node, n, m, T, inset);
   const block = lines.length * nodeLh + sub.length * lineHeight("node-sublabel", m, T);
-  const top = textTop(n.node.kind, rect, block);
+  const top = shapeOfKind(n.node.kind).textTop(rect, block);
   // A left mark takes a column, so the text centres in what is left.
   const cx = rect.x + rect.w / 2 + inset / 2;
   const at = alignedIn(n.node.labelAlign, cx - room / 2, room);
@@ -42,7 +42,7 @@ function nodeTexts(c: Regioned, n: PlacedNode, rect: Rect): PlacedText[] {
 function nodeScene(c: Regioned, layer: string, n: PlacedNode, rect: Rect): SceneNode {
   const marks = markRects(n.node, rect, c.m);
   // A dot's label stays in the file and in show, but is not drawn (specs/decisions, "Every layered diagram type").
-  const texts = c.withText && !isDot(n.node.kind) ? nodeTexts(c, n, rect) : [];
+  const texts = c.withText && !shapeOfKind(n.node.kind).dot ? nodeTexts(c, n, rect) : [];
   return {
     id: n.id,
     layer,

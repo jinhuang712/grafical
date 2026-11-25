@@ -13,8 +13,8 @@ import {
   markStyle,
   markText,
 } from "../objects/mark.ts";
+import { num } from "../shapes/draw.ts";
 import { markRadius, markTextSize } from "../style/geometry.ts";
-import { num } from "../style/shapes/draw.ts";
 import { FONT_FAMILY } from "../text/faces.ts";
 import { escapeXml } from "./draw.ts";
 

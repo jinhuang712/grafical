@@ -1,7 +1,7 @@
 // The drawing primitives every drawn object shares: XML-safe text and the text elements of a placed text.
 
 import type { PlacedText } from "../layout/scene.ts";
-import { num } from "../style/shapes/draw.ts";
+import { num } from "../shapes/draw.ts";
 import { FONT_FAMILY } from "../text/faces.ts";
 
 // biome-ignore lint/suspicious/noControlCharactersInRegex: strips characters XML cannot hold

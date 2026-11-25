@@ -1,6 +1,6 @@
 import type { Scene, SceneBand } from "../layout/scene.ts";
+import { num, rectAttrs } from "../shapes/draw.ts";
 import type { Paint } from "../style/paint.ts";
-import { num, rectAttrs } from "../style/shapes/draw.ts";
 import { texts } from "./draw.ts";
 
 /** What a band's box is drawn in. */

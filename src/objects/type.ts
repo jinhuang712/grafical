@@ -1,7 +1,9 @@
 // A type: its fields, its schema, its form in the .grafical file, its checks and the table of its operations.
 // Its operations run in operations/apply/type.ts and its difference in operations/diff/type.ts.
+// The shapes are src/shapes/; which kind draws which shape is here.
 
 import { z } from "zod";
+import { SHAPES, type Shape, type ShapeDef } from "../shapes/index.ts";
 import type { Diagram } from "./diagram.ts";
 import { EDGE_KINDS } from "./edge.ts";
 import {
@@ -19,7 +21,7 @@ import { type Block, type Read, take, value } from "./file/read.ts";
 import { ID, many } from "./file/words.ts";
 import { block, ref } from "./file/write.ts";
 import { GROUP_KINDS } from "./group.ts";
-import { NODE_KINDS } from "./node.ts";
+import { NODE_KINDS, type NodeKind } from "./node.ts";
 import { LOOK_TABLE } from "./style.ts";
 
 /** The shapes a type may choose (specs/decisions, "A type sets a shape and a dash, and one object cannot change them"), with the kind that draws each. */
@@ -32,8 +34,28 @@ export const SHAPE_KINDS = {
   "small-diamond": "choice",
   dot: "initial",
   ring: "final",
-} as const;
-export type Shape = keyof typeof SHAPE_KINDS;
+} as const satisfies Record<Shape, NodeKind>;
+export type { Shape };
+
+/** The shape each kind of node is drawn as. */
+const KIND_SHAPE: Record<NodeKind, Shape> = {
+  service: "box",
+  queue: "box",
+  external: "box",
+  state: "round",
+  actor: "pill",
+  terminal: "pill",
+  store: "cylinder",
+  decision: "diamond",
+  choice: "small-diamond",
+  initial: "dot",
+  final: "ring",
+};
+
+/** The shape a kind of node is drawn as. */
+export function shapeOfKind(kind: NodeKind): ShapeDef {
+  return SHAPES[KIND_SHAPE[kind]];
+}
 
 /** The type's attributes after its base, in the order of its block: its shape, then the values a style holds too. */
 const TYPE_FIELDS = {

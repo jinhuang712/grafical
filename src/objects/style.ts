@@ -1,7 +1,9 @@
 // A style: its fields, its schema, its form in the .grafical file, its checks and the table of its operations.
 // Its operations run in operations/apply/style.ts and its difference in operations/diff/style.ts.
+// Its size steps are the steps a shape has a box for, in shapes/sizes.ts.
 
 import { z } from "zod";
+import { SIZE_STEPS } from "../shapes/sizes.ts";
 import type { Diagram } from "./diagram.ts";
 import {
   attribute,
@@ -17,8 +19,7 @@ import { type Block, type Read, take } from "./file/read.ts";
 import { ID, many, STYLE, type Words } from "./file/words.ts";
 import { type Attr, block, kebab, ref } from "./file/write.ts";
 
-export const SIZE_STEPS = ["s", "m", "l"] as const;
-export type SizeStep = (typeof SIZE_STEPS)[number];
+export { SIZE_STEPS, type SizeStep } from "../shapes/sizes.ts";
 
 /** Three quarters: the one multiple below 1, since a smaller node would seldom fit its text (refused as `overflow`). */
 const SIZE_THREE_QUARTERS = 0.75;

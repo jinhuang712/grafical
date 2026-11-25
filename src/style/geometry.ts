@@ -1,4 +1,5 @@
-// Geometry tokens: node sizes per size step and the steps a gutter grows by (specs/decisions, "Facts over coordinates", "Layout computed again on every change").
+// Geometry tokens: the sizes of marks, frames, bands, notes and routes, and the steps a gutter grows by (specs/decisions, "Facts over coordinates", "Layout computed again on every change").
+// The sizes of the shapes, a node's box per size step among them, are src/shapes/sizes.ts.
 // How far apart things sit is the stylesheet's and the styles' (specs/decisions, "Styles set spacing as CSS does, and a later style wins").
 // Owned by the layout. Every value is a multiple of 4, and every box width a
 // multiple of 8, so that node centres and edges stay on the 4 px grid.
@@ -6,13 +7,6 @@
 // neighbours, 24 px of group padding.
 
 import type { MarkShape, MarkSize } from "../objects/mark.ts";
-import type { SizeStep } from "../objects/style.ts";
-
-export const BOX: Record<SizeStep, { w: number; h: number }> = {
-  s: { w: 112, h: 48 },
-  m: { w: 136, h: 56 },
-  l: { w: 184, h: 72 },
-};
 
 /**
  * Marks on a node (specs/decisions, "Marks of any kind"). A corner mark is centred on its corner: half its height lies
@@ -90,8 +84,6 @@ export const FRAME = {
   legendSampleH: 14,
   /** The corner radius of a legend sample that is a box, a frame or a swatch. */
   legendRadius: 3,
-  /** Half the height of a store sample's elliptical lid and bottom. */
-  legendLid: 3,
   /** Space between a sample and its words. */
   legendLabelGap: 6,
   /** Space between two columns of the legend, which line up across its rows (specs/decisions, "A legend is a grid beside the title unless the agent states otherwise"). */
@@ -106,23 +98,10 @@ export const FRAME = {
   legendFrameRadius: 8,
   /** The subtitle and the footnote wrap at the content's width, but never narrower than this. */
   minTextWidth: 480,
-  /**
-   * Horizontal padding inside a node. Its text wraps to the box width minus twice
-   * this, which is the room the checker allows (specs/decisions, "Defects owned by who can fix them"), so that an edge that fits is
-   * never wrapped.
-   */
-  textPad: 8,
-  /** Vertical padding inside a node, the room the checker allows above and below text (specs/decisions, "Defects owned by who can fix them"). */
-  textPadY: 4,
   /** Lines a node label may take before it overflows. */
   labelLines: 2,
   /** Lines a sublabel may take before it overflows. */
   sublabelLines: 1,
-  /**
-   * Half the height of a store's elliptical lid and bottom: a store is drawn as a
-   * cylinder in its node. Its text sits up to half this lower, below the lid.
-   */
-  storeLid: 7,
 };
 
 /** A layer drawn as a band, because an edge ends at it (specs/decisions, "Edges that end at containers"). */
@@ -267,8 +246,6 @@ export const ROUTE = {
   portPitch: 16,
   /** Least distance between neighbouring ports, so that arrowheads stay apart. */
   portMin: 12,
-  /** Least distance from a node corner to a port. */
-  portInset: 16,
   /** Least distance from a node to a vertical track in the gap beside it. */
   gapPad: 8,
   /** Least run of an edge from a node to the first track of a gutter (specs/decisions, "The router draws clean edges and the agent makes their room"). */
@@ -287,8 +264,6 @@ export const ROUTE = {
   labelClear: 4,
   /** Least space between two labels side by side, so that they do not read as one. */
   labelSpace: 24,
-  /** Room a gutter adds on its side next to a layer that holds a store, past a cylinder's lid and base. */
-  storeRoom: 8,
   /** This many unlabelled edges of one kind on a crowded node side share a trunk. */
   bundleMin: 2,
   /** This many unlabelled edges of one kind leaving one node side leave as one bundle, crowded or not (specs/decisions, "Fan-outs of three bundle"). */

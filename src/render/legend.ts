@@ -1,8 +1,8 @@
 import type { Scene, SceneLegendItem } from "../layout/scene.ts";
+import { shapeOfKind } from "../objects/type.ts";
+import { dashAttr, num, rectAttrs } from "../shapes/draw.ts";
 import { FRAME } from "../style/geometry.ts";
 import { type Paint, strokeLook } from "../style/paint.ts";
-import { dashAttr, num, rectAttrs } from "../style/shapes/draw.ts";
-import { shapeOf } from "../style/shapes/index.ts";
 import { texts } from "./draw.ts";
 import { arrowHead } from "./edge.ts";
 import { markShape } from "./mark.ts";
@@ -14,7 +14,7 @@ function legendSample(item: SceneLegendItem, P: Paint): string[] {
   if (sample.kind === "shape") {
     // The outline of a node's shape in the small room of a legend sample (specs/decisions, "A legend is a grid beside
     // the title unless the agent states otherwise"): the shape the kind draws on a node, in the sample's colours.
-    return shapeOf(sample.shape).sample({
+    return shapeOfKind(sample.shape).sample({
       rect,
       radius: FRAME.legendRadius,
       fill: sample.fill,

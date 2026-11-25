@@ -1,4 +1,4 @@
-// A round box: a state, rounder than a node (specs/decisions, "Every layered diagram type").
+// A round box: a rectangle whose corners take the theme's state radius, rounder than a box's.
 
 import { roundedBox } from "./box.ts";
 
