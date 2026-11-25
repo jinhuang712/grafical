@@ -16,6 +16,7 @@ function legendSample(item: SceneLegendItem, P: Paint): string[] {
     // the title unless the agent states otherwise"): the shape the kind draws on a node, in the sample's colours.
     return shapeOf(sample.shape).sample({
       rect,
+      radius: FRAME.legendRadius,
       fill: sample.fill,
       stroke: sample.stroke,
       sw: sample.strokeWidth,

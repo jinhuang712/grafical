@@ -17,9 +17,10 @@ export interface DrawnNode {
   stateRadius: number;
 }
 
-/** A legend sample: the shape in the small room of a swatch. */
+/** A legend sample: the shape in the small room of a swatch, and the corner radius the legend gives a sample. */
 export interface SampleOf {
   rect: Rect;
+  radius: number;
   fill: string;
   stroke: string;
   sw: number;
