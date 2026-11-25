@@ -1,6 +1,6 @@
 import type { Scene, SceneBand } from "../layout/scene.ts";
 import { num, rectAttrs } from "../shapes/draw.ts";
-import type { Paint } from "../style/paint.ts";
+import { defaultNodePaint, type Paint } from "../style/paint.ts";
 import { texts } from "./draw.ts";
 
 /** What a band's box is drawn in. */
@@ -11,12 +11,12 @@ interface BandBox {
   radius: number;
 }
 
-/** The paint of a layer in the box look, which is a service node's: undefined for any other band. */
+/** The paint of a layer in the box look, which is a node's of the default type: undefined for any other band. */
 function boxPaint(b: SceneBand, P: Paint) {
-  return b.box === true ? P.node.kinds.service : undefined;
+  return b.box === true ? defaultNodePaint(P) : undefined;
 }
 
-/** The fill, border and corner a band has before any style: the box look's, which is a service node's, or the band paint. */
+/** The fill, border and corner a band has before any style: the box look's, which is a node's of the default type, or the band paint. */
 function bandPaint(b: SceneBand, P: Paint): BandBox {
   const box = boxPaint(b, P);
   if (box)
@@ -51,7 +51,7 @@ function bandShapes(b: SceneBand, P: Paint): string[] {
 }
 
 /**
- * A layer in the box look takes a service node's paint and a node's label colour (specs/decisions, "A layer with no node as one bar").
+ * A layer in the box look takes the paint of a node of the default type and a node's label colour (specs/decisions, "A layer with no node as one bar").
  * A band with nodes lies behind the groups. What the layer's styles set and what it holds itself lies over either paint
  * (specs/decisions, "An attribute means the same on every object it fits").
  */

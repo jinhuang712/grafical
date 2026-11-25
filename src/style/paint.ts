@@ -3,7 +3,7 @@
 // The values of each theme live in its stylesheet in presets/ (themes.ts).
 
 import type { EdgeKind, EdgeStyleName } from "../objects/edge.ts";
-import type { NodeKind } from "../objects/node.ts";
+import { DEFAULT_NODE_KIND, type NodeKind } from "../objects/node.ts";
 
 export interface NodePaint {
   fill: string;
@@ -86,6 +86,11 @@ export interface Paint {
     /** The patch behind an edge label, so the label stays readable over edges. */
     labelBackground: { fill: string; padX: number; padY: number; radius: number };
   };
+}
+
+/** The paint of a node of the default type, which a box that stands for a node takes too. */
+export function defaultNodePaint(P: Paint): NodePaint {
+  return P.node.kinds[DEFAULT_NODE_KIND];
 }
 
 const STYLES: Record<EdgeKind, EdgeStyleName> = {

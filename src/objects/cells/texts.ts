@@ -3,7 +3,7 @@
 
 import type { Diagram } from "../diagram.ts";
 import { members } from "../layer.ts";
-import type { DiagramNode } from "../node.ts";
+import { DEFAULT_NODE_KIND, type DiagramNode } from "../node.ts";
 import type { DiagramText } from "../text.ts";
 
 /**
@@ -27,7 +27,8 @@ export function withCellTexts(
         if (node !== undefined) return [node];
         const t = byId.get(id);
         if (t === undefined) return [];
-        return [{ id: t.id, label: t.text, kind: "service", size: "m", box: size(t) }];
+        // It takes room as a box does, which a node of the default type is.
+        return [{ id: t.id, label: t.text, kind: DEFAULT_NODE_KIND, size: "m", box: size(t) }];
       });
       // Lanes run as columns: a text joins the lane of the member before it, or of the one after it, so that it stands
       // within a lane and splits none (specs/decisions, "Lanes run one way").

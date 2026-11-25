@@ -1,4 +1,5 @@
 import { laneRun } from "../../objects/lane.ts";
+import { DEFAULT_NODE_KIND } from "../../objects/node.ts";
 import { wallRun } from "../../objects/wall.ts";
 import { BAND, BAR, GROUP, LANE, WALL } from "../../style/geometry.ts";
 import { cmpIds } from "../base/ids.ts";
@@ -77,7 +78,8 @@ function standsOf(
     for (const mt of run) standOf.set(mt.edge, { ...standOf.get(mt.edge), [mt.side]: id });
     const x0 = (run[0]?.x ?? 0) - BAR.standW / 2;
     const x1 = (run[run.length - 1]?.x ?? 0) + BAR.standW / 2;
-    const node = { id, label: "", kind: "service" as const };
+    // A stand-in is a box, as a node of the default type is.
+    const node = { id, label: "", kind: DEFAULT_NODE_KIND };
     return { id, node, layer: l.index, order: k, col: -1, x: x0, w: x1 - x0, h: BAR.h };
   });
 }

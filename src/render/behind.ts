@@ -2,7 +2,7 @@
 
 import type { Rect } from "../core/geometry.ts";
 import type { Scene, SceneBand } from "../layout/scene.ts";
-import type { Paint } from "../style/paint.ts";
+import { defaultNodePaint, type Paint } from "../style/paint.ts";
 import { groupFill } from "./group.ts";
 
 /** The fill of what lies behind a point: the innermost group, band or lane it sits in, or the page. */
@@ -13,9 +13,9 @@ function holds(r: Rect, cx: number, cy: number): boolean {
   return cx >= r.x && cx <= r.x + r.w && cy >= r.y && cy <= r.y + r.h;
 }
 
-/** The fill of a band: a box band reads as a service node, any other band as the band fill. */
+/** The fill of a band: a box band reads as a node of the default type, any other band as the band fill. */
 function bandFill(band: SceneBand, P: Paint): string {
-  return band.box === true ? P.node.kinds.service.fill : P.band.fill;
+  return band.box === true ? defaultNodePaint(P).fill : P.band.fill;
 }
 
 /** The band a point lies on, a bar first, since a bar is drawn over the groups and so lies behind a point on it. */
