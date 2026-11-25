@@ -614,7 +614,7 @@ Issues
     - Four pairs of the families still import one another where six did before the checks moved, so folders now would bring rings between folders.
     - The looks and each of the nodes · the edges · the regions: `type.ts` lists the built-in types of each sort, which waits on I81: A shape is one file and a type of node is data.
     - The edges and the regions: a wall reads the ends of edges for the nodes of its sides, while an end reads the nodes of a group and of a lane.
-  - `specs/model.md` takes the name of the operations, with every link to it.
+  - Done on 2026-11-25: `specs/model.md` became `specs/operations.md`, with its title and the 11 links to it.
   - No answer and no picture changes.
 - found: the owner's talk on the code's structure, 2026-11-20
 - next: [What the structure of 2026-11-20 leaves open](TODO.md#p1discussion-what-the-structure-of-2026-11-20-leaves-open), a discussion in TODO

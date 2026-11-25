@@ -27,7 +27,7 @@ One file, `<name>.grafical`, holds the whole diagram as facts. The picture on th
   - [9. The same file gives the same picture on any machine](../DESIGNS.md#9-the-same-file-gives-the-same-picture-on-any-machine)
   - [10. What `grafical` cannot fully read, it refuses](../DESIGNS.md#10-what-grafical-cannot-fully-read-it-refuses)
 - **How it works:**
-  - [The model](../specs/model.md)
+  - [The operations](../specs/operations.md)
   - [The .grafical file](../specs/grafical-file.md)
 - **Why:**
   - [001. Operations over whole-file rewrites](../specs/decisions/001-operations-over-whole-file-rewrites.md)
@@ -122,7 +122,7 @@ A person watches a diagram being drawn step by step: each operation drawn in tur
 - **Design:**
   - [1. Operations are the only way a diagram changes](../DESIGNS.md#1-operations-are-the-only-way-a-diagram-changes)
   - [4. A change keeps every fact it does not name](../DESIGNS.md#4-a-change-keeps-every-fact-it-does-not-name)
-- **How it works:** [The model](../specs/model.md)
+- **How it works:** [The operations](../specs/operations.md)
 - **Why:** [009. Git as the history](../specs/decisions/009-git-as-the-history.md)
 
 **Stories:**

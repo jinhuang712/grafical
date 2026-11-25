@@ -445,7 +445,7 @@ Nodes are gathered into systems, lanes and parts that edges keep apart. A group 
 - **How it works:**
   - [Placement: groups](../specs/placement.md#groups)
   - [Text placement: group titles](../specs/labels.md#group-titles)
-  - [The model](../specs/model.md)
+  - [The operations](../specs/operations.md)
   - [Placement: lanes](../specs/placement.md#lanes)
   - [Text placement: lane labels](../specs/labels.md#bands-bars-and-lanes)
   - [Placement: walls](../specs/placement.md#bands-bars-and-walls)

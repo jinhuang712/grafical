@@ -78,7 +78,7 @@ Folder: `src/pipeline/`.
 
 ## The operations
 
-Turn an operation into a change of the facts, check the whole diagram an operation makes or a file holds, and compare two files as operations. A rule that links two sorts of object lies here and in neither sort's file. How they work is in [the model](model.md).
+Turn an operation into a change of the facts, check the whole diagram an operation makes or a file holds, and compare two files as operations. A rule that links two sorts of object lies here and in neither sort's file. How they work is in [the operations](operations.md).
 
 Folder: `src/operations/`, with the rules of the whole diagram in `src/operations/checks/`.
 

@@ -74,9 +74,12 @@ Every write runs the same parts, and only the agent's operations go in:
 ```text
 agent ──────command───────> command line ──records──> agent
                               │    └──writes──> diagram file (.grafical, in git)
+                              │ one write
+                              ▼
+                            pipeline ── problems ──> command line
                               │ operations
                               ▼
-                            model ── refusals ──> command line
+                            operations ── refusals ──> pipeline
                               │ facts
                               ▼
   text measurer ──> layout: placement ⇄ routing ──> text placement <── theme
@@ -97,7 +100,7 @@ agent ──────command───────> command line ──records
 - [plan/ISSUES.md](plan/ISSUES.md): the agreed work that adds no feature, such as a fix or a refactor.
 - [plan/TODO.md](plan/TODO.md): the questions and ideas nobody has agreed to yet.
 - [specs/ARCHITECTURE.md](specs/ARCHITECTURE.md): the parts and how they connect.
-  - [specs/model.md](specs/model.md): the model.
+  - [specs/operations.md](specs/operations.md): the operations.
   - [specs/grafical-file.md](specs/grafical-file.md): the .grafical file.
   - [specs/placement.md](specs/placement.md): placement.
   - [specs/routing.md](specs/routing.md): routing.

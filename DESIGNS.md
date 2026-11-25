@@ -33,7 +33,7 @@ Every change is a named operation, such as `node --set`, applied to a diagram fi
   - [009. Git as the history](specs/decisions/009-git-as-the-history.md)
   - [105. One command is one write, and running it twice changes nothing](specs/decisions/105-one-command-is-one-write-and-running-it-twice-changes-nothing.md)
   - [141. An object takes the agent's ID and otherwise one the engine makes](specs/decisions/141-an-object-takes-the-agent-s-id-and-otherwise-one-the-engine-makes.md)
-- **How it works:** [The model](specs/model.md)
+- **How it works:** [The operations](specs/operations.md)
 
 ## 2. Places are facts, never coordinates
 
@@ -69,7 +69,7 @@ The engine never adds, drops, merges or reorders what the agent stated, and neve
   - [102. Routing trouble that placement can fix is the agent's](specs/decisions/102-routing-trouble-that-placement-can-fix-is-the-agent-s.md)
 - **How it works:**
   - [Placement](specs/placement.md)
-  - [The model](specs/model.md)
+  - [The operations](specs/operations.md)
 
 ## 4. A change keeps every fact it does not name
 

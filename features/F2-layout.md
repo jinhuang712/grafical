@@ -80,7 +80,7 @@ A node sits in a layer, in an order. A layer only places, and is not drawn unles
   - [2. Places are facts, never coordinates](../DESIGNS.md#2-places-are-facts-never-coordinates)
   - [3. The engine never chooses for the agent](../DESIGNS.md#3-the-engine-never-chooses-for-the-agent)
 - **How it works:**
-  - [The model](../specs/model.md)
+  - [The operations](../specs/operations.md)
   - [Placement: the column grid](../specs/placement.md#the-column-grid)
 - **Why:**
   - [003. Layers unseen, groups as systems](../specs/decisions/003-layers-unseen-groups-as-systems.md)

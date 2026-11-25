@@ -1,6 +1,6 @@
-# The model
+# The operations
 
-The model is two parts of the code: the objects hold the facts of a diagram, and the operations are the only part that changes them. An agent never edits the file: it sends an operation, and the operations turn it into a new diagram, or refuse it and change nothing. A diagram is judged by what its own file says, and only the names and the words of the stylesheets are handed in. The operations can say how two diagrams differ as operations. Neither part computes a position, which is the layout's work, and neither reads a part above it. They live in `src/objects/` and `src/operations/`.
+The operations are the only part of the code that changes a diagram, whose facts the objects hold. An agent never edits the file: it sends an operation, and the operations turn it into a new diagram, or refuse it and change nothing. A diagram is judged by what its own file says, and only the names and the words of the stylesheets are handed in. The operations can say how two diagrams differ as operations. They compute no position, which is the layout's work, and they read no part above them. They live in `src/operations/`, over the objects in `src/objects/`.
 
 ## A write, from operation to file
 
@@ -50,14 +50,14 @@ The new diagram then goes to the layout and the checker. A defect the agent owns
 
 ## The order of a layer
 
-Every order in the file is one the agent stated, so the model never has to guess where a node goes. A node added to a layer, or moved into another layer, needs a place: `first`, `last`, `before` a node or `after` a node. The first node of an empty layer needs none, since it has only one place.
+Every order in the file is one the agent stated, so the operations never have to guess where a node goes. A node added to a layer, or moved into another layer, needs a place: `first`, `last`, `before` a node or `after` a node. The first node of an empty layer needs none, since it has only one place.
 
 - A node with no place in a layer that has nodes is refused as `missing-field`, with the layer and its nodes.
 - Two places at once are refused as `conflicting-position`.
 - A node placed beside itself is refused as `bad-reference`.
 - A node placed beside one in another layer is refused as `not-in-layer`, with the layer and its nodes.
 
-Nothing in the model reorders a layer on its own. Only lanes and columns move nodes in a layer, and only because the agent put the nodes in them.
+No operation reorders a layer on its own. Only lanes and columns move nodes in a layer, and only because the agent put the nodes in them.
 
 ## Copying a group
 
@@ -79,7 +79,7 @@ The copy is refused rather than changed, so that what it makes is always what th
 
 `grafical diff` turns the difference between a git revision of the file and the file on disk into operations, so that a reviewer reads a diagram change in the same words the agent wrote it. It reads the revision with `git show`, and a revision that has no such file counts as an empty one, so the lines start with `diagram --set`. It prints one command line per operation. A shell that runs them in order on the revision's file gives the file on disk, unless a picture in between would draw wrong: that line is refused as any write is, and the owner holds that as expected.
 
-The operations come in an order chosen so that each one leaves a diagram the model accepts, as far as an order can:
+The operations come in an order chosen so that each one leaves a diagram the checks accept, as far as an order can:
 
 ```text
 the diagram's settings, types and styles, and the styles of what stays

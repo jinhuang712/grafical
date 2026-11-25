@@ -53,7 +53,7 @@ Every change to a diagram is one named operation, run as a command. The diagram 
 - **Design:** [1. Operations are the only way a diagram changes](../DESIGNS.md#1-operations-are-the-only-way-a-diagram-changes)
 - **How it works:**
   - [The command line](../specs/ARCHITECTURE.md#the-command-line)
-  - [The model](../specs/model.md)
+  - [The operations](../specs/operations.md)
 - **Why:**
   - [001. Operations over whole-file rewrites](../specs/decisions/001-operations-over-whole-file-rewrites.md)
   - [107. Every noun is changed by `--set`, `--move` and `--remove`](../specs/decisions/107-every-noun-is-changed-by-set-move-and-remove.md)
@@ -98,7 +98,7 @@ The caller names every layer, group, lane, column, wall, node, edge and text, an
   - An ID another sort of object holds is refused as `duplicate-id`.
 
 - **Design:** [1. Operations are the only way a diagram changes](../DESIGNS.md#1-operations-are-the-only-way-a-diagram-changes)
-- **How it works:** [The model](../specs/model.md)
+- **How it works:** [The operations](../specs/operations.md)
 - **Why:** [001. Operations over whole-file rewrites](../specs/decisions/001-operations-over-whole-file-rewrites.md)
 
 **Stories:**
@@ -171,7 +171,7 @@ Several nodes become one, and a node goes with its edges.
 - **Design:**
   - [1. Operations are the only way a diagram changes](../DESIGNS.md#1-operations-are-the-only-way-a-diagram-changes)
   - [3. The engine never chooses for the agent](../DESIGNS.md#3-the-engine-never-chooses-for-the-agent)
-- **How it works:** [The model](../specs/model.md)
+- **How it works:** [The operations](../specs/operations.md)
 - **Why:** [013. Curation stays with the agent](../specs/decisions/013-curation-stays-with-the-agent.md)
 
 **Stories:**
