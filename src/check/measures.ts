@@ -1,7 +1,7 @@
 // What the picture is measured by: the bend limit and the count of crossings. Pure.
 
 import { EPS, type Segment, segmentsOf } from "../core/geometry.ts";
-import type { SceneEdge } from "../scene/index.ts";
+import type { SceneEdge } from "../layout/scene.ts";
 
 /** An edge with more bends is a warning (specs/decisions, "Who chose is punished"). */
 export const MAX_BENDS = 2;

@@ -1,4 +1,4 @@
-import type { Scene, SceneLegendItem } from "../scene/index.ts";
+import type { Scene, SceneLegendItem } from "../layout/scene.ts";
 import { FRAME } from "../style/geometry.ts";
 import { type Paint, strokeLook } from "../style/paint.ts";
 import { dashAttr, num, rectAttrs } from "../style/shapes/draw.ts";

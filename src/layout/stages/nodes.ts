@@ -1,11 +1,11 @@
 import type { Rect } from "../../core/geometry.ts";
 import type { DiagramText } from "../../objects/text.ts";
-import type { PlacedText, SceneNode } from "../../scene/index.ts";
 import { isDot, textTop } from "../../style/shapes/index.ts";
 import { alignedIn, lineHeight, placeLines } from "../base/lines.ts";
 import { lookPart } from "../base/space.ts";
 import { seatText, type TextBox } from "../labels/text.ts";
 import { leftInset, markRects, nodeLines } from "../place/size.ts";
+import type { PlacedText, SceneNode } from "../scene.ts";
 import type { regions } from "./scene.ts";
 
 type Regioned = ReturnType<typeof regions>;

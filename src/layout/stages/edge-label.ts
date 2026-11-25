@@ -1,5 +1,4 @@
 import type { Point, Rect } from "../../core/geometry.ts";
-import type { SceneEdge } from "../../scene/index.ts";
 import { ROUTE, STEP, WALL } from "../../style/geometry.ts";
 import { edgeWidth, hasHead, strokeLook } from "../../style/paint.ts";
 import { alignedIn, placeLine, placeLines } from "../base/lines.ts";
@@ -9,6 +8,7 @@ import { besideRoute } from "../labels/beside.ts";
 import { centred, ontoEdge } from "../labels/edge-label.ts";
 import { numberBadge } from "../labels/note.ts";
 import type { AssembledLabel } from "../route/index.ts";
+import type { SceneEdge } from "../scene.ts";
 import type { nodes } from "./nodes.ts";
 
 export type Noded = ReturnType<typeof nodes>;

@@ -11,9 +11,9 @@ import {
   segmentsOf,
 } from "../core/geometry.ts";
 import { bendsOf } from "../layout/index.ts";
+import type { Scene, SceneEdge } from "../layout/scene.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import { wallAllows } from "../objects/wall.ts";
-import type { Scene, SceneEdge } from "../scene/index.ts";
 import { ROUTE } from "../style/geometry.ts";
 import { edgeStyle } from "../style/paint.ts";
 import type { Found } from "./found.ts";

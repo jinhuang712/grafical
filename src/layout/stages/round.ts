@@ -2,6 +2,7 @@
 // machine"). Pure.
 
 import type { Point, Rect } from "../../core/geometry.ts";
+import { round2 } from "../route/index.ts";
 import type {
   PlacedText,
   Scene,
@@ -14,8 +15,7 @@ import type {
   SceneNote,
   SceneText,
   SceneWall,
-} from "../../scene/index.ts";
-import { round2 } from "../route/index.ts";
+} from "../scene.ts";
 
 /** A point with its coordinates rounded. */
 function roundPoint(p: Point): Point {

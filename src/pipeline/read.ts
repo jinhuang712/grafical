@@ -4,9 +4,9 @@
 import { drawing, warningsOf } from "../check/drawing.ts";
 import type { Counts, Drawing } from "../check/drawn.ts";
 import { layout } from "../layout/index.ts";
+import type { Scene } from "../layout/scene.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import { renderPng, renderSvg } from "../render/index.ts";
-import type { Scene } from "../scene/index.ts";
 import { createMeasurer } from "../text/index.ts";
 import type { Measurer } from "../text/types.ts";
 import { fileErrors, inspect, kindsOf, type Report, writeAtomic } from "./pipeline.ts";

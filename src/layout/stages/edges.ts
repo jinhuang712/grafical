@@ -1,10 +1,10 @@
 import type { Point, Rect } from "../../core/geometry.ts";
-import type { SceneBand, SceneEdge } from "../../scene/index.ts";
 import { ROUTE } from "../../style/geometry.ts";
 import { edgeWidth } from "../../style/paint.ts";
 import { segmentHits } from "../base/rects.ts";
 import { lookOf } from "../base/space.ts";
 import { cutRoute, straightIntoBand } from "../route/ends.ts";
+import type { SceneBand, SceneEdge } from "../scene.ts";
 import {
   type Edge,
   type EdgeWork,

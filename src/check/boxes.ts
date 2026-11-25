@@ -3,7 +3,7 @@
 // them. Pure.
 
 import type { Rect, Segment } from "../core/geometry.ts";
-import type { PlacedText, Scene, SceneBadge, SceneEdge } from "../scene/index.ts";
+import type { PlacedText, Scene, SceneBadge, SceneEdge } from "../layout/scene.ts";
 
 /** A box, with the element it belongs to and what that element is. */
 export interface Owned {

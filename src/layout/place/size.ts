@@ -17,7 +17,6 @@ import {
 } from "../../objects/mark.ts";
 import type { DiagramNode } from "../../objects/node.ts";
 import type { SizeStep } from "../../objects/style.ts";
-import type { SceneMark } from "../../scene/index.ts";
 import { FRAME, MARK, MARK_STEP, markTextSize } from "../../style/geometry.ts";
 import { isDot, lineRoom, nodeBox, shapeOf } from "../../style/shapes/index.ts";
 import { TYPE_RAMP, type TypeRamp, themeOf } from "../../style/themes.ts";
@@ -25,6 +24,7 @@ import type { Line, Measurer } from "../../text/types.ts";
 import { lineHeight } from "../base/lines.ts";
 import { ceil4, ceil8 } from "../base/snap.ts";
 import { markedLook } from "../base/space.ts";
+import type { SceneMark } from "../scene.ts";
 
 /**
  * How wide a mark is (specs/decisions, "Marks of any kind"). A picture is a square. A text sits on a badge that is as

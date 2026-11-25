@@ -4,8 +4,8 @@ import { describe, expect, it } from "vitest";
 import { check } from "../../src/check/index.ts";
 import { defectBlock } from "../../src/cli/problems.ts";
 import type { Defect } from "../../src/core/errors.ts";
+import type { PlacedText, Scene, SceneEdge, SceneGroup } from "../../src/layout/scene.ts";
 import { kindsOf } from "../../src/pipeline/pipeline.ts";
-import type { PlacedText, Scene, SceneEdge, SceneGroup } from "../../src/scene/index.ts";
 import type { Measurer } from "../../src/text/types.ts";
 import { codes, diagramOf, edge, m, node, run, scene, text } from "./check.shared.ts";
 

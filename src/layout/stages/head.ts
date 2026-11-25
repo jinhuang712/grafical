@@ -1,6 +1,5 @@
 import type { Point, Rect } from "../../core/geometry.ts";
 import type { DiagramText } from "../../objects/text.ts";
-import type { PlacedText, SceneLegendItem } from "../../scene/index.ts";
 import { FRAME, TEXT } from "../../style/geometry.ts";
 import type { TypeRamp } from "../../style/themes.ts";
 import type { Line } from "../../text/types.ts";
@@ -16,6 +15,7 @@ import {
 } from "../labels/legend.ts";
 import { measureText } from "../labels/text.ts";
 import { outsideOf } from "../place/across.ts";
+import type { PlacedText, SceneLegendItem } from "../scene.ts";
 import type { across } from "./across.ts";
 
 /** The least half width of a picture, so that one with little in it is still wide enough to read as a picture. */

@@ -7,9 +7,9 @@ import { describe, expect, it } from "vitest";
 import { check } from "../../src/check/index.ts";
 import { countCrossings } from "../../src/check/measures.ts";
 import { layout } from "../../src/layout/index.ts";
+import type { Scene } from "../../src/layout/scene.ts";
 import type { Diagram } from "../../src/objects/index.ts";
 import { readDiagram } from "../../src/pipeline/apply.ts";
-import type { Scene } from "../../src/scene/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { dense } from "../fixtures/diagrams.ts";
 

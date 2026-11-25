@@ -3,14 +3,6 @@ import { segmentCrossesRect, segmentsOf } from "../../core/geometry.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import type { LabelAlign } from "../../objects/label.ts";
 import type { Layer } from "../../objects/layer.ts";
-import type {
-  PlacedText,
-  SceneBand,
-  SceneGroup,
-  SceneHeading,
-  SceneLane,
-  SceneLayer,
-} from "../../scene/index.ts";
 import { BAND, GROUP, LANE } from "../../style/geometry.ts";
 import type { Line } from "../../text/types.ts";
 import { alignedIn, empty, lineHeight, placeLine, placeLines } from "../base/lines.ts";
@@ -20,6 +12,14 @@ import { lookOf, lookPart } from "../base/space.ts";
 import { atSide, outsideOf } from "../place/across.ts";
 import { trackLead } from "../route/gutter-height.ts";
 import { assemble } from "../route/index.ts";
+import type {
+  PlacedText,
+  SceneBand,
+  SceneGroup,
+  SceneHeading,
+  SceneLane,
+  SceneLayer,
+} from "../scene.ts";
 import type { frame } from "./frame.ts";
 
 type Framed = ReturnType<typeof frame>;

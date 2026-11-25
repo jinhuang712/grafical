@@ -20,7 +20,6 @@ const SRC: readonly (readonly string[])[] = [
   ["pipeline"],
   ["render", "check"],
   ["layout"],
-  ["scene"],
   ["style"],
   ["operations"],
   ["objects"],
@@ -39,6 +38,9 @@ const LAYOUT: readonly (readonly string[])[] = [
 
 /** The entry of the package and the entry of the layout read every layer under them, and nothing reads the first. */
 const ENTRIES: readonly string[] = ["src/index.ts", "src/layout/index.ts", "src/layout/stats.ts"];
+
+/** What the layout gives back, the picture with its positions: every folder of the layout reads it, and it reads none of them. */
+const PRODUCT = "src/layout/scene.ts";
 
 const IMPORT = /(?:from|import)\s+"(\.{1,2}\/[^"\n]+)"/g;
 
@@ -69,6 +71,8 @@ function breaks(importer: string, imported: string): boolean {
   if (ENTRIES.includes(importer)) return false;
   const [from, to] = [srcFolder(importer), srcFolder(imported)];
   if (from !== to) return against(SRC, from, to);
+  if (from === "layout" && imported === PRODUCT) return false;
+  if (importer === PRODUCT) return true;
   if (from !== "layout" || ENTRIES.includes(imported)) return ENTRIES.includes(imported);
   return against(LAYOUT, layoutFolder(importer), layoutFolder(imported));
 }
@@ -94,7 +98,7 @@ describe("the layers of src", () => {
   it("names every folder of src and of the layout in an order", () => {
     const files = execFileSync("git", ["ls-files", "src"], { cwd: ROOT, encoding: "utf8" })
       .split("\n")
-      .filter((f) => f.endsWith(".ts") && !ENTRIES.includes(f));
+      .filter((f) => f.endsWith(".ts") && !ENTRIES.includes(f) && f !== PRODUCT);
     const unnamed = files.filter(
       (f) =>
         levelOf(SRC, srcFolder(f)) < 0 ||

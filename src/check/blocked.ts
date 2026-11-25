@@ -4,7 +4,7 @@
 
 import type { Rect } from "../core/geometry.ts";
 import { inset, rectsOverlap, segmentCrossesRect, segmentsOf } from "../core/geometry.ts";
-import type { Scene, SceneEdge } from "../scene/index.ts";
+import type { Scene, SceneEdge } from "../layout/scene.ts";
 import { GROUP, NOTE, WALL } from "../style/geometry.ts";
 import { badgeBox, bordersOf } from "./boxes.ts";
 import type { Found } from "./found.ts";

@@ -1,9 +1,9 @@
 // What the tests of one subject share, split from one long file.
 
+import type { Scene } from "../../src/layout/scene.ts";
 import type { Diagram } from "../../src/objects/index.ts";
 import type { Op } from "../../src/operations/ops.ts";
 import { applyOps } from "../../src/pipeline/apply.ts";
-import type { Scene } from "../../src/scene/index.ts";
 import { createStubMeasurer } from "../../src/text/stub.ts";
 import { catalogSyncGrouped } from "../fixtures/diagrams.ts";
 

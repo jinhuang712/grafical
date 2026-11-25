@@ -9,7 +9,7 @@ import {
   segmentCrossesRect,
   segmentsOf,
 } from "../core/geometry.ts";
-import type { Scene } from "../scene/index.ts";
+import type { Scene } from "../layout/scene.ts";
 import {
   bordersOf,
   crossingTargets,

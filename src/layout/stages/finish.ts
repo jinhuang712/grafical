@@ -1,6 +1,5 @@
 import type { Point, Rect } from "../../core/geometry.ts";
 import { inset, rectInside } from "../../core/geometry.ts";
-import type { Scene, SceneWall } from "../../scene/index.ts";
 import { FRAME, ROUTE, STEP, WALL } from "../../style/geometry.ts";
 import { hasHead, strokeLook } from "../../style/paint.ts";
 import { DEFAULT_THEME } from "../../style/themes.ts";
@@ -9,6 +8,7 @@ import { overlaps, segmentHits } from "../base/rects.ts";
 import { badgeRect, settleBadges } from "../labels/badge.ts";
 import { placeNotes } from "../labels/note.ts";
 import { steerEdges } from "../route/steer.ts";
+import type { Scene, SceneWall } from "../scene.ts";
 import type { edges } from "./edges.ts";
 import { roundScene } from "./round.ts";
 

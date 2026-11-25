@@ -1,10 +1,10 @@
 import type { Rect } from "../../core/geometry.ts";
-import type { PlacedText, SceneLegendItem } from "../../scene/index.ts";
 import { FRAME, TEXT } from "../../style/geometry.ts";
 import { placeLines } from "../base/lines.ts";
 import { ceil4 } from "../base/snap.ts";
 import { footnotesHeight } from "../labels/note.ts";
 import { measureText, seatText, type TextBox } from "../labels/text.ts";
+import type { PlacedText, SceneLegendItem } from "../scene.ts";
 import type { down } from "./down.ts";
 import { seatBeside, seatedParts, seatLegend, subtitleAt, titleLine } from "./head.ts";
 

@@ -2,8 +2,8 @@
 // places beside a node, a group or an edge, and a footnote's number's places on one. Pure.
 
 import type { Point, Rect } from "../../core/geometry.ts";
-import type { SceneGroup } from "../../scene/index.ts";
 import { NOTE } from "../../style/geometry.ts";
+import type { SceneGroup } from "../scene.ts";
 
 /** A straight part of an edge, from one point to the next. */
 export type Seg = [Point, Point];

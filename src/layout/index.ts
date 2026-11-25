@@ -1,6 +1,6 @@
 import type { Point } from "../core/geometry.ts";
-import type { Scene, SceneEdge, SceneNode } from "../scene/index.ts";
 import type { Measurer } from "../text/types.ts";
+import type { Scene, SceneEdge, SceneNode } from "./scene.ts";
 import { routeStats } from "./stats.ts";
 
 export { type LegendEntry, legendEntries } from "./labels/legend.ts";
