@@ -111,6 +111,8 @@ Issues
   - Decision 148 "Objects say what a diagram is, the layout says where things go, and each thing has one home" widens it on 2026-11-20.
     - The flags with their help and the line of `show` come from the declaration, with the regular part of setting and comparing.
   - Since 2026-11-26 a sort's file takes all that comes from its table through one call of `table` in `src/objects/file/attribute.ts`, where it called six helpers.
+  - Since 2026-11-26 the attributes a style holds lie under the sorts in `src/objects/file/style-attributes.ts`.
+    - `OWN_KEYS` there lists which of them each sort holds itself, where each sort's file is to say its own.
   - A survey of 2026-11-20 found that a table holds only the attributes after an object's first ones.
     - Its ID, label, type, sublabel, group and ends are written out in every place.
   - The survey estimated 3,000 to 3,500 of about 10,200 lines in the files of the sorts as plumbing a declaration could give.
@@ -634,6 +636,11 @@ Issues
     - 22 functions of the sorts take the list of their own sort where they took the whole diagram.
     - `test/code/sorts.test.ts` holds the levels, and 28 imports still run against them: 9 read the attributes in the file of a style · 8 read the file of a label · 4 read the whole diagram · 7 read another sort.
     - `pnpm bench diff ef5dc300 --seeds 200` laid out 20 fixtures and 200 fuzz seeds with 0 changed, and `pnpm bench routes` found 0 cases better and 0 worse.
+  - Done on 2026-11-26 at `c8046b37`: the words the sorts share lie under them in `src/objects/file/`.
+    - The attributes a style holds, which an object may hold itself, lie in `style-attributes.ts`, and the file of a style keeps what one style is.
+    - The alignments of a text lie with the other lists of values in `fields.ts`, and the writer of heads with the writers of blocks.
+    - 17 imports still run against the levels: 6 read how a label is read and built · 4 read the whole diagram · 3 are the types reading the built-in types of each sort · 4 are a layer that holds its nodes and a node that holds its marks.
+    - `pnpm bench diff 551c3446 --seeds 200` laid out 20 fixtures and 200 fuzz seeds with 0 changed, and `pnpm bench routes` found 0 cases better and 0 worse.
   - Done on 2026-11-26 at `476dbdf2`: `src/objects/ends.ts` is split by what each thing is.
     - What a name stands for lies in `members.ts`, a layer drawn as a bar in `layer.ts`, and how the two ends of an edge face each other in `meeting.ts`.
   - Done on 2026-11-26 at `b504ea48`: `wallAllows` links a wall and an edge, so it lies in `src/operations/checks/walls.ts`.
