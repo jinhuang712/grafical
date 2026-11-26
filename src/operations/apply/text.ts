@@ -2,7 +2,7 @@ import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import type { EdgeSide } from "../../objects/file/fields.ts";
 import { closest } from "../../objects/file/suggest.ts";
-import { members } from "../../objects/layer.ts";
+import { dropMember, membersIn, orderMembers } from "../../objects/places.ts";
 import type { DiagramText } from "../../objects/text.ts";
 import type { OpOf } from "../ops.ts";
 import { unknownLayer } from "./find.ts";
@@ -92,11 +92,11 @@ function toCell(d: Diagram, x: DiagramText, p: TextAt, i: number): OpError[] {
   const layer = d.layers.find((l) => l.id === layerId);
   if (layer === undefined) return [unknownLayer(d, layerId, i, "layer")];
   const stays = x.layer === layerId && !placed(p);
-  const rest = members(layer)
+  const rest = membersIn(d, layer)
     .filter((id) => id !== x.id)
     .map((id) => ({ id }));
   const slot: Slot = stays
-    ? { at: members(layer).indexOf(x.id) }
+    ? { at: membersIn(d, layer).indexOf(x.id) }
     : resolveSlot(d, { list: rest, layer: layer.id, pos: p, self: x.id, noun: "text" }, i);
   if ("error" in slot) return [slot.error];
   leaveCell(d, x);
@@ -106,7 +106,7 @@ function toCell(d: Diagram, x: DiagramText, p: TextAt, i: number): OpError[] {
   x.layer = layerId;
   const ids = rest.map((r) => r.id);
   ids.splice(slot.at, 0, x.id);
-  layer.order = ids;
+  orderMembers(d, layer, ids);
   return [];
 }
 
@@ -126,7 +126,7 @@ function toSide(d: Diagram, x: DiagramText, p: TextAt, i: number): OpError[] {
 function leaveCell(d: Diagram, x: DiagramText) {
   if (x.layer === undefined) return;
   const layer = d.layers.find((l) => l.id === x.layer);
-  if (layer?.order !== undefined) layer.order = layer.order.filter((id) => id !== x.id);
+  if (layer !== undefined) dropMember(d, layer, x.id);
   delete x.layer;
 }
 

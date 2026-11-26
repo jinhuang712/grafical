@@ -7,7 +7,7 @@ import type { Edge } from "../../objects/edge.ts";
 import { closest } from "../../objects/file/suggest.ts";
 import { groupChain } from "../../objects/group.ts";
 import { endNodes, sideNodes } from "../../objects/members.ts";
-import { everyNode } from "../../objects/places.ts";
+import { everyNode, nodesIn } from "../../objects/places.ts";
 import { wallRun, wallSplit } from "../../objects/runs.ts";
 import type { Wall } from "../../objects/wall.ts";
 
@@ -126,7 +126,9 @@ function crossings(d: Diagram, w: Wall, a: string[], b: string[], index: number)
 function sharedLayer(d: Diagram, a: string[], b: string[]): { layer?: string; nodes: string[] } {
   if (a.length === 0 || b.length === 0) return { nodes: [] };
   for (const l of d.layers) {
-    const here = l.nodes.filter((n) => a.includes(n.id) || b.includes(n.id)).map((n) => n.id);
+    const here = nodesIn(d, l)
+      .filter((n) => a.includes(n.id) || b.includes(n.id))
+      .map((n) => n.id);
     if (here.some((n) => a.includes(n)) && here.some((n) => b.includes(n))) {
       return { layer: l.id, nodes: here };
     }

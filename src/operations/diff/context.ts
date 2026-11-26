@@ -4,6 +4,7 @@ import type { Group } from "../../objects/group.ts";
 import type { Lane } from "../../objects/lane.ts";
 import { legendOf } from "../../objects/legend.ts";
 import type { DiagramNode } from "../../objects/node.ts";
+import { steppedNodes } from "../../objects/places.ts";
 import type { DiagramText } from "../../objects/text.ts";
 import type { Op } from "../ops.ts";
 import { entry } from "./legend.ts";
@@ -46,7 +47,7 @@ export interface Ctx {
   keptTexts: Set<string>;
   parked: Set<string>;
   bSteps: string[];
-  aSteps: DiagramNode[];
+  aSteps: readonly DiagramNode[];
   keptSteps: Set<string>;
   cleared: Set<string>;
   movesLayer: (id: string) => boolean;
@@ -177,8 +178,8 @@ function keptEdgesOf(s: EdgeSides): Set<string> {
  */
 function stepsOf(s: EdgeSides): Pick<Ctx, "bSteps" | "aSteps" | "keptSteps"> {
   const { b, a, bN, aN } = s;
-  const bSteps = (b.nodes ?? []).map((n) => n.id);
-  const aSteps = a.nodes ?? [];
+  const bSteps = steppedNodes(b).map((n) => n.id);
+  const aSteps = steppedNodes(a);
   const keptSteps = keptStart(
     bSteps.filter((id) => {
       const was = bN.get(id)?.node;

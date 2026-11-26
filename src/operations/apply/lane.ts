@@ -5,9 +5,10 @@ import type { Lane, LaneRun } from "../../objects/lane.ts";
 import type { Layer } from "../../objects/layer.ts";
 import { inGroup } from "../../objects/members.ts";
 import type { DiagramNode } from "../../objects/node.ts";
+import { type Found, findNode, nodesIn } from "../../objects/places.ts";
 import { laneRun } from "../../objects/runs.ts";
 import type { OpOf } from "../ops.ts";
-import { type Found, findNode, nodeIds } from "./find.ts";
+import { nodeIds } from "./find.ts";
 import { follow } from "./like.ts";
 import { blockAt, onePlace } from "./place.ts";
 import {
@@ -70,7 +71,7 @@ function addTarget(d: Diagram, t: Targets, id: string, at: Named): OpError[] {
     return [];
   }
   const layer = d.layers.find((l) => l.id === id);
-  if (layer !== undefined) return layerTarget(t, layer, at);
+  if (layer !== undefined) return layerTarget(d, t, layer, at);
   const node = findNode(d, id);
   if (node !== undefined) return nodeTarget(t, node, at);
   const groupIds = (d.groups ?? []).map((g) => g.id);
@@ -88,7 +89,7 @@ function addTarget(d: Diagram, t: Targets, id: string, at: Named): OpError[] {
 /** A group stands for the layers it spans, or for its nodes. */
 function groupTargets(d: Diagram, t: Targets, id: string) {
   for (const l of d.layers) {
-    const mine = l.nodes.filter((n) => inGroup(d, n, id));
+    const mine = nodesIn(d, l).filter((n) => inGroup(d, n, id));
     if (mine.length === 0) continue;
     if (t.run === "layers") t.layers.push(l);
     else t.nodes.push(...mine);
@@ -96,7 +97,7 @@ function groupTargets(d: Diagram, t: Targets, id: string) {
 }
 
 /** A layer is a member while lanes run as layers. */
-function layerTarget(t: Targets, layer: Layer, at: Named): OpError[] {
+function layerTarget(d: Diagram, t: Targets, layer: Layer, at: Named): OpError[] {
   if (t.run === "layers") {
     t.layers.push(layer);
     return [];
@@ -107,7 +108,7 @@ function layerTarget(t: Targets, layer: Layer, at: Named): OpError[] {
       index: at.i,
       field: at.field,
       found: layer.id,
-      facts: { is: "layer", run: "columns", nodes: layer.nodes.map((n) => n.id) },
+      facts: { is: "layer", run: "columns", nodes: nodesIn(d, layer).map((n) => n.id) },
     },
   ];
 }
@@ -173,7 +174,7 @@ export function removeLane(s: State, id: string, i: number): OpError[] {
   touch(s, lane.id);
   for (const l of d.layers) {
     if (l.lane === lane.id) setLane(s, { layers: [l], nodes: [] }, undefined);
-    setLane(s, { layers: [], nodes: l.nodes.filter((n) => n.lane === lane.id) }, undefined);
+    setLane(s, { layers: [], nodes: nodesIn(d, l).filter((n) => n.lane === lane.id) }, undefined);
   }
   // The edges that end at the lane go with it, as a group's do (specs/decisions, "Edges that end at containers").
   const gone = d.edges.filter((e) => e.from === lane.id || e.to === lane.id);

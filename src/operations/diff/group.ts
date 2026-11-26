@@ -1,5 +1,6 @@
 import { RESET } from "../../objects/file/words.ts";
 import type { Group } from "../../objects/group.ts";
+import { nodesIn } from "../../objects/places.ts";
 import type { Op } from "../ops.ts";
 import type { Ctx } from "./context.ts";
 import type { Members } from "./members.ts";
@@ -56,7 +57,11 @@ export function groupsLeave(cx: Ctx): void {
       )
       .map(([id]) => id),
   );
-  const rows = b.layers.map((l) => l.nodes.map((n) => n.id).filter((id) => aN.has(id)));
+  const rows = b.layers.map((l) =>
+    nodesIn(b, l)
+      .map((n) => n.id)
+      .filter((id) => aN.has(id)),
+  );
   for (let changed = true; changed; ) {
     changed = false;
     for (const ids of rows) {

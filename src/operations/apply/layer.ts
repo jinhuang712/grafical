@@ -1,11 +1,20 @@
 import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import { RESET } from "../../objects/file/words.ts";
-import { type Layer, type LayerLook, members } from "../../objects/layer.ts";
+import type { Layer, LayerLook } from "../../objects/layer.ts";
 import type { DiagramNode } from "../../objects/node.ts";
+import {
+  emptyLayer,
+  findNode,
+  membersIn,
+  nodesIn,
+  orderIn,
+  orderMembers,
+  orderNodes,
+} from "../../objects/places.ts";
 import { cellTexts } from "../../objects/text.ts";
 import type { OpOf } from "../ops.ts";
-import { findNode, unknownLayer, unknownNode } from "./find.ts";
+import { unknownLayer, unknownNode } from "./find.ts";
 import { laneOf } from "./lane.ts";
 import { conflicting, givenPlaces, type Place, placed, placeOf } from "./place.ts";
 import {
@@ -96,7 +105,7 @@ function addLayer(
   const at = newLayerAt(d, n.place, i);
   if (typeof at !== "number") errors.push(at);
   if (typeof at !== "number" || errors.length > 0) return errors;
-  const layer: Layer = { id, ...(label === undefined ? {} : { label }), nodes: [] };
+  const layer = emptyLayer(id, label);
   // A layer added inside a layer lane's span joins the lane, so that the lane stays whole.
   const above = d.layers[at - 1]?.lane;
   if (above !== undefined && above === d.layers[at]?.lane) layer.lane = above;
@@ -166,7 +175,8 @@ export function removeLayer(s: State, id: string, i: number): OpError[] {
   if (layer === undefined) return [unknownLayer(d, id, i, "id")];
   // A text that sits in the layer holds it as a node does (specs/decisions, "A text is the picture's own words, and a note is words about one object").
   const texts = cellTexts(d.texts, id).map((x) => x.id);
-  if (layer.nodes.length + texts.length > 0) {
+  const nodes = nodesIn(d, layer);
+  if (nodes.length + texts.length > 0) {
     return [
       {
         code: "layer-not-empty",
@@ -174,9 +184,9 @@ export function removeLayer(s: State, id: string, i: number): OpError[] {
         field: "id",
         found: id,
         facts: {
-          count: layer.nodes.length + texts.length,
+          count: nodes.length + texts.length,
           max: 0,
-          nodes: layer.nodes.map((n) => n.id),
+          nodes: nodes.map((n) => n.id),
           ...(texts.length === 0 ? {} : { texts }),
         },
       },
@@ -204,18 +214,23 @@ export function splitLayer(s: State, op: OpOf<"layer.split">, i: number): OpErro
   const at = splitAt(d, layer, op, i);
   if (typeof at !== "number") return [at];
   // The texts that stood among the moved nodes go with them.
-  const ids = members(layer);
-  const tail = ids.slice(ids.indexOf((layer.nodes[at] as DiagramNode).id));
-  const moved = layer.nodes.splice(at);
-  const into: Layer = {
-    id: op.into,
-    ...(op.label === undefined ? {} : { label: op.label }),
-    nodes: moved,
-  };
-  carryTexts(s, layer, into, tail);
-  if (layer.order !== undefined) layer.order = ids.filter((id) => !tail.includes(id));
-  if (layer.lane !== undefined) into.lane = layer.lane;
+  const ids = membersIn(d, layer);
+  const nodes = nodesIn(d, layer);
+  const tail = ids.slice(ids.indexOf((nodes[at] as DiagramNode).id));
+  const moved = nodes.slice(at);
+  orderNodes(d, layer, nodes.slice(0, at));
+  const into = emptyLayer(op.into, op.label);
   d.layers.splice(k + 1, 0, into);
+  orderNodes(d, into, moved);
+  carryTexts(s, layer, into, tail);
+  if (orderIn(d, layer) !== undefined) {
+    orderMembers(
+      d,
+      layer,
+      ids.filter((id) => !tail.includes(id)),
+    );
+  }
+  if (layer.lane !== undefined) into.lane = layer.lane;
   touch(s, op.into, ...moved.map((n) => n.id));
   return [];
 }
@@ -225,7 +240,7 @@ function carryTexts(s: State, layer: Layer, into: Layer, tail: string[]): void {
   for (const x of s.d.texts ?? []) {
     if (x.layer !== layer.id || !tail.includes(x.id)) continue;
     x.layer = into.id;
-    into.order = tail;
+    orderMembers(s.d, into, tail);
     touch(s, x.id);
   }
 }
@@ -235,7 +250,7 @@ function carryTexts(s: State, layer: Layer, into: Layer, tail: string[]): void {
  * of the layer other than its first.
  */
 function splitAt(d: Diagram, layer: Layer, op: OpOf<"layer.split">, i: number): number | OpError {
-  const nodes = layer.nodes.map((n) => n.id);
+  const nodes = nodesIn(d, layer).map((n) => n.id);
   if (nodes.length < SPLIT_MIN) {
     return {
       code: "layer-too-small",

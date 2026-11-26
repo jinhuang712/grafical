@@ -3,7 +3,7 @@
 
 import type { Facts } from "../../core/errors.ts";
 import type { Diagram } from "../diagram.ts";
-import { placeOf } from "../places.ts";
+import { findNode } from "../places.ts";
 
 import type { AlignmentCode, AlignmentProblem } from "./align.ts";
 import { type GridNodes, groupsAround, idOf, inGroup, layerIdOf } from "./nodes.ts";
@@ -66,7 +66,7 @@ export function stepProblem(d: Diagram, nodes: GridNodes, s: number, block: numb
 
 /** The first two nodes whose columns cannot keep their order. */
 export function columnOrderProblem(d: Diagram, clash: [string, string]): GroupProblem {
-  const column = placeOf(d, clash[0])?.node.column ?? "";
+  const column = findNode(d, clash[0])?.node.column ?? "";
   return { code: "column-order", group: column, found: clash[0], facts: { nodes: clash } };
 }
 

@@ -1,6 +1,7 @@
 import type { Diagram } from "../../objects/diagram.ts";
 import type { Layer } from "../../objects/layer.ts";
 import { syncOrders } from "../../objects/order.ts";
+import { membersIn, nodesIn, orderMembers } from "../../objects/places.ts";
 import type { DiagramText } from "../../objects/text.ts";
 import type { Op } from "../ops.ts";
 import type { Ctx } from "./context.ts";
@@ -51,7 +52,8 @@ function textsPlaced(s: TextSides): Op[] {
   return ops;
 }
 /** The ids of a layer's members in order across, nodes and texts both. */
-const membersAcross = (l: Layer | undefined) => l?.order ?? l?.nodes.map((n) => n.id) ?? [];
+const membersAcross = (d: Diagram, l: Layer | undefined) =>
+  l === undefined ? [] : membersIn(d, l);
 /** What the layer holds by now: the order it had, its nodes as they are, the texts that stayed in it, and the new ones last. */
 function cellNow(
   s: TextSides,
@@ -63,29 +65,23 @@ function cellNow(
   const stayed = cell.filter(
     (t) => kept.has(t.id) && bById.get(t.id)?.layer === l.id && !parked.has(t.id),
   );
-  const there: Diagram = {
-    ...a,
-    layers: [
-      {
-        ...l,
-        order: had.filter(
-          (id) => stayed.some((t) => t.id === id) || l.nodes.some((n) => n.id === id),
-        ),
-      },
-    ],
-    texts: stayed,
-  };
+  const copy: Layer = { ...l };
+  const there: Diagram = { ...a, layers: [copy], texts: stayed };
+  const nodes = nodesIn(a, l);
+  orderMembers(
+    there,
+    copy,
+    had.filter((id) => stayed.some((t) => t.id === id) || nodes.some((n) => n.id === id)),
+  );
   syncOrders(there);
-  const sim = [
-    ...((there.layers[0] as (typeof there.layers)[number]).order ?? l.nodes.map((n) => n.id)),
-  ];
+  const sim = [...membersIn(there, copy)];
   for (const t of cell) if (!sim.includes(t.id) && !kept.has(t.id)) sim.push(t.id);
   return sim;
 }
 /** The moves that put each text of a layer's cell after the member before it, where it stands wrong. */
-function cellMoves(l: Layer, cell: readonly DiagramText[], sim: string[]): Op[] {
+function cellMoves(a: Diagram, l: Layer, cell: readonly DiagramText[], sim: string[]): Op[] {
   const ops: Op[] = [];
-  const order = membersAcross(l);
+  const order = membersAcross(a, l);
   order.forEach((id, k) => {
     if (!cell.some((t) => t.id === id) || sim[k] === id) return;
     const prev = order[k - 1];
@@ -104,11 +100,14 @@ function cellMoves(l: Layer, cell: readonly DiagramText[], sim: string[]): Op[] 
 /** The moves of the texts of one layer, when its members or their order changed. */
 function cellOps(s: TextSides, l: Layer): Op[] {
   const cell = (s.a.texts ?? []).filter((t) => t.layer === l.id);
-  const had = membersAcross(s.b.layers.find((x) => x.id === l.id));
+  const had = membersAcross(
+    s.b,
+    s.b.layers.find((x) => x.id === l.id),
+  );
   if (cell.length === 0) return [];
-  const sameOrder = membersAcross(l).join("\u0000") === had.join("\u0000");
+  const sameOrder = membersAcross(s.a, l).join("\u0000") === had.join("\u0000");
   if (sameOrder && cell.every((t) => s.kept.has(t.id))) return [];
-  return cellMoves(l, cell, cellNow(s, l, cell, had));
+  return cellMoves(s.a, l, cell, cellNow(s, l, cell, had));
 }
 /**
  * The commands that give every text its words, its looks and its place once the layers and nodes are in theirs: the

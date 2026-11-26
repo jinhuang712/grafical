@@ -12,10 +12,10 @@ import {
 import type { Layer } from "../../objects/layer.ts";
 import { inGroup } from "../../objects/members.ts";
 import type { DiagramNode } from "../../objects/node.ts";
-import { everyNode } from "../../objects/places.ts";
+import { everyNode, findNode, nodesIn, orderNodes } from "../../objects/places.ts";
 import { baseKind } from "../../objects/type.ts";
 import type { OpOf } from "../ops.ts";
-import { findNode, missingNodes, unknownGroup, unknownType } from "./find.ts";
+import { missingNodes, unknownGroup, unknownType } from "./find.ts";
 import { follow } from "./like.ts";
 import { blockAt, onePlace } from "./place.ts";
 import {
@@ -310,7 +310,7 @@ function unknownMoved(d: Diagram, op: OpOf<"group.move">, i: number): OpError | 
 function wrongBeside(d: Diagram, op: OpOf<"group.move">, i: number): OpError | undefined {
   const ref = op.before ?? op.after;
   const field = op.before !== undefined ? "before" : "after";
-  const spans = (id: string) => (l: Layer) => l.nodes.some((n) => inGroup(d, n, id));
+  const spans = (id: string) => (l: Layer) => nodesIn(d, l).some((n) => inGroup(d, n, id));
   for (const [k, id] of op.ids.entries()) {
     const held = op.ids.find(
       (x, m) => m !== k && (x === id || groupChain(d.groups, id).includes(x)),
@@ -336,12 +336,13 @@ function placeBlocks(s: State, op: OpOf<"group.move">, around: string | undefine
   const scope = (n: DiagramNode) => around === undefined || inGroup(d, n, around);
   const anchor = ref === undefined ? undefined : (n: DiagramNode) => inGroup(d, n, ref);
   for (const l of d.layers) {
-    const block = op.ids.flatMap((id) => l.nodes.filter((n) => inGroup(d, n, id)));
+    const nodes = nodesIn(d, l);
+    const block = op.ids.flatMap((id) => nodes.filter((n) => inGroup(d, n, id)));
     if (block.length === 0) continue;
-    const rest = l.nodes.filter((n) => !block.includes(n));
-    const at = blockAt(l.nodes, block, rest, op, { anchor, scope });
+    const rest = nodes.filter((n) => !block.includes(n));
+    const at = blockAt(nodes, block, rest, op, { anchor, scope });
     const next = [...rest.slice(0, at), ...block, ...rest.slice(at)];
-    if (next.some((n, k) => n !== l.nodes[k])) touch(s, ...block.map((n) => n.id));
-    l.nodes = next;
+    if (next.some((n, k) => n !== nodes[k])) touch(s, ...block.map((n) => n.id));
+    orderNodes(d, l, next);
   }
 }

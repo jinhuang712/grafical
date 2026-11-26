@@ -4,8 +4,9 @@ import type { Edge } from "../../objects/edge.ts";
 import type { EdgeSide, LabelAlign } from "../../objects/file/fields.ts";
 import { RESET } from "../../objects/file/words.ts";
 import type { Group } from "../../objects/group.ts";
+import { findNode } from "../../objects/places.ts";
 import type { OpOf } from "../ops.ts";
-import { findNode, unknownEdge } from "./find.ts";
+import { unknownEdge } from "./find.ts";
 import { badValue, firstRefusal, type Run, type State, touch } from "./shared.ts";
 import { isStyleErrors, markStyles, namesOwn, ownOf } from "./style.ts";
 

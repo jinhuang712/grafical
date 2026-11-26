@@ -5,6 +5,7 @@ import { placeSteps } from "../objects/cells/place-steps.ts";
 import { build, type Diagram, diagramSchema, FORMAT_VERSION } from "../objects/diagram.ts";
 import { parseGrafical } from "../objects/io.ts";
 import { badFileChoice, issuesToErrors } from "../objects/issues.ts";
+import { everyNode, nodesIn, steppedNodes } from "../objects/places.ts";
 import { nodeTypes } from "../theme/paint.ts";
 import type { Themes } from "../theme/themes.ts";
 import { checkAligns } from "./checks/aligns.ts";
@@ -31,7 +32,9 @@ export function checkIntegrity(d: Diagram, themes: Themes, index = 0): OpError[]
   // Rules that depend on layers see each node placed by steps in its layer, in the order the column grid gives it
   // there (specs/decisions, "Steps from another node").
   const placed = placeSteps(d).d;
-  const layerOf = new Map(placed.layers.flatMap((l) => l.nodes.map((n) => [n.id, l.id] as const)));
+  const layerOf = new Map(
+    placed.layers.flatMap((l) => nodesIn(placed, l).map((n) => [n.id, l.id] as const)),
+  );
   const paint = themes.of(d.stylesheet).paint;
   return [
     ...duplicateIds(d, index),
@@ -62,9 +65,9 @@ function everyId(d: Diagram): [id: string, where: string, is: string][] {
   return [
     ...d.layers.flatMap((l, li): [string, string, string][] => [
       [l.id, `layers[${li}].id`, "layer"],
-      ...named(l.nodes, `layers[${li}].nodes`, "node"),
+      ...named(nodesIn(d, l), `layers[${li}].nodes`, "node"),
     ]),
-    ...named(d.nodes, "nodes", "node"),
+    ...named(steppedNodes(d), "nodes", "node"),
     ...named(d.groups, "groups", "group"),
     ...named(d.lanes, "lanes", "lane"),
     ...named(d.columns, "columns", "column"),
@@ -88,10 +91,7 @@ function duplicateIds(d: Diagram, index: number): OpError[] {
 }
 
 /** The ids of the nodes in the layers, then of those placed by steps. */
-const everyNodeId = (d: Diagram): string[] => [
-  ...d.layers.flatMap((l) => l.nodes.map((n) => n.id)),
-  ...(d.nodes ?? []).map((n) => n.id),
-];
+const everyNodeId = (d: Diagram): string[] => everyNode(d).map((n) => n.id);
 
 /** Validates a parsed file, handed the themes the pipeline read. Returns the diagram, or every error found. */
 export function validateDiagram(raw: unknown, themes: Themes): Diagram | OpError[] {

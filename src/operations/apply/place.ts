@@ -1,6 +1,7 @@
 import type { Facts, OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
-import { findNode, unknownNode } from "./find.ts";
+import { findNode } from "../../objects/places.ts";
+import { unknownNode } from "./find.ts";
 import { missingField } from "./shared.ts";
 
 /** A place among an object's kind: first, last, or before or after one of them. */

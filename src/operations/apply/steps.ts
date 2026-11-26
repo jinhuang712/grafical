@@ -4,7 +4,8 @@
 import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import { type DiagramNode, STEP_KEYS, stepChain } from "../../objects/node.ts";
-import { findNode, unknownNode } from "./find.ts";
+import { findNode, steppedNodes } from "../../objects/places.ts";
+import { unknownNode } from "./find.ts";
 import { conflicting, type Place } from "./place.ts";
 import { missingField } from "./shared.ts";
 
@@ -66,7 +67,7 @@ function fromErrors(d: Diagram, st: Stepping, i: number): OpError[] {
   const from = st.from;
   if (from === undefined) return [missingField("from", i)];
   if (!findNode(d, from)) return [unknownNode(d, from, i, "from")];
-  const chain = [from, ...stepChain(d.nodes, from)];
+  const chain = [from, ...stepChain(steppedNodes(d), from)];
   const k = chain.indexOf(st.id);
   if (k < 0) return [];
   return [

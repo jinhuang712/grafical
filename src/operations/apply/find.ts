@@ -7,33 +7,10 @@ import { EDGE_KINDS } from "../../objects/edge.ts";
 import { closest } from "../../objects/file/suggest.ts";
 import { GROUP_KINDS } from "../../objects/group.ts";
 import { likelyType } from "../../objects/issues.ts";
-import type { Layer } from "../../objects/layer.ts";
-import type { DiagramNode } from "../../objects/node.ts";
-import { everyNode } from "../../objects/places.ts";
+import { everyNode, findNode } from "../../objects/places.ts";
 import { baseKind } from "../../objects/type.ts";
 import type { Paint } from "../../theme/paint.ts";
 import type { Themes } from "../../theme/themes.ts";
-
-/** Where a node is: its layer, or none for a node placed by steps (specs/decisions, "Steps from another node"), and the list that holds it. */
-export interface Found {
-  layer?: Layer;
-  list: DiagramNode[];
-  index: number;
-  node: DiagramNode;
-}
-
-/** Where the node `id` is, or nothing when the diagram has no such node. */
-export function findNode(d: Diagram, id: string): Found | undefined {
-  for (const layer of d.layers) {
-    const index = layer.nodes.findIndex((n) => n.id === id);
-    const node = layer.nodes[index];
-    if (node) return { layer, list: layer.nodes, index, node };
-  }
-  const list = d.nodes ?? [];
-  const index = list.findIndex((n) => n.id === id);
-  const node = list[index];
-  return node ? { list, index, node } : undefined;
-}
 
 /** The ids of every node, in a layer or placed by steps. */
 export function nodeIds(d: Diagram): string[] {

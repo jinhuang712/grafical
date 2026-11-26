@@ -5,6 +5,7 @@ import type { OpError } from "../../core/errors.ts";
 import { barLayers } from "../../objects/bars.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import { closest } from "../../objects/file/suggest.ts";
+import { nodesIn, orderIn } from "../../objects/places.ts";
 import type { DiagramText } from "../../objects/text.ts";
 
 /**
@@ -92,9 +93,10 @@ function orderErrors(
   index: number,
 ): OpError[] {
   const cell = (d.texts ?? []).filter((x) => x.layer === l.id).map((x) => x.id);
-  if (l.order === undefined && cell.length === 0) return [];
-  const nodes = l.nodes.map((n) => n.id);
-  const order = l.order ?? [];
+  const kept = orderIn(d, l);
+  if (kept === undefined && cell.length === 0) return [];
+  const nodes = nodesIn(d, l).map((n) => n.id);
+  const order = kept ?? [];
   const wholly =
     order.length === nodes.length + cell.length &&
     [...nodes, ...cell].every((id) => order.includes(id)) &&

@@ -3,6 +3,7 @@
 import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import { closest } from "../../objects/file/suggest.ts";
+import { nodesIn } from "../../objects/places.ts";
 
 /** A node's `align` names a node that exists, in a layer other than its own. */
 export function checkAligns(
@@ -13,7 +14,7 @@ export function checkAligns(
 ): OpError[] {
   const errors: OpError[] = [];
   d.layers.forEach((l, li) => {
-    l.nodes.forEach((n, ni) => {
+    nodesIn(d, l).forEach((n, ni) => {
       if (n.align === undefined) return;
       const field = `layers[${li}].nodes[${ni}].align`;
       const other = layerOf.get(n.align);

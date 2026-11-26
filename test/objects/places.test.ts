@@ -2,14 +2,15 @@ import { describe, expect, it } from "vitest";
 import type { Diagram } from "../../src/objects/diagram.ts";
 import type { DiagramNode } from "../../src/objects/node.ts";
 import {
+  dropMember,
   emptyLayer,
   everyNode,
+  findNode,
   membersIn,
   nodesIn,
   orderIn,
   orderMembers,
   orderNodes,
-  placeOf,
   putNode,
   putStepped,
   steppedNodes,
@@ -63,10 +64,10 @@ describe("the questions of where a node is", () => {
 
   it("finds a node's layer, none for a node placed by steps, and nothing for an unknown id", () => {
     const d = sample();
-    expect(placeOf(d, "e")?.layer?.id).toBe("bot");
-    expect(placeOf(d, "e")?.node.label).toBe("E");
-    expect(placeOf(d, "t")).toEqual({ node: node("t", { from: "s", down: 1 }) });
-    expect(placeOf(d, "zz")).toBeUndefined();
+    expect(findNode(d, "e")?.layer?.id).toBe("bot");
+    expect(findNode(d, "e")?.node.label).toBe("E");
+    expect(findNode(d, "t")).toEqual({ node: node("t", { from: "s", down: 1 }) });
+    expect(findNode(d, "zz")).toBeUndefined();
   });
 
   it("gives the members across: the order while a text sits in the layer, else its nodes", () => {
@@ -100,14 +101,23 @@ describe("the changes of where a node is", () => {
     expect(ids(steppedNodes(d))).toEqual(["u", "v"]);
   });
 
-  it("takes a node out of its layer and the layer's order, and says where it was", () => {
+  it("takes a node out of its layer, leaves the layer's order, and says where it was", () => {
     const d = sample();
     const was = takeNode(d, "d");
     expect(was?.layer?.id).toBe("bot");
     expect(was?.node.id).toBe("d");
     expect(ids(nodesIn(d, layer(d, "bot")))).toEqual(["e"]);
-    expect(orderIn(d, layer(d, "bot"))).toEqual(["note", "e"]);
+    expect(orderIn(d, layer(d, "bot"))).toEqual(["d", "note", "e"]);
     expect(takeNode(d, "zz")).toBeUndefined();
+  });
+
+  it("takes an id out of a layer's order, and does nothing where the layer keeps none", () => {
+    const d = sample();
+    dropMember(d, layer(d, "bot"), "d");
+    dropMember(d, layer(d, "top"), "a");
+    expect(orderIn(d, layer(d, "bot"))).toEqual(["note", "e"]);
+    expect(orderIn(d, layer(d, "top"))).toBeUndefined();
+    expect(ids(nodesIn(d, layer(d, "bot")))).toEqual(["d", "e"]);
   });
 
   it("takes a node placed by steps out of their list, which goes once it is empty", () => {

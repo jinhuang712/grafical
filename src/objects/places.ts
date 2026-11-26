@@ -11,7 +11,7 @@ import type { DiagramNode } from "./node.ts";
 import { cellTexts } from "./text.ts";
 
 /** Where a node is: its layer, or none for a node placed by steps (specs/decisions, "Steps from another node"). */
-export interface Place {
+export interface Found {
   layer?: Layer;
   node: DiagramNode;
 }
@@ -41,7 +41,7 @@ export function steppedNodes(d: Diagram): readonly DiagramNode[] {
 }
 
 /** Where the node `id` is, or nothing when the diagram has no such node. */
-export function placeOf(d: Diagram, id: string): Place | undefined {
+export function findNode(d: Diagram, id: string): Found | undefined {
   for (const layer of d.layers) {
     const node = layer.nodes.find((n) => n.id === id);
     if (node) return { layer, node };
@@ -84,17 +84,14 @@ export function putStepped(d: Diagram, node: DiagramNode): void {
 }
 
 /**
- * Takes the node `id` out of its place: out of its layer and the layer's order, or out of the nodes placed by steps,
- * whose list goes when it empties. Returns where it was, or nothing when the diagram has no such node.
+ * Takes the node `id` out of its place: out of its layer, or out of the nodes placed by steps, whose list goes when it
+ * empties. A layer's order across keeps the id until syncOrders mends it, or dropMember takes it out. Returns where
+ * the node was, or nothing when the diagram has no such node.
  */
-export function takeNode(d: Diagram, id: string): Place | undefined {
-  const at = placeOf(d, id);
+export function takeNode(d: Diagram, id: string): Found | undefined {
+  const at = findNode(d, id);
   if (at === undefined) return undefined;
-  const { layer } = at;
-  if (layer !== undefined && layer.order !== undefined) {
-    layer.order = layer.order.filter((x) => x !== id);
-  }
-  const list = layer === undefined ? (d.nodes ?? []) : layer.nodes;
+  const list = at.layer === undefined ? (d.nodes ?? []) : at.layer.nodes;
   list.splice(list.indexOf(at.node), 1);
   if (d.nodes !== undefined && d.nodes.length === 0) delete d.nodes;
   return at;
@@ -109,6 +106,11 @@ export function orderNodes(_d: Diagram, layer: Layer, nodes: readonly DiagramNod
 export function orderMembers(_d: Diagram, layer: Layer, ids: readonly string[] | undefined): void {
   if (ids === undefined) delete layer.order;
   else layer.order = [...ids];
+}
+
+/** Takes an id out of a layer's order across, when the layer keeps one. */
+export function dropMember(_d: Diagram, layer: Layer, id: string): void {
+  if (layer.order !== undefined) layer.order = layer.order.filter((x) => x !== id);
 }
 
 // --- The derived diagrams ---

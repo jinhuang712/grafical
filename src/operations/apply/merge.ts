@@ -4,9 +4,17 @@ import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import type { Edge } from "../../objects/edge.ts";
 import type { DiagramNode } from "../../objects/node.ts";
+import {
+  type Found,
+  findNode,
+  nodesIn,
+  orderNodes,
+  steppedNodes,
+  takeNode,
+} from "../../objects/places.ts";
 import type { Paint } from "../../theme/paint.ts";
 import type { OpOf } from "../ops.ts";
-import { type Found, findNode, missingNodes, paintOf } from "./find.ts";
+import { missingNodes, paintOf } from "./find.ts";
 import { nodeKindOf } from "./node-place.ts";
 import { dupError, fromSteps, type State, touch } from "./shared.ts";
 
@@ -20,13 +28,16 @@ export function mergeNodes(s: State, op: OpOf<"node.merge">, i: number): OpError
     if (findNode(d, id)?.layer === undefined) return [fromSteps(id, i, "nodes", id)];
   }
   const first = findNode(d, op.nodes[0] as string);
-  if (!first) return [];
-  first.list[first.index] = mergedNode(first, op, paintOf(s));
+  if (first?.layer === undefined) return [];
+  const node = mergedNode(first, op, paintOf(s));
+  const layer = first.layer;
+  orderNodes(
+    d,
+    layer,
+    nodesIn(d, layer).map((n) => (n === first.node ? node : n)),
+  );
   const merged = new Set(op.nodes);
-  for (const id of op.nodes.slice(1)) {
-    const at = findNode(d, id);
-    if (at) at.list.splice(at.index, 1);
-  }
+  for (const id of op.nodes.slice(1)) takeNode(d, id);
   touch(s, op.id, ...op.nodes);
   stepFromMerged(s, merged, op.id);
   dropAligns(s, merged);
@@ -69,7 +80,7 @@ function mergedNode(first: Found, op: OpOf<"node.merge">, P: Paint): DiagramNode
 
 /** A node placed by steps from a merged node steps from the new one `id`. */
 function stepFromMerged(s: State, merged: ReadonlySet<string>, id: string) {
-  for (const n of s.d.nodes ?? []) {
+  for (const n of steppedNodes(s.d)) {
     if (n.from === undefined || !merged.has(n.from)) continue;
     n.from = id;
     touch(s, n.id);
@@ -79,7 +90,7 @@ function stepFromMerged(s: State, merged: ReadonlySet<string>, id: string) {
 /** Alignments to the nodes `gone` are dropped, and the nodes that had them reported. */
 export function dropAligns(s: State, gone: ReadonlySet<string>) {
   for (const l of s.d.layers) {
-    for (const n of l.nodes) {
+    for (const n of nodesIn(s.d, l)) {
       if (n.align === undefined || !gone.has(n.align)) continue;
       delete n.align;
       touch(s, n.id);

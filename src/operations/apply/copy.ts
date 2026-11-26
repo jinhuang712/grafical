@@ -9,6 +9,7 @@ import type { Layer } from "../../objects/layer.ts";
 import { groupNodes, inGroup } from "../../objects/members.ts";
 import type { DiagramNode } from "../../objects/node.ts";
 import { orderByColumns, orderByLanes } from "../../objects/order.ts";
+import { nodesIn, orderNodes, putStepped, steppedNodes } from "../../objects/places.ts";
 import { laneRun } from "../../objects/runs.ts";
 import type { OpOf } from "../ops.ts";
 import { unknownGroup } from "./find.ts";
@@ -54,7 +55,7 @@ export function copyGroup(s: State, op: OpOf<"group.copy">, i: number): OpError[
   ];
   const taken = takenIds(d, made, copies, i);
   if (taken.length > 0) return taken;
-  const unshared = c.hosts.find((l) => !l.nodes.some((n) => inGroup(d, n, place.other)));
+  const unshared = c.hosts.find((l) => !nodesIn(d, l).some((n) => inGroup(d, n, place.other)));
   if (unshared !== undefined) {
     return [
       {
@@ -83,7 +84,7 @@ function copyOf(d: Diagram, g: Group, op: OpOf<"group.copy">): Copy {
   const members = groupNodes(d, g.id);
   const ids = new Map<string, string>([[g.id, op.into]]);
   for (const x of [...inner, ...members]) ids.set(x.id, `${x.id}${op.suffix}`);
-  const hosts = d.layers.filter((l) => l.nodes.some((n) => ids.has(n.id)));
+  const hosts = d.layers.filter((l) => nodesIn(d, l).some((n) => ids.has(n.id)));
   return { g, inner, members, copyOf: ids, hosts };
 }
 
@@ -94,7 +95,7 @@ const mapped = (c: Copy, id: string) => c.copyOf.get(id) ?? id;
 function sharingGroups(d: Diagram, c: Copy): string[] {
   return (d.groups ?? [])
     .filter((x) => !c.inner.includes(x))
-    .filter((x) => c.hosts.every((l) => l.nodes.some((n) => inGroup(d, n, x.id))))
+    .filter((x) => c.hosts.every((l) => nodesIn(d, l).some((n) => inGroup(d, n, x.id))))
     .map((x) => x.id);
 }
 
@@ -184,14 +185,13 @@ function copyNode(c: Copy, n: DiagramNode): DiagramNode {
 function placeCopies(d: Diagram, c: Copy, place: CopyPlace): void {
   const theirs = (n: DiagramNode) => inGroup(d, n, place.other);
   for (const l of c.hosts) {
-    const at =
-      place.field === "before" ? l.nodes.findIndex(theirs) : l.nodes.findLastIndex(theirs) + 1;
-    l.nodes.splice(at, 0, ...l.nodes.filter((n) => c.copyOf.has(n.id)).map((n) => copyNode(c, n)));
+    const nodes = nodesIn(d, l);
+    const at = place.field === "before" ? nodes.findIndex(theirs) : nodes.findLastIndex(theirs) + 1;
+    const copies = nodes.filter((n) => c.copyOf.has(n.id)).map((n) => copyNode(c, n));
+    orderNodes(d, l, [...nodes.slice(0, at), ...copies, ...nodes.slice(at)]);
   }
-  const steppedNodes = (d.nodes ?? []).filter((n) => c.copyOf.has(n.id));
-  if (steppedNodes.length > 0) {
-    d.nodes = [...(d.nodes ?? []), ...steppedNodes.map((n) => copyNode(c, n))];
-  }
+  const stepped = steppedNodes(d).filter((n) => c.copyOf.has(n.id));
+  for (const n of stepped) putStepped(d, copyNode(c, n));
 }
 
 /** The copied group itself: the label the operation gives, and the original's sublabel, place, kind and type. */

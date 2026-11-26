@@ -3,12 +3,21 @@
 import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import { groupChain } from "../../objects/group.ts";
-import { type Layer, members } from "../../objects/layer.ts";
+import type { Layer } from "../../objects/layer.ts";
 import { DEFAULT_NODE_KIND, type DiagramNode, type NodeKind } from "../../objects/node.ts";
-import { putNode } from "../../objects/places.ts";
+import {
+  dropMember,
+  type Found,
+  findNode,
+  membersIn,
+  nodesIn,
+  putNode,
+  putStepped,
+  takeNode,
+} from "../../objects/places.ts";
 import type { SizeStep } from "../../shapes/sizes.ts";
 import { isNodeType, type Paint } from "../../theme/paint.ts";
-import { type Found, findNode, paintOf, unknownLayer, unknownNode } from "./find.ts";
+import { paintOf, unknownLayer, unknownNode } from "./find.ts";
 import { missingPlace, POSITION_FIELDS, placed, resolveSlot, type Slot } from "./place.ts";
 import { dupError, type State, touch } from "./shared.ts";
 import {
@@ -27,12 +36,6 @@ export interface NewNode extends NodePlace {
   sublabel?: string | undefined;
   size?: SizeStep | undefined;
   align?: string | undefined;
-}
-
-/** Takes a node out of the list that holds it; the steps list goes when it empties. */
-export function unlist(d: Diagram, at: Found) {
-  at.list.splice(at.index, 1);
-  if (d.nodes !== undefined && d.nodes.length === 0) delete d.nodes;
 }
 
 /** A type's built-in kind, when it names a type of node of the theme's paint `P`. */
@@ -96,7 +99,7 @@ function addStepped(s: State, n: NewNode, errors: OpError[], i: number): OpError
   if (errors.length > 0) return errors;
   const node = newNode(s, n);
   setSteps(node, n.from, steps);
-  d.nodes = [...(d.nodes ?? []), node];
+  putStepped(d, node);
   touch(s, n.id);
   return [];
 }
@@ -108,7 +111,7 @@ function addToLayer(s: State, n: NewNode, layer: Layer, errors: OpError[], i: nu
     const e = checkAlign(d, layer.id, n.align, i);
     if (e) errors.push(e);
   }
-  const list = members(layer).map((id) => ({ id }));
+  const list = membersIn(d, layer).map((id) => ({ id }));
   const slot = resolveSlot(d, { list, layer: layer.id, pos: n, self: n.id, noun: "node" }, i);
   if ("error" in slot) errors.push(slot.error);
   if (errors.length > 0) return errors;
@@ -141,8 +144,8 @@ function moveStepped(s: State, p: NodePlace, at: Found, i: number): OpError[] {
   }
   if (errors.length > 0) return errors;
   if (at.layer !== undefined) {
-    unlist(d, at);
-    d.nodes = [...(d.nodes ?? []), at.node];
+    takeNode(d, p.id);
+    putStepped(d, at.node);
   }
   setSteps(at.node, from, steps);
   touch(s, p.id);
@@ -185,10 +188,8 @@ function targetLayer(
 /** The node leaves the members it stood among and its steps, then takes its slot in `layer` among the rest. */
 function takeSlot(s: State, at: Found, layer: Layer, slot: Slot) {
   const id = at.node.id;
-  if (at.layer !== undefined && at.layer.order !== undefined) {
-    at.layer.order = at.layer.order.filter((x) => x !== id);
-  }
-  unlist(s.d, at);
+  if (at.layer !== undefined) dropMember(s.d, at.layer, id);
+  takeNode(s.d, id);
   setSteps(at.node, undefined, {});
   if ("at" in slot) putNode(s.d, at.node, layer, slot.at);
   touch(s, id);
@@ -217,7 +218,7 @@ function alignClashes(d: Diagram, at: Found, target: Layer, i: number): OpError[
       facts: { node: own as string },
     });
   }
-  const clash = target.nodes.find((n) => n.align === at.node.id);
+  const clash = nodesIn(d, target).find((n) => n.align === at.node.id);
   if (clash) {
     errors.push({
       code: "align-same-layer",
@@ -232,8 +233,8 @@ function alignClashes(d: Diagram, at: Found, target: Layer, i: number): OpError[
 
 /** Where a moved node goes among the other members of `target`; a node already there, with no place given, stays. */
 function slotIn(d: Diagram, target: Layer, at: Found, p: NodePlace, i: number): Slot {
-  if (target.id === at.layer?.id && !placed(p)) return { at: members(target).indexOf(p.id) };
-  const rest = members(target)
+  if (target.id === at.layer?.id && !placed(p)) return { at: membersIn(d, target).indexOf(p.id) };
+  const rest = membersIn(d, target)
     .filter((id) => id !== p.id)
     .map((id) => ({ id }));
   return resolveSlot(d, { list: rest, layer: target.id, pos: p, self: p.id, noun: "node" }, i);

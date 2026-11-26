@@ -19,6 +19,7 @@ import type { Edge } from "../../objects/edge.ts";
 import { closest } from "../../objects/file/suggest.ts";
 import { meeting } from "../../objects/meeting.ts";
 import { type EndKind, endIds, endKind, endLayers, endNodes } from "../../objects/members.ts";
+import { nodesIn } from "../../objects/places.ts";
 import { laneRun } from "../../objects/runs.ts";
 
 /** The first bar strictly between an edge's ends, top to bottom, if any. */
@@ -42,14 +43,15 @@ function between(d: Diagram, a: string, b: string): Facts {
   const inA = new Set(endNodes(d, a));
   const inB = new Set(endNodes(d, b));
   for (const layer of d.layers) {
-    const ia = layer.nodes.flatMap((n, k) => (inA.has(n.id) ? [k] : []));
-    const ib = layer.nodes.flatMap((n, k) => (inB.has(n.id) ? [k] : []));
+    const all = nodesIn(d, layer);
+    const ia = all.flatMap((n, k) => (inA.has(n.id) ? [k] : []));
+    const ib = all.flatMap((n, k) => (inB.has(n.id) ? [k] : []));
     if (ia.length === 0 || ib.length === 0) continue;
     const [l, r] =
       Math.max(...ia) < Math.min(...ib)
         ? [Math.max(...ia), Math.min(...ib)]
         : [Math.max(...ib), Math.min(...ia)];
-    const nodes = layer.nodes
+    const nodes = all
       .slice(l + 1, Math.max(l + 1, r))
       .filter((n) => !inA.has(n.id) && !inB.has(n.id))
       .map((n) => n.id);

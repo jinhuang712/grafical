@@ -4,6 +4,7 @@
 import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import type { DiagramNode } from "../../objects/node.ts";
+import { nodesIn, steppedNodes } from "../../objects/places.ts";
 import { type Paint, shapeOf } from "../../theme/paint.ts";
 
 /**
@@ -27,8 +28,8 @@ export function fixedSizeProblems(d: Diagram, index: number, P: Paint): OpError[
     }
   };
   for (const [li, l] of d.layers.entries()) {
-    for (const [ni, n] of l.nodes.entries()) check(n, `layers[${li}].nodes[${ni}]`);
+    for (const [ni, n] of nodesIn(d, l).entries()) check(n, `layers[${li}].nodes[${ni}]`);
   }
-  for (const [ni, n] of (d.nodes ?? []).entries()) check(n, `nodes[${ni}]`);
+  for (const [ni, n] of steppedNodes(d).entries()) check(n, `nodes[${ni}]`);
   return out;
 }

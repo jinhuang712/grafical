@@ -4,7 +4,7 @@ import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import { closest } from "../../objects/file/suggest.ts";
 import { type DiagramNode, STEP_KEYS, stepChain } from "../../objects/node.ts";
-import { everyNode } from "../../objects/places.ts";
+import { everyNode, steppedNodes } from "../../objects/places.ts";
 
 /**
  * Step rules: each node in no layer steps from a node that exists, never from itself
@@ -12,7 +12,7 @@ import { everyNode } from "../../objects/places.ts";
  */
 export function checkSteps(d: Diagram, index: number): OpError[] {
   const ids = everyNode(d).map((n) => n.id);
-  return (d.nodes ?? []).flatMap(
+  return steppedNodes(d).flatMap(
     (n, ni) => fromError(d, n, `nodes[${ni}].from`, ids, index) ?? amountErrors(n, index),
   );
 }
@@ -32,7 +32,7 @@ function fromError(
       { code: "unknown-node", index, field, found: from, facts: { near: closest(from, ids) } },
     ];
   }
-  const chain = stepChain(d.nodes, n.id);
+  const chain = stepChain(steppedNodes(d), n.id);
   if (!chain.includes(n.id)) return undefined;
   return [{ code: "step-cycle", index, field, found: from, facts: { chain: [n.id, ...chain] } }];
 }

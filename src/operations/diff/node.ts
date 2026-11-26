@@ -2,6 +2,7 @@ import type { Diagram } from "../../objects/diagram.ts";
 import { RESET } from "../../objects/file/words.ts";
 import type { DiagramNode } from "../../objects/node.ts";
 import { STEP_KEYS } from "../../objects/node.ts";
+import { nodesIn, steppedNodes } from "../../objects/places.ts";
 import type { Op } from "../ops.ts";
 import type { Ctx } from "./context.ts";
 import { marksOf } from "./mark.ts";
@@ -15,8 +16,10 @@ export interface Placed {
 /** Every node of a diagram by id, with the layer it sits in. */
 export function nodesOf(d: Diagram): Map<string, Placed> {
   return new Map([
-    ...d.layers.flatMap((l) => l.nodes.map((node) => [node.id, { node, layer: l.id }] as const)),
-    ...(d.nodes ?? []).map((node) => [node.id, { node, layer: "" }] as const),
+    ...d.layers.flatMap((l) =>
+      nodesIn(d, l).map((node) => [node.id, { node, layer: l.id }] as const),
+    ),
+    ...steppedNodes(d).map((node) => [node.id, { node, layer: "" }] as const),
   ]);
 }
 /** A node's steps as a command's flags (specs/decisions, "Steps from another node"). */
@@ -61,9 +64,11 @@ function waitersUnalign(cx: Ctx, waits: (id: string) => boolean): void {
  * would turn from a bar into a band.
  */
 function waitIn(b: Diagram, id: string, group: string | undefined): Op | undefined {
-  const rows = b.layers.filter((l) => l.nodes.length > 0 && !l.nodes.some((n) => n.align === id));
+  const rows = b.layers.filter(
+    (l) => nodesIn(b, l).length > 0 && !nodesIn(b, l).some((n) => n.align === id),
+  );
   const mate = (l: (typeof rows)[number]) =>
-    [...l.nodes].reverse().find((n) => group !== undefined && n.group === group);
+    [...nodesIn(b, l)].reverse().find((n) => group !== undefined && n.group === group);
   const row = rows.find((l) => mate(l) !== undefined) ?? rows[0] ?? b.layers[0];
   if (row === undefined) return undefined;
   const beside = mate(row);
@@ -112,13 +117,14 @@ export function nodesPlace(cx: Ctx): void {
   const { b, a, ops, bN, movesLayer } = cx;
   // 5. Nodes in their new layers and places.
   for (const l of a.layers) {
-    const before = b.layers.find((x) => x.id === l.id)?.nodes.map((n) => n.id) ?? [];
-    const here = l.nodes.map((n) => n.id);
+    const was = b.layers.find((x) => x.id === l.id);
+    const before = was === undefined ? [] : nodesIn(b, was).map((n) => n.id);
+    const here = nodesIn(a, l).map((n) => n.id);
     const still = lcs(
       before.filter((id) => here.includes(id)),
       here.filter((id) => before.includes(id)),
     );
-    l.nodes.forEach((n, k) => {
+    nodesIn(a, l).forEach((n, k) => {
       const prev = here[k - 1];
       const place = prev === undefined ? { first: true as const } : { after: prev };
       if (!bN.has(n.id)) {
@@ -190,8 +196,8 @@ function stepEach(cx: Ctx, final: Set<string>, firstNode: string): Set<string> {
  */
 export function nodesStep(cx: Ctx): void {
   const { a, ops, bN, aSteps, keptSteps } = cx;
-  const firstNode = a.layers.flatMap((l) => l.nodes)[0]?.id;
-  const final = new Set(a.layers.flatMap((l) => l.nodes.map((n) => n.id)));
+  const firstNode = a.layers.flatMap((l) => nodesIn(a, l))[0]?.id;
+  const final = new Set(a.layers.flatMap((l) => nodesIn(a, l).map((n) => n.id)));
   const fixed = (n: DiagramNode) => {
     const was = bN.get(n.id)?.node;
     return keptSteps.has(n.id) && was !== undefined && sameSteps(n, was);

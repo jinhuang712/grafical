@@ -5,6 +5,8 @@ import type { Diagram } from "../../objects/diagram.ts";
 import { closest } from "../../objects/file/suggest.ts";
 import type { Layer } from "../../objects/layer.ts";
 import { inGroup } from "../../objects/members.ts";
+import type { DiagramNode } from "../../objects/node.ts";
+import { nodesIn } from "../../objects/places.ts";
 import { laneRun } from "../../objects/runs.ts";
 
 /** Lane rules: members name an existing lane, one way per diagram, layer lanes touch, groups stay in one lane. */
@@ -21,13 +23,13 @@ export function checkLanes(d: Diagram, index: number): OpError[] {
     });
   d.layers.forEach((l, li) => {
     if (l.lane !== undefined && !ids.includes(l.lane)) unknown(l.lane, `layers[${li}].lane`);
-    l.nodes.forEach((n, ni) => {
+    nodesIn(d, l).forEach((n, ni) => {
       if (n.lane !== undefined && !ids.includes(n.lane))
         unknown(n.lane, `layers[${li}].nodes[${ni}].lane`);
     });
   });
   const layer = d.layers.find((l) => l.lane !== undefined);
-  const node = d.layers.flatMap((l) => l.nodes).find((n) => n.lane !== undefined);
+  const node = d.layers.flatMap((l) => nodesIn(d, l)).find((n) => n.lane !== undefined);
   if (layer !== undefined && node !== undefined) {
     errors.push({
       code: "lane-mixed",
@@ -85,7 +87,7 @@ function groupsAcross(d: Diagram, index: number): OpError[] {
 }
 
 /** The lane a node of a layer lies in, if any. */
-type LaneOf = (l: Layer, n: Layer["nodes"][number]) => string | undefined;
+type LaneOf = (l: Layer, n: DiagramNode) => string | undefined;
 
 /**
  * The lanes a group's nodes lie in, "" for none, and the first node, top to bottom, in
@@ -99,7 +101,7 @@ function groupLanes(
   const lanes = new Set<string>();
   let apart: { node: string; lane: string } | undefined;
   for (const l of d.layers) {
-    for (const n of l.nodes) {
+    for (const n of nodesIn(d, l)) {
       if (!inGroup(d, n, group)) continue;
       const lane = laneOf(l, n) ?? "";
       if (lanes.size > 0 && !lanes.has(lane)) apart ??= { node: n.id, lane };

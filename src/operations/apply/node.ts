@@ -2,17 +2,17 @@ import type { OpError } from "../../core/errors.ts";
 import type { SizeMultiple } from "../../objects/file/style-attributes.ts";
 import { RESET } from "../../objects/file/words.ts";
 import { type DiagramNode, steppedFrom } from "../../objects/node.ts";
-import { everyNode } from "../../objects/places.ts";
+import { everyNode, type Found, findNode, steppedNodes, takeNode } from "../../objects/places.ts";
 import type { SizeStep } from "../../shapes/sizes.ts";
 import { nodeTypes, shapeOf } from "../../theme/paint.ts";
 import type { OpOf } from "../ops.ts";
 import { columnOf } from "./column.ts";
-import { type Found, findNode, paintOf, unknownNode } from "./find.ts";
+import { paintOf, unknownNode } from "./find.ts";
 import { joinGroup, leaveGroup } from "./group.ts";
 import { laneOf } from "./lane.ts";
 import { follow } from "./like.ts";
 import { dropAligns } from "./merge.ts";
-import { addNode, checkAlign, moveNode, type NewNode, nodeKindOf, unlist } from "./node-place.ts";
+import { addNode, checkAlign, moveNode, type NewNode, nodeKindOf } from "./node-place.ts";
 import { given, placed, placeOf } from "./place.ts";
 import {
   elsewhere,
@@ -232,11 +232,11 @@ export function removeNode(s: State, id: string, i: number): OpError[] {
   const at = findNode(d, id);
   if (!at) return [unknownNode(d, id, i, "id")];
   // A node others are placed from by steps stays while they are (specs/decisions, "Steps from another node").
-  const users = steppedFrom(d.nodes, id);
+  const users = steppedFrom(steppedNodes(d), id);
   if (users.length > 0) {
     return [{ code: "step-anchor", index: i, field: "id", found: id, facts: { nodes: users } }];
   }
-  unlist(d, at);
+  takeNode(d, id);
   touch(s, id);
   const gone = d.edges.filter((e) => e.from === id || e.to === id);
   d.edges = d.edges.filter((e) => e.from !== id && e.to !== id);
