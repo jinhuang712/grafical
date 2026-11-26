@@ -101,19 +101,8 @@ export const LABEL_WORDS = [
 export const LABELLED_SORTS = ["layer", "group", "lane", "column", "wall", "edge"] as const;
 export type LabelledSort = (typeof LABELLED_SORTS)[number];
 
-/** The attribute names a label block takes in the file. */
-export const LABEL_ATTRS = [
-  "on",
-  "text",
-  "sublabel",
-  "at",
-  "side",
-  "place",
-  "seat",
-  "align",
-  "style",
-  ...ownAttrs("label"),
-];
+/** The attribute names a label block takes in the file, in the order of its block. */
+export const LABEL_ATTRS = ["on", ...LABEL_WORDS.map(kebab)];
 
 /** The ID of the edge or the region a label is on. */
 const on = z.string();

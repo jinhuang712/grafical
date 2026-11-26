@@ -2,12 +2,14 @@
 // vocabulary (DESIGNS.md, "The command line comes first, and it holds all an agent needs"). One line per layer, then one line per edge.
 
 import type { Diagram } from "../objects/diagram.ts";
-import { copyOwn } from "../objects/file/style-attributes.ts";
 import { kebab } from "../objects/file/write.ts";
-import type { Label } from "../objects/label.ts";
-import { labelOf, titleOf } from "../objects/labels.ts";
+import { ATTRS } from "../objects/io.ts";
+import { labelId } from "../objects/label.ts";
+import { labelOf } from "../objects/labels.ts";
 import type { Layer } from "../objects/layer.ts";
-import { marksOf } from "../objects/marks.ts";
+import { markId } from "../objects/mark.ts";
+import { fileMarks } from "../objects/marks.ts";
+import { noteId } from "../objects/note.ts";
 import { everyNode, orderIn } from "../objects/places.ts";
 import { showColumns } from "./nouns/column.ts";
 import { showDiagramHead } from "./nouns/diagram.ts";
@@ -49,7 +51,7 @@ function inFileWords(v: unknown): unknown {
 /** The diagram as `show --json` prints it, in the file's words (specs/decisions, "The file and the model in the code are one thing in two forms"). */
 export const diagramJson = (d: Diagram): unknown => inFileWords(d);
 
-/** What refers to an object: the edges that end at it, the nodes, layers, groups, notes and texts it holds or places. */
+/** What refers to an object: the edges that end at it, the nodes, layers, groups and texts it holds or places. */
 function refsTo(d: Diagram, id: string): string[] {
   const placedBy = (n: { group?: string; lane?: string; column?: string; align?: string }) => {
     const place = n as { from?: string };
@@ -64,7 +66,6 @@ function refsTo(d: Diagram, id: string): string[] {
       .map((n) => `node ${n.id}`),
     ...d.layers.filter((l) => l.lane === id).map((l) => `layer ${l.id}`),
     ...(d.groups ?? []).filter((g) => g.in === id).map((g) => `group ${g.id}`),
-    ...(d.notes ?? []).filter((n) => n.on === id).map(() => "note"),
     ...(d.texts ?? []).filter((t) => t.layer === id).map((t) => `text ${t.id}`),
   ];
 }
@@ -83,86 +84,29 @@ function placeless(d: Diagram, sort: string, o: object): object {
   return order === undefined ? o : { ...o, order };
 }
 
-/** A label's own look as the one fact `show` gives it, or nothing where the label holds none. */
-function ownLookOf(l: Label): object | undefined {
-  const look = {};
-  copyOwn("label", l, look);
-  return Object.keys(look).length > 0 ? look : undefined;
+/** An object's facts in the order of its block: its ID first, then its attributes, then what its block does not hold. */
+function inBlockOrder(sort: string, o: object): [string, unknown][] {
+  const attrs = ATTRS[sort] ?? [];
+  const rank = (k: string) => {
+    if (k === "id") return -1;
+    const at = attrs.indexOf(kebab(k));
+    return at < 0 ? attrs.length : at;
+  };
+  return Object.entries(o).sort(([a], [b]) => rank(a) - rank(b));
 }
 
-/** How `show` names a label's words among its owner's facts, and the fact of the owner they come after. */
-const LABEL_FACTS: Record<string, { after: string; facts: [string, (l: Label) => unknown][] }> = {
-  edge: {
-    after: "type",
-    facts: [
-      ["label", (l) => l.text],
-      ["labelAlign", (l) => l.align],
-      ["labelStyle", (l) => l.style],
-      ["labelLook", ownLookOf],
-      ["seat", (l) => l.seat],
-    ],
-  },
-  layer: {
-    after: "id",
-    facts: [
-      ["label", (l) => l.text],
-      ["labelAt", (l) => l.at],
-    ],
-  },
-  group: {
-    after: "id",
-    facts: [
-      ["label", (l) => l.text],
-      ["sublabel", (l) => l.sublabel],
-      ["titleAt", titleOf],
-    ],
-  },
-  lane: {
-    after: "id",
-    facts: [
-      ["label", (l) => l.text],
-      ["labelAlign", (l) => l.align],
-      ["labelAt", (l) => l.at],
-    ],
-  },
-  column: {
-    after: "id",
-    facts: [
-      ["label", (l) => l.text],
-      ["labelAt", (l) => l.at],
-    ],
-  },
-  wall: {
-    after: "and",
-    facts: [
-      ["label", (l) => l.text],
-      ["labelAlign", (l) => l.align],
-    ],
-  },
-};
-
-/** An object's facts with the words of its label among them, after the fact they follow. */
-function withLabelFacts(d: Diagram, sort: string, o: object): object {
-  const shown = LABEL_FACTS[sort];
-  const label = labelOf(d, (o as { id: string }).id);
-  if (shown === undefined || label === undefined) return o;
-  const entries = Object.entries(o);
-  const at = entries.findIndex(([k]) => k === shown.after) + 1;
-  const words = shown.facts.map(([k, f]): [string, unknown] => [k, f(label)]);
-  return Object.fromEntries([...entries.slice(0, at), ...words, ...entries.slice(at)]);
-}
-
-/** The facts of a node that come before its marks: the model held its marks after its group. */
-const BEFORE_MARKS = new Set(["id", "text", "type", "layer", "sublabel", "textAlign", "group"]);
-
-/** A node's facts with its marks among them, by their slots, where the node held them. */
-function withMarkFacts(d: Diagram, sort: string, o: object): object {
-  const marks = sort === "node" ? marksOf(d, (o as { id: string }).id) : undefined;
-  if (marks === undefined) return o;
-  const entries = Object.entries(o);
-  const found = entries.findIndex(([k]) => !BEFORE_MARKS.has(k));
-  const at = found < 0 ? entries.length : found;
-  return Object.fromEntries([...entries.slice(0, at), ["marks", marks], ...entries.slice(at)]);
+/** The blocks that sit on the object `id`, in the file's order of blocks: its label, its marks and its note. */
+function blocksOn(d: Diagram, id: string): [string, string, object][] {
+  const label = labelOf(d, id);
+  return [
+    ...(label === undefined ? [] : [["label", labelId(id), label] as [string, string, object]]),
+    ...fileMarks(d)
+      .filter((m) => m.on === id)
+      .map((m): [string, string, object] => ["mark", markId(m.on, m.slot), m]),
+    ...(d.notes ?? []).flatMap((n, k): [string, string, object][] =>
+      n.on === id ? [["note", noteId(k), n]] : [],
+    ),
+  ];
 }
 
 /**
@@ -170,13 +114,10 @@ function withMarkFacts(d: Diagram, sort: string, o: object): object {
  * undefined when no object has the ID. Nobody searches the file as text: this is how an agent finds what touches a name.
  */
 export function showObject(d: Diagram, id: string): string | undefined {
-  // A fact goes by the name a command gives it, never the model's (specs/decisions, "One name for each thing, and a
-  // name says what it is"): a number and not a step, border-width and not borderWidth.
-  const word = (k: string) => k.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
-  const facts = (o: object) =>
-    Object.entries(o)
+  const facts = (sort: string, o: object) =>
+    inBlockOrder(sort, o)
       .filter(([, v]) => v !== undefined)
-      .map(([k, v]) => `  ${word(k)}: ${JSON.stringify(v)}`);
+      .map(([k, v]) => `  ${kebab(k)}: ${JSON.stringify(v)}`);
   const nodes = everyNode(d);
   const kinds: [string, { id: string } | undefined][] = [
     ["node", nodes.find((x) => x.id === id)],
@@ -192,10 +133,8 @@ export function showObject(d: Diagram, id: string): string | undefined {
   if (found === undefined) return undefined;
   const refs = refsTo(d, id);
   const [sort, object] = found;
-  const head = [
-    `${sort} ${id}`,
-    ...facts(withMarkFacts(d, sort, withLabelFacts(d, sort, placeless(d, sort, object as object)))),
-  ];
+  const head = [`${sort} ${id}`, ...facts(sort, placeless(d, sort, object as object))];
+  const blocks = blocksOn(d, id).flatMap(([s, at, o]) => [`${s} ${at}`, ...facts(s, o)]);
   const used = refs.length === 0 ? [] : ["used by:", ...refs.map((r) => `  ${r}`)];
-  return `${[...head, ...used].join("\n")}\n`;
+  return `${[...head, ...blocks, ...used].join("\n")}\n`;
 }
