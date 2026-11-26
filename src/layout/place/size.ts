@@ -18,12 +18,12 @@ import type { DiagramNode } from "../../objects/node.ts";
 import type { SizeStep } from "../../objects/style.ts";
 import { SHAPE, type ShapeDef } from "../../shapes/index.ts";
 import { FRAME, MARK, MARK_STEP, markTextSize } from "../../style/geometry.ts";
+import { markedLook } from "../../style/look.ts";
 import { nodeShape, shapeOf } from "../../style/paint.ts";
 import { PAINT, TYPE_RAMP, type TypeRamp, themeOf } from "../../style/themes.ts";
 import type { Line, Measurer } from "../../text/types.ts";
 import { lineHeight } from "../base/lines.ts";
 import { ceil4, ceil8 } from "../base/snap.ts";
-import { markedLook } from "../base/space.ts";
 import type { SceneMark } from "../scene.ts";
 
 /**

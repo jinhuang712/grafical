@@ -5,9 +5,9 @@
 
 import type { Diagram } from "../../objects/diagram.ts";
 import type { Look } from "../../objects/style.ts";
-import { typeOf } from "../../objects/type.ts";
 import { GUTTER_STEPS, TRACK_PITCH } from "../../style/geometry.ts";
-import { stylesOf, themeOf } from "../../style/themes.ts";
+import { markedLook } from "../../style/look.ts";
+import { themeOf } from "../../style/themes.ts";
 
 export interface Margin {
   top: number;
@@ -27,18 +27,6 @@ export interface Spacing {
   trackPitch: number;
   /** Margin around the whole diagram. */
   margin: Margin;
-}
-
-/** What the styles an object marks set, a style defined later over an earlier one. */
-export function markedLook(d: Diagram, names: readonly string[] | undefined): Look {
-  const look: Look = {};
-  if (names === undefined || names.length === 0) return look;
-  for (const st of stylesOf(d)) {
-    if (!names.includes(st.id)) continue;
-    const { id: _id, ...values } = st;
-    Object.assign(look, values);
-  }
-  return look;
 }
 
 /** What gives an object its margins: the styles it marks, and what it holds itself, never what it follows. */
@@ -161,65 +149,4 @@ export function layerSides(d: Diagram): (layer: string) => Margin {
     const m = at.get(layer) ?? NO_MARGIN;
     return { ...NO_MARGIN, left: m.left, right: m.right };
   };
-}
-
-/** What an object's look is made from: what it holds itself, the styles it marks, what it follows and its type. */
-export interface Looking extends Pick<Look, "fill" | "border" | "borderWidth" | "color"> {
-  id: string;
-  like?: string;
-  style?: string[];
-  type?: string;
-}
-
-/** The paint an object holds, only what it sets. */
-function paintOf(from: Pick<Look, "fill" | "border" | "borderWidth" | "color">): Look {
-  const { fill, border, borderWidth, color } = from;
-  return {
-    ...(fill === undefined ? {} : { fill }),
-    ...(border === undefined ? {} : { border }),
-    ...(borderWidth === undefined ? {} : { borderWidth }),
-    ...(color === undefined ? {} : { color }),
-  };
-}
-
-/** The paint of a type, over the paint of the types it is based on. */
-function typeLook(d: Diagram, type: string | undefined): Look {
-  const look: Look = {};
-  const chain: string[] = [];
-  for (let at = type; at !== undefined; at = typeOf(d, at)?.base) chain.unshift(at);
-  for (const id of chain) {
-    Object.assign(look, paintOf(typeOf(d, id) ?? {}));
-  }
-  return look;
-}
-
-/**
- * What an object's look is: its type's, under what it follows, under the styles it marks, of which the one defined
- * later wins, under what it holds itself (specs/decisions, "An object names the styles it uses", "Styles set spacing
- * as CSS does, and a later style wins", "Every attribute of a style may be set on the object itself").
- */
-export function lookOf(
-  d: Diagram,
-  o: Looking | undefined,
-  among: readonly Looking[] = [],
-): Look | undefined {
-  const look = typeLook(d, o?.type);
-  // A followed look sits over the type and under the object's own styles (specs/decisions, "`like` follows an object's look and nothing else").
-  const followed = among.find((x) => x.id === o?.like);
-  if (followed !== undefined) Object.assign(look, lookOf(d, followed, among));
-  // Spacing is placement's: only the paint of a style is a look.
-  for (const from of [markedLook(d, o?.style), o ?? {}]) {
-    Object.assign(look, paintOf(from));
-  }
-  return Object.keys(look).length > 0 ? look : undefined;
-}
-
-/** An object's look as a part to spread into what is drawn of it: none where it has no look. */
-export function lookPart(
-  d: Diagram,
-  o: Looking | undefined,
-  among: readonly Looking[] = [],
-): { look?: Look } {
-  const look = lookOf(d, o, among);
-  return look === undefined ? {} : { look };
 }
