@@ -69,7 +69,7 @@ describe("the .grafical file", () => {
     }
   });
 
-  it("reads a label as an object of its own, on what it names", () => {
+  it("reads a label as an object of its own, and refuses one on a node or a mark", () => {
     const head =
       '<diagram> {\n  format: 1\n  title: "T"\n}\n\n<layer> a {\n}\n\n' +
       "<order> layers {\n  of: @diagram\n  axis: down\n  items:\n    @a\n}\n\n" +
@@ -82,6 +82,19 @@ describe("the .grafical file", () => {
     });
     const back = readDiagram(head + label("a"));
     expect(Array.isArray(back) ? undefined : back.labels).toEqual([{ on: "a", text: "Words" }]);
+    expect(parseGrafical(head + label("n"))).toEqual([
+      {
+        code: "bad-value",
+        index: 0,
+        field: "label n-label.on",
+        found: "n",
+        facts: { allowed: ["an edge or a region"], line: 29 },
+      },
+    ]);
+    const mark = '\n<mark> n-left {\n  on: @n\n  slot: left\n  text: "A"\n}\n';
+    expect(parseGrafical(head + label("n-left") + mark)).toMatchObject([
+      { code: "bad-value", field: "label n-left-label.on", found: "n-left" },
+    ]);
   });
 
   const FILE = [

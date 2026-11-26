@@ -3,6 +3,7 @@
 // Its operations run in operations/apply/label.ts and its difference in operations/diff/label.ts.
 
 import { z } from "zod";
+import type { OpError } from "../core/errors.ts";
 import {
   EDGE_SIDES,
   type EdgeSide,
@@ -253,6 +254,26 @@ export function readLabels(r: Read, layers: readonly string[]): Record<string, u
       return NAMED_SORTS.includes(sort) ? [{ on: id }] : [];
     }),
   );
+}
+
+/**
+ * The refusal of the first label block that is on something other than an edge or a region, such as a node or a
+ * mark, which no reader would take (specs/grafical-file.md, "`<label>`"), or undefined.
+ */
+export function strayLabel(r: Read): OpError | undefined {
+  const owners = new Set(LABELLED_SORTS.flatMap((sort) => r.of(sort).map((b) => b.id)));
+  for (const b of r.of("label")) {
+    const id = value(b.attrs.get("on") as string) as string;
+    if (owners.has(id)) continue;
+    return {
+      code: "bad-value",
+      index: 0,
+      field: b.id === undefined ? "label.on" : `label ${b.id}.on`,
+      found: id,
+      facts: { allowed: ["an edge or a region"], line: b.at.get("on") ?? b.line },
+    };
+  }
+  return undefined;
 }
 
 /** The line of the first label with a look of its own that is not an edge's, or undefined (specs/decisions, "An object names the styles it uses"). */

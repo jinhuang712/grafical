@@ -10,7 +10,7 @@ import { DIAGRAM_ATTRS, type Diagram, readDiagramBlock, writeDiagramBlock } from
 import { EDGE_ATTRS, readEdges, writeEdges } from "./edge.ts";
 import { type Block, bad, parseBlocks, type Read, reading, value } from "./file/read.ts";
 import { GROUP_ATTRS, readGroups, writeGroups } from "./group.ts";
-import { LABEL_ATTRS, readLabels, strayLook, writeLabels } from "./label.ts";
+import { LABEL_ATTRS, readLabels, strayLabel, strayLook, writeLabels } from "./label.ts";
 import { labelsOf } from "./labels.ts";
 import { LANE_ATTRS, readLanes, writeLanes } from "./lane.ts";
 import {
@@ -85,7 +85,7 @@ export function parseGrafical(text: string): Record<string, unknown> | OpError[]
   const blocks = parseBlocks(text);
   if (!Array.isArray(blocks)) return [blocks];
   const r = reading(text, blocks, typed);
-  const refused = unknownBlock(text, blocks) ?? lookOfLabel(r) ?? namesNothing(r);
+  const refused = unknownBlock(text, blocks) ?? lookOfLabel(r) ?? namesNothing(r) ?? strayLabel(r);
   if (refused !== undefined) return [refused];
   const root = r.of("diagram")[0];
   if (root === undefined) return [bad(text, 1)];
