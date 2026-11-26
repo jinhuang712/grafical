@@ -692,6 +692,12 @@ Issues
     - A type of edge that draws no arrowhead says `head: off`, and `boundary` is a type of group with a dash.
     - `EDGE_KINDS` · `GROUP_KINDS` · the line style of each type of edge by name · the comparisons with `link` and `boundary` are gone.
     - The old and the new command line give the same bytes for 211 of 212 answers and files of a script of type commands, where the last prints its own folder, and 200 fuzz seeds draw the same SVG.
+  - A type is read as one chain, as the owner chose on 2026-11-26: a type of the diagram's own, the built-in type it starts from and the type the engine itself knows at the end, such as `db` · `store` · `node`.
+    - A built-in type such as `store` stays ready-made, and it is the result of what it inherits and what it changes, which no code knows by name.
+    - Today the chain is read in two halves: the built-in half when a stylesheet is read and the diagram's own half at layout, with a function of its own for a shape · a paint · a dash · a head · a look.
+    - A node holds two fields for it in memory, `kind` and `type`, where its block in the file holds one.
+    - The radius of a round shape on a base that is not round has no place in one chain yet.
+    - It comes after the model in memory holds objects as the file does.
   - The help and the guides of the command line list the types by hand, and three lists in `src/objects/issues.ts` name the built-in types for the words agents guess.
   - The refusal `both-on-link` keeps its name and its sentence about a link, while it holds for any type with no arrowhead.
 - found: a survey of the code, 2026-11-20
