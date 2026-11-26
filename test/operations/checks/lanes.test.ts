@@ -30,10 +30,10 @@ describe("checkLanes", () => {
 
   it("refuses a lane that is not there, and a layer lane with a gap", () => {
     expect(checkLanes(three(["nope", undefined, undefined]), 0)).toMatchObject([
-      { code: "unknown-lane", field: "layers[0].lane", found: "nope" },
+      { code: "unknown-lane", field: "layer one.lane", found: "nope" },
     ]);
     expect(checkLanes(three(["l", "m", "l"]), 0)).toEqual([
-      { code: "lane-gap", index: 0, field: "lanes[0]", found: "l", facts: { layer: "two" } },
+      { code: "lane-gap", index: 0, field: "lane l", found: "l", facts: { layer: "two" } },
     ]);
   });
 
@@ -65,7 +65,7 @@ describe("checkLanes", () => {
       {
         code: "group-across-lanes",
         index: 0,
-        field: "groups[0]",
+        field: "group g",
         found: "g",
         facts: { node: "two-node", lane: "none", lanes: ["l", "none"] },
       },

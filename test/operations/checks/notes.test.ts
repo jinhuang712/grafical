@@ -22,11 +22,11 @@ describe("checkNotes", () => {
       ],
     };
     const [unknown, again] = checkNotes(d, 0);
-    expect(unknown).toMatchObject({ code: "unknown-node", field: "notes[0].on", found: "nope" });
+    expect(unknown).toMatchObject({ code: "unknown-node", field: "note note-1.on", found: "nope" });
     expect(again).toEqual({
       code: "duplicate-id",
       index: 0,
-      field: "notes[2].on",
+      field: "note note-3.on",
       found: "a-b",
       facts: { is: "note" },
     });

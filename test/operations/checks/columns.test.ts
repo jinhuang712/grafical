@@ -9,7 +9,7 @@ describe("checkColumns", () => {
       columns: [{ id: "c1" }],
     };
     expect(checkColumns(d, 0)).toMatchObject([
-      { code: "unknown-column", index: 0, field: "layers[0].nodes[0].column", found: "c2" },
+      { code: "unknown-column", index: 0, field: "node a.column", found: "c2" },
     ]);
   });
 

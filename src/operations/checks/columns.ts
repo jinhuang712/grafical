@@ -10,13 +10,13 @@ import { laneRun } from "../../objects/runs.ts";
 export function checkColumns(d: Diagram, index: number): OpError[] {
   const errors: OpError[] = [];
   const ids = (d.columns ?? []).map((c) => c.id);
-  d.layers.forEach((l, li) => {
-    nodesIn(d, l).forEach((n, ni) => {
+  d.layers.forEach((l) => {
+    nodesIn(d, l).forEach((n) => {
       if (n.column === undefined || ids.includes(n.column)) return;
       errors.push({
         code: "unknown-column",
         index,
-        field: `layers[${li}].nodes[${ni}].column`,
+        field: `node ${n.id}.column`,
         found: n.column,
         facts: { near: closest(n.column, ids) },
       });

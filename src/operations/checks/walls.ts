@@ -44,27 +44,21 @@ export function checkWalls(d: Diagram, index: number): OpError[] {
   const nodes = everyNode(d).map((n) => n.id);
   const sideIds = [...nodes, ...(d.groups ?? []).map((g) => g.id)];
   const passIds = [...sideIds, ...d.edges.map((e) => e.id)];
-  return walls.flatMap((w, wi) => {
-    const unknown = unknownWallNames(w, wi, index, sideIds, passIds);
+  return walls.flatMap((w) => {
+    const unknown = unknownWallNames(w, index, sideIds, passIds);
     if (unknown.length > 0) return unknown;
     const a = sideNodes(d, w.between);
     const b = sideNodes(d, w.and);
     const problem = sidesProblem(d, w, a, b);
     if (problem !== undefined) {
-      return [{ code: "wall-sides", index, field: `walls[${wi}]`, found: w.id, facts: problem }];
+      return [{ code: "wall-sides", index, field: `wall ${w.id}`, found: w.id, facts: problem }];
     }
     return crossings(d, w, a, b, index);
   });
 }
 
 /** The unknown-node errors for the ids a wall's sides and its allow list name that do not exist. */
-function unknownWallNames(
-  w: Wall,
-  wi: number,
-  index: number,
-  sideIds: string[],
-  passIds: string[],
-): OpError[] {
+function unknownWallNames(w: Wall, index: number, sideIds: string[], passIds: string[]): OpError[] {
   const unknown: OpError[] = [];
   for (const side of ["between", "and"] as const) {
     for (const id of w[side]) {
@@ -72,7 +66,7 @@ function unknownWallNames(
       unknown.push({
         code: "unknown-node",
         index,
-        field: `walls[${wi}].${side}`,
+        field: `wall ${w.id}.${side}`,
         found: id,
         facts: { near: closest(id, sideIds) },
       });
@@ -83,7 +77,7 @@ function unknownWallNames(
     unknown.push({
       code: "unknown-node",
       index,
-      field: `walls[${wi}].allow`,
+      field: `wall ${w.id}.allow`,
       found: id,
       facts: { near: closest(id, passIds) },
     });
@@ -107,14 +101,14 @@ function sidesProblem(d: Diagram, w: Wall, a: string[], b: string[]): Facts | un
 
 /** The wall-crossed errors for the edges that run from one side of a wall to the other unallowed. */
 function crossings(d: Diagram, w: Wall, a: string[], b: string[], index: number): OpError[] {
-  return d.edges.flatMap((e, ei) =>
+  return d.edges.flatMap((e) =>
     !joinsSides(d, e, a, b) || wallAllows(d, w, e)
       ? []
       : [
           {
             code: "wall-crossed",
             index,
-            field: `edges[${ei}]`,
+            field: `edge ${e.id}`,
             found: e.id,
             facts: { wall: w.id },
           },

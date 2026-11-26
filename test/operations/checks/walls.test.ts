@@ -15,7 +15,7 @@ const walled = (wall: Wall) => ({
 describe("checkWalls", () => {
   it("refuses an edge from one side to the other unless the wall allows it", () => {
     expect(checkWalls(walled({ id: "w", between: ["a"], and: ["c"] }), 1)).toEqual([
-      { code: "wall-crossed", index: 1, field: "edges[0]", found: "a-c", facts: { wall: "w" } },
+      { code: "wall-crossed", index: 1, field: "edge a-c", found: "a-c", facts: { wall: "w" } },
     ]);
     expect(checkWalls(walled({ id: "w", between: ["a"], and: ["c"], allow: ["a-c"] }), 1)).toEqual(
       [],
@@ -25,11 +25,11 @@ describe("checkWalls", () => {
   it("refuses an id that is not there, and a node on both sides", () => {
     const unknown = walled({ id: "w", between: ["zzz"], and: ["c"], allow: ["nope"] });
     expect(checkWalls(unknown, 0).map((x) => [x.code, x.field, x.found])).toEqual([
-      ["unknown-node", "walls[0].between", "zzz"],
-      ["unknown-node", "walls[0].allow", "nope"],
+      ["unknown-node", "wall w.between", "zzz"],
+      ["unknown-node", "wall w.allow", "nope"],
     ]);
     expect(checkWalls(walled({ id: "w", between: ["a", "b"], and: ["b"] }), 0)).toEqual([
-      { code: "wall-sides", index: 0, field: "walls[0]", found: "w", facts: { nodes: ["b"] } },
+      { code: "wall-sides", index: 0, field: "wall w", found: "w", facts: { nodes: ["b"] } },
     ]);
   });
 });

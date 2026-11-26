@@ -32,14 +32,14 @@ describe("checkAligns", () => {
     expect(same).toEqual({
       code: "align-same-layer",
       index: 2,
-      field: "layers[0].nodes[0].align",
+      field: "node a.align",
       found: "b",
       facts: { node: "a", layer: "top" },
     });
     expect(missing).toMatchObject({
       code: "unknown-node",
       index: 2,
-      field: "layers[1].nodes[0].align",
+      field: "node c.align",
       found: "zzz",
     });
   });

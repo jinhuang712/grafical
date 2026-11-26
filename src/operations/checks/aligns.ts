@@ -13,10 +13,10 @@ export function checkAligns(
   nodeIds: readonly string[],
 ): OpError[] {
   const errors: OpError[] = [];
-  d.layers.forEach((l, li) => {
-    nodesIn(d, l).forEach((n, ni) => {
+  d.layers.forEach((l) => {
+    nodesIn(d, l).forEach((n) => {
       if (n.align === undefined) return;
-      const field = `layers[${li}].nodes[${ni}].align`;
+      const field = `node ${n.id}.align`;
       const other = layerOf.get(n.align);
       if (other === undefined) {
         errors.push({

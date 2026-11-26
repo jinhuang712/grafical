@@ -21,7 +21,7 @@ describe("file validation", () => {
     const [e] = errorsOf(layers("  - id: n\n    label: N\n    kind: database\n    layer: a\n"));
     expect(e).toMatchObject({
       code: "bad-value",
-      field: "layers[0].nodes[0].kind",
+      field: "node n.type",
       found: "database",
     });
     expect(e?.facts?.likely).toEqual(["store"]);
@@ -30,22 +30,22 @@ describe("file validation", () => {
 
   it("rejects an unknown size", () => {
     const [e] = errorsOf(layers("  - id: n\n    label: N\n    size: xl\n    layer: a\n"));
-    expect(e).toMatchObject({ code: "bad-value", field: "layers[0].nodes[0].size" });
+    expect(e).toMatchObject({ code: "bad-value", field: "node n.size" });
     expect(e?.facts?.allowed).toEqual(["s", "m", "l"]);
   });
 
   it("rejects an unknown sizing", () => {
     const [e] = errorsOf(`${head}sizing: tight\n`);
-    expect(e).toMatchObject({ code: "bad-value", field: "sizing", found: "tight" });
+    expect(e).toMatchObject({ code: "bad-value", field: "diagram.sizing", found: "tight" });
     expect(e?.facts?.allowed).toEqual(["fixed"]);
   });
 
   it("rejects a default written in the diagram's block, which the file leaves out", () => {
     for (const [line, field] of [
-      ["sizing: auto", "sizing"],
-      ["lines: square", "lines"],
-      ["legendRun: grid", "legendRun"],
-      ["legendPlace: beside-title", "legendPlace"],
+      ["sizing: auto", "diagram.sizing"],
+      ["lines: square", "diagram.lines"],
+      ["legendRun: grid", "diagram.legend-run"],
+      ["legendPlace: beside-title", "diagram.legend-place"],
     ] as const) {
       const [e] = errorsOf(`${head}${line}\n`);
       expect(e, line).toMatchObject({ code: "bad-value", field });
@@ -62,7 +62,7 @@ describe("file validation", () => {
   it("rejects a duplicate id across layers, nodes and edges", () => {
     const text = `${layers("  - id: n\n    label: N\n    layer: a\n  - id: a\n    label: Same as layer\n    layer: a\n")}`;
     const [e] = errorsOf(text);
-    expect(e).toMatchObject({ code: "duplicate-id", found: "a", field: "layers[0].nodes[1].id" });
+    expect(e).toMatchObject({ code: "duplicate-id", found: "a", field: "node a" });
     expect(e?.facts).toEqual({ is: "layer" });
   });
 
@@ -72,7 +72,7 @@ describe("file validation", () => {
       "edges:\n  - id: e\n    from: relay\n    to: kafak\n",
     );
     const [e] = errorsOf(text);
-    expect(e).toMatchObject({ code: "unknown-node", field: "edges[0].to", found: "kafak" });
+    expect(e).toMatchObject({ code: "unknown-node", field: "edge e.to", found: "kafak" });
     expect(e?.facts?.near).toEqual(["kafka", "relay", "a"]);
   });
 
@@ -82,7 +82,7 @@ describe("file validation", () => {
     );
     expect(errorsOf(text)[0]).toMatchObject({
       code: "align-same-layer",
-      field: "layers[0].nodes[0].align",
+      field: "node n.align",
       facts: { node: "n" },
     });
   });
@@ -105,7 +105,7 @@ describe("file validation", () => {
 
   it("rejects a missing title and a wrong type", () => {
     const missing = errorsOf("grafical: 1\n");
-    expect(missing[0]).toMatchObject({ code: "missing-field", field: "title" });
+    expect(missing[0]).toMatchObject({ code: "missing-field", field: "diagram.title" });
     const wrong = errorsOf("grafical: 1\ntitle: T\nlayers: nope\n");
     expect(wrong[0]).toMatchObject({ code: "bad-type", field: "layers" });
   });
@@ -114,7 +114,10 @@ describe("file validation", () => {
     expect(errorsOf(layers("  - id: n\n    label: ''\n    layer: a\n"))[0]?.code).toBe(
       "empty-value",
     );
-    expect(errorsOf("title: T\n")[0]).toMatchObject({ code: "missing-field", field: "grafical" });
+    expect(errorsOf("title: T\n")[0]).toMatchObject({
+      code: "missing-field",
+      field: "diagram.format",
+    });
   });
 
   it("allows edge ids with -> and a #n suffix", () => {

@@ -152,7 +152,7 @@ export function loadMarks(file: string, d: Diagram, setting: Set<string> = new S
       // may be the one that fixes a changed or missing file.
       if (setting.has(markSlotKey(node, slot))) continue;
       const { error } = prepare(folder, mark, 0);
-      if (error !== undefined) errors.push({ ...error, field: `${node}.marks.${slot}` });
+      if (error !== undefined) errors.push({ ...error, field: `mark ${node}-${slot}` });
     }
   }
   return errors;

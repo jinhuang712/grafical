@@ -64,18 +64,18 @@ function between(d: Diagram, a: string, b: string): Facts {
 export function checkEnds(d: Diagram, index: number): OpError[] {
   const ids = endIds(d);
   const bars = barLayers(d);
-  return d.edges.flatMap((e, ei) => {
-    const missing = missingEnds(d, ids, e, ei, index);
+  return d.edges.flatMap((e) => {
+    const missing = missingEnds(d, ids, e, index);
     if (missing.length > 0) return missing;
     const wrong = wrongEnds(d, bars, e);
     return wrong === undefined
       ? []
-      : [{ code: wrong.code, index, field: `edges[${ei}]`, found: e.id, facts: wrong.facts }];
+      : [{ code: wrong.code, index, field: `edge ${e.id}`, found: e.id, facts: wrong.facts }];
   });
 }
 
 /** The errors for an edge's ends that are unknown, or are a group or lane that holds no node. */
-function missingEnds(d: Diagram, ids: string[], e: Edge, ei: number, index: number): OpError[] {
+function missingEnds(d: Diagram, ids: string[], e: Edge, index: number): OpError[] {
   const errors: OpError[] = [];
   for (const end of ["from", "to"] as const) {
     const id = e[end];
@@ -84,7 +84,7 @@ function missingEnds(d: Diagram, ids: string[], e: Edge, ei: number, index: numb
       errors.push({
         code: "unknown-node",
         index,
-        field: `edges[${ei}].${end}`,
+        field: `edge ${e.id}.${end}`,
         found: id,
         facts: { near: closest(id, ids) },
       });
@@ -92,7 +92,7 @@ function missingEnds(d: Diagram, ids: string[], e: Edge, ei: number, index: numb
       errors.push({
         code: "empty-container",
         index,
-        field: `edges[${ei}].${end}`,
+        field: `edge ${e.id}.${end}`,
         found: id,
         facts: { is: kind, count: 0, min: 1, edge: e.id },
       });

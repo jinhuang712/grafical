@@ -35,8 +35,8 @@ describe("checkEnds", () => {
   it("refuses an end that is not there, and a group that holds no node", () => {
     const errors = checkEnds(ends(e("a", "zzz", "call"), e("c", "none", "call")), 4);
     expect(errors.map((x) => [x.code, x.index, x.field, x.found])).toEqual([
-      ["unknown-node", 4, "edges[0].to", "zzz"],
-      ["empty-container", 4, "edges[1].to", "none"],
+      ["unknown-node", 4, "edge a-zzz.to", "zzz"],
+      ["empty-container", 4, "edge c-none.to", "none"],
     ]);
     expect(errors[1]?.facts).toEqual({ is: "group", count: 0, min: 1, edge: "c-none" });
   });
@@ -44,8 +44,8 @@ describe("checkEnds", () => {
   it("refuses an end inside the other, and an edge that passes a bar", () => {
     const bar = ends(e("a", "g", "call"), e("a", "c", "call"), e("b", "mid", "call"));
     expect(checkEnds(bar, 0).map((x) => [x.code, x.field, x.facts])).toEqual([
-      ["edge-inside", "edges[0]", { ends: ["a", "g"], nodes: ["a"] }],
-      ["bar-crossed", "edges[1]", { ends: ["a", "c"], layer: "mid" }],
+      ["edge-inside", "edge a-g", { ends: ["a", "g"], nodes: ["a"] }],
+      ["bar-crossed", "edge a-c", { ends: ["a", "c"], layer: "mid" }],
     ]);
     const passing = ends({ ...e("a", "c", "call"), pass: true }, e("b", "mid", "call"));
     expect(checkEnds(passing, 0)).toEqual([]);

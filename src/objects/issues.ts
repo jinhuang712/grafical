@@ -5,6 +5,7 @@ import type { Facts, OpError } from "../core/errors.ts";
 import { STEP_NUMBER_MAX, WEIGHT_MAX, WEIGHT_MIN } from "./edge.ts";
 import { ID_NODE, ID_SUFFIX, STEP_NUMBER, WEIGHT } from "./file/fields.ts";
 import { closest, editDistance } from "./file/suggest.ts";
+import { kebab } from "./file/write.ts";
 import { MARK_TEXT_MAX } from "./mark.ts";
 
 /** The characters an id may hold. */
@@ -55,14 +56,91 @@ function getPath(raw: unknown, path: readonly PropertyKey[]): unknown {
   return cur;
 }
 
-/** `layers[0].nodes[1].kind`. */
-export function fieldName(path: readonly PropertyKey[]): string {
-  let out = "";
-  for (const key of path) {
-    if (typeof key === "number") out += `[${key}]`;
-    else out += out === "" ? String(key) : `.${String(key)}`;
+/** The sort of the objects of each list of a parsed file. */
+const SORT_OF: Record<string, string> = {
+  types: "type",
+  styles: "style",
+  layers: "layer",
+  groups: "group",
+  lanes: "lane",
+  columns: "column",
+  walls: "wall",
+  orders: "order",
+  nodes: "node",
+  edges: "edge",
+  notes: "note",
+  texts: "text",
+};
+
+/** The sorts whose label is a `<label>` block of its own, and the attribute of that block each of their fields is. */
+const LABELLED = new Set(["layer", "group", "lane", "column", "wall", "edge"]);
+const LABEL_ATTRS: Record<string, string> = {
+  label: "text",
+  sublabel: "sublabel",
+  labelAlign: "align",
+  labelAt: "at",
+  seat: "seat",
+  labelStyle: "style",
+};
+
+/** An attribute as its block names it, where the model names it otherwise. */
+const FILE_ATTRS: Record<string, string> = { kind: "type", sha256: "hash", grafical: "format" };
+const NODE_ATTRS: Record<string, string> = { label: "text", labelAlign: "text-align" };
+
+/** A field of an object of the sort `sort` as its block names it. */
+const attrOf = (sort: string, field: string): string =>
+  (sort === "node" ? NODE_ATTRS[field] : undefined) ?? FILE_ATTRS[field] ?? kebab(field);
+
+/** The ID the file gives an object of the list `list` at `k`: an order's and a note's are made from it. */
+function idOf(raw: unknown, list: string, k: number): string | undefined {
+  const o = getPath(raw, [list, k]) as { id?: unknown; of?: unknown } | undefined;
+  if (list === "notes") return `note-${k + 1}`;
+  if (list === "orders") return typeof o?.of === "string" ? `${o.of}-order` : undefined;
+  return typeof o?.id === "string" ? o.id : undefined;
+}
+
+/**
+ * A place of a parsed file as a refusal names it, by the object's sort and ID and the attribute's name in the file
+ * (specs/decisions, "The file and the model in the code are one thing in two forms"): `node db.type`, `node db` for
+ * the object itself, `label api-label.text` for what an object's label block holds, `mark db-left.text` for a node's
+ * mark, and `diagram.title` for the diagram's own attributes.
+ */
+export function fileField(raw: unknown, path: readonly PropertyKey[]): string {
+  const [list, k, field, ...rest] = path;
+  if (typeof list !== "string") return "";
+  const sort = SORT_OF[list];
+  if (sort === undefined) return diagramField(list, k);
+  if (typeof k !== "number") return list;
+  const id = idOf(raw, list, k);
+  const named = id === undefined ? sort : `${sort} ${id}`;
+  if (typeof field !== "string" || field === "id") return named;
+  return elsewhere({ sort, id, field }, rest) ?? `${named}.${attrOf(sort, field)}`;
+}
+
+/** An attribute of the diagram's own block, or of its legend's, which have no ID. */
+function diagramField(key: string, sub: PropertyKey | undefined): string {
+  if (key === "legend") return typeof sub === "string" ? `legend.${kebab(sub)}` : "legend";
+  if (key === "titleAt") return `diagram.title-${sub === "side" ? "side" : "at"}`;
+  return `diagram.${attrOf("diagram", key)}`;
+}
+
+/** The block other than the object's own that holds one of its fields, its label's or its mark's, or nothing. */
+function elsewhere(
+  at: { sort: string; id: string | undefined; field: string },
+  rest: readonly PropertyKey[],
+): string | undefined {
+  const { sort, id, field } = at;
+  const [sub, attr] = rest;
+  const leaf = (key: unknown, of: string) => (typeof key === "string" ? `.${attrOf(of, key)}` : "");
+  if (sort === "node") {
+    return field === "marks" && typeof sub === "string"
+      ? `mark ${id}-${sub}${leaf(attr, "mark")}`
+      : undefined;
   }
-  return out;
+  if (!LABELLED.has(sort)) return undefined;
+  if (field === "titleAt" || field === "labelLook") return `label ${id}-label${leaf(sub, "label")}`;
+  const label = LABEL_ATTRS[field];
+  return label === undefined ? undefined : `label ${id}-label.${label}`;
 }
 
 function expectedType(issue: z.core.$ZodIssue): string | undefined {
@@ -76,10 +154,10 @@ interface Naming {
   key: (path: readonly PropertyKey[], key: string) => string;
 }
 
-/** A diagram's fields are named by their whole path, as `name` gives it: `layers[0].nodes[1].kind`. */
-const byPath = (name: (path: readonly PropertyKey[]) => string): Naming => ({
-  field: name,
-  key: (path, key) => name([...path, key]),
+/** A diagram's fields are named by their place in the file `raw` holds: `node db.type`. */
+const byFile = (raw: unknown): Naming => ({
+  field: (path) => fileField(raw, path),
+  key: (path, key) => fileField(raw, [...path, key]),
 });
 
 /** An operation's fields are named by the last step of their path alone, as its flags are. */
@@ -88,16 +166,9 @@ const BY_LEAF: Naming = {
   key: (_path, key) => key,
 };
 
-/**
- * The errors of a diagram's issues: `raw` is the whole input the schema was run on, `index` the operation index and
- * `name` the name of a place in it.
- */
-export const issuesToErrors = (
-  issues: readonly z.core.$ZodIssue[],
-  raw: unknown,
-  index: number,
-  name: (path: readonly PropertyKey[]) => string = fieldName,
-) => issues.flatMap((issue) => issueErrors(issue, raw, index, byPath(name)));
+/** The errors of a diagram's issues: `raw` is the whole input the schema was run on, `index` the operation index. */
+export const issuesToErrors = (issues: readonly z.core.$ZodIssue[], raw: unknown, index: number) =>
+  issues.flatMap((issue) => issueErrors(issue, raw, index, byFile(raw)));
 
 /** The errors of an operation's issues, each named by its field alone. */
 export const opIssuesToErrors = (
@@ -175,9 +246,8 @@ function choiceError(
   at: IssueAt,
   values: string[],
 ): OpError {
-  const field = at.base.field;
   const facts =
-    field === "kind" || field?.endsWith(".kind")
+    path[path.length - 1] === "kind"
       ? guessedKind(raw, path, at.found, values)
       : { allowed: values };
   return badValue(
@@ -195,9 +265,8 @@ export function badFileChoice(
   path: readonly PropertyKey[],
   values: string[],
   index: number,
-  name: (path: readonly PropertyKey[]) => string = fieldName,
 ): OpError {
-  const field = name(path);
+  const field = fileField(raw, path);
   const at: IssueAt = {
     index,
     base: field === undefined || field === "" ? {} : { field },
@@ -393,7 +462,7 @@ function guessedSort(on: (sort: string) => boolean): "node" | "edge" | "group" {
 /** The keys a diagram's objects take, by the list that holds them, where an unknown key lists them. */
 const FILE_KEYS: Record<string, string[]> = {
   groups: ["id", "label", "sublabel", "in"],
-  layers: ["id", "label", "nodes"],
+  layers: ["id", "label"],
   edges: ["id", "from", "to", "kind", "label"],
 };
 

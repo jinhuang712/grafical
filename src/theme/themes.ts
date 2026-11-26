@@ -234,12 +234,12 @@ export function unknownWeights(d: Diagram, index = 0): OpError[] {
   const P = themeOf(d).paint;
   const allowed = ["thin", "thick", ...Object.keys(P.edge.weights)];
   const errors: OpError[] = [];
-  d.edges.forEach((e, i) => {
+  d.edges.forEach((e) => {
     if (typeof e.weight !== "string" || edgeWidth(e, P) !== undefined) return;
     errors.push({
       code: "unknown-weight",
       index,
-      field: `edges[${i}].weight`,
+      field: `edge ${e.id}.weight`,
       found: e.weight,
       facts: { edge: e.id, near: closest(e.weight, allowed), allowed },
     });

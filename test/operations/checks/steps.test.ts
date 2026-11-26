@@ -28,7 +28,7 @@ describe("checkSteps", () => {
       step("z", { from: "a", down: 1, up: 1 }),
     );
     expect(checkSteps(d, 1).map((x) => [x.code, x.field, x.found])).toEqual([
-      ["unknown-node", "nodes[0].from", "nope"],
+      ["unknown-node", "node x.from", "nope"],
       ["missing-field", "down,up,left,right", ""],
       ["conflicting-position", "down,up", "down,up"],
     ]);
@@ -40,14 +40,14 @@ describe("checkSteps", () => {
       {
         code: "step-cycle",
         index: 0,
-        field: "nodes[0].from",
+        field: "node p.from",
         found: "q",
         facts: { chain: ["p", "q", "p"] },
       },
       {
         code: "step-cycle",
         index: 0,
-        field: "nodes[1].from",
+        field: "node q.from",
         found: "p",
         facts: { chain: ["q", "p", "q"] },
       },

@@ -13,7 +13,7 @@ import { everyNode, steppedNodes } from "../../objects/places.ts";
 export function checkSteps(d: Diagram, index: number): OpError[] {
   const ids = everyNode(d).map((n) => n.id);
   return steppedNodes(d).flatMap(
-    (n, ni) => fromError(d, n, `nodes[${ni}].from`, ids, index) ?? amountErrors(n, index),
+    (n) => fromError(d, n, `node ${n.id}.from`, ids, index) ?? amountErrors(n, index),
   );
 }
 

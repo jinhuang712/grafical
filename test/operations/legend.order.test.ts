@@ -193,7 +193,7 @@ describe('the legend says only what the agent named (specs/decisions, "The legen
     expect(validateDiagram(file)).toEqual([
       expect.objectContaining({
         code: "bad-type",
-        field: "legend.types[0].text",
+        field: "legend.types",
         facts: { type: "string" },
       }),
     ]);

@@ -62,7 +62,7 @@ describe('notes (specs/decisions, "Notes as callouts or footnotes")', () => {
   it("a file's note must name a target, once", () => {
     const text = writeDiagram(ok(fx, [retry]).diagram);
     expect(readDiagram(text.replace("on: @retry", "on: @nope"))).toMatchObject([
-      { code: "unknown-node", field: "notes[0].on" },
+      { code: "unknown-node", field: "note note-1.on" },
     ]);
   });
 

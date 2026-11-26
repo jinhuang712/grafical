@@ -5,7 +5,7 @@ import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import { closest } from "../../objects/file/suggest.ts";
 import { type Group, groupChain, MAX_GROUP_DEPTH } from "../../objects/group.ts";
-import { nodesIn, steppedNodes } from "../../objects/places.ts";
+import { everyNode } from "../../objects/places.ts";
 
 /**
  * Group rules: members and inner groups name an existing group, and groups sit
@@ -16,26 +16,20 @@ export function checkGroups(d: Diagram, index: number): OpError[] {
   const ids = groups.map((g) => g.id);
   return [
     ...memberErrors(d, ids, index),
-    ...groups.flatMap((g, gi) => nestingErrors(d, g, `groups[${gi}].in`, ids, index)),
+    ...groups.flatMap((g) => nestingErrors(d, g, `group ${g.id}.in`, ids, index)),
   ];
 }
 
 /** The unknown-group errors of the nodes whose group does not exist. */
 function memberErrors(d: Diagram, ids: string[], index: number): OpError[] {
-  const listed = [
-    ...d.layers.flatMap((l, li) =>
-      nodesIn(d, l).map((n, ni) => ({ n, at: `layers[${li}].nodes[${ni}]` })),
-    ),
-    ...steppedNodes(d).map((n, ni) => ({ n, at: `nodes[${ni}]` })),
-  ];
-  return listed.flatMap(({ n, at }) =>
+  return everyNode(d).flatMap((n) =>
     n.group === undefined || ids.includes(n.group)
       ? []
       : [
           {
             code: "unknown-group",
             index,
-            field: `${at}.group`,
+            field: `node ${n.id}.group`,
             found: n.group,
             facts: { near: closest(n.group, ids) },
           },

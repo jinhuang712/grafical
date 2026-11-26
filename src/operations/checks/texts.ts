@@ -14,11 +14,11 @@ import type { DiagramText } from "../../objects/text.ts";
  */
 export function checkTexts(d: Diagram, index: number): OpError[] {
   return [
-    ...(d.texts ?? []).flatMap((x, i) => [
-      ...placeErrors(d, x, `texts[${i}]`, index),
-      ...sideErrors(x, `texts[${i}]`, index),
+    ...(d.texts ?? []).flatMap((x) => [
+      ...placeErrors(d, x, `text ${x.id}`, index),
+      ...sideErrors(x, `text ${x.id}`, index),
     ]),
-    ...d.layers.flatMap((l, li) => orderErrors(d, l, li, index)),
+    ...d.layers.flatMap((l) => orderErrors(d, l, index)),
   ];
 }
 
@@ -86,12 +86,7 @@ function sideErrors(x: DiagramText, field: string, index: number): OpError[] {
 }
 
 /** The error of a layer whose order does not list its nodes, in their order, and its texts, once each. */
-function orderErrors(
-  d: Diagram,
-  l: Diagram["layers"][number],
-  li: number,
-  index: number,
-): OpError[] {
+function orderErrors(d: Diagram, l: Diagram["layers"][number], index: number): OpError[] {
   const cell = (d.texts ?? []).filter((x) => x.layer === l.id).map((x) => x.id);
   const kept = orderIn(d, l);
   if (kept === undefined && cell.length === 0) return [];
@@ -106,7 +101,7 @@ function orderErrors(
     {
       code: "bad-value",
       index,
-      field: `layers[${li}].order`,
+      field: `order ${l.id}-order`,
       found: order.join(","),
       facts: { allowed: [...nodes, ...cell] },
     },

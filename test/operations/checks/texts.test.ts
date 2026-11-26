@@ -29,10 +29,10 @@ describe("checkTexts", () => {
       { id: "t4", text: "w", side: "left" },
     );
     expect(checkTexts(d, 0).map((x) => [x.code, x.field])).toEqual([
-      ["conflicting-position", "texts[0]"],
-      ["missing-field", "texts[1].place"],
-      ["unknown-layer", "texts[2].layer"],
-      ["missing-field", "texts[3].at"],
+      ["conflicting-position", "text t1"],
+      ["missing-field", "text t2.place"],
+      ["unknown-layer", "text t3.layer"],
+      ["missing-field", "text t4.at"],
     ]);
   });
 
@@ -46,7 +46,7 @@ describe("checkTexts", () => {
       {
         code: "text-in-bar",
         index: 0,
-        field: "texts[0].layer",
+        field: "text t.layer",
         found: "bar",
         facts: { layer: "bar", text: "t" },
       },
@@ -56,7 +56,7 @@ describe("checkTexts", () => {
       {
         code: "bad-value",
         index: 0,
-        field: "layers[0].order",
+        field: "order top-order",
         found: "",
         facts: { allowed: ["a", "t"] },
       },

@@ -4,7 +4,7 @@
 import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import type { DiagramNode } from "../../objects/node.ts";
-import { nodesIn, steppedNodes } from "../../objects/places.ts";
+import { everyNode } from "../../objects/places.ts";
 import { type Paint, shapeOf } from "../../theme/paint.ts";
 
 /**
@@ -13,7 +13,7 @@ import { type Paint, shapeOf } from "../../theme/paint.ts";
  */
 export function fixedSizeProblems(d: Diagram, index: number, P: Paint): OpError[] {
   const out: OpError[] = [];
-  const check = (n: DiagramNode, at: string) => {
+  const check = (n: DiagramNode) => {
     if (!shapeOf(P, d, n).dot) return;
     for (const k of ["width", "height"] as const) {
       const v = n[k];
@@ -21,15 +21,12 @@ export function fixedSizeProblems(d: Diagram, index: number, P: Paint): OpError[
       out.push({
         code: "fixed-size",
         index,
-        field: `${at}.${k}`,
+        field: `node ${n.id}.${k}`,
         found: String(v),
         facts: { kind: n.type ?? n.kind, node: n.id },
       });
     }
   };
-  for (const [li, l] of d.layers.entries()) {
-    for (const [ni, n] of nodesIn(d, l).entries()) check(n, `layers[${li}].nodes[${ni}]`);
-  }
-  for (const [ni, n] of steppedNodes(d).entries()) check(n, `nodes[${ni}]`);
+  for (const n of everyNode(d)) check(n);
   return out;
 }

@@ -15,7 +15,7 @@ export function checkNotes(d: Diagram, index: number): OpError[] {
       errors.push({
         code: "unknown-node",
         index,
-        field: `notes[${i}].on`,
+        field: `note note-${i + 1}.on`,
         found: x.on,
         facts: { near: closest(x.on, targets) },
       });
@@ -23,7 +23,7 @@ export function checkNotes(d: Diagram, index: number): OpError[] {
       errors.push({
         code: "duplicate-id",
         index,
-        field: `notes[${i}].on`,
+        field: `note note-${i + 1}.on`,
         found: x.on,
         facts: { is: "note" },
       });

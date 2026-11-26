@@ -11,23 +11,7 @@ import { laneRun } from "../../objects/runs.ts";
 
 /** Lane rules: members name an existing lane, one way per diagram, layer lanes touch, groups stay in one lane. */
 export function checkLanes(d: Diagram, index: number): OpError[] {
-  const errors: OpError[] = [];
-  const ids = (d.lanes ?? []).map((x) => x.id);
-  const unknown = (lane: string, field: string) =>
-    errors.push({
-      code: "unknown-lane",
-      index,
-      field,
-      found: lane,
-      facts: { near: closest(lane, ids) },
-    });
-  d.layers.forEach((l, li) => {
-    if (l.lane !== undefined && !ids.includes(l.lane)) unknown(l.lane, `layers[${li}].lane`);
-    nodesIn(d, l).forEach((n, ni) => {
-      if (n.lane !== undefined && !ids.includes(n.lane))
-        unknown(n.lane, `layers[${li}].nodes[${ni}].lane`);
-    });
-  });
+  const errors = unknownLanes(d, index);
   const layer = d.layers.find((l) => l.lane !== undefined);
   const node = d.layers.flatMap((l) => nodesIn(d, l)).find((n) => n.lane !== undefined);
   if (layer !== undefined && node !== undefined) {
@@ -45,24 +29,38 @@ export function checkLanes(d: Diagram, index: number): OpError[] {
   return errors;
 }
 
+/** The refusal of each layer and each node, in turn, that names a lane that is not there. */
+function unknownLanes(d: Diagram, index: number): OpError[] {
+  const ids = (d.lanes ?? []).map((x) => x.id);
+  const named = d.layers.flatMap((l) => [
+    { lane: l.lane, field: `layer ${l.id}.lane` },
+    ...nodesIn(d, l).map((n) => ({ lane: n.lane, field: `node ${n.id}.lane` })),
+  ]);
+  return named.flatMap(({ lane, field }) =>
+    lane === undefined || ids.includes(lane)
+      ? []
+      : [{ code: "unknown-lane", index, field, found: lane, facts: { near: closest(lane, ids) } }],
+  );
+}
+
 function layerGaps(d: Diagram, index: number): OpError[] {
   const errors: OpError[] = [];
-  (d.lanes ?? []).forEach((lane, i) => {
+  for (const lane of d.lanes ?? []) {
     const laneLayers = d.layers.flatMap((l, r) => (l.lane === lane.id ? [r] : []));
-    if (laneLayers.length === 0) return;
+    if (laneLayers.length === 0) continue;
     const lo = laneLayers[0] as number;
     const hi = laneLayers[laneLayers.length - 1] as number;
     const gaps = d.layers.slice(lo, hi + 1).filter((l) => l.lane !== lane.id);
-    if (gaps.length === 0) return;
+    if (gaps.length === 0) continue;
     const gap = gaps[0] as Layer;
     errors.push({
       code: "lane-gap",
       index,
-      field: `lanes[${i}]`,
+      field: `lane ${lane.id}`,
       found: lane.id,
       facts: { layer: gap.id },
     });
-  });
+  }
   return errors;
 }
 
@@ -70,7 +68,7 @@ function layerGaps(d: Diagram, index: number): OpError[] {
 function groupsAcross(d: Diagram, index: number): OpError[] {
   // Layer lanes hold whole layers; column lanes hold nodes.
   const laneOf: LaneOf = laneRun(d) === "layers" ? (l) => l.lane : (_, n) => n.lane;
-  return (d.groups ?? []).flatMap((g, i) => {
+  return (d.groups ?? []).flatMap((g) => {
     const { lanes, apart } = groupLanes(d, g.id, laneOf);
     if (lanes.size < 2 || apart === undefined) return [];
     const name = (x: string) => (x === "" ? "none" : x);
@@ -78,7 +76,7 @@ function groupsAcross(d: Diagram, index: number): OpError[] {
       {
         code: "group-across-lanes",
         index,
-        field: `groups[${i}]`,
+        field: `group ${g.id}`,
         found: g.id,
         facts: { node: apart.node, lane: name(apart.lane), lanes: [...lanes].map(name) },
       },

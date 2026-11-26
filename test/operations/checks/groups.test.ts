@@ -22,8 +22,8 @@ describe("checkGroups", () => {
 
   it("refuses a node or a group in a group that is not there", () => {
     expect(codes([{ id: "g", label: "G", in: "nope" }], "nada")).toEqual([
-      ["unknown-group", "layers[0].nodes[0].group", "nada"],
-      ["unknown-group", "groups[0].in", "nope"],
+      ["unknown-group", "node a.group", "nada"],
+      ["unknown-group", "group g.in", "nope"],
     ]);
   });
 
@@ -43,7 +43,7 @@ describe("checkGroups", () => {
       {
         code: "group-too-deep",
         index: 0,
-        field: "groups[3].in",
+        field: "group g4.in",
         found: "g3",
         facts: { count: 4, max: 3, chain: ["g4", "g3", "g2", "g1"] },
       },

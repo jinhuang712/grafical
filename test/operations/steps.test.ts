@@ -55,7 +55,7 @@ describe('nodes placed by steps (specs/decisions, "Steps from another node")', (
       expect(Array.isArray(bad), extra).toBe(true);
     }
     const lost = readDiagram(text.replace("  from: @api\n", "  from: @nope\n")) as OpError[];
-    expect(lost.map((x) => [x.code, x.field])).toEqual([["unknown-node", "nodes[0].from"]]);
+    expect(lost.map((x) => [x.code, x.field])).toEqual([["unknown-node", "node cache.from"]]);
     expect(showDiagram(d)).toContain('node cache "Cache" store from=api down=1 right=1');
   });
 
