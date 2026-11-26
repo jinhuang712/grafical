@@ -150,7 +150,8 @@ function firstStretch(c: Barred, taken: Taken[], w: number): number | undefined 
  */
 function seatBarLabel(c: Barred, i: number, b: BandLayer, barLeft: number): BandLayer {
   const taken = takenOn(c, i);
-  const stated = c.d.layers[i]?.labelAt;
+  const layer = c.d.layers[i];
+  const stated = layer === undefined ? undefined : c.labels.get(layer.id)?.at;
   if (stated !== undefined) {
     const x = c.headX(stated, b.labelW);
     return { ...b, labelX: x, ...(hits(taken, x, b.labelW) ? { blocked: true as const } : {}) };
@@ -285,7 +286,7 @@ function layerLanesOf(c: Barred): LayerLane[] {
     return [
       {
         id: lane.id,
-        label: lane.label,
+        label: c.labels.get(lane.id)?.text as string,
         first: laneLayers[0] as number,
         last: laneLayers[laneLayers.length - 1] as number,
       },

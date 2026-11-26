@@ -3,6 +3,7 @@
 
 import { columnRanks } from "../../objects/column.ts";
 import type { Diagram } from "../../objects/diagram.ts";
+import { labelsOf } from "../../objects/labels.ts";
 import { laneRanks, laneRun } from "../../objects/runs.ts";
 import { LANE } from "../base/sizes.ts";
 import { regionMargins } from "../base/space.ts";
@@ -156,6 +157,7 @@ export function laneSides(
   kept: Kept,
 ): PLane[] {
   const all = d.lanes ?? [];
+  const labels = labelsOf(d);
   const rankOf = (b: PNode[]) => lanes.ranks.get((b[0] as PNode).id);
   const inLanes = lanes.order.filter((b) => {
     const r = rankOf(b) ?? -1;
@@ -169,11 +171,11 @@ export function laneSides(
   const region = regionMargins(d);
   const parted = (k: number) => region(ids[k]).right + region(ids[k + 1]).left > 0;
   return inLanes.map((b, k) => {
-    const lane = all[rankOf(b) as number] as { id: string; label: string };
+    const lane = all[rankOf(b) as number] as { id: string };
     const { lo, hi } = spans[k] as { lo: number; hi: number };
     return {
       id: lane.id,
-      label: lane.label,
+      label: labels.get(lane.id)?.text as string,
       x0: k === 0 || parted(k - 1) ? lo - LANE.padX : between(k - 1),
       x1: k === inLanes.length - 1 || parted(k) ? hi + LANE.padX : between(k),
     };

@@ -140,14 +140,15 @@ function runsNear(pts: Point[], a: Point, b: Point): boolean {
 
 /** The look of an edge's label: its own style and look, over the paint every label has. */
 function labelLookOf(c: Noded, e: Edge) {
+  const label = c.labels.get(e.id);
   return lookOf(
     c.d,
-    e.labelStyle === undefined && e.labelLook === undefined
+    label?.style === undefined && label?.look === undefined
       ? undefined
       : {
           id: e.id,
-          ...e.labelLook,
-          ...(e.labelStyle === undefined ? {} : { style: e.labelStyle }),
+          ...label.look,
+          ...(label.style === undefined ? {} : { style: label.style as string[] }),
         },
   );
 }
@@ -197,7 +198,8 @@ function sceneEdge(w: EdgeWork, e: Edge): SceneEdge | undefined {
   if (a === undefined || points === undefined) return undefined;
   const edge = drawnEdge(c, e, points);
   markTrouble(w, e, edge);
-  const text = e.label === "" ? undefined : e.label;
+  const label = c.labels.get(e.id)?.text;
+  const text = label === "" ? undefined : label;
   if (a.label !== undefined && (text !== undefined || e.step !== undefined) && c.withText) {
     labelEdge(w, { e, edge, slot: a.label, routed: a.points, points, text });
   }

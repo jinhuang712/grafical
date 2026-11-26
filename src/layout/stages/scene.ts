@@ -2,6 +2,7 @@ import type { Rect } from "../../core/geometry.ts";
 import { segmentCrossesRect, segmentsOf } from "../../core/geometry.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import type { LabelAlign } from "../../objects/file/fields.ts";
+import type { Label } from "../../objects/labels.ts";
 import type { Layer } from "../../objects/layer.ts";
 import type { Line } from "../../text/types.ts";
 import { lookOf, lookPart } from "../../theme/look.ts";
@@ -179,7 +180,7 @@ function groupLabels(
   const lx = g.titleAt === undefined ? groupSeat(c, assembled, g, ly) : c.centre + g.labelX;
   if (!c.withText) return { label: empty("group-label", lx, ly) };
   const label = placeLine("group-label", g.label, { x: lx, top: ly }, m, T);
-  const sub = c.d.groups?.find((x) => x.id === g.id)?.sublabel;
+  const sub = c.labels.get(g.id)?.sublabel;
   if (sub === undefined) return { label };
   const x = lx + c.labelW(g) + GROUP.sublabelGap;
   return { label, sublabel: placeLine("group-sublabel", sub, { x, top: ly }, m, T) };
@@ -250,12 +251,17 @@ interface LaneLabelRoom {
   spare?: number;
 }
 
+/** The label on the lane `id`, or nothing when there is no such lane. */
+function laneLabelOf(c: Framed, id: string): Label | undefined {
+  return c.d.lanes?.some((l) => l.id === id) === true ? c.labels.get(id) : undefined;
+}
+
 /** A lane's label, placed where the agent said along its head, or aligned in it. */
 function laneLabel(c: Framed, { id, lines, x, w, y, plain, spare = 0 }: LaneLabelRoom): PlacedText {
   const { m, T } = c;
-  const lane = c.d.lanes?.find((l) => l.id === id);
-  const at = alignedIn(lane?.labelAlign ?? plain, x, w);
-  const along = lane?.labelAt;
+  const label = laneLabelOf(c, id);
+  const at = alignedIn(label?.align ?? plain, x, w);
+  const along = label?.at;
   if (along !== undefined && spare === 0 && plain === "center") {
     return placeLines(
       "lane-label",

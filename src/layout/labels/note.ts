@@ -6,6 +6,7 @@
 
 import type { Point, Rect } from "../../core/geometry.ts";
 import type { Diagram } from "../../objects/diagram.ts";
+import { labelOf } from "../../objects/labels.ts";
 import type { Note } from "../../objects/note.ts";
 import { nodesIn } from "../../objects/places.ts";
 import type { Line, Measurer } from "../../text/types.ts";
@@ -59,9 +60,9 @@ const keyedWidth = (w: number) => w - 2 * NOTE.badge - NOTE.keyGap;
 function nameOf(d: Diagram, id: string): string {
   const labels = [
     d.layers.flatMap((l) => nodesIn(d, l)).find((n) => n.id === id)?.label,
-    d.groups?.find((g) => g.id === id)?.label,
-    d.layers.find((l) => l.id === id)?.label,
-    d.lanes?.find((x) => x.id === id)?.label,
+    ...(d.groups ?? []).filter((g) => g.id === id).map((g) => labelOf(d, g.id)?.text),
+    ...d.layers.filter((l) => l.id === id).map((l) => labelOf(d, l.id)?.text),
+    ...(d.lanes ?? []).filter((x) => x.id === id).map((x) => labelOf(d, x.id)?.text),
   ];
   return labels.find((l) => l !== undefined) ?? id;
 }

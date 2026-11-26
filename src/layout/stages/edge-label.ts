@@ -168,7 +168,7 @@ export function labelEdge(w: EdgeWork, job: LabelJob): void {
   if (lines.length > 1) {
     // A wrapped label: its lines centred on each other, its ink box at its place.
     const lead = (labelMetrics.lineHeight - ink) / 2;
-    const place = alignedIn(e.labelAlign, top.x, tw);
+    const place = alignedIn(c.labels.get(e.id)?.align, top.x, tw);
     edge.label = placeLines("edge-label", lines, { ...place, top: top.y - lead }, m, T);
   } else if (text !== undefined) {
     edge.label = placeLine("edge-label", text, { x: top.x, top: top.y }, m, T);
@@ -194,7 +194,8 @@ function seatLabel(w: EdgeWork, job: LabelJob, drawn: (r: Rect) => Rect): Assemb
     // No place beside what is left of the edge holds it: the write is refused.
     if (!moved.clear) edge.blocked ??= gutterNames(c, w.planOf.get(e.id)?.gutters ?? []);
   }
-  if (e.step === undefined && e.seat === undefined) at = onLine(w, e.id, points, at);
+  if (e.step === undefined && c.labels.get(e.id)?.seat === undefined)
+    at = onLine(w, e.id, points, at);
   return at;
 }
 

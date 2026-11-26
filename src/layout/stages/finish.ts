@@ -90,10 +90,11 @@ function wallAcross(
     run: "across",
     rect: { x: x0, y: y0, w: x1 - x0, h: WALL.space },
   };
-  if (wall.label !== undefined) {
+  const text = c.labels.get(wall.id)?.text;
+  if (text !== undefined) {
     const mid = y0 + WALL.space / 2;
     out.line = { a: { x: x0, y: mid }, b: { x: x1, y: mid } };
-    if (c.withText) labelAcross(c, out, wall.label, [x0, x1]);
+    if (c.withText) labelAcross(c, out, text, [x0, x1]);
   }
   return out;
 }
@@ -166,7 +167,7 @@ function wallBeside(
   const y1 = Math.max(...rects.map((r) => r.y + r.h)) + WALL.reach;
   const rect = { x: c.centre + b.x0, y: y0, w: b.x1 - b.x0, h: y1 - y0 };
   const out: SceneWall = { id: b.wall.id, run: "beside", rect };
-  if (b.wall.label !== undefined) labelBeside(c, { out, b, y1 }, labelRects);
+  if (c.labels.get(b.wall.id)?.text !== undefined) labelBeside(c, { out, b, y1 }, labelRects);
   return out;
 }
 
@@ -202,7 +203,7 @@ function labelBeside(
   if (placed === undefined && withText) out.blocked = true;
   const y = placed ?? y0;
   if (withText) {
-    const place = alignedIn(b.wall.labelAlign, mid - w / 2, w);
+    const place = alignedIn(c.labels.get(b.wall.id)?.align, mid - w / 2, w);
     out.label = placeLines("layer-label", lines, { ...place, top: y }, m, T);
   }
   out.line = { a: { x: mid, y: y + h + WALL.labelGap }, b: { x: mid, y: y1 } };

@@ -219,9 +219,10 @@ function headings(c: Framed) {
   }
   const headed = (c.d.columns ?? []).flatMap((col) => {
     const s = spans.get(col.id);
-    return col.label === undefined || s === undefined
+    const label = c.labels.get(col.id);
+    return label?.text === undefined || s === undefined
       ? []
-      : [{ id: col.id, text: col.label, at: col.labelAt, ...s }];
+      : [{ id: col.id, text: label.text, at: label.at, ...s }];
   });
   const headLines = headed.map((h) =>
     c.withText ? c.m.wrap(h.text, c.laneStyle, h.x1 - h.x0 - 2 * LANE.labelInset) : [],

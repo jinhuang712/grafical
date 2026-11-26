@@ -11,6 +11,7 @@ import type { AlignmentProblem } from "../../objects/cells/align.ts";
 import { buildGrid, type Grid, type GroupProblem } from "../../objects/cells/index.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import type { GroupTitle } from "../../objects/label.ts";
+import { labelOf, labelsOf, titleOf as titleIn } from "../../objects/labels.ts";
 import type { DiagramNode } from "../../objects/node.ts";
 import { nodesIn } from "../../objects/places.ts";
 import { BOX } from "../../shapes/index.ts";
@@ -115,11 +116,15 @@ const NO_TEXT: PlaceText = {
   groupLabelW: () => 0,
 };
 
+/** Whether `id` is a group of the diagram. */
+const isGroup = (d: Diagram, id: string) => d.groups?.some((x) => x.id === id) === true;
+
 /** Every node of the diagram in its layer and its column of the grid, its x not yet known. */
 function placeNodes(d: Diagram, grid: Grid): { nodes: Map<string, PNode>; layers: PLayer[] } {
   const heights = layerHeights(d);
   const shape = shapesOf(d);
   const nodes = new Map<string, PNode>();
+  const labels = labelsOf(d);
   const layers: PLayer[] = d.layers.map((layer, index) => {
     const placed: PNode[] = [];
     for (const node of nodesIn(d, layer)) {
@@ -140,10 +145,11 @@ function placeNodes(d: Diagram, grid: Grid): { nodes: Map<string, PNode>; layers
       placed.push(pn);
     }
     const layerH = placed.length === 0 ? BOX.m.h : Math.max(...placed.map((n) => n.h));
+    const label = labels.get(layer.id)?.text;
     return {
       index,
       id: layer.id,
-      ...(layer.label === undefined ? {} : { label: layer.label }),
+      ...(label === undefined ? {} : { label }),
       nodes: placed,
       layerH,
     };
@@ -158,7 +164,7 @@ function placeNodes(d: Diagram, grid: Grid): { nodes: Map<string, PNode>; layers
  * moves for it (specs/decisions, "A label moves no node and no edge").
  */
 function titleRoom(d: Diagram, text: PlaceText, tree: GroupTree): TitleRoom {
-  const titleOf = (g: string) => d.groups?.find((x) => x.id === g)?.titleAt;
+  const titleOf = (g: string) => (isGroup(d, g) ? titleIn(labelOf(d, g)) : undefined);
   const besideLayers = (g: string) => atSide({ titleAt: titleOf(g) });
   const strip = (g: string): { left: number; right: number } => {
     const at = titleOf(g);
@@ -224,7 +230,7 @@ function frameGroups(a: Across): PGroup[] {
     const [x0, x1] = sideOf(g);
     const frame: PGroup = {
       id: g,
-      label: a.d.groups?.find((x) => x.id === g)?.label ?? g,
+      label: (isGroup(a.d, g) ? labelOf(a.d, g)?.text : undefined) ?? g,
       members: ms.map((m) => m.id),
       top: Math.min(...ms.map((m) => m.layer)),
       bottom: Math.max(...ms.map((m) => m.layer)),
@@ -233,7 +239,7 @@ function frameGroups(a: Across): PGroup[] {
       labelX: x0 + GROUP.labelInset,
       labelW: a.text.groupLabelW(g),
     };
-    const at = a.d.groups?.find((x) => x.id === g)?.titleAt;
+    const at = isGroup(a.d, g) ? titleIn(labelOf(a.d, g)) : undefined;
     // A label at a stated place sits there; one the agent did not place is seated once
     // its edges are drawn (layout/index.ts).
     if (at !== undefined) {

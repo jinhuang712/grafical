@@ -4,6 +4,7 @@
 
 import type { Rect } from "../../core/geometry.ts";
 import type { Diagram } from "../../objects/diagram.ts";
+import { labelsOf } from "../../objects/labels.ts";
 import { entryId, type LegendRun, weightKey, wordsOf } from "../../objects/legend.ts";
 import { MARK_SLOTS, type Mark, markName } from "../../objects/mark.ts";
 import { everyNode } from "../../objects/places.ts";
@@ -124,7 +125,10 @@ function widthEntries(f: Finding): LegendEntry[] {
 /** Colors: each style of the stylesheet some object marks. */
 function styleEntries(f: Finding): LegendEntry[] {
   const { d } = f;
-  const onEdges = [...d.edges.flatMap((e) => [...(e.style ?? []), ...(e.labelStyle ?? [])])];
+  const labels = labelsOf(d);
+  const onEdges = [
+    ...d.edges.flatMap((e) => [...(e.style ?? []), ...(labels.get(e.id)?.style ?? [])]),
+  ];
   const onObjects = [
     ...(d.style ?? []),
     ...d.layers.flatMap((l) => l.style ?? []),

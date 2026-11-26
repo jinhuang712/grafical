@@ -139,6 +139,18 @@ interface Content {
   headX: (at: number, w: number) => number;
 }
 
+/** The text of the label on the lane `id`, or nothing when there is no such lane. */
+function laneText(c: Barred, id: string | undefined): string | undefined {
+  const lane = c.d.lanes?.find((x) => x.id === id);
+  return lane === undefined ? undefined : c.labels.get(lane.id)?.text;
+}
+
+/** Where the label of the i-th layer sits along its head, or nothing when it states no place. */
+function layerAt(c: Barred, i: number): number | undefined {
+  const layer = c.d.layers[i];
+  return layer === undefined ? undefined : c.labels.get(layer.id)?.at;
+}
+
 /** The band of layer l, the i-th, with its label and where that starts. */
 function bandLayer(c: Barred, content: Content, l: PLayer, i: number): BandLayer {
   const { d } = c;
@@ -146,7 +158,7 @@ function bandLayer(c: Barred, content: Content, l: PLayer, i: number): BandLayer
   const bar = c.barStands.get(i) !== undefined;
   // The lane already says it (specs/decisions, "Layers unseen, groups as systems").
   const laneId = d.layers.find((x) => x.id === l.id)?.lane;
-  const inLane = d.lanes?.find((x) => x.id === laneId)?.label === l.label;
+  const inLane = laneText(c, laneId) === l.label;
   const label = inLane ? undefined : l.label;
   // A layer with no label draws no name (specs/decisions, "Layers unseen, groups as systems"), and its band has no head.
   if (label === undefined) {
@@ -156,7 +168,7 @@ function bandLayer(c: Barred, content: Content, l: PLayer, i: number): BandLayer
   const labelW = c.m.measure(label, c.T["layer-label"]).width;
   // A bar's label is seated once the edges that pass it are routed, in the across stage.
   if (bar) return { id: l.id, label, labelX: Number.NaN, labelW, bar: true };
-  const fraction = d.layers[i]?.labelAt;
+  const fraction = layerAt(c, i);
   if (fraction !== undefined) {
     return { id: l.id, label, labelX: content.headX(fraction, labelW), labelW, bar: false };
   }

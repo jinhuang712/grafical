@@ -1,6 +1,7 @@
 import { placeSteps } from "../../objects/cells/place-steps.ts";
 import { withCellTexts } from "../../objects/cells/texts.ts";
 import type { Diagram } from "../../objects/diagram.ts";
+import { type Label, labelsOf } from "../../objects/labels.ts";
 import { orderByColumns, orderByLanes } from "../../objects/order.ts";
 import { everyNode } from "../../objects/places.ts";
 import { laneRun, wallRun, wallSplit } from "../../objects/runs.ts";
@@ -58,7 +59,9 @@ export function measure(c: StageInput) {
     const head = strokeLook(edgeWidth(e, theme.paint), theme.paint).arrow.length;
     return { start: e.both === true ? head : 0, end: hasHead(e.kind) ? head : 0 };
   };
-  const labels: Labels = { c, T, labelStyle, labelMetrics, labelH, headsOf };
+  // Every label of the diagram, asked once for every stage after this one.
+  const texts = labelsOf(d);
+  const labels: Labels = { c, T, labelStyle, labelMetrics, labelH, headsOf, texts };
   const labelSizes = new Map<string, LabelBox>();
   for (const e of d.edges) {
     const box = labelBox(labels, e);
@@ -82,6 +85,7 @@ export function measure(c: StageInput) {
     labelMetrics,
     labelH,
     labelSizes,
+    labels: texts,
     headsOf,
     groupSubStyle: T["group-sublabel"],
     labelW: (g: { label: string }) => m.measure(g.label, groupStyle).width,
@@ -96,6 +100,8 @@ interface Labels {
   labelMetrics: ReturnType<StageInput["m"]["metrics"]>;
   labelH: number;
   headsOf: (e: DiagramEdge) => { start: number; end: number };
+  /** Every label of the diagram, by its object's id. */
+  texts: ReadonlyMap<string, Label>;
 }
 
 /**
@@ -112,7 +118,8 @@ function withBadge(e: DiagramEdge, text: string | undefined, w: number, h: numbe
 /** The room an edge's label and badge ask of the router, or undefined for an edge with neither. */
 function labelBox(l: Labels, e: DiagramEdge): LabelBox | undefined {
   const { m } = l.c;
-  const text = e.label === "" ? undefined : e.label;
+  const label = l.texts.get(e.id);
+  const text = label?.text === "" ? undefined : label?.text;
   if (text === undefined && e.step === undefined) return undefined;
   // A stated break holds on every form (specs/decisions, "An agent sets a label's breaks and its alignment").
   const stated = text === undefined ? [] : m.wrap(text, l.labelStyle, Number.POSITIVE_INFINITY);
@@ -122,7 +129,7 @@ function labelBox(l: Labels, e: DiagramEdge): LabelBox | undefined {
   return {
     ...withBadge(e, text, w, h),
     ...(e.step !== undefined ? { badge: l.headsOf(e) } : {}),
-    ...(e.seat === "beside" ? { beside: true } : {}),
+    ...(label?.seat === "beside" ? { beside: true } : {}),
     narrower: () => {
       forms ??=
         text === undefined
@@ -137,15 +144,17 @@ type Measured = ReturnType<typeof measure>;
 
 /** A group's label and its quieter second part take one span: edges keep clear of both. */
 function groupWidths(c: Measured): Map<string, number> {
-  const { d, m, labelW, groupSubStyle } = c;
+  const { d, m, labelW, groupSubStyle, labels } = c;
   return new Map(
-    (d.groups ?? []).map((g) => [
-      g.id,
-      labelW(g) +
-        (g.sublabel === undefined
-          ? 0
-          : GROUP.sublabelGap + m.measure(g.sublabel, groupSubStyle).width),
-    ]),
+    (d.groups ?? []).map((g) => {
+      const label = labels.get(g.id);
+      const sub = label?.sublabel;
+      const w = labelW({ label: label?.text as string });
+      return [
+        g.id,
+        w + (sub === undefined ? 0 : GROUP.sublabelGap + m.measure(sub, groupSubStyle).width),
+      ];
+    }),
   );
 }
 
@@ -237,10 +246,10 @@ export function sides(c: Measured) {
   // its widest line, or its least space.
   const wallStyle = T["layer-label"];
   const wallLines = new Map(
-    (d.walls ?? []).map((w) => [
-      w.id,
-      w.label === undefined ? [] : m.wrap(w.label, wallStyle, WALL.labelWrap),
-    ]),
+    (d.walls ?? []).map((w) => {
+      const text = c.labels.get(w.id)?.text;
+      return [w.id, text === undefined ? [] : m.wrap(text, wallStyle, WALL.labelWrap)];
+    }),
   );
   const wallSpace = (id: string) =>
     Math.max(
