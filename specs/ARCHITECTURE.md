@@ -93,7 +93,7 @@ the sorts           one file for each, which says what one object of the sort is
 the shared words    the declarations of attributes · the grammar of the file
 ```
 
-A fact that needs two sorts lies with the whole diagram and in neither sort's file, such as the nodes a group holds or which way a lane runs. Where each node is, and every change of a node's place, is asked of `src/objects/places.ts` alone, so that no other file knows how the model holds a layer's nodes. The column grid says the cell each node takes and whether the stated places can hold together. `test/code/sorts.test.ts` holds the levels, and what still runs against them is a list that may only shrink. How the file is laid out is in [the .grafical file](grafical-file.md).
+A fact that needs two sorts lies with the whole diagram and in neither sort's file, such as the nodes a group holds or which way a lane runs. Where each node is, and every change of a node's place, is asked of `src/objects/places.ts` alone, so that no other file knows how the model holds a layer's nodes. The label of an edge or a region is asked of `labels.ts` and the marks of a node of `marks.ts` in the same way. The column grid says the cell each node takes and whether the stated places can hold together. `test/code/sorts.test.ts` holds the levels, and what still runs against them is a list that may only shrink. How the file is laid out is in [the .grafical file](grafical-file.md).
 
 Folder: `src/objects/`, with the shared words in `src/objects/file/` and the column grid in `src/objects/cells/`.
 

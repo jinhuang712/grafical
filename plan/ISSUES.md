@@ -316,7 +316,13 @@ Issues
     - With the three fields renamed, only four files of `src` fail to compile: `diagram.ts` · `layer.ts` · `node.ts` · `places.ts`.
     - The old and the new command line print the same bytes on the 20 fixtures, and 200 fuzz seeds built by the operations draw the same SVG.
     - One operation took a median of 23.0 ms against 23.5 ms before, one run each.
-  - Left of the first phase: the labels and the marks ask the whole diagram too.
+  - Done on 2026-11-26 at `8a1dab19`: the label of an edge or a region is asked of `src/objects/labels.ts` and the marks of a node of `src/objects/marks.ts`, while the owner still carries them.
+    - With each field renamed, only the files that build, read and write a sort fail to compile, with the two new files.
+    - The old and the new command line print the same bytes on the 20 fixtures, and 200 fuzz seeds built by the operations draw the same SVG.
+    - One operation took a median of 23.9 ms against 23.5 ms before the phase, one run each.
+  - The first phase is done, and the second turns the model flat behind these questions.
+    - 54 files of the tests touch the nested fields and change with it.
+    - Next: the owner sees what `show --json` and a refusal's path of a field become.
   - Related: decision 085 "A diagram is objects with attributes and relations".
 - found: a review of the code, 2026-11-11 to 2026-11-12
 - touches: [F6.1.1: The object model](../features/F6-output.md#f611-the-object-model)
