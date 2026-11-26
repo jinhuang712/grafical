@@ -111,7 +111,7 @@ function idOf(raw: unknown, list: string, k: number): string | undefined {
  * `mark db-left.text` for a mark, and `diagram.title` for the diagram's own attributes.
  */
 export function fileField(raw: unknown, path: readonly PropertyKey[]): string {
-  const [list, k, field, ...rest] = path;
+  const [list, k, field] = path;
   if (typeof list !== "string") return "";
   const sort = SORT_OF[list];
   if (sort === undefined) return diagramField(list, k);
@@ -119,24 +119,13 @@ export function fileField(raw: unknown, path: readonly PropertyKey[]): string {
   const id = idOf(raw, list, k);
   const named = id === undefined ? sort : `${sort} ${id}`;
   if (typeof field !== "string" || field === "id") return named;
-  return elsewhere({ sort, id, field }, rest) ?? `${named}.${attrOf(field)}`;
+  return `${named}.${attrOf(field)}`;
 }
 
 /** An attribute of the diagram's own block, or of its legend's, which have no ID. */
 function diagramField(key: string, sub: PropertyKey | undefined): string {
   if (key === "legend") return typeof sub === "string" ? `legend.${kebab(sub)}` : "legend";
   return `diagram.${attrOf(key)}`;
-}
-
-/** The name of a field that lies deeper than the object's own attribute, a label's look, or nothing. */
-function elsewhere(
-  at: { sort: string; id: string | undefined; field: string },
-  rest: readonly PropertyKey[],
-): string | undefined {
-  const { sort, id, field } = at;
-  const [sub] = rest;
-  const leaf = (key: unknown) => (typeof key === "string" ? `.${attrOf(key)}` : "");
-  return sort === "label" && field === "look" ? `label ${id}${leaf(sub)}` : undefined;
 }
 
 function expectedType(issue: z.core.$ZodIssue): string | undefined {

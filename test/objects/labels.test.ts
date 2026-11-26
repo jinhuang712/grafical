@@ -40,7 +40,7 @@ function sample(): Diagram {
         seat: "beside",
         align: "left",
         style: ["loud"],
-        look: { color: "#ff0000" },
+        color: "#ff0000",
       },
     ],
   };
@@ -54,7 +54,7 @@ describe("the questions of a label", () => {
       align: "left",
       seat: "beside",
       style: ["loud"],
-      look: { color: "#ff0000" },
+      color: "#ff0000",
     });
   });
 
@@ -118,7 +118,7 @@ describe("the changes of a label", () => {
       text: "charges",
       seat: "beside",
       style: ["quiet"],
-      look: { color: "#ff0000" },
+      color: "#ff0000",
     });
   });
 

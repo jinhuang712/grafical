@@ -49,7 +49,7 @@ describe("a look an object holds itself", () => {
     expect(e?.labelLook).toEqual({ fill: "#ffffff", color: "#654321" });
     // A label goes with its text: clearing the text takes its look away.
     const bare = go(d, { op: "edge.set", ids: ["x-y"], label: "-" });
-    expect(labelOf(bare, "x-y")?.look).toBeUndefined();
+    expect(labelOf(bare, "x-y")?.color).toBeUndefined();
   });
 
   it("is refused where the label is not an edge's with a text", () => {

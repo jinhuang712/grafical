@@ -1,5 +1,6 @@
 import type { Point, Rect } from "../../core/geometry.ts";
-import { lookOf } from "../../theme/look.ts";
+import { copyOwn } from "../../objects/file/style-attributes.ts";
+import { type Looking, lookOf } from "../../theme/look.ts";
 import { edgeWidth } from "../../theme/paint.ts";
 import { segmentHits } from "../base/rects.ts";
 import { ROUTE } from "../base/sizes.ts";
@@ -141,16 +142,11 @@ function runsNear(pts: Point[], a: Point, b: Point): boolean {
 /** The look of an edge's label: its own style and look, over the paint every label has. */
 function labelLookOf(c: Noded, e: Edge) {
   const label = c.labels.get(e.id);
-  return lookOf(
-    c.d,
-    label?.style === undefined && label?.look === undefined
-      ? undefined
-      : {
-          id: e.id,
-          ...label.look,
-          ...(label.style === undefined ? {} : { style: label.style as string[] }),
-        },
-  );
+  if (label === undefined) return lookOf(c.d, undefined);
+  const held: Looking = { id: e.id };
+  copyOwn("label", label, held);
+  if (label.style !== undefined) held.style = [...label.style];
+  return lookOf(c.d, held);
 }
 
 /** The sides the agent stated for an edge's ends that the router could not keep. */

@@ -14,7 +14,7 @@ import {
 } from "./file/fields.ts";
 import { type Block, type Read, take, value } from "./file/read.ts";
 import {
-  copyOwn,
+  OWN_KEYS,
   type Own,
   own,
   ownAttrs,
@@ -64,7 +64,7 @@ export const GROUP_TITLES: readonly GroupTitle[] = [
  * align · a group's its text, sublabel, and at, side and place together. A block may state no text, and then holds
  * only its other words, which the file does not write.
  */
-export interface Label {
+export interface Label extends Readonly<Own<"label">> {
   /** The ID of the edge or the region it is on. */
   readonly on: string;
   readonly text?: string;
@@ -82,8 +82,6 @@ export interface Label {
   readonly align?: LabelAlign;
   /** The styles an edge's label marks. */
   readonly style?: readonly string[];
-  /** The look an edge's label holds itself, over the styles it marks. */
-  readonly look?: Readonly<Own<"label">>;
 }
 
 /** The words of a label after its `on`, in the order of its block. */
@@ -95,8 +93,8 @@ export const LABEL_WORDS = [
   "place",
   "seat",
   "align",
+  ...OWN_KEYS.label,
   "style",
-  "look",
 ] as const satisfies readonly (keyof Label)[];
 
 /** The sorts of object a label may be on. */
@@ -129,7 +127,7 @@ const SCHEMAS = {
     text: text.optional(),
     align: z.enum(LABEL_ALIGNS).optional(),
     style: styleNames,
-    look: z.strictObject(ownFields("label")).optional(),
+    ...ownFields("label"),
     seat: z.enum(["beside"]).optional(),
   }),
   layer: z.strictObject({ on, text: text.optional(), at: fraction.optional() }),
@@ -178,12 +176,7 @@ export function buildLabel(l: Record<string, unknown>): Label {
   for (const word of LABEL_WORDS) {
     const v = l[word];
     if (v === undefined) continue;
-    if (word === "style") out.style = [...(v as string[])];
-    else if (word === "look") {
-      const look = {};
-      copyOwn("label", v as object, look);
-      if (Object.keys(look).length > 0) out.look = look;
-    } else out[word] = v;
+    out[word] = word === "style" ? [...(v as string[])] : v;
   }
   return out as unknown as Label;
 }
@@ -202,7 +195,7 @@ function labelBlock(l: Label & { text: string }): string {
     ["place", l.place],
     ["seat", l.seat],
     ["align", l.align],
-    ...own("label", l.look),
+    ...own("label", l),
     ["style", marks(l.style === undefined ? undefined : [...l.style])],
   ]);
 }
@@ -233,9 +226,7 @@ function readLabel(b: Block, id: string, sort: LabelledSort): Record<string, unk
   if (seat !== undefined) o.seat = seat;
   const style = b.attrs.get("style");
   if (typeof style === "string") o.style = style.split(" ").map((x) => x.slice(1));
-  const look: Record<string, unknown> = {};
-  takeOwn(b, "label", look);
-  if (Object.keys(look).length > 0) o.look = look;
+  takeOwn(b, "label", o);
   return o;
 }
 

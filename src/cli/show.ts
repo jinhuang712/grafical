@@ -2,6 +2,7 @@
 // vocabulary (DESIGNS.md, "The command line comes first, and it holds all an agent needs"). One line per layer, then one line per edge.
 
 import type { Diagram } from "../objects/diagram.ts";
+import { copyOwn } from "../objects/file/style-attributes.ts";
 import type { Label } from "../objects/label.ts";
 import { labelOf, titleOf } from "../objects/labels.ts";
 import type { Layer } from "../objects/layer.ts";
@@ -74,6 +75,13 @@ function placeless(d: Diagram, sort: string, o: object): object {
   return order === undefined ? o : { ...o, order };
 }
 
+/** A label's own look as the one fact `show` gives it, or nothing where the label holds none. */
+function ownLookOf(l: Label): object | undefined {
+  const look = {};
+  copyOwn("label", l, look);
+  return Object.keys(look).length > 0 ? look : undefined;
+}
+
 /** How `show` names a label's words among its owner's facts, and the fact of the owner they come after. */
 const LABEL_FACTS: Record<string, { after: string; facts: [string, (l: Label) => unknown][] }> = {
   edge: {
@@ -82,7 +90,7 @@ const LABEL_FACTS: Record<string, { after: string; facts: [string, (l: Label) =>
       ["label", (l) => l.text],
       ["labelAlign", (l) => l.align],
       ["labelStyle", (l) => l.style],
-      ["labelLook", (l) => l.look],
+      ["labelLook", ownLookOf],
       ["seat", (l) => l.seat],
     ],
   },
