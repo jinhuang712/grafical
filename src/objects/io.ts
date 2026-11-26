@@ -62,7 +62,7 @@ export function writeGrafical(d: Diagram): string {
 }
 
 /** The attributes each sort may hold: anything else is refused (DESIGNS.md, "What `grafical` cannot fully read, it refuses"). */
-const ATTRS: Record<string, readonly string[]> = {
+export const ATTRS: Record<string, readonly string[]> = {
   diagram: DIAGRAM_ATTRS,
   type: TYPE_ATTRS,
   style: STYLE_ATTRS,

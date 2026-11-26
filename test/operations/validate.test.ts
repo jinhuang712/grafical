@@ -100,7 +100,7 @@ describe("file validation", () => {
   it("rejects unknown fields and suggests the nearest", () => {
     const [e] = errorsOf(layers("  - id: n\n    text: N\n    sublable: x\n    layer: a\n"));
     expect(e).toMatchObject({ code: "unknown-field", found: "sublable" });
-    expect(e?.facts?.likely).toEqual(["sublabel", "size"]);
+    expect(e?.facts?.likely).toEqual(["sublabel", "lane"]);
   });
 
   it("rejects a missing title and a wrong type", () => {

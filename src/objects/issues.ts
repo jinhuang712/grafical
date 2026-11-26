@@ -7,6 +7,7 @@ import { STEP_NUMBER_MAX, WEIGHT_MAX, WEIGHT_MIN } from "./edge.ts";
 import { ID_NODE, ID_SUFFIX, STEP_NUMBER, WEIGHT } from "./file/fields.ts";
 import { closest, editDistance } from "./file/suggest.ts";
 import { kebab } from "./file/write.ts";
+import { ATTRS } from "./io.ts";
 import { type LabelledSort, labelAttrsOf, labelId } from "./label.ts";
 import { orderId } from "./layer.ts";
 import { MARK_SLOT_ISSUE, MARK_TEXT_MAX, markId, markShown, markSlotError } from "./mark.ts";
@@ -457,35 +458,22 @@ function guessedSort(on: (sort: string) => boolean): "node" | "edge" | "group" {
   return "node";
 }
 
-/** The keys a diagram's objects take, by the list that holds them, where an unknown key lists them. */
-const FILE_KEYS: Record<string, string[]> = {
-  groups: ["id", "label", "sublabel", "in"],
-  layers: ["id", "label"],
-  edges: ["id", "from", "to", "type", "label"],
-};
-
 /** The set of known keys of the object at `path`, found by its shape: an operation's or a diagram's object's. */
-function knownKeys(raw: unknown, path: readonly PropertyKey[]): string[] {
+function knownKeys(raw: unknown, path: readonly PropertyKey[]): readonly string[] {
   const op = (raw as { op?: unknown } | null)?.op;
   const opKeys = typeof op === "string" ? (OP_KEYS[op] ?? []) : undefined;
   if (path.length === 0 && opKeys !== undefined) return opKeys;
-  return fileKeys(path) ?? opKeys ?? [];
+  return blockAttrs(path) ?? opKeys ?? [];
 }
 
-/** The keys of the diagram's object at `path`, or nothing where its shape does not say. */
-function fileKeys(path: readonly PropertyKey[]): string[] | undefined {
-  if (path.length === 0) {
-    return ["format", "title", "subtitle", "note", "layers", "groups", "edges"];
-  }
-  const last = path[path.length - 1];
-  const parent = path[path.length - 2];
-  if (parent === "nodes") {
-    return ["id", "text", "type", "sublabel", "size", "align", "group", "marks"];
-  }
-  if (last !== undefined && typeof last !== "number") return undefined;
-  return typeof parent === "string" && Object.hasOwn(FILE_KEYS, parent)
-    ? FILE_KEYS[parent]
-    : undefined;
+/** The attributes the block of the diagram's object at `path` takes, or nothing where the path is no object's. */
+function blockAttrs(path: readonly PropertyKey[]): readonly string[] | undefined {
+  const [list, k] = path;
+  if (path.length === 0) return ATTRS.diagram;
+  if (path.length === 1 && list === "legend") return ATTRS.legend;
+  if (path.length !== 2 || typeof list !== "string" || typeof k !== "number") return undefined;
+  const sort = SORT_OF[list];
+  return sort === undefined ? undefined : ATTRS[sort];
 }
 
 // Filled in by ops.ts, so that an unknown field in an operation lists the right fields.
