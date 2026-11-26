@@ -21,7 +21,7 @@ import { atRevision, commandLines } from "./diff.ts";
 import { GUIDES, guideList, guideNamed } from "./guides.ts";
 import type { Opts } from "./nouns/shared.ts";
 import { type Block, usageBlock } from "./problems.ts";
-import { showDiagram, showObject } from "./show.ts";
+import { diagramJson, showDiagram, showObject } from "./show.ts";
 import { openWindow, startViewer, windowSize } from "./view.ts";
 import { blocks, refused, runWrite, tryWrite } from "./write.ts";
 
@@ -126,7 +126,10 @@ async function showBody(d: Diagram, id: string | undefined, opts: Opts): Promise
     const data = JSON.parse(JSON.stringify(dr, (k, v) => (k === "composition" ? undefined : v)));
     return { outcome: "OK", body: { name: "drawing", lines: lines(drawingText(dr)), json: data } };
   }
-  return { outcome: "OK", body: { name: "diagram", lines: lines(showDiagram(d)), json: d } };
+  return {
+    outcome: "OK",
+    body: { name: "diagram", lines: lines(showDiagram(d)), json: diagramJson(d) },
+  };
 }
 
 /** `show`: a compact view of a diagram, or one object and what refers to it. */

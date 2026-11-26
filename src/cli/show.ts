@@ -3,6 +3,7 @@
 
 import type { Diagram } from "../objects/diagram.ts";
 import { copyOwn } from "../objects/file/style-attributes.ts";
+import { kebab } from "../objects/file/write.ts";
 import type { Label } from "../objects/label.ts";
 import { labelOf, titleOf } from "../objects/labels.ts";
 import type { Layer } from "../objects/layer.ts";
@@ -37,6 +38,16 @@ export function showDiagram(d: Diagram): string {
   ];
   return `${lines.join("\n")}\n`;
 }
+
+/** A value with every key of every object in it as the file writes it, such as `border-width`: its values stay as they are. */
+function inFileWords(v: unknown): unknown {
+  if (Array.isArray(v)) return v.map(inFileWords);
+  if (v === null || typeof v !== "object") return v;
+  return Object.fromEntries(Object.entries(v).map(([k, x]) => [kebab(k), inFileWords(x)]));
+}
+
+/** The diagram as `show --json` prints it, in the file's words (specs/decisions, "The file and the model in the code are one thing in two forms"). */
+export const diagramJson = (d: Diagram): unknown => inFileWords(d);
 
 /** What refers to an object: the edges that end at it, the nodes, layers, groups, notes and texts it holds or places. */
 function refsTo(d: Diagram, id: string): string[] {
