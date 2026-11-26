@@ -130,3 +130,4 @@ Only decisions in force are kept, and git keeps the rest. A decision that anothe
 - [148. Objects say what a diagram is, the layout says where things go, and each thing has one home](148-objects-say-what-a-diagram-is-the-layout-says-where-things-go-and-each-thing-has-one-home.md) (2026-11-20)
 - [149. The code is cut by five concepts: element, shape, class, theme and layout](149-the-code-is-cut-by-five-concepts-element-shape-class-theme-and-layout.md) (2026-11-26)
 - [150. A sort's file reads no other sort, and what links two sorts lies with the whole diagram](150-a-sort-s-file-reads-no-other-sort-and-what-links-two-sorts-lies-with-the-whole-diagram.md) (2026-11-26)
+- [151. The file and the model in the code are one thing in two forms](151-the-file-and-the-model-in-the-code-are-one-thing-in-two-forms.md) (2026-11-26)

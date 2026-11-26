@@ -322,7 +322,9 @@ Issues
     - One operation took a median of 23.9 ms against 23.5 ms before the phase, one run each.
   - The first phase is done, and the second turns the model flat behind these questions.
     - 54 files of the tests touch the nested fields and change with it.
-    - Next: the owner sees what `show --json` and a refusal's path of a field become.
+    - The owner chose on 2026-11-26 that what `grafical` says of a diagram follows the file, as decision 151 "The file and the model in the code are one thing in two forms" records.
+      - `show --json` prints the model in the shape of the file, and a refusal names an object by its sort and its ID.
+      - A file read with a part dropped is refused.
   - Related: decision 085 "A diagram is objects with attributes and relations".
 - found: a review of the code, 2026-11-11 to 2026-11-12
 - touches: [F6.1.1: The object model](../features/F6-output.md#f611-the-object-model)
@@ -696,7 +698,8 @@ Issues
     - A built-in type such as `store` stays ready-made, and it is the result of what it inherits and what it changes, which no code knows by name.
     - Today the chain is read in two halves: the built-in half when a stylesheet is read and the diagram's own half at layout, with a function of its own for a shape · a paint · a dash · a head · a look.
     - A node holds two fields for it in memory, `kind` and `type`, where its block in the file holds one.
-    - The radius of a round shape on a base that is not round has no place in one chain yet.
+    - A type of the diagram's own states every attribute a built-in type states, as decision 151 "The file and the model in the code are one thing in two forms" records: a radius · a dash · whether it has a head.
+      - `round` is a box with a larger radius and no shape of its own, so `type --set` takes a radius and `--shape round` goes.
     - It comes after the model in memory holds objects as the file does.
   - The help and the guides of the command line list the types by hand, and three lists in `src/objects/issues.ts` name the built-in types for the words agents guess.
   - The refusal `both-on-link` keeps its name and its sentence about a link, while it holds for any type with no arrowhead.
