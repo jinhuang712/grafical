@@ -4,16 +4,9 @@
 import type { Diagram } from "../../objects/diagram.ts";
 import type { EdgeKind } from "../../objects/edge.ts";
 import type { Mark } from "../../objects/mark.ts";
-import type { NodeKind } from "../../objects/node.ts";
 import type { Look } from "../../objects/style.ts";
-import { drawnKind } from "../../objects/type.ts";
-import {
-  defaultNodePaint,
-  hasHead,
-  type NodeType,
-  type Paint,
-  shapeDrawer,
-} from "../../style/paint.ts";
+import { baseKind } from "../../objects/type.ts";
+import { defaultNodePaint, drawnNode, hasHead, type Paint } from "../../style/paint.ts";
 import { markedLook } from "../base/space.ts";
 import type { LegendSample } from "../scene.ts";
 
@@ -25,12 +18,9 @@ export interface Sampling {
   own: (id: string) => Look | undefined;
 }
 
-/** The kind that draws a type, by the theme's shapes. */
-const drawnOf = (f: Sampling, id: string): string => drawnKind(f.d, id, shapeDrawer(f.P));
-
 /** A type of edge's sample: a short edge with its arrowhead in the type's dash and color. */
 export function edgeTypeSample(f: Sampling, id: string): LegendSample {
-  const kind = drawnOf(f, id) as EdgeKind;
+  const kind = baseKind(f.d, id) as EdgeKind;
   const paint = f.P.edge.kinds[kind];
   return {
     kind: "edge",
@@ -71,12 +61,11 @@ export function edgeStyleSample(f: Sampling, id: string): LegendSample {
 
 /** A type of node's sample: the type's shape in its own fill and border. */
 export function nodeTypeSample(f: Sampling, id: string): LegendSample {
-  const kind = drawnOf(f, id) as NodeKind;
-  const paint = f.P.node.kinds[kind] as NodeType;
+  const { shape, paint } = drawnNode(f.P, f.d, { kind: baseKind(f.d, id), type: id });
   const look = f.own(id);
   return {
     kind: "shape",
-    shape: paint.shape,
+    shape,
     fill: look?.fill ?? paint.fill,
     stroke: look?.border ?? paint.stroke,
     strokeWidth: look?.borderWidth ?? f.P.node.strokeWidth,
@@ -88,7 +77,7 @@ export function nodeTypeSample(f: Sampling, id: string): LegendSample {
 export function groupTypeSample(f: Sampling, id: string): LegendSample {
   const { P } = f;
   const look = f.own(id);
-  const dash = drawnOf(f, id) === "boundary" ? P.boundary.dash : undefined;
+  const dash = baseKind(f.d, id) === "boundary" ? P.boundary.dash : undefined;
   return {
     kind: "frame",
     fill: look?.fill ?? P.group.fill,

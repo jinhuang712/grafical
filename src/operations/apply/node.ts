@@ -2,7 +2,7 @@ import type { OpError } from "../../core/errors.ts";
 import { RESET } from "../../objects/file/words.ts";
 import { type DiagramNode, everyNode, steppedFrom } from "../../objects/node.ts";
 import type { SizeMultiple, SizeStep } from "../../objects/style.ts";
-import { nodeShape, nodeTypes } from "../../style/paint.ts";
+import { nodeTypes, shapeOf } from "../../style/paint.ts";
 import type { OpOf } from "../ops.ts";
 import { columnOf } from "./column.ts";
 import { type Found, findNode, paintOf, unknownNode } from "./find.ts";
@@ -141,9 +141,9 @@ function nodeLooks(s: State, op: OpOf<"node.set">, id: string, i: number): OpErr
  */
 function multiplesOf(s: State, n: DiagramNode, op: OpOf<"node.set">, i: number): OpError[] {
   const fixed = (field: string, found: string): OpError[] => [
-    { code: "fixed-size", index: i, field, found, facts: { kind: n.kind, node: n.id } },
+    { code: "fixed-size", index: i, field, found, facts: { kind: n.type ?? n.kind, node: n.id } },
   ];
-  const dot = () => nodeShape(paintOf(s), n.kind).dot;
+  const dot = () => shapeOf(paintOf(s), s.d, n).dot;
   for (const k of ["width", "height"] as const) {
     const v = op[k];
     if (v === undefined) continue;

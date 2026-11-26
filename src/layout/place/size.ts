@@ -18,7 +18,7 @@ import type { DiagramNode } from "../../objects/node.ts";
 import type { SizeStep } from "../../objects/style.ts";
 import { SHAPE, type ShapeDef } from "../../shapes/index.ts";
 import { FRAME, MARK, MARK_STEP, markTextSize } from "../../style/geometry.ts";
-import { nodeShape, type Paint } from "../../style/paint.ts";
+import { nodeShape, shapeOf } from "../../style/paint.ts";
 import { PAINT, TYPE_RAMP, type TypeRamp, themeOf } from "../../style/themes.ts";
 import type { Line, Measurer } from "../../text/types.ts";
 import { lineHeight } from "../base/lines.ts";
@@ -189,19 +189,24 @@ export function sizeOf(node: DiagramNode, d: Diagram, m: Measurer): SizeStep {
   if (step !== undefined) return step;
   if (d.sizing === "fixed") return "m";
   const theme = themeOf(d);
-  return autoSize(node, m, { T: theme.type, shape: nodeShape(theme.paint, node.kind) });
+  return autoSize(node, m, { T: theme.type, shape: shapeOf(theme.paint, d, node) });
+}
+
+/** The shape each node of a diagram draws, by the diagram's theme and its own types. */
+export function shapesOf(d: Diagram): (n: DiagramNode) => ShapeDef {
+  const P = themeOf(d).paint;
+  return (n) => shapeOf(P, d, n);
 }
 
 /**
  * The box a node is laid out in: its step's, times its multiples of width and height, rounded up to 8 px across and
  * 4 px down so that its centre and sides stay on the 4 px grid (specs/decisions, "A node's width and height take a
- * multiple of its size"). A dot and a choice keep their one size. The node must be sized (withSizes). The theme's paint
- * `P` gives its type's shape.
+ * multiple of its size"). A dot and a choice keep their one size. The node must be sized (withSizes), and `shape` is
+ * the one it draws.
  */
-export function boxOf(n: DiagramNode, P: Paint): { w: number; h: number } {
+export function boxOf(n: DiagramNode, shape: ShapeDef): { w: number; h: number } {
   // A text in a cell is laid out as a node of the box its words need (specs/decisions, "A text is the picture's own words, and a note is words about one object").
   if (n.box !== undefined) return n.box;
-  const shape = nodeShape(P, n.kind);
   const box = shape.box(n.size ?? "m");
   if (shape.dot) return box;
   return {
@@ -216,16 +221,16 @@ export function boxOf(n: DiagramNode, P: Paint): { w: number; h: number } {
  * in the layer. The nodes must be sized (withSizes).
  */
 export function layerHeights(d: Diagram): Map<string, number> {
-  const P = themeOf(d).paint;
+  const shape = shapesOf(d);
   const out = new Map<string, number>();
   for (const l of d.layers) {
     const boxes = l.nodes.filter(
-      (n) => !nodeShape(P, n.kind).ownHeight && n.height === undefined && n.box === undefined,
+      (n) => !shape(n).ownHeight && n.height === undefined && n.box === undefined,
     );
-    const tallest = Math.max(0, ...boxes.map((n) => boxOf(n, P).h));
+    const tallest = Math.max(0, ...boxes.map((n) => boxOf(n, shape(n)).h));
     for (const n of l.nodes) {
       if (out.has(n.id)) continue;
-      out.set(n.id, boxes.includes(n) ? tallest : boxOf(n, P).h);
+      out.set(n.id, boxes.includes(n) ? tallest : boxOf(n, shape(n)).h);
     }
   }
   return out;
@@ -236,7 +241,7 @@ export function layerHeights(d: Diagram): Map<string, number> {
  * never through `like`, and never on a dot or a choice. The input is not changed.
  */
 export function withSizes(d: Diagram, m: Measurer): Diagram {
-  const P = themeOf(d).paint;
+  const shape = shapesOf(d);
   const sized = (n: DiagramNode): DiagramNode => {
     const look = markedLook(d, n.style);
     const width = n.width ?? look.width;
@@ -244,7 +249,7 @@ export function withSizes(d: Diagram, m: Measurer): Diagram {
     const out: DiagramNode = { ...n, size: sizeOf(n, d, m) };
     delete out.width;
     delete out.height;
-    if (nodeShape(P, n.kind).dot) return out;
+    if (shape(n).dot) return out;
     if (width !== undefined) out.width = width;
     if (height !== undefined) out.height = height;
     return out;

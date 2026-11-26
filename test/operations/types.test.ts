@@ -2,10 +2,15 @@
 // sets a shape and a dash, and one object cannot change them"): it keeps the sort it was made for, and only a node's type chooses a shape.
 
 import { describe, expect, it } from "vitest";
+import { layout } from "../../src/layout/index.ts";
 import type { Diagram } from "../../src/objects/index.ts";
 import { writeGrafical } from "../../src/objects/io.ts";
 import { readDiagram } from "../../src/pipeline/apply.ts";
+import { PAINT } from "../../src/style/themes.ts";
+import { createMeasurer } from "../../src/text/index.ts";
 import { go, refused } from "../fixtures/apply.ts";
+
+const m = await createMeasurer();
 
 // A node of the type db above a node it sends an event of the type ev to.
 const BASE = go(
@@ -38,8 +43,46 @@ describe("a type of one's own", () => {
     expect(
       refused(BASE, { op: "type.set", ids: ["ev2"], base: "call", shape: "pill" }),
     ).toHaveLength(1);
+    // The node keeps the built-in type its own type starts from, whatever shape that type chooses.
     const d = go(BASE, { op: "type.set", ids: ["db"], shape: "pill" });
-    expect(d.layers[0]?.nodes[0]?.kind).toBe("actor");
+    expect(d.layers[0]?.nodes[0]?.kind).toBe("store");
+    expect((readDiagram(writeGrafical(d)) as Diagram).layers[0]?.nodes[0]?.kind).toBe("store");
+  });
+
+  it("draws the shape it chooses in the paint and the dash of its base", () => {
+    const drawn = (base: string, shape: string) => {
+      const d = go(BASE, { op: "type.set", ids: ["db"], base, shape });
+      return layout(d, m).nodes.find((n) => n.id === "a");
+    };
+    const { store, external, state } = PAINT.node.kinds;
+    expect(drawn("store", "pill")).toMatchObject({
+      shape: "pill",
+      paint: { fill: store?.fill, stroke: store?.stroke },
+    });
+    expect(drawn("external", "cylinder")).toMatchObject({
+      shape: "cylinder",
+      paint: { fill: external?.fill, stroke: external?.stroke, dash: external?.dash },
+    });
+    // A round shape's corners take the radius of the theme's round type, since the base states none.
+    expect(drawn("external", "round")?.paint).toEqual({
+      fill: external?.fill,
+      stroke: external?.stroke,
+      dash: external?.dash,
+      radius: state?.radius,
+    });
+    // A type that chooses no shape draws its base's, and one made from it draws the shape that one chose.
+    expect(drawn("store", "pill")?.shape).toBe("pill");
+    const sub = go(
+      BASE,
+      { op: "type.set", ids: ["db"], shape: "diamond" },
+      { op: "type.set", ids: ["hot"], base: "db", border: "#cc0000" },
+      { op: "node.set", ids: ["a"], type: "hot" },
+    );
+    expect(layout(sub, m).nodes.find((n) => n.id === "a")).toMatchObject({
+      kind: "store",
+      shape: "diamond",
+      paint: { fill: store?.fill },
+    });
   });
 
   it("leaves a file that reads back as it was written", () => {

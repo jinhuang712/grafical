@@ -1,8 +1,8 @@
 import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import { everyNode, type NodeKind } from "../../objects/node.ts";
-import { drawnKind, kindsOf, type Shape, sortOfKind } from "../../objects/type.ts";
-import { nodeTypes, shapeDrawer } from "../../style/paint.ts";
+import { baseKind, kindsOf, sortOfKind } from "../../objects/type.ts";
+import { nodeTypes } from "../../style/paint.ts";
 import { paintOf, unknownType } from "./find.ts";
 import { setGroupKind } from "./group.ts";
 import { unname } from "./legend.ts";
@@ -34,7 +34,7 @@ export const typeSet: Run<"type.set"> = (s, op, i) => {
     if (at >= 0) list[at] = type;
     else list.push(type);
     d.types = list;
-    redrawTyped(d, shapeDrawer(paintOf(s)));
+    rebaseTyped(d);
     touch(s, id);
   }
   return [];
@@ -70,13 +70,13 @@ function typeRefusal(
   return undefined;
 }
 
-/** Every object with a type of the diagram's own takes the kind that type draws now, by the theme's `drawer`. */
-function redrawTyped(d: Diagram, drawer: (shape: Shape) => NodeKind) {
+/** Every object with a type of the diagram's own takes the built-in kind that type ends at now. */
+function rebaseTyped(d: Diagram) {
   for (const o of [...everyNode(d), ...d.edges]) {
-    if (o.type !== undefined) (o as { kind: string }).kind = drawnKind(d, o.type, drawer);
+    if (o.type !== undefined) (o as { kind: string }).kind = baseKind(d, o.type);
   }
   for (const g of d.groups ?? []) {
-    if (g.type !== undefined) setGroupKind(g, drawnKind(d, g.type, drawer));
+    if (g.type !== undefined) setGroupKind(g, baseKind(d, g.type));
   }
 }
 
@@ -108,7 +108,7 @@ export function setType(
 ): OpError[] {
   const d = s.d;
   if (!(d.types ?? []).some((x) => x.id === type)) return [unknownType(d, type, i, kinds)];
-  const kind = drawnKind(d, type, shapeDrawer(paintOf(s)));
+  const kind = baseKind(d, type);
   if (o === undefined || !kinds.includes(kind)) return [unknownType(d, type, i, kinds)];
   o.type = type;
   o.kind = kind;

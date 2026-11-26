@@ -12,10 +12,9 @@ import {
 } from "../../objects/group.ts";
 import type { Layer } from "../../objects/layer.ts";
 import { type DiagramNode, everyNode } from "../../objects/node.ts";
-import { drawnKind } from "../../objects/type.ts";
-import { shapeDrawer } from "../../style/paint.ts";
+import { baseKind } from "../../objects/type.ts";
 import type { OpOf } from "../ops.ts";
-import { findNode, missingNodes, paintOf, unknownGroup, unknownType } from "./find.ts";
+import { findNode, missingNodes, unknownGroup, unknownType } from "./find.ts";
 import { follow } from "./like.ts";
 import { blockAt, onePlace } from "./place.ts";
 import {
@@ -195,7 +194,7 @@ function groupType(s: State, g: Group, id: string, raw: string, i: number): OpEr
     setGroupKind(g, raw);
   } else {
     const own = (d.types ?? []).some((x) => x.id === raw);
-    const kind = own ? drawnKind(d, raw, shapeDrawer(paintOf(s))) : undefined;
+    const kind = own ? baseKind(d, raw) : undefined;
     if (kind === undefined || !(GROUP_KINDS as readonly string[]).includes(kind)) {
       return [unknownType(d, raw, i, GROUP_KINDS)];
     }

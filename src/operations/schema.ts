@@ -5,9 +5,7 @@ import { placeSteps } from "../objects/cells/place-steps.ts";
 import { build, type Diagram, diagramSchema, FORMAT_VERSION } from "../objects/diagram.ts";
 import { parseGrafical } from "../objects/io.ts";
 import { badFileChoice, issuesToErrors } from "../objects/issues.ts";
-import { everyNode } from "../objects/node.ts";
-import { drawnKind } from "../objects/type.ts";
-import { nodeTypes, type Paint, shapeDrawer } from "../style/paint.ts";
+import { nodeTypes } from "../style/paint.ts";
 import type { Themes } from "../style/themes.ts";
 import { checkAligns } from "./checks/aligns.ts";
 import { checkColumns } from "./checks/columns.ts";
@@ -115,18 +113,9 @@ export function validateDiagram(raw: unknown, themes: Themes): Diagram | OpError
   const parsed = diagramSchema.safeParse(raw);
   if (!parsed.success) return [...issuesToErrors(parsed.error.issues, raw, 0), ...kinds];
   if (kinds.length > 0) return kinds;
-  const diagram = drawTyped(build(parsed.data), paint);
+  const diagram = build(parsed.data);
   const errors = checkIntegrity(diagram, themes);
   return errors.length > 0 ? errors : diagram;
-}
-
-/** The diagram with each node whose own type chooses a shape drawn by the type of node the theme gives that shape. */
-function drawTyped(diagram: Diagram, paint: Paint): Diagram {
-  const drawer = shapeDrawer(paint);
-  for (const n of everyNode(diagram)) {
-    if (n.type !== undefined) n.kind = drawnKind(diagram, n.type, drawer);
-  }
-  return diagram;
 }
 
 /** The refusal of a file whose format is newer than this engine reads, or nothing. */

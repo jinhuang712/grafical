@@ -1,7 +1,7 @@
 import type { Rect } from "../../core/geometry.ts";
 import type { DiagramText } from "../../objects/text.ts";
 import { SHAPES, type ShapeDef } from "../../shapes/index.ts";
-import type { NodeType } from "../../style/paint.ts";
+import { drawnNode } from "../../style/paint.ts";
 import { alignedIn, lineHeight, placeLines } from "../base/lines.ts";
 import { lookPart } from "../base/space.ts";
 import { seatText, type TextBox } from "../labels/text.ts";
@@ -42,7 +42,7 @@ function nodeTexts(c: Regioned, n: PlacedNode, at: { rect: Rect; shape: ShapeDef
 
 /** One node of the scene, its marks and its texts, with the shape and the paint its type has in the theme. */
 function nodeScene(c: Regioned, layer: string, n: PlacedNode, rect: Rect): SceneNode {
-  const { shape: name, ...paint } = c.theme.paint.node.kinds[n.node.kind] as NodeType;
+  const { shape: name, paint } = drawnNode(c.theme.paint, c.d, n.node);
   const shape = SHAPES[name];
   const marks = markRects(n.node, rect, c.m, shape);
   // A dot's label stays in the file and in show, but is not drawn (specs/decisions, "Every layered diagram type").

@@ -19,7 +19,7 @@ import {
 } from "../../objects/mark.ts";
 import type { DiagramNode } from "../../objects/node.ts";
 import type { ShapeDef } from "../../shapes/index.ts";
-import { nodeShape } from "../../style/paint.ts";
+import { shapeOf } from "../../style/paint.ts";
 import type { OpOf } from "../ops.ts";
 import { findNode, paintOf, unknownNode } from "./find.ts";
 import { badValue, type Run, type State, touch } from "./shared.ts";
@@ -71,7 +71,7 @@ function setMark(s: State, op: OpOf<"mark.set">, id: string, i: number): OpError
       },
     ];
   }
-  const slotError = leftSlotError({ n, shape: nodeShape(paintOf(s), n.kind) }, a.slot, i);
+  const slotError = leftSlotError({ n, shape: shapeOf(paintOf(s), s.d, n) }, a.slot, i);
   if (slotError !== undefined) return [slotError];
   const mark = buildMark(spec, spec.mark, op.file !== undefined ? "file" : "text", i);
   if (Array.isArray(mark)) return mark;
@@ -143,7 +143,7 @@ function leftSlotError(
     index: i,
     field: "id",
     found: slot,
-    facts: { kind: n.kind, allowed: MARK_SLOTS.filter((x) => x !== "left") },
+    facts: { kind: n.type ?? n.kind, allowed: MARK_SLOTS.filter((x) => x !== "left") },
   };
 }
 

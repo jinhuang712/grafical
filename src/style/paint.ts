@@ -2,8 +2,10 @@
 // The SVG writer reads roles from a scene's paint and never holds a hex code itself.
 // The values of each theme live in its stylesheet in presets/ (themes.ts).
 
+import type { Diagram } from "../objects/diagram.ts";
 import type { EdgeKind, EdgeStyleName } from "../objects/edge.ts";
 import { DEFAULT_NODE_KIND, type NodeKind } from "../objects/node.ts";
+import { ownShape } from "../objects/type.ts";
 import { SHAPES, type Shape, type ShapeDef } from "../shapes/index.ts";
 
 export interface NodePaint {
@@ -120,9 +122,26 @@ export function nodeShape(P: Paint, kind: NodeKind): ShapeDef {
   return SHAPES[(P.node.kinds[kind] as NodeType).shape];
 }
 
-/** The type of node that draws a shape: the first of the theme that does. */
-export function shapeDrawer(P: Paint): (shape: Shape) => NodeKind {
-  return (shape) => nodeTypes(P).find((k) => P.node.kinds[k]?.shape === shape) as NodeKind;
+/** What the theme reads of a diagram and of one of its nodes: the diagram's own types, and the node's type. */
+type Types = Pick<Diagram, "types">;
+type Typed = { kind: NodeKind; type?: string | undefined };
+
+/**
+ * What a node is drawn with: the shape its own type chooses, or else its built-in kind's, and the paint of that kind
+ * (specs/decisions, "A type sets a shape and a dash, and one object cannot change them"). A shape its kind does not
+ * draw takes the radius of the theme's first type that draws it, since a type of the diagram's own states none.
+ */
+export function drawnNode(P: Paint, d: Types, n: Typed): { shape: Shape; paint: NodePaint } {
+  const { shape: built, radius: own, ...paint } = P.node.kinds[n.kind] as NodeType;
+  const shape = ownShape(d, n.type) ?? built;
+  const radius =
+    shape === built ? own : Object.values(P.node.kinds).find((k) => k.shape === shape)?.radius;
+  return { shape, paint: radius === undefined ? paint : { ...paint, radius } };
+}
+
+/** The shape a node draws: the one its own type chooses, or else its built-in kind's. */
+export function shapeOf(P: Paint, d: Types, n: Typed): ShapeDef {
+  return SHAPES[ownShape(d, n.type) ?? (P.node.kinds[n.kind] as NodeType).shape];
 }
 
 const STYLES: Record<EdgeKind, EdgeStyleName> = {

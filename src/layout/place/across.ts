@@ -14,7 +14,6 @@ import type { GroupTitle } from "../../objects/label.ts";
 import type { DiagramNode } from "../../objects/node.ts";
 import { BOX } from "../../shapes/index.ts";
 import { GROUP } from "../../style/geometry.ts";
-import { themeOf } from "../../style/themes.ts";
 import { ceilTo, GRID } from "../base/snap.ts";
 import { type Across, columnXs, type TitleRoom } from "./column-room.ts";
 import { spacesOf } from "./column-spaces.ts";
@@ -22,7 +21,7 @@ import { type GroupTree, groupTree } from "./group-tree.ts";
 import { columnBlocks, keptClose, laneBlocks, laneSides } from "./lane-blocks.ts";
 import { seatSideLabels } from "./side-labels.ts";
 import type { SideSlot } from "./sideways.ts";
-import { boxOf, layerHeights } from "./size.ts";
+import { boxOf, layerHeights, shapesOf } from "./size.ts";
 
 export interface PNode {
   id: string;
@@ -118,14 +117,14 @@ const NO_TEXT: PlaceText = {
 /** Every node of the diagram in its layer and its column of the grid, its x not yet known. */
 function placeNodes(d: Diagram, grid: Grid): { nodes: Map<string, PNode>; layers: PLayer[] } {
   const heights = layerHeights(d);
-  const P = themeOf(d).paint;
+  const shape = shapesOf(d);
   const nodes = new Map<string, PNode>();
   const layers: PLayer[] = d.layers.map((layer, index) => {
     const placed: PNode[] = [];
     for (const node of layer.nodes) {
       if (nodes.has(node.id)) continue;
       // compute() has sized every node (size.ts).
-      const box = boxOf(node, P);
+      const box = boxOf(node, shape(node));
       const pn: PNode = {
         id: node.id,
         node,

@@ -71,20 +71,18 @@ export function typeOf(d: Pick<Diagram, "types">, id: string): TypeDef | undefin
 }
 
 /**
- * The kind that draws a type: the one `drawer` gives its shape, or its base's. A built-in kind draws itself. Pure: the
- * theme gives the drawer.
+ * The shape a type of the diagram's own chooses, or the one the nearest base of its own chooses. Undefined: none of
+ * them chooses one, so the built-in kind at the end of the chain says the shape, or the name is no type of the diagram.
  */
-export function drawnKind(
-  d: Pick<Diagram, "types">,
-  id: string,
-  drawer: (shape: Shape) => NodeKind,
-): string {
-  const t = typeOf(d, id);
-  if (t === undefined) return id;
-  return t.shape === undefined ? drawnKind(d, t.base, drawer) : drawer(t.shape);
+export function ownShape(d: Pick<Diagram, "types">, id: string | undefined): Shape | undefined {
+  const t = id === undefined ? undefined : typeOf(d, id);
+  return t === undefined ? undefined : (t.shape ?? ownShape(d, t.base));
 }
 
-/** The built-in kind at the end of a type's chain of bases: the sort of object the type is for. */
+/**
+ * The built-in kind at the end of a type's chain of bases: the sort of object the type is for, and the kind whose paint
+ * and dash an object of the type takes.
+ */
 export function baseKind(d: Pick<Diagram, "types">, id: string): string {
   const t = typeOf(d, id);
   return t === undefined ? id : baseKind(d, t.base);
@@ -146,10 +144,7 @@ function kindOf(types: Block[], id: string): string {
   }
 }
 
-/**
- * An object's type: `kind` for the built-in kind its chain of bases ends at, and `type` when an agent defined it. The
- * operations then give an object whose type chooses a shape the kind that draws it, with the theme.
- */
+/** An object's type: `kind` for the built-in kind its chain of bases ends at, and `type` when an agent defined it. */
 export function typed(b: Block, types: Block[], o: Record<string, unknown>): void {
   const v = b.attrs.get("type");
   if (typeof v !== "string") return;

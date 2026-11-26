@@ -4,7 +4,7 @@
 import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import type { DiagramNode } from "../../objects/node.ts";
-import { nodeShape, type Paint } from "../../style/paint.ts";
+import { type Paint, shapeOf } from "../../style/paint.ts";
 
 /**
  * A dot or a choice holds no multiple of its width or height, since it has one size (specs/decisions, "A node's width
@@ -13,7 +13,7 @@ import { nodeShape, type Paint } from "../../style/paint.ts";
 export function fixedSizeProblems(d: Diagram, index: number, P: Paint): OpError[] {
   const out: OpError[] = [];
   const check = (n: DiagramNode, at: string) => {
-    if (!nodeShape(P, n.kind).dot) return;
+    if (!shapeOf(P, d, n).dot) return;
     for (const k of ["width", "height"] as const) {
       const v = n[k];
       if (v === undefined) continue;
@@ -22,7 +22,7 @@ export function fixedSizeProblems(d: Diagram, index: number, P: Paint): OpError[
         index,
         field: `${at}.${k}`,
         found: String(v),
-        facts: { kind: n.kind, node: n.id },
+        facts: { kind: n.type ?? n.kind, node: n.id },
       });
     }
   };
