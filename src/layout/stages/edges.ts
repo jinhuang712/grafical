@@ -1,6 +1,5 @@
 import type { Point, Rect } from "../../core/geometry.ts";
 import { copyOwn } from "../../objects/file/style-attributes.ts";
-import { builtInType } from "../../objects/type.ts";
 import { type Looking, lookOf } from "../../theme/look.ts";
 import { edgeWidth } from "../../theme/paint.ts";
 import { segmentHits } from "../base/rects.ts";
@@ -171,7 +170,7 @@ function drawnEdge(c: Noded, e: Edge, points: Point[]): SceneEdge {
     id: e.id,
     from: real.from,
     to: real.to,
-    kind: builtInType(c.d.types, e.type),
+    kind: e.type,
     points,
   };
   const edgeLook = lookOf(c.d, real, c.facts.edges);

@@ -27,10 +27,13 @@ function badgeOnEdges(scene: Scene, e: Badged, hit: (id: string, is: string) => 
 }
 
 /** True when a badge touches its own edge's arrowheads: from the tip of each back along the edge. */
-function badgeOnArrow(e: Badged, P: typeof PAINT): boolean {
+function badgeOnArrow(e: Badged, scene: Scene, P: typeof PAINT): boolean {
   const b = e.step;
   const head = strokeLook(e.width, P).arrow.length;
-  const heads = { start: e.both === true ? head : 0, end: hasHead(P, e.kind) ? head : 0 };
+  const heads = {
+    start: e.both === true ? head : 0,
+    end: hasHead(P, scene.types, e.kind) ? head : 0,
+  };
   return arrowheads(e.points, heads).some((s) => toSegment(b, s) < b.r + STEP_CLEAR);
 }
 
@@ -46,7 +49,7 @@ function badgeHits(scene: Scene, e: Badged, room: BadgeRoom, P: typeof PAINT): [
   for (const n of scene.nodes) if (toRect(c, n.rect) < near) hit(n.id, "node");
   badgeOnEdges(scene, e, hit);
   badgeInRoom(e, room, hit);
-  if (badgeOnArrow(e, P)) hit(e.id, "arrow");
+  if (badgeOnArrow(e, scene, P)) hit(e.id, "arrow");
   return [...found.values()];
 }
 

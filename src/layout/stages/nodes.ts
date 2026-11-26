@@ -43,7 +43,7 @@ function nodeTexts(c: Regioned, n: PlacedNode, at: { rect: Rect; shape: ShapeDef
 
 /** One node of the scene, its marks and its texts, with the shape and the paint its type has in the theme. */
 function nodeScene(c: Regioned, layer: string, n: PlacedNode, rect: Rect): SceneNode {
-  const { shape: name, paint } = drawnNode(c.theme.paint, c.d, n.node);
+  const { shape: name, paint } = drawnNode(c.theme.paint, c.d.types, n.node.type);
   const shape = SHAPES[name];
   const marks = markRects(c.marks.get(n.id), rect, c.m, shape);
   // A dot's label stays in the file and in show, but is not drawn (specs/decisions, "Every layered diagram type").

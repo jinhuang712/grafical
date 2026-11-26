@@ -2,11 +2,10 @@
 // The SVG writer reads roles from a scene's paint and never holds a hex code itself.
 // The values of each theme live in its stylesheet in presets/ (themes.ts).
 
-import type { Diagram } from "../objects/diagram.ts";
 import { DEFAULT_EDGE_KIND, type EdgeKind } from "../objects/edge.ts";
 import { DEFAULT_GROUP_KIND } from "../objects/group.ts";
 import { DEFAULT_NODE_KIND, type NodeKind } from "../objects/node.ts";
-import { builtInType, ownShape, type TypeSort } from "../objects/type.ts";
+import { builtInType, type TypeDef, type TypeSort, typeOf, typesOf } from "../objects/type.ts";
 import { SHAPES, type Shape, type ShapeDef } from "../shapes/index.ts";
 
 export interface NodePaint {
@@ -126,39 +125,101 @@ export function isNodeType(P: Paint, name: string | undefined): name is NodeKind
   return name !== undefined && Object.hasOwn(P.node.kinds, name);
 }
 
-/** The shape a type of node of the theme draws. */
-export function nodeShape(P: Paint, kind: NodeKind): ShapeDef {
-  return SHAPES[(P.node.kinds[kind] as NodeType).shape];
-}
-
-/** What the theme reads of a diagram and of one of its nodes: the diagram's own types, and the node's type. */
-type Types = Pick<Diagram, "types">;
-type Typed = { type: string };
+/** The diagram's own types, which a type's chain reads before the built-in type at its end. */
+export type OwnTypes = readonly TypeDef[] | undefined;
 
 /**
- * What a node is drawn with: the shape its own type chooses, or else its built-in kind's, and the paint of that kind
- * (specs/decisions, "A type sets a shape and a dash, and one object cannot change them").
+ * The attributes a type of the diagram's own shares with the built-in types of its sort, by the file's words, with the
+ * values each takes: a node's shape and radius, a node's, an edge's or a group's dash, and whether an edge has a head.
  */
-export function drawnNode(P: Paint, d: Types, n: Typed): { shape: Shape; paint: NodePaint } {
-  const { shape, ...paint } = P.node.kinds[builtInType(d.types, n.type)] as NodeType;
-  return { shape: ownShape(d.types, n.type) ?? shape, paint };
+export interface Stated {
+  shape: Shape;
+  radius: number;
+  dash: string;
+  head: "on" | "off";
 }
 
-/** The shape a node draws: the one its own type chooses, or else its built-in kind's. */
-export function shapeOf(P: Paint, d: Types, n: Typed): ShapeDef {
-  return SHAPES[
-    ownShape(d.types, n.type) ?? (P.node.kinds[builtInType(d.types, n.type)] as NodeType).shape
-  ];
+/** What a built-in type of the theme states of those attributes: nothing for a name that is no type of it. */
+function builtInStates(P: Paint, id: string): { [W in keyof Stated]?: Stated[W] | undefined } {
+  if (Object.hasOwn(P.node.kinds, id)) {
+    const { shape, radius, dash } = P.node.kinds[id] as NodeType;
+    return { shape, radius, dash };
+  }
+  if (Object.hasOwn(P.edge.kinds, id)) {
+    const { dash, head } = P.edge.kinds[id] as EdgeType;
+    return { dash, head: head === false ? "off" : "on" };
+  }
+  const groups = P.group.kinds ?? {};
+  return Object.hasOwn(groups, id) ? { dash: groups[id]?.dash } : {};
 }
 
-/** The paint of a type of edge the theme has. */
-export function edgePaint(P: Paint, kind: EdgeKind): EdgeType {
-  return P.edge.kinds[kind] as EdgeType;
+/**
+ * The nearest type of a type's chain that states an attribute, with the value it states: the diagram's own types from
+ * `type` on, and then the built-in type of the theme at its end (specs/decisions, "The file and the model in the code
+ * are one thing in two forms"). Undefined: no type of the chain states it.
+ */
+export function stated<W extends keyof Stated>(
+  P: Paint,
+  types: OwnTypes,
+  type: string,
+  word: W,
+): { by: string; value: Stated[W] } | undefined {
+  for (const at of typesOf(types, { type })) {
+    const own = typeOf(types, at);
+    const value = (own === undefined ? builtInStates(P, at) : (own as Partial<Stated>))[word];
+    if (value !== undefined) return { by: at, value };
+  }
+  return undefined;
+}
+
+/** The value of an attribute from the nearest type of a type's chain that states it, or undefined where none does. */
+export function typeValue<W extends keyof Stated>(
+  P: Paint,
+  types: OwnTypes,
+  type: string,
+  word: W,
+): Stated[W] | undefined {
+  return stated(P, types, type, word)?.value;
+}
+
+/**
+ * What a node of a type is drawn with: the shape, the dash and the radius its type's chain states, in the paint of the
+ * built-in type it starts from (specs/decisions, "A type sets a shape and a dash, and one object cannot change them").
+ */
+export function drawnNode(
+  P: Paint,
+  types: OwnTypes,
+  type: string,
+): { shape: Shape; paint: NodePaint } {
+  const { fill, stroke } = P.node.kinds[builtInType(types, type)] as NodeType;
+  const dash = typeValue(P, types, type, "dash");
+  const radius = typeValue(P, types, type, "radius");
+  return {
+    shape: typeValue(P, types, type, "shape") as Shape,
+    paint: {
+      fill,
+      stroke,
+      ...(dash === undefined ? {} : { dash }),
+      ...(radius === undefined ? {} : { radius }),
+    },
+  };
+}
+
+/** The shape a node of a type draws, as its type's chain states it. */
+export function shapeOf(P: Paint, types: OwnTypes, type: string): ShapeDef {
+  return SHAPES[typeValue(P, types, type, "shape") as Shape];
+}
+
+/** What an edge of a type is drawn with: the color of the built-in type it starts from, and the dash its chain states. */
+export function edgePaint(P: Paint, types: OwnTypes, type: string): EdgePaint {
+  const { stroke } = P.edge.kinds[builtInType(types, type)] as EdgeType;
+  const dash = typeValue(P, types, type, "dash");
+  return dash === undefined ? { stroke } : { stroke, dash };
 }
 
 /** The paint of an edge of the default type, which a sample of a width or a style takes. */
 export function defaultEdgePaint(P: Paint): EdgePaint {
-  return edgePaint(P, DEFAULT_EDGE_KIND);
+  return edgePaint(P, undefined, DEFAULT_EDGE_KIND);
 }
 
 /** The types of edge a theme has, in the order of their blocks. */
@@ -172,32 +233,28 @@ export function isEdgeType(P: Paint, name: string | undefined): name is EdgeKind
 }
 
 /**
- * Whether a type of edge draws an arrowhead at its end: unless its stylesheet says `head: off`, as a link says two
- * things are related with no direction (specs/decisions, "Edges meet any side").
+ * Whether an edge of a type draws an arrowhead at its end: unless the nearest type of its chain that says so says
+ * `head: off`, as a link says two things are related with no direction (specs/decisions, "Edges meet any side").
  */
-export function hasHead(P: Paint, kind: EdgeKind): boolean {
-  return P.edge.kinds[kind]?.head !== false;
+export function hasHead(P: Paint, types: OwnTypes, type: string): boolean {
+  return typeValue(P, types, type, "head") !== "off";
 }
 
 /**
  * What tells the line of a type of edge from another's, so that edges of one line may share a trunk and a reader still
  * tells them apart (DESIGNS.md, "Looks are free, while shape and dash follow the type", specs/decisions, "Edges meet
- * any side"): a dashed type's line is its own, since its dash is, and every solid type draws the same line, with an
+ * any side"): a dashed line is that of the type that states its dash, and every solid type draws the same line, with an
  * arrowhead or with none.
  */
-export function lineOf(P: Paint, kind: EdgeKind): string {
-  if (P.edge.kinds[kind]?.dash !== undefined) return `dashed ${kind}`;
-  return hasHead(P, kind) ? "solid" : "plain";
+export function lineOf(P: Paint, types: OwnTypes, type: string): string {
+  const dash = stated(P, types, type, "dash");
+  if (dash !== undefined) return `dashed ${dash.by}`;
+  return hasHead(P, types, type) ? "solid" : "plain";
 }
 
 /** The types of group a theme has: the one every group has with no type of its own, then those of their blocks. */
 export function groupTypes(P: Paint): string[] {
   return [DEFAULT_GROUP_KIND, ...Object.keys(P.group.kinds ?? {})];
-}
-
-/** The dash a type of group draws its frame in, if it has one. */
-export function groupDash(P: Paint, kind: string | undefined): string | undefined {
-  return kind === undefined ? undefined : P.group.kinds?.[kind]?.dash;
 }
 
 /** The types a theme declares by sort, with what a stylesheet over it must keep of each. */

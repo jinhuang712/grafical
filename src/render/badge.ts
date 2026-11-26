@@ -14,7 +14,7 @@ export function drawSteps(scene: Scene, P: Paint, behindAt: Behind): string[] {
     if (e.step === undefined) continue;
     const b = e.step;
     out.push(
-      `<circle cx="${num(b.x)}" cy="${num(b.y)}" r="${num(b.r)}" fill="${behindAt(b.x, b.y)}" stroke="${edgePaint(P, e.kind).stroke}" stroke-width="${num(P.edge.strokeWidth)}"/>`,
+      `<circle cx="${num(b.x)}" cy="${num(b.y)}" r="${num(b.r)}" fill="${behindAt(b.x, b.y)}" stroke="${edgePaint(P, scene.types, e.kind).stroke}" stroke-width="${num(P.edge.strokeWidth)}"/>`,
       ...texts(b.label, P.text.edgeLabel),
     );
   }

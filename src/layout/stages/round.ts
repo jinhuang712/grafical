@@ -156,9 +156,10 @@ function roundWall(w: SceneWall): SceneWall {
   };
 }
 
-/** Rounds into `out` the parts around the drawing that the scene has: its paint, its words and its legend. */
+/** Rounds into `out` the parts around the drawing that the scene has: its paint, its types, its words and its legend. */
 function roundFrame(s: Scene, out: Scene): void {
   if (s.paint !== undefined) out.paint = s.paint;
+  if (s.types !== undefined) out.types = s.types;
   if (s.lines !== undefined) out.lines = s.lines;
   if (s.subtitle !== undefined) out.subtitle = roundText(s.subtitle);
   if (s.note !== undefined) out.note = roundText(s.note);

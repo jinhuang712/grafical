@@ -7,7 +7,6 @@ import { marksByNode } from "../../objects/marks.ts";
 import { orderByColumns, orderByLanes } from "../../objects/order.ts";
 import { everyNode } from "../../objects/places.ts";
 import { laneRun, wallRun, wallSplit } from "../../objects/runs.ts";
-import { builtInType } from "../../objects/type.ts";
 import { withFollowedWeights } from "../../theme/look.ts";
 import { edgeWidth, hasHead, strokeLook } from "../../theme/paint.ts";
 import { type Theme, themeOf } from "../../theme/themes.ts";
@@ -62,7 +61,7 @@ export function measure(c: StageInput) {
     const head = strokeLook(edgeWidth(e, theme.paint), theme.paint).arrow.length;
     return {
       start: e.both === true ? head : 0,
-      end: hasHead(theme.paint, builtInType(d.types, e.type)) ? head : 0,
+      end: hasHead(theme.paint, d.types, e.type) ? head : 0,
     };
   };
   // Every label of the diagram, asked once for every stage after this one.

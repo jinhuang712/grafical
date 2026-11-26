@@ -55,8 +55,9 @@ function sharedEndpoints(a: SceneEdge, b: SceneEdge): string[] {
  * bundle: one trunk that branches (specs/decisions, "Our own gap router"). Its members share runs on purpose, and
  * a reader loses nothing, since they carry no label and look the same.
  */
-function isBus(a: SceneEdge, b: SceneEdge, P: Paint): boolean {
-  return a.from === b.from && lineOf(P, a.kind) === lineOf(P, b.kind) && !a.label && !b.label;
+function isBus(a: SceneEdge, b: SceneEdge, scene: Scene, P: Paint): boolean {
+  const line = (e: SceneEdge) => lineOf(P, scene.types, e.kind);
+  return a.from === b.from && line(a) === line(b) && !a.label && !b.label;
 }
 
 /** The longest run two edges share, of at least MIN_SHARED_LENGTH, that does not end near a node they share. */
@@ -84,7 +85,7 @@ export function checkEdgeOverlap(scene: Scene, out: Found[]): void {
     for (let j = i + 1; j < edges.length; j++) {
       const a = edges[i] as SceneEdge;
       const b = edges[j] as SceneEdge;
-      if (isBus(a, b, P)) continue;
+      if (isBus(a, b, scene, P)) continue;
       const shared = sharedEndpoints(a, b)
         .map((id) => rects.get(id))
         .filter((r): r is Rect => !!r);

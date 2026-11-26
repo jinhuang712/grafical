@@ -1,5 +1,4 @@
 import type { Point, Rect } from "../../core/geometry.ts";
-import { builtInType } from "../../objects/type.ts";
 import { edgeWidth, hasHead, strokeLook } from "../../theme/paint.ts";
 import { alignedIn, placeLine, placeLines } from "../base/lines.ts";
 import { overlaps, segmentHits } from "../base/rects.ts";
@@ -136,7 +135,7 @@ function stepper(w: EdgeWork, job: LabelJob, size: { w: number; h: number }) {
   const head = strokeLook(edgeWidth(e, w.c.theme.paint), w.c.theme.paint).arrow.length;
   const heads = {
     start: e.both === true ? head : 0,
-    end: hasHead(w.c.theme.paint, builtInType(w.c.d.types, e.type)) ? head : 0,
+    end: hasHead(w.c.theme.paint, w.c.d.types, e.type) ? head : 0,
   };
   return (slot: Rect) => stepPlace(points, slot, size, heads, insideOf(w.c, e.id));
 }

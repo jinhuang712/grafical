@@ -108,7 +108,9 @@ function headRoom(c: Framed, rooms: Rooms, i: number, tracks: number): number {
 const shapeRoom = (c: Framed, i: number) =>
   Math.max(
     0,
-    ...(c.layers[i]?.nodes ?? []).map((n) => shapeOf(c.theme.paint, c.d, n.node).roomBeside),
+    ...(c.layers[i]?.nodes ?? []).map(
+      (n) => shapeOf(c.theme.paint, c.d.types, n.node.type).roomBeside,
+    ),
   );
 
 /** The height of gutter i's tracks. A gutter with no runs keeps its least height only when no wall gives it room. */

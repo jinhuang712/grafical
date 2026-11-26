@@ -146,7 +146,7 @@ function multiplesOf(s: State, n: DiagramNode, op: OpOf<"node.set">, i: number):
   const fixed = (field: string, found: string): OpError[] => [
     { code: "fixed-size", index: i, field, found, facts: { type: n.type, node: n.id } },
   ];
-  const dot = () => shapeOf(paintOf(s), s.d, n).dot;
+  const dot = () => shapeOf(paintOf(s), s.d.types, n.type).dot;
   for (const k of ["width", "height"] as const) {
     const v = op[k];
     if (v === undefined) continue;

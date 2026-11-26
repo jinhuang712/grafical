@@ -299,7 +299,10 @@ function settle(c: Edged, sceneWalls: SceneWall[]): void {
     ],
     heads: (e) => {
       const head = strokeLook(e.width, theme.paint).arrow.length;
-      return { start: e.both === true ? head : 0, end: hasHead(theme.paint, e.kind) ? head : 0 };
+      return {
+        start: e.both === true ? head : 0,
+        end: hasHead(theme.paint, c.d.types, e.kind) ? head : 0,
+      };
     },
     inside: (e) => c.insideOf(e.id),
     // As an edge's label keeps clear when it moves along its edge: off what is solid, and
@@ -329,6 +332,7 @@ function frameParts(c: ReturnType<typeof walls>): Partial<Scene> {
   out.groups = c.sceneGroups;
   if (d.lines !== undefined) out.lines = d.lines;
   if (theme !== DEFAULT_THEME) out.paint = theme.paint;
+  if (d.types !== undefined) out.types = d.types;
   return out;
 }
 

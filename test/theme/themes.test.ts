@@ -8,7 +8,7 @@ import { writeDiagram } from "../../src/objects/io.ts";
 import { applyOps, LOADED, readDiagram } from "../../src/pipeline/apply.ts";
 import { renderSvg } from "../../src/render/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
-import { edgeTypes, groupDash, groupTypes, hasHead, lineOf } from "../../src/theme/paint.ts";
+import { edgeTypes, groupTypes, hasHead, lineOf, typeValue } from "../../src/theme/paint.ts";
 import {
   PAINT,
   parseStylesheet,
@@ -139,14 +139,13 @@ describe('stylesheets (specs/decisions, "A stylesheet is a .grafical file, and t
     }
     expect(edgeTypes(PAINT)).toEqual(["call", "async", "data", "link", "optional"]);
     expect(groupTypes(PAINT)).toEqual(["group", "boundary"]);
-    expect(edgeTypes(PAINT).filter((k) => !hasHead(PAINT, k))).toEqual(["link"]);
-    expect(groupDash(PAINT, "boundary")).toBe("6 4");
-    expect(groupDash(PAINT, "group")).toBeUndefined();
+    expect(edgeTypes(PAINT).filter((k) => !hasHead(PAINT, undefined, k))).toEqual(["link"]);
+    expect(typeValue(PAINT, undefined, "boundary", "dash")).toBe("6 4");
+    expect(typeValue(PAINT, undefined, "group", "dash")).toBeUndefined();
     // Solid types draw one line, a dashed type draws its own, and a type with no head draws a plain one.
-    expect(lineOf(PAINT, "call")).toBe(lineOf(PAINT, "data"));
-    expect(new Set(["call", "async", "link", "optional"].map((k) => lineOf(PAINT, k))).size).toBe(
-      4,
-    );
+    expect(lineOf(PAINT, undefined, "call")).toBe(lineOf(PAINT, undefined, "data"));
+    const lines = ["call", "async", "link", "optional"].map((k) => lineOf(PAINT, undefined, k));
+    expect(new Set(lines).size).toBe(4);
     const sheet = (block: string) =>
       parseStylesheet(`<stylesheet> {\n  format: 1\n}\n\n${block}\n`, "x.grafical");
     // A stylesheet of the agent's changes a type's color, and a dashed type's dash.

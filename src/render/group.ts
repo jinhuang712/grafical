@@ -2,7 +2,7 @@ import type { Scene, SceneGroup } from "../layout/scene.ts";
 import { dashAttr, num, rectAttrs } from "../shapes/draw.ts";
 import { FONT_FAMILY } from "../text/faces.ts";
 import { TEXT_WEIGHT } from "../text/types.ts";
-import { groupDash, type Paint } from "../theme/paint.ts";
+import { type OwnTypes, type Paint, typeValue } from "../theme/paint.ts";
 import { texts } from "./draw.ts";
 
 /** A channel of a `#rrggbb` colour is two hex digits. */
@@ -39,11 +39,11 @@ export function groupFill(g: SceneGroup, P: Paint): string {
 }
 
 /** A group's frame: its box in its fill and border, dashed when its type is. */
-function groupFrame(g: SceneGroup, P: Paint): string {
+function groupFrame(g: SceneGroup, types: OwnTypes, P: Paint): string {
   const p = P.group;
   // A frame is dashed by its type, as an edge's line is (specs/decisions, "A type sets a shape and a
   // dash, and one object cannot change them").
-  const dash = dashAttr(groupDash(P, g.kind));
+  const dash = dashAttr(g.kind === undefined ? undefined : typeValue(P, types, g.kind, "dash"));
   return `<rect ${rectAttrs(g.rect)} rx="${num(p.radius)}" fill="${g.look?.fill ?? groupFill(g, P)}" stroke="${g.look?.border ?? p.stroke}" stroke-width="${num(g.look?.borderWidth ?? p.strokeWidth)}"${dash}/>`;
 }
 
@@ -67,11 +67,11 @@ function groupTexts(g: SceneGroup, P: Paint): string[] {
 }
 
 /** A group as its frame and its texts. */
-function groupShapes(g: SceneGroup, P: Paint): string[] {
-  return [groupFrame(g, P), ...groupTexts(g, P)];
+function groupShapes(g: SceneGroup, types: OwnTypes, P: Paint): string[] {
+  return [groupFrame(g, types, P), ...groupTexts(g, P)];
 }
 
 /** The groups, outer first. */
 export function drawGroups(scene: Scene, P: Paint): string[] {
-  return (scene.groups ?? []).flatMap((g) => groupShapes(g, P));
+  return (scene.groups ?? []).flatMap((g) => groupShapes(g, scene.types, P));
 }

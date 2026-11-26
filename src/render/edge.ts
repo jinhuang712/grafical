@@ -3,7 +3,7 @@ import { badgeRect } from "../layout/labels/badge.ts";
 import type { Scene, SceneEdge, SceneNode } from "../layout/scene.ts";
 import { dashAttr, num } from "../shapes/draw.ts";
 import { SHAPES } from "../shapes/index.ts";
-import { edgePaint, hasHead, type Paint, strokeLook } from "../theme/paint.ts";
+import { edgePaint, hasHead, type OwnTypes, type Paint, strokeLook } from "../theme/paint.ts";
 import type { Behind } from "./behind.ts";
 import { drawEdgeLabel } from "./label.ts";
 
@@ -283,9 +283,9 @@ function ontoOutline(end: Point, next: Point, n: SceneNode | undefined): Point {
   return n === undefined ? end : SHAPES[n.shape].meet(n.rect, end, next);
 }
 
-/** The stroke and dash an edge is drawn in: its kind's, with the colour of its own look where it has one. */
-function kindLook(e: SceneEdge, P: Paint): { stroke: string; dash?: string } {
-  const base: { stroke: string; dash?: string } = edgePaint(P, e.kind);
+/** The stroke and dash an edge is drawn in: its type's, with the colour of its own look where it has one. */
+function kindLook(e: SceneEdge, types: OwnTypes, P: Paint): { stroke: string; dash?: string } {
+  const base: { stroke: string; dash?: string } = edgePaint(P, types, e.kind);
   return e.look?.color === undefined ? base : { ...base, stroke: e.look.color };
 }
 
@@ -314,19 +314,20 @@ function arrowHeads(
 /** The edge stops at the arrowhead's base, if its kind has one (DESIGNS.md, "Looks are free, while shape and dash follow the type", specs/decisions, "Edges meet any side"). */
 function edgeShapes(
   e: SceneEdge,
-  nodes: Map<string, SceneNode>,
+  scene: { nodes: Map<string, SceneNode>; types: OwnTypes },
   P: Paint,
   hops: Hop[] = [],
   room?: Room,
 ): string[] {
-  const kind = kindLook(e, P);
+  const { nodes, types } = scene;
+  const kind = kindLook(e, types, P);
   const look = strokeLook(e.width, P);
   const pts = simplify(e.points);
   if (pts.length < 2) return [];
   pts[0] = ontoOutline(pts[0] as Point, pts[1] as Point, nodes.get(e.from));
   const last = pts.length - 1;
   pts[last] = ontoOutline(pts[last] as Point, pts[last - 1] as Point, nodes.get(e.to));
-  const drawn = hasHead(P, e.kind);
+  const drawn = hasHead(P, types, e.kind);
   const { head, tail } = arrowHeads({ ...e, drawn }, pts, kind.stroke, look.arrow);
   const out = [
     `<path d="${roundedPath(pts, P, hops, room, e.id)}" fill="none" stroke="${kind.stroke}" stroke-width="${num(look.strokeWidth)}"${dashAttr(kind.dash)}/>`,
@@ -358,7 +359,8 @@ export function drawEdges(scene: Scene, P: Paint, behindAt: Behind): string[] {
   const hops = hopsOf(scene.edges);
   const room = scene.lines === "round" ? roomOf(scene) : undefined;
   for (const e of scene.edges) {
-    out.push(...edgeShapes(e, byId, P, hops.get(e.id), room), ...drawEdgeLabel(e, P, behindAt));
+    const drawn = { nodes: byId, types: scene.types };
+    out.push(...edgeShapes(e, drawn, P, hops.get(e.id), room), ...drawEdgeLabel(e, P, behindAt));
   }
   return out;
 }
@@ -372,7 +374,7 @@ export function drawJoins(scene: Scene, P: Paint): string[] {
   for (const j of joinsOf(scene.edges)) {
     const r = strokeLook(j.edge.width, P).strokeWidth + JOIN_DOT_EXTRA;
     out.push(
-      `<circle cx="${num(j.at.x)}" cy="${num(j.at.y)}" r="${num(r)}" fill="${edgePaint(P, j.edge.kind).stroke}"/>`,
+      `<circle cx="${num(j.at.x)}" cy="${num(j.at.y)}" r="${num(r)}" fill="${edgePaint(P, scene.types, j.edge.kind).stroke}"/>`,
     );
   }
   return out;

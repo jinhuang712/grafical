@@ -8,6 +8,7 @@ import type { Look } from "../objects/file/style-attributes.ts";
 import type { Mark, MarkSlot } from "../objects/mark.ts";
 import type { NodeKind } from "../objects/node.ts";
 import type { TextPlace } from "../objects/text.ts";
+import type { TypeDef } from "../objects/type.ts";
 import type { Shape } from "../shapes/index.ts";
 import type { FontFace } from "../text/types.ts";
 import type { NodePaint, Paint } from "../theme/paint.ts";
@@ -54,7 +55,10 @@ export interface SceneGroup {
   rect: Rect;
   /** What its styles set. */
   look?: Look;
-  /** The kind that draws its frame (specs/decisions, "A type sets a shape and a dash, and one object cannot change them"). Absent: a solid frame. */
+  /**
+   * Its type, a built-in one or one of the diagram's own, whose chain says the dash of its frame (specs/decisions, "A
+   * type sets a shape and a dash, and one object cannot change them"). Absent: a solid frame.
+   */
   kind?: string;
   label: PlacedText;
   /** Ids of the member nodes, the nodes of its inner groups included. */
@@ -227,6 +231,7 @@ export interface SceneEdge {
   id: string;
   from: string;
   to: string;
+  /** Its type, a built-in one or one of the diagram's own, whose chain says its dash and its head. */
   kind: EdgeKind;
   /** What its styles set. */
   look?: Look;
@@ -256,6 +261,8 @@ export interface SceneEdge {
 export interface Scene {
   /** The paint of the diagram's theme (specs/decisions, "A stylesheet is a .grafical file, and the built-in ones form a library"). Absent: the default theme. */
   paint?: Paint;
+  /** The diagram's own types, which the chain of an edge's or a group's type reads first. Absent: none. */
+  types?: TypeDef[];
   /** Round corners where room allows, from `diagram --lines round` (specs/decisions, "Edges may be drawn square or round"). Absent: square. */
   lines?: "round";
   width: number;

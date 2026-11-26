@@ -1,5 +1,4 @@
 import type { Edge } from "../../objects/edge.ts";
-import { builtInType } from "../../objects/type.ts";
 import { portInset } from "../../shapes/index.ts";
 import { lineOf } from "../../theme/paint.ts";
 import { ROUTE } from "../base/sizes.ts";
@@ -345,8 +344,7 @@ export function assignBundles(
   // A two-way edge has an arrowhead at its start, so it never shares a trunk from there, and
   // a main-path edge shares one only with main-path edges, which are as thick (specs/decisions, "Edges meet any side").
   // Edges of one weight share a trunk (specs/decisions, "Edge weights").
-  const look = (pl: Plan) =>
-    `${lineOf(paint, builtInType(types, pl.edge.type))}:${pl.edge.weight ?? ""}`;
+  const look = (pl: Plan) => `${lineOf(paint, types, pl.edge.type)}:${pl.edge.weight ?? ""}`;
   const fanOuts = groupsOf(
     plans,
     alone,

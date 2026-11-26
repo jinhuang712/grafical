@@ -73,7 +73,7 @@ function setMark(s: State, op: OpOf<"mark.set">, id: string, i: number): OpError
       },
     ];
   }
-  const slotError = leftSlotError({ n, shape: shapeOf(paintOf(s), s.d, n) }, a.slot, i);
+  const slotError = leftSlotError({ n, shape: shapeOf(paintOf(s), s.d.types, n.type) }, a.slot, i);
   if (slotError !== undefined) return [slotError];
   const mark = buildMark(spec, spec.mark, op.file !== undefined ? "file" : "text", i);
   if (Array.isArray(mark)) return mark;

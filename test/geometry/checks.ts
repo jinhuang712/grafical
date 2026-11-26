@@ -47,14 +47,14 @@ export function segmentHitsRect(s: Seg, r: Rect): boolean {
 
 /** Edges that share a source node and an edge style may run together as a bundle (specs/decisions, "Our own gap router"). */
 export function sameBundle(a: SceneEdge, b: SceneEdge): boolean {
-  return a.from === b.from && lineOf(PAINT, a.kind) === lineOf(PAINT, b.kind);
+  return a.from === b.from && lineOf(PAINT, undefined, a.kind) === lineOf(PAINT, undefined, b.kind);
 }
 
 /** Unlabelled edges in one edge style into one node may arrive through one port. */
 export function sameFanIn(a: SceneEdge, b: SceneEdge): boolean {
   return (
     a.to === b.to &&
-    lineOf(PAINT, a.kind) === lineOf(PAINT, b.kind) &&
+    lineOf(PAINT, undefined, a.kind) === lineOf(PAINT, undefined, b.kind) &&
     a.label === undefined &&
     b.label === undefined
   );

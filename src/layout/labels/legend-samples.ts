@@ -2,19 +2,17 @@
 // a frame or a mark, each drawn as what it explains. Pure.
 
 import type { Diagram } from "../../objects/diagram.ts";
-import type { EdgeKind } from "../../objects/edge.ts";
 import type { Look } from "../../objects/file/style-attributes.ts";
 import type { Mark } from "../../objects/mark.ts";
-import { builtInType } from "../../objects/type.ts";
 import { markedLook } from "../../theme/look.ts";
 import {
   defaultEdgePaint,
   defaultNodePaint,
   drawnNode,
   edgePaint,
-  groupDash,
   hasHead,
   type Paint,
+  typeValue,
 } from "../../theme/paint.ts";
 import type { LegendSample } from "../scene.ts";
 
@@ -28,14 +26,13 @@ export interface Sampling {
 
 /** A type of edge's sample: a short edge with its arrowhead in the type's dash and color. */
 export function edgeTypeSample(f: Sampling, id: string): LegendSample {
-  const kind = builtInType(f.d.types, id) as EdgeKind;
-  const paint = edgePaint(f.P, kind);
+  const paint = edgePaint(f.P, f.d.types, id);
   return {
     kind: "edge",
     stroke: f.own(id)?.color ?? paint.stroke,
     width: f.P.edge.strokeWidth,
     ...(paint.dash === undefined ? {} : { dash: paint.dash }),
-    head: hasHead(f.P, kind),
+    head: hasHead(f.P, f.d.types, id),
   };
 }
 
@@ -69,7 +66,7 @@ export function edgeStyleSample(f: Sampling, id: string): LegendSample {
 
 /** A type of node's sample: the type's shape in its own fill and border. */
 export function nodeTypeSample(f: Sampling, id: string): LegendSample {
-  const { shape, paint } = drawnNode(f.P, f.d, { type: id });
+  const { shape, paint } = drawnNode(f.P, f.d.types, id);
   const look = f.own(id);
   return {
     kind: "shape",
@@ -85,7 +82,7 @@ export function nodeTypeSample(f: Sampling, id: string): LegendSample {
 export function groupTypeSample(f: Sampling, id: string): LegendSample {
   const { P } = f;
   const look = f.own(id);
-  const dash = groupDash(P, builtInType(f.d.types, id));
+  const dash = typeValue(P, f.d.types, id, "dash");
   return {
     kind: "frame",
     fill: look?.fill ?? P.group.fill,

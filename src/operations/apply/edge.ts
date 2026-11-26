@@ -16,7 +16,7 @@ import { numberOf, RESET } from "../../objects/file/words.ts";
 import { setLabel, takeLabel } from "../../objects/labels.ts";
 import { endIds, endKind, passable } from "../../objects/members.ts";
 import { builtInType } from "../../objects/type.ts";
-import { hasHead, isEdgeType, type Paint } from "../../theme/paint.ts";
+import { hasHead, isEdgeType, type Paint, stated } from "../../theme/paint.ts";
 import { weightLevels } from "../../theme/themes.ts";
 import type { OpOf } from "../ops.ts";
 import { paintOf, unknownEdge, unknownNode } from "./find.ts";
@@ -107,10 +107,11 @@ export function addEdge(s: State, e: NewEdge, i: number): OpError[] {
   if (dup) errors.push(dup);
   const P = paintOf(s);
   const kind = edgeKindOf(P, e.type) ?? DEFAULT_EDGE_KIND;
-  // A type of the diagram's own draws the heads of the built-in type it starts from.
-  const drawn = e.type === undefined ? kind : builtInType(d.types, e.type);
-  if (e.both && isEdgeType(P, drawn) && !hasHead(P, drawn)) {
-    errors.push(bothOnLink({ id: e.id, type: drawn }, i, "both", "on"));
+  // A type of the diagram's own draws the heads its chain states.
+  const type = e.type ?? kind;
+  const head = stated(P, d.types, type, "head");
+  if (e.both && head?.value === "off") {
+    errors.push(bothOnLink({ id: e.id, type: head.by }, i, "both", "on"));
   }
   if (errors.length > 0) return errors;
   const edge = putEdge(d, e, kind);
@@ -140,7 +141,7 @@ export function edgeType(s: State, e: Edge, raw: string, i: number): OpError[] {
   const P = paintOf(s);
   const kind = edgeKindOf(P, type);
   if (kind !== undefined) {
-    if (!hasHead(P, kind) && e.both === true) {
+    if (!hasHead(P, s.d.types, kind) && e.both === true) {
       return [bothOnLink({ id: e.id, type: kind }, i, "type", type)];
     }
     e.type = kind;
@@ -253,8 +254,8 @@ function edgeBoth(s: State, e: Edge, both: string | undefined, i: number): OpErr
   if (both === undefined) return [];
   if (both === "off") delete e.both;
   else {
-    const type = builtInType(s.d.types, e.type);
-    if (!hasHead(paintOf(s), type)) return [bothOnLink({ id: e.id, type }, i, "id", e.id)];
+    const head = stated(paintOf(s), s.d.types, e.type, "head");
+    if (head?.value === "off") return [bothOnLink({ id: e.id, type: head.by }, i, "id", e.id)];
     e.both = true;
   }
   touch(s, e.id);

@@ -65,18 +65,6 @@ export function typeOf(types: readonly TypeDef[] | undefined, id: string): TypeD
 }
 
 /**
- * The shape a type of the diagram's own chooses, or the one the nearest base of its own chooses. Undefined: none of
- * them chooses one, so the built-in kind at the end of the chain says the shape, or the name is no type of the diagram.
- */
-export function ownShape(
-  types: readonly TypeDef[] | undefined,
-  id: string | undefined,
-): Shape | undefined {
-  const t = id === undefined ? undefined : typeOf(types, id);
-  return t === undefined ? undefined : (t.shape ?? ownShape(types, t.base));
-}
-
-/**
  * The built-in type at the end of a type's chain of bases: the sort of object the type is for, and the type whose paint
  * and dash an object of the type takes. A built-in type is its own; a chain that runs in a circle ends where it would
  * come round again.

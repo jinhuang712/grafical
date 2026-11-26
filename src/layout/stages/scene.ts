@@ -4,7 +4,6 @@ import type { Diagram } from "../../objects/diagram.ts";
 import type { LabelAlign } from "../../objects/file/fields.ts";
 import type { Label } from "../../objects/label.ts";
 import type { Layer } from "../../objects/layer.ts";
-import { builtInType } from "../../objects/type.ts";
 import type { Line } from "../../text/types.ts";
 import { lookOf, lookPart } from "../../theme/look.ts";
 import { alignedIn, empty, lineHeight, placeLine, placeLines } from "../base/lines.ts";
@@ -198,7 +197,7 @@ function groupScene(c: Framed, assembled: Assembled, g: FGroup): SceneGroup {
   const { label, sublabel } = groupLabels(c, assembled, g, [y0, y1]);
   const out: SceneGroup = { id: g.id, rect, label, members: g.members };
   if (groupLook !== undefined) out.look = groupLook;
-  if (own?.type !== undefined) out.kind = builtInType(d.types, own.type);
+  if (own?.type !== undefined) out.kind = own.type;
   const depth = depthOf(c.groups, g);
   if (depth > 1) out.depth = depth;
   if (sublabel !== undefined) out.sublabel = sublabel;

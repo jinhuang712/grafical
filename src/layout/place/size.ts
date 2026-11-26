@@ -21,7 +21,7 @@ import { SHAPE, type ShapeDef } from "../../shapes/index.ts";
 import type { SizeStep } from "../../shapes/sizes.ts";
 import type { Line, Measurer } from "../../text/types.ts";
 import { markedLook } from "../../theme/look.ts";
-import { nodeShape, shapeOf } from "../../theme/paint.ts";
+import { shapeOf } from "../../theme/paint.ts";
 import { PAINT, TYPE_RAMP, type TypeRamp, themeOf } from "../../theme/themes.ts";
 import { lineHeight } from "../base/lines.ts";
 import { FRAME, MARK, MARK_STEP, markTextSize } from "../base/sizes.ts";
@@ -134,7 +134,7 @@ export function fits(
   m: Measurer,
   look: { left: Mark | undefined; T?: TypeRamp; shape?: ShapeDef },
 ): boolean {
-  const { left, T = TYPE_RAMP, shape = nodeShape(PAINT, node.type) } = look;
+  const { left, T = TYPE_RAMP, shape = shapeOf(PAINT, undefined, node.type) } = look;
   // A dot draws no text, so any label fits it.
   if (shape.dot) return true;
   const box = shape.box(step);
@@ -203,13 +203,17 @@ export function sizeOf(
   if (step !== undefined) return step;
   if (d.sizing === "fixed") return "m";
   const theme = themeOf(d);
-  return autoSize(node, m, { T: theme.type, shape: shapeOf(theme.paint, d, node), left });
+  return autoSize(node, m, {
+    T: theme.type,
+    shape: shapeOf(theme.paint, d.types, node.type),
+    left,
+  });
 }
 
 /** The shape each node of a diagram draws, by the diagram's theme and its own types. */
 export function shapesOf(d: Diagram): (n: DiagramNode) => ShapeDef {
   const P = themeOf(d).paint;
-  return (n) => shapeOf(P, d, n);
+  return (n) => shapeOf(P, d.types, n.type);
 }
 
 /**

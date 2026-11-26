@@ -14,7 +14,7 @@ import { type Paint, shapeOf } from "../../theme/paint.ts";
 export function fixedSizeProblems(d: Diagram, index: number, P: Paint): OpError[] {
   const out: OpError[] = [];
   const check = (n: DiagramNode) => {
-    if (!shapeOf(P, d, n).dot) return;
+    if (!shapeOf(P, d.types, n.type).dot) return;
     for (const k of ["width", "height"] as const) {
       const v = n[k];
       if (v === undefined) continue;
