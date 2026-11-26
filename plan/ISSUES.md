@@ -655,6 +655,8 @@ Issues
     - The attributes a style holds, which an object may hold itself, lie in `style-attributes.ts`, and the file of a style keeps what one style is.
     - The alignments of a text lie with the other lists of values in `fields.ts`, and the writer of heads with the writers of blocks.
     - 17 imports still run against the levels: 6 read how a label is read and built · 4 read the whole diagram · 3 are the types reading the built-in types of each sort · 4 are a layer that holds its nodes and a node that holds its marks.
+  - Done on 2026-11-26 at `302e5d2a`: the built-in types of edge and of group are data of the theme, so the file of a type reads no file of another sort.
+    - 13 imports still run against the levels, and each comes from an object that holds another in memory.
     - `pnpm bench diff 551c3446 --seeds 200` laid out 20 fixtures and 200 fuzz seeds with 0 changed, and `pnpm bench routes` found 0 cases better and 0 worse.
   - Done on 2026-11-26 at `476dbdf2`: `src/objects/ends.ts` is split by what each thing is.
     - What a name stands for lies in `members.ts`, a layer drawn as a bar in `layer.ts`, and how the two ends of an edge face each other in `meeting.ts`.
@@ -685,8 +687,14 @@ Issues
     - Only such pictures changed: `pnpm bench diff 48040f4a --seeds 200` laid out 20 fixtures and 200 fuzz seeds with 0 changed.
     - Evidence: `plan/evidence/own-type-shape.png`, five such types before and after.
     - Next: the owner looks at the picture.
-  - The help and the guides of the command line list the types by hand, and `NODE_GUESS` in `src/objects/issues.ts` names the built-in types for the words agents guess.
-  - The types of edge and of group are lists in the code: `EDGE_KINDS` · `GROUP_KINDS`, with a group's dash a comparison with the name `boundary`.
+  - Done on 2026-11-26 at `302e5d2a`: the built-in types of edge and of group are data of the stylesheet too.
+    - Every built-in type says what it is a type of with `base`, as a type of the diagram's own does: `base: @node` · `base: @edge` · `base: @group`.
+    - A type of edge that draws no arrowhead says `head: off`, and `boundary` is a type of group with a dash.
+    - `EDGE_KINDS` · `GROUP_KINDS` · the line style of each type of edge by name · the comparisons with `link` and `boundary` are gone.
+    - The old and the new command line give the same bytes for 211 of 212 answers and files of a script of type commands, where the last prints its own folder, and 200 fuzz seeds draw the same SVG.
+  - The help and the guides of the command line list the types by hand, and three lists in `src/objects/issues.ts` name the built-in types for the words agents guess.
+  - The refusal `both-on-link` keeps its name and its sentence about a link, while it holds for any type with no arrowhead.
+    - A new edge of a type of the diagram's own based on `link` takes `--both on`, where the same flag on an edge that exists is refused.
 - found: a survey of the code, 2026-11-20
 - touches:
   - [F1.1.1: Types and shapes](../features/F1-elements.md#f111-types-and-shapes)

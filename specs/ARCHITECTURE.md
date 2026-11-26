@@ -129,7 +129,7 @@ Folder: `src/text/`.
 
 ## The theme
 
-Reads the built-in stylesheets and a diagram's own stylesheet into the look, with the built-in types of node and the shape each draws, and holds the rule of which value of a look wins. How it works is in [the theme](theme.md).
+Reads the built-in stylesheets and a diagram's own stylesheet into the look, with the built-in types of node, of edge and of group and the shape each type of node draws, and holds the rule of which value of a look wins. How it works is in [the theme](theme.md).
 
 Folder: `src/theme/`.
 
