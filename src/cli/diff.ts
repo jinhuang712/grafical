@@ -78,7 +78,7 @@ function words(op: Op, c: Command): string[] | undefined {
   const fields: Record<string, unknown> = { ...op };
   delete fields.op;
   // The command line reads a mark file's hash itself.
-  delete fields.sha256;
+  delete fields.hash;
   const args = argumentWords(fields, c);
   const options = args === undefined ? undefined : optionWords(fields, c);
   if (args === undefined || options === undefined) return undefined;

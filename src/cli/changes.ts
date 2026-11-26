@@ -41,7 +41,7 @@ export interface Change {
 
 /** The flag an operation's field is said with: bendAt is bend-at; a mark file's hash is its file. */
 function flagOf(key: string): string {
-  if (key === "sha256") return "file";
+  if (key === "hash") return "file";
   return key.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
 }
 

@@ -70,7 +70,7 @@ export function describeOp(op: Op): string {
   };
   for (const [key, v] of Object.entries(o)) {
     // The command line reads a mark file's hash itself.
-    if (key === "op" || key === "sha256" || v === undefined || v === false) continue;
+    if (key === "op" || key === "hash" || v === undefined || v === false) continue;
     if (key === "ids" || key === "id") {
       words.push(say(v));
       continue;

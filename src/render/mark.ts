@@ -40,7 +40,7 @@ function emojiOf(m: Mark): string | undefined {
  * has none, and its size, which the picture does not depend on, is not part of it.
  */
 export function markKey(m: Mark): string {
-  if (typeof m === "object" && "file" in m) return `f:${m.sha256}`;
+  if (typeof m === "object" && "file" in m) return `f:${m.hash}`;
   const emoji = emojiOf(m);
   return emoji !== undefined ? `e:${emoji}` : `t:${markText(m)}`;
 }

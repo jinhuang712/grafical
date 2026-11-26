@@ -76,7 +76,7 @@ const SORT_OF: Record<string, string> = {
 };
 
 /** An attribute as its block names it, where the model names it otherwise. */
-const FILE_ATTRS: Record<string, string> = { kind: "type", sha256: "hash" };
+const FILE_ATTRS: Record<string, string> = { kind: "type" };
 
 /** A field of an object of the sort `sort` as its block names it. */
 const attrOf = (field: string): string => FILE_ATTRS[field] ?? kebab(field);

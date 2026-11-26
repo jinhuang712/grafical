@@ -23,7 +23,7 @@ export type MarkSlot = (typeof MARK_SLOTS)[number];
  */
 export type Mark =
   | string
-  | { file: string; sha256: string; size?: MarkSize }
+  | { file: string; hash: string; size?: MarkSize }
   | ({ text: string } & MarkStyle);
 
 export const MARK_SIZES = ["s", "m", "l"] as const;
@@ -141,7 +141,7 @@ const markSchema = z.union([
   markText1,
   z.strictObject({
     file: text,
-    sha256: z.string().regex(/^[0-9a-f]{64}$/),
+    hash: z.string().regex(/^[0-9a-f]{64}$/),
     size: z.enum(MARK_SIZES).optional(),
   }),
   z.strictObject({
@@ -173,8 +173,8 @@ const SLOT_WORDS = ["file", "hash", ...MARK_ATTRIBUTES.names, "text"] as const;
 export function slotMark(on: string, slot: MarkSlot, mark: Mark): SlotMark {
   if (typeof mark === "string") return { on, slot, text: mark };
   if ("file" in mark) {
-    const { file, sha256, size } = mark;
-    return { on, slot, file, hash: sha256, ...(size === undefined ? {} : { size }) };
+    const { file, hash, size } = mark;
+    return { on, slot, file, hash, ...(size === undefined ? {} : { size }) };
   }
   const { text: words, ...style } = mark;
   const out: Record<string, unknown> = { on, slot };
@@ -190,7 +190,7 @@ export function markOf(m: SlotMark): Mark {
   if (m.file !== undefined) {
     return {
       file: m.file,
-      sha256: m.hash as string,
+      hash: m.hash as string,
       ...(m.size === undefined ? {} : { size: m.size }),
     };
   }
@@ -204,15 +204,15 @@ export function markOf(m: SlotMark): Mark {
 }
 
 /**
- * A mark of a parsed file as the value its schema checks: its words but its node and its slot, with the file's hash
- * as its SHA-256, and a text alone as the text. What a refusal shows of a mark is this value.
+ * A mark of a parsed file as the value its schema checks: its words but its node and its slot, and a text alone as
+ * the text. What a refusal shows of a mark is this value.
  */
 export function markValue(raw: unknown): unknown {
   if (raw === null || typeof raw !== "object") return raw;
   const o: Record<string, unknown> = {};
   for (const [k, v] of Object.entries(raw)) {
     if (k === "on" || k === "slot") continue;
-    o[k === "hash" ? "sha256" : k] = v;
+    o[k] = v;
   }
   const keys = Object.keys(o);
   return keys.length === 1 && keys[0] === "text" ? o.text : o;
@@ -330,7 +330,7 @@ export const MARK_OPS = {
     file: TEXT,
     ...MARK_ATTRIBUTES.words,
     /** The file's hash, which the command line reads before the operation is applied. */
-    sha256: words(z.string().regex(/^[0-9a-f]{64}$/)),
+    hash: words(z.string().regex(/^[0-9a-f]{64}$/)),
   }),
   "mark.remove": many(TEXT, {}),
 };

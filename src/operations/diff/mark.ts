@@ -19,7 +19,7 @@ function markSet(id: string, now: Mark, before: Mark | undefined): Op {
 /** What a mark shows, as `mark --set` takes it: its text, or its picture's file and checksum. */
 function markWhat(now: Mark): Record<string, string> {
   if (typeof now === "string") return { text: now };
-  if ("file" in now) return { file: now.file, sha256: now.sha256 };
+  if ("file" in now) return { file: now.file, hash: now.hash };
   return { text: now.text };
 }
 /** The commands for the marks of one node that differ from those it had. */

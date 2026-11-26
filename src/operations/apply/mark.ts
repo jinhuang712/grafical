@@ -109,7 +109,7 @@ function specOf(now: Mark | undefined): MarkDraft {
   if ("file" in now) {
     return {
       mark: now.file,
-      sha256: now.sha256,
+      hash: now.hash,
       ...(now.size === undefined ? {} : { size: now.size }),
     };
   }
@@ -121,8 +121,8 @@ function specGiven(op: OpOf<"mark.set">, spec: MarkDraft): MarkDraft {
   const given = op.text ?? op.file;
   if (given !== undefined) {
     spec.mark = given;
-    delete spec.sha256;
-    if (op.sha256 !== undefined) spec.sha256 = op.sha256;
+    delete spec.hash;
+    if (op.hash !== undefined) spec.hash = op.hash;
   }
   for (const field of ["bg", "fg", "border", "shape", "size"] as const) {
     const v = op[field];
@@ -172,7 +172,7 @@ const MARK_STYLE_FIELDS = ["bg", "fg", "border", "shape"] as const;
 
 /** What a mark is made of, before it is checked. */
 export interface MarkSpec {
-  sha256?: string | undefined;
+  hash?: string | undefined;
   bg?: string | undefined;
   fg?: string | undefined;
   border?: string | undefined;
@@ -202,18 +202,18 @@ export function buildMark(
   field: string,
   i: number,
 ): Mark | OpError[] {
-  if (spec.sha256 === undefined && isMarkFile(mark)) {
+  if (spec.hash === undefined && isMarkFile(mark)) {
     // The command line reads the file and fills in its hash before the operation gets here.
     return markError("mark-file-unread", i, field, mark);
   }
-  if (spec.sha256 === undefined && graphemes(mark).length > MARK_TEXT_MAX) {
+  if (spec.hash === undefined && graphemes(mark).length > MARK_TEXT_MAX) {
     return markError("mark-too-long", i, field, mark, { max: MARK_TEXT_MAX });
   }
   const size =
     spec.size === undefined || spec.size === DEFAULT_MARK_SIZE
       ? undefined
       : (spec.size as MarkSize);
-  const picture = spec.sha256 !== undefined || isEmoji(mark);
+  const picture = spec.hash !== undefined || isEmoji(mark);
   return picture ? pictureMark(spec, mark, size, i) : textMark(spec, mark, size, i);
 }
 
@@ -228,8 +228,8 @@ function pictureMark(
     const v = spec[f];
     if (v !== undefined) return markError("mark-style-on-picture", i, f, v, { allowed: ["size"] });
   }
-  if (spec.sha256 !== undefined) {
-    return { file: mark, sha256: spec.sha256, ...(size === undefined ? {} : { size }) };
+  if (spec.hash !== undefined) {
+    return { file: mark, hash: spec.hash, ...(size === undefined ? {} : { size }) };
   }
   return size === undefined ? mark : { text: mark, size };
 }

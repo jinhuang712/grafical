@@ -90,22 +90,22 @@ function prepareText(mark: string | Mark, text: string, index: number): { error?
 function providePicture(
   file: string,
   bytes: Buffer,
-  sha256: string,
+  hash: string,
   index: number,
-): { sha256?: string; error?: OpError } {
+): { hash?: string; error?: OpError } {
   if (/\.png$/i.test(file)) {
     if (!bytes.subarray(0, PNG_SIGNATURE.length).equals(PNG_SIGNATURE)) {
       return { error: problem("mark-file-unreadable", index, file) };
     }
-    provideMarkImage(`f:${sha256}`, { mime: "image/png", base64: bytes.toString("base64") });
-    return { sha256 };
+    provideMarkImage(`f:${hash}`, { mime: "image/png", base64: bytes.toString("base64") });
+    return { hash };
   }
   const bad = svgProblem(bytes.toString("utf8"));
   if (bad !== undefined) {
     return { error: { ...problem("mark-file-unsafe", index, file), facts: { allowed: [bad] } } };
   }
-  provideMarkImage(`f:${sha256}`, { mime: "image/svg+xml", base64: bytes.toString("base64") });
-  return { sha256 };
+  provideMarkImage(`f:${hash}`, { mime: "image/svg+xml", base64: bytes.toString("base64") });
+  return { hash };
 }
 
 /**
@@ -116,7 +116,7 @@ function prepare(
   folder: string,
   mark: string | Mark,
   index: number,
-): { sha256?: string; error?: OpError } {
+): { hash?: string; error?: OpError } {
   const text = textOf(mark);
   if (text !== undefined) return prepareText(mark, text, index);
   const file = typeof mark === "string" ? mark : (mark as { file: string }).file;
@@ -128,13 +128,13 @@ function prepare(
   const path = join(folder, file);
   if (!existsSync(path)) return { error: problem("mark-file-not-found", index, path) };
   const bytes = readFileSync(path);
-  const sha256 = fileHash(bytes);
-  if (typeof mark !== "string" && "sha256" in mark && mark.sha256 !== sha256) {
+  const hash = fileHash(bytes);
+  if (typeof mark !== "string" && "hash" in mark && mark.hash !== hash) {
     return {
       error: problem("mark-file-changed", index, file),
     };
   }
-  return providePicture(file, bytes, sha256, index);
+  return providePicture(file, bytes, hash, index);
 }
 
 /**
@@ -182,12 +182,12 @@ export function bindMarkOps(file: string, ops: Op[]): { ops: Op[]; errors: OpErr
     if (op.op !== "mark.set") return op;
     const mark = op.file ?? op.text;
     if (mark === undefined) return op;
-    const { sha256, error } = prepare(folder, mark, i);
+    const { hash, error } = prepare(folder, mark, i);
     if (error !== undefined) {
       errors.push(error);
       return op;
     }
-    return sha256 === undefined ? op : { ...op, sha256 };
+    return hash === undefined ? op : { ...op, hash };
   });
   return { ops: bound, errors };
 }

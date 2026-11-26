@@ -43,9 +43,9 @@ describe('mark --set (specs/decisions, "Marks of any kind")', () => {
 
   it("keeps a file mark with its hash", () => {
     const d = run([
-      { op: "mark.set", ids: ["x:top-right"], file: "warn.svg", sha256: HASH },
+      { op: "mark.set", ids: ["x:top-right"], file: "warn.svg", hash: HASH },
     ]) as Diagram;
-    expect(marksOf(d, "x")?.["top-right"]).toEqual({ file: "warn.svg", sha256: HASH });
+    expect(marksOf(d, "x")?.["top-right"]).toEqual({ file: "warn.svg", hash: HASH });
   });
 
   it("clears a slot, and drops the empty mapping", () => {
@@ -98,7 +98,7 @@ describe('mark --set (specs/decisions, "Marks of any kind")', () => {
       { code: "mark-style-on-picture", field: "bg" },
     ]);
     expect(
-      run([{ op: "mark.set", ids: ["x:top-left"], file: "a.svg", sha256: HASH, bg: "red" }]),
+      run([{ op: "mark.set", ids: ["x:top-left"], file: "a.svg", hash: HASH, bg: "red" }]),
     ).toMatchObject([{ code: "mark-style-on-picture", field: "bg" }]);
   });
 
@@ -146,11 +146,11 @@ describe('mark --set (specs/decisions, "Marks of any kind")', () => {
   it("gives a picture a size, and refuses every other style on it, naming the field", () => {
     const d = run([
       { op: "mark.set", ids: ["x:top-left"], text: "⚠️", size: "l" },
-      { op: "mark.set", ids: ["x:top-right"], file: "a.svg", sha256: HASH, size: "s" },
+      { op: "mark.set", ids: ["x:top-right"], file: "a.svg", hash: HASH, size: "s" },
     ]) as Diagram;
     expect(marksOf(d, "x")).toEqual({
       "top-left": { text: "⚠️", size: "l" },
-      "top-right": { file: "a.svg", sha256: HASH, size: "s" },
+      "top-right": { file: "a.svg", hash: HASH, size: "s" },
     });
     for (const f of ["bg", "fg", "border", "shape"] as const) {
       const v = f === "shape" ? "pill" : "red";
@@ -201,7 +201,7 @@ describe('mark --set (specs/decisions, "Marks of any kind")', () => {
 describe("marks in the file", () => {
   const marked = run([
     { op: "mark.set", ids: ["x:top-left"], text: "⚠️" },
-    { op: "mark.set", ids: ["x:bottom-right"], file: "a.png", sha256: HASH },
+    { op: "mark.set", ids: ["x:bottom-right"], file: "a.png", hash: HASH },
   ]) as Diagram;
 
   it("round-trips, with slots in a fixed order", () => {
@@ -228,7 +228,7 @@ describe("marks in the file", () => {
     const ops = diffDiagrams(base, marked);
     expect(ops).toEqual([
       { op: "mark.set", ids: ["x:top-left"], text: "⚠️" },
-      { op: "mark.set", ids: ["x:bottom-right"], file: "a.png", sha256: HASH },
+      { op: "mark.set", ids: ["x:bottom-right"], file: "a.png", hash: HASH },
     ]);
     expect(run(ops)).toEqual(marked);
   });
