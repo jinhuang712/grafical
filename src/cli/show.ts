@@ -38,9 +38,6 @@ export function showDiagram(d: Diagram): string {
   return `${lines.join("\n")}\n`;
 }
 
-/** The model's names that a command calls otherwise. */
-const COMMAND_WORD: Record<string, string> = { kind: "type" };
-
 /** What refers to an object: the edges that end at it, the nodes, layers, groups, notes and texts it holds or places. */
 function refsTo(d: Diagram, id: string): string[] {
   const placedBy = (n: { group?: string; lane?: string; column?: string; align?: string }) => {
@@ -163,13 +160,11 @@ function withMarkFacts(d: Diagram, sort: string, o: object): object {
  */
 export function showObject(d: Diagram, id: string): string | undefined {
   // A fact goes by the name a command gives it, never the model's (specs/decisions, "One name for each thing, and a
-  // name says what it is"): a type and not a kind, a number and not a step, border-width and not borderWidth.
-  const word = (k: string) => COMMAND_WORD[k] ?? k.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
-  // An object of a type of the diagram's own is named by that type, and the kind that draws it is the type's.
+  // name says what it is"): a number and not a step, border-width and not borderWidth.
+  const word = (k: string) => k.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
   const facts = (o: object) =>
     Object.entries(o)
       .filter(([, v]) => v !== undefined)
-      .filter(([k]) => k !== "kind" || (o as { type?: string }).type === undefined)
       .map(([k, v]) => `  ${word(k)}: ${JSON.stringify(v)}`);
   const nodes = everyNode(d);
   const kinds: [string, { id: string } | undefined][] = [

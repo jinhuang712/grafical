@@ -75,12 +75,6 @@ const SORT_OF: Record<string, string> = {
   texts: "text",
 };
 
-/** An attribute as its block names it, where the model names it otherwise. */
-const FILE_ATTRS: Record<string, string> = { kind: "type" };
-
-/** A field of an object of the sort `sort` as its block names it. */
-const attrOf = (field: string): string => FILE_ATTRS[field] ?? kebab(field);
-
 /** The words an ID is made from, in the objects that take none of their own: an order's, a label's, a mark's and a note's. */
 interface Made {
   of?: unknown;
@@ -119,13 +113,13 @@ export function fileField(raw: unknown, path: readonly PropertyKey[]): string {
   const id = idOf(raw, list, k);
   const named = id === undefined ? sort : `${sort} ${id}`;
   if (typeof field !== "string" || field === "id") return named;
-  return `${named}.${attrOf(field)}`;
+  return `${named}.${kebab(field)}`;
 }
 
 /** An attribute of the diagram's own block, or of its legend's, which have no ID. */
 function diagramField(key: string, sub: PropertyKey | undefined): string {
   if (key === "legend") return typeof sub === "string" ? `legend.${kebab(sub)}` : "legend";
-  return `diagram.${attrOf(key)}`;
+  return `diagram.${kebab(key)}`;
 }
 
 function expectedType(issue: z.core.$ZodIssue): string | undefined {
@@ -468,7 +462,7 @@ function guessedSort(on: (sort: string) => boolean): "node" | "edge" | "group" {
 const FILE_KEYS: Record<string, string[]> = {
   groups: ["id", "label", "sublabel", "in"],
   layers: ["id", "label"],
-  edges: ["id", "from", "to", "kind", "label"],
+  edges: ["id", "from", "to", "type", "label"],
 };
 
 /** The set of known keys of the object at `path`, found by its shape: an operation's or a diagram's object's. */
@@ -487,7 +481,7 @@ function fileKeys(path: readonly PropertyKey[]): string[] | undefined {
   const last = path[path.length - 1];
   const parent = path[path.length - 2];
   if (parent === "nodes") {
-    return ["id", "text", "kind", "sublabel", "size", "align", "group", "marks"];
+    return ["id", "text", "type", "sublabel", "size", "align", "group", "marks"];
   }
   if (last !== undefined && typeof last !== "number") return undefined;
   return typeof parent === "string" && Object.hasOwn(FILE_KEYS, parent)
