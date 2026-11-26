@@ -48,6 +48,15 @@ describe("show of one object", () => {
     expect(types).toEqual(['  type: "db"']);
   });
 
+  it("names a node and an edge of a type of the diagram's own by that type in the whole diagram", () => {
+    expect(run("type", "--set", "ev", "--base", "async").code).toBe(0);
+    expect(run("edge", "--set", "x-y", "--type", "ev").code).toBe(0);
+    const out = run("show").out;
+    expect(out).toMatch(/y "Y" db /);
+    expect(out).toMatch(/x-y \(x->y\).*\[ev\]/);
+    expect(out).not.toMatch(/y "Y" store|\[async\]/);
+  });
+
   it("names an edge's number as --number does", () => {
     const out = run("show", "x-y").out;
     expect(out).toContain("number: 1");

@@ -96,7 +96,8 @@ function tag(what: string, v: unknown): string {
 /** An edge's type, unless it is a call, its arrowheads, bars and label's place, as a `show` line tags them. */
 function edgeLook(e: Edge): string {
   let s = "";
-  if (e.kind !== "call") s += ` [${e.kind}]`;
+  const type = e.type ?? e.kind;
+  if (type !== "call") s += ` [${type}]`;
   if (e.both === true) s += " [both ends]";
   if (e.pass === true) s += " [passes bars]";
   if (e.seat !== undefined) s += " [label beside]";

@@ -42,19 +42,6 @@
 - found: the owner's talk on the code's structure, 2026-11-20.
 - blocks: I80: The folders of `src` follow what a diagram is · I3: One declaration for each attribute · I83: Each sort is turned into geometry in one place · I84: A type of diagram has fixed places.
 
-### [P2][DISCUSSION] What making the types of node data left for the owner to say
-
-- description: The built-in types of node became data of the stylesheet on 2026-11-26, as I81: A shape is one file and a type of node is data records, and two points of it need the owner's word.
-  - Whether `show` names the type of the diagram's own that a node or an edge has, since it prints the built-in type that type starts from.
-    - A node of the type `cache` with the base `store` prints `store`, while a group prints `type=zone`.
-    - Recommended: print the object's own type, as `diff` does.
-  - Which radius a round shape takes when a type of the diagram's own names it on a built-in type that is not round.
-    - It takes the radius of the theme's round type, `state`, as it did before the change.
-    - A type of the diagram's own states no radius today.
-- created: 2026-11-26
-- status: OPEN
-- found: finishing I81: A shape is one file and a type of node is data, 2026-11-26.
-
 ### [P2][DISCUSSION] How the help, the guides and what comes next fit together
 
 - description: The owner asked on 2026-11-13 to study the help, the guides and what comes next together as one module, since each guides an agent in its own way.
