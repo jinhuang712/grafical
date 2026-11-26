@@ -4,6 +4,7 @@
 // would drop it, so every diagram that comes out is valid.
 
 import type { Diagram } from "../../src/objects/diagram.ts";
+import { labelOf } from "../../src/objects/labels.ts";
 import { nodesIn } from "../../src/objects/places.ts";
 import type { Op, OpOf } from "../../src/operations/ops.ts";
 import { applyOps } from "../../src/pipeline/apply.ts";
@@ -277,9 +278,9 @@ function drawLast(b: Build, seed: number, m: Measurer): void {
 /** How many labels the diagram holds: of edges, walls and groups, and each step's badge and each note's card. */
 function countLabels(d: Diagram): number {
   return (
-    d.edges.filter((e) => e.label !== undefined).length +
+    d.edges.filter((e) => labelOf(d, e.id)?.text !== undefined).length +
     d.edges.filter((e) => e.step !== undefined).length +
-    (d.walls ?? []).filter((w) => w.label !== undefined).length +
+    (d.walls ?? []).filter((w) => labelOf(d, w.id)?.text !== undefined).length +
     (d.notes ?? []).filter((x) => x.footnote !== true).length +
     (d.groups ?? []).length
   );

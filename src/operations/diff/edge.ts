@@ -1,6 +1,7 @@
 import type { Edge } from "../../objects/edge.ts";
 import { RESET } from "../../objects/file/words.ts";
-import { type Label, labelsOf } from "../../objects/labels.ts";
+import type { Label } from "../../objects/label.ts";
+import { labelsOf } from "../../objects/labels.ts";
 import type { Op } from "../ops.ts";
 import type { Ctx } from "./context.ts";
 import { labelAligns, onOff, ownFlags, str } from "./shared.ts";
@@ -195,10 +196,13 @@ export function edgesCome(cx: Ctx): void {
   for (const e of a.edges) {
     const was = keptEdges.has(e.id) ? bEdges.get(e.id) : undefined;
     if (was === undefined) {
-      edgeComes(ops, e, later, aLabels.get(e.id) ?? {});
+      edgeComes(ops, e, later, aLabels.get(e.id) ?? { on: e.id });
       continue;
     }
-    const labels = { had: bLabels.get(was.id) ?? {}, now: aLabels.get(e.id) ?? {} };
+    const labels = {
+      had: bLabels.get(was.id) ?? { on: was.id },
+      now: aLabels.get(e.id) ?? { on: e.id },
+    };
     weightChanges(weights, e, was);
     endsAndLabel(ops, e, was, labels);
     kindAndBoth(ops, e, was);

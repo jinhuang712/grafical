@@ -5,6 +5,7 @@ import { check } from "../../src/check/index.ts";
 import { layout } from "../../src/layout/index.ts";
 import type { Diagram } from "../../src/objects/index.ts";
 import { writeGrafical } from "../../src/objects/io.ts";
+import { labelOf } from "../../src/objects/labels.ts";
 import { type Op, parseOp } from "../../src/operations/ops.ts";
 import { applyOps, readDiagram } from "../../src/pipeline/apply.ts";
 import { createMeasurer } from "../../src/text/index.ts";
@@ -115,7 +116,7 @@ describe("label --set --align", () => {
   it("goes with the label when the label goes", () => {
     const d = go(build([edge as Op]), { op: "label.set", ids: ["x-y"], align: "right" });
     expect(
-      go(d, { op: "edge.set", ids: ["x-y"], label: "-" }).edges[0]?.labelAlign,
+      labelOf(go(d, { op: "edge.set", ids: ["x-y"], label: "-" }), "x-y")?.align,
     ).toBeUndefined();
   });
 
@@ -152,7 +153,7 @@ describe("label --set --align", () => {
     );
     const back = readDiagram(writeGrafical(d));
     if (Array.isArray(back)) throw new Error(JSON.stringify(back));
-    expect(back.edges[0]?.labelAlign).toBe("right");
+    expect(labelOf(back, "x-y")?.align).toBe("right");
     expect(row(back, 1)[0]?.labelAlign).toBe("left");
   });
 });
@@ -182,9 +183,9 @@ describe("label --set --style", () => {
     const d = go(styled, { op: "label.set", ids: ["x-y"], style: "hot" });
     expect(go(d, { op: "label.set", ids: ["x-y"], style: "-" })).toEqual(styled);
     expect(
-      go(d, { op: "edge.set", ids: ["x-y"], label: "-" }).edges[0]?.labelStyle,
+      labelOf(go(d, { op: "edge.set", ids: ["x-y"], label: "-" }), "x-y")?.style,
     ).toBeUndefined();
-    expect(go(d, { op: "style.remove", ids: ["hot"] }).edges[0]?.labelStyle).toBeUndefined();
+    expect(labelOf(go(d, { op: "style.remove", ids: ["hot"] }), "x-y")?.style).toBeUndefined();
   });
 
   it("refuses an unknown style and what has no edge's label", () => {
@@ -199,6 +200,6 @@ describe("label --set --style", () => {
   it("survives a .grafical file", () => {
     const d = go(styled, { op: "label.set", ids: ["x-y"], style: "hot" });
     const back = readDiagram(writeGrafical(d));
-    expect(Array.isArray(back) ? undefined : back.edges[0]?.labelStyle).toEqual(["hot"]);
+    expect(Array.isArray(back) ? undefined : labelOf(back, "x-y")?.style).toEqual(["hot"]);
   });
 });

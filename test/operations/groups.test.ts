@@ -4,12 +4,13 @@ import type { OpError } from "../../src/core/errors.ts";
 import { layout } from "../../src/layout/index.ts";
 import type { Diagram } from "../../src/objects/index.ts";
 import { writeDiagram } from "../../src/objects/io.ts";
+import { labelOf } from "../../src/objects/labels.ts";
 import { nodesIn } from "../../src/objects/places.ts";
 import { type Op, parseOp } from "../../src/operations/ops.ts";
 import { readDiagram, validateDiagram } from "../../src/pipeline/apply.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { fail, applied as ok } from "../fixtures/apply.ts";
-import { row } from "../fixtures/build.ts";
+import { labels, row } from "../fixtures/build.ts";
 import { nested } from "../fixtures/diagrams.ts";
 
 const empty: Diagram = { grafical: 1, title: "T", layers: [], edges: [] };
@@ -69,26 +70,38 @@ describe("file format", () => {
   });
 
   it('rejects a group in a missing group, in itself, or four deep (specs/decisions, "Every layered diagram type")', () => {
-    const withGroups = (groups: NonNullable<Diagram["groups"]>) =>
-      readDiagram(writeDiagram({ ...nested, groups })) as OpError[];
+    // The groups given, with the labels the texts give them over the labels they had.
+    const withGroups = (groups: NonNullable<Diagram["groups"]>, texts: Record<string, string>) =>
+      readDiagram(
+        writeDiagram({
+          ...nested,
+          groups,
+          labels: [
+            ...(nested.labels ?? []).filter((l) => texts[l.on] === undefined),
+            ...labels(texts),
+          ],
+        }),
+      ) as OpError[];
     const parents = (nested.groups ?? []).filter((g) => g.id !== "public" && g.id !== "private");
     expect(
-      withGroups([
-        ...parents,
-        { id: "public", label: "P", in: "nope" },
-        { id: "private", label: "Q" },
-      ])[0]?.code,
+      withGroups([...parents, { id: "public", in: "nope" }, { id: "private" }], {
+        public: "P",
+        private: "Q",
+      })[0]?.code,
     ).toBe("unknown-group");
     expect(
-      withGroups([
-        { id: "region", label: "R", in: "private" },
-        { id: "vpc", label: "V", in: "region" },
-        { id: "public", label: "P", in: "vpc" },
-        { id: "private", label: "Q", in: "vpc" },
-      ]).map((e) => e.code),
+      withGroups(
+        [
+          { id: "region", in: "private" },
+          { id: "vpc", in: "region" },
+          { id: "public", in: "vpc" },
+          { id: "private", in: "vpc" },
+        ],
+        { region: "R", vpc: "V", public: "P", private: "Q" },
+      ).map((e) => e.code),
     ).toContain("group-cycle");
     expect(
-      withGroups([...(nested.groups ?? []), { id: "rack", label: "rack", in: "private" }]).map(
+      withGroups([...(nested.groups ?? []), { id: "rack", in: "private" }], { rack: "rack" }).map(
         (e) => e.code,
       ),
     ).toEqual(["group-too-deep"]);
@@ -99,11 +112,15 @@ describe("file format", () => {
       { op: "group.set", ids: ["g"], label: "G", sublabel: "write side" },
       { op: "node.set", ids: ["a"], group: "g" },
     ]);
-    expect(d.diagram.groups?.[0]?.sublabel).toBe("write side");
+    expect(labelOf(d.diagram, "g")?.sublabel).toBe("write side");
   });
 
   it("rejects a group id that another element uses", () => {
-    const clash = { ...structuredClone(base), groups: [{ id: "a", label: "X" }] };
+    const clash = {
+      ...structuredClone(base),
+      groups: [{ id: "a" }],
+      labels: [...(base.labels ?? []), { on: "a", text: "X" }],
+    };
     const r = validateDiagram(clash) as OpError[];
     expect(r.map((e) => e.code)).toContain("duplicate-id");
   });
@@ -116,9 +133,10 @@ describe("group operations", () => {
       { op: "node.set", ids: ["a", "b"], group: "g" },
       { op: "group.set", ids: ["empty"], label: "Empty" },
     ]);
-    expect(r.diagram.groups).toEqual([
-      { id: "g", label: "G" },
-      { id: "empty", label: "Empty" },
+    expect(r.diagram.groups).toEqual([{ id: "g" }, { id: "empty" }]);
+    expect([labelOf(r.diagram, "g")?.text, labelOf(r.diagram, "empty")?.text]).toEqual([
+      "G",
+      "Empty",
     ]);
     expect(groupOf(r.diagram, "a")).toBe("g");
     expect(r.changed).toEqual(["g", "a", "b", "empty"]);
@@ -160,7 +178,7 @@ describe("group operations", () => {
       { op: "node.set", ids: ["a", "b"], group: "g" },
     ]).diagram;
     const d2 = ok(d1, [{ op: "group.set", ids: ["g"], label: "New" }]).diagram;
-    expect(d2.groups?.[0]?.label).toBe("New");
+    expect(labelOf(d2, "g")?.text).toBe("New");
     const d3 = ok(d2, [{ op: "group.remove", ids: ["g"] }]);
     expect(d3.diagram.groups).toBeUndefined();
     expect(groupOf(d3.diagram, "a")).toBeUndefined();
@@ -276,7 +294,8 @@ describe("group operations", () => {
       { op: "node.set", ids: ["a"], group: "g" },
     ]).diagram;
     const d2 = ok(d1, [{ op: "node.remove", ids: ["a"] }]).diagram;
-    expect(d2.groups).toEqual([{ id: "g", label: "G" }]);
+    expect(d2.groups).toEqual([{ id: "g" }]);
+    expect(labelOf(d2, "g")?.text).toBe("G");
   });
 
   it("parses operation items, and reports an empty id list", () => {

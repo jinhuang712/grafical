@@ -4,29 +4,11 @@
 
 import { z } from "zod";
 import { attribute, type Held, table } from "./file/attribute.ts";
-import type { LabelAlign } from "./file/fields.ts";
-import {
-  EDGE_SIDES,
-  LABEL_ALIGNS,
-  nodeId,
-  STEP_NUMBER,
-  styleNames,
-  text,
-  WEIGHT,
-} from "./file/fields.ts";
+import { EDGE_SIDES, nodeId, STEP_NUMBER, text, WEIGHT } from "./file/fields.ts";
 import { type Read, take, value } from "./file/read.ts";
-import type { Own } from "./file/style-attributes.ts";
-import {
-  copyOwn,
-  LIKE,
-  ownFields,
-  ownTable,
-  STYLE_MARKS,
-  takeOwn,
-} from "./file/style-attributes.ts";
+import { LIKE, ownTable, STYLE_MARKS } from "./file/style-attributes.ts";
 import { ID, many, ON_OFF, resettable } from "./file/words.ts";
 import { block, ref } from "./file/write.ts";
-import { named } from "./label.ts";
 
 /** A built-in type of edge: a type the theme declares, which the operations judge with the theme they are handed. */
 export type EdgeKind = string;
@@ -36,15 +18,6 @@ export interface Edge extends Held<typeof EDGE_FIELDS> {
   from: string;
   to: string;
   kind: EdgeKind;
-  label?: string;
-  /** The styles its label marks (specs/decisions, "An object names the styles it uses"). */
-  labelStyle?: string[];
-  /** The look its label holds itself, over the styles it marks (specs/decisions, "Every attribute of a style may be set on the object itself"). */
-  labelLook?: Own<"label">;
-  /** Absent: centred. */
-  labelAlign?: LabelAlign;
-  /** Its label sits beside it, where the agent took it off the edge. Absent: on the edge. */
-  seat?: "beside";
   /** The type it is, when an agent defined it. */
   type?: string;
 }
@@ -154,11 +127,6 @@ export const edgeSchema = z.strictObject({
   from: nodeId,
   to: nodeId,
   kind: z.string().default(DEFAULT_EDGE_KIND),
-  label: text.optional(),
-  labelAlign: z.enum(LABEL_ALIGNS).optional(),
-  labelStyle: styleNames,
-  labelLook: z.strictObject(ownFields("label")).optional(),
-  seat: z.enum(["beside"]).optional(),
   type: nodeId.optional(),
   ...EDGE_ATTRIBUTES.schema,
 });
@@ -166,15 +134,6 @@ export const edgeSchema = z.strictObject({
 /** An edge of a parsed file, as the model holds it. */
 export function buildEdge(e: z.output<typeof edgeSchema>): Edge {
   const edge: Edge = { id: e.id, from: e.from, to: e.to, kind: e.kind };
-  if (e.label !== undefined) edge.label = e.label;
-  if (e.labelAlign !== undefined) edge.labelAlign = e.labelAlign;
-  if (e.labelStyle !== undefined) edge.labelStyle = [...e.labelStyle];
-  if (e.labelLook !== undefined) {
-    const look = {};
-    copyOwn("label", e.labelLook, look);
-    if (Object.keys(look).length > 0) edge.labelLook = look;
-  }
-  if (e.seat !== undefined) edge.seat = e.seat;
   if (e.type !== undefined) edge.type = e.type;
   EDGE_ATTRIBUTES.copy(e, edge);
   return edge;
@@ -195,24 +154,13 @@ export function writeEdges(edges: readonly Edge[]): string[] {
   );
 }
 
-/** The edges of a file, as raw objects for the schema to check, with their labels. */
+/** The edges of a file, as raw objects for the schema to check. */
 export function readEdges(r: Read): Record<string, unknown>[] {
   return r.of("edge").map((b) => {
     const o: Record<string, unknown> = { id: b.id };
     take(b, { from: "from", to: "to" }, o);
     r.typed(b, o);
     EDGE_ATTRIBUTES.take(b, o);
-    named(r, b.id as string, o);
-    const tag = r.labels.get(b.id as string);
-    if (tag !== undefined) {
-      const look: Record<string, unknown> = {};
-      takeOwn(tag, "label", look);
-      if (Object.keys(look).length > 0) o.labelLook = look;
-    }
-    const seat = r.labels.get(b.id as string)?.attrs.get("seat");
-    if (seat !== undefined) o.seat = seat;
-    const look = r.labels.get(b.id as string)?.attrs.get("style");
-    if (typeof look === "string") o.labelStyle = look.split(" ").map((x) => x.slice(1));
     return o;
   });
 }

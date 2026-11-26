@@ -1,91 +1,38 @@
 // The labels of the diagram (specs/decisions, "A sort's file reads no other sort, and what links two sorts lies with the
 // whole diagram"): what the `<label>` block on an edge or a region says, and the changes that set it or take it off.
-// The file holds a label as a block of its own that names its object, so every question about a label, and every
-// change of one, asks here and nowhere else, which is what lets the model in memory hold it as the file does. A
-// question hands out a value for reading in the label's own words: a change is asked for by name. A node's text is
-// no label: a node writes it in its own block.
+// A diagram holds its labels as the file does (specs/decisions, "The file and the model in the code are one thing in
+// two forms"): each is an object of its own that names what it is on, in the file's order of labels. Every question
+// about a label, and every change of one, asks here and nowhere else. A question hands out a value for reading: a
+// change is asked for by name, and it gives the diagram a new list, so that a list handed out before stays as it
+// was. A label counts only while what it is on is in the diagram. A node's text is no label: a node writes it in its
+// own block.
 
-import type { Column } from "./column.ts";
 import type { Diagram } from "./diagram.ts";
-import type { Edge } from "./edge.ts";
-import type { EdgeSide, LabelAlign } from "./file/fields.ts";
-import type { Own } from "./file/style-attributes.ts";
-import type { Group } from "./group.ts";
-import type { GroupTitle, LabelPlace } from "./label.ts";
-import type { Lane } from "./lane.ts";
-import type { Layer } from "./layer.ts";
-import type { Wall } from "./wall.ts";
-
-/**
- * A label, in the words of its block. Each sort's label holds only some of them: an edge's its text, align, seat,
- * style and look · a layer's and a column's its text and at · a lane's its text, align and at · a wall's its text and
- * align · a group's its text, sublabel, and at, side and place together. A block may state no text, and then holds
- * only its other words, which the file does not write.
- */
-export interface Label {
-  readonly text?: string;
-  /** A group's second line. */
-  readonly sublabel?: string;
-  /** How its lines line up. */
-  readonly align?: LabelAlign;
-  /** The fraction along a layer's, a lane's or a column's head, or along the side of a group. */
-  readonly at?: number;
-  /** The side of a group it sits on. */
-  readonly side?: EdgeSide;
-  /** Whether it sits inside or outside that side. */
-  readonly place?: LabelPlace;
-  /** An edge's label sits beside its line. Absent: on it. */
-  readonly seat?: "beside";
-  /** The styles an edge's label marks. */
-  readonly style?: readonly string[];
-  /** The look an edge's label holds itself, over the styles it marks. */
-  readonly look?: Readonly<Own<"label">>;
-}
+import {
+  type GroupTitle,
+  LABEL_WORDS,
+  type Label,
+  type LabelledSort,
+  saysAnything,
+} from "./label.ts";
 
 /**
  * A change of a label: each word it names is set, or taken off when it names it as undefined, and each word it does
  * not name stays. A word the owner's sort does not hold is passed over. A group's at, side and place go together.
  */
-export type LabelChange = { text?: string } & {
-  [K in Exclude<keyof Label, "text">]?: Label[K] | undefined;
+export type LabelChange = { [K in Exclude<keyof Label, "on">]?: Label[K] | undefined };
+
+/** The words of a label each sort holds. A group's at, side and place are its place, set together. */
+const WORDS: Record<LabelledSort, readonly (keyof Label)[]> = {
+  edge: ["text", "seat", "align", "style", "look"],
+  layer: ["text", "at"],
+  group: ["text", "sublabel"],
+  lane: ["text", "align", "at"],
+  column: ["text", "at"],
+  wall: ["text", "align"],
 };
 
-/** The objects a label may be on, by their sort. */
-interface Owners {
-  edge: Edge;
-  layer: Layer;
-  group: Group;
-  lane: Lane;
-  column: Column;
-  wall: Wall;
-}
-
-type Sort = keyof Owners;
-
-/** An object a label may be on, with its sort. */
-type Owner = { [S in Sort]: { sort: S; o: Owners[S] } }[Sort];
-
-/** The words of a label as its owner's fields, in the order a change sets them. A group's place is its `titleAt`. */
-const FIELDS = {
-  edge: {
-    text: "label",
-    align: "labelAlign",
-    seat: "seat",
-    style: "labelStyle",
-    look: "labelLook",
-  } satisfies Partial<Record<keyof Label, keyof Edge>>,
-  layer: { text: "label", at: "labelAt" } satisfies Partial<Record<keyof Label, keyof Layer>>,
-  group: { text: "label", sublabel: "sublabel" } satisfies Partial<
-    Record<keyof Label, keyof Group>
-  >,
-  lane: { text: "label", align: "labelAlign", at: "labelAt" } satisfies Partial<
-    Record<keyof Label, keyof Lane>
-  >,
-  column: { text: "label", at: "labelAt" } satisfies Partial<Record<keyof Label, keyof Column>>,
-  wall: { text: "label", align: "labelAlign" } satisfies Partial<Record<keyof Label, keyof Wall>>,
-} as const;
-
-/** The list of the diagram that holds the objects of each sort. */
+/** The list of the diagram that holds the objects of each sort, in the order an ID is looked for. */
 const LISTS = {
   edge: "edges",
   layer: "layers",
@@ -93,82 +40,96 @@ const LISTS = {
   lane: "lanes",
   column: "columns",
   wall: "walls",
-} as const satisfies Record<Sort, keyof Diagram>;
+} as const satisfies Record<LabelledSort, keyof Diagram>;
 
-/** The object `id` a label may be on, with its sort, or nothing. */
-function ownerOf(d: Diagram, id: string): Owner | undefined {
-  for (const sort of Object.keys(LISTS) as Sort[]) {
-    const list = d[LISTS[sort]] as readonly { id: string }[] | undefined;
-    const o = list?.find((x) => x.id === id);
-    if (o !== undefined) return { sort, o } as Owner;
-  }
-  return undefined;
+/** The objects of a sort that a label may be on. */
+const listOf = (d: Diagram, sort: LabelledSort): readonly { id: string }[] =>
+  (d[LISTS[sort]] as readonly { id: string }[] | undefined) ?? [];
+
+/** The sort of the object `id` a label may be on, or nothing. */
+function sortOf(d: Diagram, id: string): LabelledSort | undefined {
+  return (Object.keys(LISTS) as LabelledSort[]).find((sort) =>
+    listOf(d, sort).some((x) => x.id === id),
+  );
 }
 
-/** Every object a label may be on, in the file's order of labels: layers, groups, lanes, columns, walls, edges. */
-function owners(d: Diagram): Owner[] {
-  return [
-    ...d.layers.map((o): Owner => ({ sort: "layer", o })),
-    ...(d.groups ?? []).map((o): Owner => ({ sort: "group", o })),
-    ...(d.lanes ?? []).map((o): Owner => ({ sort: "lane", o })),
-    ...(d.columns ?? []).map((o): Owner => ({ sort: "column", o })),
-    ...(d.walls ?? []).map((o): Owner => ({ sort: "wall", o })),
-    ...d.edges.map((o): Owner => ({ sort: "edge", o })),
-  ];
+/** The sorts in the file's order of labels: layers, groups, lanes, columns, walls, edges. */
+const FILE_ORDER: readonly LabelledSort[] = ["layer", "group", "lane", "column", "wall", "edge"];
+
+/** The index of each list of labels, made once: it holds while the list does, since a change gives a new list. */
+const INDEXES = new WeakMap<readonly Label[], Map<string, Label>>();
+
+const NO_LABELS: ReadonlyMap<string, Label> = new Map();
+
+/** The diagram's labels by what each is on. */
+function byOn(d: Diagram): ReadonlyMap<string, Label> {
+  const labels = d.labels;
+  if (labels === undefined || labels.length === 0) return NO_LABELS;
+  const known = INDEXES.get(labels);
+  if (known !== undefined) return known;
+  const made = new Map(labels.map((l) => [l.on, l]));
+  INDEXES.set(labels, made);
+  return made;
 }
 
-/** An owner's fields, by name. */
-const fieldsOf = (owner: Owner) => owner.o as unknown as Record<string, unknown>;
-
-/** The label an owner holds, or nothing when it holds no word of one. */
-function read(owner: Owner): Label | undefined {
-  const o = fieldsOf(owner);
-  const out: Record<string, unknown> = {};
-  for (const [word, field] of Object.entries(FIELDS[owner.sort])) {
-    if (o[field] !== undefined) out[word] = o[field];
-  }
-  if (owner.sort === "group" && owner.o.titleAt !== undefined) {
-    const { at, side, place } = owner.o.titleAt;
-    Object.assign(out, { at, side, place });
-  }
-  return Object.keys(out).length === 0 ? undefined : (out as Label);
-}
-
-/** A value as the owner keeps it: a list or a look of its own, so that the caller's is not shared. */
+/** A value as a label keeps it: a list or a look of its own, so that the caller's is not shared. */
 function kept(v: unknown): unknown {
   if (Array.isArray(v)) return [...v];
   return typeof v === "object" && v !== null ? { ...v } : v;
 }
 
-/** Makes a change on the owner itself. */
-function write(owner: Owner, change: LabelChange): void {
-  const o = fieldsOf(owner);
-  for (const [word, field] of Object.entries(FIELDS[owner.sort])) {
+/** A label with its words in the order of its block. */
+function inOrder(words: Record<string, unknown>): Label {
+  const out: Record<string, unknown> = { on: words.on };
+  for (const w of LABEL_WORDS) if (words[w] !== undefined) out[w] = words[w];
+  return out as unknown as Label;
+}
+
+/** The label `was` with a change made, for an object of the sort `sort`, or nothing when it says nothing then. */
+function changed(was: Label, sort: LabelledSort, change: LabelChange): Label | undefined {
+  const words: Record<string, unknown> = { ...was };
+  for (const word of WORDS[sort]) {
     if (!Object.hasOwn(change, word)) continue;
-    const v = (change as Record<string, unknown>)[word];
-    if (v === undefined) delete o[field];
-    else o[field] = kept(v);
+    words[word] = kept((change as Record<string, unknown>)[word]);
   }
-  if (owner.sort !== "group") return;
-  if (!["at", "side", "place"].some((w) => Object.hasOwn(change, w))) return;
-  if (change.at === undefined) delete owner.o.titleAt;
-  else owner.o.titleAt = { at: change.at, side: change.side, place: change.place } as GroupTitle;
+  if (sort === "group" && ["at", "side", "place"].some((w) => Object.hasOwn(change, w))) {
+    const placed = change.at !== undefined;
+    words.at = change.at;
+    words.side = placed ? change.side : undefined;
+    words.place = placed ? change.place : undefined;
+  }
+  const label = inOrder(words);
+  return saysAnything(label) ? label : undefined;
+}
+
+/** Gives the label on `id` this value, or takes it off with undefined. The other labels stay. */
+function put(d: Diagram, id: string, label: Label | undefined): void {
+  const labels = d.labels ?? [];
+  const at = labels.findIndex((l) => l.on === id);
+  const next = labels.filter((l) => l.on !== id);
+  if (label !== undefined) next.splice(at < 0 ? next.length : at, 0, label);
+  if (next.length === 0) delete d.labels;
+  else d.labels = next;
 }
 
 // --- The questions ---
 
 /** The label on the edge or the region `id`, or nothing when it has none or the diagram has no such object. */
 export function labelOf(d: Diagram, id: string): Label | undefined {
-  const owner = ownerOf(d, id);
-  return owner === undefined ? undefined : read(owner);
+  const label = byOn(d).get(id);
+  return label === undefined || sortOf(d, id) === undefined ? undefined : label;
 }
 
-/** Every label of the diagram, by the id of its edge or region: asked once, outside a loop over edges or regions. */
+/** Every label of the diagram, by the id of its edge or region, in the file's order of labels: asked once, outside a loop. */
 export function labelsOf(d: Diagram): ReadonlyMap<string, Label> {
+  const on = byOn(d);
   const out = new Map<string, Label>();
-  for (const owner of owners(d)) {
-    const label = read(owner);
-    if (label !== undefined) out.set(owner.o.id, label);
+  if (on.size === 0) return out;
+  for (const sort of FILE_ORDER) {
+    for (const { id } of listOf(d, sort)) {
+      const label = on.get(id);
+      if (label !== undefined) out.set(id, label);
+    }
   }
   return out;
 }
@@ -181,12 +142,19 @@ export function titleOf(label: Label | undefined): GroupTitle | undefined {
   return { at: label.at, side: label.side, place: label.place };
 }
 
+/** A label's words as a change that gives another object the same label. */
+export function wordsOf(label: Label): LabelChange {
+  const { on: _on, ...words } = label;
+  return words as LabelChange;
+}
+
 // --- The changes ---
 
 /** Changes the label on the edge or the region `id`, which a change of its text puts on when it has none. */
 export function setLabel(d: Diagram, id: string, change: LabelChange): void {
-  const owner = ownerOf(d, id);
-  if (owner !== undefined) write(owner, change);
+  const sort = sortOf(d, id);
+  if (sort === undefined) return;
+  put(d, id, changed(byOn(d).get(id) ?? { on: id }, sort, change));
 }
 
 /**
@@ -194,41 +162,31 @@ export function setLabel(d: Diagram, id: string, change: LabelChange): void {
  * must have one.
  */
 export function takeLabel(d: Diagram, id: string): void {
-  const owner = ownerOf(d, id);
-  if (owner === undefined || owner.sort === "group" || owner.sort === "lane") return;
-  const o = fieldsOf(owner);
-  for (const field of Object.values(FIELDS[owner.sort])) delete o[field];
-}
-
-// --- The new and the derived objects ---
-
-/** What `labelled` makes: a group or a lane, or a layer before it is given its nodes. */
-interface Born {
-  group: Group;
-  lane: Lane;
-  layer: Omit<Layer, "nodes">;
+  const sort = sortOf(d, id);
+  if (sort === undefined || sort === "group" || sort === "lane") return;
+  put(d, id, undefined);
 }
 
 /**
- * A new group, lane or layer with the id `id` and this label, which the caller gives its other facts and puts in a
- * diagram: its label comes first after its id, as a new object of these sorts holds it.
+ * Puts the diagram's labels in the file's order of labels, those of the layers top to bottom, then of the groups,
+ * lanes, columns, walls and edges, each in its list's order; a label on nothing the diagram holds goes.
  */
-export function labelled<S extends keyof Born>(
-  sort: S,
-  id: string,
-  label: LabelChange & { text: string },
-): Born[S] {
-  const o = { id };
-  write({ sort, o } as unknown as Owner, label);
-  return o as Born[S];
+export function labelsInFileOrder(d: Diagram): void {
+  const next = [...labelsOf(d).values()];
+  if (next.length === (d.labels?.length ?? 0) && next.every((l, k) => l === d.labels?.[k])) return;
+  if (next.length === 0) delete d.labels;
+  else d.labels = next;
 }
 
-/** A diagram like `d` whose edge or region `id` has its label changed: that object is a copy, and `d` is not changed. */
+// --- The derived diagrams ---
+
+/**
+ * A diagram like `d` whose edge or region `id` has its label changed: its list of labels is new, and `d` is not
+ * changed. `d` itself when it has no such object.
+ */
 export function withLabel(d: Diagram, id: string, change: LabelChange): Diagram {
-  const owner = ownerOf(d, id);
-  if (owner === undefined) return d;
-  const copy = { sort: owner.sort, o: { ...owner.o } } as Owner;
-  write(copy, change);
-  const list = d[LISTS[owner.sort]] as readonly unknown[] | undefined;
-  return { ...d, [LISTS[owner.sort]]: list?.map((x) => (x === owner.o ? copy.o : x)) };
+  if (sortOf(d, id) === undefined) return d;
+  const out = { ...d };
+  setLabel(out, id, change);
+  return out;
 }

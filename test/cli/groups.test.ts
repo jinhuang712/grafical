@@ -3,6 +3,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { writeDiagram } from "../../src/objects/io.ts";
+import { withLabel } from "../../src/objects/labels.ts";
 import type { Op } from "../../src/operations/ops.ts";
 import { applyOps } from "../../src/pipeline/apply.ts";
 import { nested } from "../fixtures/diagrams.ts";
@@ -198,12 +199,7 @@ describe("grouped diagrams", () => {
   });
 });
 
-const longVpc = {
-  ...nested,
-  groups: (nested.groups ?? []).map((g) =>
-    g.id === "vpc" ? { ...g, label: "virtual private cloud network" } : g,
-  ),
-};
+const longVpc = withLabel(nested, "vpc", { text: "virtual private cloud network" });
 
 describe('groups inside groups on the command line (specs/decisions, "Every layered diagram type")', () => {
   it("label set says where a group's label sits, and show prints it (specs/decisions, \"A region's label sits at a fraction of a side\")", () => {

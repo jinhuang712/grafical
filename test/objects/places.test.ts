@@ -158,12 +158,10 @@ describe("the changes of where a node is", () => {
 });
 
 describe("the derived diagrams", () => {
-  it("makes an empty layer, with its label only when it has one", () => {
+  it("makes an empty layer", () => {
     const d = sample();
-    const plain = emptyLayer("mid");
-    expect(plain).toEqual({ id: "mid" });
-    expect(nodesIn(d, emptyLayer("mid", "Mid"))).toEqual([]);
-    expect(emptyLayer("mid", "Mid").label).toBe("Mid");
+    expect(emptyLayer("mid")).toEqual({ id: "mid" });
+    expect(nodesIn(d, emptyLayer("mid"))).toEqual([]);
   });
 
   it("lays out a diagram with other layers, and leaves the input as it was", () => {
@@ -172,7 +170,7 @@ describe("the derived diagrams", () => {
     const out = withLayers(d, [
       { layer: top, nodes: nodesIn(d, top) },
       { layer: bot, nodes: [...nodesIn(d, bot), node("f")] },
-      { layer: emptyLayer("-2", ""), nodes: [node("g")] },
+      { layer: emptyLayer("-2"), nodes: [node("g")] },
     ]);
     expect(out.layers[0]).toBe(top);
     expect(out.layers.map((l) => ids(nodesIn(out, l)))).toEqual([

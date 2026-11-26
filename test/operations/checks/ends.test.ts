@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { Diagram } from "../../../src/objects/diagram.ts";
 import type { Edge } from "../../../src/objects/edge.ts";
 import { checkEnds } from "../../../src/operations/checks/ends.ts";
-import { e, layered, n } from "../../fixtures/build.ts";
+import { e, labels, layered, n } from "../../fixtures/build.ts";
 
 /** Three layers: a and b in group g on top, an empty layer in the middle, c below. */
 const ends = (...edges: Edge[]): Diagram => ({
@@ -11,19 +11,16 @@ const ends = (...edges: Edge[]): Diagram => ({
   ...layered([
     {
       id: "top",
-      label: "Top",
       nodes: [
         n("a", "A", "service", "m", { group: "g" }),
         n("b", "B", "service", "m", { group: "g" }),
       ],
     },
-    { id: "mid", label: "Mid", nodes: [] },
-    { id: "low", label: "Low", nodes: [n("c", "C", "service", "m")] },
+    { id: "mid", nodes: [] },
+    { id: "low", nodes: [n("c", "C", "service", "m")] },
   ]),
-  groups: [
-    { id: "g", label: "G" },
-    { id: "none", label: "None" },
-  ],
+  labels: labels({ top: "Top", mid: "Mid", low: "Low", g: "G", none: "None" }),
+  groups: [{ id: "g" }, { id: "none" }],
   edges,
 });
 

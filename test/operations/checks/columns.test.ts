@@ -17,8 +17,9 @@ describe("checkColumns", () => {
     const d = {
       ...twoRows([{ ...n("a", "A", "service", "m"), lane: "l" }], [], []),
       columns: [{ id: "c1" }],
-      lanes: [{ id: "l", label: "L" }],
+      lanes: [{ id: "l" }],
     };
+    d.labels = [...(d.labels ?? []), { on: "l", text: "L" }];
     expect(checkColumns(d, 0)).toEqual([
       { code: "column-lanes", index: 0, field: "columns", found: "c1", facts: { lanes: ["l"] } },
     ]);

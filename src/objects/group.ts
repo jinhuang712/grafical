@@ -4,13 +4,11 @@
 
 import { z } from "zod";
 import { attribute, type Held, table } from "./file/attribute.ts";
-import { EDGE_SIDES, idSuffix, nodeId, text } from "./file/fields.ts";
+import { idSuffix, nodeId, text } from "./file/fields.ts";
 import type { Read } from "./file/read.ts";
 import { LIKE, ownTable, STYLE_MARKS } from "./file/style-attributes.ts";
 import { ID, many, one, PLACE, resettable, TEXT, words } from "./file/words.ts";
 import { block, opt, ref } from "./file/write.ts";
-import type { GroupTitle } from "./label.ts";
-import { LABEL_PLACES, named } from "./label.ts";
 
 /**
  * A built-in type of group (specs/decisions, "A type sets a shape and a dash, and one object cannot change them"): a type
@@ -36,11 +34,6 @@ const GROUP_ATTRIBUTES = table(GROUP_FIELDS);
 /** A system drawn as one box around its member nodes, which may sit in several layers (specs/decisions, "Layers unseen, groups as systems"). */
 export interface Group extends Held<typeof GROUP_FIELDS> {
   id: string;
-  label: string;
-  /** A second, quieter part of the label, such as "write side". */
-  sublabel?: string;
-  /** Where its label sits. Absent: the engine seats it in the head. */
-  titleAt?: GroupTitle;
   /** The kind that draws it. Absent: the default type, a solid frame. */
   kind?: GroupKind;
   /** The type it is, when an agent defined it. `kind` then holds the kind that draws it. */
@@ -52,18 +45,8 @@ export function groupKind(g: Pick<Group, "kind">): GroupKind {
   return g.kind ?? DEFAULT_GROUP_KIND;
 }
 
-/** Where a region's label sits (specs/decisions, "A region's label sits at a fraction of a side"). */
-export const groupTitle = z.strictObject({
-  at: z.number().min(0).max(1),
-  side: z.enum(EDGE_SIDES),
-  place: z.enum(LABEL_PLACES),
-});
-
 export const groupSchema = z.strictObject({
   id: nodeId,
-  label: text,
-  sublabel: text.optional(),
-  titleAt: groupTitle.optional(),
   kind: z.string().optional(),
   type: nodeId.optional(),
   ...GROUP_ATTRIBUTES.schema,
@@ -71,9 +54,7 @@ export const groupSchema = z.strictObject({
 
 /** A group of a parsed file, as the model holds it. */
 export function buildGroup(g: z.output<typeof groupSchema>): Group {
-  const group: Group = { id: g.id, label: g.label };
-  if (g.sublabel !== undefined) group.sublabel = g.sublabel;
-  if (g.titleAt !== undefined) group.titleAt = g.titleAt;
+  const group: Group = { id: g.id };
   if (g.kind !== undefined && g.kind !== DEFAULT_GROUP_KIND) group.kind = g.kind;
   if (g.type !== undefined) group.type = g.type;
   GROUP_ATTRIBUTES.copy(g, group);
@@ -117,21 +98,12 @@ export function writeGroups(groups: readonly Group[] | undefined): string[] {
   );
 }
 
-/** The groups of a file, as raw objects for the schema to check, with their labels and title places. */
+/** The groups of a file, as raw objects for the schema to check. */
 export function readGroups(r: Read): Record<string, unknown>[] {
   return r.of("group").map((b) => {
     const o: Record<string, unknown> = { id: b.id };
     r.typed(b, o);
     GROUP_ATTRIBUTES.take(b, o);
-    named(r, b.id as string, o);
-    const title = r.labels.get(b.id as string)?.attrs;
-    if (title?.has("at") === true) {
-      o.titleAt = {
-        at: Number(title.get("at")),
-        side: title.get("side"),
-        place: title.get("place"),
-      };
-    }
     return o;
   });
 }

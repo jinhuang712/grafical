@@ -1,7 +1,7 @@
 import { RESET } from "../../objects/file/words.ts";
 import { type Group, groupKind } from "../../objects/group.ts";
-import type { GroupTitle } from "../../objects/label.ts";
-import { type Label, labelOf, titleOf } from "../../objects/labels.ts";
+import type { GroupTitle, Label } from "../../objects/label.ts";
+import { labelOf, titleOf } from "../../objects/labels.ts";
 import { nodesIn } from "../../objects/places.ts";
 import type { Op } from "../ops.ts";
 import type { Ctx } from "./context.ts";
@@ -130,9 +130,9 @@ export function groupsSay(cx: Ctx): void {
   // can change the way they run.
   for (const g of aGroups) {
     const was = keptGroups.has(g.id) ? bGroups.get(g.id) : undefined;
-    const now = labelOf(a, g.id) ?? {};
+    const now = labelOf(a, g.id) ?? { on: g.id };
     if (was === undefined) groupMade(ops, g, now);
-    else groupChanged(ops, g, was, { had: labelOf(b, was.id) ?? {}, now });
+    else groupChanged(ops, g, was, { had: labelOf(b, was.id) ?? { on: was.id }, now });
   }
 }
 

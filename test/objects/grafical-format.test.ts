@@ -69,6 +69,21 @@ describe("the .grafical file", () => {
     }
   });
 
+  it("reads a label as an object of its own, on what it names", () => {
+    const head =
+      '<diagram> {\n  format: 1\n  title: "T"\n}\n\n<layer> a {\n}\n\n' +
+      "<order> layers {\n  of: @diagram\n  axis: down\n  items:\n    @a\n}\n\n" +
+      "<order> a-order {\n  of: @a\n  axis: across\n  items:\n    @n\n}\n\n" +
+      '<node> n {\n  text: "N"\n  layer: @a\n}\n\n';
+    const label = (on: string) => `<label> ${on}-label {\n  on: @${on}\n  text: "Words"\n}\n`;
+    expect(parseGrafical(head + label("a"))).toMatchObject({
+      layers: [{ id: "a" }],
+      labels: [{ on: "a", text: "Words" }],
+    });
+    const back = readDiagram(head + label("a"));
+    expect(Array.isArray(back) ? undefined : back.labels).toEqual([{ on: "a", text: "Words" }]);
+  });
+
   const FILE = [
     '<diagram> {\n  format: 1\n  title: "T"\n}\n\n<layer> a {\n}\n\n',
     "<order> layers {\n  of: @diagram\n  items:\n    @a\n}\n\n",

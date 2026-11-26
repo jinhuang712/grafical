@@ -1,15 +1,16 @@
 import { describe, expect, it } from "vitest";
 import { check, type Diagram, layout, renderPng, renderSvg } from "../../src/index.ts";
 import { createStubMeasurer } from "../../src/text/index.ts";
-import { layered } from "../fixtures/build.ts";
+import { labels, layered } from "../fixtures/build.ts";
 
 const tiny: Diagram = {
   grafical: 1,
   title: "Tiny",
   ...layered([
-    { id: "top", label: "Top", nodes: [{ id: "a", label: "A", kind: "service", size: "m" }] },
-    { id: "bottom", label: "Bottom", nodes: [{ id: "b", label: "B", kind: "store", size: "m" }] },
+    { id: "top", nodes: [{ id: "a", label: "A", kind: "service", size: "m" }] },
+    { id: "bottom", nodes: [{ id: "b", label: "B", kind: "store", size: "m" }] },
   ]),
+  labels: labels({ top: "Top", bottom: "Bottom" }),
   edges: [{ id: "a-b", from: "a", to: "b", kind: "call" }],
 };
 

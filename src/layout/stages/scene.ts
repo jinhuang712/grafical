@@ -2,7 +2,7 @@ import type { Rect } from "../../core/geometry.ts";
 import { segmentCrossesRect, segmentsOf } from "../../core/geometry.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import type { LabelAlign } from "../../objects/file/fields.ts";
-import type { Label } from "../../objects/labels.ts";
+import type { Label } from "../../objects/label.ts";
 import type { Layer } from "../../objects/layer.ts";
 import type { Line } from "../../text/types.ts";
 import { lookOf, lookPart } from "../../theme/look.ts";

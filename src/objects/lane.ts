@@ -4,15 +4,13 @@
 
 import { z } from "zod";
 import { type Held, table } from "./file/attribute.ts";
-import type { LabelAlign } from "./file/fields.ts";
-import { LABEL_ALIGNS, nodeId, text } from "./file/fields.ts";
-import type { Read } from "./file/read.ts";
+import { nodeId } from "./file/fields.ts";
+import { type Read, readHeads } from "./file/read.ts";
 import { LIKE, ownTable, STYLE_MARKS } from "./file/style-attributes.ts";
 import { ID, many, PLACE, TEXT } from "./file/words.ts";
 import { writeHeads } from "./file/write.ts";
-import { buildHead, readHeads } from "./label.ts";
 
-/** The lane's attributes after its id, its label and its label's place, in the order of its block (specs/decisions, "An attribute is declared once, and its order is its block's"). */
+/** The lane's attributes after its id, in the order of its block (specs/decisions, "An attribute is declared once, and its order is its block's"). */
 const LANE_FIELDS = {
   ...ownTable("lane"),
   like: LIKE,
@@ -29,24 +27,18 @@ const LANE_ATTRIBUTES = table(LANE_FIELDS);
  */
 export interface Lane extends Held<typeof LANE_FIELDS> {
   id: string;
-  label: string;
-  /** Where its label sits, from 0 to 1 along its head (specs/decisions, "A region's label sits at a fraction of a side"). */
-  labelAt?: number;
-  /** Absent: left in a lane of layers and centred in a lane of columns. */
-  labelAlign?: LabelAlign;
 }
 
 export const laneSchema = z.strictObject({
   id: nodeId,
-  label: text,
-  labelAt: z.number().min(0).max(1).optional(),
-  labelAlign: z.enum(LABEL_ALIGNS).optional(),
   ...LANE_ATTRIBUTES.schema,
 });
 
 /** A lane of a parsed file, as the model holds it. */
 export function buildLane(x: z.output<typeof laneSchema>): Lane {
-  return buildHead<Lane>(x, LANE_ATTRIBUTES);
+  const lane: Lane = { id: x.id };
+  LANE_ATTRIBUTES.copy(x, lane);
+  return lane;
 }
 
 // Lanes (specs/decisions, "Lanes run one way"). A lane's members name it: layers, when lanes run as

@@ -2,16 +2,21 @@
 
 import type { Diagram } from "../../src/objects/diagram.ts";
 import type { Edge, EdgeKind } from "../../src/objects/edge.ts";
+import type { Label } from "../../src/objects/label.ts";
+import { withLabel } from "../../src/objects/labels.ts";
 import type { Layer } from "../../src/objects/layer.ts";
 import type { DiagramNode, NodeKind } from "../../src/objects/node.ts";
 import { nodesIn } from "../../src/objects/places.ts";
 import type { SizeStep } from "../../src/shapes/sizes.ts";
 
 /** An edge with the id `<from>-<to>`, as the fixtures name their edges. */
-export function e(from: string, to: string, kind: EdgeKind, label?: string): Edge {
-  const edge: Edge = { id: `${from}-${to}`, from, to, kind };
-  if (label !== undefined) edge.label = label;
-  return edge;
+export function e(from: string, to: string, kind: EdgeKind): Edge {
+  return { id: `${from}-${to}`, from, to, kind };
+}
+
+/** The labels of a diagram, each the text on the object whose id it is given under. */
+export function labels(texts: Record<string, string>): Label[] {
+  return Object.entries(texts).map(([on, text]) => ({ on, text }));
 }
 
 export function n(
@@ -52,10 +57,11 @@ export function twoRows(top: DiagramNode[], low: DiagramNode[], edges: Edge[]): 
     grafical: 1,
     title: "T",
     ...layered([
-      { id: "top", label: "Top", nodes: top },
-      { id: "low", label: "Low", nodes: low },
+      { id: "top", nodes: top },
+      { id: "low", nodes: low },
     ]),
     edges,
+    labels: labels({ top: "Top", low: "Low" }),
   };
 }
 
@@ -66,6 +72,17 @@ export function keepPlaces(d: Diagram, from: Diagram): void {
   else d.nodes = from.nodes;
   if (from.orders === undefined) delete d.orders;
   else d.orders = from.orders;
+}
+
+/** Gives `d` the labels of `from`, as a test that changes a copy keeps what the copy holds. */
+export function keepLabels(d: Diagram, from: Diagram): void {
+  if (from.labels === undefined) delete d.labels;
+  else d.labels = from.labels;
+}
+
+/** A diagram like `d` whose object `id` says `text`, or `d` itself when `text` is undefined. */
+export function withText(d: Diagram, id: string, text: string | undefined): Diagram {
+  return text === undefined ? d : withLabel(d, id, { text });
 }
 
 /** The nodes of the layer at `at`, its place top to bottom or its id, in order across; none where no layer is. */

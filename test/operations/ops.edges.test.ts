@@ -3,6 +3,7 @@
 import { describe, expect, it } from "vitest";
 import type { OpError } from "../../src/core/errors.ts";
 import { writeDiagram } from "../../src/objects/io.ts";
+import { labelOf } from "../../src/objects/labels.ts";
 import { parseOp } from "../../src/operations/ops.ts";
 import { applyOps } from "../../src/pipeline/apply.ts";
 import { fail, applied as ok } from "../fixtures/apply.ts";
@@ -17,7 +18,8 @@ describe("edge --set and --remove", () => {
       { op: "edge.set", ids: ["a-c-2"], from: "a", to: "c", type: "async" },
     ]);
     expect(r.diagram.edges.map((e) => e.id)).toEqual(["a-c", "a-c-2"]);
-    expect(r.diagram.edges[0]).toMatchObject({ kind: "call", label: "again" });
+    expect(r.diagram.edges[0]).toMatchObject({ kind: "call" });
+    expect(labelOf(r.diagram, "a-c")?.text).toBe("again");
     expect(r.diagram.edges[1]).toMatchObject({ kind: "async" });
     expect(fail(base, [{ op: "edge.set", ids: ["a-b"], from: "a" }])).toMatchObject([
       { code: "missing-field", field: "to" },
@@ -25,7 +27,8 @@ describe("edge --set and --remove", () => {
   });
   it("takes any id, and refuses one another object holds", () => {
     const r = ok(base, [{ op: "edge.set", ids: ["mine"], from: "a", to: "c", label: "x" }]);
-    expect(r.diagram.edges[0]).toMatchObject({ id: "mine", label: "x" });
+    expect(r.diagram.edges[0]).toMatchObject({ id: "mine" });
+    expect(labelOf(r.diagram, "mine")?.text).toBe("x");
     expect(fail(base, [{ op: "edge.set", ids: ["top"], from: "a", to: "c" }])[0]?.code).toBe(
       "duplicate-id",
     );

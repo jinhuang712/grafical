@@ -2,7 +2,8 @@
 
 import type { Diagram } from "../../objects/diagram.ts";
 import { DEFAULT_EDGE_KIND, type Edge, STEP_NUMBER_MAX } from "../../objects/edge.ts";
-import { type Label, labelsOf } from "../../objects/labels.ts";
+import type { Label } from "../../objects/label.ts";
+import { labelsOf } from "../../objects/labels.ts";
 import { IDS, like, type Noun, owned, STYLE, styled } from "./shared.ts";
 
 export const edge: Noun = {
@@ -124,6 +125,6 @@ export function showEdges(d: Diagram): string[] {
   const labels = labelsOf(d);
   return [
     d.edges.length > 0 ? "edges:" : "edges: (none)",
-    ...d.edges.map((e) => edgeText(e, labels.get(e.id) ?? {})),
+    ...d.edges.map((e) => edgeText(e, labels.get(e.id) ?? { on: e.id })),
   ];
 }

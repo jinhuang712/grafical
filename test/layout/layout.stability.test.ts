@@ -5,7 +5,7 @@ import type { Diagram } from "../../src/objects/diagram.ts";
 import type { Edge } from "../../src/objects/edge.ts";
 import { nodesIn } from "../../src/objects/places.ts";
 import { createStubMeasurer } from "../../src/text/stub.ts";
-import { e, layered, n } from "../fixtures/build.ts";
+import { e, labels, layered, n } from "../fixtures/build.ts";
 import {
   catalogSync,
   catalogSyncGrouped,
@@ -40,48 +40,56 @@ describe("edge cases", () => {
     ...layered([
       {
         id: "a",
-        label: "A",
         nodes: [n("a1", "a1", "service", "m"), n("a2", "a2", "service", "s")],
       },
       {
         id: "b",
-        label: "B",
         nodes: [
           n("b1", "b1", "service", "m"),
           n("b2", "b2", "service", "m"),
           n("b3", "b3", "store", "l"),
         ],
       },
-      { id: "c", label: "C", nodes: [n("c1", "c1", "queue", "m")] },
+      { id: "c", nodes: [n("c1", "c1", "queue", "m")] },
     ]),
+    labels: labels({ a: "A", b: "B", c: "C" }),
     edges: [],
   };
-  const cases: [string, Edge[]][] = [
-    ["a self-loop", [e("b2", "b2", "call", "retry")]],
+  const cases: [string, Edge[], Record<string, string>][] = [
+    ["a self-loop", [e("b2", "b2", "call")], { "b2-b2": "retry" }],
     [
       "two edges between one pair",
-      [e("a1", "b1", "call", "read"), { ...e("a1", "b1", "data", "write"), id: "a1-b1-2" }],
+      [e("a1", "b1", "call"), { ...e("a1", "b1", "data"), id: "a1-b1-2" }],
+      { "a1-b1": "read", "a1-b1-2": "write" },
     ],
     [
       "edges both ways between one pair",
-      [e("a1", "b2", "call", "ask"), e("b2", "a1", "async", "answer")],
+      [e("a1", "b2", "call"), e("b2", "a1", "async")],
+      { "a1-b2": "ask", "b2-a1": "answer" },
     ],
-    ["an edge between neighbours", [e("b1", "b2", "call")]],
-    ["a labelled edge between neighbours", [e("b1", "b2", "call", "notify")]],
-    ["an edge within a layer, past a neighbour", [e("b1", "b3", "data", "copy")]],
-    ["an edge that skips a layer", [e("a1", "c1", "async", "publish"), e("c1", "a2", "async")]],
-    ["the left-most gap", [e("a1", "c1", "call"), e("a2", "c1", "call"), e("b1", "c1", "call")]],
+    ["an edge between neighbours", [e("b1", "b2", "call")], {}],
+    ["a labelled edge between neighbours", [e("b1", "b2", "call")], { "b1-b2": "notify" }],
+    ["an edge within a layer, past a neighbour", [e("b1", "b3", "data")], { "b1-b3": "copy" }],
+    [
+      "an edge that skips a layer",
+      [e("a1", "c1", "async"), e("c1", "a2", "async")],
+      { "a1-c1": "publish" },
+    ],
+    [
+      "the left-most gap",
+      [e("a1", "c1", "call"), e("a2", "c1", "call"), e("b1", "c1", "call")],
+      {},
+    ],
     [
       "many ends on one side",
-      ["b1", "b2", "b3", "c1", "a2"].flatMap((t, i) => [
-        e("a1", t, i % 2 ? "async" : "call", `e${i}`),
-      ]),
+      ["b1", "b2", "b3", "c1", "a2"].map((t, i) => e("a1", t, i % 2 ? "async" : "call")),
+      Object.fromEntries(["b1", "b2", "b3", "c1", "a2"].map((t, i) => [`a1-${t}`, `e${i}`])),
     ],
-    ["a fan-out bundle", ["b1", "b2", "b3", "c1"].map((t) => e("a2", t, "data"))],
+    ["a fan-out bundle", ["b1", "b2", "b3", "c1"].map((t) => e("a2", t, "data")), {}],
   ];
-  for (const [name, edges] of cases) {
+  for (const [name, edges, texts] of cases) {
     it(name, () => {
-      const d = { ...base, edges };
+      const d = { ...base, edges, labels: [...(base.labels ?? []), ...labels(texts)] };
       const scene = layout(d, m);
       expect(scene.edges).toHaveLength(edges.length);
       for (const x of scene.edges) expect(x.points.length).toBeGreaterThanOrEqual(2);
@@ -101,10 +109,9 @@ describe("edge cases", () => {
   it("an empty layer that an edge passes through", () => {
     const d: Diagram = {
       ...base,
-      layers: [base.layers[0], { id: "empty", label: "Empty", nodes: [] }, base.layers[2]].filter(
-        (l) => l !== undefined,
-      ),
-      edges: [e("a1", "c1", "call", "through")],
+      layers: [base.layers[0], { id: "empty" }, base.layers[2]].filter((l) => l !== undefined),
+      edges: [e("a1", "c1", "call")],
+      labels: [...(base.labels ?? []), ...labels({ empty: "Empty", "a1-c1": "through" })],
     };
     expect(mechanical(defects(layout(d, m)))).toEqual([]);
   });
@@ -232,15 +239,15 @@ describe('stability (specs/decisions, "Layout computed again on every change")',
   });
 
   it("add an edge", () => {
-    const added = [
-      e("tickets_pipe", "i18n", "call", "text"),
-      e("tickets_pipe", "redis", "data"),
-      e("promotions", "http", "call", "GET"),
-      e("admin", "mongo_catalog", "data", "correction"),
-      e("relay", "upstream_change", "async"),
+    const added: [Edge, string?][] = [
+      [e("tickets_pipe", "i18n", "call"), "text"],
+      [e("tickets_pipe", "redis", "data")],
+      [e("promotions", "http", "call"), "GET"],
+      [e("admin", "mongo_catalog", "data"), "correction"],
+      [e("relay", "upstream_change", "async")],
     ];
-    const out = added.flatMap((x) =>
-      check(catalogSync, addEdge(catalogSync, x)).map((v) => `${x.id}: ${v}`),
+    const out = added.flatMap(([x, label]) =>
+      check(catalogSync, addEdge(catalogSync, x, label)).map((v) => `${x.id}: ${v}`),
     );
     expect(out).toEqual([]);
   });
@@ -250,8 +257,8 @@ describe('stability (specs/decisions, "Layout computed again on every change")',
     const out: string[] = [];
     let changed = 0;
     let nodesMoved = 0;
-    for (const x of randomEdges(catalogSync, 40, 7)) {
-      const op = addEdge(d, x);
+    for (const { edge: x, label } of randomEdges(catalogSync, 40, 7)) {
+      const op = addEdge(d, x, label);
       const r = d10(layoutFramed(d, m), layoutFramed(op.diagram, m), d, op.diagram, op.named);
       out.push(...r.violations.map((v) => `${x.id}: ${v}`));
       out.push(...engineOwned(layout(op.diagram, m)).map((v) => `${x.id}: ${v}`));

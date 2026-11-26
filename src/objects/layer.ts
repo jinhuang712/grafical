@@ -8,7 +8,6 @@ import { type Block, list, type Read, value } from "./file/read.ts";
 import { ownTable, STYLE_MARKS } from "./file/style-attributes.ts";
 import { ID, many, one, PLACE, resettable, TEXT } from "./file/words.ts";
 import { block, ref } from "./file/write.ts";
-import { along, named } from "./label.ts";
 
 /**
  * How a layer is drawn once an edge ends at it (specs/decisions, "A layer with no node as one bar"): as a box, with a box's
@@ -17,7 +16,7 @@ import { along, named } from "./label.ts";
 export const LAYER_LOOKS = ["box", "band"] as const;
 export type LayerLook = (typeof LAYER_LOOKS)[number];
 
-/** The layer's attributes after its id, its label and its label's place, in the order of its block (specs/decisions, "An attribute is declared once, and its order is its block's"). */
+/** The layer's attributes after its id, in the order of its block (specs/decisions, "An attribute is declared once, and its order is its block's"). */
 const LAYER_FIELDS = {
   /** The lane this layer lies in, when lanes run as layers (specs/decisions, "Lanes run one way"). */
   lane: attribute({ value: nodeId, write: ref }),
@@ -32,10 +31,6 @@ const LAYER_ATTRIBUTES = table(LAYER_FIELDS);
 
 export interface Layer extends Held<typeof LAYER_FIELDS> {
   id: string;
-  /** Where its label sits, from 0 to 1 along its head (specs/decisions, "A region's label sits at a fraction of a side"). */
-  labelAt?: number;
-  /** Its name, drawn only when the layer is drawn (specs/decisions, "Layers unseen, groups as systems"). */
-  label?: string;
 }
 
 /**
@@ -51,8 +46,6 @@ export interface LayerOrder {
 
 export const layerSchema = z.strictObject({
   id: nodeId,
-  label: text.optional(),
-  labelAt: z.number().min(0).max(1).optional(),
   ...LAYER_ATTRIBUTES.schema,
 });
 
@@ -61,11 +54,7 @@ export const layerOrderSchema = z.strictObject({ of: z.string(), items: z.array(
 
 /** A layer of a parsed file, as the model holds it. */
 export function buildLayer(l: z.output<typeof layerSchema>): Layer {
-  const layer: Layer = {
-    id: l.id,
-    ...(l.label === undefined ? {} : { label: l.label }),
-    ...(l.labelAt === undefined ? {} : { labelAt: l.labelAt }),
-  };
+  const layer: Layer = { id: l.id };
   LAYER_ATTRIBUTES.copy(l, layer);
   return layer;
 }
@@ -125,11 +114,7 @@ export function readLayers(r: Read, orders: Map<string, string[]>): Record<strin
   return (orders.get("diagram") ?? []).map((id) => {
     const b = layerBlocks.get(id);
     const o: Record<string, unknown> = { id };
-    if (b !== undefined) {
-      LAYER_ATTRIBUTES.take(b, o);
-    }
-    named(r, id, o);
-    along(r, id, o);
+    if (b !== undefined) LAYER_ATTRIBUTES.take(b, o);
     return o;
   });
 }

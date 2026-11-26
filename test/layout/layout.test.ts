@@ -5,11 +5,12 @@ import { edgeTrouble, layout, routeStats } from "../../src/layout/index.ts";
 import type { Scene, SceneEdge } from "../../src/layout/scene.ts";
 import { validateAlignments, validateGroups } from "../../src/objects/cells/checks.ts";
 import type { Diagram } from "../../src/objects/diagram.ts";
+import { withLabel } from "../../src/objects/labels.ts";
 import { nodesIn } from "../../src/objects/places.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { createStubMeasurer } from "../../src/text/stub.ts";
 import type { Measurer } from "../../src/text/types.ts";
-import { e, layered, n } from "../fixtures/build.ts";
+import { e, labels, layered, n } from "../fixtures/build.ts";
 import {
   catalogSync,
   catalogSyncGrouped,
@@ -138,10 +139,11 @@ describe('groups inside groups (specs/decisions, "Every layered diagram type")',
   });
 
   it("draws no frame for an empty group inside another, and leaves the outer frame as it was", async () => {
-    const empty = {
-      ...nested,
-      groups: [...(nested.groups ?? []), { id: "zone", label: "zone b", in: "region" }],
-    };
+    const empty = withLabel(
+      { ...nested, groups: [...(nested.groups ?? []), { id: "zone", in: "region" }] },
+      "zone",
+      { text: "zone b" },
+    );
     const drawn = layout(empty, await createMeasurer());
     expect(drawn.groups?.map((g) => g.id)).toEqual(["region", "vpc", "public", "private"]);
     expect(drawn.groups?.[0]?.rect).toEqual(frame("region")?.rect);
@@ -168,10 +170,9 @@ describe("edges past a group they do not belong to", () => {
       grafical: 1,
       title: "Past a group",
       ...layered([
-        { id: "top", label: "Top", nodes: [n("callers", "callers", "actor", "m")] },
+        { id: "top", nodes: [n("callers", "callers", "actor", "m")] },
         {
           id: "mid",
-          label: "Middle",
           nodes: [
             n("a", "relay", "service", "m", { group: "g" }),
             n("b", "worker", "service", "m", { group: "g" }),
@@ -179,11 +180,11 @@ describe("edges past a group they do not belong to", () => {
         },
         {
           id: "low",
-          label: "Low",
           nodes: [n("store", "store", "store", "m"), n("db", "database", "store", "m")],
         },
       ]),
-      groups: [{ id: "g", label: "pipeline" }],
+      labels: labels({ top: "Top", mid: "Middle", low: "Low", g: "pipeline" }),
+      groups: [{ id: "g" }],
       edges: [e("a", "b", "call"), e("b", "store", "data"), e("callers", "db", "call")],
     };
     const scene = layout(d, await createMeasurer());
@@ -281,9 +282,10 @@ describe("the target look", () => {
       grafical: 1,
       title: "Two",
       ...layered([
-        { id: "top", label: "Top", nodes: [n("a", "A service", "service", "m")] },
-        { id: "low", label: "Low", nodes: [n("b", "B", "store", "m"), n("c", "C", "store", "m")] },
+        { id: "top", nodes: [n("a", "A service", "service", "m")] },
+        { id: "low", nodes: [n("b", "B", "store", "m"), n("c", "C", "store", "m")] },
       ]),
+      labels: labels({ top: "Top", low: "Low" }),
       edges: [e("a", "b", "call"), e("a", "c", "call")],
     };
     const out = layout(two, m).edges;

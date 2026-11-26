@@ -10,7 +10,7 @@ import type { Layer } from "../../src/objects/layer.ts";
 import { putNode } from "../../src/objects/places.ts";
 import { commandLine } from "../../src/pipeline/source.ts";
 import { runTyped, sandbox } from "../cli/sandbox.ts";
-import { layered, row } from "../fixtures/build.ts";
+import { labels, layered, row } from "../fixtures/build.ts";
 
 const dir = sandbox("source");
 
@@ -29,16 +29,16 @@ const shop: Diagram = {
   grafical: 1,
   title: "Shop",
   ...layered([
-    { id: "row-a", label: "A", nodes: [{ id: "web", label: "web", kind: "service" }] },
+    { id: "row-a", nodes: [{ id: "web", label: "web", kind: "service" }] },
     {
       id: "row-b",
-      label: "B",
       nodes: [
         { id: "api", label: "api", kind: "service" },
         { id: "db", label: "db", kind: "store" },
       ],
     },
   ]),
+  labels: labels({ "row-a": "A", "row-b": "B" }),
   edges: [],
 };
 
@@ -197,7 +197,8 @@ describe("source", () => {
     const cache = { id: "cache", label: "cache", kind: "store", group: "g" };
     putNode(split, cache, split.layers[1] as Layer, row(split, 1).length);
     api.group = "g";
-    split.groups = [{ id: "g", label: "g" }];
+    split.groups = [{ id: "g" }];
+    split.labels = [...(split.labels ?? []), { on: "g", text: "g" }];
     const f = fresh("split.grafical", split);
     const r = JSON.parse(run("node", "set", f, "web", "--label", "Web", "--json").out);
     expect(r.problems).toMatchObject([

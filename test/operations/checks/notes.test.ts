@@ -2,9 +2,15 @@ import { describe, expect, it } from "vitest";
 import { checkNotes, noteTargets } from "../../../src/operations/checks/notes.ts";
 import { e, n, twoRows } from "../../fixtures/build.ts";
 
+const rows = twoRows(
+  [n("a", "A", "service", "m")],
+  [n("b", "B", "service", "m")],
+  [e("a", "b", "call")],
+);
 const base = {
-  ...twoRows([n("a", "A", "service", "m")], [n("b", "B", "service", "m")], [e("a", "b", "call")]),
-  groups: [{ id: "g", label: "G" }],
+  ...rows,
+  groups: [{ id: "g" }],
+  labels: [...(rows.labels ?? []), { on: "g", text: "G" }],
 };
 
 describe("checkNotes", () => {

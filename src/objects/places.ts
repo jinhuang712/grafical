@@ -8,7 +8,6 @@
 // that a list handed out before stays as it was.
 
 import type { Diagram } from "./diagram.ts";
-import { labelled } from "./labels.ts";
 import type { Layer, LayerOrder } from "./layer.ts";
 import type { DiagramNode } from "./node.ts";
 import { cellTexts } from "./text.ts";
@@ -245,8 +244,8 @@ export function inFileOrder(d: Diagram): void {
 // --- The derived diagrams ---
 
 /** A new layer with no node in it, which the caller puts in a diagram. */
-export function emptyLayer(id: string, label?: string): Layer {
-  return label === undefined ? { id } : labelled("layer", id, { text: label });
+export function emptyLayer(id: string): Layer {
+  return { id };
 }
 
 /**

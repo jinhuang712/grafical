@@ -7,6 +7,7 @@ import type { Edge } from "../../src/objects/edge.ts";
 import type { LayerLook } from "../../src/objects/layer.ts";
 import type { DiagramNode } from "../../src/objects/node.ts";
 import { nodesIn, withLayers as withRows } from "../../src/objects/places.ts";
+import { withText } from "../fixtures/build.ts";
 import type { Named } from "./stability.ts";
 
 export interface Applied {
@@ -71,8 +72,12 @@ export function moveNode(d: Diagram, id: string, layerId: string): Applied {
   return { diagram: placeLast(without, layerId, node), named: { nodes: [id], edges: [] } };
 }
 
-export function addEdge(d: Diagram, edge: Edge): Applied {
-  return { diagram: { ...d, edges: [...d.edges, edge] }, named: { nodes: [], edges: [edge.id] } };
+/** Adds an edge, with the label `label` when one is given. */
+export function addEdge(d: Diagram, edge: Edge, label?: string): Applied {
+  return {
+    diagram: withText({ ...d, edges: [...d.edges, edge] }, edge.id, label),
+    named: { nodes: [], edges: [edge.id] },
+  };
 }
 
 export function removeEdge(d: Diagram, id: string): Applied {
@@ -99,7 +104,11 @@ export function numberEdge(d: Diagram, id: string, n: number): Applied {
 }
 
 /** Plausible and implausible single edges from a fixed seed, with unique ids. */
-export function randomEdges(d: Diagram, count: number, seed: number): Edge[] {
+export function randomEdges(
+  d: Diagram,
+  count: number,
+  seed: number,
+): { edge: Edge; label: string | undefined }[] {
   const ids = d.layers.flatMap((l) => nodesIn(d, l).map((n) => n.id));
   const taken = new Set(d.edges.map((e) => e.id));
   const kinds = ["call", "async", "data"] as const;
@@ -108,7 +117,7 @@ export function randomEdges(d: Diagram, count: number, seed: number): Edge[] {
     s = (s * 1103515245 + 12345) % 2147483648;
     return s / 2147483648;
   };
-  const out: Edge[] = [];
+  const out: { edge: Edge; label: string | undefined }[] = [];
   while (out.length < count) {
     const from = ids[Math.floor(next() * ids.length)];
     const to = ids[Math.floor(next() * ids.length)];
@@ -117,9 +126,7 @@ export function randomEdges(d: Diagram, count: number, seed: number): Edge[] {
     let id = `${from}-${to}`;
     for (let k = 2; taken.has(id); k++) id = `${from}-${to}-${k}`;
     taken.add(id);
-    const edge: Edge = { id, from, to, kind };
-    if (out.length % 2 === 0) edge.label = "new";
-    out.push(edge);
+    out.push({ edge: { id, from, to, kind }, label: out.length % 2 === 0 ? "new" : undefined });
   }
   return out;
 }

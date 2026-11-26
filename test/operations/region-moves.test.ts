@@ -5,6 +5,7 @@
 import { describe, expect, it } from "vitest";
 import type { Diagram } from "../../src/objects/index.ts";
 import { writeDiagram } from "../../src/objects/io.ts";
+import { labelOf } from "../../src/objects/labels.ts";
 import { nodesIn } from "../../src/objects/places.ts";
 import { diffDiagrams } from "../../src/operations/diff/index.ts";
 import type { Op } from "../../src/operations/ops.ts";
@@ -26,9 +27,10 @@ function factsBesideOrder(d: Diagram) {
       nodesIn(d, l).map((n) => [n.id, l.id, n.group, n.lane, n.column, n.align, n.label].join("|")),
     )
     .sort();
-  const layers = d.layers.map((l) => `${l.id}|${l.lane ?? ""}|${l.label ?? ""}`).sort();
-  const groups = (d.groups ?? []).map((g) => `${g.id}|${g.in ?? ""}|${g.label}`).sort();
-  const laneFacts = (d.lanes ?? []).map((x) => `${x.id}|${x.label}`).sort();
+  const text = (id: string) => labelOf(d, id)?.text;
+  const layers = d.layers.map((l) => `${l.id}|${l.lane ?? ""}|${text(l.id) ?? ""}`).sort();
+  const groups = (d.groups ?? []).map((g) => `${g.id}|${g.in ?? ""}|${text(g.id)}`).sort();
+  const laneFacts = (d.lanes ?? []).map((x) => `${x.id}|${text(x.id)}`).sort();
   return { nodes, layers, groups, lanes: laneFacts, edges: writeDiagram({ ...d, layers: [] }) };
 }
 

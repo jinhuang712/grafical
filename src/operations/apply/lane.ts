@@ -1,7 +1,7 @@
 import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import { closest } from "../../objects/file/suggest.ts";
-import { labelled, setLabel } from "../../objects/labels.ts";
+import { setLabel } from "../../objects/labels.ts";
 import type { Lane, LaneRun } from "../../objects/lane.ts";
 import type { Layer } from "../../objects/layer.ts";
 import { inGroup } from "../../objects/members.ts";
@@ -206,7 +206,8 @@ function laneLabel(s: State, op: OpOf<"lane.set">, id: string, i: number): OpErr
   if (op.label === undefined) return [missingField("label", i)];
   const dup = dupError(d, id, i);
   if (dup) return [dup];
-  d.lanes = [...(d.lanes ?? []), labelled("lane", id, { text: op.label })];
+  d.lanes = [...(d.lanes ?? []), { id }];
+  setLabel(d, id, { text: op.label });
   touch(s, id);
   return [];
 }

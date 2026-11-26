@@ -7,6 +7,7 @@ import {
 import { placeSteps } from "../../src/objects/cells/place-steps.ts";
 import type { Diagram } from "../../src/objects/diagram.ts";
 import { type Edge, STEP_NUMBER_MAX } from "../../src/objects/edge.ts";
+import { setLabel } from "../../src/objects/labels.ts";
 import type { DiagramNode } from "../../src/objects/node.ts";
 import { orderByColumns } from "../../src/objects/order.ts";
 import { nodesIn, putStepped, steppedNodes, takeNode } from "../../src/objects/places.ts";
@@ -18,7 +19,7 @@ import { applyOps, LOADED } from "../../src/pipeline/apply.ts";
 import type { Measurer } from "../../src/text/types.ts";
 import { edgeTypes } from "../../src/theme/paint.ts";
 import { PAINT } from "../../src/theme/themes.ts";
-import { keepPlaces } from "../fixtures/build.ts";
+import { keepLabels, keepPlaces } from "../fixtures/build.ts";
 import { draws, type Text } from "./random.ts";
 
 /**
@@ -36,12 +37,13 @@ export function addBars(d: Diagram, r: () => number): void {
   const trial: Diagram = structuredClone(d);
   const at = int(0, trial.layers.length);
   const above = trial.layers[at - 1]?.lane;
+  const text = ["gateway", "event bus", "API 网关", "message bus"][int(0, 3)] as string;
   const bar: Diagram["layers"][number] = {
     id: "bar",
-    label: ["gateway", "event bus", "API 网关", "message bus"][int(0, 3)] as string,
     ...(above !== undefined && above === trial.layers[at]?.lane ? { lane: above } : {}),
   };
   trial.layers.splice(at, 0, bar);
+  setLabel(trial, "bar", { text });
   const count = int(1, 4);
   for (let i = 0; i < count; i++) {
     const other =
@@ -67,6 +69,7 @@ export function addBars(d: Diagram, r: () => number): void {
   // Drawn last, so that the bar is the same with or without a look.
   if (r() < 0.25) bar.look = "band";
   keepPlaces(d, trial);
+  keepLabels(d, trial);
   d.edges = trial.edges;
 }
 
@@ -91,12 +94,13 @@ export function addLayerLooks(d: Diagram, r: () => number): void {
   const trial: Diagram = structuredClone(d);
   const at = int(0, trial.layers.length);
   const above = trial.layers[at - 1]?.lane;
+  const text = ["platform", "event bus", "数据总线", "edge"][int(0, 3)] as string;
   trial.layers.splice(at, 0, {
     id: "shown",
-    label: ["platform", "event bus", "数据总线", "edge"][int(0, 3)] as string,
     ...(above !== undefined && above === trial.layers[at]?.lane ? { lane: above } : {}),
     look: look(),
   });
+  setLabel(trial, "shown", { text });
   const errors = checkEnds(placeSteps(trial).d, 0);
   for (const x of errors) {
     const e = trial.edges.find((y) => y.id === x.found);
@@ -110,6 +114,7 @@ export function addLayerLooks(d: Diagram, r: () => number): void {
     validateSteps(trial).length > 0;
   if (refused) return;
   keepPlaces(d, trial);
+  keepLabels(d, trial);
   d.edges = trial.edges;
 }
 

@@ -6,6 +6,7 @@ import type { OpError } from "../../src/core/errors.ts";
 import { layout } from "../../src/layout/index.ts";
 import type { Diagram } from "../../src/objects/index.ts";
 import { writeDiagram } from "../../src/objects/io.ts";
+import { labelOf } from "../../src/objects/labels.ts";
 import { everyNode } from "../../src/objects/places.ts";
 import { diffDiagrams } from "../../src/operations/diff/index.ts";
 import { type Op, parseOp } from "../../src/operations/ops.ts";
@@ -74,13 +75,10 @@ describe("group copy", () => {
       "worker-db-b",
       "stores-b",
     ]);
-    expect(d.groups).toContainEqual({
-      id: "zone-b",
-      label: "Zone B",
-      sublabel: "1a",
-      in: "region",
-    });
-    expect(d.groups).toContainEqual({ id: "subnet-b", label: "Subnet", in: "zone-b" });
+    expect(d.groups).toContainEqual({ id: "zone-b", in: "region" });
+    expect(labelOf(d, "zone-b")).toEqual({ on: "zone-b", text: "Zone B", sublabel: "1a" });
+    expect(d.groups).toContainEqual({ id: "subnet-b", in: "zone-b" });
+    expect(labelOf(d, "subnet-b")).toEqual({ on: "subnet-b", text: "Subnet" });
     expect(node(d, "web-b")).toEqual({
       id: "web-b",
       label: "Web",
@@ -96,7 +94,7 @@ describe("group copy", () => {
       "worker-db-b worker-b>db-b call",
       "stores-b worker-b>db-b data",
     ]);
-    expect(d.edges.find((e) => e.id === "worker-db-b")?.label).toBe("writes");
+    expect(labelOf(d, "worker-db-b")?.text).toBe("writes");
     expect(check(d, layout(d, m), m)).toEqual([]);
   });
 

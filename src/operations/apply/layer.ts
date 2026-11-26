@@ -104,11 +104,12 @@ function addLayer(
   const at = newLayerAt(d, n.place, i);
   if (typeof at !== "number") errors.push(at);
   if (typeof at !== "number" || errors.length > 0) return errors;
-  const layer = emptyLayer(id, label);
+  const layer = emptyLayer(id);
   // A layer added inside a layer lane's span joins the lane, so that the lane stays whole.
   const above = d.layers[at - 1]?.lane;
   if (above !== undefined && above === d.layers[at]?.lane) layer.lane = above;
   d.layers.splice(at, 0, layer);
+  if (label !== undefined) setLabel(d, id, { text: label });
   touch(s, id);
   return [];
 }
@@ -218,8 +219,9 @@ export function splitLayer(s: State, op: OpOf<"layer.split">, i: number): OpErro
   const tail = ids.slice(ids.indexOf((nodes[at] as DiagramNode).id));
   const moved = nodes.slice(at);
   orderNodes(d, layer, nodes.slice(0, at));
-  const into = emptyLayer(op.into, op.label);
+  const into = emptyLayer(op.into);
   d.layers.splice(k + 1, 0, into);
+  if (op.label !== undefined) setLabel(d, into.id, { text: op.label });
   orderNodes(d, into, moved);
   carryTexts(s, layer, into, tail);
   if (orderIn(d, layer) !== undefined) {

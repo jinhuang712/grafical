@@ -106,7 +106,7 @@ describe("readDiagram and writeDiagram", () => {
   it("leaves out defaults and applies them when reading", () => {
     const d = validateDiagram(
       parse(
-        "grafical: 1\ntitle: T\nlayers:\n  - id: a\n    label: A\nnodes:\n  - id: n\n    label: N\n    layer: a\n",
+        "grafical: 1\ntitle: T\nlayers:\n  - id: a\nlabels:\n  - on: a\n    text: A\nnodes:\n  - id: n\n    label: N\n    layer: a\n",
       ),
     ) as Diagram;
     // No size: the engine sizes the node to its text (specs/decisions, "Nodes sized to their text").
@@ -121,7 +121,7 @@ describe("readDiagram and writeDiagram", () => {
     const text =
       "grafical: 1\ntitle: T\nlayers:\n  - id: a\n    look: band\nnodes:\n  - id: n\n    label: N\n    layer: a\n";
     const d = validateDiagram(parse(text)) as Diagram;
-    expect(d.layers[0]).not.toHaveProperty("label");
+    expect(d.labels).toBeUndefined();
     const out = writeDiagram(d);
     expect(out).not.toMatch(/label: undefined|id: a\n {4}label/);
     expect(readDiagram(out)).toEqual(d);

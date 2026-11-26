@@ -5,6 +5,7 @@ import { acrossTitle } from "../../src/check/index.ts";
 import { layout } from "../../src/layout/index.ts";
 import type { Diagram } from "../../src/objects/diagram.ts";
 import { GROUP_TITLES, type GroupTitle } from "../../src/objects/label.ts";
+import { labelOf, setLabel, titleOf } from "../../src/objects/labels.ts";
 import type { Measurer } from "../../src/text/types.ts";
 import { addTexts } from "./extras.ts";
 import { rng, type Text } from "./random.ts";
@@ -13,11 +14,11 @@ import { rng, type Text } from "./random.ts";
 export function fitAll(d: Diagram, seed: number, text: Text, m: Measurer): Set<string> {
   const fitted = new Set<string>();
   fitLabels(d, m, fitted);
-  const titles = JSON.stringify(d.groups ?? []);
+  const titles = JSON.stringify([d.groups ?? [], d.labels ?? []]);
   // A stream of its own, so that a seed with no stated label place is the same diagram as before.
   addTitles(d, rng(seed ^ 0x27d4eb2f), m, fitted);
   // A title's place may move a node, and an edge with it.
-  if (JSON.stringify(d.groups ?? []) !== titles) fitLabels(d, m, fitted);
+  if (JSON.stringify([d.groups ?? [], d.labels ?? []]) !== titles) fitLabels(d, m, fitted);
   // A stream of its own, so that a seed with no text is the same diagram as before texts.
   const made = addTexts(d, rng(seed ^ 0x6a09e667), text);
   if (made) fitLabels(d, m, fitted);
@@ -31,9 +32,10 @@ export function fitAll(d: Diagram, seed: number, text: Text, m: Measurer): Set<s
  * whose card finds no place becomes a footnote. Each one it changes is named in `fitted`.
  */
 function fitLabels(d: Diagram, m: Measurer, fitted: Set<string>): void {
-  const shorten = (x: { label?: string }) => {
-    if (x.label?.includes(" ") === true) x.label = x.label.split(" ")[0] as string;
-    else delete x.label;
+  const shorten = (id: string) => {
+    const text = labelOf(d, id)?.text;
+    if (text?.includes(" ") === true) setLabel(d, id, { text: text.split(" ")[0] as string });
+    else setLabel(d, id, { text: undefined });
   };
   for (let pass = 0; pass < 8; pass++) {
     const s = layout(d, m);
@@ -44,9 +46,9 @@ function fitLabels(d: Diagram, m: Measurer, fitted: Set<string>): void {
     for (const b of edges) {
       const e = d.edges.find((x) => x.id === b.id);
       if (e === undefined) continue;
-      if (e.label !== undefined) {
+      if (labelOf(d, e.id)?.text !== undefined) {
         fitted.add(`label ${e.id}`);
-        shorten(e);
+        shorten(e.id);
       } else if (e.step !== undefined) {
         fitted.add(`step ${e.id}`);
         delete e.step;
@@ -54,9 +56,9 @@ function fitLabels(d: Diagram, m: Measurer, fitted: Set<string>): void {
     }
     for (const b of walls) {
       const w = d.walls?.find((x) => x.id === b.id);
-      if (w?.label === undefined) continue;
+      if (w === undefined || labelOf(d, w.id)?.text === undefined) continue;
       fitted.add(`wall ${w.id}`);
-      shorten(w);
+      shorten(w.id);
     }
     for (const b of notes) {
       const x = d.notes?.find((y) => y.on === b.on);
@@ -76,9 +78,15 @@ function fitLabels(d: Diagram, m: Measurer, fitted: Set<string>): void {
  * to one word, then to one letter, and the group is named in `fitted`.
  */
 function addTitles(d: Diagram, r: () => number, m: Measurer, fitted: Set<string>): void {
+  // The place of the list each group's label was given here, which the next tries pass over.
+  const given = new Map<string, GroupTitle>();
+  const give = (id: string, p: GroupTitle) => {
+    given.set(id, p);
+    setLabel(d, id, p);
+  };
   if (r() >= 0.7) {
     for (const g of d.groups ?? []) {
-      g.titleAt = GROUP_TITLES[Math.floor(r() * GROUP_TITLES.length)] as GroupTitle;
+      give(g.id, GROUP_TITLES[Math.floor(r() * GROUP_TITLES.length)] as GroupTitle);
     }
   }
   for (let pass = 0; pass < 12; pass++) {
@@ -86,19 +94,24 @@ function addTitles(d: Diagram, r: () => number, m: Measurer, fitted: Set<string>
     const blocked = (d.groups ?? []).filter((g) => acrossTitle(scene, g.id).length > 0);
     if (blocked.length === 0) return;
     for (const g of blocked) {
-      const was = g.titleAt;
-      const order = GROUP_TITLES.filter((p) => p !== was)
+      const was = titleOf(labelOf(d, g.id));
+      const order = GROUP_TITLES.filter((p) => p !== given.get(g.id))
         .map((p) => ({ p, k: r() }))
         .sort((a, b) => a.k - b.k);
       const clear = order.find(({ p }) => {
-        g.titleAt = p;
+        setLabel(d, g.id, p);
         return acrossTitle(layout(d, m), g.id).length === 0;
       });
-      if (clear !== undefined) continue;
-      if (was === undefined) delete g.titleAt;
-      else g.titleAt = was;
+      if (clear !== undefined) {
+        give(g.id, clear.p);
+        continue;
+      }
+      setLabel(d, g.id, was ?? { at: undefined });
       fitted.add(`group ${g.id}`);
-      g.label = g.label.includes(" ") ? (g.label.split(" ")[0] as string) : g.label.slice(0, 1);
+      const text = labelOf(d, g.id)?.text ?? "";
+      setLabel(d, g.id, {
+        text: text.includes(" ") ? (text.split(" ")[0] as string) : text.slice(0, 1),
+      });
     }
   }
 }

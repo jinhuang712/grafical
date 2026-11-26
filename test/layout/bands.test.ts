@@ -21,9 +21,13 @@ describe("edges that end at a band", () => {
     const d = fromYaml(`grafical: 1
 title: band
 layers:
-  - {id: apps, label: Apps}
-  - {id: gateway, label: Gateway}
-  - {id: core, label: Core}
+  - {id: apps}
+  - {id: gateway}
+  - {id: core}
+labels:
+  - {on: apps, text: Apps}
+  - {on: gateway, text: Gateway}
+  - {on: core, text: Core}
 nodes:
   - ${node("rider", "actor", "apps")}
   - ${node("ops", "actor", "apps")}
@@ -54,9 +58,13 @@ describe('a layer with no node as one bar (specs/decisions, "A layer with no nod
     fromYaml(`grafical: 1
 title: bar
 layers:
-  - {id: apps, label: Apps}
-  - {id: gateway, label: API gateway${look}}
-  - {id: core, label: Core}
+  - {id: apps}
+  - {id: gateway${look}}
+  - {id: core}
+labels:
+  - {on: apps, text: Apps}
+  - {on: gateway, text: API gateway}
+  - {on: core, text: Core}
 nodes:
   - ${node("rider", "actor", "apps")}
   - ${node("driver", "actor", "apps")}
@@ -95,14 +103,18 @@ edges:
 title: passing
 layers:
   - {id: top}
-  - {id: bus, label: events, look: box}
+  - {id: bus, look: box}
   - {id: low}
 nodes:
   - ${node("a", "service", "top")}
   - ${node("b", "service", "low")}
 edges:
-  - {id: a-bus, from: a, to: bus, label: locations}
-  - {id: b-a, from: b, to: a, label: offer trip, pass: true}
+  - {id: a-bus, from: a, to: bus}
+  - {id: b-a, from: b, to: a, pass: true}
+labels:
+  - {on: bus, text: events}
+  - {on: a-bus, text: locations}
+  - {on: b-a, text: offer trip}
 `) as Diagram;
     const s = layout(d, m);
     expect(check(d, s, m).filter((x) => x.owner === "engine")).toEqual([]);
@@ -145,8 +157,10 @@ edges:
 title: bundle
 layers:
   - {id: services}
-  - {id: bundle, label: Message-oriented middleware}
+  - {id: bundle}
   - {id: stores}
+labels:
+  - {on: bundle, text: Message-oriented middleware}
 nodes:
   - ${node("orders", "service", "services")}
   - ${node("billing", "service", "services")}
@@ -182,8 +196,11 @@ describe('a bar\'s name (specs/decisions, "A layer with no node as one bar")', (
     fromYaml(`grafical: 1
 title: bar name
 layers:
-  - {id: apps, label: Apps}
-  - {id: gateway, label: Gateway${at}}
+  - {id: apps}
+  - {id: gateway}
+labels:
+  - {on: apps, text: Apps}
+  - {on: gateway, text: Gateway${at}}
 nodes:
   - ${node("rider", "actor", "apps")}
   - ${node("driver", "actor", "apps")}
@@ -225,9 +242,7 @@ ${edges}
   });
 
   it("stays where an agent stated it", () => {
-    const { b, t } = seat(
-      named("  - {id: rider-gateway, from: rider, to: gateway}", ", labelAt: 0"),
-    );
+    const { b, t } = seat(named("  - {id: rider-gateway, from: rider, to: gateway}", ", at: 0"));
     expect(t.x).toBeLessThan(b.rect.x + 24);
   });
 });
@@ -237,16 +252,21 @@ describe('a bar across a group (specs/decisions, "A layer with no node as one ba
     fromYaml(`grafical: 1
 title: across
 layers:
-  - {id: apps, label: Apps}
-  - {id: bus, label: Event bus${bar}}
-  - {id: work, label: Work}
+  - {id: apps}
+  - {id: bus${bar}}
+  - {id: work}
 nodes:
   - ${node("api", "actor", "apps")}
   - ${node("web", "actor", "apps")}
   - ${node("worker", "service", "work")}
   - ${node("mail", "service", "work")}
 groups:
-  - {id: team, label: Orders team}
+  - {id: team}
+labels:
+  - {on: apps, text: Apps}
+  - {on: bus, text: Event bus}
+  - {on: work, text: Work}
+  - {on: team, text: Orders team}
 ${edges}
 `) as Diagram;
   const grouped = (d: Diagram): Diagram => {

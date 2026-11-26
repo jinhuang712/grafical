@@ -7,6 +7,7 @@ import type { Rect } from "../../src/core/geometry.ts";
 import { layout } from "../../src/layout/index.ts";
 import type { Diagram } from "../../src/objects/index.ts";
 import { writeDiagram, writeGrafical } from "../../src/objects/io.ts";
+import { labelOf } from "../../src/objects/labels.ts";
 import { diffDiagrams } from "../../src/operations/diff/index.ts";
 import type { Op } from "../../src/operations/ops.ts";
 import { applyOps, readDiagram } from "../../src/pipeline/apply.ts";
@@ -45,23 +46,24 @@ const headed = (extra: Op[] = []) =>
 describe("a column's heading in the model", () => {
   it("is set, changed and cleared, and its fraction goes with it", () => {
     const d = headed();
-    expect(d.columns).toEqual([
-      { id: "left", label: "Now" },
-      { id: "right", label: "Later" },
+    expect(d.columns).toEqual([{ id: "left" }, { id: "right" }]);
+    expect(d.labels).toEqual([
+      { on: "left", text: "Now" },
+      { on: "right", text: "Later" },
     ]);
     const at = ok(d, [{ op: "label.set", ids: ["left"], at: "0.25" }]);
-    expect(at.columns?.[0]).toEqual({ id: "left", label: "Now", labelAt: 0.25 });
-    expect(ok(at, [{ op: "column.set", ids: ["left"], label: "Soon" }]).columns?.[0]).toEqual({
-      id: "left",
-      label: "Soon",
-      labelAt: 0.25,
+    expect(labelOf(at, "left")).toEqual({ on: "left", text: "Now", at: 0.25 });
+    expect(labelOf(ok(at, [{ op: "column.set", ids: ["left"], label: "Soon" }]), "left")).toEqual({
+      on: "left",
+      text: "Soon",
+      at: 0.25,
     });
-    expect(ok(at, [{ op: "column.set", ids: ["left"], label: "-" }]).columns?.[0]).toEqual({
-      id: "left",
-    });
-    expect(ok(at, [{ op: "label.set", ids: ["left"], at: "-" }]).columns?.[0]).toEqual({
-      id: "left",
-      label: "Now",
+    expect(
+      labelOf(ok(at, [{ op: "column.set", ids: ["left"], label: "-" }]), "left"),
+    ).toBeUndefined();
+    expect(labelOf(ok(at, [{ op: "label.set", ids: ["left"], at: "-" }]), "left")).toEqual({
+      on: "left",
+      text: "Now",
     });
   });
 

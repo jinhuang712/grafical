@@ -5,6 +5,7 @@
 import { describe, expect, it } from "vitest";
 import type { Diagram } from "../../src/objects/index.ts";
 import { writeGrafical } from "../../src/objects/io.ts";
+import { labelOf } from "../../src/objects/labels.ts";
 import { parseOp } from "../../src/operations/ops.ts";
 import { readDiagram } from "../../src/pipeline/apply.ts";
 import { renderSvg } from "../../src/render/svg.ts";
@@ -48,7 +49,7 @@ describe("a look an object holds itself", () => {
     expect(e?.labelLook).toEqual({ fill: "#ffffff", color: "#654321" });
     // A label goes with its text: clearing the text takes its look away.
     const bare = go(d, { op: "edge.set", ids: ["x-y"], label: "-" });
-    expect(bare.edges[0]?.labelLook).toBeUndefined();
+    expect(labelOf(bare, "x-y")?.look).toBeUndefined();
   });
 
   it("is refused where the label is not an edge's with a text", () => {

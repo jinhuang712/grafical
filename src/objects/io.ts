@@ -10,7 +10,8 @@ import { DIAGRAM_ATTRS, type Diagram, readDiagramBlock, writeDiagramBlock } from
 import { EDGE_ATTRS, readEdges, writeEdges } from "./edge.ts";
 import { type Block, bad, parseBlocks, type Read, reading, value } from "./file/read.ts";
 import { GROUP_ATTRS, readGroups, writeGroups } from "./group.ts";
-import { LABEL_ATTRS, strayLook, writeLabels } from "./label.ts";
+import { LABEL_ATTRS, readLabels, strayLook, writeLabels } from "./label.ts";
+import { labelsOf } from "./labels.ts";
 import { LANE_ATTRS, readLanes, writeLanes } from "./lane.ts";
 import {
   badOrder,
@@ -50,7 +51,7 @@ export function writeGrafical(d: Diagram): string {
     ...writeOrders(d.layers, (l) => membersIn(d, l)),
     ...writeNodes(everyNode(d)),
     ...writeEdges(d.edges),
-    ...writeLabels(d),
+    ...writeLabels([...labelsOf(d).values()]),
     ...writeMarks(everyNode(d)),
     ...writeNotes(d.notes),
     ...writeTexts(d.texts),
@@ -185,6 +186,8 @@ function readObjects(r: Read, root: Block): Record<string, unknown> | OpError[] 
   out.notes = readNotes(r);
   out.texts = readTexts(r);
   out.edges = readEdges(r);
+  const labels = readLabels(r, orders.get("diagram") ?? []);
+  if (labels.length > 0) out.labels = labels;
   out.types = readTypes(r);
   out.styles = readStyles(r);
   const legend = readLegend(r);

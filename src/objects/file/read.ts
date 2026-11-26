@@ -107,6 +107,22 @@ export function take(b: Block, map: Record<string, string>, o: Record<string, un
   }
 }
 
+/**
+ * The blocks of a sort whose label runs along its head, a column's or a lane's: the id of each and what it holds of
+ * the table's attributes. `t` is the sort's table, as `table` gives it.
+ */
+export function readHeads(
+  r: Read,
+  sort: string,
+  t: { take(b: Block, o: Record<string, unknown>): void },
+): Record<string, unknown>[] {
+  return r.of(sort).map((b) => {
+    const o: Record<string, unknown> = { id: b.id };
+    t.take(b, o);
+    return o;
+  });
+}
+
 /** What the readers of the objects share: the file's blocks, the types and the labels by what they are on. */
 export interface Read {
   text: string;

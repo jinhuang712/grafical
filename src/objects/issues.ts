@@ -2,6 +2,7 @@
 
 import type { z } from "zod";
 import type { Facts, OpError } from "../core/errors.ts";
+import { ownerSort } from "./diagram.ts";
 import { STEP_NUMBER_MAX, WEIGHT_MAX, WEIGHT_MIN } from "./edge.ts";
 import { ID_NODE, ID_SUFFIX, STEP_NUMBER, WEIGHT } from "./file/fields.ts";
 import { closest, editDistance } from "./file/suggest.ts";
@@ -68,19 +69,9 @@ const SORT_OF: Record<string, string> = {
   orders: "order",
   nodes: "node",
   edges: "edge",
+  labels: "label",
   notes: "note",
   texts: "text",
-};
-
-/** The sorts whose label is a `<label>` block of its own, and the attribute of that block each of their fields is. */
-const LABELLED = new Set(["layer", "group", "lane", "column", "wall", "edge"]);
-const LABEL_ATTRS: Record<string, string> = {
-  label: "text",
-  sublabel: "sublabel",
-  labelAlign: "align",
-  labelAt: "at",
-  seat: "seat",
-  labelStyle: "style",
 };
 
 /** An attribute as its block names it, where the model names it otherwise. */
@@ -91,19 +82,20 @@ const NODE_ATTRS: Record<string, string> = { label: "text", labelAlign: "text-al
 const attrOf = (sort: string, field: string): string =>
   (sort === "node" ? NODE_ATTRS[field] : undefined) ?? FILE_ATTRS[field] ?? kebab(field);
 
-/** The ID the file gives an object of the list `list` at `k`: an order's and a note's are made from it. */
+/** The ID the file gives an object of the list `list` at `k`: an order's, a label's and a note's are made from it. */
 function idOf(raw: unknown, list: string, k: number): string | undefined {
-  const o = getPath(raw, [list, k]) as { id?: unknown; of?: unknown } | undefined;
+  const o = getPath(raw, [list, k]) as { id?: unknown; of?: unknown; on?: unknown } | undefined;
   if (list === "notes") return `note-${k + 1}`;
   if (list === "orders") return typeof o?.of === "string" ? `${o.of}-order` : undefined;
+  if (list === "labels") return typeof o?.on === "string" ? `${o.on}-label` : undefined;
   return typeof o?.id === "string" ? o.id : undefined;
 }
 
 /**
  * A place of a parsed file as a refusal names it, by the object's sort and ID and the attribute's name in the file
  * (specs/decisions, "The file and the model in the code are one thing in two forms"): `node db.type`, `node db` for
- * the object itself, `label api-label.text` for what an object's label block holds, `mark db-left.text` for a node's
- * mark, and `diagram.title` for the diagram's own attributes.
+ * the object itself, `label api-label.text` for a label's word and `label api-label.color` for its look,
+ * `mark db-left.text` for a node's mark, and `diagram.title` for the diagram's own attributes.
  */
 export function fileField(raw: unknown, path: readonly PropertyKey[]): string {
   const [list, k, field, ...rest] = path;
@@ -124,7 +116,7 @@ function diagramField(key: string, sub: PropertyKey | undefined): string {
   return `diagram.${attrOf("diagram", key)}`;
 }
 
-/** The block other than the object's own that holds one of its fields, its label's or its mark's, or nothing. */
+/** The name of a field that lies deeper than the object's own attribute, a label's look or a node's mark, or nothing. */
 function elsewhere(
   at: { sort: string; id: string | undefined; field: string },
   rest: readonly PropertyKey[],
@@ -137,10 +129,7 @@ function elsewhere(
       ? `mark ${id}-${sub}${leaf(attr, "mark")}`
       : undefined;
   }
-  if (!LABELLED.has(sort)) return undefined;
-  if (field === "titleAt" || field === "labelLook") return `label ${id}-label${leaf(sub, "label")}`;
-  const label = LABEL_ATTRS[field];
-  return label === undefined ? undefined : `label ${id}-label.${label}`;
+  return sort === "label" && field === "look" ? `label ${id}${leaf(sub, "label")}` : undefined;
 }
 
 function expectedType(issue: z.core.$ZodIssue): string | undefined {
@@ -220,17 +209,36 @@ function unknownKeys(
   naming: Naming,
 ): OpError[] {
   const keys = (issue as { keys: string[] }).keys;
-  const fields = knownKeys(raw, issue.path);
-  return keys.map((key) => ({
-    code: "unknown-field",
-    index: at.index,
-    field: naming.key(issue.path, key),
-    found: key,
-    facts: {
-      allowed: fields,
-      likely: closest(key, fields, 2),
-    },
-  }));
+  const owner = labelOwner(raw, issue.path);
+  const fields = owner === undefined ? knownKeys(raw, issue.path) : (FILE_KEYS[owner] ?? []);
+  return keys.map((key) => {
+    const found = owner === undefined ? key : (OWNER_FIELDS[key] ?? key);
+    return {
+      code: "unknown-field",
+      index: at.index,
+      field: naming.key(issue.path, key),
+      found,
+      facts: {
+        allowed: fields,
+        likely: closest(found, fields, 2),
+      },
+    };
+  });
+}
+
+/** A label's word as the field its owner held it in, where a refusal of a word the label does not take finds it. */
+const OWNER_FIELDS: Record<string, string> = { align: "labelAlign" };
+
+/**
+ * The list of a parsed file that holds what the label at `path` is on, or nothing where `path` is no label: a word
+ * the label does not take is refused with the keys its owner takes.
+ */
+function labelOwner(raw: unknown, path: readonly PropertyKey[]): string | undefined {
+  const [list, k] = path;
+  if (list !== "labels" || typeof k !== "number" || path.length !== 2) return undefined;
+  if (raw === null || typeof raw !== "object") return undefined;
+  const sort = ownerSort(raw, (getPath(raw, path) as { on?: unknown } | undefined)?.on);
+  return sort === undefined ? undefined : `${sort}s`;
 }
 
 /** A value outside the allowed ones: a kind agents guess gives its likely meaning, as does a value a few letters off. */

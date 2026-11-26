@@ -3,6 +3,7 @@ import { check } from "../../src/check/index.ts";
 import type { OpError } from "../../src/core/errors.ts";
 import { layout } from "../../src/layout/index.ts";
 import { writeDiagram } from "../../src/objects/io.ts";
+import { labelOf } from "../../src/objects/labels.ts";
 import { type Op, parseOp } from "../../src/operations/ops.ts";
 import { fail } from "../fixtures/apply.ts";
 import { catalogSyncGrouped as fx } from "../fixtures/diagrams.ts";
@@ -33,7 +34,7 @@ describe("layers", () => {
       { op: "layer.move", ids: ["sources"], after: "deps" },
     ]);
     expect(d.layers.map((l) => l.id)).toEqual(["entry", "topics", "work", "deps", "sources"]);
-    expect(d.layers[3]?.label).toBe("Outside");
+    expect(labelOf(d, d.layers[3]?.id ?? "")?.text).toBe("Outside");
     // A layer moved between a group's layers: the box spans it, and its nodes stay beside the box (specs/decisions, "Layers unseen, groups as systems").
     const moved = ok(fx, [{ op: "layer.move", ids: ["deps"], before: "work" }]);
     expect(check(moved, layout(moved, m), m)).toEqual([]);
@@ -135,8 +136,8 @@ describe("edges", () => {
       { op: "edge.set", ids: ["retry-line_topics"], from: "line_topics", to: "retry" },
       { op: "edge.set", ids: ["callers-handlers"], to: "catalog-api" },
     ]);
-    expect(edge(d, "pipelines-mongo")?.label).toBe("write");
-    expect(edge(d, "service-mongo")?.label).toBeUndefined();
+    expect(labelOf(d, "pipelines-mongo")?.text).toBe("write");
+    expect(labelOf(d, "service-mongo")?.text).toBeUndefined();
     expect(edge(d, "pipelines-geo")?.kind).toBe("data");
     expect(edge(d, "retry-line_topics")).toMatchObject({ from: "line_topics", to: "retry" });
     expect(edge(d, "callers-handlers")).toMatchObject({ from: "callers", to: "catalog-api" });

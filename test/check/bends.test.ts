@@ -12,7 +12,7 @@ import { readDiagram } from "../../src/pipeline/apply.ts";
 import { createMeasurer, createStubMeasurer } from "../../src/text/index.ts";
 import { defaultNodePaint } from "../../src/theme/paint.ts";
 import { PAINT } from "../../src/theme/themes.ts";
-import { layered } from "../fixtures/build.ts";
+import { labels, layered } from "../fixtures/build.ts";
 
 const m = await createMeasurer();
 
@@ -52,9 +52,10 @@ const diagram: Diagram = {
   grafical: 1,
   title: "T",
   ...layered([
-    { id: "top", label: "Top", nodes: [{ id: "a", label: "a", kind: "service", size: "m" }] },
-    { id: "low", label: "Low", nodes: [{ id: "b", label: "b", kind: "service", size: "m" }] },
+    { id: "top", nodes: [{ id: "a", label: "a", kind: "service", size: "m" }] },
+    { id: "low", nodes: [{ id: "b", label: "b", kind: "service", size: "m" }] },
   ]),
+  labels: labels({ top: "Top", low: "Low" }),
   edges: [{ id: "a-b", from: "a", to: "b", kind: "call" }],
 };
 

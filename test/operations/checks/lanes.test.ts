@@ -54,7 +54,8 @@ describe("checkLanes", () => {
 
   it("refuses a group whose nodes lie in two lanes", () => {
     const d = three([undefined, undefined, undefined]);
-    d.groups = [{ id: "g", label: "G" }];
+    d.groups = [{ id: "g" }];
+    d.labels = [...(d.labels ?? []), { on: "g", text: "G" }];
     d.layers.forEach((l, k) => {
       const node = nodesIn(d, l)[0];
       if (node === undefined) return;

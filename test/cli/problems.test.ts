@@ -49,8 +49,8 @@ describe("problems", () => {
       return d;
     };
     const rows = `layers:
-  - {id: top, label: Top}
-  - {id: low, label: Low}
+  - {id: top}
+  - {id: low}
 nodes:
   - {id: web, label: Web, layer: top}
   - {id: api, label: API, layer: top}
@@ -61,12 +61,19 @@ edges: []
     const laned = read(`grafical: 1
 title: stepped
 lanes:
-  - {id: ops, label: Ops}
+  - {id: ops}
+labels:
+  - {on: top, text: Top}
+  - {on: low, text: Low}
+  - {on: ops, text: Ops}
 ${rows.replace(", column: left", "")}`);
     const columned = read(`grafical: 1
 title: stepped
 columns:
   - {id: left}
+labels:
+  - {on: top, text: Top}
+  - {on: low, text: Low}
 ${rows.replace(", lane: ops", "")}`);
     const next = (d: Diagram, op: Op) => {
       const r = applyOps(d, [op]);

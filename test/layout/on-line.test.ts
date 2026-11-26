@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import { layout } from "../../src/layout/index.ts";
 import type { Diagram } from "../../src/objects/index.ts";
 import { writeGrafical } from "../../src/objects/io.ts";
+import { labelOf } from "../../src/objects/labels.ts";
 import type { Op } from "../../src/operations/ops.ts";
 import { applyOps, readDiagram } from "../../src/pipeline/apply.ts";
 import { createMeasurer } from "../../src/text/index.ts";
@@ -55,19 +56,19 @@ describe("labels on edges", () => {
 
   it("sits beside the edge when the agent takes it off, and comes back", () => {
     const off = build([...turning, { op: "label.set", ids: ["x-z"], seat: "beside" } as Op]);
-    expect(off.edges[0]?.seat).toBe("beside");
+    expect(labelOf(off, "x-z")?.seat).toBe("beside");
     const e = layout(off, m).edges[0];
     const y = e?.points.slice(1).find((p, i) => p.y === e?.points[i]?.y)?.y ?? 0;
     const box = e?.label?.bbox;
     expect((box?.y ?? 0) + (box?.h ?? 0)).toBeLessThanOrEqual(y);
     const r = applyOps(off, [{ op: "label.set", ids: ["x-z"], seat: "on" } as Op]);
-    expect("errors" in r ? "refused" : r.diagram.edges[0]?.seat).toBeUndefined();
+    expect("errors" in r ? "refused" : labelOf(r.diagram, "x-z")?.seat).toBeUndefined();
   });
 
   it("refuses a seat on an edge with no label, and clearing a label clears its seat", () => {
     const d = build([...turning, { op: "label.set", ids: ["x-z"], seat: "beside" } as Op]);
     const r = applyOps(d, [{ op: "edge.set", ids: ["x-z"], label: "-" } as Op]);
-    expect("errors" in r ? "refused" : r.diagram.edges[0]?.seat).toBeUndefined();
+    expect("errors" in r ? "refused" : labelOf(r.diagram, "x-z")?.seat).toBeUndefined();
     const again = applyOps("errors" in r ? d : r.diagram, [
       { op: "label.set", ids: ["x-z"], seat: "beside" } as Op,
     ]);
@@ -79,6 +80,6 @@ describe("labels on edges", () => {
     const text = writeGrafical(d);
     expect(text).toMatch(/seat:? beside/);
     const back = readDiagram(text);
-    expect(Array.isArray(back) ? undefined : back.edges[0]?.seat).toBe("beside");
+    expect(Array.isArray(back) ? undefined : labelOf(back, "x-z")?.seat).toBe("beside");
   });
 });

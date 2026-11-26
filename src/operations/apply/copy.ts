@@ -5,7 +5,7 @@ import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import type { Edge } from "../../objects/edge.ts";
 import { type Group, groupChain } from "../../objects/group.ts";
-import { labelled, labelOf, setLabel, titleOf } from "../../objects/labels.ts";
+import { labelOf, setLabel, titleOf, wordsOf } from "../../objects/labels.ts";
 import type { Layer } from "../../objects/layer.ts";
 import { groupNodes, inGroup } from "../../objects/members.ts";
 import type { DiagramNode } from "../../objects/node.ts";
@@ -48,7 +48,8 @@ export function copyGroup(s: State, op: OpOf<"group.copy">, i: number): OpError[
   if ("code" in place) return [place];
   const tied = tiedOutside(c, i);
   if (tied.length > 0) return tied;
-  const copies = copiedEdges(d, c, op);
+  const pairs = copiedEdges(d, c, op);
+  const copies = pairs.map(([, e]) => e);
   const made = [
     op.into,
     ...c.inner.map((x) => mapped(c, x.id)),
@@ -76,6 +77,10 @@ export function copyGroup(s: State, op: OpOf<"group.copy">, i: number): OpError[
     c.inner.map((x) => innerCopy(c, x)),
   );
   d.edges.push(...copies);
+  copyLabels(d, [
+    ...c.inner.map((x) => [x.id, mapped(c, x.id)] as const),
+    ...pairs.map(([was, e]) => [was.id, e.id] as const),
+  ]);
   const moved = movedCopy(d, c, i);
   if (moved !== undefined) return [moved];
   touch(s, ...made, ...copies.map((e) => e.id));
@@ -140,19 +145,22 @@ function tiedOutside(c: Copy, i: number): OpError[] {
   return errors;
 }
 
-/** The copied edges: those with both ends inside, or with `outside` one; each id is its original's with the suffix. */
-function copiedEdges(d: Diagram, c: Copy, op: OpOf<"group.copy">): Edge[] {
+/** Each copied edge with its original: those with both ends inside, or with `outside` one; a copy's id takes the suffix. */
+function copiedEdges(d: Diagram, c: Copy, op: OpOf<"group.copy">): [Edge, Edge][] {
   const inside = (end: string) => c.copyOf.has(end);
   return d.edges
     .filter((e) =>
       op.outside === true ? inside(e.from) || inside(e.to) : inside(e.from) && inside(e.to),
     )
-    .map((e) => ({
-      ...structuredClone(e),
-      id: `${e.id}${op.suffix}`,
-      from: mapped(c, e.from),
-      to: mapped(c, e.to),
-    }));
+    .map((e) => [
+      e,
+      {
+        ...structuredClone(e),
+        id: `${e.id}${op.suffix}`,
+        from: mapped(c, e.from),
+        to: mapped(c, e.to),
+      },
+    ]);
 }
 
 /** The refusals of the ids the copy would make that are taken, or made twice; the first is the one `into` names. */
@@ -206,13 +214,22 @@ function placeCopies(d: Diagram, c: Copy, place: CopyPlace): void {
  */
 function putCopies(d: Diagram, g: Group, op: OpOf<"group.copy">, inner: Group[]): void {
   const was = labelOf(d, g.id);
-  const top = labelled("group", op.into, { text: op.label, sublabel: was?.sublabel });
+  const top: Group = { id: op.into };
   if (g.in !== undefined) top.in = g.in;
   d.groups = [...(d.groups ?? []), top, ...inner];
+  setLabel(d, top.id, { text: op.label, sublabel: was?.sublabel });
   const title = titleOf(was);
   if (title !== undefined) setLabel(d, top.id, title);
   if (g.kind !== undefined) top.kind = g.kind;
   if (g.type !== undefined) top.type = g.type;
+}
+
+/** Gives each copy the label of its original, as `[original, copy]` pairs name them. */
+function copyLabels(d: Diagram, pairs: readonly (readonly [string, string])[]): void {
+  for (const [from, to] of pairs) {
+    const label = labelOf(d, from);
+    if (label !== undefined) setLabel(d, to, wordsOf(label));
+  }
 }
 
 /** The copy of an inner group, inside the copy of the group it sat in. */

@@ -5,13 +5,12 @@
 import { z } from "zod";
 import { type Held, table } from "./file/attribute.ts";
 import { nodeId, text } from "./file/fields.ts";
-import type { Read } from "./file/read.ts";
+import { type Read, readHeads } from "./file/read.ts";
 import { ownTable, STYLE_MARKS } from "./file/style-attributes.ts";
 import { ID, many, PLACE, resettable } from "./file/words.ts";
 import { writeHeads } from "./file/write.ts";
-import { buildHead, readHeads } from "./label.ts";
 
-/** The column's attributes after its id, its heading and its heading's place, in the order of its block (specs/decisions, "An attribute is declared once, and its order is its block's"). */
+/** The column's attributes after its id, in the order of its block (specs/decisions, "An attribute is declared once, and its order is its block's"). */
 const COLUMN_FIELDS = {
   ...ownTable("column"),
   /** The styles it marks (specs/decisions, "Styles set spacing as CSS does, and a later style wins"). */
@@ -23,22 +22,18 @@ const COLUMN_ATTRIBUTES = table(COLUMN_FIELDS);
 /** A column (specs/decisions, "Columns beside layers"): a guide that its nodes follow, left of the next column's in every layer. */
 export interface Column extends Held<typeof COLUMN_FIELDS> {
   id: string;
-  /** A heading above the first layer (specs/decisions, "Columns beside layers"). */
-  label?: string;
-  /** Where its heading sits, from 0 to 1 along the column's span. Absent: centred. */
-  labelAt?: number;
 }
 
 export const columnSchema = z.strictObject({
   id: nodeId,
-  label: text.optional(),
-  labelAt: z.number().min(0).max(1).optional(),
   ...COLUMN_ATTRIBUTES.schema,
 });
 
 /** A column of a parsed file, as the model holds it. */
 export function buildColumn(x: z.output<typeof columnSchema>): Column {
-  return buildHead<Column>(x, COLUMN_ATTRIBUTES);
+  const column: Column = { id: x.id };
+  COLUMN_ATTRIBUTES.copy(x, column);
+  return column;
 }
 
 // Columns (specs/decisions, "Columns beside layers"): a guide that nodes follow beside their layers. Every node of

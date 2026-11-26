@@ -4,7 +4,7 @@ import { writeDiagram } from "../../src/objects/io.ts";
 import { diffDiagrams } from "../../src/operations/diff/index.ts";
 import type { Op } from "../../src/operations/ops.ts";
 import { applyOps, readDiagram } from "../../src/pipeline/apply.ts";
-import { layered, row } from "../fixtures/build.ts";
+import { labels, layered, row } from "../fixtures/build.ts";
 
 const HASH = "a".repeat(64);
 
@@ -14,13 +14,13 @@ const base: Diagram = {
   ...layered([
     {
       id: "l",
-      label: "L",
       nodes: [
         { id: "x", label: "X", kind: "service" },
         { id: "q", label: "Q", kind: "decision" },
       ],
     },
   ]),
+  labels: labels({ l: "L" }),
   edges: [],
 };
 

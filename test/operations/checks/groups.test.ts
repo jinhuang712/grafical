@@ -12,16 +12,12 @@ const codes = (groups: Group[], group?: string) =>
 
 describe("checkGroups", () => {
   it("takes groups three deep", () => {
-    const deep = [
-      { id: "g1", label: "1" },
-      { id: "g2", label: "2", in: "g1" },
-      { id: "g3", label: "3", in: "g2" },
-    ];
+    const deep = [{ id: "g1" }, { id: "g2", in: "g1" }, { id: "g3", in: "g2" }];
     expect(codes(deep, "g3")).toEqual([]);
   });
 
   it("refuses a node or a group in a group that is not there", () => {
-    expect(codes([{ id: "g", label: "G", in: "nope" }], "nada")).toEqual([
+    expect(codes([{ id: "g", in: "nope" }], "nada")).toEqual([
       ["unknown-group", "node a.group", "nada"],
       ["unknown-group", "group g.in", "nope"],
     ]);
@@ -29,15 +25,15 @@ describe("checkGroups", () => {
 
   it("refuses a group inside itself, and groups four deep", () => {
     const circle = [
-      { id: "g1", label: "1", in: "g2" },
-      { id: "g2", label: "2", in: "g1" },
+      { id: "g1", in: "g2" },
+      { id: "g2", in: "g1" },
     ];
     expect(codes(circle).map(([code]) => code)).toEqual(["group-cycle", "group-cycle"]);
     const deep = [
-      { id: "g1", label: "1" },
-      { id: "g2", label: "2", in: "g1" },
-      { id: "g3", label: "3", in: "g2" },
-      { id: "g4", label: "4", in: "g3" },
+      { id: "g1" },
+      { id: "g2", in: "g1" },
+      { id: "g3", in: "g2" },
+      { id: "g4", in: "g3" },
     ];
     expect(checkGroups(grouped(deep), 0)).toEqual([
       {

@@ -6,7 +6,7 @@ import type { Layer } from "../../src/objects/layer.ts";
 import type { DiagramNode } from "../../src/objects/node.ts";
 import { nodesIn, orderNodes } from "../../src/objects/places.ts";
 import { createStubMeasurer } from "../../src/text/stub.ts";
-import { layered, n } from "../fixtures/build.ts";
+import { labels, layered, n } from "../fixtures/build.ts";
 import { catalogSync, dense, tiny } from "../fixtures/diagrams.ts";
 import { defects, groupIntruders, mechanical } from "../geometry/checks.ts";
 import { say } from "../say.ts";
@@ -64,9 +64,10 @@ describe("alignment", () => {
     const d: Diagram = {
       ...tiny,
       ...layered([
-        { id: "l1", label: "L1", nodes: [n("p", "p", "service", "m", { align: "q" })] },
-        { id: "l2", label: "L2", nodes: [n("q", "q", "service", "m", { align: "p" })] },
+        { id: "l1", nodes: [n("p", "p", "service", "m", { align: "q" })] },
+        { id: "l2", nodes: [n("q", "q", "service", "m", { align: "p" })] },
       ]),
+      labels: labels({ l1: "L1", l2: "L2" }),
       edges: [],
     };
     expect(validateAlignments(d)).toEqual([]);
@@ -78,20 +79,18 @@ describe("alignment", () => {
       ...layered([
         {
           id: "l1",
-          label: "L1",
           nodes: [n("s", "s", "service", "m", { align: "s" })],
         },
         {
           id: "l2",
-          label: "L2",
           nodes: [n("r", "r", "service", "m", { align: "nope" })],
         },
         {
           id: "l3",
-          label: "L3",
           nodes: [n("t", "t", "service", "m", { align: "u" }), n("u", "u", "service", "m")],
         },
       ]),
+      labels: labels({ l1: "L1", l2: "L2", l3: "L3" }),
       edges: [],
     };
     expect(
@@ -106,10 +105,11 @@ describe("groups", () => {
   const two = (layerList: DiagramNode[][]): Diagram => ({
     grafical: 1,
     title: "G",
-    ...layered(layerList.map((nodes, i) => ({ id: `l${i}`, label: `L${i}`, nodes }))),
-    groups: [
-      { id: "g", label: "system g" },
-      { id: "h", label: "system h" },
+    ...layered(layerList.map((nodes, i) => ({ id: `l${i}`, nodes }))),
+    groups: [{ id: "g" }, { id: "h" }],
+    labels: [
+      ...layerList.map((_, i) => ({ on: `l${i}`, text: `L${i}` })),
+      ...labels({ g: "system g", h: "system h" }),
     ],
     edges: [],
   });

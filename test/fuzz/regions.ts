@@ -5,7 +5,8 @@ import { layout } from "../../src/layout/index.ts";
 import { validateAlignments, validateGroups } from "../../src/objects/cells/checks.ts";
 import type { Diagram } from "../../src/objects/diagram.ts";
 import type { Edge } from "../../src/objects/edge.ts";
-import { MAX_GROUP_DEPTH } from "../../src/objects/group.ts";
+import { type Group, MAX_GROUP_DEPTH } from "../../src/objects/group.ts";
+import { setLabel, withLabel } from "../../src/objects/labels.ts";
 import { orderByLanes } from "../../src/objects/order.ts";
 import { nodesIn } from "../../src/objects/places.ts";
 import type { Wall } from "../../src/objects/wall.ts";
@@ -17,7 +18,7 @@ import { LOADED } from "../../src/pipeline/apply.ts";
 import type { Measurer } from "../../src/text/types.ts";
 import { edgeTypes } from "../../src/theme/paint.ts";
 import { PAINT } from "../../src/theme/themes.ts";
-import { keepPlaces } from "../fixtures/build.ts";
+import { keepLabels, keepPlaces, withText } from "../fixtures/build.ts";
 import { draws, type Text } from "./random.ts";
 
 /**
@@ -43,14 +44,15 @@ export function addWalls(d: Diagram, r: () => number, text: Text, m: Measurer): 
     const between = some(above);
     const and = some(below);
     const wall: Wall = { id: `wall${k}`, between, and, allow: [...between, ...and] };
-    if (r() < 0.6) wall.label = text(3, 18);
-    const trial: Diagram = { ...d, walls: [...(d.walls ?? []), wall] };
+    const said = r() < 0.6 ? text(3, 18) : undefined;
+    const trial = withText({ ...d, walls: [...(d.walls ?? []), wall] }, wall.id, said);
     if (checkWalls(trial, 0).length > 0) continue;
     for (const x of check(trial, layout(trial, m), m)) {
       if (x.code === "wall-crossed" && x.elements[1] === wall.id)
         wall.allow?.push(x.elements[0] ?? "");
     }
     d.walls = [...(d.walls ?? []), wall];
+    keepLabels(d, trial);
   }
 }
 
@@ -75,8 +77,8 @@ export function addSideWalls(d: Diagram, r: () => number, text: Text, m: Measure
     and.push(nodes[cut]?.id ?? "");
   }
   const wall: Wall = { id: "side-wall", between, and, allow: [...between, ...and] };
-  if (r() < 0.6) wall.label = text(3, 18);
-  const trial: Diagram = { ...d, walls: [...(d.walls ?? []), wall] };
+  const said = r() < 0.6 ? text(3, 18) : undefined;
+  const trial = withText({ ...d, walls: [...(d.walls ?? []), wall] }, wall.id, said);
   const refused =
     checkWalls(trial, 0).length > 0 ||
     validateGroups(trial).length > 0 ||
@@ -87,6 +89,7 @@ export function addSideWalls(d: Diagram, r: () => number, text: Text, m: Measure
       wall.allow?.push(x.elements[0] ?? "");
   }
   d.walls = [...(d.walls ?? []), wall];
+  keepLabels(d, trial);
 }
 
 /** The id of a free node beside the block of group `inner`, in the first layer that has one. */
@@ -112,14 +115,12 @@ function wrapped(
   label: string,
 ): Diagram {
   const nodes = d.nodes?.map((n) => (n.id === beside ? { ...n, group: id } : n));
-  return {
+  const out: Diagram = {
     ...d,
-    groups: [
-      ...(d.groups ?? []).map((x) => (x.id === inner ? { ...x, in: id } : x)),
-      { id, label },
-    ],
+    groups: [...(d.groups ?? []).map((x) => (x.id === inner ? { ...x, in: id } : x)), { id }],
     ...(nodes === undefined ? {} : { nodes }),
   };
+  return withLabel(out, id, { text: label });
 }
 
 /**
@@ -145,6 +146,7 @@ export function addNesting(d: Diagram, r: () => number, text: Text): void {
         break;
       d.groups = trial.groups ?? [];
       keepPlaces(d, trial);
+      keepLabels(d, trial);
       inner = id;
     }
   }
@@ -168,10 +170,11 @@ export function addContainerEdges(d: Diagram, r: () => number, text: Text): void
         : (containers[int(0, containers.length - 1)] as string);
     const [from, to] = r() < 0.5 ? [c, other] : [other, c];
     const edge: Edge = { id: `c${i}`, from, to, kind: edgeTypes(PAINT)[int(0, 2)] ?? "call" };
-    if (r() < 0.4) edge.label = text(2, 16);
-    const trial: Diagram = { ...d, edges: [...d.edges, edge] };
+    const said = r() < 0.4 ? text(2, 16) : undefined;
+    const trial = withText({ ...d, edges: [...d.edges, edge] }, edge.id, said);
     if (checkEnds(trial, 0).length > 0) continue;
     d.edges = trial.edges;
+    keepLabels(d, trial);
   }
 }
 
@@ -247,10 +250,11 @@ function addLaneEdges(d: Diagram, lanes: LaneSpec[], r: () => number, text: Text
     const other = ends[int(0, ends.length - 1)] as string;
     const [from, to] = r() < 0.5 ? [lane, other] : [other, lane];
     const edge: Edge = { id: `w${i}`, from, to, kind: edgeTypes(PAINT)[int(0, 2)] ?? "call" };
-    if (r() < 0.4) edge.label = text(2, 16);
-    const next: Diagram = { ...d, edges: [...d.edges, edge] };
+    const said = r() < 0.4 ? text(2, 16) : undefined;
+    const next = withText({ ...d, edges: [...d.edges, edge] }, edge.id, said);
     if (checkEnds(next, 0).length > 0) continue;
     d.edges = next.edges;
+    keepLabels(d, next);
   }
 }
 
@@ -267,7 +271,8 @@ export function addLanes(d: Diagram, r: () => number, text: Text): void {
   const trial: Diagram = structuredClone(d);
   const lanes = way < 0.25 ? laneLayers(trial, r, text) : laneColumns(trial, r, text);
   if (lanes.length === 0) return;
-  trial.lanes = lanes;
+  trial.lanes = lanes.map(({ id }) => ({ id }));
+  for (const { id, label } of lanes) setLabel(trial, id, { text: label });
   orderByLanes(trial);
   for (const p of validateAlignments(trial)) {
     for (const l of trial.layers)
@@ -282,7 +287,8 @@ export function addLanes(d: Diagram, r: () => number, text: Text): void {
     return;
   }
   keepPlaces(d, trial);
-  d.lanes = lanes;
+  d.lanes = trial.lanes;
+  keepLabels(d, trial);
   addLaneEdges(d, lanes, r, text);
 }
 
@@ -295,7 +301,7 @@ export function addLanes(d: Diagram, r: () => number, text: Text): void {
 export function addGroups(d: Diagram, r: () => number, text: Text): void {
   const { int } = draws(r);
   const count = r() < 0.4 ? 0 : int(1, 3);
-  const groups: { id: string; label: string }[] = [];
+  const groups: Group[] = [];
   for (let g = 0; g < count; g++) {
     if (d.layers.length === 0) break;
     const top = int(0, d.layers.length - 1);
@@ -323,14 +329,15 @@ export function addGroups(d: Diagram, r: () => number, text: Text): void {
     }
     if (!ok || chosen.length === 0) continue;
     const nodes = d.nodes?.map((n) => (chosen.includes(n.id) ? { ...n, group: id } : n));
-    const trial: Diagram = {
-      ...d,
-      groups: [...groups, { id, label: text(3, 14) }],
-      ...(nodes === undefined ? {} : { nodes }),
-    };
+    const trial = withLabel(
+      { ...d, groups: [...groups, { id }], ...(nodes === undefined ? {} : { nodes }) },
+      id,
+      { text: text(3, 14) },
+    );
     if (validateGroups(trial).length > 0 || validateAlignments(trial).length > 0) continue;
-    groups.push({ id, label: trial.groups?.[groups.length]?.label ?? id });
+    groups.push({ id });
     keepPlaces(d, trial);
+    keepLabels(d, trial);
   }
   if (groups.length > 0) d.groups = groups;
 }

@@ -12,9 +12,9 @@ function errorsOf(text: string): OpError[] {
 }
 
 const head = "grafical: 1\ntitle: T\n";
-/** One layer `a`, the nodes `nodes`, each of which names it, and `more`. */
+/** One layer `a` with its label, the nodes `nodes`, each of which names it, and `more`. */
 const layers = (nodes: string, more = "") =>
-  `${head}layers:\n  - id: a\n    label: A\nnodes:\n${nodes}${more}`;
+  `${head}layers:\n  - id: a\nlabels:\n  - on: a\n    text: A\nnodes:\n${nodes}${more}`;
 
 describe("file validation", () => {
   it("rejects an unknown kind and lists the allowed values", () => {

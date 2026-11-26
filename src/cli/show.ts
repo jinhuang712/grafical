@@ -2,6 +2,8 @@
 // vocabulary (DESIGNS.md, "The command line comes first, and it holds all an agent needs"). One line per layer, then one line per edge.
 
 import type { Diagram } from "../objects/diagram.ts";
+import type { Label } from "../objects/label.ts";
+import { labelOf, titleOf } from "../objects/labels.ts";
 import type { Layer } from "../objects/layer.ts";
 import { everyNode, orderIn } from "../objects/places.ts";
 import { showColumns } from "./nouns/column.ts";
@@ -71,6 +73,68 @@ function placeless(d: Diagram, sort: string, o: object): object {
   return order === undefined ? o : { ...o, order };
 }
 
+/** How `show` names a label's words among its owner's facts, and the fact of the owner they come after. */
+const LABEL_FACTS: Record<string, { after: string; facts: [string, (l: Label) => unknown][] }> = {
+  edge: {
+    after: "kind",
+    facts: [
+      ["label", (l) => l.text],
+      ["labelAlign", (l) => l.align],
+      ["labelStyle", (l) => l.style],
+      ["labelLook", (l) => l.look],
+      ["seat", (l) => l.seat],
+    ],
+  },
+  layer: {
+    after: "id",
+    facts: [
+      ["label", (l) => l.text],
+      ["labelAt", (l) => l.at],
+    ],
+  },
+  group: {
+    after: "id",
+    facts: [
+      ["label", (l) => l.text],
+      ["sublabel", (l) => l.sublabel],
+      ["titleAt", titleOf],
+    ],
+  },
+  lane: {
+    after: "id",
+    facts: [
+      ["label", (l) => l.text],
+      ["labelAlign", (l) => l.align],
+      ["labelAt", (l) => l.at],
+    ],
+  },
+  column: {
+    after: "id",
+    facts: [
+      ["label", (l) => l.text],
+      ["labelAt", (l) => l.at],
+    ],
+  },
+  wall: {
+    after: "and",
+    facts: [
+      ["label", (l) => l.text],
+      ["labelAlign", (l) => l.align],
+    ],
+  },
+};
+
+/** An object's facts with the words of its label among them, after the fact they follow. */
+function withLabelFacts(d: Diagram, sort: string, o: object): object {
+  const shown = LABEL_FACTS[sort];
+  const label = labelOf(d, (o as { id: string }).id);
+  if (shown === undefined || label === undefined) return o;
+  const entries = Object.entries(o);
+  const at = entries.findIndex(([k]) => k === shown.after) + 1;
+  const words = shown.facts.map(([k, f]): [string, unknown] => [k, f(label)]);
+  return Object.fromEntries([...entries.slice(0, at), ...words, ...entries.slice(at)]);
+}
+
 /**
  * One object and what refers to it (specs/decisions, "The file is blocks of attributes, and a reference carries @"), or
  * undefined when no object has the ID. Nobody searches the file as text: this is how an agent finds what touches a name.
@@ -100,7 +164,10 @@ export function showObject(d: Diagram, id: string): string | undefined {
   if (found === undefined) return undefined;
   const refs = refsTo(d, id);
   const [sort, object] = found;
-  const head = [`${sort} ${id}`, ...facts(placeless(d, sort, object as object))];
+  const head = [
+    `${sort} ${id}`,
+    ...facts(withLabelFacts(d, sort, placeless(d, sort, object as object))),
+  ];
   const used = refs.length === 0 ? [] : ["used by:", ...refs.map((r) => `  ${r}`)];
   return `${[...head, ...used].join("\n")}\n`;
 }

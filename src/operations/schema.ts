@@ -2,7 +2,13 @@
 
 import type { OpError } from "../core/errors.ts";
 import { placeSteps } from "../objects/cells/place-steps.ts";
-import { build, type Diagram, diagramSchemaOf, FORMAT_VERSION } from "../objects/diagram.ts";
+import {
+  build,
+  type Diagram,
+  diagramSchemaOf,
+  FORMAT_VERSION,
+  parseLabels,
+} from "../objects/diagram.ts";
 import { parseGrafical } from "../objects/io.ts";
 import { badFileChoice, issuesToErrors } from "../objects/issues.ts";
 import { everyNode, nodesIn, steppedNodes } from "../objects/places.ts";
@@ -107,12 +113,22 @@ export function validateDiagram(raw: unknown, themes: Themes): Diagram | OpError
   const named = (raw as { stylesheet?: unknown }).stylesheet;
   const paint = themes.of(typeof named === "string" ? named : undefined).paint;
   const kinds = unknownKinds(raw, nodeTypes(paint));
-  const parsed = schemaOf(paint).safeParse(raw);
-  if (!parsed.success) return [...issuesToErrors(parsed.error.issues, raw, 0), ...kinds];
+  const diagram = built(raw, paint);
+  if (Array.isArray(diagram)) return [...diagram, ...kinds];
   if (kinds.length > 0) return kinds;
-  const diagram = build(parsed.data);
   const errors = checkIntegrity(diagram, themes);
   return errors.length > 0 ? errors : diagram;
+}
+
+/**
+ * The diagram a parsed file holds, its labels each checked by the sort it is on, or the errors of every issue the
+ * schemas find, in the order of the file's lists and then of its labels.
+ */
+function built(raw: object, paint: Paint): Diagram | OpError[] {
+  const parsed = schemaOf(paint).safeParse(raw);
+  const labels = parseLabels(raw);
+  if (parsed.success && labels.issues.length === 0) return build(parsed.data, labels.labels);
+  return issuesToErrors([...(parsed.error?.issues ?? []), ...labels.issues], raw, 0);
 }
 
 /** The refusal of a file whose format is newer than this engine reads, or nothing. */

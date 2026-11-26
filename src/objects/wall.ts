@@ -4,12 +4,10 @@
 
 import { z } from "zod";
 import { attribute, type Held, table } from "./file/attribute.ts";
-import type { LabelAlign } from "./file/fields.ts";
-import { LABEL_ALIGNS, nodeId, text } from "./file/fields.ts";
+import { nodeId, text } from "./file/fields.ts";
 import { list, type Read } from "./file/read.ts";
 import { ID, many, resettable, words } from "./file/words.ts";
 import { block, quote, ref } from "./file/write.ts";
-import { named } from "./label.ts";
 
 /** The wall's attributes after its id and its two sides, in the order of its block (specs/decisions, "An attribute is declared once, and its order is its block's"). */
 const WALL_FIELDS = {
@@ -33,10 +31,6 @@ export interface Wall extends Held<typeof WALL_FIELDS> {
   id: string;
   between: string[];
   and: string[];
-  /** Drawn as a dashed line through the wall's middle, with these words at its start. Absent: invisible. */
-  label?: string;
-  /** Absent: centred. */
-  labelAlign?: LabelAlign;
 }
 
 /** Empty space between two sides (specs/decisions, "Walls as space"): nodes and groups; it lets through edges, nodes and groups. */
@@ -44,16 +38,12 @@ export const wallSchema = z.strictObject({
   id: nodeId,
   between: z.array(nodeId).min(1),
   and: z.array(nodeId).min(1),
-  label: text.optional(),
-  labelAlign: z.enum(LABEL_ALIGNS).optional(),
   ...WALL_ATTRIBUTES.schema,
 });
 
 /** A wall of a parsed file, as the model holds it. */
 export function buildWall(x: z.output<typeof wallSchema>): Wall {
   const wall: Wall = { id: x.id, between: [...x.between], and: [...x.and] };
-  if (x.label !== undefined) wall.label = x.label;
-  if (x.labelAlign !== undefined) wall.labelAlign = x.labelAlign;
   WALL_ATTRIBUTES.copy(x, wall);
   return wall;
 }
@@ -81,7 +71,6 @@ export function readWalls(r: Read): Record<string, unknown>[] {
       and: list(b.attrs.get("and")),
     };
     WALL_ATTRIBUTES.take(b, o);
-    named(r, b.id as string, o);
     return o;
   });
 }

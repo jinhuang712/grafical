@@ -9,7 +9,7 @@ import {
   innerGroups,
   MAX_GROUP_DEPTH,
 } from "../../objects/group.ts";
-import { labelled, setLabel } from "../../objects/labels.ts";
+import { setLabel } from "../../objects/labels.ts";
 import type { Layer } from "../../objects/layer.ts";
 import { inGroup } from "../../objects/members.ts";
 import type { DiagramNode } from "../../objects/node.ts";
@@ -106,9 +106,10 @@ function addGroup(s: State, n: NewGroup, i: number): OpError[] {
   if (errors.length > 0) return errors;
   const deep = parent === undefined ? undefined : nestError(d, id, parent, i, "in");
   if (deep) return [deep];
-  const group = labelled("group", id, { text: n.label, sublabel: n.sublabel });
+  const group: Group = { id };
   if (parent !== undefined) group.in = parent;
   d.groups = [...(d.groups ?? []), group];
+  setLabel(d, id, { text: n.label, sublabel: n.sublabel });
   touch(s, id);
   return [];
 }

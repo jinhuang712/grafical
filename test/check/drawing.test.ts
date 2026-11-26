@@ -8,7 +8,7 @@ import type { Diagram } from "../../src/objects/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { defaultNodePaint } from "../../src/theme/paint.ts";
 import { PAINT } from "../../src/theme/themes.ts";
-import { e, layered, n } from "../fixtures/build.ts";
+import { e, labels, layered, n } from "../fixtures/build.ts";
 
 const m = await createMeasurer();
 
@@ -30,15 +30,14 @@ const crossed: Diagram = {
   ...layered([
     {
       id: "top",
-      label: "Top",
       nodes: [n("a1", "A one", "service", "m"), n("a2", "A two", "service", "m")],
     },
     {
       id: "bottom",
-      label: "Bottom",
       nodes: [n("b1", "B one", "service", "m"), n("b2", "B two", "service", "m")],
     },
   ]),
+  labels: labels({ top: "Top", bottom: "Bottom" }),
   edges: [e("a1", "b2", "call"), e("a2", "b1", "call")],
 };
 
@@ -47,14 +46,14 @@ const skipping: Diagram = {
   grafical: 1,
   title: "Skipping",
   ...layered([
-    { id: "top", label: "Top", nodes: [n("a", "A", "service", "m")] },
+    { id: "top", nodes: [n("a", "A", "service", "m")] },
     {
       id: "mid",
-      label: "Middle",
       nodes: [n("m1", "M one", "service", "m"), n("m2", "M two", "service", "m")],
     },
-    { id: "low", label: "Low", nodes: [n("z", "Z", "store", "m")] },
+    { id: "low", nodes: [n("z", "Z", "store", "m")] },
   ]),
+  labels: labels({ top: "Top", mid: "Middle", low: "Low" }),
   edges: [e("a", "m1", "call"), e("a", "m2", "call"), e("m1", "z", "call"), e("a", "z", "call")],
 };
 
@@ -152,14 +151,17 @@ describe('the drawing as facts (specs/decisions, "Records over prose")', () => {
       grafical: 1,
       title: "Fan",
       ...layered([
-        { id: "top", label: "Top", nodes: [n("a", "A", "service", "m")] },
+        { id: "top", nodes: [n("a", "A", "service", "m")] },
         {
           id: "low",
-          label: "Low",
           nodes: ["b1", "b2", "b3"].map((id) => n(id, id.toUpperCase(), "service", "m")),
         },
       ]),
-      edges: [e("a", "b1", "call"), e("a", "b2", "call"), e("a", "b3", "call", label)],
+      labels: [
+        ...labels({ top: "Top", low: "Low" }),
+        ...(label === undefined ? [] : labels({ "a-b3": label })),
+      ],
+      edges: [e("a", "b1", "call"), e("a", "b2", "call"), e("a", "b3", "call")],
     });
     const bundles = (d: Diagram) =>
       Object.fromEntries(drawing(d, layout(d, m)).edges.map((l) => [l.id, l.bundle]));

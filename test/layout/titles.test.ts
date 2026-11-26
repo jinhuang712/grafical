@@ -6,6 +6,7 @@ import { check } from "../../src/check/index.ts";
 import { layout } from "../../src/layout/index.ts";
 import type { Diagram, GroupTitle } from "../../src/objects/index.ts";
 import { writeDiagram, writeGrafical } from "../../src/objects/io.ts";
+import { labelOf, titleOf } from "../../src/objects/labels.ts";
 import { diffDiagrams } from "../../src/operations/diff/index.ts";
 import { type Op, parseOp } from "../../src/operations/ops.ts";
 import { applyOps, readDiagram, validateDiagram } from "../../src/pipeline/apply.ts";
@@ -93,10 +94,14 @@ describe("a layer's and a lane's label along its head", () => {
     fromYaml(`grafical: 1
 title: Rows
 lanes:
-  - {id: l, label: Lane${labelAt === undefined ? "" : `, labelAt: ${labelAt}`}}
+  - {id: l}
 layers:
-  - {id: a, label: Front, lane: l${labelAt === undefined ? "" : `, labelAt: ${labelAt}`}, look: band}
-  - {id: b, label: Back, lane: l, look: band}
+  - {id: a, lane: l, look: band}
+  - {id: b, lane: l, look: band}
+labels:
+  - {on: a, text: Front${labelAt === undefined ? "" : `, at: ${labelAt}`}}
+  - {on: b, text: Back}
+  - {on: l, text: Lane${labelAt === undefined ? "" : `, at: ${labelAt}`}}
 nodes:
   - {id: x, label: X, layer: a}
   - {id: y, label: Y, layer: a}
@@ -138,11 +143,11 @@ edges:
 describe("a group's stated label place", () => {
   it("is set, kept in the file, cleared and refused when unknown", () => {
     const d = ok(booking, [groupLabel("app", P["top-right"])]);
-    expect(d.groups?.[0]?.titleAt).toEqual(P["top-right"]);
+    expect(titleOf(labelOf(d, "app"))).toEqual(P["top-right"]);
     expect(writeDiagram(d)).toContain("  at: 1\n  side: top\n  place: inside");
     expect(readDiagram(writeDiagram(d))).toEqual(d);
     expect(
-      ok(d, [{ op: "label.set", ids: ["app"], at: "-" }]).groups?.[0]?.titleAt,
+      titleOf(labelOf(ok(d, [{ op: "label.set", ids: ["app"], at: "-" }]), "app")),
     ).toBeUndefined();
     // Only a group's label takes a side and a place.
     expect(fail(d, [groupLabel("apq", P.top)])[0]).toMatchObject({

@@ -2,7 +2,8 @@
 
 import type { Diagram } from "../../objects/diagram.ts";
 import { MAX_GROUP_DEPTH } from "../../objects/group.ts";
-import { type Label, labelOf, titleOf } from "../../objects/labels.ts";
+import type { Label } from "../../objects/label.ts";
+import { labelOf, titleOf } from "../../objects/labels.ts";
 import { everyNode } from "../../objects/places.ts";
 import { IDS, like, type Noun, owned, place, STYLE, styled } from "./shared.ts";
 

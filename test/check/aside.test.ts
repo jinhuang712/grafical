@@ -8,7 +8,7 @@ import { arrangementCost, asideNodes, layout } from "../../src/layout/index.ts";
 import type { Diagram, DiagramNode, Layer } from "../../src/objects/index.ts";
 import { orderNodes, putNode, putStepped } from "../../src/objects/places.ts";
 import { createMeasurer } from "../../src/text/index.ts";
-import { layered } from "../fixtures/build.ts";
+import { labels, layered } from "../fixtures/build.ts";
 
 const m = await createMeasurer();
 
@@ -26,9 +26,10 @@ function diagram(store: DiagramNode, low: DiagramNode[] = []): Diagram {
     grafical: 1,
     title: "T",
     ...layered([
-      { id: "top", label: "Top", nodes: [makeNode("a"), makeNode("b")] },
-      { id: "low", label: "Low", nodes: low },
+      { id: "top", nodes: [makeNode("a"), makeNode("b")] },
+      { id: "low", nodes: low },
     ]),
+    labels: labels({ top: "Top", low: "Low" }),
     edges: [
       { id: "a-db", from: "a", to: "db", kind: "call" },
       { id: "b-db", from: "b", to: "db", kind: "call" },

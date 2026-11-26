@@ -11,7 +11,7 @@ import type { DiagramNode } from "../../src/objects/node.ts";
 import { nodesIn, withLayers } from "../../src/objects/places.ts";
 import { kindsOf } from "../../src/pipeline/pipeline.ts";
 import { createMeasurer } from "../../src/text/index.ts";
-import { layered } from "../fixtures/build.ts";
+import { labels, layered } from "../fixtures/build.ts";
 import { tiny } from "../fixtures/diagrams.ts";
 
 const m = await createMeasurer();
@@ -198,7 +198,6 @@ describe("marks in the checker", () => {
       ...layered([
         {
           id: "row",
-          label: "Store",
           nodes: [
             {
               id: "mongo",
@@ -210,6 +209,7 @@ describe("marks in the checker", () => {
           ],
         },
       ]),
+      labels: labels({ row: "Store" }),
       edges: [],
     };
     expect(check(d, layout(d, m), m).filter((x) => x.code === "mark-covers")).toEqual([]);

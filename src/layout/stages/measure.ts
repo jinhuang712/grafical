@@ -1,7 +1,8 @@
 import { placeSteps } from "../../objects/cells/place-steps.ts";
 import { withCellTexts } from "../../objects/cells/texts.ts";
 import type { Diagram } from "../../objects/diagram.ts";
-import { type Label, labelsOf } from "../../objects/labels.ts";
+import type { Label } from "../../objects/label.ts";
+import { labelsOf } from "../../objects/labels.ts";
 import { marksByNode } from "../../objects/marks.ts";
 import { orderByColumns, orderByLanes } from "../../objects/order.ts";
 import { everyNode } from "../../objects/places.ts";

@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { showDiagram } from "../../src/cli/show.ts";
 import type { Diagram } from "../../src/objects/index.ts";
 import { writeDiagram } from "../../src/objects/io.ts";
+import { labelOf } from "../../src/objects/labels.ts";
 import { diffDiagrams } from "../../src/operations/diff/index.ts";
 import type { Op, OpOf } from "../../src/operations/ops.ts";
 import { readDiagram } from "../../src/pipeline/apply.ts";
@@ -29,9 +30,9 @@ describe('walls (specs/decisions, "Walls as space")', () => {
         between: ["upstream", "callers"],
         and: ["catalog-sync", "catalog-api"],
         allow: ["relay", "handlers"],
-        label: "private network",
       },
     ]);
+    expect(labelOf(d, "net")?.text).toBe("private network");
     const text = writeDiagram(d);
     expect(text).toContain("<wall> net {");
     expect(writeDiagram(readDiagram(text) as Diagram)).toBe(text);
@@ -70,10 +71,10 @@ describe('walls (specs/decisions, "Walls as space")', () => {
     const d = ok(fx, [net]).diagram;
     const renamed = ok(d, [{ op: "wall.set", ids: ["net"], label: "inside" }]);
     expect(renamed.changed).toEqual(["net"]);
-    expect(renamed.diagram.walls?.[0]?.label).toBe("inside");
+    expect(labelOf(renamed.diagram, "net")?.text).toBe("inside");
     // Without a label the wall is space alone, as one added without one.
     const bare = ok(d, [{ op: "wall.set", ids: ["net"], label: "-" }]).diagram;
-    expect(bare.walls?.[0]).not.toHaveProperty("label");
+    expect(labelOf(bare, "net")).toBeUndefined();
     const { label: _label, ...plain } = net as OpOf<"wall.set">;
     expect(writeDiagram(bare)).toBe(writeDiagram(ok(fx, [plain]).diagram));
     expect(writeDiagram(ok(d, diffDiagrams(d, bare)).diagram)).toBe(writeDiagram(bare));

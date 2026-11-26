@@ -6,6 +6,7 @@ import { check } from "../../src/check/index.ts";
 import { layout } from "../../src/layout/index.ts";
 import type { Diagram } from "../../src/objects/index.ts";
 import { writeDiagram } from "../../src/objects/io.ts";
+import { labelOf } from "../../src/objects/labels.ts";
 import { applyOps, readDiagram } from "../../src/pipeline/apply.ts";
 import { fromYaml, m, node } from "./bands.shared.ts";
 
@@ -14,10 +15,15 @@ describe('a layer with a look (specs/decisions, "Layers unseen, groups as system
     fromYaml(`grafical: 1
 title: looks
 layers:
-  - {id: apps, label: Apps}
-  - {id: core, label: Core services${core}}
-  - {id: bundle, label: Event bundle${bundle}}
-  - {id: stores, label: Stores}
+  - {id: apps}
+  - {id: core${core}}
+  - {id: bundle${bundle}}
+  - {id: stores}
+labels:
+  - {on: apps, text: Apps}
+  - {on: core, text: Core services}
+  - {on: bundle, text: Event bundle}
+  - {on: stores, text: Stores}
 nodes:
   - ${node("rider", "actor", "apps")}
   - ${node("driver", "actor", "apps")}
@@ -66,7 +72,7 @@ edges:
     ]);
     if ("errors" in r) throw new Error(JSON.stringify(r.errors));
     const d = r.diagram;
-    expect(d.layers.find((l) => l.id === "spare")).not.toHaveProperty("label");
+    expect(labelOf(d, "spare")).toBeUndefined();
     expect(readDiagram(writeDiagram(d))).toEqual(d);
     const s = layout(d, m);
     expect(check(d, s, m).filter((x) => x.owner === "engine")).toEqual([]);
@@ -95,13 +101,17 @@ describe('a band in a lane of its name (specs/decisions, "Layers unseen, groups 
     fromYaml(`grafical: 1
 title: lane
 layers:
-  - {id: top, label: Top}
-  - {id: stores, label: Stores, lane: l}
+  - {id: top}
+  - {id: stores, lane: l}
 nodes:
   - ${node("a", "service", "top")}
   - ${node("db", "store", "stores")}
 lanes:
-  - {id: l, label: ${lane}}
+  - {id: l}
+labels:
+  - {on: top, text: Top}
+  - {on: stores, text: Stores}
+  - {on: l, text: ${lane}}
 edges:
   - {id: e, from: a, to: stores, kind: call}
 `) as Diagram;

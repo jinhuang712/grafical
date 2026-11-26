@@ -6,6 +6,7 @@
 
 import type { Facts } from "../../core/errors.ts";
 import type { Diagram } from "../diagram.ts";
+import { withLabel } from "../labels.ts";
 import type { Layer } from "../layer.ts";
 import type { DiagramNode } from "../node.ts";
 import { stepOf } from "../node.ts";
@@ -122,11 +123,14 @@ export function placeSteps(d: Diagram): { d: Diagram; problems: StepPlaceProblem
   const bottom = Math.max(R - 1, ...rs, stray.length > 0 ? R : 0);
   const layers: Layer[] = [];
   for (let r = top; r <= bottom; r++) {
-    layers.push(base.layers[r] ?? emptyLayer(`-${layers.length}`, ""));
+    layers.push(base.layers[r] ?? emptyLayer(`-${layers.length}`));
   }
   const lists = layers.map((l) => [...nodesIn(base, l)]);
   for (const p of placed) insert(lists[p.r - top] as DiagramNode[], p, cells.colOf);
   (lists[lists.length - 1] as DiagramNode[]).push(...stray);
   const rows = layers.map((layer, k) => ({ layer, nodes: lists[k] as DiagramNode[] }));
-  return { d: withLayers(base, rows), problems };
+  // A layer added here has an empty label.
+  let out = withLayers(base, rows);
+  for (const l of layers) if (!base.layers.includes(l)) out = withLabel(out, l.id, { text: "" });
+  return { d: out, problems };
 }
