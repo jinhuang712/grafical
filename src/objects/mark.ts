@@ -303,6 +303,26 @@ export function readMarks(r: Read): Record<string, unknown>[] {
   return [...at.values()];
 }
 
+/**
+ * The refusal of the first mark block that is on something other than a node, such as an edge or a group, which no
+ * reader would take (specs/grafical-file.md, "`<mark>`"), or undefined.
+ */
+export function strayMark(r: Read): OpError | undefined {
+  const nodes = new Set(r.of("node").map((b) => b.id));
+  for (const b of r.of("mark")) {
+    const id = value(b.attrs.get("on") as string) as string;
+    if (nodes.has(id)) continue;
+    return {
+      code: "bad-value",
+      index: 0,
+      field: b.id === undefined ? "mark.on" : `mark ${b.id}.on`,
+      found: id,
+      facts: { allowed: ["a node"], line: b.at.get("on") ?? b.line },
+    };
+  }
+  return undefined;
+}
+
 /** The operations on a mark, by name, as the command line takes them. */
 export const MARK_OPS = {
   "mark.set": many(TEXT, {

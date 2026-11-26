@@ -23,7 +23,7 @@ import {
   writeOrders,
 } from "./layer.ts";
 import { LEGEND_ATTRS, readLegend, writeLegend } from "./legend.ts";
-import { MARK_ATTRS, readMarks, writeMarks } from "./mark.ts";
+import { MARK_ATTRS, readMarks, strayMark, writeMarks } from "./mark.ts";
 import { fileMarks } from "./marks.ts";
 import { NODE_ATTRS, readNode, readPlacedNodes, writeNodes } from "./node.ts";
 import { NOTE_ATTRS, readNotes, writeNotes } from "./note.ts";
@@ -86,7 +86,12 @@ export function parseGrafical(text: string): Record<string, unknown> | OpError[]
   const blocks = parseBlocks(text);
   if (!Array.isArray(blocks)) return [blocks];
   const r = reading(text, blocks, typed);
-  const refused = unknownBlock(text, blocks) ?? lookOfLabel(r) ?? namesNothing(r) ?? strayLabel(r);
+  const refused =
+    unknownBlock(text, blocks) ??
+    lookOfLabel(r) ??
+    namesNothing(r) ??
+    strayLabel(r) ??
+    strayMark(r);
   if (refused !== undefined) return [refused];
   const root = r.of("diagram")[0];
   if (root === undefined) return [bad(text, 1)];

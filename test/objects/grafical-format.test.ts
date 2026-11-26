@@ -97,6 +97,24 @@ describe("the .grafical file", () => {
     ]);
   });
 
+  it("reads a mark as an object of its own, on a node and in a slot, and refuses one on anything else", () => {
+    const head =
+      '<diagram> {\n  format: 1\n  title: "T"\n}\n\n<layer> a {\n}\n\n' +
+      "<order> layers {\n  of: @diagram\n  axis: down\n  items:\n    @a\n}\n\n" +
+      "<order> a-order {\n  of: @a\n  axis: across\n  items:\n    @n\n}\n\n" +
+      '<node> n {\n  text: "N"\n  layer: @a\n}\n\n';
+    const mark = (on: string) => `<mark> m {\n  on: @${on}\n  slot: left\n  text: "A"\n}\n`;
+    const back = readDiagram(head + mark("n"));
+    expect(Array.isArray(back) ? undefined : back.marks).toEqual([
+      { on: "n", slot: "left", text: "A" },
+    ]);
+    for (const on of ["a", "m"]) {
+      expect(parseGrafical(head + mark(on))).toMatchObject([
+        { code: "bad-value", field: "mark m.on", found: on, facts: { allowed: ["a node"] } },
+      ]);
+    }
+  });
+
   const FILE = [
     '<diagram> {\n  format: 1\n  title: "T"\n}\n\n<layer> a {\n}\n\n',
     "<order> layers {\n  of: @diagram\n  items:\n    @a\n}\n\n",
