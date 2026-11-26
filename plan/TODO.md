@@ -42,6 +42,18 @@
 - found: the owner's talk on the code's structure, 2026-11-20.
 - blocks: I80: The folders of `src` follow what a diagram is · I3: One declaration for each attribute · I83: Each sort is turned into geometry in one place · I84: A type of diagram has fixed places.
 
+### [P2][DISCUSSION] How a command names a label and a mark
+
+- description: A command names a label and a mark otherwise than the file and every answer do, two names for one thing where decision 069 "One name for each thing, and a name says what it is" asks for one.
+  - `label --set api-db` names a label by its object, and the file and a refusal name it `api-db-label`.
+  - `mark --set db:top-left` names a mark by its node and its slot, and the file and a refusal name it `db-top-left`.
+  - `show api-db` prints `label api-db-label` since 2026-11-26, and `show api-db-label` is refused as `unknown-command`, as F5.1.1: Everything about one object records.
+  - An ID takes no `:`, so the file cannot simply take the command's name of a mark.
+- created: 2026-11-26
+- status: OPEN
+- found: checking `show <id>` in the file's words, 2026-11-26.
+- related: [069. One name for each thing, and a name says what it is](../specs/decisions/069-one-name-for-each-thing-and-a-name-says-what-it-is.md)
+
 ### [P2][DISCUSSION] Why a test of the viewer fails at times
 
 - description: `test/cli/view.test.ts` "opens before the file exists and draws it once it is written" failed once in a full run of `pnpm test` on 2026-11-26 and passed alone and in the next full run.

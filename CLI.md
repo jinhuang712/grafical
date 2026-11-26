@@ -558,7 +558,7 @@ Every built-in stylesheet holds the styles `compact` · `airy` · `emphasis`.
 
 **Called by:** both
 
-**Prints:** `OK` and a `<diagram>` section in the words of the operations on stdout, an `<object>` section for one ID, or a `<drawing>` section of records with `--drawn`.
+**Prints:** `OK` and a `<diagram>` section in the words of the operations on stdout, an `<object>` section for one ID, or a `<drawing>` section of records with `--drawn`. The `<object>` section names each fact as the file does, in the order of the object's block, then gives the label, the marks and the note on the object as blocks of their own, such as `label api-db-label`, and then what else refers to it.
 
 **Status of its planned output:** ⬜ `show <id>` takes any object, styles and types too, and its `<object>` section gives its place, what it touches, each look with its source, its drawn record and the problems that name it.
 
@@ -750,7 +750,7 @@ WRITTEN
 - Keywords keep their capitals, such as `"outcome": "WRITTEN"`.
 - `diff` gives `{outcome, commands}`.
 - `show` gives `diagram` with a list for each sort and the orders as `[{of, items}]`, and a node names its `layer`.
-  - ⬜ Its keys take the file's names, such as `type` where it prints `kind`.
+  - Every key is the file's word as the file writes it: `type` · `text` · `border-width` among them.
 
 **Records:** a record is one line of `key=value` fields in the logfmt style, after its keyword where it has one.
 
@@ -769,7 +769,7 @@ WRITTEN
 - `description:` is the code's one fixed sentence, and it says what happened and never what to do.
 - `source:` says what caused it.
 - `detail:` holds the facts one per line, or `detail: -` when there are none.
-  - Its `field` names a flag of the command such as `type`, or a fact of a file by its object and attribute such as `node db.type` · `diagram.title` · `type store.shape`.
+  - Its `field` names a flag of the command such as `type`, or a fact of a file by its object and attribute such as `node db.type` · `diagram.title` · `type store.shape` · `label api-db-label.at` · `mark db-top-left.slot`.
 - `next:` names the commands that can change it in the order the help lists them, or `-`.
 
 The detail starts with `field` and `found`, or `owner` for a defect, and the other facts follow in one fixed order. An empty value or list prints `-`, and a fact that is absent is left out. A key for several things holds a list even of one: `likely`, `near`, `edges`, `ends`, `nodes`, `layers`, `groups`, `lanes`, `between`, `across`, `chain`, `clear`, `gutters`, `allowed`, `takes` and `chars`.

@@ -61,8 +61,11 @@ What changed in each release of `grafical`, from the side of the agent that draw
 - A refused write says what happened and which commands can change it.
 - A write says what it made, changed or removed and which warnings it brought or cleared.
 - An edge the agent let pass a bar brings no warning for it, since `--pass on` already says it passes.
-- `show` prints the diagram as facts, and `show --json` holds them as the file does: a node names its layer, and each layer's order is a list of its own.
-- A refusal of a file names the object and its attribute as the file does, such as `node db.type`.
+- `show` prints the diagram as facts, and `show --json` holds them as the file does: a node names its layer · each layer's order is a list of its own · every key is the file's word such as `border-width`.
+- `show <id>` names each fact of an object as the file does.
+- `show <id>` gives these on an object as blocks of their own: its label · its marks · its note.
+- A refusal of a file names the object and its attribute as the file does, such as `node db.type` or `mark db-top-left.slot`.
+- A file with a word in a `<label>` that the label of its object does not take is refused where that word had been dropped, such as `at` on an edge's label.
 - A file whose order of the layers leaves a layer out or names one twice is refused, where that layer had been dropped with its nodes.
 - A file with a `<label>` on a node or on anything else that takes none is refused, where that label had been dropped.
 - A file with a `<mark>` on anything but a node is refused, where that mark had been dropped.

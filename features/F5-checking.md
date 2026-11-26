@@ -29,7 +29,8 @@ The agent's view of a diagram, in place of reading the file.
 - **Commands:** [`show`](../CLI.md#show)
 
 - `show` prints the diagram in the same words as the operations, with every object in its order.
-- `show <id>` gives one object with its own values, and [F5.1.1: Everything about one object](#f511-everything-about-one-object) gives the rest.
+- `show <id>` gives one object with its own values in the words of the file, and [F5.1.1: Everything about one object](#f511-everything-about-one-object) gives the rest.
+- `show <id>` gives these on the object as blocks of their own: its label · its marks · its note.
 - `show` gives whatever the picture shows, and never a coordinate or how the engine worked.
 - `show --drawn` prints how the picture is drawn, as records with no advice:
   - Each node's place: layer · order · size · edges by side.
@@ -64,6 +65,7 @@ The agent's view of a diagram, in place of reading the file.
 - How it is drawn, as its record under `--drawn`.
 - The warnings and defects that name it.
 - Today a style cannot be shown, and `show warm` is refused as `unknown-command`.
+  - So is the ID of a label, a mark or a note, such as `show api-db-label`, though `show api-db` names it.
 - How the answer reads is not designed yet.
 
 - **Why:** [117. `show` gives what the picture shows and never the engine's inside](../specs/decisions/117-show-gives-what-the-picture-shows-and-never-the-engine-s-inside.md)

@@ -275,7 +275,13 @@ A style holds any look `grafical` can draw, the room around what marks it and a 
 
 ### `<label>`
 
-A label is a text on an edge or a region. A node's name is its `text`, since a node has no meaning without it.
+A label is a text on an edge or a region. A node's name is its `text`, since a node has no meaning without it. The label of each sort takes some of the words below beside its `on`, and a word it does not take is refused. 5 sorts of label take these words:
+
+- An edge's label: `text` · `seat` · `align` · `style` · the looks of a `<style>`.
+- A layer's and a column's label: `text` · `at`.
+- A lane's label: `text` · `at` · `align`.
+- A wall's label: `text` · `align`.
+- A group's label: `text` · `sublabel` · `at`, with `side` and `place` beside it.
 
 | Attribute | Value |
 |---|---|
