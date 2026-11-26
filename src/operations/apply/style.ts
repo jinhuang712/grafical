@@ -2,6 +2,7 @@ import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import { OWN_KEYS, type OwnSort } from "../../objects/file/style-attributes.ts";
 import { listOf, RESET } from "../../objects/file/words.ts";
+import { labelOf, setLabel } from "../../objects/labels.ts";
 import { everyNode } from "../../objects/places.ts";
 import { knownStyle, unknownStyle } from "./find.ts";
 import { unname } from "./legend.ts";
@@ -108,12 +109,11 @@ function unmark(o: { style?: string[] }, id: string) {
   else delete o.style;
 }
 
-/** Takes the style `id` out of the styles an edge's label marks; the list goes when it empties. */
-function unmarkLabel(e: { labelStyle?: string[] }, id: string) {
-  const rest = e.labelStyle?.filter((x) => x !== id);
+/** Takes the style `id` out of the styles the label on `owner` marks; the list goes when it empties. */
+function unmarkLabel(d: Diagram, owner: string, id: string) {
+  const rest = labelOf(d, owner)?.style?.filter((x) => x !== id);
   if (rest === undefined) return;
-  if (rest.length > 0) e.labelStyle = rest;
-  else delete e.labelStyle;
+  setLabel(d, owner, { style: rest.length > 0 ? rest : undefined });
 }
 
 /** Removes styles of the diagram's own, and takes them off every object and label that marks them. */
@@ -143,7 +143,7 @@ function unmarkAll(d: Diagram, id: string) {
     ...(d.columns ?? []),
   ])
     unmark(o, id);
-  for (const e of d.edges) unmarkLabel(e, id);
+  for (const e of d.edges) unmarkLabel(d, e.id, id);
 }
 
 /**

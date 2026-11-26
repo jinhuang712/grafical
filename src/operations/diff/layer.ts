@@ -1,3 +1,4 @@
+import { labelOf } from "../../objects/labels.ts";
 import type { Layer } from "../../objects/layer.ts";
 import type { Op } from "../ops.ts";
 import type { Ctx } from "./context.ts";
@@ -11,11 +12,16 @@ function newLayerPlace(prev: string | undefined, order: readonly string[]): Reco
 }
 
 /** The command that makes a new layer, with its label, styles, own look and place. */
-function layerMade(l: Layer, prev: string | undefined, order: readonly string[]): Op {
+function layerMade(
+  l: Layer,
+  text: string | undefined,
+  at: { prev: string | undefined; order: readonly string[] },
+): Op {
+  const { prev, order } = at;
   return {
     op: "layer.set",
     ids: [l.id],
-    ...(l.label === undefined ? {} : { label: l.label }),
+    ...(text === undefined ? {} : { label: text }),
     ...styleFlag(l.style),
     ...ownFlags("layer", undefined, l),
     ...newLayerPlace(prev, order),
@@ -51,7 +57,7 @@ export function layersMove(cx: Ctx): void {
       order.splice(order.indexOf(l.id), 1);
       ops.push(layerMoved(l.id, prev));
     } else {
-      ops.push(layerMade(l, prev, order));
+      ops.push(layerMade(l, labelOf(a, l.id)?.text, { prev, order }));
       newLayerLane(cx, l.id, prev);
     }
     const at = prev === undefined ? 0 : order.indexOf(prev) + 1;
@@ -65,8 +71,9 @@ export function layersSay(cx: Ctx): void {
   for (const l of a.layers) {
     const was = b.layers.find((x) => x.id === l.id);
     // No operation takes a layer's label away, so a layer that has none was made without one.
-    if (was !== undefined && l.label !== undefined && was.label !== l.label) {
-      ops.push({ op: "layer.set", ids: [l.id], label: l.label });
+    const text = labelOf(a, l.id)?.text;
+    if (was !== undefined && text !== undefined && labelOf(b, was.id)?.text !== text) {
+      ops.push({ op: "layer.set", ids: [l.id], label: text });
     }
     if (l.look !== was?.look) ops.push({ op: "layer.set", ids: [l.id], look: str(l.look) });
   }

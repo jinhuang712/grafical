@@ -1,6 +1,8 @@
+import type { Diagram } from "../../objects/diagram.ts";
 import type { LabelAlign } from "../../objects/file/fields.ts";
 import { OWN_KEYS, type OwnSort } from "../../objects/file/style-attributes.ts";
 import { RESET } from "../../objects/file/words.ts";
+import { labelsOf } from "../../objects/labels.ts";
 import type { Op } from "../ops.ts";
 
 /** A value as a command's flag says it, and a reset when there is none. */
@@ -86,7 +88,7 @@ export const said = (noun: Noun, id: string, flags: Record<string, string>) =>
   ({ op: `${noun}.set`, ids: [id], ...flags }) as Op;
 /** An object as a record of its fields, to read them by name. */
 export const fields = (x: object) => x as Record<string, unknown>;
-/** Says the label alignment of what changed, for each object whose own differs. */
+/** Says how a node's text lines up, for each node whose own differs: a node's text is its own and no label. */
 export const aligns = <T extends { id: string; labelAlign?: LabelAlign }>(
   ops: Op[],
   was: T[],
@@ -97,3 +99,22 @@ export const aligns = <T extends { id: string; labelAlign?: LabelAlign }>(
     ops.push({ op: "label.set", ids: [x.id], align: x.labelAlign ?? "center" });
   }
 };
+/**
+ * The commands for how the labels on the objects `of` gives line up, where that changed: centred when a label states
+ * no alignment. An object of `of` in `b` only is the one it was.
+ */
+export function labelAligns(
+  ops: Op[],
+  b: Diagram,
+  a: Diagram,
+  of: (d: Diagram) => readonly { id: string }[] | undefined,
+): void {
+  const had = new Set((of(b) ?? []).map((x) => x.id));
+  const was = labelsOf(b);
+  const now = labelsOf(a);
+  for (const { id } of of(a) ?? []) {
+    const align = now.get(id)?.align;
+    if ((had.has(id) ? was.get(id)?.align : undefined) === align) continue;
+    ops.push({ op: "label.set", ids: [id], align: align ?? "center" });
+  }
+}

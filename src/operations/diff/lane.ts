@@ -1,4 +1,5 @@
 import { RESET } from "../../objects/file/words.ts";
+import { labelOf } from "../../objects/labels.ts";
 import type { Layer } from "../../objects/layer.ts";
 import type { Ctx } from "./context.ts";
 import type { Members } from "./members.ts";
@@ -55,18 +56,20 @@ export function lanesLeave(cx: Ctx): void {
 
 /** Makes the new lanes and says the new label of those that stay. */
 export function lanesSay(cx: Ctx): void {
-  const { ops, bLanes, aLanes, keptLanes } = cx;
+  const { b, a, ops, bLanes, aLanes, keptLanes } = cx;
   for (const x of aLanes) {
     const was = keptLanes.has(x.id) ? bLanes.get(x.id) : undefined;
+    const text = labelOf(a, x.id)?.text as string;
     if (was === undefined)
       ops.push({
         op: "lane.set",
         ids: [x.id],
-        label: x.label,
+        label: text,
         ...styleFlag(x.style),
         ...ownFlags("lane", undefined, x),
       });
-    else if (x.label !== was.label) ops.push({ op: "lane.set", ids: [x.id], label: x.label });
+    else if (text !== labelOf(b, was.id)?.text)
+      ops.push({ op: "lane.set", ids: [x.id], label: text });
   }
 }
 

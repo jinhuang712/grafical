@@ -9,6 +9,7 @@ import {
   innerGroups,
   MAX_GROUP_DEPTH,
 } from "../../objects/group.ts";
+import { labelled, setLabel } from "../../objects/labels.ts";
 import type { Layer } from "../../objects/layer.ts";
 import { inGroup } from "../../objects/members.ts";
 import type { DiagramNode } from "../../objects/node.ts";
@@ -104,8 +105,7 @@ function addGroup(s: State, n: NewGroup, i: number): OpError[] {
   if (errors.length > 0) return errors;
   const deep = parent === undefined ? undefined : nestError(d, id, parent, i, "in");
   if (deep) return [deep];
-  const group: Group = { id, label: n.label };
-  if (n.sublabel !== undefined) group.sublabel = n.sublabel;
+  const group = labelled("group", id, { text: n.label, sublabel: n.sublabel });
   if (parent !== undefined) group.in = parent;
   d.groups = [...(d.groups ?? []), group];
   touch(s, id);
@@ -229,12 +229,11 @@ function createGroup(s: State, op: OpOf<"group.set">, id: string, i: number): Op
 /** The facts `group --set` changes on a group that exists: its words and the group it sits in. */
 function groupFacts(s: State, op: OpOf<"group.set">, g: Group, i: number): OpError[] {
   if (op.label !== undefined) {
-    g.label = op.label;
+    setLabel(s.d, g.id, { text: op.label });
     touch(s, g.id);
   }
   if (op.sublabel !== undefined) {
-    if (op.sublabel === RESET) delete g.sublabel;
-    else g.sublabel = op.sublabel;
+    setLabel(s.d, g.id, { sublabel: op.sublabel === RESET ? undefined : op.sublabel });
     touch(s, g.id);
   }
   if (op.in === undefined) return [];

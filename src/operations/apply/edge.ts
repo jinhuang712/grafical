@@ -14,6 +14,7 @@ import type { EdgeSide } from "../../objects/file/fields.ts";
 import { stylesheetsAllowed } from "../../objects/file/fields.ts";
 import { closest } from "../../objects/file/suggest.ts";
 import { numberOf, RESET } from "../../objects/file/words.ts";
+import { setLabel, takeLabel } from "../../objects/labels.ts";
 import { endIds, endKind, passable } from "../../objects/members.ts";
 import { weightLevels } from "../../theme/themes.ts";
 import type { OpOf } from "../ops.ts";
@@ -98,17 +99,17 @@ export function addEdge(s: State, e: NewEdge, i: number): OpError[] {
   const kind = edgeKindOf(e.type) ?? DEFAULT_EDGE_KIND;
   if (e.both && kind === "link") errors.push(bothOnLink(e.id, i, "both", "on"));
   if (errors.length > 0) return errors;
-  const edge = newEdge(e, kind);
-  d.edges.push(edge);
+  const edge = putEdge(d, e, kind);
   touch(s, e.id);
   if (e.type === undefined || edgeKindOf(e.type)) return [];
   return setType(s, edge, e.type, EDGE_KINDS, i);
 }
 
-/** The edge a new edge's facts make, of the kind `kind`. */
-function newEdge(e: NewEdge, kind: EdgeKind): Edge {
+/** Puts the edge a new edge's facts make, of the kind `kind`, last among the diagram's edges. */
+function putEdge(d: Diagram, e: NewEdge, kind: EdgeKind): Edge {
   const edge: Edge = { id: e.id, from: e.from, to: e.to, kind };
-  if (e.label !== undefined) edge.label = e.label;
+  d.edges.push(edge);
+  if (e.label !== undefined) setLabel(d, e.id, { text: e.label });
   if (e.both) edge.both = true;
   if (e.pass) edge.pass = true;
   return edge;
@@ -226,13 +227,8 @@ function edgeEnds(s: State, e: Edge, op: OpOf<"edge.set">, i: number): OpError[]
 /** An edge's label, or none with `-`, which takes how the label sits and looks too. */
 function edgeLabel(s: State, e: Edge, label: string | undefined) {
   if (label === undefined) return;
-  if (label === RESET) {
-    delete e.label;
-    delete e.seat;
-    delete e.labelAlign;
-    delete e.labelStyle;
-    delete e.labelLook;
-  } else e.label = label;
+  if (label === RESET) takeLabel(s.d, e.id);
+  else setLabel(s.d, e.id, { text: label });
   touch(s, e.id);
 }
 

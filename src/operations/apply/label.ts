@@ -1,9 +1,8 @@
 import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
-import type { Edge } from "../../objects/edge.ts";
 import type { EdgeSide, LabelAlign } from "../../objects/file/fields.ts";
 import { RESET } from "../../objects/file/words.ts";
-import type { Group } from "../../objects/group.ts";
+import { labelOf, setLabel, titleOf } from "../../objects/labels.ts";
 import { findNode } from "../../objects/places.ts";
 import type { OpOf } from "../ops.ts";
 import { unknownEdge } from "./find.ts";
@@ -27,25 +26,24 @@ export const labelSet: Run<"label.set"> = (s, op, i) => {
   return [];
 };
 
-/** Whether an object has a label with words. */
-const labelled = (x: { label?: string } | undefined) => (x?.label ?? "") !== "";
+/** Whether the edge or the region `id` has a label with words. */
+const labelled = (d: Diagram, id: string) => (labelOf(d, id)?.text ?? "") !== "";
 
-/** The edge `id` when it has a label, or the refusal of an object that is no such edge. */
-function labelledEdge(s: State, id: string, i: number): Edge | OpError {
-  const edge = s.d.edges.find((x) => x.id === id);
-  if (edge === undefined || !labelled(edge)) return badValue("id", id, ["an edge with a label"], i);
-  return edge;
+/** The refusal of an object that is no edge with a label, or undefined for one that is. */
+function notLabelledEdge(s: State, id: string, i: number): OpError | undefined {
+  const edge = s.d.edges.some((x) => x.id === id);
+  if (!edge || !labelled(s.d, id)) return badValue("id", id, ["an edge with a label"], i);
+  return undefined;
 }
 
 /** What an edge's label looks like (specs/decisions, "An object names the styles it uses"). */
 function labelStyle(s: State, op: LabelOp, id: string, i: number): OpError[] {
   if (op.style === undefined) return [];
-  const edge = labelledEdge(s, id, i);
-  if ("code" in edge) return [edge];
-  const styles = markStyles(s, op.style, edge.labelStyle, i);
+  const refused = notLabelledEdge(s, id, i);
+  if (refused !== undefined) return [refused];
+  const styles = markStyles(s, op.style, labelOf(s.d, id)?.style, i);
   if (isStyleErrors(styles)) return styles;
-  if (styles === undefined) delete edge.labelStyle;
-  else edge.labelStyle = styles;
+  setLabel(s.d, id, { style: styles });
   touch(s, id);
   return [];
 }
@@ -53,12 +51,11 @@ function labelStyle(s: State, op: LabelOp, id: string, i: number): OpError[] {
 /** What an edge's label holds itself, over the styles it marks. */
 function labelOwn(s: State, op: LabelOp, id: string, i: number): OpError[] {
   if (!namesOwn("label", op)) return [];
-  const edge = labelledEdge(s, id, i);
-  if ("code" in edge) return [edge];
-  const look = { ...edge.labelLook };
+  const refused = notLabelledEdge(s, id, i);
+  if (refused !== undefined) return [refused];
+  const look = { ...labelOf(s.d, id)?.look };
   ownOf(s, "label", look, id, op);
-  if (Object.keys(look).length > 0) edge.labelLook = look;
-  else delete edge.labelLook;
+  setLabel(s.d, id, { look: Object.keys(look).length > 0 ? look : undefined });
   return [];
 }
 
@@ -70,22 +67,33 @@ function labelAlign(s: State, op: LabelOp, id: string, i: number): OpError[] {
   if (op.align === undefined) return [];
   const d = s.d;
   const align = (op.align === RESET ? "center" : op.align) as LabelAlign;
-  const lane = d.lanes?.find((x) => x.id === id);
-  const held = lane ?? alignHolder(d, id);
-  if (held === undefined || !labelled(held)) {
-    return [badValue("id", id, ["a node, an edge, a wall or a lane with a label"], i)];
-  }
-  if (align === "center" && lane === undefined) delete held.labelAlign;
-  else held.labelAlign = align;
+  const lane = d.lanes?.some((x) => x.id === id) === true;
+  const kept = align === "center" && !lane ? undefined : align;
+  const aligned = lane || alignsLabel(d, id) ? alignLabel(d, id, kept) : alignNode(d, id, kept);
+  if (!aligned) return [badValue("id", id, ["a node, an edge, a wall or a lane with a label"], i)];
   touch(s, id);
   return [];
 }
 
-/** The wall, edge or node `id` whose label's lines may line up, after a lane. */
-function alignHolder(d: Diagram, id: string) {
-  return (
-    d.walls?.find((x) => x.id === id) ?? d.edges.find((x) => x.id === id) ?? findNode(d, id)?.node
-  );
+/** Whether `id` is a wall or an edge, whose label's lines may line up. */
+function alignsLabel(d: Diagram, id: string): boolean {
+  return d.walls?.some((x) => x.id === id) === true || d.edges.some((x) => x.id === id);
+}
+
+/** Lines up the lines of the label on `id`, or says it has no label with words. */
+function alignLabel(d: Diagram, id: string, align: LabelAlign | undefined): boolean {
+  if (!labelled(d, id)) return false;
+  setLabel(d, id, { align });
+  return true;
+}
+
+/** Lines up the lines of the node `id`'s text, or says there is no such node with words. */
+function alignNode(d: Diagram, id: string, align: LabelAlign | undefined): boolean {
+  const node = findNode(d, id)?.node;
+  if (node === undefined || node.label === "") return false;
+  if (align === undefined) delete node.labelAlign;
+  else node.labelAlign = align;
+  return true;
 }
 
 /** Whether an operation says where a label sits. */
@@ -95,11 +103,9 @@ const givesPlace = (op: LabelOp) =>
 /** Whether an edge's label sits beside its line or on it. */
 function labelSeat(s: State, op: LabelOp, id: string, i: number): OpError[] {
   if (op.seat === undefined) return [];
-  const edge = s.d.edges.find((x) => x.id === id);
-  if (edge === undefined) return [unknownEdge(s.d, id, i, "id")];
-  if (!labelled(edge)) return [badValue("id", id, ["an edge with a label"], i)];
-  if (op.seat === "beside") edge.seat = "beside";
-  else delete edge.seat;
+  if (!s.d.edges.some((x) => x.id === id)) return [unknownEdge(s.d, id, i, "id")];
+  if (!labelled(s.d, id)) return [badValue("id", id, ["an edge with a label"], i)];
+  setLabel(s.d, id, { seat: op.seat === "beside" ? "beside" : undefined });
   touch(s, id);
   return [];
 }
@@ -107,9 +113,8 @@ function labelSeat(s: State, op: LabelOp, id: string, i: number): OpError[] {
 /** Where a region's label sits: a group's on a side, and a layer's, a lane's or a column's along its head. */
 function labelPlace(s: State, op: LabelOp, id: string, i: number): OpError[] {
   if (!givesPlace(op)) return [];
-  const group = s.d.groups?.find((x) => x.id === id);
-  if (group !== undefined) {
-    groupTitleAt(group, op);
+  if (s.d.groups?.some((x) => x.id === id) === true) {
+    groupTitleAt(s.d, id, op);
     touch(s, id);
     return [];
   }
@@ -128,31 +133,27 @@ function orHad<T extends string>(given: string | undefined, had: T | undefined, 
 }
 
 /** Where a group's label sits (specs/decisions, "A region's label sits at a fraction of a side"). */
-function groupTitleAt(group: Group, op: LabelOp) {
+function groupTitleAt(d: Diagram, id: string, op: LabelOp) {
   if (op.at === RESET) {
-    delete group.titleAt;
+    setLabel(d, id, { at: undefined });
     return;
   }
-  const now = group.titleAt;
+  const now = titleOf(labelOf(d, id));
   const at = op.at === undefined ? (now?.at ?? 0) : Number(op.at);
   const side = orHad<EdgeSide>(op.side, now?.side, "top");
   const place = orHad<"inside" | "outside">(op.place, now?.place, "inside");
-  group.titleAt = { at, side, place };
+  setLabel(d, id, { at, side, place });
 }
 
 /** Where a layer's, a lane's or a column's label sits along its head. */
 function headLabelAt(s: State, op: LabelOp, id: string, i: number): OpError[] {
   const d = s.d;
-  const held =
-    d.lanes?.find((x) => x.id === id) ??
-    d.layers.find((x) => x.id === id) ??
-    d.columns?.find((x) => x.id === id);
-  if (held === undefined) {
+  const held = [d.lanes, d.layers, d.columns].some((list) => list?.some((x) => x.id === id));
+  if (!held) {
     return [badValue("at", op.at ?? "", ["a group's, a layer's, a lane's or a column's label"], i)];
   }
-  if (!labelled(held)) return [badValue("id", id, ["a layer with a label"], i)];
-  if (op.at === RESET) delete held.labelAt;
-  else held.labelAt = Number(op.at);
+  if (!labelled(d, id)) return [badValue("id", id, ["a layer with a label"], i)];
+  setLabel(d, id, { at: op.at === RESET ? undefined : Number(op.at) });
   touch(s, id);
   return [];
 }

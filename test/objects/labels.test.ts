@@ -88,6 +88,12 @@ describe("the questions of a label", () => {
     expect(labelOf(d, "zz")).toBeUndefined();
   });
 
+  it("gives the words of a label whose block states no text", () => {
+    const d = sample();
+    d.layers[1] = { ...(d.layers[1] as Diagram["layers"][number]), labelAt: 0.5 };
+    expect(labelOf(d, "bot")).toEqual({ at: 0.5 });
+  });
+
   it("gives every label by its object's id, in the file's order of labels", () => {
     const d = sample();
     const all = labelsOf(d);

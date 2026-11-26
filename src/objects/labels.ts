@@ -19,10 +19,11 @@ import type { Wall } from "./wall.ts";
 /**
  * A label, in the words of its block. Each sort's label holds only some of them: an edge's its text, align, seat,
  * style and look · a layer's and a column's its text and at · a lane's its text, align and at · a wall's its text and
- * align · a group's its text, sublabel, and at, side and place together.
+ * align · a group's its text, sublabel, and at, side and place together. A block may state no text, and then holds
+ * only its other words, which the file does not write.
  */
 export interface Label {
-  readonly text: string;
+  readonly text?: string;
   /** A group's second line. */
   readonly sublabel?: string;
   /** How its lines line up. */
@@ -119,19 +120,18 @@ function owners(d: Diagram): Owner[] {
 /** An owner's fields, by name. */
 const fieldsOf = (owner: Owner) => owner.o as unknown as Record<string, unknown>;
 
-/** The label an owner holds, or nothing when it has no text. */
+/** The label an owner holds, or nothing when it holds no word of one. */
 function read(owner: Owner): Label | undefined {
   const o = fieldsOf(owner);
   const out: Record<string, unknown> = {};
   for (const [word, field] of Object.entries(FIELDS[owner.sort])) {
     if (o[field] !== undefined) out[word] = o[field];
   }
-  if (out.text === undefined) return undefined;
   if (owner.sort === "group" && owner.o.titleAt !== undefined) {
     const { at, side, place } = owner.o.titleAt;
     Object.assign(out, { at, side, place });
   }
-  return out as unknown as Label;
+  return Object.keys(out).length === 0 ? undefined : (out as Label);
 }
 
 /** A value as the owner keeps it: a list or a look of its own, so that the caller's is not shared. */

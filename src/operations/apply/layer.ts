@@ -1,6 +1,7 @@
 import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import { RESET } from "../../objects/file/words.ts";
+import { setLabel, takeLabel } from "../../objects/labels.ts";
 import type { Layer, LayerLook } from "../../objects/layer.ts";
 import type { DiagramNode } from "../../objects/node.ts";
 import {
@@ -59,10 +60,8 @@ function changeLayer(
     return [elsewhere(was.id, "layer", i)];
   }
   if (op.label === undefined) return [];
-  if (op.label === RESET) {
-    delete was.label;
-    delete was.labelAt;
-  } else was.label = op.label;
+  if (op.label === RESET) takeLabel(s.d, was.id);
+  else setLabel(s.d, was.id, { text: op.label });
   touch(s, was.id);
   return [];
 }

@@ -6,6 +6,7 @@
 // change: a change is asked for by name.
 
 import type { Diagram } from "./diagram.ts";
+import { labelled } from "./labels.ts";
 import type { Layer } from "./layer.ts";
 import type { DiagramNode } from "./node.ts";
 import { cellTexts } from "./text.ts";
@@ -117,7 +118,7 @@ export function dropMember(_d: Diagram, layer: Layer, id: string): void {
 
 /** A new layer with no node in it, which the caller puts in a diagram. */
 export function emptyLayer(id: string, label?: string): Layer {
-  return { id, ...(label === undefined ? {} : { label }), nodes: [] };
+  return { ...(label === undefined ? { id } : labelled("layer", id, { text: label })), nodes: [] };
 }
 
 /**

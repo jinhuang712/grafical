@@ -1,4 +1,5 @@
 import { RESET } from "../../objects/file/words.ts";
+import { labelOf } from "../../objects/labels.ts";
 import type { Ctx } from "./context.ts";
 import type { Members } from "./members.ts";
 import { ownFlags, str, styleFlag } from "./shared.ts";
@@ -14,17 +15,18 @@ export function columnsSay(cx: Ctx): void {
   const { b, a, ops, keptColumns } = cx;
   // A column is made once the lanes that ran as columns are left: a diagram has one or the other.
   for (const c of a.columns ?? []) {
+    const text = labelOf(a, c.id)?.text;
     if (!keptColumns.has(c.id))
       ops.push({
         op: "column.set",
         ids: [c.id],
-        ...(c.label === undefined ? {} : { label: c.label }),
+        ...(text === undefined ? {} : { label: text }),
         ...styleFlag(c.style),
         ...ownFlags("column", undefined, c),
       });
     else {
-      const was = (b.columns ?? []).find((y) => y.id === c.id)?.label;
-      if (was !== c.label) ops.push({ op: "column.set", ids: [c.id], label: str(c.label) });
+      const was = (b.columns ?? []).some((y) => y.id === c.id) ? labelOf(b, c.id)?.text : undefined;
+      if (was !== text) ops.push({ op: "column.set", ids: [c.id], label: str(text) });
     }
   }
 }

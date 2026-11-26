@@ -1,5 +1,7 @@
 import { RESET } from "../../objects/file/words.ts";
 import type { Group } from "../../objects/group.ts";
+import type { GroupTitle } from "../../objects/label.ts";
+import { type Label, labelOf, titleOf } from "../../objects/labels.ts";
 import { nodesIn } from "../../objects/places.ts";
 import type { Op } from "../ops.ts";
 import type { Ctx } from "./context.ts";
@@ -77,51 +79,60 @@ export function groupsLeave(cx: Ctx): void {
   }
 }
 
-/** Where a group's label sits, as `label --set` says it. */
-function titleAt(g: Group): Op {
-  if (g.titleAt === undefined) return { op: "label.set", ids: [g.id], at: RESET };
+/** Where the group `id`'s label sits, as `label --set` says it. */
+function titleAt(id: string, title: GroupTitle | undefined): Op {
+  if (title === undefined) return { op: "label.set", ids: [id], at: RESET };
   return {
     op: "label.set",
-    ids: [g.id],
-    at: String(g.titleAt.at),
-    side: g.titleAt.side,
-    place: g.titleAt.place,
+    ids: [id],
+    at: String(title.at),
+    side: title.side,
+    place: title.place,
   };
 }
 
 /** The commands that make a new group with its words, type, styles, own look and where its label sits. */
-function groupMade(ops: Op[], g: Group): void {
+function groupMade(ops: Op[], g: Group, label: Label): void {
   ops.push({
     op: "group.set",
     ids: [g.id],
-    label: g.label,
-    ...(g.sublabel === undefined ? {} : { sublabel: g.sublabel }),
+    label: label.text as string,
+    ...(label.sublabel === undefined ? {} : { sublabel: label.sublabel }),
     ...((g.type ?? g.kind) === undefined ? {} : { type: g.type ?? g.kind }),
     ...styleFlag(g.style),
     ...ownFlags("group", undefined, g),
   });
-  if (g.titleAt !== undefined) ops.push(titleAt(g));
+  const title = titleOf(label);
+  if (title !== undefined) ops.push(titleAt(g.id, title));
 }
 
 /** The commands for what changed of a kept group's words, type and where its label sits. */
-function groupChanged(ops: Op[], g: Group, was: Group): void {
-  if (g.label !== was.label) ops.push({ op: "group.set", ids: [g.id], label: g.label });
-  if (g.sublabel !== was.sublabel)
-    ops.push({ op: "group.set", ids: [g.id], sublabel: str(g.sublabel) });
+function groupChanged(ops: Op[], g: Group, was: Group, { had, now }: Labels): void {
+  if (now.text !== had.text) ops.push({ op: "group.set", ids: [g.id], label: now.text as string });
+  if (now.sublabel !== had.sublabel)
+    ops.push({ op: "group.set", ids: [g.id], sublabel: str(now.sublabel) });
   if (g.kind !== was.kind || g.type !== was.type)
     ops.push({ op: "group.set", ids: [g.id], type: g.type ?? g.kind ?? "group" });
-  if (JSON.stringify(g.titleAt) !== JSON.stringify(was.titleAt)) ops.push(titleAt(g));
+  const title = titleOf(now);
+  if (JSON.stringify(title) !== JSON.stringify(titleOf(had))) ops.push(titleAt(g.id, title));
+}
+
+/** The labels of a kept group, before and after. */
+interface Labels {
+  had: Label;
+  now: Label;
 }
 
 /** Makes the new groups and says what changed of those that stay (step 8). */
 export function groupsSay(cx: Ctx): void {
-  const { ops, bGroups, aGroups, keptGroups } = cx;
+  const { b, a, ops, bGroups, aGroups, keptGroups } = cx;
   // 8. Groups and lanes, then who is in them: everyone leaves first, so that lanes
   // can change the way they run.
   for (const g of aGroups) {
     const was = keptGroups.has(g.id) ? bGroups.get(g.id) : undefined;
-    if (was === undefined) groupMade(ops, g);
-    else groupChanged(ops, g, was);
+    const now = labelOf(a, g.id) ?? {};
+    if (was === undefined) groupMade(ops, g, now);
+    else groupChanged(ops, g, was, { had: labelOf(b, was.id) ?? {}, now });
   }
 }
 

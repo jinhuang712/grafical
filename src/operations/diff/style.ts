@@ -1,3 +1,4 @@
+import { labelsOf } from "../../objects/labels.ts";
 import { everyNode } from "../../objects/places.ts";
 import type { Ctx } from "./context.ts";
 import { fields, joined, type Noun, ownFlags, resets, said, same } from "./shared.ts";
@@ -79,12 +80,14 @@ export function stylesKept(cx: Ctx): void {
 
 /** Says the styles the labels of the edges that stay mark, where they changed. */
 function labelStylesKept(cx: Ctx): void {
-  const { a, ops, bEdges, keptEdges } = cx;
+  const { b, a, ops, bEdges, keptEdges } = cx;
+  const bLabels = labelsOf(b);
+  const aLabels = labelsOf(a);
   for (const e of a.edges) {
     if (!keptEdges.has(e.id)) continue;
-    const was = bEdges.get(e.id)?.labelStyle;
-    if (!same(was, e.labelStyle))
-      ops.push({ op: "label.set", ids: [e.id], style: joined(e.labelStyle) });
+    const was = bEdges.has(e.id) ? bLabels.get(e.id)?.style : undefined;
+    const style = aLabels.get(e.id)?.style;
+    if (!same(was, style)) ops.push({ op: "label.set", ids: [e.id], style: joined(style) });
   }
 }
 

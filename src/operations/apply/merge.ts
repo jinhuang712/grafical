@@ -3,6 +3,7 @@
 import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import type { Edge } from "../../objects/edge.ts";
+import { labelsOf } from "../../objects/labels.ts";
 import type { DiagramNode } from "../../objects/node.ts";
 import {
   type Found,
@@ -105,9 +106,11 @@ export function dropAligns(s: State, gone: ReadonlySet<string>) {
 function mergeEdges(s: State, merged: ReadonlySet<string>, id: string) {
   const seen = new Set<string>();
   const kept: Edge[] = [];
+  const labels = labelsOf(s.d);
   for (const e of s.d.edges) {
     const moved = movedEdge(e, merged, id);
-    const key = `${moved.from}\u0000${moved.to}\u0000${e.kind}\u0000${e.label ?? ""}\u0000${e.step ?? ""}`;
+    const text = labels.get(e.id)?.text;
+    const key = `${moved.from}\u0000${moved.to}\u0000${e.kind}\u0000${text ?? ""}\u0000${e.step ?? ""}`;
     if (inside(e, merged, id) || seen.has(key)) {
       touch(s, e.id);
       continue;

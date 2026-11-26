@@ -2,6 +2,7 @@ import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import { closest } from "../../objects/file/suggest.ts";
 import { RESET } from "../../objects/file/words.ts";
+import { setLabel, takeLabel } from "../../objects/labels.ts";
 import { groupNodes } from "../../objects/members.ts";
 import type { DiagramNode } from "../../objects/node.ts";
 import { findNode, nodesIn } from "../../objects/places.ts";
@@ -220,10 +221,8 @@ function columnLooks(s: State, op: OpOf<"column.set">, id: string, i: number): O
     if (errors.length > 0) return errors;
   }
   if (op.label !== undefined) {
-    if (op.label === RESET) {
-      delete column.label;
-      delete column.labelAt;
-    } else column.label = op.label;
+    if (op.label === RESET) takeLabel(s.d, id);
+    else setLabel(s.d, id, { text: op.label });
     touch(s, id);
   }
   ownOf(s, "column", column, id, op);

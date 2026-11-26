@@ -1,8 +1,9 @@
 import type { Edge } from "../../objects/edge.ts";
 import { RESET } from "../../objects/file/words.ts";
+import { type Label, labelsOf } from "../../objects/labels.ts";
 import type { Op } from "../ops.ts";
 import type { Ctx } from "./context.ts";
-import { aligns, onOff, ownFlags, str } from "./shared.ts";
+import { labelAligns, onOff, ownFlags, str } from "./shared.ts";
 
 /** An edge's switches that are on, as `edge --set` takes them. */
 function edgeSwitches(e: Edge): Record<string, string> {
@@ -81,28 +82,33 @@ interface Later {
   texts: Op[];
 }
 /** The commands that give a new edge its label, number, seat and the label's styles and own look. */
-function newEdgeTexts(e: Edge): Op[] {
-  if (e.label === undefined && e.step === undefined) return [];
-  const texts: Op[] = [
+function newEdgeTexts(e: Edge, label: Label): Op[] {
+  if (label.text === undefined && e.step === undefined) return [];
+  return [
     set(e.id, {
-      ...(e.label === undefined ? {} : { label: e.label }),
+      ...(label.text === undefined ? {} : { label: label.text }),
       ...(e.step === undefined ? {} : { number: String(e.step) }),
     }),
+    ...labelSays(e.id, label),
   ];
-  if (e.seat !== undefined) texts.push({ op: "label.set", ids: [e.id], seat: e.seat });
-  if (e.labelStyle !== undefined && e.labelStyle.length > 0)
-    texts.push({ op: "label.set", ids: [e.id], style: e.labelStyle.join(",") });
-  const look = ownFlags("label", undefined, e.labelLook);
-  if (e.label !== undefined && Object.keys(look).length > 0)
-    texts.push({ op: "label.set", ids: [e.id], ...look });
+}
+/** The commands that seat a new edge's label and give it its styles and own look. */
+function labelSays(id: string, label: Label): Op[] {
+  const texts: Op[] = [];
+  if (label.seat !== undefined) texts.push({ op: "label.set", ids: [id], seat: label.seat });
+  if (label.style !== undefined && label.style.length > 0)
+    texts.push({ op: "label.set", ids: [id], style: label.style.join(",") });
+  const look = ownFlags("label", undefined, label.look);
+  if (label.text !== undefined && Object.keys(look).length > 0)
+    texts.push({ op: "label.set", ids: [id], ...look });
   return texts;
 }
 /** Makes a new edge now, and puts off the trunk it joins when that is not made yet, and its label and number. */
-function edgeComes(ops: Op[], e: Edge, later: Later): void {
+function edgeComes(ops: Op[], e: Edge, later: Later, label: Label): void {
   ops.push(edgeAdd(e, later.made));
   if (e.with !== undefined && !later.made.has(e.with))
     later.trunks.push(set(e.id, { with: e.with }));
-  later.texts.push(...newEdgeTexts(e));
+  later.texts.push(...newEdgeTexts(e, label));
   later.made.add(e.id);
 }
 /** The edges whose weight changes, said last: those that go thin, and those that take each weight. */
@@ -117,8 +123,13 @@ function weightChanges(w: Weights, e: Edge, was: Edge): void {
     w.on.set(e.weight, [...(w.on.get(e.weight) ?? []), e.id]);
   } else w.off.push(e.id);
 }
+/** The labels of a kept edge, before and after. */
+interface Labels {
+  had: Label;
+  now: Label;
+}
 /** The commands for a kept edge's ends, label and the label's own look, where they changed. */
-function endsAndLabel(ops: Op[], e: Edge, was: Edge): void {
+function endsAndLabel(ops: Op[], e: Edge, was: Edge, { had, now }: Labels): void {
   if (e.from !== was.from || e.to !== was.to) {
     ops.push(
       set(e.id, {
@@ -127,14 +138,10 @@ function endsAndLabel(ops: Op[], e: Edge, was: Edge): void {
       }),
     );
   }
-  if (e.label !== was.label) ops.push(set(e.id, { label: str(e.label) }));
+  if (now.text !== had.text) ops.push(set(e.id, { label: str(now.text) }));
   // A label's own look goes with its label, so only a label that stays or comes says it.
-  if (e.label !== undefined) {
-    const look = ownFlags(
-      "label",
-      was.label === undefined ? undefined : was.labelLook,
-      e.labelLook,
-    );
+  if (now.text !== undefined) {
+    const look = ownFlags("label", had.text === undefined ? undefined : had.look, now.look);
     if (Object.keys(look).length > 0) ops.push({ op: "label.set", ids: [e.id], ...look });
   }
 }
@@ -155,8 +162,8 @@ function sidesChanged(ops: Op[], e: Edge, was: Edge): void {
   if (Object.keys(now).length > 0) ops.push(set(e.id, now));
 }
 /** The commands for a kept edge's seat and the object it passes, where they changed. */
-function seatAndVia(ops: Op[], e: Edge, was: Edge): void {
-  if (e.seat !== was.seat) ops.push({ op: "label.set", ids: [e.id], seat: e.seat ?? "on" });
+function seatAndVia(ops: Op[], e: Edge, was: Edge, { had, now }: Labels): void {
+  if (now.seat !== had.seat) ops.push({ op: "label.set", ids: [e.id], seat: now.seat ?? "on" });
   if (JSON.stringify(e.via) !== JSON.stringify(was.via)) {
     ops.push(set(e.id, { via: e.via === undefined ? RESET : `${e.via.object}:${e.via.side}` }));
   }
@@ -183,17 +190,20 @@ export function edgesCome(cx: Ctx): void {
   // 9. Edges that come, each made as it ends up, and the facts of the edges that stay. Their weights come last.
   const weights: Weights = { off: [], on: new Map() };
   const later: Later = { made: new Set([...keptEdges]), trunks: [], texts: [] };
+  const bLabels = labelsOf(b);
+  const aLabels = labelsOf(a);
   for (const e of a.edges) {
     const was = keptEdges.has(e.id) ? bEdges.get(e.id) : undefined;
     if (was === undefined) {
-      edgeComes(ops, e, later);
+      edgeComes(ops, e, later, aLabels.get(e.id) ?? {});
       continue;
     }
+    const labels = { had: bLabels.get(was.id) ?? {}, now: aLabels.get(e.id) ?? {} };
     weightChanges(weights, e, was);
-    endsAndLabel(ops, e, was);
+    endsAndLabel(ops, e, was, labels);
     kindAndBoth(ops, e, was);
     sidesChanged(ops, e, was);
-    seatAndVia(ops, e, was);
+    seatAndVia(ops, e, was, labels);
     steeringChanged(ops, e, was);
   }
   ops.push(...later.trunks);
@@ -202,5 +212,5 @@ export function edgesCome(cx: Ctx): void {
   for (const [weight, edges] of weights.on) {
     ops.push({ op: "edge.set", ids: edges, weight: String(weight) });
   }
-  aligns(ops, b.edges, a.edges);
+  labelAligns(ops, b, a, (d) => d.edges);
 }

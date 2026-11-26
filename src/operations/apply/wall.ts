@@ -2,6 +2,7 @@ import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import { closest } from "../../objects/file/suggest.ts";
 import { listOf, RESET } from "../../objects/file/words.ts";
+import { type Label, labelOf, setLabel, takeLabel } from "../../objects/labels.ts";
 import { wallNames } from "../../objects/members.ts";
 import type { Wall } from "../../objects/wall.ts";
 import type { OpOf } from "../ops.ts";
@@ -64,8 +65,8 @@ function addWall(s: State, w: NewWall, i: number): OpError[] {
   if (errors.length > 0) return errors;
   const wall: Wall = { id: w.id, between: unique(w.between), and: unique(w.and) };
   if (w.allow.length > 0) wall.allow = unique(w.allow);
-  if (w.label !== undefined) wall.label = w.label;
   d.walls = [...(d.walls ?? []), wall];
+  if (w.label !== undefined) setLabel(d, w.id, { text: w.label });
   touch(s, w.id);
   return [];
 }
@@ -150,22 +151,23 @@ interface Remade {
 function remakeWall(s: State, op: OpOf<"wall.set">, r: Remade, i: number): OpError[] {
   const { id, w, between, and } = r;
   if (between === undefined || and === undefined) return missingSides(r, i);
+  const was = w === undefined ? undefined : labelOf(s.d, id);
   if (w !== undefined) removeWall(s, id, i);
-  const { allow, label } = keptOf(op, w);
+  const { allow, label } = keptOf(op, w, was);
   const errors = addWall(s, { id, between, and, allow, label }, i);
   if (errors.length > 0) return errors;
   if (w === undefined || label === undefined) return [];
-  const made = s.d.walls?.find((x) => x.id === id) as Wall;
-  if (w.labelAlign !== undefined) made.labelAlign = w.labelAlign;
+  if (was?.align !== undefined) setLabel(s.d, id, { align: was.align });
   return [];
 }
 
-/** What a wall made again keeps of the old one `w` where the operation gives nothing new: what it let through and its words. */
+/** What a wall made again keeps of the old one `w`, whose label was `was`, where the operation gives nothing new: what it let through and its words. */
 function keptOf(
   op: OpOf<"wall.set">,
   w: Wall | undefined,
+  was: Label | undefined,
 ): { allow: readonly string[]; label: string | undefined } {
-  const label = op.label === undefined ? w?.label : orNone(op.label);
+  const label = op.label === undefined ? was?.text : orNone(op.label);
   return { allow: allowGiven(op) ?? w?.allow ?? [], label };
 }
 
@@ -196,9 +198,7 @@ function wallAllow(s: State, w: Wall, allow: string[] | undefined, i: number): O
 /** A wall's words, or none with `-`, which takes their alignment too. */
 function wallLabel(s: State, w: Wall, label: string | undefined) {
   if (label === undefined) return;
-  if (label === RESET) {
-    delete w.label;
-    delete w.labelAlign;
-  } else w.label = label;
+  if (label === RESET) takeLabel(s.d, w.id);
+  else setLabel(s.d, w.id, { text: label });
   touch(s, w.id);
 }

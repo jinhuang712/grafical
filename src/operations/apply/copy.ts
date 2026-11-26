@@ -5,6 +5,7 @@ import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import type { Edge } from "../../objects/edge.ts";
 import { type Group, groupChain } from "../../objects/group.ts";
+import { labelled, labelOf, setLabel, titleOf } from "../../objects/labels.ts";
 import type { Layer } from "../../objects/layer.ts";
 import { groupNodes, inGroup } from "../../objects/members.ts";
 import type { DiagramNode } from "../../objects/node.ts";
@@ -68,7 +69,12 @@ export function copyGroup(s: State, op: OpOf<"group.copy">, i: number): OpError[
     ];
   }
   placeCopies(d, c, place);
-  d.groups = [...(d.groups ?? []), topCopy(g, op), ...c.inner.map((x) => innerCopy(c, x))];
+  putCopies(
+    d,
+    g,
+    op,
+    c.inner.map((x) => innerCopy(c, x)),
+  );
   d.edges.push(...copies);
   const moved = movedCopy(d, c, i);
   if (moved !== undefined) return [moved];
@@ -194,15 +200,19 @@ function placeCopies(d: Diagram, c: Copy, place: CopyPlace): void {
   for (const n of stepped) putStepped(d, copyNode(c, n));
 }
 
-/** The copied group itself: the label the operation gives, and the original's sublabel, place, kind and type. */
-function topCopy(g: Group, op: OpOf<"group.copy">): Group {
-  const top: Group = { id: op.into, label: op.label };
-  if (g.sublabel !== undefined) top.sublabel = g.sublabel;
+/**
+ * Puts the copied group itself after the diagram's groups, then the copies of its inner groups: the copy has the label
+ * the operation gives, and the original's sublabel, place, kind and type.
+ */
+function putCopies(d: Diagram, g: Group, op: OpOf<"group.copy">, inner: Group[]): void {
+  const was = labelOf(d, g.id);
+  const top = labelled("group", op.into, { text: op.label, sublabel: was?.sublabel });
   if (g.in !== undefined) top.in = g.in;
-  if (g.titleAt !== undefined) top.titleAt = g.titleAt;
+  d.groups = [...(d.groups ?? []), top, ...inner];
+  const title = titleOf(was);
+  if (title !== undefined) setLabel(d, top.id, title);
   if (g.kind !== undefined) top.kind = g.kind;
   if (g.type !== undefined) top.type = g.type;
-  return top;
 }
 
 /** The copy of an inner group, inside the copy of the group it sat in. */
