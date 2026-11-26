@@ -47,7 +47,7 @@ function roundEdge(e: SceneEdge): SceneEdge {
     id: e.id,
     from: e.from,
     to: e.to,
-    kind: e.kind,
+    type: e.type,
     points: e.points.map(roundPoint),
   };
   if (e.label !== undefined) out.label = roundText(e.label);
@@ -77,7 +77,7 @@ function roundGroup(g: SceneGroup): SceneGroup {
     ...(g.sublabel === undefined ? {} : { sublabel: roundText(g.sublabel) }),
     ...(g.depth === undefined ? {} : { depth: g.depth }),
     ...(g.look === undefined ? {} : { look: g.look }),
-    ...(g.kind === undefined ? {} : { kind: g.kind }),
+    ...(g.type === undefined ? {} : { type: g.type }),
   };
 }
 

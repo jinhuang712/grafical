@@ -301,7 +301,7 @@ function settle(c: Edged, sceneWalls: SceneWall[]): void {
       const head = strokeLook(e.width, theme.paint).arrow.length;
       return {
         start: e.both === true ? head : 0,
-        end: hasHead(theme.paint, c.d.types, e.kind) ? head : 0,
+        end: hasHead(theme.paint, c.d.types, e.type) ? head : 0,
       };
     },
     inside: (e) => c.insideOf(e.id),

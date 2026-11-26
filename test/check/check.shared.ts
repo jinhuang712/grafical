@@ -43,7 +43,7 @@ export function node(
 }
 
 export function edge(id: string, from: string, to: string, pts: [number, number][]): SceneEdge {
-  return { id, from, to, kind: "call", points: pts.map(([x, y]) => ({ x, y })) };
+  return { id, from, to, type: "call", points: pts.map(([x, y]) => ({ x, y })) };
 }
 
 export function diagramOf(scene: Scene): Diagram {

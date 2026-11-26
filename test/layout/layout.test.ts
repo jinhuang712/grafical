@@ -98,7 +98,7 @@ function crossLikeJunctions(edges: SceneEdge[]): string[] {
   const bundles = new Map<string, SceneEdge[]>();
   for (const x of edges) {
     if (x.label !== undefined) continue;
-    const key = `${x.from}:${x.kind}`;
+    const key = `${x.from}:${x.type}`;
     bundles.set(key, [...(bundles.get(key) ?? []), x]);
   }
   for (const [key, members] of bundles) {
@@ -268,7 +268,7 @@ describe("the target look", () => {
     const crossings = edgeTrouble(catalogSyncGrouped, m).crossings;
     for (const from of ["pipelines", "service"]) {
       const out = scene.edges.filter(
-        (x) => x.from === from && x.label === undefined && x.kind === "call",
+        (x) => x.from === from && x.label === undefined && x.type === "call",
       );
       expect(out.length).toBeGreaterThanOrEqual(3);
       expect(new Set(out.map((x) => `${x.points[0]?.x},${x.points[0]?.y}`)).size).toBe(1);
@@ -295,7 +295,7 @@ describe("the target look", () => {
   it("merges a crowded side's fan-out into one trunk, with no junction that reads as a crossing", () => {
     const crowded = layout(dense, m);
     const out = crowded.edges.filter(
-      (x) => x.from === "goods_pipe" && x.kind === "data" && x.label === undefined,
+      (x) => x.from === "goods_pipe" && x.type === "data" && x.label === undefined,
     );
     expect(out.length).toBeGreaterThan(8);
     expect(new Set(out.map((x) => `${x.points[0]?.x},${x.points[0]?.y}`)).size).toBe(1);

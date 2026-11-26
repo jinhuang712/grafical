@@ -94,7 +94,7 @@ describe('the drawing as facts (specs/decisions, "Records over prose")', () => {
           id: "a-z",
           from: "a",
           to: "z",
-          kind: "call" as const,
+          type: "call" as const,
           points: [
             { x: 150, y: 50 },
             { x: 150, y: 200 },
@@ -128,7 +128,7 @@ describe('the drawing as facts (specs/decisions, "Records over prose")', () => {
           id: "a-z",
           from: "a",
           to: "z",
-          kind: "call" as const,
+          type: "call" as const,
           points: [
             { x: 200, y: 25 },
             { x: 320, y: 25 },
@@ -215,7 +215,7 @@ describe('composition counts (specs/decisions, "Composition counts")', () => {
     id,
     from,
     to,
-    kind: "call",
+    type: "call",
     points: points.map(([x, y]) => ({ x, y })),
     ...(label ? { label: { role: "label", runs: [], bbox: label } } : {}),
   });

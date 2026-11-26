@@ -123,12 +123,12 @@ function groupedGroups(): NonNullable<Scene["groups"]> {
   }));
 }
 
-/** An edge: its ends, kind and route, and a label as its text, where it starts, its baseline and its width. */
+/** An edge: its ends, type and route, and a label as its text, where it starts, its baseline and its width. */
 interface EdgeSpec {
   id: string;
   from: string;
   to: string;
-  kind: "call" | "async" | "data";
+  type: "call" | "async" | "data";
   route: [number, number][];
   label?: [text: string, x: number, y: number, w: number];
 }
@@ -138,7 +138,7 @@ const EDGE_SPECS: EdgeSpec[] = [
     id: "c1",
     from: "topics",
     to: "relay",
-    kind: "async",
+    type: "async",
     route: [
       [292, 152],
       [292, 224],
@@ -149,7 +149,7 @@ const EDGE_SPECS: EdgeSpec[] = [
     id: "c2",
     from: "relay",
     to: "lines",
-    kind: "async",
+    type: "async",
     route: [
       [292, 280],
       [292, 320],
@@ -160,7 +160,7 @@ const EDGE_SPECS: EdgeSpec[] = [
     id: "c3",
     from: "callers",
     to: "handlers",
-    kind: "call",
+    type: "call",
     route: [
       [900, 152],
       [900, 348],
@@ -171,7 +171,7 @@ const EDGE_SPECS: EdgeSpec[] = [
     id: "c4",
     from: "handlers",
     to: "repo",
-    kind: "call",
+    type: "call",
     route: [
       [732, 376],
       [732, 416],
@@ -181,7 +181,7 @@ const EDGE_SPECS: EdgeSpec[] = [
     id: "c5",
     from: "admin",
     to: "lines",
-    kind: "async",
+    type: "async",
     route: [
       [148, 280],
       [148, 300],
@@ -194,7 +194,7 @@ const EDGE_SPECS: EdgeSpec[] = [
     id: "c6",
     from: "pipes",
     to: "retry",
-    kind: "async",
+    type: "async",
     route: [
       [224, 444],
       [124, 444],
@@ -206,7 +206,7 @@ const EDGE_SPECS: EdgeSpec[] = [
     id: "c7",
     from: "retry",
     to: "lines",
-    kind: "async",
+    type: "async",
     route: [
       [192, 348],
       [224, 348],
@@ -216,7 +216,7 @@ const EDGE_SPECS: EdgeSpec[] = [
     id: "c8",
     from: "pipes",
     to: "mongo",
-    kind: "call",
+    type: "call",
     route: [
       [360, 444],
       [440, 444],
@@ -227,7 +227,7 @@ const EDGE_SPECS: EdgeSpec[] = [
     id: "c9",
     from: "repo",
     to: "mongo",
-    kind: "call",
+    type: "call",
     route: [
       [664, 444],
       [584, 444],
@@ -238,7 +238,7 @@ const EDGE_SPECS: EdgeSpec[] = [
     id: "c10",
     from: "pipes",
     to: "geo",
-    kind: "call",
+    type: "call",
     route: [
       [292, 472],
       [292, 516],
@@ -250,7 +250,7 @@ const EDGE_SPECS: EdgeSpec[] = [
     id: "c11",
     from: "pipes",
     to: "pg",
-    kind: "call",
+    type: "call",
     route: [
       [292, 472],
       [292, 552],
@@ -260,11 +260,11 @@ const EDGE_SPECS: EdgeSpec[] = [
 
 /** The eleven edges, some of them labelled. */
 function groupedEdges(): Scene["edges"] {
-  return EDGE_SPECS.map(({ id, from, to, kind, route, label }) => ({
+  return EDGE_SPECS.map(({ id, from, to, type, route, label }) => ({
     id,
     from,
     to,
-    kind,
+    type,
     points: route.map(([x, y]) => ({ x, y })),
     ...(label ? { label: text("edge-label", ...label) } : {}),
   }));

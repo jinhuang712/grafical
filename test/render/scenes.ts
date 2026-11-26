@@ -125,12 +125,12 @@ const route = (...pts: [number, number][]) => pts.map(([x, y]) => ({ x, y }));
 /** One edge of each kind the mixed scene draws, two of them labelled. */
 function mixedEdges(): Scene["edges"] {
   return [
-    { id: "web-gw", from: "web", to: "gw", kind: "call", points: route([276, 108], [340, 108]) },
+    { id: "web-gw", from: "web", to: "gw", type: "call", points: route([276, 108], [340, 108]) },
     {
       id: "gw-sync",
       from: "gw",
       to: "sync",
-      kind: "call",
+      type: "call",
       points: route([400, 128], [400, 152], [236, 152], [236, 200]),
       label: placed("edge-label", [run("转发 route", "noto-400", 300, 156, 11)], {
         x: 300,
@@ -139,12 +139,12 @@ function mixedEdges(): Scene["edges"] {
         h: 14,
       }),
     },
-    { id: "sync-q", from: "sync", to: "q", kind: "async", points: route([316, 224], [348, 224]) },
+    { id: "sync-q", from: "sync", to: "q", type: "async", points: route([316, 224], [348, 224]) },
     {
       id: "sync-db",
       from: "sync",
       to: "db",
-      kind: "data",
+      type: "data",
       points: route([236, 248], [236, 296]),
       label: placed("edge-label", [run("write", "inter-400", 244, 276, 11)], {
         x: 244,

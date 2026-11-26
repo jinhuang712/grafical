@@ -59,7 +59,7 @@ export interface SceneGroup {
    * Its type, a built-in one or one of the diagram's own, whose chain says the dash of its frame (specs/decisions, "A
    * type sets a shape and a dash, and one object cannot change them"). Absent: a solid frame.
    */
-  kind?: string;
+  type?: string;
   label: PlacedText;
   /** Ids of the member nodes, the nodes of its inner groups included. */
   members: string[];
@@ -232,7 +232,7 @@ export interface SceneEdge {
   from: string;
   to: string;
   /** Its type, a built-in one or one of the diagram's own, whose chain says its dash and its head. */
-  kind: EdgeKind;
+  type: EdgeKind;
   /** What its styles set. */
   look?: Look;
   /** Orthogonal polyline from the source port to the target port. The arrowhead sits at the last point. */

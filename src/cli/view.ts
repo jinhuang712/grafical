@@ -117,7 +117,7 @@ function edgeChanged(was: SceneEdge | undefined, e: SceneEdge): boolean {
     was !== undefined &&
     was.from === e.from &&
     was.to === e.to &&
-    was.kind === e.kind &&
+    was.type === e.type &&
     label(was) === label(e);
   return !same;
 }

@@ -233,7 +233,7 @@ describe("edge-overlap", () => {
       [260, 240],
     ]);
     expect(codes(run(scene(withE, [toD, toE])))).toEqual([]);
-    const async = { ...toE, kind: "async" as const };
+    const async = { ...toE, type: "async" as const };
     expect(codes(run(scene(withE, [toD, async])))).toEqual(["edge-overlap"]);
   });
   it("passes a shared stretch shorter than 8px", () => {

@@ -285,7 +285,7 @@ function ontoOutline(end: Point, next: Point, n: SceneNode | undefined): Point {
 
 /** The stroke and dash an edge is drawn in: its type's, with the colour of its own look where it has one. */
 function kindLook(e: SceneEdge, types: OwnTypes, P: Paint): { stroke: string; dash?: string } {
-  const base: { stroke: string; dash?: string } = edgePaint(P, types, e.kind);
+  const base: { stroke: string; dash?: string } = edgePaint(P, types, e.type);
   return e.look?.color === undefined ? base : { ...base, stroke: e.look.color };
 }
 
@@ -327,7 +327,7 @@ function edgeShapes(
   pts[0] = ontoOutline(pts[0] as Point, pts[1] as Point, nodes.get(e.from));
   const last = pts.length - 1;
   pts[last] = ontoOutline(pts[last] as Point, pts[last - 1] as Point, nodes.get(e.to));
-  const drawn = hasHead(P, types, e.kind);
+  const drawn = hasHead(P, types, e.type);
   const { head, tail } = arrowHeads({ ...e, drawn }, pts, kind.stroke, look.arrow);
   const out = [
     `<path d="${roundedPath(pts, P, hops, room, e.id)}" fill="none" stroke="${kind.stroke}" stroke-width="${num(look.strokeWidth)}"${dashAttr(kind.dash)}/>`,
@@ -374,7 +374,7 @@ export function drawJoins(scene: Scene, P: Paint): string[] {
   for (const j of joinsOf(scene.edges)) {
     const r = strokeLook(j.edge.width, P).strokeWidth + JOIN_DOT_EXTRA;
     out.push(
-      `<circle cx="${num(j.at.x)}" cy="${num(j.at.y)}" r="${num(r)}" fill="${edgePaint(P, scene.types, j.edge.kind).stroke}"/>`,
+      `<circle cx="${num(j.at.x)}" cy="${num(j.at.y)}" r="${num(r)}" fill="${edgePaint(P, scene.types, j.edge.type).stroke}"/>`,
     );
   }
   return out;

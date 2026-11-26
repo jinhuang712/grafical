@@ -32,7 +32,7 @@ function badgeOnArrow(e: Badged, scene: Scene, P: typeof PAINT): boolean {
   const head = strokeLook(e.width, P).arrow.length;
   const heads = {
     start: e.both === true ? head : 0,
-    end: hasHead(P, scene.types, e.kind) ? head : 0,
+    end: hasHead(P, scene.types, e.type) ? head : 0,
   };
   return arrowheads(e.points, heads).some((s) => toSegment(b, s) < b.r + STEP_CLEAR);
 }

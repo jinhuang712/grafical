@@ -56,7 +56,7 @@ function sharedEndpoints(a: SceneEdge, b: SceneEdge): string[] {
  * a reader loses nothing, since they carry no label and look the same.
  */
 function isBus(a: SceneEdge, b: SceneEdge, scene: Scene, P: Paint): boolean {
-  const line = (e: SceneEdge) => lineOf(P, scene.types, e.kind);
+  const line = (e: SceneEdge) => lineOf(P, scene.types, e.type);
   return a.from === b.from && line(a) === line(b) && !a.label && !b.label;
 }
 

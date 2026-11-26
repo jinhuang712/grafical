@@ -34,7 +34,7 @@ const makeEdge = (id: string, from: string, to: string, pts: [number, number][])
   id,
   from,
   to,
-  kind: "call",
+  type: "call",
   points: pts.map(([x, y]) => ({ x, y })),
 });
 const scene = (edges: SceneEdge[]): Scene => ({

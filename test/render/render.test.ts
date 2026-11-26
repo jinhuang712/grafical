@@ -87,7 +87,7 @@ describe('frames inside frames (specs/decisions, "Every layered diagram type")',
     const dashed = {
       ...scene,
       groups: (scene.groups ?? []).map((g) =>
-        g.id === first ? { ...g, kind: "boundary" as const } : g,
+        g.id === first ? { ...g, type: "boundary" as const } : g,
       ),
     };
     expect(frames(renderSvg(dashed))).toEqual([true, false, false, false]);
@@ -131,7 +131,7 @@ describe('crossings and joins (specs/decisions, "Edges meet any side")', () => {
     id,
     from: "x",
     to: "y",
-    kind: "link",
+    type: "link",
     points,
   });
 
@@ -302,7 +302,7 @@ describe("the target look", () => {
     const dashes = new Set(svg.match(/stroke-dasharray="[^"]*"/g));
     expect([...dashes].sort()).toEqual(['stroke-dasharray="4 3"', 'stroke-dasharray="5 3"']);
     const s = mixedScene();
-    const data = s.edges.find((e) => e.kind === "data");
+    const data = s.edges.find((e) => e.type === "data");
     expect(data).toBeDefined();
     const out = renderSvg({ ...s, edges: data ? [data] : [] });
     expect(out.match(/<path d="M236 248[^>]*>/)?.[0]).not.toContain("dasharray");
@@ -310,13 +310,13 @@ describe("the target look", () => {
 
   it('draws an optional edge dotted, and a link with no arrowhead (specs/decisions, "Edges meet any side")', () => {
     const s = mixedScene();
-    const data = s.edges.find((e) => e.kind === "data");
+    const data = s.edges.find((e) => e.type === "data");
     expect(data).toBeDefined();
     if (data === undefined) return;
     const head = new RegExp(`Z" fill="${PAINT.edge.kinds.data?.stroke}"/>`, "g");
     const heads = (out: string): number => (out.match(head) ?? []).length;
     const as = (kind: "data" | "optional" | "link") =>
-      renderSvg({ ...s, edges: [{ ...data, kind }], legend: [] });
+      renderSvg({ ...s, edges: [{ ...data, type: kind }], legend: [] });
     expect(as("optional")).toContain('stroke-dasharray="1.5 2.5"');
     expect(heads(as("optional"))).toBe(heads(as("data")));
     expect(heads(as("link"))).toBe(heads(as("data")) - 1);

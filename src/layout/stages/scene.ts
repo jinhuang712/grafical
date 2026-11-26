@@ -197,7 +197,7 @@ function groupScene(c: Framed, assembled: Assembled, g: FGroup): SceneGroup {
   const { label, sublabel } = groupLabels(c, assembled, g, [y0, y1]);
   const out: SceneGroup = { id: g.id, rect, label, members: g.members };
   if (groupLook !== undefined) out.look = groupLook;
-  if (own?.type !== undefined) out.kind = own.type;
+  if (own?.type !== undefined) out.type = own.type;
   const depth = depthOf(c.groups, g);
   if (depth > 1) out.depth = depth;
   if (sublabel !== undefined) out.sublabel = sublabel;

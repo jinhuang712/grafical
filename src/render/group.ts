@@ -43,7 +43,7 @@ function groupFrame(g: SceneGroup, types: OwnTypes, P: Paint): string {
   const p = P.group;
   // A frame is dashed by its type, as an edge's line is (specs/decisions, "A type sets a shape and a
   // dash, and one object cannot change them").
-  const dash = dashAttr(g.kind === undefined ? undefined : typeValue(P, types, g.kind, "dash"));
+  const dash = dashAttr(g.type === undefined ? undefined : typeValue(P, types, g.type, "dash"));
   return `<rect ${rectAttrs(g.rect)} rx="${num(p.radius)}" fill="${g.look?.fill ?? groupFill(g, P)}" stroke="${g.look?.border ?? p.stroke}" stroke-width="${num(g.look?.borderWidth ?? p.strokeWidth)}"${dash}/>`;
 }
 

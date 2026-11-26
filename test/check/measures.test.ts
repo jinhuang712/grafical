@@ -3,7 +3,7 @@ import { countCrossings } from "../../src/check/measures.ts";
 import type { SceneEdge } from "../../src/layout/scene.ts";
 
 function edge(id: string, from: string, to: string, pts: [number, number][]): SceneEdge {
-  return { id, from, to, kind: "call", points: pts.map(([x, y]) => ({ x, y })) };
+  return { id, from, to, type: "call", points: pts.map(([x, y]) => ({ x, y })) };
 }
 
 describe("crossings", () => {

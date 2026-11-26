@@ -170,7 +170,7 @@ function drawnEdge(c: Noded, e: Edge, points: Point[]): SceneEdge {
     id: e.id,
     from: real.from,
     to: real.to,
-    kind: e.type,
+    type: e.type,
     points,
   };
   const edgeLook = lookOf(c.d, real, c.facts.edges);
