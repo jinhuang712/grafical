@@ -54,6 +54,21 @@ describe("the .grafical file", () => {
     );
   });
 
+  it("refuses an order of the layers that leaves out a layer, names one twice or names none", () => {
+    const head =
+      '<diagram> {\n  format: 1\n  title: "T"\n}\n\n<layer> a {\n}\n\n<layer> b {\n}\n\n';
+    const layers = (items: string) => `<order> layers {\n  of: @diagram\n  items:\n${items}}\n`;
+    expect(Array.isArray(parseGrafical(head + layers("    @a\n    @b\n")))).toBe(false);
+    expect(parseGrafical(head + layers("    @a\n"))).toMatchObject([
+      { code: "bad-line", found: "<layer> b {", facts: { line: 9 } },
+    ]);
+    for (const items of ["    @a\n    @b\n    @a\n", "    @a\n    @b\n    @c\n"]) {
+      expect(parseGrafical(head + layers(items))).toMatchObject([
+        { code: "bad-line", facts: { line: 1 } },
+      ]);
+    }
+  });
+
   const FILE = [
     '<diagram> {\n  format: 1\n  title: "T"\n}\n\n<layer> a {\n}\n\n',
     "<order> layers {\n  of: @diagram\n  items:\n    @a\n}\n\n",

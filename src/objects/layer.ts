@@ -134,13 +134,31 @@ export function readLayers(r: Read, orders: Map<string, string[]>): Record<strin
   });
 }
 
-/** The line of the first order that disagrees with the layers its members name, or undefined. */
+/**
+ * The line of the first order that disagrees with what it orders, or undefined: the order of the layers with the
+ * layer blocks, or a layer's order with the layers its members name.
+ */
 export function badOrder(r: Read, orders: Map<string, string[]>): number | undefined {
   const nodeBlocks = new Map(r.of("node").map((b) => [b.id as string, b]));
   const textBlocks = new Map(r.of("text").map((b) => [b.id as string, b]));
   // An order names every member of its region and nothing else (specs/grafical-file.md, "A place as a relation").
   const members = [...r.of("node"), ...textBlocks.values()];
-  return unlisted(members, orders) ?? strangers(nodeBlocks, textBlocks, orders);
+  return (
+    badLayers(r.of("layer"), orders.get("diagram") ?? []) ??
+    unlisted(members, orders) ??
+    strangers(nodeBlocks, textBlocks, orders)
+  );
+}
+
+/**
+ * The line of the first layer block that the order of the layers `items` leaves out, or line 1 when it names a layer
+ * twice or one that no block is, as a layer's order is refused; or undefined.
+ */
+function badLayers(blocks: Block[], items: readonly string[]): number | undefined {
+  const left = blocks.find((b) => !items.includes(b.id as string));
+  if (left !== undefined) return left.line;
+  const ids = new Set(blocks.map((b) => b.id));
+  return new Set(items).size !== items.length || items.some((id) => !ids.has(id)) ? 1 : undefined;
 }
 
 /** The line of the first node or text block whose layer's order does not list it, or undefined. */
