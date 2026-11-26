@@ -1,5 +1,6 @@
 import type { Diagram } from "../../objects/diagram.ts";
 import { RESET } from "../../objects/file/words.ts";
+import { marksByNode } from "../../objects/marks.ts";
 import type { DiagramNode } from "../../objects/node.ts";
 import { STEP_KEYS } from "../../objects/node.ts";
 import { nodesIn, steppedNodes } from "../../objects/places.ts";
@@ -232,11 +233,13 @@ function alignNow(cx: Ctx, id: string, was: DiagramNode | undefined): string | u
 
 /** Says the nodes' own facts and marks (step 7), and keeps their alignments for once memberships are said. */
 export function nodesFacts(cx: Ctx): void {
-  const { ops, bN, aN, ons } = cx;
+  const { b, a, ops, bN, aN, ons } = cx;
+  const bMarks = marksByNode(b);
+  const aMarks = marksByNode(a);
   for (const [id, { node: n }] of aN) {
     const was = bN.get(id)?.node;
     if (was !== undefined) nodeChanged(ops, id, n, was);
-    marksOf(ops, id, n, was);
+    marksOf(ops, id, { now: aMarks.get(id), was: was === undefined ? undefined : bMarks.get(id) });
     if (n.align !== alignNow(cx, id, was))
       ons.push({ op: "node.set", ids: [id], align: str(n.align) });
   }

@@ -17,6 +17,7 @@ import {
   type MarkStyle,
   markColor,
 } from "../../objects/mark.ts";
+import { markAt, putMark, takeMark } from "../../objects/marks.ts";
 import type { DiagramNode } from "../../objects/node.ts";
 import { findNode } from "../../objects/places.ts";
 import type { ShapeDef } from "../../shapes/index.ts";
@@ -60,7 +61,7 @@ function setMark(s: State, op: OpOf<"mark.set">, id: string, i: number): OpError
   const target = markTarget(s, op, id, i);
   if (isError(target)) return [target];
   const { a, n } = target;
-  const spec = specGiven(op, specOf(n.marks?.[a.slot]));
+  const spec = specGiven(op, specOf(markAt(s.d, a.node, a.slot)));
   if (spec.mark === undefined) {
     return [
       {
@@ -76,7 +77,7 @@ function setMark(s: State, op: OpOf<"mark.set">, id: string, i: number): OpError
   if (slotError !== undefined) return [slotError];
   const mark = buildMark(spec, spec.mark, op.file !== undefined ? "file" : "text", i);
   if (Array.isArray(mark)) return mark;
-  n.marks = { ...n.marks, [a.slot]: mark };
+  putMark(s.d, a.node, a.slot, mark);
   touch(s, a.node);
   return [];
 }
@@ -159,10 +160,8 @@ export const markRemove: Run<"mark.remove"> = (s, op, i) => {
   for (const id of op.ids) {
     const a = markAddress(id, i);
     if (isError(a)) return [a];
-    const n = findNode(s.d, a.node)?.node;
-    if (n === undefined) return [unknownNode(s.d, a.node, i, "id")];
-    if (n.marks !== undefined) delete n.marks[a.slot];
-    if (n.marks !== undefined && Object.keys(n.marks).length === 0) delete n.marks;
+    if (findNode(s.d, a.node) === undefined) return [unknownNode(s.d, a.node, i, "id")];
+    takeMark(s.d, a.node, a.slot);
     touch(s, a.node);
   }
   return [];
