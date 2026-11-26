@@ -19,7 +19,7 @@ import { builtInType } from "../../objects/type.ts";
 import { hasHead, isEdgeType, type Paint, stated } from "../../theme/paint.ts";
 import { weightLevels } from "../../theme/themes.ts";
 import type { OpOf } from "../ops.ts";
-import { paintOf, unknownEdge, unknownNode } from "./find.ts";
+import { bothOnLink, paintOf, unknownEdge, unknownNode } from "./find.ts";
 import { follow } from "./like.ts";
 import {
   badValue,
@@ -36,19 +36,6 @@ import { ownOf, styleOf } from "./style.ts";
 import { setType } from "./type.ts";
 
 // --- Edges ---
-
-/**
- * An edge whose type draws no arrowhead, as a link has no direction, takes no arrowheads at all (specs/decisions,
- * "Edges meet any side"): the refusal names the edge and its type.
- */
-export function bothOnLink(
-  e: { id: string; type: EdgeKind },
-  i: number,
-  field: string,
-  found: string,
-): OpError {
-  return { code: "both-on-link", index: i, field, found, facts: { edge: e.id, type: e.type } };
-}
 
 /** A style that names no built-in stylesheet and no .grafical file (specs/decisions, "A stylesheet is a .grafical file, and the built-in ones form a library"). */
 export function badStyle(

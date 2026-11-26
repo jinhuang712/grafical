@@ -205,6 +205,23 @@ describe('a type\'s radius, dash and head (specs/decisions, "The file and the mo
     expect(refused(on, { op: "edge.set", ids: ["a-b"], both: "on" })).toEqual([]);
   });
 
+  it("are refused where they leave an edge with two heads on a type with none", () => {
+    const both = go(BASE, { op: "edge.set", ids: ["a-b"], both: "on" });
+    expect(refused(both, { op: "type.set", ids: ["ev"], head: "off" })[0]).toMatchObject({
+      code: "both-on-link",
+      field: "head",
+      found: "off",
+      facts: { edge: "a-b", type: "ev" },
+    });
+    expect(refused(both, { op: "type.set", ids: ["ev"], base: "link" })[0]).toMatchObject({
+      code: "both-on-link",
+      field: "base",
+      found: "link",
+      facts: { edge: "a-b", type: "link" },
+    });
+    expect(refused(both, { op: "type.set", ids: ["ev"], dash: "2 2" })).toEqual([]);
+  });
+
   it("draw a line, a border and a frame in the dash the type states", () => {
     const d = go(
       BASE,

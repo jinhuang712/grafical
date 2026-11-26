@@ -149,3 +149,16 @@ export function unknownStyle(s: Told, id: string, i: number, field: string): OpE
 
 /** Whether the diagram or its stylesheet names a style (specs/decisions, "Styles set spacing as CSS does, and a later style wins"). */
 export const knownStyle = (s: Told, name: string) => styleIds(s).includes(name);
+
+/**
+ * An edge whose type draws no arrowhead, as a link has no direction, takes no arrowheads at all (specs/decisions,
+ * "Edges meet any side"): the refusal names the edge and its type.
+ */
+export function bothOnLink(
+  e: { id: string; type: string },
+  i: number,
+  field: string,
+  found: string,
+): OpError {
+  return { code: "both-on-link", index: i, field, found, facts: { edge: e.id, type: e.type } };
+}

@@ -1,9 +1,9 @@
 import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import { everyNode } from "../../objects/places.ts";
-import { builtInType, misfits, sortOfKind, type TypeSort } from "../../objects/type.ts";
-import { typeKinds } from "../../theme/paint.ts";
-import { paintOf, unknownType } from "./find.ts";
+import { builtInType, misfits, sortOfKind, type TypeSort, typesOf } from "../../objects/type.ts";
+import { stated, typeKinds } from "../../theme/paint.ts";
+import { bothOnLink, paintOf, unknownType } from "./find.ts";
 import { setGroupType } from "./group.ts";
 import { unname } from "./legend.ts";
 import { missingField, type Run, type State, touch } from "./shared.ts";
@@ -42,13 +42,35 @@ export const typeSet: Run<"type.set"> = (s, op, i) => {
     const refused = typeRefusal(d, { type, now, kinds: typeKinds(paintOf(s)) }, i);
     if (refused !== undefined) return [refused];
     const at = list.findIndex((x) => x.id === id);
-    if (at >= 0) list[at] = type;
-    else list.push(type);
-    d.types = list;
+    const next = at >= 0 ? list.with(at, type) : [...list, type];
+    const headless = bothHeadless(s, next, id, i, op as Fields);
+    if (headless !== undefined) return [headless];
+    d.types = next;
     touch(s, id);
   }
   return [];
 };
+
+/**
+ * The refusal of an edge of the type `id` with arrowheads at both ends, where the types `next` leave its type with no
+ * head, by its own `head: off` or by a new base, as `edge --set --both on` on such a type is refused.
+ */
+function bothHeadless(
+  s: State,
+  next: NonNullable<Diagram["types"]>,
+  id: string,
+  i: number,
+  op: Fields,
+): OpError | undefined {
+  for (const e of s.d.edges) {
+    if (e.both !== true || !typesOf(next, e).includes(id)) continue;
+    const head = stated(paintOf(s), next, e.type, "head");
+    if (head?.value !== "off") continue;
+    const field = op.head !== undefined ? "head" : "base";
+    return bothOnLink({ id: e.id, type: head.by }, i, field, String(op[field]));
+  }
+  return undefined;
+}
 
 /**
  * The refusal of a type as `type --set` leaves it: no base, a base that is no kind or that leads back to it, a base
