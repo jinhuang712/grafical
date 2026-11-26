@@ -8,14 +8,10 @@
 
 import type { OpError } from "../../core/errors.ts";
 import { type Diagram, FORMAT_VERSION } from "../../objects/diagram.ts";
-import { pruneSteer } from "../../objects/edge.ts";
 import { flagOf } from "../../objects/file/words.ts";
 import { writeDiagram } from "../../objects/io.ts";
-import { pruneLikes } from "../../objects/like.ts";
 import { wallNames } from "../../objects/members.ts";
-import { pruneNotes } from "../../objects/note.ts";
 import { orderByColumns, orderByLanes, syncOrders } from "../../objects/order.ts";
-import { pruneWalls } from "../../objects/wall.ts";
 import type { Themes } from "../../theme/themes.ts";
 import { type Op, parseOp } from "../ops.ts";
 import { columnSet, moveColumn, removeColumn } from "./column.ts";
@@ -33,6 +29,7 @@ import { mergeNodes } from "./merge.ts";
 import { nodeMove, nodeSet, removeNode } from "./node.ts";
 import { noteSet, removeNote } from "./note.ts";
 import { type Place, placeOf } from "./place.ts";
+import { pruneLikes, pruneNotes, pruneSteer, pruneWalls } from "./prune.ts";
 import { type ApplyResult, missingField, type Run, type State, touch } from "./shared.ts";
 import { styleMove, styleRemove, styleSet } from "./style.ts";
 import { textMove, textRemove, textSet } from "./text.ts";

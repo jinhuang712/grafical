@@ -48,16 +48,6 @@ export function buildNote(x: z.output<typeof noteSchema>): Note {
 // states only what it is about and its words; the layout draws it as a callout
 // beside its target, or as a numbered footnote.
 
-/** After an operation removed nodes, groups or edges, their notes go too. Returns their ids. */
-export function pruneNotes(d: Diagram, gone: ReadonlySet<string>): string[] {
-  if (gone.size === 0 || d.notes === undefined) return [];
-  const left = d.notes.filter((x) => !gone.has(x.on));
-  const removed = d.notes.filter((x) => gone.has(x.on)).map((x) => x.on);
-  if (left.length > 0) d.notes = left;
-  else delete d.notes;
-  return removed;
-}
-
 /** The attribute names a note block takes in the file. */
 export const NOTE_ATTRS = ["on", "text", ...NOTE_ATTRIBUTES.names];
 

@@ -1,5 +1,5 @@
 import type { OpError } from "../../core/errors.ts";
-import { type Follower, likeCircle } from "../../objects/like.ts";
+import { type Follower, likeCircle } from "../checks/likes.ts";
 import { orNone, type State, touch } from "./shared.ts";
 
 /** The objects of one sort that may follow each other, and the refusal of an id none of them has. */

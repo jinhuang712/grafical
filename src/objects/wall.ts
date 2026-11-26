@@ -59,41 +59,6 @@ export function buildWall(x: z.output<typeof wallSchema>): Wall {
   return wall;
 }
 
-/**
- * After an operation removed nodes, groups or edges, the walls forget them. A wall left
- * with an empty side goes too. Returns the walls changed or removed.
- */
-export function pruneWalls(d: Diagram, gone: ReadonlySet<string>): string[] {
-  if (gone.size === 0 || d.walls === undefined) return [];
-  const touched: string[] = [];
-  const kept = [];
-  for (const w of d.walls) {
-    const { changed, wall } = pruneWall(w, gone);
-    if (changed) touched.push(w.id);
-    if (wall !== undefined) kept.push(wall);
-  }
-  if (kept.length > 0) d.walls = kept;
-  else delete d.walls;
-  return touched;
-}
-
-/** One wall without the gone ids: whether it changed, and the wall, or undefined when a side is left empty. */
-function pruneWall(w: Wall, gone: ReadonlySet<string>): { changed: boolean; wall?: Wall } {
-  const keep = (ids: string[]) => ids.filter((id) => !gone.has(id));
-  const between = keep(w.between);
-  const and = keep(w.and);
-  const allow = keep(w.allow ?? []);
-  const changed =
-    between.length !== w.between.length ||
-    and.length !== w.and.length ||
-    allow.length !== (w.allow ?? []).length;
-  if (between.length === 0 || and.length === 0) return { changed };
-  const wall: Wall = { ...w, between, and };
-  if (allow.length > 0) wall.allow = allow;
-  else delete wall.allow;
-  return { changed, wall };
-}
-
 /** The attribute names a wall block takes in the file. */
 export const WALL_ATTRS = ["between", "and", ...WALL_ATTRIBUTES.names];
 

@@ -11,7 +11,6 @@ import { ID, many, ON_OFF, resettable } from "./file/words.ts";
 import { block, ref } from "./file/write.ts";
 import type { LabelAlign } from "./label.ts";
 import { LABEL_ALIGNS, named } from "./label.ts";
-import { passable } from "./members.ts";
 import type { Own } from "./style.ts";
 import { copyOwn, LIKE, ownFields, ownTable, STYLE_MARKS, takeOwn } from "./style.ts";
 
@@ -170,25 +169,6 @@ export function buildEdge(e: z.output<typeof edgeSchema>): Edge {
   if (e.type !== undefined) edge.type = e.type;
   EDGE_ATTRIBUTES.copy(e, edge);
   return edge;
-}
-
-// What an edge states to steer its edge (specs/decisions, "An edge is steered by facts and never by coordinates").
-
-/** After operations removed an object, the edges that named it let go. Returns who let go. */
-export function pruneSteer(d: Diagram): string[] {
-  const gone: string[] = [];
-  const edges = new Set(d.edges.map((e) => e.id));
-  for (const e of d.edges) {
-    if (e.via !== undefined && !passable(d, e.via.object)) {
-      delete e.via;
-      gone.push(e.id);
-    }
-    if (e.with !== undefined && !edges.has(e.with)) {
-      delete e.with;
-      gone.push(e.id);
-    }
-  }
-  return gone;
 }
 
 /** The attribute names an edge block takes in the file. */
