@@ -241,21 +241,3 @@ export const LAYER_OPS = {
   "layer.split": one({ id: ID, into: ID, label: TEXT, from: ID }, ["id", "into"]),
   "layer.remove": many(ID, {}),
 };
-
-/** A layer with no node: an edge that ends at it draws it as a bar. */
-export function isBar(d: Diagram, id: string): boolean {
-  return d.layers.some((l) => l.id === id && l.nodes.length === 0);
-}
-
-/**
- * The layers drawn as bars: those with no node that an edge ends at or that have a look
- * (specs/decisions, "A layer with no node as one bar", "Layers unseen, groups as systems").
- */
-export function barLayers(d: Diagram): Set<string> {
-  const ends = new Set(d.edges.flatMap((e) => [e.from, e.to]));
-  return new Set(
-    d.layers
-      .filter((l) => l.nodes.length === 0 && (ends.has(l.id) || l.look !== undefined))
-      .map((l) => l.id),
-  );
-}

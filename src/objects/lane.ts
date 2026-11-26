@@ -10,6 +10,7 @@ import type { Read } from "./file/read.ts";
 import { ID, many, PLACE, TEXT } from "./file/words.ts";
 import type { LabelAlign } from "./label.ts";
 import { buildHead, LABEL_ALIGNS, readHeads, writeHeads } from "./label.ts";
+import { laneRanks, laneRun } from "./runs.ts";
 import { LIKE, ownTable, STYLE_MARKS } from "./style.ts";
 
 /** The lane's attributes after its id, its label and its label's place, in the order of its block (specs/decisions, "An attribute is declared once, and its order is its block's"). */
@@ -57,36 +58,6 @@ export function buildLane(x: z.output<typeof laneSchema>): Lane {
 // its layer, before the layer's lane nodes. The engine keeps every layer in that order.
 
 export type LaneRun = "layers" | "columns";
-
-/** How the diagram's lanes run, or undefined while no layer or node names a lane. */
-export function laneRun(d: Diagram): LaneRun | undefined {
-  if (d.layers.some((l) => l.lane !== undefined)) return "layers";
-  if (d.layers.some((l) => l.nodes.some((n) => n.lane !== undefined))) return "columns";
-  return undefined;
-}
-
-/**
- * Each node's place across, for column lanes: the index of its lane, -1 for a
- * node outside every lane that comes first in its layer, and the number of lanes
- * for any other node outside every lane.
- */
-export function laneRanks(d: Diagram): Map<string, number> {
-  const ranks = new Map<string, number>();
-  const lanes = (d.lanes ?? []).map((x) => x.id);
-  for (const l of d.layers) {
-    const first = l.nodes.findIndex((n) => n.lane !== undefined && lanes.includes(n.lane));
-    l.nodes.forEach((n, k) => {
-      const at = n.lane === undefined ? -1 : lanes.indexOf(n.lane);
-      ranks.set(n.id, at >= 0 ? at : outsideRank(k, first, lanes.length));
-    });
-  }
-  return ranks;
-}
-
-/** The rank of a node outside every lane: -1 before the layer's first node in a lane, else after the last lane. */
-function outsideRank(k: number, first: number, lanes: number): number {
-  return first >= 0 && k < first ? -1 : lanes;
-}
 
 /**
  * Puts each layer's nodes in lane order, keeping the order within a lane. Returns

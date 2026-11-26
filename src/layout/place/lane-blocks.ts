@@ -3,7 +3,7 @@
 
 import { columnRanks } from "../../objects/column.ts";
 import type { Diagram } from "../../objects/diagram.ts";
-import { laneRanks, laneRun } from "../../objects/lane.ts";
+import { laneRanks, laneRun } from "../../objects/runs.ts";
 import { LANE } from "../base/sizes.ts";
 import { regionMargins } from "../base/space.ts";
 import type { PLane, PlaceText, PNode } from "./across.ts";

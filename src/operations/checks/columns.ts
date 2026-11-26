@@ -3,7 +3,7 @@
 import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import { closest } from "../../objects/file/suggest.ts";
-import { laneRun } from "../../objects/lane.ts";
+import { laneRun } from "../../objects/runs.ts";
 
 /** Column rules: a node's column exists, and columns and column lanes do not mix. */
 export function checkColumns(d: Diagram, index: number): OpError[] {

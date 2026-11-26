@@ -2,9 +2,9 @@
 // the whole diagram: the place of each and the orders of the layers that hold them.
 
 import type { OpError } from "../../core/errors.ts";
+import { barLayers } from "../../objects/bars.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import { closest } from "../../objects/file/suggest.ts";
-import { barLayers } from "../../objects/layer.ts";
 import type { DiagramText } from "../../objects/text.ts";
 
 /**

@@ -8,9 +8,9 @@
 // A lane (specs/decisions, "Lanes run one way") is met like a group: at its border across layers, or at its side.
 
 import type { Point, Rect } from "../../core/geometry.ts";
+import { isBar } from "../../objects/bars.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import type { Edge } from "../../objects/edge.ts";
-import { isBar } from "../../objects/layer.ts";
 import { type Meeting, meeting } from "../../objects/meeting.ts";
 import { type EndKind, endKind, endLayers, endNodes } from "../../objects/members.ts";
 import { centreX, type PNode } from "../place/across.ts";

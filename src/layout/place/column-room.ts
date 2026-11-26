@@ -4,7 +4,8 @@
 import type { Grid } from "../../objects/cells/index.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import type { Edge } from "../../objects/edge.ts";
-import { type Wall, wallRun, wallSplit } from "../../objects/wall.ts";
+import { wallRun, wallSplit } from "../../objects/runs.ts";
+import type { Wall } from "../../objects/wall.ts";
 import { GROUP, LANE, ROUTE, STEP, WALL } from "../base/sizes.ts";
 import { ceilTo, GRID } from "../base/snap.ts";
 import type { PLayer, PlaceText, PNode } from "./across.ts";

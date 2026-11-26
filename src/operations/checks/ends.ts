@@ -13,13 +13,13 @@
 //   stand between them in that layer.
 
 import type { Facts, OpError } from "../../core/errors.ts";
+import { barLayers, isBar } from "../../objects/bars.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import type { Edge } from "../../objects/edge.ts";
 import { closest } from "../../objects/file/suggest.ts";
-import { laneRun } from "../../objects/lane.ts";
-import { barLayers, isBar } from "../../objects/layer.ts";
 import { meeting } from "../../objects/meeting.ts";
 import { type EndKind, endIds, endKind, endLayers, endNodes } from "../../objects/members.ts";
+import { laneRun } from "../../objects/runs.ts";
 
 /** The first bar strictly between an edge's ends, top to bottom, if any. */
 function barBetween(d: Diagram, bars: Set<string>, a: string, b: string): string | undefined {
