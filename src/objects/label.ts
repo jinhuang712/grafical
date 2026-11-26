@@ -23,7 +23,7 @@ import {
   takeOwn,
 } from "./file/style-attributes.ts";
 import { many, resettable, resettableNumber, STYLE, TEXT } from "./file/words.ts";
-import { block, marks, opt, quote, ref } from "./file/write.ts";
+import { block, kebab, marks, opt, quote, ref } from "./file/write.ts";
 
 /**
  * Where a group's label sits, as the agent states it (specs/decisions, "A region's label sits at a fraction of a side"):
@@ -142,7 +142,17 @@ const SCHEMAS = {
       place: z.enum(LABEL_PLACES).optional(),
     })
     .superRefine((l, ctx) => {
-      if (l.at === undefined) return;
+      if (l.at === undefined) {
+        if (l.side !== undefined || l.place !== undefined) {
+          ctx.addIssue({
+            code: "invalid_type",
+            expected: "number",
+            path: ["at"],
+            input: undefined,
+          });
+        }
+        return;
+      }
       const whole = { side: z.enum(EDGE_SIDES), place: z.enum(LABEL_PLACES) };
       for (const [word, schema] of Object.entries(whole)) {
         const r = schema.safeParse(l[word as keyof typeof whole]);
@@ -166,6 +176,10 @@ const SCHEMAS = {
 
 /** The schema of the label of an object of the sort `sort`. */
 export const labelSchemaOf = (sort: LabelledSort) => SCHEMAS[sort];
+
+/** The words the label of an object of the sort `sort` takes, as the file writes them, in the order of its block. */
+export const labelAttrsOf = (sort: LabelledSort): string[] =>
+  ["on", ...LABEL_WORDS].filter((w) => Object.hasOwn(SCHEMAS[sort].shape, w)).map(kebab);
 
 /** The sorts whose label must say something: a group's and a lane's. */
 const NAMED_SORTS: readonly LabelledSort[] = ["group", "lane"];
@@ -211,22 +225,15 @@ export function writeLabels(labels: readonly Label[]): string[] {
 }
 
 /**
- * One label block as the plain object, with the words its owner's sort reads: every sort its text, sublabel and
- * align, which the schema refuses where the sort takes none; a head's and a group's its at, a group's its side and
- * place only with an at; an edge's its seat, style and look.
+ * One label block as the plain object, with every word it states: the schema of its owner's sort refuses a word that
+ * sort's label does not take.
  */
-function readLabel(b: Block, id: string, sort: LabelledSort): Record<string, unknown> {
+function readLabel(b: Block, id: string): Record<string, unknown> {
   const o: Record<string, unknown> = { on: id };
-  take(b, { text: "text", sublabel: "sublabel", align: "align" }, o);
+  take(b, { text: "text", sublabel: "sublabel" }, o);
   const at = b.attrs.get("at");
-  if (at !== undefined && sort !== "edge" && sort !== "wall") {
-    o.at = Number(at);
-    if (sort === "group")
-      Object.assign(o, { side: b.attrs.get("side"), place: b.attrs.get("place") });
-  }
-  if (sort !== "edge") return o;
-  const seat = b.attrs.get("seat");
-  if (seat !== undefined) o.seat = seat;
+  if (at !== undefined) o.at = Number(at);
+  take(b, { side: "side", place: "place", seat: "seat", align: "align" }, o);
   const style = b.attrs.get("style");
   if (typeof style === "string") o.style = style.split(" ").map((x) => x.slice(1));
   takeOwn(b, "label", o);
@@ -244,7 +251,7 @@ export function readLabels(r: Read, layers: readonly string[]): Record<string, u
   return LABELLED_SORTS.flatMap((sort) =>
     ids(sort).flatMap((id) => {
       const b = r.labels.get(id);
-      if (b !== undefined) return [readLabel(b, id, sort)];
+      if (b !== undefined) return [readLabel(b, id)];
       return NAMED_SORTS.includes(sort) ? [{ on: id }] : [];
     }),
   );

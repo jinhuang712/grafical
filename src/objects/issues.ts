@@ -7,7 +7,7 @@ import { STEP_NUMBER_MAX, WEIGHT_MAX, WEIGHT_MIN } from "./edge.ts";
 import { ID_NODE, ID_SUFFIX, STEP_NUMBER, WEIGHT } from "./file/fields.ts";
 import { closest, editDistance } from "./file/suggest.ts";
 import { kebab } from "./file/write.ts";
-import { labelId } from "./label.ts";
+import { type LabelledSort, labelAttrsOf, labelId } from "./label.ts";
 import { orderId } from "./layer.ts";
 import { MARK_SLOT_ISSUE, MARK_TEXT_MAX, markId, markShown, markSlotError } from "./mark.ts";
 import { noteId } from "./note.ts";
@@ -195,7 +195,10 @@ const badValue = (at: IssueAt, facts: Facts): OpError => ({
   facts,
 });
 
-/** An `unknown-field` error for each key the object at the issue's path does not take, with the keys it does. */
+/**
+ * An `unknown-field` error for each key the object at the issue's path does not take, with the keys it does: a
+ * label's with the words its owner's sort's label takes, as the file writes them.
+ */
 function unknownKeys(
   issue: z.core.$ZodIssue,
   raw: unknown,
@@ -204,9 +207,9 @@ function unknownKeys(
 ): OpError[] {
   const keys = (issue as { keys: string[] }).keys;
   const owner = labelOwner(raw, issue.path);
-  const fields = owner === undefined ? knownKeys(raw, issue.path) : (FILE_KEYS[owner] ?? []);
+  const fields = owner === undefined ? knownKeys(raw, issue.path) : labelAttrsOf(owner);
   return keys.map((key) => {
-    const found = owner === undefined ? key : (OWNER_FIELDS[key] ?? key);
+    const found = owner === undefined ? key : kebab(key);
     return {
       code: "unknown-field",
       index: at.index,
@@ -220,19 +223,12 @@ function unknownKeys(
   });
 }
 
-/** A label's word as the field its owner held it in, where a refusal of a word the label does not take finds it. */
-const OWNER_FIELDS: Record<string, string> = { align: "labelAlign" };
-
-/**
- * The list of a parsed file that holds what the label at `path` is on, or nothing where `path` is no label: a word
- * the label does not take is refused with the keys its owner takes.
- */
-function labelOwner(raw: unknown, path: readonly PropertyKey[]): string | undefined {
+/** The sort of what the label at `path` of a parsed file is on, or nothing where `path` is no label. */
+function labelOwner(raw: unknown, path: readonly PropertyKey[]): LabelledSort | undefined {
   const [list, k] = path;
   if (list !== "labels" || typeof k !== "number" || path.length !== 2) return undefined;
   if (raw === null || typeof raw !== "object") return undefined;
-  const sort = ownerSort(raw, (getPath(raw, path) as { on?: unknown } | undefined)?.on);
-  return sort === undefined ? undefined : `${sort}s`;
+  return ownerSort(raw, (getPath(raw, path) as { on?: unknown } | undefined)?.on);
 }
 
 /** A value outside the allowed ones: a kind agents guess gives its likely meaning, as does a value a few letters off. */
