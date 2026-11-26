@@ -121,6 +121,7 @@ Roadmap
 │   └── 🟨 CP3.3: Clean up — the code after the default look and the shapes
 │       ├── ⬜ Keep and extend
 │       ├── ⬜ A node placed by steps vanishes on a text's cell
+│       ├── ⬜ Where nodes land is found once for each write
 │       ├── 🟨 One declaration for each attribute
 │       ├── ✅ The operations of the model load one another
 │       ├── ✅ The router's steps load one another
@@ -201,7 +202,6 @@ Roadmap
 │   └── ⬜ CP5.5: Clean up — the code after the layout
 │       ├── ⬜ Keep and extend
 │       ├── ⬜ The code's names as on the command line
-│       ├── ⬜ Where nodes land is found once for each write
 │       ├── ⬜ One context for the layout's stages
 │       └── ⬜ Fewer repeated tries in the router
 ├── 🟨 CP6: Looks and marks — the look of every object and marks by name, better to have and normal
@@ -921,6 +921,8 @@ Once the work of CP3: A good picture with nothing tuned is done, its code is mad
 
 - ⬜ Keep and extend: Refactor what the checkpoint's work made tangled · delete what it made dead · settle what it left open.
 - ⬜ A node placed by steps vanishes on a text's cell: [I62: A node placed by steps vanishes on a text's cell](ISSUES.md#i62-a-node-placed-by-steps-vanishes-on-a-texts-cell)
+- ⬜ Where nodes land is found once for each write: [I65: Where nodes land is found once for each write](ISSUES.md#i65-where-nodes-land-is-found-once-for-each-write)
+  - The owner moved it here from CP5.5: Clean up on 2026-11-27, to fix I62: A node placed by steps vanishes on a text's cell at its root.
 - 🟨 One declaration for each attribute: [I3: One declaration for each attribute](ISSUES.md#i3-one-declaration-for-each-attribute)
 - ✅ The operations of the model load one another: the operations of `src/operations/apply/` import the helpers they share and never one another in a ring (2026-11-19).
 - ✅ The router's steps load one another: the steps of `src/layout/route/` import shared helpers and no other step (2026-11-19).
@@ -963,6 +965,7 @@ Once the work of CP3: A good picture with nothing tuned is done, its code is mad
 - [I3: One declaration for each attribute](ISSUES.md#i3-one-declaration-for-each-attribute)
 - One function for each sort of fact of the drawing, done on 2026-11-19.
 - [I62: A node placed by steps vanishes on a text's cell](ISSUES.md#i62-a-node-placed-by-steps-vanishes-on-a-texts-cell)
+- [I65: Where nodes land is found once for each write](ISSUES.md#i65-where-nodes-land-is-found-once-for-each-write)
 - The operations of the model load one another, done on 2026-11-19.
 - The column grid's builder in parts, done on 2026-11-19.
 - The router's steps load one another, done on 2026-11-19.
@@ -1258,7 +1261,6 @@ Once the work of CP5: Layout is done, its code is made easy to keep and to exten
 
 - ⬜ Keep and extend: Refactor what the checkpoint's work made tangled · delete what it made dead · settle what it left open.
 - ⬜ The code's names as on the command line: [I21: The code's names as on the command line](ISSUES.md#i21-the-codes-names-as-on-the-command-line)
-- ⬜ Where nodes land is found once for each write: [I65: Where nodes land is found once for each write](ISSUES.md#i65-where-nodes-land-is-found-once-for-each-write)
 - ⬜ One context for the layout's stages: [I22: One context for the layout's stages](ISSUES.md#i22-one-context-for-the-layouts-stages)
 - ⬜ Fewer repeated tries in the router: [I23: Fewer repeated tries in the router](ISSUES.md#i23-fewer-repeated-tries-in-the-router)
 
@@ -1267,7 +1269,6 @@ Once the work of CP5: Layout is done, its code is made easy to keep and to exten
 - [I21: The code's names as on the command line](ISSUES.md#i21-the-codes-names-as-on-the-command-line)
 - [I22: One context for the layout's stages](ISSUES.md#i22-one-context-for-the-layouts-stages)
 - [I23: Fewer repeated tries in the router](ISSUES.md#i23-fewer-repeated-tries-in-the-router)
-- [I65: Where nodes land is found once for each write](ISSUES.md#i65-where-nodes-land-is-found-once-for-each-write)
 
 **Exit criteria:**
 
