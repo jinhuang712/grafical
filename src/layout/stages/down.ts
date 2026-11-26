@@ -1,5 +1,5 @@
-import { shapeOfKind } from "../../objects/type.ts";
 import { BAND, FRAME, GROUP, HEADING, LANE, TEXT, WALL } from "../../style/geometry.ts";
+import { nodeShape } from "../../style/paint.ts";
 import { ceil4 } from "../base/snap.ts";
 import { NO_MARGIN, widest as widestMargin } from "../base/space.ts";
 import { seatText, type TextBox } from "../labels/text.ts";
@@ -106,7 +106,10 @@ function headRoom(c: Framed, rooms: Rooms, i: number, tracks: number): number {
 
 /** The room the gutters beside a layer keep from its shapes, such as a store's cylinders. */
 const shapeRoom = (c: Framed, i: number) =>
-  Math.max(0, ...(c.layers[i]?.nodes ?? []).map((n) => shapeOfKind(n.node.kind).roomBeside));
+  Math.max(
+    0,
+    ...(c.layers[i]?.nodes ?? []).map((n) => nodeShape(c.theme.paint, n.node.kind).roomBeside),
+  );
 
 /** The height of gutter i's tracks. A gutter with no runs keeps its least height only when no wall gives it room. */
 function tracksOf(c: Framed, i: number, rows: number, walls: number): number {

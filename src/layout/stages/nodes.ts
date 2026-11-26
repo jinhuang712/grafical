@@ -1,6 +1,7 @@
 import type { Rect } from "../../core/geometry.ts";
 import type { DiagramText } from "../../objects/text.ts";
-import { shapeOfKind } from "../../objects/type.ts";
+import { SHAPES, type ShapeDef } from "../../shapes/index.ts";
+import type { NodeType } from "../../style/paint.ts";
 import { alignedIn, lineHeight, placeLines } from "../base/lines.ts";
 import { lookPart } from "../base/space.ts";
 import { seatText, type TextBox } from "../labels/text.ts";
@@ -21,35 +22,37 @@ function boxesOf(c: Regioned): Map<string, Rect> {
 }
 
 /** A node's label and sublabel, centred in what its left mark leaves. */
-function nodeTexts(c: Regioned, n: PlacedNode, rect: Rect): PlacedText[] {
+function nodeTexts(c: Regioned, n: PlacedNode, at: { rect: Rect; shape: ShapeDef }): PlacedText[] {
   const { m, T } = c;
+  const { rect, shape } = at;
   const nodeLh = lineHeight("node-label", m, T);
-  const inset = leftInset(n.node, m);
-  const { label: lines, sub, room } = nodeLines(n.node, n, m, T, inset);
+  const inset = leftInset(n.node, m, shape);
+  const { label: lines, sub, room } = nodeLines(n.node, { box: n, shape }, m, T, inset);
   const block = lines.length * nodeLh + sub.length * lineHeight("node-sublabel", m, T);
-  const top = shapeOfKind(n.node.kind).textTop(rect, block);
+  const top = shape.textTop(rect, block);
   // A left mark takes a column, so the text centres in what is left.
   const cx = rect.x + rect.w / 2 + inset / 2;
-  const at = alignedIn(n.node.labelAlign, cx - room / 2, room);
-  const texts = [placeLines("node-label", lines, { ...at, top }, m, T)];
+  const x = alignedIn(n.node.labelAlign, cx - room / 2, room);
+  const texts = [placeLines("node-label", lines, { ...x, top }, m, T)];
   if (sub.length > 0) {
-    texts.push(placeLines("node-sublabel", sub, { ...at, top: top + lines.length * nodeLh }, m, T));
+    texts.push(placeLines("node-sublabel", sub, { ...x, top: top + lines.length * nodeLh }, m, T));
   }
   return texts;
 }
 
-/** One node of the scene, its marks and its texts. */
+/** One node of the scene, its marks and its texts, with the shape and the paint its type has in the theme. */
 function nodeScene(c: Regioned, layer: string, n: PlacedNode, rect: Rect): SceneNode {
-  const marks = markRects(n.node, rect, c.m);
-  const shape = shapeOfKind(n.node.kind);
+  const { shape: name, ...paint } = c.theme.paint.node.kinds[n.node.kind] as NodeType;
+  const shape = SHAPES[name];
+  const marks = markRects(n.node, rect, c.m, shape);
   // A dot's label stays in the file and in show, but is not drawn (specs/decisions, "Every layered diagram type").
-  const texts = c.withText && !shape.dot ? nodeTexts(c, n, rect) : [];
+  const texts = c.withText && !shape.dot ? nodeTexts(c, n, { rect, shape }) : [];
   return {
     id: n.id,
     layer,
     kind: n.node.kind,
-    shape: shape.name,
-    paint: c.theme.paint.node.kinds[n.node.kind],
+    shape: name,
+    paint,
     ...lookPart(c.d, n.node, c.followable),
     rect,
     ...(marks.length > 0 ? { marks } : {}),

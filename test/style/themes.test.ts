@@ -106,6 +106,29 @@ describe('stylesheets (specs/decisions, "A stylesheet is a .grafical file, and t
     expect(at("type widget")).toBeDefined();
   });
 
+  it('declare each type of node by its shape in the built-in ones only (specs/decisions, "The code is cut by five concepts: element, shape, class, theme and layout")', () => {
+    for (const name of Object.keys(THEMES)) {
+      const kinds = (THEMES[name] as Theme).paint.node.kinds;
+      expect(Object.keys(kinds), name).toEqual(Object.keys(PAINT.node.kinds));
+      for (const [id, k] of Object.entries(kinds)) expect(k.shape, `${name} ${id}`).toBeDefined();
+    }
+    expect(PAINT.node.kinds.store?.shape).toBe("cylinder");
+    const sheet = (block: string) =>
+      parseStylesheet(`<stylesheet> {\n  format: 1\n}\n\n${block}\n`, "x.grafical");
+    // A stylesheet of the agent's changes a type's paint, and a round type's radius.
+    const own = sheet("<type> state {\n  radius: 20\n  fill: #eeeeff\n}") as Theme;
+    expect(own.paint.node.kinds.state).toMatchObject({ shape: "round", radius: 20 });
+    // It adds no type, gives none another shape and sets no radius on a shape with none of its own.
+    const refused = (block: string) => (sheet(block) as OpError[]).map((e) => [e.code, e.field]);
+    expect(refused("<type> blob {\n  fill: #ffffff\n}")).toEqual([["bad-stylesheet", "type blob"]]);
+    expect(refused("<type> store {\n  shape: box\n}")).toEqual([
+      ["bad-stylesheet", "type store.shape"],
+    ]);
+    expect(refused("<type> service {\n  radius: 10\n}")).toEqual([
+      ["bad-stylesheet", "type service.radius"],
+    ]);
+  });
+
   it("refuse a base that is no built-in theme", () => {
     const errors = parseStylesheet("<stylesheet> {\n  format: 1\n  base: neon\n}\n", "x.grafical");
     expect((errors as OpError[])[0]).toMatchObject({

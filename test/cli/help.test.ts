@@ -12,8 +12,9 @@ import { DEFECT_CODES, ERROR_CODES, WARNING_CODES } from "../../src/core/errors.
 import { EDGE_KINDS } from "../../src/objects/edge.ts";
 import { writeDiagram } from "../../src/objects/io.ts";
 import { OP_KEYS } from "../../src/objects/issues.ts";
-import { NODE_KINDS } from "../../src/objects/node.ts";
 import { OP_NAMES } from "../../src/operations/ops.ts";
+import { nodeTypes } from "../../src/style/paint.ts";
+import { PAINT } from "../../src/style/themes.ts";
 import { edgeLooks } from "../fixtures/diagrams.ts";
 import { MAIN, runTyped, sandbox } from "./sandbox.ts";
 
@@ -133,7 +134,7 @@ describe('help pages (specs/decisions, "Help for the tool, guides for best pract
 
   it("lists every kind of node and edge", () => {
     const nodes = run("node", "set", "--help").out;
-    for (const k of NODE_KINDS) expect(nodes).toMatch(new RegExp(`^ {2}${k} `, "m"));
+    for (const k of nodeTypes(PAINT)) expect(nodes).toMatch(new RegExp(`^ {2}${k} `, "m"));
     const edges = run("edge", "set", "--help").out;
     for (const k of EDGE_KINDS) expect(edges).toMatch(new RegExp(`^ {2}${k} `, "m"));
   });
@@ -243,7 +244,7 @@ describe('guides (specs/decisions, "Help for the tool, guides for best practice"
   });
 
   it("names only types and guides that exist", () => {
-    const kinds = new Set<string>([...NODE_KINDS, ...EDGE_KINDS]);
+    const kinds = new Set<string>([...nodeTypes(PAINT), ...EDGE_KINDS]);
     for (const [name, g] of Object.entries(GUIDES)) {
       for (const [, k] of g.text.matchAll(/\b[Tt]ype ([a-z]+)/g))
         expect(kinds, `${name}: type ${k}`).toContain(k);

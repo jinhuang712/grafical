@@ -4,16 +4,16 @@
 import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import type { DiagramNode } from "../../objects/node.ts";
-import { shapeOfKind } from "../../objects/type.ts";
+import { nodeShape, type Paint } from "../../style/paint.ts";
 
 /**
  * A dot or a choice holds no multiple of its width or height, since it has one size (specs/decisions, "A node's width
- * and height take a multiple of its size"). One from a style leaves it as it is.
+ * and height take a multiple of its size"). One from a style leaves it as it is. The theme's paint gives each type's shape.
  */
-export function fixedSizeProblems(d: Diagram, index: number): OpError[] {
+export function fixedSizeProblems(d: Diagram, index: number, P: Paint): OpError[] {
   const out: OpError[] = [];
   const check = (n: DiagramNode, at: string) => {
-    if (!shapeOfKind(n.kind).dot) return;
+    if (!nodeShape(P, n.kind).dot) return;
     for (const k of ["width", "height"] as const) {
       const v = n[k];
       if (v === undefined) continue;

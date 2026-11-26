@@ -30,9 +30,13 @@ export function legendWeightProblem(
   return key !== "thin" && WEIGHT_LEVEL.test(key) ? undefined : facts;
 }
 
-/** Legend rules: no name twice in a list, a type that exists, a weight within limits and a mark no longer than a mark may be. */
-export function checkLegend(d: Diagram, index: number): OpError[] {
+/**
+ * Legend rules: no name twice in a list, a type that exists, a weight within limits and a mark no longer than a mark may
+ * be. `nodes` are the types of node the theme declares.
+ */
+export function checkLegend(d: Diagram, index: number, nodes: readonly string[]): OpError[] {
   const errors: OpError[] = [];
+  const types = typeNames(d, nodes);
   for (const sort of LEGEND_SORTS) {
     const list = wordsOf(d.legend, sort);
     const field = `legend.${LEGEND_LISTS[sort]}`;
@@ -42,13 +46,13 @@ export function checkLegend(d: Diagram, index: number): OpError[] {
         errors.push({ code: "duplicate-id", index, field, found: id, facts: { is: "legend" } });
       }
       again.add(id);
-      if (sort === "type" && !typeNames(d).includes(id)) {
+      if (sort === "type" && !types.includes(id)) {
         errors.push({
           code: "unknown-type",
           index,
           field,
           found: id,
-          facts: { near: closest(id, typeNames(d)) },
+          facts: { near: closest(id, types) },
         });
       }
       if (sort === "weight") {

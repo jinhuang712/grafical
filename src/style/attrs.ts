@@ -2,6 +2,7 @@
 // in a theme and the kind of value it takes (specs/decisions, "A stylesheet is a .grafical file, and the built-in ones form a library").
 
 import { WEIGHT_LEVEL, WEIGHT_MAX, WEIGHT_MIN } from "../objects/edge.ts";
+import { SHAPES, type Shape } from "../shapes/index.ts";
 
 /** What a value must be. */
 export type Kind =
@@ -12,7 +13,8 @@ export type Kind =
   | "text-size"
   | "text-weight"
   | "nesting"
-  | "space";
+  | "space"
+  | "shape";
 
 /** The most a margin or a gap may be, in pixels. */
 export const SPACE_MAX = 400;
@@ -145,13 +147,20 @@ function nodeAttrs(): Record<string, Attr> {
   };
 }
 
-/** What sets one kind of node apart. */
-export function nodeKindAttrs(id: string): Record<string, Attr> {
+/**
+ * What sets one type of node apart: its paint, and the radius of its corners when it draws the round shape. Only a
+ * built-in stylesheet declares a type of node, by the shape it draws, and `shape` is "declared" for its block.
+ */
+export function nodeKindAttrs(id: string, shape: Shape | "declared"): Record<string, Attr> {
+  const declares = shape === "declared";
   return {
+    ...(declares ? { shape: a("shape", "paint", "node", "kinds", id, "shape") } : {}),
     fill: a("color", "paint", "node", "kinds", id, "fill"),
     border: a("color", "paint", "node", "kinds", id, "stroke"),
     dash: a("dash", "paint", "node", "kinds", id, "dash"),
-    ...(id === "state" ? { radius: a("size", "paint", "node", "stateRadius") } : {}),
+    ...(declares || shape === "round"
+      ? { radius: a("size", "paint", "node", "kinds", id, "radius") }
+      : {}),
   };
 }
 
@@ -249,6 +258,7 @@ const IS_KIND: Record<Kind, (raw: unknown) => boolean> = {
   "text-weight": (raw) => TEXT_WEIGHTS.includes(raw),
   nesting: (raw) => raw === "alternate" || raw === "shade",
   space: (raw) => within(raw, 0, SPACE_MAX) && raw % SPACE_GRID === 0,
+  shape: (raw) => typeof raw === "string" && Object.hasOwn(SHAPES, raw),
 };
 
 /** The value as stored, or undefined when it is not one of its kind. */

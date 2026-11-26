@@ -103,7 +103,7 @@ export function addEdge(s: State, e: NewEdge, i: number): OpError[] {
   d.edges.push(edge);
   touch(s, e.id);
   if (e.type === undefined || edgeKindOf(e.type)) return [];
-  return setType(d, edge, e.type, EDGE_KINDS, i);
+  return setType(s, edge, e.type, EDGE_KINDS, i);
 }
 
 /** The edge a new edge's facts make, of the kind `kind`. */
@@ -130,7 +130,7 @@ export function edgeType(s: State, e: Edge, raw: string, i: number): OpError[] {
     e.kind = kind;
     return [];
   }
-  return setType(s.d, e, type, EDGE_KINDS, i);
+  return setType(s, e, type, EDGE_KINDS, i);
 }
 
 /** An edge's weight: a level, a width in pixels, or thin again (specs/decisions, "Edge weights"). */

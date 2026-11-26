@@ -16,7 +16,7 @@ import { STYLESHEET_SUFFIX } from "../objects/file/fields.ts";
 import { closest } from "../objects/file/suggest.ts";
 import type { Style } from "../objects/style.ts";
 import type { TextStyle } from "../text/types.ts";
-import { edgeWidth, type Paint } from "./paint.ts";
+import { edgeWidth, nodeShapes, type Paint } from "./paint.ts";
 import { readSheet, type Sheet, themeFrom } from "./stylesheet.ts";
 
 /** What a text of the picture is, which sets its type size: every text the layout places takes one. */
@@ -66,7 +66,7 @@ function presets(): Record<string, Theme> {
   for (const f of readdirSync(PRESETS)
     .filter((x) => x.endsWith(STYLESHEET_SUFFIX))
     .sort()) {
-    const s = readSheet(readFileSync(`${PRESETS}${f}`, "utf8"));
+    const s = readSheet(readFileSync(`${PRESETS}${f}`, "utf8"), "declared");
     if (Array.isArray(s)) throw new Error(`presets/${f}: ${JSON.stringify(s)}`);
     sheets.set(f.slice(0, -STYLESHEET_SUFFIX.length), s);
   }
@@ -188,7 +188,10 @@ export function unknownStyles(d: Diagram, index = 0): OpError[] {
 
 /** A stylesheet's text as a theme named `ref`, or an error for each block or value at fault. Its base is default unless it names a built-in one. */
 export function parseStylesheet(text: string, ref: string): Theme | OpError[] {
-  const s = readSheet(text);
+  // A stylesheet of the agent's sets only the types of node its base declares; an unknown base is refused below.
+  const s = readSheet(text, (base) =>
+    nodeShapes((THEMES[base ?? "default"] ?? DEFAULT_THEME).paint),
+  );
   if (Array.isArray(s)) return s;
   const base = THEMES[s.base ?? "default"];
   if (base === undefined) {

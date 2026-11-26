@@ -1,11 +1,12 @@
 import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
-import { everyNode } from "../../objects/node.ts";
-import { drawnKind, KINDS_OF, sortOfKind } from "../../objects/type.ts";
-import { unknownType } from "./find.ts";
+import { everyNode, type NodeKind } from "../../objects/node.ts";
+import { drawnKind, kindsOf, type Shape, sortOfKind } from "../../objects/type.ts";
+import { nodeTypes, shapeDrawer } from "../../style/paint.ts";
+import { paintOf, unknownType } from "./find.ts";
 import { setGroupKind } from "./group.ts";
 import { unname } from "./legend.ts";
-import { missingField, type Run, touch } from "./shared.ts";
+import { missingField, type Run, type State, touch } from "./shared.ts";
 import { type Fields, merged } from "./style.ts";
 
 /** The fields a type of the diagram's own holds, which `type --set` merges into the ones it had. */
@@ -27,13 +28,13 @@ export const typeSet: Run<"type.set"> = (s, op, i) => {
       ...merged(now as unknown as Fields, op as Fields, TYPE_FIELDS),
       id,
     } as DiagramType;
-    const refused = typeRefusal(d, { type, now }, i);
+    const refused = typeRefusal(d, { type, now, nodes: nodeTypes(paintOf(s)) }, i);
     if (refused !== undefined) return [refused];
     const at = list.findIndex((x) => x.id === id);
     if (at >= 0) list[at] = type;
     else list.push(type);
     d.types = list;
-    redrawTyped(d);
+    redrawTyped(d, shapeDrawer(paintOf(s)));
     touch(s, id);
   }
   return [];
@@ -45,34 +46,38 @@ export const typeSet: Run<"type.set"> = (s, op, i) => {
  */
 function typeRefusal(
   d: Diagram,
-  t: { type: DiagramType; now: DiagramType | undefined },
+  t: { type: DiagramType; now: DiagramType | undefined; nodes: readonly NodeKind[] },
   i: number,
 ): OpError | undefined {
-  const { type, now } = t;
+  const { type, now, nodes } = t;
   if (type.base === undefined) return missingField("base", i);
   const others = (d.types ?? []).filter((x) => x.id !== type.id);
   const chainOf = (x: string): string[] => {
     const up = others.find((y) => y.id === x);
     return up === undefined ? [x] : [x, ...chainOf(up.base)];
   };
-  const sort = sortOfKind(chainOf(type.base).at(-1) as string);
+  const sort = sortOfKind(chainOf(type.base).at(-1) as string, nodes);
   if (sort === undefined || chainOf(type.base).includes(type.id)) {
     return unknownType(d, type.base, i, [], "base");
   }
-  const was = now === undefined ? undefined : sortOfKind(chainOf(now.base).at(-1) as string);
-  if (was !== undefined && was !== sort) return unknownType(d, type.base, i, KINDS_OF[was], "base");
+  const was = now === undefined ? undefined : sortOfKind(chainOf(now.base).at(-1) as string, nodes);
+  if (was !== undefined && was !== sort) {
+    return unknownType(d, type.base, i, kindsOf(nodes)[was], "base");
+  }
   if (type.shape !== undefined && sort !== "node") {
     return { code: "unknown-field", index: i, field: "shape", found: "shape", facts: {} };
   }
   return undefined;
 }
 
-/** Every object with a type of the diagram's own takes the kind that type draws now. */
-function redrawTyped(d: Diagram) {
+/** Every object with a type of the diagram's own takes the kind that type draws now, by the theme's `drawer`. */
+function redrawTyped(d: Diagram, drawer: (shape: Shape) => NodeKind) {
   for (const o of [...everyNode(d), ...d.edges]) {
-    if (o.type !== undefined) (o as { kind: string }).kind = drawnKind(d, o.type);
+    if (o.type !== undefined) (o as { kind: string }).kind = drawnKind(d, o.type, drawer);
   }
-  for (const g of d.groups ?? []) if (g.type !== undefined) setGroupKind(g, drawnKind(d, g.type));
+  for (const g of d.groups ?? []) {
+    if (g.type !== undefined) setGroupKind(g, drawnKind(d, g.type, drawer));
+  }
 }
 
 /** Removes types of the diagram's own that no other type is based on; objects of a removed type lose it. */
@@ -95,14 +100,15 @@ export const typeRemove: Run<"type.remove"> = (s, op, i) => {
 
 /** Gives an object a defined type, whose base must be a kind of that sort of object. */
 export function setType(
-  d: Diagram,
+  s: State,
   o: { kind: string; type?: string } | undefined,
   type: string,
   kinds: readonly string[],
   i: number,
 ): OpError[] {
+  const d = s.d;
   if (!(d.types ?? []).some((x) => x.id === type)) return [unknownType(d, type, i, kinds)];
-  const kind = drawnKind(d, type);
+  const kind = drawnKind(d, type, shapeDrawer(paintOf(s)));
   if (o === undefined || !kinds.includes(kind)) return [unknownType(d, type, i, kinds)];
   o.type = type;
   o.kind = kind;

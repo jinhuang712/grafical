@@ -4,14 +4,10 @@ import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import { groupChain } from "../../objects/group.ts";
 import { insertMember, type Layer, members } from "../../objects/layer.ts";
-import {
-  DEFAULT_NODE_KIND,
-  type DiagramNode,
-  NODE_KINDS,
-  type NodeKind,
-} from "../../objects/node.ts";
+import { DEFAULT_NODE_KIND, type DiagramNode, type NodeKind } from "../../objects/node.ts";
 import type { SizeStep } from "../../objects/style.ts";
-import { type Found, findNode, unknownLayer, unknownNode } from "./find.ts";
+import { isNodeType, type Paint } from "../../style/paint.ts";
+import { type Found, findNode, paintOf, unknownLayer, unknownNode } from "./find.ts";
 import { missingPlace, POSITION_FIELDS, placed, resolveSlot, type Slot } from "./place.ts";
 import { dupError, type State, touch } from "./shared.ts";
 import {
@@ -38,11 +34,9 @@ export function unlist(d: Diagram, at: Found) {
   if (d.nodes !== undefined && d.nodes.length === 0) delete d.nodes;
 }
 
-/** A type's built-in kind, when it names one. */
-export function nodeKindOf(type: string | undefined): NodeKind | undefined {
-  return (NODE_KINDS as readonly (string | undefined)[]).includes(type)
-    ? (type as NodeKind)
-    : undefined;
+/** A type's built-in kind, when it names a type of node of the theme's paint `P`. */
+export function nodeKindOf(P: Paint, type: string | undefined): NodeKind | undefined {
+  return isNodeType(P, type) ? type : undefined;
 }
 
 /** The refusal of aligning a node of the layer `nodeLayer` to `target`: a node the diagram lacks, or one of the same layer. */
@@ -68,11 +62,11 @@ export function checkAlign(
 }
 
 /** A node with a new node's own facts, in no place yet. */
-function newNode(n: NewNode): DiagramNode {
+function newNode(s: State, n: NewNode): DiagramNode {
   const node: DiagramNode = {
     id: n.id,
     label: n.label,
-    kind: nodeKindOf(n.type) ?? DEFAULT_NODE_KIND,
+    kind: nodeKindOf(paintOf(s), n.type) ?? DEFAULT_NODE_KIND,
   };
   if (n.size !== undefined) node.size = n.size;
   if (n.sublabel !== undefined) node.sublabel = n.sublabel;
@@ -99,7 +93,7 @@ function addStepped(s: State, n: NewNode, errors: OpError[], i: number): OpError
   const steps = stepsOf(n, {});
   errors.push(...stepErrors(d, { id: n.id, from: n.from, steps }, placeOptions(n), i));
   if (errors.length > 0) return errors;
-  const node = newNode(n);
+  const node = newNode(s, n);
   setSteps(node, n.from, steps);
   d.nodes = [...(d.nodes ?? []), node];
   touch(s, n.id);
@@ -117,7 +111,7 @@ function addToLayer(s: State, n: NewNode, layer: Layer, errors: OpError[], i: nu
   const slot = resolveSlot(d, { list, layer: layer.id, pos: n, self: n.id, noun: "node" }, i);
   if ("error" in slot) errors.push(slot.error);
   if (errors.length > 0) return errors;
-  const node = newNode(n);
+  const node = newNode(s, n);
   if (n.align !== undefined) node.align = n.align;
   if ("at" in slot) insertMember(d, layer, node, slot.at);
   touch(s, n.id);

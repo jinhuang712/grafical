@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
 import type { OpError } from "../../src/core/errors.ts";
-import { NODE_KINDS } from "../../src/objects/node.ts";
 import { validateDiagram } from "../../src/pipeline/apply.ts";
+import { nodeTypes } from "../../src/style/paint.ts";
+import { PAINT } from "../../src/style/themes.ts";
 
 function errorsOf(text: string): OpError[] {
   const r = validateDiagram(parse(text));
@@ -23,7 +24,7 @@ describe("file validation", () => {
       found: "database",
     });
     expect(e?.facts?.likely).toEqual(["store"]);
-    expect(e?.facts?.allowed).toEqual(NODE_KINDS);
+    expect(e?.facts?.allowed).toEqual(nodeTypes(PAINT));
   });
 
   it("rejects an unknown size", () => {

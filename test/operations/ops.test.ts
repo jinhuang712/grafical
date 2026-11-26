@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
 import type { OpError } from "../../src/core/errors.ts";
 import type { Diagram } from "../../src/objects/index.ts";
-import { NODE_KINDS } from "../../src/objects/node.ts";
 import { type Op, parseOp } from "../../src/operations/ops.ts";
 import { applyOps } from "../../src/pipeline/apply.ts";
+import { nodeTypes } from "../../src/style/paint.ts";
+import { PAINT } from "../../src/style/themes.ts";
 import { fail, applied as ok } from "../fixtures/apply.ts";
 import { base, empty } from "./ops.shared.ts";
 
@@ -54,7 +55,7 @@ describe("refusals that say what was meant", () => {
       last: true,
     });
     expect(start[0]?.facts?.likely).toEqual(["terminal", "initial"]);
-    expect(start[0]?.facts?.allowed).toEqual(NODE_KINDS);
+    expect(start[0]?.facts?.allowed).toEqual(nodeTypes(PAINT));
     const event = typed({ op: "edge.set", ids: ["a-b"], from: "a", to: "b", type: "event" });
     expect(event[0]?.facts?.likely).toEqual(["async"]);
     expect(event[0]?.facts?.allowed?.[0]).toBe("call");
@@ -68,7 +69,7 @@ describe("refusals that say what was meant", () => {
       type: "blob",
       last: true,
     });
-    expect(odd[0]?.facts?.allowed).toEqual(NODE_KINDS);
+    expect(odd[0]?.facts?.allowed).toEqual(nodeTypes(PAINT));
   });
 
   it("an unknown field is offered the closest names", () => {

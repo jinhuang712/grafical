@@ -15,20 +15,8 @@ import type { Mark, MarkSlot } from "./mark.ts";
 import { compactMark, iconsSchema, MARK_SLOTS } from "./mark.ts";
 import { LIKE, ownTable, SIZE_TABLE, STYLE_MARKS } from "./style.ts";
 
-export const NODE_KINDS = [
-  "service",
-  "store",
-  "queue",
-  "external",
-  "actor",
-  "state",
-  "terminal",
-  "decision",
-  "initial",
-  "final",
-  "choice",
-] as const;
-export type NodeKind = (typeof NODE_KINDS)[number];
+/** A built-in type of node: a type the theme declares, which the operations judge with the theme they are handed. */
+export type NodeKind = string;
 
 export interface DiagramNode extends Held<typeof NODE_FIELDS> {
   id: string;
@@ -55,6 +43,7 @@ export interface DiagramNode extends Held<typeof NODE_FIELDS> {
   box?: { w: number; h: number };
 }
 
+/** The type a node takes when it states none. */
 export const DEFAULT_NODE_KIND: NodeKind = "service";
 
 /** The most cells one step option may move a node. */
@@ -89,7 +78,7 @@ const NODE_ATTRIBUTES = table(NODE_FIELDS);
 export const nodeSchema = z.strictObject({
   id: nodeId,
   label: text,
-  kind: z.enum(NODE_KINDS).default(DEFAULT_NODE_KIND),
+  kind: z.string().default(DEFAULT_NODE_KIND),
   sublabel: text.optional(),
   labelAlign: z.enum(LABEL_ALIGNS).optional(),
   group: nodeId.optional(),

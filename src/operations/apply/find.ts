@@ -9,7 +9,8 @@ import { GROUP_KINDS } from "../../objects/group.ts";
 import { likelyType } from "../../objects/issues.ts";
 import type { Layer } from "../../objects/layer.ts";
 import { type DiagramNode, everyNode } from "../../objects/node.ts";
-import { drawnKind } from "../../objects/type.ts";
+import { baseKind } from "../../objects/type.ts";
+import type { Paint } from "../../style/paint.ts";
 import type { Themes } from "../../style/themes.ts";
 
 /** Where a node is: its layer, or none for a node placed by steps (specs/decisions, "Steps from another node"), and the list that holds it. */
@@ -118,10 +119,10 @@ export function unknownType(
   kinds: readonly string[] = [],
   field = "type",
 ): OpError {
-  // The diagram's own types of the sort asked for, or all of them when no sort is.
+  // The diagram's own types of the sort asked for, or all of them when no sort is: a type keeps the sort of its base.
   const own = (d.types ?? [])
     .map((x) => x.id)
-    .filter((x) => kinds.length === 0 || kinds.includes(drawnKind(d, x)));
+    .filter((x) => kinds.length === 0 || kinds.includes(baseKind(d, x)));
   const likely = likelyType(id, kinds, own, sortOfKinds(kinds));
   return {
     code: "unknown-type",
@@ -145,6 +146,9 @@ function sortOfKinds(kinds: readonly string[]): "edge" | "group" | "node" {
 
 /** A diagram with the themes it may name. */
 type Told = { d: Diagram; themes: Themes };
+
+/** The paint of the theme the diagram names, which gives its types of node and the shape each draws. */
+export const paintOf = ({ d, themes }: Told): Paint => themes.of(d.stylesheet).paint;
 
 /**
  * Every style a diagram may mark, in the order that decides between them: its stylesheet's, then its own

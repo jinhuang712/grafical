@@ -15,10 +15,11 @@ import {
 } from "../../objects/legend.ts";
 import { MARK_TEXT_MAX, markNameTooLong } from "../../objects/mark.ts";
 import { typeNames } from "../../objects/type.ts";
+import { nodeTypes } from "../../style/paint.ts";
 import { weightLevels } from "../../style/themes.ts";
 import { legendWeightProblem } from "../checks/legend.ts";
 import type { OpOf } from "../ops.ts";
-import { knownStyle, unknownStyle } from "./find.ts";
+import { knownStyle, paintOf, unknownStyle } from "./find.ts";
 import { onePlace } from "./place.ts";
 import { badValue, type State, touch } from "./shared.ts";
 
@@ -40,22 +41,23 @@ const legendAddress = (id: string, i: number): OpError =>
  */
 function legendName(s: State, at: { sort: LegendSort; id: string }, i: number): OpError[] | string {
   const { sort, id } = at;
-  if (sort === "type") return typeName(s.d, id, i);
+  if (sort === "type") return typeName(typeNames(s.d, nodeTypes(paintOf(s))), { id, i });
   if (sort === "style") return knownStyle(s, id) ? id : [unknownStyle(s, id, i, "id")];
   if (sort === "weight") return weightName(s, id, i);
   return markName(id, i);
 }
 
-/** A type's name as the legend writes it, when the diagram or its stylesheet has the type. */
-function typeName(d: Diagram, id: string, i: number): OpError[] | string {
-  if (typeNames(d).includes(id)) return id;
+/** A type's name as the legend writes it, when it is one of the types the diagram and its stylesheet name. */
+function typeName(types: string[], at: { id: string; i: number }): OpError[] | string {
+  const { id, i } = at;
+  if (types.includes(id)) return id;
   return [
     {
       code: "unknown-type",
       index: i,
       field: "id",
       found: id,
-      facts: { near: closest(id, typeNames(d)) },
+      facts: { near: closest(id, types) },
     },
   ];
 }

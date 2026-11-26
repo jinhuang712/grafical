@@ -95,58 +95,69 @@
 }
 
 <type> service {
+  shape: box
   fill: #ffffff
   border: #b4bac3
 }
 
 <type> store {
+  shape: cylinder
   fill: #f0f2f5
   border: #b4bac3
 }
 
 <type> queue {
+  shape: box
   fill: #fbf6ec
   border: #cdbf9f
 }
 
 <type> external {
+  shape: box
   fill: #ffffff
   border: #9aa1ab
   dash: "4 3"
 }
 
 <type> actor {
+  shape: pill
   fill: #f8f9fa
   border: #b4bac3
 }
 
 <type> state {
+  shape: round
   fill: #ffffff
   border: #b4bac3
   radius: 14
 }
 
 <type> terminal {
+  shape: pill
   fill: #e9edf2
   border: #9aa4b1
 }
 
 <type> decision {
+  shape: diamond
   fill: #ffffff
   border: #b4bac3
 }
 
 <type> initial {
+  shape: dot
   fill: #4b525c
   border: #4b525c
 }
 
 <type> final {
+  shape: ring
   fill: #ffffff
   border: #4b525c
 }
 
 <type> choice {
+  shape: small-diamond
   fill: #e9edf2
   border: #9aa4b1
 }

@@ -10,6 +10,7 @@
 
 import type { Diagram } from "../../objects/diagram.ts";
 import { ROUTE } from "../../style/geometry.ts";
+import { themeOf } from "../../style/themes.ts";
 import { cmpIds } from "../base/ids.ts";
 import { round4 } from "../base/snap.ts";
 import { boxOf, layerHeights } from "./size.ts";
@@ -71,10 +72,11 @@ type SideEdge = { id: string; label: SideSlot["label"] };
 function spotsOf(d: Diagram): Map<string, Spot> {
   const at = new Map<string, Spot>();
   // compute() has sized every node (size.ts); a node takes its layer's height.
+  const P = themeOf(d).paint;
   const heights = layerHeights(d);
   d.layers.forEach((l, layer) => {
     l.nodes.forEach((n, order) => {
-      if (!at.has(n.id)) at.set(n.id, { layer, order, h: heights.get(n.id) ?? boxOf(n).h });
+      if (!at.has(n.id)) at.set(n.id, { layer, order, h: heights.get(n.id) ?? boxOf(n, P).h });
     });
   });
   return at;

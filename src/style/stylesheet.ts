@@ -5,9 +5,9 @@
 import type { OpError } from "../core/errors.ts";
 import { EDGE_KINDS } from "../objects/edge.ts";
 import { type Block, parseBlocks, value } from "../objects/file/read.ts";
-import { NODE_KINDS } from "../objects/node.ts";
 import type { Style } from "../objects/style.ts";
 import { SIZE_MULTIPLES, SIZE_STEPS } from "../objects/style.ts";
+import type { Shape } from "../shapes/index.ts";
 import {
   type Attr,
   check,
@@ -21,19 +21,35 @@ import {
   weightAttrs,
 } from "./attrs.ts";
 
-/** The attributes of a `<type>` block by its ID. Undefined: no such type. */
-function typeAttrs(id: string): Record<string, Attr> | undefined {
+/** The types of node a stylesheet may set, each with the shape it draws, or "declared" for a sheet that declares them. */
+type NodeTypes = Readonly<Record<string, Shape>> | "declared";
+
+/**
+ * The types of node a stylesheet may set: a built-in one declares them, each by the shape it draws, and a stylesheet of
+ * the agent's sets only those of its base.
+ */
+export type NodeTypesOf =
+  | "declared"
+  | ((base: string | undefined) => Readonly<Record<string, Shape>>);
+
+/** The attributes of a `<type>` block by its ID, among the types of node `nodes` names. Undefined: no such type. */
+function typeAttrs(id: string, nodes: NodeTypes): Record<string, Attr> | undefined {
   const own = ownTypeAttrs(id);
   if (own !== undefined) return own;
-  if ((NODE_KINDS as readonly string[]).includes(id)) return nodeKindAttrs(id);
   if ((EDGE_KINDS as readonly string[]).includes(id)) return edgeKindAttrs(id);
+  if (nodes === "declared") return nodeKindAttrs(id, "declared");
+  if (Object.hasOwn(nodes, id)) return nodeKindAttrs(id, nodes[id] as Shape);
   return undefined;
 }
 
-/** The attributes a block may hold, by its sort and ID. Undefined: no such block. */
-export function attrsOf(sort: string, id: string | undefined): Record<string, Attr> | undefined {
+/** The attributes a block may hold, by its sort and ID, among the types of node `nodes` names. Undefined: no such block. */
+export function attrsOf(
+  sort: string,
+  id: string | undefined,
+  nodes: NodeTypes,
+): Record<string, Attr> | undefined {
   if (id === undefined) return undefined;
-  if (sort === "type") return typeAttrs(id);
+  if (sort === "type") return typeAttrs(id, nodes);
   if (sort === "weight") return weightAttrs(id);
   return undefined;
 }
@@ -83,18 +99,22 @@ function readHead(head: Block, sheet: Sheet): OpError[] {
   return errors;
 }
 
-/** A stylesheet's text as what it says, or an error for each block or value at fault. */
-export function readSheet(text: string): Sheet | OpError[] {
+/** Whether a block is the `<stylesheet>` block a sheet opens with. */
+const isHead = (b: Block): boolean => b.sort === "stylesheet" && b.id === undefined;
+
+/** A stylesheet's text as what it says, among the types of node `nodes` gives, or an error for each block or value at fault. */
+export function readSheet(text: string, nodes: NodeTypesOf): Sheet | OpError[] {
   const blocks = parseBlocks(text);
   if (!Array.isArray(blocks)) return [{ ...blocks, code: "bad-stylesheet" }];
   const head = blocks[0];
-  if (head === undefined || head.sort !== "stylesheet" || head.id !== undefined) {
+  if (head === undefined || !isHead(head)) {
     return [fail("stylesheet", head === undefined ? "-" : `<${head.sort}>`, head?.line ?? 1)];
   }
   const sheet: Sheet = { base: undefined, about: undefined, values: [], styles: [] };
   const errors = readHead(head, sheet);
+  const known = nodes === "declared" ? nodes : nodes(sheet.base);
   const seen = new Set<string>();
-  for (const b of blocks.slice(1)) errors.push(...readBlock(b, seen, sheet));
+  for (const b of blocks.slice(1)) errors.push(...readBlock(b, { seen, known }, sheet));
   return errors.length > 0 ? errors : sheet;
 }
 
@@ -140,35 +160,50 @@ function readValues(b: Block, name: string, attrs: Record<string, Attr>, sheet: 
 }
 
 /** One block of a stylesheet after its header: a style, or a type or weight with its attributes. */
-function readBlock(b: Block, seen: Set<string>, sheet: Sheet): OpError[] {
+function readBlock(b: Block, at: { seen: Set<string>; known: NodeTypes }, sheet: Sheet): OpError[] {
+  const { seen } = at;
   const name = `${b.sort} ${b.id ?? ""}`.trim();
   if (b.sort === "style" && b.id !== undefined && !seen.has(name)) {
     seen.add(name);
     return readStyle(b, sheet);
   }
-  const attrs = attrsOf(b.sort, b.id);
+  const attrs = attrsOf(b.sort, b.id, at.known);
   if (attrs === undefined || seen.has(name))
     return [fail(name, `<${b.sort}> ${b.id ?? ""}`.trim(), b.line)];
   seen.add(name);
   return readValues(b, name, attrs, sheet);
 }
 
-/** Every path a full stylesheet sets: the built-in default says each one. */
-export function everyPath(): string[][] {
+/** The attributes every type of node must say: its shape and its paint. Its dash and its radius may stay unsaid. */
+const NODE_TYPE_MUST = ["shape", "fill", "border"];
+
+/** Every path a full stylesheet sets, with the types of node it declares: the built-in default says each one. */
+export function everyPath(nodes: readonly string[]): string[][] {
   const ids: [string, string][] = [
     ...["diagram", ...Object.keys(WORDS), "group", "band", "lane", "node", "edge"].map(
       (id) => ["type", id] as [string, string],
     ),
-    ...NODE_KINDS.map((id) => ["type", id] as [string, string]),
     ...EDGE_KINDS.map((id) => ["type", id] as [string, string]),
     ["weight", "thin"],
     ["weight", "thick"],
   ];
-  return ids.flatMap(([sort, id]) =>
-    Object.values(attrsOf(sort, id) ?? {})
-      .filter((x) => x.kind !== "dash")
-      .map((x) => x.path),
-  );
+  return [
+    ...ids.flatMap(([sort, id]) =>
+      Object.values(attrsOf(sort, id, {}) ?? {})
+        .filter((x) => x.kind !== "dash")
+        .map((x) => x.path),
+    ),
+    ...nodes.flatMap((id) =>
+      Object.entries(nodeKindAttrs(id, "declared"))
+        .filter(([name]) => NODE_TYPE_MUST.includes(name))
+        .map(([, x]) => x.path),
+    ),
+  ];
+}
+
+/** The types of node a theme's paint holds, in the order of their blocks. */
+function nodeKindsOf(paint: unknown): string[] {
+  return Object.keys((paint as { node?: { kinds?: object } } | undefined)?.node?.kinds ?? {});
 }
 
 function put(o: Record<string, unknown>, path: string[], v: unknown): void {
@@ -206,15 +241,35 @@ export function themeFrom(sheet: Sheet, base: ThemeParts | undefined): ThemePart
           space: structuredClone(base.space),
         };
   for (const v of sheet.values) put(out, v.path, v.value);
+  const nodes = nodeKindsOf(out.paint);
+  const fault = nodeTypeFault(out, nodes);
+  if (fault !== undefined) throw new Error(fault);
   if (base === undefined) {
-    const missing = everyPath().find((p) => got(out, p) === undefined);
+    const missing = everyPath(nodes).find((p) => got(out, p) === undefined);
     if (missing !== undefined) throw new Error(`the stylesheet leaves ${missing.join(".")} unsaid`);
   }
+  return { paint: out.paint, type: out.type, space: out.space, styles: stylesOver(sheet, base) };
+}
+
+/**
+ * What is wrong with a type of node of a theme, or nothing: a type of node is one because its chain of bases gives it
+ * a shape, and only the round shape has corners of a radius of its type's own.
+ */
+function nodeTypeFault(out: Record<string, unknown>, nodes: string[]): string | undefined {
+  const of = (id: string, attr: string) => got(out, ["paint", "node", "kinds", id, attr]);
+  const shapeless = nodes.find((id) => of(id, "shape") === undefined);
+  if (shapeless !== undefined) return `the type ${shapeless} draws no shape`;
+  const square = nodes.find((id) => of(id, "radius") !== undefined && of(id, "shape") !== "round");
+  return square === undefined ? undefined : `the type ${square} sets a radius its shape lacks`;
+}
+
+/** A sheet's styles over its base's: one of the sheet takes the place of its base's of the same name. */
+function stylesOver(sheet: Sheet, base: ThemeParts | undefined): Style[] {
   const styles = [...(base?.styles ?? [])];
   for (const st of sheet.styles) {
     const at = styles.findIndex((x) => x.id === st.id);
     if (at >= 0) styles[at] = st;
     else styles.push(st);
   }
-  return { paint: out.paint, type: out.type, space: out.space, styles };
+  return styles;
 }

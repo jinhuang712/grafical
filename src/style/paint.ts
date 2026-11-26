@@ -4,12 +4,20 @@
 
 import type { EdgeKind, EdgeStyleName } from "../objects/edge.ts";
 import { DEFAULT_NODE_KIND, type NodeKind } from "../objects/node.ts";
+import { SHAPES, type Shape, type ShapeDef } from "../shapes/index.ts";
 
 export interface NodePaint {
   fill: string;
   stroke: string;
   /** Dash pattern of the border, if any. */
   dash?: string;
+  /** The corner radius a round shape takes, if the type gives one. */
+  radius?: number;
+}
+
+/** A type of node a built-in stylesheet declares: the shape it draws, in its paint. */
+export interface NodeType extends NodePaint {
+  shape: Shape;
 }
 
 export interface EdgePaint {
@@ -65,10 +73,9 @@ export interface Paint {
   lane: LanePaint;
   node: {
     radius: number;
-    /** The corner radius of a state, rounder than a node (specs/decisions, "Every layered diagram type"). */
-    stateRadius: number;
     strokeWidth: number;
-    kinds: Record<NodeKind, NodePaint>;
+    /** The types of node, in the order of their blocks. */
+    kinds: Record<NodeKind, NodeType>;
   };
   edge: {
     strokeWidth: number;
@@ -90,7 +97,32 @@ export interface Paint {
 
 /** The paint of a node of the default type, which a box that stands for a node takes too. */
 export function defaultNodePaint(P: Paint): NodePaint {
-  return P.node.kinds[DEFAULT_NODE_KIND];
+  return P.node.kinds[DEFAULT_NODE_KIND] as NodeType;
+}
+
+/** The types of node a theme has, in the order of their blocks. */
+export function nodeTypes(P: Paint): string[] {
+  return Object.keys(P.node.kinds);
+}
+
+/** The shape each type of node of a theme draws. */
+export function nodeShapes(P: Paint): Record<string, Shape> {
+  return Object.fromEntries(nodeTypes(P).map((k) => [k, (P.node.kinds[k] as NodeType).shape]));
+}
+
+/** Whether a name is a type of node the theme has. */
+export function isNodeType(P: Paint, name: string | undefined): name is NodeKind {
+  return name !== undefined && Object.hasOwn(P.node.kinds, name);
+}
+
+/** The shape a type of node of the theme draws. */
+export function nodeShape(P: Paint, kind: NodeKind): ShapeDef {
+  return SHAPES[(P.node.kinds[kind] as NodeType).shape];
+}
+
+/** The type of node that draws a shape: the first of the theme that does. */
+export function shapeDrawer(P: Paint): (shape: Shape) => NodeKind {
+  return (shape) => nodeTypes(P).find((k) => P.node.kinds[k]?.shape === shape) as NodeKind;
 }
 
 const STYLES: Record<EdgeKind, EdgeStyleName> = {

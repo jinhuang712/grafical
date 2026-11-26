@@ -1,9 +1,9 @@
 // A type: its fields, its schema, its form in the .grafical file, its checks and the table of its operations.
 // Its operations run in operations/apply/type.ts and its difference in operations/diff/type.ts.
-// The shapes are src/shapes/; which kind draws which shape is here.
+// The shapes are src/shapes/, and which type of node draws which shape is the theme's.
 
 import { z } from "zod";
-import { SHAPES, type Shape, type ShapeDef } from "../shapes/index.ts";
+import { SHAPES, type Shape } from "../shapes/index.ts";
 import type { Diagram } from "./diagram.ts";
 import { EDGE_KINDS } from "./edge.ts";
 import { attribute, type Held, table } from "./file/attribute.ts";
@@ -12,45 +12,15 @@ import { type Block, type Read, take, value } from "./file/read.ts";
 import { ID, many } from "./file/words.ts";
 import { block, ref } from "./file/write.ts";
 import { GROUP_KINDS } from "./group.ts";
-import { NODE_KINDS, type NodeKind } from "./node.ts";
+import type { NodeKind } from "./node.ts";
 import { LOOK_TABLE } from "./style.ts";
 
-/** The shapes a type may choose (specs/decisions, "A type sets a shape and a dash, and one object cannot change them"), with the kind that draws each. */
-export const SHAPE_KINDS = {
-  box: "service",
-  round: "state",
-  pill: "actor",
-  cylinder: "store",
-  diamond: "decision",
-  "small-diamond": "choice",
-  dot: "initial",
-  ring: "final",
-} as const satisfies Record<Shape, NodeKind>;
 export type { Shape };
-
-/** The shape each kind of node is drawn as. */
-const KIND_SHAPE: Record<NodeKind, Shape> = {
-  service: "box",
-  queue: "box",
-  external: "box",
-  state: "round",
-  actor: "pill",
-  terminal: "pill",
-  store: "cylinder",
-  decision: "diamond",
-  choice: "small-diamond",
-  initial: "dot",
-  final: "ring",
-};
-
-/** The shape a kind of node is drawn as. */
-export function shapeOfKind(kind: NodeKind): ShapeDef {
-  return SHAPES[KIND_SHAPE[kind]];
-}
 
 /** The type's attributes after its base, in the order of its block: its shape, then the values a style holds too. */
 const TYPE_FIELDS = {
-  shape: attribute({ value: z.enum(Object.keys(SHAPE_KINDS) as [Shape, ...Shape[]]) }),
+  /** The shape a type of node chooses (specs/decisions, "A type sets a shape and a dash, and one object cannot change them"). */
+  shape: attribute({ value: z.enum(Object.keys(SHAPES) as [Shape, ...Shape[]]) }),
   ...LOOK_TABLE,
 };
 
@@ -79,14 +49,18 @@ export function buildType(s: z.output<typeof typeSchema>): TypeDef {
 // What a type is drawn as (specs/decisions, "A type holds attributes", "A type sets a shape and a dash, and one object cannot change them"): the kind that
 // draws it, the sort of object it is for and the types an object has. Pure.
 
-/** The built-in kinds of each sort of object a type may be made for. */
-export const KINDS_OF = { node: NODE_KINDS, edge: EDGE_KINDS, group: GROUP_KINDS } as const;
-export type TypeSort = keyof typeof KINDS_OF;
+/** The sorts of object a type may be made for. */
+export type TypeSort = "node" | "edge" | "group";
+
+/** The built-in kinds of each sort of object a type may be made for, with the types of node the theme declares. */
+export function kindsOf(nodes: readonly NodeKind[]): Record<TypeSort, readonly string[]> {
+  return { node: nodes, edge: EDGE_KINDS, group: GROUP_KINDS };
+}
 
 /** The sort of object a built-in kind draws, or undefined for a name that is no kind. */
-export function sortOfKind(kind: string): TypeSort | undefined {
-  for (const [sort, kinds] of Object.entries(KINDS_OF)) {
-    if ((kinds as readonly string[]).includes(kind)) return sort as TypeSort;
+export function sortOfKind(kind: string, nodes: readonly NodeKind[]): TypeSort | undefined {
+  for (const [sort, kinds] of Object.entries(kindsOf(nodes))) {
+    if (kinds.includes(kind)) return sort as TypeSort;
   }
   return undefined;
 }
@@ -96,11 +70,18 @@ export function typeOf(d: Pick<Diagram, "types">, id: string): TypeDef | undefin
   return d.types?.find((x) => x.id === id);
 }
 
-/** The kind that draws a type: its shape's, or its base's. A built-in kind draws itself. */
-export function drawnKind(d: Pick<Diagram, "types">, id: string): string {
+/**
+ * The kind that draws a type: the one `drawer` gives its shape, or its base's. A built-in kind draws itself. Pure: the
+ * theme gives the drawer.
+ */
+export function drawnKind(
+  d: Pick<Diagram, "types">,
+  id: string,
+  drawer: (shape: Shape) => NodeKind,
+): string {
   const t = typeOf(d, id);
   if (t === undefined) return id;
-  return t.shape === undefined ? drawnKind(d, t.base) : SHAPE_KINDS[t.shape];
+  return t.shape === undefined ? drawnKind(d, t.base, drawer) : drawer(t.shape);
 }
 
 /** The built-in kind at the end of a type's chain of bases: the sort of object the type is for. */
@@ -109,9 +90,9 @@ export function baseKind(d: Pick<Diagram, "types">, id: string): string {
   return t === undefined ? id : baseKind(d, t.base);
 }
 
-/** Every type a diagram names: the built-in kinds, then its own types. */
-export function typeNames(d: Pick<Diagram, "types">): string[] {
-  return [...NODE_KINDS, ...EDGE_KINDS, ...GROUP_KINDS, ...(d.types ?? []).map((x) => x.id)].filter(
+/** Every type a diagram names: the built-in kinds, with the types of node the theme declares, then its own types. */
+export function typeNames(d: Pick<Diagram, "types">, nodes: readonly NodeKind[]): string[] {
+  return [...nodes, ...EDGE_KINDS, ...GROUP_KINDS, ...(d.types ?? []).map((x) => x.id)].filter(
     (x, i, all) => all.indexOf(x) === i,
   );
 }
@@ -153,7 +134,7 @@ export function readTypes(r: Read): Record<string, unknown>[] {
   });
 }
 
-/** The kind that draws a type: its shape's, or its base's. */
+/** The built-in kind at the end of a type's chain of bases in the file, or the type itself when it is no type of the file. */
 function kindOf(types: Block[], id: string): string {
   const seen = new Set<string>();
   let at = id;
@@ -161,13 +142,14 @@ function kindOf(types: Block[], id: string): string {
     const b = types.find((x) => x.id === at);
     if (b === undefined || seen.has(at)) return at;
     seen.add(at);
-    const shape = b.attrs.get("shape");
-    if (typeof shape === "string") return SHAPE_KINDS[shape as Shape] ?? at;
     at = value(b.attrs.get("base") as string) as string;
   }
 }
 
-/** An object's type: `kind` for the kind that draws it, and `type` when an agent defined it. */
+/**
+ * An object's type: `kind` for the built-in kind its chain of bases ends at, and `type` when an agent defined it. The
+ * operations then give an object whose type chooses a shape the kind that draws it, with the theme.
+ */
 export function typed(b: Block, types: Block[], o: Record<string, unknown>): void {
   const v = b.attrs.get("type");
   if (typeof v !== "string") return;

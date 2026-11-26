@@ -18,9 +18,10 @@ import {
   markColor,
 } from "../../objects/mark.ts";
 import type { DiagramNode } from "../../objects/node.ts";
-import { shapeOfKind } from "../../objects/type.ts";
+import type { ShapeDef } from "../../shapes/index.ts";
+import { nodeShape } from "../../style/paint.ts";
 import type { OpOf } from "../ops.ts";
-import { findNode, unknownNode } from "./find.ts";
+import { findNode, paintOf, unknownNode } from "./find.ts";
 import { badValue, type Run, type State, touch } from "./shared.ts";
 
 /** A mark's node and slot from its address, `<node>:<slot>`. */
@@ -70,7 +71,7 @@ function setMark(s: State, op: OpOf<"mark.set">, id: string, i: number): OpError
       },
     ];
   }
-  const slotError = leftSlotError(n, a.slot, i);
+  const slotError = leftSlotError({ n, shape: nodeShape(paintOf(s), n.kind) }, a.slot, i);
   if (slotError !== undefined) return [slotError];
   const mark = buildMark(spec, spec.mark, op.file !== undefined ? "file" : "text", i);
   if (Array.isArray(mark)) return mark;
@@ -131,8 +132,12 @@ function specGiven(op: OpOf<"mark.set">, spec: MarkDraft): MarkDraft {
 }
 
 /** The refusal of a mark in the left slot of a node whose shape has none. */
-function leftSlotError(n: DiagramNode, slot: MarkSlot, i: number): OpError | undefined {
-  if (slot !== "left" || shapeOfKind(n.kind).leftSlot) return undefined;
+function leftSlotError(
+  { n, shape }: { n: DiagramNode; shape: ShapeDef },
+  slot: MarkSlot,
+  i: number,
+): OpError | undefined {
+  if (slot !== "left" || shape.leftSlot) return undefined;
   return {
     code: "bad-value",
     index: i,

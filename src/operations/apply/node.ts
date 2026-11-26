@@ -1,17 +1,11 @@
 import type { OpError } from "../../core/errors.ts";
 import { RESET } from "../../objects/file/words.ts";
-import {
-  type DiagramNode,
-  everyNode,
-  NODE_KINDS,
-  type NodeKind,
-  steppedFrom,
-} from "../../objects/node.ts";
+import { type DiagramNode, everyNode, steppedFrom } from "../../objects/node.ts";
 import type { SizeMultiple, SizeStep } from "../../objects/style.ts";
-import { shapeOfKind } from "../../objects/type.ts";
+import { nodeShape, nodeTypes } from "../../style/paint.ts";
 import type { OpOf } from "../ops.ts";
 import { columnOf } from "./column.ts";
-import { type Found, findNode, unknownNode } from "./find.ts";
+import { type Found, findNode, paintOf, unknownNode } from "./find.ts";
 import { joinGroup, leaveGroup } from "./group.ts";
 import { laneOf } from "./lane.ts";
 import { follow } from "./like.ts";
@@ -84,8 +78,9 @@ function createNode(
     ...placeGiven(op, at.k, op.layer),
   };
   const errors = addNode(s, n, i);
-  if (errors.length > 0 || type === undefined || nodeKindOf(type)) return errors;
-  return setType(d, findNode(d, at.id)?.node, type, NODE_KINDS, i);
+  const P = paintOf(s);
+  if (errors.length > 0 || type === undefined || nodeKindOf(P, type)) return errors;
+  return setType(s, findNode(d, at.id)?.node, type, nodeTypes(P), i);
 }
 
 /** Moves a node that exists to the place `node --set` gives, when it gives one, then sets its facts. */
@@ -148,15 +143,16 @@ function multiplesOf(s: State, n: DiagramNode, op: OpOf<"node.set">, i: number):
   const fixed = (field: string, found: string): OpError[] => [
     { code: "fixed-size", index: i, field, found, facts: { kind: n.kind, node: n.id } },
   ];
+  const dot = () => nodeShape(paintOf(s), n.kind).dot;
   for (const k of ["width", "height"] as const) {
     const v = op[k];
     if (v === undefined) continue;
     if (v === RESET) delete n[k];
-    else if (shapeOfKind(n.kind).dot) return fixed(k, v);
+    else if (dot()) return fixed(k, v);
     else n[k] = Number(v) as SizeMultiple;
     touch(s, n.id);
   }
-  if (op.type !== undefined && shapeOfKind(n.kind).dot) {
+  if (op.type !== undefined && dot()) {
     if (n.width !== undefined || n.height !== undefined) return fixed("type", op.type);
   }
   return [];
@@ -187,11 +183,12 @@ function nodeFacts(s: State, at: Found, op: OpOf<"node.set">, i: number): OpErro
 function nodeType(s: State, n: DiagramNode, raw: string, i: number): OpError[] {
   touch(s, n.id);
   const type = orNone(raw);
+  const P = paintOf(s);
   if (type === undefined) delete n.type;
-  else if (nodeKindOf(type) !== undefined) {
+  else if (nodeKindOf(P, type) !== undefined) {
     delete n.type;
-    n.kind = type as NodeKind;
-  } else return setType(s.d, n, type, NODE_KINDS, i);
+    n.kind = type;
+  } else return setType(s, n, type, nodeTypes(P), i);
   return [];
 }
 

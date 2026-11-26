@@ -61,7 +61,7 @@ export {
   markStyle,
   markText,
 } from "./mark.ts";
-export { DEFAULT_NODE_KIND, type DiagramNode, NODE_KINDS, type NodeKind } from "./node.ts";
+export { DEFAULT_NODE_KIND, type DiagramNode, type NodeKind } from "./node.ts";
 export type { Note } from "./note.ts";
 export {
   type Look,
@@ -76,5 +76,5 @@ export {
   type StyleKey,
 } from "./style.ts";
 export { type DiagramText, TEXT_PLACES, type TextPlace, textPlace } from "./text.ts";
-export { SHAPE_KINDS, type Shape, type TypeDef } from "./type.ts";
+export type { Shape, TypeDef } from "./type.ts";
 export type { Wall } from "./wall.ts";

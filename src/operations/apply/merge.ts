@@ -4,8 +4,9 @@ import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import type { Edge } from "../../objects/edge.ts";
 import type { DiagramNode } from "../../objects/node.ts";
+import type { Paint } from "../../style/paint.ts";
 import type { OpOf } from "../ops.ts";
-import { type Found, findNode, missingNodes } from "./find.ts";
+import { type Found, findNode, missingNodes, paintOf } from "./find.ts";
 import { nodeKindOf } from "./node-place.ts";
 import { dupError, fromSteps, type State, touch } from "./shared.ts";
 
@@ -20,7 +21,7 @@ export function mergeNodes(s: State, op: OpOf<"node.merge">, i: number): OpError
   }
   const first = findNode(d, op.nodes[0] as string);
   if (!first) return [];
-  first.list[first.index] = mergedNode(first, op);
+  first.list[first.index] = mergedNode(first, op, paintOf(s));
   const merged = new Set(op.nodes);
   for (const id of op.nodes.slice(1)) {
     const at = findNode(d, id);
@@ -54,11 +55,11 @@ function mergeErrors(d: Diagram, op: OpOf<"node.merge">, i: number): OpError[] {
 }
 
 /** The new node of a merge: its own facts, and the first part's kind, group and lane where it gives none. */
-function mergedNode(first: Found, op: OpOf<"node.merge">): DiagramNode {
+function mergedNode(first: Found, op: OpOf<"node.merge">, P: Paint): DiagramNode {
   const node: DiagramNode = {
     id: op.id,
     label: op.label,
-    kind: nodeKindOf(op.type) ?? first.node.kind,
+    kind: nodeKindOf(P, op.type) ?? first.node.kind,
   };
   if (op.sublabel !== undefined) node.sublabel = op.sublabel;
   if (first.node.group !== undefined) node.group = first.node.group;

@@ -121,7 +121,7 @@ function issueErrors(
     found: getPath(raw, path),
   };
   if (issue.code === "unrecognized_keys") return unknownKeys(issue, raw, at, naming);
-  if (issue.code === "invalid_value") return [badChoice(issue, raw, field, at)];
+  if (issue.code === "invalid_value") return [badChoice(issue, raw, at)];
   return [messageError(issue, at) ?? codeError(issue, at)];
 }
 
@@ -156,21 +156,46 @@ function unknownKeys(
 }
 
 /** A value outside the allowed ones: a kind agents guess gives its likely meaning, as does a value a few letters off. */
-function badChoice(
-  issue: z.core.$ZodIssue,
-  raw: unknown,
-  field: string | undefined,
-  at: IssueAt,
-): OpError {
+function badChoice(issue: z.core.$ZodIssue, raw: unknown, at: IssueAt): OpError {
   const values = ((issue as { values?: unknown[] }).values ?? []).map(String);
+  return choiceError(raw, issue.path, at, values);
+}
+
+/** The error of a value at `path` that is none of `values`. */
+function choiceError(
+  raw: unknown,
+  path: readonly PropertyKey[],
+  at: IssueAt,
+  values: string[],
+): OpError {
+  const field = at.base.field;
   const facts =
     field === "kind" || field?.endsWith(".kind")
-      ? guessedKind(raw, issue.path, at.found, values)
+      ? guessedKind(raw, path, at.found, values)
       : { allowed: values };
   return badValue(
     at,
     facts.likely === undefined ? { ...facts, ...nearValue(at.found, values) } : facts,
   );
+}
+
+/**
+ * The error of a diagram's value at `path` that is none of `values`, as the schema refuses a value it lists: for a
+ * value whose list the theme gives, such as a node's type, which the schema cannot hold.
+ */
+export function badFileChoice(
+  raw: unknown,
+  path: readonly PropertyKey[],
+  values: string[],
+  index: number,
+): OpError {
+  const field = BY_PATH.field(path);
+  const at: IssueAt = {
+    index,
+    base: field === undefined || field === "" ? {} : { field },
+    found: getPath(raw, path),
+  };
+  return choiceError(raw, path, at, values);
 }
 
 /** The error of an issue that a field's own check names by its message, or nothing for another issue. */
