@@ -1,10 +1,10 @@
 import { placeSteps } from "../../objects/cells/place-steps.ts";
 import { withCellTexts } from "../../objects/cells/texts.ts";
 import type { Diagram } from "../../objects/diagram.ts";
-import { withFollowedWeights } from "../../objects/like.ts";
 import { everyNode } from "../../objects/members.ts";
 import { orderByColumns, orderByLanes } from "../../objects/order.ts";
 import { laneRun, wallRun, wallSplit } from "../../objects/runs.ts";
+import { withFollowedWeights } from "../../theme/look.ts";
 import { edgeWidth, hasHead, strokeLook } from "../../theme/paint.ts";
 import { type Theme, themeOf } from "../../theme/themes.ts";
 import { GROUP, ROUTE, STEP, WALL } from "../base/sizes.ts";

@@ -1,5 +1,6 @@
 // Which look wins (specs/decisions, "Every attribute of a style may be set on the object itself"): the theme gives an
-// object its final look from what it holds itself, the styles it marks, what it follows and its type. Pure.
+// object its final look from what it holds itself, the styles it marks, what it follows and its type. Pure. It says too
+// which weight an edge follows.
 
 import type { Diagram } from "../objects/diagram.ts";
 import type { Look } from "../objects/style.ts";
@@ -77,4 +78,27 @@ export function lookPart(
 ): { look?: Look } {
   const look = lookOf(d, o, among);
   return look === undefined ? {} : { look };
+}
+
+/** Each edge with the weight it follows, where it states none of its own. */
+export function withFollowedWeights(d: Diagram): Diagram {
+  if (!d.edges.some((e) => e.like !== undefined && e.weight === undefined)) return d;
+  const byId = new Map(d.edges.map((e) => [e.id, e]));
+  const weightOf = (start: (typeof d.edges)[number]) => {
+    const seen = new Set<string>();
+    let at: (typeof d.edges)[number] | undefined = start;
+    while (at !== undefined && !seen.has(at.id)) {
+      if (at.weight !== undefined) return at.weight;
+      seen.add(at.id);
+      at = at.like === undefined ? undefined : byId.get(at.like);
+    }
+    return undefined;
+  };
+  return {
+    ...d,
+    edges: d.edges.map((e) => {
+      const weight = weightOf(e);
+      return weight === undefined ? e : { ...e, weight };
+    }),
+  };
 }
