@@ -28,7 +28,7 @@ const m = await createMeasurer();
 /** The diagram with every edge numbered in its order. */
 const numbered = (d: Diagram): Diagram => ({
   ...d,
-  edges: d.edges.map((e, i) => ({ ...e, step: Math.min(i + 1, 99) })),
+  edges: d.edges.map((e, i) => ({ ...e, number: Math.min(i + 1, 99) })),
 });
 
 const FIXTURES = {
@@ -54,7 +54,7 @@ describe('step badges (specs/decisions, "Step badges ride the edge")', () => {
       expect(drawn.map((e) => e.id).sort()).toEqual(facts.edges.map((e) => e.id).sort());
       for (const e of drawn) {
         const fact = facts.edges.find((x) => x.id === e.id);
-        expect(e.step.label.runs.map((r) => r.text).join("")).toBe(String(fact?.step));
+        expect(e.step.label.runs.map((r) => r.text).join("")).toBe(String(fact?.number));
         const on = Math.min(...segmentsOf(e.points).map((s) => toSegment(centre(e.step), s)));
         // On its edge, or on its way into a group, a layer or a lane it ends at.
         expect(on, e.id).toBeLessThan(STEP.r + STEP.arrowClear + 0.01);

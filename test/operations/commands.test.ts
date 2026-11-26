@@ -228,9 +228,9 @@ describe("edges", () => {
       { op: "edge.set", ids: ["service-mongo"], number: "2" },
     ]);
     roundTrips(d);
-    expect(edge(d, "callers-handlers")?.step).toBe(1);
+    expect(edge(d, "callers-handlers")?.number).toBe(1);
     // Two edges may share a number, and nothing is renumbered.
-    expect(edge(d, "service-mongo")?.step).toBe(2);
+    expect(edge(d, "service-mongo")?.number).toBe(2);
     expect(writeDiagram(d)).toContain("number: 2");
     // The number stays through the edge's other changes.
     const kept = ok(d, [
@@ -238,9 +238,9 @@ describe("edges", () => {
       { op: "edge.set", ids: ["callers-handlers"], from: "handlers", to: "callers" },
       { op: "edge.set", ids: ["callers-handlers"], type: "async" },
     ]);
-    expect(edge(kept, "callers-handlers")?.step).toBe(1);
+    expect(edge(kept, "callers-handlers")?.number).toBe(1);
     const off = ok(d, [{ op: "edge.set", ids: ["service-mongo"], number: "-" }]);
-    expect(edge(off, "service-mongo")?.step).toBeUndefined();
+    expect(edge(off, "service-mongo")?.number).toBeUndefined();
     for (const n of [0, 100, 1.5]) {
       expect(
         (parseOp({ op: "edge.set", ids: ["service-mongo"], number: String(n) }, 0) as OpError[])[0],
@@ -266,7 +266,7 @@ describe("edges", () => {
       { op: "node.merge", nodes: ["geo", "i18n"], id: "deps-svc", label: "geo, i18n" },
     ]);
     expect(
-      d.edges.filter((e) => e.from === "deps-svc" && e.to === "mongo").map((e) => e.step),
+      d.edges.filter((e) => e.from === "deps-svc" && e.to === "mongo").map((e) => e.number),
     ).toEqual([4, 5]);
   });
 });

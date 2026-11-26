@@ -87,7 +87,9 @@ function drawnEdgesOf(
   crosses: Map<string, string[]>,
   bundles: Map<string, Set<string>>,
 ): DrawnEdge[] {
-  const steps = new Map(g.d.edges.flatMap((e) => (e.step === undefined ? [] : [[e.id, e.step]])));
+  const steps = new Map(
+    g.d.edges.flatMap((e) => (e.number === undefined ? [] : [[e.id, e.number]])),
+  );
   return g.scene.edges.map((e) => {
     const fromRect = g.rects.get(e.from);
     const toRect = g.rects.get(e.to);

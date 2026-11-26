@@ -94,7 +94,7 @@ const EDGE_FIELDS = {
   /** true: the edge may pass the layers with no node between its ends (specs/decisions, "A layer with no node as one bar"). */
   pass: attribute({ value: z.literal(true), words: ON_OFF, write: () => "true" }),
   /** Its number in a process, drawn as a badge on the edge (specs/decisions, "Step badges ride the edge"). Absent: none. */
-  step: attribute({ value: stepNumber, name: "number", number: true }),
+  number: attribute({ value: stepNumber, number: true }),
   /** The object it passes and on which side (specs/decisions, "An edge is steered by facts and never by coordinates"). */
   via: attribute({
     value: z.strictObject({ object: nodeId, side: z.enum(VIA_SIDES) }),

@@ -131,7 +131,7 @@ export function addStepNumbers(d: Diagram, r: () => number): void {
   for (const e of d.edges) {
     if (r() >= share) continue;
     if (n === 0 || r() >= 0.15) n = Math.min(n + 1, STEP_NUMBER_MAX);
-    e.step = n;
+    e.number = n;
   }
 }
 

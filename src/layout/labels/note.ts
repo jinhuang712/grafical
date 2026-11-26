@@ -230,7 +230,7 @@ function placeCard(s: Seating, x: Note, target: Target, at: Point): SceneNote {
     };
   s.taken.push(spot.card);
   const room = spot.card.w - 2 * NOTE.padX;
-  const inCard = alignedIn(x.labelAlign ?? "left", spot.card.x + NOTE.padX, room);
+  const inCard = alignedIn(x.align ?? "left", spot.card.x + NOTE.padX, room);
   return {
     on: x.on,
     as: "callout",

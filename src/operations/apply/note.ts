@@ -51,8 +51,8 @@ function setNote(s: State, on: string, words: NoteWords, i: number): OpError[] {
   const at = notes.findIndex((x) => x.on === on);
   const x: Note = { on, text: words.text };
   if (words.footnote) x.footnote = true;
-  const stated = notes[at]?.labelAlign;
-  if (stated !== undefined && !words.footnote) x.labelAlign = stated;
+  const stated = notes[at]?.align;
+  if (stated !== undefined && !words.footnote) x.align = stated;
   if (at >= 0) notes[at] = x;
   else notes.push(x);
   d.notes = notes;
@@ -65,8 +65,8 @@ function alignNote(s: State, on: string, align: LabelAlign, i: number): OpError[
   const x = s.d.notes?.find((y) => y.on === on);
   if (x === undefined) return [unknownNote(s.d, on, i)];
   if (x.footnote === true) return [badValue("id", on, ["a note drawn as a card"], i)];
-  if (align === "left") delete x.labelAlign;
-  else x.labelAlign = align;
+  if (align === "left") delete x.align;
+  else x.align = align;
   touch(s, on);
   return [];
 }

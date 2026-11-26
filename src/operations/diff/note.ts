@@ -28,11 +28,9 @@ export function notesCome(cx: Ctx): void {
   const { b, a, ops, keptNotes } = cx;
   notesMade(cx);
   for (const x of a.notes ?? []) {
-    const was = keptNotes.has(x.on)
-      ? (b.notes ?? []).find((y) => y.on === x.on)?.labelAlign
-      : undefined;
-    if (was !== x.labelAlign) {
-      ops.push({ op: "note.set", ids: [x.on], align: x.labelAlign ?? "left" });
+    const was = keptNotes.has(x.on) ? (b.notes ?? []).find((y) => y.on === x.on)?.align : undefined;
+    if (was !== x.align) {
+      ops.push({ op: "note.set", ids: [x.on], align: x.align ?? "left" });
     }
   }
 }

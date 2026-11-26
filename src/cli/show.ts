@@ -38,7 +38,7 @@ export function showDiagram(d: Diagram): string {
 }
 
 /** The model's names that a command calls otherwise. */
-const COMMAND_WORD: Record<string, string> = { kind: "type", step: "number" };
+const COMMAND_WORD: Record<string, string> = { kind: "type" };
 
 /** What refers to an object: the edges that end at it, the nodes, layers, groups, notes and texts it holds or places. */
 function refsTo(d: Diagram, id: string): string[] {

@@ -84,11 +84,11 @@ interface Later {
 }
 /** The commands that give a new edge its label, number, seat and the label's styles and own look. */
 function newEdgeTexts(e: Edge, label: Label): Op[] {
-  if (label.text === undefined && e.step === undefined) return [];
+  if (label.text === undefined && e.number === undefined) return [];
   return [
     set(e.id, {
       ...(label.text === undefined ? {} : { label: label.text }),
-      ...(e.step === undefined ? {} : { number: String(e.step) }),
+      ...(e.number === undefined ? {} : { number: String(e.number) }),
     }),
     ...labelSays(e.id, label),
   ];
@@ -176,7 +176,7 @@ function steeringChanged(ops: Op[], e: Edge, was: Edge): void {
   if (e.bendAt !== was.bendAt) ops.push(set(e.id, { bendAt: str(e.bendAt) }));
   if (e.stretch !== was.stretch) ops.push(set(e.id, { stretch: str(e.stretch) }));
   if (e.pass !== was.pass) ops.push(set(e.id, { pass: onOff(e.pass) }));
-  if (e.step !== was.step) ops.push(set(e.id, { number: str(e.step) }));
+  if (e.number !== was.number) ops.push(set(e.id, { number: str(e.number) }));
 }
 /** Removes every edge that does not keep its entry (step 2). */
 export function edgesGo(cx: Ctx): void {

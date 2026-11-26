@@ -112,7 +112,7 @@ function edgeLook(e: Edge, label: Label): string {
 function edgeText(e: Edge, label: Label): string {
   let s = `${e.id} (${e.from}->${e.to})${edgeLook(e, label)}`;
   s += owned("label", label.look, (k, v) => ` [label ${k} ${v}]`);
-  s += tag("out", e.out) + tag("in", e.in) + tag("weight", e.weight) + tag("number", e.step);
+  s += tag("out", e.out) + tag("in", e.in) + tag("weight", e.weight) + tag("number", e.number);
   s += owned("edge", e, (k, v) => ` [${k} ${v}]`);
   s += styled(e);
   const text = label.text;

@@ -12,7 +12,7 @@ import { block, quote, ref } from "./file/write.ts";
 /** The note's attributes after what it is on and its text, in the order of its block (specs/decisions, "An attribute is declared once, and its order is its block's"). */
 const NOTE_FIELDS = {
   /** How a card's lines line up. Absent: left. */
-  labelAlign: attribute({ value: z.enum(LABEL_ALIGNS), name: "align" }),
+  align: attribute({ value: z.enum(LABEL_ALIGNS) }),
   /**
    * true: a footnote, a number on its target and its text in a list at the bottom. Absent: a card
    * beside its target, refused where there is no room for one (specs/decisions, "Notes as callouts or footnotes").

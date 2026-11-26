@@ -286,7 +286,7 @@ function steering(s: State, e: Edge, op: OpOf<"edge.set">, i: number): OpError[]
     () => {
       edgeNumber(s, e, "bendAt", op.bendAt);
       edgeNumber(s, e, "stretch", op.stretch);
-      edgeNumber(s, e, "step", op.number);
+      edgeNumber(s, e, "number", op.number);
       return op.style === undefined ? [] : styleOf(s, e, e.id, op.style, i);
     },
     () =>
@@ -358,14 +358,14 @@ function edgeWith(s: State, e: Edge, raw: string, i: number): OpError[] {
 function edgeNumber(
   s: State,
   e: Edge,
-  key: "bendAt" | "stretch" | "step",
+  key: "bendAt" | "stretch" | "number",
   raw: string | undefined,
 ) {
   if (raw === undefined) return;
   if (raw === RESET) delete e[key];
   else if (key === "bendAt") e.bendAt = Number(raw) as EdgeBend;
   else if (key === "stretch") e.stretch = Number(raw) as EdgeStretch;
-  else e.step = Number(raw);
+  else e.number = Number(raw);
   touch(s, e.id);
 }
 

@@ -200,7 +200,7 @@ function sceneEdge(w: EdgeWork, e: Edge): SceneEdge | undefined {
   markTrouble(w, e, edge);
   const label = c.labels.get(e.id)?.text;
   const text = label === "" ? undefined : label;
-  if (a.label !== undefined && (text !== undefined || e.step !== undefined) && c.withText) {
+  if (a.label !== undefined && (text !== undefined || e.number !== undefined) && c.withText) {
     labelEdge(w, { e, edge, slot: a.label, routed: a.points, points, text });
   }
   return edge;

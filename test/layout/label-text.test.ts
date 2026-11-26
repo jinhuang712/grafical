@@ -140,9 +140,9 @@ describe("label --set --align", () => {
       { op: "note.set", ids: ["x"], align: "center" },
       { op: "note.set", ids: ["x"], text: "m" },
     );
-    expect(d.notes?.[0]).toEqual({ on: "x", text: "m", labelAlign: "center" });
+    expect(d.notes?.[0]).toEqual({ on: "x", text: "m", align: "center" });
     const back = readDiagram(writeGrafical(d));
-    expect(Array.isArray(back) ? undefined : back.notes?.[0]?.labelAlign).toBe("center");
+    expect(Array.isArray(back) ? undefined : back.notes?.[0]?.align).toBe("center");
   });
 
   it("survives a .grafical file", () => {

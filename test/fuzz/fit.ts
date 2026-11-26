@@ -49,9 +49,9 @@ function fitLabels(d: Diagram, m: Measurer, fitted: Set<string>): void {
       if (labelOf(d, e.id)?.text !== undefined) {
         fitted.add(`label ${e.id}`);
         shorten(e.id);
-      } else if (e.step !== undefined) {
+      } else if (e.number !== undefined) {
         fitted.add(`step ${e.id}`);
-        delete e.step;
+        delete e.number;
       }
     }
     for (const b of walls) {

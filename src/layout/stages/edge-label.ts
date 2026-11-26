@@ -124,7 +124,7 @@ export interface LabelJob {
 
 /** How wide a label's text is in its slot: the slot, or what the step's badge leaves of it. */
 function textWidth(e: Edge, slotW: number, text: string | undefined): number {
-  if (e.step === undefined) return slotW;
+  if (e.number === undefined) return slotW;
   if (text === undefined) return 0;
   return slotW - STEP.r;
 }
@@ -157,15 +157,15 @@ export function labelEdge(w: EdgeWork, job: LabelJob): void {
   const tw = textWidth(e, slot.w, text);
   const stepIn = stepper(w, job, { w: tw, h: th });
   const at = seatLabel(w, job, (s: Rect): Rect => {
-    if (e.step === undefined || tw === 0) return s;
+    if (e.number === undefined || tw === 0) return s;
     const { text: p } = stepIn(s);
     return { x: p.x, y: p.y, w: tw, h: th };
   });
   w.labelAt.set(e.id, at);
   let top = { x: at.x, y: at.y };
-  if (e.step !== undefined) {
+  if (e.number !== undefined) {
     const place = stepIn(at);
-    edge.step = numberBadge(e.step, { x: place.at.x, y: place.at.y }, STEP.r, m, T);
+    edge.step = numberBadge(e.number, { x: place.at.x, y: place.at.y }, STEP.r, m, T);
     top = place.text;
   }
   if (lines.length > 1) {
@@ -197,7 +197,7 @@ function seatLabel(w: EdgeWork, job: LabelJob, drawn: (r: Rect) => Rect): Assemb
     // No place beside what is left of the edge holds it: the write is refused.
     if (!moved.clear) edge.blocked ??= gutterNames(c, w.planOf.get(e.id)?.gutters ?? []);
   }
-  if (e.step === undefined && c.labels.get(e.id)?.seat === undefined)
+  if (e.number === undefined && c.labels.get(e.id)?.seat === undefined)
     at = onLine(w, e.id, points, at);
   return at;
 }
@@ -215,6 +215,6 @@ function onLine(w: EdgeWork, id: string, points: Point[], at: AssembledLabel): A
     const cut = c.sceneLanes.some((l) => overlaps(wide, l.rect) && !holds(l.rect, wide));
     return !cut && !inWall(c, wide) && clearHere(wide);
   };
-  const numbered = c.d.edges.some((x) => x.step !== undefined);
+  const numbered = c.d.edges.some((x) => x.number !== undefined);
   return centred(points, numbered ? at : ontoEdge(points, at, open), open);
 }

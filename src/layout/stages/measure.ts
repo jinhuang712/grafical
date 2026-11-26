@@ -114,7 +114,7 @@ interface Labels {
  * for both. A badge with no text takes its own width and less than a line.
  */
 function withBadge(e: DiagramEdge, text: string | undefined, w: number, h: number) {
-  if (e.step === undefined) return { w, h };
+  if (e.number === undefined) return { w, h };
   if (text === undefined) return { w: BADGE_W, h: STEP.r - ROUTE.labelGap };
   return { w: w + STEP.r, h: h + STEP.lift };
 }
@@ -124,7 +124,7 @@ function labelBox(l: Labels, e: DiagramEdge): LabelBox | undefined {
   const { m } = l.c;
   const label = l.texts.get(e.id);
   const text = label?.text === "" ? undefined : label?.text;
-  if (text === undefined && e.step === undefined) return undefined;
+  if (text === undefined && e.number === undefined) return undefined;
   // A stated break holds on every form (specs/decisions, "An agent sets a label's breaks and its alignment").
   const stated = text === undefined ? [] : m.wrap(text, l.labelStyle, Number.POSITIVE_INFINITY);
   const w = Math.max(0, ...stated.map((x) => x.width));
@@ -132,7 +132,7 @@ function labelBox(l: Labels, e: DiagramEdge): LabelBox | undefined {
   let forms: LabelForm[] | undefined;
   return {
     ...withBadge(e, text, w, h),
-    ...(e.step !== undefined ? { badge: l.headsOf(e) } : {}),
+    ...(e.number !== undefined ? { badge: l.headsOf(e) } : {}),
     ...(label?.seat === "beside" ? { beside: true } : {}),
     narrower: () => {
       forms ??=
@@ -186,14 +186,14 @@ function sideRooms(c: Measured, sideways: ReturnType<typeof planSideways>) {
   const numbered = new Map<string, number>();
   const factOf = new Map(c.d.edges.map((e) => [e.id, e]));
   for (const [id, slot] of sideways) {
-    if (factOf.get(id)?.step === undefined) continue;
+    if (factOf.get(id)?.number === undefined) continue;
     const key = `${slot.left}\u0000${slot.right}`;
     numbered.set(key, (numbered.get(key) ?? 0) + 1);
   }
   const sideRoom = (id: string): number => {
     const e = factOf.get(id);
     const slot = sideways.get(id);
-    if (e?.step === undefined || slot === undefined) return 0;
+    if (e?.number === undefined || slot === undefined) return 0;
     if ((numbered.get(`${slot.left}\u0000${slot.right}`) ?? 0) < 2) return 0;
     const heads = headsOf(e);
     return 2 * BADGE_W + heads.start + heads.end + 2 * STEP.arrowClear + 2 * STEP.r + STEP.clear;

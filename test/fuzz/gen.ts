@@ -279,7 +279,7 @@ function drawLast(b: Build, seed: number, m: Measurer): void {
 function countLabels(d: Diagram): number {
   return (
     d.edges.filter((e) => labelOf(d, e.id)?.text !== undefined).length +
-    d.edges.filter((e) => e.step !== undefined).length +
+    d.edges.filter((e) => e.number !== undefined).length +
     (d.walls ?? []).filter((w) => labelOf(d, w.id)?.text !== undefined).length +
     (d.notes ?? []).filter((x) => x.footnote !== true).length +
     (d.groups ?? []).length

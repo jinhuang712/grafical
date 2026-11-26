@@ -56,6 +56,6 @@ Example:
 export function showNotes(d: Diagram): string[] {
   return (d.notes ?? []).map(
     (x) =>
-      `note on=${x.on}${x.footnote === true ? " footnote" : ""}${x.labelAlign === undefined ? "" : ` [text ${x.labelAlign}]`} ${JSON.stringify(x.text)}`,
+      `note on=${x.on}${x.footnote === true ? " footnote" : ""}${x.align === undefined ? "" : ` [text ${x.align}]`} ${JSON.stringify(x.text)}`,
   );
 }

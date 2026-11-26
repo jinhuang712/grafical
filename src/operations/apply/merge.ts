@@ -113,7 +113,7 @@ function mergeEdges(s: State, merged: ReadonlySet<string>, id: string) {
   for (const e of s.d.edges) {
     const moved = movedEdge(e, merged, id);
     const text = labels.get(e.id)?.text;
-    const key = `${moved.from}\u0000${moved.to}\u0000${e.kind}\u0000${text ?? ""}\u0000${e.step ?? ""}`;
+    const key = `${moved.from}\u0000${moved.to}\u0000${e.kind}\u0000${text ?? ""}\u0000${e.number ?? ""}`;
     if (inside(e, merged, id) || seen.has(key)) {
       touch(s, e.id);
       continue;
