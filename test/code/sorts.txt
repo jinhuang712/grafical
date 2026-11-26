@@ -1,1 +1,1 @@
-src/objects/type.ts -> src/objects/diagram.ts
+

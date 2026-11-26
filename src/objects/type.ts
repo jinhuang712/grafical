@@ -4,7 +4,6 @@
 
 import { z } from "zod";
 import { SHAPES, type Shape } from "../shapes/index.ts";
-import type { Diagram } from "./diagram.ts";
 import { attribute, type Held, table } from "./file/attribute.ts";
 import { nodeId } from "./file/fields.ts";
 import { type Block, type Read, take, value } from "./file/read.ts";
@@ -87,8 +86,11 @@ export function baseKind(types: readonly TypeDef[] | undefined, id: string): str
 }
 
 /** Every type a diagram names: the built-in kinds the theme declares, then its own types. */
-export function typeNames(d: Pick<Diagram, "types">, builtIn: readonly string[]): string[] {
-  return [...builtIn, ...(d.types ?? []).map((x) => x.id)].filter(
+export function typeNames(
+  types: readonly TypeDef[] | undefined,
+  builtIn: readonly string[],
+): string[] {
+  return [...builtIn, ...(types ?? []).map((x) => x.id)].filter(
     (x, i, all) => all.indexOf(x) === i,
   );
 }

@@ -36,7 +36,7 @@ export function legendWeightProblem(
  */
 export function checkLegend(d: Diagram, index: number, builtIn: readonly string[]): OpError[] {
   const errors: OpError[] = [];
-  const types = typeNames(d, builtIn);
+  const types = typeNames(d.types, builtIn);
   for (const sort of LEGEND_SORTS) {
     const list = wordsOf(d.legend, sort);
     const field = `legend.${LEGEND_LISTS[sort]}`;

@@ -41,7 +41,7 @@ const legendAddress = (id: string, i: number): OpError =>
  */
 function legendName(s: State, at: { sort: LegendSort; id: string }, i: number): OpError[] | string {
   const { sort, id } = at;
-  if (sort === "type") return typeName(typeNames(s.d, builtInTypes(paintOf(s))), { id, i });
+  if (sort === "type") return typeName(typeNames(s.d.types, builtInTypes(paintOf(s))), { id, i });
   if (sort === "style") return knownStyle(s, id) ? id : [unknownStyle(s, id, i, "id")];
   if (sort === "weight") return weightName(s, id, i);
   return markName(id, i);
