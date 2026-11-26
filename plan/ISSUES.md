@@ -308,6 +308,15 @@ Issues
     - 76 files of `src` read a diagram's layers in 206 places and 86 read a list of nodes in 257, and 46 test files build a nested diagram.
     - How flat it turns is shown to the owner with the code before and after: an order, a label and a mark are blocks of their own in the file too.
     - The speed of one operation is measured before and after.
+  - A survey of 2026-11-26 counted what holds another in memory: 164 places touch the nodes a layer holds · at least 184 touch a label that an edge or a region carries · 14 touch the marks of a node.
+    - The parsed file is nested before the schema sees it, and 54 files of the tests touch the nested fields.
+    - The nested shape reaches a user in three places, which the flat model changes and the owner sees first: `show --json` · the names of fields in `show <id>` · the path of a field in a refusal, such as `layers[0].nodes[1].kind`.
+    - A file is read with a part dropped today, against "What `grafical` cannot fully read, it refuses": a `<label>` on a node and a `<mark>` on an edge are accepted and lost.
+  - Done on 2026-11-26 at `c89af153`: every question about a node's place and every change of one asks `src/objects/places.ts`, while the model stays nested.
+    - With the three fields renamed, only four files of `src` fail to compile: `diagram.ts` · `layer.ts` · `node.ts` · `places.ts`.
+    - The old and the new command line print the same bytes on the 20 fixtures, and 200 fuzz seeds built by the operations draw the same SVG.
+    - One operation took a median of 23.0 ms against 23.5 ms before, one run each.
+  - Left of the first phase: the labels and the marks ask the whole diagram too.
   - Related: decision 085 "A diagram is objects with attributes and relations".
 - found: a review of the code, 2026-11-11 to 2026-11-12
 - touches: [F6.1.1: The object model](../features/F6-output.md#f611-the-object-model)
