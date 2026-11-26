@@ -16,7 +16,7 @@ import {
   type MarkSlot,
   markText,
 } from "../objects/mark.ts";
-import { everyNode } from "../objects/places.ts";
+import { marksByNode } from "../objects/marks.ts";
 import type { Op } from "../operations/ops.ts";
 import { markKey, provideMarkImage } from "../render/mark.ts";
 
@@ -144,15 +144,15 @@ function prepare(
 export function loadMarks(file: string, d: Diagram, setting: Set<string> = new Set()): OpError[] {
   const folder = dirname(file);
   const errors: OpError[] = [];
-  for (const node of everyNode(d)) {
+  for (const [node, marks] of marksByNode(d)) {
     for (const slot of MARK_SLOTS) {
-      const mark = node.marks?.[slot];
+      const mark = marks[slot];
       if (mark === undefined) continue;
       // A mark that an operation sets or clears is read again by that operation, so it
       // may be the one that fixes a changed or missing file.
-      if (setting.has(markSlotKey(node.id, slot))) continue;
+      if (setting.has(markSlotKey(node, slot))) continue;
       const { error } = prepare(folder, mark, 0);
-      if (error !== undefined) errors.push({ ...error, field: `${node.id}.marks.${slot}` });
+      if (error !== undefined) errors.push({ ...error, field: `${node}.marks.${slot}` });
     }
   }
   return errors;

@@ -2,6 +2,7 @@
 
 import type { Diagram } from "../../objects/diagram.ts";
 import { MARK_SLOTS, markStyle, markText } from "../../objects/mark.ts";
+import { type Marks, marksByNode } from "../../objects/marks.ts";
 import { type DiagramNode, STEP_KEYS } from "../../objects/node.ts";
 import { steppedNodes } from "../../objects/places.ts";
 import { IDS, like, type Noun, owned, place, STEPS, STYLE, styled } from "./shared.ts";
@@ -148,10 +149,10 @@ function kv(key: string, v: unknown): string {
 const PLACE_KEYS = ["size", "width", "height", "align", "group", "lane", "column"] as const;
 
 /** Each mark of a node and its style, as a `show` line says them. */
-function marksText(n: DiagramNode): string {
+function marksText(marks: Marks | undefined): string {
   let s = "";
   for (const slot of MARK_SLOTS) {
-    const m = n.marks?.[slot];
+    const m = marks?.[slot];
     if (m === undefined) continue;
     s += ` mark.${slot}=${JSON.stringify(markText(m) ?? (m as { file: string }).file)}`;
     for (const [k, v] of Object.entries(markStyle(m))) s += ` mark.${slot}.${k}=${v}`;
@@ -159,18 +160,19 @@ function marksText(n: DiagramNode): string {
   return s;
 }
 
-/** A node as one line of `show`: its id, label and type, then each fact it states. */
-export function nodeText(n: DiagramNode): string {
+/** A node as one line of `show`: its id, label and type, then each fact it states, and its marks. */
+export function nodeText(n: DiagramNode, marks: Marks | undefined): string {
   let s = `${n.id} ${JSON.stringify(n.label)} ${n.type ?? n.kind}`;
   for (const k of PLACE_KEYS) s += kv(k, n[k]);
   if (n.sublabel !== undefined) s += ` sub=${JSON.stringify(n.sublabel)}`;
   if (n.labelAlign !== undefined) s += ` [label ${n.labelAlign}]`;
   s += kv("from", n.from);
   for (const k of STEP_KEYS) s += kv(k, n[k]);
-  return s + owned("node", n) + styled(n) + marksText(n);
+  return s + owned("node", n) + styled(n) + marksText(marks);
 }
 
 /** Nodes in no layer, placed by steps from another node (specs/decisions, "Steps from another node"). */
 export function showNodes(d: Diagram): string[] {
-  return steppedNodes(d).map((n) => `node ${nodeText(n)}`);
+  const marks = marksByNode(d);
+  return steppedNodes(d).map((n) => `node ${nodeText(n, marks.get(n.id))}`);
 }

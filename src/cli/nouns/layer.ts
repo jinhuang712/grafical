@@ -2,6 +2,7 @@
 
 import type { Diagram } from "../../objects/diagram.ts";
 import { labelOf } from "../../objects/labels.ts";
+import { marksByNode } from "../../objects/marks.ts";
 import { membersIn, nodesIn } from "../../objects/places.ts";
 import { nodeText } from "./node.ts";
 import { IDS, type Noun, owned, place, STYLE, styled } from "./shared.ts";
@@ -106,9 +107,10 @@ function labelWords(d: Diagram, id: string): { label: string; at: string } {
 /** One line for each layer, with the nodes and the texts of its cells in order. */
 export function showLayers(d: Diagram): string[] {
   const lines: string[] = [];
+  const marks = marksByNode(d);
   for (const l of d.layers) {
     const byId = new Map<string, string>([
-      ...nodesIn(d, l).map((n) => [n.id, nodeText(n)] as const),
+      ...nodesIn(d, l).map((n) => [n.id, nodeText(n, marks.get(n.id))] as const),
       ...(d.texts ?? []).map((t) => [t.id, textText(t, "layer's line")] as const),
     ]);
     const held = membersIn(d, l).map((id) => byId.get(id) as string);

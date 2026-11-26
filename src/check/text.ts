@@ -9,6 +9,7 @@ import type { Diagram } from "../objects/diagram.ts";
 import { type Label, labelsOf } from "../objects/labels.ts";
 import { entryId, legendOf } from "../objects/legend.ts";
 import { isEmoji, MARK_SLOTS, markText } from "../objects/mark.ts";
+import { marksByNode } from "../objects/marks.ts";
 import { nodesIn } from "../objects/places.ts";
 import { SHAPES } from "../shapes/index.ts";
 import type { Measurer } from "../text/types.ts";
@@ -98,6 +99,7 @@ interface Stated {
 /** The texts of the layers and their nodes: each layer's label, each node's label and sublabel, and each plain-text mark. */
 function layerTexts(diagram: Diagram, labels: ReadonlyMap<string, Label>): Stated[] {
   const out: Stated[] = [];
+  const marks = marksByNode(diagram);
   for (const layer of diagram.layers) {
     const text = labels.get(layer.id)?.text;
     if (!addedLayer(layer.id)) out.push({ id: layer.id, field: "label", text });
@@ -105,7 +107,7 @@ function layerTexts(diagram: Diagram, labels: ReadonlyMap<string, Label>): State
       out.push({ id: n.id, field: "label", text: n.label, wraps: true });
       out.push({ id: n.id, field: "sublabel", text: n.sublabel, wraps: true });
       for (const slot of MARK_SLOTS) {
-        const mark = n.marks?.[slot];
+        const mark = marks.get(n.id)?.[slot];
         // An emoji is drawn as a picture, so only plain text needs the fonts.
         const text = mark === undefined ? undefined : markText(mark);
         if (text !== undefined && !isEmoji(text)) out.push({ id: n.id, field: "mark", text });
