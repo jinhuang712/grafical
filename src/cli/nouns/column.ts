@@ -1,6 +1,7 @@
 // The column noun: its flags, its help pages and its line in `show`.
 
 import type { Diagram } from "../../objects/diagram.ts";
+import { nodesIn } from "../../objects/places.ts";
 import { IDS, type Noun, owned, place, STYLE, styled } from "./shared.ts";
 
 export const column: Noun = {
@@ -69,7 +70,9 @@ export function showColumns(d: Diagram): string[] {
   const lines: string[] = [];
   for (const c of d.columns ?? []) {
     const members = d.layers.flatMap((l) =>
-      l.nodes.filter((n) => n.column === c.id).map((n) => n.id),
+      nodesIn(d, l)
+        .filter((n) => n.column === c.id)
+        .map((n) => n.id),
     );
     const label = c.label === undefined ? "" : ` ${JSON.stringify(c.label)}`;
     const at = c.labelAt === undefined ? "" : ` label-at=${c.labelAt}`;

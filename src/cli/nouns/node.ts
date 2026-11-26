@@ -3,6 +3,7 @@
 import type { Diagram } from "../../objects/diagram.ts";
 import { MARK_SLOTS, markStyle, markText } from "../../objects/mark.ts";
 import { type DiagramNode, STEP_KEYS } from "../../objects/node.ts";
+import { steppedNodes } from "../../objects/places.ts";
 import { IDS, like, type Noun, owned, place, STEPS, STYLE, styled } from "./shared.ts";
 
 export const node: Noun = {
@@ -171,5 +172,5 @@ export function nodeText(n: DiagramNode): string {
 
 /** Nodes in no layer, placed by steps from another node (specs/decisions, "Steps from another node"). */
 export function showNodes(d: Diagram): string[] {
-  return (d.nodes ?? []).map((n) => `node ${nodeText(n)}`);
+  return steppedNodes(d).map((n) => `node ${nodeText(n)}`);
 }

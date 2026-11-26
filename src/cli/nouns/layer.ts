@@ -1,7 +1,7 @@
 // The layer noun: its flags, its help pages and its line in `show`.
 
 import type { Diagram } from "../../objects/diagram.ts";
-import { members } from "../../objects/layer.ts";
+import { membersIn, nodesIn } from "../../objects/places.ts";
 import { nodeText } from "./node.ts";
 import { IDS, type Noun, owned, place, STYLE, styled } from "./shared.ts";
 import { textText } from "./text.ts";
@@ -98,10 +98,10 @@ export function showLayers(d: Diagram): string[] {
   const lines: string[] = [];
   for (const l of d.layers) {
     const byId = new Map<string, string>([
-      ...l.nodes.map((n) => [n.id, nodeText(n)] as const),
+      ...nodesIn(d, l).map((n) => [n.id, nodeText(n)] as const),
       ...(d.texts ?? []).map((t) => [t.id, textText(t, "layer's line")] as const),
     ]);
-    const held = members(l).map((id) => byId.get(id) as string);
+    const held = membersIn(d, l).map((id) => byId.get(id) as string);
     const nodes = held.length > 0 ? held.join(" | ") : "(empty)";
     const lane = l.lane === undefined ? "" : ` lane=${l.lane}`;
     const look = l.look === undefined ? "" : ` look=${l.look}`;

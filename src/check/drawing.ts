@@ -15,6 +15,7 @@ import { addedLayer, placeSteps } from "../objects/cells/place-steps.ts";
 import { groupChain } from "../objects/group.ts";
 import type { Diagram, DiagramText } from "../objects/index.ts";
 import { endKind, endLayers, endNodes } from "../objects/members.ts";
+import { nodesIn } from "../objects/places.ts";
 import { withFollowedWeights } from "../theme/look.ts";
 import { themeOf } from "../theme/themes.ts";
 import { rectsOf } from "./boxes.ts";
@@ -216,8 +217,9 @@ function drawnLegendOf(facts: Diagram): DrawnLegend[] {
 function fullestOf(d: Diagram): Counts["fullest"] {
   let fullest: Counts["fullest"] = null;
   for (const layer of d.layers) {
-    if (fullest === null || layer.nodes.length > fullest.nodes)
-      fullest = { id: layerName(layer.id), nodes: layer.nodes.length };
+    const count = nodesIn(d, layer).length;
+    if (fullest === null || count > fullest.nodes)
+      fullest = { id: layerName(layer.id), nodes: count };
   }
   return fullest;
 }

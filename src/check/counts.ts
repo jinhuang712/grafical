@@ -3,6 +3,7 @@
 
 import type { Scene } from "../layout/scene.ts";
 import type { Diagram } from "../objects/index.ts";
+import { nodesIn } from "../objects/places.ts";
 import type { Composition } from "./composition.ts";
 import type { Counts, DrawnEdge, DrawnNode } from "./drawn.ts";
 import { MAX_BENDS } from "./measures.ts";
@@ -18,7 +19,7 @@ export function bentEdges(drawnAll: DrawnEdge[]): DrawnEdge[] {
  * counts it, since the edge already says it passes.
  */
 export function barsOf(d: Diagram): Set<string> {
-  return new Set(d.layers.filter((l) => l.nodes.length === 0).map((l) => l.id));
+  return new Set(d.layers.filter((l) => nodesIn(d, l).length === 0).map((l) => l.id));
 }
 
 /** The layers an edge passes among their nodes: its `passes` without the bars it was let past. */

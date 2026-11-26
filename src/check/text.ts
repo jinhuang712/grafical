@@ -8,6 +8,7 @@ import { addedLayer } from "../objects/cells/place-steps.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import { entryId, legendOf } from "../objects/legend.ts";
 import { isEmoji, MARK_SLOTS, markText } from "../objects/mark.ts";
+import { nodesIn } from "../objects/places.ts";
 import { SHAPES } from "../shapes/index.ts";
 import type { Measurer } from "../text/types.ts";
 import { themeOf } from "../theme/themes.ts";
@@ -46,7 +47,7 @@ function overflowOf(
 /** Each node's label or sublabel that runs over its lines or out of the node's shape. */
 export function checkOverflow(diagram: Diagram, scene: Scene, out: Found[]): void {
   const texts = new Map<string, { label: string; sublabel?: string }>();
-  for (const layer of diagram.layers) for (const n of layer.nodes) texts.set(n.id, n);
+  for (const layer of diagram.layers) for (const n of nodesIn(diagram, layer)) texts.set(n.id, n);
   for (const n of scene.nodes) {
     for (const t of n.texts) {
       const found = overflowOf(n, t, texts.get(n.id));
@@ -98,7 +99,7 @@ function layerTexts(diagram: Diagram): Stated[] {
   const out: Stated[] = [];
   for (const layer of diagram.layers) {
     if (!addedLayer(layer.id)) out.push({ id: layer.id, field: "label", text: layer.label });
-    for (const n of layer.nodes) {
+    for (const n of nodesIn(diagram, layer)) {
       out.push({ id: n.id, field: "label", text: n.label, wraps: true });
       out.push({ id: n.id, field: "sublabel", text: n.sublabel, wraps: true });
       for (const slot of MARK_SLOTS) {

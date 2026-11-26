@@ -14,6 +14,7 @@ import type { Diagram } from "../objects/diagram.ts";
 import { WEIGHT_LEVEL } from "../objects/edge.ts";
 import { STYLESHEET_SUFFIX } from "../objects/file/fields.ts";
 import { closest } from "../objects/file/suggest.ts";
+import { everyNode } from "../objects/places.ts";
 import type { Style } from "../objects/style.ts";
 import type { TextStyle } from "../text/types.ts";
 import { edgeWidth, nodeShapes, type Paint } from "./paint.ts";
@@ -147,8 +148,7 @@ function styleMarkers(d: Diagram): { style?: string[]; labelStyle?: string[] }[]
   return [
     d.style === undefined ? {} : { style: d.style },
     ...d.layers,
-    ...d.layers.flatMap((l) => l.nodes),
-    ...(d.nodes ?? []),
+    ...everyNode(d),
     ...d.edges,
     ...(d.groups ?? []),
     ...(d.lanes ?? []),

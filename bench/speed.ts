@@ -14,6 +14,7 @@ import { changesOf, warningMoves } from "../src/cli/answer.ts";
 import { layout } from "../src/layout/index.ts";
 import type { Diagram } from "../src/objects/index.ts";
 import { writeDiagram } from "../src/objects/io.ts";
+import { nodesIn } from "../src/objects/places.ts";
 import type { Op } from "../src/operations/ops.ts";
 import { applyOps } from "../src/pipeline/apply.ts";
 import { createMeasurer } from "../src/text/index.ts";
@@ -29,7 +30,7 @@ const median = (xs: number[]) => {
 
 /** The operations timed on each diagram: one of each common kind. */
 function operations(d: Diagram): Record<string, Op[]> {
-  const nodes = d.layers.flatMap((l) => l.nodes.map((n) => n.id));
+  const nodes = d.layers.flatMap((l) => nodesIn(d, l).map((n) => n.id));
   const layer = d.layers[1]?.id ?? d.layers[0]?.id ?? "";
   return {
     rename: [{ op: "node.set", ids: [nodes[3] ?? ""], label: "renamed node" }],
@@ -65,7 +66,7 @@ const WALL_RUNS = 5;
 const PROCESS_GOAL_MS = 50;
 
 /** The number of nodes of a diagram. */
-const nodeCount = (d: Diagram) => d.layers.reduce((t, l) => t + l.nodes.length, 0);
+const nodeCount = (d: Diagram) => d.layers.reduce((t, l) => t + nodesIn(d, l).length, 0);
 
 /** The fuzz diagrams of about 50 nodes that every run measures: the first ones, by seed. */
 function pickDiagrams(m: Measurer): Diagram[] {
@@ -115,7 +116,7 @@ function timeDiagram(d: Diagram, m: Measurer, all: number[]): string {
 /** The commands timed as a fresh process, each with the arguments of its k-th run. */
 function commandsOf(d: Diagram, dir: string): [string, (k: number) => string[]][] {
   const file = join(dir, "speed.grafical");
-  const node = d.layers.flatMap((l) => l.nodes)[0]?.id ?? "";
+  const node = d.layers.flatMap((l) => nodesIn(d, l))[0]?.id ?? "";
   // Each rename gives a new label, so that every run writes: one that changes nothing writes nothing.
   return [
     ["node rename", (k) => ["-f", file, "node", "--set", node, "--label", `renamed ${k}`]],

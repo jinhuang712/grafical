@@ -3,8 +3,8 @@
 // what caused each change the command did not name.
 
 import type { Diagram } from "../objects/diagram.ts";
-import { members } from "../objects/layer.ts";
 import { entryId, LEGEND_SORTS, wordsOf } from "../objects/legend.ts";
+import { membersIn, nodesIn, steppedNodes } from "../objects/places.ts";
 import { diffDiagrams } from "../operations/diff/index.ts";
 import type { Op } from "../operations/ops.ts";
 
@@ -111,10 +111,10 @@ export function placesOf(
   for (const l of d.layers)
     rank(
       "node",
-      l.nodes.map((n) => n.id),
+      nodesIn(d, l).map((n) => n.id),
       `${l.id}:`,
     );
-  for (const n of d.nodes ?? []) {
+  for (const n of steppedNodes(d)) {
     const steps = [n.up, n.down, n.left, n.right].map((x) => String(x ?? 0));
     out.set(keyOf("node", n.id), `from:${String(n.from)}:${steps.join(",")}`);
   }
@@ -145,7 +145,7 @@ function textPlaces(
   out: Map<string, string>,
 ): void {
   for (const l of d.layers) {
-    const ids = members(l).filter((id) => common("node", id) || common("text", id));
+    const ids = membersIn(d, l).filter((id) => common("node", id) || common("text", id));
     for (const [i, id] of ids.entries()) {
       if (common("text", id)) out.set(keyOf("text", id), `${l.id}:${i}`);
     }

@@ -71,11 +71,6 @@ export function buildLayer(l: z.output<typeof layerSchema>): Layer {
   return layer;
 }
 
-/** A layer's members in order across: nodes and the texts that sit in its cells. */
-export function members(l: Layer): string[] {
-  return l.order ?? l.nodes.map((n) => n.id);
-}
-
 /** The attribute names a layer block takes in the file. */
 export const LAYER_ATTRS = LAYER_ATTRIBUTES.names;
 
@@ -100,12 +95,14 @@ export function writeOrders(d: Diagram): string[] {
     );
   }
   for (const l of d.layers) {
-    if (members(l).length === 0) continue;
+    // A layer's members across: its nodes and the texts that sit in its cells.
+    const members = l.order ?? l.nodes.map((n) => n.id);
+    if (members.length === 0) continue;
     blocks.push(
       block("order", `${l.id}-order`, [
         ["of", ref(l.id)],
         ["axis", "across"],
-        ["items", members(l).map(ref)],
+        ["items", members.map(ref)],
       ]),
     );
   }

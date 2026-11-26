@@ -4,6 +4,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { arrangementCost, troubledEdges } from "../src/layout/index.ts";
+import { nodesIn } from "../src/objects/places.ts";
 import { isReport, loadDiagram } from "../src/pipeline/pipeline.ts";
 import { createMeasurer } from "../src/text/index.ts";
 import { RUNS } from "./arms.ts";
@@ -53,7 +54,7 @@ export async function measureLines(round: string): Promise<LineMeasure[]> {
     out.push({
       chain,
       task: chain.split(".")[0] ?? chain,
-      nodes: d.layers.reduce((s, l) => s + l.nodes.length, 0),
+      nodes: d.layers.reduce((s, l) => s + nodesIn(d, l).length, 0),
       problems: cost[0] ?? 0,
       crossings: cost[1] ?? 0,
       bends: cost[2] ?? 0,
