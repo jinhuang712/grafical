@@ -70,6 +70,12 @@ export function writeLayers(layers: readonly Layer[]): string[] {
   return layers.map((l) => block("layer", l.id, LAYER_ATTRIBUTES.write(l)));
 }
 
+/**
+ * The ID the file gives the order of what `of` names, which its writer and every refusal of it use: `layers` for the
+ * order of the layers, which is of the diagram, and `<layer>-order` for a layer's.
+ */
+export const orderId = (of: string): string => (of === "diagram" ? "layers" : `${of}-order`);
+
 /** The order of the layers, then the order of each layer's members across, as `members` gives them. */
 export function writeOrders(
   layers: readonly Layer[],
@@ -78,7 +84,7 @@ export function writeOrders(
   const blocks: string[] = [];
   if (layers.length > 0) {
     blocks.push(
-      block("order", "layers", [
+      block("order", orderId("diagram"), [
         ["of", "@diagram"],
         ["axis", "down"],
         ["items", layers.map((l) => ref(l.id))],
@@ -89,7 +95,7 @@ export function writeOrders(
     const ids = members(l);
     if (ids.length === 0) continue;
     blocks.push(
-      block("order", `${l.id}-order`, [
+      block("order", orderId(l.id), [
         ["of", ref(l.id)],
         ["axis", "across"],
         ["items", ids.map(ref)],

@@ -184,9 +184,12 @@ export function buildLabel(l: Record<string, unknown>): Label {
 /** Whether a label holds any word beside its `on`. */
 export const saysAnything = (l: Label): boolean => LABEL_WORDS.some((w) => l[w] !== undefined);
 
+/** The ID the file gives the label on the edge or the region `on`, which its writer and every refusal of it use. */
+export const labelId = (on: string): string => `${on}-label`;
+
 /** One label block: what an object says of its own name, and where it sits. */
 function labelBlock(l: Label & { text: string }): string {
-  return block("label", `${l.on}-label`, [
+  return block("label", labelId(l.on), [
     ["on", ref(l.on)],
     ["text", quote(l.text)],
     ["sublabel", opt(l.sublabel, quote)],

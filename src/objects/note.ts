@@ -49,10 +49,13 @@ export function buildNote(x: z.output<typeof noteSchema>): Note {
 /** The attribute names a note block takes in the file. */
 export const NOTE_ATTRS = ["on", "text", ...NOTE_ATTRIBUTES.names];
 
+/** The ID the file gives the note at `k` in the diagram's order of notes, which its writer and every refusal of it use. */
+export const noteId = (k: number): string => `note-${k + 1}`;
+
 /** The note blocks of the file, numbered in the diagram's order of notes. */
 export function writeNotes(notes: readonly Note[] | undefined): string[] {
   return (notes ?? []).map((n, i) =>
-    block("note", `note-${i + 1}`, [
+    block("note", noteId(i), [
       ["on", ref(n.on)],
       ["text", quote(n.text)],
       ...NOTE_ATTRIBUTES.write(n),

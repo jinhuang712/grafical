@@ -5,6 +5,7 @@ import type { OpError } from "../../core/errors.ts";
 import { barLayers } from "../../objects/bars.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import { closest } from "../../objects/file/suggest.ts";
+import { orderId } from "../../objects/layer.ts";
 import { nodesIn, orderIn } from "../../objects/places.ts";
 import type { DiagramText } from "../../objects/text.ts";
 
@@ -101,7 +102,7 @@ function orderErrors(d: Diagram, l: Diagram["layers"][number], index: number): O
     {
       code: "bad-value",
       index,
-      field: `order ${l.id}-order`,
+      field: `order ${orderId(l.id)}`,
       found: order.join(","),
       facts: { allowed: [...nodes, ...cell] },
     },

@@ -7,7 +7,10 @@ import { STEP_NUMBER_MAX, WEIGHT_MAX, WEIGHT_MIN } from "./edge.ts";
 import { ID_NODE, ID_SUFFIX, STEP_NUMBER, WEIGHT } from "./file/fields.ts";
 import { closest, editDistance } from "./file/suggest.ts";
 import { kebab } from "./file/write.ts";
-import { MARK_SLOT_ISSUE, MARK_TEXT_MAX, markShown, markSlotError } from "./mark.ts";
+import { labelId } from "./label.ts";
+import { orderId } from "./layer.ts";
+import { MARK_SLOT_ISSUE, MARK_TEXT_MAX, markId, markShown, markSlotError } from "./mark.ts";
+import { noteId } from "./note.ts";
 
 /** The characters an id may hold. */
 const ID_CHARS = ["a-z", "0-9", ".", "_", "-"];
@@ -84,10 +87,10 @@ interface Made {
 
 /** How the file names the objects of the lists whose objects hold no ID, from what each holds and its place `k` in the list. */
 const MADE_ID: Record<string, (o: Made | undefined, k: number) => string | undefined> = {
-  notes: (_o, k) => `note-${k + 1}`,
-  orders: (o) => (typeof o?.of === "string" ? `${o.of}-order` : undefined),
-  labels: (o) => (typeof o?.on === "string" ? `${o.on}-label` : undefined),
-  marks: (o) => `${o?.on}-${o?.slot}`,
+  notes: (_o, k) => noteId(k),
+  orders: (o) => (typeof o?.of === "string" ? orderId(o.of) : undefined),
+  labels: (o) => (typeof o?.on === "string" ? labelId(o.on) : undefined),
+  marks: (o) => markId(String(o?.on), String(o?.slot)),
 };
 
 /** The ID the file gives an object of the list `list` at `k`. */

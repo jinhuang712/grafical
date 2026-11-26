@@ -265,6 +265,9 @@ export const slotMarkSchema = z.unknown().transform((v, ctx) => {
   return slotMark(String(on), slot as MarkSlot, compactMark(r.data));
 });
 
+/** The ID the file gives the mark in the slot `slot` of the node `on`, which its writer and every refusal of it use. */
+export const markId = (on: string, slot: string): string => `${on}-${slot}`;
+
 /** One mark block: the node it is on, its slot, and what it is. */
 function markBlock(m: SlotMark): string {
   const attrs: Attr[] =
@@ -275,7 +278,7 @@ function markBlock(m: SlotMark): string {
           ["hash", opt(m.hash, quote)],
           ["size", m.size],
         ];
-  return block("mark", `${m.on}-${m.slot}`, [["on", ref(m.on)], ["slot", m.slot], ...attrs]);
+  return block("mark", markId(m.on, m.slot), [["on", ref(m.on)], ["slot", m.slot], ...attrs]);
 }
 
 /** The mark blocks, in the order given, which is the file's order of marks. */

@@ -3,6 +3,7 @@
 import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import { closest } from "../../objects/file/suggest.ts";
+import { noteId } from "../../objects/note.ts";
 import { everyNode } from "../../objects/places.ts";
 
 /** Note rules (specs/decisions, "Notes as callouts or footnotes"): a note is about a node, a group or an edge that exists, one note each. */
@@ -15,7 +16,7 @@ export function checkNotes(d: Diagram, index: number): OpError[] {
       errors.push({
         code: "unknown-node",
         index,
-        field: `note note-${i + 1}.on`,
+        field: `note ${noteId(i)}.on`,
         found: x.on,
         facts: { near: closest(x.on, targets) },
       });
@@ -23,7 +24,7 @@ export function checkNotes(d: Diagram, index: number): OpError[] {
       errors.push({
         code: "duplicate-id",
         index,
-        field: `note note-${i + 1}.on`,
+        field: `note ${noteId(i)}.on`,
         found: x.on,
         facts: { is: "note" },
       });
