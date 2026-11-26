@@ -5,7 +5,6 @@
 import { z } from "zod";
 import type { Diagram } from "./diagram.ts";
 import type { Edge } from "./edge.ts";
-import { endNodes } from "./ends.ts";
 import { attribute, type Held, table } from "./file/attribute.ts";
 import { nodeId, text } from "./file/fields.ts";
 import { list, type Read } from "./file/read.ts";
@@ -14,6 +13,7 @@ import { block, quote, ref } from "./file/write.ts";
 import { groupChain } from "./group.ts";
 import type { LabelAlign } from "./label.ts";
 import { LABEL_ALIGNS, named } from "./label.ts";
+import { endNodes } from "./members.ts";
 import { everyNode } from "./node.ts";
 
 /** The wall's attributes after its id and its two sides, in the order of its block (specs/decisions, "An attribute is declared once, and its order is its block's"). */

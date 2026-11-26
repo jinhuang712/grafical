@@ -10,15 +10,9 @@
 import type { Point, Rect } from "../../core/geometry.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import type { Edge } from "../../objects/edge.ts";
-import {
-  type EndKind,
-  endKind,
-  endLayers,
-  endNodes,
-  isBar,
-  type Meeting,
-  meeting,
-} from "../../objects/ends.ts";
+import { isBar } from "../../objects/layer.ts";
+import { type Meeting, meeting } from "../../objects/meeting.ts";
+import { type EndKind, endKind, endLayers, endNodes } from "../../objects/members.ts";
 import { centreX, type PNode } from "../place/across.ts";
 
 export interface ContainerEnd {

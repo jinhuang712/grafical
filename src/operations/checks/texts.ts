@@ -3,8 +3,8 @@
 
 import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
-import { barLayers } from "../../objects/ends.ts";
 import { closest } from "../../objects/file/suggest.ts";
+import { barLayers } from "../../objects/layer.ts";
 import type { DiagramText } from "../../objects/text.ts";
 
 /**

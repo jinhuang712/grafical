@@ -11,11 +11,11 @@ import {
   passable,
   type ViaSide,
 } from "../../objects/edge.ts";
-import { endIds, endKind } from "../../objects/ends.ts";
 import type { EdgeSide } from "../../objects/file/fields.ts";
 import { stylesheetsAllowed } from "../../objects/file/fields.ts";
 import { closest } from "../../objects/file/suggest.ts";
 import { numberOf, RESET } from "../../objects/file/words.ts";
+import { endIds, endKind } from "../../objects/members.ts";
 import { weightLevels } from "../../theme/themes.ts";
 import type { OpOf } from "../ops.ts";
 import { unknownEdge, unknownNode } from "./find.ts";

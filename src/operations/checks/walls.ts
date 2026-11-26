@@ -4,8 +4,8 @@
 import type { Facts, OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import type { Edge } from "../../objects/edge.ts";
-import { endNodes } from "../../objects/ends.ts";
 import { closest } from "../../objects/file/suggest.ts";
+import { endNodes } from "../../objects/members.ts";
 import { everyNode } from "../../objects/node.ts";
 import { sideNodes, type Wall, wallAllows, wallRun, wallSplit } from "../../objects/wall.ts";
 

@@ -1,5 +1,5 @@
 // The ends of each edge (specs/decisions, "Edges that end at containers"), checked over the whole diagram: what
-// objects/ends.ts says of an end, held against the rules for the two ends of one edge.
+// objects/members.ts and objects/meeting.ts say of an end, held against the rules for the two ends of one edge.
 // The rules here are facts, decided from layers and order alone, so they are
 // operation errors:
 // - an end must exist, and a group or lane end must hold at least one node. A layer
@@ -15,18 +15,11 @@
 import type { Facts, OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import type { Edge } from "../../objects/edge.ts";
-import {
-  barLayers,
-  type EndKind,
-  endIds,
-  endKind,
-  endLayers,
-  endNodes,
-  isBar,
-  meeting,
-} from "../../objects/ends.ts";
 import { closest } from "../../objects/file/suggest.ts";
 import { laneRun } from "../../objects/lane.ts";
+import { barLayers, isBar } from "../../objects/layer.ts";
+import { meeting } from "../../objects/meeting.ts";
+import { type EndKind, endIds, endKind, endLayers, endNodes } from "../../objects/members.ts";
 
 /** The first bar strictly between an edge's ends, top to bottom, if any. */
 function barBetween(d: Diagram, bars: Set<string>, a: string, b: string): string | undefined {
