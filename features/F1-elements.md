@@ -96,7 +96,7 @@ A node's type says what it is and decides how it is drawn.
 - An edge meets a diamond only at a corner, and edges that come to one side join before it.
 - The labels of `initial`, `final` and `choice` stay in the file and are not drawn.
 
-A type of your own names a sort of node with its own shape and look. A change to it reaches every node of it.
+A type of your own names a sort of node with its own shape and look. It may also state the radius of its corners and its dash, as a built-in type does, and a type of your own for edges whether it draws an arrowhead. A change to it reaches every node of it.
 
 - **Commands:**
   - [`type`](../CLI.md#type)
@@ -233,8 +233,7 @@ A node may be wider or taller than its size by a multiple, such as 1.5, to tune 
 
 | Shape | Stretches | Stays |
 |---|---|---|
-| box (`service` · `queue` · `external`) | the box | its corners and its dash |
-| round (`state`) | the box | its rounder corners |
+| box (`service` · `queue` · `external` · `state`) | the box | its corners and its dash |
 | pill (`actor` · `terminal`) | the box | half-circle ends |
 | cylinder (`store`) | its sides | the depth of its lid |
 | diamond (`decision`) | the diamond | a corner at the middle of each side |
@@ -250,7 +249,7 @@ A node may be wider or taller than its size by a multiple, such as 1.5, to tune 
 
 ### F1.1.9: More shapes
 
-Shapes past the eight `grafical` draws, for diagrams that use them by convention.
+Shapes past the seven `grafical` draws, for diagrams that use them by convention.
 
 - The candidates:
   - a parallelogram, for input and output
@@ -329,7 +328,7 @@ An edge can carry an arrowhead at each end, for a call that answers.
 
 - **Commands:** [`edge`](../CLI.md#edge)
 
-A `link` takes no arrowheads, so `both` on a link is refused as `both-on-link`.
+A type that draws no arrowhead, such as `link`, takes none at either end. So `both` on an edge of such a type is refused as `both-on-link`, and so is a change of a type that would leave an edge with `both` on one.
 
 ### F1.2.3: Weight
 

@@ -499,7 +499,10 @@ The legend as a whole is set on `diagram --set`: `--legend-run` · `--legend-pla
 | Flag | Means | Default |
 |---|---|---|
 | `--base <base>` | the type it starts from and the sort it is for, required for a new type | — |
-| `--shape <shape>` | a node type's: `box` · `round` · `pill` · `cylinder` · `diamond` · `small-diamond` · `dot` · `ring` | — |
+| `--shape <shape>` | a node type's: `box` · `pill` · `cylinder` · `diamond` · `small-diamond` · `dot` · `ring` | its base's |
+| `--radius <n>` | a node type's corners where it draws a box, from 0 to 64 | its base's |
+| `--dash <dash>` | the lengths of a dash and a gap, such as `"4 3"` | its base's |
+| `--head <on\|off>` | an edge type's arrowhead at its end | its base's |
 | `--fill <color>` · `--border <color>` · `--border-width <n>` · `--color <color>` | its look | its base's |
 
 **Called by:** both

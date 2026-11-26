@@ -44,6 +44,11 @@ What changed in each release of `grafical`, from the side of the agent that draw
 - Any object may mark named styles, and where two say the same thing the later one in the file wins.
 - An object may also set any attribute of a style itself, and its own value beats its styles.
 - A type of the diagram's own may choose another shape, drawn in the paint and the dash of the built-in type it starts from.
+- A type of the diagram's own may state the radius of its corners and its dash, and a type of edge whether it draws an arrowhead.
+- `round` is no shape: a `state` is a box with a larger radius, and a type of the diagram's own with `shape: round` is refused.
+- A stylesheet of your own may set the radius of any type of node.
+- A file whose `<type>` holds an attribute the types of its sort do not take is refused, where it had been read.
+- A change of a type that would take the arrowhead from an edge with arrowheads at both ends is refused.
 - The built-in style `emphasis` makes any number of nodes stand out.
 - A bar or a band takes a fill, a border and a text color as a node does, so a gateway and a message bus may differ.
 - A color, a border or a margin means the same on every object: `color` is the text of a box and the line of an edge.

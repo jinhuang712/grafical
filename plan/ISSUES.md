@@ -665,13 +665,18 @@ Issues
     - The old and the new command line give the same bytes for 211 of 212 answers and files of a script of type commands, where the last prints its own folder, and 200 fuzz seeds draw the same SVG.
   - A type is read as one chain, as the owner chose on 2026-11-26: a type of the diagram's own, the built-in type it starts from and the type the engine itself knows at the end, such as `db` · `store` · `node`.
     - A built-in type such as `store` stays ready-made, and it is the result of what it inherits and what it changes, which no code knows by name.
-    - Today the chain is read in two halves: the built-in half when a stylesheet is read and the diagram's own half at layout, with a function of its own for a shape · a paint · a dash · a head · a look.
+    - The chain had been read in two halves: the built-in half when a stylesheet is read and the diagram's own half at layout, with a function of its own for a shape · a paint · a dash · a head · a look.
     - Done on 2026-11-26 at `4685c751`: a node, an edge and a group hold one `type`, as their block does, and `builtInType` in `src/objects/type.ts` reads a type's chain to the built-in type at its end.
       - `show --json` prints `type`, and a refusal's fact that names an object's type is `type` where it was `kind`.
       - A file whose type ends in a built-in type of another sort is refused with the type as written, such as `db`, where it named the built-in type `initial`.
-    - A type of the diagram's own states every attribute a built-in type states, as decision 151 "The file and the model in the code are one thing in two forms" records: a radius · a dash · whether it has a head.
-      - `round` is a box with a larger radius and no shape of its own, so `type --set` takes a radius and `--shape round` goes.
-    - It comes now that the model in memory holds objects as the file does, since 2026-11-26.
+    - Done on 2026-11-27 at `4729d485`: one function reads a type's shape, radius, dash and head from the nearest type of its chain that states it, and a type of the diagram's own states every attribute a built-in type of its sort states, as decision 151 "The file and the model in the code are one thing in two forms" records.
+      - `type --set` takes `--radius` · `--dash` · `--head`, and `round` is no shape: `state` is a box with a radius in every built-in stylesheet.
+      - A stylesheet of the agent's may set a radius on any type of node.
+      - A `<type>` block of a file that holds an attribute its sort's types do not take is refused, where it had been read.
+      - A change of a type that leaves an edge with arrowheads at both ends on a type with none is refused as `both-on-link`.
+      - The SVG of the 20 fixtures under the four stylesheets and of 200 fuzz seeds kept its bytes, and `pnpm bench routes` found 0 cases better and 0 worse.
+    - Still read apart: a type's look in `typeLook` of `src/theme/look.ts`, since it ranks below `like` and the styles.
+    - A cylinder, a dot and a ring draw no dash, so a dash on a type of one of those shapes draws nothing and is not refused.
   - The help and the guides of the command line list the types by hand, and three lists in `src/objects/issues.ts` name the built-in types for the words agents guess.
   - The refusal `both-on-link` keeps its name and its sentence about a link, while it holds for any type with no arrowhead.
 - found: a survey of the code, 2026-11-20

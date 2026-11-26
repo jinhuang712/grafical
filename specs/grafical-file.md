@@ -77,7 +77,9 @@ A type says what a sort of thing looks like, and an object says which one it is 
 - A built-in type is named as any other: `@service` · `@call` · `@boundary`.
 - A change to a type changes every object of that type.
 - An object may override what its type holds, except its shape.
+- A value of a type comes from the nearest type of its chain that states it, down to the built-in type.
 - A type that names a shape keeps the fill, the border and the dash of the built-in type it starts from.
+- A type takes only the attributes the types of its sort take, and a file with another is refused.
 
 The built-in node types:
 
@@ -88,7 +90,7 @@ The built-in node types:
 | `queue` | a tinted `box` |
 | `external` | a dashed `box` |
 | `actor` | `pill` |
-| `state` | `round` |
+| `state` | a `box` with round corners |
 | `terminal` | a tinted `pill` |
 | `decision` | `diamond` |
 | `choice` | `small-diamond` |
@@ -116,8 +118,7 @@ The shapes:
 
 | Shape | Drawn as |
 |---|---|
-| `box` | a rectangle |
-| `round` | a rectangle with round corners |
+| `box` | a rectangle, with corners of its type's radius |
 | `pill` | a capsule |
 | `cylinder` | a cylinder |
 | `diamond` | a diamond with its text inside |
@@ -171,6 +172,9 @@ A default is left out here as everywhere, and a file that holds one is refused: 
 |---|---|
 | `base` | a type |
 | `shape` | a shape, for a node type |
+| `radius` | pixels from 0 to 64, for a node type |
+| `dash` | a dash and a gap in pixels, such as `"4 3"` |
+| `head` | `on` or `off`, for an edge type |
 | `fill` | a color |
 | `border` | a color |
 | `border-width` | a number |
@@ -447,3 +451,4 @@ A stylesheet is a `.grafical` file that opens with a `<stylesheet>` block and ho
 - [092. `like` follows an object's look and nothing else](decisions/092-like-follows-an-object-s-look-and-nothing-else.md)
 - [096. An edge is steered by facts and never by coordinates](decisions/096-an-edge-is-steered-by-facts-and-never-by-coordinates.md)
 - [104. A stylesheet is a .grafical file, and the built-in ones form a library](decisions/104-a-stylesheet-is-a-grafical-file-and-the-built-in-ones-form-a-library.md)
+- [151. The file and the model in the code are one thing in two forms](decisions/151-the-file-and-the-model-in-the-code-are-one-thing-in-two-forms.md)
