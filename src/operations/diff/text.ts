@@ -1,5 +1,6 @@
 import type { Diagram } from "../../objects/diagram.ts";
-import { type Layer, syncOrders } from "../../objects/layer.ts";
+import type { Layer } from "../../objects/layer.ts";
+import { syncOrders } from "../../objects/order.ts";
 import type { DiagramText } from "../../objects/text.ts";
 import type { Op } from "../ops.ts";
 import type { Ctx } from "./context.ts";

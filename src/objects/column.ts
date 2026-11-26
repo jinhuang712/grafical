@@ -9,7 +9,6 @@ import { nodeId, text } from "./file/fields.ts";
 import type { Read } from "./file/read.ts";
 import { ID, many, PLACE, resettable } from "./file/words.ts";
 import { buildHead, readHeads, writeHeads } from "./label.ts";
-import type { DiagramNode } from "./node.ts";
 import { ownTable, STYLE_MARKS } from "./style.ts";
 
 /** The column's attributes after its id, its heading and its heading's place, in the order of its block (specs/decisions, "An attribute is declared once, and its order is its block's"). */
@@ -49,54 +48,6 @@ export function buildColumn(x: z.output<typeof columnSchema>): Column {
 /** Each column's place, left to right. */
 export function columnRanks(d: Diagram): Map<string, number> {
   return new Map((d.columns ?? []).map((c, i) => [c.id, i]));
-}
-
-/**
- * A layer's nodes in column order: each column's in turn, and a node in no column right
- * after the node left of it, or first when nothing is left of it. Within that, the
- * layer's own order.
- */
-export function inColumnOrder(
-  nodes: readonly DiagramNode[],
-  ranks: Map<string, number>,
-): DiagramNode[] {
-  let left = -1;
-  return nodes
-    .map((n, k) => {
-      const r = n.column === undefined ? undefined : ranks.get(n.column);
-      if (r !== undefined) left = r;
-      return { n, k, key: r ?? left };
-    })
-    .sort((a, b) => a.key - b.key || a.k - b.k)
-    .map((x) => x.n);
-}
-
-/** Whether a layer's nodes with a column come in column order. */
-export function columnOrdered(nodes: readonly DiagramNode[], ranks: Map<string, number>): boolean {
-  let last = -1;
-  for (const n of nodes) {
-    const r = n.column === undefined ? undefined : ranks.get(n.column);
-    if (r === undefined) continue;
-    if (r < last) return false;
-    last = r;
-  }
-  return true;
-}
-
-/** Puts each layer in column order. Returns the ids of the nodes that moved. */
-export function orderByColumns(d: Diagram): string[] {
-  if ((d.columns ?? []).length === 0) return [];
-  const ranks = columnRanks(d);
-  const moved: string[] = [];
-  for (const l of d.layers) {
-    if (columnOrdered(l.nodes, ranks)) continue;
-    const next = inColumnOrder(l.nodes, ranks);
-    next.forEach((n, k) => {
-      if (l.nodes[k] !== n) moved.push(n.id);
-    });
-    l.nodes = next;
-  }
-  return moved;
 }
 
 export const COLUMN_ATTRS = COLUMN_ATTRIBUTES.names;

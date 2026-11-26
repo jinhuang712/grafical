@@ -6,7 +6,7 @@ import { validateAlignments, validateGroups } from "../../src/objects/cells/chec
 import type { Diagram } from "../../src/objects/diagram.ts";
 import { EDGE_KINDS, type Edge } from "../../src/objects/edge.ts";
 import { MAX_GROUP_DEPTH } from "../../src/objects/group.ts";
-import { orderByLanes } from "../../src/objects/lane.ts";
+import { orderByLanes } from "../../src/objects/order.ts";
 import type { Wall } from "../../src/objects/wall.ts";
 import { checkEnds } from "../../src/operations/checks/ends.ts";
 import { checkLanes } from "../../src/operations/checks/lanes.ts";

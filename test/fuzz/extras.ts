@@ -5,10 +5,10 @@ import {
   validateSteps,
 } from "../../src/objects/cells/checks.ts";
 import { placeSteps } from "../../src/objects/cells/place-steps.ts";
-import { orderByColumns } from "../../src/objects/column.ts";
 import type { Diagram } from "../../src/objects/diagram.ts";
 import { EDGE_KINDS, type Edge, STEP_NUMBER_MAX } from "../../src/objects/edge.ts";
 import type { DiagramNode } from "../../src/objects/node.ts";
+import { orderByColumns } from "../../src/objects/order.ts";
 import { laneRun } from "../../src/objects/runs.ts";
 import { checkEnds } from "../../src/operations/checks/ends.ts";
 import type { Op } from "../../src/operations/ops.ts";

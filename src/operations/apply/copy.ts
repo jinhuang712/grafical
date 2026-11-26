@@ -2,14 +2,13 @@
 // edges between them, and with `outside` its edges to everything else.
 
 import type { OpError } from "../../core/errors.ts";
-import { orderByColumns } from "../../objects/column.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import type { Edge } from "../../objects/edge.ts";
 import { type Group, groupChain } from "../../objects/group.ts";
-import { orderByLanes } from "../../objects/lane.ts";
 import type { Layer } from "../../objects/layer.ts";
 import { groupNodes, inGroup } from "../../objects/members.ts";
 import type { DiagramNode } from "../../objects/node.ts";
+import { orderByColumns, orderByLanes } from "../../objects/order.ts";
 import { laneRun } from "../../objects/runs.ts";
 import type { OpOf } from "../ops.ts";
 import { unknownGroup } from "./find.ts";

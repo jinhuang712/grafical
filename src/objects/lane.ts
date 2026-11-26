@@ -10,7 +10,6 @@ import type { Read } from "./file/read.ts";
 import { ID, many, PLACE, TEXT } from "./file/words.ts";
 import type { LabelAlign } from "./label.ts";
 import { buildHead, LABEL_ALIGNS, readHeads, writeHeads } from "./label.ts";
-import { laneRanks, laneRun } from "./runs.ts";
 import { LIKE, ownTable, STYLE_MARKS } from "./style.ts";
 
 /** The lane's attributes after its id, its label and its label's place, in the order of its block (specs/decisions, "An attribute is declared once, and its order is its block's"). */
@@ -58,27 +57,6 @@ export function buildLane(x: z.output<typeof laneSchema>): Lane {
 // its layer, before the layer's lane nodes. The engine keeps every layer in that order.
 
 export type LaneRun = "layers" | "columns";
-
-/**
- * Puts each layer's nodes in lane order, keeping the order within a lane. Returns
- * the ids of the nodes that moved. Layers lanes change no order.
- */
-export function orderByLanes(d: Diagram): string[] {
-  if (laneRun(d) !== "columns") return [];
-  const ranks = laneRanks(d);
-  const moved: string[] = [];
-  for (const l of d.layers) {
-    const next = l.nodes
-      .map((n, k) => ({ n, k }))
-      .sort((a, b) => (ranks.get(a.n.id) ?? 0) - (ranks.get(b.n.id) ?? 0) || a.k - b.k)
-      .map((x) => x.n);
-    next.forEach((n, k) => {
-      if (l.nodes[k] !== n) moved.push(n.id);
-    });
-    l.nodes = next;
-  }
-  return moved;
-}
 
 /** The attribute names a lane block takes in the file. */
 export const LANE_ATTRS = LANE_ATTRIBUTES.names;

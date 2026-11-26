@@ -7,16 +7,14 @@
 // errors of the first operation refused are returned with its index.
 
 import type { OpError } from "../../core/errors.ts";
-import { orderByColumns } from "../../objects/column.ts";
 import { type Diagram, FORMAT_VERSION } from "../../objects/diagram.ts";
 import { pruneSteer } from "../../objects/edge.ts";
 import { flagOf } from "../../objects/file/words.ts";
 import { writeDiagram } from "../../objects/io.ts";
-import { orderByLanes } from "../../objects/lane.ts";
-import { syncOrders } from "../../objects/layer.ts";
 import { pruneLikes } from "../../objects/like.ts";
 import { wallNames } from "../../objects/members.ts";
 import { pruneNotes } from "../../objects/note.ts";
+import { orderByColumns, orderByLanes, syncOrders } from "../../objects/order.ts";
 import { pruneWalls } from "../../objects/wall.ts";
 import type { Themes } from "../../theme/themes.ts";
 import { type Op, parseOp } from "../ops.ts";
