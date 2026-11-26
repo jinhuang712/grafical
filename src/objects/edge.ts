@@ -3,7 +3,6 @@
 // and its rules over the whole diagram in operations/checks/steer.ts.
 
 import { z } from "zod";
-import type { Diagram } from "./diagram.ts";
 import { attribute, type Held, table } from "./file/attribute.ts";
 import { EDGE_SIDES, nodeId, STEP_NUMBER, styleNames, text, WEIGHT } from "./file/fields.ts";
 import { type Read, take, value } from "./file/read.ts";
@@ -175,8 +174,8 @@ export function buildEdge(e: z.output<typeof edgeSchema>): Edge {
 export const EDGE_ATTRS = ["from", "to", "type", ...EDGE_ATTRIBUTES.names];
 
 /** The edge blocks of the file, in the diagram's order of edges. */
-export function writeEdges(d: Diagram): string[] {
-  return d.edges.map((e) =>
+export function writeEdges(edges: readonly Edge[]): string[] {
+  return edges.map((e) =>
     block("edge", e.id, [
       ["from", ref(e.from)],
       ["to", ref(e.to)],

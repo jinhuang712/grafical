@@ -141,8 +141,8 @@ export function stepOf(n: DiagramNode): { dx: number; dy: number } {
  * the node that one steps from, and on. Stops at a node in a layer, an unknown id, or a
  * node seen before, so a node that steps from itself through others ends its own chain.
  */
-export function stepChain(d: Diagram, id: string): string[] {
-  const from = new Map((d.nodes ?? []).map((n) => [n.id, n.from]));
+export function stepChain(nodes: readonly DiagramNode[] | undefined, id: string): string[] {
+  const from = new Map((nodes ?? []).map((n) => [n.id, n.from]));
   const out: string[] = [];
   for (let at = from.get(id); at !== undefined && !out.includes(at); at = from.get(at)) {
     out.push(at);
@@ -151,8 +151,8 @@ export function stepChain(d: Diagram, id: string): string[] {
 }
 
 /** The nodes that step from a node. */
-export function steppedFrom(d: Diagram, id: string): string[] {
-  return (d.nodes ?? []).filter((n) => n.from === id).map((n) => n.id);
+export function steppedFrom(nodes: readonly DiagramNode[] | undefined, id: string): string[] {
+  return (nodes ?? []).filter((n) => n.from === id).map((n) => n.id);
 }
 
 /** The attribute names a node block takes in the file. */

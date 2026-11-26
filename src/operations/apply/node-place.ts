@@ -127,7 +127,7 @@ function moveStepped(s: State, p: NodePlace, at: Found, i: number): OpError[] {
   const errors = stepErrors(d, { id: p.id, from, steps }, placeOptions(p), i);
   // A fact that ties a node to a node in another layer or to a column goes first. A node in a group shares its
   // lane with the whole group, so the group around it all leaves the lane.
-  const outer = groupChain(d, at.node.group).at(-1);
+  const outer = groupChain(d.groups, at.node.group).at(-1);
   for (const k of ["align", "column", "lane"] as const) {
     const v = at.node[k];
     if (v === undefined) continue;

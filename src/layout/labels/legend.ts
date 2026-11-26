@@ -177,9 +177,9 @@ export function legendEntries(facts: Diagram, P: Paint): LegendEntry[] {
     typeWords: words("type"),
     own: (id) => lookOf(d, { id: "", type: id }),
   };
-  const edgeTypes = d.edges.flatMap((e) => typesOf(d, e));
-  const nodeTypes = everyNode(d).flatMap((n) => typesOf(d, n));
-  const groupTypes = (d.groups ?? []).flatMap((g) => typesOf(d, g));
+  const edgeTypes = d.edges.flatMap((e) => typesOf(d.types, e));
+  const nodeTypes = everyNode(d).flatMap((n) => typesOf(d.types, n));
+  const groupTypes = (d.groups ?? []).flatMap((g) => typesOf(d.types, g));
   return [
     ...typeEntries(f, edgeTypes, "lines", (id) => edgeTypeSample(f, id)),
     ...widthEntries(f),

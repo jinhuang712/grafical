@@ -40,21 +40,21 @@ export function writeDiagram(d: Diagram): string {
 export function writeGrafical(d: Diagram): string {
   const blocks = [
     ...writeDiagramBlock(d),
-    ...writeTypes(d),
-    ...writeStyles(d),
-    ...writeLayers(d),
-    ...writeGroups(d),
-    ...writeLanes(d),
-    ...writeColumns(d),
-    ...writeWalls(d),
+    ...writeTypes(d.types),
+    ...writeStyles(d.styles),
+    ...writeLayers(d.layers),
+    ...writeGroups(d.groups),
+    ...writeLanes(d.lanes),
+    ...writeColumns(d.columns),
+    ...writeWalls(d.walls),
     ...writeOrders(d),
     ...writeNodes(d),
-    ...writeEdges(d),
+    ...writeEdges(d.edges),
     ...writeLabels(d),
     ...writeMarks(everyNode(d)),
-    ...writeNotes(d),
-    ...writeTexts(d),
-    ...writeLegend(d),
+    ...writeNotes(d.notes),
+    ...writeTexts(d.texts),
+    ...writeLegend(d.legend),
   ];
   return `${blocks.join("\n\n")}\n`;
 }

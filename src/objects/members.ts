@@ -72,7 +72,7 @@ export function listedNodes(d: Diagram): { n: DiagramNode; layer: string | undef
 
 /** Whether a node lies in a group, directly or through the groups inside it. */
 export function inGroup(d: Diagram, n: DiagramNode, id: string): boolean {
-  return groupChain(d, n.group).includes(id);
+  return groupChain(d.groups, n.group).includes(id);
 }
 
 /** The nodes of a group, its own and its inner groups', in layer order, then those placed by steps. */

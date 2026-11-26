@@ -77,7 +77,9 @@ export function copyGroup(s: State, op: OpOf<"group.copy">, i: number): OpError[
 
 /** The groups and nodes a copy of `g` holds, and the id each copy takes: the one named for `g`, the suffix for the rest. */
 function copyOf(d: Diagram, g: Group, op: OpOf<"group.copy">): Copy {
-  const inner = (d.groups ?? []).filter((x) => x.id !== g.id && groupChain(d, x.id).includes(g.id));
+  const inner = (d.groups ?? []).filter(
+    (x) => x.id !== g.id && groupChain(d.groups, x.id).includes(g.id),
+  );
   const members = groupNodes(d, g.id);
   const ids = new Map<string, string>([[g.id, op.into]]);
   for (const x of [...inner, ...members]) ids.set(x.id, `${x.id}${op.suffix}`);

@@ -3,7 +3,6 @@
 // and its rules over the whole diagram in operations/checks/groups.ts.
 
 import { z } from "zod";
-import type { Diagram } from "./diagram.ts";
 import { attribute, type Held, table } from "./file/attribute.ts";
 import { EDGE_SIDES, idSuffix, nodeId, text } from "./file/fields.ts";
 import type { Read } from "./file/read.ts";
@@ -78,8 +77,8 @@ export function buildGroup(g: z.output<typeof groupSchema>): Group {
 export const MAX_GROUP_DEPTH = 3;
 
 /** A group and every group around it, innermost first. Stops at a cycle or an unknown parent. */
-export function groupChain(d: Diagram, id: string | undefined): string[] {
-  const parent = new Map((d.groups ?? []).map((g) => [g.id, g.in]));
+export function groupChain(groups: readonly Group[] | undefined, id: string | undefined): string[] {
+  const parent = new Map((groups ?? []).map((g) => [g.id, g.in]));
   const out: string[] = [];
   for (let at = id; at !== undefined && !out.includes(at); at = parent.get(at)) {
     out.push(at);
@@ -89,21 +88,21 @@ export function groupChain(d: Diagram, id: string | undefined): string[] {
 }
 
 /** How many levels a group and the groups inside it take: 1 with none inside it. */
-export function groupHeight(d: Diagram, id: string): number {
-  return 1 + Math.max(0, ...innerGroups(d, id).map((c) => groupHeight(d, c)));
+export function groupHeight(groups: readonly Group[] | undefined, id: string): number {
+  return 1 + Math.max(0, ...innerGroups(groups, id).map((c) => groupHeight(groups, c)));
 }
 
 /** The groups directly inside a group. */
-export function innerGroups(d: Diagram, id: string): string[] {
-  return (d.groups ?? []).filter((g) => g.in === id).map((g) => g.id);
+export function innerGroups(groups: readonly Group[] | undefined, id: string): string[] {
+  return (groups ?? []).filter((g) => g.in === id).map((g) => g.id);
 }
 
 /** The attribute names a group block takes in the file. */
 export const GROUP_ATTRS = ["type", ...GROUP_ATTRIBUTES.names];
 
 /** The group blocks of the file, in the diagram's order of groups. */
-export function writeGroups(d: Diagram): string[] {
-  return (d.groups ?? []).map((g) =>
+export function writeGroups(groups: readonly Group[] | undefined): string[] {
+  return (groups ?? []).map((g) =>
     block("group", g.id, [["type", opt(g.type ?? g.kind)], ...GROUP_ATTRIBUTES.write(g)]),
   );
 }

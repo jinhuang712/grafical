@@ -56,7 +56,7 @@ function nestingErrors(
       { code: "unknown-group", index, field, found: g.in, facts: { near: closest(g.in, ids) } },
     ];
   }
-  const chain = groupChain(d, g.id);
+  const chain = groupChain(d.groups, g.id);
   const parent = (d.groups ?? []).find((x) => x.id === chain[chain.length - 1])?.in;
   if (parent !== undefined && chain.includes(parent)) {
     return [

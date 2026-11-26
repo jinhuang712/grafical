@@ -123,7 +123,7 @@ export function unknownType(
   // The diagram's own types of the sort asked for, or all of them when no sort is: a type keeps the sort of its base.
   const own = (d.types ?? [])
     .map((x) => x.id)
-    .filter((x) => kinds.length === 0 || kinds.includes(baseKind(d, x)));
+    .filter((x) => kinds.length === 0 || kinds.includes(baseKind(d.types, x)));
   const likely = likelyType(id, kinds, own, sortOfKinds(kinds));
   return {
     code: "unknown-type",

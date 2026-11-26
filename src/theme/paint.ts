@@ -133,7 +133,7 @@ type Typed = { kind: NodeKind; type?: string | undefined };
  */
 export function drawnNode(P: Paint, d: Types, n: Typed): { shape: Shape; paint: NodePaint } {
   const { shape: built, radius: own, ...paint } = P.node.kinds[n.kind] as NodeType;
-  const shape = ownShape(d, n.type) ?? built;
+  const shape = ownShape(d.types, n.type) ?? built;
   const radius =
     shape === built ? own : Object.values(P.node.kinds).find((k) => k.shape === shape)?.radius;
   return { shape, paint: radius === undefined ? paint : { ...paint, radius } };
@@ -141,7 +141,7 @@ export function drawnNode(P: Paint, d: Types, n: Typed): { shape: Shape; paint: 
 
 /** The shape a node draws: the one its own type chooses, or else its built-in kind's. */
 export function shapeOf(P: Paint, d: Types, n: Typed): ShapeDef {
-  return SHAPES[ownShape(d, n.type) ?? (P.node.kinds[n.kind] as NodeType).shape];
+  return SHAPES[ownShape(d.types, n.type) ?? (P.node.kinds[n.kind] as NodeType).shape];
 }
 
 const STYLES: Record<EdgeKind, EdgeStyleName> = {

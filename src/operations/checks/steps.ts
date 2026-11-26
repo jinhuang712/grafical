@@ -32,7 +32,7 @@ function fromError(
       { code: "unknown-node", index, field, found: from, facts: { near: closest(from, ids) } },
     ];
   }
-  const chain = stepChain(d, n.id);
+  const chain = stepChain(d.nodes, n.id);
   if (!chain.includes(n.id)) return undefined;
   return [{ code: "step-cycle", index, field, found: from, facts: { chain: [n.id, ...chain] } }];
 }

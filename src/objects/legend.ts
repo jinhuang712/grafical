@@ -4,7 +4,6 @@
 
 import { z } from "zod";
 import type { OpError } from "../core/errors.ts";
-import type { Diagram } from "./diagram.ts";
 import { nodeId, text } from "./file/fields.ts";
 import { bad, type Read } from "./file/read.ts";
 import { many, TEXT } from "./file/words.ts";
@@ -153,11 +152,11 @@ export function withWords(
 export const LEGEND_ATTRS = Object.values(LEGEND_LISTS);
 
 /** The legend's file block, or none when it names nothing. */
-export function writeLegend(d: Diagram): string[] {
-  if (d.legend === undefined || Object.keys(d.legend).length === 0) return [];
+export function writeLegend(legend: Legend | undefined): string[] {
+  if (legend === undefined || Object.keys(legend).length === 0) return [];
   // A type or a style is a reference; a weight or a mark, the text that names it. Each list keeps the agent's order.
   const lines = (sort: LegendSort, key: (id: string) => string): Attr => {
-    const list = d.legend?.[LEGEND_LISTS[sort]] ?? [];
+    const list = legend?.[LEGEND_LISTS[sort]] ?? [];
     return [
       LEGEND_LISTS[sort],
       list.length > 0 ? list.map((x) => `${key(x.id)} ${quote(x.text)}`) : undefined,

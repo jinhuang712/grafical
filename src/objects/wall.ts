@@ -3,7 +3,6 @@
 // and its rules over the whole diagram in operations/checks/walls.ts.
 
 import { z } from "zod";
-import type { Diagram } from "./diagram.ts";
 import { attribute, type Held, table } from "./file/attribute.ts";
 import { nodeId, text } from "./file/fields.ts";
 import { list, type Read } from "./file/read.ts";
@@ -63,8 +62,8 @@ export function buildWall(x: z.output<typeof wallSchema>): Wall {
 export const WALL_ATTRS = ["between", "and", ...WALL_ATTRIBUTES.names];
 
 /** The file blocks of the diagram's walls. */
-export function writeWalls(d: Diagram): string[] {
-  return (d.walls ?? []).map((w) =>
+export function writeWalls(walls: readonly Wall[] | undefined): string[] {
+  return (walls ?? []).map((w) =>
     block("wall", w.id, [
       ["between", w.between.map(ref)],
       ["and", w.and.map(ref)],

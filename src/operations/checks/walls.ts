@@ -24,7 +24,9 @@ export function wallAllows(d: Diagram, w: Wall, e: Edge): boolean {
   if (allow.includes(e.id)) return true;
   const group = new Map(everyNode(d).map((n) => [n.id, n.group] as const));
   for (const end of [e.from, e.to]) {
-    const chain = group.has(end) ? [end, ...groupChain(d, group.get(end))] : groupChain(d, end);
+    const chain = group.has(end)
+      ? [end, ...groupChain(d.groups, group.get(end))]
+      : groupChain(d.groups, end);
     if (chain.some((id) => allow.includes(id))) return true;
   }
   return false;

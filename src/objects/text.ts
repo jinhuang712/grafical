@@ -3,7 +3,6 @@
 // and its rules over the whole diagram in operations/checks/texts.ts.
 
 import { z } from "zod";
-import type { Diagram } from "./diagram.ts";
 import { attribute, type Held, table } from "./file/attribute.ts";
 import { EDGE_SIDES, nodeId, text } from "./file/fields.ts";
 import { type Read, take } from "./file/read.ts";
@@ -65,16 +64,16 @@ export function buildText(x: z.output<typeof textSchema>): DiagramText {
 // nodes (specs/grafical-file.md, "A place as a relation"); a text at a side or at the foot belongs to no layer.
 
 /** The texts that sit in a layer's cells, in creation order. */
-export function cellTexts(d: Diagram, layer: string): DiagramText[] {
-  return (d.texts ?? []).filter((t) => t.layer === layer);
+export function cellTexts(texts: readonly DiagramText[] | undefined, layer: string): DiagramText[] {
+  return (texts ?? []).filter((t) => t.layer === layer);
 }
 
 /** The attribute names a text block takes in the file. */
 export const TEXT_ATTRS = ["text", ...TEXT_ATTRIBUTES.names];
 
 /** The file blocks of the diagram's texts. */
-export function writeTexts(d: Diagram): string[] {
-  return (d.texts ?? []).map((t) =>
+export function writeTexts(texts: readonly DiagramText[] | undefined): string[] {
+  return (texts ?? []).map((t) =>
     block("text", t.id, [["text", quote(t.text)], ...TEXT_ATTRIBUTES.write(t)]),
   );
 }

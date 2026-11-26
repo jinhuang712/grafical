@@ -83,8 +83,8 @@ export const LAYER_ATTRS = LAYER_ATTRIBUTES.names;
 export const ORDER_ATTRS = ["of", "axis", "items"];
 
 /** The layer blocks of the file, top to bottom. */
-export function writeLayers(d: Diagram): string[] {
-  return d.layers.map((l) => block("layer", l.id, LAYER_ATTRIBUTES.write(l)));
+export function writeLayers(layers: readonly Layer[]): string[] {
+  return layers.map((l) => block("layer", l.id, LAYER_ATTRIBUTES.write(l)));
 }
 
 /** The order of the layers, then the order of each layer's members. */

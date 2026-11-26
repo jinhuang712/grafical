@@ -231,7 +231,7 @@ export function removeNode(s: State, id: string, i: number): OpError[] {
   const at = findNode(d, id);
   if (!at) return [unknownNode(d, id, i, "id")];
   // A node others are placed from by steps stays while they are (specs/decisions, "Steps from another node").
-  const users = steppedFrom(d, id);
+  const users = steppedFrom(d.nodes, id);
   if (users.length > 0) {
     return [{ code: "step-anchor", index: i, field: "id", found: id, facts: { nodes: users } }];
   }

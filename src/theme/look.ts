@@ -42,9 +42,9 @@ function paintOf(from: Pick<Look, "fill" | "border" | "borderWidth" | "color">):
 function typeLook(d: Diagram, type: string | undefined): Look {
   const look: Look = {};
   const chain: string[] = [];
-  for (let at = type; at !== undefined; at = typeOf(d, at)?.base) chain.unshift(at);
+  for (let at = type; at !== undefined; at = typeOf(d.types, at)?.base) chain.unshift(at);
   for (const id of chain) {
-    Object.assign(look, paintOf(typeOf(d, id) ?? {}));
+    Object.assign(look, paintOf(typeOf(d.types, id) ?? {}));
   }
   return look;
 }

@@ -304,7 +304,7 @@ function edgesPerMember(d: Diagram): { group: string; edges: string[] }[] {
   }
   return found
     .filter((x) => {
-      const outer = groupChain(d, x.group).slice(1);
+      const outer = groupChain(d.groups, x.group).slice(1);
       return !found.some((o) => o.key === x.key && outer.includes(o.group));
     })
     .map(({ group, edges }) => ({ group, edges }));

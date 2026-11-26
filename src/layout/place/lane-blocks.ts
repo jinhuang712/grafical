@@ -77,7 +77,7 @@ export function laneBlocks(d: Diagram, nodes: Map<string, PNode>): LaneBlocks {
 
 /** The nodes of each column of a diagram that holds one, columns left to right. */
 export function columnBlocks(d: Diagram, nodes: Map<string, PNode>): PNode[][] {
-  const rank = columnRanks(d);
+  const rank = columnRanks(d.columns);
   return byRank(nodes.values(), (n) =>
     n.node.column === undefined ? undefined : rank.get(n.node.column),
   );

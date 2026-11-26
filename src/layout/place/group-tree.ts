@@ -29,7 +29,7 @@ export function groupTree(d: Diagram, problems: GroupProblem[], layers: PLayer[]
   const broken = new Set(problems.map((p) => p.group));
   const ids = (d.groups ?? []).map((g) => g.id).filter((g) => !broken.has(g));
   const chainOf = (n: PNode): string[] =>
-    groupChain(d, n.node.group).filter((g) => ids.includes(g));
+    groupChain(d.groups, n.node.group).filter((g) => ids.includes(g));
   const membersOf = new Map<string, PNode[]>();
   for (const l of layers) {
     for (const n of l.nodes) {
@@ -47,7 +47,7 @@ export function groupTree(d: Diagram, problems: GroupProblem[], layers: PLayer[]
       .pop();
   };
   const parentOf = (g: string): string | undefined =>
-    groupChain(d, g)
+    groupChain(d.groups, g)
       .slice(1)
       .find((x) => membersOf.has(x));
   const innerOf = (g: string): string[] => ids.filter((x) => membersOf.has(x) && parentOf(x) === g);

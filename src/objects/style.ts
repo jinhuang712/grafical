@@ -4,7 +4,6 @@
 
 import { z } from "zod";
 import { SIZE_STEPS } from "../shapes/sizes.ts";
-import type { Diagram } from "./diagram.ts";
 import { attribute, type Held, table } from "./file/attribute.ts";
 import { nodeId } from "./file/fields.ts";
 import { type Block, type Read, take } from "./file/read.ts";
@@ -226,8 +225,8 @@ export function buildStyle(s: z.output<typeof styleSchema>): Style {
 export const STYLE_ATTRS = STYLE_ATTRIBUTES.names;
 
 /** The style blocks of the file, in the diagram's order of styles. */
-export function writeStyles(d: Diagram): string[] {
-  return (d.styles ?? []).map((s) => block("style", s.id, STYLE_ATTRIBUTES.write(s)));
+export function writeStyles(styles: readonly Style[] | undefined): string[] {
+  return (styles ?? []).map((s) => block("style", s.id, STYLE_ATTRIBUTES.write(s)));
 }
 
 /** The styles of a file, as raw objects for the schema to check. */

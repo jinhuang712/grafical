@@ -42,7 +42,8 @@ function groupChains(d: Diagram): Map<string, string[]> {
     ...(d.groups ?? []).map((g) => g.id),
     ...d.layers.flatMap((l) => l.nodes.map((n) => n.group)),
   ];
-  for (const g of named) if (g !== undefined && !chains.has(g)) chains.set(g, groupChain(d, g));
+  for (const g of named)
+    if (g !== undefined && !chains.has(g)) chains.set(g, groupChain(d.groups, g));
   return chains;
 }
 
@@ -64,7 +65,7 @@ function readModel(d: Diagram): ModelFacts {
     chains: groupChains(d),
     stepsAcross: new Map(d.layers.flatMap((l) => l.nodes.map((n) => [n, stepOf(n).dx] as const))),
     laneRanks: laneRun(d) === "columns" ? laneRanks(d) : undefined,
-    columnRanks: columnRanks(d),
+    columnRanks: columnRanks(d.columns),
     wallSides: wallSides(d),
   };
 }

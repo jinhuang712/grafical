@@ -3,7 +3,6 @@
 // and its rules over the whole diagram in operations/checks/columns.ts.
 
 import { z } from "zod";
-import type { Diagram } from "./diagram.ts";
 import { type Held, table } from "./file/attribute.ts";
 import { nodeId, text } from "./file/fields.ts";
 import type { Read } from "./file/read.ts";
@@ -46,15 +45,15 @@ export function buildColumn(x: z.output<typeof columnSchema>): Column {
 // its place beside the node left of it. Nothing is drawn.
 
 /** Each column's place, left to right. */
-export function columnRanks(d: Diagram): Map<string, number> {
-  return new Map((d.columns ?? []).map((c, i) => [c.id, i]));
+export function columnRanks(columns: readonly Column[] | undefined): Map<string, number> {
+  return new Map((columns ?? []).map((c, i) => [c.id, i]));
 }
 
 export const COLUMN_ATTRS = COLUMN_ATTRIBUTES.names;
 
 /** The column blocks of the file, in the diagram's order of columns. */
-export function writeColumns(d: Diagram): string[] {
-  return writeHeads("column", d.columns ?? [], COLUMN_ATTRIBUTES);
+export function writeColumns(columns: readonly Column[] | undefined): string[] {
+  return writeHeads("column", columns ?? [], COLUMN_ATTRIBUTES);
 }
 
 /** The columns the file holds, as plain objects for the schema to check. */

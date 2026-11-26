@@ -17,7 +17,7 @@ import { cellTexts } from "./text.ts";
  */
 export function syncOrders(d: Diagram): void {
   for (const l of d.layers) {
-    const texts = cellTexts(d, l.id).map((t) => t.id);
+    const texts = cellTexts(d.texts, l.id).map((t) => t.id);
     if (texts.length === 0) {
       delete l.order;
       continue;
@@ -47,7 +47,7 @@ export function insertMember(d: Diagram, l: Layer, node: Layer["nodes"][number],
   const index = before.filter((id) => l.nodes.some((n) => n.id === id)).length;
   l.nodes.splice(index, 0, node);
   ids.splice(at, 0, node.id);
-  if (cellTexts(d, l.id).length > 0) l.order = ids;
+  if (cellTexts(d.texts, l.id).length > 0) l.order = ids;
 }
 
 /**
@@ -106,7 +106,7 @@ export function columnOrdered(nodes: readonly DiagramNode[], ranks: Map<string, 
 /** Puts each layer in column order. Returns the ids of the nodes that moved. */
 export function orderByColumns(d: Diagram): string[] {
   if ((d.columns ?? []).length === 0) return [];
-  const ranks = columnRanks(d);
+  const ranks = columnRanks(d.columns);
   const moved: string[] = [];
   for (const l of d.layers) {
     if (columnOrdered(l.nodes, ranks)) continue;

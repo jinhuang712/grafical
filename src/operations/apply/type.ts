@@ -74,10 +74,10 @@ function typeRefusal(
 /** Every object with a type of the diagram's own takes the built-in kind that type ends at now. */
 function rebaseTyped(d: Diagram) {
   for (const o of [...everyNode(d), ...d.edges]) {
-    if (o.type !== undefined) (o as { kind: string }).kind = baseKind(d, o.type);
+    if (o.type !== undefined) (o as { kind: string }).kind = baseKind(d.types, o.type);
   }
   for (const g of d.groups ?? []) {
-    if (g.type !== undefined) setGroupKind(g, baseKind(d, g.type));
+    if (g.type !== undefined) setGroupKind(g, baseKind(d.types, g.type));
   }
 }
 
@@ -109,7 +109,7 @@ export function setType(
 ): OpError[] {
   const d = s.d;
   if (!(d.types ?? []).some((x) => x.id === type)) return [unknownType(d, type, i, kinds)];
-  const kind = baseKind(d, type);
+  const kind = baseKind(d.types, type);
   if (o === undefined || !kinds.includes(kind)) return [unknownType(d, type, i, kinds)];
   o.type = type;
   o.kind = kind;

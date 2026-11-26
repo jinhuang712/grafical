@@ -20,7 +20,7 @@ export interface Sampling {
 
 /** A type of edge's sample: a short edge with its arrowhead in the type's dash and color. */
 export function edgeTypeSample(f: Sampling, id: string): LegendSample {
-  const kind = baseKind(f.d, id) as EdgeKind;
+  const kind = baseKind(f.d.types, id) as EdgeKind;
   const paint = f.P.edge.kinds[kind];
   return {
     kind: "edge",
@@ -61,7 +61,7 @@ export function edgeStyleSample(f: Sampling, id: string): LegendSample {
 
 /** A type of node's sample: the type's shape in its own fill and border. */
 export function nodeTypeSample(f: Sampling, id: string): LegendSample {
-  const { shape, paint } = drawnNode(f.P, f.d, { kind: baseKind(f.d, id), type: id });
+  const { shape, paint } = drawnNode(f.P, f.d, { kind: baseKind(f.d.types, id), type: id });
   const look = f.own(id);
   return {
     kind: "shape",
@@ -77,7 +77,7 @@ export function nodeTypeSample(f: Sampling, id: string): LegendSample {
 export function groupTypeSample(f: Sampling, id: string): LegendSample {
   const { P } = f;
   const look = f.own(id);
-  const dash = baseKind(f.d, id) === "boundary" ? P.boundary.dash : undefined;
+  const dash = baseKind(f.d.types, id) === "boundary" ? P.boundary.dash : undefined;
   return {
     kind: "frame",
     fill: look?.fill ?? P.group.fill,

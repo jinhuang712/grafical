@@ -3,7 +3,6 @@
 // and its rules over the whole diagram in operations/checks/lanes.ts.
 
 import { z } from "zod";
-import type { Diagram } from "./diagram.ts";
 import { type Held, table } from "./file/attribute.ts";
 import { nodeId, text } from "./file/fields.ts";
 import type { Read } from "./file/read.ts";
@@ -62,8 +61,8 @@ export type LaneRun = "layers" | "columns";
 export const LANE_ATTRS = LANE_ATTRIBUTES.names;
 
 /** The lane blocks of the file, in the diagram's order of lanes. */
-export function writeLanes(d: Diagram): string[] {
-  return writeHeads("lane", d.lanes ?? [], LANE_ATTRIBUTES);
+export function writeLanes(lanes: readonly Lane[] | undefined): string[] {
+  return writeHeads("lane", lanes ?? [], LANE_ATTRIBUTES);
 }
 
 /** The lanes the file holds, as plain objects for the schema to check. */

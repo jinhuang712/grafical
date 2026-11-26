@@ -3,7 +3,6 @@
 // and its rules over the whole diagram in operations/checks/notes.ts.
 
 import { z } from "zod";
-import type { Diagram } from "./diagram.ts";
 import { attribute, type Held, table } from "./file/attribute.ts";
 import { text } from "./file/fields.ts";
 import { type Read, take } from "./file/read.ts";
@@ -52,8 +51,8 @@ export function buildNote(x: z.output<typeof noteSchema>): Note {
 export const NOTE_ATTRS = ["on", "text", ...NOTE_ATTRIBUTES.names];
 
 /** The note blocks of the file, numbered in the diagram's order of notes. */
-export function writeNotes(d: Diagram): string[] {
-  return (d.notes ?? []).map((n, i) =>
+export function writeNotes(notes: readonly Note[] | undefined): string[] {
+  return (notes ?? []).map((n, i) =>
     block("note", `note-${i + 1}`, [
       ["on", ref(n.on)],
       ["text", quote(n.text)],

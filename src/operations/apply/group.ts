@@ -58,7 +58,7 @@ function nestError(
   i: number,
   field: string,
 ): OpError | undefined {
-  const around = groupChain(d, parent);
+  const around = groupChain(d.groups, parent);
   // The value at fault: the group it would sit in, or the group joining another.
   const found = field === "in" ? parent : id;
   if (around.includes(id)) {
@@ -70,7 +70,7 @@ function nestError(
       facts: { chain: [id, ...around.slice(0, around.indexOf(id) + 1)] },
     };
   }
-  const levels = around.length + groupHeight(d, id);
+  const levels = around.length + groupHeight(d.groups, id);
   if (levels <= MAX_GROUP_DEPTH) return undefined;
   return {
     code: "group-too-deep",
@@ -165,7 +165,7 @@ export function removeGroup(s: State, id: string, how: { out: boolean }, i: numb
   const members = everyNode(d)
     .filter((n) => n.group === g.id)
     .map((n) => n.id);
-  for (const c of innerGroups(d, g.id)) setParent(s, c, into);
+  for (const c of innerGroups(d.groups, g.id)) setParent(s, c, into);
   d.groups = groups.filter((x) => x.id !== g.id);
   touch(s, g.id);
   setGroup(s, members, into);
@@ -194,7 +194,7 @@ function groupType(s: State, g: Group, id: string, raw: string, i: number): OpEr
     setGroupKind(g, raw);
   } else {
     const own = (d.types ?? []).some((x) => x.id === raw);
-    const kind = own ? baseKind(d, raw) : undefined;
+    const kind = own ? baseKind(d.types, raw) : undefined;
     if (kind === undefined || !(GROUP_KINDS as readonly string[]).includes(kind)) {
       return [unknownType(d, raw, i, GROUP_KINDS)];
     }
@@ -311,12 +311,14 @@ function wrongBeside(d: Diagram, op: OpOf<"group.move">, i: number): OpError | u
   const field = op.before !== undefined ? "before" : "after";
   const spans = (id: string) => (l: Layer) => l.nodes.some((n) => inGroup(d, n, id));
   for (const [k, id] of op.ids.entries()) {
-    const held = op.ids.find((x, m) => m !== k && (x === id || groupChain(d, id).includes(x)));
+    const held = op.ids.find(
+      (x, m) => m !== k && (x === id || groupChain(d.groups, id).includes(x)),
+    );
     if (held !== undefined) {
       return { code: "bad-reference", index: i, field: "id", found: held, facts: { group: id } };
     }
     if (ref === undefined) continue;
-    if (groupChain(d, id).includes(ref) || groupChain(d, ref).includes(id)) {
+    if (groupChain(d.groups, id).includes(ref) || groupChain(d.groups, ref).includes(id)) {
       return { code: "bad-reference", index: i, field, found: ref, facts: { group: id } };
     }
     if (!d.layers.some((l) => spans(id)(l) && spans(ref)(l))) {

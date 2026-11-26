@@ -66,7 +66,7 @@ function fromErrors(d: Diagram, st: Stepping, i: number): OpError[] {
   const from = st.from;
   if (from === undefined) return [missingField("from", i)];
   if (!findNode(d, from)) return [unknownNode(d, from, i, "from")];
-  const chain = [from, ...stepChain(d, from)];
+  const chain = [from, ...stepChain(d.nodes, from)];
   const k = chain.indexOf(st.id);
   if (k < 0) return [];
   return [

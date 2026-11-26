@@ -66,26 +66,29 @@ export function sortOfKind(kind: string, nodes: readonly NodeKind[]): TypeSort |
 }
 
 /** The diagram's own type of this id, or undefined for a built-in kind or an unknown name. */
-export function typeOf(d: Pick<Diagram, "types">, id: string): TypeDef | undefined {
-  return d.types?.find((x) => x.id === id);
+export function typeOf(types: readonly TypeDef[] | undefined, id: string): TypeDef | undefined {
+  return types?.find((x) => x.id === id);
 }
 
 /**
  * The shape a type of the diagram's own chooses, or the one the nearest base of its own chooses. Undefined: none of
  * them chooses one, so the built-in kind at the end of the chain says the shape, or the name is no type of the diagram.
  */
-export function ownShape(d: Pick<Diagram, "types">, id: string | undefined): Shape | undefined {
-  const t = id === undefined ? undefined : typeOf(d, id);
-  return t === undefined ? undefined : (t.shape ?? ownShape(d, t.base));
+export function ownShape(
+  types: readonly TypeDef[] | undefined,
+  id: string | undefined,
+): Shape | undefined {
+  const t = id === undefined ? undefined : typeOf(types, id);
+  return t === undefined ? undefined : (t.shape ?? ownShape(types, t.base));
 }
 
 /**
  * The built-in kind at the end of a type's chain of bases: the sort of object the type is for, and the kind whose paint
  * and dash an object of the type takes.
  */
-export function baseKind(d: Pick<Diagram, "types">, id: string): string {
-  const t = typeOf(d, id);
-  return t === undefined ? id : baseKind(d, t.base);
+export function baseKind(types: readonly TypeDef[] | undefined, id: string): string {
+  const t = typeOf(types, id);
+  return t === undefined ? id : baseKind(types, t.base);
 }
 
 /** Every type a diagram names: the built-in kinds, with the types of node the theme declares, then its own types. */
@@ -99,13 +102,16 @@ export function typeNames(d: Pick<Diagram, "types">, nodes: readonly NodeKind[])
  * The types an object has: its own type and the types it is based on, down to the built-in kind; an object with no
  * type of its own has its kind (a group's absent kind is `group`).
  */
-export function typesOf(d: Pick<Diagram, "types">, o: { type?: string; kind?: string }): string[] {
+export function typesOf(
+  types: readonly TypeDef[] | undefined,
+  o: { type?: string; kind?: string },
+): string[] {
   if (o.type === undefined) return [o.kind ?? "group"];
   const out: string[] = [];
   for (
     let at: string | undefined = o.type;
     at !== undefined && !out.includes(at);
-    at = typeOf(d, at)?.base
+    at = typeOf(types, at)?.base
   ) {
     out.push(at);
   }
@@ -116,8 +122,8 @@ export function typesOf(d: Pick<Diagram, "types">, o: { type?: string; kind?: st
 export const TYPE_ATTRS = ["base", ...TYPE_ATTRIBUTES.names];
 
 /** The type blocks of the file, in the diagram's order of types. */
-export function writeTypes(d: Diagram): string[] {
-  return (d.types ?? []).map((s) =>
+export function writeTypes(types: readonly TypeDef[] | undefined): string[] {
+  return (types ?? []).map((s) =>
     block("type", s.id, [["base", ref(s.base)], ...TYPE_ATTRIBUTES.write(s)]),
   );
 }
