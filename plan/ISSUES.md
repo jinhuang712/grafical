@@ -266,6 +266,8 @@ Issues
   - It says `theme` for the look a stylesheet gives.
   - On 2026-11-13 `src/` says `kind` 417 times, `slot` 202 times and `theme` 153 times.
   - The owner added `slot` and `theme` to it on 2026-11-13.
+  - Since 2026-11-26 a node, an edge and a group hold one `type`, and `kind` still names a built-in type in the theme, the laid-out picture and the operations.
+    - That day `src/` says `kind` or `kinds` 352 times in 79 files, some of them for the sort of a problem or of an edge's end.
 
 ## I22: One context for the layout's stages
 
@@ -613,7 +615,7 @@ Issues
     - The built-in types of edge and of group become data of the theme, which is the rest of I81: A shape is one file and a type of node is data.
     - The declarations that sorts share go under the sorts, which is the part of I3: One declaration for each attribute that says where a declaration lies.
     - The model in memory holds objects as the file does, done on 2026-11-26 at `e8facdbd`: an order · a label · a mark is an object of its own.
-      - `test/code/sorts.txt` holds one record since: `typeNames` in `src/objects/type.ts` takes the whole diagram where it reads only its types.
+      - `test/code/sorts.txt` held one record since, and is empty since `4685c751`: `typeNames` in `src/objects/type.ts` took the whole diagram where it read only its types.
     - The folders of the families are made, and a test holds that no family reads another.
   - Done on 2026-11-26 at `95f66444`: the facts that link two sorts lie with the whole diagram, and a change that follows a removal with the operations.
     - What a name holds lies in `members.ts`, how lanes and walls run in `runs.ts`, the bars in `bars.ts` and the order within a layer in `order.ts`.
@@ -665,8 +667,9 @@ Issues
   - A type is read as one chain, as the owner chose on 2026-11-26: a type of the diagram's own, the built-in type it starts from and the type the engine itself knows at the end, such as `db` · `store` · `node`.
     - A built-in type such as `store` stays ready-made, and it is the result of what it inherits and what it changes, which no code knows by name.
     - Today the chain is read in two halves: the built-in half when a stylesheet is read and the diagram's own half at layout, with a function of its own for a shape · a paint · a dash · a head · a look.
-    - A node holds two fields for it in memory, `kind` and `type`, where its block in the file holds one.
-      - `show --json` prints the first under the key `kind`, where the file writes `type`.
+    - Done on 2026-11-26 at `4685c751`: a node, an edge and a group hold one `type`, as their block does, and `builtInType` in `src/objects/type.ts` reads a type's chain to the built-in type at its end.
+      - `show --json` prints `type`, and a refusal's fact that names an object's type is `type` where it was `kind`.
+      - A file whose type ends in a built-in type of another sort is refused with the type as written, such as `db`, where it named the built-in type `initial`.
     - A type of the diagram's own states every attribute a built-in type states, as decision 151 "The file and the model in the code are one thing in two forms" records: a radius · a dash · whether it has a head.
       - `round` is a box with a larger radius and no shape of its own, so `type --set` takes a radius and `--shape round` goes.
     - It comes now that the model in memory holds objects as the file does, since 2026-11-26.
@@ -742,7 +745,9 @@ Issues
   - Done on 2026-11-26 at `83a9f818`: a node's `text` and `text-align`, a note's `align`, an edge's `number`, the diagram's `format`, a mark's `hash`, the title's `title-at` and `title-side` and a label's own look are held under the file's words.
     - A file with one of `title-at` and `title-side` is refused, where a lone `title-side` had been dropped.
     - `pnpm bench diff dd4ae889 --seeds 200` laid out 20 fixtures and 200 fuzz seeds with 0 changed.
-  - A node, an edge and a group hold one `type` in place of `kind` and `type`, which is the part of I81: A shape is one file and a type of node is data that reads a type's chain one way.
+  - Done on 2026-11-26 at `4685c751`: a node, an edge and a group hold one `type` in place of `kind` and `type`, as I81: A shape is one file and a type of node is data records.
+    - `test/code/sorts.txt` is empty since, as `typeNames` takes the list of types and no longer the whole diagram.
+    - `pnpm bench diff 1c59b469 --seeds 200` laid out 20 fixtures and 200 fuzz seeds with 0 changed, and `pnpm bench routes` found 0 cases better and 0 worse.
   - Then the tables go: a refusal and `show <id>` name each attribute as the file does, and an object that takes no ID of its own gets it from one function of its sort.
 - found: checking the flat model before it landed, 2026-11-26
 - touches: [F6.1.1: The object model](../features/F6-output.md#f611-the-object-model)
