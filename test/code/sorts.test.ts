@@ -31,14 +31,14 @@ const WHOLE: readonly string[] = [
   "runs",
 ];
 
-/** The folders of src/objects: the six families of sorts, the words the sorts share, and the column grid, which asks the whole diagram. */
+/** The folders of src/objects: the six families of sorts (nodes, edges, regions, texts, legend, classes), the words the sorts share, and the column grid, which asks the whole diagram. */
 const FOLDERS = {
   nodes: "sort",
   edges: "sort",
   regions: "sort",
   texts: "sort",
   legend: "sort",
-  looks: "sort",
+  classes: "sort",
   file: "shared",
   cells: "whole",
 } as const;

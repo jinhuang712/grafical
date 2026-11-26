@@ -3,6 +3,13 @@
 import type { OpError } from "../core/errors.ts";
 import { placeSteps } from "../objects/cells/place-steps.ts";
 import {
+  builtInType,
+  misfits,
+  sortOfKind,
+  type TypeSort,
+  typeAttrsOf,
+} from "../objects/classes/type.ts";
+import {
   build,
   type Diagram,
   FORMAT_VERSION,
@@ -11,13 +18,6 @@ import {
 } from "../objects/diagram.ts";
 import { parseGrafical } from "../objects/io.ts";
 import { badFileChoice, issuesToErrors } from "../objects/issues.ts";
-import {
-  builtInType,
-  misfits,
-  sortOfKind,
-  type TypeSort,
-  typeAttrsOf,
-} from "../objects/looks/type.ts";
 import { everyNode, nodesIn, steppedNodes } from "../objects/places.ts";
 import { builtInTypes, typeKinds } from "../theme/paint.ts";
 import type { Themes } from "../theme/themes.ts";

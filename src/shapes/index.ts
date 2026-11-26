@@ -4,7 +4,7 @@
 // the checker and the renderer all ask the shape, so they agree.
 //
 // One file per shape, each exporting a ShapeDef, and its line in SHAPES. Which type of node draws which shape is
-// objects/looks/type.ts's.
+// objects/classes/type.ts's.
 
 import { box } from "./box.ts";
 import { cylinder } from "./cylinder.ts";

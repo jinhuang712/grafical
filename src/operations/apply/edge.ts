@@ -1,4 +1,5 @@
 import type { ErrorCode, OpError } from "../../core/errors.ts";
+import { builtInType } from "../../objects/classes/type.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import {
   DEFAULT_EDGE_KIND,
@@ -14,7 +15,6 @@ import { stylesheetsAllowed } from "../../objects/file/fields.ts";
 import { closest } from "../../objects/file/suggest.ts";
 import { numberOf, RESET } from "../../objects/file/words.ts";
 import { setLabel, takeLabel } from "../../objects/labels.ts";
-import { builtInType } from "../../objects/looks/type.ts";
 import { endIds, endKind, passable } from "../../objects/members.ts";
 import { hasHead, isEdgeType, type Paint, stated } from "../../theme/paint.ts";
 import { weightLevels } from "../../theme/themes.ts";

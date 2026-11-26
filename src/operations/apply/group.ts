@@ -1,8 +1,8 @@
 import type { OpError } from "../../core/errors.ts";
+import { builtInType } from "../../objects/classes/type.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import { RESET } from "../../objects/file/words.ts";
 import { setLabel } from "../../objects/labels.ts";
-import { builtInType } from "../../objects/looks/type.ts";
 import { inGroup } from "../../objects/members.ts";
 import type { DiagramNode } from "../../objects/nodes/node.ts";
 import { everyNode, findNode, nodesIn, orderNodes } from "../../objects/places.ts";

@@ -1,5 +1,7 @@
 // The objects' types and constants that the model and the library both export, listed once.
 
+export type { Style } from "./classes/style.ts";
+export type { Shape, TypeDef } from "./classes/type.ts";
 export {
   type Diagram,
   FORMAT_VERSION,
@@ -42,8 +44,6 @@ export {
   type LegendWords,
   weightKey,
 } from "./legend/legend.ts";
-export type { Style } from "./looks/style.ts";
-export type { Shape, TypeDef } from "./looks/type.ts";
 export {
   DEFAULT_MARK_SHAPE,
   DEFAULT_MARK_SIZE,

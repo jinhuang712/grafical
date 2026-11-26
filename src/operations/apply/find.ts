@@ -2,10 +2,10 @@
 // the operations reads these, so they sit below all of them and import none.
 
 import type { OpError } from "../../core/errors.ts";
+import { builtInType, type TypeSort } from "../../objects/classes/type.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import { closest } from "../../objects/file/suggest.ts";
 import { likelyType } from "../../objects/issues.ts";
-import { builtInType, type TypeSort } from "../../objects/looks/type.ts";
 import { everyNode, findNode } from "../../objects/places.ts";
 import type { Paint } from "../../theme/paint.ts";
 import type { Themes } from "../../theme/themes.ts";

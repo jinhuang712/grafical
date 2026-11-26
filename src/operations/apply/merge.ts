@@ -1,10 +1,10 @@
 // Nodes merge into one new node that keeps their edges, and what pointed at them points at it.
 
 import type { OpError } from "../../core/errors.ts";
+import { builtInType } from "../../objects/classes/type.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import type { Edge } from "../../objects/edges/edge.ts";
 import { labelsOf } from "../../objects/labels.ts";
-import { builtInType } from "../../objects/looks/type.ts";
 import { takeMarks } from "../../objects/marks.ts";
 import type { DiagramNode } from "../../objects/nodes/node.ts";
 import {

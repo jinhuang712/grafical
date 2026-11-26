@@ -3,10 +3,10 @@
 // The built-in themes are stylesheets too, and a stylesheet an agent writes starts from one of them.
 
 import type { OpError } from "../core/errors.ts";
+import type { Style } from "../objects/classes/style.ts";
+import type { TypeSort } from "../objects/classes/type.ts";
 import { type Block, parseBlocks, value } from "../objects/file/read.ts";
 import { SIZE_MULTIPLES } from "../objects/file/style-attributes.ts";
-import type { Style } from "../objects/looks/style.ts";
-import type { TypeSort } from "../objects/looks/type.ts";
 import { SIZE_STEPS } from "../shapes/sizes.ts";
 import { type Attr, check, ownTypeAttrs, SIZE_ATTRS, SPACE_ATTRS, STYLE_LOOKS } from "./attrs.ts";
 import { attrsOf, type Declared, everyPath, KINDS_AT, type Known, SORTS } from "./declared.ts";

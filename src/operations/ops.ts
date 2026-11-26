@@ -7,6 +7,8 @@
 
 import { z } from "zod";
 import type { OpError } from "../core/errors.ts";
+import { STYLE_OPS } from "../objects/classes/style.ts";
+import { TYPE_OPS } from "../objects/classes/type.ts";
 import { DIAGRAM_OPS } from "../objects/diagram.ts";
 import { EDGE_OPS } from "../objects/edges/edge.ts";
 import { closest } from "../objects/file/suggest.ts";
@@ -21,8 +23,6 @@ import {
 } from "../objects/file/words.ts";
 import { OP_KEYS, opIssuesToErrors, show } from "../objects/issues.ts";
 import { LEGEND_OPS } from "../objects/legend/legend.ts";
-import { STYLE_OPS } from "../objects/looks/style.ts";
-import { TYPE_OPS } from "../objects/looks/type.ts";
 import { MARK_OPS } from "../objects/nodes/mark.ts";
 import { NODE_OPS } from "../objects/nodes/node.ts";
 import { COLUMN_OPS } from "../objects/regions/column.ts";

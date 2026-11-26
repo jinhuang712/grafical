@@ -3,10 +3,10 @@
 // grid they sit in. Pure.
 
 import type { Rect } from "../../core/geometry.ts";
+import { typesOf } from "../../objects/classes/type.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import { labelsOf } from "../../objects/labels.ts";
 import { entryId, type LegendRun, weightKey, wordsOf } from "../../objects/legend/legend.ts";
-import { typesOf } from "../../objects/looks/type.ts";
 import { marksByNode } from "../../objects/marks.ts";
 import { MARK_SLOTS, type Mark, markName } from "../../objects/nodes/mark.ts";
 import { everyNode } from "../../objects/places.ts";

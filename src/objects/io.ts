@@ -5,13 +5,13 @@
 // object sees: the sorts and attributes a file may hold, and the objects that must name something that exists.
 
 import type { OpError } from "../core/errors.ts";
+import { readStyles, STYLE_ATTRS, writeStyles } from "./classes/style.ts";
+import { readTypes, TYPE_ATTRS, writeTypes } from "./classes/type.ts";
 import { DIAGRAM_ATTRS, type Diagram, readDiagramBlock, writeDiagramBlock } from "./diagram.ts";
 import { EDGE_ATTRS, readEdges, writeEdges } from "./edges/edge.ts";
 import { type Block, bad, parseBlocks, type Read, reading, value } from "./file/read.ts";
 import { labelsOf } from "./labels.ts";
 import { LEGEND_ATTRS, readLegend, writeLegend } from "./legend/legend.ts";
-import { readStyles, STYLE_ATTRS, writeStyles } from "./looks/style.ts";
-import { readTypes, TYPE_ATTRS, writeTypes } from "./looks/type.ts";
 import { fileMarks } from "./marks.ts";
 import { MARK_ATTRS, readMarks, strayMark, writeMarks } from "./nodes/mark.ts";
 import { NODE_ATTRS, readNode, readPlacedNodes, writeNodes } from "./nodes/node.ts";

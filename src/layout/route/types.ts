@@ -1,5 +1,5 @@
+import type { TypeDef } from "../../objects/classes/type.ts";
 import type { Edge } from "../../objects/edges/edge.ts";
-import type { TypeDef } from "../../objects/looks/type.ts";
 import type { Paint } from "../../theme/paint.ts";
 import { PAINT } from "../../theme/themes.ts";
 import type { PNode } from "../place/across.ts";

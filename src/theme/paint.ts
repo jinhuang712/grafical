@@ -2,14 +2,14 @@
 // The SVG writer reads roles from a scene's paint and never holds a hex code itself.
 // The values of each theme live in its stylesheet in presets/ (themes.ts).
 
-import { DEFAULT_EDGE_KIND, type EdgeKind } from "../objects/edges/edge.ts";
 import {
   builtInType,
   type TypeDef,
   type TypeSort,
   typeOf,
   typesOf,
-} from "../objects/looks/type.ts";
+} from "../objects/classes/type.ts";
+import { DEFAULT_EDGE_KIND, type EdgeKind } from "../objects/edges/edge.ts";
 import { DEFAULT_NODE_KIND, type NodeKind } from "../objects/nodes/node.ts";
 import { DEFAULT_GROUP_KIND } from "../objects/regions/group.ts";
 import { SHAPES, type Shape, type ShapeDef } from "../shapes/index.ts";

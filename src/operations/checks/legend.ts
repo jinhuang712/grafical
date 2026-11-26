@@ -2,11 +2,11 @@
 // entries name, held against the types, the weights of edges and the marks.
 
 import type { Facts, OpError } from "../../core/errors.ts";
+import { typeNames } from "../../objects/classes/type.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import { WEIGHT_LEVEL, WEIGHT_MAX, WEIGHT_MIN } from "../../objects/edges/edge.ts";
 import { closest } from "../../objects/file/suggest.ts";
 import { LEGEND_LISTS, LEGEND_SORTS, WIDTH_KEY, wordsOf } from "../../objects/legend/legend.ts";
-import { typeNames } from "../../objects/looks/type.ts";
 import { MARK_TEXT_MAX, markNameTooLong } from "../../objects/nodes/mark.ts";
 
 /**

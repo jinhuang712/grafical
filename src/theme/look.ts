@@ -2,9 +2,9 @@
 // object its final look from what it holds itself, the styles it marks, what it follows and its type. Pure. It says too
 // which weight an edge follows.
 
+import { typeOf } from "../objects/classes/type.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import type { Look } from "../objects/file/style-attributes.ts";
-import { typeOf } from "../objects/looks/type.ts";
 import { stylesOf } from "./themes.ts";
 
 /** What the styles an object marks set, a style defined later over an earlier one. */

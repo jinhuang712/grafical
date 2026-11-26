@@ -3,6 +3,10 @@
 // and its rules over the whole diagram in operations/checks/stylesheet.ts.
 
 import { z } from "zod";
+import type { Style } from "./classes/style.ts";
+import { buildStyle, styleSchema } from "./classes/style.ts";
+import type { TypeDef } from "./classes/type.ts";
+import { buildType, typeSchema } from "./classes/type.ts";
 import type { Edge } from "./edges/edge.ts";
 import { buildEdge, edgeSchema } from "./edges/edge.ts";
 import { attribute, type Held, table } from "./file/attribute.ts";
@@ -13,10 +17,6 @@ import { one, resettable, TEXT } from "./file/words.ts";
 import { block, quote } from "./file/write.ts";
 import type { Legend } from "./legend/legend.ts";
 import { buildLegend, LEGEND_PLACES, LEGEND_RUNS, legendSchema } from "./legend/legend.ts";
-import type { Style } from "./looks/style.ts";
-import { buildStyle, styleSchema } from "./looks/style.ts";
-import type { TypeDef } from "./looks/type.ts";
-import { buildType, typeSchema } from "./looks/type.ts";
 import { marksInFileOrder } from "./marks.ts";
 import { type SlotMark, slotMarkSchema } from "./nodes/mark.ts";
 import type { DiagramNode } from "./nodes/node.ts";

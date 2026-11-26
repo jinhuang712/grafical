@@ -10,11 +10,11 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import type { OpError } from "../core/errors.ts";
+import type { Style } from "../objects/classes/style.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import { WEIGHT_LEVEL } from "../objects/edges/edge.ts";
 import { STYLESHEET_SUFFIX } from "../objects/file/fields.ts";
 import { closest } from "../objects/file/suggest.ts";
-import type { Style } from "../objects/looks/style.ts";
 import { everyNode } from "../objects/places.ts";
 import type { TextStyle } from "../text/types.ts";
 import type { Declared } from "./declared.ts";

@@ -1,12 +1,12 @@
 import type { OpError } from "../../core/errors.ts";
-import type { Diagram } from "../../objects/diagram.ts";
 import {
   builtInType,
   misfits,
   sortOfKind,
   type TypeSort,
   typesOf,
-} from "../../objects/looks/type.ts";
+} from "../../objects/classes/type.ts";
+import type { Diagram } from "../../objects/diagram.ts";
 import { everyNode } from "../../objects/places.ts";
 import { stated, typeKinds } from "../../theme/paint.ts";
 import { bothOnLink, paintOf, unknownType } from "./find.ts";
