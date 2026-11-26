@@ -198,6 +198,26 @@ describe("edges", () => {
       code: "both-on-link",
       field: "type",
     });
+    // A type of the diagram's own that starts from a link draws no head either, on a new edge as on one that exists.
+    const tie = ok(fx, [{ op: "type.set", ids: ["tie"], base: "link" }]);
+    expect(
+      fail(tie, [
+        {
+          op: "edge.set",
+          ids: ["handlers-geo"],
+          from: "handlers",
+          to: "geo",
+          type: "tie",
+          both: "on",
+        },
+      ])[0],
+    ).toMatchObject({ code: "both-on-link", field: "both" });
+    const made = ok(tie, [
+      { op: "edge.set", ids: ["handlers-geo"], from: "handlers", to: "geo", type: "tie" },
+    ]);
+    expect(fail(made, [{ op: "edge.set", ids: ["handlers-geo"], both: "on" }])[0]?.code).toBe(
+      "both-on-link",
+    );
   });
 
   it('step numbers an edge as the agent states it, and no number clears it (specs/decisions, "Step badges ride the edge")', () => {

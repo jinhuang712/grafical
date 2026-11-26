@@ -15,6 +15,7 @@ import { closest } from "../../objects/file/suggest.ts";
 import { numberOf, RESET } from "../../objects/file/words.ts";
 import { setLabel, takeLabel } from "../../objects/labels.ts";
 import { endIds, endKind, passable } from "../../objects/members.ts";
+import { baseKind } from "../../objects/type.ts";
 import { hasHead, isEdgeType, type Paint } from "../../theme/paint.ts";
 import { weightLevels } from "../../theme/themes.ts";
 import type { OpOf } from "../ops.ts";
@@ -106,7 +107,11 @@ export function addEdge(s: State, e: NewEdge, i: number): OpError[] {
   if (dup) errors.push(dup);
   const P = paintOf(s);
   const kind = edgeKindOf(P, e.type) ?? DEFAULT_EDGE_KIND;
-  if (e.both && !hasHead(P, kind)) errors.push(bothOnLink({ id: e.id, kind }, i, "both", "on"));
+  // A type of the diagram's own draws the heads of the built-in type it starts from.
+  const drawn = e.type === undefined ? kind : baseKind(d.types, e.type);
+  if (e.both && isEdgeType(P, drawn) && !hasHead(P, drawn)) {
+    errors.push(bothOnLink({ id: e.id, kind: drawn }, i, "both", "on"));
+  }
   if (errors.length > 0) return errors;
   const edge = putEdge(d, e, kind);
   touch(s, e.id);

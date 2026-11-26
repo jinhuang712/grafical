@@ -694,7 +694,6 @@ Issues
     - The old and the new command line give the same bytes for 211 of 212 answers and files of a script of type commands, where the last prints its own folder, and 200 fuzz seeds draw the same SVG.
   - The help and the guides of the command line list the types by hand, and three lists in `src/objects/issues.ts` name the built-in types for the words agents guess.
   - The refusal `both-on-link` keeps its name and its sentence about a link, while it holds for any type with no arrowhead.
-    - A new edge of a type of the diagram's own based on `link` takes `--both on`, where the same flag on an edge that exists is refused.
 - found: a survey of the code, 2026-11-20
 - touches:
   - [F1.1.1: Types and shapes](../features/F1-elements.md#f111-types-and-shapes)
