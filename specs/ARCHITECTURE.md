@@ -85,9 +85,17 @@ Folder: `src/operations/`, with the rules of the whole diagram in `src/operation
 
 ## The objects
 
-Define what a diagram holds: layers, nodes, edges, groups, lanes, columns, walls, notes, marks, texts and the legend, with the types and styles they name. They hold each sort's form in the file, the facts of a sort that other parts ask for and the column grid, which says the cell each node takes and whether the stated places can hold together. How the file is laid out is in [the .grafical file](grafical-file.md).
+Define what a diagram holds: layers, nodes, edges, groups, lanes, columns, walls, notes, marks, texts and the legend, with the types and styles they name. They lie in three levels, and each reads only those under it.
 
-Folder: `src/objects/`, with the column grid in `src/objects/cells/`.
+```text
+the whole diagram   which objects it holds · what links two sorts · the reading and the writing of a file · the column grid
+the sorts           one file for each, which says what one object of the sort is
+the shared words    the declarations of attributes · the grammar of the file
+```
+
+A fact that needs two sorts lies with the whole diagram and in neither sort's file, such as the nodes a group holds or which way a lane runs. The column grid says the cell each node takes and whether the stated places can hold together. `test/code/sorts.test.ts` holds the levels, and what still runs against them is a list that may only shrink. How the file is laid out is in [the .grafical file](grafical-file.md).
+
+Folder: `src/objects/`, with the shared words in `src/objects/file/` and the column grid in `src/objects/cells/`.
 
 ## Placement
 

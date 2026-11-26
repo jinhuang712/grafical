@@ -194,6 +194,9 @@ Source, documents, fixtures and the records that tests compare against are track
 - The layers of `src` are held by `test/code/layers.test.ts`, as specs/decisions, "The parts of src are layers, and a part reads only the parts under it" says.
   - An import against the order is a record in `test/code/layers.txt`, and the list may only shrink.
   - Save the shorter list with `UPDATE_LAYERS=1 pnpm test test/code/layers.test.ts` in the commit that clears a record.
+- The levels of `src/objects` are held by `test/code/sorts.test.ts`, as specs/decisions, "A sort's file reads no other sort, and what links two sorts lies with the whole diagram" says.
+  - An import against the levels is a record in `test/code/sorts.txt`, and the list may only shrink.
+  - Save the shorter list with `UPDATE_SORTS=1 pnpm test test/code/sorts.test.ts` in the commit that clears a record.
 - A change to layout or routing keeps three tests passing.
   - The fuzz test.
   - The stability tests.

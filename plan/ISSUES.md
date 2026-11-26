@@ -628,6 +628,12 @@ Issues
     - The declarations that sorts share go under the sorts, which is the part of I3: One declaration for each attribute that says where a declaration lies.
     - The model in memory holds objects as the file does, which is I25: The model in memory holds objects as the file does.
     - The folders of the families are made, and a test holds that no family reads another.
+  - Done on 2026-11-26 at `95f66444`: the facts that link two sorts lie with the whole diagram, and a change that follows a removal with the operations.
+    - What a name holds lies in `members.ts`, how lanes and walls run in `runs.ts`, the bars in `bars.ts` and the order within a layer in `order.ts`.
+    - `like.ts` is gone: its rules lie with the operations, and the weight an edge follows with the theme.
+    - 22 functions of the sorts take the list of their own sort where they took the whole diagram.
+    - `test/code/sorts.test.ts` holds the levels, and 28 imports still run against them: 9 read the attributes in the file of a style · 8 read the file of a label · 4 read the whole diagram · 7 read another sort.
+    - `pnpm bench diff ef5dc300 --seeds 200` laid out 20 fixtures and 200 fuzz seeds with 0 changed, and `pnpm bench routes` found 0 cases better and 0 worse.
   - Done on 2026-11-26 at `476dbdf2`: `src/objects/ends.ts` is split by what each thing is.
     - What a name stands for lies in `members.ts`, a layer drawn as a bar in `layer.ts`, and how the two ends of an edge face each other in `meeting.ts`.
   - Done on 2026-11-26 at `b504ea48`: `wallAllows` links a wall and an edge, so it lies in `src/operations/checks/walls.ts`.
