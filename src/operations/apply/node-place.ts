@@ -70,7 +70,7 @@ function newNode(s: State, n: NewNode): DiagramNode {
   const node: DiagramNode = {
     id: n.id,
     text: n.label,
-    kind: nodeKindOf(paintOf(s), n.type) ?? DEFAULT_NODE_KIND,
+    type: nodeKindOf(paintOf(s), n.type) ?? DEFAULT_NODE_KIND,
   };
   if (n.size !== undefined) node.size = n.size;
   if (n.sublabel !== undefined) node.sublabel = n.sublabel;

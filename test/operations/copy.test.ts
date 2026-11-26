@@ -25,7 +25,7 @@ function run(d: Diagram | null, ops: Op[]) {
 const ok = (d: Diagram | null, ops: Op[]) => run(d, ops).diagram;
 const order = (d: Diagram, layer: string) => row(d, layer).map((n) => n.id);
 const node = (d: Diagram, id: string) => everyNode(d).find((n) => n.id === id);
-const edgeList = (d: Diagram) => d.edges.map((e) => `${e.id} ${e.from}>${e.to} ${e.kind}`);
+const edgeList = (d: Diagram) => d.edges.map((e) => `${e.id} ${e.from}>${e.to} ${e.type}`);
 
 // A region with one zone: a web server in the zone, and a worker and its store in a subnet inside it.
 const zone = ok(null, [
@@ -82,12 +82,12 @@ describe("group copy", () => {
     expect(node(d, "web-b")).toEqual({
       id: "web-b",
       text: "Web",
-      kind: "service",
+      type: "service",
       layer: "row-app",
       group: "zone-b",
     });
     // An alignment inside the group points to the copy.
-    expect(node(d, "db-b")).toMatchObject({ kind: "store", group: "subnet-b", align: "worker-b" });
+    expect(node(d, "db-b")).toMatchObject({ type: "store", group: "subnet-b", align: "worker-b" });
     // Edges to nodes outside the group stay with the original.
     expect(edgeList(d).slice(zone.edges.length)).toEqual([
       "jobs-b web-b>worker-b async",

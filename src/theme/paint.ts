@@ -6,7 +6,7 @@ import type { Diagram } from "../objects/diagram.ts";
 import { DEFAULT_EDGE_KIND, type EdgeKind } from "../objects/edge.ts";
 import { DEFAULT_GROUP_KIND } from "../objects/group.ts";
 import { DEFAULT_NODE_KIND, type NodeKind } from "../objects/node.ts";
-import { ownShape, type TypeSort } from "../objects/type.ts";
+import { builtInType, ownShape, type TypeSort } from "../objects/type.ts";
 import { SHAPES, type Shape, type ShapeDef } from "../shapes/index.ts";
 
 export interface NodePaint {
@@ -133,7 +133,7 @@ export function nodeShape(P: Paint, kind: NodeKind): ShapeDef {
 
 /** What the theme reads of a diagram and of one of its nodes: the diagram's own types, and the node's type. */
 type Types = Pick<Diagram, "types">;
-type Typed = { kind: NodeKind; type?: string | undefined };
+type Typed = { type: string };
 
 /**
  * What a node is drawn with: the shape its own type chooses, or else its built-in kind's, and the paint of that kind
@@ -141,7 +141,11 @@ type Typed = { kind: NodeKind; type?: string | undefined };
  * draw takes the radius of the theme's first type that draws it, since a type of the diagram's own states none.
  */
 export function drawnNode(P: Paint, d: Types, n: Typed): { shape: Shape; paint: NodePaint } {
-  const { shape: built, radius: own, ...paint } = P.node.kinds[n.kind] as NodeType;
+  const {
+    shape: built,
+    radius: own,
+    ...paint
+  } = P.node.kinds[builtInType(d.types, n.type)] as NodeType;
   const shape = ownShape(d.types, n.type) ?? built;
   const radius =
     shape === built ? own : Object.values(P.node.kinds).find((k) => k.shape === shape)?.radius;
@@ -150,7 +154,9 @@ export function drawnNode(P: Paint, d: Types, n: Typed): { shape: Shape; paint: 
 
 /** The shape a node draws: the one its own type chooses, or else its built-in kind's. */
 export function shapeOf(P: Paint, d: Types, n: Typed): ShapeDef {
-  return SHAPES[ownShape(d.types, n.type) ?? (P.node.kinds[n.kind] as NodeType).shape];
+  return SHAPES[
+    ownShape(d.types, n.type) ?? (P.node.kinds[builtInType(d.types, n.type)] as NodeType).shape
+  ];
 }
 
 /** The paint of a type of edge the theme has. */

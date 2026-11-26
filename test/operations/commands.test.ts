@@ -94,7 +94,7 @@ describe("nodes", () => {
     ]);
     expect(node(d, "geo")).toMatchObject({
       sublabel: "regions",
-      kind: "service",
+      type: "service",
       style: ["emphasis"],
     });
     expect(node(d, "geo")?.align).toBe("admin");
@@ -117,7 +117,7 @@ describe("nodes", () => {
     // pipelines called both: one edge now. service called i18n: kept.
     expect(into.sort()).toEqual(["pipelines", "service"]);
     expect(r.changed).toContain("pipelines-i18n");
-    expect(node(d, "deps-svc")?.kind).toBe("external");
+    expect(node(d, "deps-svc")?.type).toBe("external");
     // An id of a merged node may be reused.
     const reuse = ok(fx, [{ op: "node.merge", nodes: ["geo", "i18n"], id: "geo", label: "G" }]);
     expect(node(reuse, "geo")?.text).toBe("G");
@@ -138,7 +138,7 @@ describe("edges", () => {
     ]);
     expect(labelOf(d, "pipelines-mongo")?.text).toBe("write");
     expect(labelOf(d, "service-mongo")?.text).toBeUndefined();
-    expect(edge(d, "pipelines-geo")?.kind).toBe("data");
+    expect(edge(d, "pipelines-geo")?.type).toBe("data");
     expect(edge(d, "retry-line_topics")).toMatchObject({ from: "line_topics", to: "retry" });
     expect(edge(d, "callers-handlers")).toMatchObject({ from: "callers", to: "catalog-api" });
     expect(run(fx, [{ op: "edge.set", ids: ["callers-handlers"] }]).changed).toEqual([]);
@@ -285,7 +285,7 @@ describe("dots", () => {
       },
     ]);
     roundTrips(d);
-    expect(node(d, "begin")).toMatchObject({ text: "begin", kind: "initial" });
+    expect(node(d, "begin")).toMatchObject({ text: "begin", type: "initial" });
     const dot = layout(d, m).nodes.find((n) => n.id === "begin");
     expect(dot?.rect.w).toBe(24);
     expect(dot?.texts).toEqual([]);

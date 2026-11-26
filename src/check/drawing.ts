@@ -17,6 +17,7 @@ import type { Diagram, DiagramText } from "../objects/index.ts";
 import { labelsOf } from "../objects/labels.ts";
 import { endKind, endLayers, endNodes } from "../objects/members.ts";
 import { nodesIn } from "../objects/places.ts";
+import { builtInType } from "../objects/type.ts";
 import { withFollowedWeights } from "../theme/look.ts";
 import { themeOf } from "../theme/themes.ts";
 import { rectsOf } from "./boxes.ts";
@@ -284,7 +285,12 @@ function firstEdgesBySort(d: Diagram, inside: Set<string>): Map<string, Map<stri
       [e.to, e.from, "in"],
     ] as const) {
       if (!inside.has(inner) || endNodes(d, end).some((n) => inside.has(n))) continue;
-      const look = [e.kind, labels.get(e.id)?.text ?? "", e.weight ?? "thin", e.both === true];
+      const look = [
+        builtInType(followed.types, e.type),
+        labels.get(e.id)?.text ?? "",
+        e.weight ?? "thin",
+        e.both === true,
+      ];
       const key = JSON.stringify([way, end, ...look]);
       const firsts = by.get(key) ?? new Map<string, string>();
       if (!firsts.has(inner)) firsts.set(inner, e.id);

@@ -42,7 +42,7 @@ function sizeFlags(n: DiagramNode): Record<string, string> {
 /** What a new node is said with after its place: its type, sublabel, size, styles and own look. */
 function madeFlags(n: DiagramNode): Record<string, string> {
   return {
-    type: n.type ?? n.kind,
+    type: n.type,
     ...(n.sublabel === undefined ? {} : { sublabel: n.sublabel }),
     ...sizeFlags(n),
     ...styleFlag(n.style),
@@ -218,8 +218,7 @@ function nodeChanged(ops: Op[], id: string, n: DiagramNode, was: DiagramNode): v
   if (n.text !== was.text) ops.push({ op: "node.set", ids: [id], label: n.text });
   if (n.sublabel !== was.sublabel)
     ops.push({ op: "node.set", ids: [id], sublabel: str(n.sublabel) });
-  if (n.kind !== was.kind || n.type !== was.type)
-    ops.push({ op: "node.set", ids: [id], type: n.type ?? n.kind });
+  if (n.type !== was.type) ops.push({ op: "node.set", ids: [id], type: n.type });
   if (n.size !== was.size) ops.push({ op: "node.set", ids: [id], size: str(n.size) });
   if (n.width !== was.width) ops.push({ op: "node.set", ids: [id], width: str(n.width) });
   if (n.height !== was.height) ops.push({ op: "node.set", ids: [id], height: str(n.height) });

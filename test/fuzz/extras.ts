@@ -52,7 +52,7 @@ export function addBars(d: Diagram, r: () => number): void {
         ? (nodes[int(0, nodes.length - 1)] as string)
         : (groups[int(0, groups.length - 1)] as string);
     const [from, to] = r() < 0.5 ? [other, "bar"] : ["bar", other];
-    const edge: Edge = { id: `b${i}`, from, to, kind: edgeTypes(PAINT)[int(0, 2)] ?? "call" };
+    const edge: Edge = { id: `b${i}`, from, to, type: edgeTypes(PAINT)[int(0, 2)] ?? "call" };
     if (trial.edges.some((e) => e.from === from && e.to === to)) continue;
     trial.edges.push(edge);
   }
@@ -266,15 +266,15 @@ export function addNotes(d: Diagram, r: () => number, text: Text): void {
 export function addNodeKinds(d: Diagram, r: () => number, m: Measurer): void {
   for (const n of d.layers.flatMap((l) => nodesIn(d, l))) {
     const x = r();
-    if (x < 0.1) n.kind = "state";
-    else if (x < 0.15) n.kind = "terminal";
+    if (x < 0.1) n.type = "state";
+    else if (x < 0.15) n.type = "terminal";
     else if (
       x < 0.2 &&
-      fits({ ...n, kind: "decision" }, n.size ?? "m", m, { left: markAt(d, n.id, "left") })
+      fits({ ...n, type: "decision" }, n.size ?? "m", m, { left: markAt(d, n.id, "left") })
     )
-      n.kind = "decision";
-    else if (x < 0.23) n.kind = "initial";
-    else if (x < 0.26) n.kind = "final";
+      n.type = "decision";
+    else if (x < 0.23) n.type = "initial";
+    else if (x < 0.26) n.type = "final";
   }
 }
 
@@ -282,8 +282,8 @@ export function addNodeKinds(d: Diagram, r: () => number, m: Measurer): void {
 export function addEdgeLooks(d: Diagram, r: () => number): void {
   for (const e of d.edges) {
     const x = r();
-    if (x < 0.1) e.kind = "link";
-    else if (x < 0.2) e.kind = "optional";
+    if (x < 0.1) e.type = "link";
+    else if (x < 0.2) e.type = "optional";
     else if (x < 0.27) e.both = true;
     if (r() < 0.08) e.weight = "thick";
   }

@@ -56,7 +56,7 @@ function edgeAdd(e: Edge, made: ReadonlySet<string>): Op {
     ids: [e.id],
     from: e.from,
     to: e.to,
-    type: e.type ?? e.kind,
+    type: e.type,
     ...edgeSwitches(e),
     ...edgeSides(e),
     ...edgeSteering(e, made),
@@ -149,7 +149,7 @@ function endsAndLabel(ops: Op[], e: Edge, was: Edge, { had, now }: Labels): void
 /** The commands for a kept edge's type and both ends' arrows: both ends off before a kind turns into a link, and on only after it leaves one. */
 function kindAndBoth(ops: Op[], e: Edge, was: Edge): void {
   if (e.both !== true && was.both === true) ops.push(set(e.id, { both: "off" }));
-  if (e.kind !== was.kind || e.type !== was.type) ops.push(set(e.id, { type: e.type ?? e.kind }));
+  if (e.type !== was.type) ops.push(set(e.id, { type: e.type }));
   if (e.both === true && was.both !== true) ops.push(set(e.id, { both: "on" }));
 }
 /** Whether a kept edge lost a side it left or entered by. */

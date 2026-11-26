@@ -155,7 +155,7 @@ describe("node --set", () => {
     expect(row(r.diagram, 1).find((n) => n.id === "n")).toEqual({
       id: "n",
       text: "N",
-      kind: "queue",
+      type: "queue",
       layer: "bottom",
       size: "l",
       sublabel: ":9",

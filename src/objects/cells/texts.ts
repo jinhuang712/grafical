@@ -28,7 +28,7 @@ export function withCellTexts(
         const t = byId.get(id);
         if (t === undefined) return [];
         // It takes room as a box does, which a node of the default type is.
-        return [{ id: t.id, text: t.text, kind: DEFAULT_NODE_KIND, size: "m", box: size(t) }];
+        return [{ id: t.id, text: t.text, type: DEFAULT_NODE_KIND, size: "m", box: size(t) }];
       });
       // Lanes run as columns: a text joins the lane of the member before it, or of the one after it, so that it stands
       // within a lane and splits none (specs/decisions, "Lanes run one way").

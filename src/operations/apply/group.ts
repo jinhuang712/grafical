@@ -14,7 +14,7 @@ import type { Layer } from "../../objects/layer.ts";
 import { inGroup } from "../../objects/members.ts";
 import type { DiagramNode } from "../../objects/node.ts";
 import { everyNode, findNode, nodesIn, orderNodes } from "../../objects/places.ts";
-import { baseKind } from "../../objects/type.ts";
+import { builtInType } from "../../objects/type.ts";
 import { groupTypes } from "../../theme/paint.ts";
 import type { OpOf } from "../ops.ts";
 import { missingNodes, paintOf, unknownGroup, unknownType } from "./find.ts";
@@ -179,10 +179,10 @@ export function removeGroup(s: State, id: string, how: { out: boolean }, i: numb
   return [];
 }
 
-/** Sets the kind that draws a group: the default is never written. */
-export function setGroupKind(g: Group, kind: string): void {
-  if (kind === DEFAULT_GROUP_KIND) delete g.kind;
-  else g.kind = kind;
+/** Sets a group's type: the default is never written. */
+export function setGroupType(g: Group, type: string): void {
+  if (type === DEFAULT_GROUP_KIND) delete g.type;
+  else g.type = type;
 }
 
 /**
@@ -192,18 +192,16 @@ export function setGroupKind(g: Group, kind: string): void {
 function groupType(s: State, g: Group, id: string, raw: string, i: number): OpError[] {
   const d = s.d;
   const kinds = groupTypes(paintOf(s));
-  if (raw === RESET) delete g.type;
-  else if (kinds.includes(raw)) {
-    delete g.type;
-    setGroupKind(g, raw);
-  } else {
+  if (raw === RESET) {
+    if (g.type !== undefined) setGroupType(g, builtInType(d.types, g.type));
+  } else if (kinds.includes(raw)) setGroupType(g, raw);
+  else {
     const own = (d.types ?? []).some((x) => x.id === raw);
-    const kind = own ? baseKind(d.types, raw) : undefined;
+    const kind = own ? builtInType(d.types, raw) : undefined;
     if (kind === undefined || !kinds.includes(kind)) {
       return [unknownType(d, raw, i, { sort: "group", kinds })];
     }
     g.type = raw;
-    setGroupKind(g, kind);
   }
   touch(s, id);
   return [];

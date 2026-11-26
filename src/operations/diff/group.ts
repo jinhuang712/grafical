@@ -1,5 +1,5 @@
 import { RESET } from "../../objects/file/words.ts";
-import { type Group, groupKind } from "../../objects/group.ts";
+import { type Group, groupType } from "../../objects/group.ts";
 import type { GroupTitle, Label } from "../../objects/label.ts";
 import { labelOf, titleOf } from "../../objects/labels.ts";
 import { nodesIn } from "../../objects/places.ts";
@@ -98,7 +98,7 @@ function groupMade(ops: Op[], g: Group, label: Label): void {
     ids: [g.id],
     label: label.text as string,
     ...(label.sublabel === undefined ? {} : { sublabel: label.sublabel }),
-    ...((g.type ?? g.kind) === undefined ? {} : { type: g.type ?? g.kind }),
+    ...(g.type === undefined ? {} : { type: g.type }),
     ...styleFlag(g.style),
     ...ownFlags("group", undefined, g),
   });
@@ -111,8 +111,7 @@ function groupChanged(ops: Op[], g: Group, was: Group, { had, now }: Labels): vo
   if (now.text !== had.text) ops.push({ op: "group.set", ids: [g.id], label: now.text as string });
   if (now.sublabel !== had.sublabel)
     ops.push({ op: "group.set", ids: [g.id], sublabel: str(now.sublabel) });
-  if (g.kind !== was.kind || g.type !== was.type)
-    ops.push({ op: "group.set", ids: [g.id], type: g.type ?? groupKind(g) });
+  if (g.type !== was.type) ops.push({ op: "group.set", ids: [g.id], type: groupType(g) });
   const title = titleOf(now);
   if (JSON.stringify(title) !== JSON.stringify(titleOf(had))) ops.push(titleAt(g.id, title));
 }

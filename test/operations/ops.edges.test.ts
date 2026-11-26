@@ -18,9 +18,9 @@ describe("edge --set and --remove", () => {
       { op: "edge.set", ids: ["a-c-2"], from: "a", to: "c", type: "async" },
     ]);
     expect(r.diagram.edges.map((e) => e.id)).toEqual(["a-c", "a-c-2"]);
-    expect(r.diagram.edges[0]).toMatchObject({ kind: "call" });
+    expect(r.diagram.edges[0]).toMatchObject({ type: "call" });
     expect(labelOf(r.diagram, "a-c")?.text).toBe("again");
-    expect(r.diagram.edges[1]).toMatchObject({ kind: "async" });
+    expect(r.diagram.edges[1]).toMatchObject({ type: "async" });
     expect(fail(base, [{ op: "edge.set", ids: ["a-b"], from: "a" }])).toMatchObject([
       { code: "missing-field", field: "to" },
     ]);

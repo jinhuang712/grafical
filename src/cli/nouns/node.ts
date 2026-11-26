@@ -162,7 +162,7 @@ function marksText(marks: Marks | undefined): string {
 
 /** A node as one line of `show`: its id, label and type, then each fact it states, and its marks. */
 export function nodeText(n: DiagramNode, marks: Marks | undefined): string {
-  let s = `${n.id} ${JSON.stringify(n.text)} ${n.type ?? n.kind}`;
+  let s = `${n.id} ${JSON.stringify(n.text)} ${n.type}`;
   for (const k of PLACE_KEYS) s += kv(k, n[k]);
   if (n.sublabel !== undefined) s += ` sub=${JSON.stringify(n.sublabel)}`;
   if (n.textAlign !== undefined) s += ` [label ${n.textAlign}]`;

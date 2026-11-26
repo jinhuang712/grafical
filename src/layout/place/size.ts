@@ -134,7 +134,7 @@ export function fits(
   m: Measurer,
   look: { left: Mark | undefined; T?: TypeRamp; shape?: ShapeDef },
 ): boolean {
-  const { left, T = TYPE_RAMP, shape = nodeShape(PAINT, node.kind) } = look;
+  const { left, T = TYPE_RAMP, shape = nodeShape(PAINT, node.type) } = look;
   // A dot draws no text, so any label fits it.
   if (shape.dot) return true;
   const box = shape.box(step);

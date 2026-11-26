@@ -18,7 +18,7 @@ const layers = (nodes: string, more = "") =>
 
 describe("file validation", () => {
   it("rejects an unknown kind and lists the allowed values", () => {
-    const [e] = errorsOf(layers("  - id: n\n    text: N\n    kind: database\n    layer: a\n"));
+    const [e] = errorsOf(layers("  - id: n\n    text: N\n    type: database\n    layer: a\n"));
     expect(e).toMatchObject({
       code: "bad-value",
       field: "node n.type",

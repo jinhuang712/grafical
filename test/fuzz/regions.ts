@@ -169,7 +169,7 @@ export function addContainerEdges(d: Diagram, r: () => number, text: Text): void
         ? (nodes[int(0, nodes.length - 1)] as string)
         : (containers[int(0, containers.length - 1)] as string);
     const [from, to] = r() < 0.5 ? [c, other] : [other, c];
-    const edge: Edge = { id: `c${i}`, from, to, kind: edgeTypes(PAINT)[int(0, 2)] ?? "call" };
+    const edge: Edge = { id: `c${i}`, from, to, type: edgeTypes(PAINT)[int(0, 2)] ?? "call" };
     const said = r() < 0.4 ? text(2, 16) : undefined;
     const trial = withText({ ...d, edges: [...d.edges, edge] }, edge.id, said);
     if (checkEnds(trial, 0).length > 0) continue;
@@ -249,7 +249,7 @@ function addLaneEdges(d: Diagram, lanes: LaneSpec[], r: () => number, text: Text
     const lane = lanes[int(0, lanes.length - 1)]?.id as string;
     const other = ends[int(0, ends.length - 1)] as string;
     const [from, to] = r() < 0.5 ? [lane, other] : [other, lane];
-    const edge: Edge = { id: `w${i}`, from, to, kind: edgeTypes(PAINT)[int(0, 2)] ?? "call" };
+    const edge: Edge = { id: `w${i}`, from, to, type: edgeTypes(PAINT)[int(0, 2)] ?? "call" };
     const said = r() < 0.4 ? text(2, 16) : undefined;
     const next = withText({ ...d, edges: [...d.edges, edge] }, edge.id, said);
     if (checkEnds(next, 0).length > 0) continue;

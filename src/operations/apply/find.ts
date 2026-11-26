@@ -6,7 +6,7 @@ import type { Diagram } from "../../objects/diagram.ts";
 import { closest } from "../../objects/file/suggest.ts";
 import { likelyType } from "../../objects/issues.ts";
 import { everyNode, findNode } from "../../objects/places.ts";
-import { baseKind, type TypeSort } from "../../objects/type.ts";
+import { builtInType, type TypeSort } from "../../objects/type.ts";
 import type { Paint } from "../../theme/paint.ts";
 import type { Themes } from "../../theme/themes.ts";
 
@@ -105,7 +105,7 @@ export function unknownType(
   // The diagram's own types of the sort asked for, or all of them when no sort is: a type keeps the sort of its base.
   const own = (d.types ?? [])
     .map((x) => x.id)
-    .filter((x) => kinds.length === 0 || kinds.includes(baseKind(d.types, x)));
+    .filter((x) => kinds.length === 0 || kinds.includes(builtInType(d.types, x)));
   // A type asked for no sort is guessed as a node's.
   const likely = likelyType(id, kinds, own, of?.sort ?? "node");
   return {

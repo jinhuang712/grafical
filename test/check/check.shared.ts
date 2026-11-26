@@ -53,11 +53,11 @@ export function diagramOf(scene: Scene): Diagram {
     ...layered([
       {
         id: "l",
-        nodes: scene.nodes.map((n) => ({ id: n.id, text: n.id, kind: "service", size: "m" })),
+        nodes: scene.nodes.map((n) => ({ id: n.id, text: n.id, type: "service", size: "m" })),
       },
     ]),
     labels: labels({ l: "L" }),
-    edges: scene.edges.map((e) => ({ id: e.id, from: e.from, to: e.to, kind: "call" })),
+    edges: scene.edges.map((e) => ({ id: e.id, from: e.from, to: e.to, type: "call" })),
   };
 }
 

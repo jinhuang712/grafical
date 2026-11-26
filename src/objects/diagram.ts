@@ -6,7 +6,7 @@ import { z } from "zod";
 import type { Column } from "./column.ts";
 import { buildColumn, columnSchema } from "./column.ts";
 import type { Edge } from "./edge.ts";
-import { buildEdge, DEFAULT_EDGE_KIND, edgeSchema } from "./edge.ts";
+import { buildEdge, edgeSchema } from "./edge.ts";
 import { attribute, type Held, table } from "./file/attribute.ts";
 import { text } from "./file/fields.ts";
 import { type Block, take } from "./file/read.ts";
@@ -157,34 +157,21 @@ const diagramSchema = z.strictObject({
   labels: z.array(z.unknown()).default([]),
 });
 
-/** A list of names as the values a schema's choice takes. */
-const choice = (names: readonly string[]) => z.enum(names as [string, ...string[]]);
-
 /**
- * The diagram's schema with the built-in types of edge and of group a theme declares, so that a file with a type of
- * neither is refused where the schema meets it, among its other faults and in their order: the theme, and not the
- * schema, gives the types.
+ * The diagram's schema with what one field cannot state: a title's place and its side go together. The theme, and not
+ * the schema, gives the types an object may have.
  */
-export function diagramSchemaOf(kinds: { edge: readonly string[]; group: readonly string[] }) {
-  return diagramSchema
-    .extend({
-      groups: z.array(groupSchema.extend({ kind: choice(kinds.group).optional() })).default([]),
-      edges: z
-        .array(edgeSchema.extend({ kind: choice(kinds.edge).default(DEFAULT_EDGE_KIND) }))
-        .default([]),
-    })
-    .superRefine((d, ctx) => {
-      // A title's place and its side go together: a diagram that states one lacks the other, as a missing field.
-      const lacks = (path: string, issue: object) =>
-        ctx.addIssue({ ...issue, path: [path], input: undefined } as Parameters<
-          typeof ctx.addIssue
-        >[0]);
-      if (d.titleAt !== undefined && d.titleSide === undefined)
-        lacks("titleSide", { code: "invalid_value", values: ["top", "bottom"] });
-      if (d.titleSide !== undefined && d.titleAt === undefined)
-        lacks("titleAt", { code: "invalid_type", expected: "number" });
-    });
-}
+export const fileSchema = diagramSchema.superRefine((d, ctx) => {
+  // A diagram that states one lacks the other, as a missing field.
+  const lacks = (path: string, issue: object) =>
+    ctx.addIssue({ ...issue, path: [path], input: undefined } as Parameters<
+      typeof ctx.addIssue
+    >[0]);
+  if (d.titleAt !== undefined && d.titleSide === undefined)
+    lacks("titleSide", { code: "invalid_value", values: ["top", "bottom"] });
+  if (d.titleSide !== undefined && d.titleAt === undefined)
+    lacks("titleAt", { code: "invalid_type", expected: "number" });
+});
 
 type Parsed = z.output<typeof diagramSchema>;
 

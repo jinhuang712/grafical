@@ -113,7 +113,7 @@ labels:
   - {on: stores, text: Stores}
   - {on: l, text: ${lane}}
 edges:
-  - {id: e, from: a, to: stores, kind: call}
+  - {id: e, from: a, to: stores, type: call}
 `) as Diagram;
   const band = (d: Diagram) => layout(d, m).bands?.find((b) => b.id === "stores");
 

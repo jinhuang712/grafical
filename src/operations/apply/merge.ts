@@ -14,6 +14,7 @@ import {
   steppedNodes,
   takeNode,
 } from "../../objects/places.ts";
+import { builtInType } from "../../objects/type.ts";
 import type { Paint } from "../../theme/paint.ts";
 import type { OpOf } from "../ops.ts";
 import { missingNodes, paintOf } from "./find.ts";
@@ -31,7 +32,7 @@ export function mergeNodes(s: State, op: OpOf<"node.merge">, i: number): OpError
   }
   const first = findNode(d, op.nodes[0] as string);
   if (first?.layer === undefined) return [];
-  const node = mergedNode(first, op, paintOf(s));
+  const node = mergedNode(first, op, { P: paintOf(s), types: d.types });
   const layer = first.layer;
   orderNodes(
     d,
@@ -69,12 +70,19 @@ function mergeErrors(d: Diagram, op: OpOf<"node.merge">, i: number): OpError[] {
   return errors;
 }
 
-/** The new node of a merge: its own facts, and the first part's kind, group and lane where it gives none. */
-function mergedNode(first: Found, op: OpOf<"node.merge">, P: Paint): DiagramNode {
+/**
+ * The new node of a merge: its own facts, and where it gives none the built-in type the first part's type starts
+ * from, and the first part's group and lane.
+ */
+function mergedNode(
+  first: Found,
+  op: OpOf<"node.merge">,
+  of: { P: Paint; types: Diagram["types"] },
+): DiagramNode {
   const node: DiagramNode = {
     id: op.id,
     text: op.label,
-    kind: nodeKindOf(P, op.type) ?? first.node.kind,
+    type: nodeKindOf(of.P, op.type) ?? builtInType(of.types, first.node.type),
   };
   if (op.sublabel !== undefined) node.sublabel = op.sublabel;
   if (first.node.group !== undefined) node.group = first.node.group;
@@ -113,7 +121,7 @@ function mergeEdges(s: State, merged: ReadonlySet<string>, id: string) {
   for (const e of s.d.edges) {
     const moved = movedEdge(e, merged, id);
     const text = labels.get(e.id)?.text;
-    const key = `${moved.from}\u0000${moved.to}\u0000${e.kind}\u0000${text ?? ""}\u0000${e.number ?? ""}`;
+    const key = `${moved.from}\u0000${moved.to}\u0000${builtInType(s.d.types, e.type)}\u0000${text ?? ""}\u0000${e.number ?? ""}`;
     if (inside(e, merged, id) || seen.has(key)) {
       touch(s, e.id);
       continue;

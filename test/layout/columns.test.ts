@@ -45,8 +45,8 @@ describe('columns in the picture (specs/decisions, "Columns beside layers")', ()
       format: 1,
       title: "T",
       ...layered([
-        { id: "r1", nodes: [{ id: "a", text: "A", kind: "service", column: "c1" }] },
-        { id: "r2", nodes: [{ id: "b", text: "B", kind: "service", column: "c2" }] },
+        { id: "r1", nodes: [{ id: "a", text: "A", type: "service", column: "c1" }] },
+        { id: "r2", nodes: [{ id: "b", text: "B", type: "service", column: "c2" }] },
       ]),
       labels: labels({ r1: "R1", r2: "R2" }),
       columns: [{ id: "c1" }, { id: "c2" }],

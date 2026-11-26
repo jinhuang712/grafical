@@ -15,7 +15,7 @@ const m = await createMeasurer();
 const makeNode = (id: string, extra: Partial<DiagramNode> = {}): DiagramNode => ({
   id,
   text: id,
-  kind: "service",
+  type: "service",
   size: "m",
   ...extra,
 });
@@ -31,8 +31,8 @@ function diagram(store: DiagramNode, low: DiagramNode[] = []): Diagram {
     ]),
     labels: labels({ top: "Top", low: "Low" }),
     edges: [
-      { id: "a-db", from: "a", to: "db", kind: "call" },
-      { id: "b-db", from: "b", to: "db", kind: "call" },
+      { id: "a-db", from: "a", to: "db", type: "call" },
+      { id: "b-db", from: "b", to: "db", type: "call" },
     ],
   };
   if (store.from !== undefined) putStepped(d, store);
@@ -45,27 +45,27 @@ const asides = (d: Diagram) =>
 
 describe('a node beside every node it connects to (specs/decisions, "Who chose is punished")', () => {
   it("warns and never fails the write when the agent placed it there by steps", () => {
-    const aside = diagram(makeNode("db", { kind: "store", from: "b", down: 1, right: 1 }));
+    const aside = diagram(makeNode("db", { type: "store", from: "b", down: 1, right: 1 }));
     expect(asideNodes(layout(aside, m))).toEqual([{ node: "db", users: ["a", "b"] }]);
     expect(check(aside, layout(aside, m), m)).toEqual([]);
     expect(asides(aside)).toEqual([
       { code: "node-aside", facts: { node: "db", nodes: ["a", "b"] } },
     ]);
-    const under = diagram(makeNode("db", { kind: "store", from: "a", down: 1 }));
+    const under = diagram(makeNode("db", { type: "store", from: "a", down: 1 }));
     expect(asides(under)).toEqual([]);
   });
 
   it("warns the same in a layer, and counts like a crossing", () => {
     // db last in a layer where p and q sit under a and b: right of both of its users.
-    const last = diagram(makeNode("db", { kind: "store" }), [makeNode("p"), makeNode("q")]);
+    const last = diagram(makeNode("db", { type: "store" }), [makeNode("p"), makeNode("q")]);
     last.edges.push(
-      { id: "a-p", from: "a", to: "p", kind: "call" },
-      { id: "b-q", from: "b", to: "q", kind: "call" },
+      { id: "a-p", from: "a", to: "p", type: "call" },
+      { id: "b-q", from: "b", to: "q", type: "call" },
     );
     const between: Diagram = structuredClone(last);
     orderNodes(between, between.layers[1] as Layer, [
       makeNode("p"),
-      makeNode("db", { kind: "store" }),
+      makeNode("db", { type: "store" }),
       makeNode("q"),
     ]);
     const scene = layout(last, m);

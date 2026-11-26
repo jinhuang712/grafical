@@ -14,13 +14,13 @@ function sample(): Diagram {
         {
           id: "top",
           nodes: [
-            { id: "a", text: "A", kind: "service" },
-            { id: "b", text: "B", kind: "service" },
-            { id: "c", text: "C", kind: "service" },
+            { id: "a", text: "A", type: "service" },
+            { id: "b", text: "B", type: "service" },
+            { id: "c", text: "C", type: "service" },
           ],
         },
       ],
-      [{ id: "s", text: "S", kind: "service", from: "a", right: 1 }],
+      [{ id: "s", text: "S", type: "service", from: "a", right: 1 }],
     ),
     marks: [
       slotMark("a", "top-left", "!"),

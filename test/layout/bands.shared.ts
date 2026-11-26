@@ -12,7 +12,7 @@ export const m = await createMeasurer();
 
 /** A node of the plain object, in the layer `layer`. */
 export const node = (id: string, kind: string, layer: string) =>
-  `{id: ${id}, text: ${id}, kind: ${kind}, layer: ${layer}}`;
+  `{id: ${id}, text: ${id}, type: ${kind}, layer: ${layer}}`;
 
 export function bends(points: Point[]): number {
   let n = 0;

@@ -23,7 +23,7 @@ export function fixedSizeProblems(d: Diagram, index: number, P: Paint): OpError[
         index,
         field: `node ${n.id}.${k}`,
         found: String(v),
-        facts: { kind: n.type ?? n.kind, node: n.id },
+        facts: { kind: n.type, node: n.id },
       });
     }
   };

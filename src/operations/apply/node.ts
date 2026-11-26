@@ -3,6 +3,7 @@ import type { SizeMultiple } from "../../objects/file/style-attributes.ts";
 import { RESET } from "../../objects/file/words.ts";
 import { type DiagramNode, steppedFrom } from "../../objects/node.ts";
 import { everyNode, type Found, findNode, steppedNodes, takeNode } from "../../objects/places.ts";
+import { builtInType } from "../../objects/type.ts";
 import type { SizeStep } from "../../shapes/sizes.ts";
 import { shapeOf } from "../../theme/paint.ts";
 import type { OpOf } from "../ops.ts";
@@ -143,7 +144,7 @@ function nodeLooks(s: State, op: OpOf<"node.set">, id: string, i: number): OpErr
  */
 function multiplesOf(s: State, n: DiagramNode, op: OpOf<"node.set">, i: number): OpError[] {
   const fixed = (field: string, found: string): OpError[] => [
-    { code: "fixed-size", index: i, field, found, facts: { kind: n.type ?? n.kind, node: n.id } },
+    { code: "fixed-size", index: i, field, found, facts: { kind: n.type, node: n.id } },
   ];
   const dot = () => shapeOf(paintOf(s), s.d, n).dot;
   for (const k of ["width", "height"] as const) {
@@ -181,16 +182,14 @@ function nodeFacts(s: State, at: Found, op: OpOf<"node.set">, i: number): OpErro
   ]);
 }
 
-/** Sets a node's type: a built-in kind becomes its kind, another type its type, and `-` takes the type off. */
+/** Sets a node's type: a built-in one or one of the diagram's own, and `-` for the built-in type it starts from. */
 function nodeType(s: State, n: DiagramNode, raw: string, i: number): OpError[] {
   touch(s, n.id);
   const type = orNone(raw);
   const P = paintOf(s);
-  if (type === undefined) delete n.type;
-  else if (nodeKindOf(P, type) !== undefined) {
-    delete n.type;
-    n.kind = type;
-  } else return setType(s, n, type, "node", i);
+  if (type === undefined) n.type = builtInType(s.d.types, n.type);
+  else if (nodeKindOf(P, type) !== undefined) n.type = type;
+  else return setType(s, n, type, "node", i);
   return [];
 }
 

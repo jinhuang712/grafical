@@ -1,5 +1,6 @@
 import type { Rect } from "../../core/geometry.ts";
 import type { DiagramText } from "../../objects/text.ts";
+import { builtInType } from "../../objects/type.ts";
 import { SHAPES, type ShapeDef } from "../../shapes/index.ts";
 import { lookPart } from "../../theme/look.ts";
 import { drawnNode } from "../../theme/paint.ts";
@@ -50,7 +51,7 @@ function nodeScene(c: Regioned, layer: string, n: PlacedNode, rect: Rect): Scene
   return {
     id: n.id,
     layer,
-    kind: n.node.kind,
+    kind: builtInType(c.d.types, n.node.type),
     shape: name,
     paint,
     ...lookPart(c.d, n.node, c.followable),

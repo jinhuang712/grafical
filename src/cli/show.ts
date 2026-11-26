@@ -85,7 +85,7 @@ function ownLookOf(l: Label): object | undefined {
 /** How `show` names a label's words among its owner's facts, and the fact of the owner they come after. */
 const LABEL_FACTS: Record<string, { after: string; facts: [string, (l: Label) => unknown][] }> = {
   edge: {
-    after: "kind",
+    after: "type",
     facts: [
       ["label", (l) => l.text],
       ["labelAlign", (l) => l.align],
@@ -144,8 +144,8 @@ function withLabelFacts(d: Diagram, sort: string, o: object): object {
   return Object.fromEntries([...entries.slice(0, at), ...words, ...entries.slice(at)]);
 }
 
-/** The facts of a node that come before its marks: the model held its marks after its group and before its type. */
-const BEFORE_MARKS = new Set(["id", "text", "kind", "layer", "sublabel", "textAlign", "group"]);
+/** The facts of a node that come before its marks: the model held its marks after its group. */
+const BEFORE_MARKS = new Set(["id", "text", "type", "layer", "sublabel", "textAlign", "group"]);
 
 /** A node's facts with its marks among them, by their slots, where the node held them. */
 function withMarkFacts(d: Diagram, sort: string, o: object): object {

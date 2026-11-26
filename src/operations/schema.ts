@@ -5,14 +5,15 @@ import { placeSteps } from "../objects/cells/place-steps.ts";
 import {
   build,
   type Diagram,
-  diagramSchemaOf,
   FORMAT_VERSION,
+  fileSchema,
   parseLabels,
 } from "../objects/diagram.ts";
 import { parseGrafical } from "../objects/io.ts";
 import { badFileChoice, issuesToErrors } from "../objects/issues.ts";
 import { everyNode, nodesIn, steppedNodes } from "../objects/places.ts";
-import { builtInTypes, nodeTypes, type Paint, typeKinds } from "../theme/paint.ts";
+import { builtInType, type TypeSort } from "../objects/type.ts";
+import { builtInTypes, typeKinds } from "../theme/paint.ts";
 import type { Themes } from "../theme/themes.ts";
 import { checkAligns } from "./checks/aligns.ts";
 import { checkColumns } from "./checks/columns.ts";
@@ -112,8 +113,8 @@ export function validateDiagram(raw: unknown, themes: Themes): Diagram | OpError
   if (newer !== undefined) return [newer];
   const named = (raw as { stylesheet?: unknown }).stylesheet;
   const paint = themes.of(typeof named === "string" ? named : undefined).paint;
-  const kinds = unknownKinds(raw, nodeTypes(paint));
-  const diagram = built(raw, paint);
+  const kinds = unknownTypes(raw, typeKinds(paint));
+  const diagram = built(raw);
   if (Array.isArray(diagram)) return [...diagram, ...kinds];
   if (kinds.length > 0) return kinds;
   const errors = checkIntegrity(diagram, themes);
@@ -124,8 +125,8 @@ export function validateDiagram(raw: unknown, themes: Themes): Diagram | OpError
  * The diagram a parsed file holds, its labels each checked by the sort it is on, or the errors of every issue the
  * schemas find, in the order of the file's lists and then of its labels.
  */
-function built(raw: object, paint: Paint): Diagram | OpError[] {
-  const parsed = schemaOf(paint).safeParse(raw);
+function built(raw: object): Diagram | OpError[] {
+  const parsed = fileSchema.safeParse(raw);
   const labels = parseLabels(raw);
   if (parsed.success && labels.issues.length === 0) return build(parsed.data, labels.labels);
   return issuesToErrors([...(parsed.error?.issues ?? []), ...labels.issues], raw, 0);
@@ -146,32 +147,40 @@ function newerFormat(raw: object): OpError | undefined {
   };
 }
 
-/** The diagram's schema for each theme's types of edge and of group, made once. */
-const SCHEMAS = new Map<string, ReturnType<typeof diagramSchemaOf>>();
-
-/** The diagram's schema for the types of edge and of group a theme declares. */
-function schemaOf(paint: Paint): ReturnType<typeof diagramSchemaOf> {
-  const { edge, group } = typeKinds(paint);
-  const key = JSON.stringify([edge, group]);
-  const known = SCHEMAS.get(key);
-  if (known !== undefined) return known;
-  const made = diagramSchemaOf({ edge, group });
-  SCHEMAS.set(key, made);
-  return made;
-}
+/** The lists of a parsed file whose objects have a type, with the sort of each. */
+const TYPED_LISTS: readonly [string, TypeSort][] = [
+  ["nodes", "node"],
+  ["groups", "group"],
+  ["edges", "edge"],
+];
 
 /**
- * The refusal of each node whose type is no type of node of the theme, in the order of the file's nodes, as the schema
- * refuses a value it does not list: the theme, and not the schema, gives the types of node.
+ * The refusal of each node, group and edge whose type's chain ends at no built-in type of its sort in the theme, in
+ * the order of the file's lists, as the schema refuses a value it does not list: the theme, and not the schema, gives
+ * the types.
  */
-function unknownKinds(raw: object, nodes: string[]): OpError[] {
-  const list = (raw as { nodes?: unknown }).nodes;
-  if (!Array.isArray(list)) return [];
-  return list.flatMap((n: unknown, k) => {
-    const kind = (n as { kind?: unknown } | null)?.kind;
-    if (typeof kind !== "string" || nodes.includes(kind)) return [];
-    return [badFileChoice(raw, ["nodes", k, "kind"], nodes, 0)];
+function unknownTypes(raw: object, kinds: Record<TypeSort, string[]>): OpError[] {
+  const types = rawTypes(raw);
+  return TYPED_LISTS.flatMap(([name, sort]) => {
+    const list = (raw as Record<string, unknown>)[name];
+    if (!Array.isArray(list)) return [];
+    return list.flatMap((o: unknown, k) => {
+      const type = (o as { type?: unknown } | null)?.type;
+      if (typeof type !== "string" || kinds[sort].includes(builtInType(types, type))) return [];
+      return [badFileChoice(raw, [name, k, "type"], kinds[sort], 0)];
+    });
   });
+}
+
+/** The types of a parsed file that name their ID and their base, as a type's chain reads them. */
+function rawTypes(raw: object): { id: string; base: string }[] {
+  const list = (raw as { types?: unknown }).types;
+  if (!Array.isArray(list)) return [];
+  return list.filter(
+    (t): t is { id: string; base: string } =>
+      typeof (t as { id?: unknown } | null)?.id === "string" &&
+      typeof (t as { base?: unknown }).base === "string",
+  );
 }
 
 /** A diagram from the text of a .grafical file, handed the themes the pipeline read, or the errors that refuse it. */

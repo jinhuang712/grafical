@@ -1,10 +1,10 @@
 import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import { everyNode } from "../../objects/places.ts";
-import { baseKind, sortOfKind, type TypeSort } from "../../objects/type.ts";
+import { builtInType, sortOfKind, type TypeSort } from "../../objects/type.ts";
 import { typeKinds } from "../../theme/paint.ts";
 import { paintOf, unknownType } from "./find.ts";
-import { setGroupKind } from "./group.ts";
+import { setGroupType } from "./group.ts";
 import { unname } from "./legend.ts";
 import { missingField, type Run, type State, touch } from "./shared.ts";
 import { type Fields, merged } from "./style.ts";
@@ -34,7 +34,6 @@ export const typeSet: Run<"type.set"> = (s, op, i) => {
     if (at >= 0) list[at] = type;
     else list.push(type);
     d.types = list;
-    rebaseTyped(d);
     touch(s, id);
   }
   return [];
@@ -70,38 +69,35 @@ function typeRefusal(
   return undefined;
 }
 
-/** Every object with a type of the diagram's own takes the built-in kind that type ends at now. */
-function rebaseTyped(d: Diagram) {
-  for (const o of [...everyNode(d), ...d.edges]) {
-    if (o.type !== undefined) (o as { kind: string }).kind = baseKind(d.types, o.type);
-  }
-  for (const g of d.groups ?? []) {
-    if (g.type !== undefined) setGroupKind(g, baseKind(d.types, g.type));
-  }
-}
-
-/** Removes types of the diagram's own that no other type is based on; objects of a removed type lose it. */
+/**
+ * Removes types of the diagram's own that no other type is based on; objects of a removed type take the built-in type
+ * it started from.
+ */
 export const typeRemove: Run<"type.remove"> = (s, op, i) => {
   const d = s.d;
   for (const id of op.ids) {
     if (!(d.types ?? []).some((x) => x.id === id)) return [unknownType(d, id, i, undefined, "id")];
     const left = (d.types ?? []).filter((x) => x.id !== id);
     if (left.some((x) => x.base === id)) return [unknownType(d, id, i, undefined, "id")];
+    retype(d, id, builtInType(d.types, id));
     if (left.length > 0) d.types = left;
     else delete d.types;
-    for (const o of [...everyNode(d), ...d.edges, ...(d.groups ?? [])]) {
-      if (o.type === id) delete o.type;
-    }
     unname(d, "type", id);
     touch(s, id);
   }
   return [];
 };
 
+/** Gives every object of the type `id` the type `to`. */
+function retype(d: Diagram, id: string, to: string): void {
+  for (const o of [...everyNode(d), ...d.edges]) if (o.type === id) o.type = to;
+  for (const g of d.groups ?? []) if (g.type === id) setGroupType(g, to);
+}
+
 /** Gives an object of the sort `sort` a defined type, whose base must be a kind the theme declares of that sort. */
 export function setType(
   s: State,
-  o: { kind: string; type?: string } | undefined,
+  o: { type?: string } | undefined,
   type: string,
   sort: TypeSort,
   i: number,
@@ -109,9 +105,9 @@ export function setType(
   const d = s.d;
   const of = { sort, kinds: typeKinds(paintOf(s))[sort] };
   if (!(d.types ?? []).some((x) => x.id === type)) return [unknownType(d, type, i, of)];
-  const kind = baseKind(d.types, type);
-  if (o === undefined || !of.kinds.includes(kind)) return [unknownType(d, type, i, of)];
+  if (o === undefined || !of.kinds.includes(builtInType(d.types, type))) {
+    return [unknownType(d, type, i, of)];
+  }
   o.type = type;
-  o.kind = kind;
   return [];
 }

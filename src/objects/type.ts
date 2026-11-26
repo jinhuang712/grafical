@@ -6,7 +6,7 @@ import { z } from "zod";
 import { SHAPES, type Shape } from "../shapes/index.ts";
 import { attribute, type Held, table } from "./file/attribute.ts";
 import { nodeId } from "./file/fields.ts";
-import { type Block, type Read, take, value } from "./file/read.ts";
+import { type Read, take } from "./file/read.ts";
 import { LOOK_TABLE } from "./file/style-attributes.ts";
 import { ID, many } from "./file/words.ts";
 import { block, ref } from "./file/write.ts";
@@ -77,12 +77,21 @@ export function ownShape(
 }
 
 /**
- * The built-in kind at the end of a type's chain of bases: the sort of object the type is for, and the kind whose paint
- * and dash an object of the type takes.
+ * The built-in type at the end of a type's chain of bases: the sort of object the type is for, and the type whose paint
+ * and dash an object of the type takes. A built-in type is its own; a chain that runs in a circle ends where it would
+ * come round again.
  */
-export function baseKind(types: readonly TypeDef[] | undefined, id: string): string {
-  const t = typeOf(types, id);
-  return t === undefined ? id : baseKind(types, t.base);
+export function builtInType(
+  types: readonly { id: string; base: string }[] | undefined,
+  id: string,
+): string {
+  let at = id;
+  for (let left = types?.length ?? 0; left >= 0; left--) {
+    const t = types?.find((x) => x.id === at);
+    if (t === undefined) return at;
+    at = t.base;
+  }
+  return at;
 }
 
 /** Every type a diagram names: the built-in kinds the theme declares, then its own types. */
@@ -95,15 +104,8 @@ export function typeNames(
   );
 }
 
-/**
- * The types an object has: its own type and the types it is based on, down to the built-in kind; an object with no
- * type of its own has its kind.
- */
-export function typesOf(
-  types: readonly TypeDef[] | undefined,
-  o: { type?: string | undefined; kind: string },
-): string[] {
-  if (o.type === undefined) return [o.kind];
+/** The types an object has: its own type and the types it is based on, down to the built-in type. */
+export function typesOf(types: readonly TypeDef[] | undefined, o: { type: string }): string[] {
   const out: string[] = [];
   for (
     let at: string | undefined = o.type;
@@ -133,27 +135,6 @@ export function readTypes(r: Read): Record<string, unknown>[] {
     TYPE_ATTRIBUTES.take(b, o);
     return o;
   });
-}
-
-/** The built-in kind at the end of a type's chain of bases in the file, or the type itself when it is no type of the file. */
-function kindOf(types: Block[], id: string): string {
-  const seen = new Set<string>();
-  let at = id;
-  for (;;) {
-    const b = types.find((x) => x.id === at);
-    if (b === undefined || seen.has(at)) return at;
-    seen.add(at);
-    at = value(b.attrs.get("base") as string) as string;
-  }
-}
-
-/** An object's type: `kind` for the built-in kind its chain of bases ends at, and `type` when an agent defined it. */
-export function typed(b: Block, types: Block[], o: Record<string, unknown>): void {
-  const v = b.attrs.get("type");
-  if (typeof v !== "string") return;
-  const id = value(v) as string;
-  o.kind = kindOf(types, id);
-  if (types.some((x) => x.id === id)) o.type = id;
 }
 
 /** The operations on a type, by name, as the command line takes them. */

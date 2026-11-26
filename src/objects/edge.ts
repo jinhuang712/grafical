@@ -17,9 +17,8 @@ export interface Edge extends Held<typeof EDGE_FIELDS> {
   id: string;
   from: string;
   to: string;
-  kind: EdgeKind;
-  /** The type it is, when an agent defined it. */
-  type?: string;
+  /** The type it is: a built-in type or one of the diagram's own. */
+  type: string;
 }
 
 /** The highest step number: two digits fit the badge (specs/decisions, "Step badges ride the edge"). */
@@ -126,15 +125,13 @@ export const edgeSchema = z.strictObject({
   id: nodeId,
   from: nodeId,
   to: nodeId,
-  kind: z.string().default(DEFAULT_EDGE_KIND),
-  type: nodeId.optional(),
+  type: z.string().default(DEFAULT_EDGE_KIND),
   ...EDGE_ATTRIBUTES.schema,
 });
 
 /** An edge of a parsed file, as the model holds it. */
 export function buildEdge(e: z.output<typeof edgeSchema>): Edge {
-  const edge: Edge = { id: e.id, from: e.from, to: e.to, kind: e.kind };
-  if (e.type !== undefined) edge.type = e.type;
+  const edge: Edge = { id: e.id, from: e.from, to: e.to, type: e.type };
   EDGE_ATTRIBUTES.copy(e, edge);
   return edge;
 }
@@ -148,7 +145,7 @@ export function writeEdges(edges: readonly Edge[]): string[] {
     block("edge", e.id, [
       ["from", ref(e.from)],
       ["to", ref(e.to)],
-      ["type", ref(e.type ?? e.kind)],
+      ["type", ref(e.type)],
       ...EDGE_ATTRIBUTES.write(e),
     ]),
   );
@@ -158,8 +155,7 @@ export function writeEdges(edges: readonly Edge[]): string[] {
 export function readEdges(r: Read): Record<string, unknown>[] {
   return r.of("edge").map((b) => {
     const o: Record<string, unknown> = { id: b.id };
-    take(b, { from: "from", to: "to" }, o);
-    r.typed(b, o);
+    take(b, { from: "from", to: "to", type: "type" }, o);
     EDGE_ATTRIBUTES.take(b, o);
     return o;
   });

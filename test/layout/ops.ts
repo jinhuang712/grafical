@@ -126,7 +126,10 @@ export function randomEdges(
     let id = `${from}-${to}`;
     for (let k = 2; taken.has(id); k++) id = `${from}-${to}-${k}`;
     taken.add(id);
-    out.push({ edge: { id, from, to, kind }, label: out.length % 2 === 0 ? "new" : undefined });
+    out.push({
+      edge: { id, from, to, type: kind },
+      label: out.length % 2 === 0 ? "new" : undefined,
+    });
   }
   return out;
 }

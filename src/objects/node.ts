@@ -19,15 +19,14 @@ export interface DiagramNode extends Held<typeof NODE_FIELDS> {
   text: string;
   /** Absent: centred. */
   textAlign?: LabelAlign;
-  kind: NodeKind;
+  /** The type it is: a built-in type or one of the diagram's own. */
+  type: string;
   /** The layer it lies in. Absent: it is placed by steps from the node `from` names (specs/decisions, "Steps from another node"). */
   layer?: string;
   /** A second, smaller edge, such as a port or a topic name. */
   sublabel?: string;
   /** The id of the group (system) this node belongs to (specs/decisions, "Layers unseen, groups as systems"). */
   group?: string;
-  /** The type it is, when an agent defined it. `kind` then holds the kind that draws it. */
-  type?: string;
   /** The node a node in no layer is placed from, by the steps below (specs/decisions, "Steps from another node"). */
   from?: string;
   /** Steps down, up, left or right from `from`, each a cell of the column grid (specs/decisions, "Steps from another node"). */
@@ -74,11 +73,10 @@ const NODE_ATTRIBUTES = table(NODE_FIELDS);
 export const nodeSchema = z.strictObject({
   id: nodeId,
   text,
-  kind: z.string().default(DEFAULT_NODE_KIND),
+  type: z.string().default(DEFAULT_NODE_KIND),
   sublabel: text.optional(),
   textAlign: z.enum(LABEL_ALIGNS).optional(),
   group: nodeId.optional(),
-  type: nodeId.optional(),
   ...NODE_ATTRIBUTES.schema,
 });
 
@@ -111,12 +109,11 @@ export const anyNodeSchema = z.unknown().transform((v, ctx) => {
 
 /** A node of a parsed file, as the model holds it: one in a layer or one placed by steps. */
 export function buildNode(n: z.output<typeof anyNodeSchema>): DiagramNode {
-  const node: DiagramNode = { id: n.id, text: n.text, kind: n.kind };
+  const node: DiagramNode = { id: n.id, text: n.text, type: n.type };
   if ("layer" in n) node.layer = n.layer;
   if (n.sublabel !== undefined) node.sublabel = n.sublabel;
   if (n.textAlign !== undefined) node.textAlign = n.textAlign;
   if (n.group !== undefined) node.group = n.group;
-  if (n.type !== undefined) node.type = n.type;
   NODE_ATTRIBUTES.copy(n, node);
   if ("from" in n) {
     node.from = n.from;
@@ -170,7 +167,7 @@ export const NODE_ATTRS = [
 export function writeNodes(nodes: readonly DiagramNode[]): string[] {
   return nodes.map((n) =>
     block("node", n.id, [
-      ["type", ref(n.type ?? n.kind)],
+      ["type", ref(n.type)],
       ["text", quote(n.text)],
       ["sublabel", opt(n.sublabel, quote)],
       ["text-align", n.textAlign],
@@ -184,11 +181,12 @@ export function writeNodes(nodes: readonly DiagramNode[]): string[] {
 }
 
 /** One node block as the plain object, with its layer. */
-export function readNode(r: Read, b: Block): Record<string, unknown> {
+export function readNode(b: Block): Record<string, unknown> {
   const o: Record<string, unknown> = { id: b.id };
   take(
     b,
     {
+      type: "type",
       text: "text",
       sublabel: "sublabel",
       "text-align": "textAlign",
@@ -200,7 +198,6 @@ export function readNode(r: Read, b: Block): Record<string, unknown> {
     o,
   );
   NODE_ATTRIBUTES.take(b, o);
-  r.typed(b, o);
   return o;
 }
 
@@ -209,7 +206,7 @@ export function readPlacedNodes(r: Read): Record<string, unknown>[] {
   return r
     .of("node")
     .filter((b) => !b.attrs.has("layer"))
-    .map((b) => readNode(r, b));
+    .map((b) => readNode(b));
 }
 
 const STEP = words(steps, { number: true });

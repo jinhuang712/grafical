@@ -130,18 +130,12 @@ export interface Read {
   /** The blocks of a sort, in file order. */
   of: (sort: string) => Block[];
   types: Block[];
-  /** An object's type: the kind that draws it, and the type's ID when an agent defined it. */
-  typed: (b: Block, o: Record<string, unknown>) => void;
   /** The label block of each object, by the ID of the object it is on. */
   labels: Map<string, Block>;
 }
 
 /** The readers' shared view of a parsed file: its text, its blocks by sort, the types and the labels. */
-export function reading(
-  text: string,
-  blocks: Block[],
-  typed: (b: Block, types: Block[], o: Record<string, unknown>) => void,
-): Read {
+export function reading(text: string, blocks: Block[]): Read {
   const of = (sort: string) => blocks.filter((b) => b.sort === sort);
   const types = of("type");
   return {
@@ -149,7 +143,6 @@ export function reading(
     blocks,
     of,
     types,
-    typed: (b, o) => typed(b, types, o),
     labels: new Map(of("label").map((b) => [value(b.attrs.get("on") as string) as string, b])),
   };
 }

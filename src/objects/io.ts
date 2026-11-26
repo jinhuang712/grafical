@@ -30,7 +30,7 @@ import { NOTE_ATTRS, readNotes, writeNotes } from "./note.ts";
 import { everyNode, membersIn } from "./places.ts";
 import { readStyles, STYLE_ATTRS, writeStyles } from "./style.ts";
 import { readTexts, TEXT_ATTRS, writeTexts } from "./text.ts";
-import { readTypes, TYPE_ATTRS, typed, writeTypes } from "./type.ts";
+import { readTypes, TYPE_ATTRS, writeTypes } from "./type.ts";
 import { readWalls, WALL_ATTRS, writeWalls } from "./wall.ts";
 
 /** The text of a .grafical file. */
@@ -85,7 +85,7 @@ const ATTRS: Record<string, readonly string[]> = {
 export function parseGrafical(text: string): Record<string, unknown> | OpError[] {
   const blocks = parseBlocks(text);
   if (!Array.isArray(blocks)) return [blocks];
-  const r = reading(text, blocks, typed);
+  const r = reading(text, blocks);
   const refused =
     unknownBlock(text, blocks) ??
     lookOfLabel(r) ??
@@ -151,7 +151,7 @@ function readLayerNodes(r: Read, orders: Map<string, string[]>): Record<string, 
       .filter((id) => !texts.has(id))
       .map((id) => {
         const b = byId.get(id);
-        return b === undefined ? { id, layer } : readNode(r, b);
+        return b === undefined ? { id, layer } : readNode(b);
       }),
   );
 }

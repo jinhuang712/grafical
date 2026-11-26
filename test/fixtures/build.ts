@@ -11,7 +11,7 @@ import type { SizeStep } from "../../src/shapes/sizes.ts";
 
 /** An edge with the id `<from>-<to>`, as the fixtures name their edges. */
 export function e(from: string, to: string, kind: EdgeKind): Edge {
-  return { id: `${from}-${to}`, from, to, kind };
+  return { id: `${from}-${to}`, from, to, type: kind };
 }
 
 /** The labels of a diagram, each the text on the object whose id it is given under. */
@@ -26,7 +26,7 @@ export function n(
   size: SizeStep,
   extra: { sublabel?: string; style?: string[]; align?: string; group?: string } = {},
 ): DiagramNode {
-  const node: DiagramNode = { id, text: label, kind, size };
+  const node: DiagramNode = { id, text: label, type: kind, size };
   if (extra.sublabel !== undefined) node.sublabel = extra.sublabel;
   if (extra.style !== undefined) node.style = extra.style;
   if (extra.align !== undefined) node.align = extra.align;

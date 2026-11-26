@@ -98,7 +98,7 @@ function tag(what: string, v: unknown): string {
 /** An edge's type, unless it is the default, its arrowheads, bars and label's place, as a `show` line tags them. */
 function edgeLook(e: Edge, label: Label): string {
   let s = "";
-  const type = e.type ?? e.kind;
+  const type = e.type;
   if (type !== DEFAULT_EDGE_KIND) s += ` [${type}]`;
   if (e.both === true) s += " [both ends]";
   if (e.pass === true) s += " [passes bars]";

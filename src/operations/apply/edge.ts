@@ -15,7 +15,7 @@ import { closest } from "../../objects/file/suggest.ts";
 import { numberOf, RESET } from "../../objects/file/words.ts";
 import { setLabel, takeLabel } from "../../objects/labels.ts";
 import { endIds, endKind, passable } from "../../objects/members.ts";
-import { baseKind } from "../../objects/type.ts";
+import { builtInType } from "../../objects/type.ts";
 import { hasHead, isEdgeType, type Paint } from "../../theme/paint.ts";
 import { weightLevels } from "../../theme/themes.ts";
 import type { OpOf } from "../ops.ts";
@@ -42,12 +42,12 @@ import { setType } from "./type.ts";
  * "Edges meet any side"): the refusal names the edge and its type.
  */
 export function bothOnLink(
-  e: { id: string; kind: EdgeKind },
+  e: { id: string; type: EdgeKind },
   i: number,
   field: string,
   found: string,
 ): OpError {
-  return { code: "both-on-link", index: i, field, found, facts: { edge: e.id, kind: e.kind } };
+  return { code: "both-on-link", index: i, field, found, facts: { edge: e.id, kind: e.type } };
 }
 
 /** A style that names no built-in stylesheet and no .grafical file (specs/decisions, "A stylesheet is a .grafical file, and the built-in ones form a library"). */
@@ -108,9 +108,9 @@ export function addEdge(s: State, e: NewEdge, i: number): OpError[] {
   const P = paintOf(s);
   const kind = edgeKindOf(P, e.type) ?? DEFAULT_EDGE_KIND;
   // A type of the diagram's own draws the heads of the built-in type it starts from.
-  const drawn = e.type === undefined ? kind : baseKind(d.types, e.type);
+  const drawn = e.type === undefined ? kind : builtInType(d.types, e.type);
   if (e.both && isEdgeType(P, drawn) && !hasHead(P, drawn)) {
-    errors.push(bothOnLink({ id: e.id, kind: drawn }, i, "both", "on"));
+    errors.push(bothOnLink({ id: e.id, type: drawn }, i, "both", "on"));
   }
   if (errors.length > 0) return errors;
   const edge = putEdge(d, e, kind);
@@ -121,7 +121,7 @@ export function addEdge(s: State, e: NewEdge, i: number): OpError[] {
 
 /** Puts the edge a new edge's facts make, of the kind `kind`, last among the diagram's edges. */
 function putEdge(d: Diagram, e: NewEdge, kind: EdgeKind): Edge {
-  const edge: Edge = { id: e.id, from: e.from, to: e.to, kind };
+  const edge: Edge = { id: e.id, from: e.from, to: e.to, type: kind };
   d.edges.push(edge);
   if (e.label !== undefined) setLabel(d, e.id, { text: e.label });
   if (e.both) edge.both = true;
@@ -134,17 +134,16 @@ export function edgeType(s: State, e: Edge, raw: string, i: number): OpError[] {
   touch(s, e.id);
   const type = orNone(raw);
   if (type === undefined) {
-    delete e.type;
+    e.type = builtInType(s.d.types, e.type);
     return [];
   }
   const P = paintOf(s);
   const kind = edgeKindOf(P, type);
   if (kind !== undefined) {
     if (!hasHead(P, kind) && e.both === true) {
-      return [bothOnLink({ id: e.id, kind }, i, "type", type)];
+      return [bothOnLink({ id: e.id, type: kind }, i, "type", type)];
     }
-    delete e.type;
-    e.kind = kind;
+    e.type = kind;
     return [];
   }
   return setType(s, e, type, "edge", i);
@@ -253,8 +252,11 @@ function edgeLabel(s: State, e: Edge, label: string | undefined) {
 function edgeBoth(s: State, e: Edge, both: string | undefined, i: number): OpError[] {
   if (both === undefined) return [];
   if (both === "off") delete e.both;
-  else if (!hasHead(paintOf(s), e.kind)) return [bothOnLink(e, i, "id", e.id)];
-  else e.both = true;
+  else {
+    const type = builtInType(s.d.types, e.type);
+    if (!hasHead(paintOf(s), type)) return [bothOnLink({ id: e.id, type }, i, "id", e.id)];
+    e.both = true;
+  }
   touch(s, e.id);
   return [];
 }

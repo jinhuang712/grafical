@@ -52,11 +52,11 @@ const diagram: Diagram = {
   format: 1,
   title: "T",
   ...layered([
-    { id: "top", nodes: [{ id: "a", text: "a", kind: "service", size: "m" }] },
-    { id: "low", nodes: [{ id: "b", text: "b", kind: "service", size: "m" }] },
+    { id: "top", nodes: [{ id: "a", text: "a", type: "service", size: "m" }] },
+    { id: "low", nodes: [{ id: "b", text: "b", type: "service", size: "m" }] },
   ]),
   labels: labels({ top: "Top", low: "Low" }),
-  edges: [{ id: "a-b", from: "a", to: "b", kind: "call" }],
+  edges: [{ id: "a-b", from: "a", to: "b", type: "call" }],
 };
 
 describe('edges bent for no reason (specs/decisions, "Who chose is punished")', () => {

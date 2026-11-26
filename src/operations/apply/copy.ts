@@ -226,7 +226,6 @@ function putCopies(d: Diagram, g: Group, op: OpOf<"group.copy">, inner: Group[])
   setLabel(d, top.id, { text: op.label, sublabel: was?.sublabel });
   const title = titleOf(was);
   if (title !== undefined) setLabel(d, top.id, title);
-  if (g.kind !== undefined) top.kind = g.kind;
   if (g.type !== undefined) top.type = g.type;
 }
 

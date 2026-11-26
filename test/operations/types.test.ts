@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import { layout } from "../../src/layout/index.ts";
 import type { Diagram } from "../../src/objects/index.ts";
 import { writeGrafical } from "../../src/objects/io.ts";
+import { builtInType } from "../../src/objects/type.ts";
 import { readDiagram } from "../../src/pipeline/apply.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { PAINT } from "../../src/theme/themes.ts";
@@ -12,6 +13,10 @@ import { go, refused } from "../fixtures/apply.ts";
 import { row } from "../fixtures/build.ts";
 
 const m = await createMeasurer();
+
+/** The built-in type an object's type starts from, a group's default when it states none. */
+const builtIn = (d: Diagram, o: { type?: string } | undefined) =>
+  builtInType(d.types, o?.type ?? "group");
 
 // A node of the type db above a node it sends an event of the type ev to.
 const BASE = go(
@@ -33,7 +38,7 @@ describe("a type of one's own", () => {
     expect(toNode[0]).toMatchObject({ code: "unknown-type", field: "base", found: "store" });
     // A base of its own sort is fine.
     const d = go(BASE, { op: "type.set", ids: ["db"], base: "queue" });
-    expect(row(d, 0)[0]?.kind).toBe("queue");
+    expect(builtIn(d, row(d, 0)[0])).toBe("queue");
   });
 
   it("chooses a shape only for a node", () => {
@@ -46,8 +51,9 @@ describe("a type of one's own", () => {
     ).toHaveLength(1);
     // The node keeps the built-in type its own type starts from, whatever shape that type chooses.
     const d = go(BASE, { op: "type.set", ids: ["db"], shape: "pill" });
-    expect(row(d, 0)[0]?.kind).toBe("store");
-    expect(row(readDiagram(writeGrafical(d)) as Diagram, 0)[0]?.kind).toBe("store");
+    expect(builtIn(d, row(d, 0)[0])).toBe("store");
+    const again = readDiagram(writeGrafical(d)) as Diagram;
+    expect(builtIn(again, row(again, 0)[0])).toBe("store");
   });
 
   it("draws the shape it chooses in the paint and the dash of its base", () => {
@@ -102,12 +108,12 @@ describe('a group\'s type (specs/decisions, "A type sets a shape and a dash, and
   const sys = (d: Diagram) => d.groups?.find((g) => g.id === "sys");
 
   it("is group unless stated, and a group of the built-in type writes none", () => {
-    expect(sys(grouped)?.kind).toBeUndefined();
+    expect(sys(grouped)?.type).toBeUndefined();
     expect(writeGrafical(grouped)).not.toMatch(/<group> sys \{\n {2}type:/);
     const d = go(grouped, { op: "group.set", ids: ["sys"], type: "boundary" });
-    expect(sys(d)?.kind).toBe("boundary");
+    expect(sys(d)?.type).toBe("boundary");
     expect(writeGrafical(d)).toMatch(/<group> sys \{\n {2}type: @boundary\n/);
-    expect(sys(go(d, { op: "group.set", ids: ["sys"], type: "group" }))?.kind).toBeUndefined();
+    expect(sys(go(d, { op: "group.set", ids: ["sys"], type: "group" }))?.type).toBeUndefined();
   });
 
   it("reads back from the file as it was written", () => {
@@ -119,7 +125,8 @@ describe('a group\'s type (specs/decisions, "A type sets a shape and a dash, and
     const text = writeGrafical(d);
     const again = readDiagram(text);
     if (Array.isArray(again)) throw new Error(JSON.stringify(again));
-    expect(sys(again)).toMatchObject({ kind: "boundary", type: "zone" });
+    expect(sys(again)).toMatchObject({ type: "zone" });
+    expect(builtIn(again, sys(again))).toBe("boundary");
     expect(writeGrafical(again)).toBe(text);
   });
 
@@ -130,13 +137,12 @@ describe('a group\'s type (specs/decisions, "A type sets a shape and a dash, and
       { op: "group.set", ids: ["sys"], type: "zone" },
     );
     expect(sys(d)).toMatchObject({ type: "zone" });
-    expect(sys(d)?.kind).toBeUndefined();
+    expect(builtIn(d, sys(d))).toBe("group");
     // A change to the type reaches the group, and so does taking the type away.
     const dashed = go(d, { op: "type.set", ids: ["zone"], base: "boundary" });
-    expect(sys(dashed)?.kind).toBe("boundary");
+    expect(builtIn(dashed, sys(dashed))).toBe("boundary");
     const gone = go(dashed, { op: "type.remove", ids: ["zone"] });
-    expect(sys(gone)?.type).toBeUndefined();
-    expect(sys(gone)?.kind).toBe("boundary");
+    expect(sys(gone)?.type).toBe("boundary");
   });
 
   it("refuses a type of another sort, and names the group's", () => {
@@ -168,8 +174,7 @@ describe('a group\'s type (specs/decisions, "A type sets a shape and a dash, and
       { op: "group.set", ids: ["sys"], type: "zone" },
       { op: "group.set", ids: ["sys"], type: "-" },
     );
-    expect(sys(d)?.type).toBeUndefined();
-    expect(sys(d)?.kind).toBe("boundary");
+    expect(sys(d)?.type).toBe("boundary");
   });
 
   it("stays with a copy of the group", () => {
@@ -178,6 +183,6 @@ describe('a group\'s type (specs/decisions, "A type sets a shape and a dash, and
       { op: "group.set", ids: ["sys"], type: "boundary" },
       { op: "group.copy", id: "sys", into: "sys2", label: "System 2", suffix: "-2", after: "sys" },
     );
-    expect(d.groups?.find((g) => g.id === "sys2")?.kind).toBe("boundary");
+    expect(d.groups?.find((g) => g.id === "sys2")?.type).toBe("boundary");
   });
 });

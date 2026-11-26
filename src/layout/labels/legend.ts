@@ -4,7 +4,7 @@
 
 import type { Rect } from "../../core/geometry.ts";
 import type { Diagram } from "../../objects/diagram.ts";
-import { groupKind } from "../../objects/group.ts";
+import { groupType } from "../../objects/group.ts";
 import { labelsOf } from "../../objects/labels.ts";
 import { entryId, type LegendRun, weightKey, wordsOf } from "../../objects/legend.ts";
 import { MARK_SLOTS, type Mark, markName } from "../../objects/mark.ts";
@@ -185,9 +185,7 @@ export function legendEntries(facts: Diagram, P: Paint): LegendEntry[] {
   };
   const edgeTypes = d.edges.flatMap((e) => typesOf(d.types, e));
   const nodeTypes = everyNode(d).flatMap((n) => typesOf(d.types, n));
-  const groupTypes = (d.groups ?? []).flatMap((g) =>
-    typesOf(d.types, { type: g.type, kind: groupKind(g) }),
-  );
+  const groupTypes = (d.groups ?? []).flatMap((g) => typesOf(d.types, { type: groupType(g) }));
   return [
     ...typeEntries(f, edgeTypes, "lines", (id) => edgeTypeSample(f, id)),
     ...widthEntries(f),

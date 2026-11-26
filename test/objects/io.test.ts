@@ -110,7 +110,7 @@ describe("readDiagram and writeDiagram", () => {
       ),
     ) as Diagram;
     // No size: the engine sizes the node to its text (specs/decisions, "Nodes sized to their text").
-    expect(row(d, 0)[0]).toEqual({ id: "n", text: "N", kind: "service", layer: "a" });
+    expect(row(d, 0)[0]).toEqual({ id: "n", text: "N", type: "service", layer: "a" });
     const out = writeDiagram(d);
     expect(out).not.toContain("size");
     expect(out).not.toContain("emphasis");

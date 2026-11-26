@@ -5,7 +5,6 @@
 import type { Point, Rect } from "../core/geometry.ts";
 import type { EdgeKind } from "../objects/edge.ts";
 import type { Look } from "../objects/file/style-attributes.ts";
-import type { Group } from "../objects/group.ts";
 import type { Mark, MarkSlot } from "../objects/mark.ts";
 import type { NodeKind } from "../objects/node.ts";
 import type { TextPlace } from "../objects/text.ts";
@@ -56,7 +55,7 @@ export interface SceneGroup {
   /** What its styles set. */
   look?: Look;
   /** The kind that draws its frame (specs/decisions, "A type sets a shape and a dash, and one object cannot change them"). Absent: a solid frame. */
-  kind?: Group["kind"];
+  kind?: string;
   label: PlacedText;
   /** Ids of the member nodes, the nodes of its inner groups included. */
   members: string[];

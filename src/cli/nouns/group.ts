@@ -126,7 +126,7 @@ Example:
 function groupFacts(g: NonNullable<Diagram["groups"]>[number], label: Label | undefined): string {
   const sub = label?.sublabel === undefined ? "" : ` sub=${JSON.stringify(label.sublabel)}`;
   const where = g.in === undefined ? "" : ` in=${g.in}`;
-  const type = (g.type ?? g.kind) === undefined ? "" : ` type=${g.type ?? g.kind}`;
+  const type = g.type === undefined ? "" : ` type=${g.type}`;
   const t = titleOf(label);
   const title = t === undefined ? "" : ` title=${t.at},${t.side},${t.place}`;
   return `${sub}${type}${where}${title}`;

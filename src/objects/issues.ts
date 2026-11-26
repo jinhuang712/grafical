@@ -252,7 +252,7 @@ function choiceError(
   values: string[],
 ): OpError {
   const facts =
-    path[path.length - 1] === "kind"
+    path[path.length - 1] === "type"
       ? guessedKind(raw, path, at.found, values)
       : { allowed: values };
   return badValue(

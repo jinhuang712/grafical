@@ -145,7 +145,7 @@ function leftSlotError(
     index: i,
     field: "id",
     found: slot,
-    facts: { kind: n.type ?? n.kind, allowed: MARK_SLOTS.filter((x) => x !== "left") },
+    facts: { kind: n.type, allowed: MARK_SLOTS.filter((x) => x !== "left") },
   };
 }
 

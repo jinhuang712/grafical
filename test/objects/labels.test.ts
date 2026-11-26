@@ -16,16 +16,16 @@ function sample(): Diagram {
     format: 1,
     title: "T",
     ...layered([
-      { id: "top", nodes: [{ id: "a", text: "A", kind: "service" }] },
-      { id: "bot", nodes: [{ id: "b", text: "B", kind: "service" }] },
+      { id: "top", nodes: [{ id: "a", text: "A", type: "service" }] },
+      { id: "bot", nodes: [{ id: "b", text: "B", type: "service" }] },
     ]),
     groups: [{ id: "g" }, { id: "h" }],
     lanes: [{ id: "ops" }],
     columns: [{ id: "c1" }, { id: "c2" }],
     walls: [{ id: "w", between: ["a"], and: ["b"] }],
     edges: [
-      { id: "e", from: "a", to: "b", kind: "call" },
-      { id: "f", from: "b", to: "a", kind: "call" },
+      { id: "e", from: "a", to: "b", type: "call" },
+      { id: "f", from: "b", to: "a", type: "call" },
     ],
     labels: [
       { on: "top", text: "Top", at: 0.25 },

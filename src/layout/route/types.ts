@@ -1,4 +1,5 @@
 import type { Edge } from "../../objects/edge.ts";
+import type { TypeDef } from "../../objects/type.ts";
 import type { Paint } from "../../theme/paint.ts";
 import { PAINT } from "../../theme/themes.ts";
 import type { PNode } from "../place/across.ts";
@@ -36,8 +37,9 @@ export interface RouteExtra {
   closedAbove: Map<number, [number, number][]>;
   /** The x of each side of a column lane (specs/decisions, "Lanes run one way"): each runs through every gutter. */
   laneSides: number[];
-  /** The paint of the diagram's theme, which says which edges draw one line and may share a trunk. */
+  /** The paint of the diagram's theme and its own types, which say which edges draw one line and may share a trunk. */
   paint: Paint;
+  types: readonly TypeDef[] | undefined;
 }
 
 /** A group's border, as the router keeps edges out of it. */
@@ -63,6 +65,7 @@ export const NO_EXTRA: RouteExtra = {
   closedAbove: new Map(),
   laneSides: [],
   paint: PAINT,
+  types: undefined,
 };
 
 export type Side = "top" | "bottom" | "left" | "right";

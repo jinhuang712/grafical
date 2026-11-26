@@ -5,7 +5,7 @@
 import { z } from "zod";
 import { attribute, type Held, table } from "./file/attribute.ts";
 import { idSuffix, nodeId, text } from "./file/fields.ts";
-import type { Read } from "./file/read.ts";
+import { type Read, take } from "./file/read.ts";
 import { LIKE, ownTable, STYLE_MARKS } from "./file/style-attributes.ts";
 import { ID, many, one, PLACE, resettable, TEXT, words } from "./file/words.ts";
 import { block, opt, ref } from "./file/write.ts";
@@ -34,29 +34,25 @@ const GROUP_ATTRIBUTES = table(GROUP_FIELDS);
 /** A system drawn as one box around its member nodes, which may sit in several layers (specs/decisions, "Layers unseen, groups as systems"). */
 export interface Group extends Held<typeof GROUP_FIELDS> {
   id: string;
-  /** The kind that draws it. Absent: the default type, a solid frame. */
-  kind?: GroupKind;
-  /** The type it is, when an agent defined it. `kind` then holds the kind that draws it. */
+  /** The type it is: a built-in type or one of the diagram's own. Absent: the default type, a solid frame. */
   type?: string;
 }
 
-/** The built-in type that draws a group: its own, or the default when it states none. */
-export function groupKind(g: Pick<Group, "kind">): GroupKind {
-  return g.kind ?? DEFAULT_GROUP_KIND;
+/** A group's type: its own, or the default when it states none. */
+export function groupType(g: Pick<Group, "type">): string {
+  return g.type ?? DEFAULT_GROUP_KIND;
 }
 
 export const groupSchema = z.strictObject({
   id: nodeId,
-  kind: z.string().optional(),
-  type: nodeId.optional(),
+  type: z.string().optional(),
   ...GROUP_ATTRIBUTES.schema,
 });
 
 /** A group of a parsed file, as the model holds it. */
 export function buildGroup(g: z.output<typeof groupSchema>): Group {
   const group: Group = { id: g.id };
-  if (g.kind !== undefined && g.kind !== DEFAULT_GROUP_KIND) group.kind = g.kind;
-  if (g.type !== undefined) group.type = g.type;
+  if (g.type !== undefined && g.type !== DEFAULT_GROUP_KIND) group.type = g.type;
   GROUP_ATTRIBUTES.copy(g, group);
   return group;
 }
@@ -94,7 +90,7 @@ export const GROUP_ATTRS = ["type", ...GROUP_ATTRIBUTES.names];
 /** The group blocks of the file, in the diagram's order of groups. */
 export function writeGroups(groups: readonly Group[] | undefined): string[] {
   return (groups ?? []).map((g) =>
-    block("group", g.id, [["type", opt(g.type ?? g.kind)], ...GROUP_ATTRIBUTES.write(g)]),
+    block("group", g.id, [["type", opt(g.type)], ...GROUP_ATTRIBUTES.write(g)]),
   );
 }
 
@@ -102,7 +98,7 @@ export function writeGroups(groups: readonly Group[] | undefined): string[] {
 export function readGroups(r: Read): Record<string, unknown>[] {
   return r.of("group").map((b) => {
     const o: Record<string, unknown> = { id: b.id };
-    r.typed(b, o);
+    take(b, { type: "type" }, o);
     GROUP_ATTRIBUTES.take(b, o);
     return o;
   });

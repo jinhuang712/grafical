@@ -1,5 +1,6 @@
 import type { Point, Rect } from "../../core/geometry.ts";
 import { copyOwn } from "../../objects/file/style-attributes.ts";
+import { builtInType } from "../../objects/type.ts";
 import { type Looking, lookOf } from "../../theme/look.ts";
 import { edgeWidth } from "../../theme/paint.ts";
 import { segmentHits } from "../base/rects.ts";
@@ -166,7 +167,13 @@ function unmetSides(e: Edge, routed: Plan | undefined): NonNullable<SceneEdge["u
 function drawnEdge(c: Noded, e: Edge, points: Point[]): SceneEdge {
   // The scene names the edge's real ends.
   const real = c.factsById.get(e.id) ?? e;
-  const edge: SceneEdge = { id: e.id, from: real.from, to: real.to, kind: e.kind, points };
+  const edge: SceneEdge = {
+    id: e.id,
+    from: real.from,
+    to: real.to,
+    kind: builtInType(c.d.types, e.type),
+    points,
+  };
   const edgeLook = lookOf(c.d, real, c.facts.edges);
   if (edgeLook !== undefined) edge.look = edgeLook;
   const labelLook = labelLookOf(c, e);

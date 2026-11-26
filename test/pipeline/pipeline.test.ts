@@ -7,11 +7,11 @@ const tiny: Diagram = {
   format: 1,
   title: "Tiny",
   ...layered([
-    { id: "top", nodes: [{ id: "a", text: "A", kind: "service", size: "m" }] },
-    { id: "bottom", nodes: [{ id: "b", text: "B", kind: "store", size: "m" }] },
+    { id: "top", nodes: [{ id: "a", text: "A", type: "service", size: "m" }] },
+    { id: "bottom", nodes: [{ id: "b", text: "B", type: "store", size: "m" }] },
   ]),
   labels: labels({ top: "Top", bottom: "Bottom" }),
-  edges: [{ id: "a-b", from: "a", to: "b", kind: "call" }],
+  edges: [{ id: "a-b", from: "a", to: "b", type: "call" }],
 };
 
 describe("pipeline", () => {

@@ -22,7 +22,7 @@ import {
 const node = (id: string, extra: Partial<DiagramNode> = {}): DiagramNode => ({
   id,
   text: id.toUpperCase(),
-  kind: "service",
+  type: "service",
   ...extra,
 });
 
