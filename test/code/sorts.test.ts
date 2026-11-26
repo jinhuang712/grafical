@@ -41,6 +41,7 @@ const WHOLE: readonly string[] = [
   "io",
   "issues",
   "labels",
+  "marks",
   "meeting",
   "members",
   "order",
