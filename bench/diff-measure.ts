@@ -21,6 +21,7 @@ const { check } = await load("src/check/index.ts");
 const { countCrossings } = await load("src/check/measures.ts", "src/check/taste.ts");
 const { renderSvg } = await load("src/render/index.ts");
 const { createMeasurer } = await load("src/text/index.ts");
+const { generate } = await load("test/fuzz/gen.ts");
 const m = await createMeasurer();
 if (svgDir) mkdirSync(svgDir, { recursive: true });
 
@@ -61,7 +62,8 @@ const items: Item[] = JSON.parse(readFileSync(manifest, "utf8"));
 const result: Measure[] = [];
 for (const [i, item] of items.entries()) {
   try {
-    const d = item.file !== undefined ? pipeline.loadDiagram(item.file) : item.diagram;
+    const d =
+      item.file !== undefined ? pipeline.loadDiagram(item.file) : generate(item.seed, m).diagram;
     if (pipeline.isReport(d)) {
       result.push({ id: item.id, error: d.errors?.[0]?.code ?? "report" });
       continue;

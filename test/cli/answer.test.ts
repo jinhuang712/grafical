@@ -7,6 +7,7 @@ import { answerJson, answerText, changesOf, warningMoves } from "../../src/cli/a
 import { warningBlock } from "../../src/cli/problems.ts";
 import type { Warning } from "../../src/core/errors.ts";
 import type { Diagram } from "../../src/objects/index.ts";
+import { nodesIn } from "../../src/objects/places.ts";
 import type { Op } from "../../src/operations/ops.ts";
 import { applyOps } from "../../src/pipeline/apply.ts";
 import { catalogSyncGrouped } from "../fixtures/diagrams.ts";
@@ -34,7 +35,7 @@ describe("changes", () => {
   });
 
   it("names only the flags whose value changed", () => {
-    const relay = d.layers.flatMap((l) => l.nodes).find((n) => n.id === "relay");
+    const relay = d.layers.flatMap((l) => nodesIn(d, l)).find((n) => n.id === "relay");
     const op: Op = {
       op: "node.set",
       ids: ["relay"],
@@ -45,9 +46,9 @@ describe("changes", () => {
   });
 
   it("says a move is a change of place, for each node the command moves", () => {
-    const layer = d.layers.find((l) => l.nodes.length > 2);
+    const layer = d.layers.find((l) => nodesIn(d, l).length > 2);
     if (layer === undefined) throw new Error("a layer of three");
-    const [a, b] = layer.nodes.map((n) => n.id);
+    const [a, b] = nodesIn(d, layer).map((n) => n.id);
     const op: Op = { op: "node.move", ids: [b as string, a as string], first: true };
     expect(lines(d, op)).toEqual(
       [`CHANGED node=${a} fields=place`, `CHANGED node=${b} fields=place`].sort(),

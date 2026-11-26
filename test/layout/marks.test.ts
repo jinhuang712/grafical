@@ -8,20 +8,22 @@ import { MARK, MARK_STEP } from "../../src/layout/base/sizes.ts";
 import { layout } from "../../src/layout/index.ts";
 import type { Diagram } from "../../src/objects/diagram.ts";
 import type { DiagramNode } from "../../src/objects/node.ts";
+import { nodesIn, withLayers } from "../../src/objects/places.ts";
 import { kindsOf } from "../../src/pipeline/pipeline.ts";
 import { createMeasurer } from "../../src/text/index.ts";
+import { layered } from "../fixtures/build.ts";
 import { tiny } from "../fixtures/diagrams.ts";
 
 const m = await createMeasurer();
 
 function marked(id: string, marks: NonNullable<DiagramNode["marks"]>): Diagram {
-  return {
-    ...tiny,
-    layers: tiny.layers.map((l) => ({
-      ...l,
-      nodes: l.nodes.map((n) => (n.id === id ? { ...n, marks } : n)),
+  return withLayers(
+    tiny,
+    tiny.layers.map((l) => ({
+      layer: l,
+      nodes: nodesIn(tiny, l).map((n) => (n.id === id ? { ...n, marks } : n)),
     })),
-  };
+  );
 }
 
 describe("marks in the layout", () => {
@@ -193,7 +195,7 @@ describe("marks in the checker", () => {
     const d: Diagram = {
       grafical: 1,
       title: "R",
-      layers: [
+      ...layered([
         {
           id: "row",
           label: "Store",
@@ -207,7 +209,7 @@ describe("marks in the checker", () => {
             },
           ],
         },
-      ],
+      ]),
       edges: [],
     };
     expect(check(d, layout(d, m), m).filter((x) => x.code === "mark-covers")).toEqual([]);

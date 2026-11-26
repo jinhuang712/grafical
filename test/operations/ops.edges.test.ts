@@ -6,6 +6,7 @@ import { writeDiagram } from "../../src/objects/io.ts";
 import { parseOp } from "../../src/operations/ops.ts";
 import { applyOps } from "../../src/pipeline/apply.ts";
 import { fail, applied as ok } from "../fixtures/apply.ts";
+import { row } from "../fixtures/build.ts";
 import { base, empty } from "./ops.shared.ts";
 
 describe("edge --set and --remove", () => {
@@ -79,7 +80,7 @@ describe("operations applied together", () => {
       { op: "node.set", ids: ["x"], layer: "l", label: "X" },
       { op: "node.remove", ids: ["x"] },
     ]);
-    expect(r.diagram.layers[0]?.nodes).toEqual([]);
+    expect(row(r.diagram, 0)).toEqual([]);
   });
 });
 

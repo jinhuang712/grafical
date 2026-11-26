@@ -95,8 +95,12 @@ title: Rows
 lanes:
   - {id: l, label: Lane${labelAt === undefined ? "" : `, labelAt: ${labelAt}`}}
 layers:
-  - {id: a, label: Front, lane: l${labelAt === undefined ? "" : `, labelAt: ${labelAt}`}, look: band, nodes: [{id: x, label: X}, {id: y, label: Y}]}
-  - {id: b, label: Back, lane: l, look: band, nodes: [{id: z, label: Z}]}
+  - {id: a, label: Front, lane: l${labelAt === undefined ? "" : `, labelAt: ${labelAt}`}, look: band}
+  - {id: b, label: Back, lane: l, look: band}
+nodes:
+  - {id: x, label: X, layer: a}
+  - {id: y, label: Y, layer: a}
+  - {id: z, label: Z, layer: b}
 edges:
   - {id: x-z, from: x, to: z}
 `) as Diagram;

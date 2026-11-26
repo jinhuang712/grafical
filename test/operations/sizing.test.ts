@@ -9,6 +9,7 @@ import { applyOps, readDiagram } from "../../src/pipeline/apply.ts";
 import { BOX } from "../../src/shapes/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { ok } from "../fixtures/apply.ts";
+import { row } from "../fixtures/build.ts";
 
 const m = await createMeasurer();
 
@@ -52,10 +53,10 @@ describe('auto size (specs/decisions, "Nodes sized to their text")', () => {
 
   it("node.resize sets a size, and without one hands it back to the engine", () => {
     const d = ok(one(LONG), [{ op: "node.set", ids: ["a"], size: "s" }]);
-    expect(d.layers[0]?.nodes[0]?.size).toBe("s");
+    expect(row(d, 0)[0]?.size).toBe("s");
     expect(writeDiagram(d)).toContain("size: s");
     const back = ok(d, [{ op: "node.set", ids: ["a"], size: "-" }]);
-    expect(back.layers[0]?.nodes[0]?.size).toBeUndefined();
+    expect(row(back, 0)[0]?.size).toBeUndefined();
     expect(width(back)).toBe(BOX.l.w);
   });
 

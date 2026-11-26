@@ -13,6 +13,7 @@
 
 import type { Scene } from "../../src/layout/scene.ts";
 import type { Diagram } from "../../src/objects/diagram.ts";
+import { nodesIn } from "../../src/objects/places.ts";
 import { rectsOverlap } from "../geometry/checks.ts";
 
 export interface Framed {
@@ -47,8 +48,8 @@ interface Facts {
 function facts(d: Diagram): Map<string, Facts> {
   const out = new Map<string, Facts>();
   for (const l of d.layers) {
-    const order = l.nodes.map((n) => n.id);
-    for (const n of l.nodes) {
+    const order = nodesIn(d, l).map((n) => n.id);
+    for (const n of nodesIn(d, l)) {
       out.set(n.id, {
         layer: l.id,
         order,
@@ -69,7 +70,7 @@ function drawn(s: Scene, d: Diagram): string[] {
   const out: string[] = [];
   const rect = new Map(s.nodes.map((n) => [n.id, n]));
   for (const l of d.layers) {
-    const xs = l.nodes.map((n) => rect.get(n.id));
+    const xs = nodesIn(d, l).map((n) => rect.get(n.id));
     xs.forEach((n, i) => {
       if (n === undefined) return;
       if (n.layer !== l.id) out.push(`node ${n.id} drawn in row ${n.layer}, not ${l.id}`);

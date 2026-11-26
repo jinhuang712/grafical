@@ -6,8 +6,11 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import type { Diagram } from "../../src/objects/diagram.ts";
 import { writeDiagram } from "../../src/objects/io.ts";
+import type { Layer } from "../../src/objects/layer.ts";
+import { putNode } from "../../src/objects/places.ts";
 import { commandLine } from "../../src/pipeline/source.ts";
 import { runTyped, sandbox } from "../cli/sandbox.ts";
+import { layered, row } from "../fixtures/build.ts";
 
 const dir = sandbox("source");
 
@@ -25,7 +28,7 @@ const sources = (out: string) =>
 const shop: Diagram = {
   grafical: 1,
   title: "Shop",
-  layers: [
+  ...layered([
     { id: "row-a", label: "A", nodes: [{ id: "web", label: "web", kind: "service" }] },
     {
       id: "row-b",
@@ -35,7 +38,7 @@ const shop: Diagram = {
         { id: "db", label: "db", kind: "store" },
       ],
     },
-  ],
+  ]),
   edges: [],
 };
 
@@ -130,7 +133,7 @@ describe("source", () => {
 
   it("of what the file had before the command is already in the file", () => {
     const bad = structuredClone(shop);
-    const web = bad.layers[0]?.nodes[0];
+    const web = row(bad, 0)[0];
     if (web === undefined) throw new Error("web");
     web.label = LONG;
     const f = fresh("had.grafical", bad);
@@ -189,9 +192,10 @@ describe("source", () => {
   it("of an error already in the file is the file's", () => {
     // A node between two members of a group in one layer splits it, which only a write finds.
     const split = structuredClone(shop);
-    const [api, db] = split.layers[1]?.nodes ?? [];
+    const [api, db] = row(split, 1);
     if (api === undefined || db === undefined) throw new Error("row-b");
-    split.layers[1]?.nodes.push({ id: "cache", label: "cache", kind: "store", group: "g" });
+    const cache = { id: "cache", label: "cache", kind: "store", group: "g" };
+    putNode(split, cache, split.layers[1] as Layer, row(split, 1).length);
     api.group = "g";
     split.groups = [{ id: "g", label: "g" }];
     const f = fresh("split.grafical", split);

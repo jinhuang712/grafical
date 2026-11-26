@@ -12,6 +12,7 @@ import type { Op } from "../../src/operations/ops.ts";
 import { applyOps, readDiagram } from "../../src/pipeline/apply.ts";
 import { kindsOf } from "../../src/pipeline/pipeline.ts";
 import { createMeasurer } from "../../src/text/index.ts";
+import { row } from "../fixtures/build.ts";
 import { lanesColumns } from "../fixtures/diagrams.ts";
 import { generate } from "../fuzz/gen.ts";
 
@@ -172,7 +173,7 @@ describe('a label no gutter holds (specs/decisions, "A label moves no node and n
     if (blocked === undefined) throw new Error("no refusal");
     expect(defectBlock(blocked, kindsOf(d)).next).toContain("node --set");
     const wide = structuredClone(d);
-    const a = wide.layers[0]?.nodes[0];
+    const a = row(wide, 0)[0];
     if (a === undefined) throw new Error("a");
     a.size = "l";
     expect(check(wide, layout(wide, m), m)).toEqual([]);

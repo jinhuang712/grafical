@@ -6,6 +6,7 @@ import { writeDiagram } from "../../src/objects/io.ts";
 import { isReport } from "../../src/pipeline/pipeline.ts";
 import type { Origin } from "../../src/pipeline/source.ts";
 import { tryOp, write } from "../../src/pipeline/write.ts";
+import { row } from "../fixtures/build.ts";
 import { tiny } from "../fixtures/diagrams.ts";
 
 const here: Origin = { command: "grafical node label d.grafical api --label orders-svc" };
@@ -33,8 +34,8 @@ describe("a write carried to its end", () => {
   it("leaves a file it would not change untouched", async () => {
     const file = fileOf("unchanged.grafical");
     const was = statSync(file).mtimeMs;
-    const label = tiny.layers?.[0]?.nodes[0]?.label as string;
-    const id = tiny.layers?.[0]?.nodes[0]?.id as string;
+    const label = row(tiny, 0)[0]?.label as string;
+    const id = row(tiny, 0)[0]?.id as string;
     const w = await write(file, { op: "node.set", ids: [id], label }, here);
     expect(w).toEqual({ outcome: "UNCHANGED" });
     expect(statSync(file).mtimeMs).toBe(was);

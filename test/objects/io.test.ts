@@ -4,6 +4,7 @@ import type { Diagram } from "../../src/objects/index.ts";
 import { FORMAT_VERSION } from "../../src/objects/index.ts";
 import { writeDiagram } from "../../src/objects/io.ts";
 import { readDiagram, validateDiagram } from "../../src/pipeline/apply.ts";
+import { row } from "../fixtures/build.ts";
 
 const FILE = `<diagram> {
   format: 1
@@ -105,11 +106,11 @@ describe("readDiagram and writeDiagram", () => {
   it("leaves out defaults and applies them when reading", () => {
     const d = validateDiagram(
       parse(
-        "grafical: 1\ntitle: T\nlayers:\n  - id: a\n    label: A\n    nodes:\n      - id: n\n        label: N\n",
+        "grafical: 1\ntitle: T\nlayers:\n  - id: a\n    label: A\nnodes:\n  - id: n\n    label: N\n    layer: a\n",
       ),
     ) as Diagram;
     // No size: the engine sizes the node to its text (specs/decisions, "Nodes sized to their text").
-    expect(d.layers[0]?.nodes[0]).toEqual({ id: "n", label: "N", kind: "service" });
+    expect(row(d, 0)[0]).toEqual({ id: "n", label: "N", kind: "service", layer: "a" });
     const out = writeDiagram(d);
     expect(out).not.toContain("size");
     expect(out).not.toContain("emphasis");
@@ -118,7 +119,7 @@ describe("readDiagram and writeDiagram", () => {
 
   it("reads and writes a layer without a label", () => {
     const text =
-      "grafical: 1\ntitle: T\nlayers:\n  - id: a\n    look: band\n    nodes:\n      - id: n\n        label: N\n";
+      "grafical: 1\ntitle: T\nlayers:\n  - id: a\n    look: band\nnodes:\n  - id: n\n    label: N\n    layer: a\n";
     const d = validateDiagram(parse(text)) as Diagram;
     expect(d.layers[0]).not.toHaveProperty("label");
     const out = writeDiagram(d);
@@ -140,10 +141,10 @@ describe("readDiagram and writeDiagram", () => {
   it("quotes labels that YAML would misread", () => {
     const d = readDiagram(FILE) as Diagram;
     const tricky = structuredClone(d);
-    const first = tricky.layers[0]?.nodes[0];
+    const first = row(tricky, 0)[0];
     if (first) first.label = "yes";
     const again = readDiagram(writeDiagram(tricky)) as Diagram;
-    expect(again.layers[0]?.nodes[0]?.label).toBe("yes");
+    expect(row(again, 0)[0]?.label).toBe("yes");
   });
 
   it("writes an empty diagram", () => {

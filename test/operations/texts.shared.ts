@@ -1,4 +1,5 @@
 import type { Diagram } from "../../src/objects/index.ts";
+import { orderIn } from "../../src/objects/places.ts";
 import type { OpOf } from "../../src/operations/ops.ts";
 import { applied as ok } from "../fixtures/apply.ts";
 
@@ -22,4 +23,7 @@ export const utc: OpOf<"text.set"> = {
   layer: "top",
   after: "a",
 };
-export const order = (d: Diagram, layer = "top") => d.layers.find((l) => l.id === layer)?.order;
+export const order = (d: Diagram, layer = "top") => {
+  const l = d.layers.find((x) => x.id === layer);
+  return l === undefined ? undefined : orderIn(d, l);
+};

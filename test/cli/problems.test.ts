@@ -49,8 +49,13 @@ describe("problems", () => {
       return d;
     };
     const rows = `layers:
-  - {id: top, label: Top, nodes: [{id: web, label: Web}, {id: api, label: API}]}
-  - {id: low, label: Low, nodes: [{id: db, label: DB, align: web, lane: ops}, {id: cache, label: Cache, column: left}]}
+  - {id: top, label: Top}
+  - {id: low, label: Low}
+nodes:
+  - {id: web, label: Web, layer: top}
+  - {id: api, label: API, layer: top}
+  - {id: db, label: DB, align: web, lane: ops, layer: low}
+  - {id: cache, label: Cache, column: left, layer: low}
 edges: []
 `;
     const laned = read(`grafical: 1

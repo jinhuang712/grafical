@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import type { Diagram } from "../../src/objects/index.ts";
+import { nodesIn } from "../../src/objects/places.ts";
 import type { Op } from "../../src/operations/ops.ts";
 import { applyOps } from "../../src/pipeline/apply.ts";
+import { row } from "../fixtures/build.ts";
 
 const empty: Diagram = { grafical: 1, title: "T", layers: [], edges: [] };
 
@@ -17,7 +19,7 @@ describe('order (specs/decisions, "The agent states every order")', () => {
       { op: "node.set", ids: ["a"], layer: "top", label: "A" },
     ]);
     if ("errors" in r) throw new Error(JSON.stringify(r.errors));
-    expect(r.diagram.layers[0]?.nodes.map((n) => n.id)).toEqual(["a"]);
+    expect(row(r.diagram, 0).map((n) => n.id)).toEqual(["a"]);
   });
 
   it("refuses a node added to a layer with nodes and no place, naming what is there", () => {
@@ -48,7 +50,7 @@ describe('order (specs/decisions, "The agent states every order")', () => {
       { op: "edge.set", ids: ["a-c"], from: "a", to: "c" },
     ]);
     if ("errors" in r) throw new Error(JSON.stringify(r.errors));
-    expect(r.diagram.layers[0]?.nodes.map((n) => n.id)).toEqual(["b", "a"]);
+    expect(row(r.diagram, 0).map((n) => n.id)).toEqual(["b", "a"]);
   });
 
   it("refuses a move into a layer with nodes and no place, and takes one into an empty layer", () => {
@@ -66,6 +68,9 @@ describe('order (specs/decisions, "The agent states every order")', () => {
       { op: "node.move", ids: ["b"], layer: "bot" },
     ]);
     if ("errors" in moved) throw new Error(JSON.stringify(moved.errors));
-    expect(moved.diagram.layers.map((l) => l.nodes.map((n) => n.id))).toEqual([["a", "c"], ["b"]]);
+    expect(moved.diagram.layers.map((l) => nodesIn(moved.diagram, l).map((n) => n.id))).toEqual([
+      ["a", "c"],
+      ["b"],
+    ]);
   });
 });

@@ -56,7 +56,7 @@ function getPath(raw: unknown, path: readonly PropertyKey[]): unknown {
 }
 
 /** `layers[0].nodes[1].kind`. */
-function fieldName(path: readonly PropertyKey[]): string {
+export function fieldName(path: readonly PropertyKey[]): string {
   let out = "";
   for (const key of path) {
     if (typeof key === "number") out += `[${key}]`;
@@ -76,11 +76,11 @@ interface Naming {
   key: (path: readonly PropertyKey[], key: string) => string;
 }
 
-/** A diagram's fields are named by their whole path: `layers[0].nodes[1].kind`. */
-const BY_PATH: Naming = {
-  field: fieldName,
-  key: (path, key) => fieldName([...path, key]),
-};
+/** A diagram's fields are named by their whole path, as `name` gives it: `layers[0].nodes[1].kind`. */
+const byPath = (name: (path: readonly PropertyKey[]) => string): Naming => ({
+  field: name,
+  key: (path, key) => name([...path, key]),
+});
 
 /** An operation's fields are named by the last step of their path alone, as its flags are. */
 const BY_LEAF: Naming = {
@@ -88,9 +88,16 @@ const BY_LEAF: Naming = {
   key: (_path, key) => key,
 };
 
-/** The errors of a diagram's issues: `raw` is the whole input the schema was run on, `index` the operation index. */
-export const issuesToErrors = (issues: readonly z.core.$ZodIssue[], raw: unknown, index: number) =>
-  issues.flatMap((issue) => issueErrors(issue, raw, index, BY_PATH));
+/**
+ * The errors of a diagram's issues: `raw` is the whole input the schema was run on, `index` the operation index and
+ * `name` the name of a place in it.
+ */
+export const issuesToErrors = (
+  issues: readonly z.core.$ZodIssue[],
+  raw: unknown,
+  index: number,
+  name: (path: readonly PropertyKey[]) => string = fieldName,
+) => issues.flatMap((issue) => issueErrors(issue, raw, index, byPath(name)));
 
 /** The errors of an operation's issues, each named by its field alone. */
 export const opIssuesToErrors = (
@@ -188,8 +195,9 @@ export function badFileChoice(
   path: readonly PropertyKey[],
   values: string[],
   index: number,
+  name: (path: readonly PropertyKey[]) => string = fieldName,
 ): OpError {
-  const field = BY_PATH.field(path);
+  const field = name(path);
   const at: IssueAt = {
     index,
     base: field === undefined || field === "" ? {} : { field },

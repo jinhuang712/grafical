@@ -5,6 +5,7 @@ import { check } from "../../src/check/index.ts";
 import { defectBlock } from "../../src/cli/problems.ts";
 import type { Defect } from "../../src/core/errors.ts";
 import type { PlacedText, Scene, SceneEdge, SceneGroup } from "../../src/layout/scene.ts";
+import { nodesIn } from "../../src/objects/places.ts";
 import { kindsOf } from "../../src/pipeline/pipeline.ts";
 import type { Measurer } from "../../src/text/types.ts";
 import { codes, diagramOf, edge, m, node, run, scene, text } from "./check.shared.ts";
@@ -32,7 +33,7 @@ describe("missing-glyph", () => {
     const layer = d.layers[0];
     if (!layer) throw new Error("no layer");
     layer.label = "☃";
-    const a = layer.nodes[0];
+    const a = nodesIn(d, layer)[0];
     if (!a) throw new Error("no node");
     a.label = "☃ a";
     a.sublabel = "☃";

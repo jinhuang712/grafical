@@ -6,11 +6,13 @@ import type { OpError } from "../../src/core/errors.ts";
 import { layout } from "../../src/layout/index.ts";
 import type { Diagram } from "../../src/objects/index.ts";
 import { writeDiagram } from "../../src/objects/io.ts";
+import { everyNode } from "../../src/objects/places.ts";
 import { diffDiagrams } from "../../src/operations/diff/index.ts";
 import { type Op, parseOp } from "../../src/operations/ops.ts";
 import { applyOps } from "../../src/pipeline/apply.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { fail } from "../fixtures/apply.ts";
+import { row } from "../fixtures/build.ts";
 
 const m = await createMeasurer();
 
@@ -20,10 +22,8 @@ function run(d: Diagram | null, ops: Op[]) {
   return r;
 }
 const ok = (d: Diagram | null, ops: Op[]) => run(d, ops).diagram;
-const order = (d: Diagram, layer: string) =>
-  d.layers.find((l) => l.id === layer)?.nodes.map((n) => n.id);
-const node = (d: Diagram, id: string) =>
-  [...d.layers.flatMap((l) => l.nodes), ...(d.nodes ?? [])].find((n) => n.id === id);
+const order = (d: Diagram, layer: string) => row(d, layer).map((n) => n.id);
+const node = (d: Diagram, id: string) => everyNode(d).find((n) => n.id === id);
 const edgeList = (d: Diagram) => d.edges.map((e) => `${e.id} ${e.from}>${e.to} ${e.kind}`);
 
 // A region with one zone: a web server in the zone, and a worker and its store in a subnet inside it.
@@ -85,6 +85,7 @@ describe("group copy", () => {
       id: "web-b",
       label: "Web",
       kind: "service",
+      layer: "row-app",
       group: "zone-b",
     });
     // An alignment inside the group points to the copy.

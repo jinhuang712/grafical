@@ -4,6 +4,7 @@
 // would drop it, so every diagram that comes out is valid.
 
 import type { Diagram } from "../../src/objects/diagram.ts";
+import { nodesIn } from "../../src/objects/places.ts";
 import type { Op, OpOf } from "../../src/operations/ops.ts";
 import { applyOps } from "../../src/pipeline/apply.ts";
 import { SIZE_STEPS } from "../../src/shapes/sizes.ts";
@@ -232,7 +233,7 @@ function changeAfterwards(b: Build): void {
   const changes = b.int(0, 4);
   for (let i = 0; i < changes; i++) {
     const kind = b.r();
-    const live = b.d.layers.flatMap((l) => l.nodes.map((n) => n.id));
+    const live = b.d.layers.flatMap((l) => nodesIn(b.d, l).map((n) => n.id));
     if (kind < 0.4 && live.length > 0) {
       const op: Op = { op: "node.move", ids: [b.pick(live)], layer: b.pick(order) };
       if (b.chance(0.5)) op.first = true;

@@ -6,6 +6,7 @@ import type { Diagram } from "../../src/objects/diagram.ts";
 import type { Edge } from "../../src/objects/edge.ts";
 import type { LayerLook } from "../../src/objects/layer.ts";
 import type { DiagramNode } from "../../src/objects/node.ts";
+import { nodesIn, withLayers as withRows } from "../../src/objects/places.ts";
 import type { Named } from "./stability.ts";
 
 export interface Applied {
@@ -17,7 +18,10 @@ function withLayers(
   d: Diagram,
   f: (nodes: DiagramNode[], layerId: string) => DiagramNode[],
 ): Diagram {
-  return { ...d, layers: d.layers.map((l) => ({ ...l, nodes: f(l.nodes, l.id) })) };
+  return withRows(
+    d,
+    d.layers.map((l) => ({ layer: l, nodes: f([...nodesIn(d, l)], l.id) })),
+  );
 }
 
 function placeLast(d: Diagram, layerId: string, node: DiagramNode): Diagram {
@@ -31,7 +35,11 @@ export function addNode(d: Diagram, layerId: string, node: DiagramNode): Applied
 /** Removes the node and its edges, and drops alignments to it, as the model does. */
 export function removeNode(d: Diagram, id: string): Applied {
   const gone = d.edges.filter((e) => e.from === id || e.to === id).map((e) => e.id);
-  const unaligned = d.layers.flatMap((l) => l.nodes.filter((n) => n.align === id).map((n) => n.id));
+  const unaligned = d.layers.flatMap((l) =>
+    nodesIn(d, l)
+      .filter((n) => n.align === id)
+      .map((n) => n.id),
+  );
   return {
     diagram: {
       ...withLayers(d, (nodes) =>
@@ -57,7 +65,7 @@ export function renameNode(d: Diagram, id: string, label: string): Applied {
 }
 
 export function moveNode(d: Diagram, id: string, layerId: string): Applied {
-  const node = d.layers.flatMap((l) => l.nodes).find((n) => n.id === id);
+  const node = d.layers.flatMap((l) => nodesIn(d, l)).find((n) => n.id === id);
   if (node === undefined) throw new Error(`no node ${id}`);
   const without = withLayers(d, (nodes) => nodes.filter((n) => n.id !== id));
   return { diagram: placeLast(without, layerId, node), named: { nodes: [id], edges: [] } };
@@ -92,7 +100,7 @@ export function numberEdge(d: Diagram, id: string, n: number): Applied {
 
 /** Plausible and implausible single edges from a fixed seed, with unique ids. */
 export function randomEdges(d: Diagram, count: number, seed: number): Edge[] {
-  const ids = d.layers.flatMap((l) => l.nodes.map((n) => n.id));
+  const ids = d.layers.flatMap((l) => nodesIn(d, l).map((n) => n.id));
   const taken = new Set(d.edges.map((e) => e.id));
   const kinds = ["call", "async", "data"] as const;
   let s = seed;

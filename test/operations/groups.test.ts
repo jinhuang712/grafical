@@ -4,10 +4,12 @@ import type { OpError } from "../../src/core/errors.ts";
 import { layout } from "../../src/layout/index.ts";
 import type { Diagram } from "../../src/objects/index.ts";
 import { writeDiagram } from "../../src/objects/io.ts";
+import { nodesIn } from "../../src/objects/places.ts";
 import { type Op, parseOp } from "../../src/operations/ops.ts";
 import { readDiagram, validateDiagram } from "../../src/pipeline/apply.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { fail, applied as ok } from "../fixtures/apply.ts";
+import { row } from "../fixtures/build.ts";
 import { nested } from "../fixtures/diagrams.ts";
 
 const empty: Diagram = { grafical: 1, title: "T", layers: [], edges: [] };
@@ -22,7 +24,7 @@ const base: Diagram = ok(empty, [
 ]).diagram;
 
 const groupOf = (d: Diagram, id: string) =>
-  d.layers.flatMap((l) => l.nodes).find((n) => n.id === id)?.group;
+  d.layers.flatMap((l) => nodesIn(d, l)).find((n) => n.id === id)?.group;
 
 describe("file format", () => {
   it("round-trips subtitle, note, groups and node group in a fixed key order", () => {
@@ -53,7 +55,7 @@ describe("file format", () => {
 
   it("rejects a file whose node names a missing group", () => {
     const bad = structuredClone(base);
-    const first = bad.layers[0]?.nodes[0];
+    const first = row(bad, 0)[0];
     if (first) first.group = "nope";
     const r = readDiagram(writeDiagram(bad)) as OpError[];
     expect(r[0]?.code).toBe("unknown-group");
@@ -295,7 +297,7 @@ describe("group operations", () => {
 describe('groups inside groups (specs/decisions, "Every layered diagram type")', () => {
   const parentOf = (d: Diagram, id: string) => d.groups?.find((g) => g.id === id)?.in;
   const groupOfNode = (d: Diagram, id: string) =>
-    d.layers.flatMap((l) => l.nodes).find((n) => n.id === id)?.group;
+    d.layers.flatMap((l) => nodesIn(d, l)).find((n) => n.id === id)?.group;
 
   it("adds a group inside another, and refuses a fourth level or a missing parent", () => {
     const d = ok(nested, [

@@ -3,6 +3,7 @@
 
 import { layout, routeStats } from "../../src/layout/index.ts";
 import type { Diagram } from "../../src/objects/diagram.ts";
+import { nodesIn, withLayers } from "../../src/objects/places.ts";
 import { createStubMeasurer } from "../../src/text/stub.ts";
 import { catalogSync } from "../fixtures/diagrams.ts";
 import { defects, mechanical } from "../geometry/checks.ts";
@@ -27,17 +28,17 @@ const spikeOrders: Record<string, string[]> = {
   ],
 };
 
-export const spikeOrder: Diagram = {
-  ...catalogSync,
-  layers: catalogSync.layers.map((l) => ({
-    ...l,
+export const spikeOrder: Diagram = withLayers(
+  catalogSync,
+  catalogSync.layers.map((l) => ({
+    layer: l,
     nodes: (spikeOrders[l.id] ?? []).map((id) => {
-      const n = l.nodes.find((x) => x.id === id);
+      const n = nodesIn(catalogSync, l).find((x) => x.id === id);
       if (n === undefined) throw new Error(id);
       return n;
     }),
   })),
-};
+);
 
 if (import.meta.main) {
   const s = layout(spikeOrder, createStubMeasurer());

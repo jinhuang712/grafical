@@ -4,13 +4,13 @@ import { describe, expect, it } from "vitest";
 import { showDiagram } from "../../src/cli/show.ts";
 import type { Diagram } from "../../src/objects/index.ts";
 import { writeDiagram } from "../../src/objects/io.ts";
+import { nodesIn } from "../../src/objects/places.ts";
 import { diffDiagrams } from "../../src/operations/diff/index.ts";
 import { readDiagram } from "../../src/pipeline/apply.ts";
 import { fail, applied as ok } from "../fixtures/apply.ts";
-import { e, n, twoRows } from "../fixtures/build.ts";
+import { e, n, row, twoRows } from "../fixtures/build.ts";
 
-const layerOf = (d: Diagram, id: string) =>
-  d.layers.find((l) => l.id === id)?.nodes.map((x) => x.id);
+const layerOf = (d: Diagram, id: string) => row(d, id).map((x) => x.id);
 
 /** Two layers: web, api and a worker on top; a cache, the db and a queue below. */
 const base: Diagram = twoRows(
@@ -88,10 +88,12 @@ describe('columns (specs/decisions, "Columns beside layers")', () => {
       { op: "node.set", ids: ["worker", "queue"], column: "jobs" },
     ]).diagram;
     const left = ok(d, [{ op: "node.set", ids: ["queue"], column: "-" }]).diagram;
-    expect(left.layers[1]?.nodes.find((x) => x.id === "queue")?.column).toBeUndefined();
+    expect(row(left, 1).find((x) => x.id === "queue")?.column).toBeUndefined();
     const gone = ok(d, [{ op: "column.remove", ids: ["jobs"] }]).diagram;
     expect(gone.columns).toBeUndefined();
-    expect(gone.layers.flatMap((l) => l.nodes).some((x) => x.column !== undefined)).toBe(false);
+    expect(gone.layers.flatMap((l) => nodesIn(gone, l)).some((x) => x.column !== undefined)).toBe(
+      false,
+    );
     expect(layerOf(gone, "top")).toEqual(layerOf(d, "top"));
   });
 

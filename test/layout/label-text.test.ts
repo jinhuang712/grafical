@@ -8,6 +8,7 @@ import { writeGrafical } from "../../src/objects/io.ts";
 import { type Op, parseOp } from "../../src/operations/ops.ts";
 import { applyOps, readDiagram } from "../../src/pipeline/apply.ts";
 import { createMeasurer } from "../../src/text/index.ts";
+import { row } from "../fixtures/build.ts";
 
 const m = await createMeasurer();
 
@@ -152,7 +153,7 @@ describe("label --set --align", () => {
     const back = readDiagram(writeGrafical(d));
     if (Array.isArray(back)) throw new Error(JSON.stringify(back));
     expect(back.edges[0]?.labelAlign).toBe("right");
-    expect(back.layers[1]?.nodes[0]?.labelAlign).toBe("left");
+    expect(row(back, 1)[0]?.labelAlign).toBe("left");
   });
 });
 

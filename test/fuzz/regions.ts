@@ -7,6 +7,7 @@ import type { Diagram } from "../../src/objects/diagram.ts";
 import type { Edge } from "../../src/objects/edge.ts";
 import { MAX_GROUP_DEPTH } from "../../src/objects/group.ts";
 import { orderByLanes } from "../../src/objects/order.ts";
+import { nodesIn } from "../../src/objects/places.ts";
 import type { Wall } from "../../src/objects/wall.ts";
 import { checkEnds } from "../../src/operations/checks/ends.ts";
 import { checkLanes } from "../../src/operations/checks/lanes.ts";
@@ -16,6 +17,7 @@ import { LOADED } from "../../src/pipeline/apply.ts";
 import type { Measurer } from "../../src/text/types.ts";
 import { edgeTypes } from "../../src/theme/paint.ts";
 import { PAINT } from "../../src/theme/themes.ts";
+import { keepPlaces } from "../fixtures/build.ts";
 import { draws, type Text } from "./random.ts";
 
 /**
@@ -30,8 +32,9 @@ export function addWalls(d: Diagram, r: () => number, text: Text, m: Measurer): 
   const count = int(1, 2);
   for (let k = 0; k < count; k++) {
     const g = int(0, d.layers.length - 2);
-    const above = d.layers[g]?.nodes ?? [];
-    const below = d.layers.slice(g + 1).flatMap((l) => l.nodes);
+    const layer = d.layers[g];
+    const above = layer === undefined ? [] : nodesIn(d, layer);
+    const below = d.layers.slice(g + 1).flatMap((l) => nodesIn(d, l));
     if (above.length === 0 || below.length === 0) continue;
     const some = (ns: typeof above) => {
       const start = int(0, ns.length - 1);
@@ -62,13 +65,14 @@ export function addSideWalls(d: Diagram, r: () => number, text: Text, m: Measure
   if (r() < 0.7 || d.layers.length === 0) return;
   const top = int(0, d.layers.length - 1);
   const span = d.layers.slice(top, top + int(1, 2));
-  if (span.some((l) => l.nodes.length < 2)) return;
+  if (span.some((l) => nodesIn(d, l).length < 2)) return;
   const between: string[] = [];
   const and: string[] = [];
   for (const l of span) {
-    const cut = int(1, l.nodes.length - 1);
-    between.push(l.nodes[cut - 1]?.id ?? "");
-    and.push(l.nodes[cut]?.id ?? "");
+    const nodes = nodesIn(d, l);
+    const cut = int(1, nodes.length - 1);
+    between.push(nodes[cut - 1]?.id ?? "");
+    and.push(nodes[cut]?.id ?? "");
   }
   const wall: Wall = { id: "side-wall", between, and, allow: [...between, ...and] };
   if (r() < 0.6) wall.label = text(3, 18);
@@ -88,10 +92,11 @@ export function addSideWalls(d: Diagram, r: () => number, text: Text, m: Measure
 /** The id of a free node beside the block of group `inner`, in the first layer that has one. */
 function freeNodeBeside(d: Diagram, inner: string): string | undefined {
   for (const l of d.layers) {
-    const at = l.nodes.flatMap((n, k) => (n.group === inner ? [k] : []));
+    const nodes = nodesIn(d, l);
+    const at = nodes.flatMap((n, k) => (n.group === inner ? [k] : []));
     if (at.length === 0) continue;
-    const left = l.nodes[(at[0] as number) - 1];
-    const right = l.nodes[(at[at.length - 1] as number) + 1];
+    const left = nodes[(at[0] as number) - 1];
+    const right = nodes[(at[at.length - 1] as number) + 1];
     const beside = [left, right].find((n) => n !== undefined && n.group === undefined)?.id;
     if (beside !== undefined) return beside;
   }
@@ -99,17 +104,21 @@ function freeNodeBeside(d: Diagram, inner: string): string | undefined {
 }
 
 /** The diagram with group `inner` wrapped in the new group `id`, which takes the node `beside` as well. */
-function wrapped(d: Diagram, inner: string, id: string, beside: string | undefined, label: string) {
+function wrapped(
+  d: Diagram,
+  inner: string,
+  id: string,
+  beside: string | undefined,
+  label: string,
+): Diagram {
+  const nodes = d.nodes?.map((n) => (n.id === beside ? { ...n, group: id } : n));
   return {
     ...d,
     groups: [
       ...(d.groups ?? []).map((x) => (x.id === inner ? { ...x, in: id } : x)),
       { id, label },
     ],
-    layers: d.layers.map((l) => ({
-      ...l,
-      nodes: l.nodes.map((n) => (n.id === beside ? { ...n, group: id } : n)),
-    })),
+    ...(nodes === undefined ? {} : { nodes }),
   };
 }
 
@@ -135,7 +144,7 @@ export function addNesting(d: Diagram, r: () => number, text: Text): void {
       )
         break;
       d.groups = trial.groups ?? [];
-      d.layers = trial.layers;
+      keepPlaces(d, trial);
       inner = id;
     }
   }
@@ -149,7 +158,7 @@ export function addContainerEdges(d: Diagram, r: () => number, text: Text): void
   const { int } = draws(r);
   const count = r() < 0.5 ? 0 : int(1, 3);
   const containers = [...(d.groups ?? []).map((g) => g.id), ...d.layers.map((l) => l.id)];
-  const nodes = d.layers.flatMap((l) => l.nodes.map((n) => n.id));
+  const nodes = d.layers.flatMap((l) => nodesIn(d, l).map((n) => n.id));
   for (let i = 0; i < count; i++) {
     if (containers.length === 0 || nodes.length === 0) break;
     const c = containers[int(0, containers.length - 1)] as string;
@@ -190,7 +199,7 @@ function laneLayers(trial: Diagram, r: () => number, text: Text): LaneSpec[] {
   }
   // A group across two lanes takes the lane of its first layer for all its layers.
   for (const g of trial.groups ?? []) {
-    const held = trial.layers.filter((l) => l.nodes.some((n) => n.group === g.id));
+    const held = trial.layers.filter((l) => nodesIn(trial, l).some((n) => n.group === g.id));
     const lane = held[0]?.lane;
     for (const l of held) {
       if (lane === undefined) delete l.lane;
@@ -207,12 +216,12 @@ function laneColumns(trial: Diagram, r: () => number, text: Text): LaneSpec[] {
   const count = int(2, 4);
   for (let i = 0; i < count; i++) lanes.push({ id: `lane${i}`, label: text(3, 14) });
   for (const l of trial.layers) {
-    for (const n of l.nodes) {
+    for (const n of nodesIn(trial, l)) {
       if (r() < 0.15) continue;
       n.lane = lanes[int(0, count - 1)]?.id as string;
     }
   }
-  const nodes = trial.layers.flatMap((l) => l.nodes);
+  const nodes = trial.layers.flatMap((l) => nodesIn(trial, l));
   for (const g of trial.groups ?? []) {
     const members = nodes.filter((n) => n.group === g.id);
     const lane = members[0]?.lane;
@@ -228,7 +237,7 @@ function laneColumns(trial: Diagram, r: () => number, text: Text): LaneSpec[] {
 function addLaneEdges(d: Diagram, lanes: LaneSpec[], r: () => number, text: Text): void {
   const { int } = draws(r);
   const ends = [
-    ...d.layers.flatMap((l) => l.nodes.map((n) => n.id)),
+    ...d.layers.flatMap((l) => nodesIn(d, l).map((n) => n.id)),
     ...(d.groups ?? []).map((g) => g.id),
     ...d.layers.map((l) => l.id),
   ];
@@ -261,7 +270,8 @@ export function addLanes(d: Diagram, r: () => number, text: Text): void {
   trial.lanes = lanes;
   orderByLanes(trial);
   for (const p of validateAlignments(trial)) {
-    for (const l of trial.layers) for (const n of l.nodes) if (n.id === p.node) delete n.align;
+    for (const l of trial.layers)
+      for (const n of nodesIn(trial, l)) if (n.id === p.node) delete n.align;
   }
   if (
     checkLanes(trial, 0).length > 0 ||
@@ -271,7 +281,7 @@ export function addLanes(d: Diagram, r: () => number, text: Text): void {
   ) {
     return;
   }
-  d.layers = trial.layers;
+  keepPlaces(d, trial);
   d.lanes = lanes;
   addLaneEdges(d, lanes, r, text);
 }
@@ -294,8 +304,9 @@ export function addGroups(d: Diagram, r: () => number, text: Text): void {
     const chosen: string[] = [];
     let ok = true;
     for (let li = top; li <= bottom && ok; li++) {
-      const free = (d.layers[li]?.nodes ?? []).map((n) => n.group === undefined);
-      const nodes = d.layers[li]?.nodes ?? [];
+      const layer = d.layers[li];
+      const nodes = layer === undefined ? [] : nodesIn(d, layer);
+      const free = nodes.map((n) => n.group === undefined);
       if (nodes.length === 0) {
         ok = false;
         break;
@@ -311,17 +322,15 @@ export function addGroups(d: Diagram, r: () => number, text: Text): void {
       }
     }
     if (!ok || chosen.length === 0) continue;
+    const nodes = d.nodes?.map((n) => (chosen.includes(n.id) ? { ...n, group: id } : n));
     const trial: Diagram = {
       ...d,
       groups: [...groups, { id, label: text(3, 14) }],
-      layers: d.layers.map((l) => ({
-        ...l,
-        nodes: l.nodes.map((n) => (chosen.includes(n.id) ? { ...n, group: id } : n)),
-      })),
+      ...(nodes === undefined ? {} : { nodes }),
     };
     if (validateGroups(trial).length > 0 || validateAlignments(trial).length > 0) continue;
     groups.push({ id, label: trial.groups?.[groups.length]?.label ?? id });
-    d.layers = trial.layers;
+    keepPlaces(d, trial);
   }
   if (groups.length > 0) d.groups = groups;
 }

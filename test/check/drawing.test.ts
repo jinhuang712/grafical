@@ -8,7 +8,7 @@ import type { Diagram } from "../../src/objects/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { defaultNodePaint } from "../../src/theme/paint.ts";
 import { PAINT } from "../../src/theme/themes.ts";
-import { e, n } from "../fixtures/build.ts";
+import { e, layered, n } from "../fixtures/build.ts";
 
 const m = await createMeasurer();
 
@@ -27,7 +27,7 @@ const placed = (id: string, layer: string, x: number, y: number) => ({
 const crossed: Diagram = {
   grafical: 1,
   title: "Crossed",
-  layers: [
+  ...layered([
     {
       id: "top",
       label: "Top",
@@ -38,7 +38,7 @@ const crossed: Diagram = {
       label: "Bottom",
       nodes: [n("b1", "B one", "service", "m"), n("b2", "B two", "service", "m")],
     },
-  ],
+  ]),
   edges: [e("a1", "b2", "call"), e("a2", "b1", "call")],
 };
 
@@ -46,7 +46,7 @@ const crossed: Diagram = {
 const skipping: Diagram = {
   grafical: 1,
   title: "Skipping",
-  layers: [
+  ...layered([
     { id: "top", label: "Top", nodes: [n("a", "A", "service", "m")] },
     {
       id: "mid",
@@ -54,7 +54,7 @@ const skipping: Diagram = {
       nodes: [n("m1", "M one", "service", "m"), n("m2", "M two", "service", "m")],
     },
     { id: "low", label: "Low", nodes: [n("z", "Z", "store", "m")] },
-  ],
+  ]),
   edges: [e("a", "m1", "call"), e("a", "m2", "call"), e("m1", "z", "call"), e("a", "z", "call")],
 };
 
@@ -151,14 +151,14 @@ describe('the drawing as facts (specs/decisions, "Records over prose")', () => {
     const fan = (label?: string): Diagram => ({
       grafical: 1,
       title: "Fan",
-      layers: [
+      ...layered([
         { id: "top", label: "Top", nodes: [n("a", "A", "service", "m")] },
         {
           id: "low",
           label: "Low",
           nodes: ["b1", "b2", "b3"].map((id) => n(id, id.toUpperCase(), "service", "m")),
         },
-      ],
+      ]),
       edges: [e("a", "b1", "call"), e("a", "b2", "call"), e("a", "b3", "call", label)],
     });
     const bundles = (d: Diagram) =>

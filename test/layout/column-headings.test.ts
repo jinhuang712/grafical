@@ -13,7 +13,7 @@ import { applyOps, readDiagram } from "../../src/pipeline/apply.ts";
 import { renderSvg } from "../../src/render/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { fail, ok } from "../fixtures/apply.ts";
-import { e, n } from "../fixtures/build.ts";
+import { e, layered, n } from "../fixtures/build.ts";
 
 const m = await createMeasurer();
 
@@ -21,10 +21,10 @@ const m = await createMeasurer();
 const base: Diagram = {
   grafical: 1,
   title: "T",
-  layers: [
+  ...layered([
     { id: "top", nodes: [n("web", "Web", "service", "m"), n("api", "API", "service", "m")] },
     { id: "low", nodes: [n("cache", "Cache", "store", "m"), n("db", "DB", "store", "m")] },
-  ],
+  ]),
   edges: [e("web", "cache", "call"), e("api", "db", "call")],
 };
 

@@ -3,8 +3,9 @@ import { afterAll, describe, expect, it } from "vitest";
 import { layout, layoutFramed } from "../../src/layout/index.ts";
 import type { Diagram } from "../../src/objects/diagram.ts";
 import type { Edge } from "../../src/objects/edge.ts";
+import { nodesIn } from "../../src/objects/places.ts";
 import { createStubMeasurer } from "../../src/text/stub.ts";
-import { e, n } from "../fixtures/build.ts";
+import { e, layered, n } from "../fixtures/build.ts";
 import {
   catalogSync,
   catalogSyncGrouped,
@@ -36,7 +37,7 @@ describe("edge cases", () => {
   const base: Diagram = {
     grafical: 1,
     title: "Edge cases",
-    layers: [
+    ...layered([
       {
         id: "a",
         label: "A",
@@ -52,7 +53,7 @@ describe("edge cases", () => {
         ],
       },
       { id: "c", label: "C", nodes: [n("c1", "c1", "queue", "m")] },
-    ],
+    ]),
     edges: [],
   };
   const cases: [string, Edge[]][] = [
@@ -148,7 +149,7 @@ describe('stability (specs/decisions, "Layout computed again on every change")',
     ["catalog-sync-grouped", catalogSyncGrouped],
     ["nested", nested],
   ] as const) {
-    const nodes = d.layers.flatMap((l) => l.nodes.map((x) => ({ node: x, layer: l.id })));
+    const nodes = d.layers.flatMap((l) => nodesIn(d, l).map((x) => ({ node: x, layer: l.id })));
 
     it(`${name}: add a node to each layer`, () => {
       const out = d.layers.flatMap((l) =>
@@ -200,7 +201,7 @@ describe('stability (specs/decisions, "Layout computed again on every change")',
       const out = d.layers.flatMap((l, i) => {
         const op = lookLayer(d, l.id, i % 2 === 0 ? "band" : "box");
         const after = layoutFramed(op.diagram, m);
-        const above = new Set(d.layers.slice(0, i).flatMap((x) => x.nodes.map((y) => y.id)));
+        const above = new Set(d.layers.slice(0, i).flatMap((x) => nodesIn(d, x).map((y) => y.id)));
         const ys = (f: typeof before) =>
           f.scene.nodes.filter((x) => above.has(x.id)).map((x) => `${x.id} ${x.rect.y}`);
         const bands = (f: typeof before) => (f.scene.bands ?? []).map((b) => b.id).sort();

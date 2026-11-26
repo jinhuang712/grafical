@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import type { Diagram } from "../../../src/objects/diagram.ts";
+import { nodesIn } from "../../../src/objects/places.ts";
 import { checkLanes } from "../../../src/operations/checks/lanes.ts";
-import { n } from "../../fixtures/build.ts";
+import { layered, n, row } from "../../fixtures/build.ts";
 
 const lanes = [
   { id: "l", label: "L" },
@@ -10,12 +11,14 @@ const lanes = [
 const three = (lane: (string | undefined)[]): Diagram => ({
   grafical: 1,
   title: "T",
-  layers: ["one", "two", "three"].map((id, k) => ({
-    id,
-    label: id,
-    nodes: [n(`${id}-node`, id, "service", "m")],
-    ...(lane[k] === undefined ? {} : { lane: lane[k] }),
-  })),
+  ...layered(
+    ["one", "two", "three"].map((id, k) => ({
+      id,
+      label: id,
+      nodes: [n(`${id}-node`, id, "service", "m")],
+      ...(lane[k] === undefined ? {} : { lane: lane[k] }),
+    })),
+  ),
   lanes,
   edges: [],
 });
@@ -36,7 +39,7 @@ describe("checkLanes", () => {
 
   it("refuses lanes of layers and of nodes in one diagram", () => {
     const d = three(["l", undefined, undefined]);
-    const node = d.layers[1]?.nodes[0];
+    const node = row(d, 1)[0];
     if (node !== undefined) node.lane = "m";
     expect(checkLanes(d, 0)).toEqual([
       {
@@ -53,7 +56,7 @@ describe("checkLanes", () => {
     const d = three([undefined, undefined, undefined]);
     d.groups = [{ id: "g", label: "G" }];
     d.layers.forEach((l, k) => {
-      const node = l.nodes[0];
+      const node = nodesIn(d, l)[0];
       if (node === undefined) return;
       node.group = "g";
       if (k === 0) node.lane = "l";

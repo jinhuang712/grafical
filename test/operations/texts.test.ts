@@ -4,6 +4,7 @@
 import { describe, expect, it } from "vitest";
 import { writeDiagram } from "../../src/objects/io.ts";
 import { fail, applied as ok } from "../fixtures/apply.ts";
+import { row } from "../fixtures/build.ts";
 import { base, order, utc, words } from "./texts.shared.ts";
 
 describe("a text in a cell", () => {
@@ -11,7 +12,7 @@ describe("a text in a cell", () => {
     const r = ok(base, [utc]);
     expect(r.changed).toEqual(["utc"]);
     expect(order(r.diagram)).toEqual(["a", "utc", "b"]);
-    expect(r.diagram.layers[0]?.nodes.map((n) => n.id)).toEqual(["a", "b"]);
+    expect(row(r.diagram, 0).map((n) => n.id)).toEqual(["a", "b"]);
     expect(r.diagram.texts).toEqual([{ id: "utc", text: words, layer: "top" }]);
     const file = writeDiagram(r.diagram);
     expect(file).toContain(
@@ -65,14 +66,14 @@ describe("a text in a cell", () => {
     const d = ok(base, [utc]).diagram;
     const before = ok(d, [{ op: "node.move", ids: ["c"], layer: "top", before: "utc" }]).diagram;
     expect(order(before)).toEqual(["a", "c", "utc", "b"]);
-    expect(before.layers[0]?.nodes.map((n) => n.id)).toEqual(["a", "c", "b"]);
+    expect(row(before, 0).map((n) => n.id)).toEqual(["a", "c", "b"]);
     const after = ok(d, [{ op: "node.move", ids: ["b"], after: "utc" }]).diagram;
     expect(order(after)).toEqual(["a", "utc", "b"]);
     const set = ok(d, [
       { op: "node.set", ids: ["e"], label: "E", layer: "top", after: "utc" },
     ]).diagram;
     expect(order(set)).toEqual(["a", "utc", "e", "b"]);
-    expect(set.layers[0]?.nodes.map((n) => n.id)).toEqual(["a", "e", "b"]);
+    expect(row(set, 0).map((n) => n.id)).toEqual(["a", "e", "b"]);
     // A node moved within its layer keeps its slot among the members unless it is placed.
     const swap = ok(d, [{ op: "node.move", ids: ["a"], after: "b" }]).diagram;
     expect(order(swap)).toEqual(["utc", "b", "a"]);

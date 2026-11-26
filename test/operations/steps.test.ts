@@ -9,12 +9,13 @@ import { buildGrid } from "../../src/objects/cells/index.ts";
 import { placeSteps } from "../../src/objects/cells/place-steps.ts";
 import type { Diagram } from "../../src/objects/index.ts";
 import { writeDiagram } from "../../src/objects/io.ts";
+import { nodesIn, steppedNodes } from "../../src/objects/places.ts";
 import { diffDiagrams } from "../../src/operations/diff/index.ts";
 import type { Op } from "../../src/operations/ops.ts";
 import { applyOps, readDiagram } from "../../src/pipeline/apply.ts";
 import { createStubMeasurer } from "../../src/text/stub.ts";
 import { fail, ok } from "../fixtures/apply.ts";
-import { e, n, twoRows } from "../fixtures/build.ts";
+import { e, n, row, twoRows } from "../fixtures/build.ts";
 
 const m = createStubMeasurer();
 
@@ -42,7 +43,9 @@ describe('nodes placed by steps (specs/decisions, "Steps from another node")', (
         right: "1",
       },
     ]);
-    expect(d.nodes?.map((x) => [x.id, x.from, x.down, x.right])).toEqual([["cache", "api", 1, 1]]);
+    expect(steppedNodes(d).map((x) => [x.id, x.from, x.down, x.right])).toEqual([
+      ["cache", "api", 1, 1],
+    ]);
     const text = writeDiagram(d);
     expect(text).toContain("<node> cache {");
     expect(writeDiagram(readDiagram(text) as Diagram)).toBe(text);
@@ -63,7 +66,7 @@ describe('nodes placed by steps (specs/decisions, "Steps from another node")', (
     let c = cols(d);
     expect((c.get("cache") ?? 0) - (c.get("api") ?? 0)).toBe(1);
     // The layer it lands in keeps its order, its nodes standing aside.
-    const low = placeSteps(d).d.layers[1]?.nodes.map((x) => x.id);
+    const low = row(placeSteps(d).d, 1).map((x) => x.id);
     expect(low?.indexOf("cache")).toBeGreaterThan(low?.indexOf("worker") ?? 99);
     const moved = ok(d, [{ op: "node.move", ids: ["api"], first: true }]);
     c = cols(moved);
@@ -79,7 +82,7 @@ describe('nodes placed by steps (specs/decisions, "Steps from another node")', (
       { op: "edge.set", ids: ["db-audit"], from: "db", to: "audit" },
     ]);
     const placed = placeSteps(d).d;
-    expect(placed.layers.map((l) => l.nodes.map((x) => x.id))).toEqual([
+    expect(placed.layers.map((l) => nodesIn(placed, l).map((x) => x.id))).toEqual([
       ["web", "api"],
       ["worker", "db"],
       [],
@@ -95,13 +98,13 @@ describe('nodes placed by steps (specs/decisions, "Steps from another node")', (
 
   it("go back to a layer with --layer, and take the place of a layer node with steps", () => {
     const d = ok(base, [{ op: "node.move", ids: ["db"], from: "api", down: "1", right: "1" }]);
-    expect(d.layers[1]?.nodes.map((x) => x.id)).toEqual(["worker"]);
-    expect(d.nodes?.map((x) => x.id)).toEqual(["db"]);
+    expect(row(d, 1).map((x) => x.id)).toEqual(["worker"]);
+    expect(steppedNodes(d).map((x) => x.id)).toEqual(["db"]);
     const back = ok(d, [{ op: "node.move", ids: ["db"], layer: "low", last: true }]);
-    expect(back.nodes).toBeUndefined();
-    expect(back.layers[1]?.nodes.map((x) => x.id)).toEqual(["worker", "db"]);
-    expect(back.layers[1]?.nodes[1]?.from).toBeUndefined();
-    expect(back.layers[1]?.nodes[1]?.down).toBeUndefined();
+    expect(steppedNodes(back)).toEqual([]);
+    expect(row(back, 1).map((x) => x.id)).toEqual(["worker", "db"]);
+    expect(row(back, 1)[1]?.from).toBeUndefined();
+    expect(row(back, 1)[1]?.down).toBeUndefined();
   });
 
   it("refuse what steps cannot say", () => {
@@ -172,7 +175,7 @@ describe('nodes placed by steps (specs/decisions, "Steps from another node")', (
   it("refuse a step that the layers' order cannot keep", () => {
     // x two steps right of web holds api in the column between; y one step right needs it.
     const d = ok(base, [{ op: "node.set", ids: ["x"], label: "X", from: "web", right: "2" }]);
-    expect(placeSteps(d).d.layers[0]?.nodes.map((v) => v.id)).toEqual(["web", "api", "x"]);
+    expect(row(placeSteps(d).d, 0).map((v) => v.id)).toEqual(["web", "api", "x"]);
     const r = fail(d, [{ op: "node.set", ids: ["y"], label: "Y", from: "web", right: "1" }]);
     expect(r[0]).toMatchObject({ code: "step-blocked", field: "from", facts: { node: "api" } });
   });

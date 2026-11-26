@@ -5,19 +5,25 @@
 import { describe, expect, it } from "vitest";
 import type { Diagram } from "../../src/objects/index.ts";
 import { writeDiagram } from "../../src/objects/io.ts";
+import { nodesIn } from "../../src/objects/places.ts";
 import { diffDiagrams } from "../../src/operations/diff/index.ts";
 import type { Op } from "../../src/operations/ops.ts";
 import { applyOps } from "../../src/pipeline/apply.ts";
 import { go, refused } from "../fixtures/apply.ts";
 
-const rows = (d: Diagram) => d.layers.map((l) => l.nodes.map((n) => n.id).join(" "));
+const rows = (d: Diagram) =>
+  d.layers.map((l) =>
+    nodesIn(d, l)
+      .map((n) => n.id)
+      .join(" "),
+  );
 const lanes = (d: Diagram) => (d.lanes ?? []).map((x) => x.id);
 
 /** Every fact but an order: where each node lies, what holds each group, and every edge. */
 function factsBesideOrder(d: Diagram) {
   const nodes = d.layers
     .flatMap((l) =>
-      l.nodes.map((n) => [n.id, l.id, n.group, n.lane, n.column, n.align, n.label].join("|")),
+      nodesIn(d, l).map((n) => [n.id, l.id, n.group, n.lane, n.column, n.align, n.label].join("|")),
     )
     .sort();
   const layers = d.layers.map((l) => `${l.id}|${l.lane ?? ""}|${l.label ?? ""}`).sort();

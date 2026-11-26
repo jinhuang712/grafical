@@ -14,10 +14,16 @@ describe('a layer with a look (specs/decisions, "Layers unseen, groups as system
     fromYaml(`grafical: 1
 title: looks
 layers:
-  - {id: apps, label: Apps, nodes: [${node("rider", "actor")}, ${node("driver", "actor")}]}
-  - {id: core, label: Core services${core}, nodes: [${node("booking")}, ${node("payments")}]}
-  - {id: bundle, label: Event bundle${bundle}, nodes: []}
-  - {id: stores, label: Stores, nodes: [${node("trips", "store")}]}
+  - {id: apps, label: Apps}
+  - {id: core, label: Core services${core}}
+  - {id: bundle, label: Event bundle${bundle}}
+  - {id: stores, label: Stores}
+nodes:
+  - ${node("rider", "actor", "apps")}
+  - ${node("driver", "actor", "apps")}
+  - ${node("booking", "service", "core")}
+  - ${node("payments", "service", "core")}
+  - ${node("trips", "store", "stores")}
 edges:
   - {id: rider-booking, from: rider, to: booking}
   - {id: driver-payments, from: driver, to: payments}
@@ -89,8 +95,11 @@ describe('a band in a lane of its name (specs/decisions, "Layers unseen, groups 
     fromYaml(`grafical: 1
 title: lane
 layers:
-  - {id: top, label: Top, nodes: [${node("a")}]}
-  - {id: stores, label: Stores, lane: l, nodes: [${node("db", "store")}]}
+  - {id: top, label: Top}
+  - {id: stores, label: Stores, lane: l}
+nodes:
+  - ${node("a", "service", "top")}
+  - ${node("db", "store", "stores")}
 lanes:
   - {id: l, label: ${lane}}
 edges:

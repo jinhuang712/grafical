@@ -3,7 +3,8 @@
 // prints key=value records (specs/decisions, "Records over prose"). No model calls, no cost.
 //   fixtures  test/fixtures/*.grafical
 //   fuzz      seeds 1..N of test/fuzz/gen.ts (--seeds <n>, default 2000)
-// The generator fits each fuzz diagram to the working tree's engine: a label with no place is
+// Each engine lays out the fuzz diagrams its own generator draws, since two engines may hold a diagram
+// in memory in two forms. A generator fits each diagram to its engine: a label with no place is
 // shortened or dropped, so `label-blocked` stays near 0 whatever an engine does. What tells two
 // engines apart there is how many labels each one's own generator had to fit, in the `fitted` record.
 
@@ -21,7 +22,6 @@ import {
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { promisify } from "node:util";
-import type { Diagram } from "../src/objects/diagram.ts";
 import { renderPng } from "../src/render/index.ts";
 import { createMeasurer } from "../src/text/index.ts";
 import { generate } from "../test/fuzz/gen.ts";
@@ -29,11 +29,11 @@ import { generate } from "../test/fuzz/gen.ts";
 export const CORPORA = ["fixtures", "fuzz"] as const;
 export type Corpus = (typeof CORPORA)[number];
 
-/** One diagram to lay out: a file read by the engine under test, or a diagram built here. */
+/** One diagram to lay out: a file read by the engine under test, or a fuzz seed its own generator draws. */
 export interface Item {
   id: string;
   file?: string;
-  diagram?: Diagram;
+  seed?: number;
   /** Wanted as a picture if it changes. */
   render: boolean;
 }
@@ -254,7 +254,7 @@ async function corpusItems(
   const fitted: Fitted = { labels: 0, fitted: [] };
   for (let seed = 1; seed <= o.seeds; seed++) {
     const g = generate(seed, m);
-    items.push({ id: `seed-${seed}`, diagram: g.diagram, render: false });
+    items.push({ id: `seed-${seed}`, seed, render: false });
     fitted.labels += g.labels;
     fitted.fitted.push(...g.fitted.map(sortOf));
   }

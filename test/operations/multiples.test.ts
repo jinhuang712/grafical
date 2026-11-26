@@ -7,6 +7,7 @@ import { check } from "../../src/check/index.ts";
 import { layout } from "../../src/layout/index.ts";
 import type { Diagram } from "../../src/objects/index.ts";
 import { writeGrafical } from "../../src/objects/io.ts";
+import { nodesIn } from "../../src/objects/places.ts";
 import { diffDiagrams } from "../../src/operations/diff/index.ts";
 import { parseOp } from "../../src/operations/ops.ts";
 import { readDiagram } from "../../src/pipeline/apply.ts";
@@ -14,6 +15,7 @@ import { DIAMOND } from "../../src/shapes/diamond.ts";
 import { BOX } from "../../src/shapes/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { expectDiffsReplay, go, refused } from "../fixtures/apply.ts";
+import { row } from "../fixtures/build.ts";
 
 const m = await createMeasurer();
 
@@ -54,7 +56,7 @@ describe("a node's multiples", () => {
     expect(Array.isArray(bad) && bad[0]?.facts?.allowed).toEqual(["0.75", "1.25", "1.5", "2"]);
     const d = go(BASE, { op: "node.set", ids: ["b"], width: "2" });
     const back = go(d, { op: "node.set", ids: ["b"], width: "-" });
-    expect(back.layers[0]?.nodes[1]?.width).toBeUndefined();
+    expect(row(back, 0)[1]?.width).toBeUndefined();
     expect(rect(back, "b").w).toBe(BOX.m.w);
   });
 
@@ -182,7 +184,7 @@ describe("only the node named grows", () => {
     expect(diffDiagrams(BASE, d)).toEqual([
       { op: "node.set", ids: ["b"], width: "1.5", height: "1.5" },
     ]);
-    const order = (x: Diagram) => x.layers.map((l) => l.nodes.map((n) => n.id));
+    const order = (x: Diagram) => x.layers.map((l) => nodesIn(x, l).map((n) => n.id));
     expect(order(d)).toEqual(order(BASE));
   });
 });

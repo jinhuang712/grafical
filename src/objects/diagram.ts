@@ -17,12 +17,12 @@ import type { Group } from "./group.ts";
 import { buildGroup, groupSchema } from "./group.ts";
 import type { Lane } from "./lane.ts";
 import { buildLane, laneSchema } from "./lane.ts";
-import type { Layer } from "./layer.ts";
-import { buildLayer, layerSchema } from "./layer.ts";
+import type { Layer, LayerOrder } from "./layer.ts";
+import { buildLayer, layerOrderSchema, layerSchema } from "./layer.ts";
 import type { Legend } from "./legend.ts";
 import { buildLegend, LEGEND_PLACES, LEGEND_RUNS, legendSchema } from "./legend.ts";
 import type { DiagramNode } from "./node.ts";
-import { buildNode, stepNodeSchema } from "./node.ts";
+import { anyNodeSchema, buildNode } from "./node.ts";
 import type { Note } from "./note.ts";
 import { buildNote, noteSchema } from "./note.ts";
 import type { Style } from "./style.ts";
@@ -114,8 +114,14 @@ export interface Diagram extends Held<typeof DIAGRAM_FIELDS> {
   legend?: Legend;
   /** Ordered top to bottom. */
   layers: Layer[];
-  /** Nodes in no layer, each placed by steps from another node, in creation order (specs/decisions, "Steps from another node"). */
+  /**
+   * Every node. Those of a layer name it and run in its order across; those in no layer are each placed by steps from
+   * another node, in creation order (specs/decisions, "Steps from another node"). Absent: none. Asked and changed
+   * through objects/places.ts alone.
+   */
   nodes?: DiagramNode[];
+  /** The order across each layer's members that has any, nodes and texts both. Absent: none. Asked and changed through objects/places.ts alone. */
+  orders?: LayerOrder[];
   /** The systems, in creation order. Absent or empty: no groups. Members name their group (specs/decisions, "Layers unseen, groups as systems"). */
   groups?: Group[];
   /** The swimlanes. Lanes that run as columns go left to right in this order (specs/decisions, "Lanes run one way"). */
@@ -140,7 +146,8 @@ const diagramSchema = z.strictObject({
   styles: z.array(styleSchema).default([]),
   legend: legendSchema.optional(),
   layers: z.array(layerSchema).default([]),
-  nodes: z.array(stepNodeSchema).default([]),
+  nodes: z.array(anyNodeSchema).default([]),
+  orders: z.array(layerOrderSchema).default([]),
   groups: z.array(groupSchema).default([]),
   lanes: z.array(laneSchema).default([]),
   columns: z.array(columnSchema).default([]),
@@ -193,15 +200,30 @@ function buildLooks(p: Parsed, d: Diagram): void {
   }
 }
 
-/** Puts in the diagram its groups, placed nodes, lanes, columns, walls, notes and texts, each when it has any. */
+/** Puts in the diagram its groups, nodes and orders, lanes, columns, walls, notes and texts, each when it has any. */
 function buildPlaces(p: Parsed, d: Diagram): void {
   if (p.groups.length > 0) d.groups = p.groups.map(buildGroup);
   if (p.nodes.length > 0) d.nodes = p.nodes.map(buildNode);
+  const orders = buildOrders(p);
+  if (orders.length > 0) d.orders = orders;
   if (p.lanes.length > 0) d.lanes = p.lanes.map(buildLane);
   if (p.columns.length > 0) d.columns = p.columns.map(buildColumn);
   if (p.walls.length > 0) d.walls = p.walls.map(buildWall);
   if (p.notes.length > 0) d.notes = p.notes.map(buildNote);
   if (p.texts.length > 0) d.texts = p.texts.map(buildText);
+}
+
+/**
+ * The order across each layer's members, in the order of the layers: the order a parsed file gives where it lists a
+ * text, and else the layer's nodes in the order they come.
+ */
+function buildOrders(p: Parsed): LayerOrder[] {
+  return p.layers.flatMap((l) => {
+    const stated = p.orders.find((o) => o.of === l.id)?.items;
+    const items =
+      stated ?? p.nodes.filter((n) => "layer" in n && n.layer === l.id).map((n) => n.id);
+    return items.length === 0 ? [] : [{ of: l.id, items: [...items] }];
+  });
 }
 
 /** The attributes the diagram's block may hold: anything else is refused (DESIGNS.md, "What `grafical` cannot fully read, it refuses"). */

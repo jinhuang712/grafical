@@ -6,6 +6,7 @@
 import { describe, expect, it } from "vitest";
 import { check } from "../../src/check/index.ts";
 import { layout } from "../../src/layout/index.ts";
+import { nodesIn } from "../../src/objects/places.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { say } from "../say.ts";
 import { failures, geometryFailures } from "./fuzz.ts";
@@ -47,7 +48,7 @@ describe("fuzz", () => {
       ];
       for (const seed of all) {
         const { diagram } = generate(seed, m);
-        nodes += diagram.layers.reduce((s, l) => s + l.nodes.length, 0);
+        nodes += diagram.layers.reduce((s, l) => s + nodesIn(diagram, l).length, 0);
         edges += diagram.edges.length;
         groups += diagram.groups?.length ?? 0;
         lanes += diagram.lanes?.length ?? 0;

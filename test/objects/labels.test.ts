@@ -9,16 +9,17 @@ import {
   titleOf,
   withLabel,
 } from "../../src/objects/labels.ts";
+import { layered } from "../fixtures/build.ts";
 
 /** A diagram with a label on an object of every sort that may hold one, and an edge and a column with none. */
 function sample(): Diagram {
   return {
     grafical: 1,
     title: "T",
-    layers: [
+    ...layered([
       { id: "top", label: "Top", labelAt: 0.25, nodes: [{ id: "a", label: "A", kind: "service" }] },
       { id: "bot", nodes: [{ id: "b", label: "B", kind: "service" }] },
-    ],
+    ]),
     groups: [
       {
         id: "g",

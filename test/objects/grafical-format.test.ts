@@ -7,6 +7,7 @@ import type { Diagram } from "../../src/objects/index.ts";
 import { parseGrafical, writeDiagram, writeGrafical } from "../../src/objects/io.ts";
 import { readDiagram } from "../../src/pipeline/apply.ts";
 import { createMeasurer } from "../../src/text/index.ts";
+import { row } from "../fixtures/build.ts";
 import { generate } from "../fuzz/gen.ts";
 
 const FIXTURES = join(import.meta.dirname, "..", "fixtures");
@@ -63,7 +64,7 @@ describe("the .grafical file", () => {
   it("takes any word as an ID, and one set of facts gives one set of bytes", () => {
     const d = readDiagram(FILE);
     if (Array.isArray(d)) throw new Error(JSON.stringify(d));
-    expect(d.layers[0]?.nodes[0]?.id).toBe("node");
+    expect(row(d, 0)[0]?.id).toBe("node");
     roundTrip(d);
   });
 

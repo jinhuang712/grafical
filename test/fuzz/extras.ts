@@ -9,6 +9,7 @@ import type { Diagram } from "../../src/objects/diagram.ts";
 import { type Edge, STEP_NUMBER_MAX } from "../../src/objects/edge.ts";
 import type { DiagramNode } from "../../src/objects/node.ts";
 import { orderByColumns } from "../../src/objects/order.ts";
+import { nodesIn, putStepped, steppedNodes, takeNode } from "../../src/objects/places.ts";
 import { laneRun } from "../../src/objects/runs.ts";
 import { checkEnds } from "../../src/operations/checks/ends.ts";
 import type { Op } from "../../src/operations/ops.ts";
@@ -17,6 +18,7 @@ import { applyOps, LOADED } from "../../src/pipeline/apply.ts";
 import type { Measurer } from "../../src/text/types.ts";
 import { edgeTypes } from "../../src/theme/paint.ts";
 import { PAINT } from "../../src/theme/themes.ts";
+import { keepPlaces } from "../fixtures/build.ts";
 import { draws, type Text } from "./random.ts";
 
 /**
@@ -28,7 +30,7 @@ import { draws, type Text } from "./random.ts";
 export function addBars(d: Diagram, r: () => number): void {
   const { int } = draws(r);
   if (r() < 0.7 || laneRun(d) === "columns") return;
-  const nodes = d.layers.flatMap((l) => l.nodes.map((n) => n.id));
+  const nodes = d.layers.flatMap((l) => nodesIn(d, l).map((n) => n.id));
   const groups = (d.groups ?? []).map((g) => g.id);
   if (nodes.length === 0) return;
   const trial: Diagram = structuredClone(d);
@@ -38,7 +40,6 @@ export function addBars(d: Diagram, r: () => number): void {
     id: "bar",
     label: ["gateway", "event bus", "API 网关", "message bus"][int(0, 3)] as string,
     ...(above !== undefined && above === trial.layers[at]?.lane ? { lane: above } : {}),
-    nodes: [],
   };
   trial.layers.splice(at, 0, bar);
   const count = int(1, 4);
@@ -65,7 +66,7 @@ export function addBars(d: Diagram, r: () => number): void {
   if (refused) return;
   // Drawn last, so that the bar is the same with or without a look.
   if (r() < 0.25) bar.look = "band";
-  d.layers = trial.layers;
+  keepPlaces(d, trial);
   d.edges = trial.edges;
 }
 
@@ -80,7 +81,7 @@ export function addLayerLooks(d: Diagram, r: () => number): void {
   const look = () => (r() < 0.5 ? "band" : "box");
   const ended = new Set(d.edges.flatMap((e) => [e.from, e.to]));
   const plain = d.layers.filter(
-    (l) => l.nodes.length > 0 && l.look === undefined && !ended.has(l.id),
+    (l) => nodesIn(d, l).length > 0 && l.look === undefined && !ended.has(l.id),
   );
   if (r() < 0.2 && plain.length > 0) {
     const chosenLayer = plain[int(0, plain.length - 1)];
@@ -95,7 +96,6 @@ export function addLayerLooks(d: Diagram, r: () => number): void {
     label: ["platform", "event bus", "数据总线", "edge"][int(0, 3)] as string,
     ...(above !== undefined && above === trial.layers[at]?.lane ? { lane: above } : {}),
     look: look(),
-    nodes: [],
   });
   const errors = checkEnds(placeSteps(trial).d, 0);
   for (const x of errors) {
@@ -109,7 +109,7 @@ export function addLayerLooks(d: Diagram, r: () => number): void {
     validateAlignments(trial).length > 0 ||
     validateSteps(trial).length > 0;
   if (refused) return;
-  d.layers = trial.layers;
+  keepPlaces(d, trial);
   d.edges = trial.edges;
 }
 
@@ -140,33 +140,32 @@ export function addSteps(d: Diagram, r: () => number): void {
   if (r() < 0.7) return;
   const tries = int(1, 3);
   for (let t = 0; t < tries; t++) {
-    const allNodes = d.layers.flatMap((l) => l.nodes);
+    const allNodes = d.layers.flatMap((l) => nodesIn(d, l));
     const free = allNodes.filter(
       (x) => x.align === undefined && x.column === undefined && x.lane === undefined,
     );
     if (free.length < 2) return;
     const freeNode = free[int(0, free.length - 1)] as DiagramNode;
-    const anchors = [...allNodes, ...(d.nodes ?? [])].filter((x) => x.id !== freeNode.id);
+    const anchors = [...allNodes, ...steppedNodes(d)].filter((x) => x.id !== freeNode.id);
     const from = anchors[int(0, anchors.length - 1)] as DiagramNode;
     let dx = int(-2, 2);
     const dy = int(-2, 2);
     if (dx === 0 && dy === 0) dx = 1;
     const trial: Diagram = structuredClone(d);
-    for (const l of trial.layers) l.nodes = l.nodes.filter((x) => x.id !== freeNode.id);
+    takeNode(trial, freeNode.id);
     const moved: DiagramNode = { ...structuredClone(freeNode), from: from.id };
     if (dx > 0) moved.right = dx;
     if (dx < 0) moved.left = -dx;
     if (dy > 0) moved.down = dy;
     if (dy < 0) moved.up = -dy;
-    trial.nodes = [...(trial.nodes ?? []), moved];
+    putStepped(trial, moved);
     const refused =
       checkIntegrity(trial, LOADED).length > 0 ||
       validateGroups(trial).length > 0 ||
       validateAlignments(trial).length > 0 ||
       validateSteps(trial).length > 0;
     if (refused) continue;
-    d.layers = trial.layers;
-    d.nodes = trial.nodes;
+    keepPlaces(d, trial);
   }
 }
 
@@ -182,7 +181,7 @@ export function addColumns(d: Diagram, r: () => number): void {
   const trial: Diagram = structuredClone(d);
   trial.columns = columns;
   for (const l of trial.layers) {
-    for (const nd of l.nodes) {
+    for (const nd of nodesIn(trial, l)) {
       if (r() < 0.6) nd.column = columns[int(0, columns.length - 1)]?.id as string;
     }
   }
@@ -192,7 +191,7 @@ export function addColumns(d: Diagram, r: () => number): void {
     validateGroups(trial).length > 0 ||
     validateAlignments(trial).length > 0;
   if (refused) return;
-  d.layers = trial.layers;
+  keepPlaces(d, trial);
   d.columns = columns;
 }
 
@@ -215,7 +214,7 @@ export function addTexts(d: Diagram, r: () => number, text: Text): boolean {
       if (layer === undefined) continue;
       Object.assign(op, { layer: layer.id });
       const at = r();
-      const members = [...layer.nodes.map((n) => n.id), ...(d.texts ?? []).map((t) => t.id)];
+      const members = [...nodesIn(d, layer).map((n) => n.id), ...(d.texts ?? []).map((t) => t.id)];
       const ref = members[int(0, Math.max(0, members.length - 1))];
       if (members.length === 0 || at < 0.3) Object.assign(op, { first: true });
       else if (at < 0.6 || ref === undefined) Object.assign(op, { last: true });
@@ -227,7 +226,7 @@ export function addTexts(d: Diagram, r: () => number, text: Text): boolean {
     if (r() < 0.2) Object.assign(op, { fill: "#fbf6e6" });
     const result = applyOps(d, [op]);
     if ("errors" in result) continue;
-    d.layers = result.diagram.layers;
+    keepPlaces(d, result.diagram);
     if (result.diagram.texts !== undefined) d.texts = result.diagram.texts;
     made = true;
   }
@@ -242,7 +241,7 @@ export function addNotes(d: Diagram, r: () => number, text: Text): void {
   const { int } = draws(r);
   if (r() < 0.6) return;
   const targets = [
-    ...d.layers.flatMap((l) => l.nodes.map((n) => n.id)),
+    ...d.layers.flatMap((l) => nodesIn(d, l).map((n) => n.id)),
     ...(d.groups ?? []).map((g) => g.id),
     ...d.edges.map((e) => e.id),
   ];
@@ -259,7 +258,7 @@ export function addNotes(d: Diagram, r: () => number, text: Text): void {
  * node becomes one only when its text still fits, as grafical refuses a write otherwise.
  */
 export function addNodeKinds(d: Diagram, r: () => number, m: Measurer): void {
-  for (const n of d.layers.flatMap((l) => l.nodes)) {
+  for (const n of d.layers.flatMap((l) => nodesIn(d, l))) {
     const x = r();
     if (x < 0.1) n.kind = "state";
     else if (x < 0.15) n.kind = "terminal";

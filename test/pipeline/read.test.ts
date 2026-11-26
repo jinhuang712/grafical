@@ -3,9 +3,11 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 import type { Diagram } from "../../src/objects/diagram.ts";
+import { nodesIn } from "../../src/objects/places.ts";
 import { isReport } from "../../src/pipeline/pipeline.ts";
 import { checkFile, drawingOf, renderFile, viewFile } from "../../src/pipeline/read.ts";
 import { createMeasurer } from "../../src/text/index.ts";
+import { row } from "../fixtures/build.ts";
 import { tiny } from "../fixtures/diagrams.ts";
 
 const dir = mkdtempSync(join(tmpdir(), "grafical-pipeline-read-"));
@@ -15,7 +17,7 @@ afterAll(() => rmSync(dir, { recursive: true, force: true }));
 function overflowing(): Diagram {
   const d = structuredClone(tiny);
   d.sizing = "fixed";
-  const node = d.layers?.[0]?.nodes[0];
+  const node = row(d, 0)[0];
   if (node === undefined) throw new Error("the tiny diagram has no node");
   node.label = "a label far too long for a node of a fixed size to hold on its lines ".repeat(4);
   return d;
@@ -33,7 +35,7 @@ function dangling(): Diagram {
 describe("the commands that only read, carried to their end", () => {
   it("gives how a diagram is drawn, with a record for each node and the counts", async () => {
     const dr = await drawingOf(tiny);
-    const nodes = (tiny.layers ?? []).flatMap((l) => l.nodes);
+    const nodes = tiny.layers.flatMap((l) => nodesIn(tiny, l));
     expect(dr.nodes.map((n) => n.id).sort()).toEqual(nodes.map((n) => n.id).sort());
     expect(dr.counts.nodes).toBe(nodes.length);
     expect(dr.counts.edges).toBe(tiny.edges.length);

@@ -2,7 +2,8 @@
 // vocabulary (DESIGNS.md, "The command line comes first, and it holds all an agent needs"). One line per layer, then one line per edge.
 
 import type { Diagram } from "../objects/diagram.ts";
-import { everyNode } from "../objects/places.ts";
+import type { Layer } from "../objects/layer.ts";
+import { everyNode, orderIn } from "../objects/places.ts";
 import { showColumns } from "./nouns/column.ts";
 import { showDiagramHead } from "./nouns/diagram.ts";
 import { showEdges } from "./nouns/edge.ts";
@@ -57,6 +58,20 @@ function refsTo(d: Diagram, id: string): string[] {
 }
 
 /**
+ * An object's facts with its place as a layer's facts held it: a node's layer goes, since a layer's line names its
+ * nodes, and a layer's order across its nodes and texts comes last.
+ */
+function placeless(d: Diagram, sort: string, o: object): object {
+  if (sort === "node") {
+    const { layer: _layer, ...rest } = o as { layer?: string };
+    return rest;
+  }
+  if (sort !== "layer") return o;
+  const order = orderIn(d, o as Layer);
+  return order === undefined ? o : { ...o, order };
+}
+
+/**
  * One object and what refers to it (specs/decisions, "The file is blocks of attributes, and a reference carries @"), or
  * undefined when no object has the ID. Nobody searches the file as text: this is how an agent finds what touches a name.
  */
@@ -67,7 +82,7 @@ export function showObject(d: Diagram, id: string): string | undefined {
   // An object of a type of the diagram's own is named by that type, and the kind that draws it is the type's.
   const facts = (o: object) =>
     Object.entries(o)
-      .filter(([k, v]) => k !== "nodes" && v !== undefined)
+      .filter(([, v]) => v !== undefined)
       .filter(([k]) => k !== "kind" || (o as { type?: string }).type === undefined)
       .map(([k, v]) => `  ${word(k)}: ${JSON.stringify(v)}`);
   const nodes = everyNode(d);
@@ -85,7 +100,7 @@ export function showObject(d: Diagram, id: string): string | undefined {
   if (found === undefined) return undefined;
   const refs = refsTo(d, id);
   const [sort, object] = found;
-  const head = [`${sort} ${id}`, ...facts(object as object)];
+  const head = [`${sort} ${id}`, ...facts(placeless(d, sort, object as object))];
   const used = refs.length === 0 ? [] : ["used by:", ...refs.map((r) => `  ${r}`)];
   return `${[...head, ...used].join("\n")}\n`;
 }

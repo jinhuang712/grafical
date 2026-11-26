@@ -23,9 +23,9 @@ import {
 } from "./layer.ts";
 import { LEGEND_ATTRS, readLegend, writeLegend } from "./legend.ts";
 import { MARK_ATTRS, readMarks, writeMarks } from "./mark.ts";
-import { NODE_ATTRS, readPlacedNodes, writeNodes } from "./node.ts";
+import { NODE_ATTRS, readNode, readPlacedNodes, writeNodes } from "./node.ts";
 import { NOTE_ATTRS, readNotes, writeNotes } from "./note.ts";
-import { everyNode } from "./places.ts";
+import { everyNode, membersIn } from "./places.ts";
 import { readStyles, STYLE_ATTRS, writeStyles } from "./style.ts";
 import { readTexts, TEXT_ATTRS, writeTexts } from "./text.ts";
 import { readTypes, TYPE_ATTRS, typed, writeTypes } from "./type.ts";
@@ -47,8 +47,8 @@ export function writeGrafical(d: Diagram): string {
     ...writeLanes(d.lanes),
     ...writeColumns(d.columns),
     ...writeWalls(d.walls),
-    ...writeOrders(d),
-    ...writeNodes(d),
+    ...writeOrders(d.layers, (l) => membersIn(d, l)),
+    ...writeNodes(everyNode(d)),
     ...writeEdges(d.edges),
     ...writeLabels(d),
     ...writeMarks(everyNode(d)),
@@ -132,17 +132,52 @@ function namesNothing(r: Read): OpError | undefined {
   return undefined;
 }
 
+/**
+ * The nodes of the layers, in the diagram's order of the layers, each layer's in the order its `<order>` lists them,
+ * so that the nodes of the plain object run in each layer in order across.
+ */
+function readLayerNodes(
+  r: Read,
+  orders: Map<string, string[]>,
+  marksOn: Map<string, Record<string, unknown>>,
+): Record<string, unknown>[] {
+  const byId = new Map(r.of("node").map((b) => [b.id as string, b]));
+  const texts = new Set(r.of("text").map((b) => b.id as string));
+  return (orders.get("diagram") ?? []).flatMap((layer) =>
+    (orders.get(layer) ?? [])
+      .filter((id) => !texts.has(id))
+      .map((id) => {
+        const b = byId.get(id);
+        return b === undefined ? { id, layer } : readNode(r, marksOn, b);
+      }),
+  );
+}
+
+/**
+ * The order of each layer whose order lists a text, in the diagram's order of the layers: the nodes' own order says
+ * the rest (specs/decisions, "A text is the picture's own words, and a note is words about one object").
+ */
+function readTextOrders(r: Read, orders: Map<string, string[]>): Record<string, unknown>[] {
+  const texts = new Set(r.of("text").map((b) => b.id as string));
+  return (orders.get("diagram") ?? []).flatMap((of) => {
+    const items = orders.get(of) ?? [];
+    return items.some((id) => texts.has(id)) ? [{ of, items }] : [];
+  });
+}
+
 /** Every object the file holds, read by its own reader, under the diagram block `root`. */
 function readObjects(r: Read, root: Block): Record<string, unknown> | OpError[] {
   const out: Record<string, unknown> = {};
   readDiagramBlock(root, out);
   const marksOn = readMarks(r);
   const orders = readOrders(r);
-  out.layers = readLayers(r, orders, marksOn);
+  out.layers = readLayers(r, orders);
   const line = badOrder(r, orders);
   if (line !== undefined) return [bad(r.text, line)];
-  const placed = readPlacedNodes(r, marksOn);
-  if (placed.length > 0) out.nodes = placed;
+  const nodes = [...readLayerNodes(r, orders, marksOn), ...readPlacedNodes(r, marksOn)];
+  if (nodes.length > 0) out.nodes = nodes;
+  const kept = readTextOrders(r, orders);
+  if (kept.length > 0) out.orders = kept;
   out.groups = readGroups(r);
   out.lanes = readLanes(r);
   out.columns = readColumns(r);

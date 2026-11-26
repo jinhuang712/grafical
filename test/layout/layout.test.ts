@@ -5,10 +5,11 @@ import { edgeTrouble, layout, routeStats } from "../../src/layout/index.ts";
 import type { Scene, SceneEdge } from "../../src/layout/scene.ts";
 import { validateAlignments, validateGroups } from "../../src/objects/cells/checks.ts";
 import type { Diagram } from "../../src/objects/diagram.ts";
+import { nodesIn } from "../../src/objects/places.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { createStubMeasurer } from "../../src/text/stub.ts";
 import type { Measurer } from "../../src/text/types.ts";
-import { e, n } from "../fixtures/build.ts";
+import { e, layered, n } from "../fixtures/build.ts";
 import {
   catalogSync,
   catalogSyncGrouped,
@@ -33,7 +34,7 @@ describe("no mechanical defects", () => {
   for (const [name, d] of layoutFixtures) {
     it(name, () => {
       const scene = layout(d, m);
-      expect(scene.nodes).toHaveLength(d.layers.reduce((s, l) => s + l.nodes.length, 0));
+      expect(scene.nodes).toHaveLength(d.layers.reduce((s, l) => s + nodesIn(d, l).length, 0));
       expect(scene.edges).toHaveLength(d.edges.length);
       expect(engineOwned(scene)).toEqual([]);
       expect(validateAlignments(d)).toEqual([]);
@@ -166,7 +167,7 @@ describe("edges past a group they do not belong to", () => {
     const d: Diagram = {
       grafical: 1,
       title: "Past a group",
-      layers: [
+      ...layered([
         { id: "top", label: "Top", nodes: [n("callers", "callers", "actor", "m")] },
         {
           id: "mid",
@@ -181,7 +182,7 @@ describe("edges past a group they do not belong to", () => {
           label: "Low",
           nodes: [n("store", "store", "store", "m"), n("db", "database", "store", "m")],
         },
-      ],
+      ]),
       groups: [{ id: "g", label: "pipeline" }],
       edges: [e("a", "b", "call"), e("b", "store", "data"), e("callers", "db", "call")],
     };
@@ -279,10 +280,10 @@ describe("the target look", () => {
     const two: Diagram = {
       grafical: 1,
       title: "Two",
-      layers: [
+      ...layered([
         { id: "top", label: "Top", nodes: [n("a", "A service", "service", "m")] },
         { id: "low", label: "Low", nodes: [n("b", "B", "store", "m"), n("c", "C", "store", "m")] },
-      ],
+      ]),
       edges: [e("a", "b", "call"), e("a", "c", "call")],
     };
     const out = layout(two, m).edges;

@@ -2,9 +2,11 @@ import { describe, expect, it } from "vitest";
 import { layout, layoutFramed } from "../../src/layout/index.ts";
 import { validateAlignments, validateGroups } from "../../src/objects/cells/checks.ts";
 import type { Diagram } from "../../src/objects/diagram.ts";
+import type { Layer } from "../../src/objects/layer.ts";
 import type { DiagramNode } from "../../src/objects/node.ts";
+import { nodesIn, orderNodes } from "../../src/objects/places.ts";
 import { createStubMeasurer } from "../../src/text/stub.ts";
-import { n } from "../fixtures/build.ts";
+import { layered, n } from "../fixtures/build.ts";
 import { catalogSync, dense, tiny } from "../fixtures/diagrams.ts";
 import { defects, groupIntruders, mechanical } from "../geometry/checks.ts";
 import { say } from "../say.ts";
@@ -26,20 +28,11 @@ describe("alignment", () => {
   });
 
   it("two alignments in one layer hold when the order allows both", () => {
-    const d: Diagram = {
-      ...tiny,
-      layers: tiny.layers.map((l) =>
-        l.id === "storage"
-          ? {
-              ...l,
-              nodes: [
-                n("db", "orders db", "store", "l", { align: "api" }),
-                n("queue", "order events", "queue", "s", { align: "worker" }),
-              ],
-            }
-          : l,
-      ),
-    };
+    const d: Diagram = structuredClone(tiny);
+    orderNodes(d, d.layers.find((l) => l.id === "storage") as Layer, [
+      n("db", "orders db", "store", "l", { align: "api" }),
+      n("queue", "order events", "queue", "s", { align: "worker" }),
+    ]);
     expect(validateAlignments(d)).toEqual([]);
     const f = layoutFramed(d, m);
     expect(centre(f, "db")).toBe(centre(f, "api"));
@@ -48,20 +41,11 @@ describe("alignment", () => {
 
   it("an alignment against the order of the layers is reported", () => {
     // db comes before queue, but queue's target comes before db's.
-    const d: Diagram = {
-      ...tiny,
-      layers: tiny.layers.map((l) =>
-        l.id === "storage"
-          ? {
-              ...l,
-              nodes: [
-                n("db", "orders db", "store", "l", { align: "worker" }),
-                n("queue", "order events", "queue", "s", { align: "api" }),
-              ],
-            }
-          : l,
-      ),
-    };
+    const d: Diagram = structuredClone(tiny);
+    orderNodes(d, d.layers.find((l) => l.id === "storage") as Layer, [
+      n("db", "orders db", "store", "l", { align: "worker" }),
+      n("queue", "order events", "queue", "s", { align: "api" }),
+    ]);
     const problems = validateAlignments(d);
     expect(problems.map((p) => `${p.code} ${p.node}`)).toEqual(["alignment-conflict queue"]);
     // It names the nodes in the way: worker right of api, and db, aligned to worker, left of queue.
@@ -79,10 +63,10 @@ describe("alignment", () => {
   it("alignments that point at each other hold together", () => {
     const d: Diagram = {
       ...tiny,
-      layers: [
+      ...layered([
         { id: "l1", label: "L1", nodes: [n("p", "p", "service", "m", { align: "q" })] },
         { id: "l2", label: "L2", nodes: [n("q", "q", "service", "m", { align: "p" })] },
-      ],
+      ]),
       edges: [],
     };
     expect(validateAlignments(d)).toEqual([]);
@@ -91,7 +75,7 @@ describe("alignment", () => {
   it("reports unknown targets, the same layer and itself", () => {
     const d: Diagram = {
       ...tiny,
-      layers: [
+      ...layered([
         {
           id: "l1",
           label: "L1",
@@ -107,7 +91,7 @@ describe("alignment", () => {
           label: "L3",
           nodes: [n("t", "t", "service", "m", { align: "u" }), n("u", "u", "service", "m")],
         },
-      ],
+      ]),
       edges: [],
     };
     expect(
@@ -122,7 +106,7 @@ describe("groups", () => {
   const two = (layerList: DiagramNode[][]): Diagram => ({
     grafical: 1,
     title: "G",
-    layers: layerList.map((nodes, i) => ({ id: `l${i}`, label: `L${i}`, nodes })),
+    ...layered(layerList.map((nodes, i) => ({ id: `l${i}`, label: `L${i}`, nodes }))),
     groups: [
       { id: "g", label: "system g" },
       { id: "h", label: "system h" },
@@ -178,7 +162,7 @@ const LAYOUT_MS = process.platform === "linux" ? 100 : 30;
 
 describe("speed", () => {
   it("lays out 50 nodes and 70 edges in under 30 ms, 100 ms on Linux", () => {
-    expect(dense.layers.reduce((s, l) => s + l.nodes.length, 0)).toBe(50);
+    expect(dense.layers.reduce((s, l) => s + nodesIn(dense, l).length, 0)).toBe(50);
     expect(dense.edges).toHaveLength(70);
     for (let i = 0; i < 5; i++) layout(dense, m);
     // The best of up to three medians: a suite running in parallel can load the machine for a while, and a layout

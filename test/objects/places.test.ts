@@ -31,11 +31,20 @@ function sample(): Diagram {
   return {
     grafical: 1,
     title: "T",
-    layers: [
-      { id: "top", nodes: [node("a"), node("b"), node("c")] },
-      { id: "bot", nodes: [node("d"), node("e")], order: ["d", "note", "e"] },
+    layers: [{ id: "top" }, { id: "bot" }],
+    nodes: [
+      node("a", { layer: "top" }),
+      node("b", { layer: "top" }),
+      node("c", { layer: "top" }),
+      node("d", { layer: "bot" }),
+      node("e", { layer: "bot" }),
+      node("s", { from: "a", right: 1 }),
+      node("t", { from: "s", down: 1 }),
     ],
-    nodes: [node("s", { from: "a", right: 1 }), node("t", { from: "s", down: 1 })],
+    orders: [
+      { of: "top", items: ["a", "b", "c"] },
+      { of: "bot", items: ["d", "note", "e"] },
+    ],
     texts: [{ id: "note", text: "Note", layer: "bot" }],
     edges: [],
   };
@@ -125,7 +134,7 @@ describe("the changes of where a node is", () => {
     expect(takeNode(d, "s")?.layer).toBeUndefined();
     expect(ids(steppedNodes(d))).toEqual(["t"]);
     takeNode(d, "t");
-    expect("nodes" in d).toBe(false);
+    expect(steppedNodes(d)).toEqual([]);
   });
 
   it("gives a layer a new order of its nodes, which the caller's list does not share", () => {
@@ -152,7 +161,7 @@ describe("the derived diagrams", () => {
   it("makes an empty layer, with its label only when it has one", () => {
     const d = sample();
     const plain = emptyLayer("mid");
-    expect(plain).toEqual({ id: "mid", nodes: [] });
+    expect(plain).toEqual({ id: "mid" });
     expect(nodesIn(d, emptyLayer("mid", "Mid"))).toEqual([]);
     expect(emptyLayer("mid", "Mid").label).toBe("Mid");
   });

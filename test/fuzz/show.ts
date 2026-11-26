@@ -5,6 +5,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { check } from "../../src/check/index.ts";
 import { layout } from "../../src/layout/index.ts";
+import { nodesIn } from "../../src/objects/places.ts";
 import { renderPng, renderSvg } from "../../src/render/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { say } from "../say.ts";
@@ -17,7 +18,7 @@ const m = await createMeasurer();
 const { diagram } = generate(seed, m);
 const scene = layout(diagram, m);
 const found = [...failures(check(diagram, scene, m)), ...geometryFailures(scene)];
-const nodes = diagram.layers.reduce((s, l) => s + l.nodes.length, 0);
+const nodes = diagram.layers.reduce((s, l) => s + nodesIn(diagram, l).length, 0);
 say(
   `seed ${seed}: ${diagram.layers.length} layers, ${nodes} nodes, ${diagram.edges.length} edges, ${scene.width}x${scene.height}, ${found.length} engine-owned defects`,
 );

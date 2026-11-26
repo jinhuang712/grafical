@@ -3,7 +3,6 @@
 // and its rules over the whole diagram in operations/checks/aligns.ts, sizes.ts and steps.ts.
 
 import { z } from "zod";
-import type { Diagram } from "./diagram.ts";
 import { attribute, type Held, table } from "./file/attribute.ts";
 import type { LabelAlign } from "./file/fields.ts";
 import { LABEL_ALIGNS, nodeId, text } from "./file/fields.ts";
@@ -23,6 +22,8 @@ export interface DiagramNode extends Held<typeof NODE_FIELDS> {
   /** Absent: centred. */
   labelAlign?: LabelAlign;
   kind: NodeKind;
+  /** The layer it lies in. Absent: it is placed by steps from the node `from` names (specs/decisions, "Steps from another node"). */
+  layer?: string;
   /** A second, smaller edge, such as a port or a topic name. */
   sublabel?: string;
   /** The id of the group (system) this node belongs to (specs/decisions, "Layers unseen, groups as systems"). */
@@ -98,11 +99,25 @@ export const stepNodeSchema = nodeSchema.omit({ align: true, lane: true, column:
   right: steps.optional(),
 });
 
+/** A node in a layer, which names it: the layer's own schema checks its id. */
+const layerNodeSchema = nodeSchema.extend({ layer: z.string() });
+
+/**
+ * A node of a parsed file: one that names its layer, or one placed by steps. Each is checked by its own schema, so that
+ * a refusal names the attributes the node takes.
+ */
+export const anyNodeSchema = z.unknown().transform((v, ctx) => {
+  const inLayer = v !== null && typeof v === "object" && "layer" in v;
+  const r = (inLayer ? layerNodeSchema : stepNodeSchema).safeParse(v);
+  if (r.success) return r.data;
+  for (const issue of r.error.issues) ctx.addIssue(issue as Parameters<typeof ctx.addIssue>[0]);
+  return z.NEVER;
+});
+
 /** A node of a parsed file, as the model holds it: one in a layer or one placed by steps. */
-export function buildNode(
-  n: z.output<typeof nodeSchema> | z.output<typeof stepNodeSchema>,
-): DiagramNode {
+export function buildNode(n: z.output<typeof anyNodeSchema>): DiagramNode {
   const node: DiagramNode = { id: n.id, label: n.label, kind: n.kind };
+  if ("layer" in n) node.layer = n.layer;
   if (n.sublabel !== undefined) node.sublabel = n.sublabel;
   if (n.labelAlign !== undefined) node.labelAlign = n.labelAlign;
   if (n.group !== undefined) node.group = n.group;
@@ -166,19 +181,15 @@ export const NODE_ATTRS = [
   ...NODE_ATTRIBUTES.names,
 ];
 
-/** The node blocks of the file: the layers' nodes in order, then the nodes placed by steps. */
-export function writeNodes(d: Diagram): string[] {
-  const listed = [
-    ...d.layers.flatMap((l) => l.nodes.map((n) => ({ n, layer: l.id as string | undefined }))),
-    ...(d.nodes ?? []).map((n) => ({ n, layer: undefined })),
-  ];
-  return listed.map(({ n, layer }) =>
+/** The node blocks of the file, in the order given: the layers' nodes in order, then the nodes placed by steps. */
+export function writeNodes(nodes: readonly DiagramNode[]): string[] {
+  return nodes.map((n) =>
     block("node", n.id, [
       ["type", ref(n.type ?? n.kind)],
       ["text", quote(n.label)],
       ["sublabel", opt(n.sublabel, quote)],
       ["text-align", n.labelAlign],
-      ["layer", opt(layer)],
+      ["layer", opt(n.layer)],
       ["group", opt(n.group)],
       ["from", opt(n.from)],
       ...STEP_KEYS.map((k): Attr => [k, num(n[k])]),
@@ -187,7 +198,7 @@ export function writeNodes(d: Diagram): string[] {
   );
 }
 
-/** One node block as the plain object, with the marks that name it. */
+/** One node block as the plain object, with its layer and the marks that name it. */
 export function readNode(
   r: Read,
   marksOn: Map<string, Record<string, unknown>>,
@@ -200,6 +211,7 @@ export function readNode(
       text: "label",
       sublabel: "sublabel",
       "text-align": "labelAlign",
+      layer: "layer",
       group: "group",
       from: "from",
       ...Object.fromEntries(STEP_KEYS.map((k) => [k, k])),

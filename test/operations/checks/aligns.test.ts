@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Diagram } from "../../../src/objects/diagram.ts";
+import { nodesIn } from "../../../src/objects/places.ts";
 import { checkAligns } from "../../../src/operations/checks/aligns.ts";
 import { n, twoRows } from "../../fixtures/build.ts";
 
@@ -7,8 +8,8 @@ const aligned = (d: Diagram) =>
   checkAligns(
     d,
     2,
-    new Map(d.layers.flatMap((l) => l.nodes.map((x) => [x.id, l.id] as const))),
-    d.layers.flatMap((l) => l.nodes.map((x) => x.id)),
+    new Map(d.layers.flatMap((l) => nodesIn(d, l).map((x) => [x.id, l.id] as const))),
+    d.layers.flatMap((l) => nodesIn(d, l).map((x) => x.id)),
   );
 
 describe("checkAligns", () => {

@@ -6,6 +6,7 @@ import { check } from "../../src/check/index.ts";
 import type { Rect } from "../../src/core/geometry.ts";
 import { layout, layoutFramed } from "../../src/layout/index.ts";
 import type { Scene } from "../../src/layout/scene.ts";
+import { nodesIn } from "../../src/objects/places.ts";
 import { applyOps } from "../../src/pipeline/apply.ts";
 import { renderSvg } from "../../src/render/svg.ts";
 import { THEMES } from "../../src/theme/themes.ts";
@@ -140,13 +141,16 @@ describe("a card and a badge keep clear of a text", () => {
 describe("a text and the groups", () => {
   it("between the members of a group splits it, and is refused", () => {
     const d = catalogSyncGrouped;
-    const grouped = d.layers.find((l) => l.nodes.filter((n) => n.group !== undefined).length >= 2);
-    const [a, b] = grouped?.nodes.filter((n) => n.group === grouped.nodes[0]?.group) ?? [];
+    const grouped = d.layers.find(
+      (l) => nodesIn(d, l).filter((n) => n.group !== undefined).length >= 2,
+    );
+    const row = grouped === undefined ? [] : nodesIn(d, grouped);
+    const [a, b] = row.filter((n) => n.group === row[0]?.group);
     if (grouped === undefined || a === undefined || b === undefined)
       throw new Error("no group of two");
     const between = applyOps(d, [text({ layer: grouped.id, after: a.id })]);
     // Two members that stand side by side are split by a text between them.
-    const adjacent = grouped.nodes.indexOf(b) === grouped.nodes.indexOf(a) + 1;
+    const adjacent = row.indexOf(b) === row.indexOf(a) + 1;
     expect("errors" in between).toBe(adjacent);
     if ("errors" in between) {
       expect(between.errors[0]?.code).toBe("group-split");
@@ -166,8 +170,8 @@ describe("stability: a text adds no fact to the others", () => {
     it(`${name}: a text in one layer keeps every other node's layer, order, group, lane and alignment`, () => {
       const out: string[] = [];
       for (const l of d.layers) {
-        const first = l.nodes[0];
-        const last = l.nodes[l.nodes.length - 1];
+        const first = nodesIn(d, l)[0];
+        const last = nodesIn(d, l).at(-1);
         for (const place of [{ first: true }, { last: true }]) {
           const r = applyOps(d, [text({ layer: l.id, ...place })]);
           // A text a group would not hold is refused, as the model does for a node.

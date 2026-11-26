@@ -2,7 +2,6 @@
 // Its operations run in operations/apply/layer.ts and its difference in operations/diff/layer.ts.
 
 import { z } from "zod";
-import type { Diagram } from "./diagram.ts";
 import { attribute, type Held, table } from "./file/attribute.ts";
 import { nodeId, text } from "./file/fields.ts";
 import { type Block, list, type Read, value } from "./file/read.ts";
@@ -10,8 +9,6 @@ import { ownTable, STYLE_MARKS } from "./file/style-attributes.ts";
 import { ID, many, one, PLACE, resettable, TEXT } from "./file/words.ts";
 import { block, ref } from "./file/write.ts";
 import { along, named } from "./label.ts";
-import type { DiagramNode } from "./node.ts";
-import { buildNode, nodeSchema, readNode } from "./node.ts";
 
 /**
  * How a layer is drawn once an edge ends at it (specs/decisions, "A layer with no node as one bar"): as a box, with a box's
@@ -39,13 +36,17 @@ export interface Layer extends Held<typeof LAYER_FIELDS> {
   labelAt?: number;
   /** Its name, drawn only when the layer is drawn (specs/decisions, "Layers unseen, groups as systems"). */
   label?: string;
-  /** Ordered: list order is the order within the layer. */
-  nodes: DiagramNode[];
-  /**
-   * The ids of its members in order across, nodes and texts both, kept only while a text sits in the layer (specs/decisions, "A text is the picture's own words, and a note is words about one object",
-   * specs/grafical-file.md, "A place as a relation"). Its nodes run in the order of `nodes`.
-   */
-  order?: string[];
+}
+
+/**
+ * The order across a layer's members, an `<order>` of the file (specs/grafical-file.md, "A place as a relation"): the
+ * ids of its nodes and of the texts that sit in its cells (specs/decisions, "A text is the picture's own words, and a
+ * note is words about one object").
+ */
+export interface LayerOrder {
+  /** The layer whose members it orders. */
+  of: string;
+  items: string[];
 }
 
 export const layerSchema = z.strictObject({
@@ -53,9 +54,10 @@ export const layerSchema = z.strictObject({
   label: text.optional(),
   labelAt: z.number().min(0).max(1).optional(),
   ...LAYER_ATTRIBUTES.schema,
-  nodes: z.array(nodeSchema).default([]),
-  order: z.array(nodeId).optional(),
 });
+
+/** The order across a layer's members, as a parsed file holds it where the order lists a text. */
+export const layerOrderSchema = z.strictObject({ of: z.string(), items: z.array(nodeId) });
 
 /** A layer of a parsed file, as the model holds it. */
 export function buildLayer(l: z.output<typeof layerSchema>): Layer {
@@ -63,11 +65,8 @@ export function buildLayer(l: z.output<typeof layerSchema>): Layer {
     id: l.id,
     ...(l.label === undefined ? {} : { label: l.label }),
     ...(l.labelAt === undefined ? {} : { labelAt: l.labelAt }),
-    nodes: [],
   };
   LAYER_ATTRIBUTES.copy(l, layer);
-  layer.nodes = l.nodes.map(buildNode);
-  if (l.order !== undefined) layer.order = [...l.order];
   return layer;
 }
 
@@ -82,27 +81,29 @@ export function writeLayers(layers: readonly Layer[]): string[] {
   return layers.map((l) => block("layer", l.id, LAYER_ATTRIBUTES.write(l)));
 }
 
-/** The order of the layers, then the order of each layer's members. */
-export function writeOrders(d: Diagram): string[] {
+/** The order of the layers, then the order of each layer's members across, as `members` gives them. */
+export function writeOrders(
+  layers: readonly Layer[],
+  members: (l: Layer) => readonly string[],
+): string[] {
   const blocks: string[] = [];
-  if (d.layers.length > 0) {
+  if (layers.length > 0) {
     blocks.push(
       block("order", "layers", [
         ["of", "@diagram"],
         ["axis", "down"],
-        ["items", d.layers.map((l) => ref(l.id))],
+        ["items", layers.map((l) => ref(l.id))],
       ]),
     );
   }
-  for (const l of d.layers) {
-    // A layer's members across: its nodes and the texts that sit in its cells.
-    const members = l.order ?? l.nodes.map((n) => n.id);
-    if (members.length === 0) continue;
+  for (const l of layers) {
+    const ids = members(l);
+    if (ids.length === 0) continue;
     blocks.push(
       block("order", `${l.id}-order`, [
         ["of", ref(l.id)],
         ["axis", "across"],
-        ["items", members.map(ref)],
+        ["items", ids.map(ref)],
       ]),
     );
   }
@@ -118,17 +119,10 @@ export function readOrders(r: Read): Map<string, string[]> {
   );
 }
 
-/** The layers, in the diagram's order, each with the nodes its order lists. */
-export function readLayers(
-  r: Read,
-  orders: Map<string, string[]>,
-  marksOn: Map<string, Record<string, unknown>>,
-): Record<string, unknown>[] {
-  const byId = new Map(r.of("node").map((b) => [b.id as string, b]));
-  const textBlocks = new Map(r.of("text").map((b) => [b.id as string, b]));
+/** The layers, in the diagram's order. */
+export function readLayers(r: Read, orders: Map<string, string[]>): Record<string, unknown>[] {
   const layerBlocks = new Map(r.of("layer").map((b) => [b.id as string, b]));
-  const ids = orders.get("diagram") ?? [];
-  return ids.map((id) => {
+  return (orders.get("diagram") ?? []).map((id) => {
     const b = layerBlocks.get(id);
     const o: Record<string, unknown> = { id };
     if (b !== undefined) {
@@ -136,15 +130,6 @@ export function readLayers(
     }
     named(r, id, o);
     along(r, id, o);
-    const items = orders.get(id) ?? [];
-    // A text in a cell is a member of the order too (specs/decisions, "A text is the picture's own words, and a note is words about one object").
-    if (items.some((n) => textBlocks.has(n))) o.order = items;
-    o.nodes = items
-      .filter((n) => !textBlocks.has(n))
-      .map((n) => {
-        const nb = byId.get(n);
-        return nb === undefined ? { id: n } : readNode(r, marksOn, nb);
-      });
     return o;
   });
 }

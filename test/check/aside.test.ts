@@ -6,7 +6,9 @@ import { drawing, warningsOf } from "../../src/check/drawing.ts";
 import { check } from "../../src/check/index.ts";
 import { arrangementCost, asideNodes, layout } from "../../src/layout/index.ts";
 import type { Diagram, DiagramNode, Layer } from "../../src/objects/index.ts";
+import { orderNodes, putNode, putStepped } from "../../src/objects/places.ts";
 import { createMeasurer } from "../../src/text/index.ts";
+import { layered } from "../fixtures/build.ts";
 
 const m = await createMeasurer();
 
@@ -23,17 +25,17 @@ function diagram(store: DiagramNode, low: DiagramNode[] = []): Diagram {
   const d: Diagram = {
     grafical: 1,
     title: "T",
-    layers: [
+    ...layered([
       { id: "top", label: "Top", nodes: [makeNode("a"), makeNode("b")] },
       { id: "low", label: "Low", nodes: low },
-    ],
+    ]),
     edges: [
       { id: "a-db", from: "a", to: "db", kind: "call" },
       { id: "b-db", from: "b", to: "db", kind: "call" },
     ],
   };
-  if (store.from !== undefined) d.nodes = [store];
-  else d.layers[1]?.nodes.push(store);
+  if (store.from !== undefined) putStepped(d, store);
+  else putNode(d, store, d.layers[1] as Layer, low.length);
   return d;
 }
 
@@ -60,11 +62,11 @@ describe('a node beside every node it connects to (specs/decisions, "Who chose i
       { id: "b-q", from: "b", to: "q", kind: "call" },
     );
     const between: Diagram = structuredClone(last);
-    (between.layers[1] as Layer).nodes = [
+    orderNodes(between, between.layers[1] as Layer, [
       makeNode("p"),
       makeNode("db", { kind: "store" }),
       makeNode("q"),
-    ];
+    ]);
     const scene = layout(last, m);
     expect(asideNodes(scene).map((x) => x.node)).toEqual(["db"]);
     expect(check(last, scene, m)).toEqual([]);

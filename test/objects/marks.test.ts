@@ -1,30 +1,31 @@
 import { describe, expect, it } from "vitest";
 import type { Diagram } from "../../src/objects/diagram.ts";
 import { markAt, marksByNode, marksOf, putMark, takeMark } from "../../src/objects/marks.ts";
+import { layered } from "../fixtures/build.ts";
 
 /** A layer of three nodes, two with marks, and a node placed by steps with one. */
 function sample(): Diagram {
   return {
     grafical: 1,
     title: "T",
-    layers: [
-      {
-        id: "top",
-        nodes: [
-          { id: "a", label: "A", kind: "service", marks: { "top-left": "!", left: "🔥" } },
-          { id: "b", label: "B", kind: "service" },
-          {
-            id: "c",
-            label: "C",
-            kind: "service",
-            marks: { "bottom-right": { text: "v2", bg: "#d1242f" } },
-          },
-        ],
-      },
-    ],
-    nodes: [
-      { id: "s", label: "S", kind: "service", from: "a", right: 1, marks: { "top-right": "?" } },
-    ],
+    ...layered(
+      [
+        {
+          id: "top",
+          nodes: [
+            { id: "a", label: "A", kind: "service", marks: { "top-left": "!", left: "🔥" } },
+            { id: "b", label: "B", kind: "service" },
+            {
+              id: "c",
+              label: "C",
+              kind: "service",
+              marks: { "bottom-right": { text: "v2", bg: "#d1242f" } },
+            },
+          ],
+        },
+      ],
+      [{ id: "s", label: "S", kind: "service", from: "a", right: 1, marks: { "top-right": "?" } }],
+    ),
     edges: [],
   };
 }

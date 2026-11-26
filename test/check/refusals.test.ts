@@ -10,6 +10,7 @@ import { DESCRIPTIONS } from "../../src/cli/codes.ts";
 import type { Block } from "../../src/cli/problems.ts";
 import { blocks } from "../../src/cli/write.ts";
 import type { Diagram } from "../../src/objects/diagram.ts";
+import { nodesIn } from "../../src/objects/places.ts";
 import { type Op, parseOp } from "../../src/operations/ops.ts";
 import { readDiagram } from "../../src/pipeline/apply.ts";
 import { attempt, failure, isReport } from "../../src/pipeline/pipeline.ts";
@@ -39,7 +40,7 @@ const PLACES = ["top-left", "top", "top-right", "bottom-left", "left", "outside-
 function changes(d: Diagram, seed: number, count: number): Op[] {
   const r = rng(seed);
   const pick = <T>(xs: readonly T[]): T => xs[Math.floor(r() * xs.length)] as T;
-  const nodes = d.layers.flatMap((l) => l.nodes.map((n) => n.id));
+  const nodes = d.layers.flatMap((l) => nodesIn(d, l).map((n) => n.id));
   const layerIds = d.layers.map((l) => l.id);
   const groups = (d.groups ?? []).map((g) => g.id);
   const edges = d.edges.map((e) => e.id);

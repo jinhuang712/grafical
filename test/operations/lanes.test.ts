@@ -5,10 +5,12 @@ import type { Rect } from "../../src/core/geometry.ts";
 import { layout } from "../../src/layout/index.ts";
 import type { Scene } from "../../src/layout/scene.ts";
 import { writeDiagram } from "../../src/objects/io.ts";
+import { nodesIn } from "../../src/objects/places.ts";
 import type { Op } from "../../src/operations/ops.ts";
 import { readDiagram } from "../../src/pipeline/apply.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { fail, applied as ok } from "../fixtures/apply.ts";
+import { row } from "../fixtures/build.ts";
 
 const m = await createMeasurer();
 
@@ -69,8 +71,8 @@ describe('lanes in the model (specs/decisions, "Lanes run one way")', () => {
       { op: "node.set", ids: ["orders", "ordersdb"], lane: "ord" },
     ]);
     // Lanes go left to right in list order: payments now comes first in its layers.
-    expect(d.layers[2]?.nodes.map((n) => n.id)).toEqual(["payments", "orders"]);
-    expect(d.layers[3]?.nodes.map((n) => n.id)).toEqual(["ledger", "ordersdb"]);
+    expect(row(d, 2).map((n) => n.id)).toEqual(["payments", "orders"]);
+    expect(row(d, 3).map((n) => n.id)).toEqual(["ledger", "ordersdb"]);
     expect(changed).toEqual(expect.arrayContaining(["payments", "ledger"]));
     expect(showDiagram(d)).toContain('lane pay "Payments team" (columns): payments, ledger');
   });
@@ -125,7 +127,7 @@ describe('lanes in the model (specs/decisions, "Lanes run one way")', () => {
       { op: "lane.set", ids: ["a"], label: "A" },
       { op: "node.set", ids: ["orders", "payments"], lane: "a" },
     ]);
-    const lanes = d.layers.flatMap((l) => l.nodes).filter((n) => n.lane === "a");
+    const lanes = d.layers.flatMap((l) => nodesIn(d, l)).filter((n) => n.lane === "a");
     expect(lanes.map((n) => n.id)).toEqual(["orders", "payments"]);
   });
 
@@ -151,7 +153,9 @@ describe('lanes in the model (specs/decisions, "Lanes run one way")', () => {
     const { diagram: after, changed } = ok(d, [{ op: "lane.remove", ids: ["pay"] }]);
     expect(after.lanes).toBeUndefined();
     expect(after.edges.some((e) => e.to === "pay")).toBe(false);
-    expect(after.layers.flatMap((l) => l.nodes).some((n) => n.lane !== undefined)).toBe(false);
+    expect(after.layers.flatMap((l) => nodesIn(after, l)).some((n) => n.lane !== undefined)).toBe(
+      false,
+    );
     expect(changed).toEqual(expect.arrayContaining(["pay", "gateway-pay", "payments", "ledger"]));
   });
 

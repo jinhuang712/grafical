@@ -10,7 +10,9 @@ export const fromYaml = (text: string) => validateDiagram(parse(text));
 
 export const m = await createMeasurer();
 
-export const node = (id: string, kind = "service") => `{id: ${id}, label: ${id}, kind: ${kind}}`;
+/** A node of the plain object, in the layer `layer`. */
+export const node = (id: string, kind: string, layer: string) =>
+  `{id: ${id}, label: ${id}, kind: ${kind}, layer: ${layer}}`;
 
 export function bends(points: Point[]): number {
   let n = 0;

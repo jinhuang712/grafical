@@ -6,6 +6,7 @@ import { applyOps } from "../../src/pipeline/apply.ts";
 import { nodeTypes } from "../../src/theme/paint.ts";
 import { PAINT } from "../../src/theme/themes.ts";
 import { fail, applied as ok } from "../fixtures/apply.ts";
+import { row } from "../fixtures/build.ts";
 import { base, empty } from "./ops.shared.ts";
 
 describe("refusals that say what was meant", () => {
@@ -90,8 +91,7 @@ describe("refusals that say what was meant", () => {
   });
 });
 
-const ids = (d: Diagram, layer: string) =>
-  d.layers.find((l) => l.id === layer)?.nodes.map((n) => n.id);
+const ids = (d: Diagram, layer: string) => row(d, layer).map((n) => n.id);
 
 describe("diagram --set", () => {
   it("creates a diagram from nothing", () => {
@@ -152,10 +152,11 @@ describe("node --set", () => {
         first: true,
       },
     ]);
-    expect(r.diagram.layers[1]?.nodes.find((n) => n.id === "n")).toEqual({
+    expect(row(r.diagram, 1).find((n) => n.id === "n")).toEqual({
       id: "n",
       label: "N",
       kind: "queue",
+      layer: "bottom",
       size: "l",
       sublabel: ":9",
       align: "a",
@@ -201,7 +202,7 @@ describe("node --set", () => {
       last: true,
     });
     const r = ok(base, [acc("x1"), acc("x2"), acc("x3")]);
-    const marked = r.diagram.layers[0]?.nodes.filter((n) => n.style?.includes("emphasis"));
+    const marked = row(r.diagram, 0).filter((n) => n.style?.includes("emphasis"));
     expect(marked?.map((n) => n.id)).toEqual(["x1", "x2", "x3"]);
   });
 });
@@ -209,7 +210,7 @@ describe("node --set", () => {
 describe("node --set, --move and --remove", () => {
   it("renames the label and keeps the id", () => {
     const r = ok(base, [{ op: "node.set", ids: ["a"], label: "Alpha" }]);
-    expect(r.diagram.layers[0]?.nodes[0]).toMatchObject({ id: "a", label: "Alpha" });
+    expect(row(r.diagram, 0)[0]).toMatchObject({ id: "a", label: "Alpha" });
     expect(r.changed).toEqual(["a"]);
     // A new id makes a node, which needs a layer.
     expect(fail(base, [{ op: "node.set", ids: ["q"], label: "Q" }])[0]).toMatchObject({
@@ -276,6 +277,6 @@ describe("node --set, --move and --remove", () => {
     ]).diagram;
     const r = ok(d, [{ op: "node.remove", ids: ["a"] }]);
     expect(r.changed).toEqual(["a", "n"]);
-    expect(r.diagram.layers[1]?.nodes.find((n) => n.id === "n")?.align).toBeUndefined();
+    expect(row(r.diagram, 1).find((n) => n.id === "n")?.align).toBeUndefined();
   });
 });

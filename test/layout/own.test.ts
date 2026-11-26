@@ -9,6 +9,7 @@ import { parseOp } from "../../src/operations/ops.ts";
 import { readDiagram } from "../../src/pipeline/apply.ts";
 import { renderSvg } from "../../src/render/svg.ts";
 import { go, refused } from "../fixtures/apply.ts";
+import { row } from "../fixtures/build.ts";
 import { BASE, node, scene } from "./own.shared.ts";
 
 describe("a look an object holds itself", () => {
@@ -33,7 +34,7 @@ describe("a look an object holds itself", () => {
     // `-` gives the value back to the styles.
     const back = go(own, { op: "node.set", ids: ["x"], fill: "-" });
     expect(node(back, "x").look?.fill).toBe("#0000ff");
-    expect(back.layers[0]?.nodes[0]?.fill).toBeUndefined();
+    expect(row(back, 0)[0]?.fill).toBeUndefined();
   });
 
   it("colors an edge, and an edge's label, over the styles they mark", () => {

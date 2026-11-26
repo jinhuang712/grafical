@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { orderMembers } from "../../../src/objects/places.ts";
 import type { DiagramText } from "../../../src/objects/text.ts";
 import { checkTexts } from "../../../src/operations/checks/texts.ts";
 import { e, n, twoRows } from "../../fixtures/build.ts";
@@ -16,7 +17,7 @@ describe("checkTexts", () => {
       { id: "t3", text: "z", foot: true },
     );
     const top = d.layers[0];
-    if (top !== undefined) top.order = ["a", "t1"];
+    if (top !== undefined) orderMembers(d, top, ["a", "t1"]);
     expect(checkTexts(d, 0)).toEqual([]);
   });
 
@@ -37,7 +38,9 @@ describe("checkTexts", () => {
 
   it("refuses a text in a bar, and a layer's order that leaves out a text in its cells", () => {
     const d = texts({ id: "t", text: "x", layer: "bar" });
-    d.layers.push({ id: "bar", label: "Bar", nodes: [], order: ["t"] });
+    const bar = { id: "bar", label: "Bar" };
+    d.layers.push(bar);
+    orderMembers(d, bar, ["t"]);
     d.edges.push(e("b", "bar", "call"));
     expect(checkTexts(d, 0)).toEqual([
       {

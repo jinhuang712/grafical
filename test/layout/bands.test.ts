@@ -21,9 +21,17 @@ describe("edges that end at a band", () => {
     const d = fromYaml(`grafical: 1
 title: band
 layers:
-  - {id: apps, label: Apps, nodes: [${node("rider", "actor")}, ${node("ops", "actor")}, ${node("driver", "actor")}]}
-  - {id: gateway, label: Gateway, nodes: [${node("socket")}]}
-  - {id: core, label: Core, nodes: [${node("booking")}, ${node("matcher")}, ${node("payments")}]}
+  - {id: apps, label: Apps}
+  - {id: gateway, label: Gateway}
+  - {id: core, label: Core}
+nodes:
+  - ${node("rider", "actor", "apps")}
+  - ${node("ops", "actor", "apps")}
+  - ${node("driver", "actor", "apps")}
+  - ${node("socket", "service", "gateway")}
+  - ${node("booking", "service", "core")}
+  - ${node("matcher", "service", "core")}
+  - ${node("payments", "service", "core")}
 edges:
   - {id: rider-gateway, from: rider, to: gateway}
   - {id: driver-socket, from: driver, to: socket}
@@ -46,9 +54,15 @@ describe('a layer with no node as one bar (specs/decisions, "A layer with no nod
     fromYaml(`grafical: 1
 title: bar
 layers:
-  - {id: apps, label: Apps, nodes: [${node("rider", "actor")}, ${node("driver", "actor")}]}
-  - {id: gateway, label: API gateway${look}, nodes: []}
-  - {id: core, label: Core, nodes: [${node("booking")}, ${node("matcher")}, ${node("payments")}]}
+  - {id: apps, label: Apps}
+  - {id: gateway, label: API gateway${look}}
+  - {id: core, label: Core}
+nodes:
+  - ${node("rider", "actor", "apps")}
+  - ${node("driver", "actor", "apps")}
+  - ${node("booking", "service", "core")}
+  - ${node("matcher", "service", "core")}
+  - ${node("payments", "service", "core")}
 edges:
   - {id: rider-gateway, from: rider, to: gateway}
   - {id: driver-gateway, from: driver, to: gateway}
@@ -80,9 +94,12 @@ edges:
     const d = fromYaml(`grafical: 1
 title: passing
 layers:
-  - {id: top, nodes: [${node("a")}]}
-  - {id: bus, label: events, look: box, nodes: []}
-  - {id: low, nodes: [${node("b")}]}
+  - {id: top}
+  - {id: bus, label: events, look: box}
+  - {id: low}
+nodes:
+  - ${node("a", "service", "top")}
+  - ${node("b", "service", "low")}
 edges:
   - {id: a-bus, from: a, to: bus, label: locations}
   - {id: b-a, from: b, to: a, label: offer trip, pass: true}
@@ -127,12 +144,15 @@ edges:
     const d = fromYaml(`grafical: 1
 title: bundle
 layers:
-  - {id: services, nodes: [${node("orders")}, ${node("billing")}, ${node("shipping")}]}
-  - {id: bundle, label: Message-oriented middleware, nodes: []}
-  - id: stores
-    nodes:
-      - {id: orders-db, label: orders-db, kind: store, align: orders}
-      - {id: shipping-db, label: shipping-db, kind: store, align: shipping}
+  - {id: services}
+  - {id: bundle, label: Message-oriented middleware}
+  - {id: stores}
+nodes:
+  - ${node("orders", "service", "services")}
+  - ${node("billing", "service", "services")}
+  - ${node("shipping", "service", "services")}
+  - {id: orders-db, label: orders-db, kind: store, align: orders, layer: stores}
+  - {id: shipping-db, label: shipping-db, kind: store, align: shipping, layer: stores}
 edges:
   - {id: billing-bundle, from: billing, to: bundle}
   - {id: orders-orders-db, from: orders, to: orders-db, pass: true}
@@ -162,8 +182,12 @@ describe('a bar\'s name (specs/decisions, "A layer with no node as one bar")', (
     fromYaml(`grafical: 1
 title: bar name
 layers:
-  - {id: apps, label: Apps, nodes: [${node("rider", "actor")}, ${node("driver", "actor")}, ${node("guest", "actor")}]}
-  - {id: gateway, label: Gateway${at}, nodes: []}
+  - {id: apps, label: Apps}
+  - {id: gateway, label: Gateway${at}}
+nodes:
+  - ${node("rider", "actor", "apps")}
+  - ${node("driver", "actor", "apps")}
+  - ${node("guest", "actor", "apps")}
 edges:
 ${edges}
 `) as Diagram;
@@ -213,9 +237,14 @@ describe('a bar across a group (specs/decisions, "A layer with no node as one ba
     fromYaml(`grafical: 1
 title: across
 layers:
-  - {id: apps, label: Apps, nodes: [${node("api", "actor")}, ${node("web", "actor")}]}
-  - {id: bus, label: Event bus${bar}, nodes: []}
-  - {id: work, label: Work, nodes: [${node("worker")}, ${node("mail")}]}
+  - {id: apps, label: Apps}
+  - {id: bus, label: Event bus${bar}}
+  - {id: work, label: Work}
+nodes:
+  - ${node("api", "actor", "apps")}
+  - ${node("web", "actor", "apps")}
+  - ${node("worker", "service", "work")}
+  - ${node("mail", "service", "work")}
 groups:
   - {id: team, label: Orders team}
 ${edges}

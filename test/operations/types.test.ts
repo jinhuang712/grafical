@@ -9,6 +9,7 @@ import { readDiagram } from "../../src/pipeline/apply.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { PAINT } from "../../src/theme/themes.ts";
 import { go, refused } from "../fixtures/apply.ts";
+import { row } from "../fixtures/build.ts";
 
 const m = await createMeasurer();
 
@@ -32,7 +33,7 @@ describe("a type of one's own", () => {
     expect(toNode[0]).toMatchObject({ code: "unknown-type", field: "base", found: "store" });
     // A base of its own sort is fine.
     const d = go(BASE, { op: "type.set", ids: ["db"], base: "queue" });
-    expect(d.layers[0]?.nodes[0]?.kind).toBe("queue");
+    expect(row(d, 0)[0]?.kind).toBe("queue");
   });
 
   it("chooses a shape only for a node", () => {
@@ -45,8 +46,8 @@ describe("a type of one's own", () => {
     ).toHaveLength(1);
     // The node keeps the built-in type its own type starts from, whatever shape that type chooses.
     const d = go(BASE, { op: "type.set", ids: ["db"], shape: "pill" });
-    expect(d.layers[0]?.nodes[0]?.kind).toBe("store");
-    expect((readDiagram(writeGrafical(d)) as Diagram).layers[0]?.nodes[0]?.kind).toBe("store");
+    expect(row(d, 0)[0]?.kind).toBe("store");
+    expect(row(readDiagram(writeGrafical(d)) as Diagram, 0)[0]?.kind).toBe("store");
   });
 
   it("draws the shape it chooses in the paint and the dash of its base", () => {

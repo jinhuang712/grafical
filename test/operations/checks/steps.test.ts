@@ -1,12 +1,14 @@
 import { describe, expect, it } from "vitest";
 import type { DiagramNode } from "../../../src/objects/node.ts";
+import { putStepped } from "../../../src/objects/places.ts";
 import { checkSteps } from "../../../src/operations/checks/steps.ts";
 import { n, twoRows } from "../../fixtures/build.ts";
 
-const placed = (...nodes: DiagramNode[]) => ({
-  ...twoRows([n("a", "A", "service", "m")], [], []),
-  nodes,
-});
+const placed = (...nodes: DiagramNode[]) => {
+  const d = twoRows([n("a", "A", "service", "m")], [], []);
+  for (const x of nodes) putStepped(d, x);
+  return d;
+};
 const step = (id: string, more: Partial<DiagramNode>): DiagramNode => ({
   id,
   label: id,

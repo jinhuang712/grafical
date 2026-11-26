@@ -9,6 +9,7 @@ import type { Diagram } from "../../src/objects/index.ts";
 import { applyOps } from "../../src/pipeline/apply.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { THEMES } from "../../src/theme/themes.ts";
+import { layered } from "../fixtures/build.ts";
 import { edgeLooks } from "../fixtures/diagrams.ts";
 
 const m = await createMeasurer();
@@ -43,10 +44,10 @@ describe('columns in the picture (specs/decisions, "Columns beside layers")', ()
     const d: Diagram = {
       grafical: 1,
       title: "T",
-      layers: [
+      ...layered([
         { id: "r1", label: "R1", nodes: [{ id: "a", label: "A", kind: "service", column: "c1" }] },
         { id: "r2", label: "R2", nodes: [{ id: "b", label: "B", kind: "service", column: "c2" }] },
-      ],
+      ]),
       columns: [{ id: "c1" }, { id: "c2" }],
       edges: [],
     };

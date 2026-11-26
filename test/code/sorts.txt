@@ -3,11 +3,8 @@ src/objects/edge.ts -> src/objects/label.ts
 src/objects/group.ts -> src/objects/label.ts
 src/objects/label.ts -> src/objects/diagram.ts
 src/objects/lane.ts -> src/objects/label.ts
-src/objects/layer.ts -> src/objects/diagram.ts
 src/objects/layer.ts -> src/objects/label.ts
-src/objects/layer.ts -> src/objects/node.ts
 src/objects/mark.ts -> src/objects/node.ts
-src/objects/node.ts -> src/objects/diagram.ts
 src/objects/node.ts -> src/objects/mark.ts
 src/objects/type.ts -> src/objects/diagram.ts
 src/objects/wall.ts -> src/objects/label.ts

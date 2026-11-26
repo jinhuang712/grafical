@@ -10,7 +10,7 @@ import { layout } from "../../src/layout/index.ts";
 import type { Diagram } from "../../src/objects/index.ts";
 import { readDiagram } from "../../src/pipeline/apply.ts";
 import { createMeasurer } from "../../src/text/index.ts";
-import { e, n } from "../fixtures/build.ts";
+import { e, layered, n } from "../fixtures/build.ts";
 import { catalogSync, dense } from "../fixtures/diagrams.ts";
 import { generate } from "../fuzz/gen.ts";
 import { members } from "./warnings.members.ts";
@@ -31,10 +31,10 @@ function fixture(name: string): Diagram {
 const alone: Diagram = {
   grafical: 1,
   title: "Alone",
-  layers: [
+  ...layered([
     { id: "top", label: "Top", nodes: [n("a", "A", "service", "m")] },
     { id: "low", label: "Low", nodes: [n("b", "B", "service", "m"), n("c", "C", "store", "m")] },
-  ],
+  ]),
   edges: [e("a", "b", "call")],
 };
 

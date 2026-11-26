@@ -9,6 +9,7 @@ import { createStubMeasurer } from "../../src/text/index.ts";
 import type { Measurer } from "../../src/text/types.ts";
 import { defaultNodePaint } from "../../src/theme/paint.ts";
 import { PAINT } from "../../src/theme/themes.ts";
+import { layered } from "../fixtures/build.ts";
 
 export const m = createStubMeasurer();
 
@@ -49,13 +50,13 @@ export function diagramOf(scene: Scene): Diagram {
   return {
     grafical: 1,
     title: "T",
-    layers: [
+    ...layered([
       {
         id: "l",
         label: "L",
         nodes: scene.nodes.map((n) => ({ id: n.id, label: n.id, kind: "service", size: "m" })),
       },
-    ],
+    ]),
     edges: scene.edges.map((e) => ({ id: e.id, from: e.from, to: e.to, kind: "call" })),
   };
 }

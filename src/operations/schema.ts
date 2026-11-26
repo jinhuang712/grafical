@@ -4,7 +4,7 @@ import type { OpError } from "../core/errors.ts";
 import { placeSteps } from "../objects/cells/place-steps.ts";
 import { build, type Diagram, diagramSchemaOf, FORMAT_VERSION } from "../objects/diagram.ts";
 import { parseGrafical } from "../objects/io.ts";
-import { badFileChoice, issuesToErrors } from "../objects/issues.ts";
+import { badFileChoice, fieldName, issuesToErrors } from "../objects/issues.ts";
 import { everyNode, nodesIn, steppedNodes } from "../objects/places.ts";
 import { builtInTypes, nodeTypes, type Paint, typeKinds } from "../theme/paint.ts";
 import type { Themes } from "../theme/themes.ts";
@@ -109,9 +109,10 @@ export function validateDiagram(raw: unknown, themes: Themes): Diagram | OpError
   if (newer !== undefined) return [newer];
   const named = (raw as { stylesheet?: unknown }).stylesheet;
   const paint = themes.of(typeof named === "string" ? named : undefined).paint;
-  const kinds = unknownKinds(raw, nodeTypes(paint));
+  const name = nestedName(raw);
+  const kinds = unknownKinds(raw, nodeTypes(paint), name);
   const parsed = schemaOf(paint).safeParse(raw);
-  if (!parsed.success) return [...issuesToErrors(parsed.error.issues, raw, 0), ...kinds];
+  if (!parsed.success) return [...issuesToErrors(parsed.error.issues, raw, 0, name), ...kinds];
   if (kinds.length > 0) return kinds;
   const diagram = build(parsed.data);
   const errors = checkIntegrity(diagram, themes);
@@ -152,24 +153,65 @@ function schemaOf(paint: Paint): ReturnType<typeof diagramSchemaOf> {
  * The refusal of each node whose type is no type of node of the theme, in the order of the file's lists, as the schema
  * refuses a value it does not list: the theme, and not the schema, gives the types of node.
  */
-function unknownKinds(raw: object, nodes: string[]): OpError[] {
+function unknownKinds(raw: object, nodes: string[], name: PathName): OpError[] {
   const errors: OpError[] = [];
-  const check = (list: unknown, at: PropertyKey[]) => {
-    if (!Array.isArray(list)) return;
-    list.forEach((n: unknown, j) => {
-      const kind = (n as { kind?: unknown } | null)?.kind;
-      if (typeof kind !== "string" || nodes.includes(kind)) return;
-      errors.push(badFileChoice(raw, [...at, j, "kind"], nodes, 0));
-    });
-  };
-  const { layers, nodes: placed } = raw as { layers?: unknown; nodes?: unknown };
-  if (Array.isArray(layers)) {
-    for (const [li, l] of layers.entries()) {
-      check((l as { nodes?: unknown } | null)?.nodes, ["layers", li, "nodes"]);
-    }
+  const list = (raw as { nodes?: unknown }).nodes;
+  if (!Array.isArray(list)) return errors;
+  const at = (k: number) => [...name.nodeAt(k), "kind"];
+  const order = list.map((_, k) => k).sort((a, b) => name.rank(a) - name.rank(b));
+  for (const k of order) {
+    const kind = (list[k] as { kind?: unknown } | null)?.kind;
+    if (typeof kind !== "string" || nodes.includes(kind)) continue;
+    errors.push(badFileChoice(raw, ["nodes", k, "kind"], nodes, 0, () => fieldName(at(k))));
   }
-  check(placed, ["nodes"]);
   return errors;
+}
+
+/** How a refusal names a place in the parsed file: by the path a node or an order holds in the nested value. */
+interface PathName {
+  (path: readonly PropertyKey[]): string;
+  /** The nested path of the node at `k` of the file's nodes. */
+  nodeAt(k: number): PropertyKey[];
+  /** Where the node at `k` comes among the nodes of the nested value, the layers' first. */
+  rank(k: number): number;
+}
+
+/**
+ * The names of the places of a parsed file by their path in the nested value it was, as a refusal names them: a
+ * node of a layer as `layers[0].nodes[1]`, a node placed by steps as `nodes[0]` and an order as `layers[0].order`.
+ */
+function nestedName(raw: object): PathName {
+  const { layers, nodes } = raw as { layers?: unknown; nodes?: unknown };
+  const layerIds = Array.isArray(layers)
+    ? layers.map((l) => (l as { id?: unknown } | null)?.id)
+    : [];
+  const list = Array.isArray(nodes) ? nodes : [];
+  const layerOf = (k: number) => (list[k] as { layer?: unknown } | null)?.layer;
+  const nodeAt = (k: number): PropertyKey[] => {
+    const layer = layerOf(k);
+    const before = list.slice(0, k).filter((_, j) => layerOf(j) === layer).length;
+    const li = layerIds.indexOf(layer);
+    if (layer === undefined || li < 0) return ["nodes", before];
+    return ["layers", li, "nodes", before];
+  };
+  const rank = (k: number) => {
+    const li = layerIds.indexOf(layerOf(k));
+    return (li < 0 ? layerIds.length : li) * (list.length + 1) + k;
+  };
+  const { orders } = raw as { orders?: unknown };
+  const orderOf = (k: number) =>
+    Array.isArray(orders) ? (orders[k] as { of?: unknown } | null)?.of : undefined;
+  const name = (path: readonly PropertyKey[]): string => {
+    const [top, k, ...rest] = path;
+    if (top === "nodes" && typeof k === "number") return fieldName([...nodeAt(k), ...rest]);
+    if (top === "orders" && typeof k === "number") {
+      const li = layerIds.indexOf(orderOf(k));
+      const [, ...tail] = rest;
+      return fieldName(["layers", li, "order", ...tail]);
+    }
+    return fieldName(path);
+  };
+  return Object.assign(name, { nodeAt, rank });
 }
 
 /** A diagram from the text of a .grafical file, handed the themes the pipeline read, or the errors that refuse it. */
