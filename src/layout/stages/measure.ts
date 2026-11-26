@@ -2,6 +2,7 @@ import { placeSteps } from "../../objects/cells/place-steps.ts";
 import { withCellTexts } from "../../objects/cells/texts.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import { type Label, labelsOf } from "../../objects/labels.ts";
+import { marksByNode } from "../../objects/marks.ts";
 import { orderByColumns, orderByLanes } from "../../objects/order.ts";
 import { everyNode } from "../../objects/places.ts";
 import { laneRun, wallRun, wallSplit } from "../../objects/runs.ts";
@@ -86,6 +87,8 @@ export function measure(c: StageInput) {
     labelH,
     labelSizes,
     labels: texts,
+    // Every node's marks, asked once for every stage after this one.
+    marks: marksByNode(d),
     headsOf,
     groupSubStyle: T["group-sublabel"],
     labelW: (g: { label: string }) => m.measure(g.label, groupStyle).width,

@@ -26,7 +26,7 @@ function nodeTexts(c: Regioned, n: PlacedNode, at: { rect: Rect; shape: ShapeDef
   const { m, T } = c;
   const { rect, shape } = at;
   const nodeLh = lineHeight("node-label", m, T);
-  const inset = leftInset(n.node, m, shape);
+  const inset = leftInset(c.marks.get(n.id)?.left, m, shape);
   const { label: lines, sub, room } = nodeLines(n.node, { box: n, shape }, m, T, inset);
   const block = lines.length * nodeLh + sub.length * lineHeight("node-sublabel", m, T);
   const top = shape.textTop(rect, block);
@@ -44,7 +44,7 @@ function nodeTexts(c: Regioned, n: PlacedNode, at: { rect: Rect; shape: ShapeDef
 function nodeScene(c: Regioned, layer: string, n: PlacedNode, rect: Rect): SceneNode {
   const { shape: name, paint } = drawnNode(c.theme.paint, c.d, n.node);
   const shape = SHAPES[name];
-  const marks = markRects(n.node, rect, c.m, shape);
+  const marks = markRects(c.marks.get(n.id), rect, c.m, shape);
   // A dot's label stays in the file and in show, but is not drawn (specs/decisions, "Every layered diagram type").
   const texts = c.withText && !shape.dot ? nodeTexts(c, n, { rect, shape }) : [];
   return {

@@ -14,6 +14,7 @@ import {
   markStyle,
   markText,
 } from "../../objects/mark.ts";
+import { type Marks, marksByNode } from "../../objects/marks.ts";
 import type { DiagramNode } from "../../objects/node.ts";
 import { nodesIn, withLayers } from "../../objects/places.ts";
 import { SHAPE, type ShapeDef } from "../../shapes/index.ts";
@@ -44,9 +45,8 @@ export function markHeight(mark: Mark): number {
   return MARK_STEP[markStyle(mark).size ?? DEFAULT_MARK_SIZE].h;
 }
 
-/** The width a node's text gives up for its left mark (specs/decisions, "Marks of any kind"). A diamond and a dot have no left slot. */
-export function leftInset(node: DiagramNode, m: Measurer, shape: ShapeDef): number {
-  const mark = node.marks?.left;
+/** The width a node's text gives up for its left mark `mark` (specs/decisions, "Marks of any kind"). A diamond and a dot have no left slot. */
+export function leftInset(mark: Mark | undefined, m: Measurer, shape: ShapeDef): number {
   if (mark === undefined || !shape.leftSlot) return 0;
   return markWidth(mark, m) + MARK.leftGap;
 }
@@ -57,17 +57,22 @@ export function leftInset(node: DiagramNode, m: Measurer, shape: ShapeDef): numb
  * corner as a small one does. A wide badge grows inward along the edge. The left mark is
  * inside the box, centred in its column. A diamond and a dot have corner marks only.
  */
-export function markRects(node: DiagramNode, r: Rect, m: Measurer, shape: ShapeDef): SceneMark[] {
+export function markRects(
+  marks: Marks | undefined,
+  r: Rect,
+  m: Measurer,
+  shape: ShapeDef,
+): SceneMark[] {
   const out: SceneMark[] = [];
   for (const slot of MARK_SLOTS) {
-    const mark = node.marks?.[slot];
+    const mark = marks?.[slot];
     if (mark === undefined) continue;
     const w = markWidth(mark, m);
     const h = markHeight(mark);
     const overhang = h / 2;
     let rect: Rect;
     if (slot === "left") {
-      if (leftInset(node, m, shape) === 0) continue;
+      if (leftInset(mark, m, shape) === 0) continue;
       rect = { x: r.x + SHAPE.textPad, y: r.y + (r.h - h) / 2, w, h };
     } else {
       // A corner mark grows away from its corner, so it stays over the same corner.
@@ -119,18 +124,21 @@ export function nodeLines(
   return out;
 }
 
-/** Does the node's text fit a node of this step, by the checker's rule? The default theme gives the type sizes and the shape unless they are handed in. */
+/**
+ * Does the node's text fit a node of this step, beside its left mark `look.left`, by the checker's rule? The default
+ * theme gives the type sizes and the shape unless they are handed in.
+ */
 export function fits(
   node: DiagramNode,
   step: SizeStep,
   m: Measurer,
-  look: { T: TypeRamp; shape: ShapeDef } = { T: TYPE_RAMP, shape: nodeShape(PAINT, node.kind) },
+  look: { left: Mark | undefined; T?: TypeRamp; shape?: ShapeDef },
 ): boolean {
-  const { T, shape } = look;
+  const { left, T = TYPE_RAMP, shape = nodeShape(PAINT, node.kind) } = look;
   // A dot draws no text, so any label fits it.
   if (shape.dot) return true;
   const box = shape.box(step);
-  const { label, sub, room } = nodeLines(node, { box, shape }, m, T, leftInset(node, m, shape));
+  const { label, sub, room } = nodeLines(node, { box, shape }, m, T, leftInset(left, m, shape));
   if (label.length > FRAME.labelLines || sub.length > FRAME.sublabelLines) return false;
   if ([...label, ...sub].some((l) => l.width > room + FIT_SLACK)) return false;
   const block =
@@ -152,9 +160,9 @@ const cache = new WeakMap<Measurer, WeakMap<DiagramNode, Sized & { ramp: TypeRam
 function autoSize(
   node: DiagramNode,
   m: Measurer,
-  look: { T: TypeRamp; shape: ShapeDef },
+  look: { T: TypeRamp; shape: ShapeDef; left: Mark | undefined },
 ): SizeStep {
-  const { T, shape } = look;
+  const { T, shape, left } = look;
   let byNode = cache.get(m);
   if (byNode === undefined) {
     byNode = new WeakMap();
@@ -166,7 +174,7 @@ function autoSize(
     hit.ramp === T &&
     hit.label === node.label &&
     hit.sublabel === node.sublabel &&
-    hit.inset === leftInset(node, m, shape)
+    hit.inset === leftInset(left, m, shape)
   ) {
     return hit.step;
   }
@@ -174,7 +182,7 @@ function autoSize(
   byNode.set(node, {
     label: node.label,
     sublabel: node.sublabel,
-    inset: leftInset(node, m, shape),
+    inset: leftInset(left, m, shape),
     step,
     ramp: T,
   });
@@ -182,15 +190,20 @@ function autoSize(
 }
 
 /**
- * The step a node is drawn at: its own, or else the one its styles give it, or else the one its text fits (specs/decisions,
- * "A node's width and height take a multiple of its size").
+ * The step a node is drawn at: its own, or else the one its styles give it, or else the one its text fits beside its
+ * left mark `left` (specs/decisions, "A node's width and height take a multiple of its size").
  */
-export function sizeOf(node: DiagramNode, d: Diagram, m: Measurer): SizeStep {
+export function sizeOf(
+  node: DiagramNode,
+  d: Diagram,
+  m: Measurer,
+  left: Mark | undefined,
+): SizeStep {
   const step = node.size ?? markedLook(d, node.style).size;
   if (step !== undefined) return step;
   if (d.sizing === "fixed") return "m";
   const theme = themeOf(d);
-  return autoSize(node, m, { T: theme.type, shape: shapeOf(theme.paint, d, node) });
+  return autoSize(node, m, { T: theme.type, shape: shapeOf(theme.paint, d, node), left });
 }
 
 /** The shape each node of a diagram draws, by the diagram's theme and its own types. */
@@ -244,11 +257,12 @@ export function layerHeights(d: Diagram): Map<string, number> {
  */
 export function withSizes(d: Diagram, m: Measurer): Diagram {
   const shape = shapesOf(d);
+  const marks = marksByNode(d);
   const sized = (n: DiagramNode): DiagramNode => {
     const look = markedLook(d, n.style);
     const width = n.width ?? look.width;
     const height = n.height ?? look.height;
-    const out: DiagramNode = { ...n, size: sizeOf(n, d, m) };
+    const out: DiagramNode = { ...n, size: sizeOf(n, d, m, marks.get(n.id)?.left) };
     delete out.width;
     delete out.height;
     if (shape(n).dot) return out;

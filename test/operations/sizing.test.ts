@@ -28,8 +28,10 @@ const overflow = (d: Diagram) =>
 
 describe('auto size (specs/decisions, "Nodes sized to their text")', () => {
   it("gives a node with no size a medium node, or a large one when its text needs it", () => {
-    expect(fits({ id: "a", label: LONG, kind: "service" }, "m", m)).toBe(false);
-    expect(fits({ id: "a", label: LONG, kind: "service" }, "l", m)).toBe(true);
+    expect(fits({ id: "a", label: LONG, kind: "service" }, "m", m, { left: undefined })).toBe(
+      false,
+    );
+    expect(fits({ id: "a", label: LONG, kind: "service" }, "l", m, { left: undefined })).toBe(true);
     expect(width(one("API"))).toBe(BOX.m.w);
     expect(width(one(LONG))).toBe(BOX.l.w);
     expect(overflow(one(LONG))).toBe(0);

@@ -7,6 +7,7 @@ import type { Diagram } from "../../objects/diagram.ts";
 import { labelsOf } from "../../objects/labels.ts";
 import { entryId, type LegendRun, weightKey, wordsOf } from "../../objects/legend.ts";
 import { MARK_SLOTS, type Mark, markName } from "../../objects/mark.ts";
+import { marksByNode } from "../../objects/marks.ts";
 import { everyNode } from "../../objects/places.ts";
 import { typesOf } from "../../objects/type.ts";
 import type { Measurer } from "../../text/types.ts";
@@ -152,9 +153,9 @@ function styleEntries(f: Finding): LegendEntry[] {
 /** Marks: each mark the agent named, drawn like the first one found (layers top to bottom, nodes in order, slots in order). */
 function markEntries(f: Finding): LegendEntry[] {
   const first = new Map<string, Mark>();
-  for (const n of everyNode(f.d)) {
+  for (const marks of marksByNode(f.d).values()) {
     for (const slot of MARK_SLOTS) {
-      const mk = n.marks?.[slot];
+      const mk = marks[slot];
       if (mk !== undefined && !first.has(markName(mk))) first.set(markName(mk), mk);
     }
   }
