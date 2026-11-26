@@ -37,6 +37,12 @@ const SPACE_MAX = 400;
 /** The widest border a style may set, in pixels: a bound past any outline a picture draws, so a slip is refused. */
 const BORDER_WIDTH_MAX = 8;
 
+/** The most a size of a look may be, in pixels, such as a radius: a bound past any a picture draws, so a slip is refused. */
+export const SIZE_MAX = 64;
+
+/** A dash pattern as SVG writes it: the lengths of a dash and a gap, in turn, parted by spaces. */
+export const DASH = /^\d+(\.\d+)?( \d+(\.\d+)?)*$/;
+
 /** A margin or a gap: pixels on the 4 px grid, never negative (specs/decisions, "Styles set spacing as CSS does, and a later style wins"). */
 export const space = z.number().int().min(0).max(SPACE_MAX).multipleOf(SPACE_GRID);
 

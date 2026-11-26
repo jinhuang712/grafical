@@ -28,9 +28,9 @@ export interface EdgePaint {
   dash?: string;
 }
 
-/** A type of edge a built-in stylesheet declares: its paint, and false where it draws no arrowhead. */
+/** A type of edge a built-in stylesheet declares: its paint, and whether it draws an arrowhead where it says. */
 export interface EdgeType extends EdgePaint {
-  head?: false;
+  head?: boolean;
 }
 
 /** A type of group a built-in stylesheet declares: the dash of its frame, if it has one. */

@@ -7,6 +7,7 @@ import type { Diagram } from "../../src/objects/index.ts";
 import { writeGrafical } from "../../src/objects/io.ts";
 import { builtInType } from "../../src/objects/type.ts";
 import { readDiagram } from "../../src/pipeline/apply.ts";
+import { renderSvg } from "../../src/render/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { PAINT } from "../../src/theme/themes.ts";
 import { go, refused } from "../fixtures/apply.ts";
@@ -95,6 +96,104 @@ describe("a type of one's own", () => {
     const d = go(BASE, { op: "type.set", ids: ["db"], base: "queue" });
     const again = readDiagram(writeGrafical(d));
     expect(Array.isArray(again)).toBe(false);
+  });
+});
+
+describe('a type\'s radius, dash and head (specs/decisions, "The file and the model in the code are one thing in two forms")', () => {
+  const typeOf = (d: Diagram, id: string) => d.types?.find((t) => t.id === id);
+  const svg = (d: Diagram) => renderSvg(layout(d, m));
+
+  it("are set, written as the built-in stylesheets write them, and read back", () => {
+    const d = go(
+      BASE,
+      { op: "type.set", ids: ["db"], radius: "14", dash: "2 3" },
+      { op: "type.set", ids: ["wire"], base: "link", head: "on", dash: "4 3" },
+    );
+    expect(typeOf(d, "db")).toMatchObject({ radius: 14, dash: "2 3" });
+    expect(typeOf(d, "wire")).toMatchObject({ head: "on", dash: "4 3" });
+    const text = writeGrafical(d);
+    expect(text).toContain('<type> db {\n  base: @store\n  radius: 14\n  dash: "2 3"\n}');
+    expect(text).toContain('<type> wire {\n  base: @link\n  dash: "4 3"\n  head: on\n}');
+    const again = readDiagram(text) as Diagram;
+    expect(writeGrafical(again)).toBe(text);
+  });
+
+  it("give the value back to the chain with -", () => {
+    const d = go(
+      BASE,
+      { op: "type.set", ids: ["db"], radius: "14", dash: "2 3" },
+      { op: "type.set", ids: ["ev"], head: "off" },
+      { op: "type.set", ids: ["db"], radius: "-", dash: "-" },
+      { op: "type.set", ids: ["ev"], head: "-" },
+    );
+    expect(typeOf(d, "db")).toEqual({ id: "db", base: "store" });
+    expect(typeOf(d, "ev")).toEqual({ id: "ev", base: "async" });
+  });
+
+  it("are refused where the stylesheet refuses the value, or where they do not fit the type's sort", () => {
+    const code = (op: object) => refused(BASE, { op: "type.set", ...op })[0];
+    expect(code({ ids: ["db"], radius: "99" })).toMatchObject({
+      code: "bad-value",
+      field: "radius",
+    });
+    expect(code({ ids: ["db"], dash: "dashed" })).toMatchObject({ code: "invalid", field: "dash" });
+    expect(code({ ids: ["ev"], head: "maybe" })).toMatchObject({
+      code: "bad-value",
+      field: "head",
+    });
+    expect(code({ ids: ["db"], shape: "round" })).toMatchObject({
+      code: "bad-value",
+      field: "shape",
+    });
+    expect(code({ ids: ["ev"], radius: "4" })).toMatchObject({
+      code: "unknown-field",
+      field: "radius",
+    });
+    expect(code({ ids: ["db"], head: "on" })).toMatchObject({
+      code: "unknown-field",
+      field: "head",
+    });
+  });
+
+  it("draw a box's corners in the radius the type states", () => {
+    const d = go(BASE, { op: "type.set", ids: ["db"], shape: "box", radius: "16" });
+    expect(layout(d, m).nodes.find((n) => n.id === "a")?.paint.radius).toBe(16);
+    expect(svg(d)).toContain('rx="16"');
+    expect(svg(go(BASE, { op: "type.set", ids: ["db"], shape: "box" }))).not.toContain('rx="16"');
+  });
+
+  it("draw a head on a type based on one with none, and none where the type says off", () => {
+    const linked = go(
+      BASE,
+      { op: "type.set", ids: ["wire"], base: "link" },
+      { op: "edge.set", ids: ["a-b"], type: "wire" },
+    );
+    const heads = (d: Diagram) => svg(d).split("<path").length;
+    const on = go(linked, { op: "type.set", ids: ["wire"], head: "on" });
+    expect(heads(on)).toBe(heads(linked) + 1);
+    const off = go(BASE, { op: "type.set", ids: ["ev"], head: "off" });
+    expect(heads(off)).toBe(heads(BASE) - 1);
+    // An edge of a type with no head takes no arrowhead at its start either.
+    expect(refused(off, { op: "edge.set", ids: ["a-b"], both: "on" })[0]).toMatchObject({
+      code: "both-on-link",
+      facts: { type: "ev" },
+    });
+    expect(refused(on, { op: "edge.set", ids: ["a-b"], both: "on" })).toEqual([]);
+  });
+
+  it("draw a line, a border and a frame in the dash the type states", () => {
+    const d = go(
+      BASE,
+      { op: "type.set", ids: ["ev"], dash: "2 3" },
+      { op: "type.set", ids: ["db"], shape: "box", dash: "7 1" },
+      { op: "type.set", ids: ["zone"], base: "group", dash: "9 2" },
+      { op: "group.set", ids: ["sys"], label: "System", type: "zone" },
+      { op: "node.set", ids: ["a"], group: "sys" },
+    );
+    const drawn = svg(d);
+    for (const dash of ["2 3", "7 1", "9 2"]) {
+      expect(drawn).toContain(`stroke-dasharray="${dash}"`);
+    }
   });
 });
 

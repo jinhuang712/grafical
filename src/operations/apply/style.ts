@@ -24,10 +24,11 @@ const STYLE_FIELDS = [
   "width",
   "height",
 ] as const;
-/** The fields of a type or a style that hold numbers. */
-export const NUMBERS = new Set<string>(
-  STYLE_FIELDS.filter((f) => !["fill", "border", "color", "size"].includes(f)),
-);
+/** The fields of a type or a style that hold numbers: a type's radius, and a style's sizes. */
+export const NUMBERS = new Set<string>([
+  "radius",
+  ...STYLE_FIELDS.filter((f) => !["fill", "border", "color", "size"].includes(f)),
+]);
 
 export type Fields = Record<string, unknown>;
 

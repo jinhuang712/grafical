@@ -2,6 +2,7 @@
 // in a theme and the kind of value it takes (specs/decisions, "A stylesheet is a .grafical file, and the built-in ones form a library").
 
 import { WEIGHT_LEVEL, WEIGHT_MAX, WEIGHT_MIN } from "../objects/edge.ts";
+import { DASH, SIZE_MAX } from "../objects/file/style-attributes.ts";
 import { SHAPES } from "../shapes/index.ts";
 
 /** What a value must be. */
@@ -229,10 +230,6 @@ export function weightAttrs(id: string): Record<string, Attr> | undefined {
 }
 
 const COLOR = /^#[0-9a-fA-F]{6}$/;
-const DASH = /^\d+(\.\d+)?( \d+(\.\d+)?)*$/;
-
-/** The most a size may be, in pixels. */
-const SIZE_MAX = 64;
 
 /** The least and the most a text's size may be, in pixels: from a caption that can still be read to a heading. */
 const TEXT_SIZE_RANGE = { min: 6, max: 48 };
@@ -265,12 +262,11 @@ const IS_KIND: Record<Kind, (raw: unknown) => boolean> = {
   nesting: (raw) => raw === "alternate" || raw === "shade",
   space: (raw) => within(raw, 0, SPACE_MAX) && raw % SPACE_GRID === 0,
   shape: (raw) => typeof raw === "string" && Object.hasOwn(SHAPES, raw),
-  // An arrowhead is the default and is not written, so a type says only that it draws none.
-  head: (raw) => raw === "off",
+  head: (raw) => raw === "on" || raw === "off",
 };
 
-/** The value as stored, or undefined when it is not one of its kind: a type that draws no arrowhead holds false. */
+/** The value as stored, or undefined when it is not one of its kind: whether a type draws an arrowhead is true or false. */
 export function check(kind: Kind, raw: unknown): unknown {
   if (!IS_KIND[kind](raw)) return undefined;
-  return kind === "head" ? false : raw;
+  return kind === "head" ? raw === "on" : raw;
 }

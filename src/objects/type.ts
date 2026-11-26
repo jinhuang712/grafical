@@ -7,18 +7,35 @@ import { SHAPES, type Shape } from "../shapes/index.ts";
 import { attribute, type Held, table } from "./file/attribute.ts";
 import { nodeId } from "./file/fields.ts";
 import { type Read, take } from "./file/read.ts";
-import { LOOK_TABLE } from "./file/style-attributes.ts";
+import { DASH, LOOK_TABLE, SIZE_MAX } from "./file/style-attributes.ts";
 import { ID, many } from "./file/words.ts";
-import { block, ref } from "./file/write.ts";
+import { block, quote, ref } from "./file/write.ts";
 
 export type { Shape };
 
-/** The type's attributes after its base, in the order of its block: its shape, then the values a style holds too. */
+/**
+ * The type's attributes after its base, in the order of its block: what a built-in type of its sort states, in the
+ * words and the values of the built-in stylesheets, then the values a style holds too (specs/decisions, "The file and
+ * the model in the code are one thing in two forms").
+ */
 const TYPE_FIELDS = {
   /** The shape a type of node chooses (specs/decisions, "A type sets a shape and a dash, and one object cannot change them"). */
   shape: attribute({ value: z.enum(Object.keys(SHAPES) as [Shape, ...Shape[]]) }),
+  /** The radius of a node's corners where it draws a box. */
+  radius: attribute({ value: z.number().min(0).max(SIZE_MAX), number: true }),
+  /** The dash of a node's border, of an edge's line or of a group's frame. */
+  dash: attribute({ value: z.string().regex(DASH), write: quote }),
+  /** Whether an edge draws an arrowhead at its end. */
+  head: attribute({ value: z.enum(["on", "off"]) }),
   ...LOOK_TABLE,
 };
+
+/** The sorts of object each attribute of a type fits, where it does not fit every sort. */
+export const TYPE_FITS = {
+  shape: ["node"],
+  radius: ["node"],
+  head: ["edge"],
+} as const satisfies Partial<Record<keyof TypeDef, readonly TypeSort[]>>;
 
 const TYPE_ATTRIBUTES = table(TYPE_FIELDS);
 

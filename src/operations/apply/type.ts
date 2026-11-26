@@ -1,7 +1,7 @@
 import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import { everyNode } from "../../objects/places.ts";
-import { builtInType, sortOfKind, type TypeSort } from "../../objects/type.ts";
+import { builtInType, sortOfKind, TYPE_FITS, type TypeSort } from "../../objects/type.ts";
 import { typeKinds } from "../../theme/paint.ts";
 import { paintOf, unknownType } from "./find.ts";
 import { setGroupType } from "./group.ts";
@@ -10,14 +10,25 @@ import { missingField, type Run, type State, touch } from "./shared.ts";
 import { type Fields, merged } from "./style.ts";
 
 /** The fields a type of the diagram's own holds, which `type --set` merges into the ones it had. */
-const TYPE_FIELDS = ["base", "shape", "fill", "border", "borderWidth", "color"] as const;
+const TYPE_FIELDS = [
+  "base",
+  "shape",
+  "radius",
+  "dash",
+  "head",
+  "fill",
+  "border",
+  "borderWidth",
+  "color",
+] as const;
 
 /** A type of the diagram's own. */
 type DiagramType = NonNullable<Diagram["types"]>[number];
 
 /**
  * Sorts of node, edge or group of the diagram's own: a change reaches every object of the sort. A type keeps the sort of
- * object it was made for, and only a node's type chooses a shape, so that no object ever changes its sort.
+ * object it was made for, and states only what fits it, such as a shape for a node's, so that no object ever changes
+ * its sort.
  */
 export const typeSet: Run<"type.set"> = (s, op, i) => {
   const d = s.d;
@@ -41,7 +52,7 @@ export const typeSet: Run<"type.set"> = (s, op, i) => {
 
 /**
  * The refusal of a type as `type --set` leaves it: no base, a base that is no kind or that leads back to it, a base
- * of another sort than it had, or a shape on a type of no node.
+ * of another sort than it had, or an attribute that does not fit its sort, such as a shape on a type of no node.
  */
 function typeRefusal(
   d: Diagram,
@@ -63,10 +74,14 @@ function typeRefusal(
   if (was !== undefined && was !== sort) {
     return unknownType(d, type.base, i, { sort: was, kinds: kinds[was] }, "base");
   }
-  if (type.shape !== undefined && sort !== "node") {
-    return { code: "unknown-field", index: i, field: "shape", found: "shape", facts: {} };
-  }
-  return undefined;
+  const fields = Object.keys(TYPE_FITS) as (keyof typeof TYPE_FITS)[];
+  const misfit = fields.find(
+    (field) =>
+      type[field] !== undefined && !(TYPE_FITS[field] as readonly TypeSort[]).includes(sort),
+  );
+  return misfit === undefined
+    ? undefined
+    : { code: "unknown-field", index: i, field: misfit, found: misfit, facts: {} };
 }
 
 /**
