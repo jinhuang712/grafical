@@ -1,6 +1,7 @@
 // The lane noun: its flags, its help pages and its line in `show`.
 
 import type { Diagram } from "../../objects/diagram.ts";
+import { labelOf } from "../../objects/labels.ts";
 import { laneNodes } from "../../objects/members.ts";
 import { laneRun } from "../../objects/runs.ts";
 import { IDS, like, type Noun, owned, place, STYLE, styled } from "./shared.ts";
@@ -75,9 +76,10 @@ export function showLanes(d: Diagram): string[] {
         ? d.layers.filter((l) => l.lane === x.id).map((l) => l.id)
         : laneNodes(d, x.id);
     const way = run === undefined ? "" : ` (${run})`;
-    const at = x.labelAt === undefined ? "" : ` label-at=${x.labelAt}`;
+    const label = labelOf(d, x.id);
+    const at = label?.at === undefined ? "" : ` label-at=${label.at}`;
     lines.push(
-      `lane ${x.id} ${JSON.stringify(x.label)}${way}${at}${owned("lane", x)}${styled(x)}: ${members.join(", ") || "(empty)"}`,
+      `lane ${x.id} ${JSON.stringify(label?.text)}${way}${at}${owned("lane", x)}${styled(x)}: ${members.join(", ") || "(empty)"}`,
     );
   }
   return lines;

@@ -2,6 +2,7 @@
 
 import type { Diagram } from "../../objects/diagram.ts";
 import { MAX_GROUP_DEPTH } from "../../objects/group.ts";
+import { type Label, labelOf, titleOf } from "../../objects/labels.ts";
 import { everyNode } from "../../objects/places.ts";
 import { IDS, like, type Noun, owned, place, STYLE, styled } from "./shared.ts";
 
@@ -121,11 +122,11 @@ Example:
 };
 
 /** A group's facts as a `show` line says them, after its label: its sublabel, type, outer group and title's place. */
-function groupFacts(g: NonNullable<Diagram["groups"]>[number]): string {
-  const sub = g.sublabel === undefined ? "" : ` sub=${JSON.stringify(g.sublabel)}`;
+function groupFacts(g: NonNullable<Diagram["groups"]>[number], label: Label | undefined): string {
+  const sub = label?.sublabel === undefined ? "" : ` sub=${JSON.stringify(label.sublabel)}`;
   const where = g.in === undefined ? "" : ` in=${g.in}`;
   const type = (g.type ?? g.kind) === undefined ? "" : ` type=${g.type ?? g.kind}`;
-  const t = g.titleAt;
+  const t = titleOf(label);
   const title = t === undefined ? "" : ` title=${t.at},${t.side},${t.place}`;
   return `${sub}${type}${where}${title}`;
 }
@@ -138,8 +139,9 @@ export function showGroups(d: Diagram): string[] {
       .filter((n) => n.group === g.id)
       .map((n) => n.id);
     const inner = (d.groups ?? []).filter((x) => x.in === g.id).map((x) => `group ${x.id}`);
+    const label = labelOf(d, g.id);
     lines.push(
-      `group ${g.id} ${JSON.stringify(g.label)}${groupFacts(g)}${owned("group", g)}${styled(g)}: ${[...members, ...inner].join(", ") || "(empty)"}`,
+      `group ${g.id} ${JSON.stringify(label?.text)}${groupFacts(g, label)}${owned("group", g)}${styled(g)}: ${[...members, ...inner].join(", ") || "(empty)"}`,
     );
   }
   return lines;

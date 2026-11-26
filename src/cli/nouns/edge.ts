@@ -2,6 +2,7 @@
 
 import type { Diagram } from "../../objects/diagram.ts";
 import { type Edge, STEP_NUMBER_MAX } from "../../objects/edge.ts";
+import { type Label, labelsOf } from "../../objects/labels.ts";
 import { IDS, like, type Noun, owned, STYLE, styled } from "./shared.ts";
 
 export const edge: Noun = {
@@ -94,30 +95,35 @@ function tag(what: string, v: unknown): string {
 }
 
 /** An edge's type, unless it is a call, its arrowheads, bars and label's place, as a `show` line tags them. */
-function edgeLook(e: Edge): string {
+function edgeLook(e: Edge, label: Label): string {
   let s = "";
   const type = e.type ?? e.kind;
   if (type !== "call") s += ` [${type}]`;
   if (e.both === true) s += " [both ends]";
   if (e.pass === true) s += " [passes bars]";
-  if (e.seat !== undefined) s += " [label beside]";
-  s += tag("label", e.labelAlign);
-  if (e.labelStyle !== undefined) s += ` [label style ${e.labelStyle.join(",")}]`;
+  if (label.seat !== undefined) s += " [label beside]";
+  s += tag("label", label.align);
+  if (label.style !== undefined) s += ` [label style ${label.style.join(",")}]`;
   return s;
 }
 
 /** An edge as one line of `show`: its id and ends, its tags, and its label. */
-function edgeText(e: Edge): string {
-  let s = `${e.id} (${e.from}->${e.to})${edgeLook(e)}`;
-  s += owned("label", e.labelLook, (k, v) => ` [label ${k} ${v}]`);
+function edgeText(e: Edge, label: Label): string {
+  let s = `${e.id} (${e.from}->${e.to})${edgeLook(e, label)}`;
+  s += owned("label", label.look, (k, v) => ` [label ${k} ${v}]`);
   s += tag("out", e.out) + tag("in", e.in) + tag("weight", e.weight) + tag("number", e.step);
   s += owned("edge", e, (k, v) => ` [${k} ${v}]`);
   s += styled(e);
-  if (e.label !== undefined) s += ` ${e.label.includes("\n") ? JSON.stringify(e.label) : e.label}`;
+  const text = label.text;
+  if (text !== undefined) s += ` ${text.includes("\n") ? JSON.stringify(text) : text}`;
   return s;
 }
 
 /** The edge lines of `show`: a header, then one line for each edge. */
 export function showEdges(d: Diagram): string[] {
-  return [d.edges.length > 0 ? "edges:" : "edges: (none)", ...d.edges.map(edgeText)];
+  const labels = labelsOf(d);
+  return [
+    d.edges.length > 0 ? "edges:" : "edges: (none)",
+    ...d.edges.map((e) => edgeText(e, labels.get(e.id) ?? {})),
+  ];
 }

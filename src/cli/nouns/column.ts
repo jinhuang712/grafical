@@ -1,6 +1,7 @@
 // The column noun: its flags, its help pages and its line in `show`.
 
 import type { Diagram } from "../../objects/diagram.ts";
+import { labelOf } from "../../objects/labels.ts";
 import { nodesIn } from "../../objects/places.ts";
 import { IDS, type Noun, owned, place, STYLE, styled } from "./shared.ts";
 
@@ -74,8 +75,9 @@ export function showColumns(d: Diagram): string[] {
         .filter((n) => n.column === c.id)
         .map((n) => n.id),
     );
-    const label = c.label === undefined ? "" : ` ${JSON.stringify(c.label)}`;
-    const at = c.labelAt === undefined ? "" : ` label-at=${c.labelAt}`;
+    const words = labelOf(d, c.id);
+    const label = words?.text === undefined ? "" : ` ${JSON.stringify(words.text)}`;
+    const at = words?.at === undefined ? "" : ` label-at=${words.at}`;
     lines.push(
       `column ${c.id}${label}${at}${owned("column", c)}${styled(c)}: ${members.join(", ") || "(empty)"}`,
     );

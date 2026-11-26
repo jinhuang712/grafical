@@ -1,6 +1,7 @@
 // The wall noun: its flags, its help pages and its line in `show`.
 
 import type { Diagram } from "../../objects/diagram.ts";
+import { labelOf } from "../../objects/labels.ts";
 import { wallRun } from "../../objects/runs.ts";
 import { IDS, type Noun } from "./shared.ts";
 
@@ -69,7 +70,8 @@ Example:
 export function showWalls(d: Diagram): string[] {
   const lines: string[] = [];
   for (const w of d.walls ?? []) {
-    const label = w.label === undefined ? "" : ` ${JSON.stringify(w.label)}`;
+    const text = labelOf(d, w.id)?.text;
+    const label = text === undefined ? "" : ` ${JSON.stringify(text)}`;
     const way = wallRun(d, w)?.run;
     const allow = w.allow === undefined ? "" : ` allow=${w.allow.join(",")}`;
     lines.push(

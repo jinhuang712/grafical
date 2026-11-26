@@ -1,6 +1,7 @@
 // The layer noun: its flags, its help pages and its line in `show`.
 
 import type { Diagram } from "../../objects/diagram.ts";
+import { labelOf } from "../../objects/labels.ts";
 import { membersIn, nodesIn } from "../../objects/places.ts";
 import { nodeText } from "./node.ts";
 import { IDS, type Noun, owned, place, STYLE, styled } from "./shared.ts";
@@ -93,6 +94,15 @@ When to use:
   },
 };
 
+/** A layer's label as its `show` line says it: its text, and where it sits along the head. */
+function labelWords(d: Diagram, id: string): { label: string; at: string } {
+  const words = labelOf(d, id);
+  return {
+    label: words?.text === undefined ? "" : ` ${JSON.stringify(words.text)}`,
+    at: words?.at === undefined ? "" : ` label-at=${words.at}`,
+  };
+}
+
 /** One line for each layer, with the nodes and the texts of its cells in order. */
 export function showLayers(d: Diagram): string[] {
   const lines: string[] = [];
@@ -105,8 +115,7 @@ export function showLayers(d: Diagram): string[] {
     const nodes = held.length > 0 ? held.join(" | ") : "(empty)";
     const lane = l.lane === undefined ? "" : ` lane=${l.lane}`;
     const look = l.look === undefined ? "" : ` look=${l.look}`;
-    const label = l.label === undefined ? "" : ` ${JSON.stringify(l.label)}`;
-    const at = l.labelAt === undefined ? "" : ` label-at=${l.labelAt}`;
+    const { label, at } = labelWords(d, l.id);
     lines.push(
       `layer ${l.id}${label}${lane}${look}${at}${owned("layer", l)}${styled(l)}: ${nodes}`,
     );
