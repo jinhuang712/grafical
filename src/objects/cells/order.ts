@@ -2,6 +2,7 @@
 // layer, lanes, groups, columns and walls.
 
 import type { Diagram } from "../diagram.ts";
+import { nodesIn } from "../places.ts";
 import { groupConstraints } from "./groups.ts";
 import { type GridNodes, idOf, type ModelFacts } from "./nodes.ts";
 import { columnOrderProblem, wallSidesProblem } from "./problems.ts";
@@ -67,7 +68,7 @@ function columnOrder(
   if (ranks.size === 0) return undefined;
   const rankOf = new Map(
     d.layers.flatMap((l) =>
-      l.nodes.flatMap((n) => {
+      nodesIn(d, l).flatMap((n) => {
         const r = n.column === undefined ? undefined : ranks.get(n.column);
         return r === undefined ? [] : [[n.id, r] as const];
       }),

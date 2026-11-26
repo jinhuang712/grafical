@@ -1,5 +1,6 @@
 import type { Diagram } from "../diagram.ts";
 import type { DiagramNode } from "../node.ts";
+import { nodesIn } from "../places.ts";
 
 /** The nodes left and right of a wall that runs beside layers. */
 export interface WallSides {
@@ -78,7 +79,7 @@ function layerNodes(d: Diagram): GridNodes {
   };
   d.layers.forEach((l, r) => {
     const list: number[] = [];
-    for (const n of l.nodes) {
+    for (const n of nodesIn(d, l)) {
       if (nodes.index.has(n.id)) continue;
       const i = nodes.ids.length;
       nodes.index.set(n.id, i);
@@ -96,7 +97,7 @@ function layerNodes(d: Diagram): GridNodes {
 /** Reads each node's groups, alignment and steps, from the first of its places that states any. */
 function readNodeFacts(d: Diagram, model: ModelFacts, nodes: GridNodes): void {
   const { index, chainOf, alignOf } = nodes;
-  for (const n of d.layers.flatMap((l) => l.nodes)) {
+  for (const n of d.layers.flatMap((l) => nodesIn(d, l))) {
     const i = index.get(n.id);
     if (i === undefined || (chainOf[i] ?? []).length > 0 || alignOf[i] !== undefined) continue;
     chainOf[i] = groupsAround(model.chains, n.group);

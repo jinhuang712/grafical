@@ -5,12 +5,13 @@
 import type { Diagram } from "./diagram.ts";
 import type { LaneRun } from "./lane.ts";
 import { sideNodes } from "./members.ts";
+import { nodesIn } from "./places.ts";
 import type { Wall } from "./wall.ts";
 
 /** How the diagram's lanes run, or undefined while no layer or node names a lane. */
 export function laneRun(d: Diagram): LaneRun | undefined {
   if (d.layers.some((l) => l.lane !== undefined)) return "layers";
-  if (d.layers.some((l) => l.nodes.some((n) => n.lane !== undefined))) return "columns";
+  if (d.layers.some((l) => nodesIn(d, l).some((n) => n.lane !== undefined))) return "columns";
   return undefined;
 }
 
@@ -23,8 +24,9 @@ export function laneRanks(d: Diagram): Map<string, number> {
   const ranks = new Map<string, number>();
   const lanes = (d.lanes ?? []).map((x) => x.id);
   for (const l of d.layers) {
-    const first = l.nodes.findIndex((n) => n.lane !== undefined && lanes.includes(n.lane));
-    l.nodes.forEach((n, k) => {
+    const nodes = nodesIn(d, l);
+    const first = nodes.findIndex((n) => n.lane !== undefined && lanes.includes(n.lane));
+    nodes.forEach((n, k) => {
       const at = n.lane === undefined ? -1 : lanes.indexOf(n.lane);
       ranks.set(n.id, at >= 0 ? at : outsideRank(k, first, lanes.length));
     });
@@ -70,7 +72,8 @@ export function wallRun(d: Diagram, w: Wall): WallRun | undefined {
 function aLeftOfB(d: Diagram, a: string[], b: string[]): boolean | undefined {
   let left: boolean | undefined;
   for (const l of d.layers) {
-    const at = (ns: string[]) => l.nodes.flatMap((n, k) => (ns.includes(n.id) ? [k] : []));
+    const nodes = nodesIn(d, l);
+    const at = (ns: string[]) => nodes.flatMap((n, k) => (ns.includes(n.id) ? [k] : []));
     const [ia, ib] = [at(a), at(b)];
     if (ia.length === 0 || ib.length === 0) continue;
     const aLeft = Math.max(...ia) < Math.min(...ib);
@@ -83,7 +86,7 @@ function aLeftOfB(d: Diagram, a: string[], b: string[]): boolean | undefined {
 
 /** The index of the layer each node stands in, by node id. */
 function layerOf(d: Diagram): Map<string, number> {
-  return new Map(d.layers.flatMap((l, i) => l.nodes.map((n) => [n.id, i] as const)));
+  return new Map(d.layers.flatMap((l, i) => nodesIn(d, l).map((n) => [n.id, i] as const)));
 }
 
 /** The nodes left and right of a wall that runs up and down, in the layers it spans, top and bottom. */
@@ -114,7 +117,7 @@ export function wallSplit(
   for (let r = top; r <= bottom; r++) {
     const l = d.layers[r];
     if (l === undefined) continue;
-    const ids = l.nodes.map((n) => n.id);
+    const ids = nodesIn(d, l).map((n) => n.id);
     const lastA = ids.findLastIndex((id) => run.first.includes(id));
     const firstB = ids.findIndex((id) => run.second.includes(id));
     if (lastA < 0 && firstB < 0) return { layer: l.id, nodes: [] };

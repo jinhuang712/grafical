@@ -8,7 +8,7 @@
 import type { Diagram } from "./diagram.ts";
 import { groupChain } from "./group.ts";
 import type { DiagramNode } from "./node.ts";
-import { everyNode } from "./places.ts";
+import { everyNode, nodesIn } from "./places.ts";
 
 export type EndKind = "node" | "group" | "layer" | "lane";
 
@@ -36,7 +36,10 @@ export function endNodes(d: Diagram, id: string): string[] {
   const kind = endKind(d, id);
   if (kind === "node") return [id];
   if (kind === "group") return groupNodes(d, id).map((n) => n.id);
-  if (kind === "layer") return d.layers.find((l) => l.id === id)?.nodes.map((n) => n.id) ?? [];
+  if (kind === "layer") {
+    const layer = d.layers.find((l) => l.id === id);
+    return layer === undefined ? [] : nodesIn(d, layer).map((n) => n.id);
+  }
   if (kind === "lane") return laneNodes(d, id);
   return [];
 }
@@ -51,18 +54,10 @@ export function endLayers(d: Diagram, id: string): [number, number] | undefined 
   const inside = new Set(endNodes(d, id));
   const spanned: number[] = [];
   d.layers.forEach((l, r) => {
-    if (l.nodes.some((n) => inside.has(n.id))) spanned.push(r);
+    if (nodesIn(d, l).some((n) => inside.has(n.id))) spanned.push(r);
   });
   if (spanned.length === 0) return undefined;
   return [spanned[0] as number, spanned[spanned.length - 1] as number];
-}
-
-/** Every node with the layer it sits in, if any: the layers' nodes in order, then the nodes placed by steps. */
-export function listedNodes(d: Diagram): { n: DiagramNode; layer: string | undefined }[] {
-  return [
-    ...d.layers.flatMap((l) => l.nodes.map((n) => ({ n, layer: l.id as string | undefined }))),
-    ...(d.nodes ?? []).map((n) => ({ n, layer: undefined })),
-  ];
 }
 
 /** Whether a node lies in a group, directly or through the groups inside it. */
@@ -72,15 +67,13 @@ export function inGroup(d: Diagram, n: DiagramNode, id: string): boolean {
 
 /** The nodes of a group, its own and its inner groups', in layer order, then those placed by steps. */
 export function groupNodes(d: Diagram, id: string): DiagramNode[] {
-  return [...d.layers.flatMap((l) => l.nodes), ...(d.nodes ?? [])].filter((n) => inGroup(d, n, id));
+  return everyNode(d).filter((n) => inGroup(d, n, id));
 }
 
 /** The node ids a lane holds: the nodes of its layers, or its nodes. */
 export function laneNodes(d: Diagram, id: string): string[] {
   return d.layers.flatMap((l) =>
-    l.lane === id
-      ? l.nodes.map((n) => n.id)
-      : l.nodes.filter((n) => n.lane === id).map((n) => n.id),
+    (l.lane === id ? nodesIn(d, l) : nodesIn(d, l).filter((n) => n.lane === id)).map((n) => n.id),
   );
 }
 

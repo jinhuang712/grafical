@@ -2,6 +2,7 @@
 // unseen, groups as systems", "Steps from another node"): each finds what the grid cannot hold, with no pixel.
 
 import type { Diagram } from "../diagram.ts";
+import { steppedNodes } from "../places.ts";
 import type { AlignmentProblem } from "./align.ts";
 import { buildGrid, type GroupProblem, type StepProblem } from "./index.ts";
 import { placeSteps, type StepPlaceProblem } from "./place-steps.ts";
@@ -33,7 +34,7 @@ export function validateGroups(diagram: Diagram): GroupProblem[] {
 
 /** Every node placed by steps that cannot be placed, or whose cell another fact keeps (specs/decisions, "Steps from another node"). */
 export function validateSteps(d: Diagram): (StepPlaceProblem | StepProblem)[] {
-  if ((d.nodes ?? []).length === 0) return [];
+  if (steppedNodes(d).length === 0) return [];
   const placed = placeSteps(d);
   return [...placed.problems, ...buildGrid(placed.d).stepProblems];
 }

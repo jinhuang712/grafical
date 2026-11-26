@@ -1,12 +1,12 @@
 // The order of the nodes within a layer (specs/decisions, "Lanes run one way", "Layers unseen, groups as systems"): the
-// order that lists a layer's nodes and texts, a node put at a slot, and the layers sorted by lane or by column. Each
+// order that lists a layer's nodes and texts, and the layers sorted by lane or by column. Each
 // needs the layers together with the texts, the lanes or the columns, so it lies with the whole diagram and not in
 // the file of one sort. How an order is written to the file lies in layer.ts.
 
 import { columnRanks } from "./column.ts";
 import type { Diagram } from "./diagram.ts";
-import { type Layer, members } from "./layer.ts";
 import type { DiagramNode } from "./node.ts";
+import { nodesIn, orderIn, orderMembers, orderNodes } from "./places.ts";
 import { laneRanks, laneRun } from "./runs.ts";
 import { cellTexts } from "./text.ts";
 
@@ -19,12 +19,12 @@ export function syncOrders(d: Diagram): void {
   for (const l of d.layers) {
     const texts = cellTexts(d.texts, l.id).map((t) => t.id);
     if (texts.length === 0) {
-      delete l.order;
+      orderMembers(d, l, undefined);
       continue;
     }
-    const nodes = l.nodes.map((n) => n.id);
+    const nodes = nodesIn(d, l).map((n) => n.id);
     const live = new Set([...nodes, ...texts]);
-    const order = [...new Set(l.order ?? [])].filter((id) => live.has(id));
+    const order = [...new Set(orderIn(d, l) ?? [])].filter((id) => live.has(id));
     for (const [k, id] of nodes.entries()) {
       if (order.includes(id)) continue;
       const before = nodes[k - 1];
@@ -33,21 +33,12 @@ export function syncOrders(d: Diagram): void {
     for (const id of texts) if (!order.includes(id)) order.push(id);
     const isNode = new Set(nodes);
     let next = 0;
-    l.order = order.map((id) => (isNode.has(id) ? (nodes[next++] as string) : id));
+    orderMembers(
+      d,
+      l,
+      order.map((id) => (isNode.has(id) ? (nodes[next++] as string) : id)),
+    );
   }
-}
-
-/**
- * Puts a node at `at` among a layer's members, the nodes after the ones it passes. The layer's order is written
- * only while a text sits in the layer.
- */
-export function insertMember(d: Diagram, l: Layer, node: Layer["nodes"][number], at: number): void {
-  const ids = members(l);
-  const before = ids.slice(0, at);
-  const index = before.filter((id) => l.nodes.some((n) => n.id === id)).length;
-  l.nodes.splice(index, 0, node);
-  ids.splice(at, 0, node.id);
-  if (cellTexts(d.texts, l.id).length > 0) l.order = ids;
 }
 
 /**
@@ -59,14 +50,15 @@ export function orderByLanes(d: Diagram): string[] {
   const ranks = laneRanks(d);
   const moved: string[] = [];
   for (const l of d.layers) {
-    const next = l.nodes
+    const nodes = nodesIn(d, l);
+    const next = nodes
       .map((n, k) => ({ n, k }))
       .sort((a, b) => (ranks.get(a.n.id) ?? 0) - (ranks.get(b.n.id) ?? 0) || a.k - b.k)
       .map((x) => x.n);
     next.forEach((n, k) => {
-      if (l.nodes[k] !== n) moved.push(n.id);
+      if (nodes[k] !== n) moved.push(n.id);
     });
-    l.nodes = next;
+    orderNodes(d, l, next);
   }
   return moved;
 }
@@ -109,12 +101,13 @@ export function orderByColumns(d: Diagram): string[] {
   const ranks = columnRanks(d.columns);
   const moved: string[] = [];
   for (const l of d.layers) {
-    if (columnOrdered(l.nodes, ranks)) continue;
-    const next = inColumnOrder(l.nodes, ranks);
+    const nodes = nodesIn(d, l);
+    if (columnOrdered(nodes, ranks)) continue;
+    const next = inColumnOrder(nodes, ranks);
     next.forEach((n, k) => {
-      if (l.nodes[k] !== n) moved.push(n.id);
+      if (nodes[k] !== n) moved.push(n.id);
     });
-    l.nodes = next;
+    orderNodes(d, l, next);
   }
   return moved;
 }

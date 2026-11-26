@@ -13,7 +13,6 @@ import { ID, many, one, PLACE, resettable, TEXT, words } from "./file/words.ts";
 import { type Attr, block, num, opt, quote, ref } from "./file/write.ts";
 import type { Mark, MarkSlot } from "./mark.ts";
 import { compactMark, iconsSchema, MARK_SLOTS } from "./mark.ts";
-import { listedNodes } from "./members.ts";
 
 /** A built-in type of node: a type the theme declares, which the operations judge with the theme they are handed. */
 export type NodeKind = string;
@@ -169,7 +168,11 @@ export const NODE_ATTRS = [
 
 /** The node blocks of the file: the layers' nodes in order, then the nodes placed by steps. */
 export function writeNodes(d: Diagram): string[] {
-  return listedNodes(d).map(({ n, layer }) =>
+  const listed = [
+    ...d.layers.flatMap((l) => l.nodes.map((n) => ({ n, layer: l.id as string | undefined }))),
+    ...(d.nodes ?? []).map((n) => ({ n, layer: undefined })),
+  ];
+  return listed.map(({ n, layer }) =>
     block("node", n.id, [
       ["type", ref(n.type ?? n.kind)],
       ["text", quote(n.label)],

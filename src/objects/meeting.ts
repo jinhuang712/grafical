@@ -3,6 +3,7 @@
 
 import type { Diagram } from "./diagram.ts";
 import { endLayers, endNodes } from "./members.ts";
+import { nodesIn } from "./places.ts";
 
 /**
  * Where an edge between ends a and b meets them: across layers (a's layers all above
@@ -23,7 +24,8 @@ export function meeting(d: Diagram, a: string, b: string): Meeting | undefined {
   const lo = Math.max(ra[0], rb[0]);
   const hi = Math.min(ra[1], rb[1]);
   for (let r = lo; r <= hi; r++) {
-    const pair = facing(d.layers[r]?.nodes ?? [], inA, inB);
+    const layer = d.layers[r];
+    const pair = facing(layer === undefined ? [] : nodesIn(d, layer), inA, inB);
     if (pair !== undefined) return { kind: "beside", layer: r, a: pair[0], b: pair[1] };
   }
   return undefined;
@@ -31,7 +33,7 @@ export function meeting(d: Diagram, a: string, b: string): Meeting | undefined {
 
 /** The nodes of a and of b that face each other in one layer with nothing between, a's first. */
 function facing(
-  nodes: { id: string }[],
+  nodes: readonly { id: string }[],
   inA: Set<string>,
   inB: Set<string>,
 ): [string, string] | undefined {

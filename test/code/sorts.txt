@@ -9,7 +9,6 @@ src/objects/layer.ts -> src/objects/node.ts
 src/objects/mark.ts -> src/objects/node.ts
 src/objects/node.ts -> src/objects/diagram.ts
 src/objects/node.ts -> src/objects/mark.ts
-src/objects/node.ts -> src/objects/members.ts
 src/objects/type.ts -> src/objects/diagram.ts
 src/objects/type.ts -> src/objects/edge.ts
 src/objects/type.ts -> src/objects/group.ts

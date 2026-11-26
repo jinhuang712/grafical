@@ -9,6 +9,7 @@ import type { Diagram } from "../diagram.ts";
 import type { Layer } from "../layer.ts";
 import type { DiagramNode } from "../node.ts";
 import { stepOf } from "../node.ts";
+import { emptyLayer, nodesIn, steppedNodes, withLayers, withoutStepped } from "../places.ts";
 import { buildGrid } from "./index.ts";
 
 /**
@@ -47,7 +48,7 @@ function cellsOf(base: Diagram): Cells {
   const layerOf = new Map<string, number>();
   const colOf = new Map<string, number>();
   base.layers.forEach((l, r) => {
-    for (const n of l.nodes) {
+    for (const n of nodesIn(base, l)) {
       layerOf.set(n.id, r);
       colOf.set(n.id, grid.col.get(n.id) ?? 0);
     }
@@ -60,7 +61,7 @@ function cellsOf(base: Diagram): Cells {
  * placed in order and the ids of those left over.
  */
 function stepAll(
-  free: DiagramNode[],
+  free: readonly DiagramNode[],
   { layerOf, colOf }: Cells,
 ): { placed: Placed[]; left: Set<string> } {
   const placed: Placed[] = [];
@@ -107,10 +108,9 @@ function insert(list: DiagramNode[], { n, c, dx }: Placed, colOf: Map<string, nu
  * when it has none. A node that cannot be placed goes into a layer added at the bottom.
  */
 export function placeSteps(d: Diagram): { d: Diagram; problems: StepPlaceProblem[] } {
-  const free = d.nodes ?? [];
+  const free = steppedNodes(d);
   if (free.length === 0) return { d, problems: [] };
-  const { nodes: _nodes, ...rest } = d;
-  const base: Diagram = { ...rest, layers: d.layers.map((l) => ({ ...l, nodes: [...l.nodes] })) };
+  const base = withoutStepped(d);
   const cells = cellsOf(base);
   const { placed, left } = stepAll(free, cells);
   const known = new Set([...cells.layerOf.keys(), ...left]);
@@ -122,9 +122,11 @@ export function placeSteps(d: Diagram): { d: Diagram; problems: StepPlaceProblem
   const bottom = Math.max(R - 1, ...rs, stray.length > 0 ? R : 0);
   const layers: Layer[] = [];
   for (let r = top; r <= bottom; r++) {
-    layers.push(base.layers[r] ?? { id: `-${layers.length}`, label: "", nodes: [] });
+    layers.push(base.layers[r] ?? emptyLayer(`-${layers.length}`, ""));
   }
-  for (const p of placed) insert((layers[p.r - top] as Layer).nodes, p, cells.colOf);
-  (layers[layers.length - 1] as Layer).nodes.push(...stray);
-  return { d: { ...base, layers }, problems };
+  const lists = layers.map((l) => [...nodesIn(base, l)]);
+  for (const p of placed) insert(lists[p.r - top] as DiagramNode[], p, cells.colOf);
+  (lists[lists.length - 1] as DiagramNode[]).push(...stray);
+  const rows = layers.map((layer, k) => ({ layer, nodes: lists[k] as DiagramNode[] }));
+  return { d: withLayers(base, rows), problems };
 }

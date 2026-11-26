@@ -3,10 +3,11 @@
 // diagram and not in the file of a layer.
 
 import type { Diagram } from "./diagram.ts";
+import { nodesIn } from "./places.ts";
 
 /** A layer with no node: an edge that ends at it draws it as a bar. */
 export function isBar(d: Diagram, id: string): boolean {
-  return d.layers.some((l) => l.id === id && l.nodes.length === 0);
+  return d.layers.some((l) => l.id === id && nodesIn(d, l).length === 0);
 }
 
 /**
@@ -17,7 +18,7 @@ export function barLayers(d: Diagram): Set<string> {
   const ends = new Set(d.edges.flatMap((e) => [e.from, e.to]));
   return new Set(
     d.layers
-      .filter((l) => l.nodes.length === 0 && (ends.has(l.id) || l.look !== undefined))
+      .filter((l) => nodesIn(d, l).length === 0 && (ends.has(l.id) || l.look !== undefined))
       .map((l) => l.id),
   );
 }

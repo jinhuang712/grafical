@@ -5,7 +5,7 @@ import type { Diagram } from "../../objects/diagram.ts";
 import { groupChain } from "../../objects/group.ts";
 import { type Layer, members } from "../../objects/layer.ts";
 import { DEFAULT_NODE_KIND, type DiagramNode, type NodeKind } from "../../objects/node.ts";
-import { insertMember } from "../../objects/order.ts";
+import { putNode } from "../../objects/places.ts";
 import type { SizeStep } from "../../shapes/sizes.ts";
 import { isNodeType, type Paint } from "../../theme/paint.ts";
 import { type Found, findNode, paintOf, unknownLayer, unknownNode } from "./find.ts";
@@ -114,7 +114,7 @@ function addToLayer(s: State, n: NewNode, layer: Layer, errors: OpError[], i: nu
   if (errors.length > 0) return errors;
   const node = newNode(s, n);
   if (n.align !== undefined) node.align = n.align;
-  if ("at" in slot) insertMember(d, layer, node, slot.at);
+  if ("at" in slot) putNode(d, node, layer, slot.at);
   touch(s, n.id);
   return [];
 }
@@ -190,7 +190,7 @@ function takeSlot(s: State, at: Found, layer: Layer, slot: Slot) {
   }
   unlist(s.d, at);
   setSteps(at.node, undefined, {});
-  if ("at" in slot) insertMember(s.d, layer, at.node, slot.at);
+  if ("at" in slot) putNode(s.d, at.node, layer, slot.at);
   touch(s, id);
 }
 

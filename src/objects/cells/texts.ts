@@ -2,8 +2,8 @@
 // of a cell takes room as a node does, so the column grid treats it as a node of its layer, of the box it is handed.
 
 import type { Diagram } from "../diagram.ts";
-import { members } from "../layer.ts";
 import { DEFAULT_NODE_KIND, type DiagramNode } from "../node.ts";
+import { membersIn, nodesIn, withLayers } from "../places.ts";
 import type { DiagramText } from "../text.ts";
 
 /**
@@ -17,12 +17,12 @@ export function withCellTexts(
   const cell = (d.texts ?? []).filter((t) => t.layer !== undefined);
   if (cell.length === 0) return d;
   const byId = new Map(cell.map((t) => [t.id, t]));
-  return {
-    ...d,
-    layers: d.layers.map((l) => {
-      if (!cell.some((t) => t.layer === l.id)) return l;
-      const nodes = new Map(l.nodes.map((n) => [n.id, n]));
-      const held = members(l).flatMap((id): DiagramNode[] => {
+  return withLayers(
+    d,
+    d.layers.map((l) => {
+      if (!cell.some((t) => t.layer === l.id)) return { layer: l, nodes: nodesIn(d, l) };
+      const nodes = new Map(nodesIn(d, l).map((n) => [n.id, n]));
+      const held = membersIn(d, l).flatMap((id): DiagramNode[] => {
         const node = nodes.get(id);
         if (node !== undefined) return [node];
         const t = byId.get(id);
@@ -41,7 +41,7 @@ export function withCellTexts(
         const lane = near.find((x) => x.box === undefined)?.lane;
         return lane === undefined ? n : { ...n, lane };
       });
-      return { ...l, nodes: laned };
+      return { layer: l, nodes: laned };
     }),
-  };
+  );
 }

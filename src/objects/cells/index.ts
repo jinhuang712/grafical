@@ -23,6 +23,7 @@ import type { Diagram } from "../diagram.ts";
 import { closest } from "../file/suggest.ts";
 import { groupChain } from "../group.ts";
 import { stepOf } from "../node.ts";
+import { nodesIn } from "../places.ts";
 import { laneRanks, laneRun, wallRun, wallSplit } from "../runs.ts";
 import { joinAlignments } from "./alignments.ts";
 import { candidates, edgePairs, joinEdges } from "./edges.ts";
@@ -40,7 +41,7 @@ function groupChains(d: Diagram): Map<string, string[]> {
   const chains = new Map<string, string[]>();
   const named = [
     ...(d.groups ?? []).map((g) => g.id),
-    ...d.layers.flatMap((l) => l.nodes.map((n) => n.group)),
+    ...d.layers.flatMap((l) => nodesIn(d, l).map((n) => n.group)),
   ];
   for (const g of named)
     if (g !== undefined && !chains.has(g)) chains.set(g, groupChain(d.groups, g));
@@ -63,7 +64,9 @@ function wallSides(d: Diagram): WallSides[] {
 function readModel(d: Diagram): ModelFacts {
   return {
     chains: groupChains(d),
-    stepsAcross: new Map(d.layers.flatMap((l) => l.nodes.map((n) => [n, stepOf(n).dx] as const))),
+    stepsAcross: new Map(
+      d.layers.flatMap((l) => nodesIn(d, l).map((n) => [n, stepOf(n).dx] as const)),
+    ),
     laneRanks: laneRun(d) === "columns" ? laneRanks(d) : undefined,
     columnRanks: columnRanks(d.columns),
     wallSides: wallSides(d),
