@@ -5,6 +5,7 @@
 
 import type { Diagram } from "../../objects/diagram.ts";
 import type { Look } from "../../objects/file/style-attributes.ts";
+import { nodesIn } from "../../objects/places.ts";
 import { markedLook } from "../../theme/look.ts";
 import { themeOf } from "../../theme/themes.ts";
 import { GUTTER_STEPS, TRACK_PITCH } from "./sizes.ts";
@@ -99,14 +100,14 @@ export function layerMargins(d: Diagram): (layer: string) => Margin {
     m.set(id, s === undefined ? { top: i, bottom: i } : { top: s.top, bottom: i });
   };
   d.layers.forEach((l, i) => {
-    for (const n of l.nodes) {
+    for (const n of nodesIn(d, l)) {
       for (let g = n.group; g !== undefined; g = groupOf.get(g)) stretch(span, g, i);
       if (n.column !== undefined) stretch(columnSpan, n.column, i);
     }
   });
   d.layers.forEach((l, i) => {
     let m = marginOf(d, l);
-    for (const n of l.nodes) m = widest(m, marginOf(d, n));
+    for (const n of nodesIn(d, l)) m = widest(m, marginOf(d, n));
     const ends = (
       spans: Map<string, { top: number; bottom: number }>,
       of: (id: string) => Spaced | undefined,

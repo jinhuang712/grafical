@@ -13,6 +13,7 @@ import type { Diagram } from "../../objects/diagram.ts";
 import type { Edge } from "../../objects/edge.ts";
 import { type Meeting, meeting } from "../../objects/meeting.ts";
 import { type EndKind, endKind, endLayers, endNodes } from "../../objects/members.ts";
+import { nodesIn } from "../../objects/places.ts";
 import { centreX, type PNode } from "../place/across.ts";
 
 export interface ContainerEnd {
@@ -47,7 +48,9 @@ function median<T>(xs: T[]): T | undefined {
 /** The facing layer's nodes of a container, in order. */
 function facing(d: Diagram, end: ContainerEnd): string[] {
   const inside = new Set(endNodes(d, end.id));
-  return (d.layers[end.layer]?.nodes ?? []).filter((n) => inside.has(n.id)).map((n) => n.id);
+  const layer = d.layers[end.layer];
+  const nodes = layer === undefined ? [] : nodesIn(d, layer);
+  return nodes.filter((n) => inside.has(n.id)).map((n) => n.id);
 }
 
 /** The container ends of one edge. */
@@ -119,7 +122,7 @@ export function planEnds(d: Diagram): EndPlan {
   for (const l of d.layers) {
     if (l.look === undefined) continue;
     bands.add(l.id);
-    if (l.nodes.length === 0) bars.add(l.id);
+    if (nodesIn(d, l).length === 0) bars.add(l.id);
   }
   return { edges, ends, bands, bars };
 }

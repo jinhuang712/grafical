@@ -12,6 +12,7 @@ import { buildGrid, type Grid, type GroupProblem } from "../../objects/cells/ind
 import type { Diagram } from "../../objects/diagram.ts";
 import type { GroupTitle } from "../../objects/label.ts";
 import type { DiagramNode } from "../../objects/node.ts";
+import { nodesIn } from "../../objects/places.ts";
 import { BOX } from "../../shapes/index.ts";
 import { GROUP } from "../base/sizes.ts";
 import { ceilTo, GRID } from "../base/snap.ts";
@@ -121,7 +122,7 @@ function placeNodes(d: Diagram, grid: Grid): { nodes: Map<string, PNode>; layers
   const nodes = new Map<string, PNode>();
   const layers: PLayer[] = d.layers.map((layer, index) => {
     const placed: PNode[] = [];
-    for (const node of layer.nodes) {
+    for (const node of nodesIn(d, layer)) {
       if (nodes.has(node.id)) continue;
       // compute() has sized every node (size.ts).
       const box = boxOf(node, shape(node));

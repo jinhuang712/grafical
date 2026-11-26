@@ -7,6 +7,7 @@
 import type { Point, Rect } from "../../core/geometry.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import type { Note } from "../../objects/note.ts";
+import { nodesIn } from "../../objects/places.ts";
 import type { Line, Measurer } from "../../text/types.ts";
 import type { TypeRamp } from "../../theme/themes.ts";
 import { alignedIn, lineHeight, placeLines } from "../base/lines.ts";
@@ -57,7 +58,7 @@ const keyedWidth = (w: number) => w - 2 * NOTE.badge - NOTE.keyGap;
 /** The name of a node, a group, a layer or a lane in a footnote: its label, or its id where it has none. */
 function nameOf(d: Diagram, id: string): string {
   const labels = [
-    d.layers.flatMap((l) => l.nodes).find((n) => n.id === id)?.label,
+    d.layers.flatMap((l) => nodesIn(d, l)).find((n) => n.id === id)?.label,
     d.groups?.find((g) => g.id === id)?.label,
     d.layers.find((l) => l.id === id)?.label,
     d.lanes?.find((x) => x.id === id)?.label,

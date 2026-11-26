@@ -9,6 +9,7 @@
 // through the gutter below the layer.
 
 import type { Diagram } from "../../objects/diagram.ts";
+import { nodesIn } from "../../objects/places.ts";
 import { cmpIds } from "../base/ids.ts";
 import { ROUTE } from "../base/sizes.ts";
 import { round4 } from "../base/snap.ts";
@@ -74,7 +75,7 @@ function spotsOf(d: Diagram): Map<string, Spot> {
   const shape = shapesOf(d);
   const heights = layerHeights(d);
   d.layers.forEach((l, layer) => {
-    l.nodes.forEach((n, order) => {
+    nodesIn(d, l).forEach((n, order) => {
       if (!at.has(n.id))
         at.set(n.id, { layer, order, h: heights.get(n.id) ?? boxOf(n, shape(n)).h });
     });

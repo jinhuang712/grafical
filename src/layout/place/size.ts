@@ -15,6 +15,7 @@ import {
   markText,
 } from "../../objects/mark.ts";
 import type { DiagramNode } from "../../objects/node.ts";
+import { nodesIn, withLayers } from "../../objects/places.ts";
 import { SHAPE, type ShapeDef } from "../../shapes/index.ts";
 import type { SizeStep } from "../../shapes/sizes.ts";
 import type { Line, Measurer } from "../../text/types.ts";
@@ -224,11 +225,12 @@ export function layerHeights(d: Diagram): Map<string, number> {
   const shape = shapesOf(d);
   const out = new Map<string, number>();
   for (const l of d.layers) {
-    const boxes = l.nodes.filter(
+    const nodes = nodesIn(d, l);
+    const boxes = nodes.filter(
       (n) => !shape(n).ownHeight && n.height === undefined && n.box === undefined,
     );
     const tallest = Math.max(0, ...boxes.map((n) => boxOf(n, shape(n)).h));
-    for (const n of l.nodes) {
+    for (const n of nodes) {
       if (out.has(n.id)) continue;
       out.set(n.id, boxes.includes(n) ? tallest : boxOf(n, shape(n)).h);
     }
@@ -254,8 +256,8 @@ export function withSizes(d: Diagram, m: Measurer): Diagram {
     if (height !== undefined) out.height = height;
     return out;
   };
-  return {
-    ...d,
-    layers: d.layers.map((l) => ({ ...l, nodes: l.nodes.map(sized) })),
-  };
+  return withLayers(
+    d,
+    d.layers.map((l) => ({ layer: l, nodes: nodesIn(d, l).map(sized) })),
+  );
 }
