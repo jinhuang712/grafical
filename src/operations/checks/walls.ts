@@ -6,7 +6,8 @@ import type { Diagram } from "../../objects/diagram.ts";
 import type { Edge } from "../../objects/edge.ts";
 import { closest } from "../../objects/file/suggest.ts";
 import { groupChain } from "../../objects/group.ts";
-import { endNodes, everyNode, sideNodes } from "../../objects/members.ts";
+import { endNodes, sideNodes } from "../../objects/members.ts";
+import { everyNode } from "../../objects/places.ts";
 import { wallRun, wallSplit } from "../../objects/runs.ts";
 import type { Wall } from "../../objects/wall.ts";
 

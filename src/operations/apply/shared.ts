@@ -2,8 +2,8 @@ import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import { RESET } from "../../objects/file/words.ts";
 import { writeDiagram } from "../../objects/io.ts";
-import { everyNode } from "../../objects/members.ts";
 import { orderByColumns, orderByLanes, syncOrders } from "../../objects/order.ts";
+import { everyNode } from "../../objects/places.ts";
 import type { Themes } from "../../theme/themes.ts";
 import type { Op, OpOf } from "../ops.ts";
 

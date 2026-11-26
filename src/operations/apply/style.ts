@@ -2,7 +2,7 @@ import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import { OWN_KEYS, type OwnSort } from "../../objects/file/style-attributes.ts";
 import { listOf, RESET } from "../../objects/file/words.ts";
-import { everyNode } from "../../objects/members.ts";
+import { everyNode } from "../../objects/places.ts";
 import { knownStyle, unknownStyle } from "./find.ts";
 import { unname } from "./legend.ts";
 import { conflicting } from "./place.ts";

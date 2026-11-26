@@ -13,7 +13,7 @@ import type { Rect } from "../core/geometry.ts";
 import type { Scene, SceneEdge, SceneNode } from "../layout/scene.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import { STYLESHEET_SUFFIX } from "../objects/file/fields.ts";
-import { everyNode } from "../objects/members.ts";
+import { everyNode } from "../objects/places.ts";
 import { diffDiagrams } from "../operations/diff/index.ts";
 import type { Op } from "../operations/ops.ts";
 import { isReport, loadDiagram, type Report } from "../pipeline/pipeline.ts";

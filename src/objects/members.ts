@@ -8,6 +8,7 @@
 import type { Diagram } from "./diagram.ts";
 import { groupChain } from "./group.ts";
 import type { DiagramNode } from "./node.ts";
+import { everyNode } from "./places.ts";
 
 export type EndKind = "node" | "group" | "layer" | "lane";
 
@@ -54,12 +55,6 @@ export function endLayers(d: Diagram, id: string): [number, number] | undefined 
   });
   if (spanned.length === 0) return undefined;
   return [spanned[0] as number, spanned[spanned.length - 1] as number];
-}
-
-/** Every node: each layer's, in order, then the nodes placed by steps. */
-export function everyNode(d: Diagram): DiagramNode[] {
-  const allNodes = d.layers.flatMap((l) => l.nodes);
-  return d.nodes === undefined || d.nodes.length === 0 ? allNodes : [...allNodes, ...d.nodes];
 }
 
 /** Every node with the layer it sits in, if any: the layers' nodes in order, then the nodes placed by steps. */

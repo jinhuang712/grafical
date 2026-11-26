@@ -23,9 +23,9 @@ import {
 } from "./layer.ts";
 import { LEGEND_ATTRS, readLegend, writeLegend } from "./legend.ts";
 import { MARK_ATTRS, readMarks, writeMarks } from "./mark.ts";
-import { everyNode } from "./members.ts";
 import { NODE_ATTRS, readPlacedNodes, writeNodes } from "./node.ts";
 import { NOTE_ATTRS, readNotes, writeNotes } from "./note.ts";
+import { everyNode } from "./places.ts";
 import { readStyles, STYLE_ATTRS, writeStyles } from "./style.ts";
 import { readTexts, TEXT_ATTRS, writeTexts } from "./text.ts";
 import { readTypes, TYPE_ATTRS, typed, writeTypes } from "./type.ts";

@@ -43,6 +43,7 @@ const WHOLE: readonly string[] = [
   "meeting",
   "members",
   "order",
+  "places",
   "runs",
 ];
 

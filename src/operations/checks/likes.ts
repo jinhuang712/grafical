@@ -3,7 +3,7 @@
 
 import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
-import { everyNode } from "../../objects/members.ts";
+import { everyNode } from "../../objects/places.ts";
 
 export interface Follower {
   id: string;

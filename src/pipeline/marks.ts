@@ -16,7 +16,7 @@ import {
   type MarkSlot,
   markText,
 } from "../objects/mark.ts";
-import { everyNode } from "../objects/members.ts";
+import { everyNode } from "../objects/places.ts";
 import type { Op } from "../operations/ops.ts";
 import { markKey, provideMarkImage } from "../render/mark.ts";
 

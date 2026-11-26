@@ -3,8 +3,8 @@
 import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import { closest } from "../../objects/file/suggest.ts";
-import { everyNode } from "../../objects/members.ts";
 import { type DiagramNode, STEP_KEYS, stepChain } from "../../objects/node.ts";
+import { everyNode } from "../../objects/places.ts";
 
 /**
  * Step rules: each node in no layer steps from a node that exists, never from itself

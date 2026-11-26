@@ -6,7 +6,7 @@ import type { Rect } from "../../core/geometry.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import { entryId, type LegendRun, weightKey, wordsOf } from "../../objects/legend.ts";
 import { MARK_SLOTS, type Mark, markName } from "../../objects/mark.ts";
-import { everyNode } from "../../objects/members.ts";
+import { everyNode } from "../../objects/places.ts";
 import { typesOf } from "../../objects/type.ts";
 import type { Measurer } from "../../text/types.ts";
 import { lookOf, withFollowedWeights } from "../../theme/look.ts";
