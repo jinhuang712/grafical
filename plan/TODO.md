@@ -42,20 +42,6 @@
 - found: the owner's talk on the code's structure, 2026-11-20.
 - blocks: I80: The folders of `src` follow what a diagram is · I3: One declaration for each attribute · I83: Each sort is turned into geometry in one place · I84: A type of diagram has fixed places.
 
-### [P1][DISCUSSION] Whether `round` stays a word of `shape` for a badge and a mark
-
-- description: Two decisions of the owner disagree on the word `round` since 2026-11-27.
-  - Decision 111 "An attribute means the same on every object it fits" says that `shape` takes one set of words on every object: `box` · `round` · `pill`.
-  - Decision 151 "The file and the model in the code are one thing in two forms" says that `round` is no shape, only a box with a larger radius, and a node's type takes it so since 2026-11-27.
-  - A badge's `--shape pill|round|box` and a mark's `--shape` in place of `rounded` · `square` are planned in CLI.md and F1.2.7: Badge looks with `round` among them, and none is built.
-  - One way: `shape` takes `box` · `pill` on every object and a radius where corners are round, as decision 151 holds for a node.
-  - The other: `round` stays a word of a badge and a mark, and means another thing there than on a node.
-- created: 2026-11-27
-- status: OPEN
-- found: removing the round shape of a node, 2026-11-27.
-- blocks: the badge looks of CP6.1: Looks.
-- related: [111. An attribute means the same on every object it fits](../specs/decisions/111-an-attribute-means-the-same-on-every-object-it-fits.md) · [151. The file and the model in the code are one thing in two forms](../specs/decisions/151-the-file-and-the-model-in-the-code-are-one-thing-in-two-forms.md)
-
 ### [P2][DISCUSSION] How a command names a label and a mark
 
 - description: A command names a label and a mark otherwise than the file and every answer do, two names for one thing where decision 069 "One name for each thing, and a name says what it is" asks for one.

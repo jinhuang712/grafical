@@ -18,7 +18,8 @@ Once every attribute of a style could be set on the object itself, each object h
   - The side of the canvas is a neighbour, and so is the header of lanes that run as layers.
   - No margin reaches what lies inside its object.
 - `row-gap` and `column-gap` belong to the diagram.
-- `shape` takes one set of words on every object: `box` · `round` · `pill`.
+- `shape` takes one set of words on every object: `box` · `pill`.
+  - Round corners are a box's radius and no shape of their own, as decision 151 holds for a node and the owner chose for every object on 2026-11-27.
 - A `border-width` of 0 draws no border on every object that takes one, as it does in CSS.
 - A value set on the object and the same value from a style draw the same picture.
 
@@ -34,6 +35,8 @@ Once every attribute of a style could be set on the object itself, each object h
   - It cannot be read on a dark fill.
 - A mark's own words for its shapes and its colors: `square` · `rounded` · `bg` · `fg`.
   - An agent would learn which object takes which word.
+- `round` kept as a shape of a badge and a mark once a node's type had dropped it.
+  - One word would mean a shape on one object and be refused on another.
 - Color names on a mark alone, such as `red` and `dark`.
   - `red` would be a fixed hex on a mark, where `#red` follows the stylesheet on every object.
 - A word such as `none` for a border's color.

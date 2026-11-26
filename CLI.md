@@ -407,7 +407,7 @@ A badge is named by its edge, and its number is the edge's `--number`.
 
 | Flag | Means | Default |
 |---|---|---|
-| `--shape <shape>` | `pill` · `round` · `box` | `pill` |
+| `--shape <shape>` | `pill` · `box` | `pill` |
 | `--hollow <on\|off>` | the canvas's color inside, with the outline and number in the line's color | `off` |
 | `--fill <color>` · `--border <color>` | its inside and its outline | the line's color |
 | `--border-width <n>` | from 0 to 8, and 0 draws no border | the line's width |
@@ -447,7 +447,7 @@ A mark is named by its node and slot, such as `api:top-left`.
 **Status of its planned flags:**
 
 - ⬜ `--set` with a `<set>:<name>` mark.
-- ⬜ `--shape` takes `round` · `box` in place of `rounded` · `square`.
+- ⬜ `--shape` takes `box` · `pill` in place of `square` · `rounded` · `pill`, and a plate's round corners are a box's radius.
 - ⬜ `--fill` · `--color` in place of `--bg` · `--fg`.
 - ⬜ A color takes `#rrggbb` or a hue as on every object, and no bare name such as `red`.
 
@@ -536,7 +536,7 @@ The legend as a whole is set on `diagram --set`: `--legend-run` · `--legend-pla
 | `--row-gap <px>` · `--column-gap <px>` | the room between layers and between the nodes of a layer, for the diagram | — |
 | `--size <size>` | `s` · `m` · `l`, for a node | — |
 | `--width <n>` · `--height <n>` | 0.75 · 1.25 · 1.5 · 2 times a node's width or height | — |
-| `--shape <shape>` | ⬜ `pill` · `round` · `box`, for a badge | — |
+| `--shape <shape>` | ⬜ `pill` · `box`, for a badge | — |
 | `--hollow <on\|off>` | ⬜ a hollow badge | — |
 
 Every built-in stylesheet holds the styles `compact` · `airy` · `emphasis`.

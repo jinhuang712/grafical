@@ -408,7 +408,7 @@ A step's badge takes the color and width of its line, and a look of its own over
 - A badge is named by its edge's ID, and its number is the edge's number.
 - By default it is a solid pill in the line's color with a white or dark number, whichever reads better.
 - `badge --set` changes its look:
-  - Its shape: `pill` · `round` · `box`.
+  - Its shape: `pill` · `box`.
   - Hollow: the canvas's color inside, with its outline and number in the line's color.
   - Colors and a border width of its own beat the line's.
   - The styles it marks, which may also hold its shape and hollow.
