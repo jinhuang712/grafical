@@ -1,6 +1,6 @@
 import type { Point, Rect } from "../../core/geometry.ts";
-import { lookOf } from "../../style/look.ts";
-import { edgeWidth } from "../../style/paint.ts";
+import { lookOf } from "../../theme/look.ts";
+import { edgeWidth } from "../../theme/paint.ts";
 import { segmentHits } from "../base/rects.ts";
 import { ROUTE } from "../base/sizes.ts";
 import { cutRoute, straightIntoBand } from "../route/ends.ts";

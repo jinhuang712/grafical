@@ -4,9 +4,9 @@
 
 import type { Rect } from "../../core/geometry.ts";
 import type { LabelAlign } from "../../objects/label.ts";
-import type { TextRole } from "../../style/themes.ts";
-import { TYPE_RAMP, type TypeRamp } from "../../style/themes.ts";
 import type { Line, Measurer } from "../../text/types.ts";
+import type { TextRole } from "../../theme/themes.ts";
+import { TYPE_RAMP, type TypeRamp } from "../../theme/themes.ts";
 import type { PlacedText } from "../scene.ts";
 
 /** The height one line of a role takes in a stack of lines. */

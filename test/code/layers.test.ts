@@ -20,7 +20,7 @@ const SRC: readonly (readonly string[])[] = [
   ["pipeline"],
   ["render", "check"],
   ["layout", "operations"],
-  ["style"],
+  ["theme"],
   ["objects"],
   ["shapes"],
   ["text"],

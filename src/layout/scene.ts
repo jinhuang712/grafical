@@ -10,9 +10,9 @@ import type { NodeKind } from "../objects/node.ts";
 import type { Look } from "../objects/style.ts";
 import type { TextPlace } from "../objects/text.ts";
 import type { Shape } from "../shapes/index.ts";
-import type { NodePaint, Paint } from "../style/paint.ts";
-import type { TextRole } from "../style/themes.ts";
 import type { FontFace } from "../text/types.ts";
+import type { NodePaint, Paint } from "../theme/paint.ts";
+import type { TextRole } from "../theme/themes.ts";
 
 /** A fact stated to steer an edge that could not hold, by what stood in its way. */
 export type SteerCode =

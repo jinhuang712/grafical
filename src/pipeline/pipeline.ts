@@ -11,15 +11,15 @@ import type { Diagram } from "../objects/diagram.ts";
 import { stylesheetProblem } from "../objects/file/fields.ts";
 import { everyNode } from "../objects/node.ts";
 import type { Op } from "../operations/ops.ts";
+import { createMeasurer } from "../text/index.ts";
+import type { Measurer } from "../text/types.ts";
 import {
   parseStylesheet,
   provideStylesheet,
   stylesheetRefs,
   unknownStyles,
   unknownWeights,
-} from "../style/themes.ts";
-import { createMeasurer } from "../text/index.ts";
-import type { Measurer } from "../text/types.ts";
+} from "../theme/themes.ts";
 import { applyOps, LOADED, readDiagram } from "./apply.ts";
 import { inFile, WEIGHTS } from "./in-file.ts";
 import { bindMarkOps, loadMarks, settingSlots } from "./marks.ts";

@@ -17,10 +17,10 @@ import {
 import type { DiagramNode } from "../../objects/node.ts";
 import type { SizeStep } from "../../objects/style.ts";
 import { SHAPE, type ShapeDef } from "../../shapes/index.ts";
-import { markedLook } from "../../style/look.ts";
-import { nodeShape, shapeOf } from "../../style/paint.ts";
-import { PAINT, TYPE_RAMP, type TypeRamp, themeOf } from "../../style/themes.ts";
 import type { Line, Measurer } from "../../text/types.ts";
+import { markedLook } from "../../theme/look.ts";
+import { nodeShape, shapeOf } from "../../theme/paint.ts";
+import { PAINT, TYPE_RAMP, type TypeRamp, themeOf } from "../../theme/themes.ts";
 import { lineHeight } from "../base/lines.ts";
 import { FRAME, MARK, MARK_STEP, markTextSize } from "../base/sizes.ts";
 import { ceil4, ceil8 } from "../base/snap.ts";

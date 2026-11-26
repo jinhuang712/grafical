@@ -4,7 +4,7 @@
 import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import type { DiagramNode } from "../../objects/node.ts";
-import { type Paint, shapeOf } from "../../style/paint.ts";
+import { type Paint, shapeOf } from "../../theme/paint.ts";
 
 /**
  * A dot or a choice holds no multiple of its width or height, since it has one size (specs/decisions, "A node's width

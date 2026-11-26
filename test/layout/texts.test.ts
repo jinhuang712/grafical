@@ -8,7 +8,7 @@ import { TEXT } from "../../src/layout/base/sizes.ts";
 import { layout } from "../../src/layout/index.ts";
 import type { Scene } from "../../src/layout/scene.ts";
 import { renderSvg } from "../../src/render/svg.ts";
-import { PAINT } from "../../src/style/themes.ts";
+import { PAINT } from "../../src/theme/themes.ts";
 import { base, clear, m, ok, only, overlap, text } from "./texts.shared.ts";
 
 describe("a text in a cell", () => {

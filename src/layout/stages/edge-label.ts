@@ -1,5 +1,5 @@
 import type { Point, Rect } from "../../core/geometry.ts";
-import { edgeWidth, hasHead, strokeLook } from "../../style/paint.ts";
+import { edgeWidth, hasHead, strokeLook } from "../../theme/paint.ts";
 import { alignedIn, placeLine, placeLines } from "../base/lines.ts";
 import { overlaps, segmentHits } from "../base/rects.ts";
 import { ROUTE, STEP, WALL } from "../base/sizes.ts";

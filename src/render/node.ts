@@ -1,6 +1,6 @@
 import type { Scene, SceneNode } from "../layout/scene.ts";
 import { SHAPES } from "../shapes/index.ts";
-import type { Paint } from "../style/paint.ts";
+import type { Paint } from "../theme/paint.ts";
 import { texts } from "./draw.ts";
 import { markShape } from "./mark.ts";
 

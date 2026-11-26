@@ -6,7 +6,7 @@ import { groupChain } from "../../objects/group.ts";
 import { insertMember, type Layer, members } from "../../objects/layer.ts";
 import { DEFAULT_NODE_KIND, type DiagramNode, type NodeKind } from "../../objects/node.ts";
 import type { SizeStep } from "../../objects/style.ts";
-import { isNodeType, type Paint } from "../../style/paint.ts";
+import { isNodeType, type Paint } from "../../theme/paint.ts";
 import { type Found, findNode, paintOf, unknownLayer, unknownNode } from "./find.ts";
 import { missingPlace, POSITION_FIELDS, placed, resolveSlot, type Slot } from "./place.ts";
 import { dupError, type State, touch } from "./shared.ts";

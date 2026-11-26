@@ -10,8 +10,8 @@ import { likelyType } from "../../objects/issues.ts";
 import type { Layer } from "../../objects/layer.ts";
 import { type DiagramNode, everyNode } from "../../objects/node.ts";
 import { baseKind } from "../../objects/type.ts";
-import type { Paint } from "../../style/paint.ts";
-import type { Themes } from "../../style/themes.ts";
+import type { Paint } from "../../theme/paint.ts";
+import type { Themes } from "../../theme/themes.ts";
 
 /** Where a node is: its layer, or none for a node placed by steps (specs/decisions, "Steps from another node"), and the list that holds it. */
 export interface Found {

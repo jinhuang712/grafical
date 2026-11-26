@@ -3,7 +3,7 @@
 
 import type { Point, Rect } from "../../src/core/geometry.ts";
 import type { Scene, SceneEdge } from "../../src/layout/scene.ts";
-import { edgeStyle } from "../../src/style/paint.ts";
+import { edgeStyle } from "../../src/theme/paint.ts";
 
 export interface Seg {
   a: Point;

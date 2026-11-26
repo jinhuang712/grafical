@@ -1,5 +1,5 @@
 import type { Scene } from "../layout/scene.ts";
-import type { Paint } from "../style/paint.ts";
+import type { Paint } from "../theme/paint.ts";
 import { texts } from "./draw.ts";
 
 /** A column's heading is text alone, in a lane's label colour (specs/decisions, "Columns beside layers"). */

@@ -4,7 +4,7 @@
 import type { OpError } from "../../core/errors.ts";
 import { validateAlignments, validateGroups, validateSteps } from "../../objects/cells/checks.ts";
 import type { Diagram } from "../../objects/diagram.ts";
-import type { Themes } from "../../style/themes.ts";
+import type { Themes } from "../../theme/themes.ts";
 import { checkIntegrity } from "../schema.ts";
 
 /**

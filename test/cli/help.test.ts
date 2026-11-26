@@ -13,8 +13,8 @@ import { EDGE_KINDS } from "../../src/objects/edge.ts";
 import { writeDiagram } from "../../src/objects/io.ts";
 import { OP_KEYS } from "../../src/objects/issues.ts";
 import { OP_NAMES } from "../../src/operations/ops.ts";
-import { nodeTypes } from "../../src/style/paint.ts";
-import { PAINT } from "../../src/style/themes.ts";
+import { nodeTypes } from "../../src/theme/paint.ts";
+import { PAINT } from "../../src/theme/themes.ts";
 import { edgeLooks } from "../fixtures/diagrams.ts";
 import { MAIN, runTyped, sandbox } from "./sandbox.ts";
 

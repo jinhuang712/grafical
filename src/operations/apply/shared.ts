@@ -6,7 +6,7 @@ import { writeDiagram } from "../../objects/io.ts";
 import { orderByLanes } from "../../objects/lane.ts";
 import { syncOrders } from "../../objects/layer.ts";
 import { everyNode } from "../../objects/node.ts";
-import type { Themes } from "../../style/themes.ts";
+import type { Themes } from "../../theme/themes.ts";
 import type { Op, OpOf } from "../ops.ts";
 
 export type ApplyResult = { diagram: Diagram; changed: string[] } | { errors: OpError[] };

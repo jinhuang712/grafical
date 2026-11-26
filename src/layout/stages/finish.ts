@@ -1,7 +1,7 @@
 import type { Point, Rect } from "../../core/geometry.ts";
 import { inset, rectInside } from "../../core/geometry.ts";
-import { hasHead, strokeLook } from "../../style/paint.ts";
-import { DEFAULT_THEME } from "../../style/themes.ts";
+import { hasHead, strokeLook } from "../../theme/paint.ts";
+import { DEFAULT_THEME } from "../../theme/themes.ts";
 import { alignedIn, lineBox, lineHeight, placeLine, placeLines } from "../base/lines.ts";
 import { overlaps, segmentHits } from "../base/rects.ts";
 import { FRAME, ROUTE, STEP, WALL } from "../base/sizes.ts";

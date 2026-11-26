@@ -3,9 +3,9 @@
 import type { Rect } from "../../src/core/geometry.ts";
 import type { PlacedRun, PlacedText, Scene, SceneNode } from "../../src/layout/scene.ts";
 import type { Look } from "../../src/objects/style.ts";
-import type { NodeType } from "../../src/style/paint.ts";
-import { PAINT } from "../../src/style/themes.ts";
 import type { FontFace } from "../../src/text/types.ts";
+import type { NodeType } from "../../src/theme/paint.ts";
+import { PAINT } from "../../src/theme/themes.ts";
 
 export function run(text: string, face: FontFace, x: number, y: number, size: number): PlacedRun {
   return { text, face, size, x, y };

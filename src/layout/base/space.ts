@@ -5,8 +5,8 @@
 
 import type { Diagram } from "../../objects/diagram.ts";
 import type { Look } from "../../objects/style.ts";
-import { markedLook } from "../../style/look.ts";
-import { themeOf } from "../../style/themes.ts";
+import { markedLook } from "../../theme/look.ts";
+import { themeOf } from "../../theme/themes.ts";
 import { GUTTER_STEPS, TRACK_PITCH } from "./sizes.ts";
 
 export interface Margin {

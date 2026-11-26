@@ -1,7 +1,7 @@
 import type { Point, Rect } from "../../core/geometry.ts";
 import type { DiagramText } from "../../objects/text.ts";
-import type { TypeRamp } from "../../style/themes.ts";
 import type { Line } from "../../text/types.ts";
+import type { TypeRamp } from "../../theme/themes.ts";
 import { empty, placeLine, placeLines } from "../base/lines.ts";
 import { FRAME, TEXT } from "../base/sizes.ts";
 import { ceil4, ceil8 } from "../base/snap.ts";

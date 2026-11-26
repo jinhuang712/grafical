@@ -3,8 +3,8 @@ import type { OpError } from "../../src/core/errors.ts";
 import type { Diagram } from "../../src/objects/index.ts";
 import { type Op, parseOp } from "../../src/operations/ops.ts";
 import { applyOps } from "../../src/pipeline/apply.ts";
-import { nodeTypes } from "../../src/style/paint.ts";
-import { PAINT } from "../../src/style/themes.ts";
+import { nodeTypes } from "../../src/theme/paint.ts";
+import { PAINT } from "../../src/theme/themes.ts";
 import { fail, applied as ok } from "../fixtures/apply.ts";
 import { base, empty } from "./ops.shared.ts";
 

@@ -7,7 +7,7 @@
 // Nodes come after edges so that ports look clean.
 
 import type { Scene } from "../layout/scene.ts";
-import { PAINT } from "../style/themes.ts";
+import { PAINT } from "../theme/themes.ts";
 import { drawSteps } from "./badge.ts";
 import { behindOf } from "./behind.ts";
 import { drawHeadings } from "./column.ts";

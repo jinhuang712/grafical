@@ -5,8 +5,8 @@ import { check } from "../check/index.ts";
 import type { Defect, Facts, OpError } from "../core/errors.ts";
 import { layout } from "../layout/index.ts";
 import type { Diagram } from "../objects/diagram.ts";
-import { unknownWeights } from "../style/themes.ts";
 import type { Measurer } from "../text/types.ts";
+import { unknownWeights } from "../theme/themes.ts";
 import { applyOps } from "./apply.ts";
 
 /**

@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
 import type { OpError } from "../../src/core/errors.ts";
 import { validateDiagram } from "../../src/pipeline/apply.ts";
-import { nodeTypes } from "../../src/style/paint.ts";
-import { PAINT } from "../../src/style/themes.ts";
+import { nodeTypes } from "../../src/theme/paint.ts";
+import { PAINT } from "../../src/theme/themes.ts";
 
 function errorsOf(text: string): OpError[] {
   const r = validateDiagram(parse(text));

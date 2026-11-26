@@ -3,7 +3,7 @@ import { badgeRect } from "../layout/labels/badge.ts";
 import type { Scene, SceneEdge, SceneNode } from "../layout/scene.ts";
 import { dashAttr, num } from "../shapes/draw.ts";
 import { SHAPES } from "../shapes/index.ts";
-import { hasHead, type Paint, strokeLook } from "../style/paint.ts";
+import { hasHead, type Paint, strokeLook } from "../theme/paint.ts";
 import type { Behind } from "./behind.ts";
 import { drawEdgeLabel } from "./label.ts";
 

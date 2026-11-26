@@ -10,7 +10,7 @@ import {
   readDiagram as readModel,
   validateDiagram as validateModel,
 } from "../operations/schema.ts";
-import { THEMES, type Themes, themeOf } from "../style/themes.ts";
+import { THEMES, type Themes, themeOf } from "../theme/themes.ts";
 
 /** The built-in themes and every stylesheet read so far. */
 export const LOADED: Themes = {

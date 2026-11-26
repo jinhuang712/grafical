@@ -15,8 +15,8 @@ import {
 } from "../../objects/legend.ts";
 import { MARK_TEXT_MAX, markNameTooLong } from "../../objects/mark.ts";
 import { typeNames } from "../../objects/type.ts";
-import { nodeTypes } from "../../style/paint.ts";
-import { weightLevels } from "../../style/themes.ts";
+import { nodeTypes } from "../../theme/paint.ts";
+import { weightLevels } from "../../theme/themes.ts";
 import { legendWeightProblem } from "../checks/legend.ts";
 import type { OpOf } from "../ops.ts";
 import { knownStyle, paintOf, unknownStyle } from "./find.ts";

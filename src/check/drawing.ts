@@ -16,7 +16,7 @@ import { endKind, endLayers, endNodes } from "../objects/ends.ts";
 import { groupChain } from "../objects/group.ts";
 import type { Diagram, DiagramText } from "../objects/index.ts";
 import { withFollowedWeights } from "../objects/like.ts";
-import { themeOf } from "../style/themes.ts";
+import { themeOf } from "../theme/themes.ts";
 import { rectsOf } from "./boxes.ts";
 import { type Composition, composition, type Gutter, gutterOf } from "./composition.ts";
 import { barsOf, bentEdges, countsOf, passedAmongNodes } from "./counts.ts";

@@ -1,8 +1,8 @@
 import type { Rect } from "../../core/geometry.ts";
 import type { DiagramText } from "../../objects/text.ts";
 import { SHAPES, type ShapeDef } from "../../shapes/index.ts";
-import { lookPart } from "../../style/look.ts";
-import { drawnNode } from "../../style/paint.ts";
+import { lookPart } from "../../theme/look.ts";
+import { drawnNode } from "../../theme/paint.ts";
 import { alignedIn, lineHeight, placeLines } from "../base/lines.ts";
 import { seatText, type TextBox } from "../labels/text.ts";
 import { leftInset, markRects, nodeLines } from "../place/size.ts";

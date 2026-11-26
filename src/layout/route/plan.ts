@@ -1,6 +1,6 @@
 import type { Edge } from "../../objects/edge.ts";
 import { portInset } from "../../shapes/index.ts";
-import { edgeStyle } from "../../style/paint.ts";
+import { edgeStyle } from "../../theme/paint.ts";
 import { ROUTE } from "../base/sizes.ts";
 import { centreX, type PLayer, type PNode } from "../place/across.ts";
 import { inSpans, nearestFree } from "./spans.ts";

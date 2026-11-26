@@ -19,7 +19,7 @@ import {
 } from "../../objects/mark.ts";
 import type { DiagramNode } from "../../objects/node.ts";
 import type { ShapeDef } from "../../shapes/index.ts";
-import { shapeOf } from "../../style/paint.ts";
+import { shapeOf } from "../../theme/paint.ts";
 import type { OpOf } from "../ops.ts";
 import { findNode, paintOf, unknownNode } from "./find.ts";
 import { badValue, type Run, type State, touch } from "./shared.ts";

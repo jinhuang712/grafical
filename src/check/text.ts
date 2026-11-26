@@ -9,8 +9,8 @@ import type { Diagram } from "../objects/diagram.ts";
 import { entryId, legendOf } from "../objects/legend.ts";
 import { isEmoji, MARK_SLOTS, markText } from "../objects/mark.ts";
 import { SHAPES } from "../shapes/index.ts";
-import { themeOf } from "../style/themes.ts";
 import type { Measurer } from "../text/types.ts";
+import { themeOf } from "../theme/themes.ts";
 import type { Found } from "./found.ts";
 
 export const MAX_LABEL_LINES = 2;

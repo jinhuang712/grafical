@@ -8,8 +8,8 @@ import type { Diagram } from "../../src/objects/index.ts";
 import { writeGrafical } from "../../src/objects/io.ts";
 import { parseOp } from "../../src/operations/ops.ts";
 import { readDiagram } from "../../src/pipeline/apply.ts";
-import { THEMES } from "../../src/style/themes.ts";
 import { createMeasurer } from "../../src/text/index.ts";
+import { THEMES } from "../../src/theme/themes.ts";
 import { go } from "../fixtures/apply.ts";
 
 const m = await createMeasurer();

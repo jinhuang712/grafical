@@ -17,7 +17,7 @@ import { syncOrders } from "../../objects/layer.ts";
 import { pruneLikes } from "../../objects/like.ts";
 import { pruneNotes } from "../../objects/note.ts";
 import { pruneWalls, wallNames } from "../../objects/wall.ts";
-import type { Themes } from "../../style/themes.ts";
+import type { Themes } from "../../theme/themes.ts";
 import { type Op, parseOp } from "../ops.ts";
 import { columnSet, moveColumn, removeColumn } from "./column.ts";
 import { copyGroup } from "./copy.ts";

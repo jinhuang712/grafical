@@ -6,8 +6,8 @@ import type { EdgeKind } from "../../objects/edge.ts";
 import type { Mark } from "../../objects/mark.ts";
 import type { Look } from "../../objects/style.ts";
 import { baseKind } from "../../objects/type.ts";
-import { markedLook } from "../../style/look.ts";
-import { defaultNodePaint, drawnNode, hasHead, type Paint } from "../../style/paint.ts";
+import { markedLook } from "../../theme/look.ts";
+import { defaultNodePaint, drawnNode, hasHead, type Paint } from "../../theme/paint.ts";
 import type { LegendSample } from "../scene.ts";
 
 /** What a sample is drawn from: the diagram with its weights followed, the paint, and the look each type sets itself. */

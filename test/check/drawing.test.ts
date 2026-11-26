@@ -5,9 +5,9 @@ import { answerText } from "../../src/cli/answer.ts";
 import { layout } from "../../src/layout/index.ts";
 import type { Scene } from "../../src/layout/scene.ts";
 import type { Diagram } from "../../src/objects/index.ts";
-import { defaultNodePaint } from "../../src/style/paint.ts";
-import { PAINT } from "../../src/style/themes.ts";
 import { createMeasurer } from "../../src/text/index.ts";
+import { defaultNodePaint } from "../../src/theme/paint.ts";
+import { PAINT } from "../../src/theme/themes.ts";
 import { e, n } from "../fixtures/build.ts";
 
 const m = await createMeasurer();

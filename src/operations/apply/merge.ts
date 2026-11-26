@@ -4,7 +4,7 @@ import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import type { Edge } from "../../objects/edge.ts";
 import type { DiagramNode } from "../../objects/node.ts";
-import type { Paint } from "../../style/paint.ts";
+import type { Paint } from "../../theme/paint.ts";
 import type { OpOf } from "../ops.ts";
 import { type Found, findNode, missingNodes, paintOf } from "./find.ts";
 import { nodeKindOf } from "./node-place.ts";

@@ -1,4 +1,4 @@
-import { shapeOf } from "../../style/paint.ts";
+import { shapeOf } from "../../theme/paint.ts";
 import { BAND, FRAME, GROUP, HEADING, LANE, TEXT, WALL } from "../base/sizes.ts";
 import { ceil4 } from "../base/snap.ts";
 import { NO_MARGIN, widest as widestMargin } from "../base/space.ts";

@@ -15,7 +15,7 @@ import type { WriteMode } from "../pipeline/pipeline.ts";
 import { failure, isReport, loadDiagram } from "../pipeline/pipeline.ts";
 import { checkFile, drawingOf, type Pictures, renderFile } from "../pipeline/read.ts";
 import { commandLine, type Origin } from "../pipeline/source.ts";
-import { THEMES } from "../style/themes.ts";
+import { THEMES } from "../theme/themes.ts";
 import { type Answer, answerJson, answerText, exitOf } from "./answer.ts";
 import { atRevision, commandLines } from "./diff.ts";
 import { GUIDES, guideList, guideNamed } from "./guides.ts";

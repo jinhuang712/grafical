@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { DIAMOND } from "../../src/shapes/diamond.ts";
 import { portInset, portReach } from "../../src/shapes/index.ts";
-import { nodeShape } from "../../src/style/paint.ts";
-import { PAINT } from "../../src/style/themes.ts";
+import { nodeShape } from "../../src/theme/paint.ts";
+import { PAINT } from "../../src/theme/themes.ts";
 
 /** The shape a type of node draws in the default theme. */
 const shapeOf = (kind: string) => nodeShape(PAINT, kind);

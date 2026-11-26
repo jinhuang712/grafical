@@ -2,7 +2,7 @@ import { FRAME } from "../layout/base/sizes.ts";
 import type { Scene, SceneLegendItem } from "../layout/scene.ts";
 import { dashAttr, num, rectAttrs } from "../shapes/draw.ts";
 import { SHAPES } from "../shapes/index.ts";
-import { type Paint, strokeLook } from "../style/paint.ts";
+import { type Paint, strokeLook } from "../theme/paint.ts";
 import { texts } from "./draw.ts";
 import { arrowHead } from "./edge.ts";
 import { markShape } from "./mark.ts";

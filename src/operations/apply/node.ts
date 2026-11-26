@@ -2,7 +2,7 @@ import type { OpError } from "../../core/errors.ts";
 import { RESET } from "../../objects/file/words.ts";
 import { type DiagramNode, everyNode, steppedFrom } from "../../objects/node.ts";
 import type { SizeMultiple, SizeStep } from "../../objects/style.ts";
-import { nodeTypes, shapeOf } from "../../style/paint.ts";
+import { nodeTypes, shapeOf } from "../../theme/paint.ts";
 import type { OpOf } from "../ops.ts";
 import { columnOf } from "./column.ts";
 import { type Found, findNode, paintOf, unknownNode } from "./find.ts";
