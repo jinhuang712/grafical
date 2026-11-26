@@ -15,8 +15,8 @@ import {
   markText,
 } from "../../objects/mark.ts";
 import type { DiagramNode } from "../../objects/node.ts";
-import type { SizeStep } from "../../objects/style.ts";
 import { SHAPE, type ShapeDef } from "../../shapes/index.ts";
+import type { SizeStep } from "../../shapes/sizes.ts";
 import type { Line, Measurer } from "../../text/types.ts";
 import { markedLook } from "../../theme/look.ts";
 import { nodeShape, shapeOf } from "../../theme/paint.ts";

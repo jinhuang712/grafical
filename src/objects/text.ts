@@ -6,9 +6,9 @@ import { z } from "zod";
 import { attribute, type Held, table } from "./file/attribute.ts";
 import { EDGE_SIDES, nodeId, text } from "./file/fields.ts";
 import { type Read, take } from "./file/read.ts";
+import { ownTable } from "./file/style-attributes.ts";
 import { ID, many, ON_OFF, PLACE, TEXT } from "./file/words.ts";
 import { block, quote, ref } from "./file/write.ts";
-import { ownTable } from "./style.ts";
 
 /** The text's attributes after its id and its words, in the order of its block (specs/decisions, "An attribute is declared once, and its order is its block's"). */
 const TEXT_FIELDS = {

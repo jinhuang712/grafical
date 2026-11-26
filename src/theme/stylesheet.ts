@@ -5,9 +5,10 @@
 import type { OpError } from "../core/errors.ts";
 import { EDGE_KINDS } from "../objects/edge.ts";
 import { type Block, parseBlocks, value } from "../objects/file/read.ts";
+import { SIZE_MULTIPLES } from "../objects/file/style-attributes.ts";
 import type { Style } from "../objects/style.ts";
-import { SIZE_MULTIPLES, SIZE_STEPS } from "../objects/style.ts";
 import type { Shape } from "../shapes/index.ts";
+import { SIZE_STEPS } from "../shapes/sizes.ts";
 import {
   type Attr,
   check,

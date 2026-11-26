@@ -6,9 +6,9 @@ import { z } from "zod";
 import { type Held, table } from "./file/attribute.ts";
 import { nodeId, text } from "./file/fields.ts";
 import type { Read } from "./file/read.ts";
+import { ownTable, STYLE_MARKS } from "./file/style-attributes.ts";
 import { ID, many, PLACE, resettable } from "./file/words.ts";
 import { buildHead, readHeads, writeHeads } from "./label.ts";
-import { ownTable, STYLE_MARKS } from "./style.ts";
 
 /** The column's attributes after its id, its heading and its heading's place, in the order of its block (specs/decisions, "An attribute is declared once, and its order is its block's"). */
 const COLUMN_FIELDS = {

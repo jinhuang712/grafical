@@ -5,7 +5,7 @@
 
 import type { Rect } from "../../core/geometry.ts";
 import type { Diagram } from "../../objects/diagram.ts";
-import type { Look } from "../../objects/style.ts";
+import type { Look } from "../../objects/file/style-attributes.ts";
 import type { DiagramText } from "../../objects/text.ts";
 import type { Line, Measurer } from "../../text/types.ts";
 import { lookOf } from "../../theme/look.ts";

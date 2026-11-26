@@ -6,11 +6,11 @@ import { z } from "zod";
 import { attribute, type Held, table } from "./file/attribute.ts";
 import { EDGE_SIDES, idSuffix, nodeId, text } from "./file/fields.ts";
 import type { Read } from "./file/read.ts";
+import { LIKE, ownTable, STYLE_MARKS } from "./file/style-attributes.ts";
 import { ID, many, one, PLACE, resettable, TEXT, words } from "./file/words.ts";
 import { block, opt, ref } from "./file/write.ts";
 import type { GroupTitle } from "./label.ts";
 import { LABEL_PLACES, named } from "./label.ts";
-import { LIKE, ownTable, STYLE_MARKS } from "./style.ts";
 
 /** The built-in types of a group (specs/decisions, "A type sets a shape and a dash, and one object cannot change them"). */
 export const GROUP_KINDS = ["group", "boundary"] as const;

@@ -2,7 +2,7 @@
 
 import type { Rect } from "../../src/core/geometry.ts";
 import type { PlacedRun, PlacedText, Scene, SceneNode } from "../../src/layout/scene.ts";
-import type { Look } from "../../src/objects/style.ts";
+import type { Look } from "../../src/objects/file/style-attributes.ts";
 import type { FontFace } from "../../src/text/types.ts";
 import type { NodeType } from "../../src/theme/paint.ts";
 import { PAINT } from "../../src/theme/themes.ts";

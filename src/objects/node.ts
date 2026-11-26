@@ -7,6 +7,7 @@ import type { Diagram } from "./diagram.ts";
 import { attribute, type Held, table } from "./file/attribute.ts";
 import { nodeId, text } from "./file/fields.ts";
 import { type Block, type Read, take } from "./file/read.ts";
+import { LIKE, ownTable, SIZE_TABLE, STYLE_MARKS } from "./file/style-attributes.ts";
 import { ID, many, one, PLACE, resettable, TEXT, words } from "./file/words.ts";
 import { type Attr, block, num, opt, quote, ref } from "./file/write.ts";
 import type { LabelAlign } from "./label.ts";
@@ -14,7 +15,6 @@ import { LABEL_ALIGNS } from "./label.ts";
 import type { Mark, MarkSlot } from "./mark.ts";
 import { compactMark, iconsSchema, MARK_SLOTS } from "./mark.ts";
 import { listedNodes } from "./members.ts";
-import { LIKE, ownTable, SIZE_TABLE, STYLE_MARKS } from "./style.ts";
 
 /** A built-in type of node: a type the theme declares, which the operations judge with the theme they are handed. */
 export type NodeKind = string;

@@ -4,10 +4,10 @@
 
 import type { Point, Rect } from "../core/geometry.ts";
 import type { EdgeKind } from "../objects/edge.ts";
+import type { Look } from "../objects/file/style-attributes.ts";
 import type { Group } from "../objects/group.ts";
 import type { Mark, MarkSlot } from "../objects/mark.ts";
 import type { NodeKind } from "../objects/node.ts";
-import type { Look } from "../objects/style.ts";
 import type { TextPlace } from "../objects/text.ts";
 import type { Shape } from "../shapes/index.ts";
 import type { FontFace } from "../text/types.ts";

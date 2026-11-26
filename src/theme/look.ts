@@ -3,7 +3,7 @@
 // which weight an edge follows.
 
 import type { Diagram } from "../objects/diagram.ts";
-import type { Look } from "../objects/style.ts";
+import type { Look } from "../objects/file/style-attributes.ts";
 import { typeOf } from "../objects/type.ts";
 import { stylesOf } from "./themes.ts";
 

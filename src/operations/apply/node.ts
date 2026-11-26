@@ -1,8 +1,9 @@
 import type { OpError } from "../../core/errors.ts";
+import type { SizeMultiple } from "../../objects/file/style-attributes.ts";
 import { RESET } from "../../objects/file/words.ts";
 import { everyNode } from "../../objects/members.ts";
 import { type DiagramNode, steppedFrom } from "../../objects/node.ts";
-import type { SizeMultiple, SizeStep } from "../../objects/style.ts";
+import type { SizeStep } from "../../shapes/sizes.ts";
 import { nodeTypes, shapeOf } from "../../theme/paint.ts";
 import type { OpOf } from "../ops.ts";
 import { columnOf } from "./column.ts";

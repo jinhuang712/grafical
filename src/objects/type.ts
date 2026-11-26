@@ -9,11 +9,11 @@ import { EDGE_KINDS } from "./edge.ts";
 import { attribute, type Held, table } from "./file/attribute.ts";
 import { nodeId } from "./file/fields.ts";
 import { type Block, type Read, take, value } from "./file/read.ts";
+import { LOOK_TABLE } from "./file/style-attributes.ts";
 import { ID, many } from "./file/words.ts";
 import { block, ref } from "./file/write.ts";
 import { GROUP_KINDS } from "./group.ts";
 import type { NodeKind } from "./node.ts";
-import { LOOK_TABLE } from "./style.ts";
 
 export type { Shape };
 

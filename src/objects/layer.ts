@@ -6,12 +6,12 @@ import type { Diagram } from "./diagram.ts";
 import { attribute, type Held, table } from "./file/attribute.ts";
 import { nodeId, text } from "./file/fields.ts";
 import { type Block, list, type Read, value } from "./file/read.ts";
+import { ownTable, STYLE_MARKS } from "./file/style-attributes.ts";
 import { ID, many, one, PLACE, resettable, TEXT } from "./file/words.ts";
 import { block, ref } from "./file/write.ts";
 import { along, named } from "./label.ts";
 import type { DiagramNode } from "./node.ts";
 import { buildNode, nodeSchema, readNode } from "./node.ts";
-import { ownTable, STYLE_MARKS } from "./style.ts";
 
 /**
  * How a layer is drawn once an edge ends at it (specs/decisions, "A layer with no node as one bar"): as a box, with a box's

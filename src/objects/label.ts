@@ -5,9 +5,9 @@ import { z } from "zod";
 import type { Diagram } from "./diagram.ts";
 import { EDGE_SIDES, type EdgeSide } from "./file/fields.ts";
 import { type Block, type Read, take, value } from "./file/read.ts";
+import { own, ownAttrs, ownWords } from "./file/style-attributes.ts";
 import { many, resettable, resettableNumber, STYLE, TEXT } from "./file/words.ts";
 import { type Attr, block, marks, opt, quote, ref } from "./file/write.ts";
-import { own, ownAttrs, ownWords } from "./style.ts";
 
 /**
  * Where a group's label sits, as the agent states it (specs/decisions, "A region's label sits at a fraction of a side"):

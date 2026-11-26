@@ -4,7 +4,7 @@
 // the styles it marks (specs/decisions, "Every attribute of a style may be set on the object itself"). Pure.
 
 import type { Diagram } from "../../objects/diagram.ts";
-import type { Look } from "../../objects/style.ts";
+import type { Look } from "../../objects/file/style-attributes.ts";
 import { markedLook } from "../../theme/look.ts";
 import { themeOf } from "../../theme/themes.ts";
 import { GUTTER_STEPS, TRACK_PITCH } from "./sizes.ts";

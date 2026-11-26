@@ -23,6 +23,17 @@ export {
   VIA_SIDES,
   type ViaSide,
 } from "./edge.ts";
+export {
+  type Look,
+  OWN_KEYS,
+  type Own,
+  type OwnSort,
+  SIZE_KEYS,
+  SPACING_KEYS,
+  type SpacingKey,
+  STYLE_KEYS,
+  type StyleKey,
+} from "./file/style-attributes.ts";
 export { GROUP_KINDS, type Group, type GroupKind } from "./group.ts";
 export {
   GROUP_TITLES,
@@ -63,18 +74,7 @@ export {
 } from "./mark.ts";
 export { DEFAULT_NODE_KIND, type DiagramNode, type NodeKind } from "./node.ts";
 export type { Note } from "./note.ts";
-export {
-  type Look,
-  OWN_KEYS,
-  type Own,
-  type OwnSort,
-  SIZE_KEYS,
-  SPACING_KEYS,
-  type SpacingKey,
-  STYLE_KEYS,
-  type Style,
-  type StyleKey,
-} from "./style.ts";
+export type { Style } from "./style.ts";
 export { type DiagramText, TEXT_PLACES, type TextPlace, textPlace } from "./text.ts";
 export type { Shape, TypeDef } from "./type.ts";
 export type { Wall } from "./wall.ts";
