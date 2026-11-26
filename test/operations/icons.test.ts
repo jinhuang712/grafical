@@ -221,7 +221,7 @@ describe("marks in the file", () => {
   it("refuses an unknown slot in the file", () => {
     const text = writeDiagram(marked).replace("slot: top-left", "slot: middle");
     const r = readDiagram(text);
-    expect(Array.isArray(r) && r[0]?.code).toBe("unknown-field");
+    expect(Array.isArray(r) && r[0]?.code).toBe("bad-value");
   });
 
   it("is reported by diff as operations that rebuild it", () => {

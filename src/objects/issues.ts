@@ -10,7 +10,7 @@ import { kebab } from "./file/write.ts";
 import { ATTRS } from "./io.ts";
 import { type LabelledSort, labelAttrsOf, labelId } from "./label.ts";
 import { orderId } from "./layer.ts";
-import { MARK_SLOT_ISSUE, MARK_TEXT_MAX, markId, markShown, markSlotError } from "./mark.ts";
+import { BAD_MARK, MARK_TEXT_MAX, markId } from "./mark.ts";
 import { noteId } from "./note.ts";
 
 /** The characters an id may hold. */
@@ -179,9 +179,8 @@ function issueErrors(
   const at: IssueAt = {
     index,
     base: field === undefined || field === "" ? {} : { field },
-    found: path[0] === "marks" ? markShown(raw, path) : getPath(raw, path),
+    found: getPath(raw, path),
   };
-  if (issue.message === MARK_SLOT_ISSUE) return [markSlotError(getPath(raw, path), index)];
   if (issue.code === "unrecognized_keys") return unknownKeys(issue, raw, at, naming);
   if (issue.code === "invalid_value") return [badChoice(issue, raw, at)];
   return [messageError(issue, at) ?? codeError(issue, at)];
@@ -294,11 +293,13 @@ function messageError(issue: z.core.$ZodIssue, at: IssueAt): OpError | undefined
     return badValue(at, { allowed: ["thin", "thick", "heavy"], min: WEIGHT_MIN, max: WEIGHT_MAX });
   }
   if (message === STEP_NUMBER) return badValue(at, { min: 1, max: STEP_NUMBER_MAX });
-  if (issue.code === "invalid_union" || message === "mark-too-long") return markError(at);
+  if (issue.code === "invalid_union" || message === BAD_MARK || message === "mark-too-long") {
+    return markError(at);
+  }
   return undefined;
 }
 
-/** A mark is a text or a file: a string that is refused is too long (specs/decisions, "Marks of any kind"). */
+/** A mark is a text or a file: a text that is refused is too long (specs/decisions, "Marks of any kind"). */
 function markError(at: IssueAt): OpError {
   if (typeof at.found === "string") {
     return {

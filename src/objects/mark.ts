@@ -104,12 +104,6 @@ export function graphemes(s: string): string[] {
   );
 }
 
-/** A parsed mark without its absent fields, which the types do not allow to be undefined. */
-export function compactMark(m: z.output<typeof markSchema>): Mark {
-  if (typeof m === "string") return m;
-  return Object.fromEntries(Object.entries(m).filter(([, v]) => v !== undefined)) as Mark;
-}
-
 /** Does this text hold one emoji? Anything else short is drawn as text (specs/decisions, "Marks of any kind"). */
 export function isEmoji(text: string): boolean {
   return /^\p{Extended_Pictographic}/u.test(text) && graphemes(text).length === 1;
@@ -136,19 +130,6 @@ const markText1 = z
   .string()
   .min(1)
   .refine((v) => graphemes(v).length <= MARK_TEXT_MAX, { message: "mark-too-long" });
-
-const markSchema = z.union([
-  markText1,
-  z.strictObject({
-    file: text,
-    hash: z.string().regex(/^[0-9a-f]{64}$/),
-    size: z.enum(MARK_SIZES).optional(),
-  }),
-  z.strictObject({
-    text: markText1,
-    ...MARK_ATTRIBUTES.schema,
-  }),
-]);
 
 /** The attribute names a mark block takes in the file. */
 export const MARK_ATTRS = ["on", "slot", "file", "hash", ...MARK_ATTRIBUTES.names, "text"];
@@ -203,67 +184,38 @@ export function markOf(m: SlotMark): Mark {
   return { text: m.text as string, ...style } as Mark;
 }
 
-/**
- * A mark of a parsed file as the value its schema checks: its words but its node and its slot, and a text alone as
- * the text. What a refusal shows of a mark is this value.
- */
-export function markValue(raw: unknown): unknown {
-  if (raw === null || typeof raw !== "object") return raw;
-  const o: Record<string, unknown> = {};
-  for (const [k, v] of Object.entries(raw)) {
-    if (k === "on" || k === "slot") continue;
-    o[k] = v;
-  }
-  const keys = Object.keys(o);
-  return keys.length === 1 && keys[0] === "text" ? o.text : o;
-}
+/** The message of the issue of a mark that is not exactly a text or a file, or of a file with a text's words. */
+export const BAD_MARK = "bad-mark";
+
+/** The words of a text mark that a mark of a file does not take. */
+const TEXT_WORDS = ["text", "bg", "border", "fg", "shape"] as const;
 
 /**
- * What a refusal shows at `path` of a file whose list of marks is `raw.marks`: the mark as its value, and its words
- * inside it. A path that is none of a mark's is shown as it is.
+ * A mark of a parsed file, checked in the words of its `<mark>` block (specs/grafical-file.md, "`<mark>`"), and as the
+ * diagram holds it: a mark of a file states its hash and no word of a text, and any other mark states its text.
  */
-export function markShown(raw: unknown, path: readonly PropertyKey[]): unknown {
-  const [list, k, ...rest] = path;
-  const at = (v: unknown, key: PropertyKey): unknown =>
-    v !== null && typeof v === "object" ? (v as Record<PropertyKey, unknown>)[key] : undefined;
-  const marks = at(raw, list as PropertyKey);
-  const mark = markValue(at(marks, k as PropertyKey));
-  return rest.reduce(at, mark);
-}
-
-/** The refusal of a mark whose slot is none of the slots: a key its node does not take, with no slot to offer in its place. */
-export function markSlotError(mark: unknown, index: number): OpError {
-  const { on, slot } = (mark ?? {}) as { on?: unknown; slot?: unknown };
-  return {
-    code: "unknown-field",
-    index,
-    field: `mark ${on}-${slot}`,
-    found: String(slot),
-    facts: { allowed: [], likely: [] },
-  };
-}
-
-/** The message of the issue of a slot that is none of the slots: a mark names its slot among the slots. */
-export const MARK_SLOT_ISSUE = "mark-slot";
-
-/**
- * A mark of a parsed file, checked as its value is, and as the diagram holds it: a slot that is none of the slots is
- * refused, as is a value the schema refuses.
- */
-export const slotMarkSchema = z.unknown().transform((v, ctx) => {
-  const slot = (v as { slot?: unknown } | null)?.slot;
-  if (!(MARK_SLOTS as readonly unknown[]).includes(slot)) {
-    ctx.addIssue({ code: "custom", message: MARK_SLOT_ISSUE, input: v });
-    return z.NEVER;
-  }
-  const r = markSchema.safeParse(markValue(v));
-  if (!r.success) {
-    for (const issue of r.error.issues) ctx.addIssue(issue as Parameters<typeof ctx.addIssue>[0]);
-    return z.NEVER;
-  }
-  const on = (v as { on?: unknown }).on;
-  return slotMark(String(on), slot as MarkSlot, compactMark(r.data));
-});
+export const slotMarkSchema = z
+  .strictObject({
+    on: z.string(),
+    slot: z.enum(MARK_SLOTS),
+    file: text.optional(),
+    hash: z
+      .string()
+      .regex(/^[0-9a-f]{64}$/)
+      .optional(),
+    ...MARK_ATTRIBUTES.schema,
+    text: markText1.optional(),
+  })
+  .superRefine((m, ctx) => {
+    const bad = () => ctx.addIssue({ code: "custom", message: BAD_MARK, input: m });
+    if (m.file === undefined) {
+      if (m.text === undefined || m.hash !== undefined) bad();
+    } else if (TEXT_WORDS.some((w) => m[w] !== undefined)) bad();
+    else if (m.hash === undefined) {
+      ctx.addIssue({ code: "invalid_type", expected: "string", path: ["hash"], input: undefined });
+    }
+  })
+  .transform((m) => slotMark(m.on, m.slot, markOf(m as SlotMark)));
 
 /** The ID the file gives the mark in the slot `slot` of the node `on`, which its writer and every refusal of it use. */
 export const markId = (on: string, slot: string): string => `${on}-${slot}`;
