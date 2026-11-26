@@ -217,7 +217,7 @@ describe('a type\'s radius, dash and head (specs/decisions, "The file and the mo
       code: "both-on-link",
       field: "base",
       found: "link",
-      facts: { edge: "a-b", type: "link" },
+      facts: { edge: "a-b", type: "ev" },
     });
     expect(refused(both, { op: "type.set", ids: ["ev"], dash: "2 2" })).toEqual([]);
   });

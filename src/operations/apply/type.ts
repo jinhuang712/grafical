@@ -67,7 +67,7 @@ function bothHeadless(
     const head = stated(paintOf(s), next, e.type, "head");
     if (head?.value !== "off") continue;
     const field = op.head !== undefined ? "head" : "base";
-    return bothOnLink({ id: e.id, type: head.by }, i, field, String(op[field]));
+    return bothOnLink({ id: e.id, type: e.type }, i, field, String(op[field]));
   }
   return undefined;
 }
