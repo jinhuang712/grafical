@@ -167,7 +167,7 @@ describe('groups inside groups (specs/decisions, "Every layered diagram type")',
 describe("edges past a group they do not belong to", () => {
   it("run outside its frame, not in its margin or along its border", async () => {
     const d: Diagram = {
-      grafical: 1,
+      format: 1,
       title: "Past a group",
       ...layered([
         { id: "top", nodes: [n("callers", "callers", "actor", "m")] },
@@ -279,7 +279,7 @@ describe("the target look", () => {
 
   it('gives each edge a port of its own when two leave a side with room (specs/decisions, "Edges meet any side")', () => {
     const two: Diagram = {
-      grafical: 1,
+      format: 1,
       title: "Two",
       ...layered([
         { id: "top", nodes: [n("a", "A service", "service", "m")] },

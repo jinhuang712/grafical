@@ -107,7 +107,7 @@ export type DiagramTitle = NonNullable<Diagram["titleAt"]>;
 
 export interface Diagram extends Held<typeof DIAGRAM_FIELDS> {
   /** The format version (DESIGNS.md, "What `grafical` cannot fully read, it refuses"). */
-  grafical: number;
+  format: number;
   title: string;
   /** Types an agent defined, in creation order. Absent: none. */
   types?: TypeDef[];
@@ -153,7 +153,7 @@ export interface Diagram extends Held<typeof DIAGRAM_FIELDS> {
 }
 
 const diagramSchema = z.strictObject({
-  grafical: z.number().int().min(1),
+  format: z.number().int().min(1),
   title: text,
   ...DIAGRAM_ATTRIBUTES.schema,
   types: z.array(typeSchema).default([]),
@@ -244,7 +244,7 @@ export function parseLabels(raw: object): { labels: Label[]; issues: z.core.$Zod
 /** The diagram a parsed file holds with its labels, as parseLabels gives them: each object builds itself, and this puts them in the diagram. */
 export function build(p: Parsed, labels: readonly Label[] = []): Diagram {
   const d: Diagram = {
-    grafical: p.grafical,
+    format: p.format,
     title: p.title,
     layers: p.layers.map(buildLayer),
     edges: p.edges.map(buildEdge),
@@ -303,7 +303,7 @@ export const DIAGRAM_ATTRS = ["format", "title", ...DIAGRAM_ATTRIBUTES.names];
 export function writeDiagramBlock(d: Diagram): string[] {
   return [
     block("diagram", undefined, [
-      ["format", String(d.grafical)],
+      ["format", String(d.format)],
       ["title", quote(d.title)],
       ...DIAGRAM_ATTRIBUTES.write(d),
     ]),
@@ -312,7 +312,7 @@ export function writeDiagramBlock(d: Diagram): string[] {
 
 /** The diagram's block as the first fields of the plain object. */
 export function readDiagramBlock(root: Block, out: Record<string, unknown>): void {
-  take(root, { format: "grafical", title: "title" }, out);
+  take(root, { format: "format", title: "title" }, out);
   DIAGRAM_ATTRIBUTES.take(root, out);
 }
 

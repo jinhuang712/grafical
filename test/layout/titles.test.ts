@@ -91,7 +91,7 @@ describe("a diagram's title at a fraction", () => {
 
 describe("a layer's and a lane's label along its head", () => {
   const layered = (labelAt?: number) =>
-    fromYaml(`grafical: 1
+    fromYaml(`format: 1
 title: Rows
 lanes:
   - {id: l}

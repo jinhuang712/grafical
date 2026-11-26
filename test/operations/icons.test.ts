@@ -10,7 +10,7 @@ import { labels, layered } from "../fixtures/build.ts";
 const HASH = "a".repeat(64);
 
 const base: Diagram = {
-  grafical: 1,
+  format: 1,
   title: "T",
   ...layered([
     {

@@ -29,7 +29,7 @@ function fixture(name: string): Diagram {
 
 /** Two nodes joined by an edge, and one node with none. */
 const alone: Diagram = {
-  grafical: 1,
+  format: 1,
   title: "Alone",
   ...layered([
     { id: "top", nodes: [n("a", "A", "service", "m")] },

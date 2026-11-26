@@ -14,7 +14,7 @@ import { row } from "../fixtures/build.ts";
 const m = await createMeasurer();
 
 const LONG = "upstream catalog projection worker pool";
-const empty: Diagram = { grafical: 1, title: "T", layers: [], edges: [] };
+const empty: Diagram = { format: 1, title: "T", layers: [], edges: [] };
 
 function one(label: string, extra: Partial<OpOf<"node.set">> = {}): Diagram {
   return ok(empty, [

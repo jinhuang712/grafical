@@ -7,7 +7,7 @@ import { layered } from "../fixtures/build.ts";
 /** A layer of three nodes, two with marks, and a node placed by steps with one. */
 function sample(): Diagram {
   return {
-    grafical: 1,
+    format: 1,
     title: "T",
     ...layered(
       [

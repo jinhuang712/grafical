@@ -106,7 +106,7 @@ describe("readDiagram and writeDiagram", () => {
   it("leaves out defaults and applies them when reading", () => {
     const d = validateDiagram(
       parse(
-        "grafical: 1\ntitle: T\nlayers:\n  - id: a\nlabels:\n  - on: a\n    text: A\nnodes:\n  - id: n\n    text: N\n    layer: a\n",
+        "format: 1\ntitle: T\nlayers:\n  - id: a\nlabels:\n  - on: a\n    text: A\nnodes:\n  - id: n\n    text: N\n    layer: a\n",
       ),
     ) as Diagram;
     // No size: the engine sizes the node to its text (specs/decisions, "Nodes sized to their text").
@@ -119,7 +119,7 @@ describe("readDiagram and writeDiagram", () => {
 
   it("reads and writes a layer without a label", () => {
     const text =
-      "grafical: 1\ntitle: T\nlayers:\n  - id: a\n    look: band\nnodes:\n  - id: n\n    text: N\n    layer: a\n";
+      "format: 1\ntitle: T\nlayers:\n  - id: a\n    look: band\nnodes:\n  - id: n\n    text: N\n    layer: a\n";
     const d = validateDiagram(parse(text)) as Diagram;
     expect(d.labels).toBeUndefined();
     const out = writeDiagram(d);
@@ -148,7 +148,7 @@ describe("readDiagram and writeDiagram", () => {
   });
 
   it("writes an empty diagram", () => {
-    const d: Diagram = { grafical: 1, title: "T", layers: [], edges: [] };
+    const d: Diagram = { format: 1, title: "T", layers: [], edges: [] };
     const text = writeDiagram(d);
     expect(text).toBe('<diagram> {\n  format: 1\n  title: "T"\n}\n');
     expect(readDiagram(text)).toEqual(d);

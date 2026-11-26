@@ -42,7 +42,7 @@ describe('columns in the picture (specs/decisions, "Columns beside layers")', ()
 
   it('hold across layers that share no node (specs/decisions, "Columns beside layers")', () => {
     const d: Diagram = {
-      grafical: 1,
+      format: 1,
       title: "T",
       ...layered([
         { id: "r1", nodes: [{ id: "a", text: "A", kind: "service", column: "c1" }] },

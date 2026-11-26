@@ -9,7 +9,7 @@ const lanes = [
   { id: "m", label: "M" },
 ];
 const three = (lane: (string | undefined)[]): Diagram => ({
-  grafical: 1,
+  format: 1,
   title: "T",
   ...layered(
     ["one", "two", "three"].map((id, k) => ({

@@ -191,7 +191,7 @@ describe("marks in the checker", () => {
   it("lets a corner mark meet a text's line box without touching its ink (a store with two lines)", () => {
     // Found by an agent on a real diagram: the label's box ended 0.4 px under the mark.
     const d: Diagram = {
-      grafical: 1,
+      format: 1,
       title: "R",
       ...layered([
         {

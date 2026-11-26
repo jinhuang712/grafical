@@ -49,7 +49,7 @@ const scene = (edges: SceneEdge[]): Scene => ({
   edges,
 });
 const diagram: Diagram = {
-  grafical: 1,
+  format: 1,
   title: "T",
   ...layered([
     { id: "top", nodes: [{ id: "a", text: "a", kind: "service", size: "m" }] },

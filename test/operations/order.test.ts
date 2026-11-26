@@ -5,7 +5,7 @@ import type { Op } from "../../src/operations/ops.ts";
 import { applyOps } from "../../src/pipeline/apply.ts";
 import { row } from "../fixtures/build.ts";
 
-const empty: Diagram = { grafical: 1, title: "T", layers: [], edges: [] };
+const empty: Diagram = { format: 1, title: "T", layers: [], edges: [] };
 
 const layerOps: Op[] = [
   { op: "layer.set", ids: ["top"], label: "Top" },

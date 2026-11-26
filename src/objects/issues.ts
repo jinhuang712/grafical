@@ -76,7 +76,7 @@ const SORT_OF: Record<string, string> = {
 };
 
 /** An attribute as its block names it, where the model names it otherwise. */
-const FILE_ATTRS: Record<string, string> = { kind: "type", sha256: "hash", grafical: "format" };
+const FILE_ATTRS: Record<string, string> = { kind: "type", sha256: "hash" };
 
 /** A field of an object of the sort `sort` as its block names it. */
 const attrOf = (field: string): string => FILE_ATTRS[field] ?? kebab(field);
@@ -494,7 +494,7 @@ function knownKeys(raw: unknown, path: readonly PropertyKey[]): string[] {
 /** The keys of the diagram's object at `path`, or nothing where its shape does not say. */
 function fileKeys(path: readonly PropertyKey[]): string[] | undefined {
   if (path.length === 0) {
-    return ["grafical", "title", "subtitle", "note", "layers", "groups", "edges"];
+    return ["format", "title", "subtitle", "note", "layers", "groups", "edges"];
   }
   const last = path[path.length - 1];
   const parent = path[path.length - 2];

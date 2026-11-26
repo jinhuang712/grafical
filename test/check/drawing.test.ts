@@ -25,7 +25,7 @@ const placed = (id: string, layer: string, x: number, y: number) => ({
 
 /** Two layers of two services whose edges cross. */
 const crossed: Diagram = {
-  grafical: 1,
+  format: 1,
   title: "Crossed",
   ...layered([
     {
@@ -43,7 +43,7 @@ const crossed: Diagram = {
 
 /** An edge from the top layer to the bottom one, past the node in the middle layer. */
 const skipping: Diagram = {
-  grafical: 1,
+  format: 1,
   title: "Skipping",
   ...layered([
     { id: "top", nodes: [n("a", "A", "service", "m")] },
@@ -148,7 +148,7 @@ describe('the drawing as facts (specs/decisions, "Records over prose")', () => {
 
   it('names the edges each edge leaves or arrives with as one bundle (specs/decisions, "Fan-outs of three bundle")', () => {
     const fan = (label?: string): Diagram => ({
-      grafical: 1,
+      format: 1,
       title: "Fan",
       ...layered([
         { id: "top", nodes: [n("a", "A", "service", "m")] },

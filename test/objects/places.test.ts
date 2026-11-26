@@ -29,7 +29,7 @@ const node = (id: string, extra: Partial<DiagramNode> = {}): DiagramNode => ({
 /** Two layers, a text in the second's cell, and two nodes placed by steps. */
 function sample(): Diagram {
   return {
-    grafical: 1,
+    format: 1,
     title: "T",
     layers: [{ id: "top" }, { id: "bot" }],
     nodes: [

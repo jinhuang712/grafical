@@ -137,7 +137,7 @@ function write(diagram: Diagram | null, op: Op, themes: Themes, i: number): Appl
       return { errors: [{ code: "no-diagram", index: i, found: op.op }] };
     if (op.title === undefined) return { errors: [missingField("title", i)] };
     s = {
-      d: { grafical: FORMAT_VERSION, title: op.title, layers: [], edges: [] },
+      d: { format: FORMAT_VERSION, title: op.title, layers: [], edges: [] },
       changed: [],
       themes,
     };

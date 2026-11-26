@@ -35,7 +35,7 @@ const hash = (x: unknown) => createHash("sha256").update(JSON.stringify(x)).dige
 
 describe("edge cases", () => {
   const base: Diagram = {
-    grafical: 1,
+    format: 1,
     title: "Edge cases",
     ...layered([
       {

@@ -23,7 +23,7 @@ const makeNode = (id: string, extra: Partial<DiagramNode> = {}): DiagramNode => 
 /** Two services side by side, and a store both use, placed by `store`. */
 function diagram(store: DiagramNode, low: DiagramNode[] = []): Diagram {
   const d: Diagram = {
-    grafical: 1,
+    format: 1,
     title: "T",
     ...layered([
       { id: "top", nodes: [makeNode("a"), makeNode("b")] },

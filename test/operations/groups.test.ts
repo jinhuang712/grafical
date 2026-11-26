@@ -13,7 +13,7 @@ import { fail, applied as ok } from "../fixtures/apply.ts";
 import { labels, row } from "../fixtures/build.ts";
 import { nested } from "../fixtures/diagrams.ts";
 
-const empty: Diagram = { grafical: 1, title: "T", layers: [], edges: [] };
+const empty: Diagram = { format: 1, title: "T", layers: [], edges: [] };
 
 const base: Diagram = ok(empty, [
   { op: "layer.set", ids: ["r1"], label: "R1" },

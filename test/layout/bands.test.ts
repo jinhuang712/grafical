@@ -18,7 +18,7 @@ describe("edges that end at a band", () => {
   // the rider app's edge turned toward the gateway's node inside the band before it met
   // the band, and the band's edge to the payments API left from the socket's box.
   it("meet the band straight past the other end", () => {
-    const d = fromYaml(`grafical: 1
+    const d = fromYaml(`format: 1
 title: band
 layers:
   - {id: apps}
@@ -55,7 +55,7 @@ edges:
 
 describe('a layer with no node as one bar (specs/decisions, "A layer with no node as one bar")', () => {
   const bar = (look = "") =>
-    fromYaml(`grafical: 1
+    fromYaml(`format: 1
 title: bar
 layers:
   - {id: apps}
@@ -99,7 +99,7 @@ edges:
   // Found on 2026-11-12: the label of an edge that passes a bar moved to the middle of its run, which lay in the
   // bar, beside the bar's own name.
   it("keeps the label of an edge that passes the bar off the bar", () => {
-    const d = fromYaml(`grafical: 1
+    const d = fromYaml(`format: 1
 title: passing
 layers:
   - {id: top}
@@ -153,7 +153,7 @@ labels:
   // Found on 2026-10-19, redrawing a microservices diagram: the bar's name took the first stretch no edge
   // ended at, and the edge that passed the bar there went round the name with four bends.
   it("seats its label clear of the edges that pass it, which run straight", () => {
-    const d = fromYaml(`grafical: 1
+    const d = fromYaml(`format: 1
 title: bundle
 layers:
   - {id: services}
@@ -193,7 +193,7 @@ edges:
 
 describe('a bar\'s name (specs/decisions, "A layer with no node as one bar")', () => {
   const named = (edges: string, at = "") =>
-    fromYaml(`grafical: 1
+    fromYaml(`format: 1
 title: bar name
 layers:
   - {id: apps}
@@ -249,7 +249,7 @@ ${edges}
 
 describe('a bar across a group (specs/decisions, "A layer with no node as one bar")', () => {
   const across = (bar: string, edges: string) =>
-    fromYaml(`grafical: 1
+    fromYaml(`format: 1
 title: across
 layers:
   - {id: apps}

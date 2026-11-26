@@ -12,7 +12,7 @@ import { fromYaml, m, node } from "./bands.shared.ts";
 
 describe('a layer with a look (specs/decisions, "Layers unseen, groups as systems")', () => {
   const layered = (core = "", bundle = "") =>
-    fromYaml(`grafical: 1
+    fromYaml(`format: 1
 title: looks
 layers:
   - {id: apps}
@@ -98,7 +98,7 @@ edges:
 
 describe('a band in a lane of its name (specs/decisions, "Layers unseen, groups as systems")', () => {
   const inLane = (lane: string) =>
-    fromYaml(`grafical: 1
+    fromYaml(`format: 1
 title: lane
 layers:
   - {id: top}

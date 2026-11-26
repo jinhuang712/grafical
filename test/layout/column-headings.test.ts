@@ -20,7 +20,7 @@ const m = await createMeasurer();
 
 /** Two layers, two columns: web and the cache on the left, api and the db on the right. */
 const base: Diagram = {
-  grafical: 1,
+  format: 1,
   title: "T",
   ...layered([
     { id: "top", nodes: [n("web", "Web", "service", "m"), n("api", "API", "service", "m")] },

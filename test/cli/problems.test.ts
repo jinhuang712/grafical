@@ -58,7 +58,7 @@ nodes:
   - {id: cache, text: Cache, column: left, layer: low}
 edges: []
 `;
-    const laned = read(`grafical: 1
+    const laned = read(`format: 1
 title: stepped
 lanes:
   - {id: ops}
@@ -67,7 +67,7 @@ labels:
   - {on: low, text: Low}
   - {on: ops, text: Ops}
 ${rows.replace(", column: left", "")}`);
-    const columned = read(`grafical: 1
+    const columned = read(`format: 1
 title: stepped
 columns:
   - {id: left}

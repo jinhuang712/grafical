@@ -54,7 +54,7 @@ export function layered(
 /** A diagram titled T of two layers, top and low, holding the nodes and the edges given. */
 export function twoRows(top: DiagramNode[], low: DiagramNode[], edges: Edge[]): Diagram {
   return {
-    grafical: 1,
+    format: 1,
     title: "T",
     ...layered([
       { id: "top", nodes: top },

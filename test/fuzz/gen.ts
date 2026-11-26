@@ -69,7 +69,7 @@ function startBuild(seed: number): Build {
   // "Styles set spacing as CSS does, and a later style wins").
   const spacing = dr.chance(0.6) ? "normal" : dr.pick(["compact", "normal", "airy"] as const);
   const d: Diagram = {
-    grafical: 1,
+    format: 1,
     title: `fuzz ${seed}`,
     ...(spacing === "normal" ? {} : { style: [spacing] }),
     layers: [],

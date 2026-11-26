@@ -4,7 +4,7 @@ import { createStubMeasurer } from "../../src/text/index.ts";
 import { labels, layered } from "../fixtures/build.ts";
 
 const tiny: Diagram = {
-  grafical: 1,
+  format: 1,
   title: "Tiny",
   ...layered([
     { id: "top", nodes: [{ id: "a", text: "A", kind: "service", size: "m" }] },

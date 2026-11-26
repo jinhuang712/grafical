@@ -6,7 +6,7 @@ import { e, labels, layered, n } from "../../fixtures/build.ts";
 
 /** Three layers: a and b in group g on top, an empty layer in the middle, c below. */
 const ends = (...edges: Edge[]): Diagram => ({
-  grafical: 1,
+  format: 1,
   title: "T",
   ...layered([
     {

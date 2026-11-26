@@ -11,7 +11,7 @@ function errorsOf(text: string): OpError[] {
   return r;
 }
 
-const head = "grafical: 1\ntitle: T\n";
+const head = "format: 1\ntitle: T\n";
 /** One layer `a` with its label, the nodes `nodes`, each of which names it, and `more`. */
 const layers = (nodes: string, more = "") =>
   `${head}layers:\n  - id: a\nlabels:\n  - on: a\n    text: A\nnodes:\n${nodes}${more}`;
@@ -104,9 +104,9 @@ describe("file validation", () => {
   });
 
   it("rejects a missing title and a wrong type", () => {
-    const missing = errorsOf("grafical: 1\n");
+    const missing = errorsOf("format: 1\n");
     expect(missing[0]).toMatchObject({ code: "missing-field", field: "diagram.title" });
-    const wrong = errorsOf("grafical: 1\ntitle: T\nlayers: nope\n");
+    const wrong = errorsOf("format: 1\ntitle: T\nlayers: nope\n");
     expect(wrong[0]).toMatchObject({ code: "bad-type", field: "layers" });
   });
 

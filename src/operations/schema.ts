@@ -104,7 +104,7 @@ export function validateDiagram(raw: unknown, themes: Themes): Diagram | OpError
         code: "bad-file",
         index: 0,
         found: show(raw),
-        facts: { allowed: ["grafical", "title", "layers", "edges"] },
+        facts: { allowed: ["format", "title", "layers", "edges"] },
       },
     ];
   }
@@ -133,11 +133,10 @@ function built(raw: object, paint: Paint): Diagram | OpError[] {
 
 /** The refusal of a file whose format is newer than this engine reads, or nothing. */
 function newerFormat(raw: object): OpError | undefined {
-  const version = (raw as { grafical?: unknown }).grafical;
+  const version = (raw as { format?: unknown }).format;
   if (typeof version !== "number" || !Number.isInteger(version) || version <= FORMAT_VERSION) {
     return undefined;
   }
-  // The file names the version `format` (specs/grafical-file.md).
   return {
     code: "newer-format",
     index: 0,

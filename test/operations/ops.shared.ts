@@ -1,7 +1,7 @@
 import type { Diagram } from "../../src/objects/index.ts";
 import { applied as ok } from "../fixtures/apply.ts";
 
-export const empty: Diagram = { grafical: 1, title: "T", layers: [], edges: [] };
+export const empty: Diagram = { format: 1, title: "T", layers: [], edges: [] };
 
 export const base: Diagram = ok(empty, [
   { op: "layer.set", ids: ["top"], label: "Top" },

@@ -177,7 +177,7 @@ describe("startViewer", () => {
       });
 
       // A broken file keeps the last good picture and says why.
-      writeFileSync(file, "grafical: 1\nlayers: [");
+      writeFileSync(file, "format: 1\nlayers: [");
       const broken = await stream.next();
       expect(broken.stale).toBe(true);
       expect(broken.svg).toBe(renamed.svg);

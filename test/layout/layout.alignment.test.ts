@@ -103,7 +103,7 @@ describe("alignment", () => {
 
 describe("groups", () => {
   const two = (layerList: DiagramNode[][]): Diagram => ({
-    grafical: 1,
+    format: 1,
     title: "G",
     ...layered(layerList.map((nodes, i) => ({ id: `l${i}`, nodes }))),
     groups: [{ id: "g" }, { id: "h" }],

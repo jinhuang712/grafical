@@ -48,7 +48,7 @@ export function edge(id: string, from: string, to: string, pts: [number, number]
 
 export function diagramOf(scene: Scene): Diagram {
   return {
-    grafical: 1,
+    format: 1,
     title: "T",
     ...layered([
       {

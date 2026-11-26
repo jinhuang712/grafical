@@ -26,7 +26,7 @@ const sources = (out: string) =>
 
 /** api and db in one layer, under web. */
 const shop: Diagram = {
-  grafical: 1,
+  format: 1,
   title: "Shop",
   ...layered([
     { id: "row-a", nodes: [{ id: "web", text: "web", kind: "service" }] },
