@@ -3,57 +3,25 @@
 // The built-in themes are stylesheets too, and a stylesheet an agent writes starts from one of them.
 
 import type { OpError } from "../core/errors.ts";
-import { EDGE_KINDS } from "../objects/edge.ts";
 import { type Block, parseBlocks, value } from "../objects/file/read.ts";
 import { SIZE_MULTIPLES } from "../objects/file/style-attributes.ts";
 import type { Style } from "../objects/style.ts";
-import type { Shape } from "../shapes/index.ts";
+import type { TypeSort } from "../objects/type.ts";
 import { SIZE_STEPS } from "../shapes/sizes.ts";
-import {
-  type Attr,
-  check,
-  edgeKindAttrs,
-  nodeKindAttrs,
-  ownTypeAttrs,
-  SIZE_ATTRS,
-  SPACE_ATTRS,
-  STYLE_LOOKS,
-  WORDS,
-  weightAttrs,
-} from "./attrs.ts";
-
-/** The types of node a stylesheet may set, each with the shape it draws, or "declared" for a sheet that declares them. */
-type NodeTypes = Readonly<Record<string, Shape>> | "declared";
+import { type Attr, check, ownTypeAttrs, SIZE_ATTRS, SPACE_ATTRS, STYLE_LOOKS } from "./attrs.ts";
+import { attrsOf, type Declared, everyPath, KINDS_AT, type Known, SORTS } from "./declared.ts";
 
 /**
- * The types of node a stylesheet may set: a built-in one declares them, each by the shape it draws, and a stylesheet of
- * the agent's sets only those of its base.
+ * How a stylesheet is read: the types its base declares, which it may set, and whether it may declare types of its
+ * own by their `base`, as only a built-in one may.
  */
-export type NodeTypesOf =
-  | "declared"
-  | ((base: string | undefined) => Readonly<Record<string, Shape>>);
-
-/** The attributes of a `<type>` block by its ID, among the types of node `nodes` names. Undefined: no such type. */
-function typeAttrs(id: string, nodes: NodeTypes): Record<string, Attr> | undefined {
-  const own = ownTypeAttrs(id);
-  if (own !== undefined) return own;
-  if ((EDGE_KINDS as readonly string[]).includes(id)) return edgeKindAttrs(id);
-  if (nodes === "declared") return nodeKindAttrs(id, "declared");
-  if (Object.hasOwn(nodes, id)) return nodeKindAttrs(id, nodes[id] as Shape);
-  return undefined;
+export interface Reading {
+  declares: boolean;
+  of: (base: string | undefined) => Declared;
 }
 
-/** The attributes a block may hold, by its sort and ID, among the types of node `nodes` names. Undefined: no such block. */
-export function attrsOf(
-  sort: string,
-  id: string | undefined,
-  nodes: NodeTypes,
-): Record<string, Attr> | undefined {
-  if (id === undefined) return undefined;
-  if (sort === "type") return typeAttrs(id, nodes);
-  if (sort === "weight") return weightAttrs(id);
-  return undefined;
-}
+/** The attribute by which a type of a built-in stylesheet says the sort of object it is a type of: `base: @edge`. */
+const BASE = "base";
 
 /** A style's value as stored, or undefined when it is not one (specs/decisions, "Styles set spacing as CSS does, and a later style wins"). */
 export function styleValue(name: string, raw: unknown): unknown {
@@ -66,10 +34,14 @@ export function styleValue(name: string, raw: unknown): unknown {
   return undefined;
 }
 
-/** What a stylesheet says: its header, every value it sets by path, and the styles it names in their order. */
+/**
+ * What a stylesheet says: its header, the types it declares by where each lands in a theme, every value it sets by
+ * path, and the styles it names in their order.
+ */
 export interface Sheet {
   base: string | undefined;
   about: string | undefined;
+  declares: string[][];
   values: { path: string[]; value: unknown }[];
   styles: Style[];
 }
@@ -103,17 +75,17 @@ function readHead(head: Block, sheet: Sheet): OpError[] {
 /** Whether a block is the `<stylesheet>` block a sheet opens with. */
 const isHead = (b: Block): boolean => b.sort === "stylesheet" && b.id === undefined;
 
-/** A stylesheet's text as what it says, among the types of node `nodes` gives, or an error for each block or value at fault. */
-export function readSheet(text: string, nodes: NodeTypesOf): Sheet | OpError[] {
+/** A stylesheet's text as what it says, read as `reading` says, or an error for each block or value at fault. */
+export function readSheet(text: string, reading: Reading): Sheet | OpError[] {
   const blocks = parseBlocks(text);
   if (!Array.isArray(blocks)) return [{ ...blocks, code: "bad-stylesheet" }];
   const head = blocks[0];
   if (head === undefined || !isHead(head)) {
     return [fail("stylesheet", head === undefined ? "-" : `<${head.sort}>`, head?.line ?? 1)];
   }
-  const sheet: Sheet = { base: undefined, about: undefined, values: [], styles: [] };
+  const sheet: Sheet = { base: undefined, about: undefined, declares: [], values: [], styles: [] };
   const errors = readHead(head, sheet);
-  const known = nodes === "declared" ? nodes : nodes(sheet.base);
+  const known: Known = { declares: reading.declares, types: reading.of(sheet.base) };
   const seen = new Set<string>();
   for (const b of blocks.slice(1)) errors.push(...readBlock(b, { seen, known }, sheet));
   return errors.length > 0 ? errors : sheet;
@@ -160,51 +132,56 @@ function readValues(b: Block, name: string, attrs: Record<string, Attr>, sheet: 
   return errors;
 }
 
+/**
+ * The sort a block of a built-in stylesheet declares its type of by its `base`, which then is no value of the theme;
+ * undefined where the block declares no type, and an error for a base that names no sort.
+ */
+function declaredSort(b: Block, known: Known, name: string): TypeSort | undefined | OpError {
+  const raw = b.attrs.get(BASE);
+  if (!known.declares || b.sort !== "type" || raw === undefined || b.id === undefined) {
+    return undefined;
+  }
+  if (ownTypeAttrs(b.id) !== undefined) return undefined;
+  const sort = typeof raw === "string" ? value(raw) : undefined;
+  if (SORTS.includes(sort as TypeSort)) return sort as TypeSort;
+  return fail(`${name}.${BASE}`, String(raw), b.at.get(BASE) ?? b.line);
+}
+
+/** The block without its `base`, which declared its sort. */
+function withoutBase(b: Block): Block {
+  const attrs = new Map(b.attrs);
+  attrs.delete(BASE);
+  return { ...b, attrs };
+}
+
 /** One block of a stylesheet after its header: a style, or a type or weight with its attributes. */
-function readBlock(b: Block, at: { seen: Set<string>; known: NodeTypes }, sheet: Sheet): OpError[] {
+function readBlock(b: Block, at: { seen: Set<string>; known: Known }, sheet: Sheet): OpError[] {
   const { seen } = at;
   const name = `${b.sort} ${b.id ?? ""}`.trim();
   if (b.sort === "style" && b.id !== undefined && !seen.has(name)) {
     seen.add(name);
     return readStyle(b, sheet);
   }
-  const attrs = attrsOf(b.sort, b.id, at.known);
+  const declared = declaredSort(b, at.known, name);
+  if (typeof declared === "object") return [declared];
+  const attrs = attrsOf(b, declared, at.known);
   if (attrs === undefined || seen.has(name))
     return [fail(name, `<${b.sort}> ${b.id ?? ""}`.trim(), b.line)];
   seen.add(name);
-  return readValues(b, name, attrs, sheet);
+  if (declared === undefined) return readValues(b, name, attrs, sheet);
+  sheet.declares.push([...KINDS_AT[declared], b.id as string]);
+  return readValues(withoutBase(b), name, attrs, sheet);
 }
 
-/** The attributes every type of node must say: its shape and its paint. Its dash and its radius may stay unsaid. */
-const NODE_TYPE_MUST = ["shape", "fill", "border"];
-
-/** Every path a full stylesheet sets, with the types of node it declares: the built-in default says each one. */
-export function everyPath(nodes: readonly string[]): string[][] {
-  const ids: [string, string][] = [
-    ...["diagram", ...Object.keys(WORDS), "group", "band", "lane", "node", "edge"].map(
-      (id) => ["type", id] as [string, string],
-    ),
-    ...EDGE_KINDS.map((id) => ["type", id] as [string, string]),
-    ["weight", "thin"],
-    ["weight", "thick"],
-  ];
-  return [
-    ...ids.flatMap(([sort, id]) =>
-      Object.values(attrsOf(sort, id, {}) ?? {})
-        .filter((x) => x.kind !== "dash")
-        .map((x) => x.path),
-    ),
-    ...nodes.flatMap((id) =>
-      Object.entries(nodeKindAttrs(id, "declared"))
-        .filter(([name]) => NODE_TYPE_MUST.includes(name))
-        .map(([, x]) => x.path),
-    ),
-  ];
+/** The types of each sort a theme holds, in the order of their blocks. */
+function kindsIn(out: Record<string, unknown>): Record<TypeSort, string[]> {
+  const keys = (sort: TypeSort) => Object.keys((got(out, KINDS_AT[sort]) as object) ?? {});
+  return { node: keys("node"), edge: keys("edge"), group: keys("group") };
 }
 
-/** The types of node a theme's paint holds, in the order of their blocks. */
-function nodeKindsOf(paint: unknown): string[] {
-  return Object.keys((paint as { node?: { kinds?: object } } | undefined)?.node?.kinds ?? {});
+/** Makes the place of each type a sheet declares, so that a type that sets nothing more is one too. */
+function declare(out: Record<string, unknown>, sheet: Sheet): void {
+  for (const path of sheet.declares) if (got(out, path) === undefined) put(out, path, {});
 }
 
 function put(o: Record<string, unknown>, path: string[], v: unknown): void {
@@ -241,20 +218,21 @@ export function themeFrom(sheet: Sheet, base: ThemeParts | undefined): ThemePart
           type: structuredClone(base.type),
           space: structuredClone(base.space),
         };
+  declare(out, sheet);
   for (const v of sheet.values) put(out, v.path, v.value);
-  const nodes = nodeKindsOf(out.paint);
-  const fault = nodeTypeFault(out, nodes);
+  const kinds = kindsIn(out);
+  const fault = nodeTypeFault(out, kinds.node);
   if (fault !== undefined) throw new Error(fault);
   if (base === undefined) {
-    const missing = everyPath(nodes).find((p) => got(out, p) === undefined);
+    const missing = everyPath(kinds).find((p) => got(out, p) === undefined);
     if (missing !== undefined) throw new Error(`the stylesheet leaves ${missing.join(".")} unsaid`);
   }
   return { paint: out.paint, type: out.type, space: out.space, styles: stylesOver(sheet, base) };
 }
 
 /**
- * What is wrong with a type of node of a theme, or nothing: a type of node is one because its chain of bases gives it
- * a shape, and only the round shape has corners of a radius of its type's own.
+ * What is wrong with a type of node of a theme, or nothing: a type of node draws a shape, and only the round shape has
+ * corners of a radius of its type's own.
  */
 function nodeTypeFault(out: Record<string, unknown>, nodes: string[]): string | undefined {
   const of = (id: string, attr: string) => got(out, ["paint", "node", "kinds", id, attr]);

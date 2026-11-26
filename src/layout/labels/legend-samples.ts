@@ -7,7 +7,14 @@ import type { Look } from "../../objects/file/style-attributes.ts";
 import type { Mark } from "../../objects/mark.ts";
 import { baseKind } from "../../objects/type.ts";
 import { markedLook } from "../../theme/look.ts";
-import { defaultNodePaint, drawnNode, hasHead, type Paint } from "../../theme/paint.ts";
+import {
+  defaultEdgePaint,
+  defaultNodePaint,
+  drawnNode,
+  groupDash,
+  hasHead,
+  type Paint,
+} from "../../theme/paint.ts";
 import type { LegendSample } from "../scene.ts";
 
 /** What a sample is drawn from: the diagram with its weights followed, the paint, and the look each type sets itself. */
@@ -27,13 +34,13 @@ export function edgeTypeSample(f: Sampling, id: string): LegendSample {
     stroke: f.own(id)?.color ?? paint.stroke,
     width: f.P.edge.strokeWidth,
     ...(paint.dash === undefined ? {} : { dash: paint.dash }),
-    head: hasHead(kind),
+    head: hasHead(f.P, kind),
   };
 }
 
 /** A width's sample: a short edge of that width. */
 export function widthSample(f: Sampling, width: number): LegendSample {
-  return { kind: "edge", stroke: f.P.edge.kinds.call.stroke, width, head: true };
+  return { kind: "edge", stroke: defaultEdgePaint(f.P).stroke, width, head: true };
 }
 
 /** A style's sample where a node, a group, a lane or a region marks it: a swatch in its fill and border. */
@@ -53,7 +60,7 @@ export function edgeStyleSample(f: Sampling, id: string): LegendSample {
   const look = markedLook(f.d, [id]);
   return {
     kind: "edge",
-    stroke: look.color ?? f.P.edge.kinds.call.stroke,
+    stroke: look.color ?? defaultEdgePaint(f.P).stroke,
     width: f.P.edge.strokeWidth,
     head: true,
   };
@@ -77,7 +84,7 @@ export function nodeTypeSample(f: Sampling, id: string): LegendSample {
 export function groupTypeSample(f: Sampling, id: string): LegendSample {
   const { P } = f;
   const look = f.own(id);
-  const dash = baseKind(f.d.types, id) === "boundary" ? P.boundary.dash : undefined;
+  const dash = groupDash(P, baseKind(f.d.types, id));
   return {
     kind: "frame",
     fill: look?.fill ?? P.group.fill,

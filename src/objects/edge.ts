@@ -31,12 +31,6 @@ import { named } from "./label.ts";
 export const EDGE_KINDS = ["call", "async", "data", "link", "optional"] as const;
 export type EdgeKind = (typeof EDGE_KINDS)[number];
 
-/**
- * The edge styles an edge is drawn in (DESIGNS.md, "Looks are free, while shape and dash follow the type", specs/decisions, "Edges meet any side"): call and data are solid, async dashed,
- * optional dotted, and a link is a plain edge with no arrowhead. The legend explains each through its edge type.
- */
-export type EdgeStyleName = "solid" | "dashed" | "dotted" | "plain";
-
 export interface Edge extends Held<typeof EDGE_FIELDS> {
   id: string;
   from: string;

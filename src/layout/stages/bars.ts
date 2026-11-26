@@ -348,6 +348,7 @@ export function forbidden(c: Banded) {
     })),
     laneSides,
     noSideExit: noSideExitOf(c, run),
+    paint: c.theme.paint,
   };
   const routing = routeAcross({
     layers: c.routeLayers,

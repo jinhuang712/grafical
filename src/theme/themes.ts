@@ -17,8 +17,9 @@ import { closest } from "../objects/file/suggest.ts";
 import { everyNode } from "../objects/places.ts";
 import type { Style } from "../objects/style.ts";
 import type { TextStyle } from "../text/types.ts";
-import { edgeWidth, nodeShapes, type Paint } from "./paint.ts";
-import { readSheet, type Sheet, themeFrom } from "./stylesheet.ts";
+import type { Declared } from "./declared.ts";
+import { declaredOf, edgeWidth, type Paint } from "./paint.ts";
+import { readSheet, themeFrom } from "./stylesheet.ts";
 
 /** What a text of the picture is, which sets its type size: every text the layout places takes one. */
 export type TextRole =
@@ -61,23 +62,31 @@ export interface Theme {
 
 const PRESETS = fileURLToPath(new URL("./presets/", import.meta.url));
 
-/** The built-in themes, each read from its stylesheet in presets/, a base before what builds on it. */
+/** What a stylesheet with no base may set: nothing, until it declares its types. */
+const NOTHING: Declared = { node: {}, edge: {}, group: {} };
+
+/**
+ * The built-in themes, each read from its stylesheet in presets/, a base before what builds on it. Each sets the types
+ * its base declares and may declare more.
+ */
 function presets(): Record<string, Theme> {
-  const sheets = new Map<string, Sheet>();
+  const texts = new Map<string, string>();
   for (const f of readdirSync(PRESETS)
     .filter((x) => x.endsWith(STYLESHEET_SUFFIX))
     .sort()) {
-    const s = readSheet(readFileSync(`${PRESETS}${f}`, "utf8"), "declared");
-    if (Array.isArray(s)) throw new Error(`presets/${f}: ${JSON.stringify(s)}`);
-    sheets.set(f.slice(0, -STYLESHEET_SUFFIX.length), s);
+    texts.set(f.slice(0, -STYLESHEET_SUFFIX.length), readFileSync(`${PRESETS}${f}`, "utf8"));
   }
   const out: Record<string, Theme> = {};
   const build = (name: string): Theme => {
     const done = out[name];
     if (done !== undefined) return done;
-    const s = sheets.get(name) as Sheet;
-    const base = s.base === undefined ? undefined : build(s.base);
-    const t = themeFrom(s, base);
+    const s = readSheet(texts.get(name) as string, {
+      declares: true,
+      of: (base) => (base === undefined ? NOTHING : declaredOf(build(base).paint)),
+    });
+    if (Array.isArray(s))
+      throw new Error(`presets/${name}${STYLESHEET_SUFFIX}: ${JSON.stringify(s)}`);
+    const t = themeFrom(s, s.base === undefined ? undefined : build(s.base));
     out[name] = {
       name,
       ...(s.about === undefined ? {} : { about: s.about }),
@@ -88,7 +97,7 @@ function presets(): Record<string, Theme> {
     };
     return out[name];
   };
-  for (const name of [...sheets.keys()]) build(name);
+  for (const name of [...texts.keys()]) build(name);
   return out;
 }
 
@@ -188,10 +197,11 @@ export function unknownStyles(d: Diagram, index = 0): OpError[] {
 
 /** A stylesheet's text as a theme named `ref`, or an error for each block or value at fault. Its base is default unless it names a built-in one. */
 export function parseStylesheet(text: string, ref: string): Theme | OpError[] {
-  // A stylesheet of the agent's sets only the types of node its base declares; an unknown base is refused below.
-  const s = readSheet(text, (base) =>
-    nodeShapes((THEMES[base ?? "default"] ?? DEFAULT_THEME).paint),
-  );
+  // A stylesheet of the agent's sets only the types its base declares; an unknown base is refused below.
+  const s = readSheet(text, {
+    declares: false,
+    of: (base) => declaredOf((THEMES[base ?? "default"] ?? DEFAULT_THEME).paint),
+  });
   if (Array.isArray(s)) return s;
   const base = THEMES[s.base ?? "default"];
   if (base === undefined) {

@@ -290,21 +290,21 @@ function kindLook(e: SceneEdge, P: Paint): { stroke: string; dash?: string } {
 }
 
 /**
- * The arrowheads of a route, and the route cut back to their bases: its end takes the head of its kind, and a
- * two-way edge gets a second head at its start (specs/decisions, "Edges meet any side").
+ * The arrowheads of a route, and the route cut back to their bases: its end takes the head of its kind where `drawn`
+ * says the kind has one, and a two-way edge gets a second head at its start (specs/decisions, "Edges meet any side").
  */
 function arrowHeads(
-  e: SceneEdge,
+  e: SceneEdge & { drawn: boolean },
   pts: Point[],
   stroke: string,
   size: { length: number; halfWidth: number },
 ): { head?: { d: string }; tail?: { d: string } } {
-  const head = hasHead(e.kind)
+  const head = e.drawn
     ? arrowHead(pts[pts.length - 1] as Point, pts[pts.length - 2] as Point, stroke, size)
     : undefined;
   if (head) pts[pts.length - 1] = head.base;
   const tail =
-    e.both === true && hasHead(e.kind)
+    e.both === true && e.drawn
       ? arrowHead(pts[0] as Point, pts[1] as Point, stroke, size)
       : undefined;
   if (tail) pts[0] = tail.base;
@@ -326,7 +326,8 @@ function edgeShapes(
   pts[0] = ontoOutline(pts[0] as Point, pts[1] as Point, nodes.get(e.from));
   const last = pts.length - 1;
   pts[last] = ontoOutline(pts[last] as Point, pts[last - 1] as Point, nodes.get(e.to));
-  const { head, tail } = arrowHeads(e, pts, kind.stroke, look.arrow);
+  const drawn = hasHead(P, e.kind);
+  const { head, tail } = arrowHeads({ ...e, drawn }, pts, kind.stroke, look.arrow);
   const out = [
     `<path d="${roundedPath(pts, P, hops, room, e.id)}" fill="none" stroke="${kind.stroke}" stroke-width="${num(look.strokeWidth)}"${dashAttr(kind.dash)}/>`,
   ];

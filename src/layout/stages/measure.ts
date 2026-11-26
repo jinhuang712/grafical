@@ -58,7 +58,7 @@ export function measure(c: StageInput) {
   // How far an edge's arrowheads reach, at its start and its end.
   const headsOf = (e: DiagramEdge) => {
     const head = strokeLook(edgeWidth(e, theme.paint), theme.paint).arrow.length;
-    return { start: e.both === true ? head : 0, end: hasHead(e.kind) ? head : 0 };
+    return { start: e.both === true ? head : 0, end: hasHead(theme.paint, e.kind) ? head : 0 };
   };
   // Every label of the diagram, asked once for every stage after this one.
   const texts = labelsOf(d);

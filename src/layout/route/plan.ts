@@ -1,6 +1,6 @@
 import type { Edge } from "../../objects/edge.ts";
 import { portInset } from "../../shapes/index.ts";
-import { edgeStyle } from "../../theme/paint.ts";
+import { lineOf, type Paint } from "../../theme/paint.ts";
 import { ROUTE } from "../base/sizes.ts";
 import { centreX, type PLayer, type PNode } from "../place/across.ts";
 import { inSpans, nearestFree } from "./spans.ts";
@@ -328,19 +328,19 @@ function groupsOf(
 
 /**
  * Every edge meets its node side at a port of its own (specs/decisions, "Edges meet any side"), with two exceptions.
- * Unlabelled edges in one edge style that leave one side leave as a bundle, one port
+ * Unlabelled edges of one line that leave one side leave as a bundle, one port
  * and one trunk that splits near their targets: three or more of them from any
  * side (specs/decisions, "Fan-outs of three bundle"), two or more from a side with more edges than slots. Of the rest, a
- * fan-in of unlabelled edges in one style into such a crowded side arrives through
+ * fan-in of unlabelled edges of one line into such a crowded side arrives through
  * one port.
  */
-export function assignBundles(plans: Plan[], alone: Set<string>): void {
+export function assignBundles(plans: Plan[], alone: Set<string>, paint: Paint): void {
   const load = loadOf(plans);
   const roomy = (n: PNode, side: Side) => (load.get(`${n.id}:${side}`) ?? 0) <= portsOn(n);
   // A two-way edge has an arrowhead at its start, so it never shares a trunk from there, and
   // a main-path edge shares one only with main-path edges, which are as thick (specs/decisions, "Edges meet any side").
   // Edges of one weight share a trunk (specs/decisions, "Edge weights").
-  const look = (pl: Plan) => `${edgeStyle(pl.edge.kind)}:${pl.edge.weight ?? ""}`;
+  const look = (pl: Plan) => `${lineOf(paint, pl.edge.kind)}:${pl.edge.weight ?? ""}`;
   const fanOuts = groupsOf(
     plans,
     alone,

@@ -80,7 +80,7 @@ describe('frames inside frames (specs/decisions, "Every layered diagram type")',
     const frame = new RegExp(`<rect [^>]*rx="8" [^>]*stroke="${PAINT.group.stroke}"[^>]*/>`, "g");
     const frames = (svg: string) =>
       [...svg.matchAll(frame)].map((x) =>
-        x[0].includes(`stroke-dasharray="${PAINT.boundary.dash}"`),
+        x[0].includes(`stroke-dasharray="${PAINT.group.kinds.boundary?.dash}"`),
       );
     expect(frames(renderSvg(scene))).toEqual([false, false, false, false]);
     const first = scene.groups?.[0]?.id;

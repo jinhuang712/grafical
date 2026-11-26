@@ -51,14 +51,16 @@ describe('stylesheets (specs/decisions, "A stylesheet is a .grafical file, and t
 
   it('dash a boundary in every built-in theme, and let a stylesheet change its dash (specs/decisions, "A type sets a shape and a dash, and one object cannot change them")', () => {
     for (const name of ["default", "dark", "print"]) {
-      expect(THEMES[name]?.paint.boundary.dash, name).toBe(PAINT.boundary.dash);
+      expect(THEMES[name]?.paint.group.kinds.boundary?.dash, name).toBe(
+        PAINT.group.kinds.boundary?.dash,
+      );
     }
-    expect(PAINT.boundary.dash).toBeTruthy();
+    expect(PAINT.group.kinds.boundary?.dash).toBeTruthy();
     const t = parseStylesheet(
       `<stylesheet> {\n  format: 1\n}\n\n<type> boundary {\n  dash: "2 2"\n}\n`,
       "x.grafical",
     ) as Theme;
-    expect(t.paint.boundary.dash).toBe("2 2");
+    expect(t.paint.group.kinds.boundary?.dash).toBe("2 2");
     const fill = parseStylesheet(
       `<stylesheet> {\n  format: 1\n}\n\n<type> boundary {\n  fill: #000000\n}\n`,
       "x.grafical",

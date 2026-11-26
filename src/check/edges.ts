@@ -15,7 +15,8 @@ import { bendsOf } from "../layout/index.ts";
 import type { Scene, SceneEdge } from "../layout/scene.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import { wallAllows } from "../operations/checks/walls.ts";
-import { edgeStyle } from "../theme/paint.ts";
+import { lineOf, type Paint } from "../theme/paint.ts";
+import { PAINT } from "../theme/themes.ts";
 import type { Found } from "./found.ts";
 import { PORT_TOLERANCE } from "./nodes.ts";
 import { neighbourEnds, portUse } from "./scene-facts.ts";
@@ -50,12 +51,12 @@ function sharedEndpoints(a: SceneEdge, b: SceneEdge): string[] {
 }
 
 /**
- * The router draws a fan-out of unlabelled edges in one edge style from one node as a
+ * The router draws a fan-out of unlabelled edges of one line from one node as a
  * bundle: one trunk that branches (specs/decisions, "Our own gap router"). Its members share runs on purpose, and
  * a reader loses nothing, since they carry no label and look the same.
  */
-function isBus(a: SceneEdge, b: SceneEdge): boolean {
-  return a.from === b.from && edgeStyle(a.kind) === edgeStyle(b.kind) && !a.label && !b.label;
+function isBus(a: SceneEdge, b: SceneEdge, P: Paint): boolean {
+  return a.from === b.from && lineOf(P, a.kind) === lineOf(P, b.kind) && !a.label && !b.label;
 }
 
 /** The longest run two edges share, of at least MIN_SHARED_LENGTH, that does not end near a node they share. */
@@ -78,11 +79,12 @@ function worstShared(a: SceneEdge, b: SceneEdge, shared: Rect[]): Segment | unde
 export function checkEdgeOverlap(scene: Scene, out: Found[]): void {
   const rects = new Map(scene.nodes.map((n) => [n.id, n.rect]));
   const edges = scene.edges;
+  const P = scene.paint ?? PAINT;
   for (let i = 0; i < edges.length; i++) {
     for (let j = i + 1; j < edges.length; j++) {
       const a = edges[i] as SceneEdge;
       const b = edges[j] as SceneEdge;
-      if (isBus(a, b)) continue;
+      if (isBus(a, b, P)) continue;
       const shared = sharedEndpoints(a, b)
         .map((id) => rects.get(id))
         .filter((r): r is Rect => !!r);

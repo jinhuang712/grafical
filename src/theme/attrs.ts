@@ -14,7 +14,8 @@ export type Kind =
   | "text-weight"
   | "nesting"
   | "space"
-  | "shape";
+  | "shape"
+  | "head";
 
 /** The most a margin or a gap may be, in pixels. */
 export const SPACE_MAX = 400;
@@ -79,9 +80,6 @@ export const WORDS = {
   legend: "legend",
 } as const;
 
-/** Dashed edges keep their dash, and a solid edge never takes one (DESIGNS.md, "Looks are free, while shape and dash follow the type"). */
-const DASHED_EDGES = new Set(["async", "optional"]);
-
 /** The attributes of the diagram's own type: its background, its muted text and its spacing. */
 function diagramAttrs(): Record<string, Attr> {
   return {
@@ -113,11 +111,6 @@ function groupAttrs(): Record<string, Attr> {
     ...text("group-label"),
     ...text("group-sublabel", "sublabel"),
   };
-}
-
-/** A boundary is a group whose frame its type dashes (DESIGNS.md, "Looks are free, while shape and dash follow the type"). */
-function boundaryAttrs(): Record<string, Attr> {
-  return { dash: a("dash", "paint", "boundary", "dash") };
 }
 
 /** A band's box and its layer label. */
@@ -177,12 +170,26 @@ function edgeAttrs(): Record<string, Attr> {
   };
 }
 
-/** What sets one kind of edge apart. */
-export function edgeKindAttrs(id: string): Record<string, Attr> {
+/**
+ * What sets one type of edge apart: its color, its dash when it is dashed, and whether it draws an arrowhead. Only a
+ * built-in stylesheet declares a type of edge, its dash and its head, and `dashed` is "declared" for its block: a dashed
+ * type keeps its dash, and a solid one never takes one (DESIGNS.md, "Looks are free, while shape and dash follow the type").
+ */
+export function edgeKindAttrs(id: string, dashed: boolean | "declared"): Record<string, Attr> {
+  const declares = dashed === "declared";
   return {
     color: a("color", "paint", "edge", "kinds", id, "stroke"),
-    ...(DASHED_EDGES.has(id) ? { dash: a("dash", "paint", "edge", "kinds", id, "dash") } : {}),
+    ...(dashed === false ? {} : { dash: a("dash", "paint", "edge", "kinds", id, "dash") }),
+    ...(declares ? { head: a("head", "paint", "edge", "kinds", id, "head") } : {}),
   };
+}
+
+/**
+ * What sets one type of group apart from the look every group starts from: the dash of its frame, which only a dashed
+ * type has. Only a built-in stylesheet declares a type of group and its dash, and `dashed` is "declared" for its block.
+ */
+export function groupKindAttrs(id: string, dashed: boolean | "declared"): Record<string, Attr> {
+  return dashed === false ? {} : { dash: a("dash", "paint", "group", "kinds", id, "dash") };
 }
 
 /** The types that have a fixed set of attributes of their own. */
@@ -190,14 +197,13 @@ const TYPE_ATTRS = new Map<string, () => Record<string, Attr>>([
   ["diagram", diagramAttrs],
   ["legend", legendAttrs],
   ["group", groupAttrs],
-  ["boundary", boundaryAttrs],
   ["band", bandAttrs],
   ["lane", laneAttrs],
   ["node", nodeAttrs],
   ["edge", edgeAttrs],
 ]);
 
-/** The attributes of a type that is not a kind of node or edge, by its ID. Undefined: no such type. */
+/** The attributes of a type that is not a kind of node, edge or group, by its ID. Undefined: no such type. */
 export function ownTypeAttrs(id: string): Record<string, Attr> | undefined {
   const own = TYPE_ATTRS.get(id);
   if (own !== undefined) return own();
@@ -259,9 +265,12 @@ const IS_KIND: Record<Kind, (raw: unknown) => boolean> = {
   nesting: (raw) => raw === "alternate" || raw === "shade",
   space: (raw) => within(raw, 0, SPACE_MAX) && raw % SPACE_GRID === 0,
   shape: (raw) => typeof raw === "string" && Object.hasOwn(SHAPES, raw),
+  // An arrowhead is the default and is not written, so a type says only that it draws none.
+  head: (raw) => raw === "off",
 };
 
-/** The value as stored, or undefined when it is not one of its kind. */
+/** The value as stored, or undefined when it is not one of its kind: a type that draws no arrowhead holds false. */
 export function check(kind: Kind, raw: unknown): unknown {
-  return IS_KIND[kind](raw) ? raw : undefined;
+  if (!IS_KIND[kind](raw)) return undefined;
+  return kind === "head" ? false : raw;
 }

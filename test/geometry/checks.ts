@@ -3,7 +3,8 @@
 
 import type { Point, Rect } from "../../src/core/geometry.ts";
 import type { Scene, SceneEdge } from "../../src/layout/scene.ts";
-import { edgeStyle } from "../../src/theme/paint.ts";
+import { lineOf } from "../../src/theme/paint.ts";
+import { PAINT } from "../../src/theme/themes.ts";
 
 export interface Seg {
   a: Point;
@@ -46,14 +47,14 @@ export function segmentHitsRect(s: Seg, r: Rect): boolean {
 
 /** Edges that share a source node and an edge style may run together as a bundle (specs/decisions, "Our own gap router"). */
 export function sameBundle(a: SceneEdge, b: SceneEdge): boolean {
-  return a.from === b.from && edgeStyle(a.kind) === edgeStyle(b.kind);
+  return a.from === b.from && lineOf(PAINT, a.kind) === lineOf(PAINT, b.kind);
 }
 
 /** Unlabelled edges in one edge style into one node may arrive through one port. */
 export function sameFanIn(a: SceneEdge, b: SceneEdge): boolean {
   return (
     a.to === b.to &&
-    edgeStyle(a.kind) === edgeStyle(b.kind) &&
+    lineOf(PAINT, a.kind) === lineOf(PAINT, b.kind) &&
     a.label === undefined &&
     b.label === undefined
   );

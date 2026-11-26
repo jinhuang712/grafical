@@ -60,6 +60,7 @@
 }
 
 <type> boundary {
+  base: @group
   dash: "6 4"
 }
 
@@ -95,24 +96,28 @@
 }
 
 <type> service {
+  base: @node
   shape: box
   fill: #ffffff
   border: #b4bac3
 }
 
 <type> store {
+  base: @node
   shape: cylinder
   fill: #f0f2f5
   border: #b4bac3
 }
 
 <type> queue {
+  base: @node
   shape: box
   fill: #fbf6ec
   border: #cdbf9f
 }
 
 <type> external {
+  base: @node
   shape: box
   fill: #ffffff
   border: #9aa1ab
@@ -120,12 +125,14 @@
 }
 
 <type> actor {
+  base: @node
   shape: pill
   fill: #f8f9fa
   border: #b4bac3
 }
 
 <type> state {
+  base: @node
   shape: round
   fill: #ffffff
   border: #b4bac3
@@ -133,30 +140,35 @@
 }
 
 <type> terminal {
+  base: @node
   shape: pill
   fill: #e9edf2
   border: #9aa4b1
 }
 
 <type> decision {
+  base: @node
   shape: diamond
   fill: #ffffff
   border: #b4bac3
 }
 
 <type> initial {
+  base: @node
   shape: dot
   fill: #4b525c
   border: #4b525c
 }
 
 <type> final {
+  base: @node
   shape: ring
   fill: #ffffff
   border: #4b525c
 }
 
 <type> choice {
+  base: @node
   shape: small-diamond
   fill: #e9edf2
   border: #9aa4b1
@@ -180,23 +192,29 @@
 }
 
 <type> call {
+  base: @edge
   color: #6f7681
 }
 
 <type> async {
+  base: @edge
   color: #6f7681
   dash: "5 3"
 }
 
 <type> data {
+  base: @edge
   color: #6f7681
 }
 
 <type> link {
+  base: @edge
+  head: off
   color: #6f7681
 }
 
 <type> optional {
+  base: @edge
   color: #6f7681
   dash: "1.5 2.5"
 }

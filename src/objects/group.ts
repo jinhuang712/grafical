@@ -16,6 +16,9 @@ import { LABEL_PLACES, named } from "./label.ts";
 export const GROUP_KINDS = ["group", "boundary"] as const;
 export type GroupKind = (typeof GROUP_KINDS)[number];
 
+/** The type a group has when it states none, drawn in the look every group starts from. It is never written. */
+export const DEFAULT_GROUP_KIND: GroupKind = "group";
+
 /** The group's attributes after its type, in the order of its block (specs/decisions, "An attribute is declared once, and its order is its block's"). */
 const GROUP_FIELDS = {
   /** The group this one sits inside, drawn as a box within its box (specs/decisions, "Every layered diagram type"). */

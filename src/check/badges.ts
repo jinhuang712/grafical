@@ -30,7 +30,7 @@ function badgeOnEdges(scene: Scene, e: Badged, hit: (id: string, is: string) => 
 function badgeOnArrow(e: Badged, P: typeof PAINT): boolean {
   const b = e.step;
   const head = strokeLook(e.width, P).arrow.length;
-  const heads = { start: e.both === true ? head : 0, end: hasHead(e.kind) ? head : 0 };
+  const heads = { start: e.both === true ? head : 0, end: hasHead(P, e.kind) ? head : 0 };
   return arrowheads(e.points, heads).some((s) => toSegment(b, s) < b.r + STEP_CLEAR);
 }
 

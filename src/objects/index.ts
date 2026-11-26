@@ -17,7 +17,6 @@ export {
   type EdgeBend,
   type EdgeKind,
   type EdgeStretch,
-  type EdgeStyleName,
   type EdgeVia,
   STEP_NUMBER_MAX,
   VIA_SIDES,

@@ -299,7 +299,7 @@ function settle(c: Edged, sceneWalls: SceneWall[]): void {
     ],
     heads: (e) => {
       const head = strokeLook(e.width, theme.paint).arrow.length;
-      return { start: e.both === true ? head : 0, end: hasHead(e.kind) ? head : 0 };
+      return { start: e.both === true ? head : 0, end: hasHead(theme.paint, e.kind) ? head : 0 };
     },
     inside: (e) => c.insideOf(e.id),
     // As an edge's label keeps clear when it moves along its edge: off what is solid, and

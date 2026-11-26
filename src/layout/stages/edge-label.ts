@@ -133,7 +133,10 @@ function textWidth(e: Edge, slotW: number, text: string | undefined): number {
 function stepper(w: EdgeWork, job: LabelJob, size: { w: number; h: number }) {
   const { e, points } = job;
   const head = strokeLook(edgeWidth(e, w.c.theme.paint), w.c.theme.paint).arrow.length;
-  const heads = { start: e.both === true ? head : 0, end: hasHead(e.kind) ? head : 0 };
+  const heads = {
+    start: e.both === true ? head : 0,
+    end: hasHead(w.c.theme.paint, e.kind) ? head : 0,
+  };
   return (slot: Rect) => stepPlace(points, slot, size, heads, insideOf(w.c, e.id));
 }
 

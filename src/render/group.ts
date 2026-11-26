@@ -2,7 +2,7 @@ import type { Scene, SceneGroup } from "../layout/scene.ts";
 import { dashAttr, num, rectAttrs } from "../shapes/draw.ts";
 import { FONT_FAMILY } from "../text/faces.ts";
 import { TEXT_WEIGHT } from "../text/types.ts";
-import type { Paint } from "../theme/paint.ts";
+import { groupDash, type Paint } from "../theme/paint.ts";
 import { texts } from "./draw.ts";
 
 /** A channel of a `#rrggbb` colour is two hex digits. */
@@ -38,12 +38,12 @@ export function groupFill(g: SceneGroup, P: Paint): string {
   return depth % 2 === 0 ? P.background : P.group.fill;
 }
 
-/** A group's frame: its box in its fill and border, dashed when it is a boundary. */
+/** A group's frame: its box in its fill and border, dashed when its type is. */
 function groupFrame(g: SceneGroup, P: Paint): string {
   const p = P.group;
-  // A boundary's frame is dashed by its type, as an edge's line is (specs/decisions, "A type sets a shape and a
+  // A frame is dashed by its type, as an edge's line is (specs/decisions, "A type sets a shape and a
   // dash, and one object cannot change them").
-  const dash = dashAttr(g.kind === "boundary" ? P.boundary.dash : undefined);
+  const dash = dashAttr(groupDash(P, g.kind));
   return `<rect ${rectAttrs(g.rect)} rx="${num(p.radius)}" fill="${g.look?.fill ?? groupFill(g, P)}" stroke="${g.look?.border ?? p.stroke}" stroke-width="${num(g.look?.borderWidth ?? p.strokeWidth)}"${dash}/>`;
 }
 
