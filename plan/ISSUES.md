@@ -44,7 +44,8 @@ Issues
 │   ├── I83: Each sort is turned into geometry in one place
 │   ├── I84: A type of diagram has fixed places
 │   ├── I85: A loaded diagram is one value
-│   └── I86: A weight level is checked in one place
+│   ├── I86: A weight level is checked in one place
+│   └── I87: The model's words are the file's
 ├── perf
 │   └── I31: Cut the cost of a first draft
 ├── test
@@ -289,7 +290,7 @@ Issues
 - type: refactor
 - why: A file's `<diagram>` block opens with `format: 1`, the version of the file's form, which lets a `grafical` refuse a file written by a newer one.
   - The owner could not tell from the name what it is, on 2026-11-12.
-  - The model holds the same number as `grafical`, a second name for one thing.
+  - The model holds it as `format` since 2026-11-26, and follows the name the owner picks.
   - Related: decision 069 "One name for each thing, and a name says what it is".
 - found: the owner reading how the diagram's attributes are declared, 2026-11-12
 - touches: [F6.1.1: The object model](../features/F6-output.md#f611-the-object-model)
@@ -730,3 +731,18 @@ Issues
 - why: Whether a stylesheet knows a weight level is judged twice: by the model when an operation sets one, and by `unknownWeights` of `src/theme/themes.ts` when a file is loaded and after every operation.
   - The second is the fifth check of a whole diagram, and its number is the constant `WEIGHTS` in `src/pipeline/in-file.ts`, apart from the model's list of the first four.
 - found: reading the path of a write, 2026-11-20
+
+## I87: The model's words are the file's
+
+- type: refactor
+- why: Decision 151 "The file and the model in the code are one thing in two forms" asks that `show --json` and a refusal use the file's words, and the model named some attributes otherwise, so tables in the code turned one word into the other.
+  - The owner agreed on 2026-11-26 that every answer takes the file's words as written, hyphens included, that the code's fields take them too and that every table of translation goes.
+  - The code writes a word of two parts in camelCase, such as `borderWidth` for `border-width`, and `show --json` writes each key through the rule the file is written by.
+  - The names a node's text and the form's version take are the file's of today, `text` and `format`, and they follow when the owner picks others.
+  - Done on 2026-11-26 at `83a9f818`: a node's `text` and `text-align`, a note's `align`, an edge's `number`, the diagram's `format`, a mark's `hash`, the title's `title-at` and `title-side` and a label's own look are held under the file's words.
+    - A file with one of `title-at` and `title-side` is refused, where a lone `title-side` had been dropped.
+    - `pnpm bench diff dd4ae889 --seeds 200` laid out 20 fixtures and 200 fuzz seeds with 0 changed.
+  - A node, an edge and a group hold one `type` in place of `kind` and `type`, which is the part of I81: A shape is one file and a type of node is data that reads a type's chain one way.
+  - Then the tables go: a refusal and `show <id>` name each attribute as the file does, and an object that takes no ID of its own gets it from one function of its sort.
+- found: checking the flat model before it landed, 2026-11-26
+- touches: [F6.1.1: The object model](../features/F6-output.md#f611-the-object-model)

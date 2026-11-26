@@ -163,7 +163,7 @@ The root has no ID, and a file has exactly one.
 | `legend-frame` | `true` |
 | `sizing` | `fixed` |
 
-A default is left out here as everywhere, and a file that holds one is refused: `square` lines, `auto` sizing, a legend that runs as a `grid` or sits `beside-title`.
+A default is left out here as everywhere, and a file that holds one is refused: `square` lines, `auto` sizing, a legend that runs as a `grid` or sits `beside-title`. `title-at` and `title-side` come together, and a file that holds one alone is refused.
 
 ### `<type>`
 

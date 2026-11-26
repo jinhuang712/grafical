@@ -66,6 +66,7 @@ What changed in each release of `grafical`, from the side of the agent that draw
 - A file whose order of the layers leaves a layer out or names one twice is refused, where that layer had been dropped with its nodes.
 - A file with a `<label>` on a node or on anything else that takes none is refused, where that label had been dropped.
 - A file with a `<mark>` on anything but a node is refused, where that mark had been dropped.
+- A file with `title-side` and no `title-at` is refused, where that side had been dropped.
 - `diff` prints a change as command lines a shell replays.
 - `check --all` reports defects and counts.
 

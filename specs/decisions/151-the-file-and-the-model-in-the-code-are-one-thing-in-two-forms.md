@@ -24,6 +24,7 @@ The owner gave one answer to all three on 2026-11-26.
 - What `grafical` says of a diagram follows the file.
   - `show --json` prints the model in the shape of the file.
   - A refusal names an object by its sort and its ID and an attribute by its name in the file, such as `node db.type`, as a refusal of a stylesheet does.
+  - The model names each attribute with the file's word, and nothing turns one word into the other, as the owner agreed on 2026-11-26: the code writes a word of two parts in camelCase, such as `borderWidth`, and every answer writes it as the file does, such as `border-width`.
 - A type is one chain, read one way: a type of the diagram's own, the built-in type it starts from, and at its end a type the engine itself knows, such as `db` · `store` · `node`.
   - A value comes from the nearest type of the chain that states it.
   - A built-in type such as `store` stays ready-made: it is the result of what it inherits and what it changes, and no code knows it by name.

@@ -131,6 +131,7 @@ Roadmap
 │       ├── 🟨 The folders of `src` follow what a diagram is
 │       ├── 🟨 A shape is one file and a type of node is data
 │       ├── ✅ The model in memory holds objects as the file does
+│       ├── 🟨 The model's words are the file's
 │       ├── ⬜ One registry of the sorts of object
 │       ├── ⬜ Each sort is turned into geometry in one place
 │       ├── ⬜ A type of diagram has fixed places
@@ -934,6 +935,7 @@ Once the work of CP3: A good picture with nothing tuned is done, its code is mad
   - Three parts of a file that had been dropped are refused: an order of the layers that is not whole · a `<label>` on a node · a `<mark>` on what is no node.
   - `pnpm bench diff` with 200 fuzz seeds changed 0 of 20 fixtures and 0 of 200 seeds at each of its three steps, and one operation kept its speed.
   - Related: decision 151 "The file and the model in the code are one thing in two forms".
+- 🟨 The model's words are the file's: [I87: The model's words are the file's](ISSUES.md#i87-the-models-words-are-the-files)
 - ⬜ One registry of the sorts of object: [I82: One registry of the sorts of object](ISSUES.md#i82-one-registry-of-the-sorts-of-object)
 - ⬜ Each sort is turned into geometry in one place: [I83: Each sort is turned into geometry in one place](ISSUES.md#i83-each-sort-is-turned-into-geometry-in-one-place)
 - ⬜ A type of diagram has fixed places: [I84: A type of diagram has fixed places](ISSUES.md#i84-a-type-of-diagram-has-fixed-places)
@@ -955,6 +957,7 @@ Once the work of CP3: A good picture with nothing tuned is done, its code is mad
 - [I80: The folders of `src` follow what a diagram is](ISSUES.md#i80-the-folders-of-src-follow-what-a-diagram-is)
 - [I81: A shape is one file and a type of node is data](ISSUES.md#i81-a-shape-is-one-file-and-a-type-of-node-is-data)
 - The model in memory holds objects as the file does, done on 2026-11-26.
+- [I87: The model's words are the file's](ISSUES.md#i87-the-models-words-are-the-files)
 - [I82: One registry of the sorts of object](ISSUES.md#i82-one-registry-of-the-sorts-of-object)
 - [I83: Each sort is turned into geometry in one place](ISSUES.md#i83-each-sort-is-turned-into-geometry-in-one-place)
 - [I84: A type of diagram has fixed places](ISSUES.md#i84-a-type-of-diagram-has-fixed-places)
