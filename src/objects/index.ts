@@ -23,6 +23,7 @@ export {
   VIA_SIDES,
   type ViaSide,
 } from "./edge.ts";
+export { LABEL_ALIGNS, type LabelAlign } from "./file/fields.ts";
 export {
   type Look,
   OWN_KEYS,
@@ -38,9 +39,7 @@ export { GROUP_KINDS, type Group, type GroupKind } from "./group.ts";
 export {
   GROUP_TITLES,
   type GroupTitle,
-  LABEL_ALIGNS,
   LABEL_PLACES,
-  type LabelAlign,
   type LabelPlace,
 } from "./label.ts";
 export type { Lane } from "./lane.ts";

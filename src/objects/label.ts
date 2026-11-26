@@ -3,11 +3,11 @@
 
 import { z } from "zod";
 import type { Diagram } from "./diagram.ts";
-import { EDGE_SIDES, type EdgeSide } from "./file/fields.ts";
+import { EDGE_SIDES, type EdgeSide, LABEL_ALIGNS, type LabelAlign } from "./file/fields.ts";
 import { type Block, type Read, take, value } from "./file/read.ts";
 import { own, ownAttrs, ownWords } from "./file/style-attributes.ts";
 import { many, resettable, resettableNumber, STYLE, TEXT } from "./file/words.ts";
-import { type Attr, block, marks, opt, quote, ref } from "./file/write.ts";
+import { block, marks, opt, quote, ref } from "./file/write.ts";
 
 /**
  * Where a group's label sits, as the agent states it (specs/decisions, "A region's label sits at a fraction of a side"):
@@ -40,10 +40,6 @@ export const GROUP_TITLES: readonly GroupTitle[] = [
   { at: 0.5, side: "left", place: "outside" },
   { at: 0.5, side: "right", place: "outside" },
 ];
-
-/** How a text's lines line up (specs/decisions, "An agent sets a label's breaks and its alignment"). */
-export const LABEL_ALIGNS = ["left", "center", "right"] as const;
-export type LabelAlign = (typeof LABEL_ALIGNS)[number];
 
 /** The attribute names a label block takes in the file. */
 export const LABEL_ATTRS = [
@@ -158,15 +154,6 @@ export function readHeads(
     along(r, b.id as string, o);
     return o;
   });
-}
-
-/** The blocks of a sort whose label runs along its head, which hold its id and the table's attributes. */
-export function writeHeads<H extends { id: string }>(
-  sort: string,
-  heads: readonly H[],
-  t: { write(o: NoInfer<H>): Attr[] },
-): string[] {
-  return heads.map((h) => block(sort, h.id, t.write(h)));
 }
 
 /** What a head's label holds in the model: its text, its alignment and its place along the head. */

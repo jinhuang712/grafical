@@ -1,6 +1,6 @@
+import type { LabelAlign } from "../../objects/file/fields.ts";
 import { OWN_KEYS, type OwnSort } from "../../objects/file/style-attributes.ts";
 import { RESET } from "../../objects/file/words.ts";
-import type { LabelAlign } from "../../objects/label.ts";
 import type { Op } from "../ops.ts";
 
 /** A value as a command's flag says it, and a reset when there is none. */

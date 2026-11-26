@@ -1,8 +1,8 @@
 import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
+import type { LabelAlign } from "../../objects/file/fields.ts";
 import { closest } from "../../objects/file/suggest.ts";
 import { RESET } from "../../objects/file/words.ts";
-import type { LabelAlign } from "../../objects/label.ts";
 import type { Note } from "../../objects/note.ts";
 import { noteTargets } from "../checks/notes.ts";
 import type { OpOf } from "../ops.ts";

@@ -41,3 +41,7 @@ export const styleNames = z.array(nodeId).min(1).optional();
 /** A side of a node that an edge leaves or enters by. */
 export const EDGE_SIDES = ["top", "bottom", "left", "right"] as const;
 export type EdgeSide = (typeof EDGE_SIDES)[number];
+
+/** How a text's lines line up (specs/decisions, "An agent sets a label's breaks and its alignment"). */
+export const LABEL_ALIGNS = ["left", "center", "right"] as const;
+export type LabelAlign = (typeof LABEL_ALIGNS)[number];

@@ -4,12 +4,13 @@
 
 import { z } from "zod";
 import { type Held, table } from "./file/attribute.ts";
-import { nodeId, text } from "./file/fields.ts";
+import type { LabelAlign } from "./file/fields.ts";
+import { LABEL_ALIGNS, nodeId, text } from "./file/fields.ts";
 import type { Read } from "./file/read.ts";
 import { LIKE, ownTable, STYLE_MARKS } from "./file/style-attributes.ts";
 import { ID, many, PLACE, TEXT } from "./file/words.ts";
-import type { LabelAlign } from "./label.ts";
-import { buildHead, LABEL_ALIGNS, readHeads, writeHeads } from "./label.ts";
+import { writeHeads } from "./file/write.ts";
+import { buildHead, readHeads } from "./label.ts";
 
 /** The lane's attributes after its id, its label and its label's place, in the order of its block (specs/decisions, "An attribute is declared once, and its order is its block's"). */
 const LANE_FIELDS = {

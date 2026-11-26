@@ -1,10 +1,9 @@
 import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import type { Edge } from "../../objects/edge.ts";
-import type { EdgeSide } from "../../objects/file/fields.ts";
+import type { EdgeSide, LabelAlign } from "../../objects/file/fields.ts";
 import { RESET } from "../../objects/file/words.ts";
 import type { Group } from "../../objects/group.ts";
-import type { LabelAlign } from "../../objects/label.ts";
 import type { OpOf } from "../ops.ts";
 import { findNode, unknownEdge } from "./find.ts";
 import { badValue, firstRefusal, type Run, type State, touch } from "./shared.ts";

@@ -22,6 +22,15 @@ export function block(sort: string, id: string | undefined, attrs: Attr[]): stri
   return out.join("\n");
 }
 
+/** The blocks of a sort whose label runs along its head, which hold its id and the table's attributes. */
+export function writeHeads<H extends { id: string }>(
+  sort: string,
+  heads: readonly H[],
+  t: { write(o: NoInfer<H>): Attr[] },
+): string[] {
+  return heads.map((h) => block(sort, h.id, t.write(h)));
+}
+
 /** A value that may be absent, written by `f`, a reference unless told otherwise. */
 export const opt = (v: string | undefined, f: (s: string) => string = ref) =>
   v === undefined ? undefined : f(v);

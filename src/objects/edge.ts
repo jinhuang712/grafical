@@ -4,7 +4,16 @@
 
 import { z } from "zod";
 import { attribute, type Held, table } from "./file/attribute.ts";
-import { EDGE_SIDES, nodeId, STEP_NUMBER, styleNames, text, WEIGHT } from "./file/fields.ts";
+import type { LabelAlign } from "./file/fields.ts";
+import {
+  EDGE_SIDES,
+  LABEL_ALIGNS,
+  nodeId,
+  STEP_NUMBER,
+  styleNames,
+  text,
+  WEIGHT,
+} from "./file/fields.ts";
 import { type Read, take, value } from "./file/read.ts";
 import type { Own } from "./file/style-attributes.ts";
 import {
@@ -17,8 +26,7 @@ import {
 } from "./file/style-attributes.ts";
 import { ID, many, ON_OFF, resettable } from "./file/words.ts";
 import { block, ref } from "./file/write.ts";
-import type { LabelAlign } from "./label.ts";
-import { LABEL_ALIGNS, named } from "./label.ts";
+import { named } from "./label.ts";
 
 export const EDGE_KINDS = ["call", "async", "data", "link", "optional"] as const;
 export type EdgeKind = (typeof EDGE_KINDS)[number];
