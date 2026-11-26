@@ -6,6 +6,7 @@
 
 import type { Rect } from "../../core/geometry.ts";
 import type { Diagram } from "../../objects/diagram.ts";
+import { type Marks, marksByNode } from "../../objects/marks.ts";
 import {
   DEFAULT_MARK_SIZE,
   isEmoji,
@@ -13,9 +14,8 @@ import {
   type Mark,
   markStyle,
   markText,
-} from "../../objects/mark.ts";
-import { type Marks, marksByNode } from "../../objects/marks.ts";
-import type { DiagramNode } from "../../objects/node.ts";
+} from "../../objects/nodes/mark.ts";
+import type { DiagramNode } from "../../objects/nodes/node.ts";
 import { nodesIn, withLayers } from "../../objects/places.ts";
 import { SHAPE, type ShapeDef } from "../../shapes/index.ts";
 import type { SizeStep } from "../../shapes/sizes.ts";

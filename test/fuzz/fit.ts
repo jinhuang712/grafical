@@ -4,8 +4,8 @@
 import { acrossTitle } from "../../src/check/index.ts";
 import { layout } from "../../src/layout/index.ts";
 import type { Diagram } from "../../src/objects/diagram.ts";
-import { GROUP_TITLES, type GroupTitle } from "../../src/objects/label.ts";
 import { labelOf, setLabel, titleOf } from "../../src/objects/labels.ts";
+import { GROUP_TITLES, type GroupTitle } from "../../src/objects/texts/label.ts";
 import type { Measurer } from "../../src/text/types.ts";
 import { addTexts } from "./extras.ts";
 import { rng, type Text } from "./random.ts";

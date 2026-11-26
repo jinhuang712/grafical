@@ -1,8 +1,8 @@
 import type { Diagram } from "../../objects/diagram.ts";
-import type { Layer } from "../../objects/layer.ts";
 import { syncOrders } from "../../objects/order.ts";
 import { membersIn, nodesIn, orderMembers } from "../../objects/places.ts";
-import type { DiagramText } from "../../objects/text.ts";
+import type { Layer } from "../../objects/regions/layer.ts";
+import type { DiagramText } from "../../objects/texts/text.ts";
 import type { Op } from "../ops.ts";
 import type { Ctx } from "./context.ts";
 import { keptStart, ownFlags } from "./shared.ts";

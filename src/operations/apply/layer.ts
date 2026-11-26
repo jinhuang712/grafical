@@ -2,8 +2,7 @@ import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import { RESET } from "../../objects/file/words.ts";
 import { setLabel, takeLabel } from "../../objects/labels.ts";
-import type { Layer, LayerLook } from "../../objects/layer.ts";
-import type { DiagramNode } from "../../objects/node.ts";
+import type { DiagramNode } from "../../objects/nodes/node.ts";
 import {
   emptyLayer,
   findNode,
@@ -13,7 +12,8 @@ import {
   orderMembers,
   orderNodes,
 } from "../../objects/places.ts";
-import { cellTexts } from "../../objects/text.ts";
+import type { Layer, LayerLook } from "../../objects/regions/layer.ts";
+import { cellTexts } from "../../objects/texts/text.ts";
 import type { OpOf } from "../ops.ts";
 import { unknownLayer, unknownNode } from "./find.ts";
 import { laneOf } from "./lane.ts";

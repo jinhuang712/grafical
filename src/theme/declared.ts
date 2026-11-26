@@ -3,7 +3,7 @@
 // (specs/decisions, "The code is cut by five concepts: element, shape, class, theme and layout").
 
 import type { Block } from "../objects/file/read.ts";
-import type { TypeSort } from "../objects/type.ts";
+import type { TypeSort } from "../objects/looks/type.ts";
 import type { Shape } from "../shapes/index.ts";
 import {
   type Attr,

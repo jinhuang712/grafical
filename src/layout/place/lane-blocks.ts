@@ -1,9 +1,9 @@
 // Lanes that run as columns (specs/decisions, "Lanes run one way") and columns (specs/decisions, "Columns beside
 // layers") as blocks of nodes in order across, which placement keeps apart.
 
-import { columnRanks } from "../../objects/column.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import { labelsOf } from "../../objects/labels.ts";
+import { columnRanks } from "../../objects/regions/column.ts";
 import { laneRanks, laneRun } from "../../objects/runs.ts";
 import { LANE } from "../base/sizes.ts";
 import { regionMargins } from "../base/space.ts";

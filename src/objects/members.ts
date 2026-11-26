@@ -6,9 +6,9 @@
 // or a side of a wall, and what an edge may pass or a wall may name.
 
 import type { Diagram } from "./diagram.ts";
-import { groupChain } from "./group.ts";
-import type { DiagramNode } from "./node.ts";
+import type { DiagramNode } from "./nodes/node.ts";
 import { everyNode, nodesIn } from "./places.ts";
+import { groupChain } from "./regions/group.ts";
 
 export type EndKind = "node" | "group" | "layer" | "lane";
 

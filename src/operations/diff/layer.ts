@@ -1,5 +1,5 @@
 import { labelOf } from "../../objects/labels.ts";
-import type { Layer } from "../../objects/layer.ts";
+import type { Layer } from "../../objects/regions/layer.ts";
 import type { Op } from "../ops.ts";
 import type { Ctx } from "./context.ts";
 import { ownFlags, str, styleFlag } from "./shared.ts";

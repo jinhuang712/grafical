@@ -5,8 +5,8 @@ import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import { closest } from "../../objects/file/suggest.ts";
 import { likelyType } from "../../objects/issues.ts";
+import { builtInType, type TypeSort } from "../../objects/looks/type.ts";
 import { everyNode, findNode } from "../../objects/places.ts";
-import { builtInType, type TypeSort } from "../../objects/type.ts";
 import type { Paint } from "../../theme/paint.ts";
 import type { Themes } from "../../theme/themes.ts";
 

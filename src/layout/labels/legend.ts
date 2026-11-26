@@ -4,13 +4,13 @@
 
 import type { Rect } from "../../core/geometry.ts";
 import type { Diagram } from "../../objects/diagram.ts";
-import { groupType } from "../../objects/group.ts";
 import { labelsOf } from "../../objects/labels.ts";
-import { entryId, type LegendRun, weightKey, wordsOf } from "../../objects/legend.ts";
-import { MARK_SLOTS, type Mark, markName } from "../../objects/mark.ts";
+import { entryId, type LegendRun, weightKey, wordsOf } from "../../objects/legend/legend.ts";
+import { typesOf } from "../../objects/looks/type.ts";
 import { marksByNode } from "../../objects/marks.ts";
+import { MARK_SLOTS, type Mark, markName } from "../../objects/nodes/mark.ts";
 import { everyNode } from "../../objects/places.ts";
-import { typesOf } from "../../objects/type.ts";
+import { groupType } from "../../objects/regions/group.ts";
 import type { Measurer } from "../../text/types.ts";
 import { lookOf, withFollowedWeights } from "../../theme/look.ts";
 import { edgeWidth, type Paint } from "../../theme/paint.ts";

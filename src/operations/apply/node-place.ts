@@ -2,9 +2,7 @@
 
 import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
-import { groupChain } from "../../objects/group.ts";
-import type { Layer } from "../../objects/layer.ts";
-import { DEFAULT_NODE_KIND, type DiagramNode, type NodeKind } from "../../objects/node.ts";
+import { DEFAULT_NODE_KIND, type DiagramNode, type NodeKind } from "../../objects/nodes/node.ts";
 import {
   dropMember,
   type Found,
@@ -15,6 +13,8 @@ import {
   putStepped,
   takeNode,
 } from "../../objects/places.ts";
+import { groupChain } from "../../objects/regions/group.ts";
+import type { Layer } from "../../objects/regions/layer.ts";
 import type { SizeStep } from "../../shapes/sizes.ts";
 import { isNodeType, type Paint } from "../../theme/paint.ts";
 import { paintOf, unknownLayer, unknownNode } from "./find.ts";

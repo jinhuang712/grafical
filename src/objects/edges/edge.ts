@@ -3,12 +3,12 @@
 // and its rules over the whole diagram in operations/checks/steer.ts.
 
 import { z } from "zod";
-import { attribute, type Held, table } from "./file/attribute.ts";
-import { EDGE_SIDES, nodeId, STEP_NUMBER, text, WEIGHT } from "./file/fields.ts";
-import { type Read, take, value } from "./file/read.ts";
-import { LIKE, ownTable, STYLE_MARKS } from "./file/style-attributes.ts";
-import { ID, many, ON_OFF, resettable } from "./file/words.ts";
-import { block, ref } from "./file/write.ts";
+import { attribute, type Held, table } from "../file/attribute.ts";
+import { EDGE_SIDES, nodeId, STEP_NUMBER, text, WEIGHT } from "../file/fields.ts";
+import { type Read, take, value } from "../file/read.ts";
+import { LIKE, ownTable, STYLE_MARKS } from "../file/style-attributes.ts";
+import { ID, many, ON_OFF, resettable } from "../file/words.ts";
+import { block, ref } from "../file/write.ts";
 
 /** A built-in type of edge: a type the theme declares, which the operations judge with the theme they are handed. */
 export type EdgeKind = string;

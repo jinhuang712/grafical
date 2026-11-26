@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Diagram } from "../../src/objects/diagram.ts";
-import { slotMark } from "../../src/objects/mark.ts";
 import { markAt, marksByNode, marksOf, putMark, takeMark } from "../../src/objects/marks.ts";
+import { slotMark } from "../../src/objects/nodes/mark.ts";
 import { layered } from "../fixtures/build.ts";
 
 /** A layer of three nodes, two with marks, and a node placed by steps with one. */

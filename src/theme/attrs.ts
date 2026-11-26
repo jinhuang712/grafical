@@ -1,7 +1,7 @@
 // What a stylesheet's attributes are: for each block a stylesheet may hold, the attributes it may set, the place each lands
 // in a theme and the kind of value it takes (specs/decisions, "A stylesheet is a .grafical file, and the built-in ones form a library").
 
-import { WEIGHT_LEVEL, WEIGHT_MAX, WEIGHT_MIN } from "../objects/edge.ts";
+import { WEIGHT_LEVEL, WEIGHT_MAX, WEIGHT_MIN } from "../objects/edges/edge.ts";
 import { DASH, SIZE_MAX } from "../objects/file/style-attributes.ts";
 import { SHAPES } from "../shapes/index.ts";
 

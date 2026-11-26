@@ -2,12 +2,12 @@
 // Its operations run in operations/apply/layer.ts and its difference in operations/diff/layer.ts.
 
 import { z } from "zod";
-import { attribute, type Held, table } from "./file/attribute.ts";
-import { nodeId, text } from "./file/fields.ts";
-import { type Block, list, type Read, value } from "./file/read.ts";
-import { ownTable, STYLE_MARKS } from "./file/style-attributes.ts";
-import { ID, many, one, PLACE, resettable, TEXT } from "./file/words.ts";
-import { block, ref } from "./file/write.ts";
+import { attribute, type Held, table } from "../file/attribute.ts";
+import { nodeId, text } from "../file/fields.ts";
+import { type Block, list, type Read, value } from "../file/read.ts";
+import { ownTable, STYLE_MARKS } from "../file/style-attributes.ts";
+import { ID, many, one, PLACE, resettable, TEXT } from "../file/words.ts";
+import { block, ref } from "../file/write.ts";
 
 /**
  * How a layer is drawn once an edge ends at it (specs/decisions, "A layer with no node as one bar"): as a box, with a box's

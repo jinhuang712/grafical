@@ -3,7 +3,7 @@
 
 import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
-import type { DiagramNode } from "../../objects/node.ts";
+import type { DiagramNode } from "../../objects/nodes/node.ts";
 import { everyNode } from "../../objects/places.ts";
 import { type Paint, shapeOf } from "../../theme/paint.ts";
 

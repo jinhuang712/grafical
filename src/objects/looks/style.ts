@@ -3,11 +3,11 @@
 // The attributes it holds are in file/style-attributes.ts.
 
 import { z } from "zod";
-import { nodeId } from "./file/fields.ts";
-import type { Read } from "./file/read.ts";
-import { type Look, STYLE_ATTRIBUTES, STYLE_WORDS, styleFields } from "./file/style-attributes.ts";
-import { ID, many } from "./file/words.ts";
-import { block } from "./file/write.ts";
+import { nodeId } from "../file/fields.ts";
+import type { Read } from "../file/read.ts";
+import { type Look, STYLE_ATTRIBUTES, STYLE_WORDS, styleFields } from "../file/style-attributes.ts";
+import { ID, many } from "../file/words.ts";
+import { block } from "../file/write.ts";
 
 /**
  * A named look that objects mark (specs/decisions, "An object names the styles it uses", "Styles set spacing as CSS

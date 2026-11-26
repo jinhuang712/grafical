@@ -15,24 +15,6 @@ const ROOT = join(import.meta.dirname, "../..");
 const SAVED = join(import.meta.dirname, "sorts.txt");
 const OBJECTS = "src/objects/";
 
-/** The sorts of object, each with one file that says what one object of the sort is. */
-const SORTS: readonly string[] = [
-  "column",
-  "edge",
-  "group",
-  "label",
-  "lane",
-  "layer",
-  "legend",
-  "mark",
-  "node",
-  "note",
-  "style",
-  "text",
-  "type",
-  "wall",
-];
-
 /** The files of the whole diagram: which objects it holds, what links two sorts, and the reading and writing of a file. */
 const WHOLE: readonly string[] = [
   "bars",
@@ -49,8 +31,17 @@ const WHOLE: readonly string[] = [
   "runs",
 ];
 
-/** The folders of src/objects: the words the sorts share, and the column grid, which asks the whole diagram. */
-const FOLDERS = { file: "shared", cells: "whole" } as const;
+/** The folders of src/objects: the six families of sorts, the words the sorts share, and the column grid, which asks the whole diagram. */
+const FOLDERS = {
+  nodes: "sort",
+  edges: "sort",
+  regions: "sort",
+  texts: "sort",
+  legend: "sort",
+  looks: "sort",
+  file: "shared",
+  cells: "whole",
+} as const;
 
 type Level = "shared" | "sort" | "whole";
 
@@ -61,7 +52,6 @@ function levelOf(file: string): Level | undefined {
   const [first, ...rest] = file.slice(OBJECTS.length).split("/");
   if (rest.length > 0) return FOLDERS[first as keyof typeof FOLDERS];
   const name = (first ?? "").replace(/\.ts$/, "");
-  if (SORTS.includes(name)) return "sort";
   return WHOLE.includes(name) ? "whole" : undefined;
 }
 

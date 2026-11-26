@@ -3,11 +3,11 @@
 // and its rules over the whole diagram in operations/checks/notes.ts.
 
 import { z } from "zod";
-import { attribute, type Held, table } from "./file/attribute.ts";
-import { LABEL_ALIGNS, text } from "./file/fields.ts";
-import { type Read, take } from "./file/read.ts";
-import { ID, many, ON_OFF, TEXT } from "./file/words.ts";
-import { block, quote, ref } from "./file/write.ts";
+import { attribute, type Held, table } from "../file/attribute.ts";
+import { LABEL_ALIGNS, text } from "../file/fields.ts";
+import { type Read, take } from "../file/read.ts";
+import { ID, many, ON_OFF, TEXT } from "../file/words.ts";
+import { block, quote, ref } from "../file/write.ts";
 
 /** The note's attributes after what it is on and its text, in the order of its block (specs/decisions, "An attribute is declared once, and its order is its block's"). */
 const NOTE_FIELDS = {

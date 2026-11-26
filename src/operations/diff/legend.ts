@@ -1,5 +1,5 @@
-import type { LegendSort } from "../../objects/legend.ts";
-import { entryId, LEGEND_SORTS } from "../../objects/legend.ts";
+import type { LegendSort } from "../../objects/legend/legend.ts";
+import { entryId, LEGEND_SORTS } from "../../objects/legend/legend.ts";
 import type { Ctx } from "./context.ts";
 
 /** The id a legend entry goes by. */

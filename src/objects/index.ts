@@ -1,6 +1,5 @@
 // The objects' types and constants that the model and the library both export, listed once.
 
-export type { Column } from "./column.ts";
 export {
   type Diagram,
   FORMAT_VERSION,
@@ -19,7 +18,7 @@ export {
   STEP_NUMBER_MAX,
   VIA_SIDES,
   type ViaSide,
-} from "./edge.ts";
+} from "./edges/edge.ts";
 export { LABEL_ALIGNS, type LabelAlign } from "./file/fields.ts";
 export {
   type Look,
@@ -32,15 +31,6 @@ export {
   STYLE_KEYS,
   type StyleKey,
 } from "./file/style-attributes.ts";
-export { DEFAULT_GROUP_KIND, type Group, type GroupKind } from "./group.ts";
-export {
-  GROUP_TITLES,
-  type GroupTitle,
-  LABEL_PLACES,
-  type LabelPlace,
-} from "./label.ts";
-export type { Lane } from "./lane.ts";
-export { LAYER_LOOKS, type Layer, type LayerLook } from "./layer.ts";
 export {
   LEGEND_LISTS,
   LEGEND_PLACES,
@@ -51,7 +41,9 @@ export {
   type LegendSort,
   type LegendWords,
   weightKey,
-} from "./legend.ts";
+} from "./legend/legend.ts";
+export type { Style } from "./looks/style.ts";
+export type { Shape, TypeDef } from "./looks/type.ts";
 export {
   DEFAULT_MARK_SHAPE,
   DEFAULT_MARK_SIZE,
@@ -67,10 +59,18 @@ export {
   markName,
   markStyle,
   markText,
-} from "./mark.ts";
-export { DEFAULT_NODE_KIND, type DiagramNode, type NodeKind } from "./node.ts";
-export type { Note } from "./note.ts";
-export type { Style } from "./style.ts";
-export { type DiagramText, TEXT_PLACES, type TextPlace, textPlace } from "./text.ts";
-export type { Shape, TypeDef } from "./type.ts";
-export type { Wall } from "./wall.ts";
+} from "./nodes/mark.ts";
+export { DEFAULT_NODE_KIND, type DiagramNode, type NodeKind } from "./nodes/node.ts";
+export type { Column } from "./regions/column.ts";
+export { DEFAULT_GROUP_KIND, type Group, type GroupKind } from "./regions/group.ts";
+export type { Lane } from "./regions/lane.ts";
+export { LAYER_LOOKS, type Layer, type LayerLook } from "./regions/layer.ts";
+export type { Wall } from "./regions/wall.ts";
+export {
+  GROUP_TITLES,
+  type GroupTitle,
+  LABEL_PLACES,
+  type LabelPlace,
+} from "./texts/label.ts";
+export type { Note } from "./texts/note.ts";
+export { type DiagramText, TEXT_PLACES, type TextPlace, textPlace } from "./texts/text.ts";

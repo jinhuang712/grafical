@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import { layout } from "../../src/layout/index.ts";
 import type { Diagram } from "../../src/objects/index.ts";
 import { writeGrafical } from "../../src/objects/io.ts";
-import { builtInType } from "../../src/objects/type.ts";
+import { builtInType } from "../../src/objects/looks/type.ts";
 import { readDiagram } from "../../src/pipeline/apply.ts";
 import { renderSvg } from "../../src/render/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";

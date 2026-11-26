@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { DiagramNode } from "../../../src/objects/node.ts";
+import type { DiagramNode } from "../../../src/objects/nodes/node.ts";
 import { putStepped } from "../../../src/objects/places.ts";
 import { checkSteps } from "../../../src/operations/checks/steps.ts";
 import { n, twoRows } from "../../fixtures/build.ts";

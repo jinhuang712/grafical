@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Diagram } from "../../src/objects/diagram.ts";
-import type { DiagramNode } from "../../src/objects/node.ts";
+import type { DiagramNode } from "../../src/objects/nodes/node.ts";
 import {
   dropMember,
   emptyLayer,

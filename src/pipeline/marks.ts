@@ -8,6 +8,7 @@ import { createRequire } from "node:module";
 import { dirname, isAbsolute, join, normalize } from "node:path";
 import type { ErrorCode, OpError } from "../core/errors.ts";
 import type { Diagram } from "../objects/diagram.ts";
+import { marksByNode } from "../objects/marks.ts";
 import {
   isEmoji,
   isMarkFile,
@@ -15,8 +16,7 @@ import {
   type Mark,
   type MarkSlot,
   markText,
-} from "../objects/mark.ts";
-import { marksByNode } from "../objects/marks.ts";
+} from "../objects/nodes/mark.ts";
 import type { Op } from "../operations/ops.ts";
 import { markKey, provideMarkImage } from "../render/mark.ts";
 

@@ -18,12 +18,12 @@
 //    nodes it connects to.
 // Pure: no measurement and no pixels. src/layout/place/across.ts turns columns into x.
 
-import { columnRanks } from "../column.ts";
 import type { Diagram } from "../diagram.ts";
 import { closest } from "../file/suggest.ts";
-import { groupChain } from "../group.ts";
-import { stepOf } from "../node.ts";
+import { stepOf } from "../nodes/node.ts";
 import { nodesIn } from "../places.ts";
+import { columnRanks } from "../regions/column.ts";
+import { groupChain } from "../regions/group.ts";
 import { laneRanks, laneRun, wallRun, wallSplit } from "../runs.ts";
 import { joinAlignments } from "./alignments.ts";
 import { candidates, edgePairs, joinEdges } from "./edges.ts";

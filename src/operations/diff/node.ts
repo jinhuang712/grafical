@@ -1,8 +1,8 @@
 import type { Diagram } from "../../objects/diagram.ts";
 import { RESET } from "../../objects/file/words.ts";
 import { marksByNode } from "../../objects/marks.ts";
-import type { DiagramNode } from "../../objects/node.ts";
-import { STEP_KEYS } from "../../objects/node.ts";
+import type { DiagramNode } from "../../objects/nodes/node.ts";
+import { STEP_KEYS } from "../../objects/nodes/node.ts";
 import { nodesIn, steppedNodes } from "../../objects/places.ts";
 import type { Op } from "../ops.ts";
 import type { Ctx } from "./context.ts";

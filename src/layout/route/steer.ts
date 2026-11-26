@@ -3,7 +3,7 @@
 // the write. Nothing here moves a node or another edge.
 
 import type { Point, Rect } from "../../core/geometry.ts";
-import type { Edge, EdgeBend } from "../../objects/edge.ts";
+import type { Edge, EdgeBend } from "../../objects/edges/edge.ts";
 import { round4 } from "../base/snap.ts";
 import type { SceneEdge, SteerCode } from "../scene.ts";
 import { simplify } from "./index.ts";

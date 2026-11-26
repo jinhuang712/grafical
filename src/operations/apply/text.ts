@@ -3,7 +3,7 @@ import type { Diagram } from "../../objects/diagram.ts";
 import type { EdgeSide } from "../../objects/file/fields.ts";
 import { closest } from "../../objects/file/suggest.ts";
 import { dropMember, membersIn, orderMembers } from "../../objects/places.ts";
-import type { DiagramText } from "../../objects/text.ts";
+import type { DiagramText } from "../../objects/texts/text.ts";
 import type { OpOf } from "../ops.ts";
 import { unknownLayer } from "./find.ts";
 import { oneOfPlaces, type Place, placed, placeOf, resolveSlot, type Slot } from "./place.ts";

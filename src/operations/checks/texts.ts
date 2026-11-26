@@ -5,9 +5,9 @@ import type { OpError } from "../../core/errors.ts";
 import { barLayers } from "../../objects/bars.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import { closest } from "../../objects/file/suggest.ts";
-import { orderId } from "../../objects/layer.ts";
 import { nodesIn, orderIn } from "../../objects/places.ts";
-import type { DiagramText } from "../../objects/text.ts";
+import { orderId } from "../../objects/regions/layer.ts";
+import type { DiagramText } from "../../objects/texts/text.ts";
 
 /**
  * Text rules (specs/decisions, "A text is the picture's own words, and a note is words about one object"): a text has one place, a cell of a layer that

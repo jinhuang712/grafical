@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Diagram } from "../../../src/objects/diagram.ts";
-import type { Edge } from "../../../src/objects/edge.ts";
+import type { Edge } from "../../../src/objects/edges/edge.ts";
 import { checkEnds } from "../../../src/operations/checks/ends.ts";
 import { e, labels, layered, n } from "../../fixtures/build.ts";
 

@@ -2,10 +2,10 @@ import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import { closest } from "../../objects/file/suggest.ts";
 import { listOf, RESET } from "../../objects/file/words.ts";
-import type { Label } from "../../objects/label.ts";
 import { labelOf, setLabel, takeLabel } from "../../objects/labels.ts";
 import { wallNames } from "../../objects/members.ts";
-import type { Wall } from "../../objects/wall.ts";
+import type { Wall } from "../../objects/regions/wall.ts";
+import type { Label } from "../../objects/texts/label.ts";
 import type { OpOf } from "../ops.ts";
 import { nodeIds } from "./find.ts";
 import {

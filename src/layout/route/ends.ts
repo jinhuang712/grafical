@@ -10,7 +10,7 @@
 import type { Point, Rect } from "../../core/geometry.ts";
 import { isBar } from "../../objects/bars.ts";
 import type { Diagram } from "../../objects/diagram.ts";
-import type { Edge } from "../../objects/edge.ts";
+import type { Edge } from "../../objects/edges/edge.ts";
 import { type Meeting, meeting } from "../../objects/meeting.ts";
 import { type EndKind, endKind, endLayers, endNodes } from "../../objects/members.ts";
 import { nodesIn } from "../../objects/places.ts";

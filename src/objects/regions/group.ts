@@ -3,12 +3,12 @@
 // and its rules over the whole diagram in operations/checks/groups.ts.
 
 import { z } from "zod";
-import { attribute, type Held, table } from "./file/attribute.ts";
-import { idSuffix, nodeId, text } from "./file/fields.ts";
-import { type Read, take } from "./file/read.ts";
-import { LIKE, ownTable, STYLE_MARKS } from "./file/style-attributes.ts";
-import { ID, many, one, PLACE, resettable, TEXT, words } from "./file/words.ts";
-import { block, opt, ref } from "./file/write.ts";
+import { attribute, type Held, table } from "../file/attribute.ts";
+import { idSuffix, nodeId, text } from "../file/fields.ts";
+import { type Read, take } from "../file/read.ts";
+import { LIKE, ownTable, STYLE_MARKS } from "../file/style-attributes.ts";
+import { ID, many, one, PLACE, resettable, TEXT, words } from "../file/words.ts";
+import { block, opt, ref } from "../file/write.ts";
 
 /**
  * A built-in type of group (specs/decisions, "A type sets a shape and a dash, and one object cannot change them"): a type

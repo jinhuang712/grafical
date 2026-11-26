@@ -3,11 +3,11 @@
 
 import type { Facts, OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
-import { WEIGHT_LEVEL, WEIGHT_MAX, WEIGHT_MIN } from "../../objects/edge.ts";
+import { WEIGHT_LEVEL, WEIGHT_MAX, WEIGHT_MIN } from "../../objects/edges/edge.ts";
 import { closest } from "../../objects/file/suggest.ts";
-import { LEGEND_LISTS, LEGEND_SORTS, WIDTH_KEY, wordsOf } from "../../objects/legend.ts";
-import { MARK_TEXT_MAX, markNameTooLong } from "../../objects/mark.ts";
-import { typeNames } from "../../objects/type.ts";
+import { LEGEND_LISTS, LEGEND_SORTS, WIDTH_KEY, wordsOf } from "../../objects/legend/legend.ts";
+import { typeNames } from "../../objects/looks/type.ts";
+import { MARK_TEXT_MAX, markNameTooLong } from "../../objects/nodes/mark.ts";
 
 /**
  * What a legend may name as a weight (specs/decisions, "The legend says only what the agent named"): a level other than thin, or a width in

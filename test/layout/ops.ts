@@ -3,10 +3,10 @@
 // the agent states (specs/decisions, "The agent states every order").
 
 import type { Diagram } from "../../src/objects/diagram.ts";
-import type { Edge } from "../../src/objects/edge.ts";
-import type { LayerLook } from "../../src/objects/layer.ts";
-import type { DiagramNode } from "../../src/objects/node.ts";
+import type { Edge } from "../../src/objects/edges/edge.ts";
+import type { DiagramNode } from "../../src/objects/nodes/node.ts";
 import { nodesIn, withLayers as withRows } from "../../src/objects/places.ts";
+import type { LayerLook } from "../../src/objects/regions/layer.ts";
 import { withText } from "../fixtures/build.ts";
 import type { Named } from "./stability.ts";
 

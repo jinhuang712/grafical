@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { Group } from "../../../src/objects/group.ts";
+import type { Group } from "../../../src/objects/regions/group.ts";
 import { checkGroups } from "../../../src/operations/checks/groups.ts";
 import { n, twoRows } from "../../fixtures/build.ts";
 

@@ -3,7 +3,7 @@
 // Its operations run in operations/apply/label.ts and its difference in operations/diff/label.ts.
 
 import { z } from "zod";
-import type { OpError } from "../core/errors.ts";
+import type { OpError } from "../../core/errors.ts";
 import {
   EDGE_SIDES,
   type EdgeSide,
@@ -11,8 +11,8 @@ import {
   type LabelAlign,
   styleNames,
   text,
-} from "./file/fields.ts";
-import { type Block, type Read, take, value } from "./file/read.ts";
+} from "../file/fields.ts";
+import { type Block, type Read, take, value } from "../file/read.ts";
 import {
   OWN_KEYS,
   type Own,
@@ -21,9 +21,9 @@ import {
   ownFields,
   ownWords,
   takeOwn,
-} from "./file/style-attributes.ts";
-import { many, resettable, resettableNumber, STYLE, TEXT } from "./file/words.ts";
-import { block, kebab, marks, opt, quote, ref } from "./file/write.ts";
+} from "../file/style-attributes.ts";
+import { many, resettable, resettableNumber, STYLE, TEXT } from "../file/words.ts";
+import { block, kebab, marks, opt, quote, ref } from "../file/write.ts";
 
 /**
  * Where a group's label sits, as the agent states it (specs/decisions, "A region's label sits at a fraction of a side"):

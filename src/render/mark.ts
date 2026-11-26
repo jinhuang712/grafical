@@ -13,7 +13,7 @@ import {
   type Mark,
   markStyle,
   markText,
-} from "../objects/mark.ts";
+} from "../objects/nodes/mark.ts";
 import { num } from "../shapes/draw.ts";
 import { FONT_FAMILY } from "../text/faces.ts";
 import { escapeXml } from "./draw.ts";

@@ -7,7 +7,14 @@
 // A mark counts only while the node it is on is in the diagram.
 
 import type { Diagram } from "./diagram.ts";
-import { MARK_SLOTS, type Mark, type MarkSlot, markOf, type SlotMark, slotMark } from "./mark.ts";
+import {
+  MARK_SLOTS,
+  type Mark,
+  type MarkSlot,
+  markOf,
+  type SlotMark,
+  slotMark,
+} from "./nodes/mark.ts";
 import { everyNode, findNode } from "./places.ts";
 
 /** The marks of one node, by their slots. */

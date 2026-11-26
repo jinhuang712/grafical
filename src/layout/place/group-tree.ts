@@ -3,7 +3,7 @@
 
 import type { GroupProblem } from "../../objects/cells/index.ts";
 import type { Diagram } from "../../objects/diagram.ts";
-import { groupChain } from "../../objects/group.ts";
+import { groupChain } from "../../objects/regions/group.ts";
 import type { PLayer, PNode } from "./across.ts";
 
 /** The groups that can be boxed, their members, and how their boxes nest. */

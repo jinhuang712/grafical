@@ -3,13 +3,13 @@
 // and its rules over the whole diagram in operations/checks/aligns.ts, sizes.ts and steps.ts.
 
 import { z } from "zod";
-import { attribute, type Held, table } from "./file/attribute.ts";
-import type { LabelAlign } from "./file/fields.ts";
-import { LABEL_ALIGNS, nodeId, text } from "./file/fields.ts";
-import { type Block, type Read, take } from "./file/read.ts";
-import { LIKE, ownTable, SIZE_TABLE, STYLE_MARKS } from "./file/style-attributes.ts";
-import { ID, many, one, PLACE, resettable, TEXT, words } from "./file/words.ts";
-import { type Attr, block, num, opt, quote, ref } from "./file/write.ts";
+import { attribute, type Held, table } from "../file/attribute.ts";
+import type { LabelAlign } from "../file/fields.ts";
+import { LABEL_ALIGNS, nodeId, text } from "../file/fields.ts";
+import { type Block, type Read, take } from "../file/read.ts";
+import { LIKE, ownTable, SIZE_TABLE, STYLE_MARKS } from "../file/style-attributes.ts";
+import { ID, many, one, PLACE, resettable, TEXT, words } from "../file/words.ts";
+import { type Attr, block, num, opt, quote, ref } from "../file/write.ts";
 
 /** A built-in type of node: a type the theme declares, which the operations judge with the theme they are handed. */
 export type NodeKind = string;

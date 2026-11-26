@@ -1,20 +1,20 @@
 import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import { RESET } from "../../objects/file/words.ts";
-import type { Group } from "../../objects/group.ts";
+import { setLabel } from "../../objects/labels.ts";
+import { builtInType } from "../../objects/looks/type.ts";
+import { inGroup } from "../../objects/members.ts";
+import type { DiagramNode } from "../../objects/nodes/node.ts";
+import { everyNode, findNode, nodesIn, orderNodes } from "../../objects/places.ts";
+import type { Group } from "../../objects/regions/group.ts";
 import {
   DEFAULT_GROUP_KIND,
   groupChain,
   groupHeight,
   innerGroups,
   MAX_GROUP_DEPTH,
-} from "../../objects/group.ts";
-import { setLabel } from "../../objects/labels.ts";
-import type { Layer } from "../../objects/layer.ts";
-import { inGroup } from "../../objects/members.ts";
-import type { DiagramNode } from "../../objects/node.ts";
-import { everyNode, findNode, nodesIn, orderNodes } from "../../objects/places.ts";
-import { builtInType } from "../../objects/type.ts";
+} from "../../objects/regions/group.ts";
+import type { Layer } from "../../objects/regions/layer.ts";
 import { groupTypes } from "../../theme/paint.ts";
 import type { OpOf } from "../ops.ts";
 import { missingNodes, paintOf, unknownGroup, unknownType } from "./find.ts";

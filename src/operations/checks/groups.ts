@@ -4,8 +4,8 @@
 import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import { closest } from "../../objects/file/suggest.ts";
-import { type Group, groupChain, MAX_GROUP_DEPTH } from "../../objects/group.ts";
 import { everyNode } from "../../objects/places.ts";
+import { type Group, groupChain, MAX_GROUP_DEPTH } from "../../objects/regions/group.ts";
 
 /**
  * Group rules: members and inner groups name an existing group, and groups sit

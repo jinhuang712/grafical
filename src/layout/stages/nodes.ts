@@ -1,6 +1,6 @@
 import type { Rect } from "../../core/geometry.ts";
-import type { DiagramText } from "../../objects/text.ts";
-import { builtInType } from "../../objects/type.ts";
+import { builtInType } from "../../objects/looks/type.ts";
+import type { DiagramText } from "../../objects/texts/text.ts";
 import { SHAPES, type ShapeDef } from "../../shapes/index.ts";
 import { lookPart } from "../../theme/look.ts";
 import { drawnNode } from "../../theme/paint.ts";

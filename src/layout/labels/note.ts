@@ -7,8 +7,8 @@
 import type { Point, Rect } from "../../core/geometry.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import { labelOf } from "../../objects/labels.ts";
-import type { Note } from "../../objects/note.ts";
 import { nodesIn } from "../../objects/places.ts";
+import type { Note } from "../../objects/texts/note.ts";
 import type { Line, Measurer } from "../../text/types.ts";
 import type { TypeRamp } from "../../theme/themes.ts";
 import { alignedIn, lineHeight, placeLines } from "../base/lines.ts";

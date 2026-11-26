@@ -3,11 +3,11 @@
 // and its rules over the whole diagram in operations/checks/walls.ts.
 
 import { z } from "zod";
-import { attribute, type Held, table } from "./file/attribute.ts";
-import { nodeId, text } from "./file/fields.ts";
-import { list, type Read } from "./file/read.ts";
-import { ID, many, resettable, words } from "./file/words.ts";
-import { block, quote, ref } from "./file/write.ts";
+import { attribute, type Held, table } from "../file/attribute.ts";
+import { nodeId, text } from "../file/fields.ts";
+import { list, type Read } from "../file/read.ts";
+import { ID, many, resettable, words } from "../file/words.ts";
+import { block, quote, ref } from "../file/write.ts";
 
 /** The wall's attributes after its id and its two sides, in the order of its block (specs/decisions, "An attribute is declared once, and its order is its block's"). */
 const WALL_FIELDS = {

@@ -1,7 +1,7 @@
 // The legend noun: its flags, its help pages and its line in `show`.
 
 import type { Diagram } from "../../objects/diagram.ts";
-import { entryId, legendOf } from "../../objects/legend.ts";
+import { entryId, legendOf } from "../../objects/legend/legend.ts";
 import { IDS, type Noun, place } from "./shared.ts";
 
 export const legend: Noun = {

@@ -1,10 +1,10 @@
 // The group noun: its flags, its help pages and its line in `show`.
 
 import type { Diagram } from "../../objects/diagram.ts";
-import { MAX_GROUP_DEPTH } from "../../objects/group.ts";
-import type { Label } from "../../objects/label.ts";
 import { labelOf, titleOf } from "../../objects/labels.ts";
 import { everyNode } from "../../objects/places.ts";
+import { MAX_GROUP_DEPTH } from "../../objects/regions/group.ts";
+import type { Label } from "../../objects/texts/label.ts";
 import { IDS, like, type Noun, owned, place, STYLE, styled } from "./shared.ts";
 
 export const group: Noun = {

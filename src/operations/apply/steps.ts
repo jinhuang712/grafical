@@ -3,7 +3,7 @@
 
 import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
-import { type DiagramNode, STEP_KEYS, stepChain } from "../../objects/node.ts";
+import { type DiagramNode, STEP_KEYS, stepChain } from "../../objects/nodes/node.ts";
 import { findNode, steppedNodes } from "../../objects/places.ts";
 import { unknownNode } from "./find.ts";
 import { conflicting, type Place } from "./place.ts";

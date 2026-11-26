@@ -1,4 +1,4 @@
-import { DEFAULT_NODE_KIND } from "../../objects/node.ts";
+import { DEFAULT_NODE_KIND } from "../../objects/nodes/node.ts";
 import { laneRun, wallRun } from "../../objects/runs.ts";
 import { cmpIds } from "../base/ids.ts";
 import { BAND, BAR, GROUP, LANE, WALL } from "../base/sizes.ts";

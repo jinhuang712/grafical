@@ -1,8 +1,8 @@
 import { RESET } from "../../objects/file/words.ts";
-import { type Group, groupType } from "../../objects/group.ts";
-import type { GroupTitle, Label } from "../../objects/label.ts";
 import { labelOf, titleOf } from "../../objects/labels.ts";
 import { nodesIn } from "../../objects/places.ts";
+import { type Group, groupType } from "../../objects/regions/group.ts";
+import type { GroupTitle, Label } from "../../objects/texts/label.ts";
 import type { Op } from "../ops.ts";
 import type { Ctx } from "./context.ts";
 import type { Members } from "./members.ts";

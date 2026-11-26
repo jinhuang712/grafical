@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { Wall } from "../../../src/objects/wall.ts";
+import type { Wall } from "../../../src/objects/regions/wall.ts";
 import { checkWalls } from "../../../src/operations/checks/walls.ts";
 import { e, n, twoRows } from "../../fixtures/build.ts";
 

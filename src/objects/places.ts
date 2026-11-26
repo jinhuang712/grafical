@@ -8,9 +8,9 @@
 // that a list handed out before stays as it was.
 
 import type { Diagram } from "./diagram.ts";
-import type { Layer, LayerOrder } from "./layer.ts";
-import type { DiagramNode } from "./node.ts";
-import { cellTexts } from "./text.ts";
+import type { DiagramNode } from "./nodes/node.ts";
+import type { Layer, LayerOrder } from "./regions/layer.ts";
+import { cellTexts } from "./texts/text.ts";
 
 /** Where a node is: its layer, or none for a node placed by steps (specs/decisions, "Steps from another node"). */
 export interface Found {

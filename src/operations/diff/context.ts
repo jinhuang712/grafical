@@ -1,11 +1,11 @@
 import type { Diagram } from "../../objects/diagram.ts";
-import type { Edge } from "../../objects/edge.ts";
-import type { Group } from "../../objects/group.ts";
-import type { Lane } from "../../objects/lane.ts";
-import { legendOf } from "../../objects/legend.ts";
-import type { DiagramNode } from "../../objects/node.ts";
+import type { Edge } from "../../objects/edges/edge.ts";
+import { legendOf } from "../../objects/legend/legend.ts";
+import type { DiagramNode } from "../../objects/nodes/node.ts";
 import { steppedNodes } from "../../objects/places.ts";
-import type { DiagramText } from "../../objects/text.ts";
+import type { Group } from "../../objects/regions/group.ts";
+import type { Lane } from "../../objects/regions/lane.ts";
+import type { DiagramText } from "../../objects/texts/text.ts";
 import type { Op } from "../ops.ts";
 import { entry } from "./legend.ts";
 import { nodesOf, type Placed } from "./node.ts";

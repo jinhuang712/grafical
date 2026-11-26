@@ -5,14 +5,20 @@
 // object sees: the sorts and attributes a file may hold, and the objects that must name something that exists.
 
 import type { OpError } from "../core/errors.ts";
-import { COLUMN_ATTRS, readColumns, writeColumns } from "./column.ts";
 import { DIAGRAM_ATTRS, type Diagram, readDiagramBlock, writeDiagramBlock } from "./diagram.ts";
-import { EDGE_ATTRS, readEdges, writeEdges } from "./edge.ts";
+import { EDGE_ATTRS, readEdges, writeEdges } from "./edges/edge.ts";
 import { type Block, bad, parseBlocks, type Read, reading, value } from "./file/read.ts";
-import { GROUP_ATTRS, readGroups, writeGroups } from "./group.ts";
-import { LABEL_ATTRS, readLabels, strayLabel, strayLook, writeLabels } from "./label.ts";
 import { labelsOf } from "./labels.ts";
-import { LANE_ATTRS, readLanes, writeLanes } from "./lane.ts";
+import { LEGEND_ATTRS, readLegend, writeLegend } from "./legend/legend.ts";
+import { readStyles, STYLE_ATTRS, writeStyles } from "./looks/style.ts";
+import { readTypes, TYPE_ATTRS, writeTypes } from "./looks/type.ts";
+import { fileMarks } from "./marks.ts";
+import { MARK_ATTRS, readMarks, strayMark, writeMarks } from "./nodes/mark.ts";
+import { NODE_ATTRS, readNode, readPlacedNodes, writeNodes } from "./nodes/node.ts";
+import { everyNode, membersIn } from "./places.ts";
+import { COLUMN_ATTRS, readColumns, writeColumns } from "./regions/column.ts";
+import { GROUP_ATTRS, readGroups, writeGroups } from "./regions/group.ts";
+import { LANE_ATTRS, readLanes, writeLanes } from "./regions/lane.ts";
 import {
   badOrder,
   LAYER_ATTRS,
@@ -21,17 +27,11 @@ import {
   readOrders,
   writeLayers,
   writeOrders,
-} from "./layer.ts";
-import { LEGEND_ATTRS, readLegend, writeLegend } from "./legend.ts";
-import { MARK_ATTRS, readMarks, strayMark, writeMarks } from "./mark.ts";
-import { fileMarks } from "./marks.ts";
-import { NODE_ATTRS, readNode, readPlacedNodes, writeNodes } from "./node.ts";
-import { NOTE_ATTRS, readNotes, writeNotes } from "./note.ts";
-import { everyNode, membersIn } from "./places.ts";
-import { readStyles, STYLE_ATTRS, writeStyles } from "./style.ts";
-import { readTexts, TEXT_ATTRS, writeTexts } from "./text.ts";
-import { readTypes, TYPE_ATTRS, writeTypes } from "./type.ts";
-import { readWalls, WALL_ATTRS, writeWalls } from "./wall.ts";
+} from "./regions/layer.ts";
+import { readWalls, WALL_ATTRS, writeWalls } from "./regions/wall.ts";
+import { LABEL_ATTRS, readLabels, strayLabel, strayLook, writeLabels } from "./texts/label.ts";
+import { NOTE_ATTRS, readNotes, writeNotes } from "./texts/note.ts";
+import { readTexts, TEXT_ATTRS, writeTexts } from "./texts/text.ts";
 
 /** The text of a .grafical file. */
 export function writeDiagram(d: Diagram): string {

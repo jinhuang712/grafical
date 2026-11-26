@@ -6,10 +6,10 @@ import {
 } from "../../src/objects/cells/checks.ts";
 import { placeSteps } from "../../src/objects/cells/place-steps.ts";
 import type { Diagram } from "../../src/objects/diagram.ts";
-import { type Edge, STEP_NUMBER_MAX } from "../../src/objects/edge.ts";
+import { type Edge, STEP_NUMBER_MAX } from "../../src/objects/edges/edge.ts";
 import { setLabel } from "../../src/objects/labels.ts";
 import { markAt } from "../../src/objects/marks.ts";
-import type { DiagramNode } from "../../src/objects/node.ts";
+import type { DiagramNode } from "../../src/objects/nodes/node.ts";
 import { orderByColumns } from "../../src/objects/order.ts";
 import { nodesIn, putStepped, steppedNodes, takeNode } from "../../src/objects/places.ts";
 import { laneRun } from "../../src/objects/runs.ts";

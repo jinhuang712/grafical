@@ -7,10 +7,10 @@
 import type { Facts } from "../../core/errors.ts";
 import type { Diagram } from "../diagram.ts";
 import { withLabel } from "../labels.ts";
-import type { Layer } from "../layer.ts";
-import type { DiagramNode } from "../node.ts";
-import { stepOf } from "../node.ts";
+import type { DiagramNode } from "../nodes/node.ts";
+import { stepOf } from "../nodes/node.ts";
 import { emptyLayer, nodesIn, steppedNodes, withLayers, withoutStepped } from "../places.ts";
+import type { Layer } from "../regions/layer.ts";
 import { buildGrid } from "./index.ts";
 
 /**

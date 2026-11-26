@@ -2,10 +2,11 @@
 
 import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
-import type { Edge } from "../../objects/edge.ts";
+import type { Edge } from "../../objects/edges/edge.ts";
 import { labelsOf } from "../../objects/labels.ts";
+import { builtInType } from "../../objects/looks/type.ts";
 import { takeMarks } from "../../objects/marks.ts";
-import type { DiagramNode } from "../../objects/node.ts";
+import type { DiagramNode } from "../../objects/nodes/node.ts";
 import {
   type Found,
   findNode,
@@ -14,7 +15,6 @@ import {
   steppedNodes,
   takeNode,
 } from "../../objects/places.ts";
-import { builtInType } from "../../objects/type.ts";
 import type { Paint } from "../../theme/paint.ts";
 import type { OpOf } from "../ops.ts";
 import { missingNodes, paintOf } from "./find.ts";

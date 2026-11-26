@@ -5,7 +5,7 @@
 
 import type { Diagram } from "../../objects/diagram.ts";
 import { passable } from "../../objects/members.ts";
-import type { Wall } from "../../objects/wall.ts";
+import type { Wall } from "../../objects/regions/wall.ts";
 import { LIKE_SORTS } from "../checks/likes.ts";
 
 /** After operations removed an object, its followers let go of it. Returns who let go. */

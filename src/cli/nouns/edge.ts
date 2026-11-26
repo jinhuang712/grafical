@@ -1,9 +1,9 @@
 // The edge noun: its flags, its help pages and its line in `show`.
 
 import type { Diagram } from "../../objects/diagram.ts";
-import { DEFAULT_EDGE_KIND, type Edge, STEP_NUMBER_MAX } from "../../objects/edge.ts";
-import type { Label } from "../../objects/label.ts";
+import { DEFAULT_EDGE_KIND, type Edge, STEP_NUMBER_MAX } from "../../objects/edges/edge.ts";
 import { labelsOf } from "../../objects/labels.ts";
+import type { Label } from "../../objects/texts/label.ts";
 import { IDS, like, type Noun, owned, STYLE, styled } from "./shared.ts";
 
 export const edge: Noun = {

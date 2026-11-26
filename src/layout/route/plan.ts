@@ -1,4 +1,4 @@
-import type { Edge } from "../../objects/edge.ts";
+import type { Edge } from "../../objects/edges/edge.ts";
 import { portInset } from "../../shapes/index.ts";
 import { lineOf } from "../../theme/paint.ts";
 import { ROUTE } from "../base/sizes.ts";

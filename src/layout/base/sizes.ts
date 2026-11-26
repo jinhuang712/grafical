@@ -6,7 +6,7 @@
 // The sizes follow the target picture: 136 x 56 nodes, 32 px between
 // neighbours, 24 px of group padding.
 
-import type { MarkShape, MarkSize } from "../../objects/mark.ts";
+import type { MarkShape, MarkSize } from "../../objects/nodes/mark.ts";
 
 /**
  * Marks on a node (specs/decisions, "Marks of any kind"). A corner mark is centred on its corner: half its height lies

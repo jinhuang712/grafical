@@ -3,39 +3,45 @@
 // and its rules over the whole diagram in operations/checks/stylesheet.ts.
 
 import { z } from "zod";
-import type { Column } from "./column.ts";
-import { buildColumn, columnSchema } from "./column.ts";
-import type { Edge } from "./edge.ts";
-import { buildEdge, edgeSchema } from "./edge.ts";
+import type { Edge } from "./edges/edge.ts";
+import { buildEdge, edgeSchema } from "./edges/edge.ts";
 import { attribute, type Held, table } from "./file/attribute.ts";
 import { text } from "./file/fields.ts";
 import { type Block, take } from "./file/read.ts";
 import { ownTable, STYLE_MARKS } from "./file/style-attributes.ts";
 import { one, resettable, TEXT } from "./file/words.ts";
 import { block, quote } from "./file/write.ts";
-import type { Group } from "./group.ts";
-import { buildGroup, groupSchema } from "./group.ts";
-import { buildLabel, type Label, type LabelledSort, labelSchemaOf, saysAnything } from "./label.ts";
-import type { Lane } from "./lane.ts";
-import { buildLane, laneSchema } from "./lane.ts";
-import type { Layer, LayerOrder } from "./layer.ts";
-import { buildLayer, layerOrderSchema, layerSchema } from "./layer.ts";
-import type { Legend } from "./legend.ts";
-import { buildLegend, LEGEND_PLACES, LEGEND_RUNS, legendSchema } from "./legend.ts";
-import { type SlotMark, slotMarkSchema } from "./mark.ts";
+import type { Legend } from "./legend/legend.ts";
+import { buildLegend, LEGEND_PLACES, LEGEND_RUNS, legendSchema } from "./legend/legend.ts";
+import type { Style } from "./looks/style.ts";
+import { buildStyle, styleSchema } from "./looks/style.ts";
+import type { TypeDef } from "./looks/type.ts";
+import { buildType, typeSchema } from "./looks/type.ts";
 import { marksInFileOrder } from "./marks.ts";
-import type { DiagramNode } from "./node.ts";
-import { anyNodeSchema, buildNode } from "./node.ts";
-import type { Note } from "./note.ts";
-import { buildNote, noteSchema } from "./note.ts";
-import type { Style } from "./style.ts";
-import { buildStyle, styleSchema } from "./style.ts";
-import type { DiagramText } from "./text.ts";
-import { buildText, textSchema } from "./text.ts";
-import type { TypeDef } from "./type.ts";
-import { buildType, typeSchema } from "./type.ts";
-import type { Wall } from "./wall.ts";
-import { buildWall, wallSchema } from "./wall.ts";
+import { type SlotMark, slotMarkSchema } from "./nodes/mark.ts";
+import type { DiagramNode } from "./nodes/node.ts";
+import { anyNodeSchema, buildNode } from "./nodes/node.ts";
+import type { Column } from "./regions/column.ts";
+import { buildColumn, columnSchema } from "./regions/column.ts";
+import type { Group } from "./regions/group.ts";
+import { buildGroup, groupSchema } from "./regions/group.ts";
+import type { Lane } from "./regions/lane.ts";
+import { buildLane, laneSchema } from "./regions/lane.ts";
+import type { Layer, LayerOrder } from "./regions/layer.ts";
+import { buildLayer, layerOrderSchema, layerSchema } from "./regions/layer.ts";
+import type { Wall } from "./regions/wall.ts";
+import { buildWall, wallSchema } from "./regions/wall.ts";
+import {
+  buildLabel,
+  type Label,
+  type LabelledSort,
+  labelSchemaOf,
+  saysAnything,
+} from "./texts/label.ts";
+import type { Note } from "./texts/note.ts";
+import { buildNote, noteSchema } from "./texts/note.ts";
+import type { DiagramText } from "./texts/text.ts";
+import { buildText, textSchema } from "./texts/text.ts";
 
 export const FORMAT_VERSION = 1;
 

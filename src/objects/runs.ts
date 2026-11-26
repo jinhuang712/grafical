@@ -3,10 +3,10 @@
 // diagram and not in the file of a lane or a wall.
 
 import type { Diagram } from "./diagram.ts";
-import type { LaneRun } from "./lane.ts";
 import { sideNodes } from "./members.ts";
 import { nodesIn } from "./places.ts";
-import type { Wall } from "./wall.ts";
+import type { LaneRun } from "./regions/lane.ts";
+import type { Wall } from "./regions/wall.ts";
 
 /** How the diagram's lanes run, or undefined while no layer or node names a lane. */
 export function laneRun(d: Diagram): LaneRun | undefined {

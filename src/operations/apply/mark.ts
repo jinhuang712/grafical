@@ -1,6 +1,7 @@
 import type { ErrorCode, Facts, OpError } from "../../core/errors.ts";
 import { closest } from "../../objects/file/suggest.ts";
 import { RESET } from "../../objects/file/words.ts";
+import { markAt, putMark, takeMark } from "../../objects/marks.ts";
 import {
   DEFAULT_MARK_SHAPE,
   DEFAULT_MARK_SIZE,
@@ -16,9 +17,8 @@ import {
   type MarkSlot,
   type MarkStyle,
   markColor,
-} from "../../objects/mark.ts";
-import { markAt, putMark, takeMark } from "../../objects/marks.ts";
-import type { DiagramNode } from "../../objects/node.ts";
+} from "../../objects/nodes/mark.ts";
+import type { DiagramNode } from "../../objects/nodes/node.ts";
 import { findNode } from "../../objects/places.ts";
 import type { ShapeDef } from "../../shapes/index.ts";
 import { shapeOf } from "../../theme/paint.ts";

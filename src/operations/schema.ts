@@ -11,8 +11,14 @@ import {
 } from "../objects/diagram.ts";
 import { parseGrafical } from "../objects/io.ts";
 import { badFileChoice, issuesToErrors } from "../objects/issues.ts";
+import {
+  builtInType,
+  misfits,
+  sortOfKind,
+  type TypeSort,
+  typeAttrsOf,
+} from "../objects/looks/type.ts";
 import { everyNode, nodesIn, steppedNodes } from "../objects/places.ts";
-import { builtInType, misfits, sortOfKind, type TypeSort, typeAttrsOf } from "../objects/type.ts";
 import { builtInTypes, typeKinds } from "../theme/paint.ts";
 import type { Themes } from "../theme/themes.ts";
 import { checkAligns } from "./checks/aligns.ts";

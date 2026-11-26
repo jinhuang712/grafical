@@ -3,16 +3,16 @@
 
 import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
-import type { Edge } from "../../objects/edge.ts";
-import { type Group, groupChain } from "../../objects/group.ts";
+import type { Edge } from "../../objects/edges/edge.ts";
 import { labelOf, setLabel, titleOf, wordsOf } from "../../objects/labels.ts";
-import type { Layer } from "../../objects/layer.ts";
-import type { MarkSlot } from "../../objects/mark.ts";
 import { marksOf, putMark } from "../../objects/marks.ts";
 import { groupNodes, inGroup } from "../../objects/members.ts";
-import type { DiagramNode } from "../../objects/node.ts";
+import type { MarkSlot } from "../../objects/nodes/mark.ts";
+import type { DiagramNode } from "../../objects/nodes/node.ts";
 import { orderByColumns, orderByLanes } from "../../objects/order.ts";
 import { nodesIn, orderNodes, putStepped, steppedNodes } from "../../objects/places.ts";
+import { type Group, groupChain } from "../../objects/regions/group.ts";
+import type { Layer } from "../../objects/regions/layer.ts";
 import { laneRun } from "../../objects/runs.ts";
 import type { OpOf } from "../ops.ts";
 import { unknownGroup } from "./find.ts";

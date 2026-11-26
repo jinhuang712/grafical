@@ -8,14 +8,14 @@ import {
   type EdgeStretch,
   hasLevel,
   type ViaSide,
-} from "../../objects/edge.ts";
+} from "../../objects/edges/edge.ts";
 import type { EdgeSide } from "../../objects/file/fields.ts";
 import { stylesheetsAllowed } from "../../objects/file/fields.ts";
 import { closest } from "../../objects/file/suggest.ts";
 import { numberOf, RESET } from "../../objects/file/words.ts";
 import { setLabel, takeLabel } from "../../objects/labels.ts";
+import { builtInType } from "../../objects/looks/type.ts";
 import { endIds, endKind, passable } from "../../objects/members.ts";
-import { builtInType } from "../../objects/type.ts";
 import { hasHead, isEdgeType, type Paint, stated } from "../../theme/paint.ts";
 import { weightLevels } from "../../theme/themes.ts";
 import type { OpOf } from "../ops.ts";

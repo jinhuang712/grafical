@@ -4,13 +4,13 @@
 import type { Diagram } from "../objects/diagram.ts";
 import { kebab } from "../objects/file/write.ts";
 import { ATTRS } from "../objects/io.ts";
-import { labelId } from "../objects/label.ts";
 import { labelOf } from "../objects/labels.ts";
-import type { Layer } from "../objects/layer.ts";
-import { markId } from "../objects/mark.ts";
 import { fileMarks } from "../objects/marks.ts";
-import { noteId } from "../objects/note.ts";
+import { markId } from "../objects/nodes/mark.ts";
 import { everyNode, orderIn } from "../objects/places.ts";
+import type { Layer } from "../objects/regions/layer.ts";
+import { labelId } from "../objects/texts/label.ts";
+import { noteId } from "../objects/texts/note.ts";
 import { showColumns } from "./nouns/column.ts";
 import { showDiagramHead } from "./nouns/diagram.ts";
 import { showEdges } from "./nouns/edge.ts";

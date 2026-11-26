@@ -1,6 +1,6 @@
 import type { Diagram } from "../../objects/diagram.ts";
 import { labelOf } from "../../objects/labels.ts";
-import type { Wall } from "../../objects/wall.ts";
+import type { Wall } from "../../objects/regions/wall.ts";
 import type { Ctx } from "./context.ts";
 import { keptStart, labelAligns } from "./shared.ts";
 

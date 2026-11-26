@@ -1,9 +1,9 @@
 // The node noun: its flags, its help pages and its line in `show`.
 
 import type { Diagram } from "../../objects/diagram.ts";
-import { MARK_SLOTS, markStyle, markText } from "../../objects/mark.ts";
 import { type Marks, marksByNode } from "../../objects/marks.ts";
-import { type DiagramNode, STEP_KEYS } from "../../objects/node.ts";
+import { MARK_SLOTS, markStyle, markText } from "../../objects/nodes/mark.ts";
+import { type DiagramNode, STEP_KEYS } from "../../objects/nodes/node.ts";
 import { steppedNodes } from "../../objects/places.ts";
 import { IDS, like, type Noun, owned, place, STEPS, STYLE, styled } from "./shared.ts";
 

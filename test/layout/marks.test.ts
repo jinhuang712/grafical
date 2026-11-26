@@ -7,7 +7,7 @@ import { defectBlock } from "../../src/cli/problems.ts";
 import { MARK, MARK_STEP } from "../../src/layout/base/sizes.ts";
 import { layout } from "../../src/layout/index.ts";
 import type { Diagram } from "../../src/objects/diagram.ts";
-import { type Mark, type MarkSlot, type SlotMark, slotMark } from "../../src/objects/mark.ts";
+import { type Mark, type MarkSlot, type SlotMark, slotMark } from "../../src/objects/nodes/mark.ts";
 import { kindsOf } from "../../src/pipeline/pipeline.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { labels, layered } from "../fixtures/build.ts";

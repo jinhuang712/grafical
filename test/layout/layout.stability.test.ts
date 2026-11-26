@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { afterAll, describe, expect, it } from "vitest";
 import { layout, layoutFramed } from "../../src/layout/index.ts";
 import type { Diagram } from "../../src/objects/diagram.ts";
-import type { Edge } from "../../src/objects/edge.ts";
+import type { Edge } from "../../src/objects/edges/edge.ts";
 import { nodesIn } from "../../src/objects/places.ts";
 import { createStubMeasurer } from "../../src/text/stub.ts";
 import { e, labels, layered, n } from "../fixtures/build.ts";

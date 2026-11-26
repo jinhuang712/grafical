@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { MARK_TEXT_MAX } from "../../../src/objects/mark.ts";
+import { MARK_TEXT_MAX } from "../../../src/objects/nodes/mark.ts";
 import { checkLegend, legendWeightProblem } from "../../../src/operations/checks/legend.ts";
 import { nodeTypes } from "../../../src/theme/paint.ts";
 import { PAINT } from "../../../src/theme/themes.ts";

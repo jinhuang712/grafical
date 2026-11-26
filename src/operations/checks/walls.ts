@@ -3,13 +3,13 @@
 
 import type { Facts, OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
-import type { Edge } from "../../objects/edge.ts";
+import type { Edge } from "../../objects/edges/edge.ts";
 import { closest } from "../../objects/file/suggest.ts";
-import { groupChain } from "../../objects/group.ts";
 import { endNodes, sideNodes } from "../../objects/members.ts";
 import { everyNode, nodesIn } from "../../objects/places.ts";
+import { groupChain } from "../../objects/regions/group.ts";
+import type { Wall } from "../../objects/regions/wall.ts";
 import { wallRun, wallSplit } from "../../objects/runs.ts";
-import type { Wall } from "../../objects/wall.ts";
 
 /** Whether an edge runs from one side of a wall to the other. */
 function joinsSides(d: Diagram, e: Edge, a: readonly string[], b: readonly string[]): boolean {

@@ -1,6 +1,6 @@
 import { RESET } from "../../objects/file/words.ts";
 import { labelOf } from "../../objects/labels.ts";
-import type { Layer } from "../../objects/layer.ts";
+import type { Layer } from "../../objects/regions/layer.ts";
 import type { Ctx } from "./context.ts";
 import type { Members } from "./members.ts";
 import { lcs, ownFlags, styleFlag } from "./shared.ts";

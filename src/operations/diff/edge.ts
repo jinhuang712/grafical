@@ -1,7 +1,7 @@
-import type { Edge } from "../../objects/edge.ts";
+import type { Edge } from "../../objects/edges/edge.ts";
 import { RESET } from "../../objects/file/words.ts";
-import type { Label } from "../../objects/label.ts";
 import { labelsOf } from "../../objects/labels.ts";
+import type { Label } from "../../objects/texts/label.ts";
 import type { Op } from "../ops.ts";
 import type { Ctx } from "./context.ts";
 import { labelAligns, onOff, ownFlags, str } from "./shared.ts";

@@ -3,13 +3,13 @@
 // The shapes are src/shapes/, and which built-in types of node, edge and group there are is the theme's.
 
 import { z } from "zod";
-import { SHAPES, type Shape } from "../shapes/index.ts";
-import { attribute, type Held, table } from "./file/attribute.ts";
-import { nodeId } from "./file/fields.ts";
-import { type Read, take } from "./file/read.ts";
-import { DASH, LOOK_TABLE, SIZE_MAX } from "./file/style-attributes.ts";
-import { ID, many } from "./file/words.ts";
-import { block, quote, ref } from "./file/write.ts";
+import { SHAPES, type Shape } from "../../shapes/index.ts";
+import { attribute, type Held, table } from "../file/attribute.ts";
+import { nodeId } from "../file/fields.ts";
+import { type Read, take } from "../file/read.ts";
+import { DASH, LOOK_TABLE, SIZE_MAX } from "../file/style-attributes.ts";
+import { ID, many } from "../file/words.ts";
+import { block, quote, ref } from "../file/write.ts";
 
 export type { Shape };
 

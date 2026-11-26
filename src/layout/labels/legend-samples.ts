@@ -3,7 +3,7 @@
 
 import type { Diagram } from "../../objects/diagram.ts";
 import type { Look } from "../../objects/file/style-attributes.ts";
-import type { Mark } from "../../objects/mark.ts";
+import type { Mark } from "../../objects/nodes/mark.ts";
 import { markedLook } from "../../theme/look.ts";
 import {
   defaultEdgePaint,

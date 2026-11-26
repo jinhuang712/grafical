@@ -3,15 +3,15 @@
 import type { z } from "zod";
 import type { Facts, OpError } from "../core/errors.ts";
 import { ownerSort } from "./diagram.ts";
-import { STEP_NUMBER_MAX, WEIGHT_MAX, WEIGHT_MIN } from "./edge.ts";
+import { STEP_NUMBER_MAX, WEIGHT_MAX, WEIGHT_MIN } from "./edges/edge.ts";
 import { ID_NODE, ID_SUFFIX, STEP_NUMBER, WEIGHT } from "./file/fields.ts";
 import { closest, editDistance } from "./file/suggest.ts";
 import { kebab } from "./file/write.ts";
 import { ATTRS } from "./io.ts";
-import { type LabelledSort, labelAttrsOf, labelId } from "./label.ts";
-import { orderId } from "./layer.ts";
-import { BAD_MARK, MARK_TEXT_MAX, markId } from "./mark.ts";
-import { noteId } from "./note.ts";
+import { BAD_MARK, MARK_TEXT_MAX, markId } from "./nodes/mark.ts";
+import { orderId } from "./regions/layer.ts";
+import { type LabelledSort, labelAttrsOf, labelId } from "./texts/label.ts";
+import { noteId } from "./texts/note.ts";
 
 /** The characters an id may hold. */
 const ID_CHARS = ["a-z", "0-9", ".", "_", "-"];

@@ -4,7 +4,7 @@ import { closest } from "../../objects/file/suggest.ts";
 import { RESET } from "../../objects/file/words.ts";
 import { setLabel, takeLabel } from "../../objects/labels.ts";
 import { groupNodes } from "../../objects/members.ts";
-import type { DiagramNode } from "../../objects/node.ts";
+import type { DiagramNode } from "../../objects/nodes/node.ts";
 import { findNode, nodesIn } from "../../objects/places.ts";
 import type { OpOf } from "../ops.ts";
 import { nodeIds } from "./find.ts";

@@ -1,12 +1,12 @@
 // Shorthand for writing fixture diagrams. Fixtures use fictional systems only.
 
 import type { Diagram } from "../../src/objects/diagram.ts";
-import type { Edge, EdgeKind } from "../../src/objects/edge.ts";
-import type { Label } from "../../src/objects/label.ts";
+import type { Edge, EdgeKind } from "../../src/objects/edges/edge.ts";
 import { withLabel } from "../../src/objects/labels.ts";
-import type { Layer } from "../../src/objects/layer.ts";
-import type { DiagramNode, NodeKind } from "../../src/objects/node.ts";
+import type { DiagramNode, NodeKind } from "../../src/objects/nodes/node.ts";
 import { nodesIn } from "../../src/objects/places.ts";
+import type { Layer } from "../../src/objects/regions/layer.ts";
+import type { Label } from "../../src/objects/texts/label.ts";
 import type { SizeStep } from "../../src/shapes/sizes.ts";
 
 /** An edge with the id `<from>-<to>`, as the fixtures name their edges. */

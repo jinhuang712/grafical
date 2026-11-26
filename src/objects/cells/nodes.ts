@@ -1,5 +1,5 @@
 import type { Diagram } from "../diagram.ts";
-import type { DiagramNode } from "../node.ts";
+import type { DiagramNode } from "../nodes/node.ts";
 import { nodesIn } from "../places.ts";
 
 /** The nodes left and right of a wall that runs beside layers. */

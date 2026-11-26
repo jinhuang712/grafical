@@ -1,6 +1,6 @@
 import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
-import { hasLevel, WEIGHT_MAX, WEIGHT_MIN, weightValue } from "../../objects/edge.ts";
+import { hasLevel, WEIGHT_MAX, WEIGHT_MIN, weightValue } from "../../objects/edges/edge.ts";
 import { closest } from "../../objects/file/suggest.ts";
 import { numberOf } from "../../objects/file/words.ts";
 import {
@@ -12,9 +12,9 @@ import {
   withList,
   withWords,
   wordsOf,
-} from "../../objects/legend.ts";
-import { MARK_TEXT_MAX, markNameTooLong } from "../../objects/mark.ts";
-import { typeNames } from "../../objects/type.ts";
+} from "../../objects/legend/legend.ts";
+import { typeNames } from "../../objects/looks/type.ts";
+import { MARK_TEXT_MAX, markNameTooLong } from "../../objects/nodes/mark.ts";
 import { builtInTypes } from "../../theme/paint.ts";
 import { weightLevels } from "../../theme/themes.ts";
 import { legendWeightProblem } from "../checks/legend.ts";

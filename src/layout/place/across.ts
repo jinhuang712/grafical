@@ -10,10 +10,10 @@
 import type { AlignmentProblem } from "../../objects/cells/align.ts";
 import { buildGrid, type Grid, type GroupProblem } from "../../objects/cells/index.ts";
 import type { Diagram } from "../../objects/diagram.ts";
-import type { GroupTitle } from "../../objects/label.ts";
 import { labelOf, labelsOf, titleOf as titleIn } from "../../objects/labels.ts";
-import type { DiagramNode } from "../../objects/node.ts";
+import type { DiagramNode } from "../../objects/nodes/node.ts";
 import { nodesIn } from "../../objects/places.ts";
+import type { GroupTitle } from "../../objects/texts/label.ts";
 import { BOX } from "../../shapes/index.ts";
 import { GROUP } from "../base/sizes.ts";
 import { ceilTo, GRID } from "../base/snap.ts";

@@ -3,7 +3,7 @@
 // what caused each change the command did not name.
 
 import type { Diagram } from "../objects/diagram.ts";
-import { entryId, LEGEND_SORTS, wordsOf } from "../objects/legend.ts";
+import { entryId, LEGEND_SORTS, wordsOf } from "../objects/legend/legend.ts";
 import { membersIn, nodesIn, steppedNodes } from "../objects/places.ts";
 import { diffDiagrams } from "../operations/diff/index.ts";
 import type { Op } from "../operations/ops.ts";

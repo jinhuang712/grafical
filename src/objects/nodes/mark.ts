@@ -3,12 +3,12 @@
 // them. Its operations run in operations/apply/mark.ts and its difference in operations/diff/mark.ts.
 
 import { z } from "zod";
-import type { OpError } from "../core/errors.ts";
-import { attribute, type Held, table } from "./file/attribute.ts";
-import { text } from "./file/fields.ts";
-import { type Read, take, value } from "./file/read.ts";
-import { many, resettable, TEXT, words } from "./file/words.ts";
-import { type Attr, block, opt, quote, ref } from "./file/write.ts";
+import type { OpError } from "../../core/errors.ts";
+import { attribute, type Held, table } from "../file/attribute.ts";
+import { text } from "../file/fields.ts";
+import { type Read, take, value } from "../file/read.ts";
+import { many, resettable, TEXT, words } from "../file/words.ts";
+import { type Attr, block, opt, quote, ref } from "../file/write.ts";
 
 /**
  * Where a mark sits on a node (specs/decisions, "Marks of any kind"): over one of its four corners, or in a column

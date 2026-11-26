@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { orderMembers } from "../../../src/objects/places.ts";
-import type { DiagramText } from "../../../src/objects/text.ts";
+import type { DiagramText } from "../../../src/objects/texts/text.ts";
 import { checkTexts } from "../../../src/operations/checks/texts.ts";
 import { e, n, twoRows } from "../../fixtures/build.ts";
 

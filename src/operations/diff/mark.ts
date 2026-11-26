@@ -1,6 +1,6 @@
 import { RESET } from "../../objects/file/words.ts";
-import { MARK_SLOTS, type Mark } from "../../objects/mark.ts";
 import type { Marks } from "../../objects/marks.ts";
+import { MARK_SLOTS, type Mark } from "../../objects/nodes/mark.ts";
 import type { Op } from "../ops.ts";
 
 /** The command that puts a mark in a slot, with a reset for each style the mark there before had and this one lacks. */

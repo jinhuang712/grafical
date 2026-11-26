@@ -15,7 +15,7 @@ import {
   type Label,
   type LabelledSort,
   saysAnything,
-} from "./label.ts";
+} from "./texts/label.ts";
 
 /**
  * A change of a label: each word it names is set, or taken off when it names it as undefined, and each word it does

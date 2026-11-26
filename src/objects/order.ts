@@ -3,14 +3,14 @@
 // needs the layers together with the texts, the lanes or the columns, so it lies with the whole diagram and not in
 // the file of one sort. How an order is written to the file lies in layer.ts.
 
-import { columnRanks } from "./column.ts";
 import type { Diagram } from "./diagram.ts";
 import { labelsInFileOrder } from "./labels.ts";
 import { marksInFileOrder } from "./marks.ts";
-import type { DiagramNode } from "./node.ts";
+import type { DiagramNode } from "./nodes/node.ts";
 import { inFileOrder, nodesIn, orderIn, orderMembers, orderNodes } from "./places.ts";
+import { columnRanks } from "./regions/column.ts";
 import { laneRanks, laneRun } from "./runs.ts";
-import { cellTexts } from "./text.ts";
+import { cellTexts } from "./texts/text.ts";
 
 /**
  * Keeps each layer's order whole: it lists exactly the layer's nodes and the texts that sit in it, its nodes in their

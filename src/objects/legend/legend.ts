@@ -3,11 +3,11 @@
 // and its rules over the whole diagram in operations/checks/legend.ts.
 
 import { z } from "zod";
-import type { OpError } from "../core/errors.ts";
-import { nodeId, text } from "./file/fields.ts";
-import { bad, type Read } from "./file/read.ts";
-import { many, TEXT } from "./file/words.ts";
-import { type Attr, block, quote, ref } from "./file/write.ts";
+import type { OpError } from "../../core/errors.ts";
+import { nodeId, text } from "../file/fields.ts";
+import { bad, type Read } from "../file/read.ts";
+import { many, TEXT } from "../file/words.ts";
+import { type Attr, block, quote, ref } from "../file/write.ts";
 
 /** One legend entry: what it names and the agent's words. */
 export interface LegendWords {
