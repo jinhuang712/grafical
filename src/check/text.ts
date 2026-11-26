@@ -33,13 +33,13 @@ function lineCount(t: PlacedText): number {
 function overflowOf(
   n: Scene["nodes"][number],
   t: PlacedText & { role?: string },
-  fact: { label: string; sublabel?: string } | undefined,
+  fact: { text: string; sublabel?: string } | undefined,
 ): Found | undefined {
   const isSub = t.role === "node-sublabel";
   const max = isSub ? MAX_SUBLABEL_LINES : MAX_LABEL_LINES;
   const lines = lineCount(t);
   const field = isSub ? "sublabel" : "label";
-  const found = (isSub ? fact?.sublabel : fact?.label) ?? "";
+  const found = (isSub ? fact?.sublabel : fact?.text) ?? "";
   if (lines > max)
     return { code: "overflow", elements: [n.id], field, found, facts: { lines, max } };
   if (!SHAPES[n.shape].textInside(n.rect, t.bbox))
@@ -49,7 +49,7 @@ function overflowOf(
 
 /** Each node's label or sublabel that runs over its lines or out of the node's shape. */
 export function checkOverflow(diagram: Diagram, scene: Scene, out: Found[]): void {
-  const texts = new Map<string, { label: string; sublabel?: string }>();
+  const texts = new Map<string, { text: string; sublabel?: string }>();
   for (const layer of diagram.layers) for (const n of nodesIn(diagram, layer)) texts.set(n.id, n);
   for (const n of scene.nodes) {
     for (const t of n.texts) {
@@ -105,7 +105,7 @@ function layerTexts(diagram: Diagram, labels: ReadonlyMap<string, Label>): State
     const text = labels.get(layer.id)?.text;
     if (!addedLayer(layer.id)) out.push({ id: layer.id, field: "label", text });
     for (const n of nodesIn(diagram, layer)) {
-      out.push({ id: n.id, field: "label", text: n.label, wraps: true });
+      out.push({ id: n.id, field: "label", text: n.text, wraps: true });
       out.push({ id: n.id, field: "sublabel", text: n.sublabel, wraps: true });
       for (const slot of MARK_SLOTS) {
         const mark = marks.get(n.id)?.[slot];

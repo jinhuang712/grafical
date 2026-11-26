@@ -103,9 +103,9 @@ labels:
   - {on: b, text: Back}
   - {on: l, text: Lane${labelAt === undefined ? "" : `, at: ${labelAt}`}}
 nodes:
-  - {id: x, label: X, layer: a}
-  - {id: y, label: Y, layer: a}
-  - {id: z, label: Z, layer: b}
+  - {id: x, text: X, layer: a}
+  - {id: y, text: Y, layer: a}
+  - {id: z, text: Z, layer: b}
 edges:
   - {id: x-z, from: x, to: z}
 `) as Diagram;

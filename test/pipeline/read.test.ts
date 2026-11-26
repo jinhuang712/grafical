@@ -19,7 +19,7 @@ function overflowing(): Diagram {
   d.sizing = "fixed";
   const node = row(d, 0)[0];
   if (node === undefined) throw new Error("the tiny diagram has no node");
-  node.label = "a label far too long for a node of a fixed size to hold on its lines ".repeat(4);
+  node.text = "a label far too long for a node of a fixed size to hold on its lines ".repeat(4);
   return d;
 }
 

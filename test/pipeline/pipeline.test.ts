@@ -7,8 +7,8 @@ const tiny: Diagram = {
   grafical: 1,
   title: "Tiny",
   ...layered([
-    { id: "top", nodes: [{ id: "a", label: "A", kind: "service", size: "m" }] },
-    { id: "bottom", nodes: [{ id: "b", label: "B", kind: "store", size: "m" }] },
+    { id: "top", nodes: [{ id: "a", text: "A", kind: "service", size: "m" }] },
+    { id: "bottom", nodes: [{ id: "b", text: "B", kind: "store", size: "m" }] },
   ]),
   labels: labels({ top: "Top", bottom: "Bottom" }),
   edges: [{ id: "a-b", from: "a", to: "b", kind: "call" }],

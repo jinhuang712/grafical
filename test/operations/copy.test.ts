@@ -81,7 +81,7 @@ describe("group copy", () => {
     expect(labelOf(d, "subnet-b")).toEqual({ on: "subnet-b", text: "Subnet" });
     expect(node(d, "web-b")).toEqual({
       id: "web-b",
-      label: "Web",
+      text: "Web",
       kind: "service",
       layer: "row-app",
       group: "zone-b",

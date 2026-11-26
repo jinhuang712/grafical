@@ -132,7 +132,7 @@ export function nodesPlace(cx: Ctx): void {
         ops.push({
           op: "node.set",
           ids: [n.id],
-          label: n.label,
+          label: n.text,
           layer: l.id,
           ...place,
           ...madeFlags(n),
@@ -170,7 +170,7 @@ function spread(
 /** The command that makes a node placed by steps from `from`, or moves one that exists there. */
 function stepped(n: DiagramNode, from: string, how: "made" | "moved"): Op {
   if (how === "moved") return { op: "node.move", ids: [n.id], from, ...stepFlags(n) };
-  return { op: "node.set", ids: [n.id], label: n.label, from, ...stepFlags(n), ...madeFlags(n) };
+  return { op: "node.set", ids: [n.id], label: n.text, from, ...stepFlags(n), ...madeFlags(n) };
 }
 
 /**
@@ -215,7 +215,7 @@ export function nodesStep(cx: Ctx): void {
 
 /** The commands for what changed of a kept node's own words, type and size. */
 function nodeChanged(ops: Op[], id: string, n: DiagramNode, was: DiagramNode): void {
-  if (n.label !== was.label) ops.push({ op: "node.set", ids: [id], label: n.label });
+  if (n.text !== was.text) ops.push({ op: "node.set", ids: [id], label: n.text });
   if (n.sublabel !== was.sublabel)
     ops.push({ op: "node.set", ids: [id], sublabel: str(n.sublabel) });
   if (n.kind !== was.kind || n.type !== was.type)

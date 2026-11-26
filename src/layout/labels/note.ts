@@ -59,7 +59,7 @@ const keyedWidth = (w: number) => w - 2 * NOTE.badge - NOTE.keyGap;
 /** The name of a node, a group, a layer or a lane in a footnote: its label, or its id where it has none. */
 function nameOf(d: Diagram, id: string): string {
   const labels = [
-    d.layers.flatMap((l) => nodesIn(d, l)).find((n) => n.id === id)?.label,
+    d.layers.flatMap((l) => nodesIn(d, l)).find((n) => n.id === id)?.text,
     ...(d.groups ?? []).filter((g) => g.id === id).map((g) => labelOf(d, g.id)?.text),
     ...d.layers.filter((l) => l.id === id).map((l) => labelOf(d, l.id)?.text),
     ...(d.lanes ?? []).filter((x) => x.id === id).map((x) => labelOf(d, x.id)?.text),

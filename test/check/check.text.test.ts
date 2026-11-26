@@ -36,7 +36,7 @@ describe("missing-glyph", () => {
     setLabel(d, layer.id, { text: "☃" });
     const a = nodesIn(d, layer)[0];
     if (!a) throw new Error("no node");
-    a.label = "☃ a";
+    a.text = "☃ a";
     a.sublabel = "☃";
     const e = d.edges[0];
     if (!e) throw new Error("no edge");

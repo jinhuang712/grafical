@@ -69,7 +69,7 @@ export function checkAlign(
 function newNode(s: State, n: NewNode): DiagramNode {
   const node: DiagramNode = {
     id: n.id,
-    label: n.label,
+    text: n.label,
     kind: nodeKindOf(paintOf(s), n.type) ?? DEFAULT_NODE_KIND,
   };
   if (n.size !== undefined) node.size = n.size;

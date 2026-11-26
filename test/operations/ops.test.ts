@@ -154,7 +154,7 @@ describe("node --set", () => {
     ]);
     expect(row(r.diagram, 1).find((n) => n.id === "n")).toEqual({
       id: "n",
-      label: "N",
+      text: "N",
       kind: "queue",
       layer: "bottom",
       size: "l",
@@ -210,7 +210,7 @@ describe("node --set", () => {
 describe("node --set, --move and --remove", () => {
   it("renames the label and keeps the id", () => {
     const r = ok(base, [{ op: "node.set", ids: ["a"], label: "Alpha" }]);
-    expect(row(r.diagram, 0)[0]).toMatchObject({ id: "a", label: "Alpha" });
+    expect(row(r.diagram, 0)[0]).toMatchObject({ id: "a", text: "Alpha" });
     expect(r.changed).toEqual(["a"]);
     // A new id makes a node, which needs a layer.
     expect(fail(base, [{ op: "node.set", ids: ["q"], label: "Q" }])[0]).toMatchObject({

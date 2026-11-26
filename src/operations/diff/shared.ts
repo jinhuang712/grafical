@@ -89,14 +89,14 @@ export const said = (noun: Noun, id: string, flags: Record<string, string>) =>
 /** An object as a record of its fields, to read them by name. */
 export const fields = (x: object) => x as Record<string, unknown>;
 /** Says how a node's text lines up, for each node whose own differs: a node's text is its own and no label. */
-export const aligns = <T extends { id: string; labelAlign?: LabelAlign }>(
+export const aligns = <T extends { id: string; textAlign?: LabelAlign }>(
   ops: Op[],
   was: T[],
   now: T[],
 ) => {
   for (const x of now) {
-    if (was.find((y) => y.id === x.id)?.labelAlign === x.labelAlign) continue;
-    ops.push({ op: "label.set", ids: [x.id], align: x.labelAlign ?? "center" });
+    if (was.find((y) => y.id === x.id)?.textAlign === x.textAlign) continue;
+    ops.push({ op: "label.set", ids: [x.id], align: x.textAlign ?? "center" });
   }
 };
 /**

@@ -165,8 +165,8 @@ nodes:
   - ${node("orders", "service", "services")}
   - ${node("billing", "service", "services")}
   - ${node("shipping", "service", "services")}
-  - {id: orders-db, label: orders-db, kind: store, align: orders, layer: stores}
-  - {id: shipping-db, label: shipping-db, kind: store, align: shipping, layer: stores}
+  - {id: orders-db, text: orders-db, kind: store, align: orders, layer: stores}
+  - {id: shipping-db, text: shipping-db, kind: store, align: shipping, layer: stores}
 edges:
   - {id: billing-bundle, from: billing, to: bundle}
   - {id: orders-orders-db, from: orders, to: orders-db, pass: true}

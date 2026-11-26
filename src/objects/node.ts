@@ -16,9 +16,9 @@ export type NodeKind = string;
 
 export interface DiagramNode extends Held<typeof NODE_FIELDS> {
   id: string;
-  label: string;
+  text: string;
   /** Absent: centred. */
-  labelAlign?: LabelAlign;
+  textAlign?: LabelAlign;
   kind: NodeKind;
   /** The layer it lies in. Absent: it is placed by steps from the node `from` names (specs/decisions, "Steps from another node"). */
   layer?: string;
@@ -73,10 +73,10 @@ const NODE_ATTRIBUTES = table(NODE_FIELDS);
 
 export const nodeSchema = z.strictObject({
   id: nodeId,
-  label: text,
+  text,
   kind: z.string().default(DEFAULT_NODE_KIND),
   sublabel: text.optional(),
-  labelAlign: z.enum(LABEL_ALIGNS).optional(),
+  textAlign: z.enum(LABEL_ALIGNS).optional(),
   group: nodeId.optional(),
   type: nodeId.optional(),
   ...NODE_ATTRIBUTES.schema,
@@ -111,10 +111,10 @@ export const anyNodeSchema = z.unknown().transform((v, ctx) => {
 
 /** A node of a parsed file, as the model holds it: one in a layer or one placed by steps. */
 export function buildNode(n: z.output<typeof anyNodeSchema>): DiagramNode {
-  const node: DiagramNode = { id: n.id, label: n.label, kind: n.kind };
+  const node: DiagramNode = { id: n.id, text: n.text, kind: n.kind };
   if ("layer" in n) node.layer = n.layer;
   if (n.sublabel !== undefined) node.sublabel = n.sublabel;
-  if (n.labelAlign !== undefined) node.labelAlign = n.labelAlign;
+  if (n.textAlign !== undefined) node.textAlign = n.textAlign;
   if (n.group !== undefined) node.group = n.group;
   if (n.type !== undefined) node.type = n.type;
   NODE_ATTRIBUTES.copy(n, node);
@@ -171,9 +171,9 @@ export function writeNodes(nodes: readonly DiagramNode[]): string[] {
   return nodes.map((n) =>
     block("node", n.id, [
       ["type", ref(n.type ?? n.kind)],
-      ["text", quote(n.label)],
+      ["text", quote(n.text)],
       ["sublabel", opt(n.sublabel, quote)],
-      ["text-align", n.labelAlign],
+      ["text-align", n.textAlign],
       ["layer", opt(n.layer)],
       ["group", opt(n.group)],
       ["from", opt(n.from)],
@@ -189,9 +189,9 @@ export function readNode(r: Read, b: Block): Record<string, unknown> {
   take(
     b,
     {
-      text: "label",
+      text: "text",
       sublabel: "sublabel",
-      "text-align": "labelAlign",
+      "text-align": "textAlign",
       layer: "layer",
       group: "group",
       from: "from",

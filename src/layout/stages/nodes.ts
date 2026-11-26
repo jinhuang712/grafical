@@ -32,7 +32,7 @@ function nodeTexts(c: Regioned, n: PlacedNode, at: { rect: Rect; shape: ShapeDef
   const top = shape.textTop(rect, block);
   // A left mark takes a column, so the text centres in what is left.
   const cx = rect.x + rect.w / 2 + inset / 2;
-  const x = alignedIn(n.node.labelAlign, cx - room / 2, room);
+  const x = alignedIn(n.node.textAlign, cx - room / 2, room);
   const texts = [placeLines("node-label", lines, { ...x, top }, m, T)];
   if (sub.length > 0) {
     texts.push(placeLines("node-sublabel", sub, { ...x, top: top + lines.length * nodeLh }, m, T));

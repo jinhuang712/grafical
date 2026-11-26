@@ -26,7 +26,7 @@ export function n(
   size: SizeStep,
   extra: { sublabel?: string; style?: string[]; align?: string; group?: string } = {},
 ): DiagramNode {
-  const node: DiagramNode = { id, label, kind, size };
+  const node: DiagramNode = { id, text: label, kind, size };
   if (extra.sublabel !== undefined) node.sublabel = extra.sublabel;
   if (extra.style !== undefined) node.style = extra.style;
   if (extra.align !== undefined) node.align = extra.align;

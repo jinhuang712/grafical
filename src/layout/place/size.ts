@@ -92,14 +92,14 @@ const FIT_SLACK = 1e-6;
 
 /** A node's label and sublabel, wrapped to the room its shape gives its text (specs/decisions, "Every layered diagram type"). */
 export function nodeLines(
-  node: Pick<DiagramNode, "label" | "sublabel">,
+  node: Pick<DiagramNode, "text" | "sublabel">,
   at: { box: { w: number; h: number }; shape: ShapeDef },
   m: Measurer,
   T: TypeRamp,
   /** Width the text gives up on the left, for a left mark (specs/decisions, "Marks of any kind"). */
   inset = 0,
 ): { label: Line[]; sub: Line[]; room: number } {
-  const { label, sublabel } = node;
+  const { text: label, sublabel } = node;
   const { shape } = at;
   const { w, h } = at.box;
   const wrap = (room: number) => ({
@@ -172,7 +172,7 @@ function autoSize(
   if (
     hit !== undefined &&
     hit.ramp === T &&
-    hit.label === node.label &&
+    hit.label === node.text &&
     hit.sublabel === node.sublabel &&
     hit.inset === leftInset(left, m, shape)
   ) {
@@ -180,7 +180,7 @@ function autoSize(
   }
   const step: SizeStep = fits(node, "m", m, look) ? "m" : "l";
   byNode.set(node, {
-    label: node.label,
+    label: node.text,
     sublabel: node.sublabel,
     inset: leftInset(left, m, shape),
     step,

@@ -73,7 +73,7 @@ function mergeErrors(d: Diagram, op: OpOf<"node.merge">, i: number): OpError[] {
 function mergedNode(first: Found, op: OpOf<"node.merge">, P: Paint): DiagramNode {
   const node: DiagramNode = {
     id: op.id,
-    label: op.label,
+    text: op.label,
     kind: nodeKindOf(P, op.type) ?? first.node.kind,
   };
   if (op.sublabel !== undefined) node.sublabel = op.sublabel;

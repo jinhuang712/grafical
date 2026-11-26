@@ -176,7 +176,7 @@ describe('stability (specs/decisions, "Layout computed again on every change")',
 
     it(`${name}: rename each node, which moves nothing`, () => {
       for (const { node } of nodes) {
-        const op = renameNode(d, node.id, `${node.label} v2`);
+        const op = renameNode(d, node.id, `${node.text} v2`);
         const before = layout(d, m);
         const after = layout(op.diagram, m);
         expect(check(d, op)).toEqual([]);

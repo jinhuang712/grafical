@@ -53,7 +53,7 @@ export function diagramOf(scene: Scene): Diagram {
     ...layered([
       {
         id: "l",
-        nodes: scene.nodes.map((n) => ({ id: n.id, label: n.id, kind: "service", size: "m" })),
+        nodes: scene.nodes.map((n) => ({ id: n.id, text: n.id, kind: "service", size: "m" })),
       },
     ]),
     labels: labels({ l: "L" }),

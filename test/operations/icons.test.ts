@@ -16,8 +16,8 @@ const base: Diagram = {
     {
       id: "l",
       nodes: [
-        { id: "x", label: "X", kind: "service" },
-        { id: "q", label: "Q", kind: "decision" },
+        { id: "x", text: "X", kind: "service" },
+        { id: "q", text: "Q", kind: "decision" },
       ],
     },
   ]),

@@ -77,11 +77,9 @@ const SORT_OF: Record<string, string> = {
 
 /** An attribute as its block names it, where the model names it otherwise. */
 const FILE_ATTRS: Record<string, string> = { kind: "type", sha256: "hash", grafical: "format" };
-const NODE_ATTRS: Record<string, string> = { label: "text", labelAlign: "text-align" };
 
 /** A field of an object of the sort `sort` as its block names it. */
-const attrOf = (sort: string, field: string): string =>
-  (sort === "node" ? NODE_ATTRS[field] : undefined) ?? FILE_ATTRS[field] ?? kebab(field);
+const attrOf = (field: string): string => FILE_ATTRS[field] ?? kebab(field);
 
 /** The words an ID is made from, in the objects that take none of their own: an order's, a label's, a mark's and a note's. */
 interface Made {
@@ -121,14 +119,14 @@ export function fileField(raw: unknown, path: readonly PropertyKey[]): string {
   const id = idOf(raw, list, k);
   const named = id === undefined ? sort : `${sort} ${id}`;
   if (typeof field !== "string" || field === "id") return named;
-  return elsewhere({ sort, id, field }, rest) ?? `${named}.${attrOf(sort, field)}`;
+  return elsewhere({ sort, id, field }, rest) ?? `${named}.${attrOf(field)}`;
 }
 
 /** An attribute of the diagram's own block, or of its legend's, which have no ID. */
 function diagramField(key: string, sub: PropertyKey | undefined): string {
   if (key === "legend") return typeof sub === "string" ? `legend.${kebab(sub)}` : "legend";
   if (key === "titleAt") return `diagram.title-${sub === "side" ? "side" : "at"}`;
-  return `diagram.${attrOf("diagram", key)}`;
+  return `diagram.${attrOf(key)}`;
 }
 
 /** The name of a field that lies deeper than the object's own attribute, a label's look, or nothing. */
@@ -138,8 +136,8 @@ function elsewhere(
 ): string | undefined {
   const { sort, id, field } = at;
   const [sub] = rest;
-  const leaf = (key: unknown, of: string) => (typeof key === "string" ? `.${attrOf(of, key)}` : "");
-  return sort === "label" && field === "look" ? `label ${id}${leaf(sub, "label")}` : undefined;
+  const leaf = (key: unknown) => (typeof key === "string" ? `.${attrOf(key)}` : "");
+  return sort === "label" && field === "look" ? `label ${id}${leaf(sub)}` : undefined;
 }
 
 function expectedType(issue: z.core.$ZodIssue): string | undefined {
@@ -501,7 +499,7 @@ function fileKeys(path: readonly PropertyKey[]): string[] | undefined {
   const last = path[path.length - 1];
   const parent = path[path.length - 2];
   if (parent === "nodes") {
-    return ["id", "label", "kind", "sublabel", "size", "align", "group", "marks"];
+    return ["id", "text", "kind", "sublabel", "size", "align", "group", "marks"];
   }
   if (last !== undefined && typeof last !== "number") return undefined;
   return typeof parent === "string" && Object.hasOwn(FILE_KEYS, parent)

@@ -90,9 +90,9 @@ function alignLabel(d: Diagram, id: string, align: LabelAlign | undefined): bool
 /** Lines up the lines of the node `id`'s text, or says there is no such node with words. */
 function alignNode(d: Diagram, id: string, align: LabelAlign | undefined): boolean {
   const node = findNode(d, id)?.node;
-  if (node === undefined || node.label === "") return false;
-  if (align === undefined) delete node.labelAlign;
-  else node.labelAlign = align;
+  if (node === undefined || node.text === "") return false;
+  if (align === undefined) delete node.textAlign;
+  else node.textAlign = align;
   return true;
 }
 

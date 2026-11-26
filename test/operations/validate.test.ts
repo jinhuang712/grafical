@@ -18,7 +18,7 @@ const layers = (nodes: string, more = "") =>
 
 describe("file validation", () => {
   it("rejects an unknown kind and lists the allowed values", () => {
-    const [e] = errorsOf(layers("  - id: n\n    label: N\n    kind: database\n    layer: a\n"));
+    const [e] = errorsOf(layers("  - id: n\n    text: N\n    kind: database\n    layer: a\n"));
     expect(e).toMatchObject({
       code: "bad-value",
       field: "node n.type",
@@ -29,7 +29,7 @@ describe("file validation", () => {
   });
 
   it("rejects an unknown size", () => {
-    const [e] = errorsOf(layers("  - id: n\n    label: N\n    size: xl\n    layer: a\n"));
+    const [e] = errorsOf(layers("  - id: n\n    text: N\n    size: xl\n    layer: a\n"));
     expect(e).toMatchObject({ code: "bad-value", field: "node n.size" });
     expect(e?.facts?.allowed).toEqual(["s", "m", "l"]);
   });
@@ -53,14 +53,14 @@ describe("file validation", () => {
   });
 
   it("rejects a bad id", () => {
-    const [e] = errorsOf(layers("  - id: Bad_Id\n    label: N\n    layer: a\n"));
+    const [e] = errorsOf(layers("  - id: Bad_Id\n    text: N\n    layer: a\n"));
     expect(e).toMatchObject({ code: "bad-id", found: "Bad_Id" });
     expect(e?.facts?.likely).toEqual(["bad_id"]);
     expect(e?.facts?.allowed).toEqual(["a-z", "0-9", ".", "_", "-"]);
   });
 
   it("rejects a duplicate id across layers, nodes and edges", () => {
-    const text = `${layers("  - id: n\n    label: N\n    layer: a\n  - id: a\n    label: Same as layer\n    layer: a\n")}`;
+    const text = `${layers("  - id: n\n    text: N\n    layer: a\n  - id: a\n    text: Same as layer\n    layer: a\n")}`;
     const [e] = errorsOf(text);
     expect(e).toMatchObject({ code: "duplicate-id", found: "a", field: "node a" });
     expect(e?.facts).toEqual({ is: "layer" });
@@ -68,7 +68,7 @@ describe("file validation", () => {
 
   it("rejects an edge that points at a missing node and suggests the closest", () => {
     const text = layers(
-      "  - id: relay\n    label: R\n    layer: a\n  - id: kafka\n    label: K\n    layer: a\n",
+      "  - id: relay\n    text: R\n    layer: a\n  - id: kafka\n    text: K\n    layer: a\n",
       "edges:\n  - id: e\n    from: relay\n    to: kafak\n",
     );
     const [e] = errorsOf(text);
@@ -78,7 +78,7 @@ describe("file validation", () => {
 
   it("rejects an align to a node in the same layer", () => {
     const text = layers(
-      "  - id: n\n    label: N\n    align: m\n    layer: a\n  - id: m\n    label: M\n    layer: a\n",
+      "  - id: n\n    text: N\n    align: m\n    layer: a\n  - id: m\n    text: M\n    layer: a\n",
     );
     expect(errorsOf(text)[0]).toMatchObject({
       code: "align-same-layer",
@@ -88,19 +88,19 @@ describe("file validation", () => {
   });
 
   it("rejects an align to a missing node", () => {
-    const text = layers("  - id: n\n    label: N\n    align: zzz\n    layer: a\n");
+    const text = layers("  - id: n\n    text: N\n    align: zzz\n    layer: a\n");
     expect(errorsOf(text)[0]).toMatchObject({ code: "unknown-node", found: "zzz" });
   });
 
   it("refuses emphasis on a node, which is a style now", () => {
-    const [e] = errorsOf(layers("  - id: n\n    label: N\n    emphasis: true\n    layer: a\n"));
+    const [e] = errorsOf(layers("  - id: n\n    text: N\n    emphasis: true\n    layer: a\n"));
     expect(e).toMatchObject({ code: "unknown-field", found: "emphasis" });
   });
 
   it("rejects unknown fields and suggests the nearest", () => {
-    const [e] = errorsOf(layers("  - id: n\n    label: N\n    sublable: x\n    layer: a\n"));
+    const [e] = errorsOf(layers("  - id: n\n    text: N\n    sublable: x\n    layer: a\n"));
     expect(e).toMatchObject({ code: "unknown-field", found: "sublable" });
-    expect(e?.facts?.likely).toEqual(["sublabel", "label"]);
+    expect(e?.facts?.likely).toEqual(["sublabel", "size"]);
   });
 
   it("rejects a missing title and a wrong type", () => {
@@ -111,7 +111,7 @@ describe("file validation", () => {
   });
 
   it("rejects an empty label and a missing version", () => {
-    expect(errorsOf(layers("  - id: n\n    label: ''\n    layer: a\n"))[0]?.code).toBe(
+    expect(errorsOf(layers("  - id: n\n    text: ''\n    layer: a\n"))[0]?.code).toBe(
       "empty-value",
     );
     expect(errorsOf("title: T\n")[0]).toMatchObject({
@@ -122,7 +122,7 @@ describe("file validation", () => {
 
   it("allows edge ids with -> and a #n suffix", () => {
     const text = layers(
-      "  - id: a1\n    label: A\n    layer: a\n  - id: b1\n    label: B\n    layer: a\n",
+      "  - id: a1\n    text: A\n    layer: a\n  - id: b1\n    text: B\n    layer: a\n",
       "edges:\n  - id: a1-b1-2\n    from: a1\n    to: b1\n",
     );
     expect(Array.isArray(validateDiagram(parse(text)))).toBe(false);

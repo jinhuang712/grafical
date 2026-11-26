@@ -52,8 +52,8 @@ const diagram: Diagram = {
   grafical: 1,
   title: "T",
   ...layered([
-    { id: "top", nodes: [{ id: "a", label: "a", kind: "service", size: "m" }] },
-    { id: "low", nodes: [{ id: "b", label: "b", kind: "service", size: "m" }] },
+    { id: "top", nodes: [{ id: "a", text: "a", kind: "service", size: "m" }] },
+    { id: "low", nodes: [{ id: "b", text: "b", kind: "service", size: "m" }] },
   ]),
   labels: labels({ top: "Top", low: "Low" }),
   edges: [{ id: "a-b", from: "a", to: "b", kind: "call" }],

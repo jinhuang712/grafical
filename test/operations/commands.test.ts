@@ -120,7 +120,7 @@ describe("nodes", () => {
     expect(node(d, "deps-svc")?.kind).toBe("external");
     // An id of a merged node may be reused.
     const reuse = ok(fx, [{ op: "node.merge", nodes: ["geo", "i18n"], id: "geo", label: "G" }]);
-    expect(node(reuse, "geo")?.label).toBe("G");
+    expect(node(reuse, "geo")?.text).toBe("G");
     expect(
       fail(fx, [{ op: "node.merge", nodes: ["geo", "i18n"], id: "mongo", label: "x" }])[0]?.code,
     ).toBe("duplicate-id");
@@ -285,7 +285,7 @@ describe("dots", () => {
       },
     ]);
     roundTrips(d);
-    expect(node(d, "begin")).toMatchObject({ label: "begin", kind: "initial" });
+    expect(node(d, "begin")).toMatchObject({ text: "begin", kind: "initial" });
     const dot = layout(d, m).nodes.find((n) => n.id === "begin");
     expect(dot?.rect.w).toBe(24);
     expect(dot?.texts).toEqual([]);

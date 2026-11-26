@@ -199,7 +199,7 @@ describe("marks in the checker", () => {
           nodes: [
             {
               id: "mongo",
-              label: "MongoDB catalog",
+              text: "MongoDB catalog",
               kind: "store",
               sublabel: "goods_*, DLQ, retry",
             },

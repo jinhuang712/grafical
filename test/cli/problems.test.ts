@@ -52,10 +52,10 @@ describe("problems", () => {
   - {id: top}
   - {id: low}
 nodes:
-  - {id: web, label: Web, layer: top}
-  - {id: api, label: API, layer: top}
-  - {id: db, label: DB, align: web, lane: ops, layer: low}
-  - {id: cache, label: Cache, column: left, layer: low}
+  - {id: web, text: Web, layer: top}
+  - {id: api, text: API, layer: top}
+  - {id: db, text: DB, align: web, lane: ops, layer: low}
+  - {id: cache, text: Cache, column: left, layer: low}
 edges: []
 `;
     const laned = read(`grafical: 1

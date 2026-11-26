@@ -29,12 +29,12 @@ const shop: Diagram = {
   grafical: 1,
   title: "Shop",
   ...layered([
-    { id: "row-a", nodes: [{ id: "web", label: "web", kind: "service" }] },
+    { id: "row-a", nodes: [{ id: "web", text: "web", kind: "service" }] },
     {
       id: "row-b",
       nodes: [
-        { id: "api", label: "api", kind: "service" },
-        { id: "db", label: "db", kind: "store" },
+        { id: "api", text: "api", kind: "service" },
+        { id: "db", text: "db", kind: "store" },
       ],
     },
   ]),
@@ -135,7 +135,7 @@ describe("source", () => {
     const bad = structuredClone(shop);
     const web = row(bad, 0)[0];
     if (web === undefined) throw new Error("web");
-    web.label = LONG;
+    web.text = LONG;
     const f = fresh("had.grafical", bad);
     const before = readFileSync(join(dir, f), "utf8");
     const check = run("check", f);
@@ -194,7 +194,7 @@ describe("source", () => {
     const split = structuredClone(shop);
     const [api, db] = row(split, 1);
     if (api === undefined || db === undefined) throw new Error("row-b");
-    const cache = { id: "cache", label: "cache", kind: "store", group: "g" };
+    const cache = { id: "cache", text: "cache", kind: "store", group: "g" };
     putNode(split, cache, split.layers[1] as Layer, row(split, 1).length);
     api.group = "g";
     split.groups = [{ id: "g" }];

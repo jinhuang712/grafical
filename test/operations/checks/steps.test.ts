@@ -11,7 +11,7 @@ const placed = (...nodes: DiagramNode[]) => {
 };
 const step = (id: string, more: Partial<DiagramNode>): DiagramNode => ({
   id,
-  label: id,
+  text: id,
   kind: "service",
   ...more,
 });

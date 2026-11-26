@@ -137,7 +137,7 @@ function withLabelFacts(d: Diagram, sort: string, o: object): object {
 }
 
 /** The facts of a node that come before its marks: the model held its marks after its group and before its type. */
-const BEFORE_MARKS = new Set(["id", "label", "kind", "layer", "sublabel", "labelAlign", "group"]);
+const BEFORE_MARKS = new Set(["id", "text", "kind", "layer", "sublabel", "textAlign", "group"]);
 
 /** A node's facts with its marks among them, by their slots, where the node held them. */
 function withMarkFacts(d: Diagram, sort: string, o: object): object {

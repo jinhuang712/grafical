@@ -14,7 +14,7 @@ const m = await createMeasurer();
 
 const makeNode = (id: string, extra: Partial<DiagramNode> = {}): DiagramNode => ({
   id,
-  label: id,
+  text: id,
   kind: "service",
   size: "m",
   ...extra,

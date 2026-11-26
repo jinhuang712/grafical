@@ -16,8 +16,8 @@ function sample(): Diagram {
     grafical: 1,
     title: "T",
     ...layered([
-      { id: "top", nodes: [{ id: "a", label: "A", kind: "service" }] },
-      { id: "bot", nodes: [{ id: "b", label: "B", kind: "service" }] },
+      { id: "top", nodes: [{ id: "a", text: "A", kind: "service" }] },
+      { id: "bot", nodes: [{ id: "b", text: "B", kind: "service" }] },
     ]),
     groups: [{ id: "g" }, { id: "h" }],
     lanes: [{ id: "ops" }],

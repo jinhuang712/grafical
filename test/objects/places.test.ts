@@ -21,7 +21,7 @@ import {
 
 const node = (id: string, extra: Partial<DiagramNode> = {}): DiagramNode => ({
   id,
-  label: id.toUpperCase(),
+  text: id.toUpperCase(),
   kind: "service",
   ...extra,
 });
@@ -74,7 +74,7 @@ describe("the questions of where a node is", () => {
   it("finds a node's layer, none for a node placed by steps, and nothing for an unknown id", () => {
     const d = sample();
     expect(findNode(d, "e")?.layer?.id).toBe("bot");
-    expect(findNode(d, "e")?.node.label).toBe("E");
+    expect(findNode(d, "e")?.node.text).toBe("E");
     expect(findNode(d, "t")).toEqual({ node: node("t", { from: "s", down: 1 }) });
     expect(findNode(d, "zz")).toBeUndefined();
   });

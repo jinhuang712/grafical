@@ -164,7 +164,7 @@ function multiplesOf(s: State, n: DiagramNode, op: OpOf<"node.set">, i: number):
 function nodeFacts(s: State, at: Found, op: OpOf<"node.set">, i: number): OpError[] {
   const n = at.node;
   if (op.label !== undefined) {
-    n.label = op.label;
+    n.text = op.label;
     touch(s, n.id);
   }
   if (op.sublabel !== undefined) {

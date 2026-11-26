@@ -154,7 +154,7 @@ describe("label --set --align", () => {
     const back = readDiagram(writeGrafical(d));
     if (Array.isArray(back)) throw new Error(JSON.stringify(back));
     expect(labelOf(back, "x-y")?.align).toBe("right");
-    expect(row(back, 1)[0]?.labelAlign).toBe("left");
+    expect(row(back, 1)[0]?.textAlign).toBe("left");
   });
 });
 

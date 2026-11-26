@@ -34,7 +34,7 @@ describe("a write carried to its end", () => {
   it("leaves a file it would not change untouched", async () => {
     const file = fileOf("unchanged.grafical");
     const was = statSync(file).mtimeMs;
-    const label = row(tiny, 0)[0]?.label as string;
+    const label = row(tiny, 0)[0]?.text as string;
     const id = row(tiny, 0)[0]?.id as string;
     const w = await write(file, { op: "node.set", ids: [id], label }, here);
     expect(w).toEqual({ outcome: "UNCHANGED" });

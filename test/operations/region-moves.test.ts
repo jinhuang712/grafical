@@ -24,7 +24,7 @@ const lanes = (d: Diagram) => (d.lanes ?? []).map((x) => x.id);
 function factsBesideOrder(d: Diagram) {
   const nodes = d.layers
     .flatMap((l) =>
-      nodesIn(d, l).map((n) => [n.id, l.id, n.group, n.lane, n.column, n.align, n.label].join("|")),
+      nodesIn(d, l).map((n) => [n.id, l.id, n.group, n.lane, n.column, n.align, n.text].join("|")),
     )
     .sort();
   const text = (id: string) => labelOf(d, id)?.text;
