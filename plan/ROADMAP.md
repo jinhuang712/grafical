@@ -931,7 +931,7 @@ Once the work of CP3: A good picture with nothing tuned is done, its code is mad
 - ✅ The folders of `src` follow what a diagram is: the objects · the operations · the pipeline · the layout each lie in a folder of their own, and the sorts of object lie in a folder for each family (2026-11-27).
   - The model parted into `src/objects/` and `src/operations/`, `src/engine/` became `src/pipeline/`, and the rules of the whole diagram lie in `src/operations/checks/`, one file for each (2026-11-20).
   - A sort's file reads no other sort, and what links two sorts lies with the whole diagram, as decision 150 records (2026-11-26).
-  - The sorts lie in `src/objects/` in the folders `nodes/` · `edges/` · `regions/` · `texts/` · `legend/` · `looks/`, as the owner approved on 2026-11-27, and `test/code/sorts.test.ts` holds that none reads another.
+  - The sorts lie in `src/objects/` in the folders `nodes/` · `edges/` · `regions/` · `texts/` · `legend/` · `classes/`, as the owner approved on 2026-11-27, and `test/code/sorts.test.ts` holds that none reads another.
   - `pnpm bench diff` with 200 fuzz seeds changed 0 of 20 fixtures and 0 of 200 seeds at each step, and no answer of the command line changed but where a step said so.
 - 🟨 A shape is one file and a type of node is data: [I81: A shape is one file and a type of node is data](ISSUES.md#i81-a-shape-is-one-file-and-a-type-of-node-is-data)
 - ✅ The model in memory holds objects as the file does: each order · label · mark is an object of its own, and a node names its layer (2026-11-26).

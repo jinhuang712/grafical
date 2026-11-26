@@ -614,7 +614,7 @@ Issues
   - A type is read as one chain, as the owner chose on 2026-11-26: a type of the diagram's own, the built-in type it starts from and the type the engine itself knows at the end, such as `db` · `store` · `node`.
     - A built-in type such as `store` stays ready-made, and it is the result of what it inherits and what it changes, which no code knows by name.
     - The chain had been read in two halves: the built-in half when a stylesheet is read and the diagram's own half at layout, with a function of its own for a shape · a paint · a dash · a head · a look.
-    - Done on 2026-11-26 at `4685c751`: a node, an edge and a group hold one `type`, as their block does, and `builtInType` in `src/objects/looks/type.ts` reads a type's chain to the built-in type at its end.
+    - Done on 2026-11-26 at `4685c751`: a node, an edge and a group hold one `type`, as their block does, and `builtInType` in `src/objects/classes/type.ts` reads a type's chain to the built-in type at its end.
       - `show --json` prints `type`, and a refusal's fact that names an object's type is `type` where it was `kind`.
       - A file whose type ends in a built-in type of another sort is refused with the type as written, such as `db`, where it named the built-in type `initial`.
     - Done on 2026-11-27 at `4729d485`: one function reads a type's shape, radius, dash and head from the nearest type of its chain that states it, and a type of the diagram's own states every attribute a built-in type of its sort states, as decision 151 "The file and the model in the code are one thing in two forms" records.
