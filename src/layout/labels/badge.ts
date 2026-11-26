@@ -6,7 +6,7 @@
 // clear and one other edge's label alone stands in the way, that label slides along its run.
 
 import type { Point, Rect } from "../../core/geometry.ts";
-import { STEP } from "../../style/geometry.ts";
+import { STEP } from "../base/sizes.ts";
 import type { SceneBadge, SceneEdge } from "../scene.ts";
 import {
   besideAt,

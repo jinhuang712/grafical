@@ -1,8 +1,8 @@
 import type { Point, Rect } from "../../core/geometry.ts";
-import { ROUTE, STEP, WALL } from "../../style/geometry.ts";
 import { edgeWidth, hasHead, strokeLook } from "../../style/paint.ts";
 import { alignedIn, placeLine, placeLines } from "../base/lines.ts";
 import { overlaps, segmentHits } from "../base/rects.ts";
+import { ROUTE, STEP, WALL } from "../base/sizes.ts";
 import { stepPlace } from "../labels/badge.ts";
 import { besideRoute } from "../labels/beside.ts";
 import { centred, ontoEdge } from "../labels/edge-label.ts";

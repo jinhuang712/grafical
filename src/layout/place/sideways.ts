@@ -9,8 +9,8 @@
 // through the gutter below the layer.
 
 import type { Diagram } from "../../objects/diagram.ts";
-import { ROUTE } from "../../style/geometry.ts";
 import { cmpIds } from "../base/ids.ts";
+import { ROUTE } from "../base/sizes.ts";
 import { round4 } from "../base/snap.ts";
 import { boxOf, layerHeights, shapesOf } from "./size.ts";
 

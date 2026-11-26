@@ -1,4 +1,4 @@
-import { ROUTE } from "../../style/geometry.ts";
+import { ROUTE } from "../base/sizes.ts";
 import type { PLayer } from "../place/across.ts";
 import { routeGutter } from "./gutter.ts";
 import { inSpans } from "./spans.ts";

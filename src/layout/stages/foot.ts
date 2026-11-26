@@ -1,6 +1,6 @@
 import type { Rect } from "../../core/geometry.ts";
-import { FRAME, TEXT } from "../../style/geometry.ts";
 import { placeLines } from "../base/lines.ts";
+import { FRAME, TEXT } from "../base/sizes.ts";
 import { ceil4 } from "../base/snap.ts";
 import { footnotesHeight } from "../labels/note.ts";
 import { measureText, seatText, type TextBox } from "../labels/text.ts";

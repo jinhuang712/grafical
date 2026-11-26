@@ -2,11 +2,11 @@
 // group title would be clear. Pure but for those places, each of which lays the diagram out again.
 
 import { inset, rectsOverlap, segmentCrossesRect, segmentsOf } from "../core/geometry.ts";
+import { GROUP, HEADING } from "../layout/base/sizes.ts";
 import { layout } from "../layout/index.ts";
 import type { Scene } from "../layout/scene.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import { GROUP_TITLES, type GroupTitle } from "../objects/label.ts";
-import { GROUP, HEADING } from "../style/geometry.ts";
 import type { Measurer } from "../text/types.ts";
 import type { Found } from "./found.ts";
 

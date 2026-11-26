@@ -7,11 +7,11 @@ import type { Rect } from "../../core/geometry.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import type { Look } from "../../objects/style.ts";
 import type { DiagramText } from "../../objects/text.ts";
-import { TEXT } from "../../style/geometry.ts";
 import { lookOf } from "../../style/look.ts";
 import type { TypeRamp } from "../../style/themes.ts";
 import type { Line, Measurer } from "../../text/types.ts";
 import { lineHeight, placeLines } from "../base/lines.ts";
+import { TEXT } from "../base/sizes.ts";
 import type { PlacedText, SceneText } from "../scene.ts";
 
 /** The words of a text, wrapped, and the box they take. */

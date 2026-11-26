@@ -10,8 +10,8 @@ import {
   toRect,
   toSegment,
 } from "../../core/geometry.ts";
-import { ROUTE, STEP } from "../../style/geometry.ts";
 import { overlaps, segmentHits } from "../base/rects.ts";
+import { ROUTE, STEP } from "../base/sizes.ts";
 import type { PlacedText, SceneBadge, SceneEdge } from "../scene.ts";
 import { alongRun } from "./edge-label.ts";
 import { arrowheads, EPS, type Heads, type Inside, span, walk } from "./ride.ts";

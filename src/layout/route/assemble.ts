@@ -1,5 +1,5 @@
 import type { Point, Rect } from "../../core/geometry.ts";
-import { ROUTE } from "../../style/geometry.ts";
+import { ROUTE } from "../base/sizes.ts";
 import type { PNode } from "../place/across.ts";
 import { sidePitch } from "../place/sideways.ts";
 import type { Plan, Routing } from "./types.ts";

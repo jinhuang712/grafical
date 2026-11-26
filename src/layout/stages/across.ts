@@ -1,5 +1,5 @@
-import { BAND, GROUP, LANE } from "../../style/geometry.ts";
 import { lineHeight } from "../base/lines.ts";
+import { BAND, GROUP, LANE } from "../base/sizes.ts";
 import { ceil4 } from "../base/snap.ts";
 import {
   layerSides,

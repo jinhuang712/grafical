@@ -4,6 +4,7 @@
 // before it renders, the way it gives in stylesheets (specs/decisions, "A stylesheet is a .grafical file, and the built-in ones form a library").
 
 import type { Rect } from "../core/geometry.ts";
+import { markRadius, markTextSize } from "../layout/base/sizes.ts";
 import type { SceneMark } from "../layout/scene.ts";
 import {
   DEFAULT_MARK_SHAPE,
@@ -14,7 +15,6 @@ import {
   markText,
 } from "../objects/mark.ts";
 import { num } from "../shapes/draw.ts";
-import { markRadius, markTextSize } from "../style/geometry.ts";
 import { FONT_FAMILY } from "../text/faces.ts";
 import { escapeXml } from "./draw.ts";
 

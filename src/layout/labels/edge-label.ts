@@ -2,10 +2,10 @@
 // its edge"): the narrower forms of a label, and a place on its own run. Pure.
 
 import type { Point, Rect } from "../../core/geometry.ts";
-import { ROUTE } from "../../style/geometry.ts";
 import type { TypeRamp } from "../../style/themes.ts";
 import type { Measurer } from "../../text/types.ts";
 import { partsOf, segmentHits } from "../base/rects.ts";
+import { ROUTE } from "../base/sizes.ts";
 import { GRID, ROUNDING_SLACK } from "../base/snap.ts";
 import { ON_CLEAR } from "../route/gutter-boxes.ts";
 import type { AssembledLabel, LabelForm } from "../route/index.ts";

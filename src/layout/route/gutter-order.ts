@@ -1,7 +1,7 @@
 // The top-to-bottom order of a gutter's runs (gutter.ts): the order that edges meeting at one x and labels' slots
 // fix, the harm of one run lying above another, and an order with little harm within the fixed one.
 
-import { ROUTE } from "../../style/geometry.ts";
+import { ROUTE } from "../base/sizes.ts";
 import { inside } from "./gutter-boxes.ts";
 import type { Visit, VisitLabel } from "./index.ts";
 

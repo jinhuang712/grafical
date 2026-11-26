@@ -22,7 +22,7 @@
 //
 // Vertical positions here are in "row px": row t lies at t * pitch. Assembly turns
 // them into absolute y once the gutter's height step is known.
-import { ROUTE, STEP } from "../../style/geometry.ts";
+import { ROUTE, STEP } from "../base/sizes.ts";
 import { badgeBox, EPS, labelBox } from "./gutter-boxes.ts";
 import { type Conflicts, conflicts, EDGE_PAD, SAME_X } from "./gutter-conflicts.ts";
 import { FixedOrder, NEAR, orderRuns, pairCost } from "./gutter-order.ts";

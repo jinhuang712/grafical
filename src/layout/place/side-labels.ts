@@ -1,7 +1,7 @@
 // Where the label of an edge that runs sideways between neighbours sits across (specs/labels.md): in the middle of
 // the room placement left it between the two nodes, or between a node and a lane's side.
 
-import { ROUTE } from "../../style/geometry.ts";
+import { ROUTE } from "../base/sizes.ts";
 import type { PGroup, PLane, PlaceText, PNode } from "./across.ts";
 import type { GroupTree } from "./group-tree.ts";
 import type { LaneBlocks } from "./lane-blocks.ts";

@@ -9,12 +9,12 @@ import { withFollowedWeights } from "../../objects/like.ts";
 import { MARK_SLOTS, type Mark, markName } from "../../objects/mark.ts";
 import { everyNode } from "../../objects/node.ts";
 import { typesOf } from "../../objects/type.ts";
-import { FRAME, MARK_STEP } from "../../style/geometry.ts";
 import { lookOf } from "../../style/look.ts";
 import { edgeWidth, type Paint } from "../../style/paint.ts";
 import { stylesOf, type TypeRamp } from "../../style/themes.ts";
 import type { Measurer } from "../../text/types.ts";
 import { lineBox, placeLine } from "../base/lines.ts";
+import { FRAME, MARK_STEP } from "../base/sizes.ts";
 import { markWidth } from "../place/size.ts";
 import type { LegendSample, PlacedText, SceneLegendItem } from "../scene.ts";
 import {

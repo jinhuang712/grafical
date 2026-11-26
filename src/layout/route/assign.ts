@@ -1,5 +1,5 @@
 import { portInset, SHAPE } from "../../shapes/index.ts";
-import { ROUTE } from "../../style/geometry.ts";
+import { ROUTE } from "../base/sizes.ts";
 import { centreX, type PNode } from "../place/across.ts";
 import { evenly, onGrid, type Wants } from "./arrange.ts";
 import { allowedBy, type End, type Mark, type Seat, seatSlots, slotsOf } from "./slots.ts";

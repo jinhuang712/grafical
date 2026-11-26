@@ -10,11 +10,11 @@ import {
   segmentCrossesRect,
   segmentsOf,
 } from "../core/geometry.ts";
+import { ROUTE } from "../layout/base/sizes.ts";
 import { bendsOf } from "../layout/index.ts";
 import type { Scene, SceneEdge } from "../layout/scene.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import { wallAllows } from "../objects/wall.ts";
-import { ROUTE } from "../style/geometry.ts";
 import { edgeStyle } from "../style/paint.ts";
 import type { Found } from "./found.ts";
 import { PORT_TOLERANCE } from "./nodes.ts";

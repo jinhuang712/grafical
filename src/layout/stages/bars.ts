@@ -1,8 +1,8 @@
 import { laneRun } from "../../objects/lane.ts";
 import { DEFAULT_NODE_KIND } from "../../objects/node.ts";
 import { wallRun } from "../../objects/wall.ts";
-import { BAND, BAR, GROUP, LANE, WALL } from "../../style/geometry.ts";
 import { cmpIds } from "../base/ids.ts";
+import { BAND, BAR, GROUP, LANE, WALL } from "../base/sizes.ts";
 import { centreX, type PLayer, type PNode, reach } from "../place/across.ts";
 import { routeAcross } from "../route/index.ts";
 import type { RouteExtra } from "../route/types.ts";

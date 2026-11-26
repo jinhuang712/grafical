@@ -1,4 +1,4 @@
-import { ROUTE } from "../../style/geometry.ts";
+import { ROUTE } from "../base/sizes.ts";
 import { centreX, type PNode } from "../place/across.ts";
 import { assignPorts } from "./assign.ts";
 import { margins } from "./choose.ts";

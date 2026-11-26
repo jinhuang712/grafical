@@ -2,7 +2,7 @@
 // stretch of each part a whole badge lies on, and the stretch each arrowhead covers. Pure.
 
 import type { Point, Segment } from "../../core/geometry.ts";
-import { STEP } from "../../style/geometry.ts";
+import { STEP } from "../base/sizes.ts";
 
 /** How near two positions count as one, in px. */
 export const EPS = 0.01;

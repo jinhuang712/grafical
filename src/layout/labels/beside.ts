@@ -2,8 +2,8 @@
 // containers"): beside a part of the route that remains, clear of the container's border. Pure.
 
 import type { Point, Rect } from "../../core/geometry.ts";
-import { ROUTE } from "../../style/geometry.ts";
 import { overlaps, type Part, partsOf } from "../base/rects.ts";
+import { ROUTE } from "../base/sizes.ts";
 import { GRID } from "../base/snap.ts";
 import type { AssembledLabel } from "../route/index.ts";
 
