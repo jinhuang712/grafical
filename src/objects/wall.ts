@@ -4,13 +4,11 @@
 
 import { z } from "zod";
 import type { Diagram } from "./diagram.ts";
-import type { Edge } from "./edge.ts";
 import { attribute, type Held, table } from "./file/attribute.ts";
 import { nodeId, text } from "./file/fields.ts";
 import { list, type Read } from "./file/read.ts";
 import { ID, many, resettable, words } from "./file/words.ts";
 import { block, quote, ref } from "./file/write.ts";
-import { groupChain } from "./group.ts";
 import type { LabelAlign } from "./label.ts";
 import { LABEL_ALIGNS, named } from "./label.ts";
 import { endNodes } from "./members.ts";
@@ -117,18 +115,6 @@ function aLeftOfB(d: Diagram, a: string[], b: string[]): boolean | undefined {
 /** The index of the layer each node stands in, by node id. */
 function layerOf(d: Diagram): Map<string, number> {
   return new Map(d.layers.flatMap((l, i) => l.nodes.map((n) => [n.id, i] as const)));
-}
-
-/** Whether a wall lets an edge through: it names the edge, or an end of it, or a group an end lies in. */
-export function wallAllows(d: Diagram, w: Wall, e: Edge): boolean {
-  const allow = w.allow ?? [];
-  if (allow.includes(e.id)) return true;
-  const group = new Map(everyNode(d).map((n) => [n.id, n.group] as const));
-  for (const end of [e.from, e.to]) {
-    const chain = group.has(end) ? [end, ...groupChain(d, group.get(end))] : groupChain(d, end);
-    if (chain.some((id) => allow.includes(id))) return true;
-  }
-  return false;
 }
 
 /** The nodes left and right of a wall that runs up and down, in the layers it spans, top and bottom. */

@@ -14,7 +14,7 @@ import { ROUTE } from "../layout/base/sizes.ts";
 import { bendsOf } from "../layout/index.ts";
 import type { Scene, SceneEdge } from "../layout/scene.ts";
 import type { Diagram } from "../objects/diagram.ts";
-import { wallAllows } from "../objects/wall.ts";
+import { wallAllows } from "../operations/checks/walls.ts";
 import { edgeStyle } from "../theme/paint.ts";
 import type { Found } from "./found.ts";
 import { PORT_TOLERANCE } from "./nodes.ts";

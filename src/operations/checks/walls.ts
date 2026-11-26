@@ -5,9 +5,10 @@ import type { Facts, OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import type { Edge } from "../../objects/edge.ts";
 import { closest } from "../../objects/file/suggest.ts";
+import { groupChain } from "../../objects/group.ts";
 import { endNodes } from "../../objects/members.ts";
 import { everyNode } from "../../objects/node.ts";
-import { sideNodes, type Wall, wallAllows, wallRun, wallSplit } from "../../objects/wall.ts";
+import { sideNodes, type Wall, wallRun, wallSplit } from "../../objects/wall.ts";
 
 /** Whether an edge runs from one side of a wall to the other. */
 function joinsSides(d: Diagram, e: Edge, a: readonly string[], b: readonly string[]): boolean {
@@ -15,6 +16,18 @@ function joinsSides(d: Diagram, e: Edge, a: readonly string[], b: readonly strin
   const to = endNodes(d, e.to);
   const on = (ns: string[], side: readonly string[]) => ns.some((n) => side.includes(n));
   return (on(from, a) && on(to, b)) || (on(from, b) && on(to, a));
+}
+
+/** Whether a wall lets an edge through: it names the edge, or an end of it, or a group an end lies in. */
+export function wallAllows(d: Diagram, w: Wall, e: Edge): boolean {
+  const allow = w.allow ?? [];
+  if (allow.includes(e.id)) return true;
+  const group = new Map(everyNode(d).map((n) => [n.id, n.group] as const));
+  for (const end of [e.from, e.to]) {
+    const chain = group.has(end) ? [end, ...groupChain(d, group.get(end))] : groupChain(d, end);
+    if (chain.some((id) => allow.includes(id))) return true;
+  }
+  return false;
 }
 
 /**
