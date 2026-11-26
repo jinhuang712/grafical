@@ -130,6 +130,7 @@ Roadmap
 │       ├── 🟨 Every smell `broom` finds is cleared
 │       ├── 🟨 The folders of `src` follow what a diagram is
 │       ├── 🟨 A shape is one file and a type of node is data
+│       ├── ⬜ The model in memory holds objects as the file does
 │       ├── ⬜ One registry of the sorts of object
 │       ├── ⬜ Each sort is turned into geometry in one place
 │       ├── ⬜ A type of diagram has fixed places
@@ -231,7 +232,6 @@ Roadmap
 │   │   ├── ⬜ A tuned file form
 │   │   ├── ⬜ A name for the form's version
 │   │   ├── ⬜ One name for a node's text
-│   │   ├── ⬜ The model in memory holds objects as the file does
 │   │   ├── ⬜ Blocks that never move
 │   │   ├── ⬜ No default type in the file
 │   │   └── ⬜ IDs from the engine
@@ -914,7 +914,7 @@ A node takes more of the shapes that diagrams use by convention, each read apart
 
 **Status:** 🟨
 
-Once the work of CP3: A good picture with nothing tuned is done, its code is made easy to keep and to extend, which is the only aim of a clean-up. One task began ahead of that work on 2026-11-12, when the owner found that the code's design stood in the way of every fix. On 2026-11-19 the owner put the whole clean-up ahead of the checkpoint's work and asked that every smell `broom` finds be cleared, as decision 145 records. On 2026-11-20 the owner chose the structure the code is to take and asked for all of it, as decision 148 records, and seven tasks carry it out. On 2026-11-26 the owner cut the looks by five concepts, as decision 149 records, and the last two tasks carry that out with the task of the shapes.
+Once the work of CP3: A good picture with nothing tuned is done, its code is made easy to keep and to extend, which is the only aim of a clean-up. One task began ahead of that work on 2026-11-12, when the owner found that the code's design stood in the way of every fix. On 2026-11-19 the owner put the whole clean-up ahead of the checkpoint's work and asked that every smell `broom` finds be cleared, as decision 145 records. On 2026-11-20 the owner chose the structure the code is to take and asked for all of it, as decision 148 records, and seven tasks carry it out. On 2026-11-26 the owner cut the looks by five concepts, as decision 149 records, and the last two tasks carry that out with the task of the shapes. The same day the owner held that a sort's file reads no other sort, as decision 150 records, so the model in memory comes here from CP7.3: A tuned file form.
 
 **Tasks:**
 
@@ -929,6 +929,7 @@ Once the work of CP3: A good picture with nothing tuned is done, its code is mad
 - 🟨 Every smell `broom` finds is cleared: [I68: Every smell `broom` finds is cleared](ISSUES.md#i68-every-smell-broom-finds-is-cleared)
 - 🟨 The folders of `src` follow what a diagram is: [I80: The folders of `src` follow what a diagram is](ISSUES.md#i80-the-folders-of-src-follow-what-a-diagram-is)
 - 🟨 A shape is one file and a type of node is data: [I81: A shape is one file and a type of node is data](ISSUES.md#i81-a-shape-is-one-file-and-a-type-of-node-is-data)
+- ⬜ The model in memory holds objects as the file does: [I25: The model in memory holds objects as the file does](ISSUES.md#i25-the-model-in-memory-holds-objects-as-the-file-does)
 - ⬜ One registry of the sorts of object: [I82: One registry of the sorts of object](ISSUES.md#i82-one-registry-of-the-sorts-of-object)
 - ⬜ Each sort is turned into geometry in one place: [I83: Each sort is turned into geometry in one place](ISSUES.md#i83-each-sort-is-turned-into-geometry-in-one-place)
 - ⬜ A type of diagram has fixed places: [I84: A type of diagram has fixed places](ISSUES.md#i84-a-type-of-diagram-has-fixed-places)
@@ -949,6 +950,7 @@ Once the work of CP3: A good picture with nothing tuned is done, its code is mad
 - [I68: Every smell `broom` finds is cleared](ISSUES.md#i68-every-smell-broom-finds-is-cleared)
 - [I80: The folders of `src` follow what a diagram is](ISSUES.md#i80-the-folders-of-src-follow-what-a-diagram-is)
 - [I81: A shape is one file and a type of node is data](ISSUES.md#i81-a-shape-is-one-file-and-a-type-of-node-is-data)
+- [I25: The model in memory holds objects as the file does](ISSUES.md#i25-the-model-in-memory-holds-objects-as-the-file-does)
 - [I82: One registry of the sorts of object](ISSUES.md#i82-one-registry-of-the-sorts-of-object)
 - [I83: Each sort is turned into geometry in one place](ISSUES.md#i83-each-sort-is-turned-into-geometry-in-one-place)
 - [I84: A type of diagram has fixed places](ISSUES.md#i84-a-type-of-diagram-has-fixed-places)
@@ -1416,7 +1418,6 @@ The file form gets its last improvements before the first release, since after i
 - ⬜ A tuned file form: What the form holds and how it reads in a diff are improved before CP9.1: The npm package publishes it.
 - ⬜ A name for the form's version: [I24: A name for the form's version](ISSUES.md#i24-a-name-for-the-forms-version)
 - ⬜ One name for a node's text: [I60: One name for a node's text](ISSUES.md#i60-one-name-for-a-nodes-text)
-- ⬜ The model in memory holds objects as the file does: [I25: The model in memory holds objects as the file does](ISSUES.md#i25-the-model-in-memory-holds-objects-as-the-file-does)
 - ⬜ Blocks that never move: [I26: Blocks that never move](ISSUES.md#i26-blocks-that-never-move)
 - ⬜ No default type in the file: [I27: No default type in the file](ISSUES.md#i27-no-default-type-in-the-file)
 - ⬜ IDs from the engine: An object takes the ID the agent gives with `--id` and otherwise one the engine makes, and no two objects share an ID.
@@ -1426,7 +1427,6 @@ The file form gets its last improvements before the first release, since after i
 - [F6.1.2: A tuned file form](../features/F6-output.md#f612-a-tuned-file-form)
 - [F3.3.1: IDs from the engine](../features/F3-editing.md#f331-ids-from-the-engine)
 - [I24: A name for the form's version](ISSUES.md#i24-a-name-for-the-forms-version)
-- [I25: The model in memory holds objects as the file does](ISSUES.md#i25-the-model-in-memory-holds-objects-as-the-file-does)
 - [I26: Blocks that never move](ISSUES.md#i26-blocks-that-never-move)
 - [I27: No default type in the file](ISSUES.md#i27-no-default-type-in-the-file)
 - [I60: One name for a node's text](ISSUES.md#i60-one-name-for-a-nodes-text)

@@ -301,6 +301,11 @@ Issues
   - In the file a node names its layer, an order is a block of its own and so is an edge's label.
   - In memory a node sits in its layer's list, a node placed by steps sits in a second list and an edge carries its label in five fields.
   - So reading a file builds the nested object back and writing takes it apart, with code for each sort of object.
+  - Decision 150 "A sort's file reads no other sort, and what links two sorts lies with the whole diagram" brings it forward on 2026-11-26, since a layer that holds its nodes makes the file of a layer read the file of a node.
+    - First every reader asks the whole diagram which nodes a layer has, and then the model turns flat behind that question.
+    - 76 files of `src` read a diagram's layers in 206 places and 86 read a list of nodes in 257, and 46 test files build a nested diagram.
+    - How flat it turns is shown to the owner with the code before and after: an order, a label and a mark are blocks of their own in the file too.
+    - The speed of one operation is measured before and after.
   - Related: decision 085 "A diagram is objects with attributes and relations".
 - found: a review of the code, 2026-11-11 to 2026-11-12
 - touches: [F6.1.1: The object model](../features/F6-output.md#f611-the-object-model)
@@ -617,11 +622,16 @@ Issues
     - The folders wait: moved into them on 2026-11-26, the families read one another in 11 pairs, 9 of them for values.
       - The owner held the same day that things of one level do not read one another, so a ring shows a cut that is not right yet.
       - Three things make a sort read another: words they share that lie in one sort's file · one object that holds another in memory · a question about two sorts that lies in one sort's file.
+  - Decision 150 "A sort's file reads no other sort, and what links two sorts lies with the whole diagram" sets on 2026-11-26 how the sorts come apart, in five steps.
+    - The facts that link two sorts go to the whole diagram, with the file of the diagram and the reading and the writing of a whole file.
+    - The built-in types of edge and of group become data of the theme, which is the rest of I81: A shape is one file and a type of node is data.
+    - The declarations that sorts share go under the sorts, which is the part of I3: One declaration for each attribute that says where a declaration lies.
+    - The model in memory holds objects as the file does, which is I25: The model in memory holds objects as the file does.
+    - The folders of the families are made, and a test holds that no family reads another.
   - Done on 2026-11-26 at `476dbdf2`: `src/objects/ends.ts` is split by what each thing is.
     - What a name stands for lies in `members.ts`, a layer drawn as a bar in `layer.ts`, and how the two ends of an edge face each other in `meeting.ts`.
   - Done on 2026-11-26 at `b504ea48`: `wallAllows` links a wall and an edge, so it lies in `src/operations/checks/walls.ts`.
     - `pnpm bench diff 2f990239 --seeds 200` laid out 20 fixtures and 200 fuzz seeds with 0 changed, and `pnpm bench routes` found 0 cases better and 0 worse.
-    - `type.ts` reads the built-in types of edge and of group from their lists, which waits on I81: A shape is one file and a type of node is data.
   - Done on 2026-11-25: `specs/model.md` became `specs/operations.md`, with its title and the 11 links to it.
   - Done on 2026-11-26 at `ed2b9c17`: the scene lies in the layout that makes it, at `src/layout/scene.ts`, and `src/scene/` is gone.
     - `pnpm bench diff 89917f8a --seeds 200` laid out 20 fixtures and 200 fuzz seeds with 0 changed, and `pnpm bench routes` found 0 cases better and 0 worse.
