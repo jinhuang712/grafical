@@ -1,7 +1,7 @@
 import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import { everyNode } from "../../objects/places.ts";
-import { builtInType, sortOfKind, TYPE_FITS, type TypeSort } from "../../objects/type.ts";
+import { builtInType, misfits, sortOfKind, type TypeSort } from "../../objects/type.ts";
 import { typeKinds } from "../../theme/paint.ts";
 import { paintOf, unknownType } from "./find.ts";
 import { setGroupType } from "./group.ts";
@@ -74,11 +74,7 @@ function typeRefusal(
   if (was !== undefined && was !== sort) {
     return unknownType(d, type.base, i, { sort: was, kinds: kinds[was] }, "base");
   }
-  const fields = Object.keys(TYPE_FITS) as (keyof typeof TYPE_FITS)[];
-  const misfit = fields.find(
-    (field) =>
-      type[field] !== undefined && !(TYPE_FITS[field] as readonly TypeSort[]).includes(sort),
-  );
+  const [misfit] = misfits(type, sort);
   return misfit === undefined
     ? undefined
     : { code: "unknown-field", index: i, field: misfit, found: misfit, facts: {} };

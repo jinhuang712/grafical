@@ -125,6 +125,22 @@ export function typesOf(types: readonly TypeDef[] | undefined, o: { type: string
 /** The attribute names a type block takes in the file. */
 export const TYPE_ATTRS = ["base", ...TYPE_ATTRIBUTES.names];
 
+/** An attribute of a type that fits only some sorts of object. */
+type Fitting = keyof typeof TYPE_FITS;
+
+/** Whether an attribute of a type fits a type of the sort `sort`. */
+const fits = (name: string, sort: TypeSort): boolean =>
+  !Object.hasOwn(TYPE_FITS, name) ||
+  (TYPE_FITS[name as Fitting] as readonly TypeSort[]).includes(sort);
+
+/** The attributes a type holds that do not fit its sort, such as a shape on a type of edge, in the order of its block. */
+export function misfits(t: { [K in Fitting]?: unknown }, sort: TypeSort): Fitting[] {
+  return (Object.keys(TYPE_FITS) as Fitting[]).filter((k) => t[k] !== undefined && !fits(k, sort));
+}
+
+/** The attribute names a type block of a sort takes in the file. */
+export const typeAttrsOf = (sort: TypeSort): string[] => TYPE_ATTRS.filter((a) => fits(a, sort));
+
 /** The type blocks of the file, in the diagram's order of types. */
 export function writeTypes(types: readonly TypeDef[] | undefined): string[] {
   return (types ?? []).map((s) =>

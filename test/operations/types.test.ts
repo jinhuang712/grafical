@@ -155,6 +155,30 @@ describe('a type\'s radius, dash and head (specs/decisions, "The file and the mo
     });
   });
 
+  it("are refused in a file where they do not fit the type's sort", () => {
+    const text = writeGrafical(BASE)
+      .replace("<type> db {\n  base: @store\n", "<type> db {\n  base: @store\n  head: off\n")
+      .replace("<type> ev {\n  base: @async\n", "<type> ev {\n  base: @async\n  shape: pill\n");
+    expect(readDiagram(text)).toEqual([
+      {
+        code: "unknown-field",
+        index: 0,
+        field: "type db.head",
+        found: "head",
+        facts: {
+          allowed: ["base", "shape", "radius", "dash", "fill", "border", "border-width", "color"],
+        },
+      },
+      {
+        code: "unknown-field",
+        index: 0,
+        field: "type ev.shape",
+        found: "shape",
+        facts: { allowed: ["base", "dash", "head", "fill", "border", "border-width", "color"] },
+      },
+    ]);
+  });
+
   it("draw a box's corners in the radius the type states", () => {
     const d = go(BASE, { op: "type.set", ids: ["db"], shape: "box", radius: "16" });
     expect(layout(d, m).nodes.find((n) => n.id === "a")?.paint.radius).toBe(16);

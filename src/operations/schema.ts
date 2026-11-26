@@ -12,7 +12,7 @@ import {
 import { parseGrafical } from "../objects/io.ts";
 import { badFileChoice, issuesToErrors } from "../objects/issues.ts";
 import { everyNode, nodesIn, steppedNodes } from "../objects/places.ts";
-import { builtInType, type TypeSort } from "../objects/type.ts";
+import { builtInType, misfits, sortOfKind, type TypeSort, typeAttrsOf } from "../objects/type.ts";
 import { builtInTypes, typeKinds } from "../theme/paint.ts";
 import type { Themes } from "../theme/themes.ts";
 import { checkAligns } from "./checks/aligns.ts";
@@ -113,7 +113,10 @@ export function validateDiagram(raw: unknown, themes: Themes): Diagram | OpError
   if (newer !== undefined) return [newer];
   const named = (raw as { stylesheet?: unknown }).stylesheet;
   const paint = themes.of(typeof named === "string" ? named : undefined).paint;
-  const kinds = unknownTypes(raw, typeKinds(paint));
+  const kinds = [
+    ...unknownTypes(raw, typeKinds(paint)),
+    ...misfitAttributes(raw, typeKinds(paint)),
+  ];
   const diagram = built(raw);
   if (Array.isArray(diagram)) return [...diagram, ...kinds];
   if (kinds.length > 0) return kinds;
@@ -169,6 +172,28 @@ function unknownTypes(raw: object, kinds: Record<TypeSort, string[]>): OpError[]
       if (typeof type !== "string" || kinds[sort].includes(builtInType(types, type))) return [];
       return [badFileChoice(raw, [name, k, "type"], kinds[sort], 0)];
     });
+  });
+}
+
+/**
+ * The refusal of each attribute of a type of the file that a type of its sort does not take, such as a head on a type
+ * that ends in a built-in type of node, as the schema refuses a key it does not know (DESIGNS.md, "What `grafical`
+ * cannot fully read, it refuses").
+ */
+function misfitAttributes(raw: object, kinds: Record<TypeSort, string[]>): OpError[] {
+  const types = rawTypes(raw);
+  return types.flatMap((t) => {
+    const sort = sortOfKind(builtInType(types, t.id), kinds);
+    if (sort === undefined) return [];
+    return misfits(t as { [k: string]: unknown }, sort).map(
+      (name): OpError => ({
+        code: "unknown-field",
+        index: 0,
+        field: `type ${t.id}.${name}`,
+        found: name,
+        facts: { allowed: typeAttrsOf(sort) },
+      }),
+    );
   });
 }
 
