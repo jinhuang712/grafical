@@ -42,6 +42,16 @@
 - found: the owner's talk on the code's structure, 2026-11-20.
 - blocks: I80: The folders of `src` follow what a diagram is · I3: One declaration for each attribute · I83: Each sort is turned into geometry in one place · I84: A type of diagram has fixed places.
 
+### [P2][DISCUSSION] Why a test of the viewer fails at times
+
+- description: `test/cli/view.test.ts` "opens before the file exists and draws it once it is written" failed once in a full run of `pnpm test` on 2026-11-26 and passed alone and in the next full run.
+  - A worker saw a failure in a full run the same day while other work ran on the machine.
+  - The test waits for the viewer's next frame after a write, and the viewer watches the file.
+  - Nothing of the viewer changed in the commits under test, and its cause was not looked for.
+- created: 2026-11-26
+- status: OPEN
+- found: landing the split of `src/objects/ends.ts`, 2026-11-26.
+
 ### [P2][DISCUSSION] How the help, the guides and what comes next fit together
 
 - description: The owner asked on 2026-11-13 to study the help, the guides and what comes next together as one module, since each guides an agent in its own way.

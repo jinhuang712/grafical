@@ -613,13 +613,14 @@ Issues
     - A sort's file keeps the facts that others ask of it, such as `endNodes` · `wallRun` · `laneNodes` · `groupNodes`.
   - The sorts lie in families under `src/objects/`: nodes · edges · regions · cells · texts · looks.
     - A thing lies where it is what it is, as the owner said on 2026-11-25.
-      - Whether two families import one another decides no place.
     - A wall lies with the regions, since it is a space of the picture as a bar is.
-    - `src/objects/ends.ts` holds three things under the name of an edge's ends, and each goes to what it is.
-      - The nodes a name stands for go to the regions, since a wall's side asks for them as an edge's end does.
-      - A layer drawn as a bar goes to the layer.
-      - How the two ends of an edge face each other stays with the edges.
-    - `wallAllows` links a wall and an edge, so it goes to `src/operations/checks/`.
+    - The folders wait: moved into them on 2026-11-26, the families read one another in 11 pairs, 9 of them for values.
+      - The owner held the same day that things of one level do not read one another, so a ring shows a cut that is not right yet.
+      - Three things make a sort read another: words they share that lie in one sort's file · one object that holds another in memory · a question about two sorts that lies in one sort's file.
+  - Done on 2026-11-26 at `476dbdf2`: `src/objects/ends.ts` is split by what each thing is.
+    - What a name stands for lies in `members.ts`, a layer drawn as a bar in `layer.ts`, and how the two ends of an edge face each other in `meeting.ts`.
+  - Done on 2026-11-26 at `b504ea48`: `wallAllows` links a wall and an edge, so it lies in `src/operations/checks/walls.ts`.
+    - `pnpm bench diff 2f990239 --seeds 200` laid out 20 fixtures and 200 fuzz seeds with 0 changed, and `pnpm bench routes` found 0 cases better and 0 worse.
     - `type.ts` reads the built-in types of edge and of group from their lists, which waits on I81: A shape is one file and a type of node is data.
   - Done on 2026-11-25: `specs/model.md` became `specs/operations.md`, with its title and the 11 links to it.
   - Done on 2026-11-26 at `ed2b9c17`: the scene lies in the layout that makes it, at `src/layout/scene.ts`, and `src/scene/` is gone.
