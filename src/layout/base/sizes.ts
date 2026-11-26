@@ -1,8 +1,8 @@
 // Geometry tokens: the sizes of marks, frames, bands, notes and routes, and the steps a gutter grows by (specs/decisions, "Facts over coordinates", "Layout computed again on every change").
 // The sizes of the shapes, a node's box per size step among them, are src/shapes/sizes.ts.
 // How far apart things sit is the stylesheet's and the styles' (specs/decisions, "Styles set spacing as CSS does, and a later style wins").
-// Lies in src/layout/base, since the layout owns these sizes, and the checker and the renderer read them. Every value is a multiple of 4, and every box width a
-// multiple of 8, so that node centres and edges stay on the 4 px grid.
+// The layout owns these sizes, and the checker and the renderer read them. Every value is a multiple of 4, and every
+// box width a multiple of 8, so that node centres and edges stay on the 4 px grid.
 // The sizes follow the target picture: 136 x 56 nodes, 32 px between
 // neighbours, 24 px of group padding.
 

@@ -45,8 +45,7 @@ Issues
 │   ├── I83: Each sort is turned into geometry in one place
 │   ├── I84: A type of diagram has fixed places
 │   ├── I85: A loaded diagram is one value
-│   ├── I86: A weight level is checked in one place
-│   └── I88: The theme holds which value wins, and the layout its own fixed sizes
+│   └── I86: A weight level is checked in one place
 ├── perf
 │   └── I31: Cut the cost of a first draft
 ├── test
@@ -489,7 +488,7 @@ Issues
 ## I61: A heavy arrowhead hardly larger than a thick one
 
 - type: fix
-- why: `ARROW_MAX` in `src/style/paint.ts` stops an arrowhead at 12 px long, so every edge from about 3.1 px to 8 px wide takes the same head of 12 by 11.
+- why: `ARROW_MAX` in `src/theme/paint.ts` stops an arrowhead at 12 px long, so every edge from about 3.1 px to 8 px wide takes the same head of 12 by 11.
   - Since the larger arrowheads of 2026-11-12 a thick edge's head is 11 by 10, so a heavy edge of 4 px gets 1 px more.
   - Related: decision 026 "Edge weights".
 - found: making the default arrowheads larger, 2026-11-12
@@ -637,14 +636,14 @@ Issues
   - Done on 2026-11-26 at `6823faf0`: the shapes are a part of their own in `src/shapes/` that names no type of node, with their sizes beside them.
     - Each shape says whether it has one size and a slot left of its text, so `FIXED_SIZE` and `NO_LEFT_SLOT` are gone.
     - `pnpm bench diff 7829fc9d --seeds 200` laid out 20 fixtures and 200 fuzz seeds with 0 changed, and the SVG of every fixture kept its bytes.
-  - Done on 2026-11-26 at `bd81dd54`: a built-in type of node is a `<type>` block of the built-in default stylesheet that names its shape, and the theme holds each type's shape with its paint.
+  - Done on 2026-11-26 at `48040f4a`: a built-in type of node is a `<type>` block of the built-in default stylesheet that names its shape, and the theme holds each type's shape with its paint.
     - `NODE_KINDS` · `KIND_SHAPE` · `SHAPE_KINDS` are gone, and the layout, the checks and the operations ask the theme which types of node there are and which shape each draws.
     - A drawn node carries its shape and its paint, so the renderer and the checker look nothing up by a type's name.
     - A stylesheet of the agent's adds no type and gives none another shape, and it sets a radius only on a type that draws the round shape.
     - The old and the new command line print the same bytes on the 20 fixtures, and 200 fuzz seeds keep their SVG.
-  - Done on 2026-11-26 at `cdaa5cef`: a type of the diagram's own that names a shape keeps the paint and the dash of the built-in type it starts from.
+  - Done on 2026-11-26 at `4f7fc680`: a type of the diagram's own that names a shape keeps the paint and the dash of the built-in type it starts from.
     - It had been drawn as the built-in type of that shape: one with the base `queue` and the shape `cylinder` in the paint of `store`, and one with the base `external` without its dash.
-    - Only such pictures changed: `pnpm bench diff bd81dd54 --seeds 200` laid out 20 fixtures and 200 fuzz seeds with 0 changed.
+    - Only such pictures changed: `pnpm bench diff 48040f4a --seeds 200` laid out 20 fixtures and 200 fuzz seeds with 0 changed.
     - Evidence: `plan/evidence/own-type-shape.png`, five such types before and after.
     - Next: the owner looks at the picture.
   - The help and the guides of the command line list the types by hand, and `NODE_GUESS` in `src/objects/issues.ts` names the built-in types for the words agents guess.
@@ -697,23 +696,14 @@ Issues
 
 - type: refactor
 - why: Reading a diagram's stylesheet and the pictures of its marks fills tables that the layout, the checker and the renderer read behind their arguments.
-  - `provideStylesheet` fills a table in `src/style/themes.ts`, and `themeOf` reads it from 6 places outside the looks.
+  - `provideStylesheet` fills a table in `src/theme/themes.ts`, and `themeOf` reads it from 6 places outside the looks.
   - `provideMarkImage` fills one in `src/render/mark.ts`, and a mark whose picture nobody provided draws nothing.
-  - The built-in stylesheets are read from disk when `src/style/themes.ts` loads, so the SVG writer imports a module that reads files.
+  - The built-in stylesheets are read from disk when `src/theme/themes.ts` loads, so the SVG writer imports a module that reads files.
 - found: reading the path of a write, 2026-11-20
 
 ## I86: A weight level is checked in one place
 
 - type: refactor
-- why: Whether a stylesheet knows a weight level is judged twice: by the model when an operation sets one, and by `unknownWeights` of `src/style/themes.ts` when a file is loaded and after every operation.
+- why: Whether a stylesheet knows a weight level is judged twice: by the model when an operation sets one, and by `unknownWeights` of `src/theme/themes.ts` when a file is loaded and after every operation.
   - The second is the fifth check of a whole diagram, and its number is the constant `WEIGHTS` in `src/pipeline/in-file.ts`, apart from the model's list of the first four.
 - found: reading the path of a write, 2026-11-20
-
-## I88: The theme holds which value wins, and the layout its own fixed sizes
-
-- type: refactor
-- why: Two things lie in the part of another, as decision 149 "The code is cut by five concepts: element, shape, class, theme and layout" found.
-  - `lookOf` and `markedLook` in `src/layout/base/space.ts` say which value of a look wins, which is the theme's rule.
-  - `src/style/geometry.ts` holds the layout's fixed sizes: 43 files of the layout read it, and its own header says the layout owns it.
-  - `src/style/` takes the name `src/theme/`, since a style is also an object.
-- found: the owner's talk on the five concepts, 2026-11-26

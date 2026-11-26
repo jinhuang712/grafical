@@ -45,7 +45,7 @@ placement   the y of every layer from the tracks each gutter holds, and the canv
 text        lane labels, group titles, wall labels, step badges and notes
 ```
 
-The text measurer gives every part the size of its text, and the shapes give the layout, the checker and the renderer the outline of a node. The theme gives the layout its type sizes, its fixed sizes and the shape and the paint of each node, and the renderer the rest of its paint.
+The text measurer gives every part the size of its text, and the shapes give the layout, the checker and the renderer the outline of a node. The theme gives the layout its type sizes and the shape and the paint of each node, and the renderer the rest of its paint.
 
 ## The layers
 
@@ -109,7 +109,7 @@ Folder: `src/layout/labels/`.
 
 ## The stages of the layout
 
-Run the turns that placement, routing and text placement take, and hand each the picture so far. What they give back is the laid-out picture, which the checker reads and the renderer draws: every node, edge, region and text with its position and its paint. What the three share is beside them: the grid lengths snap to, the room between things and the lines of a text.
+Run the turns that placement, routing and text placement take, and hand each the picture so far. What they give back is the laid-out picture, which the checker reads and the renderer draws: every node, edge, region and text with its position and its paint. What the three share is beside them: the grid lengths snap to, the layout's fixed sizes, the room between things and the lines of a text.
 
 Folder: `src/layout/stages/`, and `src/layout/base/` for what the three share. The form of the laid-out picture lies at the root of `src/layout/`.
 
@@ -121,9 +121,9 @@ Folder: `src/text/`.
 
 ## The theme
 
-Reads the built-in stylesheets and a diagram's own stylesheet into the look, with the built-in types of node and the shape each draws, and holds the fixed sizes of the layout. How it works is in [the theme](theme.md).
+Reads the built-in stylesheets and a diagram's own stylesheet into the look, with the built-in types of node and the shape each draws, and holds the rule of which value of a look wins. How it works is in [the theme](theme.md).
 
-Folder: `src/style/`.
+Folder: `src/theme/`.
 
 ## The shapes
 

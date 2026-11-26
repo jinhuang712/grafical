@@ -13,17 +13,16 @@ The folders of `src` read one another in one ring, so `broom` counted 48 files t
 - The types of the laid-out picture lie in the layout that makes it, at `src/layout/scene.ts`.
 - `src/pipeline/` holds one write from the file to a checked picture, and the command line keeps what turns it into an answer.
 - The layout's files lie in folders by its parts, which keep an order of their own: stages · text placement · routing · placement · what they share.
-- The folder of the looks is `src/style/`, as the owner chose over `look`.
+- The folder of the looks is `src/theme/` since 2026-11-26, and the owner had first chosen `src/style/` over `look`.
 - A test holds both orders, and an import against them is a record in a list that may only shrink.
 
 ## Not chosen
 
 - The scene in the core: the scene reads the model's words for a node's type and its look, so it lies above the model.
 - The scene as a part of its own under the layout: it held one file of types and no work, so it was named by who may read it and not by what it is.
-- The fixed sizes of the looks moved to the layout: the outlines of shapes read them too, and the looks lie under the layout.
 - The files of the root left where they were: the root would stay in a ring with every part, since the entry reads them all.
 - An order kept by `broom` alone: it counts cycles between leaf folders, so it no longer sees the model reading the layout, and it runs only on the owner's machine.
 
 ## Consequences
 
-Thirteen imports of the model ran against the order when it was set, eleven to the looks and two to the layout. They were cleared the same day ("A diagram is judged by its own file, and the themes are handed in"), and the test's list is empty. The model then parted into the operations and the objects, and the column grid joined the objects ("Objects say what a diagram is, the layout says where things go, and each thing has one home"). On 2026-11-26 the owner took the scene back into the layout, where it had been a layer of its own, and the shapes took a layer of their own under the objects ("The code is cut by five concepts: element, shape, class, theme and layout"). The same day the operations came to lie beside the layout and over the looks, so that they may ask a theme. The names inside the code that say theme stay as they are, and a file of the looks and an object of the model are both called style.
+Thirteen imports of the model ran against the order when it was set, eleven to the looks and two to the layout. They were cleared the same day ("A diagram is judged by its own file, and the themes are handed in"), and the test's list is empty. The model then parted into the operations and the objects, and the column grid joined the objects ("Objects say what a diagram is, the layout says where things go, and each thing has one home"). On 2026-11-26 the owner took the scene back into the layout, where it had been a layer of its own, and the shapes took a layer of their own under the objects ("The code is cut by five concepts: element, shape, class, theme and layout"). The same day the operations came to lie beside the layout and over the looks, so that they may ask a theme. The fixed sizes of the layout then moved into the layout, which this decision had not chosen while the outlines of shapes read them: the shapes hold their own sizes since they are a part of their own. The folder of the looks took the name `src/theme/`, so that only an object of the file is called style.
