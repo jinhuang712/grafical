@@ -130,7 +130,7 @@ Roadmap
 │       ├── 🟨 Every smell `broom` finds is cleared
 │       ├── 🟨 The folders of `src` follow what a diagram is
 │       ├── 🟨 A shape is one file and a type of node is data
-│       ├── 🟨 The model in memory holds objects as the file does
+│       ├── ✅ The model in memory holds objects as the file does
 │       ├── ⬜ One registry of the sorts of object
 │       ├── ⬜ Each sort is turned into geometry in one place
 │       ├── ⬜ A type of diagram has fixed places
@@ -929,7 +929,11 @@ Once the work of CP3: A good picture with nothing tuned is done, its code is mad
 - 🟨 Every smell `broom` finds is cleared: [I68: Every smell `broom` finds is cleared](ISSUES.md#i68-every-smell-broom-finds-is-cleared)
 - 🟨 The folders of `src` follow what a diagram is: [I80: The folders of `src` follow what a diagram is](ISSUES.md#i80-the-folders-of-src-follow-what-a-diagram-is)
 - 🟨 A shape is one file and a type of node is data: [I81: A shape is one file and a type of node is data](ISSUES.md#i81-a-shape-is-one-file-and-a-type-of-node-is-data)
-- 🟨 The model in memory holds objects as the file does: [I25: The model in memory holds objects as the file does](ISSUES.md#i25-the-model-in-memory-holds-objects-as-the-file-does)
+- ✅ The model in memory holds objects as the file does: each order · label · mark is an object of its own, and a node names its layer (2026-11-26).
+  - `show --json` prints that shape, and a refusal of a file names a field by its object such as `node db.type`.
+  - Three parts of a file that had been dropped are refused: an order of the layers that is not whole · a `<label>` on a node · a `<mark>` on what is no node.
+  - `pnpm bench diff` with 200 fuzz seeds changed 0 of 20 fixtures and 0 of 200 seeds at each of its three steps, and one operation kept its speed.
+  - Related: decision 151 "The file and the model in the code are one thing in two forms".
 - ⬜ One registry of the sorts of object: [I82: One registry of the sorts of object](ISSUES.md#i82-one-registry-of-the-sorts-of-object)
 - ⬜ Each sort is turned into geometry in one place: [I83: Each sort is turned into geometry in one place](ISSUES.md#i83-each-sort-is-turned-into-geometry-in-one-place)
 - ⬜ A type of diagram has fixed places: [I84: A type of diagram has fixed places](ISSUES.md#i84-a-type-of-diagram-has-fixed-places)
@@ -950,7 +954,7 @@ Once the work of CP3: A good picture with nothing tuned is done, its code is mad
 - [I68: Every smell `broom` finds is cleared](ISSUES.md#i68-every-smell-broom-finds-is-cleared)
 - [I80: The folders of `src` follow what a diagram is](ISSUES.md#i80-the-folders-of-src-follow-what-a-diagram-is)
 - [I81: A shape is one file and a type of node is data](ISSUES.md#i81-a-shape-is-one-file-and-a-type-of-node-is-data)
-- [I25: The model in memory holds objects as the file does](ISSUES.md#i25-the-model-in-memory-holds-objects-as-the-file-does)
+- The model in memory holds objects as the file does, done on 2026-11-26.
 - [I82: One registry of the sorts of object](ISSUES.md#i82-one-registry-of-the-sorts-of-object)
 - [I83: Each sort is turned into geometry in one place](ISSUES.md#i83-each-sort-is-turned-into-geometry-in-one-place)
 - [I84: A type of diagram has fixed places](ISSUES.md#i84-a-type-of-diagram-has-fixed-places)

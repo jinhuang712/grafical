@@ -35,7 +35,6 @@ Issues
 │   ├── I22: One context for the layout's stages
 │   ├── I23: Fewer repeated tries in the router
 │   ├── I24: A name for the form's version
-│   ├── I25: The model in memory holds objects as the file does
 │   ├── I57: A name for a diagram's type
 │   ├── I65: Where nodes land is found once for each write
 │   ├── I68: Every smell `broom` finds is cleared
@@ -295,56 +294,6 @@ Issues
 - found: the owner reading how the diagram's attributes are declared, 2026-11-12
 - touches: [F6.1.1: The object model](../features/F6-output.md#f611-the-object-model)
 - next: the owner picks the name, such as `format-version`
-
-## I25: The model in memory holds objects as the file does
-
-- type: refactor
-- why: The file is a flat list of objects, and the model in memory is not.
-  - In the file a node names its layer, an order is a block of its own and so is an edge's label.
-  - In memory a node holds its marks, as a layer held its nodes and an edge or a region its label until 2026-11-26.
-  - So reading a file builds the nested object back and writing takes it apart, with code for each sort of object.
-  - Decision 150 "A sort's file reads no other sort, and what links two sorts lies with the whole diagram" brings it forward on 2026-11-26, since a layer that holds its nodes makes the file of a layer read the file of a node.
-    - First every reader asks the whole diagram which nodes a layer has, and then the model turns flat behind that question.
-    - 76 files of `src` read a diagram's layers in 206 places and 86 read a list of nodes in 257, and 46 test files build a nested diagram.
-    - How flat it turns is shown to the owner with the code before and after: an order, a label and a mark are blocks of their own in the file too.
-    - The speed of one operation is measured before and after.
-  - A survey of 2026-11-26 counted what holds another in memory: 164 places touch the nodes a layer holds · at least 184 touch a label that an edge or a region carries · 14 touch the marks of a node.
-    - The parsed file is nested before the schema sees it, and 54 files of the tests touch the nested fields.
-    - The nested shape reached a user in two places: `show --json` · the path of a field in a refusal, such as `layers[0].nodes[1].kind`.
-    - A file is read with a part dropped today, against "What `grafical` cannot fully read, it refuses": a `<mark>` on an edge is accepted and lost.
-  - Done on 2026-11-26 at `c89af153`: every question about a node's place and every change of one asks `src/objects/places.ts`, while the model stays nested.
-    - With the three fields renamed, only four files of `src` fail to compile: `diagram.ts` · `layer.ts` · `node.ts` · `places.ts`.
-    - The old and the new command line print the same bytes on the 20 fixtures, and 200 fuzz seeds built by the operations draw the same SVG.
-    - One operation took a median of 23.0 ms against 23.5 ms before, one run each.
-  - Done on 2026-11-26 at `8a1dab19`: the label of an edge or a region is asked of `src/objects/labels.ts` and the marks of a node of `src/objects/marks.ts`, while the owner still carries them.
-    - With each field renamed, only the files that build, read and write a sort fail to compile, with the two new files.
-    - The old and the new command line print the same bytes on the 20 fixtures, and 200 fuzz seeds built by the operations draw the same SVG.
-    - One operation took a median of 23.9 ms against 23.5 ms before the phase, one run each.
-  - The owner chose on 2026-11-26 that what `grafical` says of a diagram follows the file, as decision 151 "The file and the model in the code are one thing in two forms" records.
-    - `show --json` prints the model in the shape of the file, and a refusal names an object by its sort and its ID.
-    - A file read with a part dropped is refused.
-  - Done on 2026-11-26 at `b16e4d03`: a layer holds no node and the order across a layer is a list of its own, as in the file.
-    - A node names its layer or none when it is placed by steps, and the diagram holds every node in one list.
-    - `show --json` prints the diagram in that shape, and a refusal of a file names a field by its object as in `node db.type`.
-    - A wrong order of the layers is refused as `bad-line`: one that leaves a layer out · names one twice · names no block.
-      - Such a file had been read with the layer it left out dropped with its nodes.
-    - A script of 270 commands answers alike on the old and the new command line but for 15 answers: 11 name a field anew · 1 is `show --json` · 2 refuse such an order · 1 prints its own folder.
-    - `pnpm bench diff 19c06137 --seeds 200` laid out 20 fixtures and 200 fuzz seeds with 0 changed, and `pnpm bench routes` found 0 cases better and 0 worse.
-    - One operation took a median of 24.2 ms against 24.4 ms before, one run each.
-    - `show --json` follows the file's shape and not yet its words: `kind` · a node's `label` · `grafical` · `borderWidth` stand where the file writes `type` · `text` · `format` · `border-width`.
-      - A refusal turns the model's names into the file's through a table in `src/objects/issues.ts`, a translation of the kind decision 151 did not choose.
-      - Open: [How the model's names follow the file's](TODO.md#p1discussion-how-the-models-names-follow-the-files).
-  - Done on 2026-11-26 at `e354e158`: a label is an object of its own that names what it is on, and the six sorts that carried one hold no field of it.
-    - A `<label>` on what holds none is refused as `bad-value` with the field `label <id>.on`, such as a label on a node or a mark that had been read and lost.
-    - A script of 371 commands and files answers alike on the old and the new command line but for 13: 6 are `show --json` · 6 come from a label on a node refused, one of them a file left unwritten · 1 prints its own folder.
-    - `pnpm bench diff main --seeds 200` laid out 20 fixtures and 200 fuzz seeds with 0 changed, and `pnpm bench routes` found 0 cases better and 0 worse.
-    - One operation took a median of 24.0 ms against 24.4 ms before, one run each.
-    - `test/code/sorts.txt` went from 10 records to 3: a node and its marks read each other · a type reads the whole diagram.
-    - Two tables keep the old words in answers: `OWNER_FIELDS` in `src/objects/issues.ts` names a label's word as its owner's field · `LABEL_FACTS` in `src/cli/show.ts` prints a label in `show <id>` under its owner's old fields.
-  - Next: a mark becomes an object of its own, so that a `<mark>` on an edge is refused.
-  - Related: decision 085 "A diagram is objects with attributes and relations".
-- found: a review of the code, 2026-11-11 to 2026-11-12
-- touches: [F6.1.1: The object model](../features/F6-output.md#f611-the-object-model)
 
 ## I26: Blocks that never move
 
@@ -662,7 +611,8 @@ Issues
     - The facts that link two sorts go to the whole diagram, with the file of the diagram and the reading and the writing of a whole file.
     - The built-in types of edge and of group become data of the theme, which is the rest of I81: A shape is one file and a type of node is data.
     - The declarations that sorts share go under the sorts, which is the part of I3: One declaration for each attribute that says where a declaration lies.
-    - The model in memory holds objects as the file does, which is I25: The model in memory holds objects as the file does.
+    - The model in memory holds objects as the file does, done on 2026-11-26 at `e8facdbd`: an order · a label · a mark is an object of its own.
+      - `test/code/sorts.txt` holds one record since: `typeNames` in `src/objects/type.ts` takes the whole diagram where it reads only its types.
     - The folders of the families are made, and a test holds that no family reads another.
   - Done on 2026-11-26 at `95f66444`: the facts that link two sorts lie with the whole diagram, and a change that follows a removal with the operations.
     - What a name holds lies in `members.ts`, how lanes and walls run in `runs.ts`, the bars in `bars.ts` and the order within a layer in `order.ts`.
@@ -718,7 +668,7 @@ Issues
       - `show --json` prints the first under the key `kind`, where the file writes `type`.
     - A type of the diagram's own states every attribute a built-in type states, as decision 151 "The file and the model in the code are one thing in two forms" records: a radius · a dash · whether it has a head.
       - `round` is a box with a larger radius and no shape of its own, so `type --set` takes a radius and `--shape round` goes.
-    - It comes after the model in memory holds objects as the file does.
+    - It comes now that the model in memory holds objects as the file does, since 2026-11-26.
   - The help and the guides of the command line list the types by hand, and three lists in `src/objects/issues.ts` name the built-in types for the words agents guess.
   - The refusal `both-on-link` keeps its name and its sentence about a link, while it holds for any type with no arrowhead.
 - found: a survey of the code, 2026-11-20

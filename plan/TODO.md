@@ -11,7 +11,10 @@
     - The form's version waits on I24: A name for the form's version, where the owner picks it.
   - Every attribute of two words differs in its case: `borderWidth` in the model and in `show --json` · `border-width` in the file.
   - `show <id>` prints the model's words too, such as `label` for a node's text.
-  - Two more tables keep a label's old words since labels became objects of their own: `OWNER_FIELDS` in `src/objects/issues.ts` · `LABEL_FACTS` in `src/cli/show.ts`.
+  - More tables keep old words since labels and marks became objects of their own, so that no answer changed:
+    - A label's: `OWNER_FIELDS` in `src/objects/issues.ts` · `LABEL_FACTS` in `src/cli/show.ts`.
+    - A mark's: `MADE_ID` in `src/objects/issues.ts` · `markValue` · `markShown` · `markSlotError` in `src/objects/mark.ts` · `BEFORE_MARKS` in `src/cli/show.ts`.
+    - The keys of a node in `fileKeys` of `src/objects/issues.ts` still hold `marks`.
   - A refusal turns the model's names into the file's through a table in `src/objects/issues.ts`, the kind of translation decision 151 did not choose.
   - Proposed: the model takes the file's words once the owner picks the two names, and `show --json` writes each key as the file does through the attribute's declaration.
 - created: 2026-11-26
