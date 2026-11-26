@@ -2,7 +2,7 @@
 // vocabulary (DESIGNS.md, "The command line comes first, and it holds all an agent needs"). One line per layer, then one line per edge.
 
 import type { Diagram } from "../objects/diagram.ts";
-import { everyNode } from "../objects/node.ts";
+import { everyNode } from "../objects/members.ts";
 import { showColumns } from "./nouns/column.ts";
 import { showDiagramHead } from "./nouns/diagram.ts";
 import { showEdges } from "./nouns/edge.ts";

@@ -11,8 +11,7 @@ import { ID, many, resettable, words } from "./file/words.ts";
 import { block, quote, ref } from "./file/write.ts";
 import type { LabelAlign } from "./label.ts";
 import { LABEL_ALIGNS, named } from "./label.ts";
-import { endNodes } from "./members.ts";
-import { everyNode } from "./node.ts";
+import { sideNodes } from "./members.ts";
 
 /** The wall's attributes after its id and its two sides, in the order of its block (specs/decisions, "An attribute is declared once, and its order is its block's"). */
 const WALL_FIELDS = {
@@ -66,13 +65,6 @@ export function buildWall(x: z.output<typeof wallSchema>): Wall {
 // side lies wholly above the other, up and down when they share layers and one side
 // sits left of the other in each. An edge from one side to the other crosses only
 // where the wall allows it: by its id, or by a node or group at one of its ends.
-
-/** The nodes a side names: each node, and every node of each group, inner groups' included. */
-export function sideNodes(d: Diagram, ids: readonly string[]): string[] {
-  const out = new Set<string>();
-  for (const id of ids) for (const n of endNodes(d, id)) out.add(n);
-  return [...out];
-}
 
 /** Which way a wall runs, with the nodes of its sides: upper then lower, or left then right. */
 export type WallRun =
@@ -157,15 +149,6 @@ export function wallSplit(
     right.push(...ids.slice(cut));
   }
   return { left, right, top, bottom };
-}
-
-/** Every id a wall may name: nodes, groups and edges. */
-export function wallNames(d: Diagram): Set<string> {
-  return new Set([
-    ...everyNode(d).map((n) => n.id),
-    ...(d.groups ?? []).map((g) => g.id),
-    ...d.edges.map((e) => e.id),
-  ]);
 }
 
 /**

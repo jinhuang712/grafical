@@ -1,6 +1,7 @@
 import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
-import { everyNode, type NodeKind } from "../../objects/node.ts";
+import { everyNode } from "../../objects/members.ts";
+import type { NodeKind } from "../../objects/node.ts";
 import { baseKind, kindsOf, sortOfKind } from "../../objects/type.ts";
 import { nodeTypes } from "../../theme/paint.ts";
 import { paintOf, unknownType } from "./find.ts";

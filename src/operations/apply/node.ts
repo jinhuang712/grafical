@@ -1,6 +1,7 @@
 import type { OpError } from "../../core/errors.ts";
 import { RESET } from "../../objects/file/words.ts";
-import { type DiagramNode, everyNode, steppedFrom } from "../../objects/node.ts";
+import { everyNode } from "../../objects/members.ts";
+import { type DiagramNode, steppedFrom } from "../../objects/node.ts";
 import type { SizeMultiple, SizeStep } from "../../objects/style.ts";
 import { nodeTypes, shapeOf } from "../../theme/paint.ts";
 import type { OpOf } from "../ops.ts";

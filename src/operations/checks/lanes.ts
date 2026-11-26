@@ -3,9 +3,9 @@
 import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import { closest } from "../../objects/file/suggest.ts";
-import { inGroup } from "../../objects/group.ts";
 import { laneRun } from "../../objects/lane.ts";
 import type { Layer } from "../../objects/layer.ts";
+import { inGroup } from "../../objects/members.ts";
 
 /** Lane rules: members name an existing lane, one way per diagram, layer lanes touch, groups stay in one lane. */
 export function checkLanes(d: Diagram, index: number): OpError[] {

@@ -13,6 +13,7 @@ import type { LabelAlign } from "./label.ts";
 import { LABEL_ALIGNS } from "./label.ts";
 import type { Mark, MarkSlot } from "./mark.ts";
 import { compactMark, iconsSchema, MARK_SLOTS } from "./mark.ts";
+import { listedNodes } from "./members.ts";
 import { LIKE, ownTable, SIZE_TABLE, STYLE_MARKS } from "./style.ts";
 
 /** A built-in type of node: a type the theme declares, which the operations judge with the theme they are handed. */
@@ -130,12 +131,6 @@ function setMarks(node: DiagramNode, parsed: z.output<typeof iconsSchema>): void
 // column grid from another node, which it moves with. The agent states the steps; the
 // engine puts the node in its cell, and the nodes of the layer it lands in stand aside.
 
-/** Every node: each layer's, in order, then the nodes placed by steps. */
-export function everyNode(d: Diagram): DiagramNode[] {
-  const allNodes = d.layers.flatMap((l) => l.nodes);
-  return d.nodes === undefined || d.nodes.length === 0 ? allNodes : [...allNodes, ...d.nodes];
-}
-
 /** A node's steps as cells across and down: right less left, down less up. */
 export function stepOf(n: DiagramNode): { dx: number; dy: number } {
   return { dx: (n.right ?? 0) - (n.left ?? 0), dy: (n.down ?? 0) - (n.up ?? 0) };
@@ -172,14 +167,6 @@ export const NODE_ATTRS = [
   ...STEP_KEYS,
   ...NODE_ATTRIBUTES.names,
 ];
-
-/** Every node with the layer it sits in, if any: the layers' nodes in order, then the nodes placed by steps. */
-export function listedNodes(d: Diagram): { n: DiagramNode; layer: string | undefined }[] {
-  return [
-    ...d.layers.flatMap((l) => l.nodes.map((n) => ({ n, layer: l.id as string | undefined }))),
-    ...(d.nodes ?? []).map((n) => ({ n, layer: undefined })),
-  ];
-}
 
 /** The node blocks of the file: the layers' nodes in order, then the nodes placed by steps. */
 export function writeNodes(d: Diagram): string[] {

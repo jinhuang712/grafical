@@ -2,7 +2,7 @@ import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import { closest } from "../../objects/file/suggest.ts";
 import { RESET } from "../../objects/file/words.ts";
-import { groupNodes } from "../../objects/group.ts";
+import { groupNodes } from "../../objects/members.ts";
 import type { DiagramNode } from "../../objects/node.ts";
 import type { OpOf } from "../ops.ts";
 import { findNode, nodeIds } from "./find.ts";

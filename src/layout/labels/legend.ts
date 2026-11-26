@@ -7,7 +7,7 @@ import type { Diagram } from "../../objects/diagram.ts";
 import { entryId, type LegendRun, weightKey, wordsOf } from "../../objects/legend.ts";
 import { withFollowedWeights } from "../../objects/like.ts";
 import { MARK_SLOTS, type Mark, markName } from "../../objects/mark.ts";
-import { everyNode } from "../../objects/node.ts";
+import { everyNode } from "../../objects/members.ts";
 import { typesOf } from "../../objects/type.ts";
 import type { Measurer } from "../../text/types.ts";
 import { lookOf } from "../../theme/look.ts";

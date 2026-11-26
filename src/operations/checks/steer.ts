@@ -3,7 +3,8 @@
 
 import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
-import { type Edge, passable } from "../../objects/edge.ts";
+import type { Edge } from "../../objects/edge.ts";
+import { passable } from "../../objects/members.ts";
 
 /** Two edges that may share a trunk: they share a start or an end. */
 function shareEnd(a: Edge, b: Edge): boolean {

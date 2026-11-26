@@ -9,7 +9,7 @@ import { layout } from "../layout/index.ts";
 import type { Scene } from "../layout/scene.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import { stylesheetProblem } from "../objects/file/fields.ts";
-import { everyNode } from "../objects/node.ts";
+import { everyNode } from "../objects/members.ts";
 import type { Op } from "../operations/ops.ts";
 import { createMeasurer } from "../text/index.ts";
 import type { Measurer } from "../text/types.ts";

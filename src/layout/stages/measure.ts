@@ -4,7 +4,7 @@ import { orderByColumns } from "../../objects/column.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import { laneRun, orderByLanes } from "../../objects/lane.ts";
 import { withFollowedWeights } from "../../objects/like.ts";
-import { everyNode } from "../../objects/node.ts";
+import { everyNode } from "../../objects/members.ts";
 import { wallRun, wallSplit } from "../../objects/wall.ts";
 import { edgeWidth, hasHead, strokeLook } from "../../theme/paint.ts";
 import { type Theme, themeOf } from "../../theme/themes.ts";

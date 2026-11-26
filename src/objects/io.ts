@@ -23,7 +23,8 @@ import {
 } from "./layer.ts";
 import { LEGEND_ATTRS, readLegend, writeLegend } from "./legend.ts";
 import { MARK_ATTRS, readMarks, writeMarks } from "./mark.ts";
-import { everyNode, NODE_ATTRS, readPlacedNodes, writeNodes } from "./node.ts";
+import { everyNode } from "./members.ts";
+import { NODE_ATTRS, readPlacedNodes, writeNodes } from "./node.ts";
 import { NOTE_ATTRS, readNotes, writeNotes } from "./note.ts";
 import { readStyles, STYLE_ATTRS, writeStyles } from "./style.ts";
 import { readTexts, TEXT_ATTRS, writeTexts } from "./text.ts";

@@ -6,12 +6,12 @@ import {
   GROUP_KINDS,
   groupChain,
   groupHeight,
-  inGroup,
   innerGroups,
   MAX_GROUP_DEPTH,
 } from "../../objects/group.ts";
 import type { Layer } from "../../objects/layer.ts";
-import { type DiagramNode, everyNode } from "../../objects/node.ts";
+import { everyNode, inGroup } from "../../objects/members.ts";
+import type { DiagramNode } from "../../objects/node.ts";
 import { baseKind } from "../../objects/type.ts";
 import type { OpOf } from "../ops.ts";
 import { findNode, missingNodes, unknownGroup, unknownType } from "./find.ts";

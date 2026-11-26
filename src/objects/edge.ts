@@ -11,7 +11,7 @@ import { ID, many, ON_OFF, resettable } from "./file/words.ts";
 import { block, ref } from "./file/write.ts";
 import type { LabelAlign } from "./label.ts";
 import { LABEL_ALIGNS, named } from "./label.ts";
-import { everyNode } from "./node.ts";
+import { passable } from "./members.ts";
 import type { Own } from "./style.ts";
 import { copyOwn, LIKE, ownFields, ownTable, STYLE_MARKS, takeOwn } from "./style.ts";
 
@@ -173,11 +173,6 @@ export function buildEdge(e: z.output<typeof edgeSchema>): Edge {
 }
 
 // What an edge states to steer its edge (specs/decisions, "An edge is steered by facts and never by coordinates").
-
-/** A node or a group an edge may pass. */
-export function passable(d: Diagram, id: string): boolean {
-  return everyNode(d).some((n) => n.id === id) || (d.groups ?? []).some((g) => g.id === id);
-}
 
 /** After operations removed an object, the edges that named it let go. Returns who let go. */
 export function pruneSteer(d: Diagram): string[] {

@@ -65,15 +65,6 @@ export function laneRun(d: Diagram): LaneRun | undefined {
   return undefined;
 }
 
-/** The node ids a lane holds: the nodes of its layers, or its nodes. */
-export function laneNodes(d: Diagram, id: string): string[] {
-  return d.layers.flatMap((l) =>
-    l.lane === id
-      ? l.nodes.map((n) => n.id)
-      : l.nodes.filter((n) => n.lane === id).map((n) => n.id),
-  );
-}
-
 /**
  * Each node's place across, for column lanes: the index of its lane, -1 for a
  * node outside every lane that comes first in its layer, and the number of lanes

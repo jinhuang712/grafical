@@ -1,5 +1,5 @@
 import type { Diagram } from "../../objects/diagram.ts";
-import { everyNode } from "../../objects/node.ts";
+import { everyNode } from "../../objects/members.ts";
 import type { Op } from "../ops.ts";
 import type { Ctx } from "./context.ts";
 import { aligns, str } from "./shared.ts";

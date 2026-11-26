@@ -6,9 +6,8 @@ import type { Diagram } from "../../objects/diagram.ts";
 import type { Edge } from "../../objects/edge.ts";
 import { closest } from "../../objects/file/suggest.ts";
 import { groupChain } from "../../objects/group.ts";
-import { endNodes } from "../../objects/members.ts";
-import { everyNode } from "../../objects/node.ts";
-import { sideNodes, type Wall, wallRun, wallSplit } from "../../objects/wall.ts";
+import { endNodes, everyNode, sideNodes } from "../../objects/members.ts";
+import { type Wall, wallRun, wallSplit } from "../../objects/wall.ts";
 
 /** Whether an edge runs from one side of a wall to the other. */
 function joinsSides(d: Diagram, e: Edge, a: readonly string[], b: readonly string[]): boolean {

@@ -1,7 +1,7 @@
 // An object may follow another object's look (specs/decisions, "`like` follows an object's look and nothing else").
 
 import type { Diagram } from "./diagram.ts";
-import { everyNode } from "./node.ts";
+import { everyNode } from "./members.ts";
 
 export interface Follower {
   id: string;

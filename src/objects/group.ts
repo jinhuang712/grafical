@@ -11,7 +11,6 @@ import { ID, many, one, PLACE, resettable, TEXT, words } from "./file/words.ts";
 import { block, opt, ref } from "./file/write.ts";
 import type { GroupTitle } from "./label.ts";
 import { LABEL_PLACES, named } from "./label.ts";
-import type { DiagramNode } from "./node.ts";
 import { LIKE, ownTable, STYLE_MARKS } from "./style.ts";
 
 /** The built-in types of a group (specs/decisions, "A type sets a shape and a dash, and one object cannot change them"). */
@@ -87,16 +86,6 @@ export function groupChain(d: Diagram, id: string | undefined): string[] {
     if (!parent.has(at)) break;
   }
   return out;
-}
-
-/** Whether a node lies in a group, directly or through the groups inside it. */
-export function inGroup(d: Diagram, n: DiagramNode, id: string): boolean {
-  return groupChain(d, n.group).includes(id);
-}
-
-/** The nodes of a group, its own and its inner groups', in layer order, then those placed by steps. */
-export function groupNodes(d: Diagram, id: string): DiagramNode[] {
-  return [...d.layers.flatMap((l) => l.nodes), ...(d.nodes ?? [])].filter((n) => inGroup(d, n, id));
 }
 
 /** How many levels a group and the groups inside it take: 1 with none inside it. */

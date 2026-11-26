@@ -2,7 +2,7 @@
 
 import type { Diagram } from "../../objects/diagram.ts";
 import { MAX_GROUP_DEPTH } from "../../objects/group.ts";
-import { everyNode } from "../../objects/node.ts";
+import { everyNode } from "../../objects/members.ts";
 import { IDS, like, type Noun, owned, place, STYLE, styled } from "./shared.ts";
 
 export const group: Noun = {

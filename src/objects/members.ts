@@ -2,12 +2,12 @@
 // container, or two containers. A container is a group, drawn as its system box, a layer, drawn as a band across
 // the diagram once an edge ends at it, or a lane (specs/decisions, "Lanes run one way"). What an end is and holds
 // lies here: its kind, its nodes and the layers it covers. The rules for the two ends of one edge lie in
-// operations/checks/ends.ts.
+// operations/checks/ends.ts. It holds too what a name holds across the sorts: every node, the nodes of a group, a lane
+// or a side of a wall, and what an edge may pass or a wall may name.
 
 import type { Diagram } from "./diagram.ts";
-import { groupNodes } from "./group.ts";
-import { laneNodes } from "./lane.ts";
-import { everyNode } from "./node.ts";
+import { groupChain } from "./group.ts";
+import type { DiagramNode } from "./node.ts";
 
 export type EndKind = "node" | "group" | "layer" | "lane";
 
@@ -54,4 +54,58 @@ export function endLayers(d: Diagram, id: string): [number, number] | undefined 
   });
   if (spanned.length === 0) return undefined;
   return [spanned[0] as number, spanned[spanned.length - 1] as number];
+}
+
+/** Every node: each layer's, in order, then the nodes placed by steps. */
+export function everyNode(d: Diagram): DiagramNode[] {
+  const allNodes = d.layers.flatMap((l) => l.nodes);
+  return d.nodes === undefined || d.nodes.length === 0 ? allNodes : [...allNodes, ...d.nodes];
+}
+
+/** Every node with the layer it sits in, if any: the layers' nodes in order, then the nodes placed by steps. */
+export function listedNodes(d: Diagram): { n: DiagramNode; layer: string | undefined }[] {
+  return [
+    ...d.layers.flatMap((l) => l.nodes.map((n) => ({ n, layer: l.id as string | undefined }))),
+    ...(d.nodes ?? []).map((n) => ({ n, layer: undefined })),
+  ];
+}
+
+/** Whether a node lies in a group, directly or through the groups inside it. */
+export function inGroup(d: Diagram, n: DiagramNode, id: string): boolean {
+  return groupChain(d, n.group).includes(id);
+}
+
+/** The nodes of a group, its own and its inner groups', in layer order, then those placed by steps. */
+export function groupNodes(d: Diagram, id: string): DiagramNode[] {
+  return [...d.layers.flatMap((l) => l.nodes), ...(d.nodes ?? [])].filter((n) => inGroup(d, n, id));
+}
+
+/** The node ids a lane holds: the nodes of its layers, or its nodes. */
+export function laneNodes(d: Diagram, id: string): string[] {
+  return d.layers.flatMap((l) =>
+    l.lane === id
+      ? l.nodes.map((n) => n.id)
+      : l.nodes.filter((n) => n.lane === id).map((n) => n.id),
+  );
+}
+
+/** The nodes a side names: each node, and every node of each group, inner groups' included. */
+export function sideNodes(d: Diagram, ids: readonly string[]): string[] {
+  const out = new Set<string>();
+  for (const id of ids) for (const n of endNodes(d, id)) out.add(n);
+  return [...out];
+}
+
+/** Every id a wall may name: nodes, groups and edges. */
+export function wallNames(d: Diagram): Set<string> {
+  return new Set([
+    ...everyNode(d).map((n) => n.id),
+    ...(d.groups ?? []).map((g) => g.id),
+    ...d.edges.map((e) => e.id),
+  ]);
+}
+
+/** A node or a group an edge may pass. */
+export function passable(d: Diagram, id: string): boolean {
+  return everyNode(d).some((n) => n.id === id) || (d.groups ?? []).some((g) => g.id === id);
 }

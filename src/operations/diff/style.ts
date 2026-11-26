@@ -1,4 +1,4 @@
-import { everyNode } from "../../objects/node.ts";
+import { everyNode } from "../../objects/members.ts";
 import type { Ctx } from "./context.ts";
 import { fields, joined, type Noun, ownFlags, resets, said, same } from "./shared.ts";
 

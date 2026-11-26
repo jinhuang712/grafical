@@ -10,7 +10,7 @@ import {
 } from "../core/geometry.ts";
 import type { Scene } from "../layout/scene.ts";
 import type { Diagram } from "../objects/diagram.ts";
-import { laneNodes } from "../objects/lane.ts";
+import { laneNodes } from "../objects/members.ts";
 import { solidsOf } from "./boxes.ts";
 import type { Found } from "./found.ts";
 
