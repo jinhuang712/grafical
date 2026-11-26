@@ -216,7 +216,7 @@ Its blocks:
                           text-size · text-weight · sublabel-size ·
                           sublabel-weight
   <type> service and each other type of node
-                          fill · border · dash; state also radius
+                          fill · border · dash · radius
   <style> of your own     what style --set takes; a diagram marks it as its own,
                           and it comes before the diagram's own styles
   <type> edge             radius · label-color · label-fill · label-pad-x ·

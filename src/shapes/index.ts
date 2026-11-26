@@ -12,7 +12,6 @@ import { diamond } from "./diamond.ts";
 import { dot } from "./dot.ts";
 import { pill } from "./pill.ts";
 import { ring } from "./ring.ts";
-import { round } from "./round.ts";
 import { SHAPE } from "./sizes.ts";
 import { smallDiamond } from "./small-diamond.ts";
 import type { ShapeDef } from "./types.ts";
@@ -23,7 +22,6 @@ export type { DrawnNode, SampleOf, ShapeDef } from "./types.ts";
 /** Every shape, by its name. */
 export const SHAPES = {
   box,
-  round,
   pill,
   cylinder,
   diamond,

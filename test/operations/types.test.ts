@@ -70,11 +70,10 @@ describe("a type of one's own", () => {
       shape: "cylinder",
       paint: { fill: external?.fill, stroke: external?.stroke, dash: external?.dash },
     });
-    // A round shape's corners take the radius of the theme's round type, since the base states none.
-    expect(drawn("external", "round")?.paint).toEqual({
-      fill: external?.fill,
-      stroke: external?.stroke,
-      dash: external?.dash,
+    // A box's corners take the radius its base states.
+    expect(drawn("state", "box")?.paint).toEqual({
+      fill: state?.fill,
+      stroke: state?.stroke,
       radius: state?.radius,
     });
     // A type that chooses no shape draws its base's, and one made from it draws the shape that one chose.

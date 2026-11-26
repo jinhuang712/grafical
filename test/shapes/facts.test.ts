@@ -4,7 +4,6 @@ import { SHAPES, type Shape } from "../../src/shapes/index.ts";
 /** What each shape states of itself: a slot for a mark left of its text, and one size with no label drawn. */
 const FACTS: Record<Shape, { leftSlot: boolean; dot: boolean }> = {
   box: { leftSlot: true, dot: false },
-  round: { leftSlot: true, dot: false },
   pill: { leftSlot: true, dot: false },
   cylinder: { leftSlot: true, dot: false },
   diamond: { leftSlot: false, dot: false },

@@ -6,15 +6,15 @@ import type { Point, Rect } from "../core/geometry.ts";
 import type { Shape } from "./index.ts";
 import type { SizeStep } from "./sizes.ts";
 
-/** A node as the renderer draws it: its box, its paint, and the corner radii the theme gives a box and a round box. */
+/** A node as the renderer draws it: its box, its paint, and the radius of a box's corners. */
 export interface DrawnNode {
   rect: Rect;
   fill: string;
   stroke: string;
   sw: number;
   dash: string | undefined;
+  /** The radius its type states, or the theme's node radius. */
   radius: number;
-  roundRadius: number;
 }
 
 /** A legend sample: the shape in the small room of a swatch, and the corner radius the legend gives a sample. */

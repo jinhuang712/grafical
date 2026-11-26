@@ -2,7 +2,7 @@
 // in a theme and the kind of value it takes (specs/decisions, "A stylesheet is a .grafical file, and the built-in ones form a library").
 
 import { WEIGHT_LEVEL, WEIGHT_MAX, WEIGHT_MIN } from "../objects/edge.ts";
-import { SHAPES, type Shape } from "../shapes/index.ts";
+import { SHAPES } from "../shapes/index.ts";
 
 /** What a value must be. */
 export type Kind =
@@ -141,19 +141,19 @@ function nodeAttrs(): Record<string, Attr> {
 }
 
 /**
- * What sets one type of node apart: its paint, and the radius of its corners when it draws the round shape. Only a
- * built-in stylesheet declares a type of node, by the shape it draws, and `shape` is "declared" for its block.
+ * What sets one type of node apart: its paint and the radius of its corners. Only a built-in stylesheet declares a type
+ * of node, by the shape it draws, and `declares` says so for its block.
  */
-export function nodeKindAttrs(id: string, shape: Shape | "declared"): Record<string, Attr> {
-  const declares = shape === "declared";
+export function nodeKindAttrs(
+  id: string,
+  { declares }: { declares: boolean },
+): Record<string, Attr> {
   return {
     ...(declares ? { shape: a("shape", "paint", "node", "kinds", id, "shape") } : {}),
     fill: a("color", "paint", "node", "kinds", id, "fill"),
     border: a("color", "paint", "node", "kinds", id, "stroke"),
     dash: a("dash", "paint", "node", "kinds", id, "dash"),
-    ...(declares || shape === "round"
-      ? { radius: a("size", "paint", "node", "kinds", id, "radius") }
-      : {}),
+    radius: a("size", "paint", "node", "kinds", id, "radius"),
   };
 }
 

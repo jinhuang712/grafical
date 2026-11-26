@@ -14,10 +14,7 @@ export const type: Noun = {
       args: [IDS("the types, comma-separated")],
       flags: [
         ["--base <base>", "a built-in type or one of your own, of one sort; a new type needs one"],
-        [
-          "--shape <shape>",
-          "a node's: box, round, pill, cylinder, diamond, small-diamond, dot or ring",
-        ],
+        ["--shape <shape>", "a node's: box, pill, cylinder, diamond, small-diamond, dot or ring"],
         ["--fill <color>", "#rrggbb; - its base's"],
         ["--border <color>", "#rrggbb; - its base's"],
         ["--border-width <n>", "0 to 8, and 0 draws none; - its base's"],

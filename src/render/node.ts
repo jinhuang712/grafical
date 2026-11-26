@@ -12,8 +12,7 @@ function nodeShape(n: SceneNode, P: Paint): string[] {
     stroke: n.look?.border ?? n.paint.stroke,
     sw: n.look?.borderWidth ?? p.strokeWidth,
     dash: n.paint.dash,
-    radius: p.radius,
-    roundRadius: n.paint.radius ?? p.radius,
+    radius: n.paint.radius ?? p.radius,
   });
 }
 

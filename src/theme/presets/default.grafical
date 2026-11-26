@@ -133,7 +133,7 @@
 
 <type> state {
   base: @node
-  shape: round
+  shape: box
   fill: #ffffff
   border: #b4bac3
   radius: 14

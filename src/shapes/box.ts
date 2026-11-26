@@ -1,5 +1,5 @@
-// A box: a rectangle whose corners take the theme's node radius.
-// A round box and a pill are boxes with other corners, so this file also holds what the three share.
+// A box: a rectangle whose corners take the radius its type states, or the theme's node radius.
+// A pill is a box with other corners, so this file also holds what the two share.
 
 import { lineRoom, meetAtEnd, textInside, textTop } from "./common.ts";
 import { rectOutline } from "./draw.ts";
@@ -7,7 +7,7 @@ import { BOX } from "./sizes.ts";
 import type { DrawnNode, SampleOf, ShapeDef } from "./types.ts";
 
 /**
- * A shape that is a rectangle with rounded corners, which a box, a round box and a pill are. They share their size,
+ * A shape that is a rectangle with rounded corners, which a box and a pill are. They share their size,
  * their room for text and where an edge meets them, and differ only in the radius of their corners. A sample in the
  * legend takes the legend's radius unless the shape says otherwise.
  */

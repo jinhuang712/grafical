@@ -230,16 +230,12 @@ export function themeFrom(sheet: Sheet, base: ThemeParts | undefined): ThemePart
   return { paint: out.paint, type: out.type, space: out.space, styles: stylesOver(sheet, base) };
 }
 
-/**
- * What is wrong with a type of node of a theme, or nothing: a type of node draws a shape, and only the round shape has
- * corners of a radius of its type's own.
- */
+/** What is wrong with a type of node of a theme, or nothing: a type of node draws a shape. */
 function nodeTypeFault(out: Record<string, unknown>, nodes: string[]): string | undefined {
-  const of = (id: string, attr: string) => got(out, ["paint", "node", "kinds", id, attr]);
-  const shapeless = nodes.find((id) => of(id, "shape") === undefined);
-  if (shapeless !== undefined) return `the type ${shapeless} draws no shape`;
-  const square = nodes.find((id) => of(id, "radius") !== undefined && of(id, "shape") !== "round");
-  return square === undefined ? undefined : `the type ${square} sets a radius its shape lacks`;
+  const shapeless = nodes.find(
+    (id) => got(out, ["paint", "node", "kinds", id, "shape"]) === undefined,
+  );
+  return shapeless === undefined ? undefined : `the type ${shapeless} draws no shape`;
 }
 
 /** A sheet's styles over its base's: one of the sheet takes the place of its base's of the same name. */

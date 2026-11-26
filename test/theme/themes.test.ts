@@ -118,17 +118,16 @@ describe('stylesheets (specs/decisions, "A stylesheet is a .grafical file, and t
     expect(PAINT.node.kinds.store?.shape).toBe("cylinder");
     const sheet = (block: string) =>
       parseStylesheet(`<stylesheet> {\n  format: 1\n}\n\n${block}\n`, "x.grafical");
-    // A stylesheet of the agent's changes a type's paint, and a round type's radius.
+    // A stylesheet of the agent's changes a type's paint and the radius of any type's corners.
     const own = sheet("<type> state {\n  radius: 20\n  fill: #eeeeff\n}") as Theme;
-    expect(own.paint.node.kinds.state).toMatchObject({ shape: "round", radius: 20 });
-    // It adds no type, gives none another shape and sets no radius on a shape with none of its own.
+    expect(own.paint.node.kinds.state).toMatchObject({ shape: "box", radius: 20 });
+    const square = sheet("<type> service {\n  radius: 10\n}") as Theme;
+    expect(square.paint.node.kinds.service).toMatchObject({ shape: "box", radius: 10 });
+    // It adds no type and gives none another shape.
     const refused = (block: string) => (sheet(block) as OpError[]).map((e) => [e.code, e.field]);
     expect(refused("<type> blob {\n  fill: #ffffff\n}")).toEqual([["bad-stylesheet", "type blob"]]);
     expect(refused("<type> store {\n  shape: box\n}")).toEqual([
       ["bad-stylesheet", "type store.shape"],
-    ]);
-    expect(refused("<type> service {\n  radius: 10\n}")).toEqual([
-      ["bad-stylesheet", "type service.radius"],
     ]);
   });
 

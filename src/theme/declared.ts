@@ -38,11 +38,8 @@ function sortIn(types: Declared, id: string): TypeSort | undefined {
 
 /** The attributes of a type of a sort: all of them where the sheet declares types, and else what its base allows. */
 function sortAttrs(sort: TypeSort, id: string, known: Known): Record<string, Attr> {
-  const { types } = known;
-  if (sort === "node") {
-    return nodeKindAttrs(id, known.declares ? "declared" : (types.node[id]?.shape as Shape));
-  }
-  const of = known.declares ? "declared" : types[sort][id]?.dash !== undefined;
+  if (sort === "node") return nodeKindAttrs(id, known);
+  const of = known.declares ? "declared" : known.types[sort][id]?.dash !== undefined;
   return sort === "edge" ? edgeKindAttrs(id, of) : groupKindAttrs(id, of);
 }
 
@@ -92,7 +89,7 @@ const TYPE_MUST: Record<TypeSort, readonly string[]> = {
 
 /** The attributes a declared type of a sort holds. */
 const DECLARED: Record<TypeSort, (id: string) => Record<string, Attr>> = {
-  node: (id) => nodeKindAttrs(id, "declared"),
+  node: (id) => nodeKindAttrs(id, { declares: true }),
   edge: (id) => edgeKindAttrs(id, "declared"),
   group: (id) => groupKindAttrs(id, "declared"),
 };

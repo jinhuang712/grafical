@@ -14,7 +14,7 @@ export interface NodePaint {
   stroke: string;
   /** Dash pattern of the border, if any. */
   dash?: string;
-  /** The corner radius a round shape takes, if the type gives one. */
+  /** The radius of a box's corners, if the type gives one. */
   radius?: number;
 }
 
@@ -137,19 +137,11 @@ type Typed = { type: string };
 
 /**
  * What a node is drawn with: the shape its own type chooses, or else its built-in kind's, and the paint of that kind
- * (specs/decisions, "A type sets a shape and a dash, and one object cannot change them"). A shape its kind does not
- * draw takes the radius of the theme's first type that draws it, since a type of the diagram's own states none.
+ * (specs/decisions, "A type sets a shape and a dash, and one object cannot change them").
  */
 export function drawnNode(P: Paint, d: Types, n: Typed): { shape: Shape; paint: NodePaint } {
-  const {
-    shape: built,
-    radius: own,
-    ...paint
-  } = P.node.kinds[builtInType(d.types, n.type)] as NodeType;
-  const shape = ownShape(d.types, n.type) ?? built;
-  const radius =
-    shape === built ? own : Object.values(P.node.kinds).find((k) => k.shape === shape)?.radius;
-  return { shape, paint: radius === undefined ? paint : { ...paint, radius } };
+  const { shape, ...paint } = P.node.kinds[builtInType(d.types, n.type)] as NodeType;
+  return { shape: ownShape(d.types, n.type) ?? shape, paint };
 }
 
 /** The shape a node draws: the one its own type chooses, or else its built-in kind's. */

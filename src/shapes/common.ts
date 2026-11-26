@@ -1,4 +1,4 @@
-// What a shape with a rectangular room for text answers the same way: a box, a round box, a pill, a cylinder and the
+// What a shape with a rectangular room for text answers the same way: a box, a pill, a cylinder and the
 // small shapes that draw no text.
 
 import type { Point, Rect } from "../core/geometry.ts";
