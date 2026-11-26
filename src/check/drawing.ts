@@ -14,6 +14,7 @@ import type { Scene, SceneEdge, SceneText } from "../layout/scene.ts";
 import { addedLayer, placeSteps } from "../objects/cells/place-steps.ts";
 import { groupChain } from "../objects/group.ts";
 import type { Diagram, DiagramText } from "../objects/index.ts";
+import { labelsOf } from "../objects/labels.ts";
 import { endKind, endLayers, endNodes } from "../objects/members.ts";
 import { nodesIn } from "../objects/places.ts";
 import { withFollowedWeights } from "../theme/look.ts";
@@ -273,13 +274,15 @@ export function drawing(facts: Diagram, scene: Scene): Drawing {
  */
 function firstEdgesBySort(d: Diagram, inside: Set<string>): Map<string, Map<string, string>> {
   const by = new Map<string, Map<string, string>>();
-  for (const e of withFollowedWeights(d).edges) {
+  const followed = withFollowedWeights(d);
+  const labels = labelsOf(followed);
+  for (const e of followed.edges) {
     for (const [inner, end, way] of [
       [e.from, e.to, "out"],
       [e.to, e.from, "in"],
     ] as const) {
       if (!inside.has(inner) || endNodes(d, end).some((n) => inside.has(n))) continue;
-      const look = [e.kind, e.label ?? "", e.weight ?? "thin", e.both === true];
+      const look = [e.kind, labels.get(e.id)?.text ?? "", e.weight ?? "thin", e.both === true];
       const key = JSON.stringify([way, end, ...look]);
       const firsts = by.get(key) ?? new Map<string, string>();
       if (!firsts.has(inner)) firsts.set(inner, e.id);

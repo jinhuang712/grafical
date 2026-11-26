@@ -7,6 +7,7 @@ import { layout } from "../layout/index.ts";
 import type { Scene } from "../layout/scene.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import { GROUP_TITLES, type GroupTitle } from "../objects/label.ts";
+import { labelOf, titleOf, withLabel } from "../objects/labels.ts";
 import type { Measurer } from "../text/types.ts";
 import type { Found } from "./found.ts";
 
@@ -56,7 +57,7 @@ export function checkTitles(
     out.push({ code: "title-blocked", elements: [column.id, ...acrossEdges], facts: {} });
   }
   for (const group of facts.groups ?? []) {
-    const place = group.titleAt;
+    const place = titleOf(labelOf(facts, group.id));
     const acrossEdges = acrossTitle(scene, group.id);
     if (acrossEdges.length === 0) continue;
     // Each place is a layout of its own.
@@ -79,11 +80,8 @@ function titleWords(p: GroupTitle): string {
 
 /** The places for a group's title, other than its own, where no edge would come near it: each a layout of its own. */
 function clearTitles(facts: Diagram, id: string, measurer: Measurer): string[] {
-  const place = facts.groups?.find((g) => g.id === id)?.titleAt;
-  const at = (p: GroupTitle): Diagram => ({
-    ...facts,
-    groups: (facts.groups ?? []).map((g) => (g.id === id ? { ...g, titleAt: p } : g)),
-  });
+  const place = titleOf(labelOf(facts, id));
+  const at = (p: GroupTitle): Diagram => withLabel(facts, id, p);
   return GROUP_TITLES.filter(
     (p) =>
       (place === undefined || titleWords(p) !== titleWords(place)) &&

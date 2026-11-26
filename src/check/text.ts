@@ -6,6 +6,7 @@ import { NOTE } from "../layout/base/sizes.ts";
 import type { PlacedText, Scene } from "../layout/scene.ts";
 import { addedLayer } from "../objects/cells/place-steps.ts";
 import type { Diagram } from "../objects/diagram.ts";
+import { type Label, labelsOf } from "../objects/labels.ts";
 import { entryId, legendOf } from "../objects/legend.ts";
 import { isEmoji, MARK_SLOTS, markText } from "../objects/mark.ts";
 import { nodesIn } from "../objects/places.ts";
@@ -95,10 +96,11 @@ interface Stated {
 }
 
 /** The texts of the layers and their nodes: each layer's label, each node's label and sublabel, and each plain-text mark. */
-function layerTexts(diagram: Diagram): Stated[] {
+function layerTexts(diagram: Diagram, labels: ReadonlyMap<string, Label>): Stated[] {
   const out: Stated[] = [];
   for (const layer of diagram.layers) {
-    if (!addedLayer(layer.id)) out.push({ id: layer.id, field: "label", text: layer.label });
+    const text = labels.get(layer.id)?.text;
+    if (!addedLayer(layer.id)) out.push({ id: layer.id, field: "label", text });
     for (const n of nodesIn(diagram, layer)) {
       out.push({ id: n.id, field: "label", text: n.label, wraps: true });
       out.push({ id: n.id, field: "sublabel", text: n.sublabel, wraps: true });
@@ -114,14 +116,14 @@ function layerTexts(diagram: Diagram): Stated[] {
 }
 
 /** The texts of the regions: each group's label and sublabel, and each lane's label. */
-function regionTexts(diagram: Diagram): Stated[] {
+function regionTexts(diagram: Diagram, labels: ReadonlyMap<string, Label>): Stated[] {
   return [
     ...(diagram.groups ?? []).flatMap((g) => [
-      { id: g.id, field: "label", text: g.label },
-      { id: g.id, field: "sublabel", text: g.sublabel },
+      { id: g.id, field: "label", text: labels.get(g.id)?.text },
+      { id: g.id, field: "sublabel", text: labels.get(g.id)?.sublabel },
     ]),
     ...(diagram.lanes ?? []).map(
-      (x): Stated => ({ id: x.id, field: "label", text: x.label, wraps: true }),
+      (x): Stated => ({ id: x.id, field: "label", text: labels.get(x.id)?.text, wraps: true }),
     ),
   ];
 }
@@ -132,19 +134,26 @@ function regionTexts(diagram: Diagram): Stated[] {
  * notes (specs/decisions, "Notes as callouts or footnotes") and the texts.
  */
 function statedTexts(diagram: Diagram): Stated[] {
+  const labels = labelsOf(diagram);
   return [
     { id: "title", field: "title", text: diagram.title },
     { id: "subtitle", field: "subtitle", text: diagram.subtitle, wraps: true },
     { id: "caption", field: "caption", text: diagram.caption, wraps: true },
-    ...regionTexts(diagram),
+    ...regionTexts(diagram, labels),
     ...legendOf(diagram.legend).map((e) => ({
       id: `legend-${entryId(e.sort, e.id)}`,
       field: "text",
       text: e.text,
     })),
-    ...layerTexts(diagram),
-    ...diagram.edges.map((e): Stated => ({ id: e.id, field: "label", text: e.label, wraps: true })),
-    ...(diagram.walls ?? []).map((w) => ({ id: w.id, field: "label", text: w.label })),
+    ...layerTexts(diagram, labels),
+    ...diagram.edges.map(
+      (e): Stated => ({ id: e.id, field: "label", text: labels.get(e.id)?.text, wraps: true }),
+    ),
+    ...(diagram.walls ?? []).map((w) => ({
+      id: w.id,
+      field: "label",
+      text: labels.get(w.id)?.text,
+    })),
     ...(diagram.notes ?? []).map(
       (x): Stated => ({ id: x.on, field: "note", text: x.text, wraps: true }),
     ),
