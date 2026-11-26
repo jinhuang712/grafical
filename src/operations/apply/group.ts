@@ -3,7 +3,7 @@ import type { Diagram } from "../../objects/diagram.ts";
 import { RESET } from "../../objects/file/words.ts";
 import type { Group } from "../../objects/group.ts";
 import {
-  GROUP_KINDS,
+  DEFAULT_GROUP_KIND,
   groupChain,
   groupHeight,
   innerGroups,
@@ -15,8 +15,9 @@ import { inGroup } from "../../objects/members.ts";
 import type { DiagramNode } from "../../objects/node.ts";
 import { everyNode, findNode, nodesIn, orderNodes } from "../../objects/places.ts";
 import { baseKind } from "../../objects/type.ts";
+import { groupTypes } from "../../theme/paint.ts";
 import type { OpOf } from "../ops.ts";
-import { missingNodes, unknownGroup, unknownType } from "./find.ts";
+import { missingNodes, paintOf, unknownGroup, unknownType } from "./find.ts";
 import { follow } from "./like.ts";
 import { blockAt, onePlace } from "./place.ts";
 import {
@@ -177,10 +178,10 @@ export function removeGroup(s: State, id: string, how: { out: boolean }, i: numb
   return [];
 }
 
-/** Sets the kind that draws a group: `group` is its default and is never written. */
+/** Sets the kind that draws a group: the default is never written. */
 export function setGroupKind(g: Group, kind: string): void {
-  if (kind === "group") delete g.kind;
-  else g.kind = kind as NonNullable<Group["kind"]>;
+  if (kind === DEFAULT_GROUP_KIND) delete g.kind;
+  else g.kind = kind;
 }
 
 /**
@@ -189,15 +190,16 @@ export function setGroupKind(g: Group, kind: string): void {
  */
 function groupType(s: State, g: Group, id: string, raw: string, i: number): OpError[] {
   const d = s.d;
+  const kinds = groupTypes(paintOf(s));
   if (raw === RESET) delete g.type;
-  else if ((GROUP_KINDS as readonly string[]).includes(raw)) {
+  else if (kinds.includes(raw)) {
     delete g.type;
     setGroupKind(g, raw);
   } else {
     const own = (d.types ?? []).some((x) => x.id === raw);
     const kind = own ? baseKind(d.types, raw) : undefined;
-    if (kind === undefined || !(GROUP_KINDS as readonly string[]).includes(kind)) {
-      return [unknownType(d, raw, i, GROUP_KINDS)];
+    if (kind === undefined || !kinds.includes(kind)) {
+      return [unknownType(d, raw, i, { sort: "group", kinds })];
     }
     g.type = raw;
     setGroupKind(g, kind);

@@ -313,7 +313,7 @@ describe("the target look", () => {
     const data = s.edges.find((e) => e.kind === "data");
     expect(data).toBeDefined();
     if (data === undefined) return;
-    const head = new RegExp(`Z" fill="${PAINT.edge.kinds.data.stroke}"/>`, "g");
+    const head = new RegExp(`Z" fill="${PAINT.edge.kinds.data?.stroke}"/>`, "g");
     const heads = (out: string): number => (out.match(head) ?? []).length;
     const as = (kind: "data" | "optional" | "link") =>
       renderSvg({ ...s, edges: [{ ...data, kind }], legend: [] });
@@ -330,7 +330,7 @@ describe("the target look", () => {
   it("rounds corners and puts the arrowhead 9px long at the end", () => {
     expect(svg).toContain('<path d="M900 152L900 342Q900 348 894 348L809 348"');
     expect(svg).toContain(
-      `<path d="M800 348L809 344L809 352Z" fill="${PAINT.edge.kinds.call.stroke}"/>`,
+      `<path d="M800 348L809 344L809 352Z" fill="${PAINT.edge.kinds.call?.stroke}"/>`,
     );
   });
 

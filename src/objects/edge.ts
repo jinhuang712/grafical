@@ -28,8 +28,8 @@ import { ID, many, ON_OFF, resettable } from "./file/words.ts";
 import { block, ref } from "./file/write.ts";
 import { named } from "./label.ts";
 
-export const EDGE_KINDS = ["call", "async", "data", "link", "optional"] as const;
-export type EdgeKind = (typeof EDGE_KINDS)[number];
+/** A built-in type of edge: a type the theme declares, which the operations judge with the theme they are handed. */
+export type EdgeKind = string;
 
 export interface Edge extends Held<typeof EDGE_FIELDS> {
   id: string;
@@ -81,6 +81,7 @@ const STRETCH_A_HALF_MORE = 1.5;
 export const EDGE_STRETCHES = [STRETCH_A_QUARTER_MORE, STRETCH_A_HALF_MORE, 2] as const;
 export type EdgeStretch = (typeof EDGE_STRETCHES)[number];
 
+/** The type an edge takes when it states none. */
 export const DEFAULT_EDGE_KIND: EdgeKind = "call";
 
 /** The narrowest and widest width of one edge, in pixels (specs/decisions, "Edge weights"). */
@@ -152,7 +153,7 @@ export const edgeSchema = z.strictObject({
   id: nodeId,
   from: nodeId,
   to: nodeId,
-  kind: z.enum(EDGE_KINDS).default(DEFAULT_EDGE_KIND),
+  kind: z.string().default(DEFAULT_EDGE_KIND),
   label: text.optional(),
   labelAlign: z.enum(LABEL_ALIGNS).optional(),
   labelStyle: styleNames,

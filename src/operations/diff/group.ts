@@ -1,5 +1,5 @@
 import { RESET } from "../../objects/file/words.ts";
-import type { Group } from "../../objects/group.ts";
+import { type Group, groupKind } from "../../objects/group.ts";
 import type { GroupTitle } from "../../objects/label.ts";
 import { type Label, labelOf, titleOf } from "../../objects/labels.ts";
 import { nodesIn } from "../../objects/places.ts";
@@ -112,7 +112,7 @@ function groupChanged(ops: Op[], g: Group, was: Group, { had, now }: Labels): vo
   if (now.sublabel !== had.sublabel)
     ops.push({ op: "group.set", ids: [g.id], sublabel: str(now.sublabel) });
   if (g.kind !== was.kind || g.type !== was.type)
-    ops.push({ op: "group.set", ids: [g.id], type: g.type ?? g.kind ?? "group" });
+    ops.push({ op: "group.set", ids: [g.id], type: g.type ?? groupKind(g) });
   const title = titleOf(now);
   if (JSON.stringify(title) !== JSON.stringify(titleOf(had))) ops.push(titleAt(g.id, title));
 }

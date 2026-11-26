@@ -3,12 +3,10 @@
 
 import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
-import { EDGE_KINDS } from "../../objects/edge.ts";
 import { closest } from "../../objects/file/suggest.ts";
-import { GROUP_KINDS } from "../../objects/group.ts";
 import { likelyType } from "../../objects/issues.ts";
 import { everyNode, findNode } from "../../objects/places.ts";
-import { baseKind } from "../../objects/type.ts";
+import { baseKind, type TypeSort } from "../../objects/type.ts";
 import type { Paint } from "../../theme/paint.ts";
 import type { Themes } from "../../theme/themes.ts";
 
@@ -86,22 +84,30 @@ export function unknownEdge(d: Diagram, id: string, i: number, field: string): O
   };
 }
 
+/** The sort of object a type is asked for, with the built-in kinds the theme declares of it. */
+export interface TypesOfSort {
+  sort: TypeSort;
+  kinds: readonly string[];
+}
+
 /**
- * The refusal of a type the diagram does not define, for an object whose built-in kinds are `kinds`: the nearest of
- * the diagram's own types, the likely one, and every type the object could take.
+ * The refusal of a type the diagram does not define, for an object of the sort `of` names, or of any sort when it names
+ * none: the nearest of the diagram's own types, the likely one, and every type the object could take.
  */
 export function unknownType(
   d: Diagram,
   id: string,
   i: number,
-  kinds: readonly string[] = [],
+  of: TypesOfSort | undefined = undefined,
   field = "type",
 ): OpError {
+  const kinds = of?.kinds ?? [];
   // The diagram's own types of the sort asked for, or all of them when no sort is: a type keeps the sort of its base.
   const own = (d.types ?? [])
     .map((x) => x.id)
     .filter((x) => kinds.length === 0 || kinds.includes(baseKind(d.types, x)));
-  const likely = likelyType(id, kinds, own, sortOfKinds(kinds));
+  // A type asked for no sort is guessed as a node's.
+  const likely = likelyType(id, kinds, own, of?.sort ?? "node");
   return {
     code: "unknown-type",
     index: i,
@@ -115,17 +121,10 @@ export function unknownType(
   };
 }
 
-/** The sort of object whose built-in kinds are `kinds`: a node unless they are an edge's or a group's. */
-function sortOfKinds(kinds: readonly string[]): "edge" | "group" | "node" {
-  if (kinds === EDGE_KINDS) return "edge";
-  if (kinds === GROUP_KINDS) return "group";
-  return "node";
-}
-
 /** A diagram with the themes it may name. */
 type Told = { d: Diagram; themes: Themes };
 
-/** The paint of the theme the diagram names, which gives its types of node and the shape each draws. */
+/** The paint of the theme the diagram names, which gives its types of each sort and what each draws. */
 export const paintOf = ({ d, themes }: Told): Paint => themes.of(d.stylesheet).paint;
 
 /**

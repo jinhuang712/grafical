@@ -6,7 +6,7 @@ import {
 } from "../../src/objects/cells/checks.ts";
 import { placeSteps } from "../../src/objects/cells/place-steps.ts";
 import type { Diagram } from "../../src/objects/diagram.ts";
-import { EDGE_KINDS, type Edge, STEP_NUMBER_MAX } from "../../src/objects/edge.ts";
+import { type Edge, STEP_NUMBER_MAX } from "../../src/objects/edge.ts";
 import type { DiagramNode } from "../../src/objects/node.ts";
 import { orderByColumns } from "../../src/objects/order.ts";
 import { laneRun } from "../../src/objects/runs.ts";
@@ -15,6 +15,8 @@ import type { Op } from "../../src/operations/ops.ts";
 import { checkIntegrity } from "../../src/operations/schema.ts";
 import { applyOps, LOADED } from "../../src/pipeline/apply.ts";
 import type { Measurer } from "../../src/text/types.ts";
+import { edgeTypes } from "../../src/theme/paint.ts";
+import { PAINT } from "../../src/theme/themes.ts";
 import { draws, type Text } from "./random.ts";
 
 /**
@@ -46,7 +48,7 @@ export function addBars(d: Diagram, r: () => number): void {
         ? (nodes[int(0, nodes.length - 1)] as string)
         : (groups[int(0, groups.length - 1)] as string);
     const [from, to] = r() < 0.5 ? [other, "bar"] : ["bar", other];
-    const edge: Edge = { id: `b${i}`, from, to, kind: EDGE_KINDS[int(0, 2)] ?? "call" };
+    const edge: Edge = { id: `b${i}`, from, to, kind: edgeTypes(PAINT)[int(0, 2)] ?? "call" };
     if (trial.edges.some((e) => e.from === from && e.to === to)) continue;
     trial.edges.push(edge);
   }

@@ -12,9 +12,11 @@ import { block, opt, ref } from "./file/write.ts";
 import type { GroupTitle } from "./label.ts";
 import { LABEL_PLACES, named } from "./label.ts";
 
-/** The built-in types of a group (specs/decisions, "A type sets a shape and a dash, and one object cannot change them"). */
-export const GROUP_KINDS = ["group", "boundary"] as const;
-export type GroupKind = (typeof GROUP_KINDS)[number];
+/**
+ * A built-in type of group (specs/decisions, "A type sets a shape and a dash, and one object cannot change them"): a type
+ * the theme declares, which the operations judge with the theme they are handed.
+ */
+export type GroupKind = string;
 
 /** The type a group has when it states none, drawn in the look every group starts from. It is never written. */
 export const DEFAULT_GROUP_KIND: GroupKind = "group";
@@ -39,10 +41,15 @@ export interface Group extends Held<typeof GROUP_FIELDS> {
   sublabel?: string;
   /** Where its label sits. Absent: the engine seats it in the head. */
   titleAt?: GroupTitle;
-  /** The kind that draws it. Absent: `group`, a solid frame. */
-  kind?: Exclude<GroupKind, "group">;
+  /** The kind that draws it. Absent: the default type, a solid frame. */
+  kind?: GroupKind;
   /** The type it is, when an agent defined it. `kind` then holds the kind that draws it. */
   type?: string;
+}
+
+/** The built-in type that draws a group: its own, or the default when it states none. */
+export function groupKind(g: Pick<Group, "kind">): GroupKind {
+  return g.kind ?? DEFAULT_GROUP_KIND;
 }
 
 /** Where a region's label sits (specs/decisions, "A region's label sits at a fraction of a side"). */
@@ -57,7 +64,7 @@ export const groupSchema = z.strictObject({
   label: text,
   sublabel: text.optional(),
   titleAt: groupTitle.optional(),
-  kind: z.enum(GROUP_KINDS).optional(),
+  kind: z.string().optional(),
   type: nodeId.optional(),
   ...GROUP_ATTRIBUTES.schema,
 });
@@ -67,7 +74,7 @@ export function buildGroup(g: z.output<typeof groupSchema>): Group {
   const group: Group = { id: g.id, label: g.label };
   if (g.sublabel !== undefined) group.sublabel = g.sublabel;
   if (g.titleAt !== undefined) group.titleAt = g.titleAt;
-  if (g.kind !== undefined && g.kind !== "group") group.kind = g.kind;
+  if (g.kind !== undefined && g.kind !== DEFAULT_GROUP_KIND) group.kind = g.kind;
   if (g.type !== undefined) group.type = g.type;
   GROUP_ATTRIBUTES.copy(g, group);
   return group;

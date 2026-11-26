@@ -11,7 +11,6 @@ export {
 export {
   DEFAULT_EDGE_KIND,
   EDGE_BENDS,
-  EDGE_KINDS,
   EDGE_STRETCHES,
   type Edge,
   type EdgeBend,
@@ -34,7 +33,7 @@ export {
   STYLE_KEYS,
   type StyleKey,
 } from "./file/style-attributes.ts";
-export { GROUP_KINDS, type Group, type GroupKind } from "./group.ts";
+export { DEFAULT_GROUP_KIND, type Group, type GroupKind } from "./group.ts";
 export {
   GROUP_TITLES,
   type GroupTitle,

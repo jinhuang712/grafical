@@ -1,9 +1,8 @@
 import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
-import type { NodeKind } from "../../objects/node.ts";
 import { everyNode } from "../../objects/places.ts";
-import { baseKind, kindsOf, sortOfKind } from "../../objects/type.ts";
-import { nodeTypes } from "../../theme/paint.ts";
+import { baseKind, sortOfKind, type TypeSort } from "../../objects/type.ts";
+import { typeKinds } from "../../theme/paint.ts";
 import { paintOf, unknownType } from "./find.ts";
 import { setGroupKind } from "./group.ts";
 import { unname } from "./legend.ts";
@@ -29,7 +28,7 @@ export const typeSet: Run<"type.set"> = (s, op, i) => {
       ...merged(now as unknown as Fields, op as Fields, TYPE_FIELDS),
       id,
     } as DiagramType;
-    const refused = typeRefusal(d, { type, now, nodes: nodeTypes(paintOf(s)) }, i);
+    const refused = typeRefusal(d, { type, now, kinds: typeKinds(paintOf(s)) }, i);
     if (refused !== undefined) return [refused];
     const at = list.findIndex((x) => x.id === id);
     if (at >= 0) list[at] = type;
@@ -47,23 +46,23 @@ export const typeSet: Run<"type.set"> = (s, op, i) => {
  */
 function typeRefusal(
   d: Diagram,
-  t: { type: DiagramType; now: DiagramType | undefined; nodes: readonly NodeKind[] },
+  t: { type: DiagramType; now: DiagramType | undefined; kinds: Record<TypeSort, string[]> },
   i: number,
 ): OpError | undefined {
-  const { type, now, nodes } = t;
+  const { type, now, kinds } = t;
   if (type.base === undefined) return missingField("base", i);
   const others = (d.types ?? []).filter((x) => x.id !== type.id);
   const chainOf = (x: string): string[] => {
     const up = others.find((y) => y.id === x);
     return up === undefined ? [x] : [x, ...chainOf(up.base)];
   };
-  const sort = sortOfKind(chainOf(type.base).at(-1) as string, nodes);
+  const sort = sortOfKind(chainOf(type.base).at(-1) as string, kinds);
   if (sort === undefined || chainOf(type.base).includes(type.id)) {
-    return unknownType(d, type.base, i, [], "base");
+    return unknownType(d, type.base, i, undefined, "base");
   }
-  const was = now === undefined ? undefined : sortOfKind(chainOf(now.base).at(-1) as string, nodes);
+  const was = now === undefined ? undefined : sortOfKind(chainOf(now.base).at(-1) as string, kinds);
   if (was !== undefined && was !== sort) {
-    return unknownType(d, type.base, i, kindsOf(nodes)[was], "base");
+    return unknownType(d, type.base, i, { sort: was, kinds: kinds[was] }, "base");
   }
   if (type.shape !== undefined && sort !== "node") {
     return { code: "unknown-field", index: i, field: "shape", found: "shape", facts: {} };
@@ -85,9 +84,9 @@ function rebaseTyped(d: Diagram) {
 export const typeRemove: Run<"type.remove"> = (s, op, i) => {
   const d = s.d;
   for (const id of op.ids) {
-    if (!(d.types ?? []).some((x) => x.id === id)) return [unknownType(d, id, i, [], "id")];
+    if (!(d.types ?? []).some((x) => x.id === id)) return [unknownType(d, id, i, undefined, "id")];
     const left = (d.types ?? []).filter((x) => x.id !== id);
-    if (left.some((x) => x.base === id)) return [unknownType(d, id, i, [], "id")];
+    if (left.some((x) => x.base === id)) return [unknownType(d, id, i, undefined, "id")];
     if (left.length > 0) d.types = left;
     else delete d.types;
     for (const o of [...everyNode(d), ...d.edges, ...(d.groups ?? [])]) {
@@ -99,18 +98,19 @@ export const typeRemove: Run<"type.remove"> = (s, op, i) => {
   return [];
 };
 
-/** Gives an object a defined type, whose base must be a kind of that sort of object. */
+/** Gives an object of the sort `sort` a defined type, whose base must be a kind the theme declares of that sort. */
 export function setType(
   s: State,
   o: { kind: string; type?: string } | undefined,
   type: string,
-  kinds: readonly string[],
+  sort: TypeSort,
   i: number,
 ): OpError[] {
   const d = s.d;
-  if (!(d.types ?? []).some((x) => x.id === type)) return [unknownType(d, type, i, kinds)];
+  const of = { sort, kinds: typeKinds(paintOf(s))[sort] };
+  if (!(d.types ?? []).some((x) => x.id === type)) return [unknownType(d, type, i, of)];
   const kind = baseKind(d.types, type);
-  if (o === undefined || !kinds.includes(kind)) return [unknownType(d, type, i, kinds)];
+  if (o === undefined || !of.kinds.includes(kind)) return [unknownType(d, type, i, of)];
   o.type = type;
   o.kind = kind;
   return [];

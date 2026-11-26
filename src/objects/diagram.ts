@@ -6,7 +6,7 @@ import { z } from "zod";
 import type { Column } from "./column.ts";
 import { buildColumn, columnSchema } from "./column.ts";
 import type { Edge } from "./edge.ts";
-import { buildEdge, edgeSchema } from "./edge.ts";
+import { buildEdge, DEFAULT_EDGE_KIND, edgeSchema } from "./edge.ts";
 import { attribute, type Held, table } from "./file/attribute.ts";
 import { text } from "./file/fields.ts";
 import { type Block, take } from "./file/read.ts";
@@ -132,7 +132,7 @@ export interface Diagram extends Held<typeof DIAGRAM_FIELDS> {
   edges: Edge[];
 }
 
-export const diagramSchema = z.strictObject({
+const diagramSchema = z.strictObject({
   grafical: z.number().int().min(1),
   title: text,
   ...DIAGRAM_ATTRIBUTES.schema,
@@ -149,6 +149,23 @@ export const diagramSchema = z.strictObject({
   texts: z.array(textSchema).default([]),
   edges: z.array(edgeSchema).default([]),
 });
+
+/** A list of names as the values a schema's choice takes. */
+const choice = (names: readonly string[]) => z.enum(names as [string, ...string[]]);
+
+/**
+ * The diagram's schema with the built-in types of edge and of group a theme declares, so that a file with a type of
+ * neither is refused where the schema meets it, among its other faults and in their order: the theme, and not the
+ * schema, gives the types.
+ */
+export function diagramSchemaOf(kinds: { edge: readonly string[]; group: readonly string[] }) {
+  return diagramSchema.extend({
+    groups: z.array(groupSchema.extend({ kind: choice(kinds.group).optional() })).default([]),
+    edges: z
+      .array(edgeSchema.extend({ kind: choice(kinds.edge).default(DEFAULT_EDGE_KIND) }))
+      .default([]),
+  });
+}
 
 type Parsed = z.output<typeof diagramSchema>;
 

@@ -3,7 +3,7 @@ import { badgeRect } from "../layout/labels/badge.ts";
 import type { Scene, SceneEdge, SceneNode } from "../layout/scene.ts";
 import { dashAttr, num } from "../shapes/draw.ts";
 import { SHAPES } from "../shapes/index.ts";
-import { hasHead, type Paint, strokeLook } from "../theme/paint.ts";
+import { edgePaint, hasHead, type Paint, strokeLook } from "../theme/paint.ts";
 import type { Behind } from "./behind.ts";
 import { drawEdgeLabel } from "./label.ts";
 
@@ -285,7 +285,7 @@ function ontoOutline(end: Point, next: Point, n: SceneNode | undefined): Point {
 
 /** The stroke and dash an edge is drawn in: its kind's, with the colour of its own look where it has one. */
 function kindLook(e: SceneEdge, P: Paint): { stroke: string; dash?: string } {
-  const base: { stroke: string; dash?: string } = P.edge.kinds[e.kind];
+  const base: { stroke: string; dash?: string } = edgePaint(P, e.kind);
   return e.look?.color === undefined ? base : { ...base, stroke: e.look.color };
 }
 
@@ -372,7 +372,7 @@ export function drawJoins(scene: Scene, P: Paint): string[] {
   for (const j of joinsOf(scene.edges)) {
     const r = strokeLook(j.edge.width, P).strokeWidth + JOIN_DOT_EXTRA;
     out.push(
-      `<circle cx="${num(j.at.x)}" cy="${num(j.at.y)}" r="${num(r)}" fill="${P.edge.kinds[j.edge.kind].stroke}"/>`,
+      `<circle cx="${num(j.at.x)}" cy="${num(j.at.y)}" r="${num(r)}" fill="${edgePaint(P, j.edge.kind).stroke}"/>`,
     );
   }
   return out;

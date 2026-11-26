@@ -2,11 +2,11 @@
 
 import type { OpError } from "../core/errors.ts";
 import { placeSteps } from "../objects/cells/place-steps.ts";
-import { build, type Diagram, diagramSchema, FORMAT_VERSION } from "../objects/diagram.ts";
+import { build, type Diagram, diagramSchemaOf, FORMAT_VERSION } from "../objects/diagram.ts";
 import { parseGrafical } from "../objects/io.ts";
 import { badFileChoice, issuesToErrors } from "../objects/issues.ts";
 import { everyNode, nodesIn, steppedNodes } from "../objects/places.ts";
-import { nodeTypes } from "../theme/paint.ts";
+import { builtInTypes, nodeTypes, type Paint, typeKinds } from "../theme/paint.ts";
 import type { Themes } from "../theme/themes.ts";
 import { checkAligns } from "./checks/aligns.ts";
 import { checkColumns } from "./checks/columns.ts";
@@ -50,7 +50,7 @@ export function checkIntegrity(d: Diagram, themes: Themes, index = 0): OpError[]
     ...steerProblems(d, index),
     ...fixedSizeProblems(d, index, paint),
     ...checkStylesheet(d, themes.builtIn, index),
-    ...checkLegend(d, index, nodeTypes(paint)),
+    ...checkLegend(d, index, builtInTypes(paint)),
     ...checkAligns(d, index, layerOf, everyNodeId(d)),
   ];
 }
@@ -110,7 +110,7 @@ export function validateDiagram(raw: unknown, themes: Themes): Diagram | OpError
   const named = (raw as { stylesheet?: unknown }).stylesheet;
   const paint = themes.of(typeof named === "string" ? named : undefined).paint;
   const kinds = unknownKinds(raw, nodeTypes(paint));
-  const parsed = diagramSchema.safeParse(raw);
+  const parsed = schemaOf(paint).safeParse(raw);
   if (!parsed.success) return [...issuesToErrors(parsed.error.issues, raw, 0), ...kinds];
   if (kinds.length > 0) return kinds;
   const diagram = build(parsed.data);
@@ -132,6 +132,20 @@ function newerFormat(raw: object): OpError | undefined {
     found: String(version),
     facts: { max: FORMAT_VERSION },
   };
+}
+
+/** The diagram's schema for each theme's types of edge and of group, made once. */
+const SCHEMAS = new Map<string, ReturnType<typeof diagramSchemaOf>>();
+
+/** The diagram's schema for the types of edge and of group a theme declares. */
+function schemaOf(paint: Paint): ReturnType<typeof diagramSchemaOf> {
+  const { edge, group } = typeKinds(paint);
+  const key = JSON.stringify([edge, group]);
+  const known = SCHEMAS.get(key);
+  if (known !== undefined) return known;
+  const made = diagramSchemaOf({ edge, group });
+  SCHEMAS.set(key, made);
+  return made;
 }
 
 /**

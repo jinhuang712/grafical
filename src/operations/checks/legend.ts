@@ -32,11 +32,11 @@ export function legendWeightProblem(
 
 /**
  * Legend rules: no name twice in a list, a type that exists, a weight within limits and a mark no longer than a mark may
- * be. `nodes` are the types of node the theme declares.
+ * be. `builtIn` are the types the theme declares.
  */
-export function checkLegend(d: Diagram, index: number, nodes: readonly string[]): OpError[] {
+export function checkLegend(d: Diagram, index: number, builtIn: readonly string[]): OpError[] {
   const errors: OpError[] = [];
-  const types = typeNames(d, nodes);
+  const types = typeNames(d, builtIn);
   for (const sort of LEGEND_SORTS) {
     const list = wordsOf(d.legend, sort);
     const field = `legend.${LEGEND_LISTS[sort]}`;

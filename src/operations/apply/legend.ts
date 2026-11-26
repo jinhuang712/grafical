@@ -15,7 +15,7 @@ import {
 } from "../../objects/legend.ts";
 import { MARK_TEXT_MAX, markNameTooLong } from "../../objects/mark.ts";
 import { typeNames } from "../../objects/type.ts";
-import { nodeTypes } from "../../theme/paint.ts";
+import { builtInTypes } from "../../theme/paint.ts";
 import { weightLevels } from "../../theme/themes.ts";
 import { legendWeightProblem } from "../checks/legend.ts";
 import type { OpOf } from "../ops.ts";
@@ -41,7 +41,7 @@ const legendAddress = (id: string, i: number): OpError =>
  */
 function legendName(s: State, at: { sort: LegendSort; id: string }, i: number): OpError[] | string {
   const { sort, id } = at;
-  if (sort === "type") return typeName(typeNames(s.d, nodeTypes(paintOf(s))), { id, i });
+  if (sort === "type") return typeName(typeNames(s.d, builtInTypes(paintOf(s))), { id, i });
   if (sort === "style") return knownStyle(s, id) ? id : [unknownStyle(s, id, i, "id")];
   if (sort === "weight") return weightName(s, id, i);
   return markName(id, i);

@@ -8,6 +8,7 @@ import { writeDiagram } from "../../src/objects/io.ts";
 import { applyOps, LOADED, readDiagram } from "../../src/pipeline/apply.ts";
 import { renderSvg } from "../../src/render/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
+import { edgeTypes, groupDash, groupTypes, hasHead, lineOf } from "../../src/theme/paint.ts";
 import {
   PAINT,
   parseStylesheet,
@@ -44,7 +45,7 @@ describe('stylesheets (specs/decisions, "A stylesheet is a .grafical file, and t
     expect(Array.isArray(t)).toBe(false);
     expect(t.paint.group.fill).toBe("#102030");
     expect(t.paint.group.stroke).toBe(THEMES.dark?.paint.group.stroke);
-    expect(t.paint.edge.kinds.async.dash).toBe("2 2");
+    expect(t.paint.edge.kinds.async?.dash).toBe("2 2");
     expect(t.type.title.size).toBe(24);
     expect(t.type.title.weight).toBe(600);
   });
@@ -128,6 +129,44 @@ describe('stylesheets (specs/decisions, "A stylesheet is a .grafical file, and t
     ]);
     expect(refused("<type> service {\n  radius: 10\n}")).toEqual([
       ["bad-stylesheet", "type service.radius"],
+    ]);
+  });
+
+  it('declare each type of edge and of group by its base in the built-in ones only (specs/decisions, "The code is cut by five concepts: element, shape, class, theme and layout")', () => {
+    for (const name of Object.keys(THEMES)) {
+      const P = (THEMES[name] as Theme).paint;
+      expect(edgeTypes(P), name).toEqual(edgeTypes(PAINT));
+      expect(groupTypes(P), name).toEqual(groupTypes(PAINT));
+    }
+    expect(edgeTypes(PAINT)).toEqual(["call", "async", "data", "link", "optional"]);
+    expect(groupTypes(PAINT)).toEqual(["group", "boundary"]);
+    expect(edgeTypes(PAINT).filter((k) => !hasHead(PAINT, k))).toEqual(["link"]);
+    expect(groupDash(PAINT, "boundary")).toBe("6 4");
+    expect(groupDash(PAINT, "group")).toBeUndefined();
+    // Solid types draw one line, a dashed type draws its own, and a type with no head draws a plain one.
+    expect(lineOf(PAINT, "call")).toBe(lineOf(PAINT, "data"));
+    expect(new Set(["call", "async", "link", "optional"].map((k) => lineOf(PAINT, k))).size).toBe(
+      4,
+    );
+    const sheet = (block: string) =>
+      parseStylesheet(`<stylesheet> {\n  format: 1\n}\n\n${block}\n`, "x.grafical");
+    // A stylesheet of the agent's changes a type's color, and a dashed type's dash.
+    const own = sheet('<type> optional {\n  color: #112233\n  dash: "2 2"\n}') as Theme;
+    expect(own.paint.edge.kinds.optional).toEqual({ stroke: "#112233", dash: "2 2" });
+    // It adds no type, writes no base, head or shape, and dashes no solid type.
+    const refused = (block: string) => (sheet(block) as OpError[]).map((e) => [e.code, e.field]);
+    expect(refused("<type> wire {\n  base: @edge\n}")).toEqual([["bad-stylesheet", "type wire"]]);
+    expect(refused("<type> call {\n  base: @edge\n}")).toEqual([
+      ["bad-stylesheet", "type call.base"],
+    ]);
+    expect(refused("<type> link {\n  head: off\n}")).toEqual([
+      ["bad-stylesheet", "type link.head"],
+    ]);
+    expect(refused("<type> boundary {\n  shape: box\n}")).toEqual([
+      ["bad-stylesheet", "type boundary.shape"],
+    ]);
+    expect(refused('<type> data {\n  dash: "2 2"\n}')).toEqual([
+      ["bad-stylesheet", "type data.dash"],
     ]);
   });
 

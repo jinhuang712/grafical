@@ -153,9 +153,14 @@ export function shapeOf(P: Paint, d: Types, n: Typed): ShapeDef {
   return SHAPES[ownShape(d.types, n.type) ?? (P.node.kinds[n.kind] as NodeType).shape];
 }
 
+/** The paint of a type of edge the theme has. */
+export function edgePaint(P: Paint, kind: EdgeKind): EdgeType {
+  return P.edge.kinds[kind] as EdgeType;
+}
+
 /** The paint of an edge of the default type, which a sample of a width or a style takes. */
 export function defaultEdgePaint(P: Paint): EdgePaint {
-  return P.edge.kinds[DEFAULT_EDGE_KIND] as EdgeType;
+  return edgePaint(P, DEFAULT_EDGE_KIND);
 }
 
 /** The types of edge a theme has, in the order of their blocks. */
@@ -209,6 +214,11 @@ export function declaredOf(P: Paint): {
 /** The types of each sort of object a theme has, in the order of their blocks. */
 export function typeKinds(P: Paint): Record<TypeSort, string[]> {
   return { node: nodeTypes(P), edge: edgeTypes(P), group: groupTypes(P) };
+}
+
+/** Every type a theme has: its types of node, then of edge, then of group. */
+export function builtInTypes(P: Paint): string[] {
+  return [...nodeTypes(P), ...edgeTypes(P), ...groupTypes(P)];
 }
 
 /** The longest arrowhead a heavy edge grows to, unless the thick one is longer (specs/decisions, "Edge weights"). */

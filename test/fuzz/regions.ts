@@ -4,7 +4,7 @@ import { check } from "../../src/check/index.ts";
 import { layout } from "../../src/layout/index.ts";
 import { validateAlignments, validateGroups } from "../../src/objects/cells/checks.ts";
 import type { Diagram } from "../../src/objects/diagram.ts";
-import { EDGE_KINDS, type Edge } from "../../src/objects/edge.ts";
+import type { Edge } from "../../src/objects/edge.ts";
 import { MAX_GROUP_DEPTH } from "../../src/objects/group.ts";
 import { orderByLanes } from "../../src/objects/order.ts";
 import type { Wall } from "../../src/objects/wall.ts";
@@ -14,6 +14,8 @@ import { checkWalls } from "../../src/operations/checks/walls.ts";
 import { checkIntegrity } from "../../src/operations/schema.ts";
 import { LOADED } from "../../src/pipeline/apply.ts";
 import type { Measurer } from "../../src/text/types.ts";
+import { edgeTypes } from "../../src/theme/paint.ts";
+import { PAINT } from "../../src/theme/themes.ts";
 import { draws, type Text } from "./random.ts";
 
 /**
@@ -156,7 +158,7 @@ export function addContainerEdges(d: Diagram, r: () => number, text: Text): void
         ? (nodes[int(0, nodes.length - 1)] as string)
         : (containers[int(0, containers.length - 1)] as string);
     const [from, to] = r() < 0.5 ? [c, other] : [other, c];
-    const edge: Edge = { id: `c${i}`, from, to, kind: EDGE_KINDS[int(0, 2)] ?? "call" };
+    const edge: Edge = { id: `c${i}`, from, to, kind: edgeTypes(PAINT)[int(0, 2)] ?? "call" };
     if (r() < 0.4) edge.label = text(2, 16);
     const trial: Diagram = { ...d, edges: [...d.edges, edge] };
     if (checkEnds(trial, 0).length > 0) continue;
@@ -235,7 +237,7 @@ function addLaneEdges(d: Diagram, lanes: LaneSpec[], r: () => number, text: Text
     const lane = lanes[int(0, lanes.length - 1)]?.id as string;
     const other = ends[int(0, ends.length - 1)] as string;
     const [from, to] = r() < 0.5 ? [lane, other] : [other, lane];
-    const edge: Edge = { id: `w${i}`, from, to, kind: EDGE_KINDS[int(0, 2)] ?? "call" };
+    const edge: Edge = { id: `w${i}`, from, to, kind: edgeTypes(PAINT)[int(0, 2)] ?? "call" };
     if (r() < 0.4) edge.label = text(2, 16);
     const next: Diagram = { ...d, edges: [...d.edges, edge] };
     if (checkEnds(next, 0).length > 0) continue;

@@ -1,7 +1,7 @@
 // The edge noun: its flags, its help pages and its line in `show`.
 
 import type { Diagram } from "../../objects/diagram.ts";
-import { type Edge, STEP_NUMBER_MAX } from "../../objects/edge.ts";
+import { DEFAULT_EDGE_KIND, type Edge, STEP_NUMBER_MAX } from "../../objects/edge.ts";
 import { type Label, labelsOf } from "../../objects/labels.ts";
 import { IDS, like, type Noun, owned, STYLE, styled } from "./shared.ts";
 
@@ -94,11 +94,11 @@ function tag(what: string, v: unknown): string {
   return v === undefined ? "" : ` [${what} ${v}]`;
 }
 
-/** An edge's type, unless it is a call, its arrowheads, bars and label's place, as a `show` line tags them. */
+/** An edge's type, unless it is the default, its arrowheads, bars and label's place, as a `show` line tags them. */
 function edgeLook(e: Edge, label: Label): string {
   let s = "";
   const type = e.type ?? e.kind;
-  if (type !== "call") s += ` [${type}]`;
+  if (type !== DEFAULT_EDGE_KIND) s += ` [${type}]`;
   if (e.both === true) s += " [both ends]";
   if (e.pass === true) s += " [passes bars]";
   if (label.seat !== undefined) s += " [label beside]";

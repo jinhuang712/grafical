@@ -1,19 +1,16 @@
 // A type: its fields, its schema, its form in the .grafical file, its checks and the table of its operations.
 // Its operations run in operations/apply/type.ts and its difference in operations/diff/type.ts.
-// The shapes are src/shapes/, and which type of node draws which shape is the theme's.
+// The shapes are src/shapes/, and which built-in types of node, edge and group there are is the theme's.
 
 import { z } from "zod";
 import { SHAPES, type Shape } from "../shapes/index.ts";
 import type { Diagram } from "./diagram.ts";
-import { EDGE_KINDS } from "./edge.ts";
 import { attribute, type Held, table } from "./file/attribute.ts";
 import { nodeId } from "./file/fields.ts";
 import { type Block, type Read, take, value } from "./file/read.ts";
 import { LOOK_TABLE } from "./file/style-attributes.ts";
 import { ID, many } from "./file/words.ts";
 import { block, ref } from "./file/write.ts";
-import { GROUP_KINDS } from "./group.ts";
-import type { NodeKind } from "./node.ts";
 
 export type { Shape };
 
@@ -52,15 +49,13 @@ export function buildType(s: z.output<typeof typeSchema>): TypeDef {
 /** The sorts of object a type may be made for. */
 export type TypeSort = "node" | "edge" | "group";
 
-/** The built-in kinds of each sort of object a type may be made for, with the types of node the theme declares. */
-export function kindsOf(nodes: readonly NodeKind[]): Record<TypeSort, readonly string[]> {
-  return { node: nodes, edge: EDGE_KINDS, group: GROUP_KINDS };
-}
-
-/** The sort of object a built-in kind draws, or undefined for a name that is no kind. */
-export function sortOfKind(kind: string, nodes: readonly NodeKind[]): TypeSort | undefined {
-  for (const [sort, kinds] of Object.entries(kindsOf(nodes))) {
-    if (kinds.includes(kind)) return sort as TypeSort;
+/** The sort of object a built-in kind draws among the kinds of each sort the theme declares, or undefined for a name that is no kind. */
+export function sortOfKind(
+  kind: string,
+  kinds: Readonly<Record<TypeSort, readonly string[]>>,
+): TypeSort | undefined {
+  for (const [sort, of] of Object.entries(kinds)) {
+    if (of.includes(kind)) return sort as TypeSort;
   }
   return undefined;
 }
@@ -91,22 +86,22 @@ export function baseKind(types: readonly TypeDef[] | undefined, id: string): str
   return t === undefined ? id : baseKind(types, t.base);
 }
 
-/** Every type a diagram names: the built-in kinds, with the types of node the theme declares, then its own types. */
-export function typeNames(d: Pick<Diagram, "types">, nodes: readonly NodeKind[]): string[] {
-  return [...nodes, ...EDGE_KINDS, ...GROUP_KINDS, ...(d.types ?? []).map((x) => x.id)].filter(
+/** Every type a diagram names: the built-in kinds the theme declares, then its own types. */
+export function typeNames(d: Pick<Diagram, "types">, builtIn: readonly string[]): string[] {
+  return [...builtIn, ...(d.types ?? []).map((x) => x.id)].filter(
     (x, i, all) => all.indexOf(x) === i,
   );
 }
 
 /**
  * The types an object has: its own type and the types it is based on, down to the built-in kind; an object with no
- * type of its own has its kind (a group's absent kind is `group`).
+ * type of its own has its kind.
  */
 export function typesOf(
   types: readonly TypeDef[] | undefined,
-  o: { type?: string; kind?: string },
+  o: { type?: string | undefined; kind: string },
 ): string[] {
-  if (o.type === undefined) return [o.kind ?? "group"];
+  if (o.type === undefined) return [o.kind];
   const out: string[] = [];
   for (
     let at: string | undefined = o.type;

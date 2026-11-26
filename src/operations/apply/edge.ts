@@ -2,7 +2,6 @@ import type { ErrorCode, OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import {
   DEFAULT_EDGE_KIND,
-  EDGE_KINDS,
   type Edge,
   type EdgeBend,
   type EdgeKind,
@@ -16,9 +15,10 @@ import { closest } from "../../objects/file/suggest.ts";
 import { numberOf, RESET } from "../../objects/file/words.ts";
 import { setLabel, takeLabel } from "../../objects/labels.ts";
 import { endIds, endKind, passable } from "../../objects/members.ts";
+import { hasHead, isEdgeType, type Paint } from "../../theme/paint.ts";
 import { weightLevels } from "../../theme/themes.ts";
 import type { OpOf } from "../ops.ts";
-import { unknownEdge, unknownNode } from "./find.ts";
+import { paintOf, unknownEdge, unknownNode } from "./find.ts";
 import { follow } from "./like.ts";
 import {
   badValue,
@@ -36,9 +36,17 @@ import { setType } from "./type.ts";
 
 // --- Edges ---
 
-/** A link has no direction, so it takes no arrowheads at all (specs/decisions, "Edges meet any side"). */
-export function bothOnLink(id: string, i: number, field: string, found: string): OpError {
-  return { code: "both-on-link", index: i, field, found, facts: { edge: id, kind: "link" } };
+/**
+ * An edge whose type draws no arrowhead, as a link has no direction, takes no arrowheads at all (specs/decisions,
+ * "Edges meet any side"): the refusal names the edge and its type.
+ */
+export function bothOnLink(
+  e: { id: string; kind: EdgeKind },
+  i: number,
+  field: string,
+  found: string,
+): OpError {
+  return { code: "both-on-link", index: i, field, found, facts: { edge: e.id, kind: e.kind } };
 }
 
 /** A style that names no built-in stylesheet and no .grafical file (specs/decisions, "A stylesheet is a .grafical file, and the built-in ones form a library"). */
@@ -96,13 +104,14 @@ export function addEdge(s: State, e: NewEdge, i: number): OpError[] {
   const errors = unknownEnds(d, e, i);
   const dup = dupError(d, e.id, i);
   if (dup) errors.push(dup);
-  const kind = edgeKindOf(e.type) ?? DEFAULT_EDGE_KIND;
-  if (e.both && kind === "link") errors.push(bothOnLink(e.id, i, "both", "on"));
+  const P = paintOf(s);
+  const kind = edgeKindOf(P, e.type) ?? DEFAULT_EDGE_KIND;
+  if (e.both && !hasHead(P, kind)) errors.push(bothOnLink({ id: e.id, kind }, i, "both", "on"));
   if (errors.length > 0) return errors;
   const edge = putEdge(d, e, kind);
   touch(s, e.id);
-  if (e.type === undefined || edgeKindOf(e.type)) return [];
-  return setType(s, edge, e.type, EDGE_KINDS, i);
+  if (e.type === undefined || edgeKindOf(P, e.type)) return [];
+  return setType(s, edge, e.type, "edge", i);
 }
 
 /** Puts the edge a new edge's facts make, of the kind `kind`, last among the diagram's edges. */
@@ -123,14 +132,17 @@ export function edgeType(s: State, e: Edge, raw: string, i: number): OpError[] {
     delete e.type;
     return [];
   }
-  const kind = edgeKindOf(type);
+  const P = paintOf(s);
+  const kind = edgeKindOf(P, type);
   if (kind !== undefined) {
-    if (kind === "link" && e.both === true) return [bothOnLink(e.id, i, "type", type)];
+    if (!hasHead(P, kind) && e.both === true) {
+      return [bothOnLink({ id: e.id, kind }, i, "type", type)];
+    }
     delete e.type;
     e.kind = kind;
     return [];
   }
-  return setType(s, e, type, EDGE_KINDS, i);
+  return setType(s, e, type, "edge", i);
 }
 
 /** An edge's weight: a level, a width in pixels, or thin again (specs/decisions, "Edge weights"). */
@@ -236,7 +248,7 @@ function edgeLabel(s: State, e: Edge, label: string | undefined) {
 function edgeBoth(s: State, e: Edge, both: string | undefined, i: number): OpError[] {
   if (both === undefined) return [];
   if (both === "off") delete e.both;
-  else if (e.kind === "link") return [bothOnLink(e.id, i, "id", e.id)];
+  else if (!hasHead(paintOf(s), e.kind)) return [bothOnLink(e, i, "id", e.id)];
   else e.both = true;
   touch(s, e.id);
   return [];
@@ -352,9 +364,7 @@ function edgeNumber(
   touch(s, e.id);
 }
 
-/** A type's built-in edge kind, when it names one. */
-export function edgeKindOf(type: string | undefined): EdgeKind | undefined {
-  return (EDGE_KINDS as readonly (string | undefined)[]).includes(type)
-    ? (type as EdgeKind)
-    : undefined;
+/** A type's built-in edge kind, when it names one the theme `P` declares. */
+export function edgeKindOf(P: Paint, type: string | undefined): EdgeKind | undefined {
+  return isEdgeType(P, type) ? type : undefined;
 }

@@ -4,7 +4,7 @@ import { RESET } from "../../objects/file/words.ts";
 import { type DiagramNode, steppedFrom } from "../../objects/node.ts";
 import { everyNode, type Found, findNode, steppedNodes, takeNode } from "../../objects/places.ts";
 import type { SizeStep } from "../../shapes/sizes.ts";
-import { nodeTypes, shapeOf } from "../../theme/paint.ts";
+import { shapeOf } from "../../theme/paint.ts";
 import type { OpOf } from "../ops.ts";
 import { columnOf } from "./column.ts";
 import { paintOf, unknownNode } from "./find.ts";
@@ -82,7 +82,7 @@ function createNode(
   const errors = addNode(s, n, i);
   const P = paintOf(s);
   if (errors.length > 0 || type === undefined || nodeKindOf(P, type)) return errors;
-  return setType(s, findNode(d, at.id)?.node, type, nodeTypes(P), i);
+  return setType(s, findNode(d, at.id)?.node, type, "node", i);
 }
 
 /** Moves a node that exists to the place `node --set` gives, when it gives one, then sets its facts. */
@@ -190,7 +190,7 @@ function nodeType(s: State, n: DiagramNode, raw: string, i: number): OpError[] {
   else if (nodeKindOf(P, type) !== undefined) {
     delete n.type;
     n.kind = type;
-  } else return setType(s, n, type, nodeTypes(P), i);
+  } else return setType(s, n, type, "node", i);
   return [];
 }
 

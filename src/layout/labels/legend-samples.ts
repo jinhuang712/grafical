@@ -11,6 +11,7 @@ import {
   defaultEdgePaint,
   defaultNodePaint,
   drawnNode,
+  edgePaint,
   groupDash,
   hasHead,
   type Paint,
@@ -28,7 +29,7 @@ export interface Sampling {
 /** A type of edge's sample: a short edge with its arrowhead in the type's dash and color. */
 export function edgeTypeSample(f: Sampling, id: string): LegendSample {
   const kind = baseKind(f.d.types, id) as EdgeKind;
-  const paint = f.P.edge.kinds[kind];
+  const paint = edgePaint(f.P, kind);
   return {
     kind: "edge",
     stroke: f.own(id)?.color ?? paint.stroke,
