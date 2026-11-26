@@ -7,8 +7,7 @@ import { defectBlock } from "../../src/cli/problems.ts";
 import { MARK, MARK_STEP } from "../../src/layout/base/sizes.ts";
 import { layout } from "../../src/layout/index.ts";
 import type { Diagram } from "../../src/objects/diagram.ts";
-import type { DiagramNode } from "../../src/objects/node.ts";
-import { nodesIn, withLayers } from "../../src/objects/places.ts";
+import { type Mark, type MarkSlot, type SlotMark, slotMark } from "../../src/objects/mark.ts";
 import { kindsOf } from "../../src/pipeline/pipeline.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { labels, layered } from "../fixtures/build.ts";
@@ -16,14 +15,13 @@ import { tiny } from "../fixtures/diagrams.ts";
 
 const m = await createMeasurer();
 
-function marked(id: string, marks: NonNullable<DiagramNode["marks"]>): Diagram {
-  return withLayers(
-    tiny,
-    tiny.layers.map((l) => ({
-      layer: l,
-      nodes: nodesIn(tiny, l).map((n) => (n.id === id ? { ...n, marks } : n)),
-    })),
-  );
+/** The diagram's marks on the node `id`, each in the slot it is given under. */
+function onNode(id: string, marks: Partial<Record<MarkSlot, Mark>>): SlotMark[] {
+  return Object.entries(marks).map(([slot, mark]) => slotMark(id, slot as MarkSlot, mark));
+}
+
+function marked(id: string, marks: Partial<Record<MarkSlot, Mark>>): Diagram {
+  return { ...tiny, marks: onNode(id, marks) };
 }
 
 describe("marks in the layout", () => {
@@ -204,11 +202,11 @@ describe("marks in the checker", () => {
               label: "MongoDB catalog",
               kind: "store",
               sublabel: "goods_*, DLQ, retry",
-              marks: { "top-left": "⚠️", "top-right": "P0" },
             },
           ],
         },
       ]),
+      marks: onNode("mongo", { "top-left": "⚠️", "top-right": "P0" }),
       labels: labels({ row: "Store" }),
       edges: [],
     };

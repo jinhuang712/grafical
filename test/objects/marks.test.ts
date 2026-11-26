@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Diagram } from "../../src/objects/diagram.ts";
+import { slotMark } from "../../src/objects/mark.ts";
 import { markAt, marksByNode, marksOf, putMark, takeMark } from "../../src/objects/marks.ts";
 import { layered } from "../fixtures/build.ts";
 
@@ -13,19 +14,20 @@ function sample(): Diagram {
         {
           id: "top",
           nodes: [
-            { id: "a", label: "A", kind: "service", marks: { "top-left": "!", left: "🔥" } },
+            { id: "a", label: "A", kind: "service" },
             { id: "b", label: "B", kind: "service" },
-            {
-              id: "c",
-              label: "C",
-              kind: "service",
-              marks: { "bottom-right": { text: "v2", bg: "#d1242f" } },
-            },
+            { id: "c", label: "C", kind: "service" },
           ],
         },
       ],
-      [{ id: "s", label: "S", kind: "service", from: "a", right: 1, marks: { "top-right": "?" } }],
+      [{ id: "s", label: "S", kind: "service", from: "a", right: 1 }],
     ),
+    marks: [
+      slotMark("a", "top-left", "!"),
+      slotMark("a", "left", "🔥"),
+      slotMark("c", "bottom-right", { text: "v2", bg: "#d1242f" }),
+      slotMark("s", "top-right", "?"),
+    ],
     edges: [],
   };
 }

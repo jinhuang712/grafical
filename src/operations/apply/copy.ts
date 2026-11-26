@@ -7,6 +7,8 @@ import type { Edge } from "../../objects/edge.ts";
 import { type Group, groupChain } from "../../objects/group.ts";
 import { labelOf, setLabel, titleOf, wordsOf } from "../../objects/labels.ts";
 import type { Layer } from "../../objects/layer.ts";
+import type { MarkSlot } from "../../objects/mark.ts";
+import { marksOf, putMark } from "../../objects/marks.ts";
 import { groupNodes, inGroup } from "../../objects/members.ts";
 import type { DiagramNode } from "../../objects/node.ts";
 import { orderByColumns, orderByLanes } from "../../objects/order.ts";
@@ -195,7 +197,7 @@ function copyNode(c: Copy, n: DiagramNode): DiagramNode {
   return out;
 }
 
-/** Puts each copied node in its original's layer, before the first or after the last node of the other group. */
+/** Puts each copied node in its original's layer, before the first or after the last node of the other group, with its original's marks. */
 function placeCopies(d: Diagram, c: Copy, place: CopyPlace): void {
   const theirs = (n: DiagramNode) => inGroup(d, n, place.other);
   for (const l of c.hosts) {
@@ -206,6 +208,10 @@ function placeCopies(d: Diagram, c: Copy, place: CopyPlace): void {
   }
   const stepped = steppedNodes(d).filter((n) => c.copyOf.has(n.id));
   for (const n of stepped) putStepped(d, copyNode(c, n));
+  copyMarks(
+    d,
+    c.members.map((n) => [n.id, mapped(c, n.id)] as const),
+  );
 }
 
 /**
@@ -229,6 +235,15 @@ function copyLabels(d: Diagram, pairs: readonly (readonly [string, string])[]): 
   for (const [from, to] of pairs) {
     const label = labelOf(d, from);
     if (label !== undefined) setLabel(d, to, wordsOf(label));
+  }
+}
+
+/** Gives each copied node the marks of its original, as `[original, copy]` pairs name them. */
+function copyMarks(d: Diagram, pairs: readonly (readonly [string, string])[]): void {
+  for (const [from, to] of pairs) {
+    for (const [slot, mark] of Object.entries(marksOf(d, from) ?? {})) {
+      putMark(d, to, slot as MarkSlot, structuredClone(mark));
+    }
   }
 }
 

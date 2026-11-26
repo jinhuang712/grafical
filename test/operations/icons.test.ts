@@ -1,10 +1,11 @@
 import { describe, expect, it } from "vitest";
 import type { Diagram } from "../../src/objects/index.ts";
 import { writeDiagram } from "../../src/objects/io.ts";
+import { marksOf } from "../../src/objects/marks.ts";
 import { diffDiagrams } from "../../src/operations/diff/index.ts";
 import type { Op } from "../../src/operations/ops.ts";
 import { applyOps, readDiagram } from "../../src/pipeline/apply.ts";
-import { labels, layered, row } from "../fixtures/build.ts";
+import { labels, layered } from "../fixtures/build.ts";
 
 const HASH = "a".repeat(64);
 
@@ -37,14 +38,14 @@ describe('mark --set (specs/decisions, "Marks of any kind")', () => {
       { op: "mark.set", ids: ["x:top-left"], text: "P0" },
       { op: "mark.set", ids: ["x:left"], text: "!" },
     ]) as Diagram;
-    expect(row(d, 0)[0]?.marks).toEqual({ "top-left": "P0", left: "!" });
+    expect(marksOf(d, "x")).toEqual({ "top-left": "P0", left: "!" });
   });
 
   it("keeps a file mark with its hash", () => {
     const d = run([
       { op: "mark.set", ids: ["x:top-right"], file: "warn.svg", sha256: HASH },
     ]) as Diagram;
-    expect(row(d, 0)[0]?.marks?.["top-right"]).toEqual({ file: "warn.svg", sha256: HASH });
+    expect(marksOf(d, "x")?.["top-right"]).toEqual({ file: "warn.svg", sha256: HASH });
   });
 
   it("clears a slot, and drops the empty mapping", () => {
@@ -52,7 +53,7 @@ describe('mark --set (specs/decisions, "Marks of any kind")', () => {
       { op: "mark.set", ids: ["x:top-left"], text: "⚠️" },
       { op: "mark.remove", ids: ["x:top-left"] },
     ]) as Diagram;
-    expect(row(d, 0)[0]?.marks).toBeUndefined();
+    expect(marksOf(d, "x")).toBeUndefined();
   });
 
   it("refuses a text over 6 characters, and says the limit", () => {
@@ -75,7 +76,7 @@ describe('mark --set (specs/decisions, "Marks of any kind")', () => {
       { op: "mark.set", ids: ["x:top-left"], text: "P0", bg: "red" },
       { op: "mark.set", ids: ["x:top-right"], text: "NEW", bg: "#F5C542" },
     ]) as Diagram;
-    expect(row(d, 0)[0]?.marks).toEqual({
+    expect(marksOf(d, "x")).toEqual({
       "top-left": { text: "P0", bg: "#d1242f" },
       "top-right": { text: "NEW", bg: "#f5c542" },
     });
@@ -106,12 +107,12 @@ describe('mark --set (specs/decisions, "Marks of any kind")', () => {
       { op: "mark.set", ids: ["x:top-left"], text: "P0", bg: "red" },
       { op: "mark.set", ids: ["x:top-left"], text: "P1" },
     ]) as Diagram;
-    expect(row(d, 0)[0]?.marks).toEqual({ "top-left": { text: "P1", bg: "#d1242f" } });
+    expect(marksOf(d, "x")).toEqual({ "top-left": { text: "P1", bg: "#d1242f" } });
     const plain = run([
       { op: "mark.set", ids: ["x:top-left"], text: "P0", bg: "red" },
       { op: "mark.set", ids: ["x:top-left"], bg: "-" },
     ]) as Diagram;
-    expect(row(plain, 0)[0]?.marks).toEqual({ "top-left": "P0" });
+    expect(marksOf(plain, "x")).toEqual({ "top-left": "P0" });
   });
 
   it("sets the text color, border, shape and size of a text mark, keeping only what is not default", () => {
@@ -129,7 +130,7 @@ describe('mark --set (specs/decisions, "Marks of any kind")', () => {
       // The defaults are left out of the file.
       { op: "mark.set", ids: ["x:top-right"], text: "v2", shape: "rounded", size: "m" },
     ]) as Diagram;
-    expect(row(d, 0)[0]?.marks).toEqual({
+    expect(marksOf(d, "x")).toEqual({
       "top-left": {
         text: "P0",
         bg: "#d1242f",
@@ -147,7 +148,7 @@ describe('mark --set (specs/decisions, "Marks of any kind")', () => {
       { op: "mark.set", ids: ["x:top-left"], text: "⚠️", size: "l" },
       { op: "mark.set", ids: ["x:top-right"], file: "a.svg", sha256: HASH, size: "s" },
     ]) as Diagram;
-    expect(row(d, 0)[0]?.marks).toEqual({
+    expect(marksOf(d, "x")).toEqual({
       "top-left": { text: "⚠️", size: "l" },
       "top-right": { file: "a.svg", sha256: HASH, size: "s" },
     });

@@ -10,8 +10,6 @@ import { type Block, type Read, take } from "./file/read.ts";
 import { LIKE, ownTable, SIZE_TABLE, STYLE_MARKS } from "./file/style-attributes.ts";
 import { ID, many, one, PLACE, resettable, TEXT, words } from "./file/words.ts";
 import { type Attr, block, num, opt, quote, ref } from "./file/write.ts";
-import type { Mark, MarkSlot } from "./mark.ts";
-import { compactMark, iconsSchema, MARK_SLOTS } from "./mark.ts";
 
 /** A built-in type of node: a type the theme declares, which the operations judge with the theme they are handed. */
 export type NodeKind = string;
@@ -30,8 +28,6 @@ export interface DiagramNode extends Held<typeof NODE_FIELDS> {
   group?: string;
   /** The type it is, when an agent defined it. `kind` then holds the kind that draws it. */
   type?: string;
-  /** Marks in fixed slots, such as a warning at the top-left (specs/decisions, "Marks of any kind"). */
-  marks?: Partial<Record<MarkSlot, Mark>>;
   /** The node a node in no layer is placed from, by the steps below (specs/decisions, "Steps from another node"). */
   from?: string;
   /** Steps down, up, left or right from `from`, each a cell of the column grid (specs/decisions, "Steps from another node"). */
@@ -84,7 +80,6 @@ export const nodeSchema = z.strictObject({
   group: nodeId.optional(),
   type: nodeId.optional(),
   ...NODE_ATTRIBUTES.schema,
-  marks: iconsSchema.optional(),
 });
 
 /** A whole number of steps (specs/decisions, "Steps from another node"). */
@@ -121,7 +116,6 @@ export function buildNode(n: z.output<typeof anyNodeSchema>): DiagramNode {
   if (n.sublabel !== undefined) node.sublabel = n.sublabel;
   if (n.labelAlign !== undefined) node.labelAlign = n.labelAlign;
   if (n.group !== undefined) node.group = n.group;
-  if (n.marks !== undefined) setMarks(node, n.marks);
   if (n.type !== undefined) node.type = n.type;
   NODE_ATTRIBUTES.copy(n, node);
   if ("from" in n) {
@@ -129,15 +123,6 @@ export function buildNode(n: z.output<typeof anyNodeSchema>): DiagramNode {
     for (const k of STEP_KEYS) if (n[k] !== undefined) node[k] = n[k];
   }
   return node;
-}
-
-/** Gives a node the marks of a parsed file, each made compact, when it has any. */
-function setMarks(node: DiagramNode, parsed: z.output<typeof iconsSchema>): void {
-  const marks: NonNullable<DiagramNode["marks"]> = {};
-  for (const slot of MARK_SLOTS) {
-    if (parsed[slot] !== undefined) marks[slot] = compactMark(parsed[slot]);
-  }
-  if (Object.keys(marks).length > 0) node.marks = marks;
 }
 
 // Nodes placed by steps (specs/decisions, "Steps from another node"): a node in no layer, placed some cells of the
@@ -198,12 +183,8 @@ export function writeNodes(nodes: readonly DiagramNode[]): string[] {
   );
 }
 
-/** One node block as the plain object, with its layer and the marks that name it. */
-export function readNode(
-  r: Read,
-  marksOn: Map<string, Record<string, unknown>>,
-  b: Block,
-): Record<string, unknown> {
+/** One node block as the plain object, with its layer. */
+export function readNode(r: Read, b: Block): Record<string, unknown> {
   const o: Record<string, unknown> = { id: b.id };
   take(
     b,
@@ -220,20 +201,15 @@ export function readNode(
   );
   NODE_ATTRIBUTES.take(b, o);
   r.typed(b, o);
-  const onNode = marksOn.get(b.id as string);
-  if (onNode !== undefined) o.marks = onNode;
   return o;
 }
 
 /** The nodes in no layer, placed by steps. */
-export function readPlacedNodes(
-  r: Read,
-  marksOn: Map<string, Record<string, unknown>>,
-): Record<string, unknown>[] {
+export function readPlacedNodes(r: Read): Record<string, unknown>[] {
   return r
     .of("node")
     .filter((b) => !b.attrs.has("layer"))
-    .map((b) => readNode(r, marksOn, b));
+    .map((b) => readNode(r, b));
 }
 
 const STEP = words(steps, { number: true });

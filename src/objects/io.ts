@@ -24,6 +24,7 @@ import {
 } from "./layer.ts";
 import { LEGEND_ATTRS, readLegend, writeLegend } from "./legend.ts";
 import { MARK_ATTRS, readMarks, writeMarks } from "./mark.ts";
+import { fileMarks } from "./marks.ts";
 import { NODE_ATTRS, readNode, readPlacedNodes, writeNodes } from "./node.ts";
 import { NOTE_ATTRS, readNotes, writeNotes } from "./note.ts";
 import { everyNode, membersIn } from "./places.ts";
@@ -52,7 +53,7 @@ export function writeGrafical(d: Diagram): string {
     ...writeNodes(everyNode(d)),
     ...writeEdges(d.edges),
     ...writeLabels([...labelsOf(d).values()]),
-    ...writeMarks(everyNode(d)),
+    ...writeMarks(fileMarks(d)),
     ...writeNotes(d.notes),
     ...writeTexts(d.texts),
     ...writeLegend(d.legend),
@@ -137,11 +138,7 @@ function namesNothing(r: Read): OpError | undefined {
  * The nodes of the layers, in the diagram's order of the layers, each layer's in the order its `<order>` lists them,
  * so that the nodes of the plain object run in each layer in order across.
  */
-function readLayerNodes(
-  r: Read,
-  orders: Map<string, string[]>,
-  marksOn: Map<string, Record<string, unknown>>,
-): Record<string, unknown>[] {
+function readLayerNodes(r: Read, orders: Map<string, string[]>): Record<string, unknown>[] {
   const byId = new Map(r.of("node").map((b) => [b.id as string, b]));
   const texts = new Set(r.of("text").map((b) => b.id as string));
   return (orders.get("diagram") ?? []).flatMap((layer) =>
@@ -149,7 +146,7 @@ function readLayerNodes(
       .filter((id) => !texts.has(id))
       .map((id) => {
         const b = byId.get(id);
-        return b === undefined ? { id, layer } : readNode(r, marksOn, b);
+        return b === undefined ? { id, layer } : readNode(r, b);
       }),
   );
 }
@@ -170,12 +167,11 @@ function readTextOrders(r: Read, orders: Map<string, string[]>): Record<string, 
 function readObjects(r: Read, root: Block): Record<string, unknown> | OpError[] {
   const out: Record<string, unknown> = {};
   readDiagramBlock(root, out);
-  const marksOn = readMarks(r);
   const orders = readOrders(r);
   out.layers = readLayers(r, orders);
   const line = badOrder(r, orders);
   if (line !== undefined) return [bad(r.text, line)];
-  const nodes = [...readLayerNodes(r, orders, marksOn), ...readPlacedNodes(r, marksOn)];
+  const nodes = [...readLayerNodes(r, orders), ...readPlacedNodes(r)];
   if (nodes.length > 0) out.nodes = nodes;
   const kept = readTextOrders(r, orders);
   if (kept.length > 0) out.orders = kept;
@@ -188,6 +184,8 @@ function readObjects(r: Read, root: Block): Record<string, unknown> | OpError[] 
   out.edges = readEdges(r);
   const labels = readLabels(r, orders.get("diagram") ?? []);
   if (labels.length > 0) out.labels = labels;
+  const marks = readMarks(r);
+  if (marks.length > 0) out.marks = marks;
   out.types = readTypes(r);
   out.styles = readStyles(r);
   const legend = readLegend(r);

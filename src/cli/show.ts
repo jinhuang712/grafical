@@ -5,6 +5,7 @@ import type { Diagram } from "../objects/diagram.ts";
 import type { Label } from "../objects/label.ts";
 import { labelOf, titleOf } from "../objects/labels.ts";
 import type { Layer } from "../objects/layer.ts";
+import { marksOf } from "../objects/marks.ts";
 import { everyNode, orderIn } from "../objects/places.ts";
 import { showColumns } from "./nouns/column.ts";
 import { showDiagramHead } from "./nouns/diagram.ts";
@@ -135,6 +136,19 @@ function withLabelFacts(d: Diagram, sort: string, o: object): object {
   return Object.fromEntries([...entries.slice(0, at), ...words, ...entries.slice(at)]);
 }
 
+/** The facts of a node that come before its marks: the model held its marks after its group and before its type. */
+const BEFORE_MARKS = new Set(["id", "label", "kind", "layer", "sublabel", "labelAlign", "group"]);
+
+/** A node's facts with its marks among them, by their slots, where the node held them. */
+function withMarkFacts(d: Diagram, sort: string, o: object): object {
+  const marks = sort === "node" ? marksOf(d, (o as { id: string }).id) : undefined;
+  if (marks === undefined) return o;
+  const entries = Object.entries(o);
+  const found = entries.findIndex(([k]) => !BEFORE_MARKS.has(k));
+  const at = found < 0 ? entries.length : found;
+  return Object.fromEntries([...entries.slice(0, at), ["marks", marks], ...entries.slice(at)]);
+}
+
 /**
  * One object and what refers to it (specs/decisions, "The file is blocks of attributes, and a reference carries @"), or
  * undefined when no object has the ID. Nobody searches the file as text: this is how an agent finds what touches a name.
@@ -166,7 +180,7 @@ export function showObject(d: Diagram, id: string): string | undefined {
   const [sort, object] = found;
   const head = [
     `${sort} ${id}`,
-    ...facts(withLabelFacts(d, sort, placeless(d, sort, object as object))),
+    ...facts(withMarkFacts(d, sort, withLabelFacts(d, sort, placeless(d, sort, object as object)))),
   ];
   const used = refs.length === 0 ? [] : ["used by:", ...refs.map((r) => `  ${r}`)];
   return `${[...head, ...used].join("\n")}\n`;

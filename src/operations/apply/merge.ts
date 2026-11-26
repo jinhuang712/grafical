@@ -4,6 +4,7 @@ import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import type { Edge } from "../../objects/edge.ts";
 import { labelsOf } from "../../objects/labels.ts";
+import { takeMarks } from "../../objects/marks.ts";
 import type { DiagramNode } from "../../objects/node.ts";
 import {
   type Found,
@@ -39,6 +40,8 @@ export function mergeNodes(s: State, op: OpOf<"node.merge">, i: number): OpError
   );
   const merged = new Set(op.nodes);
   for (const id of op.nodes.slice(1)) takeNode(d, id);
+  // The new node holds none of the marks of the parts, even when it takes the id of one.
+  takeMarks(d, op.id);
   touch(s, op.id, ...op.nodes);
   stepFromMerged(s, merged, op.id);
   dropAligns(s, merged);

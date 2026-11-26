@@ -7,7 +7,7 @@ import { STEP_NUMBER_MAX, WEIGHT_MAX, WEIGHT_MIN } from "./edge.ts";
 import { ID_NODE, ID_SUFFIX, STEP_NUMBER, WEIGHT } from "./file/fields.ts";
 import { closest, editDistance } from "./file/suggest.ts";
 import { kebab } from "./file/write.ts";
-import { MARK_TEXT_MAX } from "./mark.ts";
+import { MARK_SLOT_ISSUE, MARK_TEXT_MAX, markShown, markSlotError } from "./mark.ts";
 
 /** The characters an id may hold. */
 const ID_CHARS = ["a-z", "0-9", ".", "_", "-"];
@@ -70,6 +70,7 @@ const SORT_OF: Record<string, string> = {
   nodes: "node",
   edges: "edge",
   labels: "label",
+  marks: "mark",
   notes: "note",
   texts: "text",
 };
@@ -82,12 +83,26 @@ const NODE_ATTRS: Record<string, string> = { label: "text", labelAlign: "text-al
 const attrOf = (sort: string, field: string): string =>
   (sort === "node" ? NODE_ATTRS[field] : undefined) ?? FILE_ATTRS[field] ?? kebab(field);
 
-/** The ID the file gives an object of the list `list` at `k`: an order's, a label's and a note's are made from it. */
+/** The words an ID is made from, in the objects that take none of their own: an order's, a label's, a mark's and a note's. */
+interface Made {
+  of?: unknown;
+  on?: unknown;
+  slot?: unknown;
+}
+
+/** How the file names the objects of the lists whose objects hold no ID, from what each holds and its place `k` in the list. */
+const MADE_ID: Record<string, (o: Made | undefined, k: number) => string | undefined> = {
+  notes: (_o, k) => `note-${k + 1}`,
+  orders: (o) => (typeof o?.of === "string" ? `${o.of}-order` : undefined),
+  labels: (o) => (typeof o?.on === "string" ? `${o.on}-label` : undefined),
+  marks: (o) => `${o?.on}-${o?.slot}`,
+};
+
+/** The ID the file gives an object of the list `list` at `k`. */
 function idOf(raw: unknown, list: string, k: number): string | undefined {
-  const o = getPath(raw, [list, k]) as { id?: unknown; of?: unknown; on?: unknown } | undefined;
-  if (list === "notes") return `note-${k + 1}`;
-  if (list === "orders") return typeof o?.of === "string" ? `${o.of}-order` : undefined;
-  if (list === "labels") return typeof o?.on === "string" ? `${o.on}-label` : undefined;
+  const o = getPath(raw, [list, k]) as (Made & { id?: unknown }) | undefined;
+  const made = MADE_ID[list];
+  if (made !== undefined) return made(o, k);
   return typeof o?.id === "string" ? o.id : undefined;
 }
 
@@ -95,7 +110,7 @@ function idOf(raw: unknown, list: string, k: number): string | undefined {
  * A place of a parsed file as a refusal names it, by the object's sort and ID and the attribute's name in the file
  * (specs/decisions, "The file and the model in the code are one thing in two forms"): `node db.type`, `node db` for
  * the object itself, `label api-label.text` for a label's word and `label api-label.color` for its look,
- * `mark db-left.text` for a node's mark, and `diagram.title` for the diagram's own attributes.
+ * `mark db-left.text` for a mark, and `diagram.title` for the diagram's own attributes.
  */
 export function fileField(raw: unknown, path: readonly PropertyKey[]): string {
   const [list, k, field, ...rest] = path;
@@ -116,19 +131,14 @@ function diagramField(key: string, sub: PropertyKey | undefined): string {
   return `diagram.${attrOf("diagram", key)}`;
 }
 
-/** The name of a field that lies deeper than the object's own attribute, a label's look or a node's mark, or nothing. */
+/** The name of a field that lies deeper than the object's own attribute, a label's look, or nothing. */
 function elsewhere(
   at: { sort: string; id: string | undefined; field: string },
   rest: readonly PropertyKey[],
 ): string | undefined {
   const { sort, id, field } = at;
-  const [sub, attr] = rest;
+  const [sub] = rest;
   const leaf = (key: unknown, of: string) => (typeof key === "string" ? `.${attrOf(of, key)}` : "");
-  if (sort === "node") {
-    return field === "marks" && typeof sub === "string"
-      ? `mark ${id}-${sub}${leaf(attr, "mark")}`
-      : undefined;
-  }
   return sort === "label" && field === "look" ? `label ${id}${leaf(sub, "label")}` : undefined;
 }
 
@@ -185,8 +195,9 @@ function issueErrors(
   const at: IssueAt = {
     index,
     base: field === undefined || field === "" ? {} : { field },
-    found: getPath(raw, path),
+    found: path[0] === "marks" ? markShown(raw, path) : getPath(raw, path),
   };
+  if (issue.message === MARK_SLOT_ISSUE) return [markSlotError(getPath(raw, path), index)];
   if (issue.code === "unrecognized_keys") return unknownKeys(issue, raw, at, naming);
   if (issue.code === "invalid_value") return [badChoice(issue, raw, at)];
   return [messageError(issue, at) ?? codeError(issue, at)];

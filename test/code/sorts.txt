@@ -1,3 +1,1 @@
-src/objects/mark.ts -> src/objects/node.ts
-src/objects/node.ts -> src/objects/mark.ts
 src/objects/type.ts -> src/objects/diagram.ts

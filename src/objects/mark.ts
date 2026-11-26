@@ -1,13 +1,14 @@
 // A mark: its fields, its schema, its form in the .grafical file, its checks and the table of its operations.
-// Its operations run in operations/apply/mark.ts and its difference in operations/diff/mark.ts.
+// The diagram holds its marks as the file does, each naming its node and its slot; objects/marks.ts asks and changes
+// them. Its operations run in operations/apply/mark.ts and its difference in operations/diff/mark.ts.
 
 import { z } from "zod";
+import type { OpError } from "../core/errors.ts";
 import { attribute, type Held, table } from "./file/attribute.ts";
 import { text } from "./file/fields.ts";
 import { type Read, take, value } from "./file/read.ts";
 import { many, resettable, TEXT, words } from "./file/words.ts";
-import { type Attr, block, quote, ref } from "./file/write.ts";
-import type { DiagramNode } from "./node.ts";
+import { type Attr, block, opt, quote, ref } from "./file/write.ts";
 
 /**
  * Where a mark sits on a node (specs/decisions, "Marks of any kind"): over one of its four corners, or in a column
@@ -149,59 +150,157 @@ const markSchema = z.union([
   }),
 ]);
 
-export const iconsSchema = z.strictObject({
-  "top-left": markSchema.optional(),
-  "top-right": markSchema.optional(),
-  "bottom-left": markSchema.optional(),
-  "bottom-right": markSchema.optional(),
-  left: markSchema.optional(),
-});
-
+/** The attribute names a mark block takes in the file. */
 export const MARK_ATTRS = ["on", "slot", "file", "hash", ...MARK_ATTRIBUTES.names, "text"];
 
-function markAttrs(m: Mark): Attr[] {
-  if (typeof m === "string") return [["text", quote(m)]];
-  if ("file" in m) {
-    return [
-      ["file", quote(m.file)],
-      ["hash", quote(m.sha256)],
-      ["size", m.size],
-    ];
-  }
-  return [...MARK_ATTRIBUTES.write(m), ["text", quote(m.text)]];
+/**
+ * A mark as the diagram holds it, in the words of the `<mark>` block: the node it is on and its slot, then what it is,
+ * in the order of the block (specs/grafical-file.md, "`<mark>`"). A mark of a file says its file and its hash; a mark
+ * of a text says its text and, over it, what a badge sets.
+ */
+export interface SlotMark extends MarkStyle {
+  readonly on: string;
+  readonly slot: MarkSlot;
+  readonly file?: string;
+  readonly hash?: string;
+  readonly text?: string;
 }
 
-/** The marks of the nodes, each node's in the order of its slots. */
-export function writeMarks(nodes: readonly DiagramNode[]): string[] {
-  const blocks: string[] = [];
-  for (const n of nodes) {
-    for (const slot of MARK_SLOTS) {
-      const m = n.marks?.[slot];
-      if (m === undefined) continue;
-      blocks.push(
-        block("mark", `${n.id}-${slot}`, [["on", ref(n.id)], ["slot", slot], ...markAttrs(m)]),
-      );
-    }
+/** The words of a mark after its `on` and its `slot`, in the order of its block. */
+const SLOT_WORDS = ["file", "hash", ...MARK_ATTRIBUTES.names, "text"] as const;
+
+/** The mark `mark` in a slot of the node `on`, as the diagram holds it. */
+export function slotMark(on: string, slot: MarkSlot, mark: Mark): SlotMark {
+  if (typeof mark === "string") return { on, slot, text: mark };
+  if ("file" in mark) {
+    const { file, sha256, size } = mark;
+    return { on, slot, file, hash: sha256, ...(size === undefined ? {} : { size }) };
   }
-  return blocks;
+  const { text: words, ...style } = mark;
+  const out: Record<string, unknown> = { on, slot };
+  for (const name of SLOT_WORDS) {
+    const v = name === "text" ? words : (style as Record<string, unknown>)[name];
+    if (v !== undefined) out[name] = v;
+  }
+  return out as unknown as SlotMark;
 }
 
-/** The marks of each node, by its ID, in the slots they name. */
-export function readMarks(r: Read): Map<string, Record<string, unknown>> {
-  const marksOn = new Map<string, Record<string, unknown>>();
+/** The mark a slot holds, as a value: a text alone is the text, a file is its file and its hash. */
+export function markOf(m: SlotMark): Mark {
+  if (m.file !== undefined) {
+    return {
+      file: m.file,
+      sha256: m.hash as string,
+      ...(m.size === undefined ? {} : { size: m.size }),
+    };
+  }
+  const style: Record<string, unknown> = {};
+  for (const name of MARK_ATTRIBUTES.names) {
+    const v = (m as unknown as Record<string, unknown>)[name];
+    if (v !== undefined) style[name] = v;
+  }
+  if (Object.keys(style).length === 0) return m.text as string;
+  return { text: m.text as string, ...style } as Mark;
+}
+
+/**
+ * A mark of a parsed file as the value its schema checks: its words but its node and its slot, with the file's hash
+ * as its SHA-256, and a text alone as the text. What a refusal shows of a mark is this value.
+ */
+export function markValue(raw: unknown): unknown {
+  if (raw === null || typeof raw !== "object") return raw;
+  const o: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(raw)) {
+    if (k === "on" || k === "slot") continue;
+    o[k === "hash" ? "sha256" : k] = v;
+  }
+  const keys = Object.keys(o);
+  return keys.length === 1 && keys[0] === "text" ? o.text : o;
+}
+
+/**
+ * What a refusal shows at `path` of a file whose list of marks is `raw.marks`: the mark as its value, and its words
+ * inside it. A path that is none of a mark's is shown as it is.
+ */
+export function markShown(raw: unknown, path: readonly PropertyKey[]): unknown {
+  const [list, k, ...rest] = path;
+  const at = (v: unknown, key: PropertyKey): unknown =>
+    v !== null && typeof v === "object" ? (v as Record<PropertyKey, unknown>)[key] : undefined;
+  const marks = at(raw, list as PropertyKey);
+  const mark = markValue(at(marks, k as PropertyKey));
+  return rest.reduce(at, mark);
+}
+
+/** The refusal of a mark whose slot is none of the slots: a key its node does not take, with no slot to offer in its place. */
+export function markSlotError(mark: unknown, index: number): OpError {
+  const { on, slot } = (mark ?? {}) as { on?: unknown; slot?: unknown };
+  return {
+    code: "unknown-field",
+    index,
+    field: `mark ${on}-${slot}`,
+    found: String(slot),
+    facts: { allowed: [], likely: [] },
+  };
+}
+
+/** The message of the issue of a slot that is none of the slots: a mark names its slot among the slots. */
+export const MARK_SLOT_ISSUE = "mark-slot";
+
+/**
+ * A mark of a parsed file, checked as its value is, and as the diagram holds it: a slot that is none of the slots is
+ * refused, as is a value the schema refuses.
+ */
+export const slotMarkSchema = z.unknown().transform((v, ctx) => {
+  const slot = (v as { slot?: unknown } | null)?.slot;
+  if (!(MARK_SLOTS as readonly unknown[]).includes(slot)) {
+    ctx.addIssue({ code: "custom", message: MARK_SLOT_ISSUE, input: v });
+    return z.NEVER;
+  }
+  const r = markSchema.safeParse(markValue(v));
+  if (!r.success) {
+    for (const issue of r.error.issues) ctx.addIssue(issue as Parameters<typeof ctx.addIssue>[0]);
+    return z.NEVER;
+  }
+  const on = (v as { on?: unknown }).on;
+  return slotMark(String(on), slot as MarkSlot, compactMark(r.data));
+});
+
+/** One mark block: the node it is on, its slot, and what it is. */
+function markBlock(m: SlotMark): string {
+  const attrs: Attr[] =
+    m.file === undefined
+      ? [...MARK_ATTRIBUTES.write(m), ["text", opt(m.text, quote)]]
+      : [
+          ["file", quote(m.file)],
+          ["hash", opt(m.hash, quote)],
+          ["size", m.size],
+        ];
+  return block("mark", `${m.on}-${m.slot}`, [["on", ref(m.on)], ["slot", m.slot], ...attrs]);
+}
+
+/** The mark blocks, in the order given, which is the file's order of marks. */
+export function writeMarks(marks: readonly SlotMark[]): string[] {
+  return marks.map(markBlock);
+}
+
+/**
+ * The marks of a file as plain objects, in the order of their blocks: a later mark in a slot of a node is the mark the
+ * slot holds, and the one before it is not read.
+ */
+export function readMarks(r: Read): Record<string, unknown>[] {
+  const at = new Map<string, Record<string, unknown>>();
   for (const b of r.of("mark")) {
     const on = value(b.attrs.get("on") as string) as string;
     const slot = b.attrs.get("slot") as string;
-    const o: Record<string, unknown> = {};
-    take(b, { file: "file", hash: "sha256" }, o);
+    const o: Record<string, unknown> = { on, slot };
+    take(b, { file: "file", hash: "hash" }, o);
     MARK_ATTRIBUTES.take(b, o);
     take(b, { text: "text" }, o);
-    const keys = Object.keys(o);
-    const onNode = marksOn.get(on) ?? {};
-    onNode[slot] = keys.length === 1 && keys[0] === "text" ? o.text : o;
-    marksOn.set(on, onNode);
+    const key = JSON.stringify([on, slot]);
+    at.delete(key);
+    at.set(key, o);
   }
-  return marksOn;
+  return [...at.values()];
 }
 
 /** The operations on a mark, by name, as the command line takes them. */

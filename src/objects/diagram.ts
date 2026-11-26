@@ -22,6 +22,8 @@ import type { Layer, LayerOrder } from "./layer.ts";
 import { buildLayer, layerOrderSchema, layerSchema } from "./layer.ts";
 import type { Legend } from "./legend.ts";
 import { buildLegend, LEGEND_PLACES, LEGEND_RUNS, legendSchema } from "./legend.ts";
+import { type SlotMark, slotMarkSchema } from "./mark.ts";
+import { marksInFileOrder } from "./marks.ts";
 import type { DiagramNode } from "./node.ts";
 import { anyNodeSchema, buildNode } from "./node.ts";
 import type { Note } from "./note.ts";
@@ -143,6 +145,11 @@ export interface Diagram extends Held<typeof DIAGRAM_FIELDS> {
    * objects/labels.ts alone.
    */
   labels?: Label[];
+  /**
+   * The marks on the nodes, each naming its node and its slot, in the file's order of marks: each node's in the order of
+   * the slots, the nodes in the order of every node. Absent: none. Asked and changed through objects/marks.ts alone.
+   */
+  marks?: SlotMark[];
 }
 
 const diagramSchema = z.strictObject({
@@ -154,6 +161,7 @@ const diagramSchema = z.strictObject({
   legend: legendSchema.optional(),
   layers: z.array(layerSchema).default([]),
   nodes: z.array(anyNodeSchema).default([]),
+  marks: z.array(slotMarkSchema).default([]),
   orders: z.array(layerOrderSchema).default([]),
   groups: z.array(groupSchema).default([]),
   lanes: z.array(laneSchema).default([]),
@@ -245,6 +253,10 @@ export function build(p: Parsed, labels: readonly Label[] = []): Diagram {
   buildLooks(p, d);
   buildPlaces(p, d);
   if (labels.length > 0) d.labels = [...labels];
+  if (p.marks.length > 0) {
+    d.marks = [...p.marks];
+    marksInFileOrder(d);
+  }
   return d;
 }
 

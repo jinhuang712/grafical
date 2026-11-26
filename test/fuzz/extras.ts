@@ -8,6 +8,7 @@ import { placeSteps } from "../../src/objects/cells/place-steps.ts";
 import type { Diagram } from "../../src/objects/diagram.ts";
 import { type Edge, STEP_NUMBER_MAX } from "../../src/objects/edge.ts";
 import { setLabel } from "../../src/objects/labels.ts";
+import { markAt } from "../../src/objects/marks.ts";
 import type { DiagramNode } from "../../src/objects/node.ts";
 import { orderByColumns } from "../../src/objects/order.ts";
 import { nodesIn, putStepped, steppedNodes, takeNode } from "../../src/objects/places.ts";
@@ -267,7 +268,10 @@ export function addNodeKinds(d: Diagram, r: () => number, m: Measurer): void {
     const x = r();
     if (x < 0.1) n.kind = "state";
     else if (x < 0.15) n.kind = "terminal";
-    else if (x < 0.2 && fits({ ...n, kind: "decision" }, n.size ?? "m", m, { left: n.marks?.left }))
+    else if (
+      x < 0.2 &&
+      fits({ ...n, kind: "decision" }, n.size ?? "m", m, { left: markAt(d, n.id, "left") })
+    )
       n.kind = "decision";
     else if (x < 0.23) n.kind = "initial";
     else if (x < 0.26) n.kind = "final";

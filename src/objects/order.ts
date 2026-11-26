@@ -6,6 +6,7 @@
 import { columnRanks } from "./column.ts";
 import type { Diagram } from "./diagram.ts";
 import { labelsInFileOrder } from "./labels.ts";
+import { marksInFileOrder } from "./marks.ts";
 import type { DiagramNode } from "./node.ts";
 import { inFileOrder, nodesIn, orderIn, orderMembers, orderNodes } from "./places.ts";
 import { laneRanks, laneRun } from "./runs.ts";
@@ -14,8 +15,8 @@ import { cellTexts } from "./text.ts";
 /**
  * Keeps each layer's order whole: it lists exactly the layer's nodes and the texts that sit in it, its nodes in their
  * order across. A text keeps its slot among the members; a node new to the layer takes the slot after the node before
- * it, and the nodes fill their slots in their order across. The diagram's nodes, orders and labels then run as the
- * file writes them, and a label on an object the diagram no longer holds goes.
+ * it, and the nodes fill their slots in their order across. The diagram's nodes, orders, labels and marks then run as the
+ * file writes them, and a label or a mark on an object the diagram no longer holds goes.
  */
 export function syncOrders(d: Diagram): void {
   for (const l of d.layers) {
@@ -43,6 +44,7 @@ export function syncOrders(d: Diagram): void {
   }
   inFileOrder(d);
   labelsInFileOrder(d);
+  marksInFileOrder(d);
 }
 
 /**
