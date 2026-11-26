@@ -40,7 +40,7 @@
 - created: 2026-11-20
 - status: OPEN
 - found: the owner's talk on the code's structure, 2026-11-20.
-- blocks: I80: The folders of `src` follow what a diagram is · I3: One declaration for each attribute · I83: Each sort is turned into geometry in one place · I84: A type of diagram has fixed places.
+- blocks: I3: One declaration for each attribute · I83: Each sort is turned into geometry in one place · I84: A type of diagram has fixed places.
 
 ### [P2][DISCUSSION] How a command names a label and a mark
 

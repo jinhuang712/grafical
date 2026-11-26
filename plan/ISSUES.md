@@ -38,7 +38,6 @@ Issues
 │   ├── I57: A name for a diagram's type
 │   ├── I65: Where nodes land is found once for each write
 │   ├── I68: Every smell `broom` finds is cleared
-│   ├── I80: The folders of `src` follow what a diagram is
 │   ├── I81: A shape is one file and a type of node is data
 │   ├── I82: One registry of the sorts of object
 │   ├── I83: Each sort is turned into geometry in one place
@@ -589,57 +588,6 @@ Issues
   - The prompts: `order-states` · `refund-flow` · `checkout-dependencies` · the public brief with groups · `laptop-swimlane` · `steps-data-flow` · `delivery-events` · `booking-c4` · `photo-cloud` · `catalog-deployment`.
 - found: the roadmap's CP8.5: Every kind of diagram, merged on 2026-11-13
 
-## I80: The folders of `src` follow what a diagram is
-
-- type: refactor
-- why: The first cut of `src` follows what a diagram is, as decision 148 "Objects say what a diagram is, the layout says where things go, and each thing has one home" says, and today's folders do not.
-  - Done on 2026-11-20 at `86a6594`: the model parted into `src/objects/` and `src/operations/`, and the column grid with the placing by steps lies in `src/objects/cells/`.
-    - `pnpm bench diff 74a2d36 --seeds 200` laid out 20 fixtures and 200 fuzz seeds with 0 changed, and `pnpm bench routes` found 0 cases better and 0 worse.
-  - Done on 2026-11-20 at `2444af62`: `src/engine/` became `src/pipeline/`, and a write and a try end in `src/pipeline/write.ts`, so `src/cli/write.ts` imports no layout and no checker.
-    - `pnpm bench diff ff484f78 --seeds 200` laid out 20 fixtures and 200 fuzz seeds with 0 changed.
-  - Done on 2026-11-25 at `1b2d5506`: `show --drawn` · `check` · `render` · `view` ask `src/pipeline/read.ts` for the diagram laid out and checked.
-    - No file of `src/cli/` imports the layout or the renderer, and of the checker only how a drawing prints.
-    - The old and the new command line print the same bytes on the 20 fixtures, and `pnpm bench diff aa185bba --seeds 200` laid out 20 fixtures and 200 fuzz seeds with 0 changed.
-  - Done on 2026-11-20 at `a4d03daf`: the 13 checks that `checkIntegrity` calls lie in `src/operations/checks/` with one file and one test file for each rule, as the owner said the same day.
-    - `pnpm bench diff 0f1c45df --seeds 200` laid out 20 fixtures and 200 fuzz seeds with 0 changed, and `pnpm bench routes` found 0 cases better and 0 worse.
-    - A sort's file keeps the facts that others ask of it, such as `endNodes` · `wallRun` · `laneNodes` · `groupNodes`.
-  - The sorts lie in families under `src/objects/`: nodes · edges · regions · cells · texts · looks.
-    - A thing lies where it is what it is, as the owner said on 2026-11-25.
-    - A wall lies with the regions, since it is a space of the picture as a bar is.
-    - The folders wait: moved into them on 2026-11-26, the families read one another in 11 pairs, 9 of them for values.
-      - The owner held the same day that things of one level do not read one another, so a ring shows a cut that is not right yet.
-      - Three things make a sort read another: words they share that lie in one sort's file · one object that holds another in memory · a question about two sorts that lies in one sort's file.
-  - Decision 150 "A sort's file reads no other sort, and what links two sorts lies with the whole diagram" sets on 2026-11-26 how the sorts come apart, in five steps.
-    - The facts that link two sorts go to the whole diagram, with the file of the diagram and the reading and the writing of a whole file.
-    - The built-in types of edge and of group become data of the theme, which is the rest of I81: A shape is one file and a type of node is data.
-    - The declarations that sorts share go under the sorts, which is the part of I3: One declaration for each attribute that says where a declaration lies.
-    - The model in memory holds objects as the file does, done on 2026-11-26 at `e8facdbd`: an order · a label · a mark is an object of its own.
-      - `test/code/sorts.txt` held one record since, and is empty since `4685c751`: `typeNames` in `src/objects/type.ts` took the whole diagram where it read only its types.
-    - The folders of the families are made, and a test holds that no family reads another.
-  - Done on 2026-11-26 at `95f66444`: the facts that link two sorts lie with the whole diagram, and a change that follows a removal with the operations.
-    - What a name holds lies in `members.ts`, how lanes and walls run in `runs.ts`, the bars in `bars.ts` and the order within a layer in `order.ts`.
-    - `like.ts` is gone: its rules lie with the operations, and the weight an edge follows with the theme.
-    - 22 functions of the sorts take the list of their own sort where they took the whole diagram.
-    - `test/code/sorts.test.ts` holds the levels, and 28 imports still run against them: 9 read the attributes in the file of a style · 8 read the file of a label · 4 read the whole diagram · 7 read another sort.
-    - `pnpm bench diff ef5dc300 --seeds 200` laid out 20 fixtures and 200 fuzz seeds with 0 changed, and `pnpm bench routes` found 0 cases better and 0 worse.
-  - Done on 2026-11-26 at `c8046b37`: the words the sorts share lie under them in `src/objects/file/`.
-    - The attributes a style holds, which an object may hold itself, lie in `style-attributes.ts`, and the file of a style keeps what one style is.
-    - The alignments of a text lie with the other lists of values in `fields.ts`, and the writer of heads with the writers of blocks.
-    - 17 imports still run against the levels: 6 read how a label is read and built · 4 read the whole diagram · 3 are the types reading the built-in types of each sort · 4 are a layer that holds its nodes and a node that holds its marks.
-  - Done on 2026-11-26 at `302e5d2a`: the built-in types of edge and of group are data of the theme, so the file of a type reads no file of another sort.
-    - 13 imports still run against the levels, and each comes from an object that holds another in memory.
-    - `pnpm bench diff 551c3446 --seeds 200` laid out 20 fixtures and 200 fuzz seeds with 0 changed, and `pnpm bench routes` found 0 cases better and 0 worse.
-  - Done on 2026-11-26 at `476dbdf2`: `src/objects/ends.ts` is split by what each thing is.
-    - What a name stands for lies in `members.ts`, a layer drawn as a bar in `layer.ts`, and how the two ends of an edge face each other in `meeting.ts`.
-  - Done on 2026-11-26 at `b504ea48`: `wallAllows` links a wall and an edge, so it lies in `src/operations/checks/walls.ts`.
-    - `pnpm bench diff 2f990239 --seeds 200` laid out 20 fixtures and 200 fuzz seeds with 0 changed, and `pnpm bench routes` found 0 cases better and 0 worse.
-  - Done on 2026-11-25: `specs/model.md` became `specs/operations.md`, with its title and the 11 links to it.
-  - Done on 2026-11-26 at `ed2b9c17`: the scene lies in the layout that makes it, at `src/layout/scene.ts`, and `src/scene/` is gone.
-    - `pnpm bench diff 89917f8a --seeds 200` laid out 20 fixtures and 200 fuzz seeds with 0 changed, and `pnpm bench routes` found 0 cases better and 0 worse.
-  - No answer and no picture changes.
-- found: the owner's talk on the code's structure, 2026-11-20
-- next: [What the structure of 2026-11-20 leaves open](TODO.md#p1discussion-what-the-structure-of-2026-11-20-leaves-open), a discussion in TODO
-
 ## I81: A shape is one file and a type of node is data
 
 - type: refactor
@@ -666,7 +614,7 @@ Issues
   - A type is read as one chain, as the owner chose on 2026-11-26: a type of the diagram's own, the built-in type it starts from and the type the engine itself knows at the end, such as `db` · `store` · `node`.
     - A built-in type such as `store` stays ready-made, and it is the result of what it inherits and what it changes, which no code knows by name.
     - The chain had been read in two halves: the built-in half when a stylesheet is read and the diagram's own half at layout, with a function of its own for a shape · a paint · a dash · a head · a look.
-    - Done on 2026-11-26 at `4685c751`: a node, an edge and a group hold one `type`, as their block does, and `builtInType` in `src/objects/type.ts` reads a type's chain to the built-in type at its end.
+    - Done on 2026-11-26 at `4685c751`: a node, an edge and a group hold one `type`, as their block does, and `builtInType` in `src/objects/looks/type.ts` reads a type's chain to the built-in type at its end.
       - `show --json` prints `type`, and a refusal's fact that names an object's type is `type` where it was `kind`.
       - A file whose type ends in a built-in type of another sort is refused with the type as written, such as `db`, where it named the built-in type `initial`.
     - Done on 2026-11-27 at `4729d485`: one function reads a type's shape, radius, dash and head from the nearest type of its chain that states it, and a type of the diagram's own states every attribute a built-in type of its sort states, as decision 151 "The file and the model in the code are one thing in two forms" records.
