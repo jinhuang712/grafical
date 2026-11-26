@@ -69,7 +69,7 @@ The words `grafical` uses, one name for each thing. Each entry gives the meaning
 - **Type:** says what a node, an edge or a group is and decides how it is drawn.
   - A class that may name a shape, and an element has one.
   - Lost name: *kind*.
-  - In code: `kind`, for the type and for the shape it draws.
+  - In code: `kind`, for the built-in type a type starts from.
 - **Style:** a named set of looks, spacing and sizes that an object marks.
   - A class that names no shape, and an element marks many.
   - Where two styles say the same thing, the one defined later in the file wins.

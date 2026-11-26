@@ -77,6 +77,7 @@ A type says what a sort of thing looks like, and an object says which one it is 
 - A built-in type is named as any other: `@service` · `@call` · `@boundary`.
 - A change to a type changes every object of that type.
 - An object may override what its type holds, except its shape.
+- A type that names a shape keeps the fill, the border and the dash of the built-in type it starts from.
 
 The built-in node types:
 
@@ -425,7 +426,7 @@ A reference to a type or a style that does not exist refuses the file, as every 
 
 ## Stylesheets
 
-A stylesheet is a `.grafical` file that opens with a `<stylesheet>` block and holds `<type>`, `<style>` and `<weight>` blocks of looks and nothing else. A diagram names it with `stylesheet`, by a built-in name such as `dark` or by a path, which may lie anywhere. Its own `<style>` blocks are styles a diagram may mark, and they come before the diagram's.
+A stylesheet is a `.grafical` file that opens with a `<stylesheet>` block and holds `<type>`, `<style>` and `<weight>` blocks of looks and nothing else. A diagram names it with `stylesheet`, by a built-in name such as `dark` or by a path, which may lie anywhere. Its own `<style>` blocks are styles a diagram may mark, and they come before the diagram's. In a built-in stylesheet the `<type>` block of a type of node names its `shape`, which makes it a type of node. A stylesheet of the agent's holds no `shape` and no type of its own.
 
 ## Decisions
 

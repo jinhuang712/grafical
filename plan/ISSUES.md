@@ -621,7 +621,7 @@ Issues
       - A layer drawn as a bar goes to the layer.
       - How the two ends of an edge face each other stays with the edges.
     - `wallAllows` links a wall and an edge, so it goes to `src/operations/checks/`.
-    - `type.ts` lists the built-in types of each sort, which waits on I81: A shape is one file and a type of node is data.
+    - `type.ts` reads the built-in types of edge and of group from their lists, which waits on I81: A shape is one file and a type of node is data.
   - Done on 2026-11-25: `specs/model.md` became `specs/operations.md`, with its title and the 11 links to it.
   - Done on 2026-11-26 at `ed2b9c17`: the scene lies in the layout that makes it, at `src/layout/scene.ts`, and `src/scene/` is gone.
     - `pnpm bench diff 89917f8a --seeds 200` laid out 20 fixtures and 200 fuzz seeds with 0 changed, and `pnpm bench routes` found 0 cases better and 0 worse.
@@ -637,15 +637,18 @@ Issues
   - Done on 2026-11-26 at `6823faf0`: the shapes are a part of their own in `src/shapes/` that names no type of node, with their sizes beside them.
     - Each shape says whether it has one size and a slot left of its text, so `FIXED_SIZE` and `NO_LEFT_SLOT` are gone.
     - `pnpm bench diff 7829fc9d --seeds 200` laid out 20 fixtures and 200 fuzz seeds with 0 changed, and the SVG of every fixture kept its bytes.
-  - The built-in types of node are still lists in the code: `NODE_KINDS` in `src/objects/node.ts` · `KIND_SHAPE` and `SHAPE_KINDS` in `src/objects/type.ts`.
-    - `SHAPE_KINDS` gives each shape a built-in type that draws it, so a new shape forces a new built-in type.
-    - A drawn node carries a built-in type's name, and the renderer takes its shape and its paint from that one name.
-    - The reader of a stylesheet takes a `<type>` block only for a name of those lists, and `src/style/attrs.ts` gives the type `state` its radius by name.
-    - The help and the guides of the command line list the types by hand.
-  - A type of the diagram's own that names a shape loses its base's paint and dash, since it is drawn as the built-in type of that shape.
-    - A type with the base `queue` and the shape `cylinder` is drawn in the paint of `store`, and one with the base `external` and the shape `box` loses its dash.
-    - Mending it changes such pictures, and the owner sees each before and after.
-  - The types of edge and of group are lists in the code too: `EDGE_KINDS` · `GROUP_KINDS`, with a group's dash a comparison with the name `boundary`.
+  - Done on 2026-11-26 at `bd81dd54`: a built-in type of node is a `<type>` block of the built-in default stylesheet that names its shape, and the theme holds each type's shape with its paint.
+    - `NODE_KINDS` · `KIND_SHAPE` · `SHAPE_KINDS` are gone, and the layout, the checks and the operations ask the theme which types of node there are and which shape each draws.
+    - A drawn node carries its shape and its paint, so the renderer and the checker look nothing up by a type's name.
+    - A stylesheet of the agent's adds no type and gives none another shape, and it sets a radius only on a type that draws the round shape.
+    - The old and the new command line print the same bytes on the 20 fixtures, and 200 fuzz seeds keep their SVG.
+  - Done on 2026-11-26 at `cdaa5cef`: a type of the diagram's own that names a shape keeps the paint and the dash of the built-in type it starts from.
+    - It had been drawn as the built-in type of that shape: one with the base `queue` and the shape `cylinder` in the paint of `store`, and one with the base `external` without its dash.
+    - Only such pictures changed: `pnpm bench diff bd81dd54 --seeds 200` laid out 20 fixtures and 200 fuzz seeds with 0 changed.
+    - Evidence: `plan/evidence/own-type-shape.png`, five such types before and after.
+    - Next: the owner looks at the picture.
+  - The help and the guides of the command line list the types by hand, and `NODE_GUESS` in `src/objects/issues.ts` names the built-in types for the words agents guess.
+  - The types of edge and of group are lists in the code: `EDGE_KINDS` · `GROUP_KINDS`, with a group's dash a comparison with the name `boundary`.
 - found: a survey of the code, 2026-11-20
 - touches:
   - [F1.1.1: Types and shapes](../features/F1-elements.md#f111-types-and-shapes)
