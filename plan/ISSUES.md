@@ -301,7 +301,7 @@ Issues
 - type: refactor
 - why: The file is a flat list of objects, and the model in memory is not.
   - In the file a node names its layer, an order is a block of its own and so is an edge's label.
-  - In memory an edge carries its label in five fields and a node holds its marks, as a layer held its nodes until 2026-11-26.
+  - In memory a node holds its marks, as a layer held its nodes and an edge or a region its label until 2026-11-26.
   - So reading a file builds the nested object back and writing takes it apart, with code for each sort of object.
   - Decision 150 "A sort's file reads no other sort, and what links two sorts lies with the whole diagram" brings it forward on 2026-11-26, since a layer that holds its nodes makes the file of a layer read the file of a node.
     - First every reader asks the whole diagram which nodes a layer has, and then the model turns flat behind that question.
@@ -311,7 +311,7 @@ Issues
   - A survey of 2026-11-26 counted what holds another in memory: 164 places touch the nodes a layer holds · at least 184 touch a label that an edge or a region carries · 14 touch the marks of a node.
     - The parsed file is nested before the schema sees it, and 54 files of the tests touch the nested fields.
     - The nested shape reached a user in two places: `show --json` · the path of a field in a refusal, such as `layers[0].nodes[1].kind`.
-    - A file is read with a part dropped today, against "What `grafical` cannot fully read, it refuses": a `<label>` on a node and a `<mark>` on an edge are accepted and lost.
+    - A file is read with a part dropped today, against "What `grafical` cannot fully read, it refuses": a `<mark>` on an edge is accepted and lost.
   - Done on 2026-11-26 at `c89af153`: every question about a node's place and every change of one asks `src/objects/places.ts`, while the model stays nested.
     - With the three fields renamed, only four files of `src` fail to compile: `diagram.ts` · `layer.ts` · `node.ts` · `places.ts`.
     - The old and the new command line print the same bytes on the 20 fixtures, and 200 fuzz seeds built by the operations draw the same SVG.
@@ -334,7 +334,14 @@ Issues
     - `show --json` follows the file's shape and not yet its words: `kind` · a node's `label` · `grafical` · `borderWidth` stand where the file writes `type` · `text` · `format` · `border-width`.
       - A refusal turns the model's names into the file's through a table in `src/objects/issues.ts`, a translation of the kind decision 151 did not choose.
       - Open: [How the model's names follow the file's](TODO.md#p1discussion-how-the-models-names-follow-the-files).
-  - Next: a label and a mark become objects of their own, so that a `<label>` on a node and a `<mark>` on an edge are refused.
+  - Done on 2026-11-26 at `e354e158`: a label is an object of its own that names what it is on, and the six sorts that carried one hold no field of it.
+    - A `<label>` on what holds none is refused as `bad-value` with the field `label <id>.on`, such as a label on a node or a mark that had been read and lost.
+    - A script of 371 commands and files answers alike on the old and the new command line but for 13: 6 are `show --json` · 6 come from a label on a node refused, one of them a file left unwritten · 1 prints its own folder.
+    - `pnpm bench diff main --seeds 200` laid out 20 fixtures and 200 fuzz seeds with 0 changed, and `pnpm bench routes` found 0 cases better and 0 worse.
+    - One operation took a median of 24.0 ms against 24.4 ms before, one run each.
+    - `test/code/sorts.txt` went from 10 records to 3: a node and its marks read each other · a type reads the whole diagram.
+    - Two tables keep the old words in answers: `OWNER_FIELDS` in `src/objects/issues.ts` names a label's word as its owner's field · `LABEL_FACTS` in `src/cli/show.ts` prints a label in `show <id>` under its owner's old fields.
+  - Next: a mark becomes an object of its own, so that a `<mark>` on an edge is refused.
   - Related: decision 085 "A diagram is objects with attributes and relations".
 - found: a review of the code, 2026-11-11 to 2026-11-12
 - touches: [F6.1.1: The object model](../features/F6-output.md#f611-the-object-model)

@@ -64,6 +64,7 @@ What changed in each release of `grafical`, from the side of the agent that draw
 - `show` prints the diagram as facts, and `show --json` holds them as the file does: a node names its layer, and each layer's order is a list of its own.
 - A refusal of a file names the object and its attribute as the file does, such as `node db.type`.
 - A file whose order of the layers leaves a layer out or names one twice is refused, where that layer had been dropped with its nodes.
+- A file with a `<label>` on a node or on anything else that takes none is refused, where that label had been dropped.
 - `diff` prints a change as command lines a shell replays.
 - `check --all` reports defects and counts.
 
