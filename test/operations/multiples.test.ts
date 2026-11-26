@@ -115,7 +115,7 @@ describe("a node's multiples", () => {
       code: "fixed-size",
       field: "width",
       found: "2",
-      facts: { kind: "initial", node: "s" },
+      facts: { type: "initial", node: "s" },
     });
     // A type that would make a node with a multiple a dot or a choice.
     const wide = go(BASE, { op: "node.set", ids: ["c"], width: "2" });

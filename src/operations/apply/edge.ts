@@ -47,7 +47,7 @@ export function bothOnLink(
   field: string,
   found: string,
 ): OpError {
-  return { code: "both-on-link", index: i, field, found, facts: { edge: e.id, kind: e.type } };
+  return { code: "both-on-link", index: i, field, found, facts: { edge: e.id, type: e.type } };
 }
 
 /** A style that names no built-in stylesheet and no .grafical file (specs/decisions, "A stylesheet is a .grafical file, and the built-in ones form a library"). */

@@ -144,7 +144,7 @@ function nodeLooks(s: State, op: OpOf<"node.set">, id: string, i: number): OpErr
  */
 function multiplesOf(s: State, n: DiagramNode, op: OpOf<"node.set">, i: number): OpError[] {
   const fixed = (field: string, found: string): OpError[] => [
-    { code: "fixed-size", index: i, field, found, facts: { kind: n.type, node: n.id } },
+    { code: "fixed-size", index: i, field, found, facts: { type: n.type, node: n.id } },
   ];
   const dot = () => shapeOf(paintOf(s), s.d, n).dot;
   for (const k of ["width", "height"] as const) {

@@ -8,9 +8,10 @@
 export interface Facts {
   /** What the found id names: layer, node, group, lane or edge. */
   is?: string;
-  /** The kind of the node or edge concerned, such as link. */
-  kind?: string;
-  /** The type of value a field takes: string, number, boolean, array or object. */
+  /**
+   * The type of the node or edge concerned, such as link, or the type of value a field takes: string, number, boolean,
+   * array or object.
+   */
   type?: string;
   /** The closest existing ids, nearest first; none when nothing of the sort exists. */
   near?: readonly string[];
@@ -99,7 +100,6 @@ export const FACT_ORDER: readonly (keyof Facts)[] = [
   "near",
   "free",
   "is",
-  "kind",
   "type",
   "node",
   "layer",
@@ -293,7 +293,7 @@ export interface OpError {
   code: ErrorCode;
   /** 0 for the command's operation; -1 when no operation can be named as its cause. */
   index: number;
-  /** The field at fault, such as "layer" or "kind". */
+  /** The field at fault, such as "layer" or "type". */
   field?: string;
   /** The value at fault, as given; empty when it is missing. */
   found: string;
