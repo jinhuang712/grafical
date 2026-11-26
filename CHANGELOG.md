@@ -61,7 +61,9 @@ What changed in each release of `grafical`, from the side of the agent that draw
 - A refused write says what happened and which commands can change it.
 - A write says what it made, changed or removed and which warnings it brought or cleared.
 - An edge the agent let pass a bar brings no warning for it, since `--pass on` already says it passes.
-- `show` prints the diagram as facts.
+- `show` prints the diagram as facts, and `show --json` holds them as the file does: a node names its layer, and each layer's order is a list of its own.
+- A refusal of a file names the object and its attribute as the file does, such as `node db.type`.
+- A file whose order of the layers leaves a layer out or names one twice is refused, where that layer had been dropped with its nodes.
 - `diff` prints a change as command lines a shell replays.
 - `check --all` reports defects and counts.
 

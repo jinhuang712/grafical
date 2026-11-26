@@ -749,6 +749,8 @@ WRITTEN
 - Each problem is `{kind, code, description, source, detail, next}`.
 - Keywords keep their capitals, such as `"outcome": "WRITTEN"`.
 - `diff` gives `{outcome, commands}`.
+- `show` gives `diagram` with a list for each sort and the orders as `[{of, items}]`, and a node names its `layer`.
+  - ⬜ Its keys take the file's names, such as `type` where it prints `kind`.
 
 **Records:** a record is one line of `key=value` fields in the logfmt style, after its keyword where it has one.
 
@@ -767,6 +769,7 @@ WRITTEN
 - `description:` is the code's one fixed sentence, and it says what happened and never what to do.
 - `source:` says what caused it.
 - `detail:` holds the facts one per line, or `detail: -` when there are none.
+  - Its `field` names a flag of the command such as `type`, or a fact of a file by its object and attribute such as `node db.type` · `diagram.title` · `type store.shape`.
 - `next:` names the commands that can change it in the order the help lists them, or `-`.
 
 The detail starts with `field` and `found`, or `owner` for a defect, and the other facts follow in one fixed order. An empty value or list prints `-`, and a fact that is absent is left out. A key for several things holds a list even of one: `likely`, `near`, `edges`, `ends`, `nodes`, `layers`, `groups`, `lanes`, `between`, `across`, `chain`, `clear`, `gutters`, `allowed`, `takes` and `chars`.

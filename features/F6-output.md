@@ -46,6 +46,7 @@ A diagram becomes objects with attributes and relations, with types an agent can
 - **Why:**
   - [085. A diagram is objects with attributes and relations](../specs/decisions/085-a-diagram-is-objects-with-attributes-and-relations.md)
   - [104. A stylesheet is a .grafical file, and the built-in ones form a library](../specs/decisions/104-a-stylesheet-is-a-grafical-file-and-the-built-in-ones-form-a-library.md)
+  - [151. The file and the model in the code are one thing in two forms](../specs/decisions/151-the-file-and-the-model-in-the-code-are-one-thing-in-two-forms.md)
 
 ### F6.1.2: A tuned file form
 

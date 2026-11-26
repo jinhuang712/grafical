@@ -2,6 +2,23 @@
 
 ## ongoing
 
+### [P1][DISCUSSION] How the model's names follow the file's
+
+- description: Decision 151 "The file and the model in the code are one thing in two forms" asks that `show --json` and a refusal use the file's words, and the model names some attributes otherwise.
+  - Four are other words: `kind` for `type` · a node's `label` for `text` · `grafical` for `format` · `sha256` for `hash`.
+    - `type` follows once a node holds one type, the next step of I81: A shape is one file and a type of node is data.
+    - A node's word waits on I60: One name for a node's text, where the owner picks it.
+    - The form's version waits on I24: A name for the form's version, where the owner picks it.
+  - Every attribute of two words differs in its case: `borderWidth` in the model and in `show --json` · `border-width` in the file.
+  - `show <id>` prints the model's words too, such as `label` for a node's text.
+  - A refusal turns the model's names into the file's through a table in `src/objects/issues.ts`, the kind of translation decision 151 did not choose.
+  - Proposed: the model takes the file's words once the owner picks the two names, and `show --json` writes each key as the file does through the attribute's declaration.
+- created: 2026-11-26
+- status: OPEN
+- found: checking the flat model before it landed, 2026-11-26.
+- blocks: `show --json` in the words of the file, which CLI.md marks ⬜.
+- related: [151. The file and the model in the code are one thing in two forms](../specs/decisions/151-the-file-and-the-model-in-the-code-are-one-thing-in-two-forms.md)
+
 ### [P1][DISCUSSION] What the clean-up of 2026-11-19 left for the owner to say
 
 - description: The clean-up of I68: Every smell `broom` finds is cleared landed on 2026-11-20, and five points of it need the owner's word.
