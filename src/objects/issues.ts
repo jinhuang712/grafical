@@ -125,7 +125,6 @@ export function fileField(raw: unknown, path: readonly PropertyKey[]): string {
 /** An attribute of the diagram's own block, or of its legend's, which have no ID. */
 function diagramField(key: string, sub: PropertyKey | undefined): string {
   if (key === "legend") return typeof sub === "string" ? `legend.${kebab(sub)}` : "legend";
-  if (key === "titleAt") return `diagram.title-${sub === "side" ? "side" : "at"}`;
   return `diagram.${attrOf(key)}`;
 }
 

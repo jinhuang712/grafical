@@ -22,6 +22,7 @@ export function diagramCreated(after: Diagram): { created: Op; empty: Diagram } 
   delete empty.styles;
   delete empty.lines;
   delete empty.titleAt;
+  delete empty.titleSide;
   delete empty.legendRun;
   delete empty.legendPlace;
   delete empty.legendFrame;
@@ -42,11 +43,11 @@ function diagramWords(ops: Op[], b: Diagram, a: Diagram): void {
   if (a.subtitle !== b.subtitle) ops.push({ op: "diagram.set", subtitle: str(a.subtitle) });
   if (a.caption !== b.caption) ops.push({ op: "diagram.set", caption: str(a.caption) });
   if (a.lines !== b.lines) ops.push({ op: "diagram.set", lines: a.lines ?? "square" });
-  if (JSON.stringify(a.titleAt) !== JSON.stringify(b.titleAt)) {
+  if (a.titleAt !== b.titleAt || a.titleSide !== b.titleSide) {
     ops.push(
       a.titleAt === undefined
         ? { op: "diagram.set", titleAt: RESET }
-        : { op: "diagram.set", titleAt: String(a.titleAt.at), titleSide: a.titleAt.side },
+        : { op: "diagram.set", titleAt: String(a.titleAt), titleSide: a.titleSide ?? "top" },
     );
   }
 }

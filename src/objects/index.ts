@@ -3,7 +3,6 @@
 export type { Column } from "./column.ts";
 export {
   type Diagram,
-  type DiagramTitle,
   FORMAT_VERSION,
   SIZINGS,
   type Sizing,

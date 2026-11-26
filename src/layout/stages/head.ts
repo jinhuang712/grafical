@@ -76,9 +76,9 @@ function titling(c: ReturnType<typeof across>) {
     width,
     centre,
     stated,
-    along: stated?.at ?? 0,
+    along: stated ?? 0,
     titleRoom: width - sides - besideW,
-    below: stated?.side === "bottom",
+    below: c.d.titleSide === "bottom",
   };
 }
 

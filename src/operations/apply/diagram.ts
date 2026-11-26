@@ -96,10 +96,12 @@ function diagramLegend(s: State, op: OpOf<"diagram.set">) {
 function diagramTitleAt(s: State, op: OpOf<"diagram.set">) {
   const d = s.d;
   if (op.titleAt === undefined && op.titleSide === undefined) return;
-  if (op.titleAt === RESET) delete d.titleAt;
-  else {
-    const at = op.titleAt === undefined ? (d.titleAt?.at ?? 0) : Number(op.titleAt);
-    d.titleAt = { at, side: titleSide(op.titleSide, d.titleAt?.side) };
+  if (op.titleAt === RESET) {
+    delete d.titleAt;
+    delete d.titleSide;
+  } else {
+    d.titleAt = op.titleAt === undefined ? (d.titleAt ?? 0) : Number(op.titleAt);
+    d.titleSide = titleSide(op.titleSide, d.titleSide);
   }
   touch(s, "title");
 }

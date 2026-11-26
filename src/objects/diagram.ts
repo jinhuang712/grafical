@@ -11,7 +11,7 @@ import { attribute, type Held, table } from "./file/attribute.ts";
 import { text } from "./file/fields.ts";
 import { type Block, take } from "./file/read.ts";
 import { ownTable, STYLE_MARKS } from "./file/style-attributes.ts";
-import { one, resettable, resettableNumber, TEXT } from "./file/words.ts";
+import { one, resettable, TEXT } from "./file/words.ts";
 import { block, quote } from "./file/write.ts";
 import type { Group } from "./group.ts";
 import { buildGroup, groupSchema } from "./group.ts";
@@ -60,27 +60,12 @@ export const DIAGRAM_FIELDS = {
   /** How edges are drawn. Absent: square corners, or the stylesheet's (specs/decisions, "Edges may be drawn square or round"). */
   lines: attribute({ value: z.enum(["round"]), words: resettable(z.enum(["square", "round"])) }),
   /**
-   * Where the title sits (specs/decisions, "A region's label sits at a fraction of a side"): `at` runs from 0 to 1
-   * across the picture, and the title's own point at this fraction meets the width's. Absent: top left.
+   * Where the title sits (specs/decisions, "A region's label sits at a fraction of a side"): `titleAt` runs from 0 to 1
+   * across the picture, and the title's own point at this fraction meets the width's, on `titleSide`. A diagram holds
+   * both or neither. Absent: top left.
    */
-  titleAt: attribute({
-    value: z.strictObject({ at: z.number().min(0).max(1), side: z.enum(["top", "bottom"]) }),
-    flags: {
-      titleAt: resettableNumber(z.number().min(0).max(1)),
-      titleSide: resettable(z.enum(["top", "bottom"])),
-    },
-    lines: {
-      names: ["title-at", "title-side"],
-      write: (v) => [
-        ["title-at", String(v.at)],
-        ["title-side", v.side],
-      ],
-      read: (b) =>
-        b.attrs.has("title-at")
-          ? { at: Number(b.attrs.get("title-at")), side: b.attrs.get("title-side") }
-          : undefined,
-    },
-  }),
+  titleAt: attribute({ value: z.number().min(0).max(1), number: true }),
+  titleSide: attribute({ value: z.enum(["top", "bottom"]) }),
   /** How the legend runs. Absent: a grid by kind (specs/decisions, "A legend is a grid beside the title unless the agent states otherwise"). */
   legendRun: attribute({
     value: z.enum(["across", "down"]),
@@ -102,8 +87,6 @@ export const DIAGRAM_FIELDS = {
 };
 
 const DIAGRAM_ATTRIBUTES = table(DIAGRAM_FIELDS);
-
-export type DiagramTitle = NonNullable<Diagram["titleAt"]>;
 
 export interface Diagram extends Held<typeof DIAGRAM_FIELDS> {
   /** The format version (DESIGNS.md, "What `grafical` cannot fully read, it refuses"). */
@@ -183,12 +166,24 @@ const choice = (names: readonly string[]) => z.enum(names as [string, ...string[
  * schema, gives the types.
  */
 export function diagramSchemaOf(kinds: { edge: readonly string[]; group: readonly string[] }) {
-  return diagramSchema.extend({
-    groups: z.array(groupSchema.extend({ kind: choice(kinds.group).optional() })).default([]),
-    edges: z
-      .array(edgeSchema.extend({ kind: choice(kinds.edge).default(DEFAULT_EDGE_KIND) }))
-      .default([]),
-  });
+  return diagramSchema
+    .extend({
+      groups: z.array(groupSchema.extend({ kind: choice(kinds.group).optional() })).default([]),
+      edges: z
+        .array(edgeSchema.extend({ kind: choice(kinds.edge).default(DEFAULT_EDGE_KIND) }))
+        .default([]),
+    })
+    .superRefine((d, ctx) => {
+      // A title's place and its side go together: a diagram that states one lacks the other, as a missing field.
+      const lacks = (path: string, issue: object) =>
+        ctx.addIssue({ ...issue, path: [path], input: undefined } as Parameters<
+          typeof ctx.addIssue
+        >[0]);
+      if (d.titleAt !== undefined && d.titleSide === undefined)
+        lacks("titleSide", { code: "invalid_value", values: ["top", "bottom"] });
+      if (d.titleSide !== undefined && d.titleAt === undefined)
+        lacks("titleAt", { code: "invalid_type", expected: "number" });
+    });
 }
 
 type Parsed = z.output<typeof diagramSchema>;

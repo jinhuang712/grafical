@@ -160,4 +160,16 @@ describe("readDiagram and writeDiagram", () => {
     // The refusal names the field as the file writes it.
     expect(r).toMatchObject([{ code: "newer-format", field: "format" }]);
   });
+
+  it("refuses a title that states its place or its side without the other, naming the one it lacks", () => {
+    const head = `<diagram> {\n  format: 1\n  title: "T"\n`;
+    expect(readDiagram(`${head}  title-at: 0.5\n}\n`)).toMatchObject([
+      { code: "bad-value", field: "diagram.title-side" },
+    ]);
+    expect(readDiagram(`${head}  title-side: bottom\n}\n`)).toMatchObject([
+      { code: "missing-field", field: "diagram.title-at" },
+    ]);
+    const both = readDiagram(`${head}  title-at: 0.5\n  title-side: bottom\n}\n`);
+    expect(both).toMatchObject({ titleAt: 0.5, titleSide: "bottom" });
+  });
 });
