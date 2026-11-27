@@ -134,9 +134,9 @@ Each `--set` below lists its flags, and those a new object needs are marked as r
 **Status of its planned flags:**
 
 - ⬜ `--column` takes a column or a node, and a node named there gives its own column.
-- ⬜ `--hang <node>` with `--side <side>` hangs the node on a side of another node, in the screen's directions: `top-left` · `top` · `top-right` · `left` · `right` · `bottom-left` · `bottom` · `bottom-right`.
+- ⬜ `--attach <node>` with `--side <side>` attaches the node to a side of another node, in the screen's directions: `top-left` · `top` · `top-right` · `left` · `right` · `bottom-left` · `bottom` · `bottom-right`.
   - It takes no layer and no order, and a side where it would overlap anything is refused.
-- ⬜ `--align` goes for `--column`, and `--from` with its steps goes for `--hang`.
+- ⬜ `--align` goes for `--column`, and `--from` with its steps goes for `--attach`.
 
 **Called by:** both
 

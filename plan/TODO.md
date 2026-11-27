@@ -67,8 +67,8 @@
 
 ### [P2][DISCUSSION] Whether `node-aside` sounds on an attachment
 
-- description: `node-aside` names a node wholly beside every node it connects to, and an attachment of F2.5: Attachments sits beside the node it hangs on by its nature.
-  - A cache that hangs on the right of its service and connects only to it would bring the warning on a picture that is right.
+- description: `node-aside` names a node wholly beside every node it connects to, and an attachment of F2.5: Attachments sits beside the node it is attached to by its nature.
+  - A cache attached to the right of its service that connects only to it would bring the warning on a picture that is right.
   - DESIGNS 6 keeps a warning only where an agent would act on it.
 - created: 2026-11-27
 - status: HALT

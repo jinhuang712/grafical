@@ -8,7 +8,7 @@ F2: Layout
 ├── F2.4: Columns — a second placement fact beside layers
 │   ├── F2.4.1: Column headings — a label above a column
 │   └── F2.4.2: Column dividers — a dashed line between neighbouring columns
-├── F2.5: Attachments — a node hangs on a side of another
+├── F2.5: Attachments — a node attached to a side of another
 ├── F2.6: Spacing — margins and gaps set on an object or in its styles
 ├── F2.7: How edges are drawn — grafical routes every edge
 │   ├── F2.7.1: Edge sides — the side an edge leaves or enters by
@@ -158,19 +158,19 @@ A dashed line between two neighbouring columns, so that a reader sees where one 
 
 ## F2.5: Attachments
 
-A node that hangs on one side of another node and takes no layer of its own. Today a node is placed by steps from another node instead, and steps go when attachments come.
+A node attached to one side of another node, which takes no layer of its own. Today a node is placed by steps from another node instead, and steps go when attachments come.
 
 - **Commands:** [`node`](../CLI.md#node)
 
-- A node hangs on one of 8 sides of another: top-left · top · top-right · left · right · bottom-left · bottom · bottom-right.
+- A node is attached to one of 8 sides of another: top-left · top · top-right · left · right · bottom-left · bottom · bottom-right.
   - The sides are those of the screen, whatever way the diagram flows.
-- It moves with the node it hangs on, which may itself hang on another node.
-  - Nodes that hang on one another in a ring are refused.
-- How far it hangs is the room its margins and the diagram's gaps give, and no other fact moves it.
+- It moves with the node it is attached to, which may itself be attached to another node.
+  - Nodes attached to one another in a ring are refused.
+- How far it sits from that node is the room its margins and the diagram's gaps give, and no other fact moves it.
 - It takes no place in the order of a layer.
 - A side where it would overlap anything refuses the write and names what it would overlap, and nothing moves for it.
   - So does a side inside the frame of a group it does not belong to.
-- A node that hangs on another and also names a layer or a column is refused, since a node has one place.
+- A node attached to another that also names a layer or a column is refused, since a node has one place.
 
 - **Design:** [2. Places are facts, never coordinates](../DESIGNS.md#2-places-are-facts-never-coordinates)
 - **Why:**
@@ -179,7 +179,7 @@ A node that hangs on one side of another node and takes no layer of its own. Tod
 
 **Stories:**
 
-- An agent hangs a cache on the right of its service, to show what belongs to one node without giving it a layer.
+- An agent attaches a cache to the right of its service, to show what belongs to one node without giving it a layer.
 
 ## F2.6: Spacing
 

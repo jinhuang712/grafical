@@ -923,7 +923,7 @@ Once the work of CP3: A good picture with nothing tuned is done, its code is mad
 
 **Tasks:**
 
-- ⬜ Attachments: A node hangs on one of 8 sides of another node, in place of steps from another node.
+- ⬜ Attachments: A node is attached to one of 8 sides of another node, in place of steps from another node.
   - It comes here ahead of the layout's own checkpoint, since the grid leaves the objects only once no fact counts its cells.
 - ⬜ The column grid lies with the layout: [I93: The column grid lies with the layout](ISSUES.md#i93-the-column-grid-lies-with-the-layout)
 - ⬜ Where nodes land is found once for each write: [I65: Where nodes land is found once for each write](ISSUES.md#i65-where-nodes-land-is-found-once-for-each-write)

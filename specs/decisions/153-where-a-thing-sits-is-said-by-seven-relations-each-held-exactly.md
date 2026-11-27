@@ -13,17 +13,18 @@ The places of a diagram grew one at a time over a month, around a grid the engin
   - Order: a layer lists its nodes from left to right, and nodes of different columns follow the columns.
   - Line: a node lies on a column, named by the column itself or by another node on it.
   - Belonging: a node lies in a group or in a lane.
-  - Attachment: a node hangs on one of 8 sides of another node: top-left · top · top-right · left · right · bottom-left · bottom · bottom-right.
-    - It takes no layer of its own and moves with the node it hangs on.
+  - Attachment: a node is attached to one of 8 sides of another node: top-left · top · top-right · left · right · bottom-left · bottom · bottom-right.
+    - It takes no layer of its own and moves with the node it is attached to.
+    - The command line says it with `--attach` and `--side`, as the owner chose on 2026-11-27.
     - The sides are those of the screen whatever the flow, as the owner chose on 2026-11-27.
     - Attachments may form a chain and never a ring.
-  - Room: the margins of an object and the gaps of the diagram, which also set how far an attachment hangs.
+  - Room: the margins of an object and the gaps of the diagram, which also set how far an attachment sits from its node.
   - Parting: a wall.
   - Balance: no relation; where no relation speaks the engine sets a parent between its children and the room even.
 - Nothing overlaps.
   - A relation that would make two things overlap refuses the write and names both, and nothing that nobody named moves to make room.
   - A node that would fall inside the frame of a group it does not belong to overlaps that group.
-- A text of a cell takes its place by the relations of a node in a layer and hangs on no node, since words about one node are its note.
+- A text of a cell takes its place by the relations of a node in a layer and is attached to no node, since words about one node are its note.
 
 ## Not chosen
 

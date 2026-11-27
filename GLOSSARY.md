@@ -47,8 +47,9 @@ The words `grafical` uses, one name for each thing. Each entry gives the meaning
 - **Column:** a second placement fact beside layers.
   - Only its heading is drawn, when it has one.
   - A node joins it by its name or by another node on it.
-- **Attachment:** a node that hangs on one of 8 sides of another node and takes no layer of its own.
-  - It moves with the node it hangs on.
+- **Attachment:** a node attached to one of 8 sides of another node, which takes no layer of its own.
+  - It moves with the node it is attached to.
+  - On the command line: `--attach` with `--side`, and in the file `attach:` with `side:`.
   - The sides are those of the screen: top-left · top · top-right · left · right · bottom-left · bottom · bottom-right.
   - Lost names: *step*, for a node placed some cells from another · *offset*, for a node taken off its cell.
   - In code: not built yet, and a node is placed by steps until it is.

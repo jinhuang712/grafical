@@ -50,7 +50,7 @@ Features
 │   ├── 🚧 F2.4: Columns [better to have] — a second placement fact beside layers (a column named by a node and dividers not built)
 │   │   ├── ✅ F2.4.1: Column headings [better to have] — a label above a column
 │   │   └── ⬜ F2.4.2: Column dividers [better to have · normal] — a dashed line between neighbouring columns
-│   ├── ⬜ F2.5: Attachments [better to have · urgent] — a node hangs on a side of another
+│   ├── ⬜ F2.5: Attachments [better to have · urgent] — a node attached to a side of another
 │   ├── ✅ F2.6: Spacing [better to have] — margins and gaps set on an object or in its styles
 │   ├── 🚧 F2.7: How edges are drawn [must have] — grafical routes every edge (most rules for clean edges are not built)
 │   │   ├── ✅ F2.7.1: Edge sides [better to have] — the side an edge leaves or enters by
