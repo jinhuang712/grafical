@@ -47,6 +47,7 @@ Only decisions in force are kept, and git keeps the rest. A decision that anothe
 - [027. Columns beside layers](027-columns-beside-layers.md) (2026-10-13)
 - [031. Steps from another node](031-steps-from-another-node.md) (2026-10-14)
 - [093. A node may sit off its cell by a fraction](093-a-node-may-sit-off-its-cell-by-a-fraction.md) (2026-11-07)
+- [152. An agent states relations, and the engine turns them into cells of its grid](152-an-agent-states-relations-and-the-engine-turns-them-into-cells-of-its-grid.md) (2026-11-27)
 - [014. Nodes sized to their text](014-nodes-sized-to-their-text.md) (2026-10-11)
 - [080. A node's width and height take a multiple of its size](080-a-node-s-width-and-height-take-a-multiple-of-its-size.md) (2026-11-10)
 - [037. A group copy holds its inside](037-a-group-copy-holds-its-inside.md) (2026-10-16)

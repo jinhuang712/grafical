@@ -119,6 +119,7 @@ Roadmap
 │   ├── ⬜ CP3.2: More shapes — the shapes diagrams use by convention
 │   │   └── ⬜ More shapes
 │   └── 🟨 CP3.3: Clean up — the code after the default look and the shapes
+│       ├── ⬜ The column grid lies with the layout
 │       ├── ⬜ Where nodes land is found once for each write
 │       ├── ⬜ A node placed by steps vanishes on a text's cell
 │       ├── ⬜ A node placed by steps drawn off the cell its steps name
@@ -922,6 +923,8 @@ Once the work of CP3: A good picture with nothing tuned is done, its code is mad
 
 **Tasks:**
 
+- ⬜ The column grid lies with the layout: [I93: The column grid lies with the layout](ISSUES.md#i93-the-column-grid-lies-with-the-layout)
+  - Open: [What the column grid is](TODO.md#p1discussion-what-the-column-grid-is).
 - ⬜ Where nodes land is found once for each write: [I65: Where nodes land is found once for each write](ISSUES.md#i65-where-nodes-land-is-found-once-for-each-write)
   - The owner moved it here from CP5.5: Clean up on 2026-11-27, to fix I62: A node placed by steps vanishes on a text's cell at its root.
   - Open: [What the column grid is](TODO.md#p1discussion-what-the-column-grid-is).
@@ -983,6 +986,7 @@ Once the work of CP3: A good picture with nothing tuned is done, its code is mad
 - One function for each sort of fact of the drawing, done on 2026-11-19.
 - [I62: A node placed by steps vanishes on a text's cell](ISSUES.md#i62-a-node-placed-by-steps-vanishes-on-a-texts-cell)
 - [I65: Where nodes land is found once for each write](ISSUES.md#i65-where-nodes-land-is-found-once-for-each-write)
+- [I93: The column grid lies with the layout](ISSUES.md#i93-the-column-grid-lies-with-the-layout)
 - [I89: A node placed by steps drawn off the cell its steps name](ISSUES.md#i89-a-node-placed-by-steps-drawn-off-the-cell-its-steps-name)
 - The main tests check one behaviour each, done on 2026-11-27.
 - [I92: The tests of the command line start it for each command](ISSUES.md#i92-the-tests-of-the-command-line-start-it-for-each-command)

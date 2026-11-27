@@ -44,6 +44,9 @@
 ### [P1][DISCUSSION] What the column grid is
 
 - description: A node's place across is a cell of one column grid that the engine works out from the orders, and the agent's steps are counted in its cells though nothing names them.
+  - Settled on 2026-11-27: the agent states relations and never sees the grid, and the engine turns them into cells of its grid, as decision 152 "An agent states relations, and the engine turns them into cells of its grid" records.
+  - Open next: the words of a place relative to a node, such as beside it or above it to the right, in place of steps across and offsets.
+    - The list of places in DESIGNS.md, decision 031 "Steps from another node" and decision 093 "A node may sit off its cell by a fraction" change with them.
   - A step is one cell of the column grid, as decision 031 "Steps from another node" says.
   - A text of a cell in another layer can change the grid's columns, so the same step names another cell.
     - I89: A node placed by steps drawn off the cell its steps name is one such case.
@@ -56,17 +59,18 @@
     - I62: A node placed by steps vanishes on a text's cell came from a seam of it.
     - I83: Each sort is turned into geometry in one place is to end it.
   - The layout builds a grid of its own in 2 cases, as I65: Where nodes land is found once for each write records.
-  - A node placed by steps stands in a layer only through the grid, so the grid cannot simply go back to the layout.
-    - Whether the grid's solver lies with the objects had been a point of the structure of 2026-11-20 since one of its steps joins columns to draw an edge straight.
+  - A node placed by steps stands in a layer only through the grid, which holds the grid among the objects.
+    - Decision 152 sends the grid back to the layout once no fact needs it.
   - Decision 093 plans offsets measured against the same grid.
   - Finding the x of each node from fixed layers and orders is the last phase of layered layout, where ELK's default is the method of Brandes and Köpf.
     - Decision 002 "Facts over coordinates" ruled out ELK layered and dagre since they reorder nodes, which is their ordering phase and not the one that finds x.
-  - Proposed steps of the talk, from first principles as AGENTS.md asks: what placement across is for · what a good grid would be · how today's grid stands against it · what known methods give it.
+  - Steps of the talk, from first principles as AGENTS.md asks: what placement is for · whose words a place is in · the words of a relative place · what a good grid of the engine would be · what known methods give it.
+    - The first two were talked through on 2026-11-27.
     - What moving to a better grid costs the code, the fixtures or the pictures is reported and decides nothing.
 - created: 2026-11-27
 - status: OPEN
 - found: landing the fix of I62: A node placed by steps vanishes on a text's cell, 2026-11-27.
-- blocks: I65: Where nodes land is found once for each write · I62: A node placed by steps vanishes on a text's cell · I89: A node placed by steps drawn off the cell its steps name · I83: Each sort is turned into geometry in one place · the task Offsets of CP5.4: Rearranging in one command.
+- blocks: I93: The column grid lies with the layout · I65: Where nodes land is found once for each write · I62: A node placed by steps vanishes on a text's cell · I89: A node placed by steps drawn off the cell its steps name · I83: Each sort is turned into geometry in one place · the task Offsets of CP5.4: Rearranging in one command.
 - related:
   - [027. Columns beside layers](../specs/decisions/027-columns-beside-layers.md)
   - [031. Steps from another node](../specs/decisions/031-steps-from-another-node.md)

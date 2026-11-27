@@ -44,7 +44,8 @@ Issues
 │   ├── I83: Each sort is turned into geometry in one place
 │   ├── I84: A type of diagram has fixed places
 │   ├── I85: A loaded diagram is one value
-│   └── I86: A weight level is checked in one place
+│   ├── I86: A weight level is checked in one place
+│   └── I93: The column grid lies with the layout
 ├── perf
 │   └── I31: Cut the cost of a first draft
 ├── test
@@ -731,3 +732,13 @@ Issues
   - The cause is a guess not yet measured: `runMain` in `test/cli/sandbox.ts` starts the command line with `spawnSync` for every command.
   - A command took a median of 249 to 256 ms on 2026-11-20, as T1: Speed records.
 - found: ranking the tests by their time once the sweeps left `pnpm test`, 2026-11-27
+
+## I93: The column grid lies with the layout
+
+- type: refactor
+- why: Decision 152 "An agent states relations, and the engine turns them into cells of its grid" makes the grid a tool of the layout, and the grid lies among the objects in `src/objects/cells/`.
+  - It lies there since a node placed by steps stands in a layer only through the grid.
+  - The checks of alignments, groups and steps read it from the objects.
+  - Decision 148 "Objects say what a diagram is, the layout says where things go, and each thing has one home" lists cells among the families of objects.
+- found: the owner's talk on the column grid, 2026-11-27
+- next: [What the column grid is](TODO.md#p1discussion-what-the-column-grid-is), a discussion in TODO that settles the words of a relative place
