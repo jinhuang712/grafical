@@ -24,13 +24,12 @@
 
 ### [P1][DISCUSSION] What the structure of 2026-11-20 leaves open
 
-- description: Decision 148 "Objects say what a diagram is, the layout says where things go, and each thing has one home" sets the structure of the code, and eight points of it are not settled.
+- description: Decision 148 "Objects say what a diagram is, the layout says where things go, and each thing has one home" sets the structure of the code, and seven points of it are not settled.
   - What a region is by its meaning, since GLOSSARY only lists the regions.
     - Proposed: a part of the picture that the agent names and the engine sizes, which holds nodes or keeps them apart.
   - Where the three things of `src/core/` lie, since the folder is named by who may read it: the problems · the records · points and boxes.
     - Operations and objects read the problems and no geometry, and only the command line and one file of the checker read the records.
-  - Whether the column grid's solver lies with the objects, since one of its steps joins columns to draw an edge straight.
-    - A node placed by steps stands in a layer only through the grid, so the grid cannot simply go back to the layout.
+  - Where the column grid's solver lies went to [What the column grid is](#p1discussion-what-the-column-grid-is) on 2026-11-27.
   - Whether an operation's name and words lie with the operations, since each sort's file in `src/objects/` declares them today.
   - How far setting and comparing an attribute come from its declaration, since decision 139 found a table of what a command does no shorter than the code.
     - Proposed: the regular part only, and what one attribute does alone stays in its entry.
@@ -41,6 +40,50 @@
 - status: OPEN
 - found: the owner's talk on the code's structure, 2026-11-20.
 - blocks: I3: One declaration for each attribute · I83: Each sort is turned into geometry in one place · I84: A type of diagram has fixed places.
+
+### [P1][DISCUSSION] What the column grid is
+
+- description: A node's place across is a cell of one column grid that the engine works out from the orders, and the agent's steps are counted in its cells though nothing names them.
+  - A step is one cell of the column grid, as decision 031 "Steps from another node" says.
+  - A text of a cell in another layer can change the grid's columns, so the same step names another cell.
+    - I89: A node placed by steps drawn off the cell its steps name is one such case.
+  - The grid's columns come from joins scored by hand, such as 10 for an edge that spans one layer.
+  - One set of columns holds in every layer, so a wide node widens its column in every layer.
+    - The bad example of point 9 of O2: A picture reads at a glance is 1208 px wide around empty cells.
+    - Decision 027 "Columns beside layers" took one lane process from 944 px to 1448 px.
+    - The owner called a picture on the grid rigid on 2026-11-07, as decision 093 "A node may sit off its cell by a fraction" records.
+  - A text of a cell and a stand-in node take a cell as made-up nodes.
+    - I62: A node placed by steps vanishes on a text's cell came from a seam of it.
+    - I83: Each sort is turned into geometry in one place is to end it.
+  - The layout builds a grid of its own in 2 cases, as I65: Where nodes land is found once for each write records.
+  - A node placed by steps stands in a layer only through the grid, so the grid cannot simply go back to the layout.
+    - Whether the grid's solver lies with the objects had been a point of the structure of 2026-11-20 since one of its steps joins columns to draw an edge straight.
+  - Decision 093 plans offsets measured against the same grid.
+  - Finding the x of each node from fixed layers and orders is the last phase of layered layout, where ELK's default is the method of Brandes and Köpf.
+    - Decision 002 "Facts over coordinates" ruled out ELK layered and dagre since they reorder nodes, which is their ordering phase and not the one that finds x.
+  - Proposed steps of the talk: the pains · what takes a cell · what a step and an offset count · what known methods give the grid.
+- created: 2026-11-27
+- status: OPEN
+- found: landing the fix of I62: A node placed by steps vanishes on a text's cell, 2026-11-27.
+- blocks: I65: Where nodes land is found once for each write · I62: A node placed by steps vanishes on a text's cell · I89: A node placed by steps drawn off the cell its steps name · I83: Each sort is turned into geometry in one place · the task Offsets of CP5.4: Rearranging in one command.
+- related:
+  - [027. Columns beside layers](../specs/decisions/027-columns-beside-layers.md)
+  - [031. Steps from another node](../specs/decisions/031-steps-from-another-node.md)
+  - [093. A node may sit off its cell by a fraction](../specs/decisions/093-a-node-may-sit-off-its-cell-by-a-fraction.md)
+  - [The placement spec's column grid](../specs/placement.md#the-column-grid)
+  - [ELK Layered](https://eclipse.dev/elk/reference/algorithms/org-eclipse-elk-layered.html)
+
+### [P1][DISCUSSION] Where the documents differ from the guides of the `what-we-build` skill
+
+- description: The guides of the skill read in full on 2026-11-27 ask for forms the documents do not take, and the skill asks that the owner decide each.
+  - The skill's guide of AGENTS gives 5 tags `[YES]` · `[NO]` · `[MUST]` · `[NEVER]` · `[BETTER]` with their legend in AGENTS.md, and AGENTS.md uses `[YES]` · `[NO]` · `[WHEN]` with none.
+  - The skill puts a `---` line above every heading after the first, and the documents of `plan/` have none.
+  - The skill's guide of ROADMAP writes the count of a checkpoint's **Delivers** and **Exit criteria**, and ROADMAP.md writes none.
+  - The skill's start pass puts every document in its form, and AGENTS.md runs it when a checkpoint ends.
+- created: 2026-11-27
+- status: OPEN
+- found: reading the skill's guides in full before recording the problems of 2026-11-27.
+- next: the owner says which side each point takes, and the start pass at the end of CP3: A good picture with nothing tuned carries it out.
 
 ### [P2][DISCUSSION] How a command names a label and a mark
 

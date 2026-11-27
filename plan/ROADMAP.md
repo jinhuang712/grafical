@@ -119,25 +119,27 @@ Roadmap
 │   ├── ⬜ CP3.2: More shapes — the shapes diagrams use by convention
 │   │   └── ⬜ More shapes
 │   └── 🟨 CP3.3: Clean up — the code after the default look and the shapes
-│       ├── ⬜ Keep and extend
-│       ├── ⬜ A node placed by steps vanishes on a text's cell
+│       ├── ⬜ Tests that fail when the machine is busy
 │       ├── ⬜ Where nodes land is found once for each write
+│       ├── ⬜ A node placed by steps vanishes on a text's cell
+│       ├── ⬜ A node placed by steps drawn off the cell its steps name
+│       ├── ⬜ Each sort is turned into geometry in one place
 │       ├── 🟨 One declaration for each attribute
+│       ├── 🟨 A shape is one file and a type of node is data
+│       ├── ⬜ A type of diagram has fixed places
+│       ├── ⬜ One registry of the sorts of object
+│       ├── ⬜ A loaded diagram is one value
+│       ├── ⬜ A weight level is checked in one place
+│       ├── 🟨 Every smell `broom` finds is cleared
+│       ├── ⬜ Keep and extend
 │       ├── ✅ The operations of the model load one another
 │       ├── ✅ The router's steps load one another
 │       ├── ✅ The column grid's builder in parts
 │       ├── ✅ One function for each sort of fact of the drawing
 │       ├── ✅ A check of the code's bar
-│       ├── 🟨 Every smell `broom` finds is cleared
 │       ├── ✅ The folders of `src` follow what a diagram is
-│       ├── 🟨 A shape is one file and a type of node is data
 │       ├── ✅ The model in memory holds objects as the file does
 │       ├── ✅ The model's words are the file's
-│       ├── ⬜ One registry of the sorts of object
-│       ├── ⬜ Each sort is turned into geometry in one place
-│       ├── ⬜ A type of diagram has fixed places
-│       ├── ⬜ A loaded diagram is one value
-│       ├── ⬜ A weight level is checked in one place
 │       ├── ✅ The operations ask the theme and the shape
 │       └── ✅ The theme holds which value wins, and the layout its own fixed sizes
 ├── ⬜ CP4: Knowing the picture — an agent sees its faults and knows what it drew
@@ -915,27 +917,38 @@ A node takes more of the shapes that diagrams use by convention, each read apart
 
 **Status:** 🟨
 
-Once the work of CP3: A good picture with nothing tuned is done, its code is made easy to keep and to extend, which is the only aim of a clean-up. One task began ahead of that work on 2026-11-12, when the owner found that the code's design stood in the way of every fix. On 2026-11-19 the owner put the whole clean-up ahead of the checkpoint's work and asked that every smell `broom` finds be cleared, as decision 145 records. On 2026-11-20 the owner chose the structure the code is to take and asked for all of it, as decision 148 records, and seven tasks carry it out. On 2026-11-26 the owner cut the looks by five concepts, as decision 149 records, and the last two tasks carry that out with the task of the shapes. The same day the owner held that a sort's file reads no other sort, as decision 150 records, so the model in memory comes here from CP7.3: A tuned file form.
+Once the work of CP3: A good picture with nothing tuned is done, its code is made easy to keep and to extend, which is the only aim of a clean-up. One task began ahead of that work on 2026-11-12, when the owner found that the code's design stood in the way of every fix. On 2026-11-19 the owner put the whole clean-up ahead of the checkpoint's work and asked that every smell `broom` finds be cleared, as decision 145 records. On 2026-11-20 the owner chose the structure the code is to take and asked for all of it, as decision 148 records, and seven tasks carry it out. On 2026-11-26 the owner cut the looks by five concepts, as decision 149 records, and the last two tasks carry that out with the task of the shapes. The same day the owner held that a sort's file reads no other sort, as decision 150 records, so the model in memory comes here from CP7.3: A tuned file form. On 2026-11-27 the owner asked that every problem found be recorded and put in order. The open tasks below stand in the order of the work since then.
 
 **Tasks:**
 
-- ⬜ Keep and extend: Refactor what the checkpoint's work made tangled · delete what it made dead · settle what it left open.
-- ⬜ A node placed by steps vanishes on a text's cell: [I62: A node placed by steps vanishes on a text's cell](ISSUES.md#i62-a-node-placed-by-steps-vanishes-on-a-texts-cell)
+- ⬜ Tests that fail when the machine is busy: [I90: Tests that fail when the machine is busy](ISSUES.md#i90-tests-that-fail-when-the-machine-is-busy)
 - ⬜ Where nodes land is found once for each write: [I65: Where nodes land is found once for each write](ISSUES.md#i65-where-nodes-land-is-found-once-for-each-write)
   - The owner moved it here from CP5.5: Clean up on 2026-11-27, to fix I62: A node placed by steps vanishes on a text's cell at its root.
+  - Open: [What the column grid is](TODO.md#p1discussion-what-the-column-grid-is).
+- ⬜ A node placed by steps vanishes on a text's cell: [I62: A node placed by steps vanishes on a text's cell](ISSUES.md#i62-a-node-placed-by-steps-vanishes-on-a-texts-cell)
+- ⬜ A node placed by steps drawn off the cell its steps name: [I89: A node placed by steps drawn off the cell its steps name](ISSUES.md#i89-a-node-placed-by-steps-drawn-off-the-cell-its-steps-name)
+- ⬜ Each sort is turned into geometry in one place: [I83: Each sort is turned into geometry in one place](ISSUES.md#i83-each-sort-is-turned-into-geometry-in-one-place)
+  - Open: [What the structure of 2026-11-20 leaves open](TODO.md#p1discussion-what-the-structure-of-2026-11-20-leaves-open).
 - 🟨 One declaration for each attribute: [I3: One declaration for each attribute](ISSUES.md#i3-one-declaration-for-each-attribute)
+  - Open: [What the structure of 2026-11-20 leaves open](TODO.md#p1discussion-what-the-structure-of-2026-11-20-leaves-open).
+- 🟨 A shape is one file and a type of node is data: [I81: A shape is one file and a type of node is data](ISSUES.md#i81-a-shape-is-one-file-and-a-type-of-node-is-data)
+- ⬜ A type of diagram has fixed places: [I84: A type of diagram has fixed places](ISSUES.md#i84-a-type-of-diagram-has-fixed-places)
+  - Open: [What the structure of 2026-11-20 leaves open](TODO.md#p1discussion-what-the-structure-of-2026-11-20-leaves-open).
+- ⬜ One registry of the sorts of object: [I82: One registry of the sorts of object](ISSUES.md#i82-one-registry-of-the-sorts-of-object)
+- ⬜ A loaded diagram is one value: [I85: A loaded diagram is one value](ISSUES.md#i85-a-loaded-diagram-is-one-value)
+- ⬜ A weight level is checked in one place: [I86: A weight level is checked in one place](ISSUES.md#i86-a-weight-level-is-checked-in-one-place)
+- 🟨 Every smell `broom` finds is cleared: [I68: Every smell `broom` finds is cleared](ISSUES.md#i68-every-smell-broom-finds-is-cleared)
+- ⬜ Keep and extend: Refactor what the checkpoint's work made tangled · delete what it made dead · settle what it left open.
 - ✅ The operations of the model load one another: the operations of `src/operations/apply/` import the helpers they share and never one another in a ring (2026-11-19).
 - ✅ The router's steps load one another: the steps of `src/layout/route/` import shared helpers and no other step (2026-11-19).
 - ✅ The column grid's builder in parts: `buildGrid` is 14 files of named steps over one explicit state, and no picture changed (2026-11-19).
 - ✅ One function for each sort of fact of the drawing: `drawing` in `src/check/drawing.ts` gathers each sort of fact in a function of its own (2026-11-19).
 - ✅ A check of the code's bar: an alarm fails `pnpm test` through a baseline that may only shrink, and a warning prints on `pnpm lint` (2026-11-13).
-- 🟨 Every smell `broom` finds is cleared: [I68: Every smell `broom` finds is cleared](ISSUES.md#i68-every-smell-broom-finds-is-cleared)
 - ✅ The folders of `src` follow what a diagram is: the objects · the operations · the pipeline · the layout each lie in a folder of their own, and the sorts of object lie in a folder for each family (2026-11-27).
   - The model parted into `src/objects/` and `src/operations/`, `src/engine/` became `src/pipeline/`, and the rules of the whole diagram lie in `src/operations/checks/`, one file for each (2026-11-20).
   - A sort's file reads no other sort, and what links two sorts lies with the whole diagram, as decision 150 records (2026-11-26).
   - The sorts lie in `src/objects/` in the folders `nodes/` · `edges/` · `regions/` · `texts/` · `legend/` · `classes/`, as the owner approved on 2026-11-27, and `test/code/sorts.test.ts` holds that none reads another.
   - `pnpm bench diff` with 200 fuzz seeds changed 0 of 20 fixtures and 0 of 200 seeds at each step, and no answer of the command line changed but where a step said so.
-- 🟨 A shape is one file and a type of node is data: [I81: A shape is one file and a type of node is data](ISSUES.md#i81-a-shape-is-one-file-and-a-type-of-node-is-data)
 - ✅ The model in memory holds objects as the file does: each order · label · mark is an object of its own, and a node names its layer (2026-11-26).
   - `show --json` prints that shape, and a refusal of a file names a field by its object such as `node db.type`.
   - Three parts of a file that had been dropped are refused: an order of the layers that is not whole · a `<label>` on a node · a `<mark>` on what is no node.
@@ -952,11 +965,6 @@ Once the work of CP3: A good picture with nothing tuned is done, its code is mad
   - `pnpm bench diff` with 200 fuzz seeds changed 0 of 20 fixtures and 0 of 200 seeds at each of its three steps.
   - `pnpm bench routes` found 0 cases better and 0 worse after the second step and after the last.
   - `test/code/sorts.txt` is empty since.
-- ⬜ One registry of the sorts of object: [I82: One registry of the sorts of object](ISSUES.md#i82-one-registry-of-the-sorts-of-object)
-- ⬜ Each sort is turned into geometry in one place: [I83: Each sort is turned into geometry in one place](ISSUES.md#i83-each-sort-is-turned-into-geometry-in-one-place)
-- ⬜ A type of diagram has fixed places: [I84: A type of diagram has fixed places](ISSUES.md#i84-a-type-of-diagram-has-fixed-places)
-- ⬜ A loaded diagram is one value: [I85: A loaded diagram is one value](ISSUES.md#i85-a-loaded-diagram-is-one-value)
-- ⬜ A weight level is checked in one place: [I86: A weight level is checked in one place](ISSUES.md#i86-a-weight-level-is-checked-in-one-place)
 - ✅ The operations ask the theme and the shape: the pipeline hands the operations the themes it read, and the lists of names copied out of a theme are gone (2026-11-26).
 - ✅ The theme holds which value wins, and the layout its own fixed sizes: the rule of which look wins lies in `src/theme/look.ts`, the layout's fixed sizes in `src/layout/base/sizes.ts`, and the theme's folder is `src/theme/` (2026-11-26).
 
@@ -966,6 +974,8 @@ Once the work of CP3: A good picture with nothing tuned is done, its code is mad
 - One function for each sort of fact of the drawing, done on 2026-11-19.
 - [I62: A node placed by steps vanishes on a text's cell](ISSUES.md#i62-a-node-placed-by-steps-vanishes-on-a-texts-cell)
 - [I65: Where nodes land is found once for each write](ISSUES.md#i65-where-nodes-land-is-found-once-for-each-write)
+- [I89: A node placed by steps drawn off the cell its steps name](ISSUES.md#i89-a-node-placed-by-steps-drawn-off-the-cell-its-steps-name)
+- [I90: Tests that fail when the machine is busy](ISSUES.md#i90-tests-that-fail-when-the-machine-is-busy)
 - The operations of the model load one another, done on 2026-11-19.
 - The column grid's builder in parts, done on 2026-11-19.
 - The router's steps load one another, done on 2026-11-19.

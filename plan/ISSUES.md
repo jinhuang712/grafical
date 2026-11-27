@@ -28,7 +28,8 @@ Issues
 │   ├── I59: Layer labels the help's example never draws
 │   ├── I60: One name for a node's text
 │   ├── I61: A heavy arrowhead hardly larger than a thick one
-│   └── I62: A node placed by steps vanishes on a text's cell
+│   ├── I62: A node placed by steps vanishes on a text's cell
+│   └── I89: A node placed by steps drawn off the cell its steps name
 ├── refactor
 │   ├── I3: One declaration for each attribute
 │   ├── I21: The code's names as on the command line
@@ -47,16 +48,17 @@ Issues
 ├── perf
 │   └── I31: Cut the cost of a first draft
 ├── test
-│   └── I73: A test that each built-in stylesheet reads on its ground
+│   ├── I73: A test that each built-in stylesheet reads on its ground
+│   └── I90: Tests that fail when the machine is busy
 ├── docs
 │   ├── I28: What the check of 2026-11-09 left
 │   ├── I40: Set the red line
 │   ├── I52: Credit Twemoji
 │   ├── I53: Pictures in the proposal
-│   ├── I56: Install from npm
+│   └── I56: Install from npm
 ├── build
 │   ├── I50: A package that can be published
-│   ├── I51: Fix the font name tables
+│   └── I51: Fix the font name tables
 ├── bench
 │   ├── I1: Pages for the owner's verdicts
 │   ├── I5: The first numbers
@@ -492,8 +494,11 @@ Issues
   - Four writes show it: layers `a` and `b` · a node `x` in `a` · a text in `b` · a node `y` with `--from x --down 1`.
   - Each answers `WRITTEN`, `check --all` answers `OK` and `show --drawn` counts 1 node, where the same writes with no text count 2.
   - The engine drops a fact the agent stated.
-  - The cause is read from the code and not yet shown apart: where a node placed by steps lands is found on a grid without the texts of cells, and the layout puts the texts in later.
+  - A script showed the cause on 2026-11-27: the layout places the steps first and then builds each layer that holds a text again from its stored order.
+    - That order does not name the node placed by steps.
+  - The branch of I65: Where nodes land is found once for each write draws the node, and 21 of 2000 fuzz seeds change by it.
 - found: looking into how the model asks the layout, 2026-11-13
+- branch: `wt-one-landing`, not landed for what I65: Where nodes land is found once for each write records
 - touches:
   - [F2.5: Steps from another node](../features/F2-layout.md#f25-steps-from-another-node)
   - [F1.4: Texts](../features/F1-elements.md#f14-texts)
@@ -509,7 +514,17 @@ Issues
   - I62: A node placed by steps vanishes on a text's cell is one result of places found in two ways.
   - With the places found once, the model reads them and calls no layout of its own, as a review of 2026-11-12 asked.
   - Since 2026-11-20 the column grid lies with the objects, and the operations still place the steps and build the grid for each of their checks in one write.
+  - A try on 2026-11-27 finds where every node and every text of a cell lands once, in `land` of `src/objects/cells/landed.ts`.
+    - A write with one node placed by steps builds the grid 5 times where it built it 17 times.
+  - The try leaves 4 things that keep the answer from being one:
+    - Seven functions take the answer as an optional argument and find it again when a caller leaves it out.
+    - The layout builds a grid of its own in 2 cases: a layer it puts in lane or column order · an edge to a container that it gives a stand-in node.
+    - The check of steps reads a grid that holds a text of a cell only in a layer a node steps into, so that fewer pictures change.
+    - The diagram before a write is found twice: once as the file loads and once for its layout.
+  - A text of a cell and a stand-in node take a cell as made-up nodes, as I83: Each sort is turned into geometry in one place records.
 - found: looking into how the model asks the layout, 2026-11-13
+- branch: `wt-one-landing` with four commits on `380b53b9`, not landed
+- next: [What the column grid is](TODO.md#p1discussion-what-the-column-grid-is), a discussion in TODO
 
 ## I68: Every smell `broom` finds is cleared
 
@@ -523,6 +538,7 @@ Issues
   - The clean-up made one operation about a tenth slower, as T1: Speed records.
 - found: `broom diagnose`, 2026-11-19
 - next: [What the clean-up of 2026-11-19 left for the owner to say](TODO.md#p1discussion-what-the-clean-up-of-2026-11-19-left-for-the-owner-to-say), a discussion in TODO
+
 ## I73: A test that each built-in stylesheet reads on its ground
 
 - type: test
@@ -686,3 +702,35 @@ Issues
 - why: Whether a stylesheet knows a weight level is judged twice: by the model when an operation sets one, and by `unknownWeights` of `src/theme/themes.ts` when a file is loaded and after every operation.
   - The second is the fifth check of a whole diagram, and its number is the constant `WEIGHTS` in `src/pipeline/in-file.ts`, apart from the model's list of the first four.
 - found: reading the path of a write, 2026-11-20
+
+## I89: A node placed by steps drawn off the cell its steps name
+
+- type: fix
+- why: A node placed by steps can be drawn a column away from the cell its steps name, and neither the write nor `check --all` says so.
+  - Fuzz seed 1948 places `n8` one layer up and two columns right of `n2`, which stands in column 4.
+  - The check of steps finds `n8` in column 6 on a grid without the texts of cells, and the write passes.
+  - The grid the picture is drawn from holds every text of a cell, and the text `tx0` takes column 6 in another layer.
+  - On that grid `n8` stands in column 7, and its own check of steps finds `step-blocked`.
+  - The picture draws `n8` under `n0` at the x of column 7, where its steps name the x of `tx0`.
+  - It holds on `main` at `5c235f11` and on the branch of I65: Where nodes land is found once for each write.
+  - On that branch 204 of 2000 fuzz seeds build two different grids, and in 1 of them the grid drawn refuses what the grid checked lets pass.
+  - The engine draws a place the agent did not state.
+- found: comparing the grid the steps are checked on with the grid the picture is drawn from, 2026-11-27
+- touches:
+  - [F2.5: Steps from another node](../features/F2-layout.md#f25-steps-from-another-node)
+  - [2. Places are facts, never coordinates](../DESIGNS.md#2-places-are-facts-never-coordinates)
+  - [6. Every write is checked, and each defect has an owner](../DESIGNS.md#6-every-write-is-checked-and-each-defect-has-an-owner)
+- next: the work of I65: Where nodes land is found once for each write, which checks the steps on the grid the picture is drawn from
+
+## I90: Tests that fail when the machine is busy
+
+- type: test
+- why: Three tests of `pnpm test` fail on time alone when other work fills the machine, and each failure asks the owner's leave to run the tests again.
+  - On 2026-11-27 at a load average of 34 these 3 failed:
+    - `lays out 50 nodes and 70 edges in under 30 ms, 100 ms on Linux` of `test/layout/layout.alignment.test.ts` took 35.1 ms.
+    - `finds nothing in grafical's pictures of the fixtures and of random diagrams` of `test/bench/geometry.test.ts` ran past its limit of 60 s.
+    - `100 random diagrams have no engine-owned defect` of `test/fuzz/fuzz.test.ts` ran past its limit of 60 s.
+  - None of the 3 found a wrong answer.
+  - A worker saw the first fail in 2 of 5 full runs the same day at 31.1 ms.
+  - A test of the viewer fails at times too, as [Why a test of the viewer fails at times](TODO.md#p2discussion-why-a-test-of-the-viewer-fails-at-times) records.
+- found: running the tests of the branch of I65: Where nodes land is found once for each write, 2026-11-27

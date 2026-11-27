@@ -125,6 +125,8 @@ What just happened?
   - The fixtures and fuzz seeds were laid out before and after with `pnpm bench diff`.
   - The commit states how many changed and the change in bends, crossings and defects by code.
 - A fixture that stays the same shows that nothing broke and not that anything got better.
+- Passing checks are the floor of done and not its bar: each question a change touches has one answer in one place, with no fallback and no exception kept to hold a number still.
+  - The owner set it on 2026-11-27, after a branch kept two grids so that fewer pictures changed.
 - A change an agent meets is tried with `pnpm bench report`, since a picture drawn by hand in the working session shows no cost and no discomfort.
   - Its report goes to the owner with its cost and its picture.
 - When a picture looks bad, first draw the better picture with `grafical`'s own commands as an agent would: rows · order · groups · alignment · what to cut.
@@ -135,6 +137,8 @@ What just happened?
 - A document changes in the same change as the fact it holds, with the changelog and the feature's status.
 - Work that cannot be done now is an issue in a checkpoint, and a question that stays open is an open item.
   - An issue or an open item that is done is deleted in the same change.
+- Problems are looked for and not only met: each one found on the way is recorded at once and put in its checkpoint in the order of the work.
+  - The owner set it on 2026-11-27.
 - What is out of date goes at once in documents and code alike, and no old form stays for compatibility before the first release.
 - The report states what changed with the command output that proves it.
   - "The code looks right" is not proof.
