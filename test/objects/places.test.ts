@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { Diagram } from "../../src/objects/diagram.ts";
 import type { DiagramNode } from "../../src/objects/nodes/node.ts";
 import {
+  attachedNodes,
   dropMember,
   emptyLayer,
   everyNode,
@@ -11,12 +12,10 @@ import {
   orderIn,
   orderMembers,
   orderNodes,
-  putFree,
+  putAttached,
   putNode,
-  steppedNodes,
   takeNode,
   withLayers,
-  withoutFree,
 } from "../../src/objects/places.ts";
 
 const node = (id: string, extra: Partial<DiagramNode> = {}): DiagramNode => ({
@@ -26,7 +25,7 @@ const node = (id: string, extra: Partial<DiagramNode> = {}): DiagramNode => ({
   ...extra,
 });
 
-/** Two layers, a text in the second's cell, and two nodes placed by steps. */
+/** Two layers, a text in the second's cell, and two attached nodes. */
 function sample(): Diagram {
   return {
     format: 1,
@@ -38,8 +37,8 @@ function sample(): Diagram {
       node("c", { layer: "top" }),
       node("d", { layer: "bot" }),
       node("e", { layer: "bot" }),
-      node("s", { from: "a", right: 1 }),
-      node("t", { from: "s", down: 1 }),
+      node("s", { attach: "a", side: "right" }),
+      node("t", { attach: "s", side: "bottom" }),
     ],
     orders: [
       { of: "top", items: ["a", "b", "c"] },
@@ -55,7 +54,7 @@ const layer = (d: Diagram, id: string) =>
   d.layers.find((l) => l.id === id) as Diagram["layers"][number];
 
 describe("the questions of where a node is", () => {
-  it("lists every node: each layer's in order, then those placed by steps", () => {
+  it("lists every node: each layer's in order, then the attached ones", () => {
     expect(ids(everyNode(sample()))).toEqual(["a", "b", "c", "d", "e", "s", "t"]);
   });
 
@@ -65,17 +64,19 @@ describe("the questions of where a node is", () => {
     expect(ids(nodesIn(d, layer(d, "bot")))).toEqual(["d", "e"]);
   });
 
-  it("lists the nodes placed by steps in creation order, and none when there are none", () => {
+  it("lists the attached nodes in creation order, and none when there are none", () => {
     const d = sample();
-    expect(ids(steppedNodes(d))).toEqual(["s", "t"]);
-    expect(steppedNodes(withoutFree(d))).toEqual([]);
+    expect(ids(attachedNodes(d))).toEqual(["s", "t"]);
+    takeNode(d, "s");
+    takeNode(d, "t");
+    expect(attachedNodes(d)).toEqual([]);
   });
 
-  it("finds a node's layer, none for a node placed by steps, and nothing for an unknown id", () => {
+  it("finds a node's layer, none for an attached node, and nothing for an unknown id", () => {
     const d = sample();
     expect(findNode(d, "e")?.layer?.id).toBe("bot");
     expect(findNode(d, "e")?.node.text).toBe("E");
-    expect(findNode(d, "t")).toEqual({ node: node("t", { from: "s", down: 1 }) });
+    expect(findNode(d, "t")).toEqual({ node: node("t", { attach: "s", side: "bottom" }) });
     expect(findNode(d, "zz")).toBeUndefined();
   });
 
@@ -103,11 +104,12 @@ describe("the changes of where a node is", () => {
     expect(orderIn(d, layer(d, "bot"))).toEqual(["d", "note", "x", "e"]);
   });
 
-  it("puts a node last among those placed by steps", () => {
-    const d = withoutFree(sample());
-    putFree(d, node("u", { from: "a", down: 1 }));
-    putFree(d, node("v", { from: "a", up: 1 }));
-    expect(ids(steppedNodes(d))).toEqual(["u", "v"]);
+  it("puts a node last among the attached ones, out of its layer", () => {
+    const d = sample();
+    putAttached(d, node("u", { attach: "a", side: "bottom" }));
+    const [d0] = nodesIn(d, layer(d, "bot"));
+    putAttached(d, { ...(d0 as DiagramNode), attach: "a", side: "top" });
+    expect(ids(attachedNodes(d))).toEqual(["s", "t", "u", "d"]);
   });
 
   it("takes a node out of its layer, leaves the layer's order, and says where it was", () => {
@@ -129,12 +131,12 @@ describe("the changes of where a node is", () => {
     expect(ids(nodesIn(d, layer(d, "bot")))).toEqual(["d", "e"]);
   });
 
-  it("takes a node placed by steps out of their list, which goes once it is empty", () => {
+  it("takes an attached node out of their list, which goes once it is empty", () => {
     const d = sample();
     expect(takeNode(d, "s")?.layer).toBeUndefined();
-    expect(ids(steppedNodes(d))).toEqual(["t"]);
+    expect(ids(attachedNodes(d))).toEqual(["t"]);
     takeNode(d, "t");
-    expect(steppedNodes(d)).toEqual([]);
+    expect(attachedNodes(d)).toEqual([]);
   });
 
   it("gives a layer a new order of its nodes, which the caller's list does not share", () => {
@@ -180,13 +182,6 @@ describe("the derived diagrams", () => {
     ]);
     expect(orderIn(out, out.layers[1] as Diagram["layers"][number])).toEqual(["d", "note", "e"]);
     expect(ids(nodesIn(d, bot))).toEqual(["d", "e"]);
-    expect(ids(steppedNodes(out))).toEqual(["s", "t"]);
-  });
-
-  it("drops the nodes placed by steps from a copy, and leaves the input as it was", () => {
-    const d = sample();
-    const out = withoutFree(d);
-    expect(ids(everyNode(out))).toEqual(["a", "b", "c", "d", "e"]);
-    expect(ids(steppedNodes(d))).toEqual(["s", "t"]);
+    expect(ids(attachedNodes(out))).toEqual(["s", "t"]);
   });
 });

@@ -4,7 +4,7 @@ import { markAt, marksByNode, marksOf, putMark, takeMark } from "../../src/objec
 import { slotMark } from "../../src/objects/nodes/mark.ts";
 import { layered } from "../fixtures/build.ts";
 
-/** A layer of three nodes, two with marks, and a node placed by steps with one. */
+/** A layer of three nodes, two with marks, and an attached node with one. */
 function sample(): Diagram {
   return {
     format: 1,
@@ -20,7 +20,7 @@ function sample(): Diagram {
           ],
         },
       ],
-      [{ id: "s", text: "S", type: "service", from: "a", right: 1 }],
+      [{ id: "s", text: "S", type: "service", attach: "c", side: "right" }],
     ),
     marks: [
       slotMark("a", "top-left", "!"),
@@ -48,7 +48,7 @@ describe("the questions of a mark", () => {
     expect(markAt(d, "b", "left")).toBeUndefined();
   });
 
-  it("gives every node's marks by its id, layers first and then the nodes placed by steps", () => {
+  it("gives every node's marks by its id, layers first and then the attached nodes", () => {
     expect([...marksByNode(sample()).keys()]).toEqual(["a", "c", "s"]);
   });
 });

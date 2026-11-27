@@ -6,9 +6,7 @@
 //    block of columns that no other node of the group's layers enters. These are
 //    "left of" constraints between nodes.
 // 2. Columns: nodes that share a column form a class. Alignment facts join
-//    classes first, then nodes placed by steps (specs/decisions, "Steps from another node"): such a node joins the class of
-//    the node it steps from at an offset, its steps across, so that a class may span
-//    columns. Then edges between layers join their two ends, best edge first,
+//    classes first. Then edges between layers join their two ends, best edge first,
 //    so that the edge becomes one straight vertical edge. An edge that skips layers
 //    also reserves its column in the layers it passes, so that it runs through empty
 //    space. A join must keep every constraint satisfiable, must not
@@ -20,7 +18,6 @@
 
 import type { Diagram } from "../diagram.ts";
 import { closest } from "../file/suggest.ts";
-import { stepOf } from "../nodes/node.ts";
 import { nodesIn } from "../places.ts";
 import { columnRanks } from "../regions/column.ts";
 import { groupChain } from "../regions/group.ts";
@@ -33,7 +30,6 @@ import { gridColumns, sharedIds } from "./result.ts";
 import { findShared, placeShared } from "./shared-nodes.ts";
 import { balance } from "./solve.ts";
 import { Classes } from "./state.ts";
-import { joinSteps } from "./steps.ts";
 import type { Grid } from "./types.ts";
 
 /** The groups around each group the diagram or one of its nodes names, itself first. */
@@ -64,9 +60,6 @@ function wallSides(d: Diagram): WallSides[] {
 function readModel(d: Diagram): ModelFacts {
   return {
     chains: groupChains(d),
-    stepsAcross: new Map(
-      d.layers.flatMap((l) => nodesIn(d, l).map((n) => [n, stepOf(n).dx] as const)),
-    ),
     laneRanks: laneRun(d) === "columns" ? laneRanks(d) : undefined,
     columnRanks: columnRanks(d.columns),
     wallSides: wallSides(d),
@@ -89,7 +82,6 @@ export function buildGrid(d: Diagram): Grid {
   const state = new Classes(nodes.row);
   const groupProblems = orderNodes(d, model, nodes, state);
   const alignProblems = joinAlignments(d, nodes, state, nearNames(nodes));
-  const stepProblems = joinSteps(d, nodes, state);
   const shared = findShared(nodes);
   placeShared(nodes, state, shared);
   const { pairs, partners } = edgePairs(d, nodes);
@@ -100,9 +92,8 @@ export function buildGrid(d: Diagram): Grid {
     ...gridColumns(nodes, state, packed.col),
     alignProblems,
     groupProblems,
-    stepProblems,
     shared: sharedIds(nodes, shared),
   };
 }
 
-export type { Grid, GroupCode, GroupProblem, StepProblem } from "./types.ts";
+export type { Grid, GroupCode, GroupProblem } from "./types.ts";

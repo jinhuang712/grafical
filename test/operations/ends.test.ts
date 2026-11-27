@@ -321,9 +321,9 @@ describe('a layer with no node as one bar (specs/decisions, "A layer with no nod
       { op: "layer.set", ids: ["mid"], look: "band" },
     ]);
     expect(inGroup.layers.find((l) => l.id === "mid")?.look).toBe("band");
-    // A node placed by steps above the first layer adds a layer the file does not hold.
+    // A node attached above the first layer's node adds a row the file does not hold.
     const above = ok(base, [
-      { op: "node.set", ids: ["boss"], label: "boss", from: "rider", up: "1" },
+      { op: "node.set", ids: ["boss"], label: "boss", attach: "rider", side: "top" },
       { op: "layer.set", ids: ["mid"], label: "Mid", after: "core" },
       { op: "layer.set", ids: ["mid"], look: "band" },
     ]);

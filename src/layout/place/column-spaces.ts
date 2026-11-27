@@ -2,7 +2,6 @@
 // page"): the diagram's column gap, and the margins of nodes, layers, columns, lanes and groups.
 
 import type { Diagram } from "../../objects/diagram.ts";
-import { BOX } from "../../shapes/index.ts";
 import {
   layerSides,
   type Margin,
@@ -21,8 +20,6 @@ export interface Spaces {
   between: (a: PNode, b: PNode) => number;
   /** The margins of two nodes side by side that face each other: their columns', and their columns' and lanes' where these differ. */
   facing: (a: PNode, b: PNode) => number;
-  /** The least distance between columns c and c + 1 a step across keeps: a medium box, the gap and their margins. */
-  step: (c: number) => number;
   /** The margins of the columns and lanes two nodes lie in that face each other, where these differ. */
   apart: (a: PNode, b: PNode) => number;
   /** A group's margins. */
@@ -93,7 +90,6 @@ export function spacesOf(
   return {
     between,
     facing,
-    step: (c) => BOX.m.w + right(c) + columnGap + left(c + 1),
     apart,
     group: (g) => marginOf(d, groupById.get(g)),
   };

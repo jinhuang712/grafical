@@ -52,9 +52,9 @@ export const DESCRIPTIONS: Record<Code, string> = {
   "conflicting-fields": "The operation gives two fields, and it takes one of them.",
   "conflicting-option": "The command was given two options, and it takes one of them.",
   "conflicting-position":
-    "The operation gives a node or a text more than one place, or a place in a layer to a node in no layer.",
+    "The operation gives a node or a text more than one place, or a place in a layer to an attached node.",
   "copy-conflict":
-    "A copied node's alignment, steps, lane or column cannot hold for the copy where it is put.",
+    "A copied node's alignment, lane or column cannot hold for the copy where it is put.",
   "crowded-label": "An edge's label has less than 8 px of room on two or more sides.",
   crossing: "Two edges cross.",
   "duplicate-id": "The id is taken.",
@@ -136,10 +136,7 @@ export const DESCRIPTIONS: Record<Code, string> = {
     "An edge runs through a layer between its ends, among the layer's nodes, without meeting one of them.",
   "same-layer": "A node is aligned with a node that sits in its own layer.",
   "self-alignment": "A node is aligned with itself.",
-  "step-anchor": "Other nodes are placed by steps from the node.",
-  "step-blocked": "A node placed by steps lands where another node keeps its place.",
   "step-collision": "An edge's step number touches a node, an edge, a text or another number.",
-  "step-cycle": "A node would be placed by steps from itself, through other nodes.",
   "style-not-found": "No stylesheet is there.",
   "text-crossing": "An edge runs across a text.",
   "text-in-bar": "A text sits in a layer drawn as a bar, and a bar holds no text.",

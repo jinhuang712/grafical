@@ -2,8 +2,7 @@ import type { Diagram } from "../../objects/diagram.ts";
 import { RESET } from "../../objects/file/words.ts";
 import { marksByNode } from "../../objects/marks.ts";
 import type { DiagramNode } from "../../objects/nodes/node.ts";
-import { STEP_KEYS } from "../../objects/nodes/node.ts";
-import { freeNodes, nodesIn } from "../../objects/places.ts";
+import { attachedNodes, nodesIn } from "../../objects/places.ts";
 import type { Op } from "../ops.ts";
 import type { Ctx } from "./context.ts";
 import { marksOf } from "./mark.ts";
@@ -11,7 +10,7 @@ import { lcs, ownFlags, str, styleFlag } from "./shared.ts";
 
 export interface Placed {
   node: DiagramNode;
-  /** The node's layer; "" for a node in no layer, attached or placed by steps (specs/decisions, "Steps from another node"). */
+  /** The node's layer; "" for an attached node, in no layer. */
   layer: string;
 }
 /** Every node of a diagram by id, with the layer it sits in. */
@@ -20,26 +19,15 @@ export function nodesOf(d: Diagram): Map<string, Placed> {
     ...d.layers.flatMap((l) =>
       nodesIn(d, l).map((node) => [node.id, { node, layer: l.id }] as const),
     ),
-    ...freeNodes(d).map((node) => [node.id, { node, layer: "" }] as const),
+    ...attachedNodes(d).map((node) => [node.id, { node, layer: "" }] as const),
   ]);
 }
-/** The node a node in no layer is placed by: the one it is attached to, or the one it steps from. */
-export const anchorOf = (n: DiagramNode): string | undefined => n.attach ?? n.from;
-/**
- * The place of a node in no layer as a command's flags, by the node `anchor`: its side, or its steps (specs/decisions,
- * "Steps from another node").
- */
-function freeFlags(n: DiagramNode, anchor: string): Record<string, string> {
-  if (n.attach !== undefined) return { attach: anchor, side: n.side as string };
-  const out: Record<string, string> = { from: anchor };
-  for (const k of STEP_KEYS) if (n[k] !== undefined) out[k] = String(n[k]);
-  return out;
-}
-const samePlace = (x: DiagramNode, y: DiagramNode) =>
-  x.from === y.from &&
-  STEP_KEYS.every((k) => x[k] === y[k]) &&
-  x.attach === y.attach &&
-  x.side === y.side;
+/** An attached node's place as a command's flags, on its side of the node `anchor`. */
+const attachFlags = (n: DiagramNode, anchor: string): Record<string, string> => ({
+  attach: anchor,
+  side: n.side as string,
+});
+const samePlace = (x: DiagramNode, y: DiagramNode) => x.attach === y.attach && x.side === y.side;
 /** A new node's size step and the multiples of its width and height, as `node --set` takes them. */
 function sizeFlags(n: DiagramNode): Record<string, string> {
   const out: Record<string, string> = {};
@@ -69,7 +57,7 @@ function waitersUnalign(cx: Ctx, waits: (id: string) => boolean): void {
   }
 }
 /**
- * The command that parks a node placed by steps in a layer no node of which sits above or below it. It waits beside a
+ * The command that parks an attached node in a layer no node of which sits above or below it. It waits beside a
  * member of its own group where there is one, so that it splits no group, and never in a layer with no node, which it
  * would turn from a bar into a band.
  */
@@ -87,15 +75,15 @@ function waitIn(b: Diagram, id: string, group: string | undefined): Op | undefin
     : { op: "node.move", ids: [id], layer: row.id, after: beside.id };
 }
 /**
- * Parks in a layer every node placed by steps that does not keep its entry (specs/decisions, "Steps from another
- * node"), so that no node is removed while another steps from it; it goes to the end of the list once the layers are
- * in place. An alignment to or from a node about to wait goes first.
+ * Parks in a layer every attached node that does not keep its entry, so that no node is removed while another is
+ * attached to it; it goes to the end of the list once the layers are in place. An alignment to or from a node about to
+ * wait goes first.
  */
 export function nodesWait(cx: Ctx): void {
-  const { b, ops, bN, bSteps, keptSteps } = cx;
-  waitersUnalign(cx, (x) => bSteps.includes(x) && !keptSteps.has(x));
-  for (const id of bSteps) {
-    if (keptSteps.has(id)) continue;
+  const { b, ops, bN, bAttached, keptAttached } = cx;
+  waitersUnalign(cx, (x) => bAttached.includes(x) && !keptAttached.has(x));
+  for (const id of bAttached) {
+    if (keptAttached.has(id)) continue;
     const op = waitIn(b, id, bN.get(id)?.node.group);
     if (op !== undefined) ops.push(op);
   }
@@ -158,17 +146,17 @@ export function nodesPlace(cx: Ctx): void {
   }
 }
 
-/** Adds to `done` every node that steps from one in it, as long as one does; calls `reached` for each it adds. */
+/** Adds to `done` every node attached to one in it, as long as one is; calls `reached` for each it adds. */
 function spread(
-  steps: readonly DiagramNode[],
+  attached: readonly DiagramNode[],
   done: Set<string>,
   may: (n: DiagramNode) => boolean,
   reached: (n: DiagramNode) => void,
 ): void {
   for (let grew = true; grew; ) {
     grew = false;
-    for (const n of steps) {
-      if (done.has(n.id) || !may(n) || !done.has(anchorOf(n) ?? "")) continue;
+    for (const n of attached) {
+      if (done.has(n.id) || !may(n) || !done.has(n.attach ?? "")) continue;
       done.add(n.id);
       grew = true;
       reached(n);
@@ -176,51 +164,51 @@ function spread(
   }
 }
 
-/** The command that makes a node in no layer placed by `from`, or moves one that exists there. */
-function stepped(n: DiagramNode, from: string, how: "made" | "moved"): Op {
-  if (how === "moved") return { op: "node.move", ids: [n.id], ...freeFlags(n, from) };
-  return { op: "node.set", ids: [n.id], label: n.text, ...freeFlags(n, from), ...madeFlags(n) };
+/** The command that makes a node attached to `anchor`, or moves one that exists there. */
+function attachOp(n: DiagramNode, anchor: string, how: "made" | "moved"): Op {
+  if (how === "moved") return { op: "node.move", ids: [n.id], ...attachFlags(n, anchor) };
+  return { op: "node.set", ids: [n.id], label: n.text, ...attachFlags(n, anchor), ...madeFlags(n) };
 }
 
 /**
- * Makes or moves each node placed by steps that did not keep its entry: from its own node when that is `final`, and
- * from `firstNode` until then. Returns the nodes that must take their own node later.
+ * Makes or moves each attached node that did not keep its entry: attached to its own anchor when that is `final`, and
+ * to `firstNode` until then. Returns the nodes that must take their own anchor later.
  */
-function stepEach(cx: Ctx, final: Set<string>, firstNode: string): Set<string> {
-  const { ops, bN, aSteps, keptSteps } = cx;
+function attachEach(cx: Ctx, final: Set<string>, firstNode: string): Set<string> {
+  const { ops, bN, aAttached, keptAttached } = cx;
   const later = new Set<string>();
-  for (const n of aSteps) {
-    const anchor = anchorOf(n);
-    if (keptSteps.has(n.id) || anchor === undefined) continue;
-    const from = final.has(anchor) ? anchor : firstNode;
-    if (from === anchor) final.add(n.id);
+  for (const n of aAttached) {
+    const anchor = n.attach;
+    if (keptAttached.has(n.id) || anchor === undefined) continue;
+    const to = final.has(anchor) ? anchor : firstNode;
+    if (to === anchor) final.add(n.id);
     else later.add(n.id);
-    ops.push(stepped(n, from, bN.has(n.id) ? "moved" : "made"));
+    ops.push(attachOp(n, to, bN.has(n.id) ? "moved" : "made"));
   }
   return later;
 }
 
 /**
- * Places the nodes placed by steps, past the ones that kept their entry, in the list's order. A node steps from its
- * own node once that node's chain of steps is final, and from the first layer's first node until then; every node then
- * takes its own, the node it steps from first, so that no node ever steps from itself.
+ * Places the attached nodes, past the ones that kept their entry, in the list's order. A node is attached to its own
+ * anchor once that anchor's chain is final, and to the first layer's first node until then; every node then takes its
+ * own, its anchor first, so that no node is ever attached to itself.
  */
-export function nodesStep(cx: Ctx): void {
-  const { a, ops, bN, aSteps, keptSteps } = cx;
+export function nodesAttach(cx: Ctx): void {
+  const { a, ops, bN, aAttached, keptAttached } = cx;
   const firstNode = a.layers.flatMap((l) => nodesIn(a, l))[0]?.id;
   const final = new Set(a.layers.flatMap((l) => nodesIn(a, l).map((n) => n.id)));
   const fixed = (n: DiagramNode) => {
     const was = bN.get(n.id)?.node;
-    return keptSteps.has(n.id) && was !== undefined && samePlace(n, was);
+    return keptAttached.has(n.id) && was !== undefined && samePlace(n, was);
   };
-  spread(aSteps, final, fixed, () => {});
-  const later = firstNode === undefined ? new Set<string>() : stepEach(cx, final, firstNode);
-  for (const n of aSteps) if (keptSteps.has(n.id) && !fixed(n)) later.add(n.id);
+  spread(aAttached, final, fixed, () => {});
+  const later = firstNode === undefined ? new Set<string>() : attachEach(cx, final, firstNode);
+  for (const n of aAttached) if (keptAttached.has(n.id) && !fixed(n)) later.add(n.id);
   const moveLate = (n: DiagramNode) => {
     if (later.has(n.id))
-      ops.push({ op: "node.move", ids: [n.id], ...freeFlags(n, anchorOf(n) as string) });
+      ops.push({ op: "node.move", ids: [n.id], ...attachFlags(n, n.attach as string) });
   };
-  spread(aSteps, new Set(final), () => true, moveLate);
+  spread(aAttached, new Set(final), () => true, moveLate);
 }
 
 /** The commands for what changed of a kept node's own words, type and size. */

@@ -1,17 +1,14 @@
+import { check } from "../../src/check/index.ts";
+import { layout } from "../../src/layout/index.ts";
 import { fits } from "../../src/layout/place/size.ts";
-import {
-  validateAlignments,
-  validateGroups,
-  validateSteps,
-} from "../../src/objects/cells/checks.ts";
-import { placeSteps } from "../../src/objects/cells/place-steps.ts";
+import { validateAlignments, validateGroups } from "../../src/objects/cells/checks.ts";
 import type { Diagram } from "../../src/objects/diagram.ts";
 import { type Edge, STEP_NUMBER_MAX } from "../../src/objects/edges/edge.ts";
 import { setLabel } from "../../src/objects/labels.ts";
 import { markAt } from "../../src/objects/marks.ts";
-import type { DiagramNode } from "../../src/objects/nodes/node.ts";
+import type { AttachSide, DiagramNode } from "../../src/objects/nodes/node.ts";
 import { orderByColumns } from "../../src/objects/order.ts";
-import { nodesIn, putFree, steppedNodes, takeNode } from "../../src/objects/places.ts";
+import { attachedNodes, nodesIn, putAttached, takeNode } from "../../src/objects/places.ts";
 import { laneRun } from "../../src/objects/runs.ts";
 import { checkEnds } from "../../src/operations/checks/ends.ts";
 import type { Op } from "../../src/operations/ops.ts";
@@ -56,16 +53,14 @@ export function addBars(d: Diagram, r: () => number): void {
     if (trial.edges.some((e) => e.from === from && e.to === to)) continue;
     trial.edges.push(edge);
   }
-  // Nodes placed by steps sit in layers once placed, as the model checks them.
-  for (const x of checkEnds(placeSteps(trial).d, 0)) {
+  for (const x of checkEnds(trial, 0)) {
     const e = trial.edges.find((y) => y.id === x.found);
     if (x.code === "bar-crossed" && e !== undefined) e.pass = true;
   }
   const refused =
     checkIntegrity(trial, LOADED).length > 0 ||
     validateGroups(trial).length > 0 ||
-    validateAlignments(trial).length > 0 ||
-    validateSteps(trial).length > 0;
+    validateAlignments(trial).length > 0;
   if (refused) return;
   // Drawn last, so that the bar is the same with or without a look.
   if (r() < 0.25) bar.look = "band";
@@ -102,7 +97,7 @@ export function addLayerLooks(d: Diagram, r: () => number): void {
     look: look(),
   });
   setLabel(trial, "shown", { text });
-  const errors = checkEnds(placeSteps(trial).d, 0);
+  const errors = checkEnds(trial, 0);
   for (const x of errors) {
     const e = trial.edges.find((y) => y.id === x.found);
     if (x.code === "bar-crossed" && e !== undefined) e.pass = true;
@@ -111,8 +106,7 @@ export function addLayerLooks(d: Diagram, r: () => number): void {
     errors.some((x) => x.code !== "bar-crossed") ||
     checkIntegrity(trial, LOADED).length > 0 ||
     validateGroups(trial).length > 0 ||
-    validateAlignments(trial).length > 0 ||
-    validateSteps(trial).length > 0;
+    validateAlignments(trial).length > 0;
   if (refused) return;
   keepPlaces(d, trial);
   keepLabels(d, trial);
@@ -135,13 +129,26 @@ export function addStepNumbers(d: Diagram, r: () => number): void {
   }
 }
 
+/** The side a draw of a way across and a way down gives, each -1, 0 or 1: the screen's, as a node is attached. */
+const SIDE_OF: Record<string, AttachSide> = {
+  "-1,-1": "top-left",
+  "0,-1": "top",
+  "1,-1": "top-right",
+  "-1,0": "left",
+  "1,0": "right",
+  "-1,1": "bottom-left",
+  "0,1": "bottom",
+  "1,1": "bottom-right",
+};
+
 /**
- * One to three nodes placed by steps (specs/decisions, "Steps from another node"), drawn last, in three seeds of ten: each a
- * node taken out of its layer, stepping up to two cells across and down from another
- * node, now and then one placed by steps itself. A node that a check refuses goes back
- * to its layer, as an agent would drop the operation.
+ * One to three attached nodes (specs/decisions, "Where a thing sits is said by eight relations, each held exactly"),
+ * drawn last, in three seeds of ten: each a node taken out of its layer and attached to a side of another node, over
+ * every side, now and then to an attached node itself, in its anchor's group as an agent would put it. A node whose
+ * side another already takes, that a check refuses, or that the picture puts where another thing is, as a write refuses
+ * it, goes back to its layer, as an agent would drop the operation.
  */
-export function addSteps(d: Diagram, r: () => number): void {
+export function addAttachments(d: Diagram, r: () => number, m: Measurer): void {
   const { int } = draws(r);
   if (r() < 0.7) return;
   const tries = int(1, 3);
@@ -151,25 +158,25 @@ export function addSteps(d: Diagram, r: () => number): void {
       (x) => x.align === undefined && x.column === undefined && x.lane === undefined,
     );
     if (free.length < 2) return;
-    const freeNode = free[int(0, free.length - 1)] as DiagramNode;
-    const anchors = [...allNodes, ...steppedNodes(d)].filter((x) => x.id !== freeNode.id);
-    const from = anchors[int(0, anchors.length - 1)] as DiagramNode;
-    let dx = int(-2, 2);
-    const dy = int(-2, 2);
-    if (dx === 0 && dy === 0) dx = 1;
+    const node = free[int(0, free.length - 1)] as DiagramNode;
+    const anchors = [...allNodes, ...attachedNodes(d)].filter((x) => x.id !== node.id);
+    const anchor = anchors[int(0, anchors.length - 1)] as DiagramNode;
+    let across = int(-2, 2);
+    const down = int(-2, 2);
+    if (across === 0 && down === 0) across = 1;
+    const side = SIDE_OF[`${Math.sign(across)},${Math.sign(down)}`] as AttachSide;
+    if (attachedNodes(d).some((x) => x.attach === anchor.id && x.side === side)) continue;
     const trial: Diagram = structuredClone(d);
-    takeNode(trial, freeNode.id);
-    const moved: DiagramNode = { ...structuredClone(freeNode), from: from.id };
-    if (dx > 0) moved.right = dx;
-    if (dx < 0) moved.left = -dx;
-    if (dy > 0) moved.down = dy;
-    if (dy < 0) moved.up = -dy;
-    putFree(trial, moved);
+    takeNode(trial, node.id);
+    const moved: DiagramNode = { ...structuredClone(node), attach: anchor.id, side };
+    if (anchor.group === undefined) delete moved.group;
+    else moved.group = anchor.group;
+    putAttached(trial, moved);
     const refused =
       checkIntegrity(trial, LOADED).length > 0 ||
       validateGroups(trial).length > 0 ||
       validateAlignments(trial).length > 0 ||
-      validateSteps(trial).length > 0;
+      check(trial, layout(trial, m), m).some((x) => x.code === "attach-blocked");
     if (refused) continue;
     keepPlaces(d, trial);
   }

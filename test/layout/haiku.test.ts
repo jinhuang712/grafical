@@ -32,7 +32,7 @@ describe("Haiku's catalog-sync build", () => {
     const agent = new Set<string>();
     const placed = (op: Op): Op =>
       op.op === "node.set" &&
-      op.from === undefined &&
+      op.attach === undefined &&
       op.first === undefined &&
       op.last === undefined &&
       op.before === undefined &&

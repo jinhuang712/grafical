@@ -242,29 +242,6 @@ describe("group operations", () => {
     ]);
   });
 
-  it("group-split: a node placed by steps between members is named, and may join or take a layer", () => {
-    // c hangs right of y; swapping x and y puts c between the group's members.
-    const withLayer = ok(empty, [
-      { op: "layer.set", ids: ["r"], label: "R" },
-      { op: "node.set", ids: ["x"], layer: "r", label: "X", last: true },
-      { op: "node.set", ids: ["y"], layer: "r", label: "Y", last: true },
-      { op: "node.set", ids: ["z"], layer: "r", label: "Z", last: true },
-      { op: "node.set", ids: ["c"], label: "C", from: "y", right: "1" },
-      { op: "group.set", ids: ["g"], label: "G" },
-      { op: "node.set", ids: ["x", "y"], group: "g" },
-    ]).diagram;
-    const swap: Op = { op: "node.move", ids: ["x"], layer: "r", after: "y" };
-    const e = fail(withLayer, [swap]);
-    expect(e[0]).toMatchObject({
-      code: "group-split",
-      facts: { node: "c", layer: "r", group: "g", between: ["y", "x"] },
-    });
-    // Joining the group, or taking a place in the layer beside it, before the swap, is a change grafical accepts.
-    ok(withLayer, [{ op: "node.set", ids: ["c"], group: "g" }, swap]);
-    ok(withLayer, [{ op: "node.move", ids: ["c"], layer: "r", first: true }, swap]);
-    ok(withLayer, [{ op: "node.move", ids: ["c"], layer: "r", last: true }, swap]);
-  });
-
   it("group-split in nested groups names the innermost group around the node", () => {
     const withLayer = ok(empty, [
       { op: "layer.set", ids: ["r"], label: "R" },

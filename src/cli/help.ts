@@ -37,8 +37,8 @@ Ways to draw, by the story each tells:
                           layer decides most crossings (node --move)
   a thing, step or state  node --set --type; node --merge for several a reader
                           need not tell apart; mark --set for a mark
-  a node beside a node    node --set --from <node> --right 1, which moves with
-                          it; node --set --align, directly above or below
+  a node beside a node    node --set --attach <node> --side right, which moves
+                          with it; node --set --align, directly above or below
   what talks to what      edge --set --from --to --type; an end may be a group,
                           a layer or a lane, for one line to the whole
   one path, in order      edge --set --number numbers its edges; --weight

@@ -1,10 +1,8 @@
-import { cellKey } from "./shared.ts";
 import { type Packed, pack } from "./solve.ts";
 
-/** What a try that fails puts back: the classes, offsets and reserved cells as they were. */
+/** What a try that fails puts back: the classes and reserved cells as they were. */
 export interface Snapshot {
   cls: number[];
-  off: number[];
   reserved: Map<number, Set<number>>;
 }
 
@@ -12,18 +10,14 @@ export interface Snapshot {
 export type JoinResult = "joined" | "same" | "clash";
 
 /**
- * The grid while it is built. Nodes that share a column form a class; each node has an
- * offset from its class's column, 0 but for nodes placed by steps (specs/decisions, "Steps
- * from another node"). The "left of" constraints run between nodes, and a class may keep
- * cells empty for an edge that runs through them (cellKey).
+ * The grid while it is built. Nodes that share a column form a class, whose cells are the layers its nodes lie in. The
+ * "left of" constraints run between nodes, and a class may keep cells empty for an edge that runs through them.
  */
 export class Classes {
   readonly n: number;
   readonly row: readonly number[];
   /** The class of each node. */
   readonly cls: number[];
-  /** Each node's offset from its class's column. */
-  readonly off: number[];
   /** The nodes each node lies left of. */
   readonly succ: number[][];
   /** The cells each class keeps empty. */
@@ -35,7 +29,6 @@ export class Classes {
     this.n = row.length;
     this.row = row;
     this.cls = Array.from({ length: this.n }, (_, i) => i);
-    this.off = new Array<number>(this.n).fill(0);
     this.succ = Array.from({ length: this.n }, () => []);
     this.seen = new Int32Array(this.n);
   }
@@ -45,11 +38,6 @@ export class Classes {
     return this.cls[i] as number;
   }
 
-  /** The offset of node i from its class's column. */
-  offOf(i: number): number {
-    return this.off[i] as number;
-  }
-
   /** The nodes node i lies left of. */
   after(i: number): number[] {
     return this.succ[i] ?? [];
@@ -57,7 +45,7 @@ export class Classes {
 
   /** The column of node i, given the column of each class. */
   nodeCol(col: Map<number, number>, i: number): number {
-    return (col.get(this.classOf(i)) ?? 0) + this.offOf(i);
+    return col.get(this.classOf(i)) ?? 0;
   }
 
   /** Each class at the leftmost column its constraints allow. */
@@ -65,12 +53,10 @@ export class Classes {
     return pack(this);
   }
 
-  /** The cells of class c's nodes, their offsets moved by shift. */
-  cellsOf(c: number, shift = 0): Set<number> {
+  /** The cells of class c's nodes: the layers they lie in. */
+  cellsOf(c: number): Set<number> {
     const s = new Set<number>();
-    for (let i = 0; i < this.n; i++) {
-      if (this.cls[i] === c) s.add(cellKey(this.row[i] as number, this.offOf(i) + shift));
-    }
+    for (let i = 0; i < this.n; i++) if (this.cls[i] === c) s.add(this.row[i] as number);
     return s;
   }
 
@@ -125,57 +111,47 @@ export class Classes {
     }
   }
 
-  /** Moves every node of class from into class to, its offset moved by shift. */
-  merge(from: number, to: number, shift: number): void {
-    for (let i = 0; i < this.n; i++) {
-      if (this.cls[i] !== from) continue;
-      this.cls[i] = to;
-      this.off[i] = this.offOf(i) + shift;
-    }
+  /** Moves every node of class from into class to. */
+  merge(from: number, to: number): void {
+    for (let i = 0; i < this.n; i++) if (this.cls[i] === from) this.cls[i] = to;
   }
 
-  /** Joins b's class to a's, b in a's column. Within a class that spans columns, b's offset follows a's. */
+  /** Joins b's class to a's, b in a's column. */
   join(a: number, b: number): JoinResult {
     const ca = this.classOf(a);
     const cb = this.classOf(b);
-    if (ca === cb) return this.offOf(a) === this.offOf(b) ? "same" : "clash";
-    const shift = this.offOf(a) - this.offOf(b);
-    const res = new Set([
-      ...(this.reservedOf.get(ca) ?? []),
-      ...[...(this.reservedOf.get(cb) ?? [])].map((x) => x + shift),
-    ]);
-    if (this.joinClashes(ca, cb, shift, res)) return "clash";
-    this.merge(cb, ca, shift);
+    if (ca === cb) return "same";
+    const res = new Set([...(this.reservedOf.get(ca) ?? []), ...(this.reservedOf.get(cb) ?? [])]);
+    if (this.joinClashes(ca, cb, res)) return "clash";
+    this.merge(cb, ca);
     this.reservedOf.delete(cb);
     if (res.size > 0) this.reservedOf.set(ca, res);
     return "joined";
   }
 
   /**
-   * Whether joining class cb, its offsets moved by shift, to class ca puts two nodes in one
-   * cell, a node in a reserved cell, or a class on both sides of the other.
+   * Whether joining class cb to class ca puts two nodes in one cell, a node in a reserved cell, or a class on both
+   * sides of the other.
    */
-  private joinClashes(ca: number, cb: number, shift: number, res: Set<number>): boolean {
+  private joinClashes(ca: number, cb: number, res: Set<number>): boolean {
     const ra = this.cellsOf(ca);
-    const rb = this.cellsOf(cb, shift);
+    const rb = this.cellsOf(cb);
     for (const r of ra) if (rb.has(r)) return true;
     for (const r of res) if (ra.has(r) || rb.has(r)) return true;
     return this.reaches(ca, cb) || this.reaches(cb, ca);
   }
 
-  /** The classes, offsets and reserved cells as they are now. */
+  /** The classes and reserved cells as they are now. */
   snapshot(): Snapshot {
     return {
       cls: [...this.cls],
-      off: [...this.off],
       reserved: new Map([...this.reservedOf].map(([k, v]) => [k, new Set(v)])),
     };
   }
 
-  /** Puts back the classes, offsets and reserved cells of a snapshot. */
+  /** Puts back the classes and reserved cells of a snapshot. */
   restore(s: Snapshot): void {
     this.cls.splice(0, this.n, ...s.cls);
-    this.off.splice(0, this.n, ...s.off);
     this.reservedOf.clear();
     for (const [k, v] of s.reserved) this.reservedOf.set(k, v);
   }

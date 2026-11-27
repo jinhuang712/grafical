@@ -2,7 +2,6 @@
 
 import type { OpError } from "../core/errors.ts";
 import { placeAttached } from "../objects/attached.ts";
-import { placeSteps } from "../objects/cells/place-steps.ts";
 import {
   builtInType,
   misfits,
@@ -19,7 +18,7 @@ import {
 } from "../objects/diagram.ts";
 import { parseGrafical } from "../objects/io.ts";
 import { badFileChoice, issuesToErrors } from "../objects/issues.ts";
-import { everyNode, freeNodes, nodesIn } from "../objects/places.ts";
+import { attachedNodes, everyNode, nodesIn } from "../objects/places.ts";
 import { builtInTypes, typeKinds } from "../theme/paint.ts";
 import type { Themes } from "../theme/themes.ts";
 import { checkAligns } from "./checks/aligns.ts";
@@ -33,7 +32,6 @@ import { likeProblems } from "./checks/likes.ts";
 import { checkNotes } from "./checks/notes.ts";
 import { fixedSizeProblems } from "./checks/sizes.ts";
 import { steerProblems } from "./checks/steer.ts";
-import { checkSteps } from "./checks/steps.ts";
 import { checkStylesheet } from "./checks/stylesheet.ts";
 import { checkTexts } from "./checks/texts.ts";
 import { checkWalls } from "./checks/walls.ts";
@@ -44,23 +42,17 @@ import { checkWalls } from "./checks/walls.ts";
  * `index` is the operation index to put on each error.
  */
 export function checkIntegrity(d: Diagram, themes: Themes, index = 0): OpError[] {
-  // Rules that depend on layers see each node placed by steps in its layer, in the order the column grid gives it
-  // there (specs/decisions, "Steps from another node").
-  const placed = placeSteps(d).d;
-  const layerOf = new Map(
-    placed.layers.flatMap((l) => nodesIn(placed, l).map((n) => [n.id, l.id] as const)),
-  );
+  const layerOf = new Map(d.layers.flatMap((l) => nodesIn(d, l).map((n) => [n.id, l.id] as const)));
   const paint = themes.of(d.stylesheet).paint;
   return [
     ...duplicateIds(d, index),
     ...checkGroups(d, index),
-    ...checkSteps(d, index),
     ...checkAttachments(d, index),
-    ...checkLanes(placed, index),
-    ...checkEnds(placed, index),
+    ...checkLanes(d, index),
+    ...checkEnds(d, index),
     ...checkColumns(d, index),
     // A wall parts the nodes as they are drawn, attached ones too.
-    ...checkWalls(placeAttached(placed), index),
+    ...checkWalls(placeAttached(d), index),
     ...checkNotes(d, index),
     ...checkTexts(d, index),
     ...likeProblems(d, index),
@@ -81,7 +73,7 @@ function everyId(d: Diagram): [id: string, where: string, is: string][] {
       [l.id, `layer ${l.id}`, "layer"],
       ...named(nodesIn(d, l), "node"),
     ]),
-    ...named(freeNodes(d), "node"),
+    ...named(attachedNodes(d), "node"),
     ...named(d.groups, "group"),
     ...named(d.lanes, "lane"),
     ...named(d.columns, "column"),
@@ -104,7 +96,7 @@ function duplicateIds(d: Diagram, index: number): OpError[] {
   return errors;
 }
 
-/** The ids of the nodes in the layers, then of those in no layer. */
+/** The ids of the nodes in the layers, then of the attached ones. */
 const everyNodeId = (d: Diagram): string[] => everyNode(d).map((n) => n.id);
 
 /** Validates a parsed file, handed the themes the pipeline read. Returns the diagram, or every error found. */

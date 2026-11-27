@@ -1,5 +1,4 @@
 import type { GridNodes } from "./nodes.ts";
-import { cellKey } from "./shared.ts";
 import type { Classes } from "./state.ts";
 
 /** What splitting the layers around node a's column reads. */
@@ -66,12 +65,11 @@ export function reserveRows(
 ): boolean {
   const c = s.classOf(a);
   const own = s.cellsOf(c);
-  const cells = rs.map((r) => cellKey(r, s.offOf(a)));
-  if (cells.some((x) => own.has(x))) return false;
+  if (rs.some((r) => own.has(r))) return false;
   const packed = s.pack().col;
   const colOf = (x: number) => s.nodeCol(packed, x);
   const w: Around = { nodes, s, a, at: colOf(a), colOf, added };
   for (const r of rs) if (!splitLayer(w, nodes.rows[r] ?? [])) return false;
-  s.reservedOf.set(c, new Set([...(s.reservedOf.get(c) ?? []), ...cells]));
+  s.reservedOf.set(c, new Set([...(s.reservedOf.get(c) ?? []), ...rs]));
   return true;
 }

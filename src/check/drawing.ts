@@ -11,8 +11,7 @@ import { segmentCrossesRect, segmentsOf } from "../core/geometry.ts";
 import { record } from "../core/records.ts";
 import { asideNodes, bendsOf, crossingsOf, legendEntries } from "../layout/index.ts";
 import type { Scene, SceneEdge, SceneText } from "../layout/scene.ts";
-import { placeAttached } from "../objects/attached.ts";
-import { addedLayer, placeSteps } from "../objects/cells/place-steps.ts";
+import { attachRow, placeAttached } from "../objects/attached.ts";
 import { builtInType } from "../objects/classes/type.ts";
 import type { Diagram, DiagramText } from "../objects/index.ts";
 import { labelsOf } from "../objects/labels.ts";
@@ -52,7 +51,7 @@ import {
 /** A detour is rounded to two decimals: its ratio is multiplied by this, rounded, and divided back. */
 const DETOUR_SCALE = 100;
 
-/** What every sort of fact is read from: the diagram with its steps placed, and the scene drawn from it. */
+/** What every sort of fact is read from: the diagram with its attached nodes in rows, and the scene drawn from it. */
 interface Ground {
   d: Diagram;
   scene: Scene;
@@ -64,7 +63,7 @@ interface Ground {
 
 /** A layer's name in the output: a layer the engine added is "-". */
 function layerName(id: string): string {
-  return addedLayer(id) ? "-" : id;
+  return attachRow(id) ? "-" : id;
 }
 
 /**
@@ -78,7 +77,7 @@ function passesOf(g: Ground, e: SceneEdge): { skip: number; passes: string[] } {
   if (a === undefined || b === undefined) return { skip: 0, passes: [] };
   const lo = Math.min(a[1], b[1]);
   const hi = Math.max(a[0], b[0]);
-  const between = g.d.layers.slice(lo + 1, Math.max(lo + 1, hi)).filter((l) => !addedLayer(l.id));
+  const between = g.d.layers.slice(lo + 1, Math.max(lo + 1, hi)).filter((l) => !attachRow(l.id));
   const passes = between
     .filter((layer) => {
       const s = g.spans.get(layer.id);
@@ -235,7 +234,7 @@ function drawnLegendOf(facts: Diagram): DrawnLegend[] {
 /** The agent's layer with the most nodes of its own, attached ones left out; ties go to the first. */
 function fullestOf(d: Diagram): Counts["fullest"] {
   let fullest: Counts["fullest"] = null;
-  for (const layer of d.layers.filter((l) => !addedLayer(l.id))) {
+  for (const layer of d.layers.filter((l) => !attachRow(l.id))) {
     const count = nodesIn(d, layer).filter((n) => n.attach === undefined).length;
     if (fullest === null || count > fullest.nodes) fullest = { id: layer.id, nodes: count };
   }
@@ -248,7 +247,7 @@ function fullestOf(d: Diagram): Counts["fullest"] {
  */
 function guttersOf(g: Ground, comp: Composition, at: Point[]): Gutter[] {
   const gutters: Gutter[] = [];
-  const drawn = g.d.layers.filter((l) => g.spans.has(l.id) && !addedLayer(l.id));
+  const drawn = g.d.layers.filter((l) => g.spans.has(l.id) && !attachRow(l.id));
   drawn.forEach((l, i) => {
     const next = drawn[i + 1];
     const a = g.spans.get(l.id);
@@ -265,8 +264,8 @@ function guttersOf(g: Ground, comp: Composition, at: Point[]): Gutter[] {
 
 /** The drawing as discrete facts: the counts, the composition and gutters, and each node, edge, group, wall, note, text and legend entry. */
 export function drawing(facts: Diagram, scene: Scene): Drawing {
-  // Nodes placed by steps and attached nodes count in the layers they are drawn in (specs/decisions, "Steps from another node").
-  const d = placeAttached(placeSteps(facts).d);
+  // Attached nodes count in the rows they are drawn in.
+  const d = placeAttached(facts);
   const g: Ground = { d, scene, rects: rectsOf(scene), spans: spansOf(scene) };
   const { points, pairs, at } = crossingsOf(scene.edges);
   const bundles = bundlesOf(scene.edges);
@@ -350,7 +349,7 @@ function edgesPerMember(d: Diagram): { group: string; edges: string[] }[] {
 export function warningsOf(dr: Drawing, facts: Diagram): Warning[] {
   const c = dr.composition;
   // An edge to a group, a layer or a lane reaches every node it holds: those nodes are connected in the picture.
-  const d = placeAttached(placeSteps(facts).d);
+  const d = placeAttached(facts);
   const bars = barsOf(d);
   const reached = new Set(
     d.edges

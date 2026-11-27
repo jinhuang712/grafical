@@ -65,7 +65,7 @@ describe("an answer about attached nodes", () => {
   });
 
   it("names the agent's layers on either side of a gutter a refusal names, past a row the engine adds", () => {
-    const c = { layers: [{ id: "up" }, { id: "-mid^-1" }, { id: "mid" }, { id: "-0" }] };
+    const c = { layers: [{ id: "up" }, { id: "-mid^-1" }, { id: "mid" }, { id: "-mid^1" }] };
     expect(gutterNames(c as unknown as Noded, [0, 1, 2])).toEqual(["up/mid", "mid/-"]);
   });
 });

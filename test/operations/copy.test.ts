@@ -125,13 +125,19 @@ describe("group copy", () => {
     expect(edgeList(toGroup)).toContain("lb-zone-b lb>zone-b call");
   });
 
-  it("steps a node placed by steps from the copy of the node it steps from", () => {
+  it("attaches a copied node to the copy of the node it is attached to", () => {
     const d = ok(zone, [
-      { op: "node.set", ids: ["cache"], from: "db", down: "1", label: "Cache" },
-      { op: "node.set", ids: ["cache"], group: "subnet" },
+      {
+        op: "node.set",
+        ids: ["cache"],
+        label: "Cache",
+        attach: "db",
+        side: "bottom",
+        group: "subnet",
+      },
       copy(),
     ]);
-    expect(node(d, "cache-b")).toMatchObject({ from: "db-b", down: 1, group: "subnet-b" });
+    expect(node(d, "cache-b")).toMatchObject({ attach: "db-b", side: "bottom", group: "subnet-b" });
   });
 
   it("is shown by diff as the operations that build it", () => {
@@ -210,7 +216,7 @@ describe("group copy refusals", () => {
     });
   });
 
-  it("refuses an alignment or a step to a node outside the group, naming the node", () => {
+  it("refuses an alignment to a node outside the group, naming the node", () => {
     const aligned = ok(zone, [{ op: "node.set", ids: ["web"], align: "lb" }]);
     expect(fail(aligned, [copy()])).toEqual([
       {
@@ -219,26 +225,6 @@ describe("group copy refusals", () => {
         field: "align",
         found: "lb",
         facts: { node: "web" },
-      },
-    ]);
-    // A node under a, placed by steps from x beside it.
-    const stepped = ok(null, [
-      { op: "diagram.set", title: "Steps" },
-      { op: "layer.set", ids: ["r1"], label: "R1" },
-      { op: "node.set", ids: ["x"], layer: "r1", label: "X" },
-      { op: "node.set", ids: ["a"], layer: "r1", label: "A", last: true },
-      { op: "node.set", ids: ["s"], from: "x", right: "1", down: "1", label: "S" },
-      { op: "group.set", ids: ["g"], label: "G" },
-      { op: "node.set", ids: ["a", "s"], group: "g" },
-    ]);
-    const op: Op = { op: "group.copy", id: "g", into: "h", label: "H", suffix: "-2", after: "g" };
-    expect(fail(stepped, [op])).toEqual([
-      {
-        code: "copy-conflict",
-        index: 0,
-        field: "from",
-        found: "x",
-        facts: { node: "s" },
       },
     ]);
   });

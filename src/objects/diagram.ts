@@ -107,9 +107,8 @@ export interface Diagram extends Held<typeof DIAGRAM_FIELDS> {
   /** Ordered top to bottom. */
   layers: Layer[];
   /**
-   * Every node. Those of a layer name it and run in its order across; those in no layer are each placed by steps from
-   * another node, in creation order (specs/decisions, "Steps from another node"). Absent: none. Asked and changed
-   * through objects/places.ts alone.
+   * Every node. Those of a layer name it and run in its order across; those in no layer are each attached to another
+   * node, in creation order. Absent: none. Asked and changed through objects/places.ts alone.
    */
   nodes?: DiagramNode[];
   /** The order across each layer's members that has any, nodes and texts both. Absent: none. Asked and changed through objects/places.ts alone. */

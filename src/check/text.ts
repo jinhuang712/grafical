@@ -4,7 +4,7 @@
 import { rectInside } from "../core/geometry.ts";
 import { NOTE } from "../layout/base/sizes.ts";
 import type { PlacedText, Scene } from "../layout/scene.ts";
-import { addedLayer } from "../objects/cells/place-steps.ts";
+import { attachRow } from "../objects/attached.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import { labelsOf } from "../objects/labels.ts";
 import { entryId, legendOf } from "../objects/legend/legend.ts";
@@ -103,7 +103,7 @@ function layerTexts(diagram: Diagram, labels: ReadonlyMap<string, Label>): State
   const marks = marksByNode(diagram);
   for (const layer of diagram.layers) {
     const text = labels.get(layer.id)?.text;
-    if (!addedLayer(layer.id)) out.push({ id: layer.id, field: "label", text });
+    if (!attachRow(layer.id)) out.push({ id: layer.id, field: "label", text });
     for (const n of nodesIn(diagram, layer)) {
       out.push({ id: n.id, field: "label", text: n.text, wraps: true });
       out.push({ id: n.id, field: "sublabel", text: n.sublabel, wraps: true });

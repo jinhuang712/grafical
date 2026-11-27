@@ -41,8 +41,8 @@ describe("problems", () => {
     ]);
   });
 
-  // Found by review on 2026-10-18: a node moved by steps that keeps an alignment was refused with only node move.
-  it("a node moved by steps names the commands that take away its alignment, column or lane", () => {
+  // Found by review on 2026-10-18: a node leaving its layer that keeps an alignment was refused with only node move.
+  it("a node being attached names the commands that take away its alignment, column or lane", () => {
     const read = (text: string) => {
       const d = validateDiagram(parse(text));
       if (Array.isArray(d)) throw new Error(JSON.stringify(d));
@@ -59,7 +59,7 @@ nodes:
 edges: []
 `;
     const laned = read(`format: 1
-title: stepped
+title: attached
 lanes:
   - {id: ops}
 labels:
@@ -68,7 +68,7 @@ labels:
   - {on: ops, text: Ops}
 ${rows.replace(", column: left", "")}`);
     const columned = read(`format: 1
-title: stepped
+title: attached
 columns:
   - {id: left}
 labels:
@@ -82,13 +82,13 @@ ${rows.replace(", lane: ops", "")}`);
         .filter((e) => e.code === "conflicting-position")
         .map((e) => `${e.field}: ${errorBlock(e).next.join(", ")}`);
     };
-    expect(next(laned, { op: "node.move", ids: ["db"], from: "api", down: "1" } as Op)).toEqual([
-      "from,align: node --set, node --move",
-      "from,lane: node --set, node --move",
+    expect(next(laned, { op: "node.move", ids: ["db"], attach: "api", side: "bottom" })).toEqual([
+      "attach,align: node --set, node --move",
+      "attach,lane: node --set, node --move",
     ]);
     expect(
-      next(columned, { op: "node.move", ids: ["cache"], from: "web", down: "1" } as Op),
-    ).toEqual(["from,column: node --set, node --move"]);
+      next(columned, { op: "node.move", ids: ["cache"], attach: "web", side: "bottom" }),
+    ).toEqual(["attach,column: node --set, node --move"]);
   });
 
   // Found by review on 2026-10-18: a defect's ids were lists even of one, an error's and a warning's not.

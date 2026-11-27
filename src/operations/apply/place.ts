@@ -23,7 +23,7 @@ export function placeOf(op: Place, k: number, ids: readonly string[]): Place {
   return out;
 }
 
-/** The layer and place an operation gives, which steps refuse beside them. */
+/** The layer and place an operation gives, which an attachment refuses beside it. */
 export const given = (
   op: Place & { layer?: string | undefined },
 ): Place & { layer?: string | undefined } => ({

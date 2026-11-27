@@ -1,5 +1,4 @@
 import { placeAttached } from "../../objects/attached.ts";
-import { placeSteps } from "../../objects/cells/place-steps.ts";
 import { withCellTexts } from "../../objects/cells/texts.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import { labelsOf } from "../../objects/labels.ts";
@@ -28,24 +27,23 @@ type DiagramEdge = Diagram["edges"][number];
 /** The width of a step's badge: its diameter. */
 const BADGE_W = 2 * STEP.r;
 
-/** The diagram as the layout works on it: steps placed, lanes and columns in order, cell texts sized, ends planned. */
+/** The diagram as the layout works on it: attached nodes in rows, lanes and columns in order, cell texts sized, ends planned. */
 function prepared(c: StageInput, T: Theme["type"]) {
   const { facts, m } = c;
-  // Nodes placed by steps sit in layers from here on (specs/decisions, "Steps from another node"), and so do attached
-  // nodes, in their anchors' rows or in the rows added for them.
-  const stepped = withSizes(placeAttached(placeSteps(withFollowedWeights(facts)).d), m);
+  // Attached nodes sit in rows from here on, their anchors' or those added for them.
+  const placed = withSizes(placeAttached(withFollowedWeights(facts)), m);
   // Column lanes keep each layer in lane order (specs/decisions, "Lanes run one way"); a file edited by hand may not.
-  orderByLanes(stepped);
-  orderByColumns(stepped);
+  orderByLanes(placed);
+  orderByColumns(placed);
   // A text in a cell takes room as a node does (specs/decisions, "A text is the picture's own words, and a note is words about one object").
-  const sized = withCellTexts(stepped, (t) => {
-    const box = measureText(stepped, t, m, T);
+  const sized = withCellTexts(placed, (t) => {
+    const box = measureText(placed, t, m, T);
     return { w: box.w, h: box.h };
   });
   // Container ends route to a stand-in node and are cut at the container (specs/decisions, "Edges that end at containers").
   const ends = planEnds(sized);
   const d: Diagram = { ...sized, edges: ends.edges };
-  return { stepped, sized, ends, d };
+  return { placed, sized, ends, d };
 }
 
 /** The type sizes, the nodes as they sit in layers, the margins and the room each label asks for. */
@@ -54,7 +52,7 @@ export function measure(c: StageInput) {
   // The diagram's theme decides the type sizes here and the paint in the scene (specs/decisions, "A stylesheet is a .grafical file, and the built-in ones form a library").
   const theme = themeOf(facts);
   const T = theme.type;
-  const { stepped, sized, ends, d } = prepared(c, T);
+  const { placed, sized, ends, d } = prepared(c, T);
   const labelStyle = T["edge-label"];
   const labelMetrics = m.metrics(labelStyle);
   const labelH = labelMetrics.ascent + labelMetrics.descent;
@@ -79,7 +77,7 @@ export function measure(c: StageInput) {
     ...c,
     theme,
     T,
-    stepped,
+    placed,
     sized,
     ends,
     d,

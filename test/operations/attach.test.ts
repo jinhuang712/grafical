@@ -56,6 +56,13 @@ describe('attached nodes (specs/decisions, "Where a thing sits is said by eight 
       const bad = readDiagram(text.replace("  side: right\n", `  side: right\n${extra}`));
       expect(Array.isArray(bad), extra).toBe(true);
     }
+    // Steps from another node are no attributes of a node: a file that holds one is refused.
+    for (const step of ["from: @api", "down: 1", "up: 1", "left: 1", "right: 1"]) {
+      const bad = readDiagram(text.replace("  side: right\n", `  side: right\n  ${step}\n`));
+      expect((bad as OpError[]).map((x) => [x.code, x.found])).toEqual([
+        ["unknown-field", step.split(":")[0]],
+      ]);
+    }
     const lost = readDiagram(text.replace("  attach: @api\n", "  attach: @nope\n")) as OpError[];
     expect(codes(lost)).toEqual([["unknown-node", "node cache.attach"]]);
     expect(Array.isArray(readDiagram(text.replace("  side: right\n", "")))).toBe(true);
@@ -89,9 +96,6 @@ describe('attached nodes (specs/decisions, "Where a thing sits is said by eight 
       ["conflicting-position", "attach,layer"],
       ["conflicting-position", "attach,last"],
     ]);
-    expect(codes(set({ from: "api", down: "1" }))).toEqual([
-      ["conflicting-position", "attach,from"],
-    ]);
     // A node never attached to itself, through others or not.
     const one = ok(base, [cache]);
     expect(
@@ -105,16 +109,13 @@ describe('attached nodes (specs/decisions, "Where a thing sits is said by eight 
     expect(
       codes(fail(aligned, [{ op: "node.move", ids: ["worker"], attach: "db", side: "left" }])),
     ).toEqual([["conflicting-position", "attach,align"]]);
-    // An attached node takes no alignment, and nothing aligns to it or steps from it.
+    // An attached node takes no alignment, and nothing aligns to it.
     expect(fail(one, [{ op: "node.set", ids: ["cache"], align: "worker" }])[0]?.code).toBe(
       "conflicting-position",
     );
     expect(codes(fail(one, [{ op: "node.set", ids: ["worker"], align: "cache" }]))).toEqual([
       ["bad-reference", "node worker.align"],
     ]);
-    expect(
-      codes(fail(one, [{ op: "node.set", ids: ["x"], label: "X", from: "cache", down: "1" }])),
-    ).toEqual([["bad-reference", "node x.from"]]);
     // Its anchor stays while it is attached.
     expect(fail(one, [{ op: "node.remove", ids: ["api"] }])[0]).toMatchObject({
       code: "attach-anchor",

@@ -1,12 +1,12 @@
 // Nodes beside every node they connect to (specs/decisions, "Who chose is punished"): the engine counts one it placed
-// as it counts a crossing, and one the agent placed by steps fails the write.
+// as it counts a crossing, and one the agent attached there is warned of and never fails the write.
 
 import { describe, expect, it } from "vitest";
 import { drawing, warningsOf } from "../../src/check/drawing.ts";
 import { check } from "../../src/check/index.ts";
 import { arrangementCost, asideNodes, layout } from "../../src/layout/index.ts";
 import type { Diagram, DiagramNode, Layer } from "../../src/objects/index.ts";
-import { orderNodes, putFree, putNode } from "../../src/objects/places.ts";
+import { orderNodes, putAttached, putNode } from "../../src/objects/places.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { labels, layered } from "../fixtures/build.ts";
 
@@ -35,7 +35,7 @@ function diagram(store: DiagramNode, low: DiagramNode[] = []): Diagram {
       { id: "b-db", from: "b", to: "db", type: "call" },
     ],
   };
-  if (store.from !== undefined) putFree(d, store);
+  if (store.attach !== undefined) putAttached(d, store);
   else putNode(d, store, d.layers[1] as Layer, low.length);
   return d;
 }
@@ -44,14 +44,14 @@ const asides = (d: Diagram) =>
   warningsOf(drawing(d, layout(d, m)), d).filter((w) => w.code === "node-aside");
 
 describe('a node beside every node it connects to (specs/decisions, "Who chose is punished")', () => {
-  it("warns and never fails the write when the agent placed it there by steps", () => {
-    const aside = diagram(makeNode("db", { type: "store", from: "b", down: 1, right: 1 }));
+  it("warns and never fails the write when the agent attached it there", () => {
+    const aside = diagram(makeNode("db", { type: "store", attach: "b", side: "bottom-right" }));
     expect(asideNodes(layout(aside, m))).toEqual([{ node: "db", users: ["a", "b"] }]);
     expect(check(aside, layout(aside, m), m)).toEqual([]);
     expect(asides(aside)).toEqual([
       { code: "node-aside", facts: { node: "db", nodes: ["a", "b"] } },
     ]);
-    const under = diagram(makeNode("db", { type: "store", from: "a", down: 1 }));
+    const under = diagram(makeNode("db", { type: "store", attach: "a", side: "bottom" }));
     expect(asides(under)).toEqual([]);
   });
 

@@ -39,15 +39,15 @@ export type LayerOf = Layer & { nodes: DiagramNode[] };
 
 /**
  * A diagram's layers and its nodes, from each layer with the nodes it holds in order across: each node names its
- * layer, as the file holds them, and the nodes placed by steps `stepped` come after.
+ * layer, as the file holds them, and the attached nodes `attached` come after.
  */
 export function layered(
   rows: readonly LayerOf[],
-  stepped: readonly DiagramNode[] = [],
+  attached: readonly DiagramNode[] = [],
 ): Pick<Diagram, "layers" | "nodes"> {
   const layers = rows.map(({ nodes: _nodes, ...layer }) => layer);
   for (const { id, nodes } of rows) for (const node of nodes) node.layer = id;
-  const nodes = [...rows.flatMap((r) => r.nodes), ...stepped];
+  const nodes = [...rows.flatMap((r) => r.nodes), ...attached];
   return nodes.length === 0 ? { layers } : { layers, nodes };
 }
 

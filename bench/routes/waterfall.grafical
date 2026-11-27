@@ -29,33 +29,29 @@
 <node> b {
   type: @service
   text: "B"
-  from: @a
-  down: 1
-  right: 1
+  attach: @a
+  side: bottom-right
 }
 
 <node> c {
   type: @service
   text: "C"
-  from: @b
-  down: 1
-  right: 1
+  attach: @b
+  side: bottom-right
 }
 
 <node> d {
   type: @service
   text: "D"
-  from: @c
-  down: 1
-  right: 1
+  attach: @c
+  side: bottom-right
 }
 
 <node> e {
   type: @service
   text: "E"
-  from: @d
-  down: 1
-  right: 1
+  attach: @d
+  side: bottom-right
 }
 
 <edge> a-b {

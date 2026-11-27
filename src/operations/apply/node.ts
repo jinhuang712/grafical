@@ -2,15 +2,8 @@ import type { OpError } from "../../core/errors.ts";
 import { builtInType } from "../../objects/classes/type.ts";
 import type { SizeMultiple } from "../../objects/file/style-attributes.ts";
 import { RESET } from "../../objects/file/words.ts";
-import { type AttachSide, type DiagramNode, steppedFrom } from "../../objects/nodes/node.ts";
-import {
-  attachedNodes,
-  everyNode,
-  type Found,
-  findNode,
-  steppedNodes,
-  takeNode,
-} from "../../objects/places.ts";
+import type { AttachSide, DiagramNode } from "../../objects/nodes/node.ts";
+import { attachedNodes, everyNode, type Found, findNode, takeNode } from "../../objects/places.ts";
 import type { SizeStep } from "../../shapes/sizes.ts";
 import { shapeOf } from "../../theme/paint.ts";
 import type { OpOf } from "../ops.ts";
@@ -21,21 +14,27 @@ import { joinGroup, leaveGroup } from "./group.ts";
 import { laneOf } from "./lane.ts";
 import { follow } from "./like.ts";
 import { dropAligns } from "./merge.ts";
-import { addNode, checkAlign, moveNode, type NewNode, nodeKindOf } from "./node-place.ts";
+import {
+  addNode,
+  checkAlign,
+  moveNode,
+  type NewNode,
+  type NodePlace,
+  nodeKindOf,
+} from "./node-place.ts";
 import { given, placed, placeOf } from "./place.ts";
 import {
   elsewhere,
   firstRefusal,
-  fromSteps,
   holds,
   missingField,
+  onAttached,
   optional,
   orNone,
   type Run,
   type State,
   touch,
 } from "./shared.ts";
-import { type NodePlace, stepped, stepsGiven } from "./steps.ts";
 import { ownOf, styleOf } from "./style.ts";
 import { setType } from "./type.ts";
 
@@ -60,19 +59,16 @@ export const nodeSet: Run<"node.set"> = (s, op, i) => {
 };
 
 /**
- * The place an operation gives the node at `k` of its ids, with `layer` as its layer when it gives no steps and no
- * attachment. An attachment comes with every other place the operation gives, which refuse it.
+ * The place an operation gives the node at `k` of its ids, with `layer` as its layer when it gives no attachment. An
+ * attachment comes with every other place the operation gives, which refuse it.
  */
 function placeGiven(
   op: OpOf<"node.set"> | OpOf<"node.move">,
   k: number,
   layer: string | undefined,
 ): Omit<NodePlace, "id"> {
-  if (attaches(op)) {
-    const side = op.side as AttachSide | undefined;
-    return { ...given(op), from: op.from, ...stepsGiven(op), attach: op.attach, side };
-  }
-  if (stepped(op)) return { ...given(op), from: op.from, ...stepsGiven(op) };
+  if (attaches(op))
+    return { ...given(op), attach: op.attach, side: op.side as AttachSide | undefined };
   return { layer, ...placeOf(op, k, op.ids) };
 }
 
@@ -104,7 +100,7 @@ function createNode(
 /** Moves a node that exists to the place `node --set` gives, when it gives one, then sets its facts. */
 function changeNode(s: State, op: OpOf<"node.set">, at: Found, k: number, i: number): OpError[] {
   const id = at.node.id;
-  if (placed(op) || stepped(op) || attaches(op) || op.layer !== undefined) {
+  if (placed(op) || attaches(op) || op.layer !== undefined) {
     const move: NodePlace = { id, ...placeGiven(op, k, op.layer ?? at.layer?.id) };
     if (!holds(s, (x) => moveNode(x, move, i))) return [elsewhere(id, "node", i)];
   }
@@ -222,7 +218,7 @@ function nodeAlign(s: State, n: DiagramNode, raw: string, i: number): OpError[] 
   if (to === undefined) delete n.align;
   else {
     const layer = findNode(s.d, n.id)?.layer;
-    if (layer === undefined) return [fromSteps(n.id, i, "align", to)];
+    if (layer === undefined) return [onAttached(n.id, i, "align", to)];
     const e = checkAlign(s.d, layer.id, to, i);
     if (e) return [e];
     n.align = to;
@@ -240,18 +236,13 @@ export const nodeMove: Run<"node.move"> = (s, op, i) => {
   return [];
 };
 
-/** Removes a node and its edges, unless other nodes are placed by steps from it or attached to it. */
+/** Removes a node and its edges, unless other nodes are attached to it. */
 export function removeNode(s: State, id: string, i: number): OpError[] {
   const d = s.d;
   const at = findNode(d, id);
   if (!at) return [unknownNode(d, id, i, "id")];
-  // A node others are placed from by steps stays while they are (specs/decisions, "Steps from another node").
-  const users = steppedFrom(steppedNodes(d), id);
-  if (users.length > 0) {
-    return [{ code: "step-anchor", index: i, field: "id", found: id, facts: { nodes: users } }];
-  }
-  // So does a node others are attached to (specs/decisions, "Where a thing sits is said by eight relations, each held
-  // exactly").
+  // A node others are attached to stays while they are (specs/decisions, "Where a thing sits is said by eight
+  // relations, each held exactly").
   const attached = attachedNodes(d)
     .filter((n) => n.attach === id)
     .map((n) => n.id);

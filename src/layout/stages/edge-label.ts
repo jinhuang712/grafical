@@ -1,5 +1,5 @@
 import type { Point, Rect } from "../../core/geometry.ts";
-import { addedLayer } from "../../objects/cells/place-steps.ts";
+import { attachRow } from "../../objects/attached.ts";
 import { edgeWidth, hasHead, strokeLook } from "../../theme/paint.ts";
 import { alignedIn, placeLine, placeLines } from "../base/lines.ts";
 import { overlaps, segmentHits } from "../base/rects.ts";
@@ -67,7 +67,7 @@ export function insideOf(c: Noded, id: string) {
 function agentLayer(c: Noded, from: number, step: number): string {
   for (let r = from; r >= 0 && r < c.layers.length; r += step) {
     const id = c.layers[r]?.id;
-    if (id !== undefined && !addedLayer(id)) return id;
+    if (id !== undefined && !attachRow(id)) return id;
   }
   return "-";
 }

@@ -39,9 +39,9 @@ describe("--with", () => {
     build(
       { op: "layer.set", ids: ["r"] },
       { op: "node.set", ids: ["a"], layer: "r", label: "A" },
-      { op: "node.set", ids: ["b"], from: "a", down: "1", right: "1", label: "B" },
-      { op: "node.set", ids: ["c"], from: "b", down: "1", label: "C" },
-      { op: "node.set", ids: ["d"], from: "c", down: "1", label: "D" },
+      { op: "node.set", ids: ["b"], attach: "a", side: "bottom-right", label: "B" },
+      { op: "node.set", ids: ["c"], attach: "b", side: "bottom", label: "C" },
+      { op: "node.set", ids: ["d"], attach: "c", side: "bottom", label: "D" },
       { op: "edge.set", ids: ["a-b"], from: "a", to: "b" },
       { op: "edge.set", ids: ["a-c"], from: "a", to: "c" },
       { op: "edge.set", ids: ["a-d"], from: "a", to: "d" },

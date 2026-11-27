@@ -25,7 +25,7 @@ import { layersGo, layersMove, layersSay } from "./layer.ts";
 import { legendGoes, legendSays } from "./legend.ts";
 import { likesSay } from "./like.ts";
 import { membersLeave, membersOf } from "./members.ts";
-import { alignsClear, nodesFacts, nodesGo, nodesPlace, nodesStep, nodesWait } from "./node.ts";
+import { alignsClear, nodesAttach, nodesFacts, nodesGo, nodesPlace, nodesWait } from "./node.ts";
 import { notesCome, notesGo } from "./note.ts";
 import { stylesGo, stylesKept, stylesOrder, stylesSet } from "./style.ts";
 import { textsGo, textsSay } from "./text.ts";
@@ -69,7 +69,7 @@ function placeAll(cx: Ctx): void {
   layersSay(cx);
   // 5. Nodes in their new layers and places.
   nodesPlace(cx);
-  nodesStep(cx);
+  nodesAttach(cx);
   // 6. Layers that go, now empty.
   layersGo(cx);
 }
@@ -137,7 +137,7 @@ function joinedSets(ops: Op[]): Op[] {
       cur.op !== "diagram.set" &&
       sameIds(last.ids, cur.ids) &&
       fields(cur).every((k) => !(k in last)) &&
-      !["first", "last", "before", "after", "layer", "from"].some((k) => k in cur)
+      !["first", "last", "before", "after", "layer", "attach"].some((k) => k in cur)
     ) {
       Object.assign(last, cur);
       continue;

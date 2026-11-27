@@ -66,7 +66,7 @@ export function inGroup(d: Diagram, n: DiagramNode, id: string): boolean {
   return groupChain(d.groups, n.group).includes(id);
 }
 
-/** The nodes of a group, its own and its inner groups', in layer order, then those placed by steps. */
+/** The nodes of a group, its own and its inner groups', in layer order, then the attached ones. */
 export function groupNodes(d: Diagram, id: string): DiagramNode[] {
   return everyNode(d).filter((n) => inGroup(d, n, id));
 }

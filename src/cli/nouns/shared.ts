@@ -42,14 +42,6 @@ export const ATTACH: Flag[] = [
   ["--side <side>", "top-left, top, top-right, left, right, bottom-left, bottom or bottom-right"],
 ];
 
-export const STEPS: Flag[] = [
-  ["--from <node>", "placed by steps from this node, in no layer, and moves with it"],
-  ["--down <n>", "steps down from --from, 1 to 10"],
-  ["--up <n>", "steps up"],
-  ["--left <n>", "steps left"],
-  ["--right <n>", "steps right"],
-];
-
 /** Every verb: its noun, its name, what it says, its arguments and its flags. */
 export interface Verb {
   noun: string;

@@ -4,7 +4,6 @@
 import { DEFECT_CODES, DEFECT_OWNER, type Defect } from "../core/errors.ts";
 import type { Scene } from "../layout/scene.ts";
 import { placeAttached } from "../objects/attached.ts";
-import { placeSteps } from "../objects/cells/place-steps.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import type { Measurer } from "../text/types.ts";
 import { checkSteps } from "./badges.ts";
@@ -42,9 +41,8 @@ export function check(
   measurer: Measurer,
   options: CheckOptions = {},
 ): Defect[] {
-  // Nodes placed by steps and attached nodes are checked in the layers they are drawn in (specs/decisions, "Steps from
-  // another node").
-  const diagram = placeAttached(placeSteps(facts).d);
+  // Attached nodes are checked in the rows they are drawn in.
+  const diagram = placeAttached(facts);
   const out: Found[] = [];
   checkOverflow(diagram, scene, out);
   checkLaneLabels(scene, out);

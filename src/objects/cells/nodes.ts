@@ -1,5 +1,4 @@
 import type { Diagram } from "../diagram.ts";
-import type { DiagramNode } from "../nodes/node.ts";
 import { nodesIn } from "../places.ts";
 
 /** The nodes left and right of a wall that runs beside layers. */
@@ -13,8 +12,6 @@ export interface WallSides {
 export interface ModelFacts {
   /** The groups around each group a node or the diagram names, itself first. */
   chains: Map<string, string[]>;
-  /** Each node's steps across from the node it steps from. */
-  stepsAcross: Map<DiagramNode, number>;
   /** Each node's lane rank, when lanes run as columns. */
   laneRanks: Map<string, number> | undefined;
   /** Each column's rank. */
@@ -25,13 +22,6 @@ export interface ModelFacts {
 /** The groups around group g, itself first; none for no group. */
 export const groupsAround = (chains: Map<string, string[]>, g: string | undefined): string[] =>
   g === undefined ? [] : (chains.get(g) ?? []);
-
-/** A node placed by steps: the node, the node it steps from, its steps across. */
-export interface StepFact {
-  s: number;
-  a: number;
-  dx: number;
-}
 
 /**
  * The facts about the nodes that the grid reads and never changes. Nodes are numbered in
@@ -50,13 +40,11 @@ export interface GridNodes {
   chainOf: string[][];
   /** The node each node aligns to, if any. */
   alignOf: (string | undefined)[];
-  /** Nodes placed by steps, in layer order (specs/decisions, "Steps from another node"). */
-  steps: StepFact[];
   /** The nodes each node connects to, in any layer. */
   links: number[][];
 }
 
-/** Reads the nodes of a diagram, their groups, alignments, steps and edges. */
+/** Reads the nodes of a diagram, their groups, alignments and edges. */
 export function readNodes(d: Diagram, model: ModelFacts): GridNodes {
   const nodes = layerNodes(d);
   readNodeFacts(d, model, nodes);
@@ -74,7 +62,6 @@ function layerNodes(d: Diagram): GridNodes {
     rows: [],
     chainOf: [],
     alignOf: [],
-    steps: [],
     links: [],
   };
   d.layers.forEach((l, r) => {
@@ -94,7 +81,7 @@ function layerNodes(d: Diagram): GridNodes {
   return nodes;
 }
 
-/** Reads each node's groups, alignment and steps, from the first of its places that states any. */
+/** Reads each node's groups and alignment, from the first of its places that states any. */
 function readNodeFacts(d: Diagram, model: ModelFacts, nodes: GridNodes): void {
   const { index, chainOf, alignOf } = nodes;
   for (const n of d.layers.flatMap((l) => nodesIn(d, l))) {
@@ -102,15 +89,7 @@ function readNodeFacts(d: Diagram, model: ModelFacts, nodes: GridNodes): void {
     if (i === undefined || (chainOf[i] ?? []).length > 0 || alignOf[i] !== undefined) continue;
     chainOf[i] = groupsAround(model.chains, n.group);
     alignOf[i] = n.align;
-    readStep(model, nodes, n, i);
   }
-}
-
-/** Records node n, numbered i, as placed by steps when it steps from another node, once. */
-function readStep(model: ModelFacts, nodes: GridNodes, n: DiagramNode, i: number): void {
-  const a = n.from === undefined ? undefined : nodes.index.get(n.from);
-  if (a === undefined || a === i || nodes.steps.some((x) => x.s === i)) return;
-  nodes.steps.push({ s: i, a, dx: model.stepsAcross.get(n) ?? 0 });
 }
 
 /** The nodes each node connects to by an edge, in any layer. */

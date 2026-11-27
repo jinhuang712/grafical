@@ -89,7 +89,6 @@ export function columnXs(a: Across): number[] {
   };
   const borders = bordersOf(a, add);
   neighbourRoom(a, add);
-  stepRoom(a, add);
   groupGapRoom(a, borders);
   groupSpanRoom(a, borders);
   columnOrderRoom(a, add);
@@ -168,20 +167,6 @@ function neighbourRoom(a: Across, add: Add): void {
       const q = l.nodes[k] as PNode;
       const room = a.beside(a.rowEnd(p, "right"), a.rowEnd(q, "left"), a.spaces.facing(p, q));
       add(p.col, q.col, a.reach(p).right + room + a.reach(q).left);
-    }
-  }
-}
-
-/**
- * A node placed by steps (specs/decisions, "Steps from another node"): each step across keeps a medium box and a
- * gap, so that two steps never look like one.
- */
-function stepRoom(a: Across, add: Add): void {
-  for (const n of a.nodes.values()) {
-    const from = n.node.from === undefined ? undefined : a.nodes.get(n.node.from);
-    if (from === undefined) continue;
-    for (let c = Math.min(from.col, n.col); c < Math.max(from.col, n.col); c++) {
-      add(c, c + 1, a.spaces.step(c));
     }
   }
 }

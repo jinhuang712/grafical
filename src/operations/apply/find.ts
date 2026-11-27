@@ -10,7 +10,7 @@ import { everyNode, findNode } from "../../objects/places.ts";
 import type { Paint } from "../../theme/paint.ts";
 import type { Themes } from "../../theme/themes.ts";
 
-/** The ids of every node, in a layer or placed by steps. */
+/** The ids of every node, in a layer or attached. */
 export function nodeIds(d: Diagram): string[] {
   return everyNode(d).map((n) => n.id);
 }

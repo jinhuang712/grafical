@@ -76,8 +76,8 @@ export function elsewhere(id: string, noun: string, i: number): OpError {
   return { code: "placed-elsewhere", index: i, field: "id", found: id, facts: { [noun]: id } };
 }
 
-/** A fact about where a node is, on a node placed by steps (specs/decisions, "Steps from another node"): it goes back to a layer first. */
-export function fromSteps(id: string, i: number, field: string, found: string): OpError {
+/** A fact about where a node is in a layer, on an attached node: it goes back to a layer first. */
+export function onAttached(id: string, i: number, field: string, found: string): OpError {
   return {
     code: "conflicting-position",
     index: i,

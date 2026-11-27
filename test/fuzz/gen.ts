@@ -11,6 +11,7 @@ import { applyOps } from "../../src/pipeline/apply.ts";
 import { SIZE_STEPS } from "../../src/shapes/sizes.ts";
 import type { Measurer } from "../../src/text/types.ts";
 import {
+  addAttachments,
   addBars,
   addColumns,
   addEdgeLooks,
@@ -18,7 +19,6 @@ import {
   addNodeKinds,
   addNotes,
   addStepNumbers,
-  addSteps,
 } from "./extras.ts";
 import { fitAll } from "./fit.ts";
 import { draws, rng, type Text, textsFrom } from "./random.ts";
@@ -267,7 +267,7 @@ function drawLast(b: Build, seed: number, m: Measurer): void {
   addSideWalls(d, r, text, m);
   addNotes(d, r, text);
   addColumns(d, r);
-  addSteps(d, r);
+  addAttachments(d, r, m);
   // A stream of its own, so that a seed with no bar is the same diagram as before bars.
   addBars(d, rng(seed ^ 0x5bd1e995));
   // A stream of its own, so that a seed with no look is the same diagram as before looks drew layers.

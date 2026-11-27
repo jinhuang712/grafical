@@ -1,5 +1,4 @@
 import { type GridNodes, idOf, rowOf } from "./nodes.ts";
-import { cellKey } from "./shared.ts";
 import type { Classes } from "./state.ts";
 
 /** A search from one class: the node each node was reached from, -1 for the class's own. */
@@ -56,17 +55,14 @@ function chain(nodes: GridNodes, s: Classes, from: number, to: number): string[]
 /**
  * The nodes in the way of joining b's class to a's, which a join found to clash: those of b's column that would
  * stand in a cell of a's, or else those the order of the layers puts between the two columns, by the first chain of
- * "left of" and alignment from one to the other. None for a clash of offsets or of reserved cells.
+ * "left of" and alignment from one to the other. None for a clash of reserved cells.
  */
 export function inTheWay(nodes: GridNodes, s: Classes, a: number, b: number): string[] {
   const ca = s.classOf(a);
   const cb = s.classOf(b);
   if (ca === cb) return [];
-  const shift = s.offOf(a) - s.offOf(b);
   const cells = s.cellsOf(ca);
-  const taken = nodes.ids.filter(
-    (_, k) => s.cls[k] === cb && cells.has(cellKey(rowOf(nodes, k), s.offOf(k) + shift)),
-  );
+  const taken = nodes.ids.filter((_, k) => s.cls[k] === cb && cells.has(rowOf(nodes, k)));
   if (taken.length > 0) return taken;
   const forward = chain(nodes, s, ca, cb);
   return forward.length > 0 ? forward : chain(nodes, s, cb, ca);

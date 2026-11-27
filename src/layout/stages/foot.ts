@@ -29,7 +29,7 @@ function footTexts(c: Drawn, from: number): number {
   const { sp, m, T } = c;
   let y = from;
   for (const [k, t] of c.footTexts.entries()) {
-    const box = measureText(c.stepped, t, m, T, c.textW);
+    const box = measureText(c.placed, t, m, T, c.textW);
     const top = ceil4(y + (k === 0 ? FRAME.noteGap : TEXT.footGap));
     c.sceneTexts.push(seatText(t, box, { place: "foot", x: sp.margin.left, y: top }, c));
     y = top + box.h;

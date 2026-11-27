@@ -46,7 +46,7 @@ export const NEXT: Record<Code, Next | Readonly<Record<string, Next>>> = {
   "conflicting-option": [],
   "conflicting-position": {
     placed: [],
-    stepped: ["node move"],
+    attached: ["node move"],
     align: ["node set", "node move"],
     column: ["node set", "node move"],
     lane: ["node set", "node move"],
@@ -158,10 +158,7 @@ export const NEXT: Record<Code, Next | Readonly<Record<string, Next>>> = {
   "passing-layer": ["layer move", "node move"],
   "same-layer": ["node set", "node move"],
   "self-alignment": ["node set"],
-  "step-anchor": ["node move"],
-  "step-blocked": ["node move"],
   "step-collision": [],
-  "step-cycle": ["node move"],
   "style-not-found": ["diagram set"],
   "text-crossing": [],
   "text-in-bar": ["layer set", "edge set", "edge remove", "text move", "text remove"],
@@ -206,13 +203,13 @@ function placedVariant(facts: Facts): string {
 }
 
 /**
- * A node moved by steps or attached that keeps an alignment, a column or a lane can lose that, or not move so; a node
- * in no layer given a place in one goes back to a layer.
+ * A node attached that keeps an alignment, a column or a lane can lose that, or not be attached; an attached node given
+ * a place in a layer goes back to a layer.
  */
 function positionVariant(facts: Facts, field: string | undefined): string {
   if (facts.node === undefined) return "placed";
-  const tie = /^(from|attach),(align|column|lane)$/.exec(field ?? "");
-  return tie?.[2] ?? "stepped";
+  const tie = /^attach,(align|column|lane)$/.exec(field ?? "");
+  return tie?.[1] ?? "attached";
 }
 
 /** Whose text a blocked or overflowing text is: a note's, or that of the object it names. */

@@ -2,13 +2,13 @@ import type { Diagram } from "../../objects/diagram.ts";
 import type { Edge } from "../../objects/edges/edge.ts";
 import { legendOf } from "../../objects/legend/legend.ts";
 import type { DiagramNode } from "../../objects/nodes/node.ts";
-import { freeNodes } from "../../objects/places.ts";
+import { attachedNodes } from "../../objects/places.ts";
 import type { Group } from "../../objects/regions/group.ts";
 import type { Lane } from "../../objects/regions/lane.ts";
 import type { DiagramText } from "../../objects/texts/text.ts";
 import type { Op } from "../ops.ts";
 import { entry } from "./legend.ts";
-import { anchorOf, nodesOf, type Placed } from "./node.ts";
+import { nodesOf, type Placed } from "./node.ts";
 import { keptNotesOf } from "./note.ts";
 import { keptStart, lcs } from "./shared.ts";
 import { textsOf } from "./text.ts";
@@ -46,9 +46,9 @@ export interface Ctx {
   aTexts: DiagramText[];
   keptTexts: Set<string>;
   parked: Set<string>;
-  bSteps: string[];
-  aSteps: readonly DiagramNode[];
-  keptSteps: Set<string>;
+  bAttached: string[];
+  aAttached: readonly DiagramNode[];
+  keptAttached: Set<string>;
   cleared: Set<string>;
   movesLayer: (id: string) => boolean;
   order: string[];
@@ -171,28 +171,27 @@ function keptEdgesOf(s: EdgeSides): Set<string> {
 }
 
 /**
- * The nodes in no layer, attached or placed by steps, that keep their entry (specs/decisions, "Steps from another
- * node"). They keep creation order, and only the end of the list takes a node. One in no layer before and after, by a
- * node that stays, keeps its entry while in step; every other one waits in a layer, so that no node is removed while
- * another is placed by it, and goes to the end of the list once the layers are in place.
+ * The attached nodes that keep their entry. They keep creation order, and only the end of the list takes a node. One
+ * attached before and after, to a node that stays, keeps its entry while in step; every other one waits in a layer, so
+ * that no node is removed while another is attached to it, and goes to the end of the list once the layers are in
+ * place.
  */
-function stepsOf(s: EdgeSides): Pick<Ctx, "bSteps" | "aSteps" | "keptSteps"> {
+function attachedOf(s: EdgeSides): Pick<Ctx, "bAttached" | "aAttached" | "keptAttached"> {
   const { b, a, bN, aN } = s;
-  const bSteps = freeNodes(b).map((n) => n.id);
-  const aSteps = freeNodes(a);
-  const keptSteps = keptStart(
-    bSteps.filter((id) => {
+  const bAttached = attachedNodes(b).map((n) => n.id);
+  const aAttached = attachedNodes(a);
+  const keptAttached = keptStart(
+    bAttached.filter((id) => {
       const was = bN.get(id)?.node;
-      const anchor = was === undefined ? undefined : anchorOf(was);
-      return anchor !== undefined && aN.has(anchor) && aN.get(id)?.layer === "";
+      return was?.attach !== undefined && aN.has(was.attach) && aN.get(id)?.layer === "";
     }),
-    aSteps.map((n) => n.id),
+    aAttached.map((n) => n.id),
   );
-  return { bSteps, aSteps, keptSteps };
+  return { bAttached, aAttached, keptAttached };
 }
 
 /**
- * Where a node is in the lanes, columns and groups that stay, as the steps change it: `live` gives the context, whose
+ * Where a node is in the lanes, columns and groups that stay, as the diff changes it: `live` gives the context, whose
  * flags say when the members have left. Lanes and columns order the layers on every write, and a lane of layers must
  * stay whole. So when who is in them changes, or a layer moves while layers lie in lanes, every member leaves them
  * before anything moves, and all join again in step 8: no move runs under the memberships of before. A node that leaves
@@ -278,7 +277,7 @@ export function makeContext(before: Diagram, after: Diagram): Ctx {
     keptWalls: keptWallsOf(b, a, removed),
     keptNotes: keptNotesOf(b, a, removed),
     ...textsOf(b, a),
-    ...stepsOf(sides),
+    ...attachedOf(sides),
     cleared: new Set<string>(),
     movesLayer: (id) => {
       const was = bN.get(id);

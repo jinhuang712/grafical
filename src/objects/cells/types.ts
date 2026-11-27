@@ -13,14 +13,6 @@ export interface GroupProblem {
   facts: Facts;
 }
 
-/** A node placed by steps whose cell another fact keeps (specs/decisions, "Steps from another node"). */
-export interface StepProblem {
-  code: "step-blocked";
-  node: string;
-  found: string;
-  facts: Facts;
-}
-
 export interface Grid {
   /** Column index of every node, from 0. */
   col: Map<string, number>;
@@ -29,7 +21,6 @@ export interface Grid {
   reserved: Map<number, Set<number>>;
   alignProblems: AlignmentProblem[];
   groupProblems: GroupProblem[];
-  stepProblems: StepProblem[];
   /** Nodes outside every group that two or more groups use: they sit between those groups. */
   shared: Set<string>;
 }

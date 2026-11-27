@@ -84,9 +84,9 @@ function titling(c: ReturnType<typeof across>) {
 
 /** Each text's box, and the texts at each side in the order they were made. */
 function sideTexts(c: ReturnType<typeof across>) {
-  const { facts, stepped, m, T } = c;
+  const { facts, placed, m, T } = c;
   const diagramTexts = facts.texts ?? [];
-  const textBoxes = new Map(diagramTexts.map((t) => [t.id, measureText(stepped, t, m, T)]));
+  const textBoxes = new Map(diagramTexts.map((t) => [t.id, measureText(placed, t, m, T)]));
   const textsBySide = new Map<string, DiagramText[]>();
   for (const t of diagramTexts) {
     if (t.side !== undefined) textsBySide.set(t.side, [...(textsBySide.get(t.side) ?? []), t]);

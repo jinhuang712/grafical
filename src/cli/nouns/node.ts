@@ -3,9 +3,9 @@
 import type { Diagram } from "../../objects/diagram.ts";
 import { type Marks, marksByNode } from "../../objects/marks.ts";
 import { MARK_SLOTS, markStyle, markText } from "../../objects/nodes/mark.ts";
-import { type DiagramNode, STEP_KEYS } from "../../objects/nodes/node.ts";
-import { freeNodes } from "../../objects/places.ts";
-import { ATTACH, IDS, like, type Noun, owned, place, STEPS, STYLE, styled } from "./shared.ts";
+import type { DiagramNode } from "../../objects/nodes/node.ts";
+import { attachedNodes } from "../../objects/places.ts";
+import { ATTACH, IDS, like, type Noun, owned, place, STYLE, styled } from "./shared.ts";
 
 export const node: Noun = {
   name: "node",
@@ -33,7 +33,6 @@ export const node: Noun = {
         ["--layer <layer>", "the layer of a new node"],
         ...place("node", "in its layer, for a new node"),
         ...ATTACH,
-        ...STEPS,
       ],
     },
     {
@@ -45,7 +44,6 @@ export const node: Noun = {
         ["--layer <layer>", "the layer they move into"],
         ...place("node", "in the layer"),
         ...ATTACH,
-        ...STEPS,
       ],
     },
     {
@@ -74,9 +72,8 @@ export const node: Noun = {
     "node set": {
       about: `Make nodes, or change them. A new node goes in a layer at the place you give:
 --first, --last, --before or --after; only the first node of an empty layer needs
-none. Or it goes in no layer, on a side of another node: --attach with --side. Or
-some steps from another node: --from with --down, --up, --left or --right. A node
-that exists keeps its place.`,
+none. Or it goes in no layer, on a side of another node: --attach with --side. A
+node that exists keeps its place.`,
       after: `
 Types:
   service    something that runs: an app, an API, a job, a step (default)
@@ -102,10 +99,6 @@ Good to know:
     with it; the nodes beside them stand aside. The sides are the screen's,
     whatever way the diagram flows. It lies in its node's group:
     node --set api,cache --group payments puts both in one.
-  - A step is one cell of grafical's grid: a layer down or up, a column left
-    or right. A node placed by steps moves with the node it steps from, and
-    the nodes of the layer it lands in stand aside. Past the first or last
-    layer, grafical adds a layer. You choose the steps; grafical keeps them.
   - Give - to an option to clear it, as --group - takes a node out of every
     group.
 
@@ -118,8 +111,7 @@ Common mistakes:
 Limits:
   - A sublabel holds one line, about 30 characters, and a label must fit
     the large node; longer text is refused (overflow).
-  - Each step option takes 1 to 10. A node placed by steps takes no layer,
-    position, --align, column or lane, and an attached node none either. One
+  - An attached node takes no layer, position, --align, column or lane. One
     side of a node holds one attached node.
 
 See also: node --move, node --merge, mark --set, edge --set
@@ -142,8 +134,8 @@ When to use:
     "node move": {
       about: `Move nodes to another layer or place. Several nodes keep the order given, so
 c,a,b with --first states a layer's whole order. Into another layer, give the place
-too, as for a new node. --attach with --side, or --from with steps, takes a node out
-of its layer; --layer puts it back in one.`,
+too, as for a new node. --attach with --side takes a node out of its layer; --layer
+puts it back in one.`,
     },
   },
 };
@@ -175,13 +167,11 @@ export function nodeText(n: DiagramNode, marks: Marks | undefined): string {
   if (n.sublabel !== undefined) s += ` sub=${JSON.stringify(n.sublabel)}`;
   if (n.textAlign !== undefined) s += ` [label ${n.textAlign}]`;
   s += kv("attach", n.attach) + kv("side", n.side);
-  s += kv("from", n.from);
-  for (const k of STEP_KEYS) s += kv(k, n[k]);
   return s + owned("node", n) + styled(n) + marksText(marks);
 }
 
-/** Nodes in no layer, attached to another node or placed by steps from one (specs/decisions, "Steps from another node"). */
+/** The attached nodes, in no layer (specs/decisions, "Where a thing sits is said by eight relations, each held exactly"). */
 export function showNodes(d: Diagram): string[] {
   const marks = marksByNode(d);
-  return freeNodes(d).map((n) => `node ${nodeText(n, marks.get(n.id))}`);
+  return attachedNodes(d).map((n) => `node ${nodeText(n, marks.get(n.id))}`);
 }

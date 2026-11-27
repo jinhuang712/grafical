@@ -4,7 +4,7 @@
 
 import type { Diagram } from "../objects/diagram.ts";
 import { entryId, LEGEND_SORTS, wordsOf } from "../objects/legend/legend.ts";
-import { freeNodes, membersIn, nodesIn } from "../objects/places.ts";
+import { attachedNodes, membersIn, nodesIn } from "../objects/places.ts";
 import { diffDiagrams } from "../operations/diff/index.ts";
 import type { Op } from "../operations/ops.ts";
 
@@ -47,7 +47,7 @@ function flagOf(key: string): string {
 
 /** The flags of a sort that say where its object sits, which a write reports as `place`. */
 const PLACING: Partial<Record<Sort, readonly string[]>> = {
-  node: ["layer", "first", "last", "before", "after", "from", "up", "down", "left", "right"],
+  node: ["layer", "first", "last", "before", "after", "attach", "side"],
   layer: ["first", "last", "before", "after"],
   column: ["first", "last", "before", "after"],
   text: ["layer", "first", "last", "before", "after"],
@@ -114,13 +114,8 @@ export function placesOf(
       nodesIn(d, l).map((n) => n.id),
       `${l.id}:`,
     );
-  for (const n of freeNodes(d)) {
-    const steps = [n.up, n.down, n.left, n.right].map((x) => String(x ?? 0));
-    const place =
-      n.attach === undefined
-        ? `from:${String(n.from)}:${steps.join(",")}`
-        : `attach:${n.attach}:${String(n.side)}`;
-    out.set(keyOf("node", n.id), place);
+  for (const n of attachedNodes(d)) {
+    out.set(keyOf("node", n.id), `attach:${String(n.attach)}:${String(n.side)}`);
   }
   rank(
     "column",

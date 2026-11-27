@@ -7,7 +7,7 @@ import { findNode } from "../places.ts";
 
 import type { AlignmentCode, AlignmentProblem } from "./align.ts";
 import { type GridNodes, groupsAround, idOf, inGroup, layerIdOf } from "./nodes.ts";
-import type { GroupProblem, StepProblem } from "./types.ts";
+import type { GroupProblem } from "./types.ts";
 
 /** What is wrong with node i's alignment to t, its index j, before any join is tried. */
 export function alignFault(
@@ -51,16 +51,6 @@ export function alignmentProblem(
     target: t,
     found: t,
     facts: alignFacts(d, nodes, i, code, names),
-  };
-}
-
-/** Node s placed by steps, whose cell node block keeps. */
-export function stepProblem(d: Diagram, nodes: GridNodes, s: number, block: number): StepProblem {
-  return {
-    code: "step-blocked",
-    node: idOf(nodes, s),
-    found: idOf(nodes, s),
-    facts: { node: idOf(nodes, block), layer: layerIdOf(d, nodes, s) },
   };
 }
 

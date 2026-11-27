@@ -13,8 +13,8 @@ import {
   dupError,
   elsewhere,
   firstRefusal,
-  fromSteps,
   holds,
+  onAttached,
   orNone,
   type Run,
   type State,
@@ -55,9 +55,9 @@ function columnMembers(
   const groups = (d.groups ?? []).map((g) => g.id);
   for (const id of list) {
     const at = findNode(d, id);
-    if (at?.layer === undefined && at !== undefined) errors.push(fromSteps(id, i, field, id));
+    if (at?.layer === undefined && at !== undefined) errors.push(onAttached(id, i, field, id));
     else if (at) nodes.push(at.node);
-    // A group brings the nodes of its layers; a node placed by steps or attached follows no column.
+    // A group brings the nodes of its layers; an attached node follows no column.
     else if (groups.includes(id))
       nodes.push(...groupNodes(d, id).filter((n) => n.layer !== undefined));
     else {
