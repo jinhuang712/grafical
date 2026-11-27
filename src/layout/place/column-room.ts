@@ -94,7 +94,7 @@ export function columnXs(a: Across): number[] {
   columnOrderRoom(a, add);
   laneRoom(a, borders);
   wallRoom(a, borders);
-  sideLabelRoom(a, borders);
+  labelRoomPastRegions(a, borders);
   sharedRoom(a, add);
   corridorRoom(a, add);
   const xs: number[] = [];
@@ -280,17 +280,20 @@ function wallRoom(a: Across, b: Borders): void {
 }
 
 /**
- * Labels of edges that run sideways between neighbours keep their room between them, past the boxes of the groups
- * and the lanes they lie in: an attached node's by its root's, and between a node and what is attached to it in the
- * place the root's room gives it (attach.ts).
+ * The label of an edge that runs sideways between neighbours lies outside the frames of the groups that hold one end
+ * and not the other, and past the sides of the lanes between them: its room lies between those frames, and between a
+ * lane's side and the node past it. An attached node's frames and lanes are its root's. The room between two boxes
+ * side by side, the label's among it, is beside.ts's, which the neighbours of a layer keep (neighbourRoom).
  */
-function sideLabelRoom(a: Across, b: Borders): void {
+function labelRoomPastRegions(a: Across, b: Borders): void {
   for (const [id, slot] of a.text.sideways) {
     const p = a.nodes.get(a.rootOf(slot.left));
     const q = a.nodes.get(a.rootOf(slot.right));
     const room = labelRoom(a.text, id, slot);
     if (p === undefined || q === undefined || p === q || room === undefined) continue;
-    b.keepApart(p, q, room);
+    if (a.tree.outerOf(p, q) !== undefined || a.tree.outerOf(q, p) !== undefined) {
+      b.keepApart(p, q, room);
+    }
     acrossLaneSide(a, b, { ...slot, left: p.id, right: q.id }, room);
     besideLaneEnd(a, b, id, room);
   }
