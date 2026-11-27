@@ -14,6 +14,7 @@
 
 import type { Diagram } from "../../objects/diagram.ts";
 import type { Op } from "../ops.ts";
+import { nodesAttach } from "./attach.ts";
 import { columnsGo, columnsJoin, columnsSay } from "./column.ts";
 import { type Ctx, makeContext } from "./context.ts";
 import { diagramCreated, diagramSettings, diagramStyled } from "./diagram.ts";
@@ -25,7 +26,7 @@ import { layersGo, layersMove, layersSay } from "./layer.ts";
 import { legendGoes, legendSays } from "./legend.ts";
 import { likesSay } from "./like.ts";
 import { membersLeave, membersOf } from "./members.ts";
-import { alignsClear, nodesAttach, nodesFacts, nodesGo, nodesPlace, nodesWait } from "./node.ts";
+import { alignsClear, nodesFacts, nodesGo, nodesPlace, nodesWait } from "./node.ts";
 import { notesCome, notesGo } from "./note.ts";
 import { stylesGo, stylesKept, stylesOrder, stylesSet } from "./style.ts";
 import { textsGo, textsSay } from "./text.ts";

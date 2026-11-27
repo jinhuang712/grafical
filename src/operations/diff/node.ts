@@ -22,12 +22,6 @@ export function nodesOf(d: Diagram): Map<string, Placed> {
     ...attachedNodes(d).map((node) => [node.id, { node, layer: "" }] as const),
   ]);
 }
-/** An attached node's place as a command's flags, on its side of the node `anchor`. */
-const attachFlags = (n: DiagramNode, anchor: string): Record<string, string> => ({
-  attach: anchor,
-  side: n.side as string,
-});
-const samePlace = (x: DiagramNode, y: DiagramNode) => x.attach === y.attach && x.side === y.side;
 /** A new node's size step and the multiples of its width and height, as `node --set` takes them. */
 function sizeFlags(n: DiagramNode): Record<string, string> {
   const out: Record<string, string> = {};
@@ -37,7 +31,7 @@ function sizeFlags(n: DiagramNode): Record<string, string> {
   return out;
 }
 /** What a new node is said with after its place: its type, sublabel, size, styles and own look. */
-function madeFlags(n: DiagramNode): Record<string, string> {
+export function madeFlags(n: DiagramNode): Record<string, string> {
   return {
     type: n.type,
     ...(n.sublabel === undefined ? {} : { sublabel: n.sublabel }),
@@ -144,71 +138,6 @@ export function nodesPlace(cx: Ctx): void {
       }
     });
   }
-}
-
-/** Adds to `done` every node attached to one in it, as long as one is; calls `reached` for each it adds. */
-function spread(
-  attached: readonly DiagramNode[],
-  done: Set<string>,
-  may: (n: DiagramNode) => boolean,
-  reached: (n: DiagramNode) => void,
-): void {
-  for (let grew = true; grew; ) {
-    grew = false;
-    for (const n of attached) {
-      if (done.has(n.id) || !may(n) || !done.has(n.attach ?? "")) continue;
-      done.add(n.id);
-      grew = true;
-      reached(n);
-    }
-  }
-}
-
-/** The command that makes a node attached to `anchor`, or moves one that exists there. */
-function attachOp(n: DiagramNode, anchor: string, how: "made" | "moved"): Op {
-  if (how === "moved") return { op: "node.move", ids: [n.id], ...attachFlags(n, anchor) };
-  return { op: "node.set", ids: [n.id], label: n.text, ...attachFlags(n, anchor), ...madeFlags(n) };
-}
-
-/**
- * Makes or moves each attached node that did not keep its entry: attached to its own anchor when that is `final`, and
- * to `firstNode` until then. Returns the nodes that must take their own anchor later.
- */
-function attachEach(cx: Ctx, final: Set<string>, firstNode: string): Set<string> {
-  const { ops, bN, aAttached, keptAttached } = cx;
-  const later = new Set<string>();
-  for (const n of aAttached) {
-    const anchor = n.attach;
-    if (keptAttached.has(n.id) || anchor === undefined) continue;
-    const to = final.has(anchor) ? anchor : firstNode;
-    if (to === anchor) final.add(n.id);
-    else later.add(n.id);
-    ops.push(attachOp(n, to, bN.has(n.id) ? "moved" : "made"));
-  }
-  return later;
-}
-
-/**
- * Places the attached nodes, past the ones that kept their entry, in the list's order. A node is attached to its own
- * anchor once that anchor's chain is final, and to the first layer's first node until then; every node then takes its
- * own, its anchor first, so that no node is ever attached to itself.
- */
-export function nodesAttach(cx: Ctx): void {
-  const { a, ops, bN, aAttached, keptAttached } = cx;
-  const firstNode = a.layers.flatMap((l) => nodesIn(a, l))[0]?.id;
-  const final = new Set(a.layers.flatMap((l) => nodesIn(a, l).map((n) => n.id)));
-  const fixed = (n: DiagramNode) => {
-    const was = bN.get(n.id)?.node;
-    return keptAttached.has(n.id) && was !== undefined && samePlace(n, was);
-  };
-  spread(aAttached, final, fixed, () => {});
-  const later = firstNode === undefined ? new Set<string>() : attachEach(cx, final, firstNode);
-  for (const n of aAttached) if (keptAttached.has(n.id) && !fixed(n)) later.add(n.id);
-  const moveLate = (n: DiagramNode) => {
-    if (later.has(n.id))
-      ops.push({ op: "node.move", ids: [n.id], ...attachFlags(n, n.attach as string) });
-  };
-  spread(aAttached, new Set(final), () => true, moveLate);
 }
 
 /** The commands for what changed of a kept node's own words, type and size. */
