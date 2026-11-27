@@ -47,7 +47,7 @@ Features
 │   ├── ✅ F2.1: Placing every node [must have] — grafical works out every node's position
 │   ├── ✅ F2.2: Layers and order [must have] — a node's layer and its place in it
 │   ├── ✅ F2.3: Alignment [better to have] — one node above or below another
-│   ├── 🚧 F2.4: Columns [better to have] — a second placement fact beside layers (a column named by a node and dividers not built)
+│   ├── 🚧 F2.4: Columns [better to have] — a second placement fact beside layers (dividers not built)
 │   │   ├── ✅ F2.4.1: Column headings [better to have] — a label above a column
 │   │   └── ⬜ F2.4.2: Column dividers [better to have · normal] — a dashed line between neighbouring columns
 │   ├── ⬜ F2.5: Attachments [better to have · urgent] — a node attached to a side of another

@@ -1,17 +1,20 @@
-# 153. Where a thing sits is said by seven relations, each held exactly
+# 153. Where a thing sits is said by eight relations, each held exactly
 
 Decided: 2026-11-27
 
 ## The problem
 
-The places of a diagram grew one at a time over a month, around a grid the engine works out: a layer · an order · an alignment · a column · steps from a node · an offset by part of a cell. "Beside" and "between" were ruled out since steps covered them. Several places said one thing, and steps and offsets counted the engine's cells. "An agent states relations, and the engine turns them into cells of its grid" asks for words that name only what the diagram names. The owner had every place designed again as one whole on 2026-11-27, from the 8 things an agent needs to say of where a thing sits.
+The places of a diagram grew one at a time over a month, around a grid the engine works out: a layer · an order · an alignment · a column · steps from a node · an offset by part of a cell. "Beside" and "between" were ruled out since steps covered them. Several places said one thing, and steps and offsets counted the engine's cells. "An agent states relations, and the engine turns them into cells of its grid" asks for words that name only what the diagram names. The owner had every place designed again as one whole on 2026-11-27, from the things an agent needs to say of where a thing sits.
 
 ## The choice
 
 - Each need has one relation, which the engine holds exactly or refuses.
   - Rank: a node lies in a layer.
   - Order: a layer lists its nodes from left to right, and nodes of different columns follow the columns.
-  - Line: a node lies on a column, named by the column itself or by another node on it.
+  - Line: a node lies directly above or below another node, aligned to it.
+  - Phase: a node lies in a column, a band that keeps every node of it left of every node of the next column in all layers.
+    - A layer may hold several nodes of one column, and a column may carry a heading.
+    - A line and a phase are two needs, as the owner chose on 2026-11-27: one says a node stands right under another, and the other says it belongs to a stage.
   - Belonging: a node lies in a group or in a lane.
   - Attachment: a node is attached to one of 8 sides of another node: top-left · top · top-right · left · right · bottom-left · bottom · bottom-right.
     - It takes no layer of its own and moves with the node it is attached to.
@@ -34,8 +37,10 @@ The places of a diagram grew one at a time over a month, around a grid the engin
   - Steps across count the engine's columns, and steps down say a layer again.
 - An offset by part of a cell.
   - It counts the engine's cells, and an attachment with a margin says the same against a node.
-- An alignment beside the column, as a second way to say a line.
-  - A reader sees one line either way, as the owner chose on 2026-11-27.
+- A column that is also an alignment, named by another node on it.
+  - A column holds several nodes of one layer, so it cannot say that one stands right under another.
+- A column made a strict line of one node in each layer.
+  - A stage of a roadmap could then hold one item in each lane.
 - Sides that follow the flow of the diagram.
   - The same words would draw another picture once the flow turns.
 - A balance the agent states.

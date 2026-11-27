@@ -46,7 +46,7 @@ The words `grafical` uses, one name for each thing. Each entry gives the meaning
   - Lost name: *swimlane*.
 - **Column:** a second placement fact beside layers.
   - Only its heading is drawn, when it has one.
-  - A node joins it by its name or by another node on it.
+  - It is a band: a layer may hold several nodes of one column.
 - **Attachment:** a node attached to one of 8 sides of another node, which takes no layer of its own.
   - It moves with the node it is attached to.
   - On the command line: `--attach` with `--side`, and in the file `attach:` with `side:`.

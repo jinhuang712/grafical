@@ -115,7 +115,7 @@ A second placement fact beside layers. A column is a guide, and only its heading
 - Every node of a column sits left of every node of the next column in all layers.
   - At least a layer's gap lies between them.
   - Columns go left to right in the order they were made, unless the agent places one elsewhere.
-- `node --set --column` puts a node in a column, named by the column or by a node on it.
+- `node --set --column` puts a node in a column.
   - A node in no column keeps its place beside the node left of it.
 - An order that another fact contradicts is refused as `column-order`, naming two nodes whose order cannot hold.
 - A diagram has columns or lanes that run as columns, not both (`column-lanes`).
@@ -125,7 +125,7 @@ A second placement fact beside layers. A column is a guide, and only its heading
 - **How it works:** [Placement: columns](../specs/placement.md#columns)
 - **Why:**
   - [027. Columns beside layers](../specs/decisions/027-columns-beside-layers.md)
-  - [153. Where a thing sits is said by seven relations, each held exactly](../specs/decisions/153-where-a-thing-sits-is-said-by-seven-relations-each-held-exactly.md)
+  - [153. Where a thing sits is said by eight relations, each held exactly](../specs/decisions/153-where-a-thing-sits-is-said-by-eight-relations-each-held-exactly.md)
 
 **Stories:**
 
@@ -176,7 +176,7 @@ A node attached to one side of another node, which takes no layer of its own. To
 - **Design:** [2. Places are facts, never coordinates](../DESIGNS.md#2-places-are-facts-never-coordinates)
 - **Why:**
   - [152. An agent states relations, and the engine turns them into cells of its grid](../specs/decisions/152-an-agent-states-relations-and-the-engine-turns-them-into-cells-of-its-grid.md)
-  - [153. Where a thing sits is said by seven relations, each held exactly](../specs/decisions/153-where-a-thing-sits-is-said-by-seven-relations-each-held-exactly.md)
+  - [153. Where a thing sits is said by eight relations, each held exactly](../specs/decisions/153-where-a-thing-sits-is-said-by-eight-relations-each-held-exactly.md)
 
 **Stories:**
 

@@ -72,7 +72,7 @@
   - DESIGNS 6 keeps a warning only where an agent would act on it.
 - created: 2026-11-27
 - status: HALT
-- found: writing the attachments of decision 153 "Where a thing sits is said by seven relations, each held exactly" into the documents, 2026-11-27.
+- found: writing the attachments of decision 153 "Where a thing sits is said by eight relations, each held exactly" into the documents, 2026-11-27.
 - next: take it up when the task Attachments of CP3.3: Clean up starts.
 - related: [F5.3.9: Nodes aside](../features/F5-checking.md#f539-nodes-aside)
 
