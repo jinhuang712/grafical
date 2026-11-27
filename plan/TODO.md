@@ -55,9 +55,8 @@
     - Room: X has more room around it, or two things stand farther apart.
     - Parting: two halves stay apart, and edges cross only where allowed.
     - Balance: a parent sits in the middle of its children.
-  - Open next: one way to say each of the 8, with the words of an attachment in place of steps across and offsets.
-    - The list of places in DESIGNS.md, decision 031 "Steps from another node" and decision 093 "A node may sit off its cell by a fraction" change with them.
-    - So does the line of FEATURES.md that rules out placement such as "beside" and "between".
+  - Settled on 2026-11-27: each of the 8 has one relation held exactly, an attachment hangs a node on one of 8 sides of the screen, and a column is named by itself or by a node on it, as decision 153 "Where a thing sits is said by seven relations, each held exactly" records.
+  - Open next: the owner confirms the class of the feature of attachments, and then one pass changes the documents decision 153 names.
   - A step is one cell of the column grid, as decision 031 "Steps from another node" says.
   - A text of a cell in another layer can change the grid's columns, so the same step names another cell.
     - I89: A node placed by steps drawn off the cell its steps name is one such case.

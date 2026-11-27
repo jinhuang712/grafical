@@ -1,0 +1,43 @@
+# 153. Where a thing sits is said by seven relations, each held exactly
+
+Decided: 2026-11-27
+
+## The problem
+
+The places of a diagram grew one at a time over a month, around a grid the engine works out: a layer · an order · an alignment · a column · steps from a node · an offset by part of a cell. "Beside" and "between" were ruled out since steps covered them. Several places said one thing, and steps and offsets counted the engine's cells. "An agent states relations, and the engine turns them into cells of its grid" asks for words that name only what the diagram names. The owner had every place designed again as one whole on 2026-11-27, from the 8 things an agent needs to say of where a thing sits.
+
+## The choice
+
+- Each need has one relation, which the engine holds exactly or refuses.
+  - Rank: a node lies in a layer.
+  - Order: a layer lists its nodes from left to right, and nodes of different columns follow the columns.
+  - Line: a node lies on a column, named by the column itself or by another node on it.
+  - Belonging: a node lies in a group or in a lane.
+  - Attachment: a node hangs on one of 8 sides of another node: top-left · top · top-right · left · right · bottom-left · bottom · bottom-right.
+    - It takes no layer of its own and moves with the node it hangs on.
+    - The sides are those of the screen whatever the flow, as the owner chose on 2026-11-27.
+    - Attachments may form a chain and never a ring.
+  - Room: the margins of an object and the gaps of the diagram, which also set how far an attachment hangs.
+  - Parting: a wall.
+  - Balance: no relation; where no relation speaks the engine sets a parent between its children and the room even.
+- Nothing overlaps.
+  - A relation that would make two things overlap refuses the write and names both, and nothing that nobody named moves to make room.
+  - A node that would fall inside the frame of a group it does not belong to overlaps that group.
+- A text takes its place by the same relations as a node.
+
+## Not chosen
+
+- Steps from another node, down and across.
+  - Steps across count the engine's columns, and steps down say a layer again.
+- An offset by part of a cell.
+  - It counts the engine's cells, and an attachment with a margin says the same against a node.
+- An alignment beside the column, as a second way to say a line.
+  - A reader sees one line either way, as the owner chose on 2026-11-27.
+- Sides that follow the flow of the diagram.
+  - The same words would draw another picture once the flow turns.
+- A balance the agent states.
+  - Where the facts leave a coordinate open it is the engine's, and every tree would need one more fact.
+
+## Consequences
+
+"Steps from another node" and "A node may sit off its cell by a fraction" go in the change that takes steps out of the code, with the line of FEATURES.md that rules out "beside". The list of places in DESIGNS.md, the commands of `node`, the file form and GLOSSARY change with it. A file that places a node by steps is refused once that change lands, since the form has no release yet. On the engine's grid a wide node takes several fine cells and no longer widens its column in every layer, which changes many pictures, and the owner sees them before and after.
