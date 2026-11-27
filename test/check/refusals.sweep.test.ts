@@ -5,7 +5,7 @@
 
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { DESCRIPTIONS } from "../../src/cli/codes.ts";
 import type { Block } from "../../src/cli/problems.ts";
 import { blocks } from "../../src/cli/write.ts";
@@ -16,10 +16,9 @@ import { readDiagram } from "../../src/pipeline/apply.ts";
 import { attempt, failure, isReport } from "../../src/pipeline/pipeline.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { commandOrder } from "../cli/commands.ts";
+import { hangGuard } from "../fuzz/fuzz.ts";
 import { generate } from "../fuzz/gen.ts";
 import { rng } from "../fuzz/random.ts";
-
-vi.setConfig({ testTimeout: 300_000 });
 
 const m = await createMeasurer();
 
@@ -86,13 +85,16 @@ function still(d: Diagram): Op {
   return { op: "diagram.set", title: d.title };
 }
 
+const FIXTURES = join(import.meta.dirname, "../fixtures");
+const SAVED = readdirSync(FIXTURES).filter((f) => f.endsWith(".grafical"));
+/** The random diagrams changed beside the saved fixtures, which `REFUSAL_SEEDS` raises. */
+const SEEDS = Number(process.env.REFUSAL_SEEDS ?? 12);
+
 function diagrams(): [string, Diagram][] {
-  const dir = join(import.meta.dirname, "../fixtures");
-  const saved = readdirSync(dir)
-    .filter((f) => f.endsWith(".grafical"))
-    .map((f) => [f, readDiagram(readFileSync(join(dir, f), "utf8"))] as [string, Diagram]);
-  const seeds = Number(process.env.REFUSAL_SEEDS ?? 12);
-  const fuzz = Array.from({ length: seeds }, (_, k) => [
+  const saved = SAVED.map(
+    (f) => [f, readDiagram(readFileSync(join(FIXTURES, f), "utf8"))] as [string, Diagram],
+  );
+  const fuzz = Array.from({ length: SEEDS }, (_, k) => [
     `seed ${k + 1}`,
     generate(k + 1, m).diagram,
   ]);
@@ -108,36 +110,40 @@ function k0(name: string): number {
 }
 
 describe("the refusals of random changes", () => {
-  it("each say what happened and what caused it, and name only commands that exist, in the help's order", () => {
-    const order = commandOrder();
-    const wrong: string[] = [];
-    const codes = new Set<string>();
-    for (const [name, d] of diagrams()) {
-      for (const [k, op] of changes(d, name.length * 31 + k0(name), 20).entries()) {
-        for (const b of refused(d, op)) {
-          codes.add(b.code);
-          const at = `${name} change ${k} ${JSON.stringify(op)}: ${b.kind} ${b.code}`;
-          if (b.description !== DESCRIPTIONS[b.code]) wrong.push(`${at}: description`);
-          // The diagram refuses no change of nothing, so every problem is the change's.
-          if (b.source !== COMMAND) wrong.push(`${at}: source ${b.source}`);
-          const places = b.next.map((x) => order.indexOf(x));
-          if (places.some((p) => p < 0)) wrong.push(`${at}: next ${b.next.join(", ")}`);
-          if (places.some((p, i) => i > 0 && p < (places[i - 1] as number)))
-            wrong.push(`${at}: next out of order ${b.next.join(", ")}`);
-          if (Object.keys(b.detail).length === 0) wrong.push(`${at}: no detail`);
+  it(
+    "each say what happened and what caused it, and name only commands that exist, in the help's order",
+    () => {
+      const order = commandOrder();
+      const wrong: string[] = [];
+      const codes = new Set<string>();
+      for (const [name, d] of diagrams()) {
+        for (const [k, op] of changes(d, name.length * 31 + k0(name), 20).entries()) {
+          for (const b of refused(d, op)) {
+            codes.add(b.code);
+            const at = `${name} change ${k} ${JSON.stringify(op)}: ${b.kind} ${b.code}`;
+            if (b.description !== DESCRIPTIONS[b.code]) wrong.push(`${at}: description`);
+            // The diagram refuses no change of nothing, so every problem is the change's.
+            if (b.source !== COMMAND) wrong.push(`${at}: source ${b.source}`);
+            const places = b.next.map((x) => order.indexOf(x));
+            if (places.some((p) => p < 0)) wrong.push(`${at}: next ${b.next.join(", ")}`);
+            if (places.some((p, i) => i > 0 && p < (places[i - 1] as number)))
+              wrong.push(`${at}: next out of order ${b.next.join(", ")}`);
+            if (Object.keys(b.detail).length === 0) wrong.push(`${at}: no detail`);
+          }
         }
       }
-    }
-    expect(wrong).toEqual([]);
-    // The changes reach the codes agents meet most.
-    for (const code of [
-      "missing-field",
-      "bad-value",
-      "unknown-node",
-      "duplicate-id",
-      "unknown-type",
-    ])
-      expect([...codes], code).toContain(code);
-    expect(codes.size).toBeGreaterThan(12);
-  });
+      expect(wrong).toEqual([]);
+      // The changes reach the codes agents meet most.
+      for (const code of [
+        "missing-field",
+        "bad-value",
+        "unknown-node",
+        "duplicate-id",
+        "unknown-type",
+      ])
+        expect([...codes], code).toContain(code);
+      expect(codes.size).toBeGreaterThan(12);
+    },
+    hangGuard(SAVED.length + SEEDS),
+  );
 });

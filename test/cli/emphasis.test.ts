@@ -4,9 +4,9 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { GIT_FREE_ENV, runOnFile, sandbox } from "./sandbox.ts";
+import { GIT_FREE_ENV, runOnFile, tempDir } from "./sandbox.ts";
 
-const dir = sandbox("emphasis");
+const dir = tempDir("emphasis");
 const run = (...args: string[]) => runOnFile(dir, "a.grafical", args, GIT_FREE_ENV);
 
 describe("emphasis on the command line", () => {

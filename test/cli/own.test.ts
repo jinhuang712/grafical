@@ -6,9 +6,9 @@ import { spawnSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { GIT_FREE_ENV, MAIN, runOnFile, sandbox } from "./sandbox.ts";
+import { GIT_FREE_ENV, MAIN, runOnFile, tempDir } from "./sandbox.ts";
 
-const dir = sandbox("own");
+const dir = tempDir("own");
 // Git's own variables would point it at the repository under test.
 const env = GIT_FREE_ENV;
 const run = (...args: string[]) => runOnFile(dir, "a.grafical", args, env);

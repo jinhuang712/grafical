@@ -3,9 +3,9 @@
 import { spawnSync } from "node:child_process";
 import { describe, expect, it } from "vitest";
 import { inward, surfaceName } from "../../src/cli/surface.ts";
-import { MAIN, sandbox } from "./sandbox.ts";
+import { MAIN, tempDir } from "./sandbox.ts";
 
-const dir = sandbox("surface");
+const dir = tempDir("surface");
 const run = (args: string[], input?: string) => {
   const r = spawnSync("node", [MAIN, ...args], { cwd: dir, encoding: "utf8", input });
   return { code: r.status, out: r.stdout, err: r.stderr };

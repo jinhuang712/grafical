@@ -1,37 +1,23 @@
-// The .grafical file holds the same facts as the YAML (specs/grafical-file.md).
+// The .grafical file holds every fact of a diagram and refuses what it cannot read (specs/grafical-file.md), on the
+// fixtures and on files written by hand; grafical-format.sweep.test.ts holds random diagrams.
 
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import type { Diagram } from "../../src/objects/index.ts";
-import { parseGrafical, writeDiagram, writeGrafical } from "../../src/objects/io.ts";
+import { parseGrafical } from "../../src/objects/io.ts";
 import { readDiagram } from "../../src/pipeline/apply.ts";
-import { createMeasurer } from "../../src/text/index.ts";
 import { row } from "../fixtures/build.ts";
-import { generate } from "../fuzz/gen.ts";
+import { roundTrip } from "./round-trip.ts";
 
 const FIXTURES = join(import.meta.dirname, "..", "fixtures");
 const saved = readdirSync(FIXTURES).filter((f) => f.endsWith(".grafical"));
-
-function roundTrip(d: Diagram) {
-  const text = writeGrafical(d);
-  const back = readDiagram(text);
-  expect(Array.isArray(back), text.slice(0, 200)).toBe(false);
-  expect(writeDiagram(back as Diagram)).toBe(writeDiagram(d));
-  expect(writeGrafical(back as Diagram)).toBe(text);
-}
 
 describe("the .grafical file", () => {
   it("holds every fixture with nothing lost", () => {
     for (const f of saved)
       roundTrip(readDiagram(readFileSync(join(FIXTURES, f), "utf8")) as Diagram);
   });
-
-  it("holds random diagrams with nothing lost", async () => {
-    const m = await createMeasurer();
-    for (let seed = 1; seed <= 200; seed++) roundTrip(generate(seed, m).diagram);
-    // About 18 s on the development machine and 76 s on the Ubuntu runner.
-  }, 240_000);
 
   it("takes any text", () => {
     const d = readDiagram(readFileSync(join(FIXTURES, saved[0] as string), "utf8")) as Diagram;

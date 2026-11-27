@@ -500,6 +500,6 @@ The `.grafical` file does what a plain data file cannot promise:
 
 **Condition:** any of these that does not hold is a failure.
 
-**How:** `test/objects/grafical-format.test.ts`, over the fixtures and 200 random diagrams.
+**How:** `test/objects/grafical-format.test.ts` over the fixtures, and `test/objects/grafical-format.sweep.test.ts` over 200 random diagrams.
 
 **Status:** ✅ met on 2026-11-11, by the 9 tests of that file.

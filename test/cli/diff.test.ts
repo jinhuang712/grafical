@@ -16,9 +16,9 @@ import { inward } from "../../src/cli/surface.ts";
 import type { Diagram } from "../../src/objects/diagram.ts";
 import { diffDiagrams } from "../../src/operations/diff/index.ts";
 import { readDiagram } from "../../src/pipeline/apply.ts";
-import { GIT_FREE_ENV, MAIN, runTyped, sandbox } from "./sandbox.ts";
+import { GIT_FREE_ENV, MAIN, runTyped, tempDir } from "./sandbox.ts";
 
-const dir = sandbox("diff");
+const dir = tempDir("diff");
 
 // Run from a git hook or `git rebase --exec`, git's variables would point these commands at the
 // repository under test: drop them so git finds the temporary folder's own repository.

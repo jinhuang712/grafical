@@ -49,8 +49,7 @@ Issues
 │   └── I31: Cut the cost of a first draft
 ├── test
 │   ├── I73: A test that each built-in stylesheet reads on its ground
-│   ├── I90: The tests lean on long sweeps and on the clock
-│   └── I91: The test command runs the fuzz tests it leaves out
+│   └── I92: The tests of the command line start it for each command
 ├── docs
 │   ├── I28: What the check of 2026-11-09 left
 │   ├── I40: Set the red line
@@ -723,35 +722,12 @@ Issues
   - [6. Every write is checked, and each defect has an owner](../DESIGNS.md#6-every-write-is-checked-and-each-defect-has-an-owner)
 - next: the work of I65: Where nodes land is found once for each write, which checks the steps on the grid the picture is drawn from
 
-## I90: The tests lean on long sweeps and on the clock
+## I92: The tests of the command line start it for each command
 
 - type: test
-- why: `pnpm test` spends most of its time in a few sweeps over random diagrams and holds time limits, so it is slow and fails when other work fills the machine.
-  - The owner held on 2026-11-27 that the tests should not lean on such long tests.
-  - On 2026-11-27 on `main` at `bc629c9e` its 1119 tests took 539 s of test time in about 70 s on the clock.
-  - 61 tests of 1 s or more took 496 s of it, and the other 1058 took 43 s.
-  - Five sweeps over random diagrams took 246 s:
-    - `the diff of 60 random diagrams replays line by line through every write's checks` of `test/fuzz/replay.test.ts` took 57.7 s.
-    - `replays to the same file, between any two diagrams and from nothing` of `test/operations/diff.test.ts` took 56.6 s.
-    - `holds random diagrams with nothing lost` of `test/objects/grafical-format.test.ts` took 54.6 s.
-    - `100 random diagrams have no engine-owned defect` of `test/fuzz/fuzz.test.ts` took 39.9 s.
-    - `finds nothing in grafical's pictures of the fixtures and of random diagrams` of `test/bench/geometry.test.ts` took 37.0 s.
-  - Each failure on time alone asks the owner's leave to run the tests again.
-  - On 2026-11-27 at a load average of 34 these 3 failed on time alone:
-    - `lays out 50 nodes and 70 edges in under 30 ms, 100 ms on Linux` of `test/layout/layout.alignment.test.ts` took 35.1 ms.
-    - `finds nothing in grafical's pictures of the fixtures and of random diagrams` of `test/bench/geometry.test.ts` ran past its limit of 60 s.
-    - `100 random diagrams have no engine-owned defect` of `test/fuzz/fuzz.test.ts` ran past its limit of 60 s.
-  - None of the 3 found a wrong answer.
-  - A worker saw the first fail in 2 of 5 full runs the same day at 31.1 ms.
-  - A test of the viewer fails at times too, as [Why a test of the viewer fails at times](TODO.md#p2discussion-why-a-test-of-the-viewer-fails-at-times) records.
-- found: running the tests of the branch of I65: Where nodes land is found once for each write, 2026-11-27
-- next: the owner agrees where the sweeps and the time limits go
-
-## I91: The test command runs the fuzz tests it leaves out
-
-- type: test
-- why: `pnpm test` passes `--exclude 'test/fuzz/**'` and still runs `test/fuzz/fuzz.test.ts` and `test/fuzz/replay.test.ts`, which `pnpm fuzz` runs again.
-  - The vitest JSON report of `pnpm test` on 2026-11-27 lists both files.
-  - The two took 97.6 s of its test time.
-  - The cause is not known and is a guess: the pattern may be read against `--dir test` and so never match.
-- found: ranking the tests by their time, 2026-11-27
+- why: The tests of `test/cli/` take most of the time of `pnpm test`.
+  - On 2026-11-27 the 118 tests of `test/cli/` took 191.9 s of the 227.3 s that the 1110 tests of `pnpm test` took.
+  - All 11 tests of 5 s or more are among them, the longest `writes every example on every page with its file first` of `test/cli/help.test.ts` at 15.7 s.
+  - The cause is a guess not yet measured: `runMain` in `test/cli/sandbox.ts` starts the command line with `spawnSync` for every command.
+  - A command took a median of 249 to 256 ms on 2026-11-20, as T1: Speed records.
+- found: ranking the tests by their time once the sweeps left `pnpm test`, 2026-11-27

@@ -4,17 +4,11 @@ import { spawnSync } from "node:child_process";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { afterAll, vi } from "vitest";
+import { afterAll } from "vitest";
 import { typed } from "./argv.ts";
 
 /** The entry file of the command line, which the tests start as a child process. */
 export const MAIN = resolve(import.meta.dirname, "../../src/cli/main.ts");
-
-/**
- * Each test starts the command line several times, and each start loads the fonts and the
- * harfbuzz WASM: about 0.1 s locally, slower on CI runners. 60 s is far above the slowest start.
- */
-const SPAWN_TIMEOUT = 60_000;
 
 /**
  * The environment without git's own variables. Run from a git hook or `git rebase --exec`, they
@@ -38,15 +32,6 @@ export function tempDir(name: string): string {
     rmSync(dir, { recursive: true, force: true });
   });
   return dir;
-}
-
-/**
- * A folder for the test file that calls this, to run the command line in.
- * The file gets the timeout that starting the command line asks for, for a test and for a hook.
- */
-export function sandbox(name: string): string {
-  vi.setConfig({ testTimeout: SPAWN_TIMEOUT, hookTimeout: SPAWN_TIMEOUT });
-  return tempDir(name);
 }
 
 /** Runs the command line in `cwd` with `args` as given. */

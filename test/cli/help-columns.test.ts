@@ -3,9 +3,7 @@
 
 import { spawnSync } from "node:child_process";
 import { resolve } from "node:path";
-import { describe, expect, it, vi } from "vitest";
-
-vi.setConfig({ testTimeout: 60_000 });
+import { describe, expect, it } from "vitest";
 
 const MAIN = resolve(import.meta.dirname, "../../src/cli/main.ts");
 const page = (...args: string[]) =>

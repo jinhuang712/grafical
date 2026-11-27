@@ -1,38 +1,17 @@
-import { describe, expect, it, vi } from "vitest";
+// The diff of two diagrams as operations, on the fixtures; diff.sweep.test.ts replays it over random diagrams.
+
+import { describe, expect, it } from "vitest";
 import type { Diagram } from "../../src/objects/index.ts";
-import { writeDiagram } from "../../src/objects/io.ts";
 import { diffDiagrams } from "../../src/operations/diff/index.ts";
 import type { Op } from "../../src/operations/ops.ts";
 import { applyOps } from "../../src/pipeline/apply.ts";
-import { createMeasurer } from "../../src/text/index.ts";
 import { catalogSyncGrouped, nested } from "../fixtures/diagrams.ts";
-import { generate } from "../fuzz/gen.ts";
-
-// Lays out many random diagrams: slower CI machines need more than the default 5 s.
-vi.setConfig({ testTimeout: 60_000 });
-
-const m = await createMeasurer();
+import { replays } from "./replays.ts";
 
 function edited(d: Diagram, ops: Op[]): Diagram {
   const r = applyOps(d, ops);
   if ("errors" in r) throw new Error(JSON.stringify(r.errors));
   return r.diagram;
-}
-
-/**
- * Says the diff of a and b as commands, and checks that running them on a one after another, each a write of its own
- * as an agent runs them, gives b, file for file.
- */
-function replays(a: Diagram | null, b: Diagram): void {
-  const ops = diffDiagrams(a, b);
-  const r = applyOps(a, ops);
-  if ("errors" in r) {
-    const e = r.errors[0];
-    throw new Error(
-      `${JSON.stringify(ops[e?.index ?? 0])}: ${JSON.stringify(r.errors.slice(0, 3))}`,
-    );
-  }
-  expect(writeDiagram(r.diagram)).toBe(writeDiagram(b));
 }
 
 describe('diff as operations (specs/decisions, "Git as the history")', () => {
@@ -153,21 +132,4 @@ describe('diff as operations (specs/decisions, "Git as the history")', () => {
     }
     replays(typed, untyped);
   });
-
-  // Each line of a diff is a write of its own, and every one leaves a diagram a write accepts (specs/decisions, "One
-  // command is one write, and running it twice changes nothing").
-  it(
-    "replays to the same file, between any two diagrams and from nothing",
-    () => {
-      for (let seed = 1; seed <= 40; seed++) {
-        const a = generate(seed, m).diagram;
-        const b = generate(seed + 5000, m).diagram;
-        replays(a, b);
-        replays(b, a);
-        replays(null, b);
-      }
-    },
-    // Each seed generates two diagrams and runs three diffs one command at a time, each a write of its own.
-    40 * 5_000,
-  );
 });

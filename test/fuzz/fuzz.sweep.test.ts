@@ -9,7 +9,7 @@ import { layout } from "../../src/layout/index.ts";
 import { nodesIn } from "../../src/objects/places.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { say } from "../say.ts";
-import { failures, geometryFailures } from "./fuzz.ts";
+import { failures, geometryFailures, hangGuard } from "./fuzz.ts";
 import { generate } from "./gen.ts";
 
 const seeds = Number(process.env.FUZZ_SEEDS ?? 100);
@@ -64,8 +64,7 @@ describe("fuzz", () => {
       );
       expect(found).toEqual([]);
     },
-    // Each seed lays out again to move a title an edge runs across (specs/decisions, "A label moves no node and no edge").
-    Math.max(60_000, seeds * 200),
+    hangGuard(seeds + FAILED.length),
   );
 
   it("generates the same diagram from the same seed", async () => {

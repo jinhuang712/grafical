@@ -4,9 +4,9 @@
 import { copyFileSync, readFileSync, rmSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { runOnFile, sandbox } from "./sandbox.ts";
+import { runOnFile, tempDir } from "./sandbox.ts";
 
-const dir = sandbox("styles");
+const dir = tempDir("styles");
 const run = (...args: string[]) => runOnFile(dir, "a.grafical", args);
 
 describe("like", () => {

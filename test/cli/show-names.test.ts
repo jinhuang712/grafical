@@ -2,9 +2,9 @@
 // is"): a type and not a kind, a number and not a step, border-width and not borderWidth.
 
 import { beforeAll, describe, expect, it } from "vitest";
-import { runOnFile, sandbox } from "./sandbox.ts";
+import { runOnFile, tempDir } from "./sandbox.ts";
 
-const dir = sandbox("show");
+const dir = tempDir("show");
 beforeAll(() => {
   for (const args of [
     ["diagram", "--set", "--title", "T"],

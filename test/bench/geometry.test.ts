@@ -1,4 +1,7 @@
-import { describe, expect, it, vi } from "vitest";
+// The separate geometry check (GOALS.md, "Mechanical defects") on hand-made SVG and on the fixtures;
+// geometry.sweep.test.ts runs it over random diagrams.
+
+import { describe, expect, it } from "vitest";
 import { checkSvg } from "../../bench/geometry.ts";
 import { layout } from "../../src/layout/index.ts";
 import type { Diagram } from "../../src/objects/diagram.ts";
@@ -15,10 +18,6 @@ import {
   stateMachine,
   tiny,
 } from "../fixtures/diagrams.ts";
-import { generate } from "../fuzz/gen.ts";
-
-// Lays out many random diagrams: slower CI machines need more than the default 5 s.
-vi.setConfig({ testTimeout: 60_000 });
 
 const m = await createMeasurer();
 
@@ -75,7 +74,7 @@ describe('the separate geometry check (GOALS.md, "Mechanical defects")', () => {
     expect(codes(svg(`${diamond}\n${text(104, 114, "Ok?")}`))).toEqual(["overflow"]);
   });
 
-  it("finds nothing in grafical's pictures of the fixtures and of random diagrams", () => {
+  it("finds nothing in grafical's pictures of the fixtures", () => {
     const found: string[] = [];
     const fixtures: [string, Diagram][] = [
       ["tiny", tiny],
@@ -89,8 +88,6 @@ describe('the separate geometry check (GOALS.md, "Mechanical defects")', () => {
       ["flowchart", flowchart],
       ["state-machine", stateMachine],
     ];
-    for (let seed = 1; seed <= 100; seed++)
-      fixtures.push([`seed ${seed}`, generate(seed, m).diagram]);
     for (const [name, d] of fixtures) {
       for (const x of checkSvg(renderSvg(layout(d, m)), m))
         found.push(`${name}: ${x.code} ${x.found}`);

@@ -9,10 +9,10 @@ import { writeDiagram } from "../../src/objects/io.ts";
 import { putNode } from "../../src/objects/places.ts";
 import type { Layer } from "../../src/objects/regions/layer.ts";
 import { commandLine } from "../../src/pipeline/source.ts";
-import { runTyped, sandbox } from "../cli/sandbox.ts";
+import { runTyped, tempDir } from "../cli/sandbox.ts";
 import { labels, layered, row } from "../fixtures/build.ts";
 
-const dir = sandbox("source");
+const dir = tempDir("source");
 
 const run = (...args: string[]) => runTyped(dir, args);
 

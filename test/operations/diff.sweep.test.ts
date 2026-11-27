@@ -10,9 +10,14 @@ import { writeDiagram } from "../../src/objects/io.ts";
 import { diffDiagrams } from "../../src/operations/diff/index.ts";
 import { attempt, isReport } from "../../src/pipeline/pipeline.ts";
 import { createMeasurer } from "../../src/text/index.ts";
-import { generate } from "./gen.ts";
+import { hangGuard } from "../fuzz/fuzz.ts";
+import { generate } from "../fuzz/gen.ts";
+import { replays } from "./replays.ts";
 
 const SEEDS = 60;
+
+/** The pairs of random diagrams whose diffs run as operations both ways and from nothing. */
+const PAIRS = 40;
 
 /**
  * The seeds whose replay is still refused on the way, by a group's title or an edge's label that an edge comes near
@@ -44,7 +49,22 @@ describe("diff replay", () => {
       }
       expect(refused).toEqual(REFUSED);
     },
-    // Each seed lays out once for every line of its diff.
-    SEEDS * 3_000,
+    hangGuard(SEEDS),
+  );
+
+  // Each line of a diff is a write of its own, and every one leaves a diagram a write accepts.
+  it(
+    `replays to the same file, between any two of ${PAIRS} pairs of random diagrams and from nothing`,
+    async () => {
+      const m = await createMeasurer();
+      for (let seed = 1; seed <= PAIRS; seed++) {
+        const a = generate(seed, m).diagram;
+        const b = generate(seed + 5000, m).diagram;
+        replays(a, b);
+        replays(b, a);
+        replays(null, b);
+      }
+    },
+    hangGuard(2 * PAIRS),
   );
 });

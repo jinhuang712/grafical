@@ -37,3 +37,15 @@ export function geometryFailures(s: Scene): Defect[] {
     ...groupIntruders(s).map((x) => as("group-intruder", x)),
   ];
 }
+
+/**
+ * How long a sweep may take for each diagram it lays out before it counts as hung: ten times the slowest, the 1.4 s a
+ * seed of the diff replays on the development machine on 2026-11-27. A busy machine is slow and not hung, so no sweep
+ * is held to a speed.
+ */
+const HANG_MS_PER_DIAGRAM = 14_000;
+
+/** The time limit of a sweep over `count` diagrams, which only catches a hang. */
+export function hangGuard(count: number): number {
+  return count * HANG_MS_PER_DIAGRAM;
+}

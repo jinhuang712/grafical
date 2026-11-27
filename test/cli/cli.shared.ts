@@ -2,9 +2,9 @@
 
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { runTyped, sandbox } from "./sandbox.ts";
+import { runTyped, tempDir } from "./sandbox.ts";
 
-export const dir = sandbox("cli");
+export const dir = tempDir("cli");
 
 export const run = (...args: string[]) => runTyped(dir, args);
 export const read = (f: string) => readFileSync(join(dir, f), "utf8");

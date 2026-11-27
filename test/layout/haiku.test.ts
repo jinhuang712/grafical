@@ -61,5 +61,5 @@ describe("Haiku's catalog-sync build", () => {
     // 21 edges added, one removed: every write went through.
     const final = d as Diagram | null;
     expect(final?.edges.length).toBe(20);
-  }, 60_000);
+  });
 });

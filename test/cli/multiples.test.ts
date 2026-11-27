@@ -4,9 +4,9 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { GIT_FREE_ENV, runOnFile, sandbox } from "./sandbox.ts";
+import { GIT_FREE_ENV, runOnFile, tempDir } from "./sandbox.ts";
 
-const dir = sandbox("multiples");
+const dir = tempDir("multiples");
 const run = (...args: string[]) => runOnFile(dir, "a.grafical", args, GIT_FREE_ENV);
 const file = () => readFileSync(join(dir, "a.grafical"), "utf8");
 

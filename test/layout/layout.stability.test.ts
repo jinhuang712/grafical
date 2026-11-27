@@ -14,7 +14,7 @@ import {
   layoutFixtures,
   nested,
 } from "../fixtures/diagrams.ts";
-import { defects, engineOwned, mechanical } from "../geometry/checks.ts";
+import { defects, mechanical } from "../geometry/checks.ts";
 import { say } from "../say.ts";
 import {
   type Applied,
@@ -23,7 +23,6 @@ import {
   lookLayer,
   moveNode,
   numberEdge,
-  randomEdges,
   removeEdge,
   removeNode,
   renameNode,
@@ -251,26 +250,6 @@ describe('stability (specs/decisions, "Layout computed again on every change")',
     );
     expect(out).toEqual([]);
   });
-
-  it("add 40 random edges from a fixed seed, one at a time, without a defect", () => {
-    let d = catalogSync;
-    const out: string[] = [];
-    let changed = 0;
-    let nodesMoved = 0;
-    for (const { edge: x, label } of randomEdges(catalogSync, 40, 7)) {
-      const op = addEdge(d, x, label);
-      const r = d10(layoutFramed(d, m), layoutFramed(op.diagram, m), d, op.diagram, op.named);
-      out.push(...r.violations.map((v) => `${x.id}: ${v}`));
-      out.push(...engineOwned(layout(op.diagram, m)).map((v) => `${x.id}: ${v}`));
-      changed += r.changedRoutes.length;
-      nodesMoved += r.moved.length;
-      d = op.diagram;
-    }
-    say(
-      `40 random additions: ${(changed / 40).toFixed(1)} routes and ${(nodesMoved / 40).toFixed(1)} nodes moved per addition`,
-    );
-    expect(out).toEqual([]);
-  }, 60_000);
 });
 
 describe('determinism (DESIGNS.md, "The same file gives the same picture on any machine")', () => {

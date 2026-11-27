@@ -4,9 +4,9 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
-import { runTyped, sandbox } from "./sandbox.ts";
+import { runTyped, tempDir } from "./sandbox.ts";
 
-const dir = sandbox("marks");
+const dir = tempDir("marks");
 beforeAll(() => {
   writeFileSync(
     join(dir, "warn.svg"),

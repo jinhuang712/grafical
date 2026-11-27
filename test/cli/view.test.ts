@@ -1,6 +1,6 @@
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import {
   changedParts,
   describeOp,
@@ -18,8 +18,6 @@ import type { Origin } from "../../src/pipeline/source.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { tiny } from "../fixtures/diagrams.ts";
 import { tempDir } from "./sandbox.ts";
-
-vi.setConfig({ testTimeout: 30_000 });
 
 /** Where the writes of these tests come from: a command line. */
 const here: Origin = { command: "grafical node label d.grafical api --label orders-svc" };

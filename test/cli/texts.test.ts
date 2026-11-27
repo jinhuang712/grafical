@@ -6,9 +6,9 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 import { commandOrder } from "./commands.ts";
-import { MAIN, runMain, sandbox } from "./sandbox.ts";
+import { MAIN, runMain, tempDir } from "./sandbox.ts";
 
-const dir = sandbox("texts");
+const dir = tempDir("texts");
 const g = (...args: string[]) => runMain(dir, ["-f", "d.grafical", ...args]);
 const read = () => readFileSync(join(dir, "d.grafical"), "utf8");
 

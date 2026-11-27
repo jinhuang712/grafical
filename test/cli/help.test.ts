@@ -15,10 +15,10 @@ import { OP_NAMES } from "../../src/operations/ops.ts";
 import { edgeTypes, nodeTypes } from "../../src/theme/paint.ts";
 import { PAINT } from "../../src/theme/themes.ts";
 import { edgeLooks } from "../fixtures/diagrams.ts";
-import { MAIN, runTyped, sandbox } from "./sandbox.ts";
+import { MAIN, runTyped, tempDir } from "./sandbox.ts";
 
 // Each page runs the real command line.
-const dir = sandbox("help");
+const dir = tempDir("help");
 
 const run = (...args: string[]) => runTyped(dir, args);
 

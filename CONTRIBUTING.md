@@ -47,8 +47,8 @@ The owner decides what `grafical` is, so a change to what it can do starts with 
 | `pnpm install` | installs the dependencies |
 | `pnpm typecheck` | type-checks with `tsc --noEmit` |
 | `pnpm lint` | lints, checks the format and prints the warnings of the bar with Biome |
-| `pnpm test` | runs every test but the fuzz test |
-| `pnpm fuzz` | runs the fuzz test in `test/fuzz/` |
+| `pnpm test` | runs every test but the sweeps over random diagrams |
+| `pnpm fuzz` | runs the sweeps over random diagrams, the files named `*.sweep.test.ts` |
 | `pnpm bench <name>` | runs one part of the benchmark harness |
 
 CI runs `pnpm fuzz` after `pnpm test` so that the other tests report first.
@@ -179,16 +179,22 @@ Source, documents, fixtures and the records that tests compare against are track
   - It fails when any number moves and judges none.
   - Save new records with `UPDATE_COUNTS=1 pnpm test test/layout/counts.test.ts` in the commit that means the change.
 - Public benchmark briefs live in `bench/briefs/`.
-- The fuzz test lays out random diagrams from fixed seeds.
-  - It asserts that none has a defect the engine owns.
+- `pnpm test` holds tests of one behaviour each on small named cases, as the owner set on 2026-11-27.
+  - It holds no sweep over random diagrams and asserts no speed.
+  - A test's time limit only catches a hang, so a test that is slow on a busy machine still passes.
+  - `pnpm bench speed` measures the speed.
+- A sweep lays out random diagrams from fixed seeds in a file named `*.sweep.test.ts`, beside the tests of what it checks.
+  - `pnpm fuzz` runs every sweep, and the generator of random diagrams lies in `test/fuzz/`.
+  - A sweep's time limit grows with the diagrams it lays out and only catches a hang.
+  - A seed a sweep fails on becomes a fixture or a named case before it is fixed.
+- The fuzz test in `test/fuzz/fuzz.sweep.test.ts` asserts that no random diagram has a defect the engine owns.
   - CI runs 100 seeds and every seed past them that once failed.
   - Run more with `FUZZ_SEEDS=5000 pnpm fuzz`.
-  - A failing seed becomes a fixture before it is fixed.
-- The refusal test in `test/check/refusals.test.ts` refuses random changes to the fixtures and to fuzz diagrams.
+- The refusal test in `test/check/refusals.sweep.test.ts` refuses random changes to the fixtures and to fuzz diagrams.
   - It asserts that every refusal has its code's description.
   - It asserts that `next` names only commands that exist in the help's order.
   - CI runs 12 seeds.
-  - Run more with `REFUSAL_SEEDS=150 pnpm test test/check/refusals.test.ts`.
+  - Run more with `REFUSAL_SEEDS=150 pnpm exec vitest run test/check/refusals.sweep.test.ts`.
 - A new refusal code needs its sentence in `src/cli/codes.ts` and its commands in `src/cli/problems.ts`.
   - `test/cli/problems.test.ts` holds that list.
 - The layers of `src` are held by `test/code/layers.test.ts`, as specs/decisions, "The parts of src are layers, and a part reads only the parts under it" says.

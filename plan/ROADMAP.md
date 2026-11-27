@@ -119,11 +119,10 @@ Roadmap
 │   ├── ⬜ CP3.2: More shapes — the shapes diagrams use by convention
 │   │   └── ⬜ More shapes
 │   └── 🟨 CP3.3: Clean up — the code after the default look and the shapes
-│       ├── ⬜ The test command runs the fuzz tests it leaves out
-│       ├── ⬜ The tests lean on long sweeps and on the clock
 │       ├── ⬜ Where nodes land is found once for each write
 │       ├── ⬜ A node placed by steps vanishes on a text's cell
 │       ├── ⬜ A node placed by steps drawn off the cell its steps name
+│       ├── ⬜ The tests of the command line start it for each command
 │       ├── ⬜ Each sort is turned into geometry in one place
 │       ├── 🟨 One declaration for each attribute
 │       ├── 🟨 A shape is one file and a type of node is data
@@ -133,6 +132,7 @@ Roadmap
 │       ├── ⬜ A weight level is checked in one place
 │       ├── 🟨 Every smell `broom` finds is cleared
 │       ├── ⬜ Keep and extend
+│       ├── ✅ The main tests check one behaviour each
 │       ├── ✅ The operations of the model load one another
 │       ├── ✅ The router's steps load one another
 │       ├── ✅ The column grid's builder in parts
@@ -922,13 +922,12 @@ Once the work of CP3: A good picture with nothing tuned is done, its code is mad
 
 **Tasks:**
 
-- ⬜ The test command runs the fuzz tests it leaves out: [I91: The test command runs the fuzz tests it leaves out](ISSUES.md#i91-the-test-command-runs-the-fuzz-tests-it-leaves-out)
-- ⬜ The tests lean on long sweeps and on the clock: [I90: The tests lean on long sweeps and on the clock](ISSUES.md#i90-the-tests-lean-on-long-sweeps-and-on-the-clock)
 - ⬜ Where nodes land is found once for each write: [I65: Where nodes land is found once for each write](ISSUES.md#i65-where-nodes-land-is-found-once-for-each-write)
   - The owner moved it here from CP5.5: Clean up on 2026-11-27, to fix I62: A node placed by steps vanishes on a text's cell at its root.
   - Open: [What the column grid is](TODO.md#p1discussion-what-the-column-grid-is).
 - ⬜ A node placed by steps vanishes on a text's cell: [I62: A node placed by steps vanishes on a text's cell](ISSUES.md#i62-a-node-placed-by-steps-vanishes-on-a-texts-cell)
 - ⬜ A node placed by steps drawn off the cell its steps name: [I89: A node placed by steps drawn off the cell its steps name](ISSUES.md#i89-a-node-placed-by-steps-drawn-off-the-cell-its-steps-name)
+- ⬜ The tests of the command line start it for each command: [I92: The tests of the command line start it for each command](ISSUES.md#i92-the-tests-of-the-command-line-start-it-for-each-command)
 - ⬜ Each sort is turned into geometry in one place: [I83: Each sort is turned into geometry in one place](ISSUES.md#i83-each-sort-is-turned-into-geometry-in-one-place)
   - Open: [What the structure of 2026-11-20 leaves open](TODO.md#p1discussion-what-the-structure-of-2026-11-20-leaves-open).
 - 🟨 One declaration for each attribute: [I3: One declaration for each attribute](ISSUES.md#i3-one-declaration-for-each-attribute)
@@ -941,6 +940,14 @@ Once the work of CP3: A good picture with nothing tuned is done, its code is mad
 - ⬜ A weight level is checked in one place: [I86: A weight level is checked in one place](ISSUES.md#i86-a-weight-level-is-checked-in-one-place)
 - 🟨 Every smell `broom` finds is cleared: [I68: Every smell `broom` finds is cleared](ISSUES.md#i68-every-smell-broom-finds-is-cleared)
 - ⬜ Keep and extend: Refactor what the checkpoint's work made tangled · delete what it made dead · settle what it left open.
+- ✅ The main tests check one behaviour each: the sweeps over random diagrams run in `pnpm fuzz` alone, and no test asserts a speed (2026-11-27).
+  - The owner held on 2026-11-27 that the tests should not lean on long tests.
+  - `pnpm test` ran 1110 tests in 227 s of test time where 1119 had taken 539 s, and in about 57 s on the clock where it had taken about 70 s.
+  - A sweep is a file named `*.sweep.test.ts` beside the tests of what it checks, and `pnpm fuzz` runs the 7 of them with 9 tests.
+    - Five sweeps left the files of their cases whole, and the sweep of the geometry check was split from its fixtures.
+  - `pnpm test` had run the 2 files of `test/fuzz/` as well, since its pattern for leaving them out was read against `--dir test`.
+  - The test of the layout's speed went, since `pnpm bench speed` measures it.
+  - A test of `pnpm test` has one time limit against a hang, and a sweep has one that grows with its diagrams.
 - ✅ The operations of the model load one another: the operations of `src/operations/apply/` import the helpers they share and never one another in a ring (2026-11-19).
 - ✅ The router's steps load one another: the steps of `src/layout/route/` import shared helpers and no other step (2026-11-19).
 - ✅ The column grid's builder in parts: `buildGrid` is 14 files of named steps over one explicit state, and no picture changed (2026-11-19).
@@ -977,8 +984,8 @@ Once the work of CP3: A good picture with nothing tuned is done, its code is mad
 - [I62: A node placed by steps vanishes on a text's cell](ISSUES.md#i62-a-node-placed-by-steps-vanishes-on-a-texts-cell)
 - [I65: Where nodes land is found once for each write](ISSUES.md#i65-where-nodes-land-is-found-once-for-each-write)
 - [I89: A node placed by steps drawn off the cell its steps name](ISSUES.md#i89-a-node-placed-by-steps-drawn-off-the-cell-its-steps-name)
-- [I90: The tests lean on long sweeps and on the clock](ISSUES.md#i90-the-tests-lean-on-long-sweeps-and-on-the-clock)
-- [I91: The test command runs the fuzz tests it leaves out](ISSUES.md#i91-the-test-command-runs-the-fuzz-tests-it-leaves-out)
+- The main tests check one behaviour each, done on 2026-11-27.
+- [I92: The tests of the command line start it for each command](ISSUES.md#i92-the-tests-of-the-command-line-start-it-for-each-command)
 - The operations of the model load one another, done on 2026-11-19.
 - The column grid's builder in parts, done on 2026-11-19.
 - The router's steps load one another, done on 2026-11-19.

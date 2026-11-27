@@ -3,7 +3,7 @@
 
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { drawing, warningsOf } from "../../src/check/drawing.ts";
 import { WARNING_CODES, type Warning, type WarningCode } from "../../src/core/errors.ts";
 import { layout } from "../../src/layout/index.ts";
@@ -14,8 +14,6 @@ import { e, labels, layered, n } from "../fixtures/build.ts";
 import { catalogSync, dense } from "../fixtures/diagrams.ts";
 import { generate } from "../fuzz/gen.ts";
 import { members } from "./warnings.members.ts";
-
-vi.setConfig({ testTimeout: 60_000 });
 
 const m = await createMeasurer();
 

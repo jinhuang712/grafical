@@ -19,8 +19,8 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "lint": "biome check . && biome lint --config-path=biome.warn.json --only=complexity/noExcessiveLinesPerFunction --only=style/noExcessiveLinesPerFile --max-diagnostics=none src",
-    "test": "vitest run --passWithNoTests --dir test --exclude 'test/fuzz/**'",
-    "fuzz": "vitest run --dir test/fuzz",
+    "test": "vitest run --passWithNoTests --dir test --exclude '**/*.sweep.test.ts' --testTimeout 300000 --hookTimeout 300000",
+    "fuzz": "vitest run --dir test sweep.test",
     "bench": "node bench/cli.ts"
   },
   "devDependencies": {

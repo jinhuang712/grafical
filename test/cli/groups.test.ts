@@ -7,9 +7,9 @@ import { withLabel } from "../../src/objects/labels.ts";
 import type { Op } from "../../src/operations/ops.ts";
 import { applyOps } from "../../src/pipeline/apply.ts";
 import { nested } from "../fixtures/diagrams.ts";
-import { MAIN, runTyped, sandbox } from "./sandbox.ts";
+import { MAIN, runTyped, tempDir } from "./sandbox.ts";
 
-const dir = sandbox("groups");
+const dir = tempDir("groups");
 
 const run = (...args: string[]) => runTyped(dir, args);
 const read = (f: string) => readFileSync(join(dir, f), "utf8");
