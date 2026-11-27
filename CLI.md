@@ -135,7 +135,8 @@ Each `--set` below lists its flags, and those a new object needs are marked as r
 
 - ⬜ `--column` takes a column or a node, and a node named there gives its own column.
 - ⬜ `--attach <node>` with `--side <side>` attaches the node to a side of another node, in the screen's directions: `top-left` · `top` · `top-right` · `left` · `right` · `bottom-left` · `bottom` · `bottom-right`.
-  - It takes no layer and no order, and a side where it would overlap anything is refused.
+  - It takes no layer and no order, and it takes room as part of the node it is attached to.
+  - A second node on a side that one already takes is refused.
 - ⬜ `--align` goes for `--column`, and `--from` with its steps goes for `--attach`.
 
 **Called by:** both

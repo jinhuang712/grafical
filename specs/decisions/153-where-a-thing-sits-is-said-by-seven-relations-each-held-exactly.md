@@ -21,8 +21,10 @@ The places of a diagram grew one at a time over a month, around a grid the engin
   - Room: the margins of an object and the gaps of the diagram, which also set how far an attachment sits from its node.
   - Parting: a wall.
   - Balance: no relation; where no relation speaks the engine sets a parent between its children and the room even.
+- An attachment takes room as part of the node it is attached to, as the owner chose on 2026-11-27.
+  - Its neighbours move aside as they do for a wider node, and no fact of theirs changes.
 - Nothing overlaps.
-  - A relation that would make two things overlap refuses the write and names both, and nothing that nobody named moves to make room.
+  - Two stated relations that would put two things in one place refuse the write and name both, such as two nodes attached to one side.
   - A node that would fall inside the frame of a group it does not belong to overlaps that group.
 - A text of a cell takes its place by the relations of a node in a layer and is attached to no node, since words about one node are its note.
 

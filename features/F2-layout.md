@@ -167,9 +167,10 @@ A node attached to one side of another node, which takes no layer of its own. To
 - It moves with the node it is attached to, which may itself be attached to another node.
   - Nodes attached to one another in a ring are refused.
 - How far it sits from that node is the room its margins and the diagram's gaps give, and no other fact moves it.
-- It takes no place in the order of a layer.
-- A side where it would overlap anything refuses the write and names what it would overlap, and nothing moves for it.
-  - So does a side inside the frame of a group it does not belong to.
+- It takes no place in the order of a layer, and it takes room as part of the node it is attached to.
+  - The nodes beside them move aside as they do for a wider node, and keep their layers and their order.
+- Two nodes attached to one side of a node refuse the write and are named, since they would overlap.
+  - So does a node that would fall inside the frame of a group it does not belong to.
 - A node attached to another that also names a layer or a column is refused, since a node has one place.
 
 - **Design:** [2. Places are facts, never coordinates](../DESIGNS.md#2-places-are-facts-never-coordinates)
