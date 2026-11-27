@@ -125,8 +125,11 @@ describe('attached nodes (specs/decisions, "Where a thing sits is said by eight 
     const r = rects(d);
     expect(across(rectOf(r, "r"), rectOf(r, "db"))).toBe(COLUMN_GAP);
     expect(across(rectOf(r, "web"), rectOf(r, "l"))).toBe(COLUMN_GAP);
+    // The layer keeps its order; the attached nodes, in no layer, sit beside their node.
     const drawn = drawing(d, layout(d, m)).nodes.filter((x) => x.layer === "mid");
-    expect(drawn.map((x) => x.id)).toEqual(["web", "l", "api", "r", "db"]);
+    expect(drawn.map((x) => x.id)).toEqual(["web", "api", "db"]);
+    const xs = ["web", "l", "api", "r", "db"].map((id) => rectOf(r, id).x);
+    expect(xs).toEqual([...xs].sort((a, b) => a - b));
     // A node above the root's neighbour stands aside too, for it lies in the root's column grid.
     const top = attach(row, "t", "db", "top");
     const wide = go(top, { op: "node.set", ids: ["t"], size: "l" });

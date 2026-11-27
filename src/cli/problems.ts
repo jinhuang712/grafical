@@ -19,6 +19,7 @@ type Next = readonly string[];
 export const NEXT: Record<Code, Next | Readonly<Record<string, Next>>> = {
   "align-same-layer": ["node set", "node move"],
   "alignment-conflict": ["node set", "node move"],
+  "attach-anchor": ["node move"],
   "attach-blocked": ["node set", "node move"],
   "attach-cycle": ["node move"],
   "bad-file": [],

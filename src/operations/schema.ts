@@ -1,6 +1,7 @@
 // Validation of a diagram file (DESIGNS.md, "Every write is checked, and each defect has an owner", "What `grafical` cannot fully read, it refuses", specs/decisions, "Operations over whole-file rewrites").
 
 import type { OpError } from "../core/errors.ts";
+import { placeAttached } from "../objects/attached.ts";
 import { placeSteps } from "../objects/cells/place-steps.ts";
 import {
   builtInType,
@@ -58,7 +59,8 @@ export function checkIntegrity(d: Diagram, themes: Themes, index = 0): OpError[]
     ...checkLanes(placed, index),
     ...checkEnds(placed, index),
     ...checkColumns(d, index),
-    ...checkWalls(placed, index),
+    // A wall parts the nodes as they are drawn, attached ones too.
+    ...checkWalls(placeAttached(placed), index),
     ...checkNotes(d, index),
     ...checkTexts(d, index),
     ...likeProblems(d, index),

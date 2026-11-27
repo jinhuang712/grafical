@@ -43,7 +43,7 @@ describe("an attached node on the command line", () => {
       '{"id":"cache","text":"Cache","type":"service","attach":"api","side":"right"}',
     );
     expect(on("shown.grafical", "show", "--drawn").out).toMatch(
-      /node id=cache layer=app place=3 of=3 /,
+      /node id=cache layer=- place=1 of=1 /,
     );
   });
 

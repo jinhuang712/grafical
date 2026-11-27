@@ -3,7 +3,14 @@ import { builtInType } from "../../objects/classes/type.ts";
 import type { SizeMultiple } from "../../objects/file/style-attributes.ts";
 import { RESET } from "../../objects/file/words.ts";
 import { type AttachSide, type DiagramNode, steppedFrom } from "../../objects/nodes/node.ts";
-import { everyNode, type Found, findNode, steppedNodes, takeNode } from "../../objects/places.ts";
+import {
+  attachedNodes,
+  everyNode,
+  type Found,
+  findNode,
+  steppedNodes,
+  takeNode,
+} from "../../objects/places.ts";
 import type { SizeStep } from "../../shapes/sizes.ts";
 import { shapeOf } from "../../theme/paint.ts";
 import type { OpOf } from "../ops.ts";
@@ -233,7 +240,7 @@ export const nodeMove: Run<"node.move"> = (s, op, i) => {
   return [];
 };
 
-/** Removes a node and its edges, unless other nodes are placed by steps from it. */
+/** Removes a node and its edges, unless other nodes are placed by steps from it or attached to it. */
 export function removeNode(s: State, id: string, i: number): OpError[] {
   const d = s.d;
   const at = findNode(d, id);
@@ -242,6 +249,16 @@ export function removeNode(s: State, id: string, i: number): OpError[] {
   const users = steppedFrom(steppedNodes(d), id);
   if (users.length > 0) {
     return [{ code: "step-anchor", index: i, field: "id", found: id, facts: { nodes: users } }];
+  }
+  // So does a node others are attached to (specs/decisions, "Where a thing sits is said by eight relations, each held
+  // exactly").
+  const attached = attachedNodes(d)
+    .filter((n) => n.attach === id)
+    .map((n) => n.id);
+  if (attached.length > 0) {
+    return [
+      { code: "attach-anchor", index: i, field: "id", found: id, facts: { nodes: attached } },
+    ];
   }
   takeNode(d, id);
   touch(s, id);

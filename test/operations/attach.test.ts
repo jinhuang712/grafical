@@ -116,9 +116,12 @@ describe('attached nodes (specs/decisions, "Where a thing sits is said by eight 
       codes(fail(one, [{ op: "node.set", ids: ["x"], label: "X", from: "cache", down: "1" }])),
     ).toEqual([["bad-reference", "node x.from"]]);
     // Its anchor stays while it is attached.
-    expect(codes(fail(one, [{ op: "node.remove", ids: ["api"] }]))).toEqual([
-      ["unknown-node", "node cache.attach"],
-    ]);
+    expect(fail(one, [{ op: "node.remove", ids: ["api"] }])[0]).toMatchObject({
+      code: "attach-anchor",
+      field: "id",
+      found: "api",
+      facts: { nodes: ["cache"] },
+    });
   });
 
   it("refuse a node outside the group around its anchor, or in a group its anchor is not in", () => {
@@ -163,31 +166,55 @@ describe('attached nodes (specs/decisions, "Where a thing sits is said by eight 
     expect(attachedNodes(merged).map((x) => x.attach)).toEqual(["api2"]);
   });
 
-  it("replay through diff, file for file", () => {
+  it("replay through diff, one command at a time, file for file and with no refusal on the way", () => {
     const a = ok(base, [
       cache,
       { op: "node.set", ids: ["log"], label: "Log", attach: "cache", side: "bottom" },
       { op: "edge.set", ids: ["api-cache"], from: "api", to: "cache" },
     ]);
     const cases: Op[][] = [
+      // Another side, another anchor, and both.
+      [{ op: "node.move", ids: ["cache"], attach: "api", side: "top-left" }],
+      [{ op: "node.move", ids: ["cache"], attach: "worker", side: "right" }],
       [{ op: "node.move", ids: ["cache"], attach: "web", side: "left" }],
+      // From an attachment into a layer, and from a layer onto a side.
       [{ op: "node.move", ids: ["log"], layer: "low", last: true }],
       [{ op: "node.move", ids: ["db"], attach: "worker", side: "top-left" }],
+      // A node attached through another takes a new anchor, and a node in a layer takes a place on a side.
+      [
+        { op: "node.move", ids: ["log"], attach: "db", side: "bottom" },
+        { op: "node.move", ids: ["web"], attach: "api", side: "left" },
+      ],
+      // A node attached to one that comes after it in the list, which diff attaches elsewhere first.
+      [
+        { op: "node.move", ids: ["log"], attach: "db", side: "bottom" },
+        { op: "node.move", ids: ["cache"], attach: "log", side: "right" },
+      ],
       [
         { op: "node.remove", ids: ["log"] },
         { op: "node.remove", ids: ["cache"] },
       ],
     ];
+    // Each line runs as a write of its own, which the picture's defects of the agent's would refuse.
+    const replay = (x: Diagram, y: Diagram) => {
+      let d = x;
+      for (const op of diffDiagrams(x, y)) {
+        d = ok(d, [op]);
+        expect(
+          defects(d).filter((f) => f.owner === "agent"),
+          JSON.stringify(op),
+        ).toEqual([]);
+      }
+      expect(writeDiagram(d)).toBe(writeDiagram(y));
+    };
     for (const ops of cases) {
       const b = ok(a, ops);
-      for (const [x, y] of [
-        [a, b],
-        [b, a],
-      ] as const) {
-        const r = applyOps(x, diffDiagrams(x, y));
-        if ("errors" in r) throw new Error(JSON.stringify(r.errors));
-        expect(writeDiagram(r.diagram)).toBe(writeDiagram(y));
-      }
+      expect(
+        defects(b).filter((f) => f.owner === "agent"),
+        JSON.stringify(ops),
+      ).toEqual([]);
+      replay(a, b);
+      replay(b, a);
     }
     const fresh = applyOps(null, diffDiagrams(null, a));
     if ("errors" in fresh) throw new Error(JSON.stringify(fresh.errors));

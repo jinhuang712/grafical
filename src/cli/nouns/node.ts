@@ -98,10 +98,10 @@ Good to know:
   - Several nodes take one value at once: node --set a,b,c --group payments.
   - The order of a layer decides most crossings. Compare two orders with
     --try on node --move and keep the one with fewer.
-  - An attached node sits beside its node, or in a row grafical adds above
-    or below it, and moves with it; the nodes beside them stand aside. The
-    sides are the screen's, whatever way the diagram flows. It lies in its
-    node's group: node --set api,cache --group payments puts both in one.
+  - An attached node sits beside its node, or above or below it, and moves
+    with it; the nodes beside them stand aside. The sides are the screen's,
+    whatever way the diagram flows. It lies in its node's group:
+    node --set api,cache --group payments puts both in one.
   - A step is one cell of grafical's grid: a layer down or up, a column left
     or right. A node placed by steps moves with the node it steps from, and
     the nodes of the layer it lands in stand aside. Past the first or last

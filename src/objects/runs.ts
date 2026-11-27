@@ -2,6 +2,7 @@
 // "Walls as space"). Each answer needs the layers and nodes as well as the lanes or the walls, so it lies with the whole
 // diagram and not in the file of a lane or a wall.
 
+import { attachRow } from "./attached.ts";
 import type { Diagram } from "./diagram.ts";
 import { sideNodes } from "./members.ts";
 import { nodesIn } from "./places.ts";
@@ -52,10 +53,11 @@ export type WallRun =
 
 /** The way a wall runs, or undefined when its sides are neither above nor beside each other. */
 export function wallRun(d: Diagram, w: Wall): WallRun | undefined {
-  const a = sideNodes(d, w.between);
-  const b = sideNodes(d, w.and);
-  if (a.length === 0 || b.length === 0) return undefined;
   const layerAt = layerOf(d);
+  // A node in no layer here, attached and not yet in its row, goes where its root does.
+  const a = sideNodes(d, w.between).filter((n) => layerAt.has(n));
+  const b = sideNodes(d, w.and).filter((n) => layerAt.has(n));
+  if (a.length === 0 || b.length === 0) return undefined;
   const layersOf = (ns: string[]) => ns.map((n) => layerAt.get(n) ?? 0);
   const [ra, rb] = [layersOf(a), layersOf(b)];
   if (Math.max(...ra) < Math.min(...rb)) return { run: "across", first: a, second: b };
@@ -68,10 +70,11 @@ export function wallRun(d: Diagram, w: Wall): WallRun | undefined {
 /**
  * Whether side a stands left of side b in every layer that holds both; undefined when
  * no layer holds both, or when the sides interleave or swap places from layer to layer.
+ * A row the engine adds for attached nodes is no layer of the agent's, and says nothing.
  */
 function aLeftOfB(d: Diagram, a: string[], b: string[]): boolean | undefined {
   let left: boolean | undefined;
-  for (const l of d.layers) {
+  for (const l of d.layers.filter((x) => !attachRow(x.id))) {
     const nodes = nodesIn(d, l);
     const at = (ns: string[]) => nodes.flatMap((n, k) => (ns.includes(n.id) ? [k] : []));
     const [ia, ib] = [at(a), at(b)];
@@ -98,11 +101,28 @@ export interface WallSplit {
 }
 
 /**
+ * Where one layer's nodes part for a wall up and down: past the last node of the left side, or else before the first
+ * of the right side; or the nodes that would stand in the wall, none when the layer holds neither side.
+ */
+function cutOf(
+  ids: readonly string[],
+  run: Extract<WallRun, { run: "beside" }>,
+): { cut: number } | { between: string[] } {
+  const lastA = ids.findLastIndex((id) => run.first.includes(id));
+  const firstB = ids.findIndex((id) => run.second.includes(id));
+  if (lastA < 0 && firstB < 0) return { between: [] };
+  const cut = lastA >= 0 ? lastA + 1 : firstB;
+  if (lastA >= 0 && firstB >= 0 && firstB > cut) return { between: ids.slice(cut, firstB) };
+  return { cut };
+}
+
+/**
  * How a wall up and down splits each layer it spans (specs/decisions, "Walls as space"): in a layer with nodes of the
  * left side, the nodes up to its last one lie left; in a layer with only nodes of the
  * right side, the nodes before its first one. A node between the two sides would
  * stand in the wall, and a layer with neither side has no place for it: both are
- * refused, as the layer and the nodes in the way.
+ * refused, as the layer and the nodes in the way. A row the engine adds holds only nodes attached to the layers'
+ * nodes, which take their roots' sides: it refuses nothing, and gives its nodes to a side only where it parts.
  */
 export function wallSplit(
   d: Diagram,
@@ -118,15 +138,13 @@ export function wallSplit(
     const l = d.layers[r];
     if (l === undefined) continue;
     const ids = nodesIn(d, l).map((n) => n.id);
-    const lastA = ids.findLastIndex((id) => run.first.includes(id));
-    const firstB = ids.findIndex((id) => run.second.includes(id));
-    if (lastA < 0 && firstB < 0) return { layer: l.id, nodes: [] };
-    const cut = lastA >= 0 ? lastA + 1 : firstB;
-    if (lastA >= 0 && firstB >= 0 && firstB > cut) {
-      return { layer: l.id, nodes: ids.slice(cut, firstB) };
+    const at = cutOf(ids, run);
+    if ("between" in at) {
+      if (attachRow(l.id)) continue;
+      return { layer: l.id, nodes: at.between };
     }
-    left.push(...ids.slice(0, cut));
-    right.push(...ids.slice(cut));
+    left.push(...ids.slice(0, at.cut));
+    right.push(...ids.slice(at.cut));
   }
   return { left, right, top, bottom };
 }

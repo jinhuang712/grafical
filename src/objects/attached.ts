@@ -144,14 +144,24 @@ export function placeAttached(d: Diagram): Diagram {
   return out;
 }
 
-/** The diagram as the column grid sees it: no attached node, and no row the engine adds for them. `d` is not changed. */
+/**
+ * The diagram as the column grid sees it: no attached node, and no row the engine adds for them; a wall's side that
+ * names an attached node names its root, whose room holds it. `d` is not changed.
+ */
 export function withoutAttached(d: Diagram): Diagram {
   if (!d.layers.some((l) => attachRow(l.id) || nodesIn(d, l).some((n) => n.attach !== undefined)))
     return d;
-  return withLayers(
+  const seats = attachedSeats(d);
+  const rootOf = (id: string) => seats.get(id)?.root ?? id;
+  const base = withLayers(
     d,
     d.layers
       .filter((l) => !attachRow(l.id))
       .map((layer) => ({ layer, nodes: nodesIn(d, layer).filter((n) => n.attach === undefined) })),
   );
+  if (d.walls === undefined) return base;
+  return {
+    ...base,
+    walls: d.walls.map((w) => ({ ...w, between: w.between.map(rootOf), and: w.and.map(rootOf) })),
+  };
 }

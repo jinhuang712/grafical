@@ -17,7 +17,7 @@ import { builtInType } from "../objects/classes/type.ts";
 import type { Diagram, DiagramText } from "../objects/index.ts";
 import { labelsOf } from "../objects/labels.ts";
 import { endKind, endLayers, endNodes } from "../objects/members.ts";
-import { nodesIn } from "../objects/places.ts";
+import { everyNode, nodesIn } from "../objects/places.ts";
 import { groupChain } from "../objects/regions/group.ts";
 import { withFollowedWeights } from "../theme/look.ts";
 import { themeOf } from "../theme/themes.ts";
@@ -67,20 +67,25 @@ function layerName(id: string): string {
   return addedLayer(id) ? "-" : id;
 }
 
-/** The layers between an edge's ends, as `skip`, and those of them it runs through without meeting a node of, as `passes`. */
+/**
+ * The agent's layers between an edge's ends, as `skip`, and those of them it runs through without meeting a node of,
+ * as `passes`. A row the engine adds is no layer of the agent's, so it counts in neither (specs/decisions, "An agent
+ * states relations, and the engine turns them into cells of its grid").
+ */
 function passesOf(g: Ground, e: SceneEdge): { skip: number; passes: string[] } {
   const a = endLayers(g.d, e.from);
   const b = endLayers(g.d, e.to);
   if (a === undefined || b === undefined) return { skip: 0, passes: [] };
-  const skip = Math.max(0, Math.max(a[0], b[0]) - Math.min(a[1], b[1]) - 1);
   const lo = Math.min(a[1], b[1]);
   const hi = Math.max(a[0], b[0]);
-  const passes: string[] = [];
-  for (const layer of g.d.layers.slice(lo + 1, Math.max(lo + 1, hi))) {
-    const s = g.spans.get(layer.id);
-    if (s !== undefined && runsThrough(e.points, s)) passes.push(layerName(layer.id));
-  }
-  return { skip, passes };
+  const between = g.d.layers.slice(lo + 1, Math.max(lo + 1, hi)).filter((l) => !addedLayer(l.id));
+  const passes = between
+    .filter((layer) => {
+      const s = g.spans.get(layer.id);
+      return s !== undefined && runsThrough(e.points, s);
+    })
+    .map((layer) => layer.id);
+  return { skip: between.length, passes };
 }
 
 /** Each edge as drawn: its sides, bends, length and detour, the layers it skips and passes, what it crosses and bundles with, and its step. */
@@ -126,19 +131,28 @@ function drawnNodesOf(g: Ground, edges: DrawnEdge[]): DrawnNode[] {
   for (const l of edges) {
     for (const id of new Set([l.from, l.to])) reach.set(id, (reach.get(id) ?? 0) + l.length);
   }
+  // An attached node has no layer, wherever it is drawn: it counts among the attached nodes level with it.
+  const attached = new Set(
+    everyNode(g.d)
+      .filter((n) => n.attach !== undefined)
+      .map((n) => n.id),
+  );
   return g.d.layers.flatMap((layer) => {
-    const inLayer = g.scene.nodes
+    const row = g.scene.nodes
       .filter((n) => n.layer === layer.id)
       .sort((p, q) => p.rect.x - q.rect.x);
-    return inLayer.map((n, i) => {
-      const at = atNode.get(n.id) ?? {};
+    const own = row.filter((n) => !attached.has(n.id));
+    const loose = row.filter((n) => attached.has(n.id));
+    return [
+      ...own.map((n, i) => ({ n, layer: layerName(layer.id), place: i + 1, of: own.length })),
+      ...loose.map((n, i) => ({ n, layer: "-", place: i + 1, of: loose.length })),
+    ].map(({ n, ...at }) => {
+      const met = atNode.get(n.id) ?? {};
       const sides: Partial<Record<Side, number>> = {};
-      for (const s of SIDES) if (at[s] !== undefined) sides[s] = at[s];
+      for (const s of SIDES) if (met[s] !== undefined) sides[s] = met[s];
       return {
         id: n.id,
-        layer: layerName(layer.id),
-        place: i + 1,
-        of: inLayer.length,
+        ...at,
         width: Math.round(n.rect.w),
         height: Math.round(n.rect.h),
         edges: Object.values(sides).reduce((s, x) => s + (x ?? 0), 0),
@@ -218,29 +232,31 @@ function drawnLegendOf(facts: Diagram): DrawnLegend[] {
   }));
 }
 
-/** The layer with the most nodes; ties go to the first. */
+/** The agent's layer with the most nodes of its own, attached ones left out; ties go to the first. */
 function fullestOf(d: Diagram): Counts["fullest"] {
   let fullest: Counts["fullest"] = null;
-  for (const layer of d.layers) {
-    const count = nodesIn(d, layer).length;
-    if (fullest === null || count > fullest.nodes)
-      fullest = { id: layerName(layer.id), nodes: count };
+  for (const layer of d.layers.filter((l) => !addedLayer(l.id))) {
+    const count = nodesIn(d, layer).filter((n) => n.attach === undefined).length;
+    if (fullest === null || count > fullest.nodes) fullest = { id: layer.id, nodes: count };
   }
   return fullest;
 }
 
-/** One gutter for each pair of neighbouring layers that have a span, top to bottom. */
+/**
+ * One gutter for each pair of neighbouring layers of the agent's that have a span, top to bottom: a row the engine
+ * adds between them lies inside the gutter.
+ */
 function guttersOf(g: Ground, comp: Composition, at: Point[]): Gutter[] {
   const gutters: Gutter[] = [];
-  const drawn = g.d.layers.filter((l) => g.spans.has(l.id));
+  const drawn = g.d.layers.filter((l) => g.spans.has(l.id) && !addedLayer(l.id));
   drawn.forEach((l, i) => {
     const next = drawn[i + 1];
     const a = g.spans.get(l.id);
     const b = next === undefined ? undefined : g.spans.get(next.id);
     if (next === undefined || a === undefined || b === undefined) return;
     gutters.push({
-      above: layerName(l.id),
-      below: layerName(next.id),
+      above: l.id,
+      below: next.id,
       ...gutterOf([a.y1, b.y0], g.scene, comp, at),
     });
   });

@@ -5,6 +5,7 @@
 // operations/checks/ends.ts. It holds too what a name holds across the sorts: every node, the nodes of a group, a lane
 // or a side of a wall, and what an edge may pass or a wall may name.
 
+import { attachedSeats } from "./attached.ts";
 import type { Diagram } from "./diagram.ts";
 import type { DiagramNode } from "./nodes/node.ts";
 import { everyNode, nodesIn } from "./places.ts";
@@ -77,10 +78,24 @@ export function laneNodes(d: Diagram, id: string): string[] {
   );
 }
 
-/** The nodes a side names: each node, and every node of each group, inner groups' included. */
+/**
+ * The nodes a side names: each node, and every node of each group, inner groups' included, each with the nodes of its
+ * root's room. An attached node takes room as part of its root, the node in a layer its anchors lead back to
+ * (specs/decisions, "Where a thing sits is said by eight relations, each held exactly"), so a side that names either
+ * takes both, and everything else attached to that root.
+ */
 export function sideNodes(d: Diagram, ids: readonly string[]): string[] {
+  const seats = attachedSeats(d);
+  const rootOf = (id: string) => seats.get(id)?.root ?? id;
+  const room = new Map<string, string[]>();
+  for (const [id, seat] of seats) room.set(seat.root, [...(room.get(seat.root) ?? []), id]);
   const out = new Set<string>();
-  for (const id of ids) for (const n of endNodes(d, id)) out.add(n);
+  for (const id of ids) {
+    for (const n of endNodes(d, id)) {
+      const root = rootOf(n);
+      for (const m of [root, ...(room.get(root) ?? [])]) out.add(m);
+    }
+  }
   return [...out];
 }
 

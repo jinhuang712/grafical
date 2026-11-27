@@ -151,6 +151,7 @@ export const FACT_ORDER: readonly (keyof Facts)[] = [
 export const ERROR_CODES = [
   "align-same-layer",
   "alignment-conflict",
+  "attach-anchor",
   "attach-blocked",
   "attach-cycle",
   "bad-file",

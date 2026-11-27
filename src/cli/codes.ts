@@ -24,6 +24,7 @@ export const DESCRIPTIONS: Record<Code, string> = {
     "A node is aligned with a node in its own layer, and an alignment joins two layers.",
   "alignment-conflict":
     "A node's alignment cannot hold together with the other alignments and the order of the layers.",
+  "attach-anchor": "Other nodes are attached to the node.",
   "attach-blocked":
     "An attached node would take the place of another node, or lie inside the frame of a group it is not in.",
   "attach-cycle": "A node would be attached to itself, through other nodes.",
