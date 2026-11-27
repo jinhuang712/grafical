@@ -47,7 +47,7 @@ describe("an attached node on the command line", () => {
     );
   });
 
-  it("refuses a second node on a side that one already takes, naming both", () => {
+  it("refuses a second node on a side that one already takes, naming that one and the side", () => {
     made("blocked.grafical");
     const r = on(
       "blocked.grafical",
@@ -63,8 +63,9 @@ describe("an attached node on the command line", () => {
     );
     expect(r.code).toBe(1);
     expect(r.out).toContain("REFUSED");
-    expect(r.out).toContain("DEFECT attach-blocked");
-    expect(r.out).toContain("nodes: cache, queue");
+    expect(r.out).toContain("ERROR attach-blocked");
+    expect(r.out).toContain("node: cache");
+    expect(r.out).toContain("side: right");
   });
 
   it("is replayed by the command lines diff gives", () => {

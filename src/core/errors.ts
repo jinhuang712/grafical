@@ -29,6 +29,8 @@ export interface Facts {
   free?: string;
   /** The layer, group, node, edge, lane or wall it concerns. */
   layer?: string;
+  /** The side of a node an attached node takes. */
+  side?: string;
   group?: string;
   node?: string;
   edge?: string;
@@ -102,6 +104,7 @@ export const FACT_ORDER: readonly (keyof Facts)[] = [
   "is",
   "type",
   "node",
+  "side",
   "layer",
   "group",
   "edge",

@@ -136,6 +136,15 @@ export function attachChain(nodes: readonly DiagramNode[], id: string): string[]
   return out;
 }
 
+/** The attached node among `nodes` that holds a side of a node, other than node `id`; none when the side is free. */
+export function sideHolder(
+  nodes: readonly DiagramNode[],
+  place: { attach: string; side: AttachSide },
+  id: string,
+): DiagramNode | undefined {
+  return nodes.find((n) => n.id !== id && n.attach === place.attach && n.side === place.side);
+}
+
 /** The attribute names a node block takes in the file. */
 export const NODE_ATTRS = [
   "type",

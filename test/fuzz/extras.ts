@@ -144,9 +144,9 @@ const SIDE_OF: Record<string, AttachSide> = {
 /**
  * One to three attached nodes (specs/decisions, "Where a thing sits is said by eight relations, each held exactly"),
  * drawn last, in three seeds of ten: each a node taken out of its layer and attached to a side of another node, over
- * every side, now and then to an attached node itself, in its anchor's group as an agent would put it. A node whose
- * side another already takes, that a check refuses, or that the picture puts where another thing is, as a write refuses
- * it, goes back to its layer, as an agent would drop the operation.
+ * every side, now and then to an attached node itself, in its anchor's group as an agent would put it. A node that a
+ * check refuses, such as one on a side another takes, or that the picture puts where another thing is, as a write
+ * refuses it, goes back to its layer, as an agent would drop the operation.
  */
 export function addAttachments(d: Diagram, r: () => number, m: Measurer): void {
   const { int } = draws(r);
@@ -165,7 +165,6 @@ export function addAttachments(d: Diagram, r: () => number, m: Measurer): void {
     const down = int(-2, 2);
     if (across === 0 && down === 0) across = 1;
     const side = SIDE_OF[`${Math.sign(across)},${Math.sign(down)}`] as AttachSide;
-    if (attachedNodes(d).some((x) => x.attach === anchor.id && x.side === side)) continue;
     const trial: Diagram = structuredClone(d);
     takeNode(trial, node.id);
     const moved: DiagramNode = { ...structuredClone(node), attach: anchor.id, side };

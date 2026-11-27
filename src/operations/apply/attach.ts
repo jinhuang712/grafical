@@ -3,7 +3,12 @@
 
 import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
-import { type AttachSide, attachChain, type DiagramNode } from "../../objects/nodes/node.ts";
+import {
+  type AttachSide,
+  attachChain,
+  type DiagramNode,
+  sideHolder,
+} from "../../objects/nodes/node.ts";
 import { attachedNodes, findNode } from "../../objects/places.ts";
 import { unknownNode } from "./find.ts";
 import { conflicting } from "./place.ts";
@@ -21,7 +26,8 @@ export const attaches = (p: { attach?: string | undefined; side?: string | undef
 
 /**
  * The errors of attaching node `id`: the node it is attached to and the side, both given; a node the diagram holds that
- * is not attached to it, through others or not; and none of `others`, the options that would say where the node is too.
+ * is not attached to it, through others or not; a side no other node holds; and none of `others`, the options that
+ * would say where the node is too.
  */
 export function attachErrors(
   d: Diagram,
@@ -34,6 +40,24 @@ export function attachErrors(
     ...others.map((f) => conflicting(i, ["attach", f])),
     ...(p.attach === undefined ? [missingField("attach", i)] : anchorErrors(d, id, p.attach, i)),
     ...(p.side === undefined ? [missingField("side", i)] : []),
+    ...(p.attach === undefined || p.side === undefined
+      ? []
+      : takenSide(d, id, p.attach, p.side, i)),
+  ];
+}
+
+/** The refusal of a side another node holds, which names that node and the side. */
+function takenSide(d: Diagram, id: string, attach: string, side: AttachSide, i: number): OpError[] {
+  const holder = sideHolder(attachedNodes(d), { attach, side }, id);
+  if (holder === undefined) return [];
+  return [
+    {
+      code: "attach-blocked",
+      index: i,
+      field: "side",
+      found: side,
+      facts: { node: holder.id, side },
+    },
   ];
 }
 

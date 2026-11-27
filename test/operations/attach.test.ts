@@ -144,13 +144,46 @@ describe('attached nodes (specs/decisions, "Where a thing sits is said by eight 
     });
   });
 
-  it("refuse two nodes in one place, naming both, as the agent's", () => {
+  it("refuse a second node on a side another holds, from the facts, naming that node and the side", () => {
     const one = ok(base, [cache]);
-    const two = ok(one, [{ ...cache, ids: ["queue"], label: "Queue" }]);
     expect(defects(one)).toEqual([]);
-    expect(defects(two)).toEqual([
-      { code: "attach-blocked", owner: "agent", elements: ["cache", "queue"], facts: {} },
+    for (const second of [
+      { ...cache, ids: ["queue"], label: "Queue" },
+      { op: "node.move", ids: ["worker"], attach: "api", side: "right" },
+    ] as Op[]) {
+      expect(fail(one, [second])).toEqual([
+        {
+          code: "attach-blocked",
+          index: 0,
+          field: "side",
+          found: "right",
+          facts: { node: "cache", side: "right" },
+        },
+      ]);
+    }
+    // The side moves with the node: once cache leaves it, another may take it.
+    ok(one, [
+      { op: "node.move", ids: ["cache"], attach: "api", side: "left" },
+      { ...cache, ids: ["queue"], label: "Queue" },
     ]);
+    // A file that holds two nodes on one side is refused the same way, for the second.
+    const text = writeDiagram(one).replace(
+      "<node> cache {",
+      '<node> queue {\n  type: @store\n  text: "Queue"\n  attach: @api\n  side: right\n}\n\n<node> cache {',
+    );
+    expect(readDiagram(text)).toEqual([
+      {
+        code: "attach-blocked",
+        index: 0,
+        field: "node cache.side",
+        found: "right",
+        facts: { node: "queue", side: "right" },
+      },
+    ]);
+  });
+
+  it("refuse two nodes the picture puts in one place, naming both, as the agent's", () => {
+    const one = ok(base, [cache]);
     // A node above the one on the right, as wide as a large node, reaches the corner's place.
     const wide = ok(one, [
       { op: "node.set", ids: ["t"], label: "T", size: "l", attach: "cache", side: "top" },
