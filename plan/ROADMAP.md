@@ -119,7 +119,8 @@ Roadmap
 │   ├── ⬜ CP3.2: More shapes — the shapes diagrams use by convention
 │   │   └── ⬜ More shapes
 │   └── 🟨 CP3.3: Clean up — the code after the default look and the shapes
-│       ├── ⬜ Tests that fail when the machine is busy
+│       ├── ⬜ The test command runs the fuzz tests it leaves out
+│       ├── ⬜ The tests lean on long sweeps and on the clock
 │       ├── ⬜ Where nodes land is found once for each write
 │       ├── ⬜ A node placed by steps vanishes on a text's cell
 │       ├── ⬜ A node placed by steps drawn off the cell its steps name
@@ -921,7 +922,8 @@ Once the work of CP3: A good picture with nothing tuned is done, its code is mad
 
 **Tasks:**
 
-- ⬜ Tests that fail when the machine is busy: [I90: Tests that fail when the machine is busy](ISSUES.md#i90-tests-that-fail-when-the-machine-is-busy)
+- ⬜ The test command runs the fuzz tests it leaves out: [I91: The test command runs the fuzz tests it leaves out](ISSUES.md#i91-the-test-command-runs-the-fuzz-tests-it-leaves-out)
+- ⬜ The tests lean on long sweeps and on the clock: [I90: The tests lean on long sweeps and on the clock](ISSUES.md#i90-the-tests-lean-on-long-sweeps-and-on-the-clock)
 - ⬜ Where nodes land is found once for each write: [I65: Where nodes land is found once for each write](ISSUES.md#i65-where-nodes-land-is-found-once-for-each-write)
   - The owner moved it here from CP5.5: Clean up on 2026-11-27, to fix I62: A node placed by steps vanishes on a text's cell at its root.
   - Open: [What the column grid is](TODO.md#p1discussion-what-the-column-grid-is).
@@ -975,7 +977,8 @@ Once the work of CP3: A good picture with nothing tuned is done, its code is mad
 - [I62: A node placed by steps vanishes on a text's cell](ISSUES.md#i62-a-node-placed-by-steps-vanishes-on-a-texts-cell)
 - [I65: Where nodes land is found once for each write](ISSUES.md#i65-where-nodes-land-is-found-once-for-each-write)
 - [I89: A node placed by steps drawn off the cell its steps name](ISSUES.md#i89-a-node-placed-by-steps-drawn-off-the-cell-its-steps-name)
-- [I90: Tests that fail when the machine is busy](ISSUES.md#i90-tests-that-fail-when-the-machine-is-busy)
+- [I90: The tests lean on long sweeps and on the clock](ISSUES.md#i90-the-tests-lean-on-long-sweeps-and-on-the-clock)
+- [I91: The test command runs the fuzz tests it leaves out](ISSUES.md#i91-the-test-command-runs-the-fuzz-tests-it-leaves-out)
 - The operations of the model load one another, done on 2026-11-19.
 - The column grid's builder in parts, done on 2026-11-19.
 - The router's steps load one another, done on 2026-11-19.
