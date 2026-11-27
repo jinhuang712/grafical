@@ -19,8 +19,9 @@ import type { GroupTitle } from "../../objects/texts/label.ts";
 import { BOX } from "../../shapes/index.ts";
 import { GROUP } from "../base/sizes.ts";
 import { ceilTo, GRID } from "../base/snap.ts";
-import { marginOf } from "../base/space.ts";
-import { type Reach, type Units, unitsOf } from "./attach.ts";
+import { marginOf, spacingOf } from "../base/space.ts";
+import { type Reach, rowEnds, type Units, unitsOf } from "./attach.ts";
+import { besideRoom } from "./beside.ts";
 import { type Across, columnXs, type TitleRoom } from "./column-room.ts";
 import { spacesOf } from "./column-spaces.ts";
 import { type GroupTree, groupTree } from "./group-tree.ts";
@@ -282,13 +283,13 @@ function centreOf(nodes: Map<string, PNode>, groups: PGroup[], lanes: PLane[]): 
   return Number.isFinite(lo) ? Math.floor((lo + hi) / 2 / GRID) * GRID : 0;
 }
 
-/** What placement across knows of the grid's nodes before any column has an x. */
+/** What placement across knows of the grid's nodes and their rooms, before any column has an x. */
 function acrossOf(
   d: Diagram,
   text: PlaceText,
   grid: Grid,
   placed: Placed,
-  reach: Across["reach"],
+  rooms: Pick<Across, "reach" | "beside" | "rowEnd" | "rootOf">,
 ): Across {
   const { nodes, layers } = placed;
   const tree = groupTree(d, grid.groupProblems, layers);
@@ -303,8 +304,8 @@ function acrossOf(
     lanes,
     columnOrder: columnBlocks(d, nodes),
     title: titleRoom(d, text, tree),
-    spaces: spacesOf(d, nodes, layers, lanes.ranks, reach),
-    reach,
+    spaces: spacesOf(d, nodes, layers, lanes.ranks, rooms.reach),
+    ...rooms,
   };
 }
 
@@ -348,9 +349,16 @@ export function placeAcross(d: Diagram, text: PlaceText = NO_TEXT): Placement {
       h,
     };
   };
-  const units = unitsOf(d, (n) => sized(n).w);
+  const beside = besideRoom(text, spacingOf(d).columnGap);
+  const units = unitsOf(d, (n) => sized(n).w, beside);
+  const ends = rowEnds(d, units);
   const roots = placeNodes(base, sized);
-  const across = acrossOf(base, text, grid, roots, reachOf(d, units));
+  const across = acrossOf(base, text, grid, roots, {
+    reach: reachOf(d, units),
+    beside,
+    rowEnd: (n, side) => ends.get(n.id)?.[side] ?? n.id,
+    rootOf: (id) => units.root.get(id) ?? id,
+  });
   const xs = columnXs(across);
   for (const n of roots.nodes.values()) n.x = (xs[n.col] ?? 0) - n.w / 2;
   const all = placeNodes(

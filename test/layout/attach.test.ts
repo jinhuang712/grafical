@@ -3,7 +3,7 @@
 // it, so that the nodes beside them stand aside and keep their order.
 
 import { describe, expect, it } from "vitest";
-import { drawing } from "../../src/check/drawing.ts";
+import { drawing, warningsOf } from "../../src/check/drawing.ts";
 import { check } from "../../src/check/index.ts";
 import type { Rect } from "../../src/core/geometry.ts";
 import { layout } from "../../src/layout/index.ts";
@@ -43,6 +43,8 @@ const down = (a: Rect, b: Rect) => b.y - (a.y + a.h);
 /** The default column gap and row gap. */
 const COLUMN_GAP = 32;
 const ROW_GAP = 40;
+/** At least how long an arrowhead of a plain edge reaches back along it. */
+const ARROWHEAD = 6;
 
 describe('attached nodes (specs/decisions, "Where a thing sits is said by eight relations, each held exactly")', () => {
   it("sit left and right at the column gap, centred on their node though their heights differ", () => {
@@ -158,5 +160,26 @@ describe('attached nodes (specs/decisions, "Where a thing sits is said by eight 
     const api = rectOf(rects(d), "api");
     const end = edge?.points.at(-1);
     expect(end?.y).toBe(api.y);
+  });
+
+  it("give a labelled edge beside them the room a neighbour's gets, so that its arrowhead shows", () => {
+    for (const label of ["reads", "reads the orders it serves"]) {
+      const d = go(
+        attach(row, "cache", "api", "right"),
+        { op: "edge.set", ids: ["api-cache"], from: "api", to: "cache", label },
+        { op: "edge.set", ids: ["cache-db"], from: "cache", to: "db", label },
+      );
+      const scene = layout(d, m);
+      expect(check(d, scene, m), label).toEqual([]);
+      expect(warningsOf(drawing(d, scene), d).map((w) => w.code)).not.toContain("crowded-label");
+      for (const id of ["api-cache", "cache-db"]) {
+        const e = scene.edges.find((x) => x.id === id);
+        const box = e?.label?.bbox;
+        const [start, end] = [e?.points[0], e?.points.at(-1)];
+        if (box === undefined || start === undefined || end === undefined) throw new Error(id);
+        expect(box.x, `${label} ${id}`).toBeGreaterThan(start.x);
+        expect(box.x + box.w, `${label} ${id}`).toBeLessThan(end.x - ARROWHEAD);
+      }
+    }
   });
 });

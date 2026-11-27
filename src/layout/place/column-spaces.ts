@@ -17,8 +17,10 @@ import type { Reach } from "./attach.ts";
 
 /** The room placement keeps between neighbours across: the column gap, and the margins of nodes and regions. */
 export interface Spaces {
-  /** The least distance between the centres of two neighbours in a layer, or of two neighbouring columns' nodes. */
+  /** The least distance between the centres of two neighbouring columns' nodes. */
   between: (a: PNode, b: PNode) => number;
+  /** The margins of two nodes side by side that face each other: their columns', and their columns' and lanes' where these differ. */
+  facing: (a: PNode, b: PNode) => number;
   /** The least distance between columns c and c + 1 a step across keeps: a medium box, the gap and their margins. */
   step: (c: number) => number;
   /** The margins of the columns and lanes two nodes lie in that face each other, where these differ. */
@@ -85,11 +87,12 @@ export function spacesOf(
     }
     return room;
   };
-  const between = (a: PNode, b: PNode) =>
-    reach(a).right + right(a.col) + columnGap + apart(a, b) + left(b.col) + reach(b).left;
+  const facing = (a: PNode, b: PNode) => right(a.col) + apart(a, b) + left(b.col);
+  const between = (a: PNode, b: PNode) => reach(a).right + columnGap + facing(a, b) + reach(b).left;
   const groupById = new Map((d.groups ?? []).map((g) => [g.id, g]));
   return {
     between,
+    facing,
     step: (c) => BOX.m.w + right(c) + columnGap + left(c + 1),
     apart,
     group: (g) => marginOf(d, groupById.get(g)),

@@ -4,11 +4,12 @@
 // everything attached to it: the column grid gives the root's column the reach of the whole, as a node's margins
 // widen its column, so that the root's neighbours stand aside and keep their layers and their order.
 
-import { attachedSeats, sideWay } from "../../objects/attached.ts";
+import { attachedSeats, attachRow, sideWay } from "../../objects/attached.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import type { AttachSide, DiagramNode } from "../../objects/nodes/node.ts";
-import { everyNode } from "../../objects/places.ts";
-import { type Margin, nodeMargins, spacingOf } from "../base/space.ts";
+import { everyNode, nodesIn } from "../../objects/places.ts";
+import { type Margin, nodeMargins } from "../base/space.ts";
+import type { Beside } from "./beside.ts";
 
 /** How far a node, and what is attached to it, reaches across from its centre: the boxes, and past them the margins. */
 export interface Reach {
@@ -59,11 +60,11 @@ function reaches(
 
 /**
  * Each attached node's root and where it sits across from the root, anchor before what is attached to it: a node
- * attached left or right sits the column gap and the facing margins past its anchor's box, and one attached above or
- * below, centred on it; a corner sits as left or right does, in the row above or below.
+ * attached left or right sits past its anchor's box the room two boxes side by side keep (beside.ts), the column gap
+ * and the facing margins or a sideways label's room, and one attached above or below, centred on it; a corner sits as
+ * left or right does, in the row above or below.
  */
-export function unitsOf(d: Diagram, widthOf: (n: DiagramNode) => number): Units {
-  const gap = spacingOf(d).columnGap;
+export function unitsOf(d: Diagram, widthOf: (n: DiagramNode) => number, beside: Beside): Units {
   const margin = nodeMargins(d);
   const byId = new Map(everyNode(d).map((n) => [n.id, n]));
   const root = new Map<string, string>();
@@ -72,11 +73,32 @@ export function unitsOf(d: Diagram, widthOf: (n: DiagramNode) => number): Units 
     const n = byId.get(id) as DiagramNode;
     const anchor = byId.get(n.attach as string) as DiagramNode;
     const way = sideWay(n.side as AttachSide).across;
-    const facing =
-      way > 0 ? margin(anchor).right + margin(n).left : margin(anchor).left + margin(n).right;
-    const apart = way === 0 ? 0 : (widthOf(anchor) + widthOf(n)) / 2 + gap + facing;
+    const room =
+      way > 0
+        ? beside(anchor.id, n.id, margin(anchor).right + margin(n).left)
+        : beside(n.id, anchor.id, margin(n).right + margin(anchor).left);
+    const apart = way === 0 ? 0 : (widthOf(anchor) + widthOf(n)) / 2 + room;
     root.set(id, seat.root);
     offset.set(id, (offset.get(anchor.id) ?? 0) + way * apart);
   }
   return { root, offset, reach: reaches(d, { root, offset }, widthOf) };
+}
+
+/**
+ * The nodes at the two ends of what each root puts in its own row, left and right: the outermost attached beside it,
+ * or itself. A row the engine adds holds no root.
+ */
+export function rowEnds(
+  d: Diagram,
+  units: Pick<Units, "root">,
+): Map<string, { left: string; right: string }> {
+  const ends = new Map<string, { left: string; right: string }>();
+  for (const layer of d.layers.filter((l) => !attachRow(l.id))) {
+    for (const n of nodesIn(d, layer)) {
+      const root = units.root.get(n.id) ?? n.id;
+      const was = ends.get(root);
+      ends.set(root, { left: was?.left ?? n.id, right: n.id });
+    }
+  }
+  return ends;
 }
