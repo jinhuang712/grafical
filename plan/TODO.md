@@ -61,7 +61,8 @@
   - Decision 093 plans offsets measured against the same grid.
   - Finding the x of each node from fixed layers and orders is the last phase of layered layout, where ELK's default is the method of Brandes and Köpf.
     - Decision 002 "Facts over coordinates" ruled out ELK layered and dagre since they reorder nodes, which is their ordering phase and not the one that finds x.
-  - Proposed steps of the talk: the pains · what takes a cell · what a step and an offset count · what known methods give the grid.
+  - Proposed steps of the talk, from first principles as AGENTS.md asks: what placement across is for · what a good grid would be · how today's grid stands against it · what known methods give it.
+    - What moving to a better grid costs the code, the fixtures or the pictures is reported and decides nothing.
 - created: 2026-11-27
 - status: OPEN
 - found: landing the fix of I62: A node placed by steps vanishes on a text's cell, 2026-11-27.

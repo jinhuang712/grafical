@@ -110,6 +110,10 @@ What just happened?
   - This replaces the skill's rule to show every change before it is committed.
 - [WHEN]  a change needs a new choice between ways that each hold up: bring the ways to the owner with a recommendation.
   - This holds when the choice touches scope · the file format · what a user sees · what `grafical` can do.
+- [YES]   weigh every concept and design from first principles by whether it is good, and never by what moving to it costs.
+  - A better design replaces a worse one however many conflicts and breaking changes it brings to the repository.
+  - The report states what the move cost, and the cost decides nothing.
+  - The owner set it on 2026-11-27.
 - [WHEN]  a change conflicts with the philosophy: stop until the owner decides.
 - [WHEN]  the documents and the code disagree: tell the owner and let the owner decide.
 - [WHEN]  a feature is agreed: propose its class in FEATURES and let the owner confirm it.
