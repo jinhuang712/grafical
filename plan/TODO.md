@@ -29,7 +29,7 @@
     - Proposed: a part of the picture that the agent names and the engine sizes, which holds nodes or keeps them apart.
   - Where the three things of `src/core/` lie, since the folder is named by who may read it: the problems · the records · points and boxes.
     - Operations and objects read the problems and no geometry, and only the command line and one file of the checker read the records.
-  - Where the column grid's solver lies went to [What the column grid is](#p1discussion-what-the-column-grid-is) on 2026-11-27.
+  - Where the column grid's solver lies went to [How an agent says where a thing sits](#p1discussion-how-an-agent-says-where-a-thing-sits) on 2026-11-27.
   - Whether an operation's name and words lie with the operations, since each sort's file in `src/objects/` declares them today.
   - How far setting and comparing an attribute come from its declaration, since decision 139 found a table of what a command does no shorter than the code.
     - Proposed: the regular part only, and what one attribute does alone stays in its entry.
@@ -41,12 +41,23 @@
 - found: the owner's talk on the code's structure, 2026-11-20.
 - blocks: I3: One declaration for each attribute · I83: Each sort is turned into geometry in one place · I84: A type of diagram has fixed places.
 
-### [P1][DISCUSSION] What the column grid is
+### [P1][DISCUSSION] How an agent says where a thing sits
 
 - description: A node's place across is a cell of one column grid that the engine works out from the orders, and the agent's steps are counted in its cells though nothing names them.
   - Settled on 2026-11-27: the agent states relations and never sees the grid, and the engine turns them into cells of its grid, as decision 152 "An agent states relations, and the engine turns them into cells of its grid" records.
-  - Open next: the words of a place relative to a node, such as beside it or above it to the right, in place of steps across and offsets.
+  - Settled on 2026-11-27: every way to say where a thing sits is designed again as one whole from what the agent needs, and the documents it contradicts change together at the end.
+  - Settled on 2026-11-27: the agent needs to say 8 things of where a thing sits.
+    - Rank: X comes after Y in the flow, such as callers above the entry.
+    - Order: A comes before B among its peers.
+    - Line: B stands right under A, or these nodes share a phase.
+    - Belonging: these nodes are one system, or one team owns them.
+    - Attachment: X belongs to A and sits next to it, such as a cache beside its service.
+    - Room: X has more room around it, or two things stand farther apart.
+    - Parting: two halves stay apart, and edges cross only where allowed.
+    - Balance: a parent sits in the middle of its children.
+  - Open next: one way to say each of the 8, with the words of an attachment in place of steps across and offsets.
     - The list of places in DESIGNS.md, decision 031 "Steps from another node" and decision 093 "A node may sit off its cell by a fraction" change with them.
+    - So does the line of FEATURES.md that rules out placement such as "beside" and "between".
   - A step is one cell of the column grid, as decision 031 "Steps from another node" says.
   - A text of a cell in another layer can change the grid's columns, so the same step names another cell.
     - I89: A node placed by steps drawn off the cell its steps name is one such case.

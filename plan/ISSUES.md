@@ -525,7 +525,7 @@ Issues
   - A text of a cell and a stand-in node take a cell as made-up nodes, as I83: Each sort is turned into geometry in one place records.
 - found: looking into how the model asks the layout, 2026-11-13
 - branch: `wt-one-landing` with four commits on `380b53b9`, not landed
-- next: [What the column grid is](TODO.md#p1discussion-what-the-column-grid-is), a discussion in TODO
+- next: [How an agent says where a thing sits](TODO.md#p1discussion-how-an-agent-says-where-a-thing-sits), a discussion in TODO
 
 ## I68: Every smell `broom` finds is cleared
 
@@ -741,4 +741,4 @@ Issues
   - The checks of alignments, groups and steps read it from the objects.
   - Decision 148 "Objects say what a diagram is, the layout says where things go, and each thing has one home" lists cells among the families of objects.
 - found: the owner's talk on the column grid, 2026-11-27
-- next: [What the column grid is](TODO.md#p1discussion-what-the-column-grid-is), a discussion in TODO that settles the words of a relative place
+- next: [How an agent says where a thing sits](TODO.md#p1discussion-how-an-agent-says-where-a-thing-sits), a discussion in TODO that settles the words of a relative place
