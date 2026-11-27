@@ -27,6 +27,11 @@ The owner put the question on 2026-11-27 and answered it the same day:
   - The grid has strict rows and columns, which keep the alignments and the straight edges.
   - A place relative to another node lands on finer cells of the same grid, so that it lines up with the rest.
 - That dirty work is the engine's, and it is one of the greatest values the engine gives.
+- Each relation is a hard fact, and the engine holds it exactly or refuses it.
+  - The same words give the same place, found by a rule and not by a search.
+  - A relation that no change names stays as it was.
+  - A relation that cannot hold refuses the write and names what stands in its way.
+- Where no relation speaks the engine places freely, and it owes a picture drawn well: straight edges · a parent between its children · even room.
 
 ## Not chosen
 
@@ -35,6 +40,10 @@ The owner put the question on 2026-11-27 and answered it the same day:
   - Steps across and offsets were such places.
 - A place relative to another node drawn with no grid.
   - It would not line up with the rest of the picture.
+- A relation as a hint the engine may weigh against others, as `d2` takes a place near another object.
+  - The engine would choose where a thing sits, and the picture's composition is the agent's.
+- A grid the agent declares for a part of the picture, as `d2` and the tables of draw.io have one.
+  - The agent would speak in the engine's tool, and the owner wanted a way of `grafical`'s own and not theirs.
 
 ## Consequences
 
