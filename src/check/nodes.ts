@@ -11,6 +11,7 @@ import {
 import type { Scene } from "../layout/scene.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import { laneNodes } from "../objects/members.ts";
+import { everyNode } from "../objects/places.ts";
 import { solidsOf } from "./boxes.ts";
 import type { Found } from "./found.ts";
 
@@ -19,8 +20,17 @@ export const PORT_TOLERANCE = 4;
 /** How far a text's box may reach under a corner mark before the mark covers it (specs/decisions, "Marks of any kind"). */
 export const MARK_TEXT_SLACK = 3;
 
-/** Each pair of solid boxes, nodes and texts in cells, that overlap. */
-export function checkNodeOverlap(scene: Scene, out: Found[]): void {
+/**
+ * Each pair of solid boxes, nodes and texts in cells, that overlap. Where one of them is attached to a node, the two
+ * relations put two things in one place, which the agent owns (specs/decisions, "Where a thing sits is said by eight
+ * relations, each held exactly").
+ */
+export function checkNodeOverlap(diagram: Diagram, scene: Scene, out: Found[]): void {
+  const attached = new Set(
+    everyNode(diagram)
+      .filter((n) => n.attach !== undefined)
+      .map((n) => n.id),
+  );
   const nodes = solidsOf(scene);
   for (let i = 0; i < nodes.length; i++) {
     for (let j = i + 1; j < nodes.length; j++) {
@@ -28,7 +38,7 @@ export function checkNodeOverlap(scene: Scene, out: Found[]): void {
       const b = nodes[j] as (typeof nodes)[number];
       if (rectsOverlap(a.rect, b.rect)) {
         out.push({
-          code: "node-overlap",
+          code: attached.has(a.id) || attached.has(b.id) ? "attach-blocked" : "node-overlap",
           elements: [a.id, b.id].sort(),
           facts: {},
         });

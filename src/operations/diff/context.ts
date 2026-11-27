@@ -2,13 +2,13 @@ import type { Diagram } from "../../objects/diagram.ts";
 import type { Edge } from "../../objects/edges/edge.ts";
 import { legendOf } from "../../objects/legend/legend.ts";
 import type { DiagramNode } from "../../objects/nodes/node.ts";
-import { steppedNodes } from "../../objects/places.ts";
+import { freeNodes } from "../../objects/places.ts";
 import type { Group } from "../../objects/regions/group.ts";
 import type { Lane } from "../../objects/regions/lane.ts";
 import type { DiagramText } from "../../objects/texts/text.ts";
 import type { Op } from "../ops.ts";
 import { entry } from "./legend.ts";
-import { nodesOf, type Placed } from "./node.ts";
+import { anchorOf, nodesOf, type Placed } from "./node.ts";
 import { keptNotesOf } from "./note.ts";
 import { keptStart, lcs } from "./shared.ts";
 import { textsOf } from "./text.ts";
@@ -171,19 +171,20 @@ function keptEdgesOf(s: EdgeSides): Set<string> {
 }
 
 /**
- * The nodes placed by steps that keep their entry (specs/decisions, "Steps from another node"). They keep creation
- * order, and only the end of the list takes a node. One placed by steps before and after, from a node that stays, keeps
- * its entry while in step; every other one waits in a layer, so that no node is removed while another steps from it,
- * and goes to the end of the list once the layers are in place.
+ * The nodes in no layer, attached or placed by steps, that keep their entry (specs/decisions, "Steps from another
+ * node"). They keep creation order, and only the end of the list takes a node. One in no layer before and after, by a
+ * node that stays, keeps its entry while in step; every other one waits in a layer, so that no node is removed while
+ * another is placed by it, and goes to the end of the list once the layers are in place.
  */
 function stepsOf(s: EdgeSides): Pick<Ctx, "bSteps" | "aSteps" | "keptSteps"> {
   const { b, a, bN, aN } = s;
-  const bSteps = steppedNodes(b).map((n) => n.id);
-  const aSteps = steppedNodes(a);
+  const bSteps = freeNodes(b).map((n) => n.id);
+  const aSteps = freeNodes(a);
   const keptSteps = keptStart(
     bSteps.filter((id) => {
       const was = bN.get(id)?.node;
-      return was?.from !== undefined && aN.has(was.from) && aN.get(id)?.layer === "";
+      const anchor = was === undefined ? undefined : anchorOf(was);
+      return anchor !== undefined && aN.has(anchor) && aN.get(id)?.layer === "";
     }),
     aSteps.map((n) => n.id),
   );

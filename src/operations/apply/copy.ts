@@ -10,7 +10,7 @@ import { groupNodes, inGroup } from "../../objects/members.ts";
 import type { MarkSlot } from "../../objects/nodes/mark.ts";
 import type { DiagramNode } from "../../objects/nodes/node.ts";
 import { orderByColumns, orderByLanes } from "../../objects/order.ts";
-import { nodesIn, orderNodes, putStepped, steppedNodes } from "../../objects/places.ts";
+import { freeNodes, nodesIn, orderNodes, putFree } from "../../objects/places.ts";
 import { type Group, groupChain } from "../../objects/regions/group.ts";
 import type { Layer } from "../../objects/regions/layer.ts";
 import { laneRun } from "../../objects/runs.ts";
@@ -187,13 +187,14 @@ function takenIds(d: Diagram, made: string[], copies: Edge[], i: number): OpErro
   return errors;
 }
 
-/** A copy of node `n` whose group, alignment and steps point to the copies where they pointed inside. */
+/** A copy of node `n` whose group, alignment, steps and attachment point to the copies where they pointed inside. */
 function copyNode(c: Copy, n: DiagramNode): DiagramNode {
   const out = structuredClone(n);
   out.id = mapped(c, n.id);
   if (n.group !== undefined) out.group = mapped(c, n.group);
   if (n.align !== undefined) out.align = mapped(c, n.align);
   if (n.from !== undefined) out.from = mapped(c, n.from);
+  if (n.attach !== undefined) out.attach = mapped(c, n.attach);
   return out;
 }
 
@@ -206,8 +207,8 @@ function placeCopies(d: Diagram, c: Copy, place: CopyPlace): void {
     const copies = nodes.filter((n) => c.copyOf.has(n.id)).map((n) => copyNode(c, n));
     orderNodes(d, l, [...nodes.slice(0, at), ...copies, ...nodes.slice(at)]);
   }
-  const stepped = steppedNodes(d).filter((n) => c.copyOf.has(n.id));
-  for (const n of stepped) putStepped(d, copyNode(c, n));
+  const free = freeNodes(d).filter((n) => c.copyOf.has(n.id));
+  for (const n of free) putFree(d, copyNode(c, n));
   copyMarks(
     d,
     c.members.map((n) => [n.id, mapped(c, n.id)] as const),

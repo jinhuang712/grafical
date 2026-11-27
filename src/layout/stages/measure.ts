@@ -1,3 +1,4 @@
+import { placeAttached } from "../../objects/attached.ts";
 import { placeSteps } from "../../objects/cells/place-steps.ts";
 import { withCellTexts } from "../../objects/cells/texts.ts";
 import type { Diagram } from "../../objects/diagram.ts";
@@ -30,8 +31,9 @@ const BADGE_W = 2 * STEP.r;
 /** The diagram as the layout works on it: steps placed, lanes and columns in order, cell texts sized, ends planned. */
 function prepared(c: StageInput, T: Theme["type"]) {
   const { facts, m } = c;
-  // Nodes placed by steps sit in layers from here on (specs/decisions, "Steps from another node").
-  const stepped = withSizes(placeSteps(withFollowedWeights(facts)).d, m);
+  // Nodes placed by steps sit in layers from here on (specs/decisions, "Steps from another node"), and so do attached
+  // nodes, in their anchors' rows or in the rows added for them.
+  const stepped = withSizes(placeAttached(placeSteps(withFollowedWeights(facts)).d), m);
   // Column lanes keep each layer in lane order (specs/decisions, "Lanes run one way"); a file edited by hand may not.
   orderByLanes(stepped);
   orderByColumns(stepped);

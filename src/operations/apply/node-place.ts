@@ -1,4 +1,5 @@
-// Where a node goes: a new node takes its place in a layer or by steps, and a node that exists moves to another.
+// Where a node goes: a new node takes its place in a layer, on a side of another node or by steps, and a node that
+// exists moves to another.
 
 import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
@@ -9,14 +10,15 @@ import {
   findNode,
   membersIn,
   nodesIn,
+  putFree,
   putNode,
-  putStepped,
   takeNode,
 } from "../../objects/places.ts";
 import { groupChain } from "../../objects/regions/group.ts";
 import type { Layer } from "../../objects/regions/layer.ts";
 import type { SizeStep } from "../../shapes/sizes.ts";
 import { isNodeType, type Paint } from "../../theme/paint.ts";
+import { attachErrors, attaches, setAttach } from "./attach.ts";
 import { paintOf, unknownLayer, unknownNode } from "./find.ts";
 import { missingPlace, POSITION_FIELDS, placed, resolveSlot, type Slot } from "./place.ts";
 import { dupError, type State, touch } from "./shared.ts";
@@ -77,18 +79,39 @@ function newNode(s: State, n: NewNode): DiagramNode {
   return node;
 }
 
-/** Adds a new node at its place, in a layer or by steps, or returns why it cannot be added. */
+/** The ways a node takes its place: in a layer, on a side of another node, or by steps from one. */
+const PLACE_WAYS = ["layer", "attach", "from"];
+
+/** Adds a new node at its place, in a layer, on a side of another node or by steps, or returns why it cannot be added. */
 export function addNode(s: State, n: NewNode, i: number): OpError[] {
   const errors: OpError[] = [];
   const dup = dupError(s.d, n.id, i);
   if (dup) errors.push(dup);
+  if (attaches(n)) return addAttached(s, n, errors, i);
   if (givesSteps(n)) return addStepped(s, n, errors, i);
   if (n.layer === undefined) {
-    return [...errors, missingPlace(i, { allowed: ["layer", "from"] }, "layer")];
+    return [...errors, missingPlace(i, { allowed: PLACE_WAYS }, "layer")];
   }
   const layer = s.d.layers.find((l) => l.id === n.layer);
   if (!layer) return [...errors, unknownLayer(s.d, n.layer, i, "layer")];
   return addToLayer(s, n, layer, errors, i);
+}
+
+/** The options besides an attachment that say where a node is. */
+const besideAttach = (p: NodePlace & { align?: string | undefined }): string[] => [
+  ...placeOptions(p),
+  ...(givesSteps(p) ? ["from"] : []),
+];
+
+/** Adds a new node attached to a side of another, unless `errors` or the attachment refuse it. */
+function addAttached(s: State, n: NewNode, errors: OpError[], i: number): OpError[] {
+  errors.push(...attachErrors(s.d, n.id, n, besideAttach(n), i));
+  if (errors.length > 0) return errors;
+  const node = newNode(s, n);
+  setAttach(node, n);
+  putFree(s.d, node);
+  touch(s, n.id);
+  return [];
 }
 
 /** Adds a new node placed by steps, unless `errors` or the steps refuse it. */
@@ -99,7 +122,7 @@ function addStepped(s: State, n: NewNode, errors: OpError[], i: number): OpError
   if (errors.length > 0) return errors;
   const node = newNode(s, n);
   setSteps(node, n.from, steps);
-  putStepped(d, node);
+  putFree(d, node);
   touch(s, n.id);
   return [];
 }
@@ -122,41 +145,66 @@ function addToLayer(s: State, n: NewNode, layer: Layer, errors: OpError[], i: nu
   return [];
 }
 
-/** A move with steps: the node leaves its layer, or keeps its place in the list of such nodes (specs/decisions, "Steps from another node"). */
+/**
+ * The refusals of a node that leaves its layer by `how`, a place by another node: a fact that ties it to a node in
+ * another layer or to a column goes first. A node in a group shares its lane with the whole group, so the group around
+ * it all leaves the lane.
+ */
+function tieErrors(d: Diagram, at: Found, how: "from" | "attach", i: number): OpError[] {
+  const outer = groupChain(d.groups, at.node.group).at(-1);
+  return (["align", "column", "lane"] as const).flatMap((k): OpError[] => {
+    const v = at.node[k];
+    if (v === undefined) return [];
+    const group = k === "lane" && outer !== undefined ? { group: outer } : {};
+    const facts = { node: at.node.id, ...group };
+    return [{ code: "conflicting-position", index: i, field: `${how},${k}`, found: v, facts }];
+  });
+}
+
+/** Takes a node out of its layer, last into the nodes in no layer; one already there keeps its place among them. */
+function unlayer(d: Diagram, at: Found): void {
+  if (at.layer === undefined) return;
+  takeNode(d, at.node.id);
+  putFree(d, at.node);
+}
+
+/** A move with steps: the node leaves its layer or its attachment (specs/decisions, "Steps from another node"). */
 function moveStepped(s: State, p: NodePlace, at: Found, i: number): OpError[] {
   const d = s.d;
   const from = p.from ?? at.node.from;
   const steps = stepsOf(p, at.node);
-  const errors = stepErrors(d, { id: p.id, from, steps }, placeOptions(p), i);
-  // A fact that ties a node to a node in another layer or to a column goes first. A node in a group shares its
-  // lane with the whole group, so the group around it all leaves the lane.
-  const outer = groupChain(d.groups, at.node.group).at(-1);
-  for (const k of ["align", "column", "lane"] as const) {
-    const v = at.node[k];
-    if (v === undefined) continue;
-    errors.push({
-      code: "conflicting-position",
-      index: i,
-      field: `from,${k}`,
-      found: v,
-      facts: { node: p.id, ...(k === "lane" && outer !== undefined ? { group: outer } : {}) },
-    });
-  }
+  const errors = [
+    ...stepErrors(d, { id: p.id, from, steps }, placeOptions(p), i),
+    ...tieErrors(d, at, "from", i),
+  ];
   if (errors.length > 0) return errors;
-  if (at.layer !== undefined) {
-    takeNode(d, p.id);
-    putStepped(d, at.node);
-  }
+  unlayer(d, at);
+  setAttach(at.node, {});
   setSteps(at.node, from, steps);
   touch(s, p.id);
   return [];
 }
 
-/** Moves a node to a place in a layer or by steps, or returns why it cannot move there. */
+/** A move to a side of another node: the node leaves its layer or its steps. */
+function moveAttached(s: State, p: NodePlace, at: Found, i: number): OpError[] {
+  const errors = [
+    ...attachErrors(s.d, p.id, p, besideAttach(p), i),
+    ...tieErrors(s.d, at, "attach", i),
+  ];
+  if (errors.length > 0) return errors;
+  unlayer(s.d, at);
+  setSteps(at.node, undefined, {});
+  setAttach(at.node, p);
+  touch(s, p.id);
+  return [];
+}
+
+/** Moves a node to a place in a layer, on a side of another node or by steps, or returns why it cannot move there. */
 export function moveNode(s: State, p: NodePlace, i: number): OpError[] {
   const d = s.d;
   const at = findNode(d, p.id);
   if (!at) return [unknownNode(d, p.id, i, "id")];
+  if (attaches(p)) return moveAttached(s, p, at, i);
   if (givesSteps(p)) return moveStepped(s, p, at, i);
   const target = targetLayer(d, at, p, i);
   if ("error" in target) return [target.error];
@@ -176,7 +224,7 @@ function targetLayer(
   p: NodePlace,
   i: number,
 ): { layer: Layer } | { error: OpError } {
-  // A node placed by steps has no layer to take a position in: --layer puts it back in one.
+  // A node in no layer has no layer to take a position in: --layer puts it back in one.
   if (p.layer === undefined && (!placed(p) || at.layer === undefined)) {
     return { error: noLayerGiven(at, i) };
   }
@@ -185,19 +233,20 @@ function targetLayer(
   return { layer };
 }
 
-/** The node leaves the members it stood among and its steps, then takes its slot in `layer` among the rest. */
+/** The node leaves the members it stood among, its steps and its attachment, then takes its slot in `layer` among the rest. */
 function takeSlot(s: State, at: Found, layer: Layer, slot: Slot) {
   const id = at.node.id;
   if (at.layer !== undefined) dropMember(s.d, at.layer, id);
   takeNode(s.d, id);
   setSteps(at.node, undefined, {});
+  setAttach(at.node, {});
   if ("at" in slot) putNode(s.d, at.node, layer, slot.at);
   touch(s, id);
 }
 
-/** The refusal of a move that names no layer where one is needed: for a node placed by steps, or a move with no place. */
+/** The refusal of a move that names no layer where one is needed: for a node in no layer, or a move with no place. */
 function noLayerGiven(at: Found, i: number): OpError {
-  if (at.layer === undefined) return missingPlace(i, { allowed: ["layer", "from"] }, "layer");
+  if (at.layer === undefined) return missingPlace(i, { allowed: PLACE_WAYS }, "layer");
   return missingPlace(i, { allowed: ["layer", ...POSITION_FIELDS] });
 }
 

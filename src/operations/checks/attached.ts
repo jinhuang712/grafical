@@ -1,0 +1,65 @@
+// The attachments of nodes (specs/decisions, "Where a thing sits is said by eight relations, each held exactly"),
+// checked over the whole diagram.
+
+import type { OpError } from "../../core/errors.ts";
+import type { Diagram } from "../../objects/diagram.ts";
+import { closest } from "../../objects/file/suggest.ts";
+import { attachChain, type DiagramNode } from "../../objects/nodes/node.ts";
+import { attachedNodes, everyNode, findNode } from "../../objects/places.ts";
+import { groupChain } from "../../objects/regions/group.ts";
+
+/**
+ * Attachment rules: each attached node names a node that exists, is never attached to itself through others, and lies
+ * in its anchor's group, since it lies inside the frame of every group around its anchor.
+ */
+export function checkAttachments(d: Diagram, index: number): OpError[] {
+  const ids = everyNode(d).map((n) => n.id);
+  return attachedNodes(d).flatMap(
+    (n) => anchorError(d, n, ids, index) ?? groupError(d, n, index) ?? [],
+  );
+}
+
+/** The error of an attached node's anchor, if any: one the diagram lacks, or one that leads back to the node. */
+function anchorError(
+  d: Diagram,
+  n: DiagramNode,
+  ids: readonly string[],
+  index: number,
+): OpError[] | undefined {
+  const field = `node ${n.id}.attach`;
+  const anchor = n.attach as string;
+  if (!ids.includes(anchor)) {
+    return [
+      { code: "unknown-node", index, field, found: anchor, facts: { near: closest(anchor, ids) } },
+    ];
+  }
+  const chain = attachChain(attachedNodes(d), n.id);
+  if (!chain.includes(n.id)) return undefined;
+  return [
+    { code: "attach-cycle", index, field, found: anchor, facts: { chain: [n.id, ...chain] } },
+  ];
+}
+
+/**
+ * The error of an attached node in another group than its anchor's: it would lie inside the frame of a group around
+ * its anchor that it is not in, or its own group's frame would take its anchor, which that group does not hold.
+ */
+function groupError(d: Diagram, n: DiagramNode, index: number): OpError[] | undefined {
+  const anchor = findNode(d, n.attach as string)?.node;
+  if (anchor === undefined || anchor.group === n.group) return undefined;
+  const around = groupChain(d.groups, n.group);
+  const missed = groupChain(d.groups, anchor.group).find((g) => !around.includes(g));
+  const facts =
+    missed !== undefined
+      ? { node: n.id, group: missed }
+      : { node: anchor.id, group: n.group as string };
+  return [
+    {
+      code: "attach-blocked",
+      index,
+      field: `node ${n.id}.group`,
+      found: n.group ?? "",
+      facts,
+    },
+  ];
+}

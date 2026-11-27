@@ -11,12 +11,12 @@ import {
   orderIn,
   orderMembers,
   orderNodes,
+  putFree,
   putNode,
-  putStepped,
   steppedNodes,
   takeNode,
   withLayers,
-  withoutStepped,
+  withoutFree,
 } from "../../src/objects/places.ts";
 
 const node = (id: string, extra: Partial<DiagramNode> = {}): DiagramNode => ({
@@ -68,7 +68,7 @@ describe("the questions of where a node is", () => {
   it("lists the nodes placed by steps in creation order, and none when there are none", () => {
     const d = sample();
     expect(ids(steppedNodes(d))).toEqual(["s", "t"]);
-    expect(steppedNodes(withoutStepped(d))).toEqual([]);
+    expect(steppedNodes(withoutFree(d))).toEqual([]);
   });
 
   it("finds a node's layer, none for a node placed by steps, and nothing for an unknown id", () => {
@@ -104,9 +104,9 @@ describe("the changes of where a node is", () => {
   });
 
   it("puts a node last among those placed by steps", () => {
-    const d = withoutStepped(sample());
-    putStepped(d, node("u", { from: "a", down: 1 }));
-    putStepped(d, node("v", { from: "a", up: 1 }));
+    const d = withoutFree(sample());
+    putFree(d, node("u", { from: "a", down: 1 }));
+    putFree(d, node("v", { from: "a", up: 1 }));
     expect(ids(steppedNodes(d))).toEqual(["u", "v"]);
   });
 
@@ -185,7 +185,7 @@ describe("the derived diagrams", () => {
 
   it("drops the nodes placed by steps from a copy, and leaves the input as it was", () => {
     const d = sample();
-    const out = withoutStepped(d);
+    const out = withoutFree(d);
     expect(ids(everyNode(out))).toEqual(["a", "b", "c", "d", "e"]);
     expect(ids(steppedNodes(d))).toEqual(["s", "t"]);
   });

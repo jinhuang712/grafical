@@ -54,9 +54,14 @@ export const diagramJson = (d: Diagram): unknown => inFileWords(d);
 /** What refers to an object: the edges that end at it, the nodes, layers, groups and texts it holds or places. */
 function refsTo(d: Diagram, id: string): string[] {
   const placedBy = (n: { group?: string; lane?: string; column?: string; align?: string }) => {
-    const place = n as { from?: string };
+    const place = n as { from?: string; attach?: string };
     return (
-      n.group === id || n.lane === id || n.column === id || n.align === id || place.from === id
+      n.group === id ||
+      n.lane === id ||
+      n.column === id ||
+      n.align === id ||
+      place.from === id ||
+      place.attach === id
     );
   };
   return [

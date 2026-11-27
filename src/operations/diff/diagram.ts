@@ -1,7 +1,7 @@
 import type { Diagram } from "../../objects/diagram.ts";
 import { OWN_KEYS } from "../../objects/file/style-attributes.ts";
 import { RESET } from "../../objects/file/words.ts";
-import { withoutStepped } from "../../objects/places.ts";
+import { withoutFree } from "../../objects/places.ts";
 import type { Op } from "../ops.ts";
 import type { Ctx } from "./context.ts";
 import { joined, ownFlags, same, str } from "./shared.ts";
@@ -17,7 +17,7 @@ export function diagramCreated(after: Diagram): { created: Op; empty: Diagram } 
     ...(after.caption === undefined ? {} : { caption: after.caption }),
   };
   // Only what the first command makes: every other fact is said by a command of its own.
-  const empty = withoutStepped({ ...after, layers: [], edges: [] });
+  const empty = withoutFree({ ...after, layers: [], edges: [] });
   delete empty.types;
   delete empty.styles;
   delete empty.lines;

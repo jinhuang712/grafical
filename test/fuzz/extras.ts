@@ -11,7 +11,7 @@ import { setLabel } from "../../src/objects/labels.ts";
 import { markAt } from "../../src/objects/marks.ts";
 import type { DiagramNode } from "../../src/objects/nodes/node.ts";
 import { orderByColumns } from "../../src/objects/order.ts";
-import { nodesIn, putStepped, steppedNodes, takeNode } from "../../src/objects/places.ts";
+import { nodesIn, putFree, steppedNodes, takeNode } from "../../src/objects/places.ts";
 import { laneRun } from "../../src/objects/runs.ts";
 import { checkEnds } from "../../src/operations/checks/ends.ts";
 import type { Op } from "../../src/operations/ops.ts";
@@ -164,7 +164,7 @@ export function addSteps(d: Diagram, r: () => number): void {
     if (dx < 0) moved.left = -dx;
     if (dy > 0) moved.down = dy;
     if (dy < 0) moved.up = -dy;
-    putStepped(trial, moved);
+    putFree(trial, moved);
     const refused =
       checkIntegrity(trial, LOADED).length > 0 ||
       validateGroups(trial).length > 0 ||

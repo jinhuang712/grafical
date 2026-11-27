@@ -2,11 +2,12 @@ import type { OpError } from "../../core/errors.ts";
 import { builtInType } from "../../objects/classes/type.ts";
 import type { SizeMultiple } from "../../objects/file/style-attributes.ts";
 import { RESET } from "../../objects/file/words.ts";
-import { type DiagramNode, steppedFrom } from "../../objects/nodes/node.ts";
+import { type AttachSide, type DiagramNode, steppedFrom } from "../../objects/nodes/node.ts";
 import { everyNode, type Found, findNode, steppedNodes, takeNode } from "../../objects/places.ts";
 import type { SizeStep } from "../../shapes/sizes.ts";
 import { shapeOf } from "../../theme/paint.ts";
 import type { OpOf } from "../ops.ts";
+import { attaches } from "./attach.ts";
 import { columnOf } from "./column.ts";
 import { paintOf, unknownNode } from "./find.ts";
 import { joinGroup, leaveGroup } from "./group.ts";
@@ -51,12 +52,19 @@ export const nodeSet: Run<"node.set"> = (s, op, i) => {
   return [];
 };
 
-/** The place an operation gives the node at `k` of its ids, with `layer` as its layer when it gives no steps. */
+/**
+ * The place an operation gives the node at `k` of its ids, with `layer` as its layer when it gives no steps and no
+ * attachment. An attachment comes with every other place the operation gives, which refuse it.
+ */
 function placeGiven(
   op: OpOf<"node.set"> | OpOf<"node.move">,
   k: number,
   layer: string | undefined,
 ): Omit<NodePlace, "id"> {
+  if (attaches(op)) {
+    const side = op.side as AttachSide | undefined;
+    return { ...given(op), from: op.from, ...stepsGiven(op), attach: op.attach, side };
+  }
   if (stepped(op)) return { ...given(op), from: op.from, ...stepsGiven(op) };
   return { layer, ...placeOf(op, k, op.ids) };
 }
@@ -89,7 +97,7 @@ function createNode(
 /** Moves a node that exists to the place `node --set` gives, when it gives one, then sets its facts. */
 function changeNode(s: State, op: OpOf<"node.set">, at: Found, k: number, i: number): OpError[] {
   const id = at.node.id;
-  if (placed(op) || stepped(op) || op.layer !== undefined) {
+  if (placed(op) || stepped(op) || attaches(op) || op.layer !== undefined) {
     const move: NodePlace = { id, ...placeGiven(op, k, op.layer ?? at.layer?.id) };
     if (!holds(s, (x) => moveNode(x, move, i))) return [elsewhere(id, "node", i)];
   }

@@ -5,8 +5,10 @@
 // edges that run sideways between neighbours, and edges that pass a layer through
 // an empty column. Columns are
 // packed from the left, as close as that room allows, and the picture is centred
-// on one centre line. Every x here is relative to that line.
+// on one centre line. Every x here is relative to that line. A node attached to another takes no column: it sits by
+// its anchor, and its root's column takes its room (attach.ts).
 
+import { withoutAttached } from "../../objects/attached.ts";
 import type { AlignmentProblem } from "../../objects/cells/align.ts";
 import { buildGrid, type Grid, type GroupProblem } from "../../objects/cells/index.ts";
 import type { Diagram } from "../../objects/diagram.ts";
@@ -17,6 +19,8 @@ import type { GroupTitle } from "../../objects/texts/label.ts";
 import { BOX } from "../../shapes/index.ts";
 import { GROUP } from "../base/sizes.ts";
 import { ceilTo, GRID } from "../base/snap.ts";
+import { marginOf } from "../base/space.ts";
+import { type Reach, type Units, unitsOf } from "./attach.ts";
 import { type Across, columnXs, type TitleRoom } from "./column-room.ts";
 import { spacesOf } from "./column-spaces.ts";
 import { type GroupTree, groupTree } from "./group-tree.ts";
@@ -119,28 +123,23 @@ const NO_TEXT: PlaceText = {
 /** Whether `id` is a group of the diagram. */
 const isGroup = (d: Diagram, id: string) => d.groups?.some((x) => x.id === id) === true;
 
-/** Every node of the diagram in its layer and its column of the grid, its x not yet known. */
-function placeNodes(d: Diagram, grid: Grid): { nodes: Map<string, PNode>; layers: PLayer[] } {
-  const heights = layerHeights(d);
-  const shape = shapesOf(d);
+/** The nodes and layers placed across. */
+interface Placed {
+  nodes: Map<string, PNode>;
+  layers: PLayer[];
+}
+
+/** Every node of the diagram in its layer, as `make` gives it with its layer and order, and each layer's height. */
+function placeNodes(d: Diagram, make: (node: DiagramNode) => PNode | undefined): Placed {
   const nodes = new Map<string, PNode>();
   const labels = labelsOf(d);
   const layers: PLayer[] = d.layers.map((layer, index) => {
     const placed: PNode[] = [];
     for (const node of nodesIn(d, layer)) {
-      if (nodes.has(node.id)) continue;
-      // compute() has sized every node (size.ts).
-      const box = boxOf(node, shape(node));
-      const pn: PNode = {
-        id: node.id,
-        node,
-        layer: index,
-        order: placed.length,
-        col: grid.col.get(node.id) ?? 0,
-        x: 0,
-        w: box.w,
-        h: heights.get(node.id) ?? box.h,
-      };
+      const pn = nodes.has(node.id) ? undefined : make(node);
+      if (pn === undefined) continue;
+      pn.layer = index;
+      pn.order = placed.length;
       nodes.set(node.id, pn);
       placed.push(pn);
     }
@@ -283,13 +282,18 @@ function centreOf(nodes: Map<string, PNode>, groups: PGroup[], lanes: PLane[]): 
   return Number.isFinite(lo) ? Math.floor((lo + hi) / 2 / GRID) * GRID : 0;
 }
 
-/** Places every node, group and column lane across, centred on one line. */
-export function placeAcross(d: Diagram, text: PlaceText = NO_TEXT): Placement {
-  const grid = buildGrid(d);
-  const { nodes, layers } = placeNodes(d, grid);
+/** What placement across knows of the grid's nodes before any column has an x. */
+function acrossOf(
+  d: Diagram,
+  text: PlaceText,
+  grid: Grid,
+  placed: Placed,
+  reach: Across["reach"],
+): Across {
+  const { nodes, layers } = placed;
   const tree = groupTree(d, grid.groupProblems, layers);
   const lanes = laneBlocks(d, nodes);
-  const across: Across = {
+  return {
     d,
     text,
     grid,
@@ -299,11 +303,69 @@ export function placeAcross(d: Diagram, text: PlaceText = NO_TEXT): Placement {
     lanes,
     columnOrder: columnBlocks(d, nodes),
     title: titleRoom(d, text, tree),
-    spaces: spacesOf(d, nodes, layers, lanes.ranks),
+    spaces: spacesOf(d, nodes, layers, lanes.ranks, reach),
+    reach,
   };
+}
+
+/** How far a node reaches across from its centre: with what is attached to it for a root, its own box for any other. */
+function reachOf(d: Diagram, units: Units): (n: PNode) => Reach {
+  return (n) =>
+    units.reach.get(n.id) ?? { left: n.w / 2, right: n.w / 2, margin: marginOf(d, n.node) };
+}
+
+/** An attached node, beside its root as the units put it; none when its anchors lead to no node of a layer. */
+function besideRoot(
+  node: DiagramNode,
+  box: PNode,
+  units: Units,
+  roots: Map<string, PNode>,
+): PNode | undefined {
+  const root = roots.get(units.root.get(node.id) ?? "");
+  if (root === undefined) return undefined;
+  const x = root.x + root.w / 2 + (units.offset.get(node.id) ?? 0) - box.w / 2;
+  return { ...box, col: root.col, x };
+}
+
+/** Places every node, group and column lane across, centred on one line. */
+export function placeAcross(d: Diagram, text: PlaceText = NO_TEXT): Placement {
+  const base = withoutAttached(d);
+  const grid = buildGrid(base);
+  const heights = layerHeights(d);
+  const shape = shapesOf(d);
+  // compute() has sized every node (size.ts).
+  const sized = (node: DiagramNode): PNode => {
+    const box = boxOf(node, shape(node));
+    const h = heights.get(node.id) ?? box.h;
+    return {
+      id: node.id,
+      node,
+      layer: 0,
+      order: 0,
+      col: grid.col.get(node.id) ?? 0,
+      x: 0,
+      w: box.w,
+      h,
+    };
+  };
+  const units = unitsOf(d, (n) => sized(n).w);
+  const roots = placeNodes(base, sized);
+  const across = acrossOf(base, text, grid, roots, reachOf(d, units));
   const xs = columnXs(across);
-  for (const n of nodes.values()) n.x = (xs[n.col] ?? 0) - n.w / 2;
-  const groups = frameGroups(across);
+  for (const n of roots.nodes.values()) n.x = (xs[n.col] ?? 0) - n.w / 2;
+  const all = placeNodes(
+    d,
+    (node) => roots.nodes.get(node.id) ?? besideRoot(node, sized(node), units, roots.nodes),
+  );
+  return framed(d, text, grid, all, across);
+}
+
+/** Frames the groups and column lanes around every node, attached ones too, and centres the picture on one line. */
+function framed(d: Diagram, text: PlaceText, grid: Grid, all: Placed, across: Across): Placement {
+  const { nodes, layers } = all;
+  const tree = groupTree(d, grid.groupProblems, layers);
+  const lanes = laneBlocks(d, nodes);
+  const groups = frameGroups({ ...across, d, tree, nodes, layers });
   const sides = laneSides(d, lanes, reachOfMembers(groups), keptClose(lanes, text));
   shift(nodes, groups, sides, centreOf(nodes, groups, sides));
   return {

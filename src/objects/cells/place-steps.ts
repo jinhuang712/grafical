@@ -9,7 +9,7 @@ import type { Diagram } from "../diagram.ts";
 import { withLabel } from "../labels.ts";
 import type { DiagramNode } from "../nodes/node.ts";
 import { stepOf } from "../nodes/node.ts";
-import { emptyLayer, nodesIn, steppedNodes, withLayers, withoutStepped } from "../places.ts";
+import { emptyLayer, nodesIn, steppedNodes, withLayers, withoutFree } from "../places.ts";
 import type { Layer } from "../regions/layer.ts";
 import { buildGrid } from "./index.ts";
 
@@ -105,13 +105,13 @@ function insert(list: DiagramNode[], { n, c, dx }: Placed, colOf: Map<string, nu
 }
 
 /**
- * The diagram with every node placed by steps in a layer, and no `nodes`; the same diagram
- * when it has none. A node that cannot be placed goes into a layer added at the bottom.
+ * The diagram with every node placed by steps in a layer; the same diagram when it has none. A node that cannot be
+ * placed goes into a layer added at the bottom. Attached nodes stay in no layer.
  */
 export function placeSteps(d: Diagram): { d: Diagram; problems: StepPlaceProblem[] } {
   const free = steppedNodes(d);
   if (free.length === 0) return { d, problems: [] };
-  const base = withoutStepped(d);
+  const base = withoutFree(d);
   const cells = cellsOf(base);
   const { placed, left } = stepAll(free, cells);
   const known = new Set([...cells.layerOf.keys(), ...left]);
@@ -130,7 +130,7 @@ export function placeSteps(d: Diagram): { d: Diagram; problems: StepPlaceProblem
   (lists[lists.length - 1] as DiagramNode[]).push(...stray);
   const rows = layers.map((layer, k) => ({ layer, nodes: lists[k] as DiagramNode[] }));
   // A layer added here has an empty label.
-  let out = withLayers(base, rows);
+  let out = withLayers(d, rows);
   for (const l of layers) if (!base.layers.includes(l)) out = withLabel(out, l.id, { text: "" });
   return { d: out, problems };
 }

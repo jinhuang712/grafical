@@ -4,7 +4,7 @@
 
 import type { Diagram } from "../objects/diagram.ts";
 import { entryId, LEGEND_SORTS, wordsOf } from "../objects/legend/legend.ts";
-import { membersIn, nodesIn, steppedNodes } from "../objects/places.ts";
+import { freeNodes, membersIn, nodesIn } from "../objects/places.ts";
 import { diffDiagrams } from "../operations/diff/index.ts";
 import type { Op } from "../operations/ops.ts";
 
@@ -114,9 +114,13 @@ export function placesOf(
       nodesIn(d, l).map((n) => n.id),
       `${l.id}:`,
     );
-  for (const n of steppedNodes(d)) {
+  for (const n of freeNodes(d)) {
     const steps = [n.up, n.down, n.left, n.right].map((x) => String(x ?? 0));
-    out.set(keyOf("node", n.id), `from:${String(n.from)}:${steps.join(",")}`);
+    const place =
+      n.attach === undefined
+        ? `from:${String(n.from)}:${steps.join(",")}`
+        : `attach:${n.attach}:${String(n.side)}`;
+    out.set(keyOf("node", n.id), place);
   }
   rank(
     "column",

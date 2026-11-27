@@ -36,6 +36,12 @@ export const place = (noun: string, made: string): Flag[] => [
   [`--after <${noun}>`, `after this ${noun}`],
 ];
 
+/** The flags that attach a node to a side of another, both given together. */
+export const ATTACH: Flag[] = [
+  ["--attach <node>", "attached to a side of this node, in no layer, and moves with it"],
+  ["--side <side>", "top-left, top, top-right, left, right, bottom-left, bottom or bottom-right"],
+];
+
 export const STEPS: Flag[] = [
   ["--from <node>", "placed by steps from this node, in no layer, and moves with it"],
   ["--down <n>", "steps down from --from, 1 to 10"],

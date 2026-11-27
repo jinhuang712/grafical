@@ -19,6 +19,8 @@ type Next = readonly string[];
 export const NEXT: Record<Code, Next | Readonly<Record<string, Next>>> = {
   "align-same-layer": ["node set", "node move"],
   "alignment-conflict": ["node set", "node move"],
+  "attach-blocked": ["node set", "node move"],
+  "attach-cycle": ["node move"],
   "bad-file": [],
   "bad-id": [],
   "bad-line": [],
@@ -202,10 +204,14 @@ function placedVariant(facts: Facts): string {
   return "column";
 }
 
-/** A node moved by steps that keeps an alignment, a column or a lane can lose that, or not move by steps. */
+/**
+ * A node moved by steps or attached that keeps an alignment, a column or a lane can lose that, or not move so; a node
+ * in no layer given a place in one goes back to a layer.
+ */
 function positionVariant(facts: Facts, field: string | undefined): string {
   if (facts.node === undefined) return "placed";
-  return field?.startsWith("from,") ? field.slice("from,".length) : "stepped";
+  const tie = /^(from|attach),(align|column|lane)$/.exec(field ?? "");
+  return tie?.[2] ?? "stepped";
 }
 
 /** Whose text a blocked or overflowing text is: a note's, or that of the object it names. */

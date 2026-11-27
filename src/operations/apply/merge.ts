@@ -10,9 +10,9 @@ import type { DiagramNode } from "../../objects/nodes/node.ts";
 import {
   type Found,
   findNode,
+  freeNodes,
   nodesIn,
   orderNodes,
-  steppedNodes,
   takeNode,
 } from "../../objects/places.ts";
 import type { Paint } from "../../theme/paint.ts";
@@ -44,7 +44,7 @@ export function mergeNodes(s: State, op: OpOf<"node.merge">, i: number): OpError
   // The new node holds none of the marks of the parts, even when it takes the id of one.
   takeMarks(d, op.id);
   touch(s, op.id, ...op.nodes);
-  stepFromMerged(s, merged, op.id);
+  anchorAtMerged(s, merged, op.id);
   dropAligns(s, merged);
   mergeEdges(s, merged, op.id);
   return [];
@@ -90,11 +90,12 @@ function mergedNode(
   return node;
 }
 
-/** A node placed by steps from a merged node steps from the new one `id`. */
-function stepFromMerged(s: State, merged: ReadonlySet<string>, id: string) {
-  for (const n of steppedNodes(s.d)) {
-    if (n.from === undefined || !merged.has(n.from)) continue;
-    n.from = id;
+/** A node placed by steps from a merged node steps from the new one `id`, and a node attached to one is attached to it. */
+function anchorAtMerged(s: State, merged: ReadonlySet<string>, id: string) {
+  for (const n of freeNodes(s.d)) {
+    if (n.from !== undefined && merged.has(n.from)) n.from = id;
+    else if (n.attach !== undefined && merged.has(n.attach)) n.attach = id;
+    else continue;
     touch(s, n.id);
   }
 }

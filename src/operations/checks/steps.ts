@@ -4,11 +4,11 @@ import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import { closest } from "../../objects/file/suggest.ts";
 import { type DiagramNode, STEP_KEYS, stepChain } from "../../objects/nodes/node.ts";
-import { everyNode, steppedNodes } from "../../objects/places.ts";
+import { everyNode, findNode, steppedNodes } from "../../objects/places.ts";
 
 /**
- * Step rules: each node in no layer steps from a node that exists, never from itself
- * through others, by at least one step, and not both ways at once.
+ * Step rules: each node placed by steps steps from a node that exists and is not attached to another, never from
+ * itself through others, by at least one step, and not both ways at once.
  */
 export function checkSteps(d: Diagram, index: number): OpError[] {
   const ids = everyNode(d).map((n) => n.id);
@@ -31,6 +31,10 @@ function fromError(
     return [
       { code: "unknown-node", index, field, found: from, facts: { near: closest(from, ids) } },
     ];
+  }
+  // An attached node lies in no cell of the grid that steps could count from.
+  if (findNode(d, from)?.node.attach !== undefined) {
+    return [{ code: "bad-reference", index, field, found: from, facts: { node: n.id } }];
   }
   const chain = stepChain(steppedNodes(d), n.id);
   if (!chain.includes(n.id)) return undefined;

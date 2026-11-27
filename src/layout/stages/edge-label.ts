@@ -1,4 +1,5 @@
 import type { Point, Rect } from "../../core/geometry.ts";
+import { addedLayer } from "../../objects/cells/place-steps.ts";
 import { edgeWidth, hasHead, strokeLook } from "../../theme/paint.ts";
 import { alignedIn, placeLine, placeLines } from "../base/lines.ts";
 import { overlaps, segmentHits } from "../base/rects.ts";
@@ -62,9 +63,12 @@ export function insideOf(c: Noded, id: string) {
   return { start: plan?.from !== undefined, end: plan?.to !== undefined };
 }
 
+/** A layer as a refusal names it: a layer the engine added is "-". */
+const layerName = (id: string | undefined) => (id === undefined || addedLayer(id) ? "-" : id);
+
 /** Gutters as a refusal names them: the layers above and below each. */
 export const gutterNames = (c: Noded, gs: number[]) =>
-  gs.map((g) => `${c.layers[g]?.id ?? "-"}/${c.layers[g + 1]?.id ?? "-"}`);
+  gs.map((g) => `${layerName(c.layers[g]?.id)}/${layerName(c.layers[g + 1]?.id)}`);
 
 /** Whether a label of edge id may lie at r: off what is solid, wholly inside or outside each box, off other labels and edges. */
 const labelClear = (w: EdgeWork, id: string) => (r: Rect) => {

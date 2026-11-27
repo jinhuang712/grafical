@@ -57,8 +57,9 @@ function columnMembers(
     const at = findNode(d, id);
     if (at?.layer === undefined && at !== undefined) errors.push(fromSteps(id, i, field, id));
     else if (at) nodes.push(at.node);
-    // A group brings the nodes of its layers; a node placed by steps follows no column.
-    else if (groups.includes(id)) nodes.push(...groupNodes(d, id).filter((n) => !n.from));
+    // A group brings the nodes of its layers; a node placed by steps or attached follows no column.
+    else if (groups.includes(id))
+      nodes.push(...groupNodes(d, id).filter((n) => n.layer !== undefined));
     else {
       errors.push({
         code: "unknown-node",

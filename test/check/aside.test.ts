@@ -6,7 +6,7 @@ import { drawing, warningsOf } from "../../src/check/drawing.ts";
 import { check } from "../../src/check/index.ts";
 import { arrangementCost, asideNodes, layout } from "../../src/layout/index.ts";
 import type { Diagram, DiagramNode, Layer } from "../../src/objects/index.ts";
-import { orderNodes, putNode, putStepped } from "../../src/objects/places.ts";
+import { orderNodes, putFree, putNode } from "../../src/objects/places.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { labels, layered } from "../fixtures/build.ts";
 
@@ -35,7 +35,7 @@ function diagram(store: DiagramNode, low: DiagramNode[] = []): Diagram {
       { id: "b-db", from: "b", to: "db", type: "call" },
     ],
   };
-  if (store.from !== undefined) putStepped(d, store);
+  if (store.from !== undefined) putFree(d, store);
   else putNode(d, store, d.layers[1] as Layer, low.length);
   return d;
 }

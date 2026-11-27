@@ -11,6 +11,7 @@ import { segmentCrossesRect, segmentsOf } from "../core/geometry.ts";
 import { record } from "../core/records.ts";
 import { asideNodes, bendsOf, crossingsOf, legendEntries } from "../layout/index.ts";
 import type { Scene, SceneEdge, SceneText } from "../layout/scene.ts";
+import { placeAttached } from "../objects/attached.ts";
 import { addedLayer, placeSteps } from "../objects/cells/place-steps.ts";
 import { builtInType } from "../objects/classes/type.ts";
 import type { Diagram, DiagramText } from "../objects/index.ts";
@@ -248,8 +249,8 @@ function guttersOf(g: Ground, comp: Composition, at: Point[]): Gutter[] {
 
 /** The drawing as discrete facts: the counts, the composition and gutters, and each node, edge, group, wall, note, text and legend entry. */
 export function drawing(facts: Diagram, scene: Scene): Drawing {
-  // Nodes placed by steps count in the layers they are drawn in (specs/decisions, "Steps from another node").
-  const d = placeSteps(facts).d;
+  // Nodes placed by steps and attached nodes count in the layers they are drawn in (specs/decisions, "Steps from another node").
+  const d = placeAttached(placeSteps(facts).d);
   const g: Ground = { d, scene, rects: rectsOf(scene), spans: spansOf(scene) };
   const { points, pairs, at } = crossingsOf(scene.edges);
   const bundles = bundlesOf(scene.edges);
@@ -333,7 +334,7 @@ function edgesPerMember(d: Diagram): { group: string; edges: string[] }[] {
 export function warningsOf(dr: Drawing, facts: Diagram): Warning[] {
   const c = dr.composition;
   // An edge to a group, a layer or a lane reaches every node it holds: those nodes are connected in the picture.
-  const d = placeSteps(facts).d;
+  const d = placeAttached(placeSteps(facts).d);
   const bars = barsOf(d);
   const reached = new Set(
     d.edges

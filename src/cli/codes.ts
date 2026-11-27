@@ -24,6 +24,9 @@ export const DESCRIPTIONS: Record<Code, string> = {
     "A node is aligned with a node in its own layer, and an alignment joins two layers.",
   "alignment-conflict":
     "A node's alignment cannot hold together with the other alignments and the order of the layers.",
+  "attach-blocked":
+    "An attached node would take the place of another node, or lie inside the frame of a group it is not in.",
+  "attach-cycle": "A node would be attached to itself, through other nodes.",
   "bad-file": "The diagram file holds something other than a diagram.",
   "bad-id": "An id holds a character that an id may not hold.",
   "bad-line": "A line of the file is not in the form grafical reads.",
@@ -48,7 +51,7 @@ export const DESCRIPTIONS: Record<Code, string> = {
   "conflicting-fields": "The operation gives two fields, and it takes one of them.",
   "conflicting-option": "The command was given two options, and it takes one of them.",
   "conflicting-position":
-    "The operation gives a node or a text more than one place, or a place in a layer to a node placed by steps.",
+    "The operation gives a node or a text more than one place, or a place in a layer to a node in no layer.",
   "copy-conflict":
     "A copied node's alignment, steps, lane or column cannot hold for the copy where it is put.",
   "crowded-label": "An edge's label has less than 8 px of room on two or more sides.",

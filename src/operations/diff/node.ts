@@ -3,7 +3,7 @@ import { RESET } from "../../objects/file/words.ts";
 import { marksByNode } from "../../objects/marks.ts";
 import type { DiagramNode } from "../../objects/nodes/node.ts";
 import { STEP_KEYS } from "../../objects/nodes/node.ts";
-import { nodesIn, steppedNodes } from "../../objects/places.ts";
+import { freeNodes, nodesIn } from "../../objects/places.ts";
 import type { Op } from "../ops.ts";
 import type { Ctx } from "./context.ts";
 import { marksOf } from "./mark.ts";
@@ -11,7 +11,7 @@ import { lcs, ownFlags, str, styleFlag } from "./shared.ts";
 
 export interface Placed {
   node: DiagramNode;
-  /** The node's layer; "" for a node placed by steps (specs/decisions, "Steps from another node"). */
+  /** The node's layer; "" for a node in no layer, attached or placed by steps (specs/decisions, "Steps from another node"). */
   layer: string;
 }
 /** Every node of a diagram by id, with the layer it sits in. */
@@ -20,17 +20,26 @@ export function nodesOf(d: Diagram): Map<string, Placed> {
     ...d.layers.flatMap((l) =>
       nodesIn(d, l).map((node) => [node.id, { node, layer: l.id }] as const),
     ),
-    ...steppedNodes(d).map((node) => [node.id, { node, layer: "" }] as const),
+    ...freeNodes(d).map((node) => [node.id, { node, layer: "" }] as const),
   ]);
 }
-/** A node's steps as a command's flags (specs/decisions, "Steps from another node"). */
-function stepFlags(n: DiagramNode): Partial<Record<(typeof STEP_KEYS)[number], string>> {
-  const out: Partial<Record<(typeof STEP_KEYS)[number], string>> = {};
+/** The node a node in no layer is placed by: the one it is attached to, or the one it steps from. */
+export const anchorOf = (n: DiagramNode): string | undefined => n.attach ?? n.from;
+/**
+ * The place of a node in no layer as a command's flags, by the node `anchor`: its side, or its steps (specs/decisions,
+ * "Steps from another node").
+ */
+function freeFlags(n: DiagramNode, anchor: string): Record<string, string> {
+  if (n.attach !== undefined) return { attach: anchor, side: n.side as string };
+  const out: Record<string, string> = { from: anchor };
   for (const k of STEP_KEYS) if (n[k] !== undefined) out[k] = String(n[k]);
   return out;
 }
-const sameSteps = (x: DiagramNode, y: DiagramNode) =>
-  x.from === y.from && STEP_KEYS.every((k) => x[k] === y[k]);
+const samePlace = (x: DiagramNode, y: DiagramNode) =>
+  x.from === y.from &&
+  STEP_KEYS.every((k) => x[k] === y[k]) &&
+  x.attach === y.attach &&
+  x.side === y.side;
 /** A new node's size step and the multiples of its width and height, as `node --set` takes them. */
 function sizeFlags(n: DiagramNode): Record<string, string> {
   const out: Record<string, string> = {};
@@ -159,7 +168,7 @@ function spread(
   for (let grew = true; grew; ) {
     grew = false;
     for (const n of steps) {
-      if (done.has(n.id) || !may(n) || !done.has(n.from ?? "")) continue;
+      if (done.has(n.id) || !may(n) || !done.has(anchorOf(n) ?? "")) continue;
       done.add(n.id);
       grew = true;
       reached(n);
@@ -167,10 +176,10 @@ function spread(
   }
 }
 
-/** The command that makes a node placed by steps from `from`, or moves one that exists there. */
+/** The command that makes a node in no layer placed by `from`, or moves one that exists there. */
 function stepped(n: DiagramNode, from: string, how: "made" | "moved"): Op {
-  if (how === "moved") return { op: "node.move", ids: [n.id], from, ...stepFlags(n) };
-  return { op: "node.set", ids: [n.id], label: n.text, from, ...stepFlags(n), ...madeFlags(n) };
+  if (how === "moved") return { op: "node.move", ids: [n.id], ...freeFlags(n, from) };
+  return { op: "node.set", ids: [n.id], label: n.text, ...freeFlags(n, from), ...madeFlags(n) };
 }
 
 /**
@@ -181,9 +190,10 @@ function stepEach(cx: Ctx, final: Set<string>, firstNode: string): Set<string> {
   const { ops, bN, aSteps, keptSteps } = cx;
   const later = new Set<string>();
   for (const n of aSteps) {
-    if (keptSteps.has(n.id) || n.from === undefined) continue;
-    const from = final.has(n.from) ? n.from : firstNode;
-    if (from === n.from) final.add(n.id);
+    const anchor = anchorOf(n);
+    if (keptSteps.has(n.id) || anchor === undefined) continue;
+    const from = final.has(anchor) ? anchor : firstNode;
+    if (from === anchor) final.add(n.id);
     else later.add(n.id);
     ops.push(stepped(n, from, bN.has(n.id) ? "moved" : "made"));
   }
@@ -201,14 +211,14 @@ export function nodesStep(cx: Ctx): void {
   const final = new Set(a.layers.flatMap((l) => nodesIn(a, l).map((n) => n.id)));
   const fixed = (n: DiagramNode) => {
     const was = bN.get(n.id)?.node;
-    return keptSteps.has(n.id) && was !== undefined && sameSteps(n, was);
+    return keptSteps.has(n.id) && was !== undefined && samePlace(n, was);
   };
   spread(aSteps, final, fixed, () => {});
   const later = firstNode === undefined ? new Set<string>() : stepEach(cx, final, firstNode);
   for (const n of aSteps) if (keptSteps.has(n.id) && !fixed(n)) later.add(n.id);
   const moveLate = (n: DiagramNode) => {
     if (later.has(n.id))
-      ops.push({ op: "node.move", ids: [n.id], from: n.from as string, ...stepFlags(n) });
+      ops.push({ op: "node.move", ids: [n.id], ...freeFlags(n, anchorOf(n) as string) });
   };
   spread(aSteps, new Set(final), () => true, moveLate);
 }

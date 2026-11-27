@@ -3,6 +3,7 @@
 
 import { DEFECT_CODES, DEFECT_OWNER, type Defect } from "../core/errors.ts";
 import type { Scene } from "../layout/scene.ts";
+import { placeAttached } from "../objects/attached.ts";
 import { placeSteps } from "../objects/cells/place-steps.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import type { Measurer } from "../text/types.ts";
@@ -41,12 +42,13 @@ export function check(
   measurer: Measurer,
   options: CheckOptions = {},
 ): Defect[] {
-  // Nodes placed by steps are checked in the layers they are drawn in (specs/decisions, "Steps from another node").
-  const diagram = placeSteps(facts).d;
+  // Nodes placed by steps and attached nodes are checked in the layers they are drawn in (specs/decisions, "Steps from
+  // another node").
+  const diagram = placeAttached(placeSteps(facts).d);
   const out: Found[] = [];
   checkOverflow(diagram, scene, out);
   checkLaneLabels(scene, out);
-  checkNodeOverlap(scene, out);
+  checkNodeOverlap(diagram, scene, out);
   checkMarkCovers(scene, out);
   checkEdgeThroughNode(scene, out);
   checkLabelCollision(scene, out);

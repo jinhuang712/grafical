@@ -5,6 +5,7 @@ import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import { type DiagramNode, STEP_KEYS, stepChain } from "../../objects/nodes/node.ts";
 import { findNode, steppedNodes } from "../../objects/places.ts";
+import type { Attaching } from "./attach.ts";
 import { unknownNode } from "./find.ts";
 import { conflicting, type Place } from "./place.ts";
 import { missingField } from "./shared.ts";
@@ -14,8 +15,8 @@ type StepKey = (typeof STEP_KEYS)[number];
 /** The steps a node takes from another, as numbers, each way at most once. */
 export type StepSet = Partial<Record<StepKey, number>>;
 
-/** Where a node goes: a layer and a place in it, or steps from another node (specs/decisions, "Steps from another node"). */
-export interface NodePlace extends Place, StepSet {
+/** Where a node goes: a layer and a place in it, a side of another node, or steps from another node (specs/decisions, "Steps from another node"). */
+export interface NodePlace extends Place, StepSet, Attaching {
   id: string;
   layer?: string | undefined;
   from?: string | undefined;
