@@ -46,6 +46,12 @@ The words `grafical` uses, one name for each thing. Each entry gives the meaning
   - Lost name: *swimlane*.
 - **Column:** a second placement fact beside layers.
   - Only its heading is drawn, when it has one.
+  - A node joins it by its name or by another node on it.
+- **Attachment:** a node that hangs on one of 8 sides of another node and takes no layer of its own.
+  - It moves with the node it hangs on.
+  - The sides are those of the screen: top-left · top · top-right · left · right · bottom-left · bottom · bottom-right.
+  - Lost names: *step*, for a node placed some cells from another · *offset*, for a node taken off its cell.
+  - In code: not built yet, and a node is placed by steps until it is.
 - **Wall:** empty space between two parts of the picture.
   - Edges cross it only where it allows.
 - **Note:** a short text attached to a node, an edge or a group.
@@ -135,7 +141,6 @@ The words `grafical` uses, one name for each thing. Each entry gives the meaning
 - **Theme:** every default value of a diagram's look with the built-in classes, as a stylesheet states them.
   - It holds the rule of which value wins, so it gives each element its final look.
 - **Library:** the built-in stylesheets, which `grafical library` lists and searches.
-- **Step:** a node is placed some steps from another node.
 - **Number:** what an edge carries as part of a process.
 
 ## How a feature is weighed

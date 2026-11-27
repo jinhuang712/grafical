@@ -119,6 +119,7 @@ Roadmap
 │   ├── ⬜ CP3.2: More shapes — the shapes diagrams use by convention
 │   │   └── ⬜ More shapes
 │   └── 🟨 CP3.3: Clean up — the code after the default look and the shapes
+│       ├── ⬜ Attachments
 │       ├── ⬜ The column grid lies with the layout
 │       ├── ⬜ Where nodes land is found once for each write
 │       ├── ⬜ A node placed by steps vanishes on a text's cell
@@ -201,7 +202,6 @@ Roadmap
 │   │   ├── ✅ A layer's whole order
 │   │   ├── ⬜ How freely an agent adjusts a picture
 │   │   ├── ⬜ A parent off the middle of its children
-│   │   ├── ⬜ Offsets
 │   │   └── ⬜ Moving a group across layers
 │   └── ⬜ CP5.5: Clean up — the code after the layout
 │       ├── ⬜ Keep and extend
@@ -923,11 +923,11 @@ Once the work of CP3: A good picture with nothing tuned is done, its code is mad
 
 **Tasks:**
 
+- ⬜ Attachments: A node hangs on one of 8 sides of another node, in place of steps from another node.
+  - It comes here ahead of the layout's own checkpoint, since the grid leaves the objects only once no fact counts its cells.
 - ⬜ The column grid lies with the layout: [I93: The column grid lies with the layout](ISSUES.md#i93-the-column-grid-lies-with-the-layout)
-  - Open: [How an agent says where a thing sits](TODO.md#p1discussion-how-an-agent-says-where-a-thing-sits).
 - ⬜ Where nodes land is found once for each write: [I65: Where nodes land is found once for each write](ISSUES.md#i65-where-nodes-land-is-found-once-for-each-write)
   - The owner moved it here from CP5.5: Clean up on 2026-11-27, to fix I62: A node placed by steps vanishes on a text's cell at its root.
-  - Open: [How an agent says where a thing sits](TODO.md#p1discussion-how-an-agent-says-where-a-thing-sits).
 - ⬜ A node placed by steps vanishes on a text's cell: [I62: A node placed by steps vanishes on a text's cell](ISSUES.md#i62-a-node-placed-by-steps-vanishes-on-a-texts-cell)
 - ⬜ A node placed by steps drawn off the cell its steps name: [I89: A node placed by steps drawn off the cell its steps name](ISSUES.md#i89-a-node-placed-by-steps-drawn-off-the-cell-its-steps-name)
 - ⬜ The tests of the command line start it for each command: [I92: The tests of the command line start it for each command](ISSUES.md#i92-the-tests-of-the-command-line-start-it-for-each-command)
@@ -987,6 +987,7 @@ Once the work of CP3: A good picture with nothing tuned is done, its code is mad
 - [I62: A node placed by steps vanishes on a text's cell](ISSUES.md#i62-a-node-placed-by-steps-vanishes-on-a-texts-cell)
 - [I65: Where nodes land is found once for each write](ISSUES.md#i65-where-nodes-land-is-found-once-for-each-write)
 - [I93: The column grid lies with the layout](ISSUES.md#i93-the-column-grid-lies-with-the-layout)
+- [F2.5: Attachments](../features/F2-layout.md#f25-attachments)
 - [I89: A node placed by steps drawn off the cell its steps name](ISSUES.md#i89-a-node-placed-by-steps-drawn-off-the-cell-its-steps-name)
 - The main tests check one behaviour each, done on 2026-11-27.
 - [I92: The tests of the command line start it for each command](ISSUES.md#i92-the-tests-of-the-command-line-start-it-for-each-command)
@@ -1256,8 +1257,6 @@ The agent fixes a picture by placing nodes, so a move costs one command and show
   - Next: the owner names the next dimension when a real picture shows a gap.
   - Related: decision 136 "A picture's floor and ceiling come before its cost".
 - ⬜ A parent off the middle of its children: [I20: A parent off the middle of its children](ISSUES.md#i20-a-parent-off-the-middle-of-its-children)
-- ⬜ Offsets: A node sits a fraction of a cell off the grid, as a placement relative to its cell.
-  - Offsets down wait for the router of CP10.8: Off the grid.
 - ⬜ Moving a group across layers: A group goes up or down some layers in one command.
   - Next: the owner designs how the command reads.
 
@@ -1265,8 +1264,6 @@ The agent fixes a picture by placing nodes, so a move costs one command and show
 
 - [F3.7: Moving](../features/F3-editing.md#f37-moving)
 - [F3.5: Merging](../features/F3-editing.md#f35-merging)
-- [F2.5: Steps from another node](../features/F2-layout.md#f25-steps-from-another-node)
-- [F2.5.1: Offsets](../features/F2-layout.md#f251-offsets)
 - [F3.7.1: Moving a group across layers](../features/F3-editing.md#f371-moving-a-group-across-layers)
 - [I20: A parent off the middle of its children](ISSUES.md#i20-a-parent-off-the-middle-of-its-children)
 
@@ -1917,7 +1914,7 @@ Lanes that run both ways and groups nested five deep, once a real picture needs 
 
 **Status:** ⬜
 
-A router that works outside the layers and the gutters, which offsets down, lanes both ways and copied pictures ask for.
+A router that works outside the layers and the gutters, which lanes both ways and copied pictures ask for.
 
 **Tasks:**
 

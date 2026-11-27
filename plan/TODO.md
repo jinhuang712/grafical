@@ -29,7 +29,7 @@
     - Proposed: a part of the picture that the agent names and the engine sizes, which holds nodes or keeps them apart.
   - Where the three things of `src/core/` lie, since the folder is named by who may read it: the problems · the records · points and boxes.
     - Operations and objects read the problems and no geometry, and only the command line and one file of the checker read the records.
-  - Where the column grid's solver lies went to [How an agent says where a thing sits](#p1discussion-how-an-agent-says-where-a-thing-sits) on 2026-11-27.
+  - Where the column grid's solver lies is settled: with the layout, as decision 152 "An agent states relations, and the engine turns them into cells of its grid" records.
   - Whether an operation's name and words lie with the operations, since each sort's file in `src/objects/` declares them today.
   - How far setting and comparing an attribute come from its declaration, since decision 139 found a table of what a command does no shorter than the code.
     - Proposed: the regular part only, and what one attribute does alone stays in its entry.
@@ -40,53 +40,6 @@
 - status: OPEN
 - found: the owner's talk on the code's structure, 2026-11-20.
 - blocks: I3: One declaration for each attribute · I83: Each sort is turned into geometry in one place · I84: A type of diagram has fixed places.
-
-### [P1][DISCUSSION] How an agent says where a thing sits
-
-- description: A node's place across is a cell of one column grid that the engine works out from the orders, and the agent's steps are counted in its cells though nothing names them.
-  - Settled on 2026-11-27: the agent states relations and never sees the grid, and the engine turns them into cells of its grid, as decision 152 "An agent states relations, and the engine turns them into cells of its grid" records.
-  - Settled on 2026-11-27: every way to say where a thing sits is designed again as one whole from what the agent needs, and the documents it contradicts change together at the end.
-  - Settled on 2026-11-27: the agent needs to say 8 things of where a thing sits.
-    - Rank: X comes after Y in the flow, such as callers above the entry.
-    - Order: A comes before B among its peers.
-    - Line: B stands right under A, or these nodes share a phase.
-    - Belonging: these nodes are one system, or one team owns them.
-    - Attachment: X belongs to A and sits next to it, such as a cache beside its service.
-    - Room: X has more room around it, or two things stand farther apart.
-    - Parting: two halves stay apart, and edges cross only where allowed.
-    - Balance: a parent sits in the middle of its children.
-  - Settled on 2026-11-27: each of the 8 has one relation held exactly, an attachment hangs a node on one of 8 sides of the screen, and a column is named by itself or by a node on it, as decision 153 "Where a thing sits is said by seven relations, each held exactly" records.
-  - Open next: the owner confirms the class of the feature of attachments, and then one pass changes the documents decision 153 names.
-  - A step is one cell of the column grid, as decision 031 "Steps from another node" says.
-  - A text of a cell in another layer can change the grid's columns, so the same step names another cell.
-    - I89: A node placed by steps drawn off the cell its steps name is one such case.
-  - The grid's columns come from joins scored by hand, such as 10 for an edge that spans one layer.
-  - One set of columns holds in every layer, so a wide node widens its column in every layer.
-    - The bad example of point 9 of O2: A picture reads at a glance is 1208 px wide around empty cells.
-    - Decision 027 "Columns beside layers" took one lane process from 944 px to 1448 px.
-    - The owner called a picture on the grid rigid on 2026-11-07, as decision 093 "A node may sit off its cell by a fraction" records.
-  - A text of a cell and a stand-in node take a cell as made-up nodes.
-    - I62: A node placed by steps vanishes on a text's cell came from a seam of it.
-    - I83: Each sort is turned into geometry in one place is to end it.
-  - The layout builds a grid of its own in 2 cases, as I65: Where nodes land is found once for each write records.
-  - A node placed by steps stands in a layer only through the grid, which holds the grid among the objects.
-    - Decision 152 sends the grid back to the layout once no fact needs it.
-  - Decision 093 plans offsets measured against the same grid.
-  - Finding the x of each node from fixed layers and orders is the last phase of layered layout, where ELK's default is the method of Brandes and Köpf.
-    - Decision 002 "Facts over coordinates" ruled out ELK layered and dagre since they reorder nodes, which is their ordering phase and not the one that finds x.
-  - Steps of the talk, from first principles as AGENTS.md asks: what placement is for · whose words a place is in · the words of a relative place · what a good grid of the engine would be · what known methods give it.
-    - The first two were talked through on 2026-11-27.
-    - What moving to a better grid costs the code, the fixtures or the pictures is reported and decides nothing.
-- created: 2026-11-27
-- status: OPEN
-- found: landing the fix of I62: A node placed by steps vanishes on a text's cell, 2026-11-27.
-- blocks: I93: The column grid lies with the layout · I65: Where nodes land is found once for each write · I62: A node placed by steps vanishes on a text's cell · I89: A node placed by steps drawn off the cell its steps name · I83: Each sort is turned into geometry in one place · the task Offsets of CP5.4: Rearranging in one command.
-- related:
-  - [027. Columns beside layers](../specs/decisions/027-columns-beside-layers.md)
-  - [031. Steps from another node](../specs/decisions/031-steps-from-another-node.md)
-  - [093. A node may sit off its cell by a fraction](../specs/decisions/093-a-node-may-sit-off-its-cell-by-a-fraction.md)
-  - [The placement spec's column grid](../specs/placement.md#the-column-grid)
-  - [ELK Layered](https://eclipse.dev/elk/reference/algorithms/org-eclipse-elk-layered.html)
 
 ### [P1][DISCUSSION] Where the documents differ from the guides of the `what-we-build` skill
 
@@ -111,6 +64,17 @@
 - status: OPEN
 - found: checking `show <id>` in the file's words, 2026-11-26.
 - related: [069. One name for each thing, and a name says what it is](../specs/decisions/069-one-name-for-each-thing-and-a-name-says-what-it-is.md)
+
+### [P2][DISCUSSION] Whether `node-aside` sounds on an attachment
+
+- description: `node-aside` names a node wholly beside every node it connects to, and an attachment of F2.5: Attachments sits beside the node it hangs on by its nature.
+  - A cache that hangs on the right of its service and connects only to it would bring the warning on a picture that is right.
+  - DESIGNS 6 keeps a warning only where an agent would act on it.
+- created: 2026-11-27
+- status: HALT
+- found: writing the attachments of decision 153 "Where a thing sits is said by seven relations, each held exactly" into the documents, 2026-11-27.
+- next: take it up when the task Attachments of CP3.3: Clean up starts.
+- related: [F5.3.9: Nodes aside](../features/F5-checking.md#f539-nodes-aside)
 
 ### [P2][DISCUSSION] Why a test of the viewer fails at times
 
@@ -251,7 +215,7 @@
   - Doors for people outside: a gallery in the README · a preview on npm · a public site · templates for issues · SECURITY.md · a code of conduct.
   - A picture of a change, moved ahead of CP10.9: Magical.
   - Small labels on cards: the owner missed them on 2026-11-12, and FEATURES rules out ports and tags under *Not planned*.
-  - Three kinds of fraction: a label's place takes any value from 0 to 1, and `--bend-at` and offsets take three.
+  - Two kinds of fraction: a label's place takes any value from 0 to 1, and `--bend-at` takes three.
   - Whether the documents of `bench/` are checked for the tool's name too.
   - A finished picture and a comparison with Mermaid and `d2` in the README.
 - created: 2026-11-13

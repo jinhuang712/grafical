@@ -449,13 +449,12 @@ Issues
 ## I58: The space the router works in
 
 - type: chore
-- why: The router sees nodes only in layers and runs only on a gutter's tracks, and offsets down · lanes both ways · copied pictures ask for more.
+- why: The router sees nodes only in layers and runs only on a gutter's tracks, and lanes both ways · copied pictures ask for more.
   - A router over the open space would reach them and would have to win back stability and speed.
   - A search trial on 2026-11-07 cut crossings, and its pictures read worse.
   - A spike of decision 093 "A node may sit off its cell by a fraction" on 2026-11-07 drew offsets across with no defect.
   - In that spike offsets down ran edges through nodes.
   - Related: decision 005 "Our own gap router".
-- touches: [F2.5.1: Offsets](../features/F2-layout.md#f251-offsets)
 
 ## I59: Layer labels the help's example never draws
 
@@ -501,7 +500,7 @@ Issues
 - found: looking into how the model asks the layout, 2026-11-13
 - branch: `wt-one-landing`, not landed for what I65: Where nodes land is found once for each write records
 - touches:
-  - [F2.5: Steps from another node](../features/F2-layout.md#f25-steps-from-another-node)
+  - [F2.5: Attachments](../features/F2-layout.md#f25-attachments)
   - [F1.4: Texts](../features/F1-elements.md#f14-texts)
   - [3. The engine never chooses for the agent](../DESIGNS.md#3-the-engine-never-chooses-for-the-agent)
 
@@ -525,7 +524,7 @@ Issues
   - A text of a cell and a stand-in node take a cell as made-up nodes, as I83: Each sort is turned into geometry in one place records.
 - found: looking into how the model asks the layout, 2026-11-13
 - branch: `wt-one-landing` with four commits on `380b53b9`, not landed
-- next: [How an agent says where a thing sits](TODO.md#p1discussion-how-an-agent-says-where-a-thing-sits), a discussion in TODO
+- next: I93: The column grid lies with the layout
 
 ## I68: Every smell `broom` finds is cleared
 
@@ -718,7 +717,7 @@ Issues
   - The engine draws a place the agent did not state.
 - found: comparing the grid the steps are checked on with the grid the picture is drawn from, 2026-11-27
 - touches:
-  - [F2.5: Steps from another node](../features/F2-layout.md#f25-steps-from-another-node)
+  - [F2.5: Attachments](../features/F2-layout.md#f25-attachments)
   - [2. Places are facts, never coordinates](../DESIGNS.md#2-places-are-facts-never-coordinates)
   - [6. Every write is checked, and each defect has an owner](../DESIGNS.md#6-every-write-is-checked-and-each-defect-has-an-owner)
 - next: the work of I65: Where nodes land is found once for each write, which checks the steps on the grid the picture is drawn from
@@ -741,4 +740,4 @@ Issues
   - The checks of alignments, groups and steps read it from the objects.
   - Decision 148 "Objects say what a diagram is, the layout says where things go, and each thing has one home" lists cells among the families of objects.
 - found: the owner's talk on the column grid, 2026-11-27
-- next: [How an agent says where a thing sits](TODO.md#p1discussion-how-an-agent-says-where-a-thing-sits), a discussion in TODO that settles the words of a relative place
+- next: the feature [F2.5: Attachments](../features/F2-layout.md#f25-attachments), which takes the place of steps

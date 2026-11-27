@@ -131,6 +131,13 @@ Each `--set` below lists its flags, and those a new object needs are marked as r
 | `--layer <layer>` with `--first` · `--last` · `--before <node>` · `--after <node>` | the place of a new node in a layer | — |
 | `--from <node>` with `--down` · `--up` · `--left` · `--right <n>` | the place of a new node by steps from another, from 1 to 10 | — |
 
+**Status of its planned flags:**
+
+- ⬜ `--column` takes a column or a node, and a node named there gives its own column.
+- ⬜ `--hang <node>` with `--side <side>` hangs the node on a side of another node, in the screen's directions: `top-left` · `top` · `top-right` · `left` · `right` · `bottom-left` · `bottom` · `bottom-right`.
+  - It takes no layer and no order, and a side where it would overlap anything is refused.
+- ⬜ `--align` goes for `--column`, and `--from` with its steps goes for `--hang`.
+
 **Called by:** both
 
 **Prints:** the answer on stdout: `WRITTEN` · `UNCHANGED` · `TRIED` · `REFUSED`, then its sections.

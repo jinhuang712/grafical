@@ -8,8 +8,7 @@ F2: Layout
 ├── F2.4: Columns — a second placement fact beside layers
 │   ├── F2.4.1: Column headings — a label above a column
 │   └── F2.4.2: Column dividers — a dashed line between neighbouring columns
-├── F2.5: Steps from another node — a node some cells from another
-│   └── F2.5.1: Offsets — a node a fraction of a cell off the grid
+├── F2.5: Attachments — a node hangs on a side of another
 ├── F2.6: Spacing — margins and gaps set on an object or in its styles
 ├── F2.7: How edges are drawn — grafical routes every edge
 │   ├── F2.7.1: Edge sides — the side an edge leaves or enters by
@@ -116,7 +115,7 @@ A second placement fact beside layers. A column is a guide, and only its heading
 - Every node of a column sits left of every node of the next column in all layers.
   - At least a layer's gap lies between them.
   - Columns go left to right in the order they were made, unless the agent places one elsewhere.
-- `node --set --column` puts a node in a column.
+- `node --set --column` puts a node in a column, named by the column or by a node on it.
   - A node in no column keeps its place beside the node left of it.
 - An order that another fact contradicts is refused as `column-order`, naming two nodes whose order cannot hold.
 - A diagram has columns or lanes that run as columns, not both (`column-lanes`).
@@ -126,6 +125,7 @@ A second placement fact beside layers. A column is a guide, and only its heading
 - **How it works:** [Placement: columns](../specs/placement.md#columns)
 - **Why:**
   - [027. Columns beside layers](../specs/decisions/027-columns-beside-layers.md)
+  - [153. Where a thing sits is said by seven relations, each held exactly](../specs/decisions/153-where-a-thing-sits-is-said-by-seven-relations-each-held-exactly.md)
 
 **Stories:**
 
@@ -156,45 +156,30 @@ A dashed line between two neighbouring columns, so that a reader sees where one 
 
 - It runs between the columns from the first layer to the last.
 
-## F2.5: Steps from another node
+## F2.5: Attachments
 
-A node in no layer, placed some cells of the grid from another node.
+A node that hangs on one side of another node and takes no layer of its own. Today a node is placed by steps from another node instead, and steps go when attachments come.
 
 - **Commands:** [`node`](../CLI.md#node)
 
-- Each step is a whole number from 1 to 10, and at least one is given.
-  - A step is one cell of the grid: a layer down or up, a column left or right.
-- The node moves with the node it steps from, which may itself be placed by steps.
-- Past the first or last layer, the node lands in a layer `grafical` adds.
-  - `show --drawn` names that layer `-`.
-  - The nodes of a layer it lands in stand aside.
-- A cell another fact keeps is refused as `step-blocked`, a node that steps from itself as `step-cycle`.
-  - Steps combined with any other place are refused as `conflicting-position`: a layer · a position · an alignment · a column · a lane.
-- Moving the node into a layer takes it off its steps.
-  - A move that gives steps alone keeps the node it steps from, and one that gives that node alone keeps the steps.
-- A node wholly beside every node it connects to is a warning, `node-aside`.
-  - The warning names those nodes.
+- A node hangs on one of 8 sides of another: top-left · top · top-right · left · right · bottom-left · bottom · bottom-right.
+  - The sides are those of the screen, whatever way the diagram flows.
+- It moves with the node it hangs on, which may itself hang on another node.
+  - Nodes that hang on one another in a ring are refused.
+- How far it hangs is the room its margins and the diagram's gaps give, and no other fact moves it.
+- It takes no place in the order of a layer.
+- A side where it would overlap anything refuses the write and names what it would overlap, and nothing moves for it.
+  - So does a side inside the frame of a group it does not belong to.
+- A node that hangs on another and also names a layer or a column is refused, since a node has one place.
 
 - **Design:** [2. Places are facts, never coordinates](../DESIGNS.md#2-places-are-facts-never-coordinates)
-- **How it works:** [Placement: steps from another node](../specs/placement.md#steps-from-another-node)
 - **Why:**
-  - [031. Steps from another node](../specs/decisions/031-steps-from-another-node.md)
-  - [032. Who chose is punished](../specs/decisions/032-who-chose-is-punished.md)
+  - [152. An agent states relations, and the engine turns them into cells of its grid](../specs/decisions/152-an-agent-states-relations-and-the-engine-turns-them-into-cells-of-its-grid.md)
+  - [153. Where a thing sits is said by seven relations, each held exactly](../specs/decisions/153-where-a-thing-sits-is-said-by-seven-relations-each-held-exactly.md)
 
 **Stories:**
 
-- An agent places a node some steps from another, to draw a staircase or a side path.
-
-### F2.5.1: Offsets
-
-A node snaps to its cell, unless an agent takes it off with a fraction of a cell. Across, down or both make a diagonal.
-
-- The fraction is 0.25, 0.5 or 0.75.
-- The offset is measured from the grid and never from a node.
-- An offset that overlaps anything refuses the write.
-- No other node moves for it.
-
-- **Why:** [093. A node may sit off its cell by a fraction](../specs/decisions/093-a-node-may-sit-off-its-cell-by-a-fraction.md)
+- An agent hangs a cache on the right of its service, to show what belongs to one node without giving it a layer.
 
 ## F2.6: Spacing
 

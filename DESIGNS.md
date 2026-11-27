@@ -37,7 +37,7 @@ Every change is a named operation, such as `node --set`, applied to a diagram fi
 
 ## 2. Places are facts, never coordinates
 
-A node's place is its layer, its order in the layer, its group, its column, an alignment, a number of steps from another node, or a fraction of a cell off its cell. Coordinates are the work models get wrong, and they go stale when anything around them moves. A place is a fact when it is stated against something the diagram names, so it holds when that thing moves or grows: a label's fraction along its region's side is a fact, and a position on the canvas is not. How far apart things sit comes from margins and gaps in pixels on the 4 px grid, set on an object or in the styles it marks, and never as a position. A node's size is a step or a multiple of it. Cost: an agent moves one node only by a stated fraction of the grid, and every new need for placement becomes a new fact.
+A node's place is its layer, its order in the layer, its group, its lane, its column, or the side of another node it hangs on. Coordinates are the work models get wrong, and they go stale when anything around them moves. A place is a fact when it is stated against something the diagram names, so it holds when that thing moves or grows: a label's fraction along its region's side is a fact, and a position on the canvas is not. How far apart things sit comes from margins and gaps in pixels on the 4 px grid, set on an object or in the styles it marks, and never as a position. A node's size is a step or a multiple of it. Cost: an agent moves one node only by a relation to something the diagram names, and every new need for placement becomes a new fact.
 
 **Ask:** Does this ask the agent for a position on the canvas, a node's size in pixels or a bend point?
 
@@ -46,10 +46,10 @@ A node's place is its layer, its order in the layer, its group, its column, an a
   - [002. Facts over coordinates](specs/decisions/002-facts-over-coordinates.md)
   - [003. Layers unseen, groups as systems](specs/decisions/003-layers-unseen-groups-as-systems.md)
   - [027. Columns beside layers](specs/decisions/027-columns-beside-layers.md)
-  - [031. Steps from another node](specs/decisions/031-steps-from-another-node.md)
   - [106. Styles set spacing as CSS does, and a later style wins](specs/decisions/106-styles-set-spacing-as-css-does-and-a-later-style-wins.md)
   - [080. A node's width and height take a multiple of its size](specs/decisions/080-a-node-s-width-and-height-take-a-multiple-of-its-size.md)
-  - [093. A node may sit off its cell by a fraction](specs/decisions/093-a-node-may-sit-off-its-cell-by-a-fraction.md)
+  - [152. An agent states relations, and the engine turns them into cells of its grid](specs/decisions/152-an-agent-states-relations-and-the-engine-turns-them-into-cells-of-its-grid.md)
+  - [153. Where a thing sits is said by seven relations, each held exactly](specs/decisions/153-where-a-thing-sits-is-said-by-seven-relations-each-held-exactly.md)
   - [084. A region's label sits at a fraction of a side](specs/decisions/084-a-region-s-label-sits-at-a-fraction-of-a-side.md)
 - **How it works:** [Placement](specs/placement.md)
 

@@ -23,7 +23,7 @@ The places of a diagram grew one at a time over a month, around a grid the engin
 - Nothing overlaps.
   - A relation that would make two things overlap refuses the write and names both, and nothing that nobody named moves to make room.
   - A node that would fall inside the frame of a group it does not belong to overlaps that group.
-- A text takes its place by the same relations as a node.
+- A text of a cell takes its place by the relations of a node in a layer and hangs on no node, since words about one node are its note.
 
 ## Not chosen
 
