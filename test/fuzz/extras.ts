@@ -6,9 +6,9 @@ import type { Diagram } from "../../src/objects/diagram.ts";
 import { type Edge, STEP_NUMBER_MAX } from "../../src/objects/edges/edge.ts";
 import { setLabel } from "../../src/objects/labels.ts";
 import { markAt } from "../../src/objects/marks.ts";
-import type { AttachSide, DiagramNode } from "../../src/objects/nodes/node.ts";
+import { ATTACH_SIDES, type AttachSide, type DiagramNode } from "../../src/objects/nodes/node.ts";
 import { orderByColumns } from "../../src/objects/order.ts";
-import { attachedNodes, nodesIn, putAttached, takeNode } from "../../src/objects/places.ts";
+import { attachedNodes, nodesIn, putAttached } from "../../src/objects/places.ts";
 import { laneRun } from "../../src/objects/runs.ts";
 import { checkEnds } from "../../src/operations/checks/ends.ts";
 import type { Op } from "../../src/operations/ops.ts";
@@ -129,52 +129,37 @@ export function addStepNumbers(d: Diagram, r: () => number): void {
   }
 }
 
-/** The side a draw of a way across and a way down gives, each -1, 0 or 1: the screen's, as a node is attached. */
-const SIDE_OF: Record<string, AttachSide> = {
-  "-1,-1": "top-left",
-  "0,-1": "top",
-  "1,-1": "top-right",
-  "-1,0": "left",
-  "1,0": "right",
-  "-1,1": "bottom-left",
-  "0,1": "bottom",
-  "1,1": "bottom-right",
-};
-
 /**
  * One to three attached nodes (specs/decisions, "Where a thing sits is said by eight relations, each held exactly"),
- * drawn last, in three seeds of ten: each a node taken out of its layer and attached to a side of another node, over
- * every side, now and then to an attached node itself, in its anchor's group as an agent would put it. A node that a
- * check refuses, such as one on a side another takes, or that the picture puts where another thing is, as a write
- * refuses it, goes back to its layer, as an agent would drop the operation.
+ * drawn last, in three seeds of ten: each a new node no edge ends at, a part attached to a free side of a node in a
+ * layer, in that node's group as the engine writes it. A part that a check refuses, or that the picture puts where
+ * another thing is, as a write refuses it, is dropped, as an agent would drop the operation.
  */
 export function addAttachments(d: Diagram, r: () => number, m: Measurer): void {
   const { int } = draws(r);
   if (r() < 0.7) return;
   const tries = int(1, 3);
   for (let t = 0; t < tries; t++) {
-    const allNodes = d.layers.flatMap((l) => nodesIn(d, l));
-    const free = allNodes.filter(
-      (x) => x.align === undefined && x.column === undefined && x.lane === undefined,
-    );
-    if (free.length < 2) return;
-    const node = free[int(0, free.length - 1)] as DiagramNode;
-    const anchors = [...allNodes, ...attachedNodes(d)].filter((x) => x.id !== node.id);
+    const anchors = d.layers.flatMap((l) => nodesIn(d, l));
+    if (anchors.length === 0) return;
     const anchor = anchors[int(0, anchors.length - 1)] as DiagramNode;
-    let across = int(-2, 2);
-    const down = int(-2, 2);
-    if (across === 0 && down === 0) across = 1;
-    const side = SIDE_OF[`${Math.sign(across)},${Math.sign(down)}`] as AttachSide;
+    const held = attachedNodes(d)
+      .filter((x) => x.attach === anchor.id)
+      .map((x) => x.side);
+    const sides = ATTACH_SIDES.filter((x) => !held.includes(x));
+    if (sides.length === 0) continue;
+    const part: DiagramNode = {
+      id: `part${t}`,
+      text: `Part ${t}`,
+      type: "store",
+      attach: anchor.id,
+      side: sides[int(0, sides.length - 1)] as AttachSide,
+    };
+    if (anchor.group !== undefined) part.group = anchor.group;
     const trial: Diagram = structuredClone(d);
-    takeNode(trial, node.id);
-    const moved: DiagramNode = { ...structuredClone(node), attach: anchor.id, side };
-    if (anchor.group === undefined) delete moved.group;
-    else moved.group = anchor.group;
-    putAttached(trial, moved);
+    putAttached(trial, part);
     const refused =
       checkIntegrity(trial, LOADED).length > 0 ||
-      validateGroups(trial).length > 0 ||
-      validateAlignments(trial).length > 0 ||
       check(trial, layout(trial, m), m).some((x) => x.code === "attach-blocked");
     if (refused) continue;
     keepPlaces(d, trial);
