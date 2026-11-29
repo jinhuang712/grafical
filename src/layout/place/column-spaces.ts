@@ -16,10 +16,8 @@ import type { Reach } from "./attach.ts";
 
 /** The room placement keeps between neighbours across: the column gap, and the margins of nodes and regions. */
 export interface Spaces {
-  /** The least distance between the centres of two neighbouring columns' nodes. */
+  /** The least distance between the centres of two neighbours in a layer, or of two neighbouring columns' nodes. */
   between: (a: PNode, b: PNode) => number;
-  /** The margins of two nodes side by side that face each other: their columns', and their columns' and lanes' where these differ. */
-  facing: (a: PNode, b: PNode) => number;
   /** The margins of the columns and lanes two nodes lie in that face each other, where these differ. */
   apart: (a: PNode, b: PNode) => number;
   /** A group's margins. */
@@ -29,7 +27,7 @@ export interface Spaces {
 /**
  * The margins of each grid column. A node's margin widens its whole column in every layer (specs/decisions, "Styles
  * set spacing as CSS does, and a later style wins"): each column keeps the largest left and right margin of the nodes
- * in it, a root's being those past what is attached to it. A layer's left and right margins are room outside its
+ * in it, a node's being those past what is attached to it. A layer's left and right margins are room outside its
  * content (specs/decisions, "Every attribute of a style may be set on the object itself"): its first node's column
  * takes the left one and its last node's the right one, as a node's own margin does; the layout keeps them from the
  * canvas side too.
@@ -84,12 +82,11 @@ export function spacesOf(
     }
     return room;
   };
-  const facing = (a: PNode, b: PNode) => right(a.col) + apart(a, b) + left(b.col);
-  const between = (a: PNode, b: PNode) => reach(a).right + columnGap + facing(a, b) + reach(b).left;
+  const between = (a: PNode, b: PNode) =>
+    reach(a).right + right(a.col) + columnGap + apart(a, b) + left(b.col) + reach(b).left;
   const groupById = new Map((d.groups ?? []).map((g) => [g.id, g]));
   return {
     between,
-    facing,
     apart,
     group: (g) => marginOf(d, groupById.get(g)),
   };

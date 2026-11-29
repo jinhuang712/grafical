@@ -1,8 +1,8 @@
 // Nodes attached to a side of another node (specs/decisions, "Where a thing sits is said by eight relations, each held
-// exactly"), put in rows for layout. A node attached left or right lies in its anchor's row. One attached above, below
-// or at a corner lies in a row the engine adds directly above or below its anchor's row, which holds only attached
-// nodes. Each moves with its root, the node in a layer its anchors lead back to, and lies in its root's lane and
-// column. How far across each sits is the layout's, from the sizes (src/layout/place/attach.ts).
+// exactly"), put in rows for layout. Its anchor is a node in a layer, since no chain of attachments is. A node attached
+// left or right lies in its anchor's row. One attached above, below or at a corner lies in a row the engine adds
+// directly above or below its anchor's row, which holds only attached nodes. Each moves with its anchor and lies in its
+// anchor's lane and column. How far across each sits is the layout's, from the sizes (src/layout/place/attach.ts).
 
 import type { Diagram } from "./diagram.ts";
 import type { AttachSide, DiagramNode } from "./nodes/node.ts";
@@ -24,35 +24,23 @@ const WAYS: Record<AttachSide, { across: number; down: number }> = {
 /** Where a side leads from a node, across and down. */
 export const sideWay = (side: AttachSide): { across: number; down: number } => WAYS[side];
 
-/** Where an attached node lies from its root: the root's id, the rows down from the root's row, and the way across of each attachment from the root out. */
+/** Where an attached node lies from its anchor: the anchor's id, and the way down and across of its side. */
 export interface Seat {
-  root: string;
+  anchor: string;
   down: number;
-  ways: number[];
+  across: number;
 }
 
-/**
- * Every attached node whose anchors lead back to a node in a layer, with its seat, each after the node it is attached
- * to. A node whose anchors lead round a ring or to no node has none.
- */
+/** Every attached node whose anchor is a node in a layer, with its seat. One attached to anything else has none. */
 export function attachedSeats(d: Diagram): Map<string, Seat> {
   const all = everyNode(d);
-  const roots = new Set(
+  const anchors = new Set(
     all.filter((n) => n.layer !== undefined && n.attach === undefined).map((n) => n.id),
   );
   const seats = new Map<string, Seat>();
-  const seatOf = (id: string): Seat | undefined =>
-    roots.has(id) ? { root: id, down: 0, ways: [] } : seats.get(id);
-  const waiting = all.filter((n) => n.attach !== undefined);
-  for (let grew = true; grew; ) {
-    grew = false;
-    for (const n of waiting) {
-      const at = seats.has(n.id) ? undefined : seatOf(n.attach as string);
-      if (at === undefined) continue;
-      const way = sideWay(n.side as AttachSide);
-      seats.set(n.id, { root: at.root, down: at.down + way.down, ways: [...at.ways, way.across] });
-      grew = true;
-    }
+  for (const n of all) {
+    if (n.attach === undefined || !anchors.has(n.attach)) continue;
+    seats.set(n.id, { anchor: n.attach, ...sideWay(n.side as AttachSide) });
   }
   return seats;
 }
@@ -66,32 +54,23 @@ function rowLayer(layer: Layer, down: number): Layer {
   return layer.lane === undefined ? { id } : { id, lane: layer.lane };
 }
 
-/** Orders two seats across, by the way of each attachment from the root out, a way missing counting as on the line. */
-function acrossOrder(a: Seat, b: Seat): number {
-  for (let k = 0; k < Math.max(a.ways.length, b.ways.length); k++) {
-    const diff = (a.ways[k] ?? 0) - (b.ways[k] ?? 0);
-    if (diff !== 0) return diff;
-  }
-  return 0;
-}
-
-/** An attached node as it lies in its row: in its root's lane and column. */
-function inRootPlace(n: DiagramNode, root: DiagramNode): DiagramNode {
+/** An attached node as it lies in its row: in its anchor's lane and column. */
+function inAnchorPlace(n: DiagramNode, anchor: DiagramNode): DiagramNode {
   const out = { ...n };
-  if (root.lane !== undefined) out.lane = root.lane;
-  if (root.column !== undefined) out.column = root.column;
+  if (anchor.lane !== undefined) out.lane = anchor.lane;
+  if (anchor.column !== undefined) out.column = anchor.column;
   return out;
 }
 
-/** What a root and the nodes attached to it put in one row, left to right: in its own row, the root among them. */
-function runOf(root: DiagramNode, down: number, mine: [DiagramNode, Seat][]): DiagramNode[] {
+/** What an anchor and the nodes attached to it put in one row, left to right: in its own row, the anchor among them. */
+function runOf(anchor: DiagramNode, down: number, mine: [DiagramNode, Seat][]): DiagramNode[] {
   const here = mine
-    .filter(([, s]) => s.root === root.id && s.down === down)
-    .sort(([x, a], [y, b]) => acrossOrder(a, b) || (x.id < y.id ? -1 : 1));
-  const placed = here.map(([n]) => inRootPlace(n, root));
+    .filter(([, s]) => s.anchor === anchor.id && s.down === down)
+    .sort(([x, a], [y, b]) => a.across - b.across || (x.id < y.id ? -1 : 1));
+  const placed = here.map(([n]) => inAnchorPlace(n, anchor));
   if (down !== 0) return placed;
-  const left = here.filter(([, s]) => acrossOrder(s, { root: root.id, down, ways: [] }) < 0);
-  return [...placed.slice(0, left.length), root, ...placed.slice(left.length)];
+  const left = here.filter(([, s]) => s.across < 0);
+  return [...placed.slice(0, left.length), anchor, ...placed.slice(left.length)];
 }
 
 /** The rows of one layer: the rows added above it, top first, the layer itself, and the rows added below it. */
@@ -100,20 +79,20 @@ function rowsOf(
   layer: Layer,
   mine: [DiagramNode, Seat][],
 ): { rows: Row[]; runs: Map<string, DiagramNode[]> } {
-  const roots = nodesIn(d, layer);
+  const anchors = nodesIn(d, layer);
   const downs = [...new Set(mine.map(([, s]) => s.down))].filter((x) => x !== 0);
-  const runs = new Map(roots.map((r) => [r.id, runOf(r, 0, mine)]));
+  const runs = new Map(anchors.map((r) => [r.id, runOf(r, 0, mine)]));
   const row = (down: number): Row =>
     down === 0
-      ? { layer, nodes: roots.flatMap((r) => runs.get(r.id) ?? []) }
-      : { layer: rowLayer(layer, down), nodes: roots.flatMap((r) => runOf(r, down, mine)) };
+      ? { layer, nodes: anchors.flatMap((r) => runs.get(r.id) ?? []) }
+      : { layer: rowLayer(layer, down), nodes: anchors.flatMap((r) => runOf(r, down, mine)) };
   return { rows: [...downs, 0].sort((a, b) => a - b).map(row), runs };
 }
 
 /**
  * The diagram with every attached node in its row, the rows the engine adds among the layers; the same diagram when it
  * has none. A layer that keeps an order across its nodes and texts lists each attached node of its row beside its
- * root. A node whose anchors lead nowhere stays in no layer.
+ * anchor. A node attached to no node of a layer stays in no layer.
  */
 export function placeAttached(d: Diagram): Diagram {
   const seats = attachedSeats(d);
@@ -124,7 +103,7 @@ export function placeAttached(d: Diagram): Diagram {
     rowsOf(
       d,
       layer,
-      seated.filter(([, s]) => byId.get(s.root)?.layer === layer.id),
+      seated.filter(([, s]) => byId.get(s.anchor)?.layer === layer.id),
     ),
   );
   const out = withLayers(
@@ -146,13 +125,13 @@ export function placeAttached(d: Diagram): Diagram {
 
 /**
  * The diagram as the column grid sees it: no attached node, and no row the engine adds for them; a wall's side that
- * names an attached node names its root, whose room holds it. `d` is not changed.
+ * names an attached node names its anchor, whose room holds it. `d` is not changed.
  */
 export function withoutAttached(d: Diagram): Diagram {
   if (!d.layers.some((l) => attachRow(l.id) || nodesIn(d, l).some((n) => n.attach !== undefined)))
     return d;
   const seats = attachedSeats(d);
-  const rootOf = (id: string) => seats.get(id)?.root ?? id;
+  const anchorOf = (id: string) => seats.get(id)?.anchor ?? id;
   const base = withLayers(
     d,
     d.layers
@@ -162,6 +141,10 @@ export function withoutAttached(d: Diagram): Diagram {
   if (d.walls === undefined) return base;
   return {
     ...base,
-    walls: d.walls.map((w) => ({ ...w, between: w.between.map(rootOf), and: w.and.map(rootOf) })),
+    walls: d.walls.map((w) => ({
+      ...w,
+      between: w.between.map(anchorOf),
+      and: w.and.map(anchorOf),
+    })),
   };
 }

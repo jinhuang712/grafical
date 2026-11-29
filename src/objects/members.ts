@@ -80,20 +80,20 @@ export function laneNodes(d: Diagram, id: string): string[] {
 
 /**
  * The nodes a side names: each node, and every node of each group, inner groups' included, each with the nodes of its
- * root's room. An attached node takes room as part of its root, the node in a layer its anchors lead back to
- * (specs/decisions, "Where a thing sits is said by eight relations, each held exactly"), so a side that names either
- * takes both, and everything else attached to that root.
+ * anchor's room. An attached node takes room as part of its anchor, a node in a layer (specs/decisions, "Where a thing
+ * sits is said by eight relations, each held exactly"), so a side that names either takes both, and everything else
+ * attached to that anchor.
  */
 export function sideNodes(d: Diagram, ids: readonly string[]): string[] {
   const seats = attachedSeats(d);
-  const rootOf = (id: string) => seats.get(id)?.root ?? id;
+  const anchorOf = (id: string) => seats.get(id)?.anchor ?? id;
   const room = new Map<string, string[]>();
-  for (const [id, seat] of seats) room.set(seat.root, [...(room.get(seat.root) ?? []), id]);
+  for (const [id, seat] of seats) room.set(seat.anchor, [...(room.get(seat.anchor) ?? []), id]);
   const out = new Set<string>();
   for (const id of ids) {
     for (const n of endNodes(d, id)) {
-      const root = rootOf(n);
-      for (const m of [root, ...(room.get(root) ?? [])]) out.add(m);
+      const anchor = anchorOf(n);
+      for (const m of [anchor, ...(room.get(anchor) ?? [])]) out.add(m);
     }
   }
   return [...out];

@@ -6,11 +6,10 @@ import type { Diagram } from "../../objects/diagram.ts";
 import type { Edge } from "../../objects/edges/edge.ts";
 import type { Wall } from "../../objects/regions/wall.ts";
 import { wallRun, wallSplit } from "../../objects/runs.ts";
-import { GROUP, LANE, ROUTE, WALL } from "../base/sizes.ts";
+import { GROUP, LANE, ROUTE, STEP, WALL } from "../base/sizes.ts";
 import { ceilTo, GRID } from "../base/snap.ts";
 import type { PLayer, PlaceText, PNode } from "./across.ts";
 import type { Reach } from "./attach.ts";
-import { type Beside, labelRoom } from "./beside.ts";
 import type { Spaces } from "./column-spaces.ts";
 import type { GroupTree } from "./group-tree.ts";
 import type { LaneBlocks } from "./lane-blocks.ts";
@@ -41,14 +40,8 @@ export interface Across {
   columnOrder: PNode[][];
   title: TitleRoom;
   spaces: Spaces;
-  /** How far each node reaches across from its column's x: a root with what is attached to it (attach.ts). */
+  /** How far each node reaches across from its column's x: a node with what is attached to it (attach.ts). */
   reach: (n: PNode) => Reach;
-  /** The least room between two boxes side by side in a row (beside.ts). */
-  beside: Beside;
-  /** The node at one end of what a node of the grid puts in its own row: itself, or the outermost node attached beside it. */
-  rowEnd: (n: PNode, side: "left" | "right") => string;
-  /** The node of the grid a node's anchors lead back to: itself for a node of the grid. */
-  rootOf: (id: string) => string;
 }
 
 /** Asks column j to lie at least dist right of column i. */
@@ -94,7 +87,7 @@ export function columnXs(a: Across): number[] {
   columnOrderRoom(a, add);
   laneRoom(a, borders);
   wallRoom(a, borders);
-  labelRoomPastRegions(a, borders);
+  sideLabelRoom(a, borders);
   sharedRoom(a, add);
   corridorRoom(a, add);
   const xs: number[] = [];
@@ -156,17 +149,13 @@ function bordersOf(a: Across, add: Add): Borders {
   return { leftEdge, rightEdge, rightTerms, leftTerms, room, keep, keepApart };
 }
 
-/**
- * Neighbours in a layer keep the room between two boxes side by side (beside.ts) between the ends of what they put in
- * their row: the column gap and their margins, or a sideways label's room.
- */
+/** Neighbours in a layer keep the column gap and their margins between them. */
 function neighbourRoom(a: Across, add: Add): void {
   for (const l of a.layers) {
     for (let k = 1; k < l.nodes.length; k++) {
       const p = l.nodes[k - 1] as PNode;
       const q = l.nodes[k] as PNode;
-      const room = a.beside(a.rowEnd(p, "right"), a.rowEnd(q, "left"), a.spaces.facing(p, q));
-      add(p.col, q.col, a.reach(p).right + room + a.reach(q).left);
+      add(p.col, q.col, a.spaces.between(p, q));
     }
   }
 }
@@ -280,21 +269,27 @@ function wallRoom(a: Across, b: Borders): void {
 }
 
 /**
- * The label of an edge that runs sideways between neighbours lies outside the frames of the groups that hold one end
- * and not the other, and past the sides of the lanes between them: its room lies between those frames, and between a
- * lane's side and the node past it. An attached node's frames and lanes are its root's. The room between two boxes
- * side by side, the label's among it, is beside.ts's, which the neighbours of a layer keep (neighbourRoom).
+ * What each side of a sideways edge's label keeps from its node: the seat's pad, or more where the longer
+ * arrowhead and its clear ask it. The label stands in the middle, so both sides keep it.
  */
-function labelRoomPastRegions(a: Across, b: Borders): void {
+function labelPad(slot: SideSlot, head: number): number {
+  return slot.label === "on"
+    ? ROUTE.onLabelPad
+    : Math.max(ROUTE.sideLabelPad, head + STEP.arrowClear);
+}
+
+/** Labels of edges that run sideways between neighbours keep their room between them. */
+function sideLabelRoom(a: Across, b: Borders): void {
   for (const [id, slot] of a.text.sideways) {
-    const p = a.nodes.get(a.rootOf(slot.left));
-    const q = a.nodes.get(a.rootOf(slot.right));
-    const room = labelRoom(a.text, id, slot);
-    if (p === undefined || q === undefined || p === q || room === undefined) continue;
-    if (a.tree.outerOf(p, q) !== undefined || a.tree.outerOf(q, p) !== undefined) {
-      b.keepApart(p, q, room);
-    }
-    acrossLaneSide(a, b, { ...slot, left: p.id, right: q.id }, room);
+    if (slot.label === undefined) continue;
+    const p = a.nodes.get(slot.left);
+    const q = a.nodes.get(slot.right);
+    const w = a.text.edgeLabelW(id);
+    if (p === undefined || q === undefined || w === undefined) continue;
+    const pad = labelPad(slot, a.text.sideHead?.(id) ?? 0);
+    const room = Math.max(w + 2 * pad, a.text.sideRoom?.(id) ?? 0);
+    b.keepApart(p, q, room);
+    acrossLaneSide(a, b, slot, room);
     besideLaneEnd(a, b, id, room);
   }
 }
@@ -317,7 +312,7 @@ function acrossLaneSide(a: Across, b: Borders, slot: SideSlot, room: number): vo
  */
 function besideLaneEnd(a: Across, b: Borders, id: string, room: number): void {
   const end = a.text.laneEnds?.get(id);
-  const x = end === undefined ? undefined : a.nodes.get(a.rootOf(end.node));
+  const x = end === undefined ? undefined : a.nodes.get(end.node);
   const lane = end === undefined ? -1 : a.lanes.ids.indexOf(end.lane);
   if (x === undefined || lane < 0) return;
   for (const m of a.lanes.block(lane)) {

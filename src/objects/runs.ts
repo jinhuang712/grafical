@@ -54,7 +54,7 @@ export type WallRun =
 /** The way a wall runs, or undefined when its sides are neither above nor beside each other. */
 export function wallRun(d: Diagram, w: Wall): WallRun | undefined {
   const layerAt = layerOf(d);
-  // A node in no layer here, attached and not yet in its row, goes where its root does.
+  // A node in no layer here, attached and not yet in its row, goes where its anchor does.
   const a = sideNodes(d, w.between).filter((n) => layerAt.has(n));
   const b = sideNodes(d, w.and).filter((n) => layerAt.has(n));
   if (a.length === 0 || b.length === 0) return undefined;
@@ -122,7 +122,7 @@ function cutOf(
  * right side, the nodes before its first one. A node between the two sides would
  * stand in the wall, and a layer with neither side has no place for it: both are
  * refused, as the layer and the nodes in the way. A row the engine adds holds only nodes attached to the layers'
- * nodes, which take their roots' sides: it refuses nothing, and gives its nodes to a side only where it parts.
+ * nodes, which take their anchors' sides: it refuses nothing, and gives its nodes to a side only where it parts.
  */
 export function wallSplit(
   d: Diagram,

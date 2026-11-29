@@ -6,7 +6,7 @@
 // an empty column. Columns are
 // packed from the left, as close as that room allows, and the picture is centred
 // on one centre line. Every x here is relative to that line. A node attached to another takes no column: it sits by
-// its anchor, and its root's column takes its room (attach.ts).
+// its anchor, and its anchor's column takes its room (attach.ts).
 
 import { withoutAttached } from "../../objects/attached.ts";
 import type { AlignmentProblem } from "../../objects/cells/align.ts";
@@ -19,9 +19,8 @@ import type { GroupTitle } from "../../objects/texts/label.ts";
 import { BOX } from "../../shapes/index.ts";
 import { GROUP } from "../base/sizes.ts";
 import { ceilTo, GRID } from "../base/snap.ts";
-import { marginOf, spacingOf } from "../base/space.ts";
-import { type Reach, rowEnds, type Units, unitsOf } from "./attach.ts";
-import { besideRoom } from "./beside.ts";
+import { marginOf } from "../base/space.ts";
+import { type Reach, type Units, unitsOf } from "./attach.ts";
 import { type Across, columnXs, type TitleRoom } from "./column-room.ts";
 import { spacesOf } from "./column-spaces.ts";
 import { type GroupTree, groupTree } from "./group-tree.ts";
@@ -289,7 +288,7 @@ function acrossOf(
   text: PlaceText,
   grid: Grid,
   placed: Placed,
-  rooms: Pick<Across, "reach" | "beside" | "rowEnd" | "rootOf">,
+  reach: Across["reach"],
 ): Across {
   const { nodes, layers } = placed;
   const tree = groupTree(d, grid.groupProblems, layers);
@@ -304,28 +303,28 @@ function acrossOf(
     lanes,
     columnOrder: columnBlocks(d, nodes),
     title: titleRoom(d, text, tree),
-    spaces: spacesOf(d, nodes, layers, lanes.ranks, rooms.reach),
-    ...rooms,
+    spaces: spacesOf(d, nodes, layers, lanes.ranks, reach),
+    reach,
   };
 }
 
-/** How far a node reaches across from its centre: with what is attached to it for a root, its own box for any other. */
+/** How far a node reaches across from its centre: with what is attached to it for an anchor, its own box for any other. */
 function reachOf(d: Diagram, units: Units): (n: PNode) => Reach {
   return (n) =>
     units.reach.get(n.id) ?? { left: n.w / 2, right: n.w / 2, margin: marginOf(d, n.node) };
 }
 
-/** An attached node, beside its root as the units put it; none when its anchors lead to no node of a layer. */
-function besideRoot(
+/** An attached node, beside its anchor as the units put it; none when it is attached to no node of a layer. */
+function besideAnchor(
   node: DiagramNode,
   box: PNode,
   units: Units,
-  roots: Map<string, PNode>,
+  anchors: Map<string, PNode>,
 ): PNode | undefined {
-  const root = roots.get(units.root.get(node.id) ?? "");
-  if (root === undefined) return undefined;
-  const x = root.x + root.w / 2 + (units.offset.get(node.id) ?? 0) - box.w / 2;
-  return { ...box, col: root.col, x };
+  const anchor = anchors.get(units.anchor.get(node.id) ?? "");
+  if (anchor === undefined) return undefined;
+  const x = anchor.x + anchor.w / 2 + (units.offset.get(node.id) ?? 0) - box.w / 2;
+  return { ...box, col: anchor.col, x };
 }
 
 /** Places every node, group and column lane across, centred on one line. */
@@ -349,21 +348,14 @@ export function placeAcross(d: Diagram, text: PlaceText = NO_TEXT): Placement {
       h,
     };
   };
-  const beside = besideRoom(text, spacingOf(d).columnGap);
-  const units = unitsOf(d, (n) => sized(n).w, beside);
-  const ends = rowEnds(d, units);
-  const roots = placeNodes(base, sized);
-  const across = acrossOf(base, text, grid, roots, {
-    reach: reachOf(d, units),
-    beside,
-    rowEnd: (n, side) => ends.get(n.id)?.[side] ?? n.id,
-    rootOf: (id) => units.root.get(id) ?? id,
-  });
+  const units = unitsOf(d, (n) => sized(n).w);
+  const inGrid = placeNodes(base, sized);
+  const across = acrossOf(base, text, grid, inGrid, reachOf(d, units));
   const xs = columnXs(across);
-  for (const n of roots.nodes.values()) n.x = (xs[n.col] ?? 0) - n.w / 2;
+  for (const n of inGrid.nodes.values()) n.x = (xs[n.col] ?? 0) - n.w / 2;
   const all = placeNodes(
     d,
-    (node) => roots.nodes.get(node.id) ?? besideRoot(node, sized(node), units, roots.nodes),
+    (node) => inGrid.nodes.get(node.id) ?? besideAnchor(node, sized(node), units, inGrid.nodes),
   );
   return framed(d, text, grid, all, across);
 }
