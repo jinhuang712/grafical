@@ -28,8 +28,7 @@ Issues
 │   ├── I59: Layer labels the help's example never draws
 │   ├── I60: One name for a node's text
 │   ├── I61: A heavy arrowhead hardly larger than a thick one
-│   ├── I62: A node placed by steps vanishes on a text's cell
-│   └── I89: A node placed by steps drawn off the cell its steps name
+│   └── I94: A part beside a wall's span left out where the wall runs across
 ├── refactor
 │   ├── I3: One declaration for each attribute
 │   ├── I21: The code's names as on the command line
@@ -254,7 +253,7 @@ Issues
 - type: fix
 - why: `tree` and `pyramid` read wrong because the grid packs nodes to the left.
   - The cases draw well by their counts and read wrong.
-  - An offset moves one node at a time, which is much work for a whole pyramid.
+  - Taking one node at a time off its cell, as an offset would have, is much work for a whole pyramid.
 - evidence: [pyramid-hand-drawing.png](evidence/pyramid-hand-drawing.png), the one drawing the owner judged good on 2026-11-11 and the target
 - touches: [F2.1: Placing every node](../features/F2-layout.md#f21-placing-every-node)
 
@@ -452,7 +451,7 @@ Issues
 - why: The router sees nodes only in layers and runs only on a gutter's tracks, and lanes both ways · copied pictures ask for more.
   - A router over the open space would reach them and would have to win back stability and speed.
   - A search trial on 2026-11-07 cut crossings, and its pictures read worse.
-  - A spike of decision 093 "A node may sit off its cell by a fraction" on 2026-11-07 drew offsets across with no defect.
+  - A spike on 2026-11-07 that took a node off its cell by a fraction drew offsets across with no defect.
   - In that spike offsets down ran edges through nodes.
   - Related: decision 005 "Our own gap router".
 
@@ -487,33 +486,17 @@ Issues
 - found: making the default arrowheads larger, 2026-11-12
 - touches: [F1.2.3: Weight](../features/F1-elements.md#f123-weight)
 
-## I62: A node placed by steps vanishes on a text's cell
-
-- type: fix
-- why: A node placed by steps onto a cell that a text holds is written and then not drawn, and neither the write nor `check --all` says so.
-  - Four writes show it: layers `a` and `b` · a node `x` in `a` · a text in `b` · a node `y` with `--from x --down 1`.
-  - Each answers `WRITTEN`, `check --all` answers `OK` and `show --drawn` counts 1 node, where the same writes with no text count 2.
-  - The engine drops a fact the agent stated.
-  - A script showed the cause on 2026-11-27: the layout places the steps first and then builds each layer that holds a text again from its stored order.
-    - That order does not name the node placed by steps.
-  - The branch of I65: Where nodes land is found once for each write draws the node, and 21 of 2000 fuzz seeds change by it.
-- found: looking into how the model asks the layout, 2026-11-13
-- branch: `wt-one-landing`, not landed for what I65: Where nodes land is found once for each write records
-- touches:
-  - [F2.5: Attachments](../features/F2-layout.md#f25-attachments)
-  - [F1.4: Texts](../features/F1-elements.md#f14-texts)
-  - [3. The engine never chooses for the agent](../DESIGNS.md#3-the-engine-never-chooses-for-the-agent)
-
 ## I65: Where nodes land is found once for each write
 
 - type: refactor
 - why: Five files find where each node lands on their own, some with the texts of cells and some without.
   - They are `src/operations/schema.ts` · the checks in `src/objects/cells/checks.ts` · the layout · `src/check/index.ts` · `src/check/drawing.ts`.
-  - A write on the fixture dispatch builds the column grid 4 times and places nodes by steps 11 times, and with one node placed by steps it builds the grid 17 times.
+  - A write on the fixture dispatch built the column grid 4 times and placed nodes by steps 11 times, and with one node placed by steps it built the grid 17 times.
   - The three checks the model asks of the layout cost about a fifth of one layout: 3.8 ms against 14.8 ms on the fixture grocer, the median of 15 runs on one Mac.
-  - I62: A node placed by steps vanishes on a text's cell is one result of places found in two ways.
+  - A node placed by steps vanished on a text's cell, one result of places found in two ways, until steps went on 2026-11-29.
   - With the places found once, the model reads them and calls no layout of its own, as a review of 2026-11-12 asked.
-  - Since 2026-11-20 the column grid lies with the objects, and the operations still place the steps and build the grid for each of their checks in one write.
+  - Since 2026-11-29 the attached nodes are put in rows in 5 places: the layout's measure · the check of walls in `src/operations/schema.ts` · `src/check/index.ts` · twice in `src/check/drawing.ts`.
+  - Since 2026-11-20 the column grid lies with the objects, and the operations still build the grid for each of their checks in one write.
   - A try on 2026-11-27 finds where every node and every text of a cell lands once, in `land` of `src/objects/cells/landed.ts`.
     - A write with one node placed by steps builds the grid 5 times where it built it 17 times.
   - The try leaves 4 things that keep the answer from being one:
@@ -670,7 +653,7 @@ Issues
   - A text of a cell and an edge's end at a bar are each handed on as a made-up node of the type `service` and told apart again later.
   - The router names no type of node and no shape, and what closes its way is built in `forbidden` of `src/layout/stages/bars.ts`.
   - The stages hand on one object that grows to about 100 fields, which I22: One context for the layout's stages is to end.
-  - One write places the nodes by steps and builds the column grid several times, which I65: Where nodes land is found once for each write is to end.
+  - One write places the attached nodes and builds the column grid several times, which I65: Where nodes land is found once for each write is to end.
   - A list that changes may change pictures, and the owner sees each such change with its picture before and after.
 - found: four surveys of the code, 2026-11-20
 
@@ -703,25 +686,6 @@ Issues
   - The second is the fifth check of a whole diagram, and its number is the constant `WEIGHTS` in `src/pipeline/in-file.ts`, apart from the model's list of the first four.
 - found: reading the path of a write, 2026-11-20
 
-## I89: A node placed by steps drawn off the cell its steps name
-
-- type: fix
-- why: A node placed by steps can be drawn a column away from the cell its steps name, and neither the write nor `check --all` says so.
-  - Fuzz seed 1948 places `n8` one layer up and two columns right of `n2`, which stands in column 4.
-  - The check of steps finds `n8` in column 6 on a grid without the texts of cells, and the write passes.
-  - The grid the picture is drawn from holds every text of a cell, and the text `tx0` takes column 6 in another layer.
-  - On that grid `n8` stands in column 7, and its own check of steps finds `step-blocked`.
-  - The picture draws `n8` under `n0` at the x of column 7, where its steps name the x of `tx0`.
-  - It holds on `main` at `5c235f11` and on the branch of I65: Where nodes land is found once for each write.
-  - On that branch 204 of 2000 fuzz seeds build two different grids, and in 1 of them the grid drawn refuses what the grid checked lets pass.
-  - The engine draws a place the agent did not state.
-- found: comparing the grid the steps are checked on with the grid the picture is drawn from, 2026-11-27
-- touches:
-  - [F2.5: Attachments](../features/F2-layout.md#f25-attachments)
-  - [2. Places are facts, never coordinates](../DESIGNS.md#2-places-are-facts-never-coordinates)
-  - [6. Every write is checked, and each defect has an owner](../DESIGNS.md#6-every-write-is-checked-and-each-defect-has-an-owner)
-- next: the work of I65: Where nodes land is found once for each write, which checks the steps on the grid the picture is drawn from
-
 ## I92: The tests of the command line start it for each command
 
 - type: test
@@ -736,8 +700,18 @@ Issues
 
 - type: refactor
 - why: Decision 152 "An agent states relations, and the engine turns them into cells of its grid" makes the grid a tool of the layout, and the grid lies among the objects in `src/objects/cells/`.
-  - It lies there since a node placed by steps stands in a layer only through the grid.
-  - The checks of alignments, groups and steps read it from the objects.
+  - It lay there since a node placed by steps stood in a layer only through the grid, and steps went on 2026-11-29.
+  - The checks of alignments and groups still read it from the objects.
   - Decision 148 "Objects say what a diagram is, the layout says where things go, and each thing has one home" lists cells among the families of objects.
 - found: the owner's talk on the column grid, 2026-11-27
-- next: the feature [F2.5: Attachments](../features/F2-layout.md#f25-attachments), which takes the place of steps
+
+## I94: A part beside a wall's span left out where the wall runs across
+
+- type: fix
+- why: A part in a row the engine adds, inside the layers a wall spans, is not counted where the wall is drawn across when that row holds neither side of the wall.
+  - A worker found it on 2026-11-28 while carrying attachments through walls, and it was not checked again after attachments were narrowed to parts.
+  - No test shows the picture it draws.
+- found: building attachments, 2026-11-28
+- touches:
+  - [F2.5: Attachments](../features/F2-layout.md#f25-attachments)
+  - [F1.3.6: Walls](../features/F1-elements.md#f136-walls)

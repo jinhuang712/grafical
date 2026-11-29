@@ -8,7 +8,7 @@ F2: Layout
 ├── F2.4: Columns — a second placement fact beside layers
 │   ├── F2.4.1: Column headings — a label above a column
 │   └── F2.4.2: Column dividers — a dashed line between neighbouring columns
-├── F2.5: Attachments — a node attached to a side of another
+├── F2.5: Attachments — a part attached to a side of its node
 ├── F2.6: Spacing — margins and gaps set on an object or in its styles
 ├── F2.7: How edges are drawn — grafical routes every edge
 │   ├── F2.7.1: Edge sides — the side an edge leaves or enters by
@@ -158,20 +158,23 @@ A dashed line between two neighbouring columns, so that a reader sees where one 
 
 ## F2.5: Attachments
 
-A node attached to one side of another node, which takes no layer of its own. Today a node is placed by steps from another node instead, and steps go when attachments come.
+A part of a node that sits on one of its sides, such as a service's own database, and takes no layer of its own. A peer of a node, such as the next step of a flow, takes a layer and a column of its own instead.
 
 - **Commands:** [`node`](../CLI.md#node)
 
-- A node is attached to one of 8 sides of another: top-left · top · top-right · left · right · bottom-left · bottom · bottom-right.
+- A node is attached to one of 8 sides of a node in a layer: top-left · top · top-right · left · right · bottom-left · bottom · bottom-right.
   - The sides are those of the screen, whatever way the diagram flows.
-- It moves with the node it is attached to, which may itself be attached to another node.
-  - Nodes attached to one another in a ring are refused.
-- How far it sits from that node is the room its margins and the diagram's gaps give, and no other fact moves it.
-- It takes no place in the order of a layer, and it takes room as part of the node it is attached to.
+- It moves with the node it is attached to, and it takes that node's group and lane.
+  - `grafical` writes its group in the file and changes it when its node changes group.
+  - A layer, a column, an alignment, a group or a lane given to it is refused as `conflicting-position`, since its place is its node's.
+- No edge ends at it, and no node is attached to it.
+  - An edge to it is refused as `attach-edge`, and so is attaching a node that has an edge.
+  - Attaching a node to an attached node, or attaching a node that others are attached to, is refused as `attach-chain`.
+- How far it sits from its node is the room its margins and the diagram's gaps give, and no other fact moves it.
+- It takes no place in the order of a layer, and it takes room as part of its node.
   - The nodes beside them move aside as they do for a wider node, and keep their layers and their order.
-- Two nodes attached to one side of a node refuse the write and are named, since they would overlap.
-  - So does a node that would fall inside the frame of a group it does not belong to.
-- A node attached to another that also names a layer or a column is refused, since a node has one place.
+- A second node on a side that one already holds is refused as `attach-blocked`, which names the node there.
+- Removing a node that others are attached to is refused as `attach-anchor`.
 
 - **Design:** [2. Places are facts, never coordinates](../DESIGNS.md#2-places-are-facts-never-coordinates)
 - **Why:**
@@ -180,7 +183,7 @@ A node attached to one side of another node, which takes no layer of its own. To
 
 **Stories:**
 
-- An agent attaches a cache to the right of its service, to show what belongs to one node without giving it a layer.
+- An agent attaches a database below its service, to show the service's own store without giving it a layer.
 
 ## F2.6: Spacing
 

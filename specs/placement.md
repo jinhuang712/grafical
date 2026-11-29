@@ -1,6 +1,6 @@
 # Placement
 
-Placement turns the facts of a diagram into the place and size of every node. The agent states only facts: which layer a node sits in, its order in the layer, its group, its lane, its column and what it aligns to. Placement works out the rest, from which column of the grid each node takes to how tall each layer is and how big the canvas is. It stores nothing: every write places the whole diagram again from its facts. It routes no edge and seats no label, but it leaves the room both need. It lives in `src/layout/`.
+Placement turns the facts of a diagram into the place and size of every node. The agent states only facts: which layer a node sits in, its order in the layer, its group, its lane, its column, what it aligns to and the side of a node it is attached to. Placement works out the rest, from which column of the grid each node takes to how tall each layer is and how big the canvas is. It stores nothing: every write places the whole diagram again from its facts. It routes no edge and seats no label, but it leaves the room both need. It lives in `src/layout/`.
 
 ## How a diagram is placed
 
@@ -9,7 +9,7 @@ Placement solves the two directions separately. Across, every node takes a colum
 The two are solved at different times. A gutter's height depends on how many edges run through it, which routing decides, and routing needs every node's x first. So placement works in three turns, with routing between them:
 
 ```text
-facts ──> nodes placed by steps join their layers ──> sizes ──> each layer in lane, then column order
+facts ──> attached nodes join their rows ──> sizes ──> each layer in lane, then column order
                                                                 │
               routing: stand-ins for container ends, edges straight between neighbours
                                                                 │
@@ -53,7 +53,7 @@ The grid is built in four steps:
 
 1. **Constraints.** Each node must lie left of the next in its layer.
    - Other facts add constraints of the same kind: lanes · groups · columns · walls · nodes shared by groups.
-2. **Joins.** Nodes in different layers are joined into one column best first: alignments → steps → edges.
+2. **Joins.** Nodes in different layers are joined into one column best first: alignments → edges.
    - An edge's join scores 10 when it spans one layer and `max(1, 6 − span)` when it spans more.
    - It scores 4 more when the node has no other partner and 2 more for the median of its partners.
    - It scores 3 more for each end that continues a straight edge.
@@ -90,18 +90,17 @@ A diagram's lanes all run one way. Layers as members make lanes that run as laye
 
 A lane's side keeps edges 8 px off on either side.
 
-## Steps from another node
+## Attachments
 
-A node placed by steps has no layer of its own. It lands in the cell its steps name from its anchor: its anchor's layer plus the steps down, and its anchor's column plus the steps across. So it moves with its anchor, which may itself be placed by steps.
+An attached node has no layer of its own. Its anchor is a node in a layer, and the attached node lies in a row beside it before anything is sized, in its anchor's lane and column:
 
-- Past the first or last layer, the node lands in a layer `grafical` adds.
-  - `show --drawn` names that layer `-`.
-  - An added layer on the way stays empty and is 56 px high, a medium node's height.
-- Each step across keeps the two nodes' centres at least a medium node and the `column-gap` apart, so two steps never look like one.
-- The node joins its layer by column.
-  - On a tie, a node with steps to the left goes before.
-  - The other nodes of the layer keep their order.
-- A node already in the cell refuses the write as `step-blocked`.
+- A node attached left or right lies in its anchor's row.
+- A node attached above, below or at a corner lies in a row `grafical` adds directly above or below its anchor's row, which holds only attached nodes.
+  - `show --drawn` names that row `-`.
+
+Across, a node attached left or right sits past its anchor's box at the diagram's `column-gap` and the two facing margins, and one attached above or below is centred on its anchor. A corner sits as left or right does, in the row above or below. Down, an added row is spaced as a layer is.
+
+An anchor takes room together with what is attached to it: the column grid gives its column the reach of the whole, as a node's margins widen its column. So the anchor's neighbours stand aside and keep their layers and their order.
 
 ## Groups
 
@@ -185,8 +184,9 @@ The stability tests in `test/layout/stability.ts` apply single operations and as
 - [003. Layers unseen, groups as systems](decisions/003-layers-unseen-groups-as-systems.md)
 - [004. Layout computed again on every change](decisions/004-layout-computed-again-on-every-change.md)
 - [027. Columns beside layers](decisions/027-columns-beside-layers.md)
-- [031. Steps from another node](decisions/031-steps-from-another-node.md)
 - [072. A change keeps the structure and positions may shift](decisions/072-a-change-keeps-the-structure-and-positions-may-shift.md)
 - [080. A node's width and height take a multiple of its size](decisions/080-a-node-s-width-and-height-take-a-multiple-of-its-size.md)
 - [106. Styles set spacing as CSS does, and a later style wins](decisions/106-styles-set-spacing-as-css-does-and-a-later-style-wins.md)
 - [111. An attribute means the same on every object it fits](decisions/111-an-attribute-means-the-same-on-every-object-it-fits.md)
+- [152. An agent states relations, and the engine turns them into cells of its grid](decisions/152-an-agent-states-relations-and-the-engine-turns-them-into-cells-of-its-grid.md)
+- [153. Where a thing sits is said by eight relations, each held exactly](decisions/153-where-a-thing-sits-is-said-by-eight-relations-each-held-exactly.md)

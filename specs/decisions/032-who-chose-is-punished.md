@@ -17,7 +17,7 @@ Who pays follows who chose ("Defects owned by who can fix them").
   - It joins nodes that the agent placed in layers that are not neighbours.
 - **A node beside every node it connects to is reported**, as the warning `node-aside`.
   - It lies wholly left or right of them, with edges to two or more nodes whose centres lie at least its own width apart.
-  - It is reported however the node was placed: in a layer or by steps.
+  - It is reported wherever the agent placed the node in its layer.
 - Both warnings only cost a reader, so neither refuses a write ("Unreadable is refused and costly is reported").
 
 ## Not chosen

@@ -65,16 +65,40 @@
 - found: checking `show <id>` in the file's words, 2026-11-26.
 - related: [069. One name for each thing, and a name says what it is](../specs/decisions/069-one-name-for-each-thing-and-a-name-says-what-it-is.md)
 
-### [P2][DISCUSSION] Whether `node-aside` sounds on an attachment
+### [P1][DISCUSSION] What an attachment is, and how far it sits from its node
 
-- description: `node-aside` names a node wholly beside every node it connects to, and an attachment of F2.5: Attachments sits beside the node it is attached to by its nature.
-  - A cache attached to the right of its service that connects only to it would bring the warning on a picture that is right.
-  - DESIGNS 6 keeps a warning only where an agent would act on it.
-- created: 2026-11-27
-- status: HALT
-- found: writing the attachments of decision 153 "Where a thing sits is said by eight relations, each held exactly" into the documents, 2026-11-27.
-- next: take it up when the task Attachments of CP3.3: Clean up starts.
-- related: [F5.3.9: Nodes aside](../features/F5-checking.md#f539-nodes-aside)
+- description: The owner narrowed attachments on 2026-11-29 to a part of a node, and two points stay open once it is built.
+  - The owner holds that a node is never attached to a node, and a part is still a `<node>` block today, made with `node --set --attach` and counted as a node.
+    - Proposed: a sort of its own that a node owns, as a `<mark>` and a `<note>` are, with its text, its type and its side, so that no rule has to refuse an edge, a chain or a group of its own.
+  - A part sits the diagram's `column-gap` or `row-gap` from its node, as decision 153 holds, so it reads as a peer: in a picture of 2026-11-29 a cache attached right of a service stood as far from it as the next node of the layer.
+    - Proposed: a part sits tight, with a small fixed gap that the agent widens with a margin.
+- created: 2026-11-29
+- status: OPEN
+- found: drawing a service with two parts after the narrowing, 2026-11-29.
+- related: [F2.5: Attachments](../features/F2-layout.md#f25-attachments)
+
+### [P2][DISCUSSION] Whether a node of its own may sit off the grid
+
+- description: Every node that is no part of another lies in a layer and on the column grid since steps went on 2026-11-29, and the owner asked three times for a freer place.
+  - On 2026-10-14, for steps: "a box that can belong to no row / column meaning no grid is allowed", then "we still want a free-er feature".
+  - On 2026-11-07 the owner called a picture that stayed on the grid rigid, and an offset by part of a cell was chosen and never built.
+  - On 2026-11-27 decision 152 "An agent states relations, and the engine turns them into cells of its grid" quotes the owner on a node "somewhere above another node to the right".
+  - Today a peer above another to the right takes a layer and a column, as the routing case waterfall draws it, and nothing places a node between two columns.
+  - No picture so far needed more: the cases and the fuzz generator that used steps or attachments for peers draw the same with layers and columns.
+- created: 2026-11-29
+- status: OPEN
+- found: narrowing attachments to a part of a node, 2026-11-29.
+- related: [153. Where a thing sits is said by eight relations, each held exactly](../specs/decisions/153-where-a-thing-sits-is-said-by-eight-relations-each-held-exactly.md)
+
+### [P2][DISCUSSION] Whether the file writes an attached node's lane
+
+- description: An attached node takes its node's group and lane, and the engine writes its group in the file as the owner chose on 2026-11-29, while its lane is written nowhere.
+  - The two answer the same question, which frame holds the part, in two ways.
+  - Proposed: the engine writes the lane too, since a reader of the file then sees both without following the attachment.
+- created: 2026-11-29
+- status: OPEN
+- found: the owner's choice that the engine writes an attached node's group, 2026-11-29.
+- related: [F2.5: Attachments](../features/F2-layout.md#f25-attachments)
 
 ### [P2][DISCUSSION] Why a test of the viewer fails at times
 

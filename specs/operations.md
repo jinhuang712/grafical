@@ -16,7 +16,7 @@ apply the operation to a copy
   ▼
 put each layer in lane order, then in column order
   ▼
-check the whole diagram, in turn: integrity → alignments → groups → steps
+check the whole diagram, in turn: integrity → alignments → groups
   ▼
 lay out and check the picture ── a defect the agent owns refuses the write
   ▼
@@ -29,22 +29,22 @@ The operation works on a copy of the loaded diagram, so a refused write leaves n
 
 ## Checks of the whole diagram
 
-An operation can only check what it touches. Some problems can only be seen in the whole diagram, such as a node that a move puts inside a group it is not in. Four checks look for them in turn, and the first that finds one stops the rest:
+An operation can only check what it touches. Some problems can only be seen in the whole diagram, such as a node that a move puts inside a group it is not in. Three checks look for them in turn, and the first that finds one stops the rest:
 
 1. Integrity: the rules a schema cannot state.
    - Every id is unique and every edge's ends exist.
    - An alignment points to a node in another layer.
+   - An attached node's anchor is a node in a layer, one side holds one attached node, the attached node lies in its anchor's group, and no edge ends at it.
    - An edge between a wall's two sides is refused as `wall-crossed` unless the wall allows it.
    - A wall allows an edge it names, an edge with an end it names and an edge with an end in a group it names.
 2. Alignments: every alignment can hold with the order of the layers.
 3. Groups: every group can be boxed without a node inside it that is not a member.
-4. Steps: no node placed by steps lands on a cell that another fact keeps.
 
 The rules of the integrity check lie in `src/operations/checks/`, one file for each. A rule that links two sorts of object belongs to neither, so the file of a sort holds only its fields, its form in the file and the facts that other parts ask of it, such as the nodes an edge's end stands for.
 
-The last three ask the column grid, which lies with the objects in `src/objects/cells/` and reads only the facts of the file. Each gives back its problems with the nodes in the way, and no position. The integrity check reads every node placed by steps in its layer: the layer follows from the steps, but where the node stands in it only the column grid says, and the rules of walls, edge ends and lanes read that order.
+The last two ask the column grid, which lies with the objects in `src/objects/cells/` and reads only the facts of the file. Each gives back its problems with the nodes in the way, and no position. The rule of walls reads every attached node in a row beside its anchor, as the layout draws it, so that a wall parts it with its anchor.
 
-On the write path a fifth check follows them: every weight an edge names is a level the stylesheet knows. Each error from these checks carries the number of the check that found it. A diagram refused by a later check has passed the earlier ones, and telling whether the file already had a problem relies on that.
+On the write path a fourth check follows them: every weight an edge names is a level the stylesheet knows. Each error from these checks carries the number of the check that found it. A diagram refused by a later check has passed the earlier ones, and telling whether the file already had a problem relies on that.
 
 The new diagram then goes to the layout and the checker. A defect the agent owns refuses the write. Otherwise the file is written to a temporary file beside it and renamed over it, so that a reader never sees half a file. `--try` takes the same path without the last step.
 
@@ -65,13 +65,13 @@ No operation reorders a layer on its own. Only lanes and columns move nodes in a
 
 Every id in the copy follows one rule. The copy is the id the agent names. Every inner group, node and edge gets its original's id with the suffix.
 
-The copied group keeps the original's sublabel, its type, its title's place and the group it sits in. Each copied node keeps everything its original has, and its group, alignment and steps point to the copies where they pointed inside. Each copied node joins its original's layer, before the first or after the last node of the group named as the place. Nodes placed by steps are copied too, while notes and walls are not.
+The copied group keeps the original's sublabel, its type, its title's place and the group it sits in. Each copied node keeps everything its original has, and its group, alignment and attachment point to the copies where they pointed inside. Each copied node joins its original's layer, before the first or after the last node of the group named as the place. Attached nodes are copied too, while notes and walls are not.
 
 The copy is refused rather than changed, so that what it makes is always what the agent asked for:
 
 - Without a place, as `missing-field` with the groups it may sit beside.
 - When a copied id is taken, as `duplicate-id`.
-- When a node inside aligns to or steps from a node outside, as `copy-conflict`.
+- When a node inside aligns to a node outside, as `copy-conflict`.
 - When the group named as the place has no node in one of the copy's layers, as `no-shared-layer`.
 - When a lane or a column would move a copied node away from the stated place, as `copy-conflict`.
 
@@ -87,6 +87,7 @@ the diagram's settings, types and styles, and the styles of what stays
 → alignments of nodes that wait, then nodes, groups and lanes that go
 → members leave lanes, columns and groups where staying would block a move
 → layers, then nodes, in their new places
+→ attached nodes on their sides, in the order of their blocks
 → layers that go, now empty
 → the nodes' own facts
 → groups, lanes and columns, and who joins them
@@ -98,6 +99,8 @@ the diagram's settings, types and styles, and the styles of what stays
 ```
 
 An alignment that a move would break is cleared before the move and set again after it. The order of layers, and of the nodes in a layer, is compared as the longest sequence the two share, so that only the nodes that truly moved get a move. Groups and edges keep the order they were made in, and an operation can only add one at the end. So the ones a new order puts out of step are removed and added again, and only the longest start that keeps its order stays. A lane both files hold stays, and a new order of lanes comes out as `lane --move`, with a new lane moved to its place once it is made. While lanes change order their members leave them and join again after the move, so that no member shifts.
+
+An attached node that does not keep its place waits in a layer while the nodes go and move, so that no node is removed while another is attached to it. It then takes its own side in the order of its block, and while another node holds that side it waits on a free side of a node in its group, or in a layer where no side is free. A node that waited in a layer comes back last in the list, so the attached nodes after it leave their sides and take them again until the file's order holds. Its group is its anchor's, which the engine writes, so no line gives it.
 
 ## Decisions
 

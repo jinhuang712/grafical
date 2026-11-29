@@ -45,8 +45,6 @@ Only decisions in force are kept, and git keeps the rest. A decision that anothe
 - [003. Layers unseen, groups as systems](003-layers-unseen-groups-as-systems.md) (2026-10-11)
 - [018. Lanes run one way](018-lanes-run-one-way.md) (2026-10-11)
 - [027. Columns beside layers](027-columns-beside-layers.md) (2026-10-13)
-- [031. Steps from another node](031-steps-from-another-node.md) (2026-10-14)
-- [093. A node may sit off its cell by a fraction](093-a-node-may-sit-off-its-cell-by-a-fraction.md) (2026-11-07)
 - [152. An agent states relations, and the engine turns them into cells of its grid](152-an-agent-states-relations-and-the-engine-turns-them-into-cells-of-its-grid.md) (2026-11-27)
 - [153. Where a thing sits is said by eight relations, each held exactly](153-where-a-thing-sits-is-said-by-eight-relations-each-held-exactly.md) (2026-11-27)
 - [014. Nodes sized to their text](014-nodes-sized-to-their-text.md) (2026-10-11)

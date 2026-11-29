@@ -119,11 +119,9 @@ Roadmap
 │   ├── ⬜ CP3.2: More shapes — the shapes diagrams use by convention
 │   │   └── ⬜ More shapes
 │   └── 🟨 CP3.3: Clean up — the code after the default look and the shapes
-│       ├── ⬜ Attachments
 │       ├── ⬜ The column grid lies with the layout
 │       ├── ⬜ Where nodes land is found once for each write
-│       ├── ⬜ A node placed by steps vanishes on a text's cell
-│       ├── ⬜ A node placed by steps drawn off the cell its steps name
+│       ├── ⬜ A part beside a wall's span left out where the wall runs across
 │       ├── ⬜ The tests of the command line start it for each command
 │       ├── ⬜ Each sort is turned into geometry in one place
 │       ├── 🟨 One declaration for each attribute
@@ -134,6 +132,9 @@ Roadmap
 │       ├── ⬜ A weight level is checked in one place
 │       ├── 🟨 Every smell `broom` finds is cleared
 │       ├── ⬜ Keep and extend
+│       ├── ✅ Attachments
+│       ├── ✅ A node placed by steps vanishes on a text's cell
+│       ├── ✅ A node placed by steps drawn off the cell its steps name
 │       ├── ✅ The main tests check one behaviour each
 │       ├── ✅ The operations of the model load one another
 │       ├── ✅ The router's steps load one another
@@ -568,7 +569,7 @@ Places beside a layer and an order.
 
 - ✅ Equal heights in a layer: Nodes of a layer share one height.
 - ✅ Columns: Columns are a placement fact.
-- ✅ Steps from another node: A node sits some cells from another.
+- ✅ Steps from another node: A node sat some cells from another, until a part attached to a side of its node took their place on 2026-11-29.
 - ✅ Optional layer labels: A layer needs no label and a layer with a look is drawn.
 
 **Delivers:**
@@ -923,13 +924,10 @@ Once the work of CP3: A good picture with nothing tuned is done, its code is mad
 
 **Tasks:**
 
-- ⬜ Attachments: A node is attached to one of 8 sides of another node, in place of steps from another node.
-  - It comes here ahead of the layout's own checkpoint, since the grid leaves the objects only once no fact counts its cells.
 - ⬜ The column grid lies with the layout: [I93: The column grid lies with the layout](ISSUES.md#i93-the-column-grid-lies-with-the-layout)
 - ⬜ Where nodes land is found once for each write: [I65: Where nodes land is found once for each write](ISSUES.md#i65-where-nodes-land-is-found-once-for-each-write)
-  - The owner moved it here from CP5.5: Clean up on 2026-11-27, to fix I62: A node placed by steps vanishes on a text's cell at its root.
-- ⬜ A node placed by steps vanishes on a text's cell: [I62: A node placed by steps vanishes on a text's cell](ISSUES.md#i62-a-node-placed-by-steps-vanishes-on-a-texts-cell)
-- ⬜ A node placed by steps drawn off the cell its steps name: [I89: A node placed by steps drawn off the cell its steps name](ISSUES.md#i89-a-node-placed-by-steps-drawn-off-the-cell-its-steps-name)
+  - The owner moved it here from CP5.5: Clean up on 2026-11-27, to fix at its root a node placed by steps that vanished on a text's cell.
+- ⬜ A part beside a wall's span left out where the wall runs across: [I94: A part beside a wall's span left out where the wall runs across](ISSUES.md#i94-a-part-beside-a-walls-span-left-out-where-the-wall-runs-across)
 - ⬜ The tests of the command line start it for each command: [I92: The tests of the command line start it for each command](ISSUES.md#i92-the-tests-of-the-command-line-start-it-for-each-command)
 - ⬜ Each sort is turned into geometry in one place: [I83: Each sort is turned into geometry in one place](ISSUES.md#i83-each-sort-is-turned-into-geometry-in-one-place)
   - Open: [What the structure of 2026-11-20 leaves open](TODO.md#p1discussion-what-the-structure-of-2026-11-20-leaves-open).
@@ -943,6 +941,17 @@ Once the work of CP3: A good picture with nothing tuned is done, its code is mad
 - ⬜ A weight level is checked in one place: [I86: A weight level is checked in one place](ISSUES.md#i86-a-weight-level-is-checked-in-one-place)
 - 🟨 Every smell `broom` finds is cleared: [I68: Every smell `broom` finds is cleared](ISSUES.md#i68-every-smell-broom-finds-is-cleared)
 - ⬜ Keep and extend: Refactor what the checkpoint's work made tangled · delete what it made dead · settle what it left open.
+- ✅ Attachments: a part of a node is attached to one of its 8 sides, in place of steps from another node (2026-11-29).
+  - It came here ahead of the layout's own checkpoint, since the grid leaves the objects only once no fact counts its cells.
+  - Built first as a node of its own, its uses turned out to be peers of their nodes, and the owner narrowed it on 2026-11-29 to a part: no edge ends at it, no node is attached to it, and its group is its node's, which the engine writes.
+  - Steps from another node and their codes went, and the routing cases dropdown and waterfall place their nodes by layers and columns with the same pixels as before.
+  - The fuzz generator attaches new parts with no edge to nodes of a layer in about one seed of four, where it placed nodes by steps.
+  - `pnpm bench diff a7c86078 --seeds 200` changed 0 of 20 fixtures and the 51 of 200 seeds that now hold a part: bends 13499 → 13535 · crossings 14019 → 14071 · `wall-crossed` 56 → 22 · `needless-bend` 37 → 33 · `overflow` 2 → 2.
+  - `pnpm bench routes` found 0 of 29 cases better and 0 worse.
+  - Related: decision 153 "Where a thing sits is said by eight relations, each held exactly".
+  - Open: [What an attachment is, and how far it sits from its node](TODO.md#p1discussion-what-an-attachment-is-and-how-far-it-sits-from-its-node).
+- ✅ A node placed by steps vanishes on a text's cell: steps went with the task Attachments, so no node lands on a text's cell by steps (2026-11-29).
+- ✅ A node placed by steps drawn off the cell its steps name: steps went with the task Attachments, so no place counts the grid's columns (2026-11-29).
 - ✅ The main tests check one behaviour each: the sweeps over random diagrams run in `pnpm fuzz` alone, and no test asserts a speed (2026-11-27).
   - The owner held on 2026-11-27 that the tests should not lean on long tests.
   - `pnpm test` ran 1110 tests in 227 s of test time where 1119 had taken 539 s, and in about 57 s on the clock where it had taken about 70 s.
@@ -984,11 +993,12 @@ Once the work of CP3: A good picture with nothing tuned is done, its code is mad
 
 - [I3: One declaration for each attribute](ISSUES.md#i3-one-declaration-for-each-attribute)
 - One function for each sort of fact of the drawing, done on 2026-11-19.
-- [I62: A node placed by steps vanishes on a text's cell](ISSUES.md#i62-a-node-placed-by-steps-vanishes-on-a-texts-cell)
+- A node placed by steps vanishes on a text's cell, done on 2026-11-29.
 - [I65: Where nodes land is found once for each write](ISSUES.md#i65-where-nodes-land-is-found-once-for-each-write)
 - [I93: The column grid lies with the layout](ISSUES.md#i93-the-column-grid-lies-with-the-layout)
+- [I94: A part beside a wall's span left out where the wall runs across](ISSUES.md#i94-a-part-beside-a-walls-span-left-out-where-the-wall-runs-across)
 - [F2.5: Attachments](../features/F2-layout.md#f25-attachments)
-- [I89: A node placed by steps drawn off the cell its steps name](ISSUES.md#i89-a-node-placed-by-steps-drawn-off-the-cell-its-steps-name)
+- A node placed by steps drawn off the cell its steps name, done on 2026-11-29.
 - The main tests check one behaviour each, done on 2026-11-27.
 - [I92: The tests of the command line start it for each command](ISSUES.md#i92-the-tests-of-the-command-line-start-it-for-each-command)
 - The operations of the model load one another, done on 2026-11-19.

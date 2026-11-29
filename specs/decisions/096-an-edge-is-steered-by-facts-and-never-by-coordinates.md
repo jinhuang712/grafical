@@ -16,8 +16,6 @@ An agent may say where an edge passes, what it goes with, where along its way it
 - `edge --set --bend-at` turns an edge at 0.25, 0.5 or 0.75 of its way.
 - `edge --set --stretch` widens a detour by a multiple.
 
-A step that overlaps anything refuses the write, as an offset does.
-
 ## Not chosen
 
 - A bend point or a run's length in pixels.

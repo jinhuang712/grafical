@@ -50,7 +50,7 @@ Features
 │   ├── 🚧 F2.4: Columns [better to have] — a second placement fact beside layers (dividers not built)
 │   │   ├── ✅ F2.4.1: Column headings [better to have] — a label above a column
 │   │   └── ⬜ F2.4.2: Column dividers [better to have · normal] — a dashed line between neighbouring columns
-│   ├── ⬜ F2.5: Attachments [better to have · urgent] — a node attached to a side of another
+│   ├── ✅ F2.5: Attachments [better to have] — a part attached to a side of its node
 │   ├── ✅ F2.6: Spacing [better to have] — margins and gaps set on an object or in its styles
 │   ├── 🚧 F2.7: How edges are drawn [must have] — grafical routes every edge (most rules for clean edges are not built)
 │   │   ├── ✅ F2.7.1: Edge sides [better to have] — the side an edge leaves or enters by
@@ -162,7 +162,7 @@ Features
 - **Real-time collaboration or accounts or a hosted service:** git already shares the file and keeps its history ([009. Git as the history](specs/decisions/009-git-as-the-history.md)).
 - **The same facts always giving the same picture whatever order they arrived in:** the file fixes the picture ([024. Same file exact, same facts mostly](specs/decisions/024-same-file-exact-same-facts-mostly.md)).
 - **A layer reordered by the engine to tidy it:** the engine does not choose an order, and the agent compares orders with `--try` ([033. The agent states every order](specs/decisions/033-the-agent-states-every-order.md)).
-- **Docking to an edge or placement such as "between":** columns and attachments cover them, and a second way to say one thing is one more choice.
+- **Docking to an edge or placement such as "between":** columns and the order of a layer cover them, and a second way to say one thing is one more choice.
 - **Zones:** walls and groups cover them.
 - **Ports and tags:** they add choices with little gain, and a sublabel holds a port.
 - **Rules a diagram sets itself:** an agent reads its own picture through `show`, and the owner judged them invalid ([120. A feature is weighed by its class and not by a measure](specs/decisions/120-a-feature-is-weighed-by-its-class-and-not-by-a-measure.md)).

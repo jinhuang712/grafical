@@ -35,7 +35,7 @@ command line   prints the outcome and a block per problem
 The three parts of the layout take turns, because each needs what the one before it decided:
 
 ```text
-placement   nodes placed by steps, sizes, the order of each layer
+placement   attached nodes in their rows, sizes, the order of each layer
 routing     stand-ins for container ends, and which edges cross between neighbours
 placement   the column grid and the x of every node, with room for those edges and their labels
 text        each band's label, which the edges keep clear of

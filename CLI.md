@@ -129,14 +129,9 @@ Each `--set` below lists its flags, and those a new object needs are marked as r
 | `--style <styles>` | the styles it marks | — |
 | `--like <node>` | follow another node's look | — |
 | `--layer <layer>` with `--first` · `--last` · `--before <node>` · `--after <node>` | the place of a new node in a layer | — |
-| `--from <node>` with `--down` · `--up` · `--left` · `--right <n>` | the place of a new node by steps from another, from 1 to 10 | — |
+| `--attach <node>` with `--side <side>` | the place of a part of a node in a layer, on a side of the screen: `top-left` · `top` · `top-right` · `left` · `right` · `bottom-left` · `bottom` · `bottom-right` | — |
 
-**Status of its planned flags:**
-
-- ⬜ `--attach <node>` with `--side <side>` attaches the node to a side of another node, in the screen's directions: `top-left` · `top` · `top-right` · `left` · `right` · `bottom-left` · `bottom` · `bottom-right`.
-  - It takes no layer and no order, and it takes room as part of the node it is attached to.
-  - A second node on a side that one already takes is refused.
-- ⬜ `--from` with its steps goes for `--attach`.
+An attached node takes no layer, order, column, alignment, group or lane of its own, and its group is its node's. No edge ends at it, no node is attached to it, and a second node on a side that one already takes is refused.
 
 **Called by:** both
 

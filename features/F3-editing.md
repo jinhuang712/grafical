@@ -165,8 +165,9 @@ Several nodes become one, and a node goes with its edges.
   - It keeps each of their edges once and drops the edges between them.
   - It may reuse a merged node's ID.
   - Nodes aligned to a merged node lose the alignment.
+  - Nodes attached to a merged node are attached to the new one.
 - `node --remove` takes the node's edges with it and reports their IDs.
-  - A node that others are placed by steps from stays while they are (`step-anchor`).
+  - A node that others are attached to stays while they are (`attach-anchor`).
 
 - **Design:**
   - [1. Operations are the only way a diagram changes](../DESIGNS.md#1-operations-are-the-only-way-a-diagram-changes)
@@ -204,7 +205,7 @@ One operation for a common edit or a common shape, such as "put a cache between 
   - Several objects keep the order given among themselves.
   - One that cannot move refuses them all.
 - A swap is one move, such as `node --move b --before a`.
-- A move changes only a place: an order, and for a node its layer too.
+- A move changes only a place: an order, and for a node its layer or the side of the node it is attached to.
   - A member joins or leaves a group, a lane or a column with `--set`.
 
 - **Stance:** [Why does a diagram get worse as it grows?](../PHILOSOPHY.md#why-does-a-diagram-get-worse-as-it-grows)

@@ -44,4 +44,4 @@ Once every attribute of a style could be set on the object itself, each object h
 
 ## Consequences
 
-The columns are shared by every layer, so a layer's left margin moves its first column in every layer, as a node's margin widens its column, and one layer cannot be indented alone until a node may sit off its cell. At the canvas side a margin is room beyond the diagram's own, and content already further in has that room already. A mark's hex color stays as written when the stylesheet changes and a hue follows it, as on every object.
+The columns are shared by every layer, so a layer's left margin moves its first column in every layer, as a node's margin widens its column, and one layer cannot be indented alone. At the canvas side a margin is room beyond the diagram's own, and content already further in has that room already. A mark's hex color stays as written when the stylesheet changes and a hue follows it, as on every object.
