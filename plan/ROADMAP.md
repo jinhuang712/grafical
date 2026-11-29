@@ -953,7 +953,6 @@ Once the work of CP3: A good picture with nothing tuned is done, its code is mad
   - `pnpm bench diff a7c86078 --seeds 200` changed 0 of 20 fixtures and the 51 of 200 seeds that now hold a part: bends 13499 → 13535 · crossings 14019 → 14071 · `wall-crossed` 56 → 22 · `needless-bend` 37 → 33 · `overflow` 2 → 2.
   - `pnpm bench routes` found 0 of 29 cases better and 0 worse.
   - Related: decision 153 "Where a thing sits is said by eight relations, each held exactly".
-  - Open: [What an attachment is, and how far it sits from its node](TODO.md#p1discussion-what-an-attachment-is-and-how-far-it-sits-from-its-node).
 - ✅ A node placed by steps vanishes on a text's cell: steps went with the task Attachments, so no node lands on a text's cell by steps (2026-11-29).
 - ✅ A node placed by steps drawn off the cell its steps name: steps went with the task Attachments, so no place counts the grid's columns (2026-11-29).
 - ✅ The main tests check one behaviour each: the sweeps over random diagrams run in `pnpm fuzz` alone, and no test asserts a speed (2026-11-27).

@@ -52,6 +52,10 @@ The places of a diagram grew one at a time over a month, around a grid the engin
   - The same words would draw another picture once the flow turns.
 - A balance the agent states.
   - Where the facts leave a coordinate open it is the engine's, and every tree would need one more fact.
+- An attachment as a sort of its own rather than a node.
+  - Attachment is a relation on a node, decided on 2026-11-29.
+- A fixed tight gap for attachments.
+  - How far two things sit apart belongs to room, not to the attachment relation, decided on 2026-11-29.
 
 ## Consequences
 
