@@ -9,11 +9,11 @@
 import type { OpError } from "../../core/errors.ts";
 import { type Diagram, FORMAT_VERSION } from "../../objects/diagram.ts";
 import { flagOf } from "../../objects/file/words.ts";
-import { writeDiagram } from "../../objects/io.ts";
 import { wallNames } from "../../objects/members.ts";
 import { orderByColumns, orderByLanes, syncOrders } from "../../objects/order.ts";
 import type { Themes } from "../../theme/themes.ts";
 import { type Op, parseOp } from "../ops.ts";
+import { checkIntegrity } from "../schema.ts";
 import { columnSet, moveColumn, removeColumn } from "./column.ts";
 import { copyGroup } from "./copy.ts";
 import { diagramSet, makeDiagram } from "./diagram.ts";
@@ -35,7 +35,6 @@ import { styleMove, styleRemove, styleSet } from "./style.ts";
 import { textMove, textRemove, textSet } from "./text.ts";
 import { typeRemove, typeSet } from "./type.ts";
 import { removeWall, wallSet } from "./wall.ts";
-import { wholeChecks } from "./whole.ts";
 
 export type { ApplyResult } from "./shared.ts";
 
@@ -115,20 +114,24 @@ export function run(s: State, op: Op, i: number): OpError[] {
   return (RUNS[op.op] as Run<Op["op"]>)(s, op as never, i);
 }
 
-/** The checks of the whole diagram the operation made, in turn; the diagram again when it passes them. */
-function checked(d: Diagram, changed: string[], themes: Themes, index: number): ApplyResult {
-  const s: State = { d, changed, themes };
-  for (const [k, check] of wholeChecks(themes).entries()) {
-    const errors = check(s, index);
-    if (errors.length > 0)
-      return { errors: errors.map((e) => ({ ...e, whole: true, stage: k + 1 })) };
+/** Stage number of the whole-diagram integrity check, ahead of the column grid's checks. */
+const INTEGRITY_STAGE = 1;
+
+/**
+ * Checks the integrity of the whole diagram and clears empty container lists so the file omits them.
+ * Returns `changed: []`; `write` adds its own changed ids on top.
+ */
+export function checkFacts(d: Diagram, themes: Themes, index = 0): ApplyResult {
+  const errors = checkIntegrity(d, themes, index);
+  if (errors.length > 0) {
+    return { errors: errors.map((e) => ({ ...e, whole: true, stage: INTEGRITY_STAGE })) };
   }
-  if (s.d.groups !== undefined && s.d.groups.length === 0) delete s.d.groups;
-  if (s.d.lanes !== undefined && s.d.lanes.length === 0) delete s.d.lanes;
-  return { diagram: s.d, changed: s.changed };
+  if (d.groups !== undefined && d.groups.length === 0) delete d.groups;
+  if (d.lanes !== undefined && d.lanes.length === 0) delete d.lanes;
+  return { diagram: d, changed: [] };
 }
 
-/** One operation as a write: what it makes, with what follows each change, checked whole. */
+/** One operation as a write: what it makes, with what follows each change, checked for integrity. */
 function write(diagram: Diagram | null, op: Op, themes: Themes, i: number): ApplyResult {
   let s: State;
   let errors: OpError[];
@@ -168,30 +171,21 @@ function write(diagram: Diagram | null, op: Op, themes: Themes, i: number): Appl
   touch(s, ...orderByColumns(s.d));
   // Each layer's order lists its nodes and the texts in its cells (specs/decisions, "A text is the picture's own words, and a note is words about one object").
   syncOrders(s.d);
-  return checked(s.d, s.changed, themes, i);
+  const checked = checkFacts(s.d, themes, i);
+  return "errors" in checked ? checked : { diagram: checked.diagram, changed: s.changed };
 }
 
 /**
- * Applies operations in turn, each one a write of its own: the diagram after the last, or the errors of the first
- * that is refused, with its index. `diagram` is null before the file is made, which only `diagram.set` does. No
- * operation checks the diagram as it is; nothing is changed in the input. `themes` are the themes the
- * pipeline read, since a stylesheet is another file than the diagram's.
+ * Applies one operation to a diagram (or creates one with `diagram.set`), checked for integrity.
+ * `themes` are handed in by the pipeline, since a stylesheet is another file than the diagram's.
  */
-export function applyOps(diagram: Diagram | null, ops: readonly Op[], themes: Themes): ApplyResult {
-  if (ops.length === 0) {
-    if (diagram === null) return { errors: [{ code: "no-diagram", index: 0, found: "" }] };
-    return checked(structuredClone(diagram), [], themes, 0);
-  }
-  let d = diagram;
-  let changed: string[] = [];
-  for (const [i, given] of ops.entries()) {
-    const op = parseOp(given, i);
-    if (Array.isArray(op)) return { errors: op };
-    const r = write(d, op, themes, i);
-    if ("errors" in r) return r;
-    if (d !== null && writeDiagram(r.diagram) === writeDiagram(d)) continue;
-    changed = [...new Set([...changed, ...r.changed])];
-    d = r.diagram;
-  }
-  return { diagram: d as Diagram, changed };
+export function applyOp(
+  diagram: Diagram | null,
+  given: Op,
+  themes: Themes,
+  index = 0,
+): ApplyResult {
+  const op = parseOp(given, index);
+  if (Array.isArray(op)) return { errors: op };
+  return write(diagram, op, themes, index);
 }

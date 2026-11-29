@@ -119,7 +119,6 @@ Roadmap
 │   ├── ⬜ CP3.2: More shapes — the shapes diagrams use by convention
 │   │   └── ⬜ More shapes
 │   └── 🟨 CP3.3: Clean up — the code after the default look and the shapes
-│       ├── ⬜ The column grid lies with the layout
 │       ├── ⬜ Where nodes land is found once for each write
 │       ├── ⬜ A part beside a wall's span left out where the wall runs across
 │       ├── ⬜ The tests of the command line start it for each command
@@ -132,6 +131,7 @@ Roadmap
 │       ├── ⬜ A weight level is checked in one place
 │       ├── 🟨 Every smell `broom` finds is cleared
 │       ├── ⬜ Keep and extend
+│       ├── ✅ The column grid lies with the layout
 │       ├── ✅ Attachments
 │       ├── ✅ A node placed by steps vanishes on a text's cell
 │       ├── ✅ A node placed by steps drawn off the cell its steps name
@@ -924,7 +924,6 @@ Once the work of CP3: A good picture with nothing tuned is done, its code is mad
 
 **Tasks:**
 
-- ⬜ The column grid lies with the layout: [I93: The column grid lies with the layout](ISSUES.md#i93-the-column-grid-lies-with-the-layout)
 - ⬜ Where nodes land is found once for each write: [I65: Where nodes land is found once for each write](ISSUES.md#i65-where-nodes-land-is-found-once-for-each-write)
   - The owner moved it here from CP5.5: Clean up on 2026-11-27, to fix at its root a node placed by steps that vanished on a text's cell.
 - ⬜ A part beside a wall's span left out where the wall runs across: [I94: A part beside a wall's span left out where the wall runs across](ISSUES.md#i94-a-part-beside-a-walls-span-left-out-where-the-wall-runs-across)
@@ -941,6 +940,11 @@ Once the work of CP3: A good picture with nothing tuned is done, its code is mad
 - ⬜ A weight level is checked in one place: [I86: A weight level is checked in one place](ISSUES.md#i86-a-weight-level-is-checked-in-one-place)
 - 🟨 Every smell `broom` finds is cleared: [I68: Every smell `broom` finds is cleared](ISSUES.md#i68-every-smell-broom-finds-is-cleared)
 - ⬜ Keep and extend: Refactor what the checkpoint's work made tangled · delete what it made dead · settle what it left open.
+- ✅ The column grid lies with the layout: the column grid moved from `src/objects/cells/` to `src/layout/grid/`, and the pipeline runs its checks of alignments and groups after the operations (2026-11-29).
+  - `src/operations/` reads nothing of `src/layout/`, and `test/code/layers.test.ts` holds `grid` between `place` and `base` inside the layout.
+  - `pnpm bench diff af5aea87 --seeds 200` changed 0 of 20 fixtures and 0 of 200 fuzz seeds.
+  - `pnpm bench routes` found 0 of 29 cases better and 0 worse.
+  - Related: decision 152 "An agent states relations, and the engine turns them into cells of its grid".
 - ✅ Attachments: a part of a node is attached to one of its 8 sides, in place of steps from another node (2026-11-29).
   - It came here ahead of the layout's own checkpoint, since the grid leaves the objects only once no fact counts its cells.
   - Built first as a node of its own, its uses turned out to be peers of their nodes, and the owner narrowed it on 2026-11-29 to a part: no edge ends at it, no node is attached to it, and its group is its node's, which the engine writes.
@@ -995,7 +999,7 @@ Once the work of CP3: A good picture with nothing tuned is done, its code is mad
 - One function for each sort of fact of the drawing, done on 2026-11-19.
 - A node placed by steps vanishes on a text's cell, done on 2026-11-29.
 - [I65: Where nodes land is found once for each write](ISSUES.md#i65-where-nodes-land-is-found-once-for-each-write)
-- [I93: The column grid lies with the layout](ISSUES.md#i93-the-column-grid-lies-with-the-layout)
+- The column grid lies with the layout, done on 2026-11-29.
 - [I94: A part beside a wall's span left out where the wall runs across](ISSUES.md#i94-a-part-beside-a-walls-span-left-out-where-the-wall-runs-across)
 - [F2.5: Attachments](../features/F2-layout.md#f25-attachments)
 - A node placed by steps drawn off the cell its steps name, done on 2026-11-29.

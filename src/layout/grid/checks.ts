@@ -1,7 +1,7 @@
 // The checks of the facts the column grid reads (specs/decisions, "Layout computed again on every change", "Layers
 // unseen, groups as systems"): each finds what the grid cannot hold, with no pixel.
 
-import type { Diagram } from "../diagram.ts";
+import type { Diagram } from "../../objects/diagram.ts";
 import type { AlignmentProblem } from "./align.ts";
 import { buildGrid, type GroupProblem } from "./index.ts";
 import { withCellTexts } from "./texts.ts";

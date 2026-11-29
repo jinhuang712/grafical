@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { validateAlignments, validateGroups } from "../../src/layout/grid/checks.ts";
 import { layout, layoutFramed } from "../../src/layout/index.ts";
-import { validateAlignments, validateGroups } from "../../src/objects/cells/checks.ts";
 import type { Diagram } from "../../src/objects/diagram.ts";
 import type { DiagramNode } from "../../src/objects/nodes/node.ts";
 import { orderNodes } from "../../src/objects/places.ts";

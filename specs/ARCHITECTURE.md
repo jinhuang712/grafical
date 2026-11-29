@@ -63,7 +63,7 @@ text measurer
 core
 ```
 
-The layout's folders keep an order of their own: the stages, then text placement, routing, placement and what they share.
+The layout's folders keep an order of their own: the stages, then text placement, routing, placement, the column grid and what they share.
 
 ## The command line
 
@@ -73,7 +73,7 @@ Folder: `src/cli/`.
 
 ## The pipeline
 
-Carries one command from the file to its end. For a write it reads the diagram with the files of its marks and stylesheets, applies the operation through the operations, lays the result out, checks it and writes the file. It hands the operations the themes it read, since a stylesheet is another file, and it says where each problem came from, the command or the file as it was. `--try` takes the same way and writes nothing. For a command that only reads it lays the file's diagram out once, checks it and hands back the problems and the counts, and for `render` it writes the pictures.
+Carries one command from the file to its end. For a write it reads the diagram with the files of its marks and stylesheets, applies the operation through the operations, runs the column grid's checks of alignments and groups, lays the result out, checks it and writes the file. It hands the operations the themes it read, since a stylesheet is another file, and it says where each problem came from, the command or the file as it was. `--try` takes the same way and writes nothing. For a command that only reads it lays the file's diagram out once, checks it and hands back the problems and the counts, and for `render` it writes the pictures.
 
 Folder: `src/pipeline/`.
 
@@ -88,18 +88,18 @@ Folder: `src/operations/`, with the rules of the whole diagram in `src/operation
 Define what a diagram holds: layers, nodes, edges, groups, lanes, columns, walls, notes, marks, texts and the legend, with the types and styles they name. They lie in three levels, and each reads only those under it.
 
 ```text
-the whole diagram   which objects it holds · what links two sorts · the reading and the writing of a file · the column grid
+the whole diagram   which objects it holds · what links two sorts · the reading and the writing of a file
 the sorts           one file for each in a folder of its family, which says what one object of the sort is
 the shared words    the declarations of attributes · the grammar of the file
 ```
 
-A fact that needs two sorts lies with the whole diagram and in neither sort's file, such as the nodes a group holds or which way a lane runs. The model holds its objects as the file does: a node names its layer, the order across a layer is a list of its own, a label names the edge or the region it is on, a mark names its node and its slot, and every attribute takes the file's word. Where each node is, and every change of a node's place, is asked of `src/objects/places.ts` alone. A label is asked of `labels.ts` and the marks of a node of `marks.ts` in the same way. The column grid says the cell each node takes and whether the stated places can hold together. `test/code/sorts.test.ts` holds the levels, and what still runs against them is a list that may only shrink. How the file is laid out is in [the .grafical file](grafical-file.md).
+A fact that needs two sorts lies with the whole diagram and in neither sort's file, such as the nodes a group holds or which way a lane runs. The model holds its objects as the file does: a node names its layer, the order across a layer is a list of its own, a label names the edge or the region it is on, a mark names its node and its slot, and every attribute takes the file's word. Where each node is, and every change of a node's place, is asked of `src/objects/places.ts` alone. A label is asked of `labels.ts` and the marks of a node of `marks.ts` in the same way. `test/code/sorts.test.ts` holds the levels, and what still runs against them is a list that may only shrink. How the file is laid out is in [the .grafical file](grafical-file.md).
 
-Folder: `src/objects/`, with the sorts in a folder for each family (`nodes/` · `edges/` · `regions/` · `texts/` · `legend/` · `classes/`), the shared words in `src/objects/file/` and the column grid in `src/objects/cells/`.
+Folder: `src/objects/`, with the sorts in a folder for each family (`nodes/` · `edges/` · `regions/` · `texts/` · `legend/` · `classes/`) and the shared words in `src/objects/file/`.
 
 ## Placement
 
-Sizes every node and gives it its place from the column grid of the objects, spaces the layers, and sizes groups, lanes, bands, bars, walls and the canvas. It stores no position. How it works is in [placement](placement.md).
+Sizes every node and gives it its place from the column grid in `src/layout/grid/`, spaces the layers, and sizes groups, lanes, bands, bars, walls and the canvas. It stores no position. How it works is in [placement](placement.md).
 
 Folder: `src/layout/place/`.
 

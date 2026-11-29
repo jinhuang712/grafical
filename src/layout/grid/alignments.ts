@@ -1,4 +1,4 @@
-import type { Diagram } from "../diagram.ts";
+import type { Diagram } from "../../objects/diagram.ts";
 import type { AlignmentProblem } from "./align.ts";
 import { inTheWay } from "./in-the-way.ts";
 import type { GridNodes } from "./nodes.ts";

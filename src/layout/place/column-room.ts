@@ -1,13 +1,13 @@
 // The room between the columns of the grid (specs/placement.md, "The column grid"): every fact that keeps two things
 // apart across asks a least distance between two columns, and each column takes the leftmost x that keeps them all.
 
-import type { Grid } from "../../objects/cells/index.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import type { Edge } from "../../objects/edges/edge.ts";
 import type { Wall } from "../../objects/regions/wall.ts";
 import { wallRun, wallSplit } from "../../objects/runs.ts";
 import { GROUP, LANE, ROUTE, STEP, WALL } from "../base/sizes.ts";
 import { ceilTo, GRID } from "../base/snap.ts";
+import type { Grid } from "../grid/index.ts";
 import type { PLayer, PlaceText, PNode } from "./across.ts";
 import type { Reach } from "./attach.ts";
 import type { Spaces } from "./column-spaces.ts";

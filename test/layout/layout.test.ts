@@ -1,9 +1,9 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { check as checker } from "../../src/check/index.ts";
 import type { Point, Rect } from "../../src/core/geometry.ts";
+import { validateAlignments, validateGroups } from "../../src/layout/grid/checks.ts";
 import { edgeTrouble, layout, routeStats } from "../../src/layout/index.ts";
 import type { Scene, SceneEdge } from "../../src/layout/scene.ts";
-import { validateAlignments, validateGroups } from "../../src/objects/cells/checks.ts";
 import type { Diagram } from "../../src/objects/diagram.ts";
 import { withLabel } from "../../src/objects/labels.ts";
 import { nodesIn } from "../../src/objects/places.ts";

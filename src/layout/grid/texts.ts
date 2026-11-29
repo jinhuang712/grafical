@@ -1,10 +1,10 @@
 // Texts in cells (specs/decisions, "A text is the picture's own words, and a note is words about one object"): a text
 // of a cell takes room as a node does, so the column grid treats it as a node of its layer, of the box it is handed.
 
-import type { Diagram } from "../diagram.ts";
-import { DEFAULT_NODE_KIND, type DiagramNode } from "../nodes/node.ts";
-import { membersIn, nodesIn, withLayers } from "../places.ts";
-import type { DiagramText } from "../texts/text.ts";
+import type { Diagram } from "../../objects/diagram.ts";
+import { DEFAULT_NODE_KIND, type DiagramNode } from "../../objects/nodes/node.ts";
+import { membersIn, nodesIn, withLayers } from "../../objects/places.ts";
+import type { DiagramText } from "../../objects/texts/text.ts";
 
 /**
  * The diagram with each text of a cell as a node of its layer, in the order the layer's order gives, of the box its words

@@ -1,5 +1,4 @@
 import { placeAttached } from "../../objects/attached.ts";
-import { withCellTexts } from "../../objects/cells/texts.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import { labelsOf } from "../../objects/labels.ts";
 import { marksByNode } from "../../objects/marks.ts";
@@ -13,6 +12,7 @@ import { type Theme, themeOf } from "../../theme/themes.ts";
 import { GROUP, ROUTE, STEP, WALL } from "../base/sizes.ts";
 import { ceil4 } from "../base/snap.ts";
 import { layerMargins, spacingOf } from "../base/space.ts";
+import { withCellTexts } from "../grid/texts.ts";
 import { narrower } from "../labels/edge-label.ts";
 import { measureText } from "../labels/text.ts";
 import { type Placement, placeAcross } from "../place/across.ts";

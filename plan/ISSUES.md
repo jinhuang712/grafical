@@ -43,8 +43,7 @@ Issues
 │   ├── I83: Each sort is turned into geometry in one place
 │   ├── I84: A type of diagram has fixed places
 │   ├── I85: A loaded diagram is one value
-│   ├── I86: A weight level is checked in one place
-│   └── I93: The column grid lies with the layout
+│   └── I86: A weight level is checked in one place
 ├── perf
 │   └── I31: Cut the cost of a first draft
 ├── test
@@ -490,13 +489,13 @@ Issues
 
 - type: refactor
 - why: Five files find where each node lands on their own, some with the texts of cells and some without.
-  - They are `src/operations/schema.ts` · the checks in `src/objects/cells/checks.ts` · the layout · `src/check/index.ts` · `src/check/drawing.ts`.
+  - They are `src/operations/schema.ts` · the checks in `src/layout/grid/checks.ts` · the layout · `src/check/index.ts` · `src/check/drawing.ts`.
   - A write on the fixture dispatch built the column grid 4 times and placed nodes by steps 11 times, and with one node placed by steps it built the grid 17 times.
   - The three checks the model asks of the layout cost about a fifth of one layout: 3.8 ms against 14.8 ms on the fixture grocer, the median of 15 runs on one Mac.
   - A node placed by steps vanished on a text's cell, one result of places found in two ways, until steps went on 2026-11-29.
   - With the places found once, the model reads them and calls no layout of its own, as a review of 2026-11-12 asked.
   - Since 2026-11-29 the attached nodes are put in rows in 5 places: the layout's measure · the check of walls in `src/operations/schema.ts` · `src/check/index.ts` · twice in `src/check/drawing.ts`.
-  - Since 2026-11-20 the column grid lies with the objects, and the operations still build the grid for each of their checks in one write.
+  - Since 2026-11-29 the column grid lies with the layout in `src/layout/grid/`, and the pipeline still builds the grid for each check in one write.
   - A try on 2026-11-27 finds where every node and every text of a cell lands once, in `land` of `src/objects/cells/landed.ts`.
     - A write with one node placed by steps builds the grid 5 times where it built it 17 times.
   - The try leaves 4 things that keep the answer from being one:
@@ -507,7 +506,6 @@ Issues
   - A text of a cell and a stand-in node take a cell as made-up nodes, as I83: Each sort is turned into geometry in one place records.
 - found: looking into how the model asks the layout, 2026-11-13
 - branch: `wt-one-landing` with four commits on `380b53b9`, not landed
-- next: I93: The column grid lies with the layout
 
 ## I68: Every smell `broom` finds is cleared
 
@@ -695,15 +693,6 @@ Issues
   - The cause is a guess not yet measured: `runMain` in `test/cli/sandbox.ts` starts the command line with `spawnSync` for every command.
   - A command took a median of 249 to 256 ms on 2026-11-20, as T1: Speed records.
 - found: ranking the tests by their time once the sweeps left `pnpm test`, 2026-11-27
-
-## I93: The column grid lies with the layout
-
-- type: refactor
-- why: Decision 152 "An agent states relations, and the engine turns them into cells of its grid" makes the grid a tool of the layout, and the grid lies among the objects in `src/objects/cells/`.
-  - It lay there since a node placed by steps stood in a layer only through the grid, and steps went on 2026-11-29.
-  - The checks of alignments and groups still read it from the objects.
-  - Decision 148 "Objects say what a diagram is, the layout says where things go, and each thing has one home" lists cells among the families of objects.
-- found: the owner's talk on the column grid, 2026-11-27
 
 ## I94: A part beside a wall's span left out where the wall runs across
 

@@ -1,7 +1,7 @@
 import { check } from "../../src/check/index.ts";
+import { validateAlignments, validateGroups } from "../../src/layout/grid/checks.ts";
 import { layout } from "../../src/layout/index.ts";
 import { fits } from "../../src/layout/place/size.ts";
-import { validateAlignments, validateGroups } from "../../src/objects/cells/checks.ts";
 import type { Diagram } from "../../src/objects/diagram.ts";
 import { type Edge, STEP_NUMBER_MAX } from "../../src/objects/edges/edge.ts";
 import { setLabel } from "../../src/objects/labels.ts";

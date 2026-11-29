@@ -1,8 +1,8 @@
 // What the fuzz generator draws on a diagram after its operations: groups, lanes, walls and the edges that end at containers.
 
 import { check } from "../../src/check/index.ts";
+import { validateAlignments, validateGroups } from "../../src/layout/grid/checks.ts";
 import { layout } from "../../src/layout/index.ts";
-import { validateAlignments, validateGroups } from "../../src/objects/cells/checks.ts";
 import type { Diagram } from "../../src/objects/diagram.ts";
 import type { Edge } from "../../src/objects/edges/edge.ts";
 import { setLabel, withLabel } from "../../src/objects/labels.ts";

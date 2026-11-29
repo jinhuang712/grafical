@@ -33,6 +33,7 @@ const LAYOUT: readonly (readonly string[])[] = [
   ["labels"],
   ["route"],
   ["place"],
+  ["grid"],
   ["base"],
 ];
 

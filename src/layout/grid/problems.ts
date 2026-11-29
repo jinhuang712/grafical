@@ -2,8 +2,8 @@
 // nodes their columns say where a fact failed; these turn it into the problem a write refuses.
 
 import type { Facts } from "../../core/errors.ts";
-import type { Diagram } from "../diagram.ts";
-import { findNode } from "../places.ts";
+import type { Diagram } from "../../objects/diagram.ts";
+import { findNode } from "../../objects/places.ts";
 
 import type { AlignmentCode, AlignmentProblem } from "./align.ts";
 import { type GridNodes, groupsAround, idOf, inGroup, layerIdOf } from "./nodes.ts";
