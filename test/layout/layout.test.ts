@@ -1,8 +1,7 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { check as checker } from "../../src/check/index.ts";
 import type { Point, Rect } from "../../src/core/geometry.ts";
-import { validateAlignments, validateGroups } from "../../src/layout/grid/checks.ts";
-import { edgeTrouble, layout, routeStats } from "../../src/layout/index.ts";
+import { edgeTrouble, land, layout, routeStats } from "../../src/layout/index.ts";
 import type { Scene, SceneEdge } from "../../src/layout/scene.ts";
 import type { Diagram } from "../../src/objects/diagram.ts";
 import { withLabel } from "../../src/objects/labels.ts";
@@ -38,8 +37,9 @@ describe("no mechanical defects", () => {
       expect(scene.nodes).toHaveLength(d.layers.reduce((s, l) => s + nodesIn(d, l).length, 0));
       expect(scene.edges).toHaveLength(d.edges.length);
       expect(engineOwned(scene)).toEqual([]);
-      expect(validateAlignments(d)).toEqual([]);
-      expect(validateGroups(d)).toEqual([]);
+      const { grid } = land(d);
+      expect(grid.alignProblems).toEqual([]);
+      expect(grid.groupProblems).toEqual([]);
     });
   }
 

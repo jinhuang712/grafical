@@ -42,7 +42,7 @@ An operation can only check what it touches. Some problems can only be seen in t
 
 The rules of the integrity check lie in `src/operations/checks/`, one file for each. A rule that links two sorts of object belongs to neither, so the file of a sort holds only its fields, its form in the file and the facts that other parts ask of it, such as the nodes an edge's end stands for.
 
-The last two ask the column grid in `src/layout/grid/` and are run by the pipeline after the operations' integrity check. Each gives back its problems with the nodes in the way, and no position. The rule of walls reads every attached node in a row beside its anchor, as the layout draws it, so that a wall parts it with its anchor.
+The last two checks (alignments and groups) read the column grid built once by `land` (`src/layout/stages/land.ts`), run by the pipeline after the operations' integrity check and handed straight to layout when they pass. Each gives back its problems with the nodes in the way, and no position. The rule of walls reads the diagram's facts directly, parting each attached node with its anchor through its room.
 
 On the write path a fourth check follows them: every weight an edge names is a level the stylesheet knows. Each error from these checks carries the number of the check that found it. A diagram refused by a later check has passed the earlier ones, and telling whether the file already had a problem relies on that.
 

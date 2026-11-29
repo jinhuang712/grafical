@@ -10,7 +10,6 @@ import {
 } from "../core/geometry.ts";
 import type { Scene } from "../layout/scene.ts";
 import type { Diagram } from "../objects/diagram.ts";
-import { laneNodes } from "../objects/members.ts";
 import { everyNode } from "../objects/places.ts";
 import { solidsOf } from "./boxes.ts";
 import type { Found } from "./found.ts";
@@ -113,9 +112,9 @@ export function checkGroupIntruder(scene: Scene, out: Found[]): void {
 }
 
 /** Every node of a lane lies inside it, and no other node does (specs/decisions, "Lanes run one way"). */
-export function checkLaneStray(diagram: Diagram, scene: Scene, out: Found[]): void {
+export function checkLaneStray(scene: Scene, out: Found[]): void {
   for (const x of scene.lanes ?? []) {
-    const members = new Set(laneNodes(diagram, x.id));
+    const members = new Set(x.members);
     for (const n of scene.nodes) {
       const member = members.has(n.id);
       if (member ? rectInside(n.rect, x.rect) : !rectsOverlap(n.rect, x.rect)) continue;

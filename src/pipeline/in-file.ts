@@ -3,7 +3,7 @@
 
 import { check } from "../check/index.ts";
 import type { Defect, Facts, OpError } from "../core/errors.ts";
-import { layout } from "../layout/index.ts";
+import { type Landed, layoutLanded } from "../layout/index.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import type { Measurer } from "../text/types.ts";
 import { unknownWeights } from "../theme/themes.ts";
@@ -68,8 +68,11 @@ export const WEIGHTS = 5;
  */
 export type Seen = "present" | "absent" | "unknown";
 
-/** What the file comes to: the errors it is refused for and the check that found them, 0 for an operation's own; or its diagram, none before a new file. */
-type Applied = { errors: Set<string>; stage: number } | { diagram: Diagram | null };
+/** What the file comes to: the errors it is refused for and the check that found them, 0 for an operation's own; or its diagram and landing, none before a new file. */
+type Applied =
+  | { errors: Set<string>; stage: number }
+  | { diagram: null }
+  | { diagram: Diagram; landed: Landed };
 
 /** The file applied with no operation: what it is refused for, or the diagram it holds. */
 function applied(base: Diagram | null): Applied {
@@ -81,7 +84,7 @@ function applied(base: Diagram | null): Applied {
   const weights = unknownWeights(r.diagram);
   if (weights.length > 0)
     return { errors: new Set(weights.map((e) => errorKey({ ...e, whole: true }))), stage: WEIGHTS };
-  return { diagram: r.diagram };
+  return { diagram: r.diagram, landed: r.landed };
 }
 
 /**
@@ -112,8 +115,9 @@ export function inFile(
     if ("errors" in a) return a.errors.has(defectKey(d)) ? "present" : "unknown";
     if (a.diagram === null) return "absent";
     const was = a.diagram;
+    const landed = a.landed;
     defects ??= new Set(
-      check(was, layout(was, m), m, { places: false })
+      check(was, layoutLanded(landed, m), m, { places: false })
         .filter((x) => x.owner === "agent")
         .map(defectKey),
     );

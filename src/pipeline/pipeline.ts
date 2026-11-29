@@ -5,7 +5,7 @@ import { existsSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { check } from "../check/index.ts";
 import type { Defect, ErrorCode, Facts, OpError, Warning } from "../core/errors.ts";
-import { layout } from "../layout/index.ts";
+import { type Landed, layoutLanded } from "../layout/index.ts";
 import type { Scene } from "../layout/scene.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import { stylesheetProblem } from "../objects/file/fields.ts";
@@ -125,10 +125,10 @@ export function writeAtomic(file: string, content: string | Uint8Array) {
   renameSync(tmp, file);
 }
 
-/** What every write would refuse in the file as it is: the checks of a whole diagram, with no operation applied. */
-export function fileErrors(d: Diagram): Report | undefined {
+/** What every write would refuse in the file as it is, or where its nodes land when it passes. */
+export function checkedDiagram(d: Diagram): Landed | Report {
   const r = applyOps(d, []);
-  return "errors" in r ? failure(sourced(r.errors, () => IN_FILE)) : undefined;
+  return "errors" in r ? failure(sourced(r.errors, () => IN_FILE)) : r.landed;
 }
 
 /**
@@ -226,7 +226,7 @@ export function attempt(
       }),
     );
   }
-  const scene = layout(result.diagram, m);
+  const scene = layoutLanded(result.landed, m);
   const defects = check(result.diagram, scene, m).filter((x) => x.owner === "agent");
   if (defects.length > 0) {
     const was = inFile(base, m);

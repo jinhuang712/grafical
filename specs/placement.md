@@ -9,11 +9,9 @@ Placement solves the two directions separately. Across, every node takes a colum
 The two are solved at different times. A gutter's height depends on how many edges run through it, which routing decides, and routing needs every node's x first. So placement works in three turns, with routing between them:
 
 ```text
-facts ──> attached nodes join their rows ──> sizes ──> each layer in lane, then column order
+facts ──> land: attached rows, lane/column order, cell texts, container stand-ins, the column grid
                                                                 │
-              routing: stand-ins for container ends, edges straight between neighbours
-                                                                │
-          the column grid ──> the x of every node, group, lane and wall, and the canvas's width
+          sizes, and edges between neighbours ──> the x of every node, group, lane and wall, and the canvas's width
                                                                 │
               routing: every edge, and the rows of tracks each gutter holds
                                                                 │

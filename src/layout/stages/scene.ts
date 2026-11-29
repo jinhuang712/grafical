@@ -2,6 +2,7 @@ import type { Rect } from "../../core/geometry.ts";
 import { segmentCrossesRect, segmentsOf } from "../../core/geometry.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import type { LabelAlign } from "../../objects/file/fields.ts";
+import { laneNodes } from "../../objects/members.ts";
 import type { Layer } from "../../objects/regions/layer.ts";
 import type { Label } from "../../objects/texts/label.ts";
 import type { Line } from "../../text/types.ts";
@@ -293,6 +294,7 @@ function layerLaneScenes(c: Framed): SceneLane[] {
         d.lanes,
       ),
       run: "layers",
+      members: laneNodes(c.placed, x.id),
       rect,
       head: { x: rect.x, y: y0, w: headW, h: y1 - y0 },
       label: laneLabel(c, {
@@ -323,6 +325,7 @@ function columnLaneScenes(c: Framed): SceneLane[] {
         d.lanes,
       ),
       run: "columns",
+      members: laneNodes(c.placed, l.id),
       rect,
       head: { x: rect.x, y: lanesTop, w: rect.w, h: c.headH },
       label: laneLabel(c, {

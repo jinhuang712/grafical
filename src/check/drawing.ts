@@ -11,7 +11,7 @@ import { segmentCrossesRect, segmentsOf } from "../core/geometry.ts";
 import { record } from "../core/records.ts";
 import { asideNodes, bendsOf, crossingsOf, legendEntries } from "../layout/index.ts";
 import type { Scene, SceneEdge, SceneText } from "../layout/scene.ts";
-import { attachRow, placeAttached } from "../objects/attached.ts";
+import { attachRow } from "../objects/attached.ts";
 import { builtInType } from "../objects/classes/type.ts";
 import type { Diagram, DiagramText } from "../objects/index.ts";
 import { labelsOf } from "../objects/labels.ts";
@@ -77,7 +77,7 @@ function passesOf(g: Ground, e: SceneEdge): { skip: number; passes: string[] } {
   if (a === undefined || b === undefined) return { skip: 0, passes: [] };
   const lo = Math.min(a[1], b[1]);
   const hi = Math.max(a[0], b[0]);
-  const between = g.d.layers.slice(lo + 1, Math.max(lo + 1, hi)).filter((l) => !attachRow(l.id));
+  const between = g.d.layers.slice(lo + 1, Math.max(lo + 1, hi));
   const passes = between
     .filter((layer) => {
       const s = g.spans.get(layer.id);
@@ -136,7 +136,7 @@ function drawnNodesOf(g: Ground, edges: DrawnEdge[]): DrawnNode[] {
       .filter((n) => n.attach !== undefined)
       .map((n) => n.id),
   );
-  return g.d.layers.flatMap((layer) => {
+  return g.scene.layers.flatMap((layer) => {
     const row = g.scene.nodes
       .filter((n) => n.layer === layer.id)
       .sort((p, q) => p.rect.x - q.rect.x);
@@ -234,8 +234,8 @@ function drawnLegendOf(facts: Diagram): DrawnLegend[] {
 /** The agent's layer with the most nodes of its own, attached ones left out; ties go to the first. */
 function fullestOf(d: Diagram): Counts["fullest"] {
   let fullest: Counts["fullest"] = null;
-  for (const layer of d.layers.filter((l) => !attachRow(l.id))) {
-    const count = nodesIn(d, layer).filter((n) => n.attach === undefined).length;
+  for (const layer of d.layers) {
+    const count = nodesIn(d, layer).length;
     if (fullest === null || count > fullest.nodes) fullest = { id: layer.id, nodes: count };
   }
   return fullest;
@@ -247,7 +247,7 @@ function fullestOf(d: Diagram): Counts["fullest"] {
  */
 function guttersOf(g: Ground, comp: Composition, at: Point[]): Gutter[] {
   const gutters: Gutter[] = [];
-  const drawn = g.d.layers.filter((l) => g.spans.has(l.id) && !attachRow(l.id));
+  const drawn = g.d.layers.filter((l) => g.spans.has(l.id));
   drawn.forEach((l, i) => {
     const next = drawn[i + 1];
     const a = g.spans.get(l.id);
@@ -264,9 +264,7 @@ function guttersOf(g: Ground, comp: Composition, at: Point[]): Gutter[] {
 
 /** The drawing as discrete facts: the counts, the composition and gutters, and each node, edge, group, wall, note, text and legend entry. */
 export function drawing(facts: Diagram, scene: Scene): Drawing {
-  // Attached nodes count in the rows they are drawn in.
-  const d = placeAttached(facts);
-  const g: Ground = { d, scene, rects: rectsOf(scene), spans: spansOf(scene) };
+  const g: Ground = { d: facts, scene, rects: rectsOf(scene), spans: spansOf(scene) };
   const { points, pairs, at } = crossingsOf(scene.edges);
   const bundles = bundlesOf(scene.edges);
   const edges = drawnEdgesOf(g, crossedBy(pairs), bundles);
@@ -276,7 +274,15 @@ export function drawing(facts: Diagram, scene: Scene): Drawing {
     aside: asideNodes(scene),
     composition: comp,
     gutters: guttersOf(g, comp, at),
-    counts: countsOf({ d, scene, nodes, edges, comp, crossings: points, fullest: fullestOf(d) }),
+    counts: countsOf({
+      d: facts,
+      scene,
+      nodes,
+      edges,
+      comp,
+      crossings: points,
+      fullest: fullestOf(facts),
+    }),
     nodes,
     edges,
     groups: drawnGroupsOf(scene),
@@ -358,7 +364,7 @@ function partsOf(d: Diagram): Map<string, string> {
 export function warningsOf(dr: Drawing, facts: Diagram): Warning[] {
   const c = dr.composition;
   // An edge to a group, a layer or a lane reaches every node it holds: those nodes are connected in the picture.
-  const d = placeAttached(facts);
+  const d = facts;
   const bars = barsOf(d);
   const reached = new Set(
     d.edges

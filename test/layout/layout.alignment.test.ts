@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { validateAlignments, validateGroups } from "../../src/layout/grid/checks.ts";
-import { layout, layoutFramed } from "../../src/layout/index.ts";
+import { land, layout, layoutFramed } from "../../src/layout/index.ts";
 import type { Diagram } from "../../src/objects/diagram.ts";
 import type { DiagramNode } from "../../src/objects/nodes/node.ts";
 import { orderNodes } from "../../src/objects/places.ts";
@@ -32,7 +31,7 @@ describe("alignment", () => {
       n("db", "orders db", "store", "l", { align: "api" }),
       n("queue", "order events", "queue", "s", { align: "worker" }),
     ]);
-    expect(validateAlignments(d)).toEqual([]);
+    expect(land(d).grid.alignProblems).toEqual([]);
     const f = layoutFramed(d, m);
     expect(centre(f, "db")).toBe(centre(f, "api"));
     expect(centre(f, "queue")).toBe(centre(f, "worker"));
@@ -45,7 +44,7 @@ describe("alignment", () => {
       n("db", "orders db", "store", "l", { align: "worker" }),
       n("queue", "order events", "queue", "s", { align: "api" }),
     ]);
-    const problems = validateAlignments(d);
+    const problems = land(d).grid.alignProblems;
     expect(problems.map((p) => `${p.code} ${p.node}`)).toEqual(["alignment-conflict queue"]);
     // It names the nodes in the way: worker right of api, and db, aligned to worker, left of queue.
     expect(problems[0]?.facts).toEqual({
@@ -69,7 +68,7 @@ describe("alignment", () => {
       labels: labels({ l1: "L1", l2: "L2" }),
       edges: [],
     };
-    expect(validateAlignments(d)).toEqual([]);
+    expect(land(d).grid.alignProblems).toEqual([]);
   });
 
   it("reports unknown targets, the same layer and itself", () => {
@@ -93,8 +92,8 @@ describe("alignment", () => {
       edges: [],
     };
     expect(
-      validateAlignments(d)
-        .map((p) => `${p.code} ${p.node}`)
+      land(d)
+        .grid.alignProblems.map((p) => `${p.code} ${p.node}`)
         .sort(),
     ).toEqual(["same-layer t", "self-alignment s", "unknown-node r"]);
   });
@@ -121,7 +120,7 @@ describe("groups", () => {
         n("b", "b", "service", "m", { group: "g" }),
       ],
     ]);
-    expect(validateGroups(d).map((p) => `${p.code} ${p.group} ${p.node}`)).toEqual([
+    expect(land(d).grid.groupProblems.map((p) => `${p.code} ${p.group} ${p.node}`)).toEqual([
       "group-split g x",
     ]);
   });
@@ -131,9 +130,10 @@ describe("groups", () => {
       [n("a", "a", "service", "m", { group: "g" }), n("b", "b", "service", "m", { group: "h" })],
       [n("c", "c", "service", "m", { group: "h" }), n("d", "d", "service", "m", { group: "g" })],
     ]);
-    expect(validateGroups(d).map((p) => `${p.code} ${p.group}`)).toEqual(["group-conflict h"]);
+    const groups = land(d).grid.groupProblems;
+    expect(groups.map((p) => `${p.code} ${p.group}`)).toEqual(["group-conflict h"]);
     // The layers h's frame covers, first and last, are named.
-    expect(validateGroups(d)[0]?.facts).toMatchObject({ group: "h", top: "l0", bottom: "l1" });
+    expect(groups[0]?.facts).toMatchObject({ group: "h", top: "l0", bottom: "l1" });
     // The layout still runs, and nodes the group that holds.
     const s = layout(d, m);
     expect(s.groups?.map((g) => g.id)).toEqual(["g"]);
@@ -149,7 +149,7 @@ describe("groups", () => {
         n("d", "d", "service", "m", { group: "g" }),
       ],
     ]);
-    expect(validateGroups(d)).toEqual([]);
+    expect(land(d).grid.groupProblems).toEqual([]);
     expect(groupIntruders(layout(d, m))).toEqual([]);
   });
 });

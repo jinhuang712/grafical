@@ -3,13 +3,20 @@
 
 import { drawing, warningsOf } from "../check/drawing.ts";
 import type { Counts, Drawing } from "../check/drawn.ts";
-import { layout } from "../layout/index.ts";
+import { layout, layoutLanded } from "../layout/index.ts";
 import type { Scene } from "../layout/scene.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import { renderPng, renderSvg } from "../render/index.ts";
 import { createMeasurer } from "../text/index.ts";
 import type { Measurer } from "../text/types.ts";
-import { fileErrors, inspect, kindsOf, type Report, writeAtomic } from "./pipeline.ts";
+import {
+  checkedDiagram,
+  inspect,
+  isReport,
+  kindsOf,
+  type Report,
+  writeAtomic,
+} from "./pipeline.ts";
 
 /** What a read found in a diagram that was drawn: its problems, and the counts of its drawing. */
 export interface Checked {
@@ -44,10 +51,10 @@ export async function drawingOf(d: Diagram): Promise<Drawing> {
  * defects, warnings and counts. With `all`, the defects the engine owns too.
  */
 export async function checkFile(d: Diagram, owners: "agent" | "all"): Promise<Report | Checked> {
-  const wrong = fileErrors(d);
-  if (wrong !== undefined) return wrong;
+  const landed = checkedDiagram(d);
+  if (isReport(landed)) return landed;
   const m = await createMeasurer();
-  const scene = layout(d, m);
+  const scene = layoutLanded(landed, m);
   const defects = inspect(d, scene, m, owners);
   const dr = drawing(d, scene);
   // A file with a defect is refused, as every write to it would be; its warnings and counts are still said.

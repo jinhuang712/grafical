@@ -218,6 +218,7 @@ describe("text-crossing", () => {
           {
             id: "l",
             run: "columns",
+            members: [],
             rect: { x: 20, y: 0, w: 300, h: 400 },
             head: { x: 20, y: 0, w: 300, h: 40 },
             label: box("lane-label", 30, 10),

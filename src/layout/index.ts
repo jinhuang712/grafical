@@ -8,18 +8,25 @@ export { type LegendEntry, legendEntries } from "./labels/legend.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import { cmpIds } from "./base/ids.ts";
 import { compute } from "./stages/index.ts";
+import { type Landed, land } from "./stages/land.ts";
 
 export { gutterHeight } from "./route/gutter-height.ts";
+export { type Landed, land } from "./stages/land.ts";
 export { type RouteStats, routeStats } from "./stats.ts";
+
+/** The diagram laid out with its text, from an already-landed topology: the scene a picture is drawn from. */
+export function layoutLanded(landed: Landed, m: Measurer): Scene {
+  return compute({ landed, m, withText: true }).scene;
+}
 
 /** The diagram laid out with its text: the scene a picture is drawn from. */
 export function layout(diagram: Diagram, m: Measurer): Scene {
-  return framed(diagram, m).scene;
+  return layoutLanded(land(diagram), m);
 }
 
 /** Laid out with text. */
 function framed(diagram: Diagram, m: Measurer): { scene: Scene; centre: number } {
-  return compute({ facts: diagram, m, withText: true });
+  return compute({ landed: land(diagram), m, withText: true });
 }
 
 /**
@@ -76,7 +83,7 @@ function routeCost(scene: Scene): number[] {
 
 /** A diagram's route cost (see routeCost), laid out without text: for comparing arrangements (specs/decisions, "Who chose is punished", "Records over prose"). */
 export function arrangementCost(diagram: Diagram, m: Measurer): number[] {
-  return routeCost(compute({ facts: diagram, m, withText: false }).scene);
+  return routeCost(compute({ landed: land(diagram), m, withText: false }).scene);
 }
 
 /** What makes a diagram's edges hard to read: pairs that cross, and edges over two bends. */
@@ -163,7 +170,7 @@ export function bendsOf(points: Point[]): number {
 
 /** The pairs of edges that cross, and the edges that bend more than twice (specs/decisions, "Records over prose"). */
 export function edgeTrouble(diagram: Diagram, m: Measurer): EdgeTrouble {
-  const { scene } = compute({ facts: diagram, m, withText: false });
+  const { scene } = compute({ landed: land(diagram), m, withText: false });
   const { points, pairs } = crossingsOf(scene.edges);
   const bent = scene.edges
     .map((e) => ({ edge: e.id, bends: bendsOf(e.points) }))

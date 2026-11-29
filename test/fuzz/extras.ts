@@ -1,6 +1,5 @@
 import { check } from "../../src/check/index.ts";
-import { validateAlignments, validateGroups } from "../../src/layout/grid/checks.ts";
-import { layout } from "../../src/layout/index.ts";
+import { land, layout } from "../../src/layout/index.ts";
 import { fits } from "../../src/layout/place/size.ts";
 import type { Diagram } from "../../src/objects/diagram.ts";
 import { type Edge, STEP_NUMBER_MAX } from "../../src/objects/edges/edge.ts";
@@ -57,10 +56,11 @@ export function addBars(d: Diagram, r: () => number): void {
     const e = trial.edges.find((y) => y.id === x.found);
     if (x.code === "bar-crossed" && e !== undefined) e.pass = true;
   }
+  const grid = land(trial).grid;
   const refused =
     checkIntegrity(trial, LOADED).length > 0 ||
-    validateGroups(trial).length > 0 ||
-    validateAlignments(trial).length > 0;
+    grid.groupProblems.length > 0 ||
+    grid.alignProblems.length > 0;
   if (refused) return;
   // Drawn last, so that the bar is the same with or without a look.
   if (r() < 0.25) bar.look = "band";
@@ -102,11 +102,12 @@ export function addLayerLooks(d: Diagram, r: () => number): void {
     const e = trial.edges.find((y) => y.id === x.found);
     if (x.code === "bar-crossed" && e !== undefined) e.pass = true;
   }
+  const grid = land(trial).grid;
   const refused =
     errors.some((x) => x.code !== "bar-crossed") ||
     checkIntegrity(trial, LOADED).length > 0 ||
-    validateGroups(trial).length > 0 ||
-    validateAlignments(trial).length > 0;
+    grid.groupProblems.length > 0 ||
+    grid.alignProblems.length > 0;
   if (refused) return;
   keepPlaces(d, trial);
   keepLabels(d, trial);
@@ -183,10 +184,11 @@ export function addColumns(d: Diagram, r: () => number): void {
     }
   }
   orderByColumns(trial);
+  const grid = land(trial).grid;
   const refused =
     checkIntegrity(trial, LOADED).length > 0 ||
-    validateGroups(trial).length > 0 ||
-    validateAlignments(trial).length > 0;
+    grid.groupProblems.length > 0 ||
+    grid.alignProblems.length > 0;
   if (refused) return;
   keepPlaces(d, trial);
   d.columns = columns;

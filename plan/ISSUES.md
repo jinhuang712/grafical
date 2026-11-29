@@ -36,7 +36,6 @@ Issues
 │   ├── I23: Fewer repeated tries in the router
 │   ├── I24: A name for the form's version
 │   ├── I57: A name for a diagram's type
-│   ├── I65: Where nodes land is found once for each write
 │   ├── I68: Every smell `broom` finds is cleared
 │   ├── I81: A shape is one file and a type of node is data
 │   ├── I82: One registry of the sorts of object
@@ -485,28 +484,6 @@ Issues
 - found: making the default arrowheads larger, 2026-11-12
 - touches: [F1.2.3: Weight](../features/F1-elements.md#f123-weight)
 
-## I65: Where nodes land is found once for each write
-
-- type: refactor
-- why: Five files find where each node lands on their own, some with the texts of cells and some without.
-  - They are `src/operations/schema.ts` · the checks in `src/layout/grid/checks.ts` · the layout · `src/check/index.ts` · `src/check/drawing.ts`.
-  - A write on the fixture dispatch built the column grid 4 times and placed nodes by steps 11 times, and with one node placed by steps it built the grid 17 times.
-  - The three checks the model asks of the layout cost about a fifth of one layout: 3.8 ms against 14.8 ms on the fixture grocer, the median of 15 runs on one Mac.
-  - A node placed by steps vanished on a text's cell, one result of places found in two ways, until steps went on 2026-11-29.
-  - With the places found once, the model reads them and calls no layout of its own, as a review of 2026-11-12 asked.
-  - Since 2026-11-29 the attached nodes are put in rows in 5 places: the layout's measure · the check of walls in `src/operations/schema.ts` · `src/check/index.ts` · twice in `src/check/drawing.ts`.
-  - Since 2026-11-29 the column grid lies with the layout in `src/layout/grid/`, and the pipeline still builds the grid for each check in one write.
-  - A try on 2026-11-27 finds where every node and every text of a cell lands once, in `land` of `src/objects/cells/landed.ts`.
-    - A write with one node placed by steps builds the grid 5 times where it built it 17 times.
-  - The try leaves 4 things that keep the answer from being one:
-    - Seven functions take the answer as an optional argument and find it again when a caller leaves it out.
-    - The layout builds a grid of its own in 2 cases: a layer it puts in lane or column order · an edge to a container that it gives a stand-in node.
-    - The check of steps reads a grid that holds a text of a cell only in a layer a node steps into, so that fewer pictures change.
-    - The diagram before a write is found twice: once as the file loads and once for its layout.
-  - A text of a cell and a stand-in node take a cell as made-up nodes, as I83: Each sort is turned into geometry in one place records.
-- found: looking into how the model asks the layout, 2026-11-13
-- branch: `wt-one-landing` with four commits on `380b53b9`, not landed
-
 ## I68: Every smell `broom` finds is cleared
 
 - type: refactor
@@ -651,7 +628,6 @@ Issues
   - A text of a cell and an edge's end at a bar are each handed on as a made-up node of the type `service` and told apart again later.
   - The router names no type of node and no shape, and what closes its way is built in `forbidden` of `src/layout/stages/bars.ts`.
   - The stages hand on one object that grows to about 100 fields, which I22: One context for the layout's stages is to end.
-  - One write places the attached nodes and builds the column grid several times, which I65: Where nodes land is found once for each write is to end.
   - A list that changes may change pictures, and the owner sees each such change with its picture before and after.
 - found: four surveys of the code, 2026-11-20
 

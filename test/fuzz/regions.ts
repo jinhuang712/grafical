@@ -1,8 +1,7 @@
 // What the fuzz generator draws on a diagram after its operations: groups, lanes, walls and the edges that end at containers.
 
 import { check } from "../../src/check/index.ts";
-import { validateAlignments, validateGroups } from "../../src/layout/grid/checks.ts";
-import { layout } from "../../src/layout/index.ts";
+import { land, layout } from "../../src/layout/index.ts";
 import type { Diagram } from "../../src/objects/diagram.ts";
 import type { Edge } from "../../src/objects/edges/edge.ts";
 import { setLabel, withLabel } from "../../src/objects/labels.ts";
@@ -79,10 +78,11 @@ export function addSideWalls(d: Diagram, r: () => number, text: Text, m: Measure
   const wall: Wall = { id: "side-wall", between, and, allow: [...between, ...and] };
   const said = r() < 0.6 ? text(3, 18) : undefined;
   const trial = withText({ ...d, walls: [...(d.walls ?? []), wall] }, wall.id, said);
+  const grid = land(trial).grid;
   const refused =
     checkWalls(trial, 0).length > 0 ||
-    validateGroups(trial).length > 0 ||
-    validateAlignments(trial).length > 0;
+    grid.groupProblems.length > 0 ||
+    grid.alignProblems.length > 0;
   if (refused) return;
   for (const x of check(trial, layout(trial, m), m)) {
     if (x.code === "wall-crossed" && x.elements[1] === wall.id)
@@ -138,10 +138,11 @@ export function addNesting(d: Diagram, r: () => number, text: Text): void {
       const id = `${inner}o`;
       const beside = r() < 0.5 ? freeNodeBeside(d, inner) : undefined;
       const trial: Diagram = wrapped(d, inner, id, beside, text(3, 14));
+      const grid = land(trial).grid;
       if (
         checkIntegrity(trial, LOADED).length > 0 ||
-        validateGroups(trial).length > 0 ||
-        validateAlignments(trial).length > 0
+        grid.groupProblems.length > 0 ||
+        grid.alignProblems.length > 0
       )
         break;
       d.groups = trial.groups ?? [];
@@ -274,14 +275,15 @@ export function addLanes(d: Diagram, r: () => number, text: Text): void {
   trial.lanes = lanes.map(({ id }) => ({ id }));
   for (const { id, label } of lanes) setLabel(trial, id, { text: label });
   orderByLanes(trial);
-  for (const p of validateAlignments(trial)) {
+  for (const p of land(trial).grid.alignProblems) {
     for (const l of trial.layers)
       for (const n of nodesIn(trial, l)) if (n.id === p.node) delete n.align;
   }
+  const grid = land(trial).grid;
   if (
     checkLanes(trial, 0).length > 0 ||
-    validateAlignments(trial).length > 0 ||
-    validateGroups(trial).length > 0 ||
+    grid.alignProblems.length > 0 ||
+    grid.groupProblems.length > 0 ||
     checkEnds(trial, 0).length > 0
   ) {
     return;
@@ -334,7 +336,8 @@ export function addGroups(d: Diagram, r: () => number, text: Text): void {
       id,
       { text: text(3, 14) },
     );
-    if (validateGroups(trial).length > 0 || validateAlignments(trial).length > 0) continue;
+    const grid = land(trial).grid;
+    if (grid.groupProblems.length > 0 || grid.alignProblems.length > 0) continue;
     groups.push({ id });
     keepPlaces(d, trial);
     keepLabels(d, trial);

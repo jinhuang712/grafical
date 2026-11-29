@@ -4,13 +4,12 @@
 import { rectInside } from "../core/geometry.ts";
 import { NOTE } from "../layout/base/sizes.ts";
 import type { PlacedText, Scene } from "../layout/scene.ts";
-import { attachRow } from "../objects/attached.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import { labelsOf } from "../objects/labels.ts";
 import { entryId, legendOf } from "../objects/legend/legend.ts";
 import { marksByNode } from "../objects/marks.ts";
 import { isEmoji, MARK_SLOTS, markText } from "../objects/nodes/mark.ts";
-import { nodesIn } from "../objects/places.ts";
+import { everyNode } from "../objects/places.ts";
 import type { Label } from "../objects/texts/label.ts";
 import { SHAPES } from "../shapes/index.ts";
 import type { Measurer } from "../text/types.ts";
@@ -50,7 +49,7 @@ function overflowOf(
 /** Each node's label or sublabel that runs over its lines or out of the node's shape. */
 export function checkOverflow(diagram: Diagram, scene: Scene, out: Found[]): void {
   const texts = new Map<string, { text: string; sublabel?: string }>();
-  for (const layer of diagram.layers) for (const n of nodesIn(diagram, layer)) texts.set(n.id, n);
+  for (const n of everyNode(diagram)) texts.set(n.id, n);
   for (const n of scene.nodes) {
     for (const t of n.texts) {
       const found = overflowOf(n, t, texts.get(n.id));
@@ -102,17 +101,16 @@ function layerTexts(diagram: Diagram, labels: ReadonlyMap<string, Label>): State
   const out: Stated[] = [];
   const marks = marksByNode(diagram);
   for (const layer of diagram.layers) {
-    const text = labels.get(layer.id)?.text;
-    if (!attachRow(layer.id)) out.push({ id: layer.id, field: "label", text });
-    for (const n of nodesIn(diagram, layer)) {
-      out.push({ id: n.id, field: "label", text: n.text, wraps: true });
-      out.push({ id: n.id, field: "sublabel", text: n.sublabel, wraps: true });
-      for (const slot of MARK_SLOTS) {
-        const mark = marks.get(n.id)?.[slot];
-        // An emoji is drawn as a picture, so only plain text needs the fonts.
-        const text = mark === undefined ? undefined : markText(mark);
-        if (text !== undefined && !isEmoji(text)) out.push({ id: n.id, field: "mark", text });
-      }
+    out.push({ id: layer.id, field: "label", text: labels.get(layer.id)?.text });
+  }
+  for (const n of everyNode(diagram)) {
+    out.push({ id: n.id, field: "label", text: n.text, wraps: true });
+    out.push({ id: n.id, field: "sublabel", text: n.sublabel, wraps: true });
+    for (const slot of MARK_SLOTS) {
+      const mark = marks.get(n.id)?.[slot];
+      // An emoji is drawn as a picture, so only plain text needs the fonts.
+      const text = mark === undefined ? undefined : markText(mark);
+      if (text !== undefined && !isEmoji(text)) out.push({ id: n.id, field: "mark", text });
     }
   }
   return out;

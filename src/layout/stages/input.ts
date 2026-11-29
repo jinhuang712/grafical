@@ -1,9 +1,9 @@
-import type { Diagram } from "../../objects/diagram.ts";
 import type { Measurer } from "../../text/types.ts";
+import type { Landed } from "./land.ts";
 
 /** What a layout starts from. */
 export interface StageInput {
-  facts: Diagram;
+  landed: Landed;
   m: Measurer;
   withText: boolean;
 }

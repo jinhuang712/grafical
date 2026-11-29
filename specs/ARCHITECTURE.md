@@ -35,9 +35,9 @@ command line   prints the outcome and a block per problem
 The three parts of the layout take turns, because each needs what the one before it decided:
 
 ```text
-placement   attached nodes in their rows, sizes, the order of each layer
-routing     stand-ins for container ends, and which edges cross between neighbours
-placement   the column grid and the x of every node, with room for those edges and their labels
+land        attached nodes in their rows, layer order, cell texts, container stand-ins and the column grid
+placement   sizes, and which edges cross between neighbours
+placement   the x of every node from the column grid, with room for those edges and their labels
 text        each band's label, which the edges keep clear of
 routing     every edge through the gutters, seating each gutter's labels as it goes
 text        bar labels and the legend
@@ -73,7 +73,7 @@ Folder: `src/cli/`.
 
 ## The pipeline
 
-Carries one command from the file to its end. For a write it reads the diagram with the files of its marks and stylesheets, applies the operation through the operations, runs the column grid's checks of alignments and groups, lays the result out, checks it and writes the file. It hands the operations the themes it read, since a stylesheet is another file, and it says where each problem came from, the command or the file as it was. `--try` takes the same way and writes nothing. For a command that only reads it lays the file's diagram out once, checks it and hands back the problems and the counts, and for `render` it writes the pictures.
+Carries one command from the file to its end. For a write it reads the diagram with the files of its marks and stylesheets, applies the operation through the operations, finds where every node lands once (`land`), checks alignments and groups from that column grid, hands the same landing to layout (`layoutLanded`), checks the scene and writes the file. It hands the operations the themes it read, since a stylesheet is another file, and it says where each problem came from, the command or the file as it was. `--try` takes the same way and writes nothing. For `check` it lands and checks the diagram once and hands that landing to layout; for the other reads it lays the diagram out once, checks it and hands back the problems and the counts, and for `render` it writes the pictures.
 
 Folder: `src/pipeline/`.
 
@@ -117,7 +117,7 @@ Folder: `src/layout/labels/`.
 
 ## The stages of the layout
 
-Run the turns that placement, routing and text placement take, and hand each the picture so far. What they give back is the laid-out picture, which the checker reads and the renderer draws: every node, edge, region and text with its position and its paint. What the three share is beside them: the grid lengths snap to, the layout's fixed sizes, the room between things and the lines of a text.
+Run `land` (`src/layout/stages/land.ts`) once before the pixel stages to place attached nodes, order layers, insert cell texts and container stand-ins, and build the column grid, then run the turns that placement, routing and text placement take, handing each the picture so far. What they give back is the laid-out picture, which the checker reads and the renderer draws: every node, edge, region and text with its position and its paint. What the three share is beside them: the grid lengths snap to, the layout's fixed sizes, the room between things and the lines of a text.
 
 Folder: `src/layout/stages/`, and `src/layout/base/` for what the three share. The form of the laid-out picture lies at the root of `src/layout/`.
 

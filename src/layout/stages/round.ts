@@ -99,6 +99,7 @@ function roundLane(x: SceneLane): SceneLane {
   return {
     id: x.id,
     run: x.run,
+    members: x.members,
     rect: roundRect(x.rect),
     head: roundRect(x.head),
     label: roundText(x.label),

@@ -3,7 +3,6 @@
 
 import { DEFECT_CODES, DEFECT_OWNER, type Defect } from "../core/errors.ts";
 import type { Scene } from "../layout/scene.ts";
-import { placeAttached } from "../objects/attached.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import type { Measurer } from "../text/types.ts";
 import { checkSteps } from "./badges.ts";
@@ -41,12 +40,10 @@ export function check(
   measurer: Measurer,
   options: CheckOptions = {},
 ): Defect[] {
-  // Attached nodes are checked in the rows they are drawn in.
-  const diagram = placeAttached(facts);
   const out: Found[] = [];
-  checkOverflow(diagram, scene, out);
+  checkOverflow(facts, scene, out);
   checkLaneLabels(scene, out);
-  checkNodeOverlap(diagram, scene, out);
+  checkNodeOverlap(facts, scene, out);
   checkMarkCovers(scene, out);
   checkEdgeThroughNode(scene, out);
   checkLabelCollision(scene, out);
@@ -56,12 +53,12 @@ export function check(
   checkTextCrossing(scene, out);
   checkLabelRoom(scene, out);
   checkGroupIntruder(scene, out);
-  checkLaneStray(diagram, scene, out);
-  checkWalls(diagram, scene, out);
+  checkLaneStray(scene, out);
+  checkWalls(facts, scene, out);
   checkTitles(facts, scene, measurer, options, out);
   checkBarsAcross(scene, out);
-  checkNotes(diagram, measurer, out);
-  checkMissingGlyphs(diagram, measurer, out);
+  checkNotes(facts, measurer, out);
+  checkMissingGlyphs(facts, measurer, out);
   const order = (d: Found): number => DEFECT_CODES.indexOf(d.code);
   return out
     .sort(

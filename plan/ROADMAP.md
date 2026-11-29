@@ -119,7 +119,6 @@ Roadmap
 │   ├── ⬜ CP3.2: More shapes — the shapes diagrams use by convention
 │   │   └── ⬜ More shapes
 │   └── 🟨 CP3.3: Clean up — the code after the default look and the shapes
-│       ├── ⬜ Where nodes land is found once for each write
 │       ├── ⬜ A part beside a wall's span left out where the wall runs across
 │       ├── ⬜ The tests of the command line start it for each command
 │       ├── ⬜ Each sort is turned into geometry in one place
@@ -133,6 +132,7 @@ Roadmap
 │       ├── ⬜ Keep and extend
 │       ├── ✅ The column grid lies with the layout
 │       ├── ✅ Attachments
+│       ├── ✅ Where nodes land is found once for each write
 │       ├── ✅ A node placed by steps vanishes on a text's cell
 │       ├── ✅ A node placed by steps drawn off the cell its steps name
 │       ├── ✅ The main tests check one behaviour each
@@ -924,8 +924,6 @@ Once the work of CP3: A good picture with nothing tuned is done, its code is mad
 
 **Tasks:**
 
-- ⬜ Where nodes land is found once for each write: [I65: Where nodes land is found once for each write](ISSUES.md#i65-where-nodes-land-is-found-once-for-each-write)
-  - The owner moved it here from CP5.5: Clean up on 2026-11-27, to fix at its root a node placed by steps that vanished on a text's cell.
 - ⬜ A part beside a wall's span left out where the wall runs across: [I94: A part beside a wall's span left out where the wall runs across](ISSUES.md#i94-a-part-beside-a-walls-span-left-out-where-the-wall-runs-across)
 - ⬜ The tests of the command line start it for each command: [I92: The tests of the command line start it for each command](ISSUES.md#i92-the-tests-of-the-command-line-start-it-for-each-command)
 - ⬜ Each sort is turned into geometry in one place: [I83: Each sort is turned into geometry in one place](ISSUES.md#i83-each-sort-is-turned-into-geometry-in-one-place)
@@ -953,6 +951,13 @@ Once the work of CP3: A good picture with nothing tuned is done, its code is mad
   - `pnpm bench diff a7c86078 --seeds 200` changed 0 of 20 fixtures and the 51 of 200 seeds that now hold a part: bends 13499 → 13535 · crossings 14019 → 14071 · `wall-crossed` 56 → 22 · `needless-bend` 37 → 33 · `overflow` 2 → 2.
   - `pnpm bench routes` found 0 of 29 cases better and 0 worse.
   - Related: decision 153 "Where a thing sits is said by eight relations, each held exactly".
+- ✅ Where nodes land is found once for each write: `land` in `src/layout/stages/land.ts` places attached nodes in rows, orders layers by lanes and columns, inserts cell texts and container stand-ins, and builds the column grid once per write and per `check`, with no optional parameter or fallback (`StageInput.landed`, `layoutLanded`) (2026-11-29).
+  - Removed `src/layout/grid/checks.ts` and the duplicate `placeAttached` and `buildGrid` calls across `src/pipeline/apply.ts`, `src/operations/schema.ts`, `src/layout/`, `src/check/index.ts`, and `src/check/drawing.ts`.
+  - Added `members` to `SceneLane`, matching `SceneGroup`, so `checkLaneStray` reads only `Scene`.
+  - `pnpm bench diff d95516b1 --seeds 200`: 3 of 20 fixtures (`lanes-columns`, `lanes-layers`, `order-lanes`) and 99 of 200 fuzz seeds changed in scene hash solely from adding `SceneLane.members`, with 0 changes in bends (`525`/`13535`), crossings (`286`/`14071`), canvas size (`20016×14560`/`476616×264056`), or defects (`none` / `agent:overflow:2,agent:wall-crossed:22,engine:needless-bend:33`), `fitted` unchanged (`5544` labels), and byte-identical PNGs on all 3 fixtures.
+  - `pnpm bench routes`: 29 cases, 0 better, 0 worse, 16 crossings, 125 bends, 18812 length, 0 defects.
+  - `pnpm bench speed`: in-process operation median 25.9 ms, worst 107.0 ms; wall time node rename median 294 ms, check median 253 ms, render median 466 ms.
+  - Related: decision 152 "An agent states relations, and the engine turns them into cells of its grid".
 - ✅ A node placed by steps vanishes on a text's cell: steps went with the task Attachments, so no node lands on a text's cell by steps (2026-11-29).
 - ✅ A node placed by steps drawn off the cell its steps name: steps went with the task Attachments, so no place counts the grid's columns (2026-11-29).
 - ✅ The main tests check one behaviour each: the sweeps over random diagrams run in `pnpm fuzz` alone, and no test asserts a speed (2026-11-27).
@@ -997,7 +1002,7 @@ Once the work of CP3: A good picture with nothing tuned is done, its code is mad
 - [I3: One declaration for each attribute](ISSUES.md#i3-one-declaration-for-each-attribute)
 - One function for each sort of fact of the drawing, done on 2026-11-19.
 - A node placed by steps vanishes on a text's cell, done on 2026-11-29.
-- [I65: Where nodes land is found once for each write](ISSUES.md#i65-where-nodes-land-is-found-once-for-each-write)
+- Where nodes land is found once for each write, done on 2026-11-29.
 - The column grid lies with the layout, done on 2026-11-29.
 - [I94: A part beside a wall's span left out where the wall runs across](ISSUES.md#i94-a-part-beside-a-walls-span-left-out-where-the-wall-runs-across)
 - [F2.5: Attachments](../features/F2-layout.md#f25-attachments)

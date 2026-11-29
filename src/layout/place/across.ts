@@ -19,7 +19,7 @@ import { GROUP } from "../base/sizes.ts";
 import { ceilTo, GRID } from "../base/snap.ts";
 import { marginOf } from "../base/space.ts";
 import type { AlignmentProblem } from "../grid/align.ts";
-import { buildGrid, type Grid, type GroupProblem } from "../grid/index.ts";
+import type { Grid, GroupProblem } from "../grid/index.ts";
 import { type Reach, type Units, unitsOf } from "./attach.ts";
 import { type Across, columnXs, type TitleRoom } from "./column-room.ts";
 import { spacesOf } from "./column-spaces.ts";
@@ -327,10 +327,9 @@ function besideAnchor(
   return { ...box, col: anchor.col, x };
 }
 
-/** Places every node, group and column lane across, centred on one line. */
-export function placeAcross(d: Diagram, text: PlaceText = NO_TEXT): Placement {
+/** Places every node, group and column lane across, centred on one line, using the solved column `grid`. */
+export function placeAcross(d: Diagram, grid: Grid, text: PlaceText = NO_TEXT): Placement {
   const base = withoutAttached(d);
-  const grid = buildGrid(base);
   const heights = layerHeights(d);
   const shape = shapesOf(d);
   // compute() has sized every node (size.ts).

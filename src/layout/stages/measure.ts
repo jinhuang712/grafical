@@ -1,54 +1,63 @@
-import { placeAttached } from "../../objects/attached.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import { labelsOf } from "../../objects/labels.ts";
 import { marksByNode } from "../../objects/marks.ts";
-import { orderByColumns, orderByLanes } from "../../objects/order.ts";
-import { everyNode } from "../../objects/places.ts";
+import { everyNode, nodesIn, withLayers } from "../../objects/places.ts";
 import { laneRun, wallRun, wallSplit } from "../../objects/runs.ts";
 import type { Label } from "../../objects/texts/label.ts";
-import { withFollowedWeights } from "../../theme/look.ts";
 import { edgeWidth, hasHead, strokeLook } from "../../theme/paint.ts";
 import { type Theme, themeOf } from "../../theme/themes.ts";
 import { GROUP, ROUTE, STEP, WALL } from "../base/sizes.ts";
 import { ceil4 } from "../base/snap.ts";
 import { layerMargins, spacingOf } from "../base/space.ts";
-import { withCellTexts } from "../grid/texts.ts";
 import { narrower } from "../labels/edge-label.ts";
 import { measureText } from "../labels/text.ts";
 import { type Placement, placeAcross } from "../place/across.ts";
 import { planSideways } from "../place/sideways.ts";
 import { withSizes } from "../place/size.ts";
-import { planEnds, refineEnds } from "../route/ends.ts";
+import { refineEnds } from "../route/ends.ts";
 import type { LabelBox, LabelForm } from "../route/index.ts";
 import type { StageInput } from "./input.ts";
+import type { Landed } from "./land.ts";
 
 type DiagramEdge = Diagram["edges"][number];
 
 /** The width of a step's badge: its diameter. */
 const BADGE_W = 2 * STEP.r;
 
-/** The diagram as the layout works on it: attached nodes in rows, lanes and columns in order, cell texts sized, ends planned. */
+/** Each text in a cell given its measured box, keeping the nodes sized by `withSizes` and the lane `land` gave each text. */
+function cellSized(landed: Landed, placed: Diagram, m: StageInput["m"], T: Theme["type"]): Diagram {
+  if (!(placed.texts ?? []).some((t) => t.layer !== undefined)) return placed;
+  const nodesById = new Map(everyNode(placed).map((n) => [n.id, n]));
+  const textsById = new Map((placed.texts ?? []).map((t) => [t.id, t]));
+  return withLayers(
+    landed.celled,
+    landed.celled.layers.map((l) => ({
+      layer: l,
+      nodes: nodesIn(landed.celled, l).map((n) => {
+        if (n.box === undefined) return nodesById.get(n.id) ?? n;
+        const t = textsById.get(n.id);
+        if (t === undefined) return n;
+        const box = measureText(placed, t, m, T);
+        return { ...n, box: { w: box.w, h: box.h } };
+      }),
+    })),
+  );
+}
+
+/** The diagram as the layout works on it: nodes sized, cell texts sized, and container ends from `land`. */
 function prepared(c: StageInput, T: Theme["type"]) {
-  const { facts, m } = c;
-  // Attached nodes sit in rows from here on, their anchors' or those added for them.
-  const placed = withSizes(placeAttached(withFollowedWeights(facts)), m);
-  // Column lanes keep each layer in lane order (specs/decisions, "Lanes run one way"); a file edited by hand may not.
-  orderByLanes(placed);
-  orderByColumns(placed);
-  // A text in a cell takes room as a node does (specs/decisions, "A text is the picture's own words, and a note is words about one object").
-  const sized = withCellTexts(placed, (t) => {
-    const box = measureText(placed, t, m, T);
-    return { w: box.w, h: box.h };
-  });
-  // Container ends route to a stand-in node and are cut at the container (specs/decisions, "Edges that end at containers").
-  const ends = planEnds(sized);
+  const { landed, m } = c;
+  const placed = withSizes(landed.placed, m);
+  const sized = cellSized(landed, placed, m, T);
+  const ends = landed.ends;
   const d: Diagram = { ...sized, edges: ends.edges };
   return { placed, sized, ends, d };
 }
 
 /** The type sizes, the nodes as they sit in layers, the margins and the room each label asks for. */
 export function measure(c: StageInput) {
-  const { facts, m } = c;
+  const { facts } = c.landed;
+  const { m } = c;
   // The diagram's theme decides the type sizes here and the paint in the scene (specs/decisions, "A stylesheet is a .grafical file, and the built-in ones form a library").
   const theme = themeOf(facts);
   const T = theme.type;
@@ -75,6 +84,7 @@ export function measure(c: StageInput) {
   const groupStyle = T["group-label"];
   return {
     ...c,
+    facts,
     theme,
     T,
     placed,
@@ -264,7 +274,7 @@ export function sides(c: Measured) {
       ceil4(Math.max(0, ...(wallLines.get(id) ?? []).map((l) => l.width)) + 2 * WALL.labelClear),
     );
   const { numbered, sideRoom, sideHead } = sideRooms(c, sideways);
-  const placement = placeAcross(d, {
+  const placement = placeAcross(d, c.landed.grid, {
     sideways,
     edgeLabelW: (id) => labelSizes.get(id)?.w,
     sideRoom,
