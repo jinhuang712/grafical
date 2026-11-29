@@ -50,12 +50,15 @@ function waitersUnalign(cx: Ctx, waits: (id: string) => boolean): void {
     cleared.add(id);
   }
 }
+/** A place in a layer that a node waits in: last, or after a node. */
+export type WaitPlace = { layer: string } & ({ last: true } | { after: string });
+
 /**
- * The command that parks an attached node in a layer no node of which sits above or below it. It waits beside a
- * member of its own group where there is one, so that it splits no group, and never in a layer with no node, which it
- * would turn from a bar into a band.
+ * Where an attached node waits in a layer of `b` no node of which sits above or below it. It waits beside a member of
+ * its own group where there is one, so that it splits no group, and never in a layer with no node, which it would turn
+ * from a bar into a band.
  */
-function waitIn(b: Diagram, id: string, group: string | undefined): Op | undefined {
+export function waitIn(b: Diagram, id: string, group: string | undefined): WaitPlace | undefined {
   const rows = b.layers.filter(
     (l) => nodesIn(b, l).length > 0 && !nodesIn(b, l).some((n) => n.align === id),
   );
@@ -64,9 +67,7 @@ function waitIn(b: Diagram, id: string, group: string | undefined): Op | undefin
   const row = rows.find((l) => mate(l) !== undefined) ?? rows[0] ?? b.layers[0];
   if (row === undefined) return undefined;
   const beside = mate(row);
-  return beside === undefined
-    ? { op: "node.move", ids: [id], layer: row.id, last: true }
-    : { op: "node.move", ids: [id], layer: row.id, after: beside.id };
+  return beside === undefined ? { layer: row.id, last: true } : { layer: row.id, after: beside.id };
 }
 /**
  * Parks in a layer every attached node that does not keep its entry, so that no node is removed while another is
@@ -78,8 +79,8 @@ export function nodesWait(cx: Ctx): void {
   waitersUnalign(cx, (x) => bAttached.includes(x) && !keptAttached.has(x));
   for (const id of bAttached) {
     if (keptAttached.has(id)) continue;
-    const op = waitIn(b, id, bN.get(id)?.node.group);
-    if (op !== undefined) ops.push(op);
+    const at = waitIn(b, id, bN.get(id)?.node.group);
+    if (at !== undefined) ops.push({ op: "node.move", ids: [id], ...at });
   }
 }
 

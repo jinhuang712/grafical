@@ -72,8 +72,8 @@ export const node: Noun = {
     "node set": {
       about: `Make nodes, or change them. A new node goes in a layer at the place you give:
 --first, --last, --before or --after; only the first node of an empty layer needs
-none. Or it goes in no layer, on a side of another node: --attach with --side. A
-node that exists keeps its place.`,
+none. Or it is a part of a node in a layer, on a side of it: --attach with --side.
+A node that exists keeps its place.`,
       after: `
 Types:
   service    something that runs: an app, an API, a job, a step (default)
@@ -95,10 +95,11 @@ Good to know:
   - Several nodes take one value at once: node --set a,b,c --group payments.
   - The order of a layer decides most crossings. Compare two orders with
     --try on node --move and keep the one with fewer.
-  - An attached node sits beside its node, or above or below it, and moves
-    with it; the nodes beside them stand aside. The sides are the screen's,
-    whatever way the diagram flows. It lies in its node's group:
-    node --set api,cache --group payments puts both in one.
+  - An attached node is a part that sits tight on the outside of its node,
+    such as a service's own database: beside it, or above or below it, and
+    it moves with it; the nodes beside them stand aside. The sides are the
+    screen's, whatever way the diagram flows. It lies in its node's group,
+    which grafical keeps as its node's changes.
   - Give - to an option to clear it, as --group - takes a node out of every
     group.
 
@@ -111,8 +112,9 @@ Common mistakes:
 Limits:
   - A sublabel holds one line, about 30 characters, and a label must fit
     the large node; longer text is refused (overflow).
-  - An attached node takes no layer, position, --align, column or lane. One
-    side of a node holds one attached node.
+  - An attached node takes no layer, position, --align, column, lane or
+    group, and no edge ends at it. Its node is in a layer: nothing is
+    attached to an attached node. One side of a node holds one.
 
 See also: node --move, node --merge, mark --set, edge --set
 

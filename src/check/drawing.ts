@@ -323,8 +323,10 @@ function firstEdgesBySort(d: Diagram, inside: Set<string>): Map<string, Map<stri
  */
 function edgesPerMember(d: Diagram): { group: string; edges: string[] }[] {
   const found: { group: string; key: string; edges: string[] }[] = [];
+  const parts = new Set(partsOf(d).keys());
   for (const g of d.groups ?? []) {
-    const endIds = endNodes(d, g.id);
+    // An attached node is a part of its node and has no edge of its own: the group's nodes are the others.
+    const endIds = endNodes(d, g.id).filter((id) => !parts.has(id));
     if (endIds.length < 2) continue;
     for (const [key, firsts] of firstEdgesBySort(d, new Set(endIds))) {
       if (firsts.size === endIds.length)
@@ -337,6 +339,13 @@ function edgesPerMember(d: Diagram): { group: string; edges: string[] }[] {
       return !found.some((o) => o.key === x.key && outer.includes(o.group));
     })
     .map(({ group, edges }) => ({ group, edges }));
+}
+
+/** Each attached node, a part of its node, with the node it is attached to. */
+function partsOf(d: Diagram): Map<string, string> {
+  return new Map(
+    everyNode(d).flatMap((n) => (n.attach === undefined ? [] : [[n.id, n.attach] as const])),
+  );
 }
 
 /**
@@ -357,6 +366,10 @@ export function warningsOf(dr: Drawing, facts: Diagram): Warning[] {
       .filter((id) => endKind(d, id) !== "node")
       .flatMap((id) => endNodes(d, id)),
   );
+  const edgeCount = new Map(dr.nodes.map((b) => [b.id, b.edges]));
+  const lonely = (id: string) => (edgeCount.get(id) ?? 0) === 0 && !reached.has(id);
+  // An attached node is a part of its node, which no edge ends at: it is reached when its node is.
+  const parts = partsOf(d);
   return [
     ...bentEdges(dr.edges).map(
       (l): Warning => ({ code: "bent-edge", facts: { edge: l.id, bends: l.bends, skip: l.skip } }),
@@ -376,7 +389,7 @@ export function warningsOf(dr: Drawing, facts: Diagram): Warning[] {
     ),
     ...c.crowded.map((x): Warning => ({ code: "crowded-label", facts: { edge: x.id } })),
     ...dr.nodes
-      .filter((b) => b.edges === 0 && !reached.has(b.id))
+      .filter((b) => lonely(b.id) && lonely(parts.get(b.id) ?? b.id))
       .map((b): Warning => ({ code: "lonely-node", facts: { node: b.id } })),
     ...dr.aside.map(
       (a): Warning => ({ code: "node-aside", facts: { node: a.node, nodes: a.users } }),

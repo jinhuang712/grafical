@@ -16,6 +16,7 @@ import { closest } from "../../objects/file/suggest.ts";
 import { numberOf, RESET } from "../../objects/file/words.ts";
 import { setLabel, takeLabel } from "../../objects/labels.ts";
 import { endIds, endKind, passable } from "../../objects/members.ts";
+import { findNode } from "../../objects/places.ts";
 import { hasHead, isEdgeType, type Paint, stated } from "../../theme/paint.ts";
 import { weightLevels } from "../../theme/themes.ts";
 import type { OpOf } from "../ops.ts";
@@ -54,8 +55,11 @@ export function badStyle(
   };
 }
 
-/** The ends of an edge that name nothing an edge can end at. */
-export function unknownEnds(
+/**
+ * The ends of an edge that name nothing an edge can end at: no object, or an attached node, which is a part of its node
+ * (specs/decisions, "Where a thing sits is said by eight relations, each held exactly").
+ */
+export function badEnds(
   d: Diagram,
   ends: { from?: string | undefined; to?: string | undefined },
   i: number,
@@ -63,14 +67,18 @@ export function unknownEnds(
   const errors: OpError[] = [];
   for (const field of ["from", "to"] as const) {
     const end = ends[field];
-    if (end === undefined || endKind(d, end) !== undefined) continue;
-    errors.push({
-      code: "unknown-node",
-      index: i,
-      field,
-      found: end,
-      facts: { near: closest(end, endIds(d)) },
-    });
+    if (end === undefined) continue;
+    if (endKind(d, end) === undefined) {
+      errors.push({
+        code: "unknown-node",
+        index: i,
+        field,
+        found: end,
+        facts: { near: closest(end, endIds(d)) },
+      });
+    } else if (findNode(d, end)?.node.attach !== undefined) {
+      errors.push({ code: "attach-edge", index: i, field, found: end, facts: { node: end } });
+    }
   }
   return errors;
 }
@@ -89,7 +97,7 @@ interface NewEdge {
 /** Adds an edge between two ends, with its type when that is not a built-in kind, or returns why it cannot be added. */
 export function addEdge(s: State, e: NewEdge, i: number): OpError[] {
   const d = s.d;
-  const errors = unknownEnds(d, e, i);
+  const errors = badEnds(d, e, i);
   const dup = dupError(d, e.id, i);
   if (dup) errors.push(dup);
   const P = paintOf(s);
@@ -220,7 +228,7 @@ function edgeEnds(s: State, e: Edge, op: OpOf<"edge.set">, i: number): OpError[]
   const from = op.from !== undefined && op.from !== e.from ? op.from : undefined;
   const to = op.to !== undefined && op.to !== e.to ? op.to : undefined;
   if (from === undefined && to === undefined) return [];
-  const errors = unknownEnds(s.d, { from, to }, i);
+  const errors = badEnds(s.d, { from, to }, i);
   if (errors.length > 0) return errors;
   if (from !== undefined) e.from = from;
   if (to !== undefined) e.to = to;

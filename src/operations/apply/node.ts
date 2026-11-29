@@ -117,9 +117,14 @@ function nodeTies(s: State, op: OpOf<"node.set">, at: Named, i: number): OpError
   ]);
 }
 
-/** The group `node --set` puts a node in, or takes it out of with `-`. */
+/**
+ * The group `node --set` puts a node in, or takes it out of with `-`. An attached node lies in its anchor's, which the
+ * engine writes.
+ */
 function nodeGroup(s: State, op: OpOf<"node.set">, at: Named, i: number): OpError[] {
   if (op.group === undefined) return [];
+  if (findNode(s.d, at.id)?.node.attach !== undefined)
+    return [onAttached(at.id, i, "group", op.group)];
   const group = orNone(op.group);
   if (group !== undefined) return joinGroup(s, group, [at.id], i, "group");
   if (at.prev?.group !== undefined) leaveGroup(s, [at.id]);

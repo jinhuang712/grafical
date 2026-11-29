@@ -133,7 +133,6 @@ describe("group copy", () => {
         label: "Cache",
         attach: "db",
         side: "bottom",
-        group: "subnet",
       },
       copy(),
     ]);

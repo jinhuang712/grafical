@@ -5,7 +5,7 @@ import { RESET } from "../../objects/file/words.ts";
 import { setLabel } from "../../objects/labels.ts";
 import { inGroup } from "../../objects/members.ts";
 import type { DiagramNode } from "../../objects/nodes/node.ts";
-import { everyNode, findNode, nodesIn, orderNodes } from "../../objects/places.ts";
+import { attachedNodes, everyNode, findNode, nodesIn, orderNodes } from "../../objects/places.ts";
 import type { Group } from "../../objects/regions/group.ts";
 import {
   DEFAULT_GROUP_KIND,
@@ -34,13 +34,18 @@ import { ownOf, styleOf } from "./style.ts";
 
 // --- Groups (specs/decisions, "Every layered diagram type") ---
 
+/** Puts nodes in a group, or takes them out of every group, and the nodes attached to them with them. */
 function setGroup(s: State, ids: readonly string[], group: string | undefined) {
+  const parts = attachedNodes(s.d);
   for (const id of ids) {
     const at = findNode(s.d, id);
-    if (!at || at.node.group === group) continue;
-    if (group === undefined) delete at.node.group;
-    else at.node.group = group;
-    touch(s, id);
+    if (!at) continue;
+    for (const n of [at.node, ...parts.filter((x) => x.attach === id)]) {
+      if (n.group === group) continue;
+      if (group === undefined) delete n.group;
+      else n.group = group;
+      touch(s, n.id);
+    }
   }
 }
 

@@ -117,7 +117,7 @@ function addAttached(s: State, n: NewNode, errors: OpError[], i: number): OpErro
   errors.push(...attachErrors(s.d, n.id, n, besideAttach(n), i));
   if (errors.length > 0) return errors;
   const node = newNode(s, n);
-  setAttach(node, n);
+  setAttach(s.d, node, n);
   putAttached(s.d, node);
   touch(s, n.id);
   return [];
@@ -168,7 +168,7 @@ function moveAttached(s: State, p: NodePlace, at: Found, i: number): OpError[] {
     takeNode(s.d, p.id);
     putAttached(s.d, at.node);
   }
-  setAttach(at.node, p);
+  setAttach(s.d, at.node, p);
   touch(s, p.id);
   return [];
 }
@@ -211,7 +211,7 @@ function takeSlot(s: State, at: Found, layer: Layer, slot: Slot) {
   const id = at.node.id;
   if (at.layer !== undefined) dropMember(s.d, at.layer, id);
   takeNode(s.d, id);
-  setAttach(at.node, {});
+  setAttach(s.d, at.node, {});
   if ("at" in slot) putNode(s.d, at.node, layer, slot.at);
   touch(s, id);
 }

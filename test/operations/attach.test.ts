@@ -2,6 +2,7 @@
 // relations, each held exactly"): kept in the file, shown, moved, replayed and refused.
 
 import { describe, expect, it } from "vitest";
+import { drawing, warningsOf } from "../../src/check/drawing.ts";
 import { check } from "../../src/check/index.ts";
 import { showDiagram } from "../../src/cli/show.ts";
 import type { OpError } from "../../src/core/errors.ts";
@@ -20,10 +21,14 @@ const m = createStubMeasurer();
 
 const codes = (errors: OpError[]) => errors.map((x) => [x.code, x.field]);
 
-/** An API over a worker and a database. */
+/** An API over a worker and a database, and a spare node no edge ends at. */
 const base: Diagram = twoRows(
   [n("web", "Web", "service", "m"), n("api", "API", "service", "m")],
-  [n("worker", "Worker", "service", "m"), n("db", "DB", "store", "m")],
+  [
+    n("worker", "Worker", "service", "m"),
+    n("db", "DB", "store", "m"),
+    n("spare", "Spare", "service", "m"),
+  ],
   [e("web", "api", "call"), e("api", "worker", "call"), e("api", "db", "call")],
 );
 
@@ -42,7 +47,7 @@ const defects = (d: Diagram) => check(d, layout(d, m), m);
 describe('attached nodes (specs/decisions, "Where a thing sits is said by eight relations, each held exactly")', () => {
   it("are kept in the file after their group, read back, and shown", () => {
     const d = ok(base, [{ op: "group.set", ids: ["svc"], label: "Svc" }, cache]);
-    const grouped = ok(d, [{ op: "node.set", ids: ["api", "cache"], group: "svc" }]);
+    const grouped = ok(d, [{ op: "node.set", ids: ["api"], group: "svc" }]);
     expect(attachedNodes(grouped).map((x) => [x.id, x.attach, x.side, x.group])).toEqual([
       ["cache", "api", "right", "svc"],
     ]);
@@ -72,14 +77,15 @@ describe('attached nodes (specs/decisions, "Where a thing sits is said by eight 
   });
 
   it("leave their layer when attached, and their attachment when moved into a layer", () => {
-    const d = ok(base, [{ op: "node.move", ids: ["db"], attach: "api", side: "bottom" }]);
-    expect(row(d, 1).map((x) => x.id)).toEqual(["worker"]);
-    expect(attachedNodes(d).map((x) => x.id)).toEqual(["db"]);
-    const back = ok(d, [{ op: "node.move", ids: ["db"], layer: "low", last: true }]);
+    const d = ok(base, [{ op: "node.move", ids: ["spare"], attach: "api", side: "bottom" }]);
+    expect(row(d, 1).map((x) => x.id)).toEqual(["worker", "db"]);
+    expect(attachedNodes(d).map((x) => x.id)).toEqual(["spare"]);
+    const back = ok(d, [{ op: "node.move", ids: ["spare"], layer: "low", last: true }]);
     expect(attachedNodes(back)).toEqual([]);
     expect(row(back, 1).map((x) => [x.id, x.attach, x.side])).toEqual([
       ["worker", undefined, undefined],
       ["db", undefined, undefined],
+      ["spare", undefined, undefined],
     ]);
     // A place on --set holds only where the node already is.
     const one = ok(base, [cache]);
@@ -96,18 +102,11 @@ describe('attached nodes (specs/decisions, "Where a thing sits is said by eight 
       ["conflicting-position", "attach,layer"],
       ["conflicting-position", "attach,last"],
     ]);
-    // A node never attached to itself, through others or not.
     const one = ok(base, [cache]);
-    expect(
-      fail(one, [{ op: "node.move", ids: ["api"], attach: "cache", side: "top" }])[0],
-    ).toMatchObject({
-      code: "attach-cycle",
-      facts: { chain: ["api", "cache", "api"] },
-    });
     // An aligned node leaves its alignment first.
-    const aligned = ok(base, [{ op: "node.set", ids: ["worker"], align: "web" }]);
+    const aligned = ok(base, [{ op: "node.set", ids: ["spare"], align: "web" }]);
     expect(
-      codes(fail(aligned, [{ op: "node.move", ids: ["worker"], attach: "db", side: "left" }])),
+      codes(fail(aligned, [{ op: "node.move", ids: ["spare"], attach: "db", side: "left" }])),
     ).toEqual([["conflicting-position", "attach,align"]]);
     // An attached node takes no alignment, and nothing aligns to it.
     expect(fail(one, [{ op: "node.set", ids: ["cache"], align: "worker" }])[0]?.code).toBe(
@@ -125,23 +124,132 @@ describe('attached nodes (specs/decisions, "Where a thing sits is said by eight 
     });
   });
 
-  it("refuse a node outside the group around its anchor, or in a group its anchor is not in", () => {
-    const d = ok(base, [
+  it("refuse a chain: an anchor attached itself, the node itself, or a node others are attached to", () => {
+    const one = ok(base, [cache]);
+    expect(
+      fail(one, [{ ...cache, ids: ["log"], label: "Log", attach: "cache", side: "top" }]),
+    ).toEqual([
+      { code: "attach-chain", index: 0, field: "attach", found: "cache", facts: { node: "cache" } },
+    ]);
+    expect(fail(one, [{ op: "node.move", ids: ["spare"], attach: "spare", side: "top" }])).toEqual([
+      { code: "attach-chain", index: 0, field: "attach", found: "spare", facts: { node: "spare" } },
+    ]);
+    const held = ok(base, [{ ...cache, attach: "spare" }]);
+    expect(fail(held, [{ op: "node.move", ids: ["spare"], attach: "web", side: "top" }])).toEqual([
+      {
+        code: "attach-chain",
+        index: 0,
+        field: "attach",
+        found: "web",
+        facts: { node: "spare", nodes: ["cache"] },
+      },
+    ]);
+    // A file that attaches a node to an attached node is refused the same way.
+    const text = writeDiagram(one).replace(
+      "<node> cache {",
+      '<node> log {\n  type: @service\n  text: "Log"\n  attach: @cache\n  side: top\n}\n\n<node> cache {',
+    );
+    expect(readDiagram(text)).toEqual([
+      {
+        code: "attach-chain",
+        index: 0,
+        field: "node log.attach",
+        found: "cache",
+        facts: { node: "cache" },
+      },
+    ]);
+  });
+
+  it("refuse an edge at an attached node, and attaching a node an edge ends at", () => {
+    const one = ok(base, [cache]);
+    expect(fail(one, [{ op: "edge.set", ids: ["api-cache"], from: "api", to: "cache" }])).toEqual([
+      { code: "attach-edge", index: 0, field: "to", found: "cache", facts: { node: "cache" } },
+    ]);
+    expect(fail(one, [{ op: "edge.set", ids: ["api-db"], from: "cache" }])).toEqual([
+      { code: "attach-edge", index: 0, field: "from", found: "cache", facts: { node: "cache" } },
+    ]);
+    expect(fail(base, [{ op: "node.move", ids: ["db"], attach: "api", side: "right" }])).toEqual([
+      {
+        code: "attach-edge",
+        index: 0,
+        field: "attach",
+        found: "db",
+        facts: { node: "db", edges: ["api-db"] },
+      },
+    ]);
+    // An edge to the group around it reaches the whole group, the attached node with it.
+    ok(one, [
       { op: "group.set", ids: ["svc"], label: "Svc" },
       { op: "node.set", ids: ["api"], group: "svc" },
+      { op: "edge.set", ids: ["web-svc"], from: "web", to: "svc" },
     ]);
-    expect(fail(d, [cache])[0]).toMatchObject({
-      code: "attach-blocked",
-      field: "node cache.group",
-      facts: { node: "cache", group: "svc" },
-    });
-    // One command attaches it and puts it in the group.
-    ok(d, [{ ...cache, group: "svc" }]);
-    const own = ok(base, [{ op: "group.set", ids: ["own"], label: "Own" }, cache]);
-    expect(fail(own, [{ op: "node.set", ids: ["cache"], group: "own" }])[0]).toMatchObject({
-      code: "attach-blocked",
-      facts: { node: "api", group: "own" },
-    });
+    // A file with an edge at an attached node is refused, naming the edge's end.
+    const text = writeDiagram(
+      ok(one, [{ op: "edge.set", ids: ["web-spare"], from: "web", to: "spare" }]),
+    );
+    expect(readDiagram(text.replace("to: @spare", "to: @cache"))).toEqual([
+      {
+        code: "attach-edge",
+        index: 0,
+        field: "edge web-spare.to",
+        found: "cache",
+        facts: { node: "cache" },
+      },
+    ]);
+  });
+
+  it("lie in their anchor's group, which the engine writes, and take no --group of their own", () => {
+    const svc = ok(base, [
+      { op: "group.set", ids: ["svc"], label: "Svc" },
+      { op: "group.set", ids: ["ops"], label: "Ops" },
+      { op: "node.set", ids: ["api"], group: "svc" },
+      { op: "node.set", ids: ["spare"], group: "ops" },
+    ]);
+    const groupOf = (d: Diagram, id = "cache") => attachedNodes(d).find((x) => x.id === id)?.group;
+    // Attached, it takes its anchor's group; attached elsewhere, the new anchor's.
+    const one = ok(svc, [cache]);
+    expect(groupOf(one)).toBe("svc");
+    expect(
+      groupOf(ok(one, [{ op: "node.move", ids: ["cache"], attach: "spare", side: "top" }])),
+    ).toBe("ops");
+    expect(
+      groupOf(ok(one, [{ op: "node.move", ids: ["cache"], attach: "db", side: "top" }])),
+    ).toBeUndefined();
+    // Its anchor's group changes, and so does its own.
+    expect(groupOf(ok(one, [{ op: "node.set", ids: ["api"], group: "ops" }]))).toBe("ops");
+    expect(groupOf(ok(one, [{ op: "node.set", ids: ["api"], group: "-" }]))).toBeUndefined();
+    expect(groupOf(ok(one, [{ op: "group.remove", ids: ["svc"] }]))).toBeUndefined();
+    // A merge that takes its anchor gives it the new node's group.
+    const merged = ok(one, [
+      { op: "node.merge", id: "core", nodes: ["spare", "api"], label: "Core" },
+    ]);
+    expect(attachedNodes(merged).map((x) => [x.attach, x.group])).toEqual([["core", "ops"]]);
+    // It takes no group of its own, given alone or with its attachment.
+    for (const op of [
+      { op: "node.set", ids: ["cache"], group: "ops" },
+      { op: "node.set", ids: ["cache"], group: "-" },
+    ] as Op[]) {
+      expect(fail(one, [op])).toEqual([
+        {
+          code: "conflicting-position",
+          index: 0,
+          field: "group",
+          found: (op as { group: string }).group,
+          facts: { node: "cache" },
+        },
+      ]);
+    }
+    expect(codes(fail(svc, [{ ...cache, group: "svc" }]))).toEqual([
+      ["conflicting-position", "group"],
+    ]);
+    // A file whose attached node lies in another group than its anchor's is refused.
+    const text = writeDiagram(one).replace(
+      "  group: @svc\n  attach: @api\n",
+      "  group: @ops\n  attach: @api\n",
+    );
+    expect(readDiagram(text)).toMatchObject([
+      { code: "attach-blocked", field: "node cache.group", facts: { node: "cache", group: "svc" } },
+    ]);
   });
 
   it("refuse a second node on a side another holds, from the facts, naming that node and the side", () => {
@@ -149,7 +257,7 @@ describe('attached nodes (specs/decisions, "Where a thing sits is said by eight 
     expect(defects(one)).toEqual([]);
     for (const second of [
       { ...cache, ids: ["queue"], label: "Queue" },
-      { op: "node.move", ids: ["worker"], attach: "api", side: "right" },
+      { op: "node.move", ids: ["spare"], attach: "api", side: "right" },
     ] as Op[]) {
       expect(fail(one, [second])).toEqual([
         {
@@ -183,15 +291,34 @@ describe('attached nodes (specs/decisions, "Where a thing sits is said by eight 
   });
 
   it("refuse two nodes the picture puts in one place, naming both, as the agent's", () => {
-    const one = ok(base, [cache]);
-    // A node above the one on the right, as wide as a large node, reaches the corner's place.
-    const wide = ok(one, [
-      { op: "node.set", ids: ["t"], label: "T", size: "l", attach: "cache", side: "top" },
+    // A node above, twice as wide as a large node, reaches the place of the one at the corner beside it.
+    const wide = ok(base, [
+      { op: "node.set", ids: ["t"], label: "T", size: "l", width: "2", attach: "api", side: "top" },
       { op: "node.set", ids: ["c"], label: "C", attach: "api", side: "top-right" },
     ]);
     expect(defects(wide).map((x) => [x.code, x.elements])).toEqual([
       ["attach-blocked", ["c", "t"]],
     ]);
+  });
+
+  it("bring no lonely-node: a part is reached when its node is", () => {
+    const lonely = (d: Diagram) =>
+      warningsOf(drawing(d, layout(d, m)), d)
+        .filter((w) => w.code === "lonely-node")
+        .map((w) => w.facts.node);
+    expect(lonely(ok(base, [cache]))).toEqual(["spare"]);
+    expect(lonely(ok(base, [{ ...cache, attach: "spare" }]))).toEqual(["spare", "cache"]);
+  });
+
+  it("leave the group's edges alike to its other nodes, which a part has none of", () => {
+    const perMember = (d: Diagram) =>
+      warningsOf(drawing(d, layout(d, m)), d).filter((w) => w.code === "edge-per-member");
+    const grouped = ok(base, [
+      { op: "group.set", ids: ["store"], label: "Store" },
+      { op: "node.set", ids: ["worker", "db"], group: "store" },
+    ]);
+    expect(perMember(grouped)).toHaveLength(1);
+    expect(perMember(ok(grouped, [{ ...cache, attach: "db" }]))).toEqual(perMember(grouped));
   });
 
   it("follow a merged anchor", () => {
@@ -203,8 +330,7 @@ describe('attached nodes (specs/decisions, "Where a thing sits is said by eight 
   it("replay through diff, one command at a time, file for file and with no refusal on the way", () => {
     const a = ok(base, [
       cache,
-      { op: "node.set", ids: ["log"], label: "Log", attach: "cache", side: "bottom" },
-      { op: "edge.set", ids: ["api-cache"], from: "api", to: "cache" },
+      { op: "node.set", ids: ["log"], label: "Log", attach: "api", side: "bottom" },
     ]);
     const cases: Op[][] = [
       // Another side, another anchor, and both.
@@ -213,16 +339,17 @@ describe('attached nodes (specs/decisions, "Where a thing sits is said by eight 
       [{ op: "node.move", ids: ["cache"], attach: "web", side: "left" }],
       // From an attachment into a layer, and from a layer onto a side.
       [{ op: "node.move", ids: ["log"], layer: "low", last: true }],
-      [{ op: "node.move", ids: ["db"], attach: "worker", side: "top-left" }],
-      // A node attached through another takes a new anchor, and a node in a layer takes a place on a side.
+      [{ op: "node.move", ids: ["spare"], attach: "worker", side: "top-left" }],
+      // Two nodes change anchors, and a node in a layer takes a place on a side.
       [
         { op: "node.move", ids: ["log"], attach: "db", side: "bottom" },
-        { op: "node.move", ids: ["web"], attach: "api", side: "left" },
+        { op: "node.move", ids: ["spare"], attach: "api", side: "left" },
       ],
-      // A node attached to one that comes after it in the list, which diff attaches elsewhere first.
+      // Two nodes swap their sides.
       [
-        { op: "node.move", ids: ["log"], attach: "db", side: "bottom" },
-        { op: "node.move", ids: ["cache"], attach: "log", side: "right" },
+        { op: "node.move", ids: ["cache"], attach: "api", side: "top" },
+        { op: "node.move", ids: ["log"], attach: "api", side: "right" },
+        { op: "node.move", ids: ["cache"], attach: "api", side: "bottom" },
       ],
       [
         { op: "node.remove", ids: ["log"] },
@@ -255,14 +382,18 @@ describe('attached nodes (specs/decisions, "Where a thing sits is said by eight 
     expect(writeDiagram(fresh.diagram)).toBe(writeDiagram(a));
   });
 
-  it("replay through diff inside their anchor's group, which they join with it", () => {
+  it("replay through diff inside their anchor's group, with no line that gives their group", () => {
     const grouped = ok(base, [
       { op: "group.set", ids: ["svc"], label: "Svc" },
       { op: "node.set", ids: ["web", "api"], group: "svc" },
-      { ...cache, group: "svc" },
-      { op: "node.set", ids: ["log"], label: "Log", attach: "api", side: "top", group: "svc" },
+      cache,
+      { op: "node.set", ids: ["log"], label: "Log", attach: "api", side: "top" },
     ]);
     expect(defects(grouped)).toEqual([]);
+    expect(attachedNodes(grouped).map((x) => x.group)).toEqual(["svc", "svc"]);
+    for (const op of diffDiagrams(base, grouped)) {
+      if (op.op === "node.set" && "group" in op) expect(op.ids).not.toContain("cache");
+    }
     expectDiffsReplay(base, grouped);
   });
 });

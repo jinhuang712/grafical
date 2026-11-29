@@ -4,19 +4,14 @@
 import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import { closest } from "../../objects/file/suggest.ts";
-import {
-  type AttachSide,
-  attachChain,
-  type DiagramNode,
-  sideHolder,
-} from "../../objects/nodes/node.ts";
+import { type AttachSide, type DiagramNode, sideHolder } from "../../objects/nodes/node.ts";
 import { attachedNodes, everyNode, findNode } from "../../objects/places.ts";
 import { groupChain } from "../../objects/regions/group.ts";
 
 /**
- * Attachment rules: each attached node names a node that exists, is never attached to itself through others, takes a
- * side no node before it in the list holds, since a side holds one attached node, and lies in its anchor's group, since
- * it lies inside the frame of every group around its anchor.
+ * Attachment rules: each attached node names a node that exists in a layer, since no chain of attachments is, takes a
+ * side no node before it in the list holds, since a side holds one attached node, lies in its anchor's group, since it
+ * lies inside the frame of every group around its anchor, and no edge ends at it, since it is a part of its node.
  */
 export function checkAttachments(d: Diagram, index: number): OpError[] {
   const ids = everyNode(d).map((n) => n.id);
@@ -26,6 +21,7 @@ export function checkAttachments(d: Diagram, index: number): OpError[] {
       anchorError(d, n, ids, index) ??
       sideError(attached.slice(0, k), n, index) ??
       groupError(d, n, index) ??
+      edgeError(d, n, index) ??
       [],
   );
 }
@@ -50,7 +46,7 @@ function sideError(
   ];
 }
 
-/** The error of an attached node's anchor, if any: one the diagram lacks, or one that leads back to the node. */
+/** The error of an attached node's anchor, if any: one the diagram lacks, or one in no layer, attached itself. */
 function anchorError(
   d: Diagram,
   n: DiagramNode,
@@ -64,11 +60,8 @@ function anchorError(
       { code: "unknown-node", index, field, found: anchor, facts: { near: closest(anchor, ids) } },
     ];
   }
-  const chain = attachChain(attachedNodes(d), n.id);
-  if (!chain.includes(n.id)) return undefined;
-  return [
-    { code: "attach-cycle", index, field, found: anchor, facts: { chain: [n.id, ...chain] } },
-  ];
+  if (findNode(d, anchor)?.layer !== undefined) return undefined;
+  return [{ code: "attach-chain", index, field, found: anchor, facts: { node: anchor } }];
 }
 
 /**
@@ -93,4 +86,12 @@ function groupError(d: Diagram, n: DiagramNode, index: number): OpError[] | unde
       facts,
     },
   ];
+}
+
+/** The error of the first edge that ends at an attached node, which is a part of its node. */
+function edgeError(d: Diagram, n: DiagramNode, index: number): OpError[] | undefined {
+  const e = d.edges.find((x) => x.from === n.id || x.to === n.id);
+  if (e === undefined) return undefined;
+  const field = `edge ${e.id}.${e.from === n.id ? "from" : "to"}`;
+  return [{ code: "attach-edge", index, field, found: n.id, facts: { node: n.id } }];
 }

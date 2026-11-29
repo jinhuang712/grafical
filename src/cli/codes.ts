@@ -27,7 +27,8 @@ export const DESCRIPTIONS: Record<Code, string> = {
   "attach-anchor": "Other nodes are attached to the node.",
   "attach-blocked":
     "An attached node would take the place of another node, or lie inside the frame of a group it is not in.",
-  "attach-cycle": "A node would be attached to itself, through other nodes.",
+  "attach-chain": "A node would be attached to a node that is attached itself.",
+  "attach-edge": "An edge would end at an attached node, which is a part of its node.",
   "bad-file": "The diagram file holds something other than a diagram.",
   "bad-id": "An id holds a character that an id may not hold.",
   "bad-line": "A line of the file is not in the form grafical reads.",
@@ -52,7 +53,7 @@ export const DESCRIPTIONS: Record<Code, string> = {
   "conflicting-fields": "The operation gives two fields, and it takes one of them.",
   "conflicting-option": "The command was given two options, and it takes one of them.",
   "conflicting-position":
-    "The operation gives a node or a text more than one place, or a place in a layer to an attached node.",
+    "The operation gives a node or a text more than one place, or gives an attached node a place of its own.",
   "copy-conflict":
     "A copied node's alignment, lane or column cannot hold for the copy where it is put.",
   "crowded-label": "An edge's label has less than 8 px of room on two or more sides.",

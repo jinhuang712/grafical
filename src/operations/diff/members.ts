@@ -14,15 +14,26 @@ const noMoves = (): Moves => ({ leave: [], join: new Map() });
 const joins = (m: Moves, container: string, id: string) =>
   m.join.set(container, [...(m.join.get(container) ?? []), id]);
 
-/** Notes the nodes that leave or join a group, a column or a lane. */
+/** Notes that node `id` leaves its group `now` for group `to`, or for none. */
+function groupMove(
+  group: Moves,
+  id: string,
+  to: string | undefined,
+  now: string | undefined,
+): void {
+  if (to === now) return;
+  if (to === undefined) group.leave.push(id);
+  else joins(group, to, id);
+}
+
+/**
+ * Notes the nodes that leave or join a group, a column or a lane. An attached node's group is its anchor's, which the
+ * engine writes: no line says it.
+ */
 function nodesMove(cx: Ctx, group: Moves, column: Moves, lane: Moves): void {
   const { aN, groupNow, columnNow, laneNow } = cx;
   for (const [id, { node: n }] of aN) {
-    const g = groupNow(id);
-    if (n.group !== g) {
-      if (n.group === undefined) group.leave.push(id);
-      else joins(group, n.group, id);
-    }
+    if (n.attach === undefined) groupMove(group, id, n.group, groupNow(id));
     const c = columnNow(id);
     if (n.column !== c) {
       if (c !== undefined) column.leave.push(id);

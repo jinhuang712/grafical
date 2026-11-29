@@ -17,6 +17,7 @@ import {
 } from "../../objects/places.ts";
 import type { Paint } from "../../theme/paint.ts";
 import type { OpOf } from "../ops.ts";
+import { inAnchorGroup } from "./attach.ts";
 import { missingNodes, paintOf } from "./find.ts";
 import { nodeKindOf } from "./node-place.ts";
 import { dupError, onAttached, type State, touch } from "./shared.ts";
@@ -90,11 +91,12 @@ function mergedNode(
   return node;
 }
 
-/** A node attached to a merged node is attached to the new one `id`. */
+/** A node attached to a merged node is attached to the new one `id`, in its group. */
 function anchorAtMerged(s: State, merged: ReadonlySet<string>, id: string) {
   for (const n of attachedNodes(s.d)) {
     if (n.attach === undefined || !merged.has(n.attach)) continue;
     n.attach = id;
+    inAnchorGroup(s.d, n);
     touch(s, n.id);
   }
 }

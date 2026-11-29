@@ -122,20 +122,6 @@ export function buildNode(n: z.output<typeof anyNodeSchema>): DiagramNode {
   return node;
 }
 
-/**
- * The nodes a node's attachment leads back through, nearest first: the node it is attached to, the node that one is
- * attached to, and on. Stops at a node attached to nothing, an unknown id, or a node seen before, so a node attached to
- * itself through others ends its own chain.
- */
-export function attachChain(nodes: readonly DiagramNode[], id: string): string[] {
-  const anchor = new Map(nodes.map((n) => [n.id, n.attach]));
-  const out: string[] = [];
-  for (let at = anchor.get(id); at !== undefined && !out.includes(at); at = anchor.get(at)) {
-    out.push(at);
-  }
-  return out;
-}
-
 /** The attached node among `nodes` that holds a side of a node, other than node `id`; none when the side is free. */
 export function sideHolder(
   nodes: readonly DiagramNode[],

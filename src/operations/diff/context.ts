@@ -172,7 +172,7 @@ function keptEdgesOf(s: EdgeSides): Set<string> {
 
 /**
  * The attached nodes that keep their entry. They keep creation order, and only the end of the list takes a node. One
- * attached before and after, to a node that stays, keeps its entry while in step; every other one waits in a layer, so
+ * attached before and after, to a node that stays in a layer, keeps its entry while in step; every other one waits in a layer, so
  * that no node is removed while another is attached to it, and goes to the end of the list once the layers are in
  * place.
  */
@@ -183,7 +183,8 @@ function attachedOf(s: EdgeSides): Pick<Ctx, "bAttached" | "aAttached" | "keptAt
   const keptAttached = keptStart(
     bAttached.filter((id) => {
       const was = bN.get(id)?.node;
-      return was?.attach !== undefined && aN.has(was.attach) && aN.get(id)?.layer === "";
+      const anchor = was?.attach === undefined ? undefined : aN.get(was.attach);
+      return anchor !== undefined && anchor.layer !== "" && aN.get(id)?.layer === "";
     }),
     aAttached.map((n) => n.id),
   );
