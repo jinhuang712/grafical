@@ -95,7 +95,7 @@ Good to know:
   - Several nodes take one value at once: node --set a,b,c --group payments.
   - The order of a layer decides most crossings. Compare two orders with
     --try on node --move and keep the one with fewer.
-  - An attached node is a part that sits tight on the outside of its node,
+  - An attached node is a part that sits on the outside of its node,
     such as a service's own database: beside it, or above or below it, and
     it moves with it; the nodes beside them stand aside. The sides are the
     screen's, whatever way the diagram flows. It lies in its node's group,
