@@ -6,11 +6,29 @@
 <layer> r0 {
 }
 
+<layer> r1 {
+}
+
+<layer> r2 {
+}
+
+<layer> r3 {
+}
+
+<column> k0 {
+}
+
+<column> k1 {
+}
+
 <order> layers {
   of: @diagram
   axis: down
   items:
     @r0
+    @r1
+    @r2
+    @r3
 }
 
 <order> r0-order {
@@ -20,31 +38,53 @@
     @a
 }
 
+<order> r1-order {
+  of: @r1
+  axis: across
+  items:
+    @b
+}
+
+<order> r2-order {
+  of: @r2
+  axis: across
+  items:
+    @c
+}
+
+<order> r3-order {
+  of: @r3
+  axis: across
+  items:
+    @d
+}
+
 <node> a {
   type: @service
   text: "A"
   layer: @r0
+  column: @k0
 }
 
 <node> b {
   type: @service
   text: "B"
-  attach: @a
-  side: bottom-right
+  layer: @r1
+  column: @k1
 }
 
 <node> c {
   type: @service
   text: "C"
-  attach: @b
-  side: bottom
+  layer: @r2
+  column: @k1
 }
 
 <node> d {
   type: @service
   text: "D"
-  attach: @c
-  side: bottom
+  layer: @r3
+  column: @k1
 }
 
 <edge> a-b {
