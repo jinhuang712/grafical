@@ -157,7 +157,7 @@ A node can carry up to five marks, such as `⚠️` on a node that matters, or `
   - A path outside the diagram's folder is refused as `mark-file-outside`.
 - An emoji with no image is refused as `mark-not-drawn`.
   - A mark that covers text or another node is a defect, `mark-covers`.
-  - An edge that meets a corner mark will be the same defect, and the agent moves the mark or the edge's side.
+  - The edges keep off a corner mark, and one that still meets it will be the same defect, so the agent moves the mark or the edge's side.
 
 ### F1.1.5: Marks by name
 
@@ -487,8 +487,8 @@ A group is a system, drawn as one frame around its members, which may sit in sev
 - `label --set` on the group says where its label sits, as [F4.7: Region labels](F4-look.md#f47-region-labels) says.
   - A label inside the bottom side sits in a foot below the last layer.
   - The foot takes the head's room, and the head keeps only its padding.
-  - It sits exactly there and takes only its own room: no node and no edge moves for it.
-  - An edge that comes near it refuses the write as `title-blocked`, naming the edges and the places where none would.
+  - It sits exactly there and takes only its own room: no node moves for it, and the edges keep off it.
+  - An edge that still comes near it refuses the write as `title-blocked`, naming the edges and the places where none would.
   - Without a place the engine seats the label at the leftmost spot of the head that no edge comes near.
   - Where an edge comes near every spot, the write is refused as `title-blocked` too ([084. A region's label sits at a fraction of a side](../specs/decisions/084-a-region-s-label-sits-at-a-fraction-of-a-side.md)).
 - `group --move` moves groups as one block in every layer they span.
@@ -558,11 +558,11 @@ Empty space between two parts of a picture, which edges cross only where the wal
 - A wall is only as long as its two sides need.
 - An edge from one side to the other is refused as `wall-crossed`.
   - A wall lets an edge through when it allows the edge or an end of it, such as a gateway.
-  - Any other edge drawn through the wall is a defect with the same code.
+  - Any other edge goes round the wall, and one that the places still lead through it is a defect with the same code.
 - Without a label, a wall is invisible: only its space shows.
   - With a label, it draws a dashed divider through its middle.
   - The label sits along it at the first place no edge comes near.
-  - Where none is, the write is refused as `label-blocked` ([061. A label moves no node and no edge](../specs/decisions/061-a-label-moves-no-node-and-no-edge.md)).
+  - Where none is, the write is refused as `label-blocked` ([061. A text the engine seats moves no node and no edge](../specs/decisions/061-a-text-the-engine-seats-moves-no-node-and-no-edge.md)).
 - A node or group that is removed leaves the wall's sides, and a wall left with an empty side goes.
 
 ### F1.3.7: Notes

@@ -73,7 +73,7 @@ Only decisions in force are kept, and git keeps the rest. A decision that anothe
 
 ## Text
 
-- [061. A label moves no node and no edge](061-a-label-moves-no-node-and-no-edge.md) (2026-10-17)
+- [061. A text the engine seats moves no node and no edge](061-a-text-the-engine-seats-moves-no-node-and-no-edge.md) (2026-10-17)
 - [066. An edge's label sits on its edge](066-an-edge-s-label-sits-on-its-edge.md) (2026-11-06)
 - [067. An agent sets a label's breaks and its alignment](067-an-agent-sets-a-label-s-breaks-and-its-alignment.md) (2026-11-06)
 - [084. A region's label sits at a fraction of a side](084-a-region-s-label-sits-at-a-fraction-of-a-side.md) (2026-11-06)
@@ -133,3 +133,4 @@ Only decisions in force are kept, and git keeps the rest. A decision that anothe
 - [151. The file and the model in the code are one thing in two forms](151-the-file-and-the-model-in-the-code-are-one-thing-in-two-forms.md) (2026-11-26)
 - [154. A command runs on one context, and a typed path meets its folder only at the disk](154-a-command-runs-on-one-context-and-a-typed-path-meets-its-folder-only-at-the-disk.md) (2026-12-03)
 - [155. Each drawn thing is one of five things, and every part asks by them](155-each-drawn-thing-is-one-of-five-things-and-every-part-asks-by-them.md) (2026-12-03)
+- [156. What a drawn thing keeps off follows where its place comes from](156-what-a-drawn-thing-keeps-off-follows-where-its-place-comes-from.md) (2026-12-03)

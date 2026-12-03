@@ -144,7 +144,7 @@ A column may carry a heading above its first layer, such as a quarter.
   - It wraps at their width less 24 px, and a break the agent states holds.
   - `label --set --at` moves it along the column, as a layer's label moves along its head.
   - A column with no node draws no heading.
-- An edge within 6 px of a heading refuses the write as `title-blocked`.
+- The edges keep off a heading, and one that still comes within 6 px of it refuses the write as `title-blocked`.
 - A note or a step badge keeps clear of the headings, so a note with no other place is refused as `label-blocked`.
 
 - **Why:** [027. Columns beside layers](../specs/decisions/027-columns-beside-layers.md)
@@ -204,7 +204,7 @@ The agent says what connects. `grafical` draws every edge.
   - Where edges join on purpose, a dot marks the join.
 - A label sits on its edge and the edge passes through it, unless the agent takes it off.
   - With no room on the edge it has three ways: it sits beside the edge · it wraps · it moves to another gap on its way.
-  - Where no gap on its way has room, no edge moves for it and the write is refused as `label-blocked` ([061. A label moves no node and no edge](../specs/decisions/061-a-label-moves-no-node-and-no-edge.md)).
+  - Where no gap on its way has room, no edge moves for it and the write is refused as `label-blocked` ([061. A text the engine seats moves no node and no edge](../specs/decisions/061-a-text-the-engine-seats-moves-no-node-and-no-edge.md)).
   - The refusal names the edge, the edges across the label and the gaps it tried.
   - `node --size` is among the commands that can change it.
   - `grafical` never widens a node for its edges.
@@ -219,7 +219,7 @@ The agent says what connects. `grafical` draws every edge.
   - [005. Our own gap router](../specs/decisions/005-our-own-gap-router.md)
   - [019. Edges meet any side](../specs/decisions/019-edges-meet-any-side.md)
   - [023. Fan-outs of three bundle](../specs/decisions/023-fan-outs-of-three-bundle.md)
-  - [061. A label moves no node and no edge](../specs/decisions/061-a-label-moves-no-node-and-no-edge.md)
+  - [061. A text the engine seats moves no node and no edge](../specs/decisions/061-a-text-the-engine-seats-moves-no-node-and-no-edge.md)
   - [065. Unreadable is refused and costly is reported](../specs/decisions/065-unreadable-is-refused-and-costly-is-reported.md)
   - [095. A good route is one the eye can follow](../specs/decisions/095-a-good-route-is-one-the-eye-can-follow.md)
 

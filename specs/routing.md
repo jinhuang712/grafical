@@ -78,7 +78,7 @@ When no corridor is free, the edge takes a gap between two nodes in each layer i
 
 ## Edges along a layer
 
-An edge between two nodes of one layer that are not neighbours goes round, through the gutter above or below. It takes the side where fewer other edges meet the nodes between its ends, so that it crosses fewer of them, and below on a tie. It stays below in the top layer, for a self-loop, and for a member of a bundle or a fan-in. It also stays below where a band's label, a wall or a lane's side lies in the gutter above.
+An edge between two nodes of one layer that are not neighbours goes round, through the gutter above or below. It takes the side where fewer other edges meet the nodes between its ends, so that it crosses fewer of them, and below on a tie. It stays below in the top layer, for a self-loop, and for a member of a bundle or a fan-in. It also stays below where a fixed text, a wall or a frame's side lies in the gutter above.
 
 Above is a guess, because a port added on a node's top moves the ports beside it, and a run in the gutter takes room from its labels. So when any edge went above, the router also routes every such edge below, as a baseline. An edge sent above goes back below when its gutter gains a needless bend or a label with no room, or an edge that shares one of its nodes newly bends. This repeats until no edge goes back.
 
@@ -102,7 +102,7 @@ An agent may state the side an edge leaves by, the side it enters by, or both. S
 
 A side that faces away from the other end takes the edge round its own node. Out of a top or into a bottom, it runs through the gutter on that side and down its own layer beside the node. Out of or into a left or right side, the turn stands beside the node and the gutter's run takes the edge on.
 
-A stated top is out of reach in the first layer, under a band's label or where a wall or a lane's border closes the gutter. An edge the router cannot draw by a stated side is refused as `side-blocked`, which gives the stated side and the side it would have drawn. The router never takes another side in its place.
+A stated top is out of reach in the first layer, under a fixed text or where a wall or a frame's border closes the gutter. An edge the router cannot draw by a stated side is refused as `side-blocked`, which gives the stated side and the side it would have drawn. The router never takes another side in its place.
 
 ## Ports
 
@@ -122,6 +122,19 @@ A gutter holds rows of tracks 12 px apart. Its first track lies 16 px below the 
 
 Placement turns the number of rows a gutter holds into its height. Each track's y is then fixed, and the routes become points.
 
+## What an edge keeps off
+
+An edge keeps off every fixed thing: what the facts place before the edges are routed. It keeps off each by what the thing is, and never keeps off a text the engine seats later, which keeps off the edge instead. The layers have no y yet, so the router lays the fixed things out in rows: each layer and each gutter is a few rows high, and a gutter's head lies apart from its tracks.
+
+- **A solid:** a node · a text of a cell · a bar, which an edge meets only where it ends at it or is let through.
+- **A frame:** a group · a band · a lane, which an edge crosses and never runs along.
+  - No vertical track lies within 8 px of a frame's side in the layers the side spans.
+  - No run along a gutter takes the tracks that a frame's top or bottom lies along.
+- **A fixed text:** a group's title at a stated place · a column's heading · a lane's head · a band's label · a bar's label at a stated fraction · a mark in its slot.
+  - No vertical track or port enters one, and no run along a gutter crosses one.
+  - A title along a group's side has no y yet, so it takes up to half a layer and a gutter around its point.
+- **A space:** a wall, which the next sections keep the edges out of.
+
 ## Edges that end at a container
 
 The router knows what takes each cell of a layer: a node, a text, or an end on a bar. A text has no ports, so no edge ends at it. An edge to a group, a layer or a lane is routed to a stand-in: the member node of the container that faces the other end, and never a text of a cell. For a bar, the stand-in is a short piece of the bar beside the other end, and stand-ins that lie close together become one. After routing, the route is cut where it meets the container's frame or band, so the edge ends at the container's border. An edge into a band runs straight on into it past its other end. An edge to a container gets a port of its own and never joins a bundle or a fan-in.
@@ -130,7 +143,7 @@ An edge that passes a bar without ending at it is refused as `bar-crossed`, unle
 
 ## Walls
 
-The model has already refused an edge between a wall's two sides that the wall does not allow. The router keeps every edge out of a wall that runs up and down: out of its gaps, its corridors and its top ports in the wall's layers, and out of the gutter above it. A wall across is only space, so no edge is routed round it, and one that crosses it is the defect `wall-crossed`.
+The model has already refused an edge between a wall's two sides that the wall does not allow. The router keeps every other edge out of a wall's space, a wall across as one up and down: out of its gaps, its corridors and its top ports, and out of the gutter it lies in. An edge that leaves or enters a node under a wall across does so by a side first. An edge the wall lets through crosses it, and no vertical track runs inside a wall up and down. An edge that the agent's places still lead through a wall, such as into the top of a node under it, is the defect `wall-crossed`.
 
 ## Facts that steer an edge
 
@@ -156,10 +169,13 @@ An edge from a node to itself loops through the gutter below the node. Its two e
 - [015. Edges that end at containers](decisions/015-edges-that-end-at-containers.md)
 - [019. Edges meet any side](decisions/019-edges-meet-any-side.md)
 - [023. Fan-outs of three bundle](decisions/023-fan-outs-of-three-bundle.md)
+- [029. Walls as space](decisions/029-walls-as-space.md)
 - [032. Who chose is punished](decisions/032-who-chose-is-punished.md)
-- [061. A label moves no node and no edge](decisions/061-a-label-moves-no-node-and-no-edge.md)
+- [061. A text the engine seats moves no node and no edge](decisions/061-a-text-the-engine-seats-moves-no-node-and-no-edge.md)
 - [095. A good route is one the eye can follow](decisions/095-a-good-route-is-one-the-eye-can-follow.md)
 - [096. An edge is steered by facts and never by coordinates](decisions/096-an-edge-is-steered-by-facts-and-never-by-coordinates.md)
 - [097. The router draws clean edges and the agent makes their room](decisions/097-the-router-draws-clean-edges-and-the-agent-makes-their-room.md)
 - [102. Routing trouble that placement can fix is the agent's](decisions/102-routing-trouble-that-placement-can-fix-is-the-agent-s.md)
 - [103. The canvas grows with what it holds](decisions/103-the-canvas-grows-with-what-it-holds.md)
+- [155. Each drawn thing is one of five things, and every part asks by them](decisions/155-each-drawn-thing-is-one-of-five-things-and-every-part-asks-by-them.md)
+- [156. What a drawn thing keeps off follows where its place comes from](decisions/156-what-a-drawn-thing-keeps-off-follows-where-its-place-comes-from.md)

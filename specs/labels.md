@@ -1,6 +1,6 @@
 # Text placement
 
-Text placement seats every piece of text that is not inside a node: the labels of edges, the badges of numbered steps, group titles, column headings, notes, texts, the labels of walls, bands, bars and lanes, and the legend. It never moves a node, and apart from a band's label it never moves an edge. Where a text has no clear place, the write is refused, so that the agent changes the facts instead of the picture hiding something. It lives in `src/layout/`.
+Text placement seats every piece of text that is not inside a node: the labels of edges, the badges of numbered steps, group titles, column headings, notes, texts, the labels of walls, bands, bars and lanes, and the legend. It never moves a node. A text whose place the facts fix comes before the edges, which keep off it, and a text it seats among the edges never moves one. Where a text has no clear place, the write is refused, so that the agent changes the facts instead of the picture hiding something. It lives in `src/layout/`.
 
 ## How a text finds its place
 
@@ -20,12 +20,14 @@ Texts are seated in the order the layout reaches them, so each keeps clear of wh
 
 ```text
 with the column grid    the labels of edges between neighbours, in the gaps made for them
-before the edges        each band's label, which the edges keep clear of
+before the edges        where each fixed text will sit, which the edges keep off
 while routing           the labels of edges in gutters, as each gutter is filled
 after routing           bar labels and the legend
 once layers have their y  column headings, lane labels, group titles, labels of routes cut at a container,
                         wall labels, step badges, then notes
 ```
+
+A text is fixed when the agent stated its place or a fixed rule takes it from fixed things alone: a band's label · a group's title at a stated place · a column's heading · a lane's head · a bar's label at a stated fraction. Every other text is seated, and the engine finds its place clear of the edges.
 
 The size of each text comes from the text measurer.
 
@@ -79,7 +81,7 @@ Once every label has its seat, a badge that still touches something slides along
 
 ## Group titles
 
-A group's title sits where the agent states, in room placement has already made for it. No node or edge moves for it.
+A group's title sits where the agent states, in room placement has already made for it. No node moves for it, and the edges keep off it.
 
 | Side and place | Where the label sits |
 |---|---|
@@ -99,7 +101,7 @@ Wherever the title sits, an edge within 6 px of it is the agent's defect `title-
 
 ## Column headings
 
-A column's heading sits in one row above the first layer, which placement makes as tall as the tallest heading. It is centred on its column's nodes across every layer, or at the agent's fraction along them, and wraps at their width less 24 px. No node or edge moves for it. An edge within 6 px of it is the agent's defect `title-blocked`, and notes and step badges keep clear of it.
+A column's heading sits in one row above the first layer, which placement makes as tall as the tallest heading. It is centred on its column's nodes across every layer, or at the agent's fraction along them, and wraps at their width less 24 px. No node moves for it, and the edges keep off it. An edge that still comes within 6 px of it is the agent's defect `title-blocked`, and notes and step badges keep clear of it.
 
 ## Notes
 
@@ -133,9 +135,9 @@ A label with no such place stays at the wall's start or its top, and the write i
   - A band in a lane whose label reads the same draws none.
   - It takes the first stretch of the layer with no node below it that is the label's width plus 32 px.
   - With no such stretch it sits left of the content, 16 px from the band's side.
-  - It is the one label that moves edges: vertical edges keep 6 px from it.
+  - Vertical edges keep 6 px from it, as from every fixed text.
 - **A bar's label** sits in the bar once the edges are routed, or at the agent's fraction.
-  - At a stated fraction, an edge through it is refused as `label-blocked`.
+  - At a stated fraction, the edges that pass the bar keep off it.
   - It takes the middle of the bar when that is 16 px clear of the edges that end at the bar and of the edges that pass it.
   - Otherwise it takes the first such stretch from the left.
   - With no such stretch it sits left of the content and of every edge through the bar.
@@ -204,10 +206,11 @@ Across wraps there at the width of the drawing. In any place the agent may frame
 - [030. Notes as callouts or footnotes](decisions/030-notes-as-callouts-or-footnotes.md)
 - [039. Step badges ride the edge](decisions/039-step-badges-ride-the-edge.md)
 - [084. A region's label sits at a fraction of a side](decisions/084-a-region-s-label-sits-at-a-fraction-of-a-side.md)
-- [061. A label moves no node and no edge](decisions/061-a-label-moves-no-node-and-no-edge.md)
+- [061. A text the engine seats moves no node and no edge](decisions/061-a-text-the-engine-seats-moves-no-node-and-no-edge.md)
 - [066. An edge's label sits on its edge](decisions/066-an-edge-s-label-sits-on-its-edge.md)
 - [065. Unreadable is refused and costly is reported](decisions/065-unreadable-is-refused-and-costly-is-reported.md)
 - [003. Layers unseen, groups as systems](decisions/003-layers-unseen-groups-as-systems.md)
 - [038. A layer with no node as one bar](decisions/038-a-layer-with-no-node-as-one-bar.md)
 - [155. Each drawn thing is one of five things, and every part asks by them](decisions/155-each-drawn-thing-is-one-of-five-things-and-every-part-asks-by-them.md)
+- [156. What a drawn thing keeps off follows where its place comes from](decisions/156-what-a-drawn-thing-keeps-off-follows-where-its-place-comes-from.md)
 - [125. A legend is a grid beside the title unless the agent states otherwise](decisions/125-a-legend-is-a-grid-beside-the-title-unless-the-agent-states-otherwise.md)

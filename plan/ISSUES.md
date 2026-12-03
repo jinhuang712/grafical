@@ -27,7 +27,8 @@ Issues
 │   ├── I33: A render that hung
 │   ├── I59: Layer labels the help's example never draws
 │   ├── I60: One name for a node's text
-│   └── I61: A heavy arrowhead hardly larger than a thick one
+│   ├── I61: A heavy arrowhead hardly larger than a thick one
+│   └── I95: A side title keeps the edges further off than it needs
 ├── refactor
 │   ├── I3: One declaration for each attribute
 │   ├── I21: The code's names as on the command line
@@ -38,7 +39,6 @@ Issues
 │   ├── I68: Every smell `broom` finds is cleared
 │   ├── I81: A shape is one file and a type of node is data
 │   ├── I82: One registry of the sorts of object
-│   ├── I83: Each sort is turned into geometry in one place
 │   ├── I84: A type of diagram has fixed places
 │   ├── I85: A loaded diagram is one value
 │   └── I86: A weight level is checked in one place
@@ -188,6 +188,7 @@ Issues
 
 - type: fix
 - why: A corner mark is checked against the edges that leave its node near it.
+  - Since 2026-12-03 the router keeps the edges off a corner mark, as decision 156 "What a drawn thing keeps off follows where its place comes from" records, and only the check is left.
   - Moved from CP2.5: Nodes on 2026-11-11.
   - The owner chose on 2026-11-11 that an edge meeting a corner mark refuses the write as `mark-covers`, and the agent moves the mark or the edge's side.
   - Related: decision 118 "An edge that meets a corner mark refuses the write".
@@ -615,18 +616,6 @@ Issues
   - The order of a difference across the sorts is behaviour of the whole diagram and stays code.
 - found: a survey of the code, 2026-11-20
 
-## I83: Each sort is turned into geometry in one place
-
-- type: refactor
-- why: The router still names the sorts that close its way, in `forbidden` of `src/layout/stages/bars.ts`.
-  - A lane's side forbids a track along it and a lane's border across closes a gutter, while a group's frame is a box with members whose sides forbid nothing.
-  - So an edge runs along a group's frame where it never runs along a lane's: 8 runs in 6 of 200 fuzz seeds and none of the 20 fixtures on 2026-12-03, such as seeds 11 and 115.
-  - Asking the router by the five things gives a group's frame the lane's rule, which changes routes in grouped pictures.
-  - The stages hand on one object that grows to about 100 fields, which I22: One context for the layout's stages is to end.
-  - A list that changes may change pictures, and the owner sees each such change with its picture before and after.
-  - Since 2026-12-03 each drawn thing is one of five things and every list asks by them, as decision 155 "Each drawn thing is one of five things, and every part asks by them" records.
-- found: four surveys of the code, 2026-11-20
-
 ## I84: A type of diagram has fixed places
 
 - type: refactor
@@ -655,3 +644,16 @@ Issues
 - why: Whether a stylesheet knows a weight level is judged twice: by the model when an operation sets one, and by `unknownWeights` of `src/theme/themes.ts` when a file is loaded and after every operation.
   - The second is the fifth check of a whole diagram, and its number is the constant `WEIGHTS` in `src/pipeline/in-file.ts`, apart from the model's list of the first four.
 - found: reading the path of a write, 2026-11-20
+
+## I95: A side title keeps the edges further off than it needs
+
+- type: fix
+- why: A group's title along its left or right side has no y before routing, since the gutters' heights come from the routes.
+  - So the router keeps the edges off a box of up to half a layer and a gutter around the title's point, larger than the title.
+  - In fuzz seed 184 an edge to job-21 now goes round the title `consumeob` and enters by a side about 7 px from it, where it had entered from below more than 50 px clear.
+  - The 7 px also lies under the 8 px the router keeps from a fixed text.
+- found: the review of the tier rule, 2026-12-03
+- evidence: [side-title-room-seed-184.png](evidence/side-title-room-seed-184.png)
+- touches:
+  - [F2.6: How edges are drawn](../features/F2-layout.md#f26-how-edges-are-drawn)
+  - [F4.7: Region labels](../features/F4-look.md#f47-region-labels)

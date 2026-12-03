@@ -31,4 +31,4 @@ A layer says how far down a node sits, and nothing said how far across. The owne
 
 ## Consequences
 
-A picture that uses columns may grow wider, since edges between nodes of different columns can no longer run straight: one lane process grew from 944 px to 1448 px. A heading is one more text that needs a clear place, and an edge that comes near it refuses the write ("A label moves no node and no edge").
+A picture that uses columns may grow wider, since edges between nodes of different columns can no longer run straight: one lane process grew from 944 px to 1448 px. A heading's place is a fact, so the edges keep off it, and one that still comes near it refuses the write ("What a drawn thing keeps off follows where its place comes from").

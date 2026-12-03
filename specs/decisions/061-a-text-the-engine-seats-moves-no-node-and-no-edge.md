@@ -1,4 +1,4 @@
-# 061. A label moves no node and no edge
+# 061. A text the engine seats moves no node and no edge
 
 Decided: 2026-10-17
 
@@ -8,8 +8,9 @@ When a text had no room, the engine made room. An edge stepped out of the crowd 
 
 ## The choice
 
-- A text takes its place among what is already drawn, and no node and no edge moves for it.
-  - That holds for an edge's label · a step's badge · a group's title · a column's heading · a wall's label · a note's card.
+- A text the engine seats takes its place among what is already drawn, and no node and no edge moves for it.
+  - That holds for an edge's label · a step's badge · a note's card · a wall's label · a group's title or a bar's label with no stated place.
+  - A text whose place the facts fix comes before the edges, which keep off it ("What a drawn thing keeps off follows where its place comes from").
 - A text with no clear place refuses the write, and the refusal names what is in the way.
   - It is `label-blocked` for an edge's label · a badge · a wall's label · a card.
   - It is `title-blocked` for a group's title or a column's heading that an edge comes near.
@@ -34,4 +35,4 @@ When a text had no room, the engine made room. An edge stepped out of the crowd 
 
 ## Consequences
 
-An agent meets more refusals and makes one more move for each. Two texts are given their room before the edges are drawn: a band's label and the label of an edge between neighbours of one layer. Over the 306 drafts saved by 2026-10-17, 58 of 396 group titles were refused with at least one place clear for each. Over 2,000 fuzz seeds, 455 diagrams had an edge's label with no room.
+An agent meets more refusals and makes one more move for each. The label of an edge between neighbours of one layer is given its room by the column grid, and since 2026-12-03 every text whose place the facts fix comes before the edges. Over the 306 drafts saved by 2026-10-17, 58 of 396 group titles were refused with at least one place clear for each. Over 2,000 fuzz seeds, 455 diagrams had an edge's label with no room.

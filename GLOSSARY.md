@@ -66,6 +66,12 @@ The words `grafical` uses, one name for each thing. Each entry gives the meaning
   - Space: a wall.
   - In code: `What` in `src/layout/things.ts`.
   - Not the same as `decision`, a diamond with text inside.
+- **Tier:** where a drawn thing's place comes from, which says what it keeps off: fixed · routed · seated.
+  - Fixed: the agent stated its place or a fixed rule takes it from fixed things alone, such as a node or a group's title at a stated place.
+  - Routed: an edge, whose way the engine finds.
+  - Seated: a text whose place the engine finds clear of the edges, such as an edge's label.
+  - A thing keeps off every thing of a higher tier.
+  - In code: `Tier` in `src/layout/things.ts`.
 
 ## What a node or an edge carries
 

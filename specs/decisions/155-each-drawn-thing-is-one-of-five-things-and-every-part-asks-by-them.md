@@ -13,6 +13,7 @@ The layout, the checker and the renderer each ask the laid-out picture what a te
     - A bar runs across the picture, so it lies over groups and an edge passes it where the agent lets it.
   - **Text:** words or a picture outside a node, which an edge does not cross and another text keeps off, such as a label, a badge, a title, a note, a mark or the legend.
   - **Frame:** the outline of a region, which a text lies wholly inside or wholly outside, such as a group, a band or a lane.
+    - An edge crosses a frame and never runs along its outline, whichever region it is, as the owner chose on 2026-12-03 after an edge was found along a group's frame in 6 of 200 fuzz seeds.
   - **Line:** an edge, a wall's divider or a note's dotted line, which a text keeps off.
   - **Space:** a wall, which no text enters and an edge crosses only where it allows.
 - Every part that keeps one thing clear of another asks by these five and names no sort.
@@ -23,6 +24,7 @@ The layout, the checker and the renderer each ask the laid-out picture what a te
 - Where two lists disagreed, the answer follows what the thing is, as the owner chose on 2026-12-03.
   - A picture that changes for it goes to the owner before and after.
 - Which of two things meeting is at fault, and so who owns the defect, is asked apart: the one placed later.
+  - What is placed first follows the tiers of "What a drawn thing keeps off follows where its place comes from".
   - An edge near a group's title stays the agent's `title-blocked`, and a text with no clear place stays `label-blocked`, each reported once.
 
 ## Not chosen
@@ -33,6 +35,8 @@ The layout, the checker and the renderer each ask the laid-out picture what a te
   - It keeps an exception to hold a picture still, where each question has one answer in one place.
 - A table of every sort against every part that asks.
   - It has a cell for each pair, and the cells drift apart as the lists did.
+- A group's frame kept apart from a lane's in the router, as a box an edge may run along.
+  - An edge along a frame merges with its line, and nothing in what a group is asks for it.
 
 ## Consequences
 

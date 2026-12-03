@@ -65,7 +65,7 @@ The engine never adds, drops, merges or reorders what the agent stated, and neve
   - [033. The agent states every order](specs/decisions/033-the-agent-states-every-order.md)
   - [032. Who chose is punished](specs/decisions/032-who-chose-is-punished.md)
   - [013. Curation stays with the agent](specs/decisions/013-curation-stays-with-the-agent.md)
-  - [061. A label moves no node and no edge](specs/decisions/061-a-label-moves-no-node-and-no-edge.md)
+  - [061. A text the engine seats moves no node and no edge](specs/decisions/061-a-text-the-engine-seats-moves-no-node-and-no-edge.md)
   - [102. Routing trouble that placement can fix is the agent's](specs/decisions/102-routing-trouble-that-placement-can-fix-is-the-agent-s.md)
 - **How it works:**
   - [Placement](specs/placement.md)
@@ -103,6 +103,7 @@ Edges run through the gaps between layers and nodes, and how an edge is drawn ov
   - [095. A good route is one the eye can follow](specs/decisions/095-a-good-route-is-one-the-eye-can-follow.md)
   - [096. An edge is steered by facts and never by coordinates](specs/decisions/096-an-edge-is-steered-by-facts-and-never-by-coordinates.md)
   - [097. The router draws clean edges and the agent makes their room](specs/decisions/097-the-router-draws-clean-edges-and-the-agent-makes-their-room.md)
+  - [156. What a drawn thing keeps off follows where its place comes from](specs/decisions/156-what-a-drawn-thing-keeps-off-follows-where-its-place-comes-from.md)
 - **How it works:**
   - [Routing](specs/routing.md)
   - [Text placement](specs/labels.md)

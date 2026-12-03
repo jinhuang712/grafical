@@ -119,7 +119,7 @@ Roadmap
 │   ├── ⬜ CP3.2: More shapes — the shapes diagrams use by convention
 │   │   └── ⬜ More shapes
 │   └── 🟨 CP3.3: Clean up — the code after the default look and the shapes
-│       ├── 🟨 Each sort is turned into geometry in one place
+│       ├── ✅ Each sort is turned into geometry in one place
 │       ├── 🟨 One declaration for each attribute
 │       ├── 🟨 A shape is one file and a type of node is data
 │       ├── ⬜ A type of diagram has fixed places
@@ -188,7 +188,8 @@ Roadmap
 │   │   ├── ⬜ Even ports
 │   │   ├── ⬜ The canvas grows for every route
 │   │   ├── ⬜ An edge to a bar straight past its other end
-│   │   └── ⬜ A card off a bar
+│   │   ├── ⬜ A card off a bar
+│   │   └── ⬜ A side title keeps the edges further off than it needs
 │   ├── 🟨 CP5.3: Steering an edge — passage · trunk · shape
 │   │   ├── ✅ Edge shapes
 │   │   ├── ✅ `--with`
@@ -924,7 +925,7 @@ Once the work of CP3: A good picture with nothing tuned is done, its code is mad
 
 **Tasks:**
 
-- 🟨 Each sort is turned into geometry in one place: [I83: Each sort is turned into geometry in one place](ISSUES.md#i83-each-sort-is-turned-into-geometry-in-one-place)
+- ✅ Each sort is turned into geometry in one place: each drawn thing says once what it is and its tier, and the layout, the checker, the renderer and the router ask by them and name no sort (2026-12-03).
   - Done on 2026-12-03: each drawn thing is solid, text, frame, line or space, and the layout's stages, the checker and the renderer ask by those five, as decision 155 records.
     - Every text is drawn above the fills of groups, bands and lanes, and an edge meets its own end node only at its port.
     - `pnpm bench diff c15631db --seeds 200` changed 1 of 20 fixtures and 24 of 200 fuzz seeds: bends 13376 → 13386 · crossings 14212 → 14208 · defects the same by code.
@@ -936,6 +937,14 @@ Once the work of CP3: A good picture with nothing tuned is done, its code is mad
     - `pnpm bench diff bae4227f --seeds 200` changed 13 of 20 fixtures and 97 of 200 fuzz seeds, with bends, crossings, sizes and defects the same.
     - Most labels moved under 1 px onto the 4 px grid, and the bars of clinic-rows and order-bus moved their labels to the middle and 16 px left.
     - None of the 200 seeds written as files changed whether it draws.
+  - Done on 2026-12-03: an edge crosses every frame and never runs along it, and what a drawn thing keeps off follows its tier, as decision 156 records.
+    - The owner asked on 2026-12-03 for one rule for every sort in place of a boundary for each.
+    - The router goes round a wall across and every fixed text, such as a group's title at a stated place, where an edge near one was refused.
+    - `edge-overlap` counts an edge along a frame's side: 31 runs on main's pictures and 0 after.
+    - `pnpm bench diff c3580063 --seeds 200` changed 1 of 20 fixtures and 113 of 200 fuzz seeds: bends 13386 → 13517 · crossings 14208 → 14118 · `wall-crossed` 19 → 9 · `needless-bend` 37 → 37 · `overflow` 2 → 2.
+    - The fixture dispatch took 2 more bends where an edge had run 4 px off a group's side.
+    - Of the 200 seeds written as files, none that drew is refused and 6 that were refused draw.
+    - `pnpm bench routes` found 1 of 29 cases worse: through-group goes round its group, with crossings 1 → 0 · bends 9 → 8 · length 764 → 1072.
 - 🟨 One declaration for each attribute: [I3: One declaration for each attribute](ISSUES.md#i3-one-declaration-for-each-attribute)
   - Open: [What the structure of 2026-11-20 leaves open](TODO.md#p1discussion-what-the-structure-of-2026-11-20-leaves-open).
 - 🟨 A shape is one file and a type of node is data: [I81: A shape is one file and a type of node is data](ISSUES.md#i81-a-shape-is-one-file-and-a-type-of-node-is-data)
@@ -1042,7 +1051,7 @@ Once the work of CP3: A good picture with nothing tuned is done, its code is mad
 - The model in memory holds objects as the file does, done on 2026-11-26.
 - The model's words are the file's, done on 2026-11-26.
 - [I82: One registry of the sorts of object](ISSUES.md#i82-one-registry-of-the-sorts-of-object)
-- [I83: Each sort is turned into geometry in one place](ISSUES.md#i83-each-sort-is-turned-into-geometry-in-one-place)
+- Each sort is turned into geometry in one place, done on 2026-12-03.
 - [I84: A type of diagram has fixed places](ISSUES.md#i84-a-type-of-diagram-has-fixed-places)
 - [I85: A loaded diagram is one value](ISSUES.md#i85-a-loaded-diagram-is-one-value)
 - [I86: A weight level is checked in one place](ISSUES.md#i86-a-weight-level-is-checked-in-one-place)
@@ -1205,6 +1214,7 @@ The engine draws clean edges and labels for the places the agent gives. Drawing 
 - ⬜ The canvas grows for every route: [I17: The canvas grows for every route](ISSUES.md#i17-the-canvas-grows-for-every-route)
 - ⬜ An edge to a bar straight past its other end: [I18: An edge to a bar straight past its other end](ISSUES.md#i18-an-edge-to-a-bar-straight-past-its-other-end)
 - ⬜ A card off a bar: [I19: A card off a bar](ISSUES.md#i19-a-card-off-a-bar)
+- ⬜ A side title keeps the edges further off than it needs: [I95: A side title keeps the edges further off than it needs](ISSUES.md#i95-a-side-title-keeps-the-edges-further-off-than-it-needs)
 
 **Delivers:**
 
@@ -1226,6 +1236,7 @@ The engine draws clean edges and labels for the places the agent gives. Drawing 
 - [I17: The canvas grows for every route](ISSUES.md#i17-the-canvas-grows-for-every-route)
 - [I18: An edge to a bar straight past its other end](ISSUES.md#i18-an-edge-to-a-bar-straight-past-its-other-end)
 - [I19: A card off a bar](ISSUES.md#i19-a-card-off-a-bar)
+- [I95: A side title keeps the edges further off than it needs](ISSUES.md#i95-a-side-title-keeps-the-edges-further-off-than-it-needs)
 
 **Exit criteria:**
 

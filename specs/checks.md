@@ -27,7 +27,7 @@ The defects the agent owns:
 - `label-blocked`: a text with no clear place: an edge's label · a step's badge · a wall's label · a note's card.
 - `bar-in-group`: a bar that crosses a group where it would cover the group's title.
 
-Which things meet is asked of what each drawn thing is: solid, text, frame, line or space. Where two meet, the one placed later is at fault, and the meeting is reported once: a label placed on an edge drawn before it is a `label-collision`, and an edge across a text placed before it is a `text-crossing`.
+Which things meet is asked of what each drawn thing is: solid, text, frame, line or space. Where two meet, the one placed later is at fault, and the layout places the fixed things first, then the edges, then the texts it seats. The meeting is reported once: a label placed on an edge drawn before it is a `label-collision`, and an edge across a text placed before it is a `text-crossing`.
 
 The defects the engine owns:
 
@@ -41,6 +41,7 @@ The defects the engine owns:
 - `edge-overlap`: two edges that share a run of 8 px or more, so a reader cannot tell them apart.
   - Two unlabelled edges that leave one node in one style are a bundle, and never an overlap.
   - Nor is an overlap whose ends lie within 4 px of a node the two edges share.
+  - An edge that runs 8 px or more along a frame's side and less than 8 px from it is one too, naming the frame.
 - `lane-stray`: a node outside its lane.
 - `needless-bend`: an edge between neighbouring layers that bends although one straight run would join it.
 
@@ -124,3 +125,4 @@ The agent compares gutters to see which order of layers costs. The record gives 
 ## Decisions
 
 - [155. Each drawn thing is one of five things, and every part asks by them](decisions/155-each-drawn-thing-is-one-of-five-things-and-every-part-asks-by-them.md)
+- [156. What a drawn thing keeps off follows where its place comes from](decisions/156-what-a-drawn-thing-keeps-off-follows-where-its-place-comes-from.md)

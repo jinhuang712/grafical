@@ -39,6 +39,9 @@ What changed in each release of `grafical`, from the side of the agent that draw
 - A label, a badge, a note or a wall's label keeps clear of every mark, every frame and every wall, and no group, band or lane hides a text under its fill.
   - A write whose text has no such place is refused, where it was drawn across a frame or inside a wall.
 - An edge to a lane that runs past a text in a cell is drawn, where it was left out of the picture.
+- An edge crosses the frame of a group, a band or a lane and never runs along its side, where it ran along a group's.
+- An edge goes round a wall it may not cross, across as up and down, where one through a wall across refused the write.
+- An edge goes round a text whose place the agent stated, such as a group's title at a side, where one near it refused the write.
 
 ### Looks
 

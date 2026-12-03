@@ -8,7 +8,7 @@ An edge was routed first and its label then looked for room beside it, so a crow
 
 ## The choice
 
-An edge's label sits on its edge by default, and the edge passes through it, whether the edge runs straight or turns. A label wraps first where it lacks room. Where it still has none the write is refused, and the agent makes the room ("A label moves no node and no edge"). An agent may take one edge's label off the edge, and it then sits beside the edge.
+An edge's label sits on its edge by default, and the edge passes through it, whether the edge runs straight or turns. A label wraps first where it lacks room. Where it still has none the write is refused, and the agent makes the room ("A text the engine seats moves no node and no edge"). An agent may take one edge's label off the edge, and it then sits beside the edge.
 
 ## Not chosen
 
