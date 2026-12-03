@@ -1,17 +1,18 @@
+import { TYPE_ATTRIBUTES } from "../../objects/classes/type.ts";
 import type { Ctx } from "./context.ts";
-import { fields, resets } from "./shared.ts";
 
-const TYPE_FIELDS = ["base", "shape", "fill", "border", "borderWidth", "color"];
-/** Makes the new types and resets or sets what changed of those that stay, before anything marks them. */
+/**
+ * Makes the new types and says again every attribute of those that changed, with a reset for each it no longer holds,
+ * before anything marks them.
+ */
 export function typesSet(cx: Ctx): void {
   const { b, a, ops } = cx;
   // Types and styles come before what marks them.
   const wasType = new Map((b.types ?? []).map((x) => [x.id, x]));
   for (const x of a.types ?? []) {
     const was = wasType.get(x.id);
-    if (JSON.stringify(was) === JSON.stringify(x)) continue;
-    const said = resets(was === undefined ? undefined : fields(was), fields(x), TYPE_FIELDS);
-    ops.push({ op: "type.set", ids: [x.id], ...said });
+    if (was !== undefined && TYPE_ATTRIBUTES.same(was, x)) continue;
+    ops.push({ op: "type.set", ids: [x.id], ...TYPE_ATTRIBUTES.again(was, x) });
   }
 }
 

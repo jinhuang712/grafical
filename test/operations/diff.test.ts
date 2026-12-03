@@ -116,6 +116,19 @@ describe('diff as operations (specs/decisions, "Git as the history")', () => {
     replays(null, looked);
   });
 
+  it("says a type's radius, dash and head, so that a replay keeps them", () => {
+    const typed = edited(catalogSyncGrouped, [
+      { op: "type.set", ids: ["ev"], base: "async", dash: "4 3", head: "off", color: "#112233" },
+      { op: "type.set", ids: ["round"], base: "service", radius: "8" },
+    ]);
+    expect(diffDiagrams(catalogSyncGrouped, typed).filter((o) => o.op === "type.set")).toEqual([
+      { op: "type.set", ids: ["ev"], base: "async", dash: "4 3", head: "off", color: "#112233" },
+      { op: "type.set", ids: ["round"], base: "service", radius: "8" },
+    ]);
+    replays(catalogSyncGrouped, typed);
+    replays(typed, catalogSyncGrouped);
+  });
+
   it('gives a group its type, built-in or its own (specs/decisions, "A type sets a shape and a dash, and one object cannot change them")', () => {
     const [first, second] = (nested.groups ?? []).map((g) => g.id);
     if (first === undefined || second === undefined) throw new Error("nested has two groups");

@@ -54,19 +54,6 @@ export function keptStart(before: readonly string[], after: readonly string[]): 
 export interface Stepped<T> {
   changes(was: T | undefined, now: T, step: Step): Record<string, string>;
 }
-/** What a type or a style held that it no longer does is reset, since `set` keeps what it does not name. */
-export function resets(
-  was: Record<string, unknown> | undefined,
-  now: Record<string, unknown>,
-  fields: readonly string[],
-): Record<string, string> {
-  const out: Record<string, string> = {};
-  for (const f of fields) {
-    if (now[f] !== undefined) out[f] = String(now[f]);
-    else if (was?.[f] !== undefined) out[f] = RESET;
-  }
-  return out;
-}
 /** Whether two lists of ids hold the same ids in the same order, an absent list counting as an empty one. */
 export const same = (x?: readonly string[], y?: readonly string[]) =>
   JSON.stringify(x ?? []) === JSON.stringify(y ?? []);
