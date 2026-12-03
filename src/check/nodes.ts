@@ -9,7 +9,7 @@ import {
   segmentsOf,
 } from "../core/geometry.ts";
 import type { Scene } from "../layout/scene.ts";
-import { solidsOf } from "./boxes.ts";
+import { type Thing, thingsOf } from "../layout/things.ts";
 import type { Found } from "./found.ts";
 
 /** An edge may graze a node's rect by this much, at its ports. */
@@ -17,7 +17,13 @@ export const PORT_TOLERANCE = 4;
 /** How far a text's box may reach under a corner mark before the mark covers it (specs/decisions, "Marks of any kind"). */
 export const MARK_TEXT_SLACK = 3;
 
-/** Each pair of solid boxes, nodes and texts in cells, that overlap. */
+/** What is solid: the nodes, the texts in cells and the bars. */
+const solidsOf = (scene: Scene): Thing[] => thingsOf(scene).filter((t) => t.what === "solid");
+
+/** What is solid and lies within the picture's regions: a bar runs across them, and an edge may pass it. */
+const heldSolids = (scene: Scene): Thing[] => solidsOf(scene).filter((t) => t.across !== true);
+
+/** Each pair of solid boxes, nodes, texts in cells and bars, that overlap. */
 export function checkNodeOverlap(scene: Scene, out: Found[]): void {
   const nodes = solidsOf(scene);
   for (let i = 0; i < nodes.length; i++) {
@@ -52,7 +58,7 @@ export function checkMarkCovers(scene: Scene, out: Found[]): void {
           facts: { is: "label" },
         });
       }
-      for (const other of scene.nodes) {
+      for (const other of solidsOf(scene)) {
         if (other.id === n.id || !rectsOverlap(other.rect, mark.rect)) continue;
         // The node with the mark first, then the node it covers.
         out.push({
@@ -60,18 +66,18 @@ export function checkMarkCovers(scene: Scene, out: Found[]): void {
           elements: [n.id, other.id],
           field: "mark",
           found: mark.slot,
-          facts: { is: "node" },
+          facts: { is: other.sort },
         });
       }
     }
   }
 }
 
-/** Each edge that runs through a node other than its ends, past the grace of its ports. */
+/** Each edge that runs through something solid other than its ends, past the grace of its ports: it may pass a bar. */
 export function checkEdgeThroughNode(scene: Scene, out: Found[]): void {
   for (const e of scene.edges) {
     const segs = segmentsOf(e.points);
-    for (const n of solidsOf(scene)) {
+    for (const n of heldSolids(scene)) {
       if (n.id === e.from || n.id === e.to) continue;
       const core = inset(n.rect, PORT_TOLERANCE);
       if (segs.some((s) => segmentCrossesRect(s, core))) {
@@ -89,7 +95,7 @@ export function checkEdgeThroughNode(scene: Scene, out: Found[]): void {
 export function checkGroupIntruder(scene: Scene, out: Found[]): void {
   for (const g of scene.groups ?? []) {
     const members = new Set(g.members);
-    for (const n of solidsOf(scene)) {
+    for (const n of heldSolids(scene)) {
       if (members.has(n.id) || !rectsOverlap(n.rect, g.rect)) continue;
       out.push({
         code: "group-intruder",

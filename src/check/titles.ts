@@ -5,10 +5,12 @@ import { inset, rectsOverlap, segmentCrossesRect, segmentsOf } from "../core/geo
 import { GROUP, HEADING } from "../layout/base/sizes.ts";
 import { layout } from "../layout/index.ts";
 import type { Scene } from "../layout/scene.ts";
+import { thingsOf } from "../layout/things.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import { labelOf, titleOf, withLabel } from "../objects/labels.ts";
 import { GROUP_TITLES, type GroupTitle } from "../objects/texts/label.ts";
 import type { Measurer } from "../text/types.ts";
+import { once } from "./boxes.ts";
 import type { Found } from "./found.ts";
 
 /** The edges that pass a group's label or its sublabel nearer than the engine keeps its own edges, by id. */
@@ -95,16 +97,17 @@ function clearTitles(facts: Diagram, id: string, measurer: Measurer): string[] {
  * or moves the layer (specs/decisions, "A layer with no node as one bar").
  */
 export function checkBarsAcross(scene: Scene, out: Found[]): void {
-  for (const b of scene.bands ?? []) {
-    if (b.bar !== true) continue;
-    for (const g of scene.groups ?? []) {
-      const titles = [g.label, ...(g.sublabel ? [g.sublabel] : [])];
-      if (!titles.some((t) => rectsOverlap(t.bbox, b.rect))) continue;
-      out.push({
+  const all = thingsOf(scene);
+  const seen = new Set<string>();
+  for (const b of all.filter((t) => t.across === true)) {
+    for (const t of all) {
+      if (t.sort !== "group-title" || !rectsOverlap(t.rect, b.rect)) continue;
+      const f: Found = {
         code: "bar-in-group",
-        elements: [b.id, g.id],
-        facts: { layer: b.id, group: g.id },
-      });
+        elements: [b.id, t.id],
+        facts: { layer: b.id, group: t.id },
+      };
+      once(out, seen, f);
     }
   }
 }

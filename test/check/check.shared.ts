@@ -65,7 +65,7 @@ export function scene(nodes: SceneNode[], edges: SceneEdge[] = []): Scene {
   return {
     width: 600,
     height: 400,
-    title: text("title", "T", 16, 16),
+    title: text("title", "T", 0, 0),
     layers: [],
     nodes,
     edges,

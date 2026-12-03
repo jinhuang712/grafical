@@ -158,8 +158,8 @@ describe("label-collision", () => {
     const a = e1();
     a.label = label(340, 150);
     const d = run(scene(nodes, [a, e2()]));
-    // The same fault is also a text crossing: the label is text.
-    expect(codes(d)).toEqual(["label-collision", "text-crossing"]);
+    // The label keeps off the edge drawn before it, so the fault is found once, as the label's.
+    expect(codes(d)).toEqual(["label-collision"]);
     expect(d[0]?.elements).toEqual(["a-b", "c-d"]);
   });
   it("fails two labels that overlap", () => {

@@ -1,6 +1,6 @@
 import type { Point, Rect } from "../core/geometry.ts";
-import { badgeRect } from "../layout/labels/badge.ts";
 import type { Scene, SceneEdge, SceneNode } from "../layout/scene.ts";
+import { thingsOf } from "../layout/things.ts";
 import { dashAttr, num } from "../shapes/draw.ts";
 import { SHAPES } from "../shapes/index.ts";
 import { edgePaint, hasHead, type OwnTypes, type Paint, strokeLook } from "../theme/paint.ts";
@@ -119,7 +119,7 @@ function straight(from: Point, to: Point, hops: Hop[]): string {
   return d + end;
 }
 
-/** What a curved corner keeps clear of: nodes and labels, and every edge. */
+/** What a curved corner keeps clear of: what is solid, the texts, and every line. */
 interface Room {
   boxes: Rect[];
   edges: { id: string; a: Point; b: Point }[];
@@ -337,18 +337,20 @@ function edgeShapes(
   return out;
 }
 
-/** What the curved corners of the scene's edges keep clear of: its nodes, edge labels and step badges, and every edge. */
+/**
+ * What the curved corners of the scene's edges keep clear of, by which of the five things each is: everything solid,
+ * every text, and every line. A frame's border and a wall's space are crossed by the edges themselves.
+ */
 function roomOf(scene: Scene): Room {
+  const all = thingsOf(scene);
   return {
-    boxes: [
-      ...scene.nodes.map((n) => n.rect),
-      ...scene.edges.flatMap((e) => (e.label ? [e.label.bbox] : [])),
-      ...scene.edges.flatMap((e) => (e.step ? [badgeRect(e.step)] : [])),
-    ],
-    edges: scene.edges.flatMap((e) => {
-      const pts = simplify(e.points);
-      return pts.slice(1).map((b, i) => ({ id: e.id, a: pts[i] as Point, b }));
-    }),
+    boxes: all.filter((t) => t.what === "solid" || t.what === "text").map((t) => t.rect),
+    edges: all.flatMap((t) =>
+      (t.pieces ?? []).flatMap((piece) => {
+        const pts = simplify(piece);
+        return pts.slice(1).map((b, i) => ({ id: t.id, a: pts[i] as Point, b }));
+      }),
+    ),
   };
 }
 

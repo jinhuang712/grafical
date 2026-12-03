@@ -84,7 +84,7 @@ describe('step badges (specs/decisions, "Step badges ride the edge")', () => {
     const cases: [string, SceneBadge][] = [
       ["edge", at((p.x + q.x) / 2, p.y)],
       ["node", at(checkoutNode.rect.x + checkoutNode.rect.w / 2, checkoutNode.rect.y + 4)],
-      ["label", at(b.label.bbox.x + 2, b.label.bbox.y + 2)],
+      ["edge-label", at(b.label.bbox.x + 2, b.label.bbox.y + 2)],
     ];
     for (const [is, badge] of cases) {
       const moved = {

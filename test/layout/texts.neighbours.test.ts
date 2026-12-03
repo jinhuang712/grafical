@@ -76,9 +76,9 @@ describe("a text is no node", () => {
           : t;
       }),
     };
-    expect(check(d, across, m).map((x) => x.code)).toEqual(
-      expect.arrayContaining(["edge-through-node", "text-crossing"]),
-    );
+    // A text in a cell is solid: an edge across it runs through it, once.
+    expect(check(d, across, m).map((x) => x.code)).toContain("edge-through-node");
+    expect(check(d, across, m).map((x) => x.code)).not.toContain("text-crossing");
   });
 
   it("an edge label does not lie on it", () => {

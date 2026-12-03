@@ -127,7 +127,8 @@ describe("text-crossing", () => {
         [56, 240],
       ]),
     );
-    expect(codes(through(nodeText))).toEqual(["text-crossing"]);
+    // A node's words are part of the node, which is solid: its own edge may leave it.
+    expect(codes(through(nodeText))).toEqual([]);
     const groupLabel = withEdge(down(), {
       groups: [
         {
@@ -165,11 +166,13 @@ describe("text-crossing", () => {
       [110, 240],
     ]);
     const s = scene(nodes, [own, other]);
+    // The label keeps off the edges drawn before it: the fault is the label's.
+    expect(codes(run(s))).not.toContain("text-crossing");
     expect(
       run(s)
-        .filter((d) => d.code === "text-crossing")
+        .filter((d) => d.code === "label-collision")
         .map((d) => d.elements),
-    ).toEqual([["c-d", "a-b"]]);
+    ).toEqual([["a-b", "c-d"]]);
   });
 
   // No edge moves for a label no gutter of its path could hold (specs/decisions, "A label moves no node and no edge").

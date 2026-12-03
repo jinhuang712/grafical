@@ -1,34 +1,20 @@
-// The step badges that touch anything: a node, an edge or its badge, a text, a line, a border or their own
-// arrowheads. Pure.
+// The step badges that touch anything settled before them, asked by which of the five things it is: something solid,
+// a text, a line, a wall's space, a frame's border, another badge, or their own arrowheads. Pure.
 
-import { segmentsOf, toBorder, toRect, toSegment } from "../core/geometry.ts";
+import { toBorder, toRect, toSegment } from "../core/geometry.ts";
 import { arrowheads } from "../layout/labels/ride.ts";
-import type { Scene } from "../layout/scene.ts";
+import type { Scene, SceneEdge } from "../layout/scene.ts";
+import { letsIn, linesOf, type Thing, thingsOf, together } from "../layout/things.ts";
 import { hasHead, strokeLook } from "../theme/paint.ts";
 import { PAINT } from "../theme/themes.ts";
-import { type Badged, type BadgeRoom, badgeTexts, otherLines, regionFrames } from "./boxes.ts";
 import type { Found } from "./found.ts";
 
 /** How near a step's badge may come to anything else before it touches it (specs/decisions, "Step badges ride the edge"). */
 export const STEP_CLEAR = 1;
 
-/** The other edges a badge touches, by a run or by their own badge. */
-function badgeOnEdges(scene: Scene, e: Badged, hit: (id: string, is: string) => void): void {
-  const b = e.step;
-  const c = { x: b.x, y: b.y };
-  const near = b.r + STEP_CLEAR;
-  for (const o of scene.edges) {
-    if (o.id === e.id) continue;
-    if (segmentsOf(o.points).some((s) => toSegment(c, s) < near)) hit(o.id, "edge");
-    if (o.step && Math.hypot(o.step.x - b.x, o.step.y - b.y) < b.r + o.step.r + STEP_CLEAR) {
-      hit(o.id, "step");
-    }
-  }
-}
-
 /** True when a badge touches its own edge's arrowheads: from the tip of each back along the edge. */
-function badgeOnArrow(e: Badged, scene: Scene, P: typeof PAINT): boolean {
-  const b = e.step;
+function badgeOnArrow(e: SceneEdge, b: { x: number; y: number; r: number }, scene: Scene): boolean {
+  const P = scene.paint ?? PAINT;
   const head = strokeLook(e.width, P).arrow.length;
   const heads = {
     start: e.both === true ? head : 0,
@@ -37,49 +23,44 @@ function badgeOnArrow(e: Badged, scene: Scene, P: typeof PAINT): boolean {
   return arrowheads(e.points, heads).some((s) => toSegment(b, s) < b.r + STEP_CLEAR);
 }
 
-/** Each element a badge touches, once for each sort it touches it as, with that sort. */
-function badgeHits(scene: Scene, e: Badged, room: BadgeRoom, P: typeof PAINT): [string, string][] {
-  const b = e.step;
-  const c = { x: b.x, y: b.y };
-  const near = b.r + STEP_CLEAR;
-  const found = new Map<string, [string, string]>();
-  const hit = (id: string, is: string) => {
-    if (!found.has(`${id}\u0000${is}`)) found.set(`${id}\u0000${is}`, [id, is]);
-  };
-  for (const n of scene.nodes) if (toRect(c, n.rect) < near) hit(n.id, "node");
-  badgeOnEdges(scene, e, hit);
-  badgeInRoom(e, room, hit);
-  if (badgeOnArrow(e, scene, P)) hit(e.id, "arrow");
-  return [...found.values()];
-}
-
-/** The texts, the lines that are not edges and the frames a badge touches. */
-function badgeInRoom(e: Badged, room: BadgeRoom, hit: (id: string, is: string) => void): void {
-  const b = e.step;
-  const near = b.r + STEP_CLEAR;
-  for (const t of room.texts) if (toRect(b, t.rect) < near) hit(t.id, t.is);
-  for (const o of room.lines) if (toSegment(b, o.s) < near) hit(o.id, o.is);
-  // An edge that ends at a group or a band meets its border there.
-  for (const x of room.frames) {
-    if (x.id !== e.from && x.id !== e.to && toBorder(b, x.rect) < near) hit(x.id, x.is);
-  }
+/**
+ * Whether a badge touches a thing settled before it. An edge that ends at a group, a band or a lane meets its border
+ * there, so a badge keeps clear of the frames of every region but its own edge's ends; a wall's space lets in the badge
+ * of an edge that runs through it.
+ */
+function touches(b: Thing, o: Thing, ends: string[], lines: ReadonlyMap<string, Thing>): boolean {
+  const c = b.ring as { x: number; y: number; r: number };
+  const near = c.r + STEP_CLEAR;
+  if (o.ring !== undefined) return Math.hypot(o.ring.x - c.x, o.ring.y - c.y) < near + o.ring.r;
+  if (o.what === "line") return (o.runs ?? []).some((s) => toSegment(c, s) < near);
+  if (o.what === "frame") return !ends.includes(o.id) && toBorder(c, o.rect) < near;
+  if (o.what === "space" && letsIn(o, b, lines)) return false;
+  return toRect(c, o.rect) < near;
 }
 
 /**
- * A step's badge sits on its own edge, clear of every node, every other edge and its
- * hops, every text, every other badge, and the borders of groups and bands, as a label
- * keeps clear of them (specs/decisions, "Step badges ride the edge"). It never covers an arrowhead of its own edge. A lane's
- * divider may run under it, as under a label.
+ * A step's badge sits on its own edge, clear of everything settled before it, as a label keeps clear of it: what is
+ * solid, every text, every other line and badge, a wall's space and the border of every region its edge does not end
+ * at (specs/decisions, "Step badges ride the edge"). It never covers an arrowhead of its own edge. A badge no gutter
+ * could hold is the agent's: label-blocked.
  */
 export function checkSteps(scene: Scene, out: Found[]): void {
-  const P = scene.paint ?? PAINT;
-  // A badge or label no gutter could hold is the agent's: label-blocked.
-  const badges = scene.edges.filter((e): e is Badged => !!e.step && e.blocked === undefined);
-  if (badges.length === 0) return;
-  const room = { texts: badgeTexts(scene), lines: otherLines(scene), frames: regionFrames(scene) };
-  for (const e of badges) {
-    for (const [id, is] of badgeHits(scene, e, room, P)) {
-      out.push({ code: "step-collision", elements: [e.id, id], facts: { is } });
+  const all = thingsOf(scene);
+  const edges = new Map(scene.edges.map((e) => [e.id, e]));
+  const lines = linesOf(all);
+  all.forEach((b, i) => {
+    const e = edges.get(b.id);
+    if (b.sort !== "step" || b.blocked === true || b.ring === undefined || e === undefined) return;
+    const found = new Set<string>();
+    for (const o of all.slice(0, i)) {
+      if (together(b, o) || !touches(b, o, [e.from, e.to], lines)) continue;
+      const key = `${o.id}\u0000${o.sort}`;
+      if (found.has(key)) continue;
+      found.add(key);
+      out.push({ code: "step-collision", elements: [e.id, o.id], facts: { is: o.sort } });
     }
-  }
+    if (badgeOnArrow(e, b.ring, scene)) {
+      out.push({ code: "step-collision", elements: [e.id, e.id], facts: { is: "arrow" } });
+    }
+  });
 }

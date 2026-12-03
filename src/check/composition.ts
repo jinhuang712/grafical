@@ -4,7 +4,7 @@
 import type { Point, Rect } from "../core/geometry.ts";
 import { EPS, type Segment, segmentCrossesRect, segmentsOf } from "../core/geometry.ts";
 import type { Scene, SceneEdge } from "../layout/scene.ts";
-import { rectsOf } from "./boxes.ts";
+import { boxesOf, type Thing, thingsOf, together } from "../layout/things.ts";
 
 /** Two runs of different edges closer than this, for longer than TIGHT_OVER, are tight: a track is 12 px. */
 export const TRACK = 12;
@@ -70,7 +70,7 @@ function byId(a: { id: string }, b: { id: string }): number {
 
 /** The edges that cross a group's border without either end in it, in id order, each with those groups. */
 function acrossOf(scene: Scene): Composition["across"] {
-  const rects = rectsOf(scene);
+  const rects = boxesOf(scene);
   const out: Composition["across"] = [];
   for (const e of scene.edges) {
     const segs = segmentsOf(e.points);
@@ -122,16 +122,15 @@ function tightOf(edges: SceneEdge[], sameBundle: (a: string, b: string) => boole
   return out;
 }
 
-/** What a label's room is measured to: the sides of nodes, groups and bands, and the runs and labels of other edges. */
-function obstaclesOf(own: string, scene: Scene): Segment[] {
+/**
+ * What a label's room is measured to: the sides of everything solid, every text, frame and wall's space, and the runs of
+ * every line, all but the label itself and what rides its edge with it.
+ */
+function obstaclesOf(label: Thing, all: Thing[]): Segment[] {
   const obstacles: Segment[] = [];
-  for (const n of scene.nodes) obstacles.push(...edgesOf(n.rect));
-  for (const g of scene.groups ?? []) obstacles.push(...edgesOf(g.rect));
-  for (const b of scene.bands ?? []) obstacles.push(...edgesOf(b.rect));
-  for (const e of scene.edges) {
-    if (e.id === own) continue;
-    obstacles.push(...segmentsOf(e.points));
-    if (e.label !== undefined) obstacles.push(...edgesOf(e.label.bbox));
+  for (const t of all) {
+    if (together(label, t) || (t.on !== undefined && t.on === label.on)) continue;
+    obstacles.push(...(t.what === "line" ? (t.runs ?? []) : edgesOf(t.rect)));
   }
   return obstacles;
 }
@@ -175,12 +174,12 @@ function narrowAlong(room: Room, label: Rect, s: Segment): void {
 }
 
 /** The room on each side of a label: the distance to the nearest facing edge, node, group or band border, or label. */
-function roomsOf(label: Rect, own: string, scene: Scene): number[] {
+function roomsOf(label: Thing, all: Thing[]): number[] {
   const far = Number.POSITIVE_INFINITY;
   const room: Room = { top: far, bottom: far, left: far, right: far };
-  for (const s of obstaclesOf(own, scene)) {
-    if (horizontal(s)) narrowAcross(room, label, s);
-    else narrowAlong(room, label, s);
+  for (const s of obstaclesOf(label, all)) {
+    if (horizontal(s)) narrowAcross(room, label.rect, s);
+    else narrowAlong(room, label.rect, s);
   }
   return [room.top, room.bottom, room.left, room.right];
 }
@@ -229,11 +228,11 @@ export function composition(
   sameBundle: (a: string, b: string) => boolean,
 ): Composition {
   const crowded: Composition["crowded"] = [];
-  for (const e of scene.edges) {
-    if (e.label === undefined) continue;
-    const rect = e.label.bbox;
-    if (roomsOf(rect, e.id, scene).filter((r) => r < ROOM).length >= 2)
-      crowded.push({ id: e.id, rect });
+  const all = thingsOf(scene);
+  for (const t of all) {
+    if (t.sort !== "edge-label") continue;
+    if (roomsOf(t, all).filter((r) => r < ROOM).length >= 2)
+      crowded.push({ id: t.id, rect: t.rect });
   }
   return { across: acrossOf(scene), tight: tightOf(scene.edges, sameBundle), crowded };
 }

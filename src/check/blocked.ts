@@ -6,9 +6,9 @@ import type { Rect } from "../core/geometry.ts";
 import { inset, rectsOverlap, segmentCrossesRect, segmentsOf } from "../core/geometry.ts";
 import { GROUP, NOTE, WALL } from "../layout/base/sizes.ts";
 import type { Scene, SceneEdge } from "../layout/scene.ts";
-import { badgeBox, bordersOf } from "./boxes.ts";
+import { ringBox, thingsOf } from "../layout/things.ts";
 import type { Found } from "./found.ts";
-import { frameSides, TEXT_TOLERANCE } from "./labels.ts";
+import { acrossBorder, TEXT_TOLERANCE } from "./labels.ts";
 
 /** The edges other than `own` that pass through r. */
 function edgesThrough(scene: Scene, r: Rect, own?: string): string[] {
@@ -17,15 +17,21 @@ function edgesThrough(scene: Scene, r: Rect, own?: string): string[] {
     .map((o) => o.id);
 }
 
+/** What is solid and lies in r, by id. */
+function solidsIn(scene: Scene, r: Rect): string[] {
+  return thingsOf(scene)
+    .filter((t) => t.what === "solid" && rectsOverlap(t.rect, r))
+    .map((t) => t.id);
+}
+
 /** What lies across a blocked edge's label or badge: the other edges, then the borders of groups, bands and lanes. */
 function acrossBlocked(scene: Scene, e: SceneEdge): string[] {
-  const rect = e.label?.bbox ?? (e.step === undefined ? undefined : badgeBox(e.step));
+  const rect = e.label?.bbox ?? (e.step === undefined ? undefined : ringBox(e.step));
   if (rect === undefined) return [];
-  const box = inset(rect, TEXT_TOLERANCE);
-  const borders = bordersOf(scene)
-    .filter((g) => frameSides(g.rect).some((s) => segmentCrossesRect(s, box)))
-    .map((g) => g.id);
-  return [...edgesThrough(scene, box, e.id), ...borders];
+  const borders = thingsOf(scene)
+    .filter((t) => t.what === "frame" && acrossBorder(t.rect, rect))
+    .map((t) => t.id);
+  return [...edgesThrough(scene, inset(rect, TEXT_TOLERANCE), e.id), ...borders];
 }
 
 /** An edge's label, or its step's badge, that no gutter of its path could hold clear of the other edges. */
@@ -65,9 +71,7 @@ function checkBlockedNotes(scene: Scene, out: Found[]): void {
   for (const x of scene.notes ?? []) {
     if (x.blocked !== true || x.card === undefined) continue;
     const box = inset(x.card, -NOTE.clear);
-    const nodesIn = scene.nodes
-      .filter((n) => n.id !== x.on && rectsOverlap(n.rect, box))
-      .map((n) => n.id);
+    const nodesIn = solidsIn(scene, box).filter((id) => id !== x.on);
     out.push({
       code: "label-blocked",
       elements: [x.on, ...edgesThrough(scene, box, x.on), ...nodesIn],
@@ -94,7 +98,7 @@ function checkBlockedWalls(scene: Scene, out: Found[]): void {
   for (const w of scene.walls ?? []) {
     if (w.blocked !== true || w.label === undefined) continue;
     const box = inset(w.label.bbox, -WALL.labelClear);
-    const nodesIn = scene.nodes.filter((n) => rectsOverlap(n.rect, box)).map((n) => n.id);
+    const nodesIn = solidsIn(scene, box);
     out.push({
       code: "label-blocked",
       elements: [w.id, ...edgesThrough(scene, box), ...nodesIn],

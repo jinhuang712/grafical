@@ -267,7 +267,8 @@ describe("text seated after the headings", () => {
     const note = s.notes?.[0] as NonNullable<typeof s.notes>[number];
     note.card = { x: h.x, y: h.y, w: h.w + 20, h: h.h + 10 };
     const found = check(d, s, m).filter((x) => x.code === "label-collision");
-    expect(found.map((x) => x.elements)).toContainEqual(["left", note.on]);
+    // The card is seated after the heading, so the fault is the card's.
+    expect(found.map((x) => x.elements)).toContainEqual([note.on, "left"]);
     expect(found[0]?.owner).toBe("engine");
   });
 });

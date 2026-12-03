@@ -11,6 +11,7 @@ import { segmentCrossesRect, segmentsOf } from "../core/geometry.ts";
 import { record } from "../core/records.ts";
 import { asideNodes, bendsOf, crossingsOf, legendEntries } from "../layout/index.ts";
 import type { Scene, SceneEdge, SceneText } from "../layout/scene.ts";
+import { boxesOf } from "../layout/things.ts";
 import { builtInType } from "../objects/classes/type.ts";
 import type { Diagram, DiagramText } from "../objects/index.ts";
 import { labelsOf } from "../objects/labels.ts";
@@ -19,7 +20,6 @@ import { nodesIn } from "../objects/places.ts";
 import { groupChain } from "../objects/regions/group.ts";
 import { withFollowedWeights } from "../theme/look.ts";
 import { themeOf } from "../theme/themes.ts";
-import { rectsOf } from "./boxes.ts";
 import { type Composition, composition, type Gutter, gutterOf } from "./composition.ts";
 import { barsOf, bentEdges, countsOf, passedAmongNodes } from "./counts.ts";
 import type {
@@ -245,7 +245,7 @@ function guttersOf(g: Ground, comp: Composition, at: Point[]): Gutter[] {
 
 /** The drawing as discrete facts: the counts, the composition and gutters, and each node, edge, group, wall, note, text and legend entry. */
 export function drawing(facts: Diagram, scene: Scene): Drawing {
-  const g: Ground = { d: facts, scene, rects: rectsOf(scene), spans: spansOf(scene) };
+  const g: Ground = { d: facts, scene, rects: boxesOf(scene), spans: spansOf(scene) };
   const { points, pairs, at } = crossingsOf(scene.edges);
   const bundles = bundlesOf(scene.edges);
   const edges = drawnEdgesOf(g, crossedBy(pairs), bundles);
