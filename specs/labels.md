@@ -4,7 +4,7 @@ Text placement seats every piece of text that is not inside a node: the labels o
 
 ## How a text finds its place
 
-Every kind of text is seated the same way. It has a fixed list of candidate places, each kept clear of what is already drawn by a few pixels. It takes the first clear one, or the cheapest where the places have costs. When none is clear, it tries the fallbacks of its kind. When those fail too, it takes its least bad place, and the write is refused.
+Every kind of text is seated the same way. It has a fixed list of candidate places, each kept clear of what is already drawn by a few pixels. What it keeps clear of is asked of what each drawn thing is: it keeps off everything solid, every text, every line and every wall, and lies wholly inside or outside each frame, though never of what it sits on, such as its own edge or node. It takes the first clear one, or the cheapest where the places have costs. When none is clear, it tries the fallbacks of its kind. When those fail too, it takes its least bad place, and the write is refused.
 
 ```text
 candidate places, in a fixed order or by cost
@@ -209,4 +209,5 @@ Across wraps there at the width of the drawing. In any place the agent may frame
 - [065. Unreadable is refused and costly is reported](decisions/065-unreadable-is-refused-and-costly-is-reported.md)
 - [003. Layers unseen, groups as systems](decisions/003-layers-unseen-groups-as-systems.md)
 - [038. A layer with no node as one bar](decisions/038-a-layer-with-no-node-as-one-bar.md)
+- [155. Each drawn thing is one of five things, and every part asks by them](decisions/155-each-drawn-thing-is-one-of-five-things-and-every-part-asks-by-them.md)
 - [125. A legend is a grid beside the title unless the agent states otherwise](decisions/125-a-legend-is-a-grid-beside-the-title-unless-the-agent-states-otherwise.md)

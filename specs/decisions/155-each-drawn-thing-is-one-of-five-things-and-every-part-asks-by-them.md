@@ -9,16 +9,21 @@ The layout, the checker and the renderer each ask the laid-out picture what a te
 ## The choice
 
 - Each sort of drawn thing says once which of five things it is, and its footprint is the box it draws.
-  - **Solid:** nothing is drawn over it and edges go round it, such as a node, a text of a cell or a bar.
+  - **Solid:** nothing is drawn over it, and an edge meets it only where it ends there or is let through, such as a node, a text of a cell or a bar.
+    - A bar runs across the picture, so it lies over groups and an edge passes it where the agent lets it.
   - **Text:** words or a picture outside a node, which an edge does not cross and another text keeps off, such as a label, a badge, a title, a note, a mark or the legend.
   - **Frame:** the outline of a region, which a text lies wholly inside or wholly outside, such as a group, a band or a lane.
   - **Line:** an edge, a wall's divider or a note's dotted line, which a text keeps off.
   - **Space:** a wall, which no text enters and an edge crosses only where it allows.
 - Every part that keeps one thing clear of another asks by these five and names no sort.
   - Each seeker keeps its own distances, which the specs give, such as 4 px for an edge's label and 8 px for a note's card.
+  - A text never keeps clear of what it sits on: a mark of its node, a label of its edge, a title of its group, and a wall that its edge is let through.
+  - A text is drawn over every frame, so a frame's fill never hides it.
   - A seeker sees what was drawn before it, so the order in which the layout seats things still decides what each one meets.
 - Where two lists disagreed, the answer follows what the thing is, as the owner chose on 2026-12-03.
   - A picture that changes for it goes to the owner before and after.
+- Which of two things meeting is at fault, and so who owns the defect, is asked apart: the one placed later.
+  - An edge near a group's title stays the agent's `title-blocked`, and a text with no clear place stays `label-blocked`, each reported once.
 
 ## Not chosen
 

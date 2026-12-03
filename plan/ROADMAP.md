@@ -119,7 +119,7 @@ Roadmap
 │   ├── ⬜ CP3.2: More shapes — the shapes diagrams use by convention
 │   │   └── ⬜ More shapes
 │   └── 🟨 CP3.3: Clean up — the code after the default look and the shapes
-│       ├── ⬜ Each sort is turned into geometry in one place
+│       ├── 🟨 Each sort is turned into geometry in one place
 │       ├── 🟨 One declaration for each attribute
 │       ├── 🟨 A shape is one file and a type of node is data
 │       ├── ⬜ A type of diagram has fixed places
@@ -924,7 +924,13 @@ Once the work of CP3: A good picture with nothing tuned is done, its code is mad
 
 **Tasks:**
 
-- ⬜ Each sort is turned into geometry in one place: [I83: Each sort is turned into geometry in one place](ISSUES.md#i83-each-sort-is-turned-into-geometry-in-one-place)
+- 🟨 Each sort is turned into geometry in one place: [I83: Each sort is turned into geometry in one place](ISSUES.md#i83-each-sort-is-turned-into-geometry-in-one-place)
+  - Done on 2026-12-03: each drawn thing is solid, text, frame, line or space, and the layout's stages, the checker and the renderer ask by those five, as decision 155 records.
+    - Every text is drawn above the fills of groups, bands and lanes, and an edge meets its own end node only at its port.
+    - `pnpm bench diff c15631db --seeds 200` changed 1 of 20 fixtures and 24 of 200 fuzz seeds: bends 13376 → 13386 · crossings 14212 → 14208 · defects the same by code.
+    - The fixture order-lanes moved its label `in stock` 6 px up, off a lane's border.
+    - Of the 200 seeds written as files, 2 that drew are refused: a wall's label across a group's side, and an edge's label inside a wall.
+    - `pnpm bench routes` found 0 of 29 cases better and 0 worse.
 - 🟨 One declaration for each attribute: [I3: One declaration for each attribute](ISSUES.md#i3-one-declaration-for-each-attribute)
   - Open: [What the structure of 2026-11-20 leaves open](TODO.md#p1discussion-what-the-structure-of-2026-11-20-leaves-open).
 - 🟨 A shape is one file and a type of node is data: [I81: A shape is one file and a type of node is data](ISSUES.md#i81-a-shape-is-one-file-and-a-type-of-node-is-data)

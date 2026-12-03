@@ -59,6 +59,12 @@ The words `grafical` uses, one name for each thing. Each entry gives the meaning
   - It is drawn as one 40 px bar across the picture, such as a gateway.
 - **Band:** a layer with nodes that an edge ends at, drawn as one band around them.
 - **Choice:** a small diamond with no text, where an edge splits into several.
+- **What a drawn thing is:** one of five, which every part asks when it keeps one thing clear of another: solid · text · frame · line · space.
+  - Solid: nothing is drawn over it, such as a node.
+  - Frame: the outline of a region, which a text lies wholly inside or outside.
+  - Line: an edge, a wall's divider or a note's dotted line.
+  - Space: a wall.
+  - In code: `What` in `src/layout/things.ts`.
   - Not the same as `decision`, a diamond with text inside.
 
 ## What a node or an edge carries

@@ -29,14 +29,14 @@ The writer adds the marks of a route as it draws it, so the routes, the checks a
 - **Dots.** A dot marks every point where one edge starts or stops running along another.
   - Its radius is the edge's width plus 1.5 px.
 - **Curves.** With `diagram --lines round`, each corner is as round as half of each of its two runs.
-  - The curve is checked at three points against what lies beside it: nodes · labels · step badges · other edges.
+  - The curve is checked at three points against what lies beside it: everything solid · every text · other lines.
   - It is halved while it comes within 4 px of one.
   - It is never less round than the theme's corner radius, or half of each run when that is smaller.
   - The corner radius is 6 px in `default` and `dark`, and 4 px in `print`.
 
 ## The order of drawing
 
-Bands with nodes are drawn first, then the groups with their titles, then the bars with their names, so that a bar crossing a group is whole and the group's frame shows above and below it. A label or a badge on a bar takes the bar's fill behind it.
+The fills of lanes, bands and groups are drawn first, outer before inner, and then their texts: lane labels, column headings, band labels and group titles, so that no fill hides a text. The bars with their names come next, so that a bar crossing a group is whole and the group's frame shows above and below it. A label or a badge on a bar takes the bar's fill behind it.
 
 ## Styles
 
@@ -44,7 +44,7 @@ What an object sets itself goes over what its styles set, and that goes over wha
 
 ## Marks
 
-A mark sits in a slot of its node and never at a position. A corner mark is centred on its corner, takes no room and moves nothing; a wide plate grows inward from the corner. The `left` mark sits left of the text, in room the text gives up. A diamond and a dot have no `left` slot.
+A mark sits in a slot of its node and never at a position. A corner mark is centred on its corner, takes no room and moves no node and no edge, while every text keeps off it; a wide plate grows inward from the corner. The `left` mark sits left of the text, in room the text gives up. A diamond and a dot have no `left` slot.
 
 A mark is one of three things:
 
@@ -72,3 +72,4 @@ The command line reads a mark's file and gives its bytes to the renderer. It rea
 - [007. Our own SVG writer](decisions/007-our-own-svg-writer.md)
 - [025. Marks of any kind](decisions/025-marks-of-any-kind.md)
 - [111. An attribute means the same on every object it fits](decisions/111-an-attribute-means-the-same-on-every-object-it-fits.md)
+- [155. Each drawn thing is one of five things, and every part asks by them](decisions/155-each-drawn-thing-is-one-of-five-things-and-every-part-asks-by-them.md)

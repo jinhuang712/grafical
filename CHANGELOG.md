@@ -36,6 +36,8 @@ What changed in each release of `grafical`, from the side of the agent that draw
 - A node may grow wider or taller by a multiple such as 1.5, and a style may set it for many nodes at once.
 - An agent steers an edge with facts: where it passes · that it runs straight · which trunk it shares · where it bends · how far it reaches.
 - Edges are drawn square or round with `diagram --set --lines`.
+- A label, a badge, a note or a wall's label keeps clear of every mark, every frame and every wall, and no group, band or lane hides a text under its fill.
+  - A write whose text has no such place is refused, where it was drawn across a frame or inside a wall.
 
 ### Looks
 

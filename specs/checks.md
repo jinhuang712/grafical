@@ -27,10 +27,12 @@ The defects the agent owns:
 - `label-blocked`: a text with no clear place: an edge's label · a step's badge · a wall's label · a note's card.
 - `bar-in-group`: a bar that crosses a group where it would cover the group's title.
 
+Which things meet is asked of what each drawn thing is: solid, text, frame, line or space. Where two meet, the one placed later is at fault, and the meeting is reported once: a label placed on an edge drawn before it is a `label-collision`, and an edge across a text placed before it is a `text-crossing`.
+
 The defects the engine owns:
 
 - `node-overlap`: nodes that overlap.
-- `edge-through-node`: an edge through a node.
+- `edge-through-node`: an edge through a node or a text of a cell, its own end node included past its port.
 - `group-intruder`: a node inside a group it is not in.
 - `label-collision`: text that touches other text, a column's heading included.
   - An edge's label that lies on a node or on a bar is one too.
@@ -103,9 +105,8 @@ The counts record is one line of facts with no threshold, so that the agent can 
   - Edges that share a port are one bundle and never a pair.
   - A pair is a place: two edges tight in two places count twice.
 - `crowded`: the labels with under 8 px of room on two or more of their four sides.
-  - Room is measured to the sides of nodes, groups and bands.
-  - It is also measured to other edges and labels.
-  - Lanes and walls do not count.
+  - Room is measured to the sides of everything solid, every text, every frame and every wall.
+  - It is also measured to the runs of other edges.
 
 `crossings` counts points, so a pair that crosses twice counts twice there and is one `crossing` warning.
 
@@ -119,3 +120,7 @@ The counts say how much, and the gutters say where. `show --drawn` prints a `gut
 - `crowded` counts a label whose centre lies inside the band.
 
 The agent compares gutters to see which order of layers costs. The record gives no advice and no sum.
+
+## Decisions
+
+- [155. Each drawn thing is one of five things, and every part asks by them](decisions/155-each-drawn-thing-is-one-of-five-things-and-every-part-asks-by-them.md)
