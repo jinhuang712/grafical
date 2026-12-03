@@ -56,7 +56,7 @@ export const DESCRIPTIONS: Record<Code, string> = {
   "edge-blocked":
     "An edge that ends at a group, layer or lane has no way to it: other nodes stand between its ends in their layer.",
   "edge-inside": "An edge joins a group, layer or lane and something inside it.",
-  "edge-overlap": "Two edges run on top of each other.",
+  "edge-overlap": "Two edges run on top of each other, or an edge runs along a frame's side.",
   "edge-through-node": "An edge runs through a node or a text.",
   "empty-container": "An edge ends at a group or lane that holds no node.",
   "empty-value": "A field is empty, and it takes at least one value.",

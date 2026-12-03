@@ -1,6 +1,7 @@
 // The edges drawn wrong: through a wall that does not allow them, overlapping another edge, or bent between
 // neighbouring layers where one straight run would join them. Pure.
 
+import type { Facts } from "../core/errors.ts";
 import type { Rect } from "../core/geometry.ts";
 import {
   collinearOverlap,
@@ -10,9 +11,10 @@ import {
   segmentCrossesRect,
   segmentsOf,
 } from "../core/geometry.ts";
-import { ROUTE } from "../layout/base/sizes.ts";
+import { LANE, ROUTE } from "../layout/base/sizes.ts";
 import { bendsOf } from "../layout/index.ts";
 import type { Scene, SceneEdge } from "../layout/scene.ts";
+import { type Thing, thingsOf } from "../layout/things.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import { wallAllows } from "../operations/checks/walls.ts";
 import { lineOf, type Paint } from "../theme/paint.ts";
@@ -76,8 +78,56 @@ function worstShared(a: SceneEdge, b: SceneEdge, shared: Rect[]): Segment | unde
   return worst;
 }
 
-/** Each pair of edges, other than a bundle, that share a run a reader cannot tell apart. */
+/** How long the stretch from a to b and the one from c to d share. */
+const common = (a: number, b: number, c: number, d: number) =>
+  Math.min(Math.max(a, b), Math.max(c, d)) - Math.max(Math.min(a, b), Math.min(c, d));
+
+/** The longest stretch a run shares with a side of the frame it lies along, nearer than a frame's side keeps its tracks; 0 for none. */
+function alongSides(s: Segment, r: Rect): number {
+  const near = (u: number, v: number) => Math.abs(u - v) < LANE.lineClear;
+  if (s.a.x === s.b.x) {
+    const up = [r.x, r.x + r.w].some((x) => near(s.a.x, x));
+    return up ? common(s.a.y, s.b.y, r.y, r.y + r.h) : 0;
+  }
+  if (s.a.y === s.b.y) {
+    const across = [r.y, r.y + r.h].some((y) => near(s.a.y, y));
+    return across ? common(s.a.x, s.b.x, r.x, r.x + r.w) : 0;
+  }
+  return 0;
+}
+
+/** The fact that names a frame: a group, a band's layer or a lane. */
+function frameFact(t: Thing): Facts {
+  if (t.sort === "group") return { group: t.id };
+  if (t.sort === "band") return { layer: t.id };
+  return { lane: t.id };
+}
+
+/**
+ * Each edge that runs along a frame's side, 8 px or more: an edge may cross a frame, a group's, a band's or a lane's,
+ * but never runs along its outline, where a reader cannot tell the edge from the frame.
+ */
+function checkAlongFrames(scene: Scene, out: Found[]): void {
+  const frames = thingsOf(scene).filter((t) => t.what === "frame");
+  for (const e of scene.edges) {
+    for (const f of frames) {
+      const along = Math.max(0, ...segmentsOf(e.points).map((s) => alongSides(s, f.rect)));
+      if (along < MIN_SHARED_LENGTH) continue;
+      out.push({
+        code: "edge-overlap",
+        elements: [e.id, f.id],
+        facts: { edge: e.id, ...frameFact(f), shared: Math.round(along) },
+      });
+    }
+  }
+}
+
+/**
+ * Each pair of edges, other than a bundle, that share a run a reader cannot tell apart; and each edge that runs along
+ * a frame's side.
+ */
 export function checkEdgeOverlap(scene: Scene, out: Found[]): void {
+  checkAlongFrames(scene, out);
   const rects = new Map(scene.nodes.map((n) => [n.id, n.rect]));
   const edges = scene.edges;
   const P = scene.paint ?? PAINT;
