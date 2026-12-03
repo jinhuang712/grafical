@@ -1,42 +1,17 @@
-import { EDGE_ATTRIBUTES, type Edge } from "../../objects/edges/edge.ts";
+import { EDGE_ATTRIBUTES, EDGE_ENDS, type Edge } from "../../objects/edges/edge.ts";
 import { RESET } from "../../objects/file/words.ts";
 import { labelsOf } from "../../objects/labels.ts";
 import { LABEL_LOOK, type Label } from "../../objects/texts/label.ts";
 import type { Op } from "../ops.ts";
 import type { Ctx } from "./context.ts";
-import { labelAligns, onOff, str } from "./shared.ts";
+import { labelAligns, str } from "./shared.ts";
 
-/** An edge's switches that are on, as `edge --set` takes them. */
-function edgeSwitches(e: Edge): Record<string, string> {
-  return {
-    ...(e.both === true ? { both: "on" } : {}),
-    ...(e.pass === true ? { pass: "on" } : {}),
-  };
-}
 /** The sides an edge leaves and enters by, as `edge --set` takes them. */
-function outIn(e: Edge): Record<string, string> {
-  return {
-    ...(e.out === undefined ? {} : { out: e.out }),
-    ...(e.in === undefined ? {} : { in: e.in }),
-  };
-}
-/** The sides an edge leaves and enters by and the object it passes, as `edge --set` takes them. */
-function edgeSides(e: Edge): Record<string, string> {
-  return {
-    ...outIn(e),
-    ...(e.via === undefined ? {} : { via: `${e.via.object}:${e.via.side}` }),
-  };
-}
-/** How an edge is steered: straight, along the trunk it joins once that is `made`, where it bends and how far it reaches. */
-function edgeSteering(e: Edge, made: ReadonlySet<string>): Record<string, string> {
-  const trunkMade = e.with !== undefined && made.has(e.with);
-  return {
-    ...(e.straight === true ? { straight: "on" } : {}),
-    ...(trunkMade ? { with: e.with as string } : {}),
-    ...(e.bendAt === undefined ? {} : { bendAt: String(e.bendAt) }),
-    ...(e.stretch === undefined ? {} : { stretch: String(e.stretch) }),
-  };
-}
+const outIn = (e: Edge) => EDGE_ATTRIBUTES.changes(undefined, e, ["out", "in"]);
+/** What a new edge is made with at once: its switches, its sides, the object it passes and how it is steered. */
+const MADE = ["both", "pass", "out", "in", "via", "straight", "bendAt", "stretch"] as const;
+/** What steers a kept edge, said in one command where it changed. */
+const STEERING = ["straight", "with", "bendAt", "stretch", "pass", "number"] as const;
 /** An edge's weight, as `edge --set` takes it: thin is no weight. */
 function edgeWeight(e: Edge): Record<string, string> {
   const weighted = e.weight !== undefined && e.weight !== "thin";
@@ -51,12 +26,10 @@ function edgeAdd(e: Edge, made: ReadonlySet<string>): Op {
   return {
     op: "edge.set",
     ids: [e.id],
-    from: e.from,
-    to: e.to,
+    ...EDGE_ENDS.flags(e),
     type: e.type,
-    ...edgeSwitches(e),
-    ...edgeSides(e),
-    ...edgeSteering(e, made),
+    ...EDGE_ATTRIBUTES.changes(undefined, e, MADE),
+    ...(e.with !== undefined && made.has(e.with) ? { with: e.with } : {}),
     ...edgeWeight(e),
     ...EDGE_ATTRIBUTES.changes(undefined, e, "looks"),
   };
@@ -85,7 +58,7 @@ function newEdgeTexts(e: Edge, label: Label): Op[] {
   return [
     set(e.id, {
       ...(label.text === undefined ? {} : { label: label.text }),
-      ...(e.number === undefined ? {} : { number: String(e.number) }),
+      ...EDGE_ATTRIBUTES.changes(undefined, e, ["number"]),
     }),
     ...labelSays(e.id, label),
   ];
@@ -128,14 +101,8 @@ interface Labels {
 }
 /** The commands for a kept edge's ends, label and the label's own look, where they changed. */
 function endsAndLabel(ops: Op[], e: Edge, was: Edge, { had, now }: Labels): void {
-  if (e.from !== was.from || e.to !== was.to) {
-    ops.push(
-      set(e.id, {
-        ...(e.from === was.from ? {} : { from: e.from }),
-        ...(e.to === was.to ? {} : { to: e.to }),
-      }),
-    );
-  }
+  const ends = EDGE_ENDS.changes(was, e, ["from", "to"]);
+  if (Object.keys(ends).length > 0) ops.push(set(e.id, ends));
   if (now.text !== had.text) ops.push(set(e.id, { label: str(now.text) }));
   // A label's own look goes with its label, so only a label that stays or comes says it.
   if (now.text !== undefined) {
@@ -145,35 +112,29 @@ function endsAndLabel(ops: Op[], e: Edge, was: Edge, { had, now }: Labels): void
 }
 /** The commands for a kept edge's type and both ends' arrows: both ends off before a kind turns into a link, and on only after it leaves one. */
 function kindAndBoth(ops: Op[], e: Edge, was: Edge): void {
-  if (e.both !== true && was.both === true) ops.push(set(e.id, { both: "off" }));
+  const both = EDGE_ATTRIBUTES.changes(was, e, ["both"]);
+  if (both.both === "off") ops.push(set(e.id, both));
   if (e.type !== was.type) ops.push(set(e.id, { type: e.type }));
-  if (e.both === true && was.both !== true) ops.push(set(e.id, { both: "on" }));
+  if (both.both === "on") ops.push(set(e.id, both));
 }
-/** Whether a kept edge lost a side it left or entered by. */
-const lostSide = (e: Edge, was: Edge) =>
-  (e.out === undefined && was.out !== undefined) || (e.in === undefined && was.in !== undefined);
 /** The commands for a kept edge's sides: a side taken away resets both, and what stays is stated again. */
 function sidesChanged(ops: Op[], e: Edge, was: Edge): void {
-  if (e.out === was.out && e.in === was.in) return;
-  if (lostSide(e, was)) ops.push(set(e.id, { out: RESET, in: RESET }));
+  const sides = EDGE_ATTRIBUTES.changes(was, e, ["out", "in"]);
+  if (Object.keys(sides).length === 0) return;
+  if (Object.values(sides).includes(RESET)) ops.push(set(e.id, { out: RESET, in: RESET }));
   const now = outIn(e);
   if (Object.keys(now).length > 0) ops.push(set(e.id, now));
 }
 /** The commands for a kept edge's seat and the object it passes, where they changed. */
 function seatAndVia(ops: Op[], e: Edge, was: Edge, { had, now }: Labels): void {
   if (now.seat !== had.seat) ops.push({ op: "label.set", ids: [e.id], seat: now.seat ?? "on" });
-  if (JSON.stringify(e.via) !== JSON.stringify(was.via)) {
-    ops.push(set(e.id, { via: e.via === undefined ? RESET : `${e.via.object}:${e.via.side}` }));
-  }
+  const via = EDGE_ATTRIBUTES.changes(was, e, ["via"]);
+  if (Object.keys(via).length > 0) ops.push(set(e.id, via));
 }
-/** The commands for a kept edge's steering, pass and number, where they changed. */
+/** The command for a kept edge's steering, pass and number, where they changed. */
 function steeringChanged(ops: Op[], e: Edge, was: Edge): void {
-  if (e.straight !== was.straight) ops.push(set(e.id, { straight: onOff(e.straight) }));
-  if (e.with !== was.with) ops.push(set(e.id, { with: str(e.with) }));
-  if (e.bendAt !== was.bendAt) ops.push(set(e.id, { bendAt: str(e.bendAt) }));
-  if (e.stretch !== was.stretch) ops.push(set(e.id, { stretch: str(e.stretch) }));
-  if (e.pass !== was.pass) ops.push(set(e.id, { pass: onOff(e.pass) }));
-  if (e.number !== was.number) ops.push(set(e.id, { number: str(e.number) }));
+  const steering = EDGE_ATTRIBUTES.changes(was, e, STEERING);
+  if (Object.keys(steering).length > 0) ops.push(set(e.id, steering));
 }
 /** Removes every edge that does not keep its entry (step 2). */
 export function edgesGo(cx: Ctx): void {
