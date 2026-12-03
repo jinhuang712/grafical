@@ -21,8 +21,9 @@ import { closest } from "../../objects/file/suggest.ts";
 import { nodesIn } from "../../objects/places.ts";
 import { columnRanks } from "../../objects/regions/column.ts";
 import { groupChain } from "../../objects/regions/group.ts";
-import { laneRanks, laneRun, wallRun, wallSplit } from "../../objects/runs.ts";
+import { laneRanksOf, laneRun, wallRun, wallSplit } from "../../objects/runs.ts";
 import { joinAlignments } from "./alignments.ts";
+import { laneOf, type Rows } from "./cells.ts";
 import { candidates, edgePairs, joinEdges } from "./edges.ts";
 import { type GridNodes, type ModelFacts, readNodes, type WallSides } from "./nodes.ts";
 import { orderNodes } from "./order.ts";
@@ -56,11 +57,21 @@ function wallSides(d: Diagram): WallSides[] {
   return out;
 }
 
+/** Each cell's lane rank when lanes run as columns: a text's by the lane it joins. */
+function cellLaneRanks(d: Diagram, rows: Rows): Map<string, number> | undefined {
+  if (laneRun(d) !== "columns") return undefined;
+  const lanes = (d.lanes ?? []).map((x) => x.id);
+  return laneRanksOf(
+    lanes,
+    rows.map((r) => r.map((o) => ({ id: o.id, lane: laneOf(o) }))),
+  );
+}
+
 /** Reads what the grid needs of the model's rules, once, so that the grid's parts read only data. */
-function readModel(d: Diagram): ModelFacts {
+function readModel(d: Diagram, rows: Rows): ModelFacts {
   return {
     chains: groupChains(d),
-    laneRanks: laneRun(d) === "columns" ? laneRanks(d) : undefined,
+    laneRanks: cellLaneRanks(d, rows),
     columnRanks: columnRanks(d.columns),
     wallSides: wallSides(d),
   };
@@ -75,10 +86,10 @@ function nearNames(nodes: GridNodes): Map<string, string[]> {
   return near;
 }
 
-/** Gives every node its column of the grid, and names the facts of the model that cannot hold. */
-export function buildGrid(d: Diagram): Grid {
-  const model = readModel(d);
-  const nodes = readNodes(d, model);
+/** Gives every cell's occupant its column of the grid, and names the facts of the model that cannot hold. */
+export function buildGrid(d: Diagram, rows: Rows): Grid {
+  const model = readModel(d, rows);
+  const nodes = readNodes(d, rows, model);
   const state = new Classes(nodes.row);
   const groupProblems = orderNodes(d, model, nodes, state);
   const alignProblems = joinAlignments(d, nodes, state, nearNames(nodes));
@@ -93,6 +104,7 @@ export function buildGrid(d: Diagram): Grid {
     alignProblems,
     groupProblems,
     shared: sharedIds(nodes, shared),
+    laneRanks: model.laneRanks ?? new Map(),
   };
 }
 

@@ -26,6 +26,7 @@ import { PAINT, TYPE_RAMP, type TypeRamp, themeOf } from "../../theme/themes.ts"
 import { lineHeight } from "../base/lines.ts";
 import { FRAME, MARK, MARK_STEP, markTextSize } from "../base/sizes.ts";
 import { ceil4, ceil8 } from "../base/snap.ts";
+import type { Box, Occupant, Rows } from "../grid/cells.ts";
 import type { SceneMark } from "../scene.ts";
 
 /**
@@ -223,8 +224,6 @@ export function shapesOf(d: Diagram): (n: DiagramNode) => ShapeDef {
  * the one it draws.
  */
 export function boxOf(n: DiagramNode, shape: ShapeDef): { w: number; h: number } {
-  // A text in a cell is laid out as a node of the box its words need (specs/decisions, "A text is the picture's own words, and a note is words about one object").
-  if (n.box !== undefined) return n.box;
   const box = shape.box(n.size ?? "m");
   if (shape.dot) return box;
   return {
@@ -234,22 +233,29 @@ export function boxOf(n: DiagramNode, shape: ShapeDef): { w: number; h: number }
 }
 
 /**
- * Each node's height in its layer: the plain nodes of a layer take the height of the tallest of them, so that their
- * tops line up. Dots, diamonds and a node with a multiple of its height keep their own, and a shorter shape is centred
- * in the layer. The nodes must be sized (withSizes).
+ * The box what takes a cell is laid out in: a node's, by the shape it draws, or the box a text's words need (specs/decisions,
+ * "A text is the picture's own words, and a note is words about one object").
  */
-export function layerHeights(d: Diagram): Map<string, number> {
+export function cellBox(o: Occupant, shape: (n: DiagramNode) => ShapeDef): Box {
+  return o.kind === "text" ? o.box : boxOf(o.node, shape(o.node));
+}
+
+/**
+ * The height of what takes each cell, in its layer: the plain nodes of a layer take the height of the tallest of them,
+ * so that their tops line up. Dots, diamonds, a node with a multiple of its height and a text keep their own, and a
+ * shorter one is centred in the layer. The nodes must be sized (withSizes).
+ */
+export function layerHeights(d: Diagram, rows: Rows): Map<string, number> {
   const shape = shapesOf(d);
   const out = new Map<string, number>();
-  for (const l of d.layers) {
-    const nodes = nodesIn(d, l);
-    const boxes = nodes.filter(
-      (n) => !shape(n).ownHeight && n.height === undefined && n.box === undefined,
+  for (const row of rows) {
+    const plain = row.filter(
+      (o) => o.kind === "node" && !shape(o.node).ownHeight && o.node.height === undefined,
     );
-    const tallest = Math.max(0, ...boxes.map((n) => boxOf(n, shape(n)).h));
-    for (const n of nodes) {
-      if (out.has(n.id)) continue;
-      out.set(n.id, boxes.includes(n) ? tallest : boxOf(n, shape(n)).h);
+    const tallest = Math.max(0, ...plain.map((o) => cellBox(o, shape).h));
+    for (const o of row) {
+      if (out.has(o.id)) continue;
+      out.set(o.id, plain.includes(o) ? tallest : cellBox(o, shape).h);
     }
   }
   return out;

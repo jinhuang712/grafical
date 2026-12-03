@@ -1,6 +1,6 @@
 import type { Rect } from "../../core/geometry.ts";
 import { builtInType } from "../../objects/classes/type.ts";
-import type { DiagramText } from "../../objects/texts/text.ts";
+import type { DiagramNode } from "../../objects/nodes/node.ts";
 import { SHAPES, type ShapeDef } from "../../shapes/index.ts";
 import { lookPart } from "../../theme/look.ts";
 import { drawnNode } from "../../theme/paint.ts";
@@ -14,7 +14,8 @@ import type { regions } from "./scene.ts";
 import { wallSpaces } from "./walls.ts";
 
 type Regioned = ReturnType<typeof regions>;
-type PlacedNode = Regioned["layers"][number]["nodes"][number];
+/** A node as placement placed it. */
+type PlacedNode = { id: string; node: DiagramNode; w: number; h: number };
 
 /** A node's label and sublabel, centred in what its left mark leaves. */
 function nodeTexts(c: Regioned, n: PlacedNode, at: { rect: Rect; shape: ShapeDef }): PlacedText[] {
@@ -63,14 +64,13 @@ export function nodes(c: Regioned) {
   for (const l of c.layers) {
     for (const n of l.nodes) {
       const rect: Rect = { x: centre + n.x, y: nodeTop(l.index, n.h), w: n.w, h: n.h };
-      // A text in a cell is no node of the scene: no edge ends at it.
-      if (n.node.box !== undefined) {
-        const t = c.diagramTexts.find((x) => x.id === n.id) as DiagramText;
+      if (n.is.kind === "node")
+        sceneNodes.push(nodeScene(c, l.id, { ...n, node: n.is.node }, rect));
+      else if (n.is.kind === "text") {
+        // A text in a cell is no node of the scene: no edge ends at it.
         const box = c.textBoxes.get(n.id) as TextBox;
-        sceneTexts.push(seatText(t, box, { place: "cell", x: rect.x, y: rect.y }, c));
-        continue;
+        sceneTexts.push(seatText(n.is.text, box, { place: "cell", x: rect.x, y: rect.y }, c));
       }
-      sceneNodes.push(nodeScene(c, l.id, n, rect));
     }
   }
   const placed = { ...c, sceneNodes };

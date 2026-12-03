@@ -1,4 +1,3 @@
-import { DEFAULT_NODE_KIND } from "../../objects/nodes/node.ts";
 import { laneRun, wallRun } from "../../objects/runs.ts";
 import { cmpIds } from "../base/ids.ts";
 import { BAND, BAR, GROUP, LANE, WALL } from "../base/sizes.ts";
@@ -77,9 +76,8 @@ function standsOf(
     for (const mt of run) standOf.set(mt.edge, { ...standOf.get(mt.edge), [mt.side]: id });
     const x0 = (run[0]?.x ?? 0) - BAR.standW / 2;
     const x1 = (run[run.length - 1]?.x ?? 0) + BAR.standW / 2;
-    // A stand-in is a box, as a node of the default type is.
-    const node = { id, text: "", type: DEFAULT_NODE_KIND, layer: l.id };
-    return { id, node, layer: l.index, order: k, col: -1, x: x0, w: x1 - x0, h: BAR.h };
+    const is = { kind: "bar-end", id, bar: l.id } as const;
+    return { id, is, layer: l.index, order: k, col: -1, x: x0, w: x1 - x0, h: BAR.h };
   });
 }
 
@@ -155,7 +153,7 @@ function layerAt(c: Barred, i: number): number | undefined {
 function bandLayer(c: Barred, content: Content, l: PLayer, i: number): BandLayer {
   const { d } = c;
   const { contentLeft } = content;
-  const bar = c.barStands.get(i) !== undefined;
+  const bar = c.ends.bars.has(l.id);
   // The lane already says it (specs/decisions, "Layers unseen, groups as systems").
   const laneId = d.layers.find((x) => x.id === l.id)?.lane;
   const inLane = laneText(c, laneId) === l.label;

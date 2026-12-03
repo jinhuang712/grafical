@@ -142,7 +142,7 @@ export function groupSplitProblem(
   const between = [left, right].map((k) => idOf(nodes, s.list[k] as number));
   // A text is no node, so the facts name it as a text (specs/decisions, "A text is the picture's own words, and a
   // note is words about one object").
-  const stands = (d.texts ?? []).some((t) => t.id === id) ? { text: id } : { node: id };
+  const stands = nodes.kind[s.node] === "text" ? { text: id } : { node: id };
   return {
     code: "group-split",
     group: s.g,

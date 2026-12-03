@@ -9,11 +9,11 @@
 // through the gutter below the layer.
 
 import type { Diagram } from "../../objects/diagram.ts";
-import { nodesIn } from "../../objects/places.ts";
 import { cmpIds } from "../base/ids.ts";
 import { ROUTE } from "../base/sizes.ts";
 import { round4 } from "../base/snap.ts";
-import { boxOf, layerHeights, shapesOf } from "./size.ts";
+import type { Rows } from "../grid/cells.ts";
+import { cellBox, layerHeights, shapesOf } from "./size.ts";
 
 export interface SideSlot {
   /** y of the edge, from the middle of the layer. */
@@ -68,16 +68,16 @@ interface Labels {
 /** An edge that runs sideways, with where its label goes. */
 type SideEdge = { id: string; label: SideSlot["label"] };
 
-/** Where each node stands, the first time it appears. */
-function spotsOf(d: Diagram): Map<string, Spot> {
+/** Where what takes each cell stands, the first time it appears: a text between two nodes keeps them apart. */
+function spotsOf(d: Diagram, rows: Rows): Map<string, Spot> {
   const at = new Map<string, Spot>();
   // compute() has sized every node (size.ts); a node takes its layer's height.
   const shape = shapesOf(d);
-  const heights = layerHeights(d);
-  d.layers.forEach((l, layer) => {
-    nodesIn(d, l).forEach((n, order) => {
-      if (!at.has(n.id))
-        at.set(n.id, { layer, order, h: heights.get(n.id) ?? boxOf(n, shape(n)).h });
+  const heights = layerHeights(d, rows);
+  rows.forEach((row, layer) => {
+    row.forEach((o, order) => {
+      if (!at.has(o.id))
+        at.set(o.id, { layer, order, h: heights.get(o.id) ?? cellBox(o, shape).h });
     });
   });
   return at;
@@ -145,12 +145,13 @@ function sideEdgesOf(p: Pair, labels: Labels): SideEdge[] {
  */
 export function planSideways(
   d: Diagram,
+  rows: Rows,
   labelW: (id: string) => number | undefined,
   labelH: (id: string) => number,
   rides: (id: string) => boolean,
 ): Map<string, SideSlot> {
   const labels: Labels = { w: labelW, h: labelH, rides };
-  const pairs = pairsOf(d, spotsOf(d));
+  const pairs = pairsOf(d, spotsOf(d, rows));
   const out = new Map<string, SideSlot>();
   for (const key of [...pairs.keys()].sort(cmpIds)) {
     const p = pairs.get(key);

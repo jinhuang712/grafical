@@ -4,9 +4,10 @@
 import type { Diagram } from "../../objects/diagram.ts";
 import { labelsOf } from "../../objects/labels.ts";
 import { columnRanks } from "../../objects/regions/column.ts";
-import { laneRanks, laneRun } from "../../objects/runs.ts";
 import { LANE } from "../base/sizes.ts";
 import { regionMargins } from "../base/space.ts";
+import { columnOf } from "../grid/cells.ts";
+import type { Grid } from "../grid/index.ts";
 import type { PLane, PlaceText, PNode } from "./across.ts";
 import type { SideSlot } from "./sideways.ts";
 
@@ -41,8 +42,8 @@ function byRank(nodes: Iterable<PNode>, rankOf: (n: PNode) => number | undefined
 }
 
 /** The column lanes of a diagram, and the nodes outside them, as blocks across. */
-export function laneBlocks(d: Diagram, nodes: Map<string, PNode>): LaneBlocks {
-  const ranks = laneRun(d) === "columns" ? laneRanks(d) : new Map<string, number>();
+export function laneBlocks(d: Diagram, grid: Grid, nodes: Map<string, PNode>): LaneBlocks {
+  const ranks = grid.laneRanks;
   const ids = (d.lanes ?? []).map((x) => x.id);
   const order = byRank(nodes.values(), (n) => ranks.get(n.id));
   const laneOf = (n: PNode): number | undefined => {
@@ -79,9 +80,10 @@ export function laneBlocks(d: Diagram, nodes: Map<string, PNode>): LaneBlocks {
 /** The nodes of each column of a diagram that holds one, columns left to right. */
 export function columnBlocks(d: Diagram, nodes: Map<string, PNode>): PNode[][] {
   const rank = columnRanks(d.columns);
-  return byRank(nodes.values(), (n) =>
-    n.node.column === undefined ? undefined : rank.get(n.node.column),
-  );
+  return byRank(nodes.values(), (n) => {
+    const column = columnOf(n.is);
+    return column === undefined ? undefined : rank.get(column);
+  });
 }
 
 /**

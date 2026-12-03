@@ -9,13 +9,12 @@
 
 import type { Diagram } from "../../objects/diagram.ts";
 import { labelOf, labelsOf, titleOf as titleIn } from "../../objects/labels.ts";
-import type { DiagramNode } from "../../objects/nodes/node.ts";
-import { nodesIn } from "../../objects/places.ts";
 import type { GroupTitle } from "../../objects/texts/label.ts";
 import { BOX } from "../../shapes/index.ts";
 import { GROUP } from "../base/sizes.ts";
 import { ceilTo, GRID } from "../base/snap.ts";
 import type { AlignmentProblem } from "../grid/align.ts";
+import type { BarEnd, Occupant, Rows } from "../grid/cells.ts";
 import type { Grid, GroupProblem } from "../grid/index.ts";
 import { type Across, columnXs, type TitleRoom } from "./column-room.ts";
 import { spacesOf } from "./column-spaces.ts";
@@ -23,11 +22,12 @@ import { type GroupTree, groupTree } from "./group-tree.ts";
 import { columnBlocks, keptClose, laneBlocks, laneSides } from "./lane-blocks.ts";
 import { seatSideLabels } from "./side-labels.ts";
 import type { SideSlot } from "./sideways.ts";
-import { boxOf, layerHeights, shapesOf } from "./size.ts";
+import { cellBox, layerHeights, shapesOf } from "./size.ts";
 
 export interface PNode {
   id: string;
-  node: DiagramNode;
+  /** What it is: a node or a text that takes a cell, or an edge's end at a bar. */
+  is: Occupant | BarEnd;
   /** Index of the node's layer, top to bottom. */
   layer: number;
   /** Index within the layer. */
@@ -125,13 +125,13 @@ interface Placed {
   layers: PLayer[];
 }
 
-/** Every node of the diagram in its layer, as `make` gives it with its layer and order, and each layer's height. */
-function placeNodes(d: Diagram, make: (node: DiagramNode) => PNode): Placed {
+/** What takes each cell of the diagram in its layer, as `make` gives it with its layer and order, and each layer's height. */
+function placeNodes(d: Diagram, rows: Rows, make: (o: Occupant) => PNode): Placed {
   const nodes = new Map<string, PNode>();
   const labels = labelsOf(d);
   const layers: PLayer[] = d.layers.map((layer, index) => {
     const placed: PNode[] = [];
-    for (const node of nodesIn(d, layer)) {
+    for (const node of rows[index] ?? []) {
       if (nodes.has(node.id)) continue;
       const pn = make(node);
       pn.layer = index;
@@ -282,7 +282,7 @@ function centreOf(nodes: Map<string, PNode>, groups: PGroup[], lanes: PLane[]): 
 function acrossOf(d: Diagram, text: PlaceText, grid: Grid, placed: Placed): Across {
   const { nodes, layers } = placed;
   const tree = groupTree(d, grid.groupProblems, layers);
-  const lanes = laneBlocks(d, nodes);
+  const lanes = laneBlocks(d, grid, nodes);
   return {
     d,
     text,
@@ -297,26 +297,31 @@ function acrossOf(d: Diagram, text: PlaceText, grid: Grid, placed: Placed): Acro
   };
 }
 
-/** Places every node, group and column lane across, centred on one line, using the solved column `grid`. */
-export function placeAcross(d: Diagram, grid: Grid, text: PlaceText = NO_TEXT): Placement {
-  const heights = layerHeights(d);
+/** Places what takes each cell of `rows`, every group and column lane across, centred on one line, using the solved column `grid`. */
+export function placeAcross(
+  d: Diagram,
+  rows: Rows,
+  grid: Grid,
+  text: PlaceText = NO_TEXT,
+): Placement {
+  const heights = layerHeights(d, rows);
   const shape = shapesOf(d);
-  // compute() has sized every node (size.ts).
-  const sized = (node: DiagramNode): PNode => {
-    const box = boxOf(node, shape(node));
-    const h = heights.get(node.id) ?? box.h;
+  // compute() has sized every node (size.ts) and every text of a cell (measure.ts).
+  const sized = (o: Occupant): PNode => {
+    const box = cellBox(o, shape);
+    const h = heights.get(o.id) ?? box.h;
     return {
-      id: node.id,
-      node,
+      id: o.id,
+      is: o,
       layer: 0,
       order: 0,
-      col: grid.col.get(node.id) ?? 0,
+      col: grid.col.get(o.id) ?? 0,
       x: 0,
       w: box.w,
       h,
     };
   };
-  const all = placeNodes(d, sized);
+  const all = placeNodes(d, rows, sized);
   const across = acrossOf(d, text, grid, all);
   const xs = columnXs(across);
   for (const n of all.nodes.values()) n.x = (xs[n.col] ?? 0) - n.w / 2;
@@ -327,7 +332,7 @@ export function placeAcross(d: Diagram, grid: Grid, text: PlaceText = NO_TEXT): 
 function framed(d: Diagram, text: PlaceText, grid: Grid, all: Placed, across: Across): Placement {
   const { nodes, layers } = all;
   const tree = groupTree(d, grid.groupProblems, layers);
-  const lanes = laneBlocks(d, nodes);
+  const lanes = laneBlocks(d, grid, nodes);
   const groups = frameGroups({ ...across, d, tree, nodes, layers });
   const sides = laneSides(d, lanes, reachOfMembers(groups), keptClose(lanes, text));
   shift(nodes, groups, sides, centreOf(nodes, groups, sides));

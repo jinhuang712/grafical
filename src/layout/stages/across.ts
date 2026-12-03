@@ -9,6 +9,7 @@ import {
   regionMargins,
   widest as widestMargin,
 } from "../base/space.ts";
+import { columnOf, nodeOf } from "../grid/cells.ts";
 import { type PGroup, type PNode, reach } from "../place/across.ts";
 import type { forbidden } from "./bars.ts";
 
@@ -222,7 +223,7 @@ function marginReach(c: Barred, region: (id: string | undefined) => Margin): Rea
   const r: Reach = { left: Number.POSITIVE_INFINITY, right: Number.NEGATIVE_INFINITY };
   const outerFrame = outerFrames(c.groups);
   for (const n of c.nodes.values()) {
-    if (!outerFrame.has(n.id)) keep(r, n.x, n.x + n.w, marginOf(d, n.node));
+    if (!outerFrame.has(n.id)) keep(r, n.x, n.x + n.w, marginOf(d, nodeOf(n.is)));
   }
   for (const g of c.groups) {
     if (g.parent !== undefined) continue;
@@ -238,7 +239,7 @@ function marginReach(c: Barred, region: (id: string | undefined) => Margin): Rea
     );
   }
   for (const col of d.columns ?? []) {
-    const strip = [...c.nodes.values()].filter((n) => n.node.column === col.id);
+    const strip = [...c.nodes.values()].filter((n) => columnOf(n.is) === col.id);
     if (strip.length === 0) continue;
     keep(
       r,

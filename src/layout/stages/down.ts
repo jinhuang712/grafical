@@ -2,6 +2,7 @@ import { shapeOf } from "../../theme/paint.ts";
 import { BAND, FRAME, GROUP, HEADING, LANE, TEXT, WALL } from "../base/sizes.ts";
 import { ceil4 } from "../base/snap.ts";
 import { NO_MARGIN, widest as widestMargin } from "../base/space.ts";
+import { columnOf } from "../grid/cells.ts";
 import { seatText, type TextBox } from "../labels/text.ts";
 import { outsideOf, type PGroup } from "../place/across.ts";
 import { gutterHeight } from "../route/gutter-height.ts";
@@ -104,12 +105,12 @@ function headRoom(c: Framed, rooms: Rooms, i: number, tracks: number): number {
   return Math.max(0, full + (crowded ? GROUP.clear : 0) - tracks);
 }
 
-/** The room the gutters beside a layer keep from its shapes, such as a store's cylinders. */
+/** The room the gutters beside a layer keep from its nodes' shapes, such as a store's cylinders: a text has none. */
 const shapeRoom = (c: Framed, i: number) =>
   Math.max(
     0,
-    ...(c.layers[i]?.nodes ?? []).map(
-      (n) => shapeOf(c.theme.paint, c.d.types, n.node.type).roomBeside,
+    ...(c.layers[i]?.nodes ?? []).flatMap((n) =>
+      n.is.kind === "node" ? [shapeOf(c.theme.paint, c.d.types, n.is.node.type).roomBeside] : [],
     ),
   );
 
@@ -213,7 +214,7 @@ function topTexts(c: Framed, sceneTexts: SceneText[], from: number): number {
 function headings(c: Framed) {
   const spans = new Map<string, { x0: number; x1: number }>();
   for (const n of c.layers.flatMap((l) => l.nodes)) {
-    const col = n.node.column;
+    const col = columnOf(n.is);
     if (col === undefined) continue;
     const s = spans.get(col);
     if (s === undefined) spans.set(col, { x0: n.x, x1: n.x + n.w });

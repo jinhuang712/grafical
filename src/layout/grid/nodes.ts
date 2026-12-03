@@ -1,5 +1,5 @@
 import type { Diagram } from "../../objects/diagram.ts";
-import { nodesIn } from "../../objects/places.ts";
+import { groupOf, nodeOf, type Occupant, type Rows } from "./cells.ts";
 
 /** The nodes left and right of a wall that runs beside layers. */
 export interface WallSides {
@@ -29,6 +29,8 @@ export const groupsAround = (chains: Map<string, string[]>, g: string | undefine
  */
 export interface GridNodes {
   ids: string[];
+  /** What each one is: a node or a text of a cell. */
+  kind: Occupant["kind"][];
   /** The layer of each node. */
   row: number[];
   /** The place of each node in its layer. */
@@ -44,18 +46,19 @@ export interface GridNodes {
   links: number[][];
 }
 
-/** Reads the nodes of a diagram, their groups, alignments and edges. */
-export function readNodes(d: Diagram, model: ModelFacts): GridNodes {
-  const nodes = layerNodes(d);
-  readNodeFacts(d, model, nodes);
+/** Reads what takes each cell, the groups and alignments of the nodes, and the diagram's edges. */
+export function readNodes(d: Diagram, rows: Rows, model: ModelFacts): GridNodes {
+  const nodes = layerNodes(rows);
+  readNodeFacts(rows, model, nodes);
   nodes.links = edgeLinks(d, nodes);
   return nodes;
 }
 
-/** Numbers the nodes in row-major order. A repeated id keeps its first place. */
-function layerNodes(d: Diagram): GridNodes {
+/** Numbers the cells' occupants in row-major order. A repeated id keeps its first place. */
+function layerNodes(rows: Rows): GridNodes {
   const nodes: GridNodes = {
     ids: [],
+    kind: [],
     row: [],
     ord: [],
     index: new Map(),
@@ -64,13 +67,14 @@ function layerNodes(d: Diagram): GridNodes {
     alignOf: [],
     links: [],
   };
-  d.layers.forEach((l, r) => {
+  rows.forEach((row, r) => {
     const list: number[] = [];
-    for (const n of nodesIn(d, l)) {
+    for (const n of row) {
       if (nodes.index.has(n.id)) continue;
       const i = nodes.ids.length;
       nodes.index.set(n.id, i);
       nodes.ids.push(n.id);
+      nodes.kind.push(n.kind);
       nodes.row.push(r);
       nodes.ord.push(list.length);
       list.push(i);
@@ -81,14 +85,14 @@ function layerNodes(d: Diagram): GridNodes {
   return nodes;
 }
 
-/** Reads each node's groups and alignment, from the first of its places that states any. */
-function readNodeFacts(d: Diagram, model: ModelFacts, nodes: GridNodes): void {
+/** Reads each node's groups and alignment, from the first of its places that states any. A text states neither. */
+function readNodeFacts(rows: Rows, model: ModelFacts, nodes: GridNodes): void {
   const { index, chainOf, alignOf } = nodes;
-  for (const n of d.layers.flatMap((l) => nodesIn(d, l))) {
+  for (const n of rows.flat()) {
     const i = index.get(n.id);
     if (i === undefined || (chainOf[i] ?? []).length > 0 || alignOf[i] !== undefined) continue;
-    chainOf[i] = groupsAround(model.chains, n.group);
-    alignOf[i] = n.align;
+    chainOf[i] = groupsAround(model.chains, groupOf(n));
+    alignOf[i] = nodeOf(n)?.align;
   }
 }
 

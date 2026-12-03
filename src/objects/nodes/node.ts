@@ -27,8 +27,6 @@ export interface DiagramNode extends Held<typeof NODE_FIELDS> {
   sublabel?: string;
   /** The id of the group (system) this node belongs to (specs/decisions, "Layers unseen, groups as systems"). */
   group?: string;
-  /** Layout only, never in a file: a text of a cell, laid out as a node of this box (specs/decisions, "A text is the picture's own words, and a note is words about one object"). */
-  box?: { w: number; h: number };
 }
 
 /** The type a node takes when it states none. */

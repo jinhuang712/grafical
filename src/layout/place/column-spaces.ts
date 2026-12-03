@@ -11,6 +11,7 @@ import {
   spacingOf,
   widest,
 } from "../base/space.ts";
+import { columnOf, laneOf, nodeOf } from "../grid/cells.ts";
 import type { PLayer, PNode } from "./across.ts";
 
 /** The room placement keeps between neighbours across: the column gap, and the margins of nodes and regions. */
@@ -38,7 +39,7 @@ function columnMargins(
   const colMargin = new Map<number, Margin>();
   const widen = (col: number, m: Margin) =>
     colMargin.set(col, widest(colMargin.get(col) ?? NO_MARGIN, m));
-  for (const n of nodes.values()) widen(n.col, marginOf(d, n.node));
+  for (const n of nodes.values()) widen(n.col, marginOf(d, nodeOf(n.is)));
   const sideOf = layerSides(d);
   for (const l of layers) {
     const m = sideOf(l.id);
@@ -67,12 +68,10 @@ export function spacesOf(
   const region = regionMargins(d);
   const apart = (a: PNode, b: PNode): number => {
     let room = 0;
-    if (a.node.column !== b.node.column) {
-      room += region(a.node.column).right + region(b.node.column).left;
-    }
-    if (byLane && a.node.lane !== b.node.lane) {
-      room += region(a.node.lane).right + region(b.node.lane).left;
-    }
+    const [ca, cb] = [columnOf(a.is), columnOf(b.is)];
+    if (ca !== cb) room += region(ca).right + region(cb).left;
+    const [la, lb] = [laneOf(a.is), laneOf(b.is)];
+    if (byLane && la !== lb) room += region(la).right + region(lb).left;
     return room;
   };
   const between = (a: PNode, b: PNode) =>

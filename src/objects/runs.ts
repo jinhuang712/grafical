@@ -21,10 +21,19 @@ export function laneRun(d: Diagram): LaneRun | undefined {
  * for any other node outside every lane.
  */
 export function laneRanks(d: Diagram): Map<string, number> {
+  return laneRanksOf(
+    (d.lanes ?? []).map((x) => x.id),
+    d.layers.map((l) => nodesIn(d, l)),
+  );
+}
+
+/** Each member's place across, as `laneRanks` gives it, for the members of each layer in order and the lanes' ids. */
+export function laneRanksOf(
+  lanes: readonly string[],
+  rows: readonly (readonly { id: string; lane?: string | undefined }[])[],
+): Map<string, number> {
   const ranks = new Map<string, number>();
-  const lanes = (d.lanes ?? []).map((x) => x.id);
-  for (const l of d.layers) {
-    const nodes = nodesIn(d, l);
+  for (const nodes of rows) {
     const first = nodes.findIndex((n) => n.lane !== undefined && lanes.includes(n.lane));
     nodes.forEach((n, k) => {
       const at = n.lane === undefined ? -1 : lanes.indexOf(n.lane);

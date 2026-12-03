@@ -5,8 +5,8 @@
 import type { Diagram } from "../../objects/diagram.ts";
 import { orderByColumns, orderByLanes } from "../../objects/order.ts";
 import { withFollowedWeights } from "../../theme/look.ts";
+import { cellsOf, type Rows } from "../grid/cells.ts";
 import { buildGrid, type Grid } from "../grid/index.ts";
-import { withCellTexts } from "../grid/texts.ts";
 import { type EndPlan, planEnds } from "../route/ends.ts";
 
 /** Width and height a cell text takes while only its cell counts, before text measurement. */
@@ -20,13 +20,13 @@ export interface Landed {
   facts: Diagram;
   /** Followed weights resolved, and layers ordered by lanes and columns. */
   placed: Diagram;
-  /** `placed` with each text in a cell placed in its layer's order as an unsized node. */
-  celled: Diagram;
+  /** What takes each cell of `placed`: its nodes, and each text in a cell, unsized, in its layer's order. */
+  rows: Rows;
   /** Container stand-ins, drawn bands and bars. */
   ends: EndPlan;
-  /** `celled` with each container end replaced by its stand-in node. */
+  /** `placed` with each container end replaced by its stand-in node. */
   routed: Diagram;
-  /** The column grid solved for the nodes of `routed`, with alignment and group problems. */
+  /** The column grid solved for the cells of `rows` and the edges of `routed`, with alignment and group problems. */
   grid: Grid;
 }
 
@@ -35,9 +35,9 @@ export function land(facts: Diagram): Landed {
   const placed = withFollowedWeights(structuredClone(facts));
   orderByLanes(placed);
   orderByColumns(placed);
-  const celled = withCellTexts(placed, () => UNSIZED);
-  const ends = planEnds(celled);
-  const routed: Diagram = { ...celled, edges: ends.edges };
-  const grid = buildGrid(routed);
-  return { facts, placed, celled, ends, routed, grid };
+  const rows = cellsOf(placed, () => UNSIZED);
+  const ends = planEnds(placed);
+  const routed: Diagram = { ...placed, edges: ends.edges };
+  const grid = buildGrid(routed, rows);
+  return { facts, placed, rows, ends, routed, grid };
 }

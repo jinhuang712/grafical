@@ -3,6 +3,7 @@
 
 import type { Diagram } from "../../objects/diagram.ts";
 import { groupChain } from "../../objects/regions/group.ts";
+import { groupOf } from "../grid/cells.ts";
 import type { GroupProblem } from "../grid/index.ts";
 import type { PLayer, PNode } from "./across.ts";
 
@@ -29,7 +30,7 @@ export function groupTree(d: Diagram, problems: GroupProblem[], layers: PLayer[]
   const broken = new Set(problems.map((p) => p.group));
   const ids = (d.groups ?? []).map((g) => g.id).filter((g) => !broken.has(g));
   const chainOf = (n: PNode): string[] =>
-    groupChain(d.groups, n.node.group).filter((g) => ids.includes(g));
+    groupChain(d.groups, groupOf(n.is)).filter((g) => ids.includes(g));
   const membersOf = new Map<string, PNode[]>();
   for (const l of layers) {
     for (const n of l.nodes) {

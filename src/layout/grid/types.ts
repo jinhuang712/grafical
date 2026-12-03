@@ -23,4 +23,6 @@ export interface Grid {
   groupProblems: GroupProblem[];
   /** Nodes outside every group that two or more groups use: they sit between those groups. */
   shared: Set<string>;
+  /** Each cell's lane rank when lanes run as columns, a text's by the lane it joins; empty otherwise. */
+  laneRanks: Map<string, number>;
 }
