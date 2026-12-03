@@ -4,6 +4,7 @@ import type { Diagram } from "../../objects/diagram.ts";
 import {
   DEFAULT_EDGE_KIND,
   EDGE_ATTRIBUTES,
+  EDGE_ENDS,
   type Edge,
   STEP_NUMBER_MAX,
 } from "../../objects/edges/edge.ts";
@@ -22,8 +23,7 @@ export const edge: Noun = {
       about: "make edges, or change them",
       args: [IDS("the edges, comma-separated, such as api-db")],
       flags: [
-        ["--from <end>", "where it starts: a node, a group, a layer or a lane"],
-        ["--to <end>", "where it ends"],
+        ...EDGE_ENDS.help,
         ["--label <text>", "the words on it; - clears them"],
         ["--type <type>", "a built-in type or one of your own; - call"],
         ...EDGE_ATTRIBUTES.help,

@@ -25,16 +25,6 @@ export function endKind(d: Diagram, id: string): EndKind | undefined {
   return undefined;
 }
 
-/** Every id an edge may end at, for suggestions. */
-export function endIds(d: Diagram): string[] {
-  return [
-    ...everyNode(d).map((n) => n.id),
-    ...(d.groups ?? []).map((g) => g.id),
-    ...d.layers.map((l) => l.id),
-    ...(d.lanes ?? []).map((x) => x.id),
-  ];
-}
-
 /** The node ids an end holds: itself for a node, its nodes through every level for a group, its nodes for a layer or lane. */
 export function endNodes(d: Diagram, id: string): string[] {
   const kind = endKind(d, id);

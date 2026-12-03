@@ -95,16 +95,29 @@ export const attribute = <
 /** The name of the words of a flag that names objects of the sorts `to`: the one sort, or any id. */
 const idWords = (to: readonly Target[]) => (to.length === 1 ? (to[0] as Target) : "id");
 
-/** A reference to one object of the sorts `to`, which `-` takes back; a member of what it names where `member` says so. */
-export const reference = (r: { to: readonly Target[]; about: string; member?: true }) =>
-  attribute({
-    value: nodeId,
-    words: words(nodeId, { reset: true }),
-    write: ref,
-    help: { words: idWords(r.to), about: r.about },
-    to: r.to,
-    ...(r.member === undefined ? {} : { member: r.member }),
-  });
+/**
+ * A reference to one object of the sorts `to`, which `-` takes back unless the object cannot be without it; a member
+ * of what it names where `member` says so. Its words in the help are the sort it names, or `noun`.
+ */
+export function reference<const R extends boolean = false>(r: {
+  to: readonly Target[];
+  about: string;
+  member?: true;
+  required?: R;
+  noun?: string;
+}) {
+  return {
+    ...attribute({
+      value: nodeId,
+      words: words(nodeId, { reset: r.required !== true }),
+      write: ref,
+      help: { words: r.noun ?? idWords(r.to), about: r.about },
+      to: r.to,
+      ...(r.member === undefined ? {} : { member: r.member }),
+    }),
+    required: (r.required ?? false) as R,
+  };
+}
 
 /**
  * A list of references to objects of the sorts `to`, each once, in the order given. A list that may name an edge

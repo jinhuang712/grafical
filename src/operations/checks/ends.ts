@@ -15,10 +15,10 @@
 import type { Facts, OpError } from "../../core/errors.ts";
 import { barLayers, isBar } from "../../objects/bars.ts";
 import type { Diagram } from "../../objects/diagram.ts";
-import type { Edge } from "../../objects/edges/edge.ts";
-import { closest } from "../../objects/file/suggest.ts";
+import { EDGE_ENDS, type Edge } from "../../objects/edges/edge.ts";
+import type { Among } from "../../objects/file/held.ts";
 import { meeting } from "../../objects/meeting.ts";
-import { type EndKind, endIds, endKind, endLayers, endNodes } from "../../objects/members.ts";
+import { among, type EndKind, endKind, endLayers, endNodes } from "../../objects/members.ts";
 import { nodesIn } from "../../objects/places.ts";
 import { laneRun } from "../../objects/runs.ts";
 
@@ -62,10 +62,10 @@ function between(d: Diagram, a: string, b: string): Facts {
 
 /** The rules for each edge's two ends. `index` goes on every error. */
 export function checkEnds(d: Diagram, index: number): OpError[] {
-  const ids = endIds(d);
+  const names = among(d);
   const bars = barLayers(d);
   return d.edges.flatMap((e) => {
-    const missing = missingEnds(d, ids, e, index);
+    const missing = missingEnds(d, names, e, index);
     if (missing.length > 0) return missing;
     const wrong = wrongEnds(d, bars, e);
     return wrong === undefined
@@ -75,19 +75,13 @@ export function checkEnds(d: Diagram, index: number): OpError[] {
 }
 
 /** The errors for an edge's ends that are unknown, or are a group or lane that holds no node. */
-function missingEnds(d: Diagram, ids: string[], e: Edge, index: number): OpError[] {
+function missingEnds(d: Diagram, names: Among, e: Edge, index: number): OpError[] {
   const errors: OpError[] = [];
   for (const end of ["from", "to"] as const) {
     const id = e[end];
     const kind = endKind(d, id);
     if (kind === undefined) {
-      errors.push({
-        code: "unknown-node",
-        index,
-        field: `edge ${e.id}.${end}`,
-        found: id,
-        facts: { near: closest(id, ids) },
-      });
+      errors.push(...EDGE_ENDS.unknown({ [end]: id }, names, index, (f) => `edge ${e.id}.${f}`));
     } else if (kind !== "node" && endLayers(d, id) === undefined) {
       errors.push({
         code: "empty-container",
