@@ -4,7 +4,7 @@
 
 import { z } from "zod";
 import { SIZE_STEPS } from "../../shapes/sizes.ts";
-import { attribute, type Held, table } from "./attribute.ts";
+import { attribute, type Held, type Target, table } from "./attribute.ts";
 import { nodeId } from "./fields.ts";
 import { STYLE, type Words } from "./words.ts";
 import { ref } from "./write.ts";
@@ -114,11 +114,12 @@ export const OWN_LOOK = own("fill", "border", "borderWidth", "color");
 export const OWN_MARGINS = own("marginTop", "marginRight", "marginBottom", "marginLeft");
 
 /** The object of its own sort `sort` whose look an object follows (specs/decisions, "`like` follows an object's look and nothing else"). */
-export const likeOf = (sort: string) =>
+export const likeOf = (sort: Target) =>
   attribute({
     value: nodeId,
     write: ref,
     help: { words: sort, about: `follow another ${sort}'s look; - lets go` },
+    to: [sort],
     step: "likes",
   });
 

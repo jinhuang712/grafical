@@ -33,7 +33,12 @@ function memberErrors(d: Diagram, index: number): OpError[] {
 function nestingErrors(d: Diagram, g: Group, index: number): OpError[] {
   if (g.in === undefined) return [];
   const field = `group ${g.id}.in`;
-  const unknown = GROUP_ATTRIBUTES.unknown(g, among(d), index, (f) => `group ${g.id}.${f}`);
+  const unknown = GROUP_ATTRIBUTES.unknown(
+    { in: g.in },
+    among(d),
+    index,
+    (f) => `group ${g.id}.${f}`,
+  );
   if (unknown.length > 0) return unknown;
   const chain = groupChain(d.groups, g.id);
   const parent = (d.groups ?? []).find((x) => x.id === chain[chain.length - 1])?.in;

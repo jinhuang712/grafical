@@ -3,9 +3,13 @@
 // what caused each change the command did not name.
 
 import type { Diagram } from "../objects/diagram.ts";
+import { EDGE_ATTRIBUTES, EDGE_ENDS } from "../objects/edges/edge.ts";
 import { entryId, LEGEND_SORTS, wordsOf } from "../objects/legend/legend.ts";
+import { NODE_ATTRIBUTES } from "../objects/nodes/node.ts";
 import { membersIn, nodesIn } from "../objects/places.ts";
 import { GROUP_ATTRIBUTES } from "../objects/regions/group.ts";
+import { LANE_ATTRIBUTES } from "../objects/regions/lane.ts";
+import { LAYER_ATTRIBUTES } from "../objects/regions/layer.ts";
 import { WALL_ATTRIBUTES } from "../objects/regions/wall.ts";
 import { diffDiagrams } from "../operations/diff/index.ts";
 import type { Op } from "../operations/ops.ts";
@@ -150,10 +154,14 @@ function textPlaces(
   }
 }
 
-/** The flags that name other objects, of each sort whose table declares them. */
+/** The flags that name other objects, of each sort whose tables declare them, in the order of its block. */
 const REFERENCES: Partial<Record<Sort, readonly string[]>> = {
+  layer: LAYER_ATTRIBUTES.references,
   group: GROUP_ATTRIBUTES.references,
+  lane: LANE_ATTRIBUTES.references,
   wall: WALL_ATTRIBUTES.references,
+  node: NODE_ATTRIBUTES.references,
+  edge: [...EDGE_ENDS.references, ...EDGE_ATTRIBUTES.references],
 };
 
 /** The ids a change of an object may come from: what it ends at, sits in or is on. */
@@ -166,9 +174,6 @@ function relatedOf(sort: Sort, id: string, flags: Map<string, string> | undefine
     const list = Array.isArray(parsed) ? parsed : [parsed];
     for (const x of list) if (typeof x === "string") out.push(...x.split(/[,:]/));
   };
-  if (sort === "edge") ["from", "to"].forEach(take);
-  if (sort === "node") ["group", "lane", "column", "align", "like"].forEach(take);
-  if (sort === "layer") take("lane");
   REFERENCES[sort]?.forEach(take);
   if (sort === "mark") out.push(id.split(":")[0] as string);
   // A legend entry is about what it names: the type, style, width or mark after its kind.
