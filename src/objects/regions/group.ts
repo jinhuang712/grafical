@@ -3,12 +3,12 @@
 // and its rules over the whole diagram in operations/checks/groups.ts.
 
 import { z } from "zod";
-import { attribute, type Held, table } from "../file/attribute.ts";
+import { type Held, reference, table } from "../file/attribute.ts";
 import { idSuffix, nodeId, text } from "../file/fields.ts";
 import { type Read, take } from "../file/read.ts";
 import { likeOf, ownTable, STYLE_MARKS } from "../file/style-attributes.ts";
 import { ID, many, one, PLACE, resettable, TEXT, words } from "../file/words.ts";
-import { block, opt, ref } from "../file/write.ts";
+import { block, opt } from "../file/write.ts";
 
 /**
  * A built-in type of group (specs/decisions, "A type sets a shape and a dash, and one object cannot change them"): a type
@@ -22,14 +22,15 @@ export const DEFAULT_GROUP_KIND: GroupKind = "group";
 /** The group's attributes after its type, in the order of its block (specs/decisions, "An attribute is declared once, and its order is its block's"). */
 const GROUP_FIELDS = {
   /** The group this one sits inside, drawn as a box within its box (specs/decisions, "Every layered diagram type"). */
-  in: attribute({ value: nodeId, write: ref }),
+  in: reference({ to: ["group"], about: "the group it sits inside; - none" }),
   ...ownTable("group"),
   like: likeOf("group"),
   /** The styles it marks. */
   style: STYLE_MARKS,
 };
 
-const GROUP_ATTRIBUTES = table(GROUP_FIELDS);
+/** The group's attributes with all that comes from them. */
+export const GROUP_ATTRIBUTES = table(GROUP_FIELDS);
 
 /** A system drawn as one box around its member nodes, which may sit in several layers (specs/decisions, "Layers unseen, groups as systems"). */
 export interface Group extends Held<typeof GROUP_FIELDS> {

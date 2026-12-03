@@ -3,12 +3,13 @@ import { builtInType } from "../../objects/classes/type.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import { RESET } from "../../objects/file/words.ts";
 import { setLabel } from "../../objects/labels.ts";
-import { inGroup } from "../../objects/members.ts";
+import { among, inGroup } from "../../objects/members.ts";
 import type { DiagramNode } from "../../objects/nodes/node.ts";
 import { everyNode, findNode, nodesIn, orderNodes } from "../../objects/places.ts";
-import type { Group } from "../../objects/regions/group.ts";
 import {
   DEFAULT_GROUP_KIND,
+  GROUP_ATTRIBUTES,
+  type Group,
   groupChain,
   groupHeight,
   innerGroups,
@@ -100,16 +101,13 @@ interface NewGroup {
 function addGroup(s: State, n: NewGroup, i: number): OpError[] {
   const d = s.d;
   const { id, parent } = n;
-  const errors: OpError[] = [];
+  const given = parent === undefined ? {} : { in: parent };
   const dup = dupError(d, id, i);
-  if (dup) errors.push(dup);
-  if (parent !== undefined && !isGroup(d, parent)) errors.push(unknownGroup(d, parent, i, "in"));
+  const errors = [...(dup ? [dup] : []), ...GROUP_ATTRIBUTES.unknown(given, among(d), i)];
   if (errors.length > 0) return errors;
   const deep = parent === undefined ? undefined : nestError(d, id, parent, i, "in");
   if (deep) return [deep];
-  const group: Group = { id };
-  if (parent !== undefined) group.in = parent;
-  d.groups = [...(d.groups ?? []), group];
+  d.groups = [...(d.groups ?? []), { id, ...GROUP_ATTRIBUTES.made(given) }];
   setLabel(d, id, { text: n.label, sublabel: n.sublabel });
   touch(s, id);
   return [];

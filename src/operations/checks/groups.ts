@@ -4,8 +4,14 @@
 import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import { closest } from "../../objects/file/suggest.ts";
+import { among } from "../../objects/members.ts";
 import { everyNode } from "../../objects/places.ts";
-import { type Group, groupChain, MAX_GROUP_DEPTH } from "../../objects/regions/group.ts";
+import {
+  GROUP_ATTRIBUTES,
+  type Group,
+  groupChain,
+  MAX_GROUP_DEPTH,
+} from "../../objects/regions/group.ts";
 
 /**
  * Group rules: members and inner groups name an existing group, and groups sit
@@ -14,10 +20,7 @@ import { type Group, groupChain, MAX_GROUP_DEPTH } from "../../objects/regions/g
 export function checkGroups(d: Diagram, index: number): OpError[] {
   const groups = d.groups ?? [];
   const ids = groups.map((g) => g.id);
-  return [
-    ...memberErrors(d, ids, index),
-    ...groups.flatMap((g) => nestingErrors(d, g, `group ${g.id}.in`, ids, index)),
-  ];
+  return [...memberErrors(d, ids, index), ...groups.flatMap((g) => nestingErrors(d, g, index))];
 }
 
 /** The unknown-group errors of the nodes whose group does not exist. */
@@ -38,19 +41,11 @@ function memberErrors(d: Diagram, ids: string[], index: number): OpError[] {
 }
 
 /** The error of a group's `in`, if any: a group that does not exist, a cycle, or groups too deep. */
-function nestingErrors(
-  d: Diagram,
-  g: Group,
-  field: string,
-  ids: string[],
-  index: number,
-): OpError[] {
+function nestingErrors(d: Diagram, g: Group, index: number): OpError[] {
   if (g.in === undefined) return [];
-  if (!ids.includes(g.in)) {
-    return [
-      { code: "unknown-group", index, field, found: g.in, facts: { near: closest(g.in, ids) } },
-    ];
-  }
+  const field = `group ${g.id}.in`;
+  const unknown = GROUP_ATTRIBUTES.unknown(g, among(d), index, (f) => `group ${g.id}.${f}`);
+  if (unknown.length > 0) return unknown;
   const chain = groupChain(d.groups, g.id);
   const parent = (d.groups ?? []).find((x) => x.id === chain[chain.length - 1])?.in;
   if (parent !== undefined && chain.includes(parent)) {

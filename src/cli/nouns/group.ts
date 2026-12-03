@@ -3,9 +3,9 @@
 import type { Diagram } from "../../objects/diagram.ts";
 import { labelOf, titleOf } from "../../objects/labels.ts";
 import { everyNode } from "../../objects/places.ts";
-import { MAX_GROUP_DEPTH } from "../../objects/regions/group.ts";
+import { GROUP_ATTRIBUTES, MAX_GROUP_DEPTH } from "../../objects/regions/group.ts";
 import type { Label } from "../../objects/texts/label.ts";
-import { IDS, like, type Noun, owned, place, STYLE, styled } from "./shared.ts";
+import { IDS, type Noun, owned, place, styled } from "./shared.ts";
 
 export const group: Noun = {
   name: "group",
@@ -21,9 +21,9 @@ export const group: Noun = {
         ["--label <text>", "the name, short, as a reader would say it"],
         ["--sublabel <text>", "a second, quieter part of the label; - clears it"],
         ["--type <type>", "group, boundary or one of your own; - its built-in type"],
-        ["--in <group>", "the group it sits inside; - none"],
-        STYLE,
-        like("group"),
+        GROUP_ATTRIBUTES.help.in,
+        GROUP_ATTRIBUTES.help.style,
+        GROUP_ATTRIBUTES.help.like,
       ],
     },
     {

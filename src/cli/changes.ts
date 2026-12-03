@@ -5,6 +5,7 @@
 import type { Diagram } from "../objects/diagram.ts";
 import { entryId, LEGEND_SORTS, wordsOf } from "../objects/legend/legend.ts";
 import { membersIn, nodesIn } from "../objects/places.ts";
+import { GROUP_ATTRIBUTES } from "../objects/regions/group.ts";
 import { WALL_ATTRIBUTES } from "../objects/regions/wall.ts";
 import { diffDiagrams } from "../operations/diff/index.ts";
 import type { Op } from "../operations/ops.ts";
@@ -149,6 +150,12 @@ function textPlaces(
   }
 }
 
+/** The flags that name other objects, of each sort whose table declares them. */
+const REFERENCES: Partial<Record<Sort, readonly string[]>> = {
+  group: GROUP_ATTRIBUTES.references,
+  wall: WALL_ATTRIBUTES.references,
+};
+
 /** The ids a change of an object may come from: what it ends at, sits in or is on. */
 function relatedOf(sort: Sort, id: string, flags: Map<string, string> | undefined): string[] {
   const out: string[] = [];
@@ -161,9 +168,8 @@ function relatedOf(sort: Sort, id: string, flags: Map<string, string> | undefine
   };
   if (sort === "edge") ["from", "to"].forEach(take);
   if (sort === "node") ["group", "lane", "column", "align", "like"].forEach(take);
-  if (sort === "group") take("in");
   if (sort === "layer") take("lane");
-  if (sort === "wall") WALL_ATTRIBUTES.references.forEach(take);
+  REFERENCES[sort]?.forEach(take);
   if (sort === "mark") out.push(id.split(":")[0] as string);
   // A legend entry is about what it names: the type, style, width or mark after its kind.
   if (sort === "legend") out.push(id.slice(id.indexOf(":") + 1));
