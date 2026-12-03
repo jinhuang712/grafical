@@ -20,7 +20,7 @@ describe("read commands", () => {
         "<diagram>",
         '  diagram "Tiny"',
         '  layer clients "Clients": web "Web" actor',
-        '  layer services "Services": api "API" service [style emphasis] | worker "Worker" service',
+        '  layer services "Services": api "API" service style=emphasis | worker "Worker" service',
         '  layer storage "Storage": db "DB" store | mq "MQ" queue',
         "  edges:",
         "  web-api (web->api) call",

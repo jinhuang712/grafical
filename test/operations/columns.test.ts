@@ -47,7 +47,7 @@ describe('columns (specs/decisions, "Columns beside layers")', () => {
     expect(writeDiagram(readDiagram(text) as Diagram)).toBe(text);
     const shown = showDiagram(r.diagram);
     expect(shown).toContain("column requests: web, api, cache");
-    expect(shown).toContain('api "API" service size=m column=requests');
+    expect(shown).toContain('api "API" service column=requests size=m');
   });
 
   it("keep every layer in column order; a node in no column stays beside its left neighbour", () => {

@@ -44,14 +44,34 @@ export const DEFAULT_NODE_KIND: NodeKind = "service";
  */
 const NODE_FIELDS = {
   /** The lane this node lies in, when lanes run as columns (specs/decisions, "Lanes run one way"). */
-  lane: attribute({ value: nodeId, write: ref }),
+  lane: attribute({
+    value: nodeId,
+    write: ref,
+    help: { words: "lane", about: "the lane it lies in, when lanes run as columns; - none" },
+  }),
   /** The column this node follows (specs/decisions, "Columns beside layers"). */
-  column: attribute({ value: nodeId, write: ref }),
+  column: attribute({
+    value: nodeId,
+    write: ref,
+    help: { words: "column", about: "the column it follows; - none" },
+  }),
   /** The id of a node in another layer that this node sits directly above or below. */
-  align: attribute({ value: nodeId, write: ref }),
+  align: attribute({
+    value: nodeId,
+    write: ref,
+    help: { words: "node", about: "sit directly above or below this node; - lets go" },
+  }),
   // Its size, and its width and height as multiples of those it would otherwise have, over its styles. Absent: the
   // engine sizes the node to its text, unless the diagram's sizing is fixed (specs/decisions, "Nodes sized to their text").
-  ...SIZE_TABLE,
+  size: { ...SIZE_TABLE.size, help: { words: "size", about: "s, m or l; - sized to its text" } },
+  width: {
+    ...SIZE_TABLE.width,
+    help: { words: "n", about: "0.75, 1.25, 1.5 or 2 times the width it would have; - none" },
+  },
+  height: {
+    ...SIZE_TABLE.height,
+    help: { words: "n", about: "the same for its height; only this node grows" },
+  },
   ...OWN_LOOK,
   ...OWN_MARGINS,
   like: likeOf("node"),

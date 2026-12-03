@@ -13,12 +13,34 @@ import { block, quote, ref } from "../file/write.ts";
 /** The text's attributes after its id and its words, in the order of its block (specs/decisions, "An attribute is declared once, and its order is its block's"). */
 const TEXT_FIELDS = {
   /** The layer whose order lists it. */
-  layer: attribute({ value: nodeId, reset: false, write: ref }),
+  layer: attribute({
+    value: nodeId,
+    reset: false,
+    write: ref,
+    help: {
+      words: "layer",
+      about: "a cell of this layer, with --first, --last, --before or --after",
+    },
+  }),
   /** The side of the picture it sits at, and from 0 to 1 along it where its own point meets the side's. */
-  side: attribute({ value: z.enum(EDGE_SIDES), reset: false }),
-  at: attribute({ value: z.number().min(0).max(1), number: true, reset: false }),
+  side: attribute({
+    value: z.enum(EDGE_SIDES),
+    reset: false,
+    help: { words: "side", about: "top, bottom, left or right of the picture, with --at" },
+  }),
+  at: attribute({
+    value: z.number().min(0).max(1),
+    number: true,
+    reset: false,
+    help: { words: "at", about: "from 0 to 1 along the side" },
+  }),
   /** true: a line below the picture, in the order the texts were made. */
-  foot: attribute({ value: z.literal(true), words: ON_OFF, write: () => "true" }),
+  foot: attribute({
+    value: z.literal(true),
+    words: ON_OFF,
+    write: () => "true",
+    help: { words: "on|off", about: "a line below the picture, in the order the texts were made" },
+  }),
   ...OWN_LOOK,
 };
 

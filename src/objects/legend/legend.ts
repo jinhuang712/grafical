@@ -4,9 +4,10 @@
 
 import { z } from "zod";
 import type { OpError } from "../../core/errors.ts";
+import { attribute } from "../file/attribute.ts";
 import { nodeId, text } from "../file/fields.ts";
 import { bad, type Read } from "../file/read.ts";
-import { many, TEXT } from "../file/words.ts";
+import { many, resettable, TEXT } from "../file/words.ts";
 import { type Attr, block, quote, ref } from "../file/write.ts";
 
 /** One legend entry: what it names and the agent's words. */
@@ -40,6 +41,32 @@ export type LegendRun = (typeof LEGEND_RUNS)[number];
 /** Where a legend sits (specs/decisions, "A legend is a grid beside the title unless the agent states otherwise"). */
 export const LEGEND_PLACES = ["beside-title", "under-title", "under-picture"] as const;
 export type LegendPlace = (typeof LEGEND_PLACES)[number];
+
+/** How the legend runs, where it sits and whether it has a frame, which the diagram's block holds among its attributes. */
+export const LEGEND_SETTINGS = {
+  /** How the legend runs. Absent: a grid by kind (specs/decisions, "A legend is a grid beside the title unless the agent states otherwise"). */
+  legendRun: attribute({
+    value: z.enum(["across", "down"]),
+    words: resettable(z.enum(LEGEND_RUNS)),
+    help: { words: "run", about: "how the legend runs: grid, across or down; - grid" },
+  }),
+  /** Where the legend sits. Absent: beside the title (specs/decisions, "A legend is a grid beside the title unless the agent states otherwise"). */
+  legendPlace: attribute({
+    value: z.enum(["under-title", "under-picture"]),
+    words: resettable(z.enum(LEGEND_PLACES)),
+    help: {
+      words: "place",
+      about: "where the legend sits: beside-title, under-title or under-picture; - beside-title",
+    },
+  }),
+  /** The legend is drawn in a light frame. Absent: no frame. */
+  legendFrame: attribute({
+    value: z.literal(true),
+    words: resettable(z.enum(["on", "off"])),
+    write: () => "true",
+    help: { words: "on|off", about: "draw the legend in a light frame" },
+  }),
+};
 
 /** How the legend names an edge's weight: its level, or its width in pixels as text (specs/decisions, "The legend says only what the agent named"). */
 export function weightKey(w: string | number): string {

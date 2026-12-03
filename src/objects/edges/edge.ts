@@ -83,22 +83,54 @@ export const stepNumber = z
 /** The edge's attributes after its ends and its type, in the order of its block (specs/decisions, "An attribute is declared once, and its order is its block's"). */
 const EDGE_FIELDS = {
   /** The side it leaves by, where the agent states one. Absent: the router's. */
-  out: attribute({ value: z.enum(EDGE_SIDES) }),
+  out: attribute({
+    value: z.enum(EDGE_SIDES),
+    help: {
+      words: "side",
+      about: "top, bottom, left or right: the side it leaves by; - the engine's",
+    },
+  }),
   /** The side it enters by, where the agent states one. Absent: the router's. */
-  in: attribute({ value: z.enum(EDGE_SIDES) }),
+  in: attribute({
+    value: z.enum(EDGE_SIDES),
+    help: { words: "side", about: "the side it enters by; - the engine's" },
+  }),
   /** A weight level the stylesheet names, or a width in pixels (specs/decisions, "Edge weights"). Absent: thin. */
-  weight: attribute({ value: weightValue, number: true }),
+  weight: attribute({
+    value: weightValue,
+    number: true,
+    help: { words: "weight", about: "a level, such as thick, or a width from 0.5 to 8; - thin" },
+  }),
   /** true: an arrowhead at both ends. A link has none (specs/decisions, "Edges meet any side"). */
-  both: attribute({ value: z.literal(true), words: ON_OFF, write: () => "true" }),
+  both: attribute({
+    value: z.literal(true),
+    words: ON_OFF,
+    write: () => "true",
+    help: { words: "on|off", about: "arrowheads at both ends" },
+  }),
   /** true: the edge may pass the layers with no node between its ends (specs/decisions, "A layer with no node as one bar"). */
-  pass: attribute({ value: z.literal(true), words: ON_OFF, write: () => "true" }),
+  pass: attribute({
+    value: z.literal(true),
+    words: ON_OFF,
+    write: () => "true",
+    help: { words: "on|off", about: "may pass the bars between its ends" },
+  }),
   /** Its number in a process, drawn as a badge on the edge (specs/decisions, "Step badges ride the edge"). Absent: none. */
-  number: attribute({ value: stepNumber, number: true }),
+  number: attribute({
+    value: stepNumber,
+    number: true,
+    help: { words: "n", about: `a step number from 1 to ${STEP_NUMBER_MAX}; - none` },
+  }),
   /** The object it passes and on which side (specs/decisions, "An edge is steered by facts and never by coordinates"). */
   via: attribute({
     value: z.strictObject({ object: nodeId, side: z.enum(VIA_SIDES) }),
     words: resettable(text),
     write: (v) => `${ref(v.object)} ${v.side}`,
+    say: (v) => `${v.object}:${v.side}`,
+    help: {
+      words: "object:side",
+      about: "pass a node or a group on its left or right, as db:left; - the engine's",
+    },
     read: (raw) => {
       if (typeof raw !== "string") return undefined;
       const [object, side] = raw.split(" ");
@@ -106,13 +138,33 @@ const EDGE_FIELDS = {
     },
   }),
   /** true: an edge with no bend, or the write is refused. */
-  straight: attribute({ value: z.literal(true), words: ON_OFF, write: () => "true" }),
+  straight: attribute({
+    value: z.literal(true),
+    words: ON_OFF,
+    write: () => "true",
+    help: { words: "on|off", about: "no bend, or the write is refused" },
+  }),
   /** The edge whose trunk it runs along, which shares one of its ends. */
-  with: attribute({ value: nodeId, write: ref }),
+  with: attribute({
+    value: nodeId,
+    write: ref,
+    help: { words: "edge", about: "run along this edge's trunk; - its own way" },
+  }),
   /** Where between its neighbours its longest inner run sits. */
-  bendAt: attribute({ value: z.literal(EDGE_BENDS), number: true }),
+  bendAt: attribute({
+    value: z.literal(EDGE_BENDS),
+    number: true,
+    help: {
+      words: "at",
+      about: "0.25, 0.5 or 0.75: where its longest inner run sits; - the engine's",
+    },
+  }),
   /** How many times its default a detour reaches. */
-  stretch: attribute({ value: z.literal(EDGE_STRETCHES), number: true }),
+  stretch: attribute({
+    value: z.literal(EDGE_STRETCHES),
+    number: true,
+    help: { words: "n", about: "1.25, 1.5 or 2: how far a detour reaches; - the engine's" },
+  }),
   ...own("color"),
   like: likeOf("edge"),
   /** The styles it marks. */

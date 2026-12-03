@@ -6,7 +6,7 @@
 
 import { z } from "zod";
 import type { ErrorCode, OpError } from "../../core/errors.ts";
-import type { Given, Held, Help, Step, Table, Target } from "./attribute.ts";
+import type { Given, Held, Step, Table, Target } from "./attribute.ts";
 import { closest } from "./suggest.ts";
 import { listOf, RESET } from "./words.ts";
 import { kebab } from "./write.ts";
@@ -23,10 +23,12 @@ type Entry = Table[string];
 /** Whether an attribute holds a list, as its value says. */
 const isList = (a: Entry) => a.value instanceof z.ZodArray;
 
-/** A value as its flag's words say it: a list comma-separated, and none as nothing. */
+/** A value as its flag's words say it: a list comma-separated, a switch that is on as `on`, and none as nothing. */
 function said(a: Entry, v: unknown): string {
   if (v === undefined) return "";
-  return isList(a) ? (v as string[]).join(",") : String(v);
+  if (a.say !== undefined) return a.say(v);
+  if (isList(a)) return (v as string[]).join(",");
+  return v === true ? "on" : String(v);
 }
 
 /** The ids a reference names: those of its list, or its one id. */
@@ -67,24 +69,11 @@ function unknownIds(
 /** The ids, each once, in the order they first come. */
 const unique = (ids: readonly string[]) => [...new Set(ids)];
 
-/** A flag's line in the help: the flag with the name of its words, and what it sets. */
-export const helpLine = (field: string, h: Help): [string, string] => [
-  `--${kebab(field)} <${h.words}>`,
-  h.about,
-];
-
-/** The help line of each attribute of a table that has one, by its name in the model. */
-type Lines<T extends Table> = {
-  [K in keyof T as T[K] extends { help: Help } ? K : never]: [string, string];
-};
-
-/** The help line of each attribute of a table that has one, by its name in the model. */
-const help = <T extends Table>(t: T): Lines<T> =>
-  Object.fromEntries(
-    Object.entries(t).flatMap(([k, a]) =>
-      a.help === undefined ? [] : [[k, helpLine(fieldOf(k, a), a.help)]],
-    ),
-  ) as Lines<T>;
+/** The help line of each attribute of a table that has one, in the table's order: its flag with the name of its words, and what it sets. */
+const help = (t: Table): [string, string][] =>
+  Object.entries(t).flatMap(([k, a]) =>
+    a.help === undefined ? [] : [[`--${kebab(fieldOf(k, a))} <${a.help.words}>`, a.help.about]],
+  );
 
 /** What an object holds of a table's attributes as its line in `show` says it: ` flag=words` for each. */
 function show(t: Table, o: object): string {
@@ -271,7 +260,7 @@ function prune<O extends object>(
 /** What every attribute of a table does alike, for `table` to give with the table. */
 export function bundle<T extends Table>(t: T) {
   return {
-    /** The help line of each attribute that has one, by its name in the model, for the noun to list in its order. */
+    /** The help line of each attribute that has one, in the table's order, for the noun to list. */
     help: help(t),
     /** The flags of the attributes that name other objects, for what a change of the object relates to. */
     references: Object.entries(t)

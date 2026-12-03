@@ -9,7 +9,7 @@ import {
 } from "../../objects/edges/edge.ts";
 import { labelsOf } from "../../objects/labels.ts";
 import { LABEL_LOOK, type Label } from "../../objects/texts/label.ts";
-import { IDS, like, type Noun, owned, STYLE, styled } from "./shared.ts";
+import { IDS, type Noun } from "./shared.ts";
 
 export const edge: Noun = {
   name: "edge",
@@ -26,22 +26,7 @@ export const edge: Noun = {
         ["--to <end>", "where it ends"],
         ["--label <text>", "the words on it; - clears them"],
         ["--type <type>", "a built-in type or one of your own; - call"],
-        ["--weight <weight>", "a level, such as thick, or a width from 0.5 to 8; - thin"],
-        ["--both <on|off>", "arrowheads at both ends"],
-        ["--pass <on|off>", "may pass the bars between its ends"],
-        ["--out <side>", "top, bottom, left or right: the side it leaves by; - the engine's"],
-        ["--in <side>", "the side it enters by; - the engine's"],
-        [
-          "--via <object:side>",
-          "pass a node or a group on its left or right, as db:left; - the engine's",
-        ],
-        ["--straight <on|off>", "no bend, or the write is refused"],
-        ["--with <edge>", "run along this edge's trunk; - its own way"],
-        ["--bend-at <at>", "0.25, 0.5 or 0.75: where its longest inner run sits; - the engine's"],
-        ["--stretch <n>", "1.25, 1.5 or 2: how far a detour reaches; - the engine's"],
-        ["--number <n>", "a step number from 1 to 99; - none"],
-        STYLE,
-        like("edge"),
+        ...EDGE_ATTRIBUTES.help,
       ],
     },
     {
@@ -95,31 +80,22 @@ Example:
   },
 };
 
-/** ` [what value]`, or nothing when the value is not there. */
-function tag(what: string, v: unknown): string {
-  return v === undefined ? "" : ` [${what} ${v}]`;
-}
-
-/** An edge's type, unless it is the default, its arrowheads, bars and label's place, as a `show` line tags them. */
+/** An edge's type, unless it is the default, and its label's place, alignment, styles and own look, as a `show` line tags them. */
 function edgeLook(e: Edge, label: Label): string {
   let s = "";
   const type = e.type;
   if (type !== DEFAULT_EDGE_KIND) s += ` [${type}]`;
-  if (e.both === true) s += " [both ends]";
-  if (e.pass === true) s += " [passes bars]";
   if (label.seat !== undefined) s += " [label beside]";
-  s += tag("label", label.align);
+  if (label.align !== undefined) s += ` [label ${label.align}]`;
   if (label.style !== undefined) s += ` [label style ${label.style.join(",")}]`;
+  const look = LABEL_LOOK.show(label);
+  if (look !== "") s += ` [label${look}]`;
   return s;
 }
 
-/** An edge as one line of `show`: its id and ends, its tags, and its label. */
+/** An edge as one line of `show`: its id and ends, its tags, the attributes it holds in the order of its block, and its label. */
 function edgeText(e: Edge, label: Label): string {
-  let s = `${e.id} (${e.from}->${e.to})${edgeLook(e, label)}`;
-  s += owned(LABEL_LOOK.own, label, (k, v) => ` [label ${k} ${v}]`);
-  s += tag("out", e.out) + tag("in", e.in) + tag("weight", e.weight) + tag("number", e.number);
-  s += owned(EDGE_ATTRIBUTES.own, e, (k, v) => ` [${k} ${v}]`);
-  s += styled(e);
+  let s = `${e.id} (${e.from}->${e.to})${edgeLook(e, label)}${EDGE_ATTRIBUTES.show(e)}`;
   const text = label.text;
   if (text !== undefined) s += ` ${text.includes("\n") ? JSON.stringify(text) : text}`;
   return s;

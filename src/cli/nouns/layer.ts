@@ -6,7 +6,7 @@ import { marksByNode } from "../../objects/marks.ts";
 import { membersIn, nodesIn } from "../../objects/places.ts";
 import { LAYER_ATTRIBUTES } from "../../objects/regions/layer.ts";
 import { nodeText } from "./node.ts";
-import { IDS, type Noun, owned, place, STYLE, styled } from "./shared.ts";
+import { IDS, type Noun, place } from "./shared.ts";
 import { textText } from "./text.ts";
 
 export const layer: Noun = {
@@ -21,9 +21,7 @@ export const layer: Noun = {
       args: [IDS("the layers, comma-separated")],
       flags: [
         ["--label <text>", "its name, drawn only when the layer is drawn; - none"],
-        ["--look <look>", "box or band: draw it though no edge ends at it; - not drawn"],
-        ["--lane <lane>", "the lane it lies in, when lanes run as layers; - none"],
-        STYLE,
+        ...LAYER_ATTRIBUTES.help,
         ...place("layer", "of the layers, for a new one (last by default)"),
       ],
     },
@@ -116,12 +114,8 @@ export function showLayers(d: Diagram): string[] {
     ]);
     const held = membersIn(d, l).map((id) => byId.get(id) as string);
     const nodes = held.length > 0 ? held.join(" | ") : "(empty)";
-    const lane = l.lane === undefined ? "" : ` lane=${l.lane}`;
-    const look = l.look === undefined ? "" : ` look=${l.look}`;
     const { label, at } = labelWords(d, l.id);
-    lines.push(
-      `layer ${l.id}${label}${lane}${look}${at}${owned(LAYER_ATTRIBUTES.own, l)}${styled(l)}: ${nodes}`,
-    );
+    lines.push(`layer ${l.id}${label}${at}${LAYER_ATTRIBUTES.show(l)}: ${nodes}`);
   }
   if (d.layers.length === 0) lines.push("(no layers)");
   return lines;

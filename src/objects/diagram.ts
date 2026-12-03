@@ -3,34 +3,30 @@
 // and its rules over the whole diagram in operations/checks/stylesheet.ts.
 
 import { z } from "zod";
-import type { Style } from "./classes/style.ts";
-import { buildStyle, styleSchema } from "./classes/style.ts";
-import type { TypeDef } from "./classes/type.ts";
-import { buildType, typeSchema } from "./classes/type.ts";
-import type { Edge } from "./edges/edge.ts";
-import { buildEdge, edgeSchema } from "./edges/edge.ts";
+import { buildStyle, type Style, styleSchema } from "./classes/style.ts";
+import { buildType, type TypeDef, typeSchema } from "./classes/type.ts";
+import { buildEdge, type Edge, edgeSchema } from "./edges/edge.ts";
 import { attribute, type Held, table } from "./file/attribute.ts";
 import { text } from "./file/fields.ts";
 import { type Block, take } from "./file/read.ts";
 import { OWN_MARGINS, own, STYLE_MARKS } from "./file/style-attributes.ts";
 import { one, resettable, TEXT } from "./file/words.ts";
 import { block, quote } from "./file/write.ts";
-import type { Legend } from "./legend/legend.ts";
-import { buildLegend, LEGEND_PLACES, LEGEND_RUNS, legendSchema } from "./legend/legend.ts";
+import { buildLegend, LEGEND_SETTINGS, type Legend, legendSchema } from "./legend/legend.ts";
 import { marksInFileOrder } from "./marks.ts";
 import { type SlotMark, slotMarkSchema } from "./nodes/mark.ts";
-import type { DiagramNode } from "./nodes/node.ts";
-import { buildNode, nodeSchema } from "./nodes/node.ts";
-import type { Column } from "./regions/column.ts";
-import { buildColumn, columnSchema } from "./regions/column.ts";
-import type { Group } from "./regions/group.ts";
-import { buildGroup, groupSchema } from "./regions/group.ts";
-import type { Lane } from "./regions/lane.ts";
-import { buildLane, laneSchema } from "./regions/lane.ts";
-import type { Layer, LayerOrder } from "./regions/layer.ts";
-import { buildLayer, layerOrderSchema, layerSchema } from "./regions/layer.ts";
-import type { Wall } from "./regions/wall.ts";
-import { buildWall, wallSchema } from "./regions/wall.ts";
+import { buildNode, type DiagramNode, nodeSchema } from "./nodes/node.ts";
+import { buildColumn, type Column, columnSchema } from "./regions/column.ts";
+import { buildGroup, type Group, groupSchema } from "./regions/group.ts";
+import { buildLane, type Lane, laneSchema } from "./regions/lane.ts";
+import {
+  buildLayer,
+  type Layer,
+  type LayerOrder,
+  layerOrderSchema,
+  layerSchema,
+} from "./regions/layer.ts";
+import { buildWall, type Wall, wallSchema } from "./regions/wall.ts";
 import {
   buildLabel,
   type Label,
@@ -38,10 +34,8 @@ import {
   labelSchemaOf,
   saysAnything,
 } from "./texts/label.ts";
-import type { Note } from "./texts/note.ts";
-import { buildNote, noteSchema } from "./texts/note.ts";
-import type { DiagramText } from "./texts/text.ts";
-import { buildText, textSchema } from "./texts/text.ts";
+import { buildNote, type Note, noteSchema } from "./texts/note.ts";
+import { buildText, type DiagramText, textSchema } from "./texts/text.ts";
 
 export const FORMAT_VERSION = 1;
 
@@ -55,42 +49,58 @@ export type Sizing = (typeof SIZINGS)[number];
  */
 export const DIAGRAM_FIELDS = {
   /** One sentence under the title (specs/decisions, "Curation stays with the agent"). */
-  subtitle: attribute({ value: text, write: quote }),
+  subtitle: attribute({
+    value: text,
+    write: quote,
+    help: { words: "text", about: "one sentence under the title; - clears it" },
+  }),
   /** A footnote, such as "Not shown: …" (specs/decisions, "Curation stays with the agent"). */
-  caption: attribute({ value: text, write: quote }),
+  caption: attribute({
+    value: text,
+    write: quote,
+    help: { words: "text", about: "what the picture leaves out, at its foot; - clears it" },
+  }),
   /** A built-in stylesheet's name, or a stylesheet's path relative to the file (specs/decisions, "A stylesheet is a .grafical file, and the built-in ones form a library"). Absent: the default. */
-  stylesheet: attribute({ value: text, write: quote }),
+  stylesheet: attribute({
+    value: text,
+    write: quote,
+    help: {
+      words: "name",
+      about:
+        "a built-in stylesheet (grafical library lists them) or a <name>.grafical beside the file; - the default",
+    },
+  }),
   ...OWN_MARGINS,
   ...own("rowGap", "columnGap"),
   /** The styles the diagram marks, such as its spacing (specs/decisions, "Styles set spacing as CSS does, and a later style wins"). */
   style: STYLE_MARKS,
   /** How edges are drawn. Absent: square corners, or the stylesheet's (specs/decisions, "Edges may be drawn square or round"). */
-  lines: attribute({ value: z.enum(["round"]), words: resettable(z.enum(["square", "round"])) }),
+  lines: attribute({
+    value: z.enum(["round"]),
+    words: resettable(z.enum(["square", "round"])),
+    help: { words: "lines", about: "square or round" },
+  }),
   /**
    * Where the title sits (specs/decisions, "A region's label sits at a fraction of a side"): `titleAt` runs from 0 to 1
    * across the picture, and the title's own point at this fraction meets the width's, on `titleSide`. A diagram holds
    * both or neither. Absent: top left.
    */
-  titleAt: attribute({ value: z.number().min(0).max(1), number: true }),
-  titleSide: attribute({ value: z.enum(["top", "bottom"]) }),
-  /** How the legend runs. Absent: a grid by kind (specs/decisions, "A legend is a grid beside the title unless the agent states otherwise"). */
-  legendRun: attribute({
-    value: z.enum(["across", "down"]),
-    words: resettable(z.enum(LEGEND_RUNS)),
+  titleAt: attribute({
+    value: z.number().min(0).max(1),
+    number: true,
+    help: { words: "at", about: "where the title sits across, 0 to 1; - the engine's" },
   }),
-  /** Where the legend sits. Absent: beside the title (specs/decisions, "A legend is a grid beside the title unless the agent states otherwise"). */
-  legendPlace: attribute({
-    value: z.enum(["under-title", "under-picture"]),
-    words: resettable(z.enum(LEGEND_PLACES)),
+  titleSide: attribute({
+    value: z.enum(["top", "bottom"]),
+    help: { words: "side", about: "top or bottom" },
   }),
-  /** The legend is drawn in a light frame. Absent: no frame. */
-  legendFrame: attribute({
-    value: z.literal(true),
-    words: resettable(z.enum(["on", "off"])),
-    write: () => "true",
-  }),
+  ...LEGEND_SETTINGS,
   /** "fixed": a node with no size is a medium box, whatever its text. Absent: auto (specs/decisions, "Nodes sized to their text"). */
-  sizing: attribute({ value: z.enum(["fixed"]), words: resettable(z.enum(SIZINGS)) }),
+  sizing: attribute({
+    value: z.enum(["fixed"]),
+    words: resettable(z.enum(SIZINGS)),
+    help: { words: "mode", about: "auto or fixed: how a node without --size is sized" },
+  }),
 };
 
 export const DIAGRAM_ATTRIBUTES = table(DIAGRAM_FIELDS);

@@ -4,7 +4,7 @@ import type { Diagram } from "../../objects/diagram.ts";
 import { labelOf } from "../../objects/labels.ts";
 import { nodesIn } from "../../objects/places.ts";
 import { COLUMN_ATTRIBUTES } from "../../objects/regions/column.ts";
-import { IDS, type Noun, owned, place, STYLE, styled } from "./shared.ts";
+import { IDS, type Noun, place } from "./shared.ts";
 
 export const column: Noun = {
   name: "column",
@@ -18,7 +18,7 @@ export const column: Noun = {
       args: [IDS("the columns, comma-separated")],
       flags: [
         ["--label <text>", "a heading above its first layer; - clears it"],
-        STYLE,
+        ...COLUMN_ATTRIBUTES.help,
         ...place("column", "of the columns, for a new one (last by default)"),
       ],
     },
@@ -80,7 +80,7 @@ export function showColumns(d: Diagram): string[] {
     const label = words?.text === undefined ? "" : ` ${JSON.stringify(words.text)}`;
     const at = words?.at === undefined ? "" : ` label-at=${words.at}`;
     lines.push(
-      `column ${c.id}${label}${at}${owned(COLUMN_ATTRIBUTES.own, c)}${styled(c)}: ${members.join(", ") || "(empty)"}`,
+      `column ${c.id}${label}${at}${COLUMN_ATTRIBUTES.show(c)}: ${members.join(", ") || "(empty)"}`,
     );
   }
   return lines;

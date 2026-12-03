@@ -5,7 +5,7 @@ import { labelOf, titleOf } from "../../objects/labels.ts";
 import { everyNode } from "../../objects/places.ts";
 import { GROUP_ATTRIBUTES, MAX_GROUP_DEPTH } from "../../objects/regions/group.ts";
 import type { Label } from "../../objects/texts/label.ts";
-import { IDS, type Noun, owned, place, styled } from "./shared.ts";
+import { IDS, type Noun, place } from "./shared.ts";
 
 export const group: Noun = {
   name: "group",
@@ -21,9 +21,7 @@ export const group: Noun = {
         ["--label <text>", "the name, short, as a reader would say it"],
         ["--sublabel <text>", "a second, quieter part of the label; - clears it"],
         ["--type <type>", "group, boundary or one of your own; - its built-in type"],
-        GROUP_ATTRIBUTES.help.in,
-        GROUP_ATTRIBUTES.help.style,
-        GROUP_ATTRIBUTES.help.like,
+        ...GROUP_ATTRIBUTES.help,
       ],
     },
     {
@@ -122,14 +120,13 @@ Example:
   },
 };
 
-/** A group's facts as a `show` line says them, after its label: its sublabel, type, outer group and title's place. */
+/** A group's facts as a `show` line says them, after its label: its sublabel, type and title's place. */
 function groupFacts(g: NonNullable<Diagram["groups"]>[number], label: Label | undefined): string {
   const sub = label?.sublabel === undefined ? "" : ` sub=${JSON.stringify(label.sublabel)}`;
-  const where = g.in === undefined ? "" : ` in=${g.in}`;
   const type = g.type === undefined ? "" : ` type=${g.type}`;
   const t = titleOf(label);
   const title = t === undefined ? "" : ` title=${t.at},${t.side},${t.place}`;
-  return `${sub}${type}${where}${title}`;
+  return `${sub}${type}${title}`;
 }
 
 /** The group lines of `show`: each group with its facts, then its nodes and inner groups. */
@@ -142,7 +139,7 @@ export function showGroups(d: Diagram): string[] {
     const inner = (d.groups ?? []).filter((x) => x.in === g.id).map((x) => `group ${x.id}`);
     const label = labelOf(d, g.id);
     lines.push(
-      `group ${g.id} ${JSON.stringify(label?.text)}${groupFacts(g, label)}${owned(GROUP_ATTRIBUTES.own, g)}${styled(g)}: ${[...members, ...inner].join(", ") || "(empty)"}`,
+      `group ${g.id} ${JSON.stringify(label?.text)}${groupFacts(g, label)}${GROUP_ATTRIBUTES.show(g)}: ${[...members, ...inner].join(", ") || "(empty)"}`,
     );
   }
   return lines;

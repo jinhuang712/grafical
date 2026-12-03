@@ -275,7 +275,7 @@ describe("write commands", () => {
       new RegExp(`^${numbered}`),
     );
     expect(read("s.grafical")).toContain("number: 3");
-    expect((await run("show", "s.grafical")).out).toContain("  p-q (p->q) [number 3] read");
+    expect((await run("show", "s.grafical")).out).toContain("  p-q (p->q) number=3 read");
     expect((await run("show", "s.grafical", "--drawn")).out).toMatch(
       /^ {2}edge id=p-q .* step=3$/m,
     );

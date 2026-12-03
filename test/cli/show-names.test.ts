@@ -36,9 +36,9 @@ describe("show of one object", () => {
       expect((await run(...args)).code).toBe(0);
     }
     const out = (await run("show")).out;
-    expect(out).toMatch(/y "Y" service group=g.*\[style warm\]/);
-    expect(out).toMatch(/x-y \(x->y\).*\[style warm\]/);
-    expect(out).toMatch(/group g "G".*\[style warm\]:/);
+    expect(out).toMatch(/y "Y" service group=g.*style=warm/);
+    expect(out).toMatch(/x-y \(x->y\).*style=warm/);
+    expect(out).toMatch(/group g "G".*style=warm:/);
   });
 
   it("names an object of a type of the diagram's own by that type alone", async () => {

@@ -2,7 +2,10 @@
 
 import type { Diagram } from "../../objects/diagram.ts";
 import { type DiagramText, TEXT_ATTRIBUTES } from "../../objects/texts/text.ts";
-import { IDS, type Noun, owned, place } from "./shared.ts";
+import { IDS, type Noun, place } from "./shared.ts";
+
+/** The flag of a text's layer, which the place flags follow, and those of its other places: a side, along it, the foot. */
+const [LAYER, ELSEWHERE] = [TEXT_ATTRIBUTES.help.slice(0, 1), TEXT_ATTRIBUTES.help.slice(1)];
 
 export const text: Noun = {
   name: "text",
@@ -16,11 +19,9 @@ export const text: Noun = {
       args: [IDS("the texts, comma-separated")],
       flags: [
         ["--text <text>", "its words; \\n breaks a line"],
-        ["--layer <layer>", "a cell of this layer, with --first, --last, --before or --after"],
+        ...LAYER,
         ...place("node or text", "in its layer"),
-        ["--side <side>", "top, bottom, left or right of the picture, with --at"],
-        ["--at <at>", "from 0 to 1 along the side"],
-        ["--foot <on|off>", "a line below the picture, in the order the texts were made"],
+        ...ELSEWHERE,
       ],
     },
     {
@@ -28,13 +29,7 @@ export const text: Noun = {
       verb: "move",
       about: "move texts to a place, in the order given",
       args: [IDS("the texts, comma-separated")],
-      flags: [
-        ["--layer <layer>", "a cell of this layer, with --first, --last, --before or --after"],
-        ...place("node or text", "in its layer"),
-        ["--side <side>", "top, bottom, left or right of the picture, with --at"],
-        ["--at <at>", "from 0 to 1 along the side"],
-        ["--foot <on|off>", "a line below the picture"],
-      ],
+      flags: [...LAYER, ...place("node or text", "in its layer"), ...ELSEWHERE],
     },
     {
       noun: "text",
@@ -86,13 +81,14 @@ Example:
   },
 };
 
-/** A text, with the place it sits at unless a layer's line already says it (specs/decisions, "A text is the picture's own words, and a note is words about one object"). */
+/**
+ * A text with the attributes it holds in the order of its block, but for its layer where a layer's line already says
+ * it (specs/decisions, "A text is the picture's own words, and a note is words about one object").
+ */
 export function textText(t: DiagramText, line: "layer's line" | "own line"): string {
-  let s = `text ${t.id} ${JSON.stringify(t.text)}`;
-  if (line === "own line" && t.layer !== undefined) s += ` layer=${t.layer}`;
-  if (t.side !== undefined) s += ` side=${t.side} at=${t.at ?? 0}`;
-  if (t.foot === true) s += " foot=on";
-  return s + owned(TEXT_ATTRIBUTES.own, t);
+  const { layer, ...elsewhere } = t;
+  const held = line === "own line" ? t : elsewhere;
+  return `text ${t.id} ${JSON.stringify(t.text)}${TEXT_ATTRIBUTES.show(held)}`;
 }
 
 /** The texts that sit at a side or at the foot; a text in a cell is on its layer's line. */

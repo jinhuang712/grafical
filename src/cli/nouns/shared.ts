@@ -1,8 +1,5 @@
-// What every noun's file uses: the shape of a noun and its verbs, the flags that many verbs share, and the pieces
-// of a `show` line.
+// What every noun's file uses: the shape of a noun and its verbs, and the flags that many verbs share.
 
-import { helpLine } from "../../objects/file/held.ts";
-import { likeOf, STYLE_MARKS } from "../../objects/file/style-attributes.ts";
 import type { WriteMode } from "../../pipeline/pipeline.ts";
 
 /** A command's options, by name. */
@@ -17,12 +14,6 @@ export type Write = (
 
 /** An option: its flag with its value, and what it says. */
 export type Flag = [string, string];
-
-/** The `--style` flag of a noun: the styles it marks. */
-export const STYLE: Flag = helpLine("style", STYLE_MARKS.help);
-
-/** The `--like` flag of a noun: follow another one's look. */
-export const like = (noun: string): Flag => helpLine("like", likeOf(noun).help);
 
 /** The flags that place a new or moved object among its siblings: first, last, before or after one. */
 export const place = (noun: string, made: string): Flag[] => [
@@ -59,23 +50,3 @@ export interface Noun {
   verbs: Verb[];
   pages: Record<string, Page>;
 }
-
-/** A field as the command line names it: borderWidth is border-width. */
-export const kebab = (k: string) => k.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
-
-/** What an object holds of a style's attributes `own` itself, each as its flag and its value (specs/decisions, "Every attribute of a style may be set on the object itself"). */
-export function owned(
-  own: readonly string[],
-  o: object | undefined,
-  as = (k: string, v: unknown) => ` ${k}=${v}`,
-) {
-  const v = (o ?? {}) as Record<string, unknown>;
-  return own
-    .filter((k) => v[k] !== undefined)
-    .map((k) => as(kebab(k), v[k]))
-    .join("");
-}
-
-/** The styles an object marks, in the order it marks them (specs/decisions, "Styles set spacing as CSS does, and a later style wins"). */
-export const styled = (o: { style?: string[] }) =>
-  o.style === undefined ? "" : ` [style ${o.style.join(",")}]`;

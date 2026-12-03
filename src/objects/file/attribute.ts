@@ -57,6 +57,8 @@ export interface Attribute<
   flags?: F;
   /** The value as the file writes it, a list with one item on each line. Absent: as it is. */
   write?(v: z.output<V>): string | string[];
+  /** The value as its flag's words say it, in `show` and in a diff. Absent: as it is. */
+  say?(v: z.output<V>): string;
   /** The value of what the file wrote, or nothing where that is no value. Absent: read as any value is. */
   read?: (raw: string | string[]) => unknown;
   /** Its lines in the file, where they are not one line under its own name. */
@@ -76,18 +78,14 @@ export interface Attribute<
   step?: Step;
 }
 
-/** An attribute that keeps whether it has a help line: one with a line holds it for sure. */
-type Helped<A, H> = A & (H extends Help ? { help: H } : unknown);
-
-/** One attribute, which keeps the type of its value, the names of its flags and whether it has a help line. */
+/** One attribute, which keeps the type of its value and the names of its flags. */
 export const attribute = <
   V extends z.ZodType,
   const F extends Record<string, Words> | undefined = undefined,
   const N extends string | undefined = undefined,
-  const H extends Help | undefined = undefined,
 >(
-  a: Attribute<V, F, N> & { help?: H },
-): Helped<Attribute<V, F, N>, H> => a as unknown as Helped<Attribute<V, F, N>, H>;
+  a: Attribute<V, F, N>,
+): Attribute<V, F, N> => a;
 
 /** The name of the words of a flag that names objects of the sorts `to`: the one sort, or any id. */
 const idWords = (to: readonly Target[]) => (to.length === 1 ? (to[0] as Target) : "id");

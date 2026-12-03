@@ -16,9 +16,7 @@ export const wall: Noun = {
       about: "make walls, or change them",
       args: [IDS("the walls, comma-separated")],
       flags: [
-        WALL_ATTRIBUTES.help.between,
-        WALL_ATTRIBUTES.help.and,
-        WALL_ATTRIBUTES.help.allow,
+        ...WALL_ATTRIBUTES.help,
         ["--label <text>", "the words on its divider; - space alone"],
       ],
     },
