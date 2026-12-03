@@ -3,12 +3,13 @@ import type { Diagram } from "../../objects/diagram.ts";
 import type { EdgeSide, LabelAlign } from "../../objects/file/fields.ts";
 import { RESET } from "../../objects/file/words.ts";
 import { labelOf, setLabel, titleOf } from "../../objects/labels.ts";
+import { among } from "../../objects/members.ts";
 import { findNode } from "../../objects/places.ts";
 import { LABEL_LOOK } from "../../objects/texts/label.ts";
 import type { OpOf } from "../ops.ts";
 import { unknownEdge } from "./find.ts";
-import { badValue, firstRefusal, type Run, type State, touch } from "./shared.ts";
-import { isStyleErrors, markStyles, namesOwn, ownOf } from "./style.ts";
+import { badValue, firstRefusal, type Run, type State, settled, touch } from "./shared.ts";
+import { isStyleErrors, markStyles, namesOwn } from "./style.ts";
 
 type LabelOp = OpOf<"label.set">;
 
@@ -54,11 +55,10 @@ function labelOwn(s: State, op: LabelOp, id: string, i: number): OpError[] {
   if (!namesOwn(LABEL_LOOK.own, op)) return [];
   const refused = notLabelledEdge(s, id, i);
   if (refused !== undefined) return [refused];
-  const look: Record<string, unknown> = {};
-  LABEL_LOOK.copy(labelOf(s.d, id) ?? {}, look);
-  ownOf(s, LABEL_LOOK.own, look, id, op);
+  const look = LABEL_LOOK.of(labelOf(s.d, id) ?? {});
+  const errors = settled(s, id, LABEL_LOOK.put(look, op, LABEL_LOOK.own, among(s.d), i));
   setLabel(s.d, id, Object.fromEntries(LABEL_LOOK.own.map((k) => [k, look[k]])));
-  return [];
+  return errors;
 }
 
 /**
