@@ -73,9 +73,7 @@ ${indent(EXAMPLE_DRAFT)}`,
 
 /** The diagram's own line with the attributes it holds in the order of its block, then its subtitle and its caption. */
 export function showDiagramHead(d: Diagram): string[] {
-  const { subtitle, caption, ...held } = d;
-  const lines = [`diagram${DIAGRAM_ATTRIBUTES.head(d)}${DIAGRAM_ATTRIBUTES.show(held)}`];
-  if (subtitle !== undefined) lines.push(`subtitle ${JSON.stringify(subtitle)}`);
-  if (caption !== undefined) lines.push(`caption ${JSON.stringify(caption)}`);
-  return lines;
+  const title = DIAGRAM_ATTRIBUTES.head(d, ["title"]);
+  const after = DIAGRAM_ATTRIBUTES.head(d, ["subtitle", "caption"]);
+  return `diagram${title}${DIAGRAM_ATTRIBUTES.show(d)}${after}`.split("\n");
 }

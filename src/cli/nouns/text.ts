@@ -84,16 +84,14 @@ Example:
 };
 
 /**
- * A text with the attributes it holds in the order of its block, but for its layer where a layer's line already says
- * it (specs/decisions, "A text is the picture's own words, and a note is words about one object").
+ * A text with the attributes it holds in the order of its block, but for its layer, whose line lists it
+ * (specs/decisions, "A text is the picture's own words, and a note is words about one object").
  */
-export function textText(t: DiagramText, line: "layer's line" | "own line"): string {
-  const { layer, ...elsewhere } = t;
-  const held = line === "own line" ? t : elsewhere;
-  return `text ${t.id}${TEXT_ATTRIBUTES.head(t)}${TEXT_ATTRIBUTES.show(held)}`;
+export function textText(t: DiagramText): string {
+  return `text ${t.id}${TEXT_ATTRIBUTES.head(t, ["text"])}${TEXT_ATTRIBUTES.show(t)}`;
 }
 
 /** The texts that sit at a side or at the foot; a text in a cell is on its layer's line. */
 export function showTexts(d: Diagram): string[] {
-  return (d.texts ?? []).filter((t) => t.layer === undefined).map((t) => textText(t, "own line"));
+  return (d.texts ?? []).filter((t) => t.layer === undefined).map((t) => textText(t));
 }

@@ -83,26 +83,33 @@ export const stepNumber = z
  * and its type.
  */
 const HEAD_FIELDS = {
-  from: reference({
-    to: ["node", "group", "layer", "lane"],
-    required: true,
-    noun: "end",
-    about: "where it starts: a node, a group, a layer or a lane",
-  }),
-  to: reference({
-    to: ["node", "group", "layer", "lane"],
-    required: true,
-    noun: "end",
-    about: "where it ends",
-  }),
-  /** Its label's words. */
-  text: labelText("the words on it; - clears them", { reset: true }),
+  from: {
+    ...reference({
+      to: ["node", "group", "layer", "lane"],
+      required: true,
+      noun: "end",
+      about: "where it starts: a node, a group, a layer or a lane",
+    }),
+    head: "from" as const,
+  },
+  to: {
+    ...reference({
+      to: ["node", "group", "layer", "lane"],
+      required: true,
+      noun: "end",
+      about: "where it ends",
+    }),
+    head: "to" as const,
+  },
+  /** Its label's words, at the end of its line in `show`. */
+  text: { ...labelText("the words on it; - clears them", { reset: true }), head: "word" as const },
   /** The type it is: a built-in type or one of the diagram's own. */
   type: {
     ...attribute({
       value: z.string().default(DEFAULT_EDGE_KIND),
       words: resettable(nodeId),
       write: ref,
+      head: "tag",
       help: { words: "type", about: "a built-in type or one of your own; - call" },
     }),
     required: true as const,

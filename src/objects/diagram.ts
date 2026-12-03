@@ -63,12 +63,14 @@ export const DIAGRAM_FIELDS = {
   subtitle: attribute({
     value: text,
     write: quote,
+    head: "line",
     help: { words: "text", about: "one sentence under the title; - clears it" },
   }),
   /** A footnote, such as "Not shown: …" (specs/decisions, "Curation stays with the agent"). */
   caption: attribute({
     value: text,
     write: quote,
+    head: "line",
     help: { words: "text", about: "what the picture leaves out, at its foot; - clears it" },
   }),
   /** A built-in stylesheet's name, or a stylesheet's path relative to the file (specs/decisions, "A stylesheet is a .grafical file, and the built-in ones form a library"). Absent: the default. */

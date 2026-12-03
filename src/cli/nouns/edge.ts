@@ -75,19 +75,24 @@ Example:
   },
 };
 
-/** An edge's type, unless it is the default, and its label's seat, alignment, styles and own look, as a `show` line tags them. */
-function edgeLook(e: Edge, label: Label): string {
-  const type = e.type === DEFAULT_EDGE_KIND ? "" : ` [${e.type}]`;
+/** An edge's label's seat, alignment, styles and own look, as a `show` line tags them. */
+function labelTags(label: Label): string {
   const look = LABEL_ATTRIBUTES.show(label);
-  return `${type}${LABEL_ATTRIBUTES.head(label)}${look === "" ? "" : ` [label${look}]`}`;
+  return `${LABEL_ATTRIBUTES.head(label)}${look === "" ? "" : ` [label${look}]`}`;
 }
 
-/** An edge as one line of `show`: its id and ends, its tags, the attributes it holds in the order of its block, and its label. */
+/**
+ * An edge as one line of `show`: its id, its ends and its type unless it is the default, its label's tags, the
+ * attributes it holds in the order of its block, and its label's words.
+ */
 function edgeText(e: Edge, label: Label): string {
-  let s = `${e.id} (${e.from}->${e.to})${edgeLook(e, label)}${EDGE_ATTRIBUTES.show(e)}`;
-  const text = label.text;
-  if (text !== undefined) s += ` ${text.includes("\n") ? JSON.stringify(text) : text}`;
-  return s;
+  const head = EDGE_HEAD.head(e.type === DEFAULT_EDGE_KIND ? { ...e, type: undefined } : e, [
+    "from",
+    "to",
+    "type",
+  ]);
+  const words = EDGE_HEAD.head({ text: label.text }, ["text"]);
+  return `${e.id}${head}${labelTags(label)}${EDGE_ATTRIBUTES.show(e)}${words}`;
 }
 
 /** The edge lines of `show`: a header, then one line for each edge. */

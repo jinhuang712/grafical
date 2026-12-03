@@ -1,7 +1,1 @@
-shown diagram caption
-shown diagram subtitle
-shown edge from
-shown edge label
-shown edge to
-shown edge type
-shown text layer
+

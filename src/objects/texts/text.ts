@@ -23,11 +23,12 @@ const TEXT_FIELDS = {
     }),
     required: true as const,
   },
-  /** The layer whose order lists it. */
+  /** The layer whose order lists it, and whose line in `show` lists it too. */
   layer: attribute({
     value: nodeId,
     reset: false,
     write: ref,
+    head: "listed",
     help: {
       words: "layer",
       about: "a cell of this layer, with --first, --last, --before or --after",

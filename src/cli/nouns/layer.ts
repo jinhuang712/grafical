@@ -101,7 +101,7 @@ export function showLayers(d: Diagram): string[] {
   for (const l of d.layers) {
     const byId = new Map<string, string>([
       ...nodesIn(d, l).map((n) => [n.id, nodeText(n, marks.get(n.id))] as const),
-      ...(d.texts ?? []).map((t) => [t.id, textText(t, "layer's line")] as const),
+      ...(d.texts ?? []).map((t) => [t.id, textText(t)] as const),
     ]);
     const held = membersIn(d, l).map((id) => byId.get(id) as string);
     const nodes = held.length > 0 ? held.join(" | ") : "(empty)";
