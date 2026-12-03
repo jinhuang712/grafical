@@ -194,7 +194,7 @@ describe("source", () => {
     const split = structuredClone(shop);
     const [api, db] = row(split, 1);
     if (api === undefined || db === undefined) throw new Error("row-b");
-    const cache = { id: "cache", text: "cache", type: "store", group: "g" };
+    const cache = { id: "cache", text: "cache", type: "store", layer: "row-b", group: "g" };
     putNode(split, cache, split.layers[1] as Layer, row(split, 1).length);
     api.group = "g";
     split.groups = [{ id: "g" }];

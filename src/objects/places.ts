@@ -50,11 +50,9 @@ function indexOf(d: Diagram): Index {
   if (known !== undefined) return known;
   const made: Index = { rows: new Map(), byId: new Map() };
   for (const n of nodes) {
-    if (n.layer !== undefined) {
-      const row = made.rows.get(n.layer);
-      if (row === undefined) made.rows.set(n.layer, [n]);
-      else row.push(n);
-    }
+    const row = made.rows.get(n.layer);
+    if (row === undefined) made.rows.set(n.layer, [n]);
+    else row.push(n);
     const same = made.byId.get(n.id);
     if (same === undefined) made.byId.set(n.id, [n]);
     else same.push(n);

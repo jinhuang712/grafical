@@ -78,7 +78,7 @@ function standsOf(
     const x0 = (run[0]?.x ?? 0) - BAR.standW / 2;
     const x1 = (run[run.length - 1]?.x ?? 0) + BAR.standW / 2;
     // A stand-in is a box, as a node of the default type is.
-    const node = { id, text: "", type: DEFAULT_NODE_KIND };
+    const node = { id, text: "", type: DEFAULT_NODE_KIND, layer: l.id };
     return { id, node, layer: l.index, order: k, col: -1, x: x0, w: x1 - x0, h: BAR.h };
   });
 }

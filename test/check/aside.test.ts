@@ -12,10 +12,11 @@ import { labels, layered } from "../fixtures/build.ts";
 
 const m = await createMeasurer();
 
-const makeNode = (id: string, extra: Partial<DiagramNode> = {}): DiagramNode => ({
+const makeNode = (id: string, layer: string, extra: Partial<DiagramNode> = {}): DiagramNode => ({
   id,
   text: id,
   type: "service",
+  layer,
   size: "m",
   ...extra,
 });
@@ -26,7 +27,7 @@ function diagram(store: DiagramNode, low: DiagramNode[] = []): Diagram {
     format: 1,
     title: "T",
     ...layered([
-      { id: "top", nodes: [makeNode("a"), makeNode("b")] },
+      { id: "top", nodes: [makeNode("a", "top"), makeNode("b", "top")] },
       { id: "low", nodes: low },
     ]),
     labels: labels({ top: "Top", low: "Low" }),
@@ -45,16 +46,19 @@ const asides = (d: Diagram) =>
 describe('a node beside every node it connects to (specs/decisions, "Who chose is punished")', () => {
   it("warns in a layer, and counts like a crossing", () => {
     // db last in a layer where p and q sit under a and b: right of both of its users.
-    const last = diagram(makeNode("db", { type: "store" }), [makeNode("p"), makeNode("q")]);
+    const last = diagram(makeNode("db", "low", { type: "store" }), [
+      makeNode("p", "low"),
+      makeNode("q", "low"),
+    ]);
     last.edges.push(
       { id: "a-p", from: "a", to: "p", type: "call" },
       { id: "b-q", from: "b", to: "q", type: "call" },
     );
     const between: Diagram = structuredClone(last);
     orderNodes(between, between.layers[1] as Layer, [
-      makeNode("p"),
-      makeNode("db", { type: "store" }),
-      makeNode("q"),
+      makeNode("p", "low"),
+      makeNode("db", "low", { type: "store" }),
+      makeNode("q", "low"),
     ]);
     const scene = layout(last, m);
     expect(asideNodes(scene).map((x) => x.node)).toEqual(["db"]);

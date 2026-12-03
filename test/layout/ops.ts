@@ -7,7 +7,7 @@ import type { Edge } from "../../src/objects/edges/edge.ts";
 import type { DiagramNode } from "../../src/objects/nodes/node.ts";
 import { nodesIn, withLayers as withRows } from "../../src/objects/places.ts";
 import type { LayerLook } from "../../src/objects/regions/layer.ts";
-import { withText } from "../fixtures/build.ts";
+import { type NodeOf, withText } from "../fixtures/build.ts";
 import type { Named } from "./stability.ts";
 
 export interface Applied {
@@ -29,8 +29,11 @@ function placeLast(d: Diagram, layerId: string, node: DiagramNode): Diagram {
   return withLayers(d, (nodes, id) => (id === layerId ? [...nodes, node] : nodes));
 }
 
-export function addNode(d: Diagram, layerId: string, node: DiagramNode): Applied {
-  return { diagram: placeLast(d, layerId, node), named: { nodes: [node.id], edges: [] } };
+export function addNode(d: Diagram, layerId: string, node: NodeOf): Applied {
+  return {
+    diagram: placeLast(d, layerId, { ...node, layer: layerId }),
+    named: { nodes: [node.id], edges: [] },
+  };
 }
 
 /** Removes the node and its edges, and drops alignments to it, as the model does. */

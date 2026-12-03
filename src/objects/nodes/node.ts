@@ -21,8 +21,8 @@ export interface DiagramNode extends Held<typeof NODE_FIELDS> {
   textAlign?: LabelAlign;
   /** The type it is: a built-in type or one of the diagram's own. */
   type: string;
-  /** The layer it lies in. Absent only on a node made and not yet put in its layer (objects/places.ts). */
-  layer?: string;
+  /** The layer it lies in. */
+  layer: string;
   /** A second, smaller edge, such as a port or a topic name. */
   sublabel?: string;
   /** The id of the group (system) this node belongs to (specs/decisions, "Layers unseen, groups as systems"). */
@@ -96,7 +96,7 @@ export function writeNodes(nodes: readonly DiagramNode[]): string[] {
       ["text", quote(n.text)],
       ["sublabel", opt(n.sublabel, quote)],
       ["text-align", n.textAlign],
-      ["layer", opt(n.layer)],
+      ["layer", ref(n.layer)],
       ["group", opt(n.group)],
       ...NODE_ATTRIBUTES.write(n),
     ]),

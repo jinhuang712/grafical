@@ -72,6 +72,7 @@ function mergedNode(
     id: op.id,
     text: op.label,
     type: nodeKindOf(of.P, op.type) ?? builtInType(of.types, first.node.type),
+    layer: first.layer.id,
   };
   if (op.sublabel !== undefined) node.sublabel = op.sublabel;
   if (first.node.group !== undefined) node.group = first.node.group;

@@ -67,12 +67,13 @@ export function checkAlign(
   return undefined;
 }
 
-/** A node with a new node's own facts, in no place yet. */
-function newNode(s: State, n: NewNode): DiagramNode {
+/** A node with a new node's own facts, of `layer` and in no place in it yet. */
+function newNode(s: State, n: NewNode, layer: Layer): DiagramNode {
   const node: DiagramNode = {
     id: n.id,
     text: n.label,
     type: nodeKindOf(paintOf(s), n.type) ?? DEFAULT_NODE_KIND,
+    layer: layer.id,
   };
   if (n.size !== undefined) node.size = n.size;
   if (n.sublabel !== undefined) node.sublabel = n.sublabel;
@@ -101,7 +102,7 @@ function addToLayer(s: State, n: NewNode, layer: Layer, errors: OpError[], i: nu
   const slot = resolveSlot(d, { list, layer: layer.id, pos: n, self: n.id, noun: "node" }, i);
   if ("error" in slot) errors.push(slot.error);
   if (errors.length > 0) return errors;
-  const node = newNode(s, n);
+  const node = newNode(s, n, layer);
   if (n.align !== undefined) node.align = n.align;
   if ("at" in slot) putNode(d, node, layer, slot.at);
   touch(s, n.id);

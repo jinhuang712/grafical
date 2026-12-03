@@ -1,11 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { land, layout, layoutFramed } from "../../src/layout/index.ts";
 import type { Diagram } from "../../src/objects/diagram.ts";
-import type { DiagramNode } from "../../src/objects/nodes/node.ts";
 import { orderNodes } from "../../src/objects/places.ts";
 import type { Layer } from "../../src/objects/regions/layer.ts";
 import { createStubMeasurer } from "../../src/text/stub.ts";
-import { labels, layered, n } from "../fixtures/build.ts";
+import { labels, layered, type NodeOf, n } from "../fixtures/build.ts";
 import { tiny } from "../fixtures/diagrams.ts";
 import { defects, groupIntruders, mechanical } from "../geometry/checks.ts";
 
@@ -28,8 +27,8 @@ describe("alignment", () => {
   it("two alignments in one layer hold when the order allows both", () => {
     const d: Diagram = structuredClone(tiny);
     orderNodes(d, d.layers.find((l) => l.id === "storage") as Layer, [
-      n("db", "orders db", "store", "l", { align: "api" }),
-      n("queue", "order events", "queue", "s", { align: "worker" }),
+      { ...n("db", "orders db", "store", "l", { align: "api" }), layer: "storage" },
+      { ...n("queue", "order events", "queue", "s", { align: "worker" }), layer: "storage" },
     ]);
     expect(land(d).grid.alignProblems).toEqual([]);
     const f = layoutFramed(d, m);
@@ -41,8 +40,8 @@ describe("alignment", () => {
     // db comes before queue, but queue's target comes before db's.
     const d: Diagram = structuredClone(tiny);
     orderNodes(d, d.layers.find((l) => l.id === "storage") as Layer, [
-      n("db", "orders db", "store", "l", { align: "worker" }),
-      n("queue", "order events", "queue", "s", { align: "api" }),
+      { ...n("db", "orders db", "store", "l", { align: "worker" }), layer: "storage" },
+      { ...n("queue", "order events", "queue", "s", { align: "api" }), layer: "storage" },
     ]);
     const problems = land(d).grid.alignProblems;
     expect(problems.map((p) => `${p.code} ${p.node}`)).toEqual(["alignment-conflict queue"]);
@@ -100,7 +99,7 @@ describe("alignment", () => {
 });
 
 describe("groups", () => {
-  const two = (layerList: DiagramNode[][]): Diagram => ({
+  const two = (layerList: NodeOf[][]): Diagram => ({
     format: 1,
     title: "G",
     ...layered(layerList.map((nodes, i) => ({ id: `l${i}`, nodes }))),

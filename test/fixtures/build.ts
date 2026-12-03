@@ -25,8 +25,8 @@ export function n(
   kind: NodeKind,
   size: SizeStep,
   extra: { sublabel?: string; style?: string[]; align?: string; group?: string } = {},
-): DiagramNode {
-  const node: DiagramNode = { id, text: label, type: kind, size };
+): NodeOf {
+  const node: NodeOf = { id, text: label, type: kind, size };
   if (extra.sublabel !== undefined) node.sublabel = extra.sublabel;
   if (extra.style !== undefined) node.style = extra.style;
   if (extra.align !== undefined) node.align = extra.align;
@@ -34,22 +34,26 @@ export function n(
   return node;
 }
 
+/** A node's facts as a fixture writes it inside its layer, which gives it its layer. */
+export type NodeOf = Omit<DiagramNode, "layer">;
+
 /** A layer with the nodes it holds in order across, which `layered` turns into a diagram's layers and nodes. */
-export type LayerOf = Layer & { nodes: DiagramNode[] };
+export type LayerOf = Layer & { nodes: NodeOf[] };
 
 /**
- * A diagram's layers and its nodes, from each layer with the nodes it holds in order across: each node names its
- * layer, as the file holds them.
+ * A diagram's layers and its nodes, from each layer with the nodes it holds in order across: each node is the object
+ * given, now naming its layer, as the file holds them.
  */
 export function layered(rows: readonly LayerOf[]): Pick<Diagram, "layers" | "nodes"> {
   const layers = rows.map(({ nodes: _nodes, ...layer }) => layer);
-  for (const { id, nodes } of rows) for (const node of nodes) node.layer = id;
-  const nodes = rows.flatMap((r) => r.nodes);
+  const nodes = rows.flatMap(({ id, nodes }) =>
+    nodes.map((node): DiagramNode => Object.assign(node, { layer: id })),
+  );
   return nodes.length === 0 ? { layers } : { layers, nodes };
 }
 
 /** A diagram titled T of two layers, top and low, holding the nodes and the edges given. */
-export function twoRows(top: DiagramNode[], low: DiagramNode[], edges: Edge[]): Diagram {
+export function twoRows(top: NodeOf[], low: NodeOf[], edges: Edge[]): Diagram {
   return {
     format: 1,
     title: "T",

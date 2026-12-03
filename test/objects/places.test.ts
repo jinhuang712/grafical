@@ -16,11 +16,11 @@ import {
   withLayers,
 } from "../../src/objects/places.ts";
 
-const node = (id: string, extra: Partial<DiagramNode> = {}): DiagramNode => ({
+const node = (id: string, layer: string): DiagramNode => ({
   id,
   text: id.toUpperCase(),
   type: "service",
-  ...extra,
+  layer,
 });
 
 /** Two layers, and a text in the second's cell. */
@@ -30,11 +30,11 @@ function sample(): Diagram {
     title: "T",
     layers: [{ id: "top" }, { id: "bot" }],
     nodes: [
-      node("a", { layer: "top" }),
-      node("b", { layer: "top" }),
-      node("c", { layer: "top" }),
-      node("d", { layer: "bot" }),
-      node("e", { layer: "bot" }),
+      node("a", "top"),
+      node("b", "top"),
+      node("c", "top"),
+      node("d", "bot"),
+      node("e", "bot"),
     ],
     orders: [
       { of: "top", items: ["a", "b", "c"] },
@@ -79,14 +79,14 @@ describe("the questions of where a node is", () => {
 describe("the changes of where a node is", () => {
   it("puts a node at a member slot, after the nodes it passes", () => {
     const d = sample();
-    putNode(d, node("x"), layer(d, "top"), 1);
+    putNode(d, node("x", "top"), layer(d, "top"), 1);
     expect(ids(nodesIn(d, layer(d, "top")))).toEqual(["a", "x", "b", "c"]);
     expect(orderIn(d, layer(d, "top"))).toBeUndefined();
   });
 
   it("puts a node among the texts of a layer, and keeps the order across", () => {
     const d = sample();
-    putNode(d, node("x"), layer(d, "bot"), 2);
+    putNode(d, node("x", "bot"), layer(d, "bot"), 2);
     expect(ids(nodesIn(d, layer(d, "bot")))).toEqual(["d", "x", "e"]);
     expect(orderIn(d, layer(d, "bot"))).toEqual(["d", "note", "x", "e"]);
   });
@@ -142,8 +142,8 @@ describe("the derived diagrams", () => {
     const [top, bot] = d.layers as [Diagram["layers"][number], Diagram["layers"][number]];
     const out = withLayers(d, [
       { layer: top, nodes: nodesIn(d, top) },
-      { layer: bot, nodes: [...nodesIn(d, bot), node("f")] },
-      { layer: emptyLayer("-2"), nodes: [node("g")] },
+      { layer: bot, nodes: [...nodesIn(d, bot), node("f", "bot")] },
+      { layer: emptyLayer("-2"), nodes: [node("g", "-2")] },
     ]);
     expect(out.layers[0]).toBe(top);
     expect(out.layers.map((l) => ids(nodesIn(out, l)))).toEqual([
