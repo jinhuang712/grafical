@@ -5,7 +5,7 @@
 
 import type { Diagram } from "../../objects/diagram.ts";
 import { passable } from "../../objects/members.ts";
-import type { Wall } from "../../objects/regions/wall.ts";
+import { WALL_ATTRIBUTES } from "../../objects/regions/wall.ts";
 import { LIKE_SORTS } from "../checks/likes.ts";
 
 /** After operations removed an object, its followers let go of it. Returns who let go. */
@@ -58,28 +58,11 @@ export function pruneWalls(d: Diagram, gone: ReadonlySet<string>): string[] {
   const touched: string[] = [];
   const kept = [];
   for (const w of d.walls) {
-    const { changed, wall } = pruneWall(w, gone);
+    const { changed, kept: wall } = WALL_ATTRIBUTES.prune(w, gone);
     if (changed) touched.push(w.id);
     if (wall !== undefined) kept.push(wall);
   }
   if (kept.length > 0) d.walls = kept;
   else delete d.walls;
   return touched;
-}
-
-/** One wall without the gone ids: whether it changed, and the wall, or undefined when a side is left empty. */
-function pruneWall(w: Wall, gone: ReadonlySet<string>): { changed: boolean; wall?: Wall } {
-  const keep = (ids: string[]) => ids.filter((id) => !gone.has(id));
-  const between = keep(w.between);
-  const and = keep(w.and);
-  const allow = keep(w.allow ?? []);
-  const changed =
-    between.length !== w.between.length ||
-    and.length !== w.and.length ||
-    allow.length !== (w.allow ?? []).length;
-  if (between.length === 0 || and.length === 0) return { changed };
-  const wall: Wall = { ...w, between, and };
-  if (allow.length > 0) wall.allow = allow;
-  else delete wall.allow;
-  return { changed, wall };
 }

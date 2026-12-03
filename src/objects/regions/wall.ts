@@ -3,24 +3,35 @@
 // and its rules over the whole diagram in operations/checks/walls.ts.
 
 import { z } from "zod";
-import { attribute, type Held, table } from "../file/attribute.ts";
+import { type Held, references, table } from "../file/attribute.ts";
 import { nodeId, text } from "../file/fields.ts";
-import { list, type Read } from "../file/read.ts";
-import { ID, many, resettable, words } from "../file/words.ts";
-import { block, quote, ref } from "../file/write.ts";
+import type { Read } from "../file/read.ts";
+import { ID, many, resettable } from "../file/words.ts";
+import { block } from "../file/write.ts";
 
-/** The wall's attributes after its id and its two sides, in the order of its block (specs/decisions, "An attribute is declared once, and its order is its block's"). */
+/** The wall's attributes after its id, in the order of its block (specs/decisions, "An attribute is declared once, and its order is its block's"). */
 const WALL_FIELDS = {
+  /** The nodes and groups of one side. */
+  between: references({
+    to: ["node", "group"],
+    required: true,
+    about: "the nodes and groups of one side, comma-separated",
+  }),
+  /** The nodes and groups of the other side. */
+  and: references({
+    to: ["node", "group"],
+    required: true,
+    about: "the nodes and groups of the other side",
+  }),
   /** Edges, nodes and groups the wall lets through. */
-  allow: attribute({
-    value: z.array(z.string().min(1)).min(1),
-    words: words(z.string(), { list: true, reset: true }),
-    write: (v) => v.map(quote),
-    read: list,
+  allow: references({
+    to: ["node", "group", "edge"],
+    about: "the edges, nodes and groups it lets through; - none",
   }),
 };
 
-const WALL_ATTRIBUTES = table(WALL_FIELDS);
+/** The wall's attributes with all that comes from them. */
+export const WALL_ATTRIBUTES = table(WALL_FIELDS);
 
 /**
  * A wall (specs/decisions, "Walls as space"): empty space between two sides, each a list of nodes and groups. An edge
@@ -29,47 +40,29 @@ const WALL_ATTRIBUTES = table(WALL_FIELDS);
  */
 export interface Wall extends Held<typeof WALL_FIELDS> {
   id: string;
-  between: string[];
-  and: string[];
 }
 
 /** Empty space between two sides (specs/decisions, "Walls as space"): nodes and groups; it lets through edges, nodes and groups. */
-export const wallSchema = z.strictObject({
-  id: nodeId,
-  between: z.array(nodeId).min(1),
-  and: z.array(nodeId).min(1),
-  ...WALL_ATTRIBUTES.schema,
-});
+export const wallSchema = z.strictObject({ id: nodeId, ...WALL_ATTRIBUTES.schema });
 
 /** A wall of a parsed file, as the model holds it. */
-export function buildWall(x: z.output<typeof wallSchema>): Wall {
-  const wall: Wall = { id: x.id, between: [...x.between], and: [...x.and] };
-  WALL_ATTRIBUTES.copy(x, wall);
-  return wall;
-}
+export const buildWall = (x: z.output<typeof wallSchema>): Wall => ({
+  id: x.id,
+  ...WALL_ATTRIBUTES.of(x),
+});
 
 /** The attribute names a wall block takes in the file. */
-export const WALL_ATTRS = ["between", "and", ...WALL_ATTRIBUTES.names];
+export const WALL_ATTRS = WALL_ATTRIBUTES.names;
 
 /** The file blocks of the diagram's walls. */
 export function writeWalls(walls: readonly Wall[] | undefined): string[] {
-  return (walls ?? []).map((w) =>
-    block("wall", w.id, [
-      ["between", w.between.map(ref)],
-      ["and", w.and.map(ref)],
-      ...WALL_ATTRIBUTES.write(w),
-    ]),
-  );
+  return (walls ?? []).map((w) => block("wall", w.id, WALL_ATTRIBUTES.write(w)));
 }
 
 /** The walls of a file, as raw objects for the schema to check. */
 export function readWalls(r: Read): Record<string, unknown>[] {
   return r.of("wall").map((b) => {
-    const o: Record<string, unknown> = {
-      id: b.id,
-      between: list(b.attrs.get("between")),
-      and: list(b.attrs.get("and")),
-    };
+    const o: Record<string, unknown> = { id: b.id };
     WALL_ATTRIBUTES.take(b, o);
     return o;
   });
@@ -78,8 +71,6 @@ export function readWalls(r: Read): Record<string, unknown>[] {
 /** The operations on a wall, by name, as the command line takes them. */
 export const WALL_OPS = {
   "wall.set": many(ID, {
-    between: words(nodeId, { list: true }),
-    and: words(nodeId, { list: true }),
     ...WALL_ATTRIBUTES.words,
     label: resettable(text),
   }),

@@ -4,10 +4,9 @@
 import type { Facts, OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import type { Edge } from "../../objects/edges/edge.ts";
-import { closest } from "../../objects/file/suggest.ts";
-import { endNodes, sideNodes, wallAllows } from "../../objects/members.ts";
-import { everyNode, nodesIn } from "../../objects/places.ts";
-import type { Wall } from "../../objects/regions/wall.ts";
+import { among, endNodes, sideNodes, wallAllows } from "../../objects/members.ts";
+import { nodesIn } from "../../objects/places.ts";
+import { WALL_ATTRIBUTES, type Wall } from "../../objects/regions/wall.ts";
 import { wallRun, wallSplit } from "../../objects/runs.ts";
 
 /** Whether an edge runs from one side of a wall to the other. */
@@ -26,11 +25,8 @@ function joinsSides(d: Diagram, e: Edge, a: readonly string[], b: readonly strin
 export function checkWalls(d: Diagram, index: number): OpError[] {
   const walls = d.walls ?? [];
   if (walls.length === 0) return [];
-  const nodes = everyNode(d).map((n) => n.id);
-  const sideIds = [...nodes, ...(d.groups ?? []).map((g) => g.id)];
-  const passIds = [...sideIds, ...d.edges.map((e) => e.id)];
   return walls.flatMap((w) => {
-    const unknown = unknownWallNames(w, index, sideIds, passIds);
+    const unknown = WALL_ATTRIBUTES.unknown(w, among(d), index, (f) => `wall ${w.id}.${f}`);
     if (unknown.length > 0) return unknown;
     const a = sideNodes(d, w.between);
     const b = sideNodes(d, w.and);
@@ -40,34 +36,6 @@ export function checkWalls(d: Diagram, index: number): OpError[] {
     }
     return crossings(d, w, a, b, index);
   });
-}
-
-/** The unknown-node errors for the ids a wall's sides and its allow list name that do not exist. */
-function unknownWallNames(w: Wall, index: number, sideIds: string[], passIds: string[]): OpError[] {
-  const unknown: OpError[] = [];
-  for (const side of ["between", "and"] as const) {
-    for (const id of w[side]) {
-      if (sideIds.includes(id)) continue;
-      unknown.push({
-        code: "unknown-node",
-        index,
-        field: `wall ${w.id}.${side}`,
-        found: id,
-        facts: { near: closest(id, sideIds) },
-      });
-    }
-  }
-  for (const id of w.allow ?? []) {
-    if (passIds.includes(id)) continue;
-    unknown.push({
-      code: "unknown-node",
-      index,
-      field: `wall ${w.id}.allow`,
-      found: id,
-      facts: { near: closest(id, passIds) },
-    });
-  }
-  return unknown;
 }
 
 /**

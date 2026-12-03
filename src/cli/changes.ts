@@ -5,6 +5,7 @@
 import type { Diagram } from "../objects/diagram.ts";
 import { entryId, LEGEND_SORTS, wordsOf } from "../objects/legend/legend.ts";
 import { membersIn, nodesIn } from "../objects/places.ts";
+import { WALL_ATTRIBUTES } from "../objects/regions/wall.ts";
 import { diffDiagrams } from "../operations/diff/index.ts";
 import type { Op } from "../operations/ops.ts";
 
@@ -162,7 +163,7 @@ function relatedOf(sort: Sort, id: string, flags: Map<string, string> | undefine
   if (sort === "node") ["group", "lane", "column", "align", "like"].forEach(take);
   if (sort === "group") take("in");
   if (sort === "layer") take("lane");
-  if (sort === "wall") ["between", "and", "allow"].forEach(take);
+  if (sort === "wall") WALL_ATTRIBUTES.references.forEach(take);
   if (sort === "mark") out.push(id.split(":")[0] as string);
   // A legend entry is about what it names: the type, style, width or mark after its kind.
   if (sort === "legend") out.push(id.slice(id.indexOf(":") + 1));

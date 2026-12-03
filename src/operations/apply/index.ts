@@ -9,8 +9,9 @@
 import type { OpError } from "../../core/errors.ts";
 import { type Diagram, FORMAT_VERSION } from "../../objects/diagram.ts";
 import { flagOf } from "../../objects/file/words.ts";
-import { wallNames } from "../../objects/members.ts";
+import { namesOf } from "../../objects/members.ts";
 import { orderByColumns, orderByLanes, syncOrders } from "../../objects/order.ts";
+import { WALL_ATTRIBUTES } from "../../objects/regions/wall.ts";
 import type { Themes } from "../../theme/themes.ts";
 import { type Op, parseOp } from "../ops.ts";
 import { checkIntegrity } from "../schema.ts";
@@ -148,11 +149,11 @@ function write(diagram: Diagram | null, op: Op, themes: Themes, i: number): Appl
   } else {
     s = { d: structuredClone(diagram), changed: [], themes };
     const named = s.d.walls !== undefined || s.d.notes !== undefined;
-    const before = named ? wallNames(s.d) : undefined;
+    const before = named ? namesOf(s.d, WALL_ATTRIBUTES.to) : undefined;
     errors = run(s, op, i);
     // The walls forget what the operation removed (specs/decisions, "Walls as space"), and notes go with their targets (specs/decisions, "Notes as callouts or footnotes").
     if (errors.length === 0 && before !== undefined) {
-      const now = wallNames(s.d);
+      const now = namesOf(s.d, WALL_ATTRIBUTES.to);
       const gone = new Set([...before].filter((id) => !now.has(id)));
       // A note's change is named by its target, which the operation already named.
       touch(s, ...pruneWalls(s.d, gone));

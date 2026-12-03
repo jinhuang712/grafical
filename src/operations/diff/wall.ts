@@ -1,6 +1,6 @@
 import type { Diagram } from "../../objects/diagram.ts";
 import { labelOf } from "../../objects/labels.ts";
-import type { Wall } from "../../objects/regions/wall.ts";
+import { WALL_ATTRIBUTES, type Wall } from "../../objects/regions/wall.ts";
 import type { Ctx } from "./context.ts";
 import { keptStart, labelAligns } from "./shared.ts";
 
@@ -9,12 +9,9 @@ import { keptStart, labelAligns } from "./shared.ts";
  * label. `x` is a wall of `b`, and `y` the wall of `a` with its id.
  */
 export function sameWall(b: Diagram, x: Wall, a: Diagram, y: Wall | undefined): boolean {
-  const list = (ids: readonly string[] | undefined) => (ids ?? []).join(",");
   return (
     y !== undefined &&
-    list(x.between) === list(y.between) &&
-    list(x.and) === list(y.and) &&
-    list(x.allow) === list(y.allow) &&
+    WALL_ATTRIBUTES.same(x, y) &&
     labelOf(b, x.id)?.text === labelOf(a, y.id)?.text
   );
 }
@@ -34,9 +31,7 @@ export function wallsCome(cx: Ctx): void {
     ops.push({
       op: "wall.set",
       ids: [w.id],
-      between: w.between.join(","),
-      and: w.and.join(","),
-      ...(w.allow === undefined || w.allow.length === 0 ? {} : { allow: w.allow.join(",") }),
+      ...WALL_ATTRIBUTES.flags(w),
       ...(text === undefined ? {} : { label: text }),
     });
   }
@@ -50,8 +45,7 @@ export function wallsCome(cx: Ctx): void {
 export function keptWallsOf(b: Diagram, a: Diagram, removed: ReadonlySet<string>): Set<string> {
   const aWalls = new Map((a.walls ?? []).map((w) => [w.id, w]));
   const steady = (w: Wall) =>
-    sameWall(b, w, a, aWalls.get(w.id)) &&
-    ![...w.between, ...w.and, ...(w.allow ?? [])].some((id) => removed.has(id));
+    sameWall(b, w, a, aWalls.get(w.id)) && !WALL_ATTRIBUTES.ids(w).some((id) => removed.has(id));
   return keptStart(
     (b.walls ?? []).filter(steady).map((w) => w.id),
     (a.walls ?? []).map((w) => w.id),

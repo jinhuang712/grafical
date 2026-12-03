@@ -3,10 +3,12 @@
 // the diagram once an edge ends at it, or a lane (specs/decisions, "Lanes run one way"). What an end is and holds
 // lies here: its kind, its nodes and the layers it covers. The rules for the two ends of one edge lie in
 // operations/checks/ends.ts. It holds too what a name holds across the sorts: every node, the nodes of a group, a lane
-// or a side of a wall, what an edge may pass or a wall may name, and which edges a wall lets through.
+// or a side of a wall, what an edge may pass or a reference may name, and which edges a wall lets through.
 
 import type { Diagram } from "./diagram.ts";
 import type { Edge } from "./edges/edge.ts";
+import type { Target } from "./file/attribute.ts";
+import type { Among } from "./file/held.ts";
 import type { DiagramNode } from "./nodes/node.ts";
 import { everyNode, nodesIn } from "./places.ts";
 import { groupChain } from "./regions/group.ts";
@@ -84,14 +86,20 @@ export function sideNodes(d: Diagram, ids: readonly string[]): string[] {
   return [...new Set(ids.flatMap((id) => endNodes(d, id)))];
 }
 
-/** Every id a wall may name: nodes, groups and edges. */
-export function wallNames(d: Diagram): Set<string> {
+/** The ids of the diagram's objects of the sorts `to`, as a reference may name them: nodes, then groups, then edges. */
+export function namesOf(d: Diagram, to: readonly Target[]): Set<string> {
   return new Set([
-    ...everyNode(d).map((n) => n.id),
-    ...(d.groups ?? []).map((g) => g.id),
-    ...d.edges.map((e) => e.id),
+    ...(to.includes("node") ? everyNode(d).map((n) => n.id) : []),
+    ...(to.includes("group") ? (d.groups ?? []).map((g) => g.id) : []),
+    ...(to.includes("edge") ? d.edges.map((e) => e.id) : []),
   ]);
 }
+
+/** What a reference may name in the diagram `d`. */
+export const among =
+  (d: Diagram): Among =>
+  (to) =>
+    namesOf(d, to);
 
 /** A node or a group an edge may pass. */
 export function passable(d: Diagram, id: string): boolean {

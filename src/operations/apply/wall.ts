@@ -1,74 +1,33 @@
 import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import { closest } from "../../objects/file/suggest.ts";
-import { listOf, RESET } from "../../objects/file/words.ts";
+import { RESET } from "../../objects/file/words.ts";
 import { labelOf, setLabel, takeLabel } from "../../objects/labels.ts";
-import { wallNames } from "../../objects/members.ts";
-import type { Wall } from "../../objects/regions/wall.ts";
+import { among } from "../../objects/members.ts";
+import { WALL_ATTRIBUTES, type Wall } from "../../objects/regions/wall.ts";
 import type { Label } from "../../objects/texts/label.ts";
 import type { OpOf } from "../ops.ts";
-import { nodeIds } from "./find.ts";
-import {
-  dupError,
-  firstRefusal,
-  missingField,
-  orNone,
-  type Run,
-  type State,
-  touch,
-} from "./shared.ts";
+import { dupError, missingField, orNone, type Run, type State, touch } from "./shared.ts";
 
 // --- Walls (specs/decisions, "Walls as space") ---
-// Ids that do not exist are refused here; whether the sides lie above or beside each other, and which edges cross,
-// is checked once the operation is applied.
+// What the wall's attributes do alike comes from its table: their setting, their taking back and the refusal of ids
+// that do not exist. A wall with new sides is made again, since its sides are its identity, and its label lies with
+// the labels. Whether the sides lie above or beside each other, and which edges cross, is checked once the operation
+// is applied.
 
-/** The refusals of the ids in `ids` that are not among `among`, each with the ids nearest to it. */
-export function unknownAmong(
-  ids: readonly string[],
-  field: string,
-  among: Set<string>,
-  i: number,
-): OpError[] {
-  return ids
-    .filter((id) => !among.has(id))
-    .map((id) => ({
-      code: "unknown-node",
-      index: i,
-      field,
-      found: id,
-      facts: { near: closest(id, [...among]) },
-    }));
-}
+/** A wall's attributes as an operation makes it with. */
+type Given = ReturnType<typeof WALL_ATTRIBUTES.kept>;
 
-/** The ids, each once, in the order they first come. */
-export const unique = (ids: readonly string[]) => [...new Set(ids)];
-
-/** A new wall's facts: its id, its two sides, what it lets through and its words. */
-interface NewWall {
-  id: string;
-  between: readonly string[];
-  and: readonly string[];
-  allow: readonly string[];
-  label: string | undefined;
-}
-
-/** Adds a wall between two sides of nodes and groups, or returns why it cannot be added. */
-function addWall(s: State, w: NewWall, i: number): OpError[] {
+/** Adds a wall between two sides of nodes and groups with its words, or returns why it cannot be added. */
+function addWall(s: State, id: string, w: Given, label: string | undefined, i: number): OpError[] {
   const d = s.d;
-  const dup = dupError(d, w.id, i);
+  const dup = dupError(d, id, i);
   if (dup) return [dup];
-  const sides = new Set([...nodeIds(d), ...(d.groups ?? []).map((g) => g.id)]);
-  const errors = [
-    ...unknownAmong(w.between, "between", sides, i),
-    ...unknownAmong(w.and, "and", sides, i),
-    ...unknownAmong(w.allow, "allow", wallNames(d), i),
-  ];
+  const errors = WALL_ATTRIBUTES.unknown(w, among(d), i);
   if (errors.length > 0) return errors;
-  const wall: Wall = { id: w.id, between: unique(w.between), and: unique(w.and) };
-  if (w.allow.length > 0) wall.allow = unique(w.allow);
-  d.walls = [...(d.walls ?? []), wall];
-  if (w.label !== undefined) setLabel(d, w.id, { text: w.label });
-  touch(s, w.id);
+  d.walls = [...(d.walls ?? []), { id, ...WALL_ATTRIBUTES.made(w) }];
+  if (label !== undefined) setLabel(d, id, { text: label });
+  touch(s, id);
   return [];
 }
 
@@ -107,93 +66,48 @@ export const wallSet: Run<"wall.set"> = (s, op, i) => {
   return [];
 };
 
-/** What a wall lets through as the operation gives it: none for `-`, or nothing when it gives none. */
-function allowGiven(op: OpOf<"wall.set">): string[] | undefined {
-  if (op.allow === undefined) return undefined;
-  if (op.allow === RESET) return [];
-  return listOf(op.allow);
-}
-
-/** A list as the operation gives it, or `had` when it gives none. */
-function listOr(raw: string | undefined, had: string[] | undefined): string[] | undefined {
-  return raw === undefined ? had : listOf(raw);
-}
-
 /** Sets the wall `id`: one with new sides is made again, and one with the same sides changes in place. */
 function setWall(s: State, op: OpOf<"wall.set">, id: string, i: number): OpError[] {
   const w = s.d.walls?.find((x) => x.id === id);
-  const between = listOr(op.between, w?.between);
-  const and = listOr(op.and, w?.and);
+  const given = WALL_ATTRIBUTES.given(op);
+  const kept = WALL_ATTRIBUTES.kept(given, w);
   if (
     w === undefined ||
-    between?.join(",") !== w.between.join(",") ||
-    and?.join(",") !== w.and.join(",")
+    kept.between?.join(",") !== w.between.join(",") ||
+    kept.and?.join(",") !== w.and.join(",")
   ) {
-    return remakeWall(s, op, { id, w, between, and }, i);
+    return remakeWall(s, op, { id, w, kept }, i);
   }
-  return firstRefusal([
-    () => wallAllow(s, w, allowGiven(op), i),
-    () => {
-      wallLabel(s, w, op.label);
-      return [];
-    },
-  ]);
+  const { errors, changed } = WALL_ATTRIBUTES.set(w, given, among(s.d), i);
+  if (errors.length > 0) return errors;
+  if (changed) touch(s, id);
+  wallLabel(s, w, op.label);
+  return [];
 }
 
-/** A wall to make again: its id, the wall as it was when there was one, and its new sides. */
+/** A wall to make again: its id, the wall as it was when there was one, and its attributes with the new sides. */
 interface Remade {
   id: string;
   w: Wall | undefined;
-  between: string[] | undefined;
-  and: string[] | undefined;
+  kept: Given;
 }
 
 /** A wall's sides are its identity: a wall with new sides is made again, with what it let through and its words. */
 function remakeWall(s: State, op: OpOf<"wall.set">, r: Remade, i: number): OpError[] {
-  const { id, w, between, and } = r;
-  if (between === undefined || and === undefined) return missingSides(r, i);
+  const { id, w, kept } = r;
+  const missing = WALL_ATTRIBUTES.missing(kept);
+  if (missing.length > 0) return missing.map((f) => missingField(f, i));
   const was = w === undefined ? undefined : labelOf(s.d, id);
   if (w !== undefined) removeWall(s, id, i);
-  const { allow, label } = keptOf(op, w, was);
-  const errors = addWall(s, { id, between, and, allow, label }, i);
-  if (errors.length > 0) return errors;
-  if (w === undefined || label === undefined) return [];
-  if (was?.align !== undefined) setLabel(s.d, id, { align: was.align });
-  return [];
-}
-
-/** What a wall made again keeps of the old one `w`, whose label was `was`, where the operation gives nothing new: what it let through and its words. */
-function keptOf(
-  op: OpOf<"wall.set">,
-  w: Wall | undefined,
-  was: Label | undefined,
-): { allow: readonly string[]; label: string | undefined } {
   const label = op.label === undefined ? was?.text : orNone(op.label);
-  return { allow: allowGiven(op) ?? w?.allow ?? [], label };
+  const errors = addWall(s, id, kept, label, i);
+  if (errors.length === 0) keepAlign(s, id, label, was);
+  return errors;
 }
 
-/** The refusals of a wall made with a side missing, between before and. */
-function missingSides(r: Remade, i: number): OpError[] {
-  const missing = [
-    ...(r.between === undefined ? ["between"] : []),
-    ...(r.and === undefined ? ["and"] : []),
-  ];
-  return missing.map((f) => missingField(f, i));
-}
-
-/** What a wall lets through keeps its order, and what comes is added after it. */
-function wallAllow(s: State, w: Wall, allow: string[] | undefined, i: number): OpError[] {
-  if (allow === undefined) return [];
-  const now = w.allow ?? [];
-  const come = unique(allow.filter((x) => !now.includes(x)));
-  const errors = unknownAmong(come, "allow", wallNames(s.d), i);
-  if (errors.length > 0) return errors;
-  const through = [...now.filter((x) => allow.includes(x)), ...come];
-  if (through.join(",") === now.join(",")) return [];
-  if (through.length > 0) w.allow = through;
-  else delete w.allow;
-  touch(s, w.id);
-  return [];
+/** A wall made again keeps how its words lined up, where it keeps words. */
+function keepAlign(s: State, id: string, label: string | undefined, was: Label | undefined) {
+  if (label !== undefined && was?.align !== undefined) setLabel(s.d, id, { align: was.align });
 }
 
 /** A wall's words, or none with `-`, which takes their alignment too. */

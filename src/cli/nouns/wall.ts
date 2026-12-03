@@ -2,6 +2,7 @@
 
 import type { Diagram } from "../../objects/diagram.ts";
 import { labelOf } from "../../objects/labels.ts";
+import { WALL_ATTRIBUTES } from "../../objects/regions/wall.ts";
 import { wallRun } from "../../objects/runs.ts";
 import { IDS, type Noun } from "./shared.ts";
 
@@ -15,9 +16,7 @@ export const wall: Noun = {
       about: "make walls, or change them",
       args: [IDS("the walls, comma-separated")],
       flags: [
-        ["--between <ids>", "the nodes and groups of one side, comma-separated"],
-        ["--and <ids>", "the nodes and groups of the other side"],
-        ["--allow <ids>", "the edges, nodes and groups it lets through; - none"],
+        ...WALL_ATTRIBUTES.help,
         ["--label <text>", "the words on its divider; - space alone"],
       ],
     },
@@ -74,9 +73,8 @@ export function showWalls(d: Diagram): string[] {
     const text = labelOf(d, w.id)?.text;
     const label = text === undefined ? "" : ` ${JSON.stringify(text)}`;
     const way = wallRun(d, w)?.run;
-    const allow = w.allow === undefined ? "" : ` allow=${w.allow.join(",")}`;
     lines.push(
-      `wall ${w.id}${label}${way === undefined ? "" : ` (${way})`}: between=${w.between.join(",")} and=${w.and.join(",")}${allow}`,
+      `wall ${w.id}${label}${way === undefined ? "" : ` (${way})`}:${WALL_ATTRIBUTES.show(w)}`,
     );
   }
   return lines;
