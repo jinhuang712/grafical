@@ -127,8 +127,8 @@ describe("text-crossing", () => {
         [56, 240],
       ]),
     );
-    // A node's words are part of the node, which is solid: its own edge may leave it.
-    expect(codes(through(nodeText))).toEqual([]);
+    // A node's words are part of the node, which is solid: an edge meets its own end only at its port on the border.
+    expect(codes(through(nodeText))).toEqual(["edge-through-node"]);
     const groupLabel = withEdge(down(), {
       groups: [
         {

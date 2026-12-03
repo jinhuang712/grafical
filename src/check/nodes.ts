@@ -73,12 +73,12 @@ export function checkMarkCovers(scene: Scene, out: Found[]): void {
   }
 }
 
-/** Each edge that runs through something solid other than its ends, past the grace of its ports: it may pass a bar. */
+/** Each edge that runs through something solid, its own ends included, past the grace of its ports: it may pass a bar. */
 export function checkEdgeThroughNode(scene: Scene, out: Found[]): void {
   for (const e of scene.edges) {
     const segs = segmentsOf(e.points);
     for (const n of heldSolids(scene)) {
-      if (n.id === e.from || n.id === e.to) continue;
+      // An edge meets its own end only at its port on the border: a run inside it is drawn over it too.
       const core = inset(n.rect, PORT_TOLERANCE);
       if (segs.some((s) => segmentCrossesRect(s, core))) {
         out.push({
