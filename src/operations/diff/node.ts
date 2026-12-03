@@ -21,20 +21,14 @@ export function nodesOf(d: Diagram): Map<string, Placed> {
     ),
   ]);
 }
-/** A new node's size step and the multiples of its width and height, as `node --set` takes them. */
-function sizeFlags(n: DiagramNode): Record<string, string> {
-  const out: Record<string, string> = {};
-  if (n.size !== undefined) out.size = n.size;
-  if (n.width !== undefined) out.width = String(n.width);
-  if (n.height !== undefined) out.height = String(n.height);
-  return out;
-}
+/** A node's size step and the multiples of its width and height. */
+const SIZE = ["size", "width", "height"] as const;
 /** What a new node is said with after its place: its type, sublabel, size, styles and own look. */
 function madeFlags(n: DiagramNode): Record<string, string> {
   return {
     type: n.type,
     ...(n.sublabel === undefined ? {} : { sublabel: n.sublabel }),
-    ...sizeFlags(n),
+    ...NODE_ATTRIBUTES.changes(undefined, n, SIZE),
     ...NODE_ATTRIBUTES.changes(undefined, n, "looks"),
   };
 }
@@ -101,9 +95,8 @@ function nodeChanged(ops: Op[], id: string, n: DiagramNode, was: DiagramNode): v
   if (n.sublabel !== was.sublabel)
     ops.push({ op: "node.set", ids: [id], sublabel: str(n.sublabel) });
   if (n.type !== was.type) ops.push({ op: "node.set", ids: [id], type: n.type });
-  if (n.size !== was.size) ops.push({ op: "node.set", ids: [id], size: str(n.size) });
-  if (n.width !== was.width) ops.push({ op: "node.set", ids: [id], width: str(n.width) });
-  if (n.height !== was.height) ops.push({ op: "node.set", ids: [id], height: str(n.height) });
+  const size = NODE_ATTRIBUTES.changes(was, n, SIZE);
+  if (Object.keys(size).length > 0) ops.push({ op: "node.set", ids: [id], ...size });
 }
 
 /** The alignment a node holds by now: the one it had, unless it was cleared or its target went. */
@@ -121,7 +114,7 @@ export function nodesFacts(cx: Ctx): void {
     const was = bN.get(id)?.node;
     if (was !== undefined) nodeChanged(ops, id, n, was);
     marksOf(ops, id, { now: aMarks.get(id), was: was === undefined ? undefined : bMarks.get(id) });
-    if (n.align !== alignNow(cx, id, was))
-      ons.push({ op: "node.set", ids: [id], align: str(n.align) });
+    const align = NODE_ATTRIBUTES.changes({ align: alignNow(cx, id, was) }, n, ["align"]);
+    if (Object.keys(align).length > 0) ons.push({ op: "node.set", ids: [id], ...align });
   }
 }
