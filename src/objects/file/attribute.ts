@@ -33,6 +33,8 @@ export type Head = "quoted" | "sub" | "flag";
 export interface Help {
   words: string;
   about: string;
+  /** What it sets in the table of another sort that holds the entry too, by the sort's name, where that words it otherwise. */
+  by?: Readonly<Record<string, string>>;
 }
 
 /** An attribute's form in the file where it is not one line under its own name. */
@@ -73,7 +75,10 @@ export interface Attribute<
   lines?: Lines<z.output<V>>;
   /** true: the object cannot be without it, and the file and the command that make the object must give it. */
   required?: boolean;
-  /** What its flag says in the help. Absent: it has no line of its own, and no noun can list it. */
+  /**
+   * What its flag says in the help. Absent: it has no line of its own, and no noun can list it. A style's attribute the
+   * object holds itself has none among its object's flags, since the page names it on a line of its own.
+   */
   help?: Help;
   /** The sorts of object it names, for a reference: each id must name one, and a removed one leaves it. */
   to?: readonly Target[];
@@ -292,9 +297,9 @@ const attributeWords = <T extends Table>(t: T) =>
 /**
  * A sort's table of attributes with all that comes from it, so that the sort's file states its table once: the fields
  * of the table, its schema, its names in the file, its flags, its copy from a parsed object, its reading from a block
- * and its block as written.
+ * and its block as written. `sort` names the sort, for an entry whose help it words otherwise.
  */
-export function table<T extends Table>(fields: T) {
+export function table<T extends Table>(fields: T, sort?: string) {
   return {
     /** The table itself, for the code that reads its attributes one by one. */
     fields,
@@ -318,6 +323,6 @@ export function table<T extends Table>(fields: T) {
     take: (b: Block, o: Record<string, unknown>): void => takeAttributes(b, fields, o),
     /** The attributes of an object as the file writes them, in the table's order. */
     write: (o: Given<T>): Attr[] => writeAttributes(fields, o),
-    ...held.bundle(fields),
+    ...held.bundle(fields, sort),
   };
 }

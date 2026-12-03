@@ -1,5 +1,6 @@
 // The style noun: its flags, its help pages and its line in `show`.
 
+import { STYLE_ATTRIBUTES } from "../../objects/file/style-attributes.ts";
 import { IDS, type Noun } from "./shared.ts";
 
 export const style: Noun = {
@@ -11,21 +12,7 @@ export const style: Noun = {
       verb: "set",
       about: "make named looks, or change them",
       args: [IDS("the styles, comma-separated")],
-      flags: [
-        ["--fill <color>", "#rrggbb"],
-        ["--border <color>", "#rrggbb"],
-        ["--border-width <n>", "0 to 8, and 0 draws none"],
-        ["--color <color>", "the text, or an edge's line"],
-        ["--margin-top <px>", "room above, a multiple of 4"],
-        ["--margin-right <px>", "room on the right"],
-        ["--margin-bottom <px>", "room below"],
-        ["--margin-left <px>", "room on the left"],
-        ["--row-gap <px>", "the diagram's room between two layers"],
-        ["--column-gap <px>", "the diagram's room between two nodes of a layer"],
-        ["--size <size>", "a node's size: s, m or l"],
-        ["--width <n>", "a node's width: 0.75, 1.25, 1.5 or 2 times its own"],
-        ["--height <n>", "a node's height: 0.75, 1.25, 1.5 or 2 times its own"],
-      ],
+      flags: STYLE_ATTRIBUTES.help,
     },
     {
       noun: "style",

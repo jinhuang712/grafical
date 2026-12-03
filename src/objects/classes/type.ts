@@ -6,7 +6,7 @@ import { z } from "zod";
 import { SHAPES, type Shape } from "../../shapes/index.ts";
 import { attribute, type Held, table } from "../file/attribute.ts";
 import { nodeId } from "../file/fields.ts";
-import { type Read, take } from "../file/read.ts";
+import type { Read } from "../file/read.ts";
 import { DASH, LOOK_TABLE, SIZE_MAX } from "../file/style-attributes.ts";
 import { ID, many } from "../file/words.ts";
 import { block, quote, ref } from "../file/write.ts";
@@ -14,19 +14,52 @@ import { block, quote, ref } from "../file/write.ts";
 export type { Shape };
 
 /**
- * The type's attributes after its base, in the order of its block: what a built-in type of its sort states, in the
- * words and the values of the built-in stylesheets, then the values a style holds too (specs/decisions, "The file and
- * the model in the code are one thing in two forms").
+ * The type's attributes, in the order of its block: its base, what a built-in type of its sort states, in the words
+ * and the values of the built-in stylesheets, then the values a style holds too (specs/decisions, "The file and the
+ * model in the code are one thing in two forms").
  */
 const TYPE_FIELDS = {
+  /** A built-in kind or another type, which a type cannot be without. */
+  base: {
+    ...attribute({
+      value: nodeId,
+      reset: false,
+      write: ref,
+      help: {
+        words: "base",
+        about: "a built-in type or one of your own, of one sort; a new type needs one",
+      },
+    }),
+    required: true as const,
+  },
   /** The shape a type of node chooses (specs/decisions, "A type sets a shape and a dash, and one object cannot change them"). */
-  shape: attribute({ value: z.enum(Object.keys(SHAPES) as [Shape, ...Shape[]]) }),
+  shape: attribute({
+    value: z.enum(Object.keys(SHAPES) as [Shape, ...Shape[]]),
+    help: {
+      words: "shape",
+      about: "a node's: box, pill, cylinder, diamond, small-diamond, dot or ring",
+    },
+  }),
   /** The radius of a node's corners where it draws a box. */
-  radius: attribute({ value: z.number().min(0).max(SIZE_MAX), number: true }),
+  radius: attribute({
+    value: z.number().min(0).max(SIZE_MAX),
+    number: true,
+    help: { words: "n", about: "a node's corners where it draws a box, 0 to 64; - its base's" },
+  }),
   /** The dash of a node's border, of an edge's line or of a group's frame. */
-  dash: attribute({ value: z.string().regex(DASH), write: quote }),
+  dash: attribute({
+    value: z.string().regex(DASH),
+    write: quote,
+    help: {
+      words: "dash",
+      about: 'the lengths of a dash and a gap, such as "4 3"; - its base\'s',
+    },
+  }),
   /** Whether an edge draws an arrowhead at its end. */
-  head: attribute({ value: z.enum(["on", "off"]) }),
+  head: attribute({
+    value: z.enum(["on", "off"]),
+    help: { words: "on|off", about: "an edge's arrowhead at its end; - its base's" },
+  }),
   ...LOOK_TABLE,
 };
 
@@ -37,18 +70,16 @@ export const TYPE_FITS = {
   head: ["edge"],
 } as const satisfies Partial<Record<keyof TypeDef, readonly TypeSort[]>>;
 
-const TYPE_ATTRIBUTES = table(TYPE_FIELDS);
+/** The type's attributes with all that comes from them, which word their help as a type's. */
+export const TYPE_ATTRIBUTES = table(TYPE_FIELDS, "type");
 
 /** A sort of node, edge or group an agent defines (specs/decisions, "A type holds attributes"). */
 export interface TypeDef extends Held<typeof TYPE_FIELDS> {
   id: string;
-  /** A built-in kind or another type. */
-  base: string;
 }
 
 export const typeSchema = z.strictObject({
   id: nodeId,
-  base: nodeId,
   ...TYPE_ATTRIBUTES.schema,
 });
 
@@ -123,7 +154,7 @@ export function typesOf(types: readonly TypeDef[] | undefined, o: { type: string
 }
 
 /** The attribute names a type block takes in the file. */
-export const TYPE_ATTRS = ["base", ...TYPE_ATTRIBUTES.names];
+export const TYPE_ATTRS = TYPE_ATTRIBUTES.names;
 
 /** An attribute of a type that fits only some sorts of object. */
 type Fitting = keyof typeof TYPE_FITS;
@@ -143,16 +174,13 @@ export const typeAttrsOf = (sort: TypeSort): string[] => TYPE_ATTRS.filter((a) =
 
 /** The type blocks of the file, in the diagram's order of types. */
 export function writeTypes(types: readonly TypeDef[] | undefined): string[] {
-  return (types ?? []).map((s) =>
-    block("type", s.id, [["base", ref(s.base)], ...TYPE_ATTRIBUTES.write(s)]),
-  );
+  return (types ?? []).map((s) => block("type", s.id, TYPE_ATTRIBUTES.write(s)));
 }
 
 /** The types of a file, as raw objects for the schema to check. */
 export function readTypes(r: Read): Record<string, unknown>[] {
   return r.types.map((b) => {
     const o: Record<string, unknown> = { id: b.id };
-    take(b, { base: "base" }, o);
     TYPE_ATTRIBUTES.take(b, o);
     return o;
   });
@@ -160,6 +188,6 @@ export function readTypes(r: Read): Record<string, unknown>[] {
 
 /** The operations on a type, by name, as the command line takes them. */
 export const TYPE_OPS = {
-  "type.set": many(ID, { base: ID, ...TYPE_ATTRIBUTES.words }),
+  "type.set": many(ID, TYPE_ATTRIBUTES.words),
   "type.remove": many(ID, {}),
 };

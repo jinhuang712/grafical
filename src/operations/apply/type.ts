@@ -3,11 +3,11 @@ import {
   builtInType,
   misfits,
   sortOfKind,
+  TYPE_ATTRIBUTES,
   type TypeSort,
   typesOf,
 } from "../../objects/classes/type.ts";
 import type { Diagram } from "../../objects/diagram.ts";
-import { RESET } from "../../objects/file/words.ts";
 import { everyNode } from "../../objects/places.ts";
 import { stated, typeKinds } from "../../theme/paint.ts";
 import { bothOnLink, paintOf, unknownType } from "./find.ts";
@@ -15,35 +15,7 @@ import { setGroupType } from "./group.ts";
 import { unname } from "./legend.ts";
 import { missingField, type Run, type State, touch } from "./shared.ts";
 
-/** The fields a type of the diagram's own holds, which `type --set` merges into the ones it had. */
-const TYPE_FIELDS = [
-  "base",
-  "shape",
-  "radius",
-  "dash",
-  "head",
-  "fill",
-  "border",
-  "borderWidth",
-  "color",
-] as const;
-
-/** The fields of a type that hold numbers. */
-const NUMBERS = new Set<string>(["radius", "borderWidth"]);
-
 type Fields = Record<string, unknown>;
-
-/** What a type held, with what the operation names: `-` takes an attribute away. */
-function merged(now: Fields | undefined, op: Fields, fields: readonly string[]): Fields {
-  const out: Fields = { ...(now ?? {}) };
-  for (const f of fields) {
-    const v = op[f];
-    if (typeof v !== "string") continue;
-    if (v === RESET) delete out[f];
-    else out[f] = NUMBERS.has(f) ? Number(v) : v;
-  }
-  return out;
-}
 
 /** A type of the diagram's own. */
 type DiagramType = NonNullable<Diagram["types"]>[number];
@@ -58,10 +30,9 @@ export const typeSet: Run<"type.set"> = (s, op, i) => {
   for (const id of op.ids) {
     const list = d.types ?? [];
     const now = list.find((x) => x.id === id);
-    const type = {
-      ...merged(now as unknown as Fields, op as Fields, TYPE_FIELDS),
-      id,
-    } as DiagramType;
+    // What the type held, with what the operation names: `-` takes an attribute away.
+    const kept = TYPE_ATTRIBUTES.kept(TYPE_ATTRIBUTES.given(op), now);
+    const type: DiagramType = { id, ...TYPE_ATTRIBUTES.made(kept) };
     const refused = typeRefusal(d, { type, now, kinds: typeKinds(paintOf(s)) }, i);
     if (refused !== undefined) return [refused];
     const at = list.findIndex((x) => x.id === id);

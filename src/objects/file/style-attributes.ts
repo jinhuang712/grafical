@@ -4,7 +4,7 @@
 
 import { z } from "zod";
 import { SIZE_STEPS } from "../../shapes/sizes.ts";
-import { attribute, type Held, type Target, table } from "./attribute.ts";
+import { attribute, type Held, type Help, type Target, table } from "./attribute.ts";
 import { nodeId } from "./fields.ts";
 import { STYLE, type Words } from "./words.ts";
 import { ref } from "./write.ts";
@@ -48,29 +48,75 @@ export const space = z.number().int().min(0).max(SPACE_MAX).multipleOf(SPACE_GRI
 /** A multiple of a node's width or height (specs/decisions, "A node's width and height take a multiple of its size"). */
 export const sizeMultiple = z.literal(SIZE_MULTIPLES);
 
+/** The help of a look a type holds too, where `-` gives the type its base's: what it sets, and that. */
+const base = (words: string, about: string): Help => ({
+  words,
+  about,
+  by: { type: `${about}; - its base's` },
+});
+
 /**
  * A style's attributes, in the order of the file's `<style>` table: each is checked here as `style --set` checks it,
  * and its flag takes `-` to take it away.
  */
 const STYLE_TABLE = {
-  fill: attribute({ value: color }),
-  border: attribute({ value: color }),
-  borderWidth: attribute({ value: z.number().min(0).max(BORDER_WIDTH_MAX), number: true }),
-  color: attribute({ value: color }),
-  marginTop: attribute({ value: space, number: true }),
-  marginRight: attribute({ value: space, number: true }),
-  marginBottom: attribute({ value: space, number: true }),
-  marginLeft: attribute({ value: space, number: true }),
+  fill: attribute({ value: color, help: base("color", "#rrggbb") }),
+  border: attribute({ value: color, help: base("color", "#rrggbb") }),
+  borderWidth: attribute({
+    value: z.number().min(0).max(BORDER_WIDTH_MAX),
+    number: true,
+    help: base("n", "0 to 8, and 0 draws none"),
+  }),
+  color: attribute({ value: color, help: base("color", "the text, or an edge's line") }),
+  marginTop: attribute({
+    value: space,
+    number: true,
+    help: { words: "px", about: "room above, a multiple of 4" },
+  }),
+  marginRight: attribute({
+    value: space,
+    number: true,
+    help: { words: "px", about: "room on the right" },
+  }),
+  marginBottom: attribute({
+    value: space,
+    number: true,
+    help: { words: "px", about: "room below" },
+  }),
+  marginLeft: attribute({
+    value: space,
+    number: true,
+    help: { words: "px", about: "room on the left" },
+  }),
   /** The diagram's space between two layers. */
-  rowGap: attribute({ value: space, number: true }),
+  rowGap: attribute({
+    value: space,
+    number: true,
+    help: { words: "px", about: "the diagram's room between two layers" },
+  }),
   /** The diagram's space between two neighbouring nodes of a layer. */
-  columnGap: attribute({ value: space, number: true }),
+  columnGap: attribute({
+    value: space,
+    number: true,
+    help: { words: "px", about: "the diagram's room between two nodes of a layer" },
+  }),
   /** A node's size step (specs/decisions, "A node's width and height take a multiple of its size"). */
-  size: attribute({ value: z.enum(SIZE_STEPS) }),
+  size: attribute({
+    value: z.enum(SIZE_STEPS),
+    help: { words: "size", about: "a node's size: s, m or l" },
+  }),
   /** A multiple of a node's width. */
-  width: attribute({ value: sizeMultiple, number: true }),
+  width: attribute({
+    value: sizeMultiple,
+    number: true,
+    help: { words: "n", about: "a node's width: 0.75, 1.25, 1.5 or 2 times its own" },
+  }),
   /** A multiple of a node's height. */
-  height: attribute({ value: sizeMultiple, number: true }),
+  height: attribute({
+    value: sizeMultiple,
+    number: true,
+    help: { words: "n", about: "a node's height: 0.75, 1.25, 1.5 or 2 times its own" },
+  }),
 };
 
 export const STYLE_ATTRIBUTES = table(STYLE_TABLE);

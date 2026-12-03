@@ -43,11 +43,16 @@ function said(a: Entry, v: unknown): string {
   return v === true ? "on" : String(v);
 }
 
-/** The help line of each attribute of a table that has one, in the table's order: its flag with the name of its words, and what it sets. */
-const help = (t: Table): [string, string][] =>
-  Object.entries(t).flatMap(([k, a]) =>
-    a.help === undefined ? [] : [[`--${kebab(fieldOf(k, a))} <${a.help.words}>`, a.help.about]],
-  );
+/**
+ * The help line of each attribute of a table that has one, in the table's order: its flag with the name of its words,
+ * and what it sets, as the sort `sort` words it. A style's attribute the object holds itself has none.
+ */
+const help = (t: Table, sort: string | undefined): [string, string][] =>
+  Object.entries(t).flatMap(([k, a]) => {
+    if (a.help === undefined || a.own === true) return [];
+    const about = (sort === undefined ? undefined : a.help.by?.[sort]) ?? a.help.about;
+    return [[`--${kebab(fieldOf(k, a))} <${a.help.words}>`, about]];
+  });
 
 /** An attribute as the head of a line of `show` writes it, in the form its entry names, from its flag and its words. */
 const HEADS: Record<Head, (flag: string, words: string) => string> = {
@@ -106,11 +111,11 @@ function ids(t: Table, o: object): string[] {
   return Object.entries(t).flatMap(([k, a]) => (a.to === undefined ? [] : named(a, v[k])));
 }
 
-/** What every attribute of a table does alike, for `table` to give with the table. */
-export function bundle<T extends Table>(t: T) {
+/** What every attribute of a table does alike, for `table` to give with the table of the sort `sort`. */
+export function bundle<T extends Table>(t: T, sort?: string) {
   return {
     /** The help line of each attribute that has one, in the table's order, for the noun to list. */
-    help: help(t),
+    help: help(t, sort),
     /** The flags of the attributes that name other objects, for what a change of the object relates to. */
     references: Object.entries(t)
       .filter(([, a]) => a.to !== undefined)
