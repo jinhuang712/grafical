@@ -183,14 +183,13 @@ function bandLayer(c: Barred, content: Content, l: PLayer, i: number): BandLayer
 
 /**
  * Where the frames cut the head above layer i, from the left: each side of a column lane and of a group that runs down
- * through it, and the whole of a group whose top lies in it. A band's label lies wholly inside or outside each frame,
+ * through it. A group whose top layer is i starts below the head, under its label. A band's label lies wholly inside or outside each frame,
  * as every text does; its place is settled before anything is drawn, so it reads the frames as placed.
  */
 function cutsAt(c: Barred, i: number): [number, number][] {
   const cuts: [number, number][] = [];
   for (const g of c.placement.groups) {
-    if (g.top === i) cuts.push([g.x0, g.x1]);
-    else if (g.top < i && g.bottom >= i) cuts.push([g.x0, g.x0], [g.x1, g.x1]);
+    if (g.top < i && g.bottom >= i) cuts.push([g.x0, g.x0], [g.x1, g.x1]);
   }
   if (laneRun(c.d) === "columns") {
     for (const l of c.placement.lanes) cuts.push([l.x0, l.x0], [l.x1, l.x1]);
