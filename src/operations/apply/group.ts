@@ -19,7 +19,7 @@ import type { Layer } from "../../objects/regions/layer.ts";
 import { groupTypes } from "../../theme/paint.ts";
 import type { OpOf } from "../ops.ts";
 import { missingNodes, paintOf, unknownGroup, unknownType } from "./find.ts";
-import { follow } from "./like.ts";
+import { likeCycle } from "./like.ts";
 import { blockAt, onePlace } from "./place.ts";
 import {
   dupError,
@@ -29,9 +29,10 @@ import {
   orNone,
   type Run,
   type State,
+  settled,
   touch,
 } from "./shared.ts";
-import { ownOf, styleOf } from "./style.ts";
+import { styleOf } from "./style.ts";
 
 // --- Groups (specs/decisions, "Every layered diagram type") ---
 
@@ -252,17 +253,9 @@ function groupLooks(s: State, op: OpOf<"group.set">, id: string, i: number): OpE
   return firstRefusal([
     () => (op.type === undefined ? [] : groupType(s, group, id, op.type, i)),
     () => (op.style === undefined ? [] : styleOf(s, group, id, op.style, i)),
-    () => {
-      ownOf(s, GROUP_ATTRIBUTES.own, group, id, op);
-      if (op.like === undefined) return [];
-      return follow(
-        s,
-        id,
-        op.like,
-        { all: d.groups ?? [], unknown: (x) => unknownGroup(d, x, i, "like") },
-        i,
-      );
-    },
+    () => settled(s, id, GROUP_ATTRIBUTES.put(group, op, GROUP_ATTRIBUTES.own, among(d), i)),
+    () => settled(s, id, GROUP_ATTRIBUTES.put(group, op, ["like"], among(d), i)),
+    () => likeCycle(d.groups ?? [], group, i),
   ]);
 }
 

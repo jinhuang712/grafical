@@ -2,7 +2,7 @@ import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import { closest } from "../../objects/file/suggest.ts";
 import { setLabel } from "../../objects/labels.ts";
-import { inGroup } from "../../objects/members.ts";
+import { among, inGroup } from "../../objects/members.ts";
 import type { DiagramNode } from "../../objects/nodes/node.ts";
 import { type Found, findNode, nodesIn } from "../../objects/places.ts";
 import { LANE_ATTRIBUTES, type Lane, type LaneRun } from "../../objects/regions/lane.ts";
@@ -10,7 +10,7 @@ import type { Layer } from "../../objects/regions/layer.ts";
 import { laneRun } from "../../objects/runs.ts";
 import type { OpOf } from "../ops.ts";
 import { nodeIds } from "./find.ts";
-import { follow } from "./like.ts";
+import { likeCycle } from "./like.ts";
 import { blockAt, onePlace } from "./place.ts";
 import {
   dupError,
@@ -19,9 +19,10 @@ import {
   orNone,
   type Run,
   type State,
+  settled,
   touch,
 } from "./shared.ts";
-import { ownOf, styleOf } from "./style.ts";
+import { styleOf } from "./style.ts";
 
 // --- Lanes (specs/decisions, "Lanes run one way") ---
 
@@ -215,17 +216,9 @@ function laneLooks(s: State, op: OpOf<"lane.set">, id: string, i: number): OpErr
   const now = d.lanes?.find((x) => x.id === id) as Lane;
   return firstRefusal([
     () => (op.style === undefined ? [] : styleOf(s, now, id, op.style, i)),
-    () => {
-      ownOf(s, LANE_ATTRIBUTES.own, now, id, op);
-      if (op.like === undefined) return [];
-      return follow(
-        s,
-        id,
-        op.like,
-        { all: d.lanes ?? [], unknown: (x) => unknownLane(d, x, i, "like") },
-        i,
-      );
-    },
+    () => settled(s, id, LANE_ATTRIBUTES.put(now, op, LANE_ATTRIBUTES.own, among(d), i)),
+    () => settled(s, id, LANE_ATTRIBUTES.put(now, op, ["like"], among(d), i)),
+    () => likeCycle(d.lanes ?? [], now, i),
   ]);
 }
 

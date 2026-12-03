@@ -3,7 +3,7 @@ import type { Diagram } from "../../objects/diagram.ts";
 import { closest } from "../../objects/file/suggest.ts";
 import { RESET } from "../../objects/file/words.ts";
 import { setLabel, takeLabel } from "../../objects/labels.ts";
-import { groupNodes } from "../../objects/members.ts";
+import { among, groupNodes } from "../../objects/members.ts";
 import type { DiagramNode } from "../../objects/nodes/node.ts";
 import { findNode, nodesIn } from "../../objects/places.ts";
 import { COLUMN_ATTRIBUTES } from "../../objects/regions/column.ts";
@@ -18,9 +18,10 @@ import {
   orNone,
   type Run,
   type State,
+  settled,
   touch,
 } from "./shared.ts";
-import { ownOf, styleOf } from "./style.ts";
+import { styleOf } from "./style.ts";
 
 // --- Columns (specs/decisions, "Columns beside layers") ---
 // Members are nodes, or groups that bring their nodes. Layers are put in column order once the operation is applied.
@@ -221,6 +222,5 @@ function columnLooks(s: State, op: OpOf<"column.set">, id: string, i: number): O
     else setLabel(s.d, id, { text: op.label });
     touch(s, id);
   }
-  ownOf(s, COLUMN_ATTRIBUTES.own, column, id, op);
-  return [];
+  return settled(s, id, COLUMN_ATTRIBUTES.put(column, op, COLUMN_ATTRIBUTES.own, among(s.d), i));
 }
