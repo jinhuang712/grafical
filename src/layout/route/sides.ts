@@ -3,8 +3,8 @@ import { ROUTE } from "../base/sizes.ts";
 import { centreX, type PLayer, type PNode } from "../place/across.ts";
 import { sidePitch } from "../place/sideways.ts";
 import { spreadOf } from "./assign.ts";
-import { inSpans, nearestFree } from "./spans.ts";
-import { direct, mayEnter, mayExit, sideways, statedFirst } from "./traits.ts";
+import { inSpans, nearestFree, wallSpans } from "./spans.ts";
+import { direct, mayEnter, mayExit, sideways, stated, statedFirst } from "./traits.ts";
 import {
   addRun,
   type Beside,
@@ -19,7 +19,15 @@ import {
   type Turning,
   trackCrossed,
 } from "./turns.ts";
-import { EPS, GRID, type Plan, type Side, TRACK_MIN } from "./types.ts";
+import {
+  EPS,
+  GRID,
+  type Plan,
+  type RouteExtra,
+  type Side,
+  TRACK_MIN,
+  type WallRoom,
+} from "./types.ts";
 
 /** The open space beside a node's left or right side, a corridor's pad clear of it and of its neighbour. */
 const besideSide = (layers: PLayer[], n: PNode, side: Side) =>
@@ -47,6 +55,8 @@ interface ExitContext {
   plans: Plan[];
   layers: PLayer[];
   forbidTop: Map<number, [number, number][]>;
+  forbidThrough: Map<number, [number, number][]>;
+  walls: WallRoom[];
   taken: Set<string>;
   gapRuns: GapRuns;
 }
@@ -58,13 +68,16 @@ function mayLeaveBySide(pl: Plan, noSideExit: Set<string>): boolean {
   return !noSideExit.has(pl.edge.id) && mayExit(pl);
 }
 
-/** Where a side exit's turn into the target's centre stands, past the band labels above the lower of the two layers. */
+/** Where a side exit's turn into the target's centre stands, past the band labels above the lower of the two layers and the walls across it may not cross. */
 function intoTarget(pl: Plan, at: Beside, ctx: ExitContext): number | undefined {
   const { u, v } = pl;
   const plo = Math.max(at.lo, v.x + portInset(v.w));
   const phi = Math.min(at.hi, v.x + v.w - portInset(v.w));
   if (phi < plo) return undefined;
-  const spans = ctx.forbidTop.get(Math.max(u.layer, v.layer)) ?? [];
+  const spans = [
+    ...(ctx.forbidTop.get(Math.max(u.layer, v.layer)) ?? []),
+    ...wallSpans(ctx.walls, pl, pl.gutters),
+  ];
   const x = nearestFree(centreX(v), plo, phi, spans);
   if (x < plo - EPS || x > phi + EPS || inSpans(x, spans)) return undefined;
   return x;
@@ -79,10 +92,26 @@ function exitX(pl: Plan, turning: Turning, at: Beside, ctx: ExitContext): number
   const corridor = pl.between.length > 0 ? pl.gapX[0] : undefined;
   if (corridor !== undefined) {
     // The turn runs up or down through the source's layer: it keeps out of what that layer forbids.
-    return corridorTurn(corridor, at, ctx.forbidTop.get(pl.u.layer) ?? []);
+    return corridorTurn(corridor, at, ctx.forbidThrough.get(pl.u.layer) ?? []);
   }
   if (turning.away) return nearEnd(at, turning.side);
   return intoTarget(pl, at, ctx);
+}
+
+/** Whether pl's source lies under a wall across in the gutter it leaves into that does not let it through: its top or bottom would cross the wall. */
+function walledIn(pl: Plan, walls: WallRoom[]): boolean {
+  const { u } = pl;
+  return wallSpans(walls, pl, pl.gutters.slice(0, 1)).some(([a, b]) => a < u.x + u.w && b > u.x);
+}
+
+/** After the edges with a stated side, those that would cross a wall by their source's top or bottom take a side first. */
+function wallsFirst(plans: Plan[], walls: WallRoom[]): Plan[] {
+  const first = (pl: Plan) => !stated(pl) && walledIn(pl, walls);
+  return [
+    ...plans.filter((pl) => stated(pl)),
+    ...plans.filter(first),
+    ...plans.filter((pl) => !stated(pl) && !first(pl)),
+  ];
 }
 
 /** The side pl may leave its source by: undefined when it may leave by none. */
@@ -123,22 +152,21 @@ function sideExitOf(
  * exit at most, and a side with an edge to a neighbour takes none. The turn goes
  * into the target's centre where it can, past band labels. An edge that skips
  * layers leaves by a side where its corridor lies in the open beside its source, and
- * turns into the corridor.
+ * turns into the corridor. After the edges with a stated side, an edge whose top or bottom
+ * would cross a wall across it may not cross chooses first.
  */
-export function chooseSideExits(
-  plans: Plan[],
-  layers: PLayer[],
-  forbidTop: Map<number, [number, number][]>,
-  noSideExit: Set<string>,
-): void {
+export function chooseSideExits(plans: Plan[], layers: PLayer[], extra: RouteExtra): void {
+  const { noSideExit } = extra;
   const ctx: ExitContext = {
     plans,
     layers,
-    forbidTop,
+    forbidTop: extra.forbidTop,
+    forbidThrough: extra.forbidThrough,
+    walls: extra.walls,
     taken: neighbourSides(plans),
     gapRuns: new Map(),
   };
-  for (const pl of statedFirst(plans)) {
+  for (const pl of wallsFirst(statedFirst(plans), extra.walls)) {
     if (!mayLeaveBySide(pl, noSideExit)) continue;
     const exit = sideExitOf(pl, ctx);
     if (exit === undefined) continue;
@@ -178,6 +206,8 @@ interface EntryContext {
   plans: Plan[];
   layers: PLayer[];
   forbidTop: Map<number, [number, number][]>;
+  forbidThrough: Map<number, [number, number][]>;
+  walls: WallRoom[];
   taken: Set<string>;
   /** The runs of the side exits, by gap. */
   gapRuns: GapRuns;
@@ -233,14 +263,18 @@ function pitchOn(plans: Plan[], n: PNode, side: Side): number {
  * Where a side entry that comes from its source's top or bottom turns: below the source's
  * centre, or moved toward the target until it keeps clear of the other turns' runs and of
  * the ports a turn fixed on the source's side. A port on the source's top keeps clear of
- * band labels there, and the edge into a lower layer passes the band labels above it.
+ * band labels there, the edge into a lower layer passes the band labels above it, and the
+ * edge crosses no wall across that does not let it through.
  */
 function searchedX(pl: Plan, entry: Entry, ctx: EntryContext): number | undefined {
   const { u, v } = pl;
   const plo = Math.max(entry.at.lo, u.x + portInset(u.w));
   const phi = Math.min(entry.at.hi, u.x + u.w - portInset(u.w));
   if (phi < plo) return undefined;
-  const spans = ctx.forbidTop.get(pl.kind === "up" ? u.layer : v.layer) ?? [];
+  const spans = [
+    ...(ctx.forbidTop.get(pl.kind === "up" ? u.layer : v.layer) ?? []),
+    ...wallSpans(ctx.walls, pl, pl.gutters),
+  ];
   const ports = ctx.fixed.get(`${u.id}:${pl.srcSide}`) ?? [];
   const pitch = pitchOn(ctx.plans, u, pl.srcSide);
   const clear = (c: number) =>
@@ -263,7 +297,7 @@ function entryX(pl: Plan, entry: Entry, ctx: EntryContext): number | undefined {
   const corridor = pl.between.length > 0 ? pl.gapX[pl.gapX.length - 1] : undefined;
   if (corridor !== undefined) {
     // The turn runs up or down through the target's layer: it keeps out of what that layer forbids.
-    return corridorTurn(corridor, entry.at, ctx.forbidTop.get(pl.v.layer) ?? []);
+    return corridorTurn(corridor, entry.at, ctx.forbidThrough.get(pl.v.layer) ?? []);
   }
   if (entry.turning.away) return nearEnd(entry.at, entry.turning.side);
   return searchedX(pl, entry, ctx);
@@ -321,15 +355,13 @@ function fix(fixed: Map<string, number[]>, k: string, x: number): void {
 }
 
 /** What side entries start from: the sides the side exits and the edges to neighbours took, and the exits' runs and ports. */
-function entryContext(
-  plans: Plan[],
-  layers: PLayer[],
-  forbidTop: Map<number, [number, number][]>,
-): EntryContext {
+function entryContext(plans: Plan[], layers: PLayer[], extra: RouteExtra): EntryContext {
   const ctx: EntryContext = {
     plans,
     layers,
-    forbidTop,
+    forbidTop: extra.forbidTop,
+    forbidThrough: extra.forbidThrough,
+    walls: extra.walls,
     taken: neighbourSides(plans),
     gapRuns: new Map(),
     entering: new Map(),
@@ -362,13 +394,9 @@ function entryContext(
  * layers enters by a side where its corridor lies in the open beside its target, and
  * turns out of the corridor.
  */
-export function chooseSideEntries(
-  plans: Plan[],
-  layers: PLayer[],
-  forbidTop: Map<number, [number, number][]>,
-  noSideExit: Set<string>,
-): void {
-  const ctx = entryContext(plans, layers, forbidTop);
+export function chooseSideEntries(plans: Plan[], layers: PLayer[], extra: RouteExtra): void {
+  const { noSideExit } = extra;
+  const ctx = entryContext(plans, layers, extra);
   // An edge's run across the gutter can stop another's turn until that edge enters by a
   // side too, so the pass repeats while it adds an entry.
   for (let added = true; added; ) {

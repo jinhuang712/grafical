@@ -1,15 +1,20 @@
+import type { Diagram } from "../../objects/diagram.ts";
+import { wallAllows } from "../../objects/members.ts";
 import { laneRun, wallRun } from "../../objects/runs.ts";
 import { firstClear } from "../base/along.ts";
 import { cmpIds } from "../base/ids.ts";
 import { BAND, BAR, GROUP, WALL } from "../base/sizes.ts";
+import { columnOf } from "../grid/cells.ts";
 import { centreX, type PLayer, type PNode, reach } from "../place/across.ts";
 import { routeAcross } from "../route/index.ts";
-import type { RouteExtra } from "../route/types.ts";
+import type { RouteExtra, WallRoom } from "../route/types.ts";
 import type { Thing } from "../things.ts";
 import type { sides } from "./measure.ts";
 import {
+  forbidThroughOf,
   forbidTopOf,
   gutterSidesOf,
+  gutterTextsOf,
   type Placed,
   placedThings,
   spacesAboveOf,
@@ -259,7 +264,19 @@ function spanOfId(c: Banded, id: string): number[] {
   return [];
 }
 
-/** What is placed before routing, as route-room.ts draws it in rows: walls, frames, and the bands' labels. */
+/** Each column's heading across, where it has one: over the nodes of its column. */
+function headingsOf(c: Banded): Placed["headings"] {
+  return (c.d.columns ?? []).flatMap((col) => {
+    if (c.labels.get(col.id)?.text === undefined) return [];
+    const xs = c.layers
+      .flatMap((l) => l.nodes)
+      .filter((n) => columnOf(n.is) === col.id)
+      .flatMap((n) => [n.x, n.x + n.w]);
+    return xs.length === 0 ? [] : [{ id: col.id, x0: Math.min(...xs), x1: Math.max(...xs) }];
+  });
+}
+
+/** What is placed before routing, as route-room.ts draws it in rows: walls, frames, and the texts whose place is known. */
 function placedOf(c: Banded, acrossWalls: ReturnType<typeof acrossWallsOf>): Placed {
   const { placement } = c;
   const bandX0 = c.contentLeft - BAND.padX;
@@ -272,8 +289,12 @@ function placedOf(c: Banded, acrossWalls: ReturnType<typeof acrossWallsOf>): Pla
       const [x0, x1] = [Math.min(...xs) - WALL.reach, Math.max(...xs) + WALL.reach];
       return [{ id: wall.id, x0, x1, gutter }];
     }),
-    groups: placement.groups,
+    groups: placement.groups.map((g) => ({
+      ...g,
+      ...(g.titleAt === undefined ? {} : { title: { x: g.labelX, w: g.labelW, at: g.titleAt } }),
+    })),
     lanes: laneRun(c.d) === "columns" ? placement.lanes : [],
+    headings: headingsOf(c),
     bands: [...c.bandLayers].flatMap(([layer, b]) =>
       b.bar || !Number.isFinite(bandX0)
         ? []
@@ -337,6 +358,16 @@ const bandEndsOf = (c: Banded) =>
   );
 
 /** The edges that never leave by a side: those to a column lane, and those that meet a bar at its top or bottom. */
+/** Each wall across as the router keeps edges out of it: its space, its gutter, and the edges it lets through. */
+function wallRoomsOf(d: Diagram, placed: Placed): WallRoom[] {
+  return placed.acrossWalls.flatMap(({ id, x0, x1, gutter }) => {
+    const wall = d.walls?.find((w) => w.id === id);
+    if (wall === undefined) return [];
+    const lets = new Set(d.edges.filter((e) => wallAllows(d, wall, e)).map((e) => e.id));
+    return [{ x0, x1, gutter, lets }];
+  });
+}
+
 const noSideExitOf = (c: Banded, run: ReturnType<typeof laneRun>) =>
   new Set([
     ...(run === "columns"
@@ -354,10 +385,12 @@ export function forbidden(c: Banded) {
   const run = laneRun(d);
   const colLanes = run === "columns" ? placement.lanes : [];
   const acrossWalls = acrossWallsOf(c);
-  const things = placedThings(placedOf(c, acrossWalls));
+  const placed = placedOf(c, acrossWalls);
+  const things = placedThings(placed);
   const extra: RouteExtra = {
     sideways: c.sideways,
     forbidTop: forbidTopOf(things, c.layers.length),
+    forbidThrough: forbidThroughOf(things, c.layers.length),
     forbidGap: forbidGapOf(c),
     sideLabelX: placement.sideLabels,
     alone: new Set(c.ends.ends.keys()),
@@ -372,6 +405,8 @@ export function forbidden(c: Banded) {
       members: new Set(g.members),
     })),
     gutterSides: gutterSidesOf(things, c.layers.length),
+    gutterTexts: gutterTextsOf(placed),
+    walls: wallRoomsOf(d, placed),
     noSideExit: noSideExitOf(c, run),
     paint: c.theme.paint,
     types: c.d.types,

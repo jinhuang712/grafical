@@ -3,8 +3,18 @@ import { GROUP, ROUTE } from "../base/sizes.ts";
 import { centreX, type PNode } from "../place/across.ts";
 import { capacity } from "./gaps.ts";
 import { gapKey, trackKey } from "./keys.ts";
-import { freeParts } from "./spans.ts";
-import { type Box, CLEAR, CROSS, EPS, type Gap, JOG, type Plan, type RouteExtra } from "./types.ts";
+import { freeParts, wallSpans } from "./spans.ts";
+import {
+  type Box,
+  CLEAR,
+  CROSS,
+  EPS,
+  type Gap,
+  GRID,
+  JOG,
+  type Plan,
+  type RouteExtra,
+} from "./types.ts";
 import { clamp, dist, step } from "./util.ts";
 
 /** Is t strictly between a and b, in either order? */
@@ -215,6 +225,8 @@ interface Corridor {
   hi: number;
   travel: number;
   move: number;
+  /** Whether its runs along the gutters cross a text. */
+  text: boolean;
 }
 
 /** What a mate pays for the corridor [lo, hi] that the team passes at x. */
@@ -239,17 +251,31 @@ function onSideOf(pl: Plan, c: Choice, span: [number, number]): [number, number]
   return [Math.max(lo, beyond[1]), hi];
 }
 
+/** Whether pl, passing at x, would run along its first or last gutter across a text that lies there. */
+function overText(pl: Plan, c: Choice, x: number): boolean {
+  const { xs, xt } = endsOf(pl, c.extra);
+  const across = (g: number | undefined, a: number, b: number) =>
+    (c.extra.gutterTexts[g ?? -1] ?? []).some(
+      ([lo, hi]) => lo < Math.max(a, b) && hi > Math.min(a, b),
+    );
+  return across(pl.gutters[0], xs, x) || across(pl.gutters[pl.gutters.length - 1], x, xt);
+}
+
 /**
- * The corridors pl may take, best first: one a mate already took, then the least travel,
- * then the shortest move of the source, then the leftmost. The edge goes on into the lower
- * end's top side, past any band label there.
+ * The corridors pl may take, best first: one a mate already took, then one whose runs along
+ * the gutters cross no text, then the least travel, then the shortest move of the source,
+ * then the leftmost. The edge goes on into the lower end's top side, past any band label
+ * there, and crosses no wall across that does not let it through.
  */
 function rankedCorridors(pl: Plan, c: Choice, xs: number): Corridor[] {
   const k = mateKey(pl);
   const team = (k === undefined ? undefined : c.mates.get(k)) ?? [pl];
   const taken = k === undefined ? undefined : c.chosen.get(k);
   const fromBand = c.extra.bandEnds.get(pl.edge.id)?.from === true;
-  const lower = c.extra.forbidTop.get(Math.max(pl.u.layer, pl.v.layer)) ?? [];
+  const lower = [
+    ...(c.extra.forbidTop.get(Math.max(pl.u.layer, pl.v.layer)) ?? []),
+    ...wallSpans(c.extra.walls, pl, pl.gutters),
+  ];
   return corridors(pl.between, c.gapsByLayer)
     .map((s) => onSideOf(pl, c, s))
     .filter(([lo, hi]) => hi > lo)
@@ -262,10 +288,12 @@ function rankedCorridors(pl: Plan, c: Choice, xs: number): Corridor[] {
         (fromBand || reach(pl.u, lo, hi) ? 0 : JOG) +
         team.reduce((s, m) => s + mateCost(c, m, [lo, hi], clamp(xs, lo, hi)), 0),
       move: dist(xs, lo, hi),
+      text: overText(pl, c, clamp(xs, lo, hi)),
     }))
     .sort(
       (a, b) =>
         Number(b.lo === taken) - Number(a.lo === taken) ||
+        Number(a.text) - Number(b.text) ||
         a.travel - b.travel ||
         a.move - b.move ||
         a.lo - b.lo,
@@ -281,12 +309,17 @@ function meetAt(n: PNode, x: number, span: [number, number]): number | undefined
 
 /**
  * Where pl runs down the corridor s: where an end's ports can meet it straight, if one
- * can, and ROUTE.passClear from the nodes it passes where the corridor has room.
+ * can, and ROUTE.passClear from the nodes it passes where the corridor has room. An end
+ * of the corridor that is no node's but what a layer forbids, a frame's side or a text,
+ * holds its own clearance: the corridor keeps a grid step inside it.
  */
 function corridorX(pl: Plan, s: Corridor, ends: { xs: number; xt: number }): number {
   const extra = ROUTE.passClear - ROUTE.gapPad;
-  let clo = Number.isFinite(s.lo) ? s.lo + extra : s.lo;
-  let chi = Number.isFinite(s.hi) ? s.hi - extra : s.hi;
+  const byNode = (x: number) =>
+    pl.gaps.some((g) => Math.abs(g.lo - x) < EPS || Math.abs(g.hi - x) < EPS);
+  const keep = (x: number) => (byNode(x) ? extra : GRID);
+  let clo = Number.isFinite(s.lo) ? s.lo + keep(s.lo) : s.lo;
+  let chi = Number.isFinite(s.hi) ? s.hi - keep(s.hi) : s.hi;
   if (chi < clo) {
     clo = (s.lo + s.hi) / 2;
     chi = clo;

@@ -2,9 +2,18 @@ import { ROUTE } from "../base/sizes.ts";
 import { centreX, type PNode } from "../place/across.ts";
 import { assignPorts } from "./assign.ts";
 import { margins } from "./choose.ts";
-import { inSpans } from "./spans.ts";
+import { inSpans, wallSpans } from "./spans.ts";
 import { direct } from "./traits.ts";
-import { type Box, CLEAR, EPS, type Plan, type Side, TRACK_MIN } from "./types.ts";
+import {
+  type Box,
+  CLEAR,
+  EPS,
+  type Plan,
+  type RouteExtra,
+  type Side,
+  TRACK_MIN,
+  type WallRoom,
+} from "./types.ts";
 import { PORT_EDGE } from "./util.ts";
 import { stubsOf } from "./visits.ts";
 
@@ -143,6 +152,7 @@ interface Move {
   plans: Plan[];
   forbidTop: Map<number, [number, number][]>;
   boxes: Box[];
+  walls: WallRoom[];
 }
 
 /**
@@ -187,14 +197,18 @@ function sidesHold(mv: Move, m: Plan, to: number): boolean {
   });
 }
 
-/** Can m's gap tracks move to `to`: with as much room in each gap, up to ROUTE.passClear, and off its labels and foreign margins? */
+/** Can m's gap tracks move to `to`: with as much room in each gap, up to ROUTE.passClear, and off its labels, foreign margins and the walls it may not cross? */
 function gapsHold(mv: Move, m: Plan, to: number): boolean {
   const extra = ROUTE.passClear - ROUTE.gapPad;
   return [...m.gaps.entries()].every(([j, gap]) => {
     const from = m.gapX[j] ?? m.srcPort;
     const room = (t: number) => Math.min(t - gap.lo, gap.hi - t);
     if (room(to) < Math.min(extra, room(from)) - EPS) return false;
-    return !inSpans(to, [...gap.forbid, ...margins(mv.boxes, m, gap.layer)]);
+    return !inSpans(to, [
+      ...gap.forbid,
+      ...margins(mv.boxes, m, gap.layer),
+      ...wallSpans(mv.walls, m, [gap.layer - 1, gap.layer]),
+    ]);
   });
 }
 
@@ -271,7 +285,7 @@ function canMove(mv: Move, m: Plan): boolean {
 function moveOf(
   pl: Plan,
   plans: Plan[],
-  keep: { forbidTop: Map<number, [number, number][]>; boxes: Box[] },
+  keep: Pick<RouteExtra, "forbidTop" | "boxes" | "walls">,
 ): Move | undefined {
   const x = column(pl);
   const c = centreX(pl.u);
@@ -296,13 +310,10 @@ function moveOf(
  * comes of it. An edge that another joins to the same two nodes stays, as does one with
  * a self-loop on a side it meets: its run and label sit under that side.
  */
-export function centreEdges(
-  plans: Plan[],
-  forbidTop: Map<number, [number, number][]>,
-  boxes: Box[],
-): void {
+export function centreEdges(plans: Plan[], extra: RouteExtra): void {
+  const { forbidTop, boxes, walls } = extra;
   for (const pl of plans) {
-    const mv = moveOf(pl, plans, { forbidTop, boxes });
+    const mv = moveOf(pl, plans, { forbidTop, boxes, walls });
     if (mv === undefined || !mv.movers.every((m) => canMove(mv, m))) continue;
     for (const m of mv.movers) {
       m.srcPort += mv.d;

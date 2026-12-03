@@ -2,8 +2,18 @@ import { ROUTE } from "../base/sizes.ts";
 import { evenly, onGrid } from "./arrange.ts";
 import { margins } from "./choose.ts";
 import { gapKey, trunkKey } from "./keys.ts";
-import { inSpans } from "./spans.ts";
-import { type Box, CLEAR, EPS, type Gap, type Plan, STRAIGHT, TRACK_MIN } from "./types.ts";
+import { inSpans, wallSpans } from "./spans.ts";
+import {
+  type Box,
+  CLEAR,
+  EPS,
+  type Gap,
+  type Plan,
+  type RouteExtra,
+  STRAIGHT,
+  TRACK_MIN,
+  type WallRoom,
+} from "./types.ts";
 import { clamp, cmp } from "./util.ts";
 
 // Pass 2a: gap tracks -------------------------------------------------------
@@ -118,49 +128,59 @@ function reachOf(want: number[], gap: Gap, away: [number, number][][]): { lo: nu
   };
 }
 
+/** What the tracks of a gap keep out of beyond the gap's own spans: groups' margins, and the walls across. */
+interface Keep {
+  boxes: Box[];
+  walls: WallRoom[];
+}
+
 /**
  * Where the tracks of one gap sit, in their order. Each track keeps out of the margins of
  * the groups its edge is a stranger to, and clear of the tracks of the layer above, which
- * face it across one gutter; no track passes a label in this gap or a band label above it.
+ * face it across one gutter; no track passes a label in this gap or a band label above it,
+ * nor a wall across in the gutter above or below that does not let its edges through.
  * The port pitch where the gap has room, so that edges from neighbouring ports pass
  * through it straight; closer where it has less.
  */
-function trackXs(list: Track[], gap: Gap, boxes: Box[], facing: Placed[]): number[] {
+function trackXs(list: Track[], gap: Gap, keep: Keep, facing: Placed[]): number[] {
   const want = list.map((t) => t.ideal);
   const weights = list.map((t) => t.weight);
   const away = list.map((t) =>
-    t.members[0] === undefined ? [] : margins(boxes, t.members[0].pl, gap.layer),
+    t.members[0] === undefined ? [] : margins(keep.boxes, t.members[0].pl, gap.layer),
+  );
+  const walled = list.map((t) =>
+    t.members.flatMap((m) => wallSpans(keep.walls, m.pl, [gap.layer - 1, gap.layer])),
   );
   const { lo, hi } = reachOf(want, gap, away);
   const clear = (i: number, x: number, radius: number) => {
     const own = list[i]?.members.map((m) => m.pl) ?? [];
     return facing.every((f) => Math.abs(f.x - x) >= radius || f.plans.some((p) => own.includes(p)));
   };
-  const free = (x: number) => !inSpans(x, gap.forbid);
+  const free = (i: number, x: number) => !inSpans(x, gap.forbid) && !inSpans(x, walled[i] ?? []);
   const atPitch = (pitch: number, ok: (i: number, x: number) => boolean, offset = 0) =>
     onGrid({ want, weights }, { lo, hi, pitch, offset }, ok);
   for (const t of TRACK_TIERS) {
     const outside = (i: number, x: number) => !(t.outside && inSpans(x, away[i] ?? []));
-    const xs = atPitch(t.pitch, (i, x) => free(x) && clear(i, x, t.radius) && outside(i, x));
+    const xs = atPitch(t.pitch, (i, x) => free(i, x) && clear(i, x, t.radius) && outside(i, x));
     if (xs !== undefined) return xs;
   }
   // A full gap sits half a grid step off the tracks above it.
   return (
-    atPitch(TRACK_MIN, (i, x) => free(x) && clear(i, x, 1), 2) ??
-    atPitch(TRACK_MIN, (_, x) => free(x)) ??
+    atPitch(TRACK_MIN, (i, x) => free(i, x) && clear(i, x, 1), 2) ??
+    atPitch(TRACK_MIN, (i, x) => free(i, x)) ??
     atPitch(TRACK_MIN, () => true) ??
     evenly(list.length, lo, hi)
   );
 }
 
 /** Places the tracks of one gap and adds them to its layer's. */
-function placeGap(list: Track[], boxes: Box[], placed: Map<number, Placed[]>): void {
+function placeGap(list: Track[], keep: Keep, placed: Map<number, Placed[]>): void {
   const gap = list[0]?.gap;
   if (gap === undefined) return;
   const facing = placed.get(gap.layer - 1) ?? [];
   followAbove(list, facing, gap);
   list.sort(byTrack);
-  const xs = trackXs(list, gap, boxes, facing);
+  const xs = trackXs(list, gap, keep, facing);
   const mine = placed.get(gap.layer) ?? [];
   placed.set(gap.layer, mine);
   list.forEach((t, i) => {
@@ -175,8 +195,9 @@ function placeGap(list: Track[], boxes: Box[], placed: Map<number, Placed[]>): v
  * top, so that the tracks of a layer keep clear of the tracks of the layer above, which
  * face them across one gutter.
  */
-export function assignGapTracks(plans: Plan[], boxes: Box[]): void {
+export function assignGapTracks(plans: Plan[], extra: RouteExtra): void {
   const gaps = tracksByGap(plans);
   const placed = new Map<number, Placed[]>();
-  for (const k of [...gaps.keys()].sort(byGapKey)) placeGap(gaps.get(k) ?? [], boxes, placed);
+  const keep: Keep = { boxes: extra.boxes, walls: extra.walls };
+  for (const k of [...gaps.keys()].sort(byGapKey)) placeGap(gaps.get(k) ?? [], keep, placed);
 }

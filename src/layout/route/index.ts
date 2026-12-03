@@ -76,13 +76,13 @@ function routeOnce(pass: Pass, below: ReadonlySet<string>): Round {
   }
   assignBundles(plans, alone, extra);
   chooseGaps(plans, nodes, pass.gapsByLayer, extra);
-  assignGapTracks(plans, extra.boxes);
+  assignGapTracks(plans, extra);
   chooseUturnGutters(plans, layers, extra.forbidTop, extra.closedAbove, below);
-  chooseSideExits(plans, layers, extra.forbidTop, extra.noSideExit);
-  chooseSideEntries(plans, layers, extra.forbidTop, extra.noSideExit);
+  chooseSideExits(plans, layers, extra);
+  chooseSideEntries(plans, layers, extra);
   placePorts(plans, extra.forbidTop);
   straightenPorts(plans);
-  centreEdges(plans, extra.forbidTop, extra.boxes);
+  centreEdges(plans, extra);
   return { plans, ...channels(plans, layers, pitch, pass.sides) };
 }
 

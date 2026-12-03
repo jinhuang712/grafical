@@ -98,15 +98,36 @@ describe('a wall across (specs/decisions, "Walls as space")', () => {
     expect(check(bare, layout(bare, m), m)).toEqual([]);
   });
 
-  it("reports an edge that passes through it, unless it allows the edge", () => {
+  it("keeps out an edge it does not allow, and reports one drawn through it unless it allows the edge", () => {
     const d = ok(fx, [
       net(),
       { op: "node.set", ids: ["ops"], layer: "sources", label: "ops console", before: "callers" },
       { op: "edge.set", ids: ["ops-geo"], from: "ops", to: "geo" },
     ]);
-    // The edge ends at neither side, so only the drawing finds it.
-    const found = check(d, layout(d, m), m).filter((x) => x.code === "wall-crossed");
-    expect(found).toEqual([
+    const crossed = (diagram: typeof d, scene: ReturnType<typeof layout>) =>
+      check(diagram, scene, m).filter((x) => x.code === "wall-crossed");
+    // The edge ends at neither side: the router takes it round the wall.
+    const scene = layout(d, m);
+    expect(crossed(d, scene)).toEqual([]);
+    // Drawn straight down through the wall, only the drawing finds it.
+    const wall = scene.walls?.[0];
+    if (wall === undefined) throw new Error("no wall");
+    const x = wall.rect.x + wall.rect.w / 2;
+    const through = {
+      ...scene,
+      edges: scene.edges.map((e) =>
+        e.id === "ops-geo"
+          ? {
+              ...e,
+              points: [
+                { x, y: wall.rect.y - 8 },
+                { x, y: wall.rect.y + wall.rect.h + 8 },
+              ],
+            }
+          : e,
+      ),
+    };
+    expect(crossed(d, through)).toEqual([
       {
         code: "wall-crossed",
         owner: "agent",
@@ -116,6 +137,7 @@ describe('a wall across (specs/decisions, "Walls as space")', () => {
     ]);
     const allowed = ok(d, [{ op: "wall.set", ids: ["net"], allow: "relay,handlers,ops" }]);
     expect(check(allowed, layout(allowed, m), m)).toEqual([]);
+    expect(crossed(allowed, through)).toEqual([]);
   });
 
   it("up and down, is space between the columns of its sides, in the layers they span", () => {

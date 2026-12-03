@@ -90,7 +90,7 @@ export function channels(
 export function gapsOf(l: PLayer, extra: RouteExtra): Gap[] {
   const pad = ROUTE.gapPad;
   const gaps: Gap[] = [];
-  const top = extra.forbidTop.get(l.index) ?? [];
+  const top = extra.forbidThrough.get(l.index) ?? [];
   const forbid = (k: number) => [...top, ...(extra.forbidGap.get(`${l.index}:${k}`) ?? [])];
   let lo = Number.NEGATIVE_INFINITY;
   l.nodes.forEach((n, k) => {

@@ -98,7 +98,8 @@ export type Drawn = {
   bands?: DrawnBand[];
   lanes?: DrawnLane[];
   walls?: DrawnWall[];
-} & Partial<Pick<Scene, SceneTexts | "legendFrame" | "headings" | "notes" | "nodes">>;
+  headings?: { id: string; label: DrawnText }[];
+} & Partial<Pick<Scene, SceneTexts | "legendFrame" | "notes" | "nodes">>;
 
 /** A thing of a sort, with what its sort is. */
 function thing(id: string, sort: Sort, rect: Rect, more: Partial<Thing> = {}): Thing {

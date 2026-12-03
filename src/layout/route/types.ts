@@ -10,10 +10,12 @@ export interface RouteExtra {
   /** Edges that run straight sideways between neighbours, and their edges. */
   sideways: Map<string, SideSlot>;
   /**
-   * x spans, by layer, no vertical track may take where it enters the layer from above or runs through it: a band's
-   * label, a wall's space, and each frame's side, which no track runs along.
+   * x spans, by layer, no vertical track may take where it enters the layer from above: a text in the head above it,
+   * a wall's space, and the side of each frame that runs through the whole gutter above, which no track runs along.
    */
   forbidTop: Map<number, [number, number][]>;
+  /** x spans, by layer, no vertical track may take where it runs through the layer: those of forbidTop, and each frame's side through its row. */
+  forbidThrough: Map<number, [number, number][]>;
   /** x spans no track may take in a gap, by `${layer}:${k}`: labels of sideways edges. */
   forbidGap: Map<string, [number, number][]>;
   /** Left end of the label of each sideways edge that has one. */
@@ -39,9 +41,21 @@ export interface RouteExtra {
   closedAbove: Map<number, [number, number][]>;
   /** The x of each frame's side that runs through the whole of a gutter, by gutter: no label lies across one. */
   gutterSides: number[][];
+  /** Where a text lies in a gutter, by gutter: no run along the gutter crosses one. */
+  gutterTexts: [number, number][][];
+  /** Each wall across, whose space only the edges it lets through may cross. */
+  walls: WallRoom[];
   /** The paint of the diagram's theme and its own types, which say which edges draw one line and may share a trunk. */
   paint: Paint;
   types: readonly TypeDef[] | undefined;
+}
+
+/** A wall across as the router keeps edges out of it: its space across, the gutter it lies in, and the edges it lets through. */
+export interface WallRoom {
+  x0: number;
+  x1: number;
+  gutter: number;
+  lets: ReadonlySet<string>;
 }
 
 /** A group's border, as the router keeps edges out of it. */
@@ -58,6 +72,7 @@ export interface Box {
 export const NO_EXTRA: RouteExtra = {
   sideways: new Map(),
   forbidTop: new Map(),
+  forbidThrough: new Map(),
   forbidGap: new Map(),
   sideLabelX: new Map(),
   alone: new Set(),
@@ -66,6 +81,8 @@ export const NO_EXTRA: RouteExtra = {
   boxes: [],
   closedAbove: new Map(),
   gutterSides: [],
+  gutterTexts: [],
+  walls: [],
   paint: PAINT,
   types: undefined,
 };

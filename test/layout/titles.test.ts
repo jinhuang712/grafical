@@ -219,7 +219,7 @@ describe("a group's stated label place", () => {
     });
   }
 
-  it("moves no edge and no node for its place: only its own room is added", () => {
+  it("moves no node for its place, and an edge only to keep off it: only its own room is added", () => {
     for (const [d0, id] of [
       [booking, "app"],
       [below, "app"],
@@ -229,7 +229,6 @@ describe("a group's stated label place", () => {
       const across = (place: string) => {
         const s = at(place);
         return {
-          edges: s.edges.map((e) => e.points.map((p) => p.x)),
           nodes: s.nodes.map((n) => n.rect.x),
           group: s.groups?.map((g) => [g.rect.x, g.rect.w]),
         };

@@ -1,4 +1,4 @@
-import { EPS, GRID } from "./types.ts";
+import { EPS, GRID, type Plan, type WallRoom } from "./types.ts";
 import { clamp, snap } from "./util.ts";
 
 /** Is x inside one of the spans? */
@@ -32,4 +32,11 @@ export function nearestFree(x: number, lo: number, hi: number, spans: [number, n
     }
   }
   return start;
+}
+
+/** The spans of the walls across in these gutters that do not let pl through: no part of pl may cross one up or down. */
+export function wallSpans(walls: WallRoom[], pl: Plan, gutters: number[]): [number, number][] {
+  return walls
+    .filter((w) => gutters.includes(w.gutter) && !w.lets.has(pl.edge.id))
+    .map((w): [number, number] => [w.x0, w.x1]);
 }
