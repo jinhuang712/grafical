@@ -1,4 +1,5 @@
 import type { Diagram } from "../../objects/diagram.ts";
+import type { Step } from "../../objects/file/attribute.ts";
 import type { LabelAlign } from "../../objects/file/fields.ts";
 import { RESET } from "../../objects/file/words.ts";
 import { labelsOf } from "../../objects/labels.ts";
@@ -51,20 +52,10 @@ export function keptStart(before: readonly string[], after: readonly string[]): 
   }
   return kept;
 }
-/**
- * The flags of what an object holds of a style's attributes `own` itself and did not hold so before, a reset for each
- * it held and no longer does (specs/decisions, "Every attribute of a style may be set on the object itself").
- */
-export function ownFlags(own: readonly string[], was: object | undefined, now: object | undefined) {
-  const a = (was ?? {}) as Record<string, unknown>;
-  const b = (now ?? {}) as Record<string, unknown>;
-  const out: Record<string, string> = {};
-  for (const k of own) if (a[k] !== b[k]) out[k] = str(b[k]);
-  return out;
+/** A sort's table as a step of the diff reads it: the attributes of the step an object holds otherwise than it did. */
+export interface Stepped<T> {
+  changes(was: T | undefined, now: T, step: Step): Record<string, string>;
 }
-/** A style list as `--style` takes it, when there is one. */
-export const styleFlag = (style: readonly string[] | undefined) =>
-  style === undefined || style.length === 0 ? {} : { style: style.join(",") };
 /** What a type or a style held that it no longer does is reset, since `set` keeps what it does not name. */
 export function resets(
   was: Record<string, unknown> | undefined,

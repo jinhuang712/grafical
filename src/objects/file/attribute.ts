@@ -16,6 +16,13 @@ import { type Attr, kebab, quote, ref } from "./write.ts";
 /** The sorts of object a reference may name. */
 export type Target = "node" | "group" | "edge";
 
+/**
+ * A step of the diff that every sort shares, at which a change of an attribute is said: `looks` with the styles of
+ * what stays, before anything is placed, so that every later step is laid out with the looks of the end, and `likes`
+ * last, letting go before taking on, so that no step passes through a circle.
+ */
+export type Step = "looks" | "likes";
+
 /** What a flag says in the help: the name of its words and what it sets. */
 export interface Help {
   words: string;
@@ -65,6 +72,8 @@ export interface Attribute<
    * a style may be set on the object itself").
    */
   own?: true;
+  /** The step of the diff every sort shares at which a change of it is said. Absent: its sort's own code says it. */
+  step?: Step;
 }
 
 /** An attribute that keeps whether it has a help line: one with a line holds it for sure. */
@@ -142,6 +151,10 @@ type Required<T extends Table> = {
 export type Held<T extends Table> = {
   -readonly [K in Exclude<keyof T, Required<T>>]?: z.output<T[K]["value"]>;
 } & { -readonly [K in Required<T>]: z.output<T[K]["value"]> };
+
+/** The attributes of a table that are a style's attributes the object holds itself, by their names in the model. */
+type Own<T extends Table> = { [K in keyof T]: T[K] extends { own: true } ? K : never }[keyof T] &
+  string;
 
 /** Any of a table's attributes, as an operation gives them or an object is made of. */
 export type Given<T extends Table> = { -readonly [K in keyof T]?: z.output<T[K]["value"]> };
@@ -249,6 +262,8 @@ export function table<T extends Table>(fields: T) {
     names: attributeNames(fields),
     /** The flags of the attributes, in the table's order. */
     words: attributeWords(fields),
+    /** The style's attributes the object holds itself, by their names in the model, in the table's order. */
+    own: Object.keys(fields).filter((k) => fields[k]?.own === true) as Own<T>[],
     /** Copies what a parsed object holds of the attributes, in the table's order. */
     copy: (from: object, to: Given<T>): void => copyAttributes(fields, from, to),
     /** What a parsed object holds of the attributes, in the table's order. */

@@ -5,7 +5,7 @@ import type { Layer } from "../../objects/regions/layer.ts";
 import { type DiagramText, TEXT_ATTRIBUTES } from "../../objects/texts/text.ts";
 import type { Op } from "../ops.ts";
 import type { Ctx } from "./context.ts";
-import { keptStart, ownFlags } from "./shared.ts";
+import { keptStart } from "./shared.ts";
 
 /** Where a text is, as the flags of `text --set` and `text --move` say it, apart from its place among a cell's members. */
 function textPlaceFlags(t: DiagramText): Record<string, string> {
@@ -38,7 +38,7 @@ function textsPlaced(s: TextSides): Op[] {
         text: t.text,
         ...textPlaceFlags(t),
         ...(t.layer === undefined ? {} : { last: true }),
-        ...ownFlags(TEXT_ATTRIBUTES.own, undefined, t),
+        ...TEXT_ATTRIBUTES.changes(undefined, t, "looks"),
       } as Op);
       continue;
     }
@@ -171,7 +171,7 @@ export function textsOf(
         return (
           u !== undefined &&
           u.text === t.text &&
-          Object.keys(ownFlags(TEXT_ATTRIBUTES.own, t, u)).length === 0
+          Object.keys(TEXT_ATTRIBUTES.changes(t, u, "looks")).length === 0
         );
       })
       .map((t) => t.id),

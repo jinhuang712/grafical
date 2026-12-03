@@ -2,7 +2,7 @@ import { DIAGRAM_ATTRIBUTES, type Diagram } from "../../objects/diagram.ts";
 import { RESET } from "../../objects/file/words.ts";
 import type { Op } from "../ops.ts";
 import type { Ctx } from "./context.ts";
-import { joined, ownFlags, same, str } from "./shared.ts";
+import { str } from "./shared.ts";
 
 /** The first command of a diagram built from nothing, and `after` as that command leaves it. */
 export function diagramCreated(after: Diagram): { created: Op; empty: Diagram } {
@@ -84,7 +84,8 @@ export function diagramSettings(cx: Ctx): void {
 /** Says what changed of the styles the diagram marks and the look it holds itself. */
 export function diagramStyled(cx: Ctx): void {
   const { b, a, ops } = cx;
-  if (!same(b.style, a.style)) ops.push({ op: "diagram.set", style: joined(a.style) });
-  const diagramOwn = ownFlags(DIAGRAM_ATTRIBUTES.own, b, a);
-  if (Object.keys(diagramOwn).length > 0) ops.push({ op: "diagram.set", ...diagramOwn });
+  // A diagram's command is never joined to the one before it, so its styles and its own look are two.
+  const { style, ...own } = DIAGRAM_ATTRIBUTES.changes(b, a, "looks");
+  if (style !== undefined) ops.push({ op: "diagram.set", style });
+  if (Object.keys(own).length > 0) ops.push({ op: "diagram.set", ...own });
 }

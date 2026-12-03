@@ -2,7 +2,7 @@ import { labelOf } from "../../objects/labels.ts";
 import { LAYER_ATTRIBUTES, type Layer } from "../../objects/regions/layer.ts";
 import type { Op } from "../ops.ts";
 import type { Ctx } from "./context.ts";
-import { ownFlags, str, styleFlag } from "./shared.ts";
+import { str } from "./shared.ts";
 
 /** Where a new layer goes: after the layer before it, else before the first layer there is, else anywhere. */
 function newLayerPlace(prev: string | undefined, order: readonly string[]): Record<string, string> {
@@ -22,8 +22,7 @@ function layerMade(
     op: "layer.set",
     ids: [l.id],
     ...(text === undefined ? {} : { label: text }),
-    ...styleFlag(l.style),
-    ...ownFlags(LAYER_ATTRIBUTES.own, undefined, l),
+    ...LAYER_ATTRIBUTES.changes(undefined, l, "looks"),
     ...newLayerPlace(prev, order),
   };
 }

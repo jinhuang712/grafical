@@ -103,8 +103,8 @@ export const SIZE_KEYS = ["size", "width", "height"] as const;
  * line), and a margin the room outside the object's own box on that side.
  */
 export const own = <const K extends StyleKey>(...keys: K[]) =>
-  Object.fromEntries(keys.map((k) => [k, { ...STYLE_TABLE[k], own: true }])) as {
-    [P in K]: (typeof STYLE_TABLE)[P] & { own: true };
+  Object.fromEntries(keys.map((k) => [k, { ...STYLE_TABLE[k], own: true, step: "looks" }])) as {
+    [P in K]: (typeof STYLE_TABLE)[P] & { own: true; step: "looks" };
   };
 
 /** The inside, the outline and the ink of an object, which it holds itself. */
@@ -119,6 +119,7 @@ export const likeOf = (sort: string) =>
     value: nodeId,
     write: ref,
     help: { words: sort, about: `follow another ${sort}'s look; - lets go` },
+    step: "likes",
   });
 
 /** The styles an object marks, a later one over an earlier one, which the file writes as `@a @b`. */
@@ -130,6 +131,7 @@ export const STYLE_MARKS = attribute({
     about: "mark styles: a,b exactly these, +a adds one, -a takes one away, - clears them",
   },
   write: (v) => v.map(ref).join(" "),
+  step: "looks",
   read: (raw) => (typeof raw === "string" ? raw.split(" ").map((x) => x.slice(1)) : undefined),
 });
 

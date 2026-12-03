@@ -6,7 +6,7 @@ import type { GroupTitle, Label } from "../../objects/texts/label.ts";
 import type { Op } from "../ops.ts";
 import type { Ctx } from "./context.ts";
 import type { Members } from "./members.ts";
-import { ownFlags, str, styleFlag } from "./shared.ts";
+import { str } from "./shared.ts";
 
 /** Removes every group that does not keep its entry, taking it out of the group it sits in. */
 export function groupsGo(cx: Ctx): void {
@@ -96,8 +96,7 @@ function groupMade(ops: Op[], g: Group, label: Label): void {
     label: label.text as string,
     ...(label.sublabel === undefined ? {} : { sublabel: label.sublabel }),
     ...(g.type === undefined ? {} : { type: g.type }),
-    ...styleFlag(g.style),
-    ...ownFlags(GROUP_ATTRIBUTES.own, undefined, g),
+    ...GROUP_ATTRIBUTES.changes(undefined, g, "looks"),
   });
   const title = titleOf(label);
   if (title !== undefined) ops.push(titleAt(g.id, title));

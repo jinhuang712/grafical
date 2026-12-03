@@ -4,7 +4,7 @@ import { LANE_ATTRIBUTES } from "../../objects/regions/lane.ts";
 import type { Layer } from "../../objects/regions/layer.ts";
 import type { Ctx } from "./context.ts";
 import type { Members } from "./members.ts";
-import { lcs, ownFlags, styleFlag } from "./shared.ts";
+import { lcs } from "./shared.ts";
 
 /**
  * Whether the lanes' members must leave them: who is in them changes, a layer moves while `layered` lie in lanes, or
@@ -66,8 +66,7 @@ export function lanesSay(cx: Ctx): void {
         op: "lane.set",
         ids: [x.id],
         label: text,
-        ...styleFlag(x.style),
-        ...ownFlags(LANE_ATTRIBUTES.own, undefined, x),
+        ...LANE_ATTRIBUTES.changes(undefined, x, "looks"),
       });
     else if (text !== labelOf(b, was.id)?.text)
       ops.push({ op: "lane.set", ids: [x.id], label: text });

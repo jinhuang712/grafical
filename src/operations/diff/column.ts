@@ -3,7 +3,7 @@ import { labelOf } from "../../objects/labels.ts";
 import { COLUMN_ATTRIBUTES } from "../../objects/regions/column.ts";
 import type { Ctx } from "./context.ts";
 import type { Members } from "./members.ts";
-import { ownFlags, str, styleFlag } from "./shared.ts";
+import { str } from "./shared.ts";
 
 /** Removes every column that does not keep its entry. */
 export function columnsGo(cx: Ctx): void {
@@ -22,8 +22,7 @@ export function columnsSay(cx: Ctx): void {
         op: "column.set",
         ids: [c.id],
         ...(text === undefined ? {} : { label: text }),
-        ...styleFlag(c.style),
-        ...ownFlags(COLUMN_ATTRIBUTES.own, undefined, c),
+        ...COLUMN_ATTRIBUTES.changes(undefined, c, "looks"),
       });
     else {
       const was = (b.columns ?? []).some((y) => y.id === c.id) ? labelOf(b, c.id)?.text : undefined;

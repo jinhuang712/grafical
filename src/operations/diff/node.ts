@@ -6,7 +6,7 @@ import { nodesIn } from "../../objects/places.ts";
 import type { Op } from "../ops.ts";
 import type { Ctx } from "./context.ts";
 import { marksOf } from "./mark.ts";
-import { lcs, ownFlags, str, styleFlag } from "./shared.ts";
+import { lcs, str } from "./shared.ts";
 
 export interface Placed {
   node: DiagramNode;
@@ -35,8 +35,7 @@ function madeFlags(n: DiagramNode): Record<string, string> {
     type: n.type,
     ...(n.sublabel === undefined ? {} : { sublabel: n.sublabel }),
     ...sizeFlags(n),
-    ...styleFlag(n.style),
-    ...ownFlags(NODE_ATTRIBUTES.own, undefined, n),
+    ...NODE_ATTRIBUTES.changes(undefined, n, "looks"),
   };
 }
 /** Removes every node that `after` does not hold. */

@@ -6,7 +6,7 @@
 
 import { z } from "zod";
 import type { ErrorCode, OpError } from "../../core/errors.ts";
-import type { Given, Held, Help, Table, Target } from "./attribute.ts";
+import type { Given, Held, Help, Step, Table, Target } from "./attribute.ts";
 import { closest } from "./suggest.ts";
 import { listOf, RESET } from "./words.ts";
 import { kebab } from "./write.ts";
@@ -110,6 +110,19 @@ function flags(t: Table, o: object): Record<string, unknown> {
       if (x === undefined || (isList(a) && (x as string[]).length === 0)) return [];
       return [[fieldOf(k, a), isList(a) ? said(a, x) : x]];
     }),
+  );
+}
+
+/**
+ * The attributes of step `step` that an object holds otherwise than it did, as the operation's fields that set them:
+ * each as its flag's words, and `-` for one it no longer holds. An object `was` that is none held none.
+ */
+function changes(t: Table, was: object | undefined, now: object, step: Step) {
+  const [w, n] = [(was ?? {}) as Record<string, unknown>, now as Record<string, unknown>];
+  return Object.fromEntries(
+    Object.entries(t)
+      .filter(([k, a]) => a.step === step && said(a, w[k]) !== said(a, n[k]))
+      .map(([k, a]) => [fieldOf(k, a), n[k] === undefined ? RESET : said(a, n[k])]),
   );
 }
 
@@ -255,12 +268,6 @@ function prune<O extends object>(
   return { changed, kept: out as O };
 }
 
-/** The attributes of a table that are a style's attributes the object holds itself, by their names in the model. */
-export type Own<T extends Table> = {
-  [K in keyof T]: T[K] extends { own: true } ? K : never;
-}[keyof T] &
-  string;
-
 /** What every attribute of a table does alike, for `table` to give with the table. */
 export function bundle<T extends Table>(t: T) {
   return {
@@ -270,10 +277,6 @@ export function bundle<T extends Table>(t: T) {
     references: Object.entries(t)
       .filter(([, a]) => a.to !== undefined)
       .map(([k, a]) => kebab(fieldOf(k, a))),
-    /** The style's attributes the object holds itself, by their names in the model, in the table's order. */
-    own: Object.entries(t)
-      .filter(([, a]) => a.own === true)
-      .map(([k]) => k) as Own<T>[],
     /** Every sort of object the references may name. */
     to: unique(Object.values(t).flatMap((a) => a.to ?? [])) as Target[],
     /** The object's attributes as its line in `show` says them: ` flag=words` for each. */
@@ -282,6 +285,8 @@ export function bundle<T extends Table>(t: T) {
     same: (x: Given<T>, y: Given<T>): boolean => same(t, x, y),
     /** The object's attributes as the operation's fields that set them. */
     flags: (o: Given<T>): Record<string, unknown> => flags(t, o),
+    /** The attributes of a step the object holds otherwise than `was` did: `-` for one it no longer holds. */
+    changes: (was: Given<T> | undefined, now: Given<T>, step: Step) => changes(t, was, now, step),
     /** Every id the object's references name. */
     ids: (o: Given<T>): string[] => ids(t, o),
     /** What an operation gives of the attributes: none for one it takes back. */
