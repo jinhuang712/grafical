@@ -19,7 +19,13 @@ describe("steerProblems", () => {
     ]);
     expect(steerProblems(d, 0)).toEqual([
       { code: "no-trunk", index: 0, field: "with", found: "b-d", facts: { chain: ["b-d", "a-c"] } },
-      { code: "unknown-edge", index: 0, field: "with", found: "nope", facts: {} },
+      {
+        code: "unknown-edge",
+        index: 0,
+        field: "with",
+        found: "nope",
+        facts: { near: ["a-c", "b-d", "a-d"] },
+      },
     ]);
   });
 });

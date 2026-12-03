@@ -37,8 +37,14 @@ describe("likeProblems", () => {
         found: "b",
         facts: { chain: ["b", "a", "b"] },
       },
-      { code: "unknown-node", index: 2, field: "like", found: "nope", facts: {} },
-      { code: "unknown-edge", index: 2, field: "like", found: "c", facts: {} },
+      {
+        code: "unknown-node",
+        index: 2,
+        field: "like",
+        found: "nope",
+        facts: { near: ["a", "b", "c"] },
+      },
+      { code: "unknown-edge", index: 2, field: "like", found: "c", facts: { near: ["a-b"] } },
     ]);
   });
 });

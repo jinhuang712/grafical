@@ -3,20 +3,41 @@
 
 import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
+import { EDGE_ATTRIBUTES } from "../../objects/edges/edge.ts";
+import { among } from "../../objects/members.ts";
+import { NODE_ATTRIBUTES } from "../../objects/nodes/node.ts";
 import { everyNode } from "../../objects/places.ts";
+import { GROUP_ATTRIBUTES } from "../../objects/regions/group.ts";
+import { LANE_ATTRIBUTES } from "../../objects/regions/lane.ts";
 
 export interface Follower {
   id: string;
   like?: string;
 }
 
-/** The sorts whose objects may follow a look, each with the code that refuses a name it does not hold. */
-export const LIKE_SORTS = [
-  { code: "unknown-node", all: (d: Diagram): readonly Follower[] => everyNode(d) },
-  { code: "unknown-edge", all: (d: Diagram): readonly Follower[] => d.edges },
-  { code: "unknown-group", all: (d: Diagram): readonly Follower[] => d.groups ?? [] },
-  { code: "unknown-lane", all: (d: Diagram): readonly Follower[] => d.lanes ?? [] },
-] as const;
+/** The refusals of a look to follow that names no object of its sort, from the sort's table, at operation `i`. */
+type Unknown = (d: Diagram, like: string, i: number) => OpError[];
+
+/** The sorts whose objects may follow a look, each with the refusal of a name it does not hold. */
+export const LIKE_SORTS: readonly { all: (d: Diagram) => readonly Follower[]; unknown: Unknown }[] =
+  [
+    {
+      all: (d) => everyNode(d),
+      unknown: (d, like, i) => NODE_ATTRIBUTES.unknown({ like }, among(d), i),
+    },
+    {
+      all: (d) => d.edges,
+      unknown: (d, like, i) => EDGE_ATTRIBUTES.unknown({ like }, among(d), i),
+    },
+    {
+      all: (d) => d.groups ?? [],
+      unknown: (d, like, i) => GROUP_ATTRIBUTES.unknown({ like }, among(d), i),
+    },
+    {
+      all: (d) => d.lanes ?? [],
+      unknown: (d, like, i) => LANE_ATTRIBUTES.unknown({ like }, among(d), i),
+    },
+  ];
 
 /** The circle that `id` following `like` would close, or undefined when it closes none. */
 export function likeCircle(
@@ -38,12 +59,13 @@ export function likeCircle(
 /** What a file's `like` attributes break: a name nothing holds, or a circle. */
 export function likeProblems(d: Diagram, index: number): OpError[] {
   const errors: OpError[] = [];
-  for (const { code, all } of LIKE_SORTS) {
+  for (const { all, unknown } of LIKE_SORTS) {
     const list = all(d);
     for (const o of list) {
       if (o.like === undefined) continue;
-      if (!list.some((x) => x.id === o.like)) {
-        errors.push({ code, index, field: "like", found: o.like, facts: {} });
+      const named = unknown(d, o.like, index);
+      if (named.length > 0) {
+        errors.push(...named);
         continue;
       }
       const chain = likeCircle(list, o.id, o.like);
