@@ -1,11 +1,19 @@
 import { laneRun, wallRun } from "../../objects/runs.ts";
 import { firstClear } from "../base/along.ts";
 import { cmpIds } from "../base/ids.ts";
-import { BAND, BAR, GROUP, LANE, WALL } from "../base/sizes.ts";
+import { BAND, BAR, GROUP, WALL } from "../base/sizes.ts";
 import { centreX, type PLayer, type PNode, reach } from "../place/across.ts";
 import { routeAcross } from "../route/index.ts";
 import type { RouteExtra } from "../route/types.ts";
+import type { Thing } from "../things.ts";
 import type { sides } from "./measure.ts";
+import {
+  forbidTopOf,
+  gutterSidesOf,
+  type Placed,
+  placedThings,
+  spacesAboveOf,
+} from "./route-room.ts";
 
 type Sided = ReturnType<typeof sides>;
 /** Where an edge meets a bar: the edge, which of its ends, and the x of its other end. */
@@ -229,44 +237,6 @@ function freeHead(content: Content, l: PLayer, w: number, cuts: Taken[]): number
 type Banded = ReturnType<typeof bands>;
 
 /**
- * Where no vertical edge may pass: a band's label, above its layer, and a wall up and down, in the layers it spans
- * (specs/decisions, "Walls as space"). A group's label moves no edge: an edge across it refuses the write; nor does a
- * bar's, seated once the edges are routed (specs/decisions, "A label moves no node and no edge"). A column lane's
- * sides run the whole height: no edge runs along one.
- */
-function forbidTopOf(c: Banded, laneSides: number[]): Spans<number> {
-  const forbidTop: Spans<number> = new Map();
-  for (const b of c.besideWalls) {
-    for (let r = b.top; r <= b.bottom; r++) {
-      forbidTop.set(r, [...(forbidTop.get(r) ?? []), [b.x0, b.x1]]);
-    }
-  }
-  forbidBandLabels(c, forbidTop);
-  forbidLaneSides(c, laneSides, forbidTop);
-  return forbidTop;
-}
-
-/** Adds to forbidTop the label of each band that is no bar, above its layer. */
-function forbidBandLabels(c: Banded, forbidTop: Spans<number>): void {
-  for (const [li, b] of c.bandLayers) {
-    if (b.label === undefined || b.bar) continue;
-    const list = forbidTop.get(li) ?? [];
-    list.push([b.labelX - GROUP.labelClear, b.labelX + b.labelW + GROUP.labelClear]);
-    forbidTop.set(li, list);
-  }
-}
-
-/** Adds to forbidTop each side of a column lane, in every layer. */
-function forbidLaneSides(c: Banded, laneSides: number[], forbidTop: Spans<number>): void {
-  if (laneSides.length === 0) return;
-  for (const l of c.layers) {
-    const list = forbidTop.get(l.index) ?? [];
-    for (const x of laneSides) list.push([x - LANE.lineClear, x + LANE.lineClear]);
-    forbidTop.set(l.index, list);
-  }
-}
-
-/**
  * Walls that run across (specs/decisions, "Walls as space"): each takes its own space in the gutter just below the
  * lowest layer of its upper side, after the gutter's tracks.
  */
@@ -289,31 +259,50 @@ function spanOfId(c: Banded, id: string): number[] {
   return [];
 }
 
+/** What is placed before routing, as route-room.ts draws it in rows: walls, frames, and the bands' labels. */
+function placedOf(c: Banded, acrossWalls: ReturnType<typeof acrossWallsOf>): Placed {
+  const { placement } = c;
+  const bandX0 = c.contentLeft - BAND.padX;
+  const bandX1 = c.contentRight + BAND.padX;
+  return {
+    besideWalls: c.besideWalls.map((b) => ({ id: b.wall.id, ...b })),
+    acrossWalls: acrossWalls.flatMap(({ wall, gutter }) => {
+      const xs = [...wall.between, ...wall.and].flatMap((id) => spanOfId(c, id));
+      if (xs.length === 0) return [];
+      const [x0, x1] = [Math.min(...xs) - WALL.reach, Math.max(...xs) + WALL.reach];
+      return [{ id: wall.id, x0, x1, gutter }];
+    }),
+    groups: placement.groups,
+    lanes: laneRun(c.d) === "columns" ? placement.lanes : [],
+    bands: [...c.bandLayers].flatMap(([layer, b]) =>
+      b.bar || !Number.isFinite(bandX0)
+        ? []
+        : [
+            {
+              id: b.id,
+              x0: bandX0,
+              x1: bandX1,
+              layer,
+              ...(b.label === undefined ? {} : { label: { x: b.labelX, w: b.labelW } }),
+            },
+          ],
+    ),
+    layers: c.layers.length,
+  };
+}
+
 /**
- * Where an edge between two nodes of a layer may not take the gutter above it: a wall across there lies between the
- * gutter's tracks and the layer, a wall up and down runs through it or reaches into it, and a lane's border runs
- * below its tracks.
+ * Where an edge between two nodes of a layer may not take the gutter above it: a wall's space lies in it, or, where
+ * lanes run as layers, a lane's border runs below its tracks.
  */
-function closedAboveOf(
-  c: Banded,
-  acrossWalls: ReturnType<typeof acrossWallsOf>,
-  run: ReturnType<typeof laneRun>,
-): Spans<number> {
+function closedAboveOf(c: Banded, things: Thing[], run: ReturnType<typeof laneRun>): Spans<number> {
   const { d, layers } = c;
-  const closedAbove: Spans<number> = new Map();
-  const close = (li: number, span: [number, number]) =>
-    closedAbove.set(li, [...(closedAbove.get(li) ?? []), span]);
-  for (const { wall, gutter } of acrossWalls) {
-    const xs = [...wall.between, ...wall.and].flatMap((id) => spanOfId(c, id));
-    if (xs.length > 0)
-      close(gutter + 1, [Math.min(...xs) - WALL.reach, Math.max(...xs) + WALL.reach]);
-  }
-  // A wall up and down reaches past its nodes, into the gutters above and below its layers.
-  for (const b of c.besideWalls) for (let r = b.top; r <= b.bottom + 1; r++) close(r, [b.x0, b.x1]);
+  const closedAbove = spacesAboveOf(things, layers.length);
   if (run === "layers") {
     const laneOf = (i: number) => d.layers[layers[i]?.index ?? -1]?.lane;
     for (let i = 1; i < layers.length; i++) {
-      if (laneOf(i) !== laneOf(i - 1)) close(i, [-Infinity, Infinity]);
+      if (laneOf(i) !== laneOf(i - 1))
+        closedAbove.set(i, [...(closedAbove.get(i) ?? []), [-Infinity, Infinity]]);
     }
   }
   return closedAbove;
@@ -364,16 +353,16 @@ export function forbidden(c: Banded) {
   const { d, placement } = c;
   const run = laneRun(d);
   const colLanes = run === "columns" ? placement.lanes : [];
-  const laneSides = colLanes.flatMap((l, k) => (k === 0 ? [l.x0, l.x1] : [l.x1]));
   const acrossWalls = acrossWallsOf(c);
+  const things = placedThings(placedOf(c, acrossWalls));
   const extra: RouteExtra = {
     sideways: c.sideways,
-    forbidTop: forbidTopOf(c, laneSides),
+    forbidTop: forbidTopOf(things, c.layers.length),
     forbidGap: forbidGapOf(c),
     sideLabelX: placement.sideLabels,
     alone: new Set(c.ends.ends.keys()),
     bandEnds: bandEndsOf(c),
-    closedAbove: closedAboveOf(c, acrossWalls, run),
+    closedAbove: closedAboveOf(c, things, run),
     boxes: placement.groups.map((g) => ({
       id: g.id,
       x0: g.x0,
@@ -382,7 +371,7 @@ export function forbidden(c: Banded) {
       bottom: g.bottom,
       members: new Set(g.members),
     })),
-    laneSides,
+    gutterSides: gutterSidesOf(things, c.layers.length),
     noSideExit: noSideExitOf(c, run),
     paint: c.theme.paint,
     types: c.d.types,

@@ -185,10 +185,7 @@ export function routeAcross({
     pitch,
     extra,
     gapsByLayer: layers.map((l) => gapsOf(l, extra)),
-    sides: layers.map((_, g) => [
-      ...extra.boxes.filter((b) => b.top <= g && b.bottom > g).flatMap((b) => [b.x0, b.x1]),
-      ...extra.laneSides,
-    ]),
+    sides: layers.map((_, g) => extra.gutterSides[g] ?? []),
   };
   const r = routeAll(pass);
   return { ...r, ...extentOf(r.gutters) };

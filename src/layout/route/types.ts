@@ -9,7 +9,10 @@ import type { SideSlot } from "../place/sideways.ts";
 export interface RouteExtra {
   /** Edges that run straight sideways between neighbours, and their edges. */
   sideways: Map<string, SideSlot>;
-  /** x spans no vertical edge may take where it enters a layer from above: band labels. */
+  /**
+   * x spans, by layer, no vertical track may take where it enters the layer from above or runs through it: a band's
+   * label, a wall's space, and each frame's side, which no track runs along.
+   */
   forbidTop: Map<number, [number, number][]>;
   /** x spans no track may take in a gap, by `${layer}:${k}`: labels of sideways edges. */
   forbidGap: Map<string, [number, number][]>;
@@ -31,12 +34,11 @@ export interface RouteExtra {
   boxes: Box[];
   /**
    * x spans, by layer, where an edge between two nodes of the layer may not run through the
-   * gutter above it: a wall across or a lane's border lies between its tracks and the
-   * layer, or a wall up and down runs through it or reaches into it.
+   * gutter above it: a wall's space lies in it, or a lane's border runs below its tracks.
    */
   closedAbove: Map<number, [number, number][]>;
-  /** The x of each side of a column lane (specs/decisions, "Lanes run one way"): each runs through every gutter. */
-  laneSides: number[];
+  /** The x of each frame's side that runs through the whole of a gutter, by gutter: no label lies across one. */
+  gutterSides: number[][];
   /** The paint of the diagram's theme and its own types, which say which edges draw one line and may share a trunk. */
   paint: Paint;
   types: readonly TypeDef[] | undefined;
@@ -63,7 +65,7 @@ export const NO_EXTRA: RouteExtra = {
   noSideExit: new Set(),
   boxes: [],
   closedAbove: new Map(),
-  laneSides: [],
+  gutterSides: [],
   paint: PAINT,
   types: undefined,
 };

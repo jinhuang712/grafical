@@ -79,25 +79,26 @@ export interface DrawnEdge {
   blocked?: string[];
 }
 
-/** What has been drawn so far: the finished scene, or the parts a stage of the layout has made. */
-export type Drawn = { edges?: DrawnEdge[] } & Partial<
-  Pick<
-    Scene,
-    | "title"
-    | "subtitle"
-    | "note"
-    | "legend"
-    | "legendFrame"
-    | "groups"
-    | "bands"
-    | "lanes"
-    | "headings"
-    | "walls"
-    | "notes"
-    | "texts"
-    | "nodes"
-  >
->;
+/** A text as far as what it draws: its box. */
+type DrawnText = { bbox: Rect };
+/** A region or a wall as far as what it draws: its box, and what is placed on it so far. */
+type Boxed = { id: string; rect: Rect };
+export type DrawnGroup = Boxed & { label?: DrawnText; sublabel?: DrawnText };
+export type DrawnBand = Boxed & { bar?: true; label?: DrawnText; blocked?: true };
+export type DrawnLane = Boxed & { head?: Rect };
+export type DrawnWall = Boxed & { label?: DrawnText; line?: SceneWall["line"]; blocked?: true };
+
+/** The parts of a scene that hold texts of their own and nothing else. */
+type SceneTexts = "title" | "subtitle" | "note" | "legend" | "texts";
+
+/** What has been drawn so far: the finished scene, the parts a stage of the layout has made, or what is placed before the edges are routed. */
+export type Drawn = {
+  edges?: DrawnEdge[];
+  groups?: DrawnGroup[];
+  bands?: DrawnBand[];
+  lanes?: DrawnLane[];
+  walls?: DrawnWall[];
+} & Partial<Pick<Scene, SceneTexts | "legendFrame" | "headings" | "notes" | "nodes">>;
 
 /** A thing of a sort, with what its sort is. */
 function thing(id: string, sort: Sort, rect: Rect, more: Partial<Thing> = {}): Thing {
@@ -146,7 +147,7 @@ const blockedOf = (x: { blocked?: unknown }): Partial<Thing> =>
   x.blocked === undefined ? {} : { blocked: true };
 
 /** A group's frame and its title, the label and the sublabel. */
-function groupThings(g: NonNullable<Drawn["groups"]>[number]): Thing[] {
+function groupThings(g: DrawnGroup): Thing[] {
   const titles = [g.label, g.sublabel].flatMap((t) => (t === undefined ? [] : [t]));
   return [
     thing(g.id, "group", g.rect),
@@ -155,7 +156,7 @@ function groupThings(g: NonNullable<Drawn["groups"]>[number]): Thing[] {
 }
 
 /** A band's frame and label, or a bar and its label. */
-function bandThings(b: NonNullable<Drawn["bands"]>[number]): Thing[] {
+function bandThings(b: DrawnBand): Thing[] {
   const bar = b.bar === true;
   const out = [thing(b.id, bar ? "bar" : "band", b.rect, bar ? { across: true } : {})];
   if (b.label === undefined) return out;
@@ -171,7 +172,7 @@ function regions(d: Drawn): Thing[] {
     // One footprint for a lane's label: the head drawn around it.
     ...(d.lanes ?? []).flatMap((x) => [
       thing(x.id, "lane", x.rect),
-      thing(x.id, "lane-head", x.head, { on: x.id }),
+      ...(x.head === undefined ? [] : [thing(x.id, "lane-head", x.head, { on: x.id })]),
     ]),
     ...(d.headings ?? []).map((h) => thing(h.id, "heading", h.label.bbox)),
   ];

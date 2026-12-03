@@ -72,14 +72,14 @@ function intoTarget(pl: Plan, at: Beside, ctx: ExitContext): number | undefined 
 
 /**
  * The x a side exit turns at: the corridor's track, where it lies in the open beside the
- * source and an edge that goes up passes the labels at the top of the source's layer; for a
+ * source and clear of what the source's layer forbids, a frame's side among it; for a
  * stated side away, the near end of the open space; else into the target's centre.
  */
 function exitX(pl: Plan, turning: Turning, at: Beside, ctx: ExitContext): number | undefined {
   const corridor = pl.between.length > 0 ? pl.gapX[0] : undefined;
   if (corridor !== undefined) {
-    const labels = pl.kind === "up" ? (ctx.forbidTop.get(pl.u.layer) ?? []) : [];
-    return corridorTurn(corridor, at, labels);
+    // The turn runs up or down through the source's layer: it keeps out of what that layer forbids.
+    return corridorTurn(corridor, at, ctx.forbidTop.get(pl.u.layer) ?? []);
   }
   if (turning.away) return nearEnd(at, turning.side);
   return intoTarget(pl, at, ctx);
@@ -256,14 +256,14 @@ function searchedX(pl: Plan, entry: Entry, ctx: EntryContext): number | undefine
 
 /**
  * The x a side entry turns at: the corridor's track, where it lies in the open beside the
- * target and an edge that comes down passes the labels at the top of the target's layer;
+ * target and clear of what the target's layer forbids, a frame's side among it;
  * for a stated side away, the near end of the open space; else searched for.
  */
 function entryX(pl: Plan, entry: Entry, ctx: EntryContext): number | undefined {
   const corridor = pl.between.length > 0 ? pl.gapX[pl.gapX.length - 1] : undefined;
   if (corridor !== undefined) {
-    const labels = pl.kind === "down" ? (ctx.forbidTop.get(pl.v.layer) ?? []) : [];
-    return corridorTurn(corridor, entry.at, labels);
+    // The turn runs up or down through the target's layer: it keeps out of what that layer forbids.
+    return corridorTurn(corridor, entry.at, ctx.forbidTop.get(pl.v.layer) ?? []);
   }
   if (entry.turning.away) return nearEnd(entry.at, entry.turning.side);
   return searchedX(pl, entry, ctx);
