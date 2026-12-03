@@ -1,13 +1,16 @@
-// What the tests of the command line share: the entry file to start, a folder to start it in, and the runs.
+// What the tests of the command line share: a folder to run it in, and the runs. A run calls the command line in this
+// process with a context of its own; the entry file is started as a child process only where the shell entry itself is
+// under test.
 
 import { spawnSync } from "node:child_process";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { afterAll } from "vitest";
+import { run } from "../../src/cli/main.ts";
 import { typed } from "./argv.ts";
 
-/** The entry file of the command line, which the tests start as a child process. */
+/** The entry file of the command line, which the tests of the shell entry start as a child process. */
 export const MAIN = resolve(import.meta.dirname, "../../src/cli/main.ts");
 
 /**
@@ -20,7 +23,7 @@ export const GIT_FREE_ENV = Object.fromEntries(
 
 /** What a run of the command line gave back: its exit code and what it printed to each stream. */
 export interface Run {
-  code: number | null;
+  code: number;
   out: string;
   err: string;
 }
@@ -34,24 +37,46 @@ export function tempDir(name: string): string {
   return dir;
 }
 
-/** Runs the command line in `cwd` with `args` as given. */
-export function runMain(cwd: string, args: readonly string[], env = process.env): Run {
+/** Runs the command line in this process, in `cwd` with `args` as given. */
+export async function runMain(
+  cwd: string,
+  args: readonly string[],
+  env: NodeJS.ProcessEnv = process.env,
+): Promise<Run> {
+  let out = "";
+  let err = "";
+  const code = await run({
+    words: [...args],
+    cwd,
+    env,
+    out: (s) => {
+      out += s;
+    },
+    err: (s) => {
+      err += s;
+    },
+  });
+  return { code, out, err };
+}
+
+/** Starts the command line as a child process, in `cwd` with `args` as given: the shell entry, as a caller meets it. */
+export function runShell(cwd: string, args: readonly string[], env = process.env): Run {
   const r = spawnSync("node", [MAIN, ...args], { cwd, env, encoding: "utf8" });
-  return { code: r.status, out: r.stdout, err: r.stderr };
+  return { code: r.status ?? -1, out: r.stdout, err: r.stderr };
 }
 
 /** Runs the command line in `cwd` with `args` stated by their parts, as `typed` puts them in the form a caller types. */
-export function runTyped(cwd: string, args: readonly string[], env = process.env): Run {
+export function runTyped(cwd: string, args: readonly string[], env = process.env): Promise<Run> {
   return runMain(cwd, typed(args), env);
 }
 
 /** Runs the command line on `file` in `cwd`: the exit code, and both streams in `out`. */
-export function runOnFile(
+export async function runOnFile(
   cwd: string,
   file: string,
   args: readonly string[],
   env = process.env,
-): { code: number | null; out: string } {
-  const r = runMain(cwd, ["-f", file, ...args], env);
+): Promise<{ code: number; out: string }> {
+  const r = await runMain(cwd, ["-f", file, ...args], env);
   return { code: r.code, out: r.out + r.err };
 }

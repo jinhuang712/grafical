@@ -11,25 +11,37 @@ const run = (...args: string[]) => runOnFile(dir, "a.grafical", args, GIT_FREE_E
 const file = () => readFileSync(join(dir, "a.grafical"), "utf8");
 
 describe("a node's multiples on the command line", () => {
-  it("are set on nodes and styles, said back as changed fields, and refused elsewhere", () => {
-    expect(run("diagram", "--set", "--title", "T").code).toBe(0);
-    run("layer", "--set", "l");
-    run("node", "--set", "x", "--layer", "l", "--label", "X");
-    run("node", "--set", "s", "--layer", "l", "--label", "S", "--type", "initial", "--after", "x");
-    const set = run("node", "--set", "x", "--width", "1.5", "--height", "2");
+  it("are set on nodes and styles, said back as changed fields, and refused elsewhere", async () => {
+    expect((await run("diagram", "--set", "--title", "T")).code).toBe(0);
+    await run("layer", "--set", "l");
+    await run("node", "--set", "x", "--layer", "l", "--label", "X");
+    await run(
+      "node",
+      "--set",
+      "s",
+      "--layer",
+      "l",
+      "--label",
+      "S",
+      "--type",
+      "initial",
+      "--after",
+      "x",
+    );
+    const set = await run("node", "--set", "x", "--width", "1.5", "--height", "2");
     expect(set.code).toBe(0);
     expect(set.out).toContain("CHANGED node=x fields=height,width");
     expect(file()).toContain("  width: 1.5\n  height: 2\n");
-    expect(run("node", "--set", "x", "--width", "1.5").out).toMatch(/^UNCHANGED/);
-    expect(run("node", "--set", "x", "--height", "-").out).toContain(
+    expect((await run("node", "--set", "x", "--width", "1.5")).out).toMatch(/^UNCHANGED/);
+    expect((await run("node", "--set", "x", "--height", "-")).out).toContain(
       "CHANGED node=x fields=height",
     );
 
-    const odd = run("node", "--set", "x", "--width", "3");
+    const odd = await run("node", "--set", "x", "--width", "3");
     expect(odd.code).toBe(1);
     expect(odd.out).toContain("allowed: 0.75, 1.25, 1.5, 2");
 
-    const style = run("style", "--set", "big", "--size", "l", "--width", "2");
+    const style = await run("style", "--set", "big", "--size", "l", "--width", "2");
     expect(style.code).toBe(0);
     expect(file()).toContain("<style> big {\n  size: l\n  width: 2\n}");
 
@@ -38,18 +50,18 @@ describe("a node's multiples on the command line", () => {
       ["edge", "--set", "x-s", "--from", "x", "--to", "s", "--width", "2"],
       ["diagram", "--set", "--width", "2"],
     ]) {
-      expect(run(...args).code, args.join(" ")).toBe(2);
+      expect((await run(...args)).code, args.join(" ")).toBe(2);
     }
 
-    const dot = run("node", "--set", "s", "--width", "2");
+    const dot = await run("node", "--set", "s", "--width", "2");
     expect(dot.code).toBe(1);
     expect(dot.out).toContain("ERROR fixed-size");
     expect(dot.out).toContain("next: node --set, type --set");
   });
 
-  it("are on the help pages of node --set and style --set", () => {
-    expect(run("node", "--set", "--help").out).toMatch(/--width <n>.*--height <n>/s);
-    expect(run("style", "--set", "--help").out).toMatch(
+  it("are on the help pages of node --set and style --set", async () => {
+    expect((await run("node", "--set", "--help")).out).toMatch(/--width <n>.*--height <n>/s);
+    expect((await run("style", "--set", "--help")).out).toMatch(
       /--size <size>.*--width <n>.*--height <n>/s,
     );
   });

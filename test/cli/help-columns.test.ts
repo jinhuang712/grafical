@@ -1,18 +1,16 @@
 // Every list of commands in the help starts its descriptions at one column, as commander lays them out, though the
 // help names each term in the form it is typed in.
 
-import { spawnSync } from "node:child_process";
-import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
+import { runMain } from "./sandbox.ts";
 
-const MAIN = resolve(import.meta.dirname, "../../src/cli/main.ts");
-const page = (...args: string[]) =>
-  spawnSync("node", [MAIN, ...args, "--help"], { encoding: "utf8" }).stdout;
+const page = async (...args: string[]) =>
+  (await runMain(import.meta.dirname, [...args, "--help"])).out;
 
 describe("the help's lists of commands", () => {
   for (const args of [[], ["node"], ["edge"], ["group"]]) {
-    it(`start every description at one column on ${["grafical", ...args].join(" ")} --help`, () => {
-      const text = page(...args);
+    it(`start every description at one column on ${["grafical", ...args].join(" ")} --help`, async () => {
+      const text = await page(...args);
       const list = text.split("\nCommands:\n")[1]?.split("\n\n")[0] ?? "";
       const starts = list
         .split("\n")

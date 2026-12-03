@@ -11,12 +11,11 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { commandLines } from "../../src/cli/diff.ts";
-import { run as runCommandLine } from "../../src/cli/main.ts";
 import type { Diagram } from "../../src/objects/diagram.ts";
 import { diffDiagrams } from "../../src/operations/diff/index.ts";
 import { readDiagram } from "../../src/pipeline/apply.ts";
 import { commandTree } from "./commands.ts";
-import { GIT_FREE_ENV, MAIN, runTyped, tempDir } from "./sandbox.ts";
+import { GIT_FREE_ENV, MAIN, runMain, runTyped, tempDir } from "./sandbox.ts";
 
 const dir = tempDir("diff");
 
@@ -35,20 +34,20 @@ function git(...args: string[]) {
 }
 
 describe('grafical diff (specs/decisions, "Git as the history")', () => {
-  it("reports changes since a revision as command lines that replay them", () => {
+  it("reports changes since a revision as command lines that replay them", async () => {
     git("init", "-q");
     const f = "d.grafical";
-    run("diagram", "set", f, "--title", "D");
-    run("layer", "set", f, "row", "--label", "Row");
-    run("node", "set", f, "a", "--layer", "row", "--label", "A");
+    await run("diagram", "set", f, "--title", "D");
+    await run("layer", "set", f, "row", "--label", "Row");
+    await run("node", "set", f, "a", "--layer", "row", "--label", "A");
     git("add", f);
     git("commit", "-q", "-m", "first");
-    expect(run("diff", f).out).toBe("# no changes\n");
+    expect((await run("diff", f)).out).toBe("# no changes\n");
 
-    run("node", "set", f, "a", "--label", "Alpha beta");
-    run("node", "set", f, "b", "--layer", "row", "--label", "B's", "--last");
-    run("edge", "set", f, "a-b", "--from", "a", "--to", "b", "--label", "reads\\nwrites");
-    const d = run("diff", f);
+    await run("node", "set", f, "a", "--label", "Alpha beta");
+    await run("node", "set", f, "b", "--layer", "row", "--label", "B's", "--last");
+    await run("edge", "set", f, "a-b", "--from", "a", "--to", "b", "--label", "reads\\nwrites");
+    const d = await run("diff", f);
     expect(d.code).toBe(0);
     expect(d.out).toBe(
       [
@@ -58,7 +57,7 @@ describe('grafical diff (specs/decisions, "Git as the history")', () => {
         "",
       ].join("\n"),
     );
-    const json = JSON.parse(run("diff", f, "HEAD", "--json").out);
+    const json = JSON.parse((await run("diff", f, "HEAD", "--json")).out);
     expect(json.outcome).toBe("OK");
     expect(json.commands).toEqual(d.out.trimEnd().split("\n"));
 
@@ -77,15 +76,15 @@ describe('grafical diff (specs/decisions, "Git as the history")', () => {
     );
   });
 
-  it("builds a file the revision does not have from nothing", () => {
-    run("diagram", "set", "n.grafical", "--title", "New");
-    expect(run("diff", "n.grafical").out).toBe(
+  it("builds a file the revision does not have from nothing", async () => {
+    await run("diagram", "set", "n.grafical", "--title", "New");
+    expect((await run("diff", "n.grafical")).out).toBe(
       "grafical -f n.grafical diagram --set --title New\n",
     );
   });
 
-  it("refuses a revision that does not exist", () => {
-    const r = run("diff", "d.grafical", "nosuchrev");
+  it("refuses a revision that does not exist", async () => {
+    const r = await run("diff", "d.grafical", "nosuchrev");
     expect(r.code).toBe(1);
     expect(r.out).toContain("bad-revision");
   });
@@ -106,8 +105,8 @@ describe('grafical diff (specs/decisions, "Git as the history")', () => {
           file,
           commandTree(),
         )) {
-          const out = await inProcess(into, shellWords(line).slice(1));
-          expect(out.code, `${name}: ${line}\n${out.text}`).toBe(0);
+          const out = await runMain(into, shellWords(line).slice(1));
+          expect(out.code, `${name}: ${line}\n${out.out}${out.err}`).toBe(0);
         }
         expect(readFileSync(file, "utf8"), name).toBe(text);
       }
@@ -137,14 +136,4 @@ function shellWords(line: string): string[] {
   }
   if (word !== undefined) words.push(word);
   return words;
-}
-
-/** A command run in this process: its exit code and what it printed. */
-async function inProcess(cwd: string, words: string[]): Promise<{ code: number; text: string }> {
-  let text = "";
-  const write = (s: string) => {
-    text += s;
-  };
-  const code = await runCommandLine({ words, cwd, env: process.env, out: write, err: write });
-  return { code, text };
 }

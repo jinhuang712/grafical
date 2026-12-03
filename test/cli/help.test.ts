@@ -1,4 +1,3 @@
-import { spawnSync } from "node:child_process";
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Command } from "commander";
@@ -16,7 +15,7 @@ import { edgeTypes, nodeTypes } from "../../src/theme/paint.ts";
 import { PAINT } from "../../src/theme/themes.ts";
 import { edgeLooks } from "../fixtures/diagrams.ts";
 import { commandTree } from "./commands.ts";
-import { MAIN, runTyped, tempDir } from "./sandbox.ts";
+import { runMain, runTyped, tempDir } from "./sandbox.ts";
 
 // Each page runs the real command line.
 const dir = tempDir("help");
@@ -42,10 +41,10 @@ function page(c: Command): string {
 }
 
 describe('help pages (specs/decisions, "Help for the tool, guides for best practice")', () => {
-  it("each page belongs to a command, shows its paragraph and sections, and fits a terminal", () => {
+  it("each page belongs to a command, shows its paragraph and sections, and fits a terminal", async () => {
     commandTree();
     for (const path of ["", ...Object.keys(PAGES)]) {
-      const r = run(...(path === "" ? [] : path.split(" ")), "--help");
+      const r = await run(...(path === "" ? [] : path.split(" ")), "--help");
       expect(r.code, path).toBe(0);
       // The paragraph may be wrapped anew; its words and the sections are shown as written.
       const words = (s: string) => s.replace(/\s+/g, " ");
@@ -69,8 +68,8 @@ describe('help pages (specs/decisions, "Help for the tool, guides for best pract
     }
   });
 
-  it("the entry page names every command as the command line takes it", () => {
-    const entry = run("--help").out;
+  it("the entry page names every command as the command line takes it", async () => {
+    const entry = (await run("--help")).out;
     const said = entry.replace(/\s+/g, " ");
     const verbs = new Map<string, Set<string>>();
     for (const name of OP_NAMES) {
@@ -94,8 +93,8 @@ describe('help pages (specs/decisions, "Help for the tool, guides for best pract
     }
   });
 
-  it("the entry page names every subcommand in its group's line", () => {
-    const entry = run("--help").out.replace(/\s+/g, " ");
+  it("the entry page names every subcommand in its group's line", async () => {
+    const entry = (await run("--help")).out.replace(/\s+/g, " ");
     for (const g of commandTree().commands.filter((c) => c.commands.length > 0)) {
       // The line is the group's summary, as the entry page prints it: "rows: add, move, ...".
       const named = (g.description().split(": ")[1] ?? "").split(", ");
@@ -104,12 +103,12 @@ describe('help pages (specs/decisions, "Help for the tool, guides for best pract
     }
   });
 
-  it("every operation runs as one command", () => {
+  it("every operation runs as one command", async () => {
     const commands = opCommands(commandTree());
     expect([...commands.keys()].sort()).toEqual([...OP_NAMES].sort());
   });
 
-  it("every command names its arguments and options as its operation's fields", () => {
+  it("every command names its arguments and options as its operation's fields", async () => {
     for (const [op, c] of opCommands(commandTree())) {
       const fields = OP_KEYS[op] ?? [];
       for (const a of c.registeredArguments.filter((a) => a.name() !== "file"))
@@ -119,40 +118,40 @@ describe('help pages (specs/decisions, "Help for the tool, guides for best pract
     }
   });
 
-  it("every error and defect code listed is one grafical prints", () => {
+  it("every error and defect code listed is one grafical prints", async () => {
     const src = sources()
       .filter((t) => !t.includes("export const ERROR_CODES"))
       .join("\n");
     for (const code of [...ERROR_CODES, ...DEFECT_CODES]) expect(src, code).toContain(`"${code}"`);
   });
 
-  it('names every warning in check\'s Output (specs/decisions, "An answer says what happened, and a write reports only what it changed")', () => {
+  it('names every warning in check\'s Output (specs/decisions, "An answer says what happened, and a write reports only what it changed")', async () => {
     const output = PAGES.check?.after?.split("Output:\n")[1]?.split("\n\n")[0] ?? "";
     for (const code of WARNING_CODES)
       expect(output, code).toMatch(new RegExp(`^ {4}${code} `, "m"));
   });
 
-  it("lists every kind of node and edge", () => {
-    const nodes = run("node", "set", "--help").out;
+  it("lists every kind of node and edge", async () => {
+    const nodes = (await run("node", "set", "--help")).out;
     for (const k of nodeTypes(PAINT)) expect(nodes).toMatch(new RegExp(`^ {2}${k} `, "m"));
-    const edges = run("edge", "set", "--help").out;
+    const edges = (await run("edge", "set", "--help")).out;
     for (const k of edgeTypes(PAINT)) expect(edges).toMatch(new RegExp(`^ {2}${k} `, "m"));
   });
 
-  it("guides stand apart: the entry page names them once, and no page says to read one first", () => {
-    const entry = run("--help").out;
+  it("guides stand apart: the entry page names them once, and no page says to read one first", async () => {
+    const entry = (await run("--help")).out;
     expect(entry.match(/grafical guide/g)).toHaveLength(1);
     for (const path of Object.keys(PAGES))
-      expect(run(...path.split(" "), "--help").out).not.toMatch(/grafical guide/);
+      expect((await run(...path.split(" "), "--help")).out).not.toMatch(/grafical guide/);
   });
 
-  it("has one way to a page, --help: no page lists a help command", () => {
+  it("has one way to a page, --help: no page lists a help command", async () => {
     const program = commandTree();
     for (const c of [program, ...program.commands])
       expect(page(c), c.name()).not.toMatch(/^ +help \[command\]/m);
   });
 
-  it("answers a command it has not with the word it most likely means, as a value", () => {
+  it("answers a command it has not with the word it most likely means, as a value", async () => {
     const program = commandTree();
     const wrong = (...args: string[]) => {
       const b = wrongCommand(program, args);
@@ -184,7 +183,7 @@ describe('help pages (specs/decisions, "Help for the tool, guides for best pract
     expect(wrong("note", "set", "help")).toBeUndefined();
     expect(wrong()).toBeUndefined();
     // The command line prints the block alone, in place of the entry page, as a usage error.
-    expect(run("node set", "--help")).toEqual({
+    expect(await run("node set", "--help")).toEqual({
       code: 2,
       out: "",
       err: [
@@ -205,23 +204,23 @@ describe('help pages (specs/decisions, "Help for the tool, guides for best pract
 });
 
 describe('guides (specs/decisions, "Help for the tool, guides for best practice")', () => {
-  it("library lists the built-in stylesheets and finds them by a word", () => {
-    const all = run("library");
+  it("library lists the built-in stylesheets and finds them by a word", async () => {
+    const all = await run("library");
     expect(all.code).toBe(0);
     expect(all.out.split("\n").filter((l) => l.startsWith("  stylesheet ")).length).toBe(3);
-    expect(run("library", "dark").out).toBe(
+    expect((await run("library", "dark")).out).toBe(
       'OK\n<stylesheets>\n  stylesheet name=dark about="Light lines on a dark ground."\n</stylesheets>\n',
     );
     // A section with nothing in it is left out.
-    expect(run("library", "neon").out).toBe("OK\n");
+    expect((await run("library", "neon")).out).toBe("OK\n");
   });
 
-  it("grafical guide lists every guide, and prints each whole, at 80 columns", () => {
-    const list = run("guide");
+  it("grafical guide lists every guide, and prints each whole, at 80 columns", async () => {
+    const list = await run("guide");
     expect(list.code).toBe(0);
     for (const [name, g] of Object.entries(GUIDES)) {
       expect(list.out, name).toMatch(new RegExp(`^ {4}${name} +${g.about}$`, "m"));
-      const r = run("guide", name);
+      const r = await run("guide", name);
       expect(r.code, name).toBe(0);
       expect(r.out, name).toBe(`${g.text}\n`);
     }
@@ -229,21 +228,21 @@ describe('guides (specs/decisions, "Help for the tool, guides for best practice"
       for (const line of text.split("\n")) expect(line.length, line).toBeLessThanOrEqual(80);
   });
 
-  it("names a command as it is typed, its verb a flag", () => {
+  it("names a command as it is typed, its verb a flag", async () => {
     // A guide is printed as it is written, so `group set` there would name a command that does not exist.
     const bare = new RegExp(`\\b(${OP_NAMES.map((n) => n.replace(".", " ")).join("|")})\\b`);
     for (const [name, g] of Object.entries(GUIDES)) expect(g.text, name).not.toMatch(bare);
   });
 
-  it("finds a guide by another name for its kind, and refuses a name that is none", () => {
-    expect(run("guide", "cloud").out).toBe(`${GUIDES.infrastructure?.text}\n`);
-    const r = run("guide", "flowchat");
+  it("finds a guide by another name for its kind, and refuses a name that is none", async () => {
+    expect((await run("guide", "cloud")).out).toBe(`${GUIDES.infrastructure?.text}\n`);
+    const r = await run("guide", "flowchat");
     expect(r.code).toBe(2);
     expect(r.err).toContain("  ERROR unknown-guide\n");
     expect(r.err).toContain("    detail:\n      found: flowchat\n      likely: flowchart, ");
   });
 
-  it("names only types and guides that exist", () => {
+  it("names only types and guides that exist", async () => {
     const kinds = new Set<string>([...nodeTypes(PAINT), ...edgeTypes(PAINT)]);
     for (const [name, g] of Object.entries(GUIDES)) {
       for (const [, k] of g.text.matchAll(/\b[Tt]ype ([a-z]+)/g))
@@ -261,7 +260,7 @@ describe('the counts in place of hints (specs/decisions, "Records over prose")',
     return "photos.grafical";
   }
 
-  it("check prints the counts, and an edge bent more than twice as a warning, with no advice", () => {
+  it("check prints the counts, and an edge bent more than twice as a warning, with no advice", async () => {
     // The edge round the upload queue is a warning of what happened, with the commands that can change it, and the file
     // as its source (specs/decisions, "An answer says what happened, and a write reports only what it changed").
     const bent = [
@@ -274,7 +273,7 @@ describe('the counts in place of hints (specs/decisions, "Records over prose")',
       "      skip: 1",
       "    next: layer --move, node --move",
     ].join("\n");
-    const out = run("check", photos()).out;
+    const out = (await run("check", photos())).out;
     expect(out).toMatch(
       /^OK\n<counts>\n {2}nodes=\d+ edges=\d+ crossings=\d+ bends=\d+ bent=1 .*\n<\/counts>\n<problems>\n/,
     );
@@ -282,11 +281,11 @@ describe('the counts in place of hints (specs/decisions, "Records over prose")',
     expect(out).not.toMatch(/^(hint|lines):/m);
     // A write that leaves it as it is says only that it is still there (specs/decisions, "Who chose is
     // punished").
-    expect(run("diagram", "set", photos(), "--subtitle", "Uploads").out).toBe(
+    expect((await run("diagram", "set", photos(), "--subtitle", "Uploads")).out).toBe(
       "WRITTEN\n<changes>\n  CHANGED diagram fields=subtitle\n</changes>\n<warnings>\n  new=0 cleared=0 total=1\n</warnings>\n",
     );
-    expect(run("diagram", "improve", photos()).code).toBe(2);
-    const json = JSON.parse(run("check", photos(), "--json").out);
+    expect((await run("diagram", "improve", photos())).code).toBe(2);
+    const json = JSON.parse((await run("check", photos(), "--json")).out);
     expect(json.counts.edges).toBe(edgeLooks.edges.length);
     expect(json.problems).toMatchObject([
       { kind: "WARNING", code: "bent-edge", detail: { edge: "api-photos", bends: 4, skip: 1 } },
@@ -300,31 +299,32 @@ describe('the counts in place of hints (specs/decisions, "Records over prose")',
 describe("what the help shows is what a caller types", () => {
   const pages = ["node --set", "edge --set", "label --set", "mark --set", "note --set"];
 
-  it("gives every verb a usage line with its file first", () => {
+  it("gives every verb a usage line with its file first", async () => {
     for (const page of pages) {
       const [noun, verb] = page.split(" ");
-      const out = run(noun as string, verb as string, "--help").out;
+      const out = (await run(noun as string, verb as string, "--help")).out;
       expect(out, page).toContain(`Usage: grafical -f <file> ${page}`);
     }
   });
 
-  it("writes every example on every page with its file first", () => {
+  it("writes every example on every page with its file first", async () => {
     // Every page: the entry page, each noun's and each verb's, found from the lists of commands.
     const list = (text: string, mark: RegExp) =>
       [...(text.split("\nCommands:\n")[1]?.split("\n\n")[0] ?? "").matchAll(mark)].map(
         (m) => m[1] as string,
       );
-    const help = (...args: string[]) => run(...args, "--help").out;
+    const help = async (...args: string[]) => (await run(...args, "--help")).out;
     const all: string[][] = [[]];
-    for (const noun of list(help(), /^ {2}([a-z]+)/gm)) {
+    for (const noun of list(await help(), /^ {2}([a-z]+)/gm)) {
       all.push([noun]);
-      for (const verb of list(help(noun), /^ {2}(--[a-z]+)/gm)) all.push([noun, verb]);
+      for (const verb of list(await help(noun), /^ {2}(--[a-z]+)/gm)) all.push([noun, verb]);
     }
     expect(all.length).toBeGreaterThan(40);
     // A command a caller types names its file with -f first; only the commands with no file go without it.
     const bare = ["-f", "library", "guide", "--help"];
-    const wrong = all.flatMap((page) =>
-      help(...page)
+    const pages = await Promise.all(all.map((page) => help(...page)));
+    const wrong = all.flatMap((page, i) =>
+      (pages[i] as string)
         .split("\n")
         .filter((line) => {
           const first = /^\s+grafical (\S+)/.exec(line)?.[1];
@@ -333,11 +333,11 @@ describe("what the help shows is what a caller types", () => {
         .map((line) => `${page.join(" ")}: ${line.trim()}`),
     );
     expect(wrong).toEqual([]);
-    expect(help("diagram", "--set")).not.toMatch(/\.grafical\.yaml/);
+    expect(await help("diagram", "--set")).not.toMatch(/\.grafical\.yaml/);
   });
 
-  it("names the verb a caller meant in the old form", () => {
-    const r = spawnSync("node", [MAIN, "node", "set", "--help"], { cwd: dir, encoding: "utf8" });
-    expect(r.stdout + r.stderr).toContain("likely: node --set");
+  it("names the verb a caller meant in the old form", async () => {
+    const r = await runMain(dir, ["node", "set", "--help"]);
+    expect(r.out + r.err).toContain("likely: node --set");
   });
 });

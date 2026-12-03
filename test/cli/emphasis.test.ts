@@ -10,17 +10,17 @@ const dir = tempDir("emphasis");
 const run = (...args: string[]) => runOnFile(dir, "a.grafical", args, GIT_FREE_ENV);
 
 describe("emphasis on the command line", () => {
-  it("is a style three nodes may mark, and --emphasis is no flag", () => {
-    expect(run("diagram", "--set", "--title", "T").code).toBe(0);
-    run("layer", "--set", "l");
-    run("node", "--set", "a", "--layer", "l", "--label", "A");
-    run("node", "--set", "b", "--layer", "l", "--label", "B", "--after", "a");
-    run("node", "--set", "c", "--layer", "l", "--label", "C", "--after", "b");
-    const marked = run("node", "--set", "a,b,c", "--style", "+emphasis");
+  it("is a style three nodes may mark, and --emphasis is no flag", async () => {
+    expect((await run("diagram", "--set", "--title", "T")).code).toBe(0);
+    await run("layer", "--set", "l");
+    await run("node", "--set", "a", "--layer", "l", "--label", "A");
+    await run("node", "--set", "b", "--layer", "l", "--label", "B", "--after", "a");
+    await run("node", "--set", "c", "--layer", "l", "--label", "C", "--after", "b");
+    const marked = await run("node", "--set", "a,b,c", "--style", "+emphasis");
     expect(marked.code).toBe(0);
     expect(readFileSync(join(dir, "a.grafical"), "utf8").match(/style: @emphasis/g)).toHaveLength(
       3,
     );
-    expect(run("node", "--set", "a", "--emphasis", "on").code).toBe(2);
+    expect((await run("node", "--set", "a", "--emphasis", "on")).code).toBe(2);
   });
 });
