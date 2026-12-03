@@ -1,13 +1,8 @@
 // The tables of attributes miss nothing (specs/decisions, "An attribute is declared once, and its order is its
 // block's"): every flag a noun's `--set` takes is the line of an entry with its help, and every entry of a sort that
-// has a line in `show` is shown by its table, in the head or in the tail of the line. What still runs against this
-// is held as one record in test/code/tables.txt, "help <noun> <flag>" or "shown <sort> <flag>". The list can only
-// shrink: a record that is not there fails, and so does a record there that holds no more. After a clean-up, the
-// commit saves the shorter list with
-//   UPDATE_TABLES=1 pnpm test test/code/tables.test.ts
-// which refuses to save while a record is new.
+// has a line in `show` is shown by its table, in the head or in the tail of the line.
 
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { NOUNS } from "../../src/cli/nouns/index.ts";
@@ -32,7 +27,6 @@ import { NOTE_ATTRIBUTES } from "../../src/objects/texts/note.ts";
 import { TEXT_ATTRIBUTES } from "../../src/objects/texts/text.ts";
 import { readDiagram } from "../../src/pipeline/apply.ts";
 
-const SAVED = join(import.meta.dirname, "tables.txt");
 const FIXTURES = join(import.meta.dirname, "../fixtures");
 /** A diagram whose objects hold nearly every attribute, beside the fixtures. */
 const EVERY = join(import.meta.dirname, "tables.grafical");
@@ -140,17 +134,7 @@ function unshown(): string[] {
 }
 
 describe("the tables of attributes", () => {
-  it("give every flag its help and show every attribute, but for the records saved in test/code/tables.txt", () => {
-    const now = [...unhelped(), ...unshown()].sort();
-    const saved = readFileSync(SAVED, "utf8").split("\n").filter(Boolean);
-    const fresh = now.filter((r) => !saved.includes(r));
-    if (process.env.UPDATE_TABLES && fresh.length === 0) {
-      writeFileSync(SAVED, `${now.join("\n")}\n`);
-      return;
-    }
-    expect({ new: fresh, gone: saved.filter((r) => !now.includes(r)) }).toEqual({
-      new: [],
-      gone: [],
-    });
+  it("give every flag its help and show every attribute", () => {
+    expect([...unhelped(), ...unshown()]).toEqual([]);
   });
 });
