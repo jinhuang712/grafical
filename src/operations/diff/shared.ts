@@ -9,8 +9,6 @@ import type { Op } from "../ops.ts";
 export const str = (v: unknown) => (v === undefined ? RESET : String(v));
 /** A list as a command's flag says it, comma-joined, and a reset when there is none. */
 export const joined = (v: readonly string[] | undefined) => (v === undefined ? RESET : v.join(","));
-/** A switch as a command's flag says it. */
-export const onOff = (on: boolean | undefined) => (on === true ? "on" : "off");
 /** The longest common subsequence of two lists of ids, as a set. */
 export function lcs(a: readonly string[], b: readonly string[]): Set<string> {
   const n = a.length;

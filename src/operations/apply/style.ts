@@ -1,63 +1,22 @@
 import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
+import { STYLE_ATTRIBUTES } from "../../objects/file/style-attributes.ts";
 import { listOf, RESET } from "../../objects/file/words.ts";
 import { labelOf, setLabel } from "../../objects/labels.ts";
+import { among } from "../../objects/members.ts";
 import { everyNode } from "../../objects/places.ts";
 import { knownStyle, unknownStyle } from "./find.ts";
 import { unname } from "./legend.ts";
 import { conflicting } from "./place.ts";
 import { missingField, type Run, type State, touch } from "./shared.ts";
 
-const STYLE_FIELDS = [
-  "fill",
-  "border",
-  "borderWidth",
-  "color",
-  "marginTop",
-  "marginRight",
-  "marginBottom",
-  "marginLeft",
-  "rowGap",
-  "columnGap",
-  "size",
-  "width",
-  "height",
-] as const;
-/** The fields of a type or a style that hold numbers: a type's radius, and a style's sizes. */
-export const NUMBERS = new Set<string>([
-  "radius",
-  ...STYLE_FIELDS.filter((f) => !["fill", "border", "color", "size"].includes(f)),
-]);
-
-export type Fields = Record<string, unknown>;
-
-/** What a type or a style held, with what the operation names: `-` takes an attribute away. */
-export function merged(
-  now: Fields | undefined,
-  op: Fields,
-  fields: readonly string[],
-): Record<string, unknown> {
-  const out: Record<string, unknown> = { ...(now ?? {}) };
-  for (const f of fields) {
-    const v = op[f];
-    if (typeof v !== "string") continue;
-    if (v === RESET) delete out[f];
-    else out[f] = NUMBERS.has(f) ? Number(v) : v;
-  }
-  return out;
-}
-
 /** Named looks and spacing (specs/decisions, "Styles set spacing as CSS does, and a later style wins"). */
-export const styleSet: Run<"style.set"> = (s, op) => {
+export const styleSet: Run<"style.set"> = (s, op, i) => {
   for (const id of op.ids) {
     const list = s.d.styles ?? [];
-    const at = list.findIndex((x) => x.id === id);
-    const style = {
-      ...merged(list[at] as unknown as Fields, op as Fields, STYLE_FIELDS),
-      id,
-    } as NonNullable<Diagram["styles"]>[number];
-    if (at >= 0) list[at] = style;
-    else list.push(style);
+    const style = list.find((x) => x.id === id) ?? { id };
+    if (!list.includes(style)) list.push(style);
+    STYLE_ATTRIBUTES.set(style, STYLE_ATTRIBUTES.given(op), among(s.d), i);
     s.d.styles = list;
     touch(s, id);
   }
@@ -193,22 +152,6 @@ export function styleOf(
   else o.style = styles;
   touch(s, id);
   return [];
-}
-
-/**
- * What an object holds of a style's attributes itself, `own` of its table, over the styles it marks; `-` gives one
- * back to them (specs/decisions, "Every attribute of a style may be set on the object itself").
- */
-export function ownOf(s: State, own: readonly string[], o: object, id: string, op: object): void {
-  const given = op as Record<string, unknown>;
-  const to = o as Record<string, unknown>;
-  for (const k of own) {
-    const v = given[k];
-    if (typeof v !== "string") continue;
-    if (v === RESET) delete to[k];
-    else to[k] = NUMBERS.has(k) ? Number(v) : v;
-    touch(s, id);
-  }
 }
 
 /** Whether an operation names any of a style's attributes `own` that an object holds itself. */

@@ -1,4 +1,5 @@
 import { EDGE_ATTRIBUTES } from "../../objects/edges/edge.ts";
+import { STYLE_ATTRIBUTES, STYLE_KEYS } from "../../objects/file/style-attributes.ts";
 import { labelsOf } from "../../objects/labels.ts";
 import { NODE_ATTRIBUTES } from "../../objects/nodes/node.ts";
 import { everyNode } from "../../objects/places.ts";
@@ -7,31 +8,19 @@ import { GROUP_ATTRIBUTES } from "../../objects/regions/group.ts";
 import { LANE_ATTRIBUTES } from "../../objects/regions/lane.ts";
 import { LAYER_ATTRIBUTES } from "../../objects/regions/layer.ts";
 import type { Ctx } from "./context.ts";
-import { fields, joined, type Noun, resets, type Stepped, said, same } from "./shared.ts";
+import { joined, type Noun, type Stepped, said, same } from "./shared.ts";
 
-const STYLE_FIELDS = [
-  "fill",
-  "border",
-  "borderWidth",
-  "color",
-  "marginTop",
-  "marginRight",
-  "marginBottom",
-  "marginLeft",
-  "rowGap",
-  "columnGap",
-  "size",
-  "width",
-  "height",
-];
-/** Makes the new styles and resets or sets what changed of those that stay. */
+/** Makes the new styles and, for those that stay, resets what went and sets again all they hold. */
 export function stylesSet(cx: Ctx): void {
   const { b, a, ops } = cx;
   const wasStyle = new Map((b.styles ?? []).map((x) => [x.id, x]));
   for (const x of a.styles ?? []) {
     const was = wasStyle.get(x.id);
-    if (JSON.stringify(was) === JSON.stringify(x)) continue;
-    const said = resets(was === undefined ? undefined : fields(was), fields(x), STYLE_FIELDS);
+    if (was !== undefined && STYLE_ATTRIBUTES.same(was, x)) continue;
+    const said = {
+      ...STYLE_ATTRIBUTES.changes(was, x, STYLE_KEYS),
+      ...STYLE_ATTRIBUTES.changes(undefined, x, STYLE_KEYS),
+    };
     ops.push({ op: "style.set", ids: [x.id], ...said });
   }
 }

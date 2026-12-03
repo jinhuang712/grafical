@@ -7,13 +7,13 @@ import {
   typesOf,
 } from "../../objects/classes/type.ts";
 import type { Diagram } from "../../objects/diagram.ts";
+import { RESET } from "../../objects/file/words.ts";
 import { everyNode } from "../../objects/places.ts";
 import { stated, typeKinds } from "../../theme/paint.ts";
 import { bothOnLink, paintOf, unknownType } from "./find.ts";
 import { setGroupType } from "./group.ts";
 import { unname } from "./legend.ts";
 import { missingField, type Run, type State, touch } from "./shared.ts";
-import { type Fields, merged } from "./style.ts";
 
 /** The fields a type of the diagram's own holds, which `type --set` merges into the ones it had. */
 const TYPE_FIELDS = [
@@ -27,6 +27,23 @@ const TYPE_FIELDS = [
   "borderWidth",
   "color",
 ] as const;
+
+/** The fields of a type that hold numbers. */
+const NUMBERS = new Set<string>(["radius", "borderWidth"]);
+
+type Fields = Record<string, unknown>;
+
+/** What a type held, with what the operation names: `-` takes an attribute away. */
+function merged(now: Fields | undefined, op: Fields, fields: readonly string[]): Fields {
+  const out: Fields = { ...(now ?? {}) };
+  for (const f of fields) {
+    const v = op[f];
+    if (typeof v !== "string") continue;
+    if (v === RESET) delete out[f];
+    else out[f] = NUMBERS.has(f) ? Number(v) : v;
+  }
+  return out;
+}
 
 /** A type of the diagram's own. */
 type DiagramType = NonNullable<Diagram["types"]>[number];
