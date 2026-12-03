@@ -3,7 +3,7 @@
 // what caused each change the command did not name.
 
 import type { Diagram } from "../objects/diagram.ts";
-import { EDGE_ATTRIBUTES, EDGE_ENDS } from "../objects/edges/edge.ts";
+import { EDGE_ATTRIBUTES, EDGE_HEAD } from "../objects/edges/edge.ts";
 import { entryId, LEGEND_SORTS, wordsOf } from "../objects/legend/legend.ts";
 import { NODE_ATTRIBUTES } from "../objects/nodes/node.ts";
 import { membersIn, nodesIn } from "../objects/places.ts";
@@ -161,7 +161,7 @@ const REFERENCES: Partial<Record<Sort, readonly string[]>> = {
   lane: LANE_ATTRIBUTES.references,
   wall: WALL_ATTRIBUTES.references,
   node: NODE_ATTRIBUTES.references,
-  edge: [...EDGE_ENDS.references, ...EDGE_ATTRIBUTES.references],
+  edge: [...EDGE_HEAD.references, ...EDGE_ATTRIBUTES.references],
 };
 
 /** The ids a change of an object may come from: what it ends at, sits in or is on. */

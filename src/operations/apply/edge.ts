@@ -4,7 +4,7 @@ import type { Diagram } from "../../objects/diagram.ts";
 import {
   DEFAULT_EDGE_KIND,
   EDGE_ATTRIBUTES,
-  EDGE_ENDS,
+  EDGE_HEAD,
   type Edge,
   type EdgeKind,
   type EdgeVia,
@@ -69,7 +69,7 @@ interface NewEdge {
 /** Adds an edge between two ends, with its type when that is not a built-in kind, or returns why it cannot be added. */
 export function addEdge(s: State, e: NewEdge, i: number): OpError[] {
   const d = s.d;
-  const errors = EDGE_ENDS.unknown(e, among(d), i);
+  const errors = EDGE_HEAD.unknown(e, among(d), i);
   const dup = dupError(d, e.id, i);
   if (dup) errors.push(dup);
   const P = paintOf(s);
@@ -187,7 +187,7 @@ function edgeEnds(s: State, e: Edge, op: OpOf<"edge.set">, i: number): OpError[]
   const from = op.from !== undefined && op.from !== e.from ? op.from : undefined;
   const to = op.to !== undefined && op.to !== e.to ? op.to : undefined;
   if (from === undefined && to === undefined) return [];
-  const errors = EDGE_ENDS.unknown({ from, to }, among(s.d), i);
+  const errors = EDGE_HEAD.unknown({ from, to }, among(s.d), i);
   if (errors.length > 0) return errors;
   if (from !== undefined) e.from = from;
   if (to !== undefined) e.to = to;

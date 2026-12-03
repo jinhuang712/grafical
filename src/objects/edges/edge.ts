@@ -5,7 +5,8 @@
 import { z } from "zod";
 import { attribute, type Held, reference, table } from "../file/attribute.ts";
 import { EDGE_SIDES, nodeId, STEP_NUMBER, text, WEIGHT } from "../file/fields.ts";
-import { type Read, take, value } from "../file/read.ts";
+import { labelText } from "../file/label-text.ts";
+import { type Read, value } from "../file/read.ts";
 import { likeOf, own, STYLE_MARKS } from "../file/style-attributes.ts";
 import { ID, many, ON_OFF, resettable } from "../file/words.ts";
 import { block, ref } from "../file/write.ts";
@@ -13,10 +14,8 @@ import { block, ref } from "../file/write.ts";
 /** A built-in type of edge: a type the theme declares, which the operations judge with the theme they are handed. */
 export type EdgeKind = string;
 
-export interface Edge extends Held<typeof END_FIELDS>, Held<typeof EDGE_FIELDS> {
+export interface Edge extends Held<typeof HEAD_FIELDS>, Held<typeof EDGE_FIELDS> {
   id: string;
-  /** The type it is: a built-in type or one of the diagram's own. */
-  type: string;
 }
 
 /** The highest step number: two digits fit the badge (specs/decisions, "Step badges ride the edge"). */
@@ -79,10 +78,11 @@ export const stepNumber = z
   .max(STEP_NUMBER_MAX, { message: STEP_NUMBER });
 
 /**
- * The edge's ends, the first attributes of its block (specs/decisions, "Edges that end at containers"): each names a
- * node, a group, a layer or a lane, and an edge whose end goes goes with it.
+ * The edge's first attributes, in the order of its block: its ends (specs/decisions, "Edges that end at containers"),
+ * each of which names a node, a group, a layer or a lane, and an edge whose end goes goes with it; its label's words;
+ * and its type.
  */
-const END_FIELDS = {
+const HEAD_FIELDS = {
   from: reference({
     to: ["node", "group", "layer", "lane"],
     required: true,
@@ -95,12 +95,24 @@ const END_FIELDS = {
     noun: "end",
     about: "where it ends",
   }),
+  /** Its label's words. */
+  text: labelText("the words on it; - clears them", { reset: true }),
+  /** The type it is: a built-in type or one of the diagram's own. */
+  type: {
+    ...attribute({
+      value: z.string().default(DEFAULT_EDGE_KIND),
+      words: resettable(nodeId),
+      write: ref,
+      help: { words: "type", about: "a built-in type or one of your own; - call" },
+    }),
+    required: true as const,
+  },
 };
 
-/** The edge's ends with all that comes from them. */
-export const EDGE_ENDS = table(END_FIELDS);
+/** The edge's first attributes with all that comes from them. */
+export const EDGE_HEAD = table(HEAD_FIELDS);
 
-/** The edge's attributes after its ends and its type, in the order of its block (specs/decisions, "An attribute is declared once, and its order is its block's"). */
+/** The edge's attributes after its ends, its label and its type, in the order of its block (specs/decisions, "An attribute is declared once, and its order is its block's"). */
 const EDGE_FIELDS = {
   /** The side it leaves by, where the agent states one. Absent: the router's. */
   out: attribute({
@@ -191,29 +203,24 @@ export const EDGE_ATTRIBUTES = table(EDGE_FIELDS);
 
 export const edgeSchema = z.strictObject({
   id: nodeId,
-  ...EDGE_ENDS.schema,
-  type: z.string().default(DEFAULT_EDGE_KIND),
+  ...EDGE_HEAD.schema,
   ...EDGE_ATTRIBUTES.schema,
 });
 
 /** An edge of a parsed file, as the model holds it. */
 export function buildEdge(e: z.output<typeof edgeSchema>): Edge {
-  const edge: Edge = { id: e.id, ...EDGE_ENDS.of(e), type: e.type };
+  const edge: Edge = { id: e.id, ...EDGE_HEAD.of(e) };
   EDGE_ATTRIBUTES.copy(e, edge);
   return edge;
 }
 
 /** The attribute names an edge block takes in the file. */
-export const EDGE_ATTRS = [...EDGE_ENDS.names, "type", ...EDGE_ATTRIBUTES.names];
+export const EDGE_ATTRS = [...EDGE_HEAD.names, ...EDGE_ATTRIBUTES.names];
 
 /** The edge blocks of the file, in the diagram's order of edges. */
 export function writeEdges(edges: readonly Edge[]): string[] {
   return edges.map((e) =>
-    block("edge", e.id, [
-      ...EDGE_ENDS.write(e),
-      ["type", ref(e.type)],
-      ...EDGE_ATTRIBUTES.write(e),
-    ]),
+    block("edge", e.id, [...EDGE_HEAD.write(e), ...EDGE_ATTRIBUTES.write(e)]),
   );
 }
 
@@ -221,8 +228,7 @@ export function writeEdges(edges: readonly Edge[]): string[] {
 export function readEdges(r: Read): Record<string, unknown>[] {
   return r.of("edge").map((b) => {
     const o: Record<string, unknown> = { id: b.id };
-    EDGE_ENDS.take(b, o);
-    take(b, { type: "type" }, o);
+    EDGE_HEAD.take(b, o);
     EDGE_ATTRIBUTES.take(b, o);
     return o;
   });
@@ -230,11 +236,6 @@ export function readEdges(r: Read): Record<string, unknown>[] {
 
 /** The operations on a edge, by name, as the command line takes them. */
 export const EDGE_OPS = {
-  "edge.set": many(ID, {
-    ...EDGE_ENDS.words,
-    label: resettable(text),
-    type: resettable(nodeId),
-    ...EDGE_ATTRIBUTES.words,
-  }),
+  "edge.set": many(ID, { ...EDGE_HEAD.words, ...EDGE_ATTRIBUTES.words }),
   "edge.remove": many(ID, {}),
 };

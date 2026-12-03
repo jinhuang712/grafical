@@ -1,10 +1,10 @@
-import { EDGE_ATTRIBUTES, EDGE_ENDS, type Edge } from "../../objects/edges/edge.ts";
+import { EDGE_ATTRIBUTES, EDGE_HEAD, type Edge } from "../../objects/edges/edge.ts";
 import { RESET } from "../../objects/file/words.ts";
-import { labelsOf } from "../../objects/labels.ts";
+import { andLabel, labelsOf } from "../../objects/labels.ts";
 import { LABEL_LOOK, type Label } from "../../objects/texts/label.ts";
 import type { Op } from "../ops.ts";
 import type { Ctx } from "./context.ts";
-import { labelAligns, str } from "./shared.ts";
+import { labelAligns } from "./shared.ts";
 
 /** The sides an edge leaves and enters by, as `edge --set` takes them. */
 const outIn = (e: Edge) => EDGE_ATTRIBUTES.changes(undefined, e, ["out", "in"]);
@@ -26,8 +26,7 @@ function edgeAdd(e: Edge, made: ReadonlySet<string>): Op {
   return {
     op: "edge.set",
     ids: [e.id],
-    ...EDGE_ENDS.flags(e),
-    type: e.type,
+    ...EDGE_HEAD.flags(e),
     ...EDGE_ATTRIBUTES.changes(undefined, e, MADE),
     ...(e.with !== undefined && made.has(e.with) ? { with: e.with } : {}),
     ...edgeWeight(e),
@@ -57,7 +56,7 @@ function newEdgeTexts(e: Edge, label: Label): Op[] {
   if (label.text === undefined && e.number === undefined) return [];
   return [
     set(e.id, {
-      ...(label.text === undefined ? {} : { label: label.text }),
+      ...EDGE_HEAD.changes(undefined, andLabel(e, label), ["text"]),
       ...EDGE_ATTRIBUTES.changes(undefined, e, ["number"]),
     }),
     ...labelSays(e.id, label),
@@ -101,9 +100,10 @@ interface Labels {
 }
 /** The commands for a kept edge's ends, label and the label's own look, where they changed. */
 function endsAndLabel(ops: Op[], e: Edge, was: Edge, { had, now }: Labels): void {
-  const ends = EDGE_ENDS.changes(was, e, ["from", "to"]);
+  const ends = EDGE_HEAD.changes(was, e, ["from", "to"]);
   if (Object.keys(ends).length > 0) ops.push(set(e.id, ends));
-  if (now.text !== had.text) ops.push(set(e.id, { label: str(now.text) }));
+  const words = EDGE_HEAD.changes(andLabel(was, had), andLabel(e, now), ["text"]);
+  if (Object.keys(words).length > 0) ops.push(set(e.id, words));
   // A label's own look goes with its label, so only a label that stays or comes says it.
   if (now.text !== undefined) {
     const look = LABEL_LOOK.changes(had.text === undefined ? undefined : had, now, "looks");
@@ -114,7 +114,8 @@ function endsAndLabel(ops: Op[], e: Edge, was: Edge, { had, now }: Labels): void
 function kindAndBoth(ops: Op[], e: Edge, was: Edge): void {
   const both = EDGE_ATTRIBUTES.changes(was, e, ["both"]);
   if (both.both === "off") ops.push(set(e.id, both));
-  if (e.type !== was.type) ops.push(set(e.id, { type: e.type }));
+  const type = EDGE_HEAD.changes(was, e, ["type"]);
+  if (Object.keys(type).length > 0) ops.push(set(e.id, type));
   if (both.both === "on") ops.push(set(e.id, both));
 }
 /** The commands for a kept edge's sides: a side taken away resets both, and what stays is stated again. */
