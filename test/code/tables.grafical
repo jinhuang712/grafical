@@ -1,0 +1,287 @@
+<diagram> {
+  format: 1
+  title: "T"
+  subtitle: "S"
+  caption: "C"
+  stylesheet: "print"
+  margin-top: 8
+  margin-right: 4
+  margin-bottom: 4
+  margin-left: 4
+  row-gap: 12
+  column-gap: 16
+  style: @warm
+  lines: round
+  title-at: 0.5
+  title-side: top
+  legend-run: across
+  legend-place: under-title
+  legend-frame: true
+  sizing: fixed
+}
+
+<style> warm {
+  fill: #fc8
+}
+
+<layer> top {
+  lane: @l1
+}
+
+<layer> mid {
+  lane: @l1
+  look: box
+  fill: #ddd
+  border: #111
+  border-width: 2
+  color: #222
+  margin-top: 4
+  margin-right: 4
+  margin-bottom: 4
+  margin-left: 4
+  style: @warm
+}
+
+<layer> bot {
+  lane: @l2
+}
+
+<layer> lst {
+}
+
+<group> g {
+  type: @boundary
+  fill: #efe
+  border: #111
+  border-width: 2
+  color: #222
+  margin-top: 4
+  margin-right: 4
+  margin-bottom: 4
+  margin-left: 4
+  style: @warm
+}
+
+<group> h {
+  in: @g
+  like: @g
+}
+
+<lane> l1 {
+  fill: #abc
+  border: #111
+  border-width: 2
+  color: #222
+  margin-top: 4
+  margin-right: 4
+  margin-bottom: 4
+  margin-left: 4
+  style: @warm
+}
+
+<lane> l2 {
+  like: @l1
+}
+
+<column> c1 {
+  margin-top: 4
+  margin-right: 4
+  margin-bottom: 4
+  margin-left: 4
+  style: @warm
+}
+
+<wall> w1 {
+  between:
+    @c
+  and:
+    @d
+  allow:
+    "c-d"
+}
+
+<order> layers {
+  of: @diagram
+  axis: down
+  items:
+    @top
+    @mid
+    @bot
+    @lst
+}
+
+<order> top-order {
+  of: @top
+  axis: across
+  items:
+    @a
+}
+
+<order> mid-order {
+  of: @mid
+  axis: across
+  items:
+    @b
+}
+
+<order> bot-order {
+  of: @bot
+  axis: across
+  items:
+    @c
+    @t3
+}
+
+<order> lst-order {
+  of: @lst
+  axis: across
+  items:
+    @d
+}
+
+<node> a {
+  type: @store
+  text: "A"
+  sublabel: "sa"
+  layer: @top
+  group: @g
+  size: l
+  width: 1.5
+  height: 2
+  fill: #eee
+  border: #111
+  border-width: 2
+  color: #222
+  margin-top: 4
+  margin-right: 4
+  margin-bottom: 4
+  margin-left: 4
+  style: @warm
+}
+
+<node> b {
+  type: @service
+  text: "B"
+  layer: @mid
+  group: @h
+  align: @a
+  like: @a
+}
+
+<node> c {
+  type: @service
+  text: "C"
+  layer: @bot
+  column: @c1
+}
+
+<node> d {
+  type: @service
+  text: "D"
+  layer: @lst
+}
+
+<edge> a-b {
+  from: @a
+  to: @b
+  type: @async
+  out: bottom
+  in: top
+  weight: thick
+  both: true
+  pass: true
+  number: 3
+  color: #f00
+  style: @warm
+}
+
+<edge> b-c {
+  from: @b
+  to: @c
+  type: @call
+  straight: true
+  like: @a-b
+}
+
+<edge> c-d {
+  from: @c
+  to: @d
+  type: @call
+}
+
+<edge> a-c {
+  from: @a
+  to: @c
+  type: @call
+  via: @b right
+}
+
+<label> mid-label {
+  on: @mid
+  text: "M"
+}
+
+<label> g-label {
+  on: @g
+  text: "G"
+  sublabel: "sub"
+}
+
+<label> h-label {
+  on: @h
+  text: "H"
+}
+
+<label> l1-label {
+  on: @l1
+  text: "L1"
+}
+
+<label> l2-label {
+  on: @l2
+  text: "L2"
+}
+
+<label> c1-label {
+  on: @c1
+  text: "C1"
+}
+
+<label> w1-label {
+  on: @w1
+  text: "W"
+}
+
+<label> a-b-label {
+  on: @a-b
+  text: "go"
+  fill: #ff0
+  border: #111
+  border-width: 1
+  color: #000
+}
+
+<text> t1 {
+  text: "hi"
+  side: top
+  at: 0.25
+  fill: #eee
+  border: #111
+  border-width: 2
+  color: #222
+}
+
+<text> t2 {
+  text: "foot"
+  foot: true
+}
+
+<text> t3 {
+  text: "cell"
+  layer: @bot
+}
+
+<legend> {
+  types:
+    @async "msg"
+}
