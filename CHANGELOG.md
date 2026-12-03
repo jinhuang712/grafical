@@ -83,6 +83,7 @@ What changed in each release of `grafical`, from the side of the agent that draw
 - A file with a `<mark>` on anything but a node is refused, where that mark had been dropped.
 - A file with `title-side` and no `title-at` is refused, where that side had been dropped.
 - `diff` prints a change as command lines a shell replays.
+  - A node that takes the ID of a group that went joins its group as a node, where `diff` wrote a group's command that was refused.
 - `check --all` reports defects and counts.
 
 ### Output
