@@ -1,6 +1,7 @@
 // The note noun: its flags, its help pages and its line in `show`.
 
 import type { Diagram } from "../../objects/diagram.ts";
+import { NOTE_ATTRIBUTES } from "../../objects/texts/note.ts";
 import { IDS, type Noun } from "./shared.ts";
 
 export const note: Noun = {
@@ -12,11 +13,7 @@ export const note: Noun = {
       verb: "set",
       about: "put notes on nodes, edges or groups, or change them",
       args: [IDS("what the notes are about: nodes, edges or groups, comma-separated")],
-      flags: [
-        ["--text <text>", "a sentence or two"],
-        ["--footnote <on|off>", "a number on it and the text at the bottom, rather than a card"],
-        ["--align <align>", "left, center or right, for a card; - left"],
-      ],
+      flags: NOTE_ATTRIBUTES.help,
     },
     {
       noun: "note",

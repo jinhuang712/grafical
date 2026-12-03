@@ -11,9 +11,6 @@ help mark --file
 help mark --shape
 help mark --size
 help mark --text
-help note --align
-help note --footnote
-help note --text
 shown diagram caption
 shown diagram subtitle
 shown edge from

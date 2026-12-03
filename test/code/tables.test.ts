@@ -27,6 +27,7 @@ import { LANE_ATTRIBUTES } from "../../src/objects/regions/lane.ts";
 import { LAYER_ATTRIBUTES } from "../../src/objects/regions/layer.ts";
 import { WALL_ATTRIBUTES } from "../../src/objects/regions/wall.ts";
 import { LABEL_LOOK } from "../../src/objects/texts/label.ts";
+import { NOTE_ATTRIBUTES } from "../../src/objects/texts/note.ts";
 import { TEXT_ATTRIBUTES } from "../../src/objects/texts/text.ts";
 import { readDiagram } from "../../src/pipeline/apply.ts";
 
@@ -56,6 +57,7 @@ const TABLES: Record<string, readonly Told[]> = {
   text: [TEXT_ATTRIBUTES],
   label: [LABEL_LOOK],
   legend: [LEGEND_ENTRY],
+  note: [NOTE_ATTRIBUTES],
   type: [TYPE_ATTRIBUTES],
   style: [STYLE_ATTRIBUTES],
 } as unknown as Record<string, readonly Told[]>;
