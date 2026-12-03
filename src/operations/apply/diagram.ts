@@ -16,6 +16,7 @@ type Said = (id: string) => void;
 
 /** The diagram's attributes that each set a value or take it back, and the fact each names when it changes. */
 const PLAIN: readonly (readonly [readonly DiagramKey[], string])[] = [
+  [["title"], "title"],
   [["subtitle"], "subtitle"],
   [["caption"], "caption"],
   [["stylesheet"], "stylesheet"],
@@ -25,13 +26,9 @@ const PLAIN: readonly (readonly [readonly DiagramKey[], string])[] = [
   [["legendRun", "legendPlace", "legendFrame"], "legend"],
 ];
 
-/** The diagram's title, its styles, and the attributes that each set a value or take it back. */
+/** The diagram's styles, and the attributes that each set a value or take it back. */
 function diagramFacts(s: State, op: OpOf<"diagram.set">, i: number, said: Said): OpError[] {
   const d = s.d;
-  if (op.title !== undefined) {
-    d.title = op.title;
-    said("title");
-  }
   const sheet = op.stylesheet === undefined ? undefined : orNone(op.stylesheet);
   const problem = sheet === undefined ? undefined : stylesheetProblem(sheet, s.themes.builtIn);
   if (problem !== undefined) {

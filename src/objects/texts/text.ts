@@ -5,13 +5,24 @@
 import { z } from "zod";
 import { attribute, type Held, table } from "../file/attribute.ts";
 import { EDGE_SIDES, nodeId, text } from "../file/fields.ts";
-import { type Read, take } from "../file/read.ts";
+import type { Read } from "../file/read.ts";
 import { OWN_LOOK } from "../file/style-attributes.ts";
-import { ID, many, ON_OFF, PLACE, TEXT } from "../file/words.ts";
+import { ID, many, ON_OFF, PLACE } from "../file/words.ts";
 import { block, quote, ref } from "../file/write.ts";
 
-/** The text's attributes after its id and its words, in the order of its block (specs/decisions, "An attribute is declared once, and its order is its block's"). */
+/** The text's attributes after its id, in the order of its block (specs/decisions, "An attribute is declared once, and its order is its block's"). */
 const TEXT_FIELDS = {
+  /** Its words, which the head of its line in `show` says. */
+  text: {
+    ...attribute({
+      value: text,
+      reset: false,
+      write: quote,
+      head: "quoted",
+      help: { words: "text", about: "its words; \\n breaks a line" },
+    }),
+    required: true as const,
+  },
   /** The layer whose order lists it. */
   layer: attribute({
     value: nodeId,
@@ -70,7 +81,6 @@ export function textPlace(t: DiagramText): TextPlace {
 /** A text: words of the picture's own, in one place (specs/decisions, "A text is the picture's own words, and a note is words about one object"). */
 export const textSchema = z.strictObject({
   id: nodeId,
-  text,
   ...TEXT_ATTRIBUTES.schema,
 });
 
@@ -91,30 +101,27 @@ export function cellTexts(texts: readonly DiagramText[] | undefined, layer: stri
 }
 
 /** The attribute names a text block takes in the file. */
-export const TEXT_ATTRS = ["text", ...TEXT_ATTRIBUTES.names];
+export const TEXT_ATTRS = TEXT_ATTRIBUTES.names;
 
 /** The file blocks of the diagram's texts. */
 export function writeTexts(texts: readonly DiagramText[] | undefined): string[] {
-  return (texts ?? []).map((t) =>
-    block("text", t.id, [["text", quote(t.text)], ...TEXT_ATTRIBUTES.write(t)]),
-  );
+  return (texts ?? []).map((t) => block("text", t.id, TEXT_ATTRIBUTES.write(t)));
 }
 
 /** The texts of a file, as raw objects for the schema to check. */
 export function readTexts(r: Read): Record<string, unknown>[] {
   return r.of("text").map((b) => {
     const o: Record<string, unknown> = { id: b.id };
-    take(b, { text: "text" }, o);
     TEXT_ATTRIBUTES.take(b, o);
     return o;
   });
 }
 
-const { layer, side, at, foot, ...own } = TEXT_ATTRIBUTES.words;
+const { text: words, layer, side, at, foot, ...own } = TEXT_ATTRIBUTES.words;
 
 /** The operations on a text, by name, as the command line takes them. */
 export const TEXT_OPS = {
-  "text.set": many(ID, { text: TEXT, layer, ...PLACE, side, at, foot, ...own }),
+  "text.set": many(ID, { text: words, layer, ...PLACE, side, at, foot, ...own }),
   "text.move": many(ID, { layer, ...PLACE, side, at, foot }),
   "text.remove": many(ID, {}),
 };

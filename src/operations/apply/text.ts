@@ -173,6 +173,9 @@ function createText(
   return settled(s, id, TEXT_ATTRIBUTES.put(made, op, TEXT_ATTRIBUTES.own, among(d), i));
 }
 
+/** A text's words and the looks it holds itself, which `text --set` sets on a text that exists. */
+const WORDS_AND_LOOKS = ["text", ...TEXT_ATTRIBUTES.own] as const;
+
 /** Sets a text's words; a place `text --set` gives must be where the text already is, since `text --move` moves it. */
 function changeText(
   s: State,
@@ -185,11 +188,7 @@ function changeText(
   const moved = (y: State) =>
     placeText(y, y.d.texts?.find((z) => z.id === id) as DiagramText, given, i);
   if (textPlaces(given).length > 0 && !holds(s, moved)) return [elsewhere(id, "text", i)];
-  if (op.text !== undefined && op.text !== x.text) {
-    x.text = op.text;
-    touch(s, id);
-  }
-  return settled(s, id, TEXT_ATTRIBUTES.put(x, op, TEXT_ATTRIBUTES.own, among(s.d), i));
+  return settled(s, id, TEXT_ATTRIBUTES.put(x, op, WORDS_AND_LOOKS, among(s.d), i));
 }
 
 /** Moves each text `text --move` names to the place it gives. */

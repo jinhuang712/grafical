@@ -23,6 +23,12 @@ export type Target = "node" | "group" | "layer" | "lane" | "column" | "edge";
  */
 export type Step = "looks" | "likes";
 
+/**
+ * Where a line of `show` writes an attribute that it writes in the line's head rather than as ` flag=words` in its
+ * tail: its words quoted, as `"Orders"`; as `sub="..."`; or as ` flag=words` before the rest of the line.
+ */
+export type Head = "quoted" | "sub" | "flag";
+
 /** What a flag says in the help: the name of its words and what it sets. */
 export interface Help {
   words: string;
@@ -83,6 +89,8 @@ export interface Attribute<
   own?: true;
   /** The step of the diff every sort shares at which a change of it is said. Absent: its sort's own code says it. */
   step?: Step;
+  /** Where a line of `show` writes it in the line's head, and in which form. Absent: in the line's tail. */
+  head?: Head;
 }
 
 /** One attribute, which keeps the type of its value and the names of its flags. */

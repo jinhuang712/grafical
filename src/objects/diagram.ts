@@ -10,7 +10,7 @@ import { attribute, type Held, table } from "./file/attribute.ts";
 import { text } from "./file/fields.ts";
 import { type Block, take } from "./file/read.ts";
 import { OWN_MARGINS, own, STYLE_MARKS } from "./file/style-attributes.ts";
-import { one, resettable, TEXT } from "./file/words.ts";
+import { one, resettable } from "./file/words.ts";
 import { block, quote } from "./file/write.ts";
 import { buildLegend, LEGEND_SETTINGS, type Legend, legendSchema } from "./legend/legend.ts";
 import { marksInFileOrder } from "./marks.ts";
@@ -44,10 +44,21 @@ export const SIZINGS = ["auto", "fixed"] as const;
 export type Sizing = (typeof SIZINGS)[number];
 
 /**
- * The diagram's attributes after its format and its title, in the order of its block, which is their order wherever
- * they are told (specs/decisions, "An attribute is declared once, and its order is its block's").
+ * The diagram's attributes after its format, in the order of its block, which is their order wherever they are told
+ * (specs/decisions, "An attribute is declared once, and its order is its block's").
  */
 export const DIAGRAM_FIELDS = {
+  /** The title, which the head of its line in `show` says and the file is made with. */
+  title: {
+    ...attribute({
+      value: text,
+      reset: false,
+      write: quote,
+      head: "quoted",
+      help: { words: "text", about: "the title; the file is made with one" },
+    }),
+    required: true as const,
+  },
   /** One sentence under the title (specs/decisions, "Curation stays with the agent"). */
   subtitle: attribute({
     value: text,
@@ -155,7 +166,6 @@ export interface Diagram extends Held<typeof DIAGRAM_FIELDS> {
 
 const diagramSchema = z.strictObject({
   format: z.number().int().min(1),
-  title: text,
   ...DIAGRAM_ATTRIBUTES.schema,
   types: z.array(typeSchema).default([]),
   styles: z.array(styleSchema).default([]),
@@ -297,26 +307,22 @@ function buildOrders(p: Parsed): LayerOrder[] {
 }
 
 /** The attributes the diagram's block may hold: anything else is refused (DESIGNS.md, "What `grafical` cannot fully read, it refuses"). */
-export const DIAGRAM_ATTRS = ["format", "title", ...DIAGRAM_ATTRIBUTES.names];
+export const DIAGRAM_ATTRS = ["format", ...DIAGRAM_ATTRIBUTES.names];
 
 /** The diagram's own block. */
 export function writeDiagramBlock(d: Diagram): string[] {
   return [
-    block("diagram", undefined, [
-      ["format", String(d.format)],
-      ["title", quote(d.title)],
-      ...DIAGRAM_ATTRIBUTES.write(d),
-    ]),
+    block("diagram", undefined, [["format", String(d.format)], ...DIAGRAM_ATTRIBUTES.write(d)]),
   ];
 }
 
 /** The diagram's block as the first fields of the plain object. */
 export function readDiagramBlock(root: Block, out: Record<string, unknown>): void {
-  take(root, { format: "format", title: "title" }, out);
+  take(root, { format: "format" }, out);
   DIAGRAM_ATTRIBUTES.take(root, out);
 }
 
 /** The operations on the diagram, by name, as the command line takes them. */
 export const DIAGRAM_OPS = {
-  "diagram.set": one({ title: TEXT, ...DIAGRAM_ATTRIBUTES.words }),
+  "diagram.set": one(DIAGRAM_ATTRIBUTES.words),
 };

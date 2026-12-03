@@ -35,7 +35,7 @@ function textsPlaced(s: TextSides): Op[] {
       ops.push({
         op: "text.set",
         ids: [t.id],
-        text: t.text,
+        ...TEXT_ATTRIBUTES.changes(undefined, t, ["text"]),
         ...textPlaceFlags(t),
         ...(t.layer === undefined ? {} : { last: true }),
         ...TEXT_ATTRIBUTES.changes(undefined, t, "looks"),
@@ -170,7 +170,7 @@ export function textsOf(
         const u = aTextById.get(t.id);
         return (
           u !== undefined &&
-          u.text === t.text &&
+          Object.keys(TEXT_ATTRIBUTES.changes(t, u, ["text"])).length === 0 &&
           Object.keys(TEXT_ATTRIBUTES.changes(t, u, "looks")).length === 0
         );
       })

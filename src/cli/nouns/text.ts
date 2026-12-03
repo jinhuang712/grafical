@@ -4,8 +4,15 @@ import type { Diagram } from "../../objects/diagram.ts";
 import { type DiagramText, TEXT_ATTRIBUTES } from "../../objects/texts/text.ts";
 import { IDS, type Noun, place } from "./shared.ts";
 
-/** The flag of a text's layer, which the place flags follow, and those of its other places: a side, along it, the foot. */
-const [LAYER, ELSEWHERE] = [TEXT_ATTRIBUTES.help.slice(0, 1), TEXT_ATTRIBUTES.help.slice(1)];
+/**
+ * The flag of a text's words, the flag of its layer, which the place flags follow, and those of its other places and
+ * its looks: a side, along it, the foot.
+ */
+const [WORDS, LAYER, ELSEWHERE] = [
+  TEXT_ATTRIBUTES.help.slice(0, 1),
+  TEXT_ATTRIBUTES.help.slice(1, 2),
+  TEXT_ATTRIBUTES.help.slice(2),
+];
 
 export const text: Noun = {
   name: "text",
@@ -17,12 +24,7 @@ export const text: Noun = {
       own: TEXT_ATTRIBUTES.own,
       about: "make texts of the picture's own, or change them",
       args: [IDS("the texts, comma-separated")],
-      flags: [
-        ["--text <text>", "its words; \\n breaks a line"],
-        ...LAYER,
-        ...place("node or text", "in its layer"),
-        ...ELSEWHERE,
-      ],
+      flags: [...WORDS, ...LAYER, ...place("node or text", "in its layer"), ...ELSEWHERE],
     },
     {
       noun: "text",
@@ -88,7 +90,7 @@ Example:
 export function textText(t: DiagramText, line: "layer's line" | "own line"): string {
   const { layer, ...elsewhere } = t;
   const held = line === "own line" ? t : elsewhere;
-  return `text ${t.id} ${JSON.stringify(t.text)}${TEXT_ATTRIBUTES.show(held)}`;
+  return `text ${t.id}${TEXT_ATTRIBUTES.head(t)}${TEXT_ATTRIBUTES.show(held)}`;
 }
 
 /** The texts that sit at a side or at the foot; a text in a cell is on its layer's line. */

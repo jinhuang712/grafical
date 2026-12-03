@@ -5,7 +5,7 @@
 // beside its sort's table.
 
 import type { OpError } from "../../core/errors.ts";
-import type { Given, Held, Step, Table, Target } from "./attribute.ts";
+import type { Given, Head, Held, Step, Table, Target } from "./attribute.ts";
 import {
   type Among,
   type Entry,
@@ -49,12 +49,22 @@ const help = (t: Table): [string, string][] =>
     a.help === undefined ? [] : [[`--${kebab(fieldOf(k, a))} <${a.help.words}>`, a.help.about]],
   );
 
-/** What an object holds of a table's attributes as its line in `show` says it: ` flag=words` for each. */
-function show(t: Table, o: object): string {
+/** An attribute as the head of a line of `show` writes it, in the form its entry names, from its flag and its words. */
+const HEADS: Record<Head, (flag: string, words: string) => string> = {
+  quoted: (_, w) => ` ${JSON.stringify(w)}`,
+  sub: (_, w) => ` sub=${JSON.stringify(w)}`,
+  flag: (f, w) => ` ${f}=${w}`,
+};
+
+/**
+ * What an object holds of a table's attributes as a line of `show` says it: those of the line's head in their forms,
+ * or those of its tail as ` flag=words` each.
+ */
+function show(t: Table, o: object, where: "head" | "tail"): string {
   const v = o as Record<string, unknown>;
   return Object.entries(t)
-    .filter(([k]) => v[k] !== undefined)
-    .map(([k, a]) => ` ${kebab(fieldOf(k, a))}=${said(a, v[k])}`)
+    .filter(([k, a]) => v[k] !== undefined && (a.head === undefined) === (where === "tail"))
+    .map(([k, a]) => HEADS[a.head ?? "flag"](kebab(fieldOf(k, a)), said(a, v[k])))
     .join("");
 }
 
@@ -116,8 +126,10 @@ export function bundle<T extends Table>(t: T) {
     ),
     /** Every sort of object the references may name. */
     to: unique(Object.values(t).flatMap((a) => a.to ?? [])) as Target[],
-    /** The object's attributes as its line in `show` says them: ` flag=words` for each. */
-    show: (o: Given<T>): string => show(t, o),
+    /** The attributes the head of the object's line in `show` says, each in the form its entry names. */
+    head: (o: Given<T>): string => show(t, o, "head"),
+    /** The other attributes of the object, as the tail of its line in `show` says them: ` flag=words` for each. */
+    show: (o: Given<T>): string => show(t, o, "tail"),
     /** Whether two objects hold the same attributes. */
     same: (x: Given<T>, y: Given<T>): boolean => same(t, x, y),
     /** The object's attributes as the operation's fields that set them. */

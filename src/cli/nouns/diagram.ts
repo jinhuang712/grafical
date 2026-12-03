@@ -44,10 +44,7 @@ export const diagram: Noun = {
       own: DIAGRAM_ATTRIBUTES.own,
       about: "make the file, or change the whole diagram",
       args: [],
-      flags: [
-        ["--title <text>", "the title; the file is made with one"],
-        ...DIAGRAM_ATTRIBUTES.help,
-      ],
+      flags: DIAGRAM_ATTRIBUTES.help,
     },
   ],
   pages: {
@@ -77,7 +74,7 @@ ${indent(EXAMPLE_DRAFT)}`,
 /** The diagram's own line with the attributes it holds in the order of its block, then its subtitle and its caption. */
 export function showDiagramHead(d: Diagram): string[] {
   const { subtitle, caption, ...held } = d;
-  const lines = [`diagram ${JSON.stringify(d.title)}${DIAGRAM_ATTRIBUTES.show(held)}`];
+  const lines = [`diagram${DIAGRAM_ATTRIBUTES.head(d)}${DIAGRAM_ATTRIBUTES.show(held)}`];
   if (subtitle !== undefined) lines.push(`subtitle ${JSON.stringify(subtitle)}`);
   if (caption !== undefined) lines.push(`caption ${JSON.stringify(caption)}`);
   return lines;

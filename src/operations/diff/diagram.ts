@@ -10,8 +10,8 @@ type DiagramKey = keyof typeof DIAGRAM_FIELDS;
 export function diagramCreated(after: Diagram): { created: Op; empty: Diagram } {
   const created: Op = {
     op: "diagram.set",
-    title: after.title,
     ...DIAGRAM_ATTRIBUTES.changes(undefined, after, [
+      "title",
       "sizing",
       "stylesheet",
       "subtitle",
@@ -50,8 +50,7 @@ function each(ops: Op[], [b, a]: [Diagram, Diagram], keys: readonly DiagramKey[]
 
 /** The commands for what changed of the diagram's words, its lines and where its title sits. */
 function diagramWords(ops: Op[], b: Diagram, a: Diagram): void {
-  if (a.title !== b.title) ops.push({ op: "diagram.set", title: a.title });
-  each(ops, [b, a], ["subtitle", "caption", "lines"]);
+  each(ops, [b, a], ["title", "subtitle", "caption", "lines"]);
   if (a.titleAt !== b.titleAt || a.titleSide !== b.titleSide) {
     ops.push(
       a.titleAt === undefined
