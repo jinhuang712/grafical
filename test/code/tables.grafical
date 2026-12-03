@@ -256,10 +256,13 @@
 <label> a-b-label {
   on: @a-b
   text: "go"
+  seat: beside
+  align: left
   fill: #ff0
   border: #111
   border-width: 1
   color: #000
+  style: @warm
 }
 
 <text> t1 {

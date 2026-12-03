@@ -4,19 +4,12 @@
 
 import { z } from "zod";
 import type { OpError } from "../../core/errors.ts";
-import { type Given, table } from "../file/attribute.ts";
-import {
-  EDGE_SIDES,
-  type EdgeSide,
-  LABEL_ALIGNS,
-  type LabelAlign,
-  styleNames,
-  text,
-} from "../file/fields.ts";
+import { attribute, type Given, table } from "../file/attribute.ts";
+import { EDGE_SIDES, type EdgeSide, LABEL_ALIGNS, text } from "../file/fields.ts";
 import { type Block, type Read, take, value } from "../file/read.ts";
-import { OWN_LOOK } from "../file/style-attributes.ts";
-import { many, resettable, resettableNumber, STYLE, TEXT } from "../file/words.ts";
-import { block, kebab, marks, opt, quote, ref } from "../file/write.ts";
+import { OWN_LOOK, STYLE_MARKS } from "../file/style-attributes.ts";
+import { many, resettable, TEXT } from "../file/words.ts";
+import { block, kebab, opt, quote, ref } from "../file/write.ts";
 
 /**
  * Where a group's label sits, as the agent states it (specs/decisions, "A region's label sits at a fraction of a side"):
@@ -51,47 +44,90 @@ export const GROUP_TITLES: readonly GroupTitle[] = [
 ];
 
 /**
+ * The label's words after its `on`, its text and its second line, in the order of its block (specs/decisions, "An
+ * attribute is declared once, and its order is its block's"). Its owner's line in `show` says them: where a region's
+ * label sits after the owner's name for the place, and an edge's label's seat, alignment and styles as tags.
+ */
+const LABEL_FIELDS = {
+  /** The fraction along a layer's, a lane's or a column's head, or along the side of a group. */
+  at: attribute({
+    value: z.number().min(0).max(1),
+    number: true,
+    head: "value",
+    help: {
+      words: "at",
+      about:
+        "where a group's, a layer's or a lane's label sits along its side, 0 to 1; - the engine's",
+    },
+  }),
+  /** The side of a group it sits on. */
+  side: attribute({
+    value: z.enum(EDGE_SIDES),
+    head: "next",
+    help: { words: "side", about: "top, bottom, left or right, for a group's label" },
+  }),
+  /** Whether it sits inside or outside that side. */
+  place: attribute({
+    value: z.enum(LABEL_PLACES),
+    head: "next",
+    help: { words: "place", about: "inside or outside, for a group's label" },
+  }),
+  /** An edge's label sits beside its line. Absent: on it. */
+  seat: attribute({
+    value: z.enum(["beside"]),
+    words: resettable(z.enum(["on", "beside"])),
+    none: "on",
+    head: "label",
+    help: { words: "seat", about: "on or beside, for an edge's label" },
+  }),
+  /** How its lines line up. */
+  align: attribute({
+    value: z.enum(LABEL_ALIGNS),
+    head: "label",
+    help: { words: "align", about: "left, center or right; - center" },
+  }),
+  ...OWN_LOOK,
+  /** The styles an edge's label marks. */
+  style: {
+    ...STYLE_MARKS,
+    head: "label flag" as const,
+    help: {
+      words: "styles",
+      about: "an edge's label marks styles: a,b, +a, -a, or - to clear them",
+    },
+  },
+};
+
+/** The label's words after its text and its second line, with all that comes from them. */
+export const LABEL_ATTRIBUTES = table(LABEL_FIELDS);
+
+/**
  * A label, a `<label>` block of the file in its own words (specs/grafical-file.md, "`<label>`"): the edge or the region
  * it is on, and what it says there. Each sort's label holds only some of its words: an edge's its text, align, seat,
  * style and look · a layer's and a column's its text and at · a lane's its text, align and at · a wall's its text and
  * align · a group's its text, sublabel, and at, side and place together. A block may state no text, and then holds
  * only its other words, which the file does not write.
  */
-export interface Label extends Readonly<Given<typeof OWN_LOOK>> {
+export interface Label extends Readonly<Given<typeof LABEL_FIELDS>> {
   /** The ID of the edge or the region it is on. */
   readonly on: string;
   readonly text?: string;
   /** A group's second line. */
   readonly sublabel?: string;
-  /** The fraction along a layer's, a lane's or a column's head, or along the side of a group. */
-  readonly at?: number;
-  /** The side of a group it sits on. */
-  readonly side?: EdgeSide;
-  /** Whether it sits inside or outside that side. */
-  readonly place?: LabelPlace;
-  /** An edge's label sits beside its line. Absent: on it. */
-  readonly seat?: "beside";
-  /** How its lines line up. */
-  readonly align?: LabelAlign;
-  /** The styles an edge's label marks. */
-  readonly style?: readonly string[];
 }
-
-/** What an edge's label holds of a style's attributes itself, over the styles it marks. */
-export const LABEL_LOOK = table(OWN_LOOK);
 
 /** The words of a label after its `on`, in the order of its block. */
 export const LABEL_WORDS = [
   "text",
   "sublabel",
-  "at",
-  "side",
-  "place",
-  "seat",
-  "align",
-  ...(Object.keys(OWN_LOOK) as (keyof typeof OWN_LOOK)[]),
-  "style",
+  ...(Object.keys(LABEL_FIELDS) as (keyof typeof LABEL_FIELDS)[]),
 ] as const satisfies readonly (keyof Label)[];
+
+/** Where a region's label sits, as its owner's line says it after its name for the place, such as ` label-at=0.5`. */
+export function sitting(name: string, l: Label | undefined): string {
+  const at = l === undefined ? "" : LABEL_ATTRIBUTES.head(l, ["at", "side", "place"]);
+  return at === "" ? "" : ` ${name}${at}`;
+}
 
 /** The sorts of object a label may be on. */
 export const LABELLED_SORTS = ["layer", "group", "lane", "column", "wall", "edge"] as const;
@@ -102,29 +138,21 @@ export const LABEL_ATTRS = ["on", ...LABEL_WORDS.map(kebab)];
 
 /** The ID of the edge or the region a label is on. */
 const on = z.string();
-/** The fraction along a head or a side. */
-const fraction = z.number().min(0).max(1);
+const { at, side, place, ...edgeWords } = LABEL_ATTRIBUTES.schema;
 
-/** What the label of each sort holds, checked in the order its words were once its owner's fields. */
+/** What the label of each sort holds, checked in the order of its block. */
 const SCHEMAS = {
-  edge: z.strictObject({
-    on,
-    text: text.optional(),
-    align: z.enum(LABEL_ALIGNS).optional(),
-    style: styleNames,
-    ...LABEL_LOOK.schema,
-    seat: z.enum(["beside"]).optional(),
-  }),
-  layer: z.strictObject({ on, text: text.optional(), at: fraction.optional() }),
+  edge: z.strictObject({ on, text: text.optional(), ...edgeWords }),
+  layer: z.strictObject({ on, text: text.optional(), at }),
   // A group's label must say something, and its place is at, side and place together.
   group: z
     .strictObject({
       on,
       text,
       sublabel: text.optional(),
-      at: fraction.optional(),
-      side: z.enum(EDGE_SIDES).optional(),
-      place: z.enum(LABEL_PLACES).optional(),
+      at,
+      side,
+      place,
     })
     .superRefine((l, ctx) => {
       if (l.at === undefined) {
@@ -149,14 +177,9 @@ const SCHEMAS = {
       }
     }),
   // A lane's label must say something.
-  lane: z.strictObject({
-    on,
-    text,
-    at: fraction.optional(),
-    align: z.enum(LABEL_ALIGNS).optional(),
-  }),
-  column: z.strictObject({ on, text: text.optional(), at: fraction.optional() }),
-  wall: z.strictObject({ on, text: text.optional(), align: z.enum(LABEL_ALIGNS).optional() }),
+  lane: z.strictObject({ on, text, at, align: edgeWords.align }),
+  column: z.strictObject({ on, text: text.optional(), at }),
+  wall: z.strictObject({ on, text: text.optional(), align: edgeWords.align }),
 } satisfies Record<LabelledSort, z.ZodType>;
 
 /** The schema of the label of an object of the sort `sort`. */
@@ -192,13 +215,7 @@ function labelBlock(l: Label & { text: string }): string {
     ["on", ref(l.on)],
     ["text", quote(l.text)],
     ["sublabel", opt(l.sublabel, quote)],
-    ["at", l.at === undefined ? undefined : String(l.at)],
-    ["side", l.side],
-    ["place", l.place],
-    ["seat", l.seat],
-    ["align", l.align],
-    ...LABEL_LOOK.write(l),
-    ["style", marks(l.style === undefined ? undefined : [...l.style])],
+    ...LABEL_ATTRIBUTES.write(l),
   ]);
 }
 
@@ -216,12 +233,7 @@ export function writeLabels(labels: readonly Label[]): string[] {
 function readLabel(b: Block, id: string): Record<string, unknown> {
   const o: Record<string, unknown> = { on: id };
   take(b, { text: "text", sublabel: "sublabel" }, o);
-  const at = b.attrs.get("at");
-  if (at !== undefined) o.at = Number(at);
-  take(b, { side: "side", place: "place", seat: "seat", align: "align" }, o);
-  const style = b.attrs.get("style");
-  if (typeof style === "string") o.style = style.split(" ").map((x) => x.slice(1));
-  LABEL_LOOK.take(b, o);
+  LABEL_ATTRIBUTES.take(b, o);
   return o;
 }
 
@@ -269,7 +281,7 @@ export function strayLook(r: Read): { name: string; line: number } | undefined {
   for (const b of r.of("label")) {
     const on = b.attrs.get("on");
     if (typeof on !== "string" || edgeIds.has(value(on) as string)) continue;
-    for (const name of [...LABEL_LOOK.names, "style"]) {
+    for (const name of [...LABEL_ATTRIBUTES.own.map(kebab), "style"]) {
       const line = b.at.get(name);
       if (line !== undefined) return { name, line };
     }
@@ -278,14 +290,4 @@ export function strayLook(r: Read): { name: string; line: number } | undefined {
 }
 
 /** The operations on a label, by name, as the command line takes them. */
-export const LABEL_OPS = {
-  "label.set": many(TEXT, {
-    style: STYLE,
-    align: resettable(z.enum(LABEL_ALIGNS)),
-    at: resettableNumber(z.number().min(0).max(1)),
-    side: resettable(z.enum(EDGE_SIDES)),
-    place: resettable(z.enum(LABEL_PLACES)),
-    seat: resettable(z.enum(["on", "beside"])),
-    ...LABEL_LOOK.words,
-  }),
-};
+export const LABEL_OPS = { "label.set": many(TEXT, LABEL_ATTRIBUTES.words) };

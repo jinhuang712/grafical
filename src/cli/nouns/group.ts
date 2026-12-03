@@ -1,10 +1,10 @@
 // The group noun: its flags, its help pages and its line in `show`.
 
 import type { Diagram } from "../../objects/diagram.ts";
-import { andLabel, labelOf, titleOf } from "../../objects/labels.ts";
+import { andLabel, labelOf } from "../../objects/labels.ts";
 import { everyNode } from "../../objects/places.ts";
 import { GROUP_ATTRIBUTES, MAX_GROUP_DEPTH } from "../../objects/regions/group.ts";
-import type { Label } from "../../objects/texts/label.ts";
+import { sitting } from "../../objects/texts/label.ts";
 import { IDS, type Noun, place } from "./shared.ts";
 
 export const group: Noun = {
@@ -115,12 +115,6 @@ Example:
   },
 };
 
-/** Where a group's label sits, as a `show` line says it after the line's head. */
-function title(label: Label | undefined): string {
-  const t = titleOf(label);
-  return t === undefined ? "" : ` title=${t.at},${t.side},${t.place}`;
-}
-
 /** The group lines of `show`: each group with its facts, then its nodes and inner groups. */
 export function showGroups(d: Diagram): string[] {
   const lines: string[] = [];
@@ -131,7 +125,7 @@ export function showGroups(d: Diagram): string[] {
     const inner = (d.groups ?? []).filter((x) => x.in === g.id).map((x) => `group ${x.id}`);
     const label = labelOf(d, g.id);
     lines.push(
-      `group ${g.id}${GROUP_ATTRIBUTES.head(andLabel(g, label))}${title(label)}${GROUP_ATTRIBUTES.show(g)}: ${[...members, ...inner].join(", ") || "(empty)"}`,
+      `group ${g.id}${GROUP_ATTRIBUTES.head(andLabel(g, label))}${sitting("title", label)}${GROUP_ATTRIBUTES.show(g)}: ${[...members, ...inner].join(", ") || "(empty)"}`,
     );
   }
   return lines;

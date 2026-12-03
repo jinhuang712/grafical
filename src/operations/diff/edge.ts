@@ -1,7 +1,7 @@
 import { EDGE_ATTRIBUTES, EDGE_HEAD, type Edge } from "../../objects/edges/edge.ts";
 import { RESET } from "../../objects/file/words.ts";
 import { andLabel, labelsOf } from "../../objects/labels.ts";
-import { LABEL_LOOK, type Label } from "../../objects/texts/label.ts";
+import { LABEL_ATTRIBUTES, type Label } from "../../objects/texts/label.ts";
 import type { Op } from "../ops.ts";
 import type { Ctx } from "./context.ts";
 import { labelAligns } from "./shared.ts";
@@ -68,7 +68,7 @@ function labelSays(id: string, label: Label): Op[] {
   if (label.seat !== undefined) texts.push({ op: "label.set", ids: [id], seat: label.seat });
   if (label.style !== undefined && label.style.length > 0)
     texts.push({ op: "label.set", ids: [id], style: label.style.join(",") });
-  const look = LABEL_LOOK.changes(undefined, label, "looks");
+  const look = LABEL_ATTRIBUTES.changes(undefined, label, LABEL_ATTRIBUTES.own);
   if (label.text !== undefined && Object.keys(look).length > 0)
     texts.push({ op: "label.set", ids: [id], ...look });
   return texts;
@@ -106,7 +106,8 @@ function endsAndLabel(ops: Op[], e: Edge, was: Edge, { had, now }: Labels): void
   if (Object.keys(words).length > 0) ops.push(set(e.id, words));
   // A label's own look goes with its label, so only a label that stays or comes says it.
   if (now.text !== undefined) {
-    const look = LABEL_LOOK.changes(had.text === undefined ? undefined : had, now, "looks");
+    const was = had.text === undefined ? undefined : had;
+    const look = LABEL_ATTRIBUTES.changes(was, now, LABEL_ATTRIBUTES.own);
     if (Object.keys(look).length > 0) ops.push({ op: "label.set", ids: [e.id], ...look });
   }
 }

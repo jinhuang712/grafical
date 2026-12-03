@@ -5,6 +5,7 @@ import { andLabel, labelOf } from "../../objects/labels.ts";
 import { marksByNode } from "../../objects/marks.ts";
 import { membersIn, nodesIn } from "../../objects/places.ts";
 import { LAYER_ATTRIBUTES } from "../../objects/regions/layer.ts";
+import { sitting } from "../../objects/texts/label.ts";
 import { nodeText } from "./node.ts";
 import { IDS, type Noun, place } from "./shared.ts";
 import { textText } from "./text.ts";
@@ -105,7 +106,7 @@ export function showLayers(d: Diagram): string[] {
     const held = membersIn(d, l).map((id) => byId.get(id) as string);
     const nodes = held.length > 0 ? held.join(" | ") : "(empty)";
     const label = labelOf(d, l.id);
-    const at = label?.at === undefined ? "" : ` label-at=${label.at}`;
+    const at = sitting("label-at", label);
     lines.push(
       `layer ${l.id}${LAYER_ATTRIBUTES.head(andLabel(l, label))}${at}${LAYER_ATTRIBUTES.show(l)}: ${nodes}`,
     );

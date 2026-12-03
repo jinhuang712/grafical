@@ -26,7 +26,7 @@ import { GROUP_ATTRIBUTES } from "../../src/objects/regions/group.ts";
 import { LANE_ATTRIBUTES } from "../../src/objects/regions/lane.ts";
 import { LAYER_ATTRIBUTES } from "../../src/objects/regions/layer.ts";
 import { WALL_ATTRIBUTES } from "../../src/objects/regions/wall.ts";
-import { LABEL_LOOK } from "../../src/objects/texts/label.ts";
+import { LABEL_ATTRIBUTES } from "../../src/objects/texts/label.ts";
 import { NOTE_ATTRIBUTES } from "../../src/objects/texts/note.ts";
 import { TEXT_ATTRIBUTES } from "../../src/objects/texts/text.ts";
 import { readDiagram } from "../../src/pipeline/apply.ts";
@@ -55,7 +55,7 @@ const TABLES: Record<string, readonly Told[]> = {
   column: [COLUMN_ATTRIBUTES],
   wall: [WALL_ATTRIBUTES],
   text: [TEXT_ATTRIBUTES],
-  label: [LABEL_LOOK],
+  label: [LABEL_ATTRIBUTES],
   legend: [LEGEND_ENTRY],
   note: [NOTE_ATTRIBUTES],
   type: [TYPE_ATTRIBUTES],
@@ -73,7 +73,7 @@ const SHOWN: Record<string, (d: Diagram) => readonly object[]> = {
   column: (d) => (d.columns ?? []).map((x) => andLabel(x, labelOf(d, x.id))),
   wall: (d) => (d.walls ?? []).map((x) => andLabel(x, labelOf(d, x.id))),
   text: (d) => d.texts ?? [],
-  label: (d) => d.edges.flatMap((x) => labelOf(d, x.id) ?? []),
+  label: (d) => d.labels ?? [],
   legend: (d) => legendOf(d.legend),
 };
 

@@ -1,9 +1,3 @@
-help label --align
-help label --at
-help label --place
-help label --seat
-help label --side
-help label --style
 help mark --bg
 help mark --border
 help mark --fg

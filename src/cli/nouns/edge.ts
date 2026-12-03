@@ -9,7 +9,7 @@ import {
   STEP_NUMBER_MAX,
 } from "../../objects/edges/edge.ts";
 import { labelsOf } from "../../objects/labels.ts";
-import { LABEL_LOOK, type Label } from "../../objects/texts/label.ts";
+import { LABEL_ATTRIBUTES, type Label } from "../../objects/texts/label.ts";
 import { IDS, type Noun } from "./shared.ts";
 
 export const edge: Noun = {
@@ -75,17 +75,11 @@ Example:
   },
 };
 
-/** An edge's type, unless it is the default, and its label's place, alignment, styles and own look, as a `show` line tags them. */
+/** An edge's type, unless it is the default, and its label's seat, alignment, styles and own look, as a `show` line tags them. */
 function edgeLook(e: Edge, label: Label): string {
-  let s = "";
-  const type = e.type;
-  if (type !== DEFAULT_EDGE_KIND) s += ` [${type}]`;
-  if (label.seat !== undefined) s += " [label beside]";
-  if (label.align !== undefined) s += ` [label ${label.align}]`;
-  if (label.style !== undefined) s += ` [label style ${label.style.join(",")}]`;
-  const look = LABEL_LOOK.show(label);
-  if (look !== "") s += ` [label${look}]`;
-  return s;
+  const type = e.type === DEFAULT_EDGE_KIND ? "" : ` [${e.type}]`;
+  const look = LABEL_ATTRIBUTES.show(label);
+  return `${type}${LABEL_ATTRIBUTES.head(label)}${look === "" ? "" : ` [label${look}]`}`;
 }
 
 /** An edge as one line of `show`: its id and ends, its tags, the attributes it holds in the order of its block, and its label. */

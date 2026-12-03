@@ -4,6 +4,7 @@ import type { Diagram } from "../../objects/diagram.ts";
 import { andLabel, labelOf } from "../../objects/labels.ts";
 import { nodesIn } from "../../objects/places.ts";
 import { COLUMN_ATTRIBUTES } from "../../objects/regions/column.ts";
+import { sitting } from "../../objects/texts/label.ts";
 import { IDS, type Noun, place } from "./shared.ts";
 
 export const column: Noun = {
@@ -76,7 +77,7 @@ export function showColumns(d: Diagram): string[] {
         .map((n) => n.id),
     );
     const label = labelOf(d, c.id);
-    const at = label?.at === undefined ? "" : ` label-at=${label.at}`;
+    const at = sitting("label-at", label);
     lines.push(
       `column ${c.id}${COLUMN_ATTRIBUTES.head(andLabel(c, label))}${at}${COLUMN_ATTRIBUTES.show(c)}: ${members.join(", ") || "(empty)"}`,
     );

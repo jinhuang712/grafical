@@ -1,6 +1,6 @@
 // The label noun: its flags, its help pages and its line in `show`.
 
-import { LABEL_LOOK } from "../../objects/texts/label.ts";
+import { LABEL_ATTRIBUTES } from "../../objects/texts/label.ts";
 import { IDS, type Noun } from "./shared.ts";
 
 export const label: Noun = {
@@ -10,20 +10,10 @@ export const label: Noun = {
     {
       noun: "label",
       verb: "set",
-      own: LABEL_LOOK.own,
+      own: LABEL_ATTRIBUTES.own,
       about: "change how a label looks and where it sits; its text is its owner's --label",
       args: [IDS("whose labels: nodes, edges, groups, layers, lanes or walls, comma-separated")],
-      flags: [
-        ["--style <styles>", "an edge's label marks styles: a,b, +a, -a, or - to clear them"],
-        ["--align <align>", "left, center or right; - center"],
-        [
-          "--at <at>",
-          "where a group's, a layer's or a lane's label sits along its side, 0 to 1; - the engine's",
-        ],
-        ["--side <side>", "top, bottom, left or right, for a group's label"],
-        ["--place <place>", "inside or outside, for a group's label"],
-        ["--seat <seat>", "on or beside, for an edge's label"],
-      ],
+      flags: LABEL_ATTRIBUTES.help,
     },
   ],
   pages: {
