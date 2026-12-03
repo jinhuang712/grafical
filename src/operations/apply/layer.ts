@@ -13,7 +13,7 @@ import {
   orderMembers,
   orderNodes,
 } from "../../objects/places.ts";
-import { LAYER_ATTRIBUTES, type Layer, type LayerLook } from "../../objects/regions/layer.ts";
+import { LAYER_ATTRIBUTES, type Layer } from "../../objects/regions/layer.ts";
 import { cellTexts } from "../../objects/texts/text.ts";
 import type { OpOf } from "../ops.ts";
 import { unknownLayer, unknownNode } from "./find.ts";
@@ -28,9 +28,10 @@ import {
   optional,
   type Run,
   type State,
+  settled,
   touch,
 } from "./shared.ts";
-import { ownOf, styleOf } from "./style.ts";
+import { styleOf } from "./style.ts";
 
 /** Sets each layer `layer --set` names, and adds the ones that do not exist yet. */
 export const layerSet: Run<"layer.set"> = (s, op, i) => {
@@ -76,19 +77,12 @@ function layerLooks(
 ): OpError[] {
   const { id } = at;
   const layer = s.d.layers.find((l) => l.id === id) as Layer;
-  if (op.look !== undefined) {
-    if (op.look === RESET) delete layer.look;
-    else layer.look = op.look as LayerLook;
-    touch(s, id);
-  }
+  const keys = ["look", ...LAYER_ATTRIBUTES.own] as const;
   return firstRefusal([
+    () => settled(s, id, LAYER_ATTRIBUTES.put(layer, op, keys, among(s.d), i)),
     () => LAYER_ATTRIBUTES.unknown({ lane: optional(op.lane) }, among(s.d), i),
     () => (op.lane === undefined ? [] : laneOf(s, id, op.lane, at.lane, i)),
     () => (op.style === undefined ? [] : styleOf(s, layer, id, op.style, i)),
-    () => {
-      ownOf(s, LAYER_ATTRIBUTES.own, layer, id, op);
-      return [];
-    },
   ]);
 }
 

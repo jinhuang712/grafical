@@ -2,7 +2,6 @@ import { labelOf } from "../../objects/labels.ts";
 import { LAYER_ATTRIBUTES, type Layer } from "../../objects/regions/layer.ts";
 import type { Op } from "../ops.ts";
 import type { Ctx } from "./context.ts";
-import { str } from "./shared.ts";
 
 /** Where a new layer goes: after the layer before it, else before the first layer there is, else anywhere. */
 function newLayerPlace(prev: string | undefined, order: readonly string[]): Record<string, string> {
@@ -74,7 +73,8 @@ export function layersSay(cx: Ctx): void {
     if (was !== undefined && text !== undefined && labelOf(b, was.id)?.text !== text) {
       ops.push({ op: "layer.set", ids: [l.id], label: text });
     }
-    if (l.look !== was?.look) ops.push({ op: "layer.set", ids: [l.id], look: str(l.look) });
+    const look = LAYER_ATTRIBUTES.changes(was, l, ["look"]);
+    if (Object.keys(look).length > 0) ops.push({ op: "layer.set", ids: [l.id], ...look });
   }
 }
 
