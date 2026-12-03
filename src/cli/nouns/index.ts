@@ -3,6 +3,7 @@
 // --remove, and some have --move and a verb of their own. One flag sets one attribute, named as the file's.
 
 import { type Command, Option } from "commander";
+import { STYLE_ATTRIBUTES, type StyleKey } from "../../objects/file/style-attributes.ts";
 import type { OpName } from "../../operations/ops.ts";
 import type { Disk } from "../../pipeline/disk.ts";
 import { column } from "./column.ts";
@@ -46,13 +47,8 @@ const NOUN_ABOUT = Object.fromEntries(NOUNS.map((n) => [n.name, n.about]));
 /** A field as its flag: borderWidth is --border-width. */
 const kebab = (k: string) => `--${k.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)}`;
 
-/** What each style attribute's flag takes. */
-const OWN_VALUE: Record<string, string> = {
-  fill: "<color>",
-  border: "<color>",
-  borderWidth: "<n>",
-  color: "<color>",
-};
+/** What a style attribute's flag takes, as the style's table names its words. */
+const ownWords = (k: string) => `<${STYLE_ATTRIBUTES.fields[k as StyleKey].help?.words}>`;
 
 /** The width the help wraps at. */
 const HELP_WIDTH = 80;
@@ -126,7 +122,7 @@ function addOwn(c: Command, v: (typeof VERBS)[number]): readonly string[] {
   const own = v.own;
   if (own === undefined) return [];
   for (const k of own) {
-    c.addOption(new Option(`${kebab(k)} ${OWN_VALUE[k] ?? "<px>"}`).hideHelp());
+    c.addOption(new Option(`${kebab(k)} ${ownWords(k)}`).hideHelp());
   }
   c.addHelpText("after", `\n${ownLine(v.noun, own)}`);
   return own;
