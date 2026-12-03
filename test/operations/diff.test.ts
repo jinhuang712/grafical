@@ -129,6 +129,18 @@ describe('diff as operations (specs/decisions, "Git as the history")', () => {
     replays(typed, catalogSyncGrouped);
   });
 
+  it("takes a layer's label away, as `layer --set --label -` does", () => {
+    const unnamed = edited(catalogSyncGrouped, [{ op: "layer.set", ids: ["deps"], label: "-" }]);
+    expect(diffDiagrams(catalogSyncGrouped, unnamed)).toEqual([
+      { op: "layer.set", ids: ["deps"], label: "-" },
+    ]);
+    replays(catalogSyncGrouped, unnamed);
+    const placed = edited(catalogSyncGrouped, [{ op: "label.set", ids: ["deps"], at: "0.25" }]);
+    expect(diffDiagrams(placed, unnamed)).toEqual([{ op: "layer.set", ids: ["deps"], label: "-" }]);
+    replays(placed, unnamed);
+    replays(unnamed, placed);
+  });
+
   it('gives a group its type, built-in or its own (specs/decisions, "A type sets a shape and a dash, and one object cannot change them")', () => {
     const [first, second] = (nested.groups ?? []).map((g) => g.id);
     if (first === undefined || second === undefined) throw new Error("nested has two groups");

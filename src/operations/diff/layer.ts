@@ -1,4 +1,4 @@
-import { labelOf } from "../../objects/labels.ts";
+import { andLabel, labelOf } from "../../objects/labels.ts";
 import { LAYER_ATTRIBUTES, type Layer } from "../../objects/regions/layer.ts";
 import type { Op } from "../ops.ts";
 import type { Ctx } from "./context.ts";
@@ -68,11 +68,13 @@ export function layersSay(cx: Ctx): void {
   const { b, a, ops } = cx;
   for (const l of a.layers) {
     const was = b.layers.find((x) => x.id === l.id);
-    // No operation takes a layer's label away, so a layer that has none was made without one.
-    const text = labelOf(a, l.id)?.text;
-    if (was !== undefined && text !== undefined && labelOf(b, was.id)?.text !== text) {
-      ops.push({ op: "layer.set", ids: [l.id], label: text });
-    }
+    // A new layer was made with its label, and `--label -` takes a kept layer's away.
+    const now = andLabel(l, labelOf(a, l.id));
+    const label =
+      was === undefined
+        ? {}
+        : LAYER_ATTRIBUTES.changes(andLabel(was, labelOf(b, was.id)), now, ["text"]);
+    if (Object.keys(label).length > 0) ops.push({ op: "layer.set", ids: [l.id], ...label });
     const look = LAYER_ATTRIBUTES.changes(was, l, ["look"]);
     if (Object.keys(look).length > 0) ops.push({ op: "layer.set", ids: [l.id], ...look });
   }
