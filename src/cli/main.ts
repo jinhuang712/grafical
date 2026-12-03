@@ -32,13 +32,13 @@ const paragraph = (text: string) => text.replace(/(\S)\n(?=\S)/g, "$1 ");
  * Gives each command its help page (specs/decisions, "Help for the tool, guides for best practice"): the one-line description
  * stays the summary in its parent's list, and the page's paragraph and its sections show on its own help.
  */
-function attachHelp(parent: Command, path: string[] = []): void {
+function givePages(parent: Command, path: string[] = []): void {
   for (const c of parent.commands) {
     const at = [...path, c.name()];
     const page = PAGES[at.join(" ")];
     if (page?.about !== undefined) c.summary(c.description()).description(paragraph(page.about));
     if (page?.after !== undefined) c.addHelpText("after", page.after.trimEnd());
-    attachHelp(c, at);
+    givePages(c, at);
   }
 }
 
@@ -83,7 +83,7 @@ export function build(typed: readonly string[] = process.argv.slice(2)): Command
   // The help says commands as the command line takes them, so it learns their names first.
   learn(program.commands.flatMap((c) => c.commands.map((s) => `${c.name()} ${s.name()}`)));
   program.description(paragraph(PROGRAM_ABOUT));
-  attachHelp(program);
+  givePages(program);
   // A command's page is <command> --help, the one way to it: commander's own help command would be a second, which
   // takes one word and prints the entry page for a wrong one.
   for (const c of [program, ...program.commands]) c.helpCommand(false);
