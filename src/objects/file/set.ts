@@ -69,15 +69,15 @@ function unknownIds(
 export const unique = (ids: readonly string[]) => [...new Set(ids)];
 
 /**
- * What an operation gives of a table's attributes, or of those `keys` names: each value it sets, and none for each it
- * takes back with `-`, or with `off` for a switch.
+ * What an operation gives of a table's attributes, of those `keys` names or else of those the object holds itself and
+ * not its label: each value it sets, and none for each it takes back with `-`, or with `off` for a switch.
  */
 export function given(t: Table, op: object, keys?: readonly string[]): Record<string, unknown> {
   const raw = op as Record<string, unknown>;
   const out: Record<string, unknown> = {};
   for (const [k, a] of Object.entries(t)) {
     const v = raw[fieldOf(k, a)];
-    if (v !== undefined && (keys === undefined || keys.includes(k))) out[k] = wordsValue(a, v);
+    if (v !== undefined && (keys?.includes(k) ?? a.label !== true)) out[k] = wordsValue(a, v);
   }
   return out;
 }

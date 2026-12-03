@@ -1,5 +1,5 @@
 import type { Diagram } from "../../objects/diagram.ts";
-import { labelOf } from "../../objects/labels.ts";
+import { andLabel, labelOf } from "../../objects/labels.ts";
 import { WALL_ATTRIBUTES, type Wall } from "../../objects/regions/wall.ts";
 import type { Ctx } from "./context.ts";
 import { keptStart, labelAligns } from "./shared.ts";
@@ -11,8 +11,7 @@ import { keptStart, labelAligns } from "./shared.ts";
 export function sameWall(b: Diagram, x: Wall, a: Diagram, y: Wall | undefined): boolean {
   return (
     y !== undefined &&
-    WALL_ATTRIBUTES.same(x, y) &&
-    labelOf(b, x.id)?.text === labelOf(a, y.id)?.text
+    WALL_ATTRIBUTES.same(andLabel(x, labelOf(b, x.id)), andLabel(y, labelOf(a, y.id)))
   );
 }
 /** Removes every wall that does not keep its entry. */
@@ -27,12 +26,10 @@ export function wallsCome(cx: Ctx): void {
   const { b, a, ops, keptWalls } = cx;
   for (const w of a.walls ?? []) {
     if (keptWalls.has(w.id)) continue;
-    const text = labelOf(a, w.id)?.text;
     ops.push({
       op: "wall.set",
       ids: [w.id],
-      ...WALL_ATTRIBUTES.flags(w),
-      ...(text === undefined ? {} : { label: text }),
+      ...WALL_ATTRIBUTES.flags(andLabel(w, labelOf(a, w.id))),
     });
   }
   labelAligns(ops, b, a, (d) => d.walls);

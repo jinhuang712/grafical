@@ -1,7 +1,7 @@
 // The wall noun: its flags, its help pages and its line in `show`.
 
 import type { Diagram } from "../../objects/diagram.ts";
-import { labelOf } from "../../objects/labels.ts";
+import { andLabel, labelOf } from "../../objects/labels.ts";
 import { WALL_ATTRIBUTES } from "../../objects/regions/wall.ts";
 import { wallRun } from "../../objects/runs.ts";
 import { IDS, type Noun } from "./shared.ts";
@@ -15,10 +15,7 @@ export const wall: Noun = {
       verb: "set",
       about: "make walls, or change them",
       args: [IDS("the walls, comma-separated")],
-      flags: [
-        ...WALL_ATTRIBUTES.help,
-        ["--label <text>", "the words on its divider; - space alone"],
-      ],
+      flags: [...WALL_ATTRIBUTES.help],
     },
     {
       noun: "wall",
@@ -70,11 +67,10 @@ Example:
 export function showWalls(d: Diagram): string[] {
   const lines: string[] = [];
   for (const w of d.walls ?? []) {
-    const text = labelOf(d, w.id)?.text;
-    const label = text === undefined ? "" : ` ${JSON.stringify(text)}`;
+    const head = WALL_ATTRIBUTES.head(andLabel(w, labelOf(d, w.id)));
     const way = wallRun(d, w)?.run;
     lines.push(
-      `wall ${w.id}${label}${way === undefined ? "" : ` (${way})`}:${WALL_ATTRIBUTES.show(w)}`,
+      `wall ${w.id}${head}${way === undefined ? "" : ` (${way})`}:${WALL_ATTRIBUTES.show(w)}`,
     );
   }
   return lines;

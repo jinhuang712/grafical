@@ -1,7 +1,7 @@
 // The lane noun: its flags, its help pages and its line in `show`.
 
 import type { Diagram } from "../../objects/diagram.ts";
-import { labelOf } from "../../objects/labels.ts";
+import { andLabel, labelOf } from "../../objects/labels.ts";
 import { laneNodes } from "../../objects/members.ts";
 import { LANE_ATTRIBUTES } from "../../objects/regions/lane.ts";
 import { laneRun } from "../../objects/runs.ts";
@@ -17,7 +17,7 @@ export const lane: Noun = {
       own: LANE_ATTRIBUTES.own,
       about: "make lanes, or change them; layers or nodes lie in one with --lane",
       args: [IDS("the lanes, comma-separated")],
-      flags: [["--label <text>", "who owns what lies in it"], ...LANE_ATTRIBUTES.help],
+      flags: LANE_ATTRIBUTES.help,
     },
     {
       noun: "lane",
@@ -80,7 +80,7 @@ export function showLanes(d: Diagram): string[] {
     const label = labelOf(d, x.id);
     const at = label?.at === undefined ? "" : ` label-at=${label.at}`;
     lines.push(
-      `lane ${x.id} ${JSON.stringify(label?.text)}${way}${at}${LANE_ATTRIBUTES.show(x)}: ${members.join(", ") || "(empty)"}`,
+      `lane ${x.id}${LANE_ATTRIBUTES.head(andLabel(x, label))}${way}${at}${LANE_ATTRIBUTES.show(x)}: ${members.join(", ") || "(empty)"}`,
     );
   }
   return lines;

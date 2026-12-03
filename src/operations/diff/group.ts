@@ -1,12 +1,11 @@
 import { RESET } from "../../objects/file/words.ts";
-import { labelOf, titleOf } from "../../objects/labels.ts";
+import { andLabel, labelOf, titleOf } from "../../objects/labels.ts";
 import { nodesIn } from "../../objects/places.ts";
-import { GROUP_ATTRIBUTES, type Group, groupType } from "../../objects/regions/group.ts";
+import { GROUP_ATTRIBUTES, type Group } from "../../objects/regions/group.ts";
 import type { GroupTitle, Label } from "../../objects/texts/label.ts";
 import type { Op } from "../ops.ts";
 import type { Ctx } from "./context.ts";
 import type { Member, Members } from "./members.ts";
-import { str } from "./shared.ts";
 
 /** Removes every group that does not keep its entry, taking it out of the group it sits in. */
 export function groupsGo(cx: Ctx): void {
@@ -88,14 +87,15 @@ function titleAt(id: string, title: GroupTitle | undefined): Op {
   };
 }
 
+/** A group's words, second line and type, which a new group is made with and a kept one says one by one. */
+const NAMED = ["text", "sublabel", "type"] as const;
+
 /** The commands that make a new group with its words, type, styles, own look and where its label sits. */
 function groupMade(ops: Op[], g: Group, label: Label): void {
   ops.push({
     op: "group.set",
     ids: [g.id],
-    label: label.text as string,
-    ...(label.sublabel === undefined ? {} : { sublabel: label.sublabel }),
-    ...(g.type === undefined ? {} : { type: g.type }),
+    ...GROUP_ATTRIBUTES.changes(undefined, andLabel(g, label), NAMED),
     ...GROUP_ATTRIBUTES.changes(undefined, g, "looks"),
   });
   const title = titleOf(label);
@@ -104,10 +104,10 @@ function groupMade(ops: Op[], g: Group, label: Label): void {
 
 /** The commands for what changed of a kept group's words, type and where its label sits. */
 function groupChanged(ops: Op[], g: Group, was: Group, { had, now }: Labels): void {
-  if (now.text !== had.text) ops.push({ op: "group.set", ids: [g.id], label: now.text as string });
-  if (now.sublabel !== had.sublabel)
-    ops.push({ op: "group.set", ids: [g.id], sublabel: str(now.sublabel) });
-  if (g.type !== was.type) ops.push({ op: "group.set", ids: [g.id], type: groupType(g) });
+  for (const k of NAMED) {
+    const said = GROUP_ATTRIBUTES.changes(andLabel(was, had), andLabel(g, now), [k]);
+    if (Object.keys(said).length > 0) ops.push({ op: "group.set", ids: [g.id], ...said });
+  }
   const title = titleOf(now);
   if (JSON.stringify(title) !== JSON.stringify(titleOf(had))) ops.push(titleAt(g.id, title));
 }

@@ -5,13 +5,16 @@
 import { z } from "zod";
 import { type Held, table } from "../file/attribute.ts";
 import { nodeId } from "../file/fields.ts";
+import { labelText } from "../file/label-text.ts";
 import { type Read, readHeads } from "../file/read.ts";
 import { likeOf, OWN_LOOK, OWN_MARGINS, STYLE_MARKS } from "../file/style-attributes.ts";
-import { ID, many, PLACE, TEXT } from "../file/words.ts";
+import { ID, many, PLACE } from "../file/words.ts";
 import { writeHeads } from "../file/write.ts";
 
 /** The lane's attributes after its id, in the order of its block (specs/decisions, "An attribute is declared once, and its order is its block's"). */
 const LANE_FIELDS = {
+  /** Its label's words, which it cannot be without. */
+  text: { ...labelText("who owns what lies in it", { reset: false }), head: "quoted" as const },
   ...OWN_LOOK,
   ...OWN_MARGINS,
   like: likeOf("lane"),
@@ -66,7 +69,7 @@ export function readLanes(r: Read): Record<string, unknown>[] {
 
 /** The operations on a lane, by name, as the command line takes them. */
 export const LANE_OPS = {
-  "lane.set": many(ID, { label: TEXT, ...LANE_ATTRIBUTES.words }),
+  "lane.set": many(ID, LANE_ATTRIBUTES.words),
   "lane.move": many(ID, PLACE),
   "lane.remove": many(ID, {}),
 };

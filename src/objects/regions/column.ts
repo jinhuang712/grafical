@@ -4,14 +4,20 @@
 
 import { z } from "zod";
 import { type Held, table } from "../file/attribute.ts";
-import { nodeId, text } from "../file/fields.ts";
+import { nodeId } from "../file/fields.ts";
+import { labelText } from "../file/label-text.ts";
 import { type Read, readHeads } from "../file/read.ts";
 import { OWN_MARGINS, STYLE_MARKS } from "../file/style-attributes.ts";
-import { ID, many, PLACE, resettable } from "../file/words.ts";
+import { ID, many, PLACE } from "../file/words.ts";
 import { writeHeads } from "../file/write.ts";
 
 /** The column's attributes after its id, in the order of its block (specs/decisions, "An attribute is declared once, and its order is its block's"). */
 const COLUMN_FIELDS = {
+  /** Its heading's words. */
+  text: {
+    ...labelText("a heading above its first layer; - clears it", { reset: true }),
+    head: "quoted" as const,
+  },
   ...OWN_MARGINS,
   /** The styles it marks (specs/decisions, "Styles set spacing as CSS does, and a later style wins"). */
   style: STYLE_MARKS,
@@ -60,7 +66,6 @@ export function readColumns(r: Read): Record<string, unknown>[] {
 /** The operations on a column, by name, as the command line takes them. */
 export const COLUMN_OPS = {
   "column.set": many(ID, {
-    label: resettable(text),
     ...COLUMN_ATTRIBUTES.words,
     ...PLACE,
   }),

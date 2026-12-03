@@ -91,6 +91,11 @@ export interface Attribute<
   step?: Step;
   /** Where a line of `show` writes it in the line's head, and in which form. Absent: in the line's tail. */
   head?: Head;
+  /**
+   * true: the object's label holds it, in the label's block (specs/grafical-file.md, "`<label>`"), as a group's name:
+   * the object and its block leave it out, and the code beside its entry sets it on the label.
+   */
+  label?: true;
 }
 
 /** One attribute, which keeps the type of its value and the names of its flags. */
@@ -169,15 +174,20 @@ type Named<A, K> = A extends { name?: infer N }
     : NonNullable<N>
   : K;
 
+/** The attributes of a table that the object holds itself, and not its label. */
+type Itself<T extends Table> = {
+  [K in keyof T]: T[K] extends { label: true } ? never : K;
+}[keyof T];
+
 /** The attributes of a table the object cannot be without. */
 type Required<T extends Table> = {
   [K in keyof T]: T[K] extends { required: true } ? K : never;
 }[keyof T];
 
-/** What an object holds of a table's attributes: those it cannot be without, and any of the others. */
+/** What an object holds of a table's attributes: those it cannot be without, and any of the others its label does not hold. */
 export type Held<T extends Table> = {
-  -readonly [K in Exclude<keyof T, Required<T>>]?: z.output<T[K]["value"]>;
-} & { -readonly [K in Required<T>]: z.output<T[K]["value"]> };
+  -readonly [K in Exclude<Itself<T>, Required<T>>]?: z.output<T[K]["value"]>;
+} & { -readonly [K in Extract<Required<T>, Itself<T>>]: z.output<T[K]["value"]> };
 
 /** The attributes of a table that are a style's attributes the object holds itself, by their names in the model. */
 type Own<T extends Table> = { [K in keyof T]: T[K] extends { own: true } ? K : never }[keyof T] &
@@ -212,15 +222,18 @@ type All<U> = [U] extends [never]
     ? I
     : never;
 
-/** The schema of each attribute, which a file may leave out unless the object cannot be without it. */
+/** The schema of each attribute the object's block holds, which a file may leave out unless the object cannot be without it. */
 type Schema<T extends Table> = {
-  [K in keyof T]: T[K] extends { required: true } ? T[K]["value"] : z.ZodOptional<T[K]["value"]>;
+  [K in Itself<T>]: T[K] extends { required: true } ? T[K]["value"] : z.ZodOptional<T[K]["value"]>;
 };
 
-/** The schema of each attribute, which a file may leave out unless the object cannot be without it. */
+/** The attributes of a table that the object's block holds, and not its label's, in the table's order. */
+const inBlock = (t: Table) => Object.entries(t).filter(([, a]) => a.label !== true);
+
+/** The schema of each attribute the object's block holds, which a file may leave out unless the object cannot be without it. */
 function attributeFields<T extends Table>(t: T): Schema<T> {
   return Object.fromEntries(
-    Object.entries(t).map(([k, a]) => [k, a.required === true ? a.value : a.value.optional()]),
+    inBlock(t).map(([k, a]) => [k, a.required === true ? a.value : a.value.optional()]),
   ) as Schema<T>;
 }
 
@@ -228,17 +241,17 @@ function attributeFields<T extends Table>(t: T): Schema<T> {
 function copyAttributes<T extends Table>(t: T, from: object, to: Given<T>): void {
   const src = from as Record<string, unknown>;
   const dst = to as Record<string, unknown>;
-  for (const k of Object.keys(t)) if (src[k] !== undefined) dst[k] = src[k];
+  for (const [k] of inBlock(t)) if (src[k] !== undefined) dst[k] = src[k];
 }
 
-/** The file's names of a table's attributes. */
+/** The file's names of the attributes a table's block holds. */
 const attributeNames = (t: Table): string[] =>
-  Object.entries(t).flatMap(([k, a]) => a.lines?.names ?? [kebab(a.name ?? k)]);
+  inBlock(t).flatMap(([k, a]) => a.lines?.names ?? [kebab(a.name ?? k)]);
 
-/** A table's attributes as the file writes them, in the table's order. */
+/** A table's attributes as the object's block writes them, in the table's order. */
 function writeAttributes<T extends Table>(t: T, o: Given<T>): Attr[] {
   const held = o as Record<string, unknown>;
-  return Object.entries(t).flatMap(([k, a]): Attr[] => {
+  return inBlock(t).flatMap(([k, a]): Attr[] => {
     const v = held[k];
     if (v === undefined) return [];
     return a.lines?.write(v) ?? [[kebab(a.name ?? k), a.write?.(v) ?? String(v)]];
@@ -247,7 +260,7 @@ function writeAttributes<T extends Table>(t: T, o: Given<T>): Attr[] {
 
 /** What a block holds of a table's attributes, as the model names them. */
 function takeAttributes(b: Block, t: Table, o: Record<string, unknown>): void {
-  for (const [k, a] of Object.entries(t)) {
+  for (const [k, a] of inBlock(t)) {
     const name = kebab(a.name ?? k);
     const raw = b.attrs.get(name);
     if (a.lines !== undefined) {

@@ -143,6 +143,17 @@ export function titleOf(label: Label | undefined): GroupTitle | undefined {
   return { at: label.at, side: label.side, place: label.place };
 }
 
+/**
+ * An object with what its label holds of its attributes, its words and its second line, under the names its sort's
+ * table gives them, so that the table says and compares them with the rest.
+ */
+export function andLabel<O extends object>(
+  o: O,
+  label: Label | undefined,
+): O & { text?: string | undefined; sublabel?: string | undefined } {
+  return { ...o, text: label?.text, sublabel: label?.sublabel };
+}
+
 /** A label's words as a change that gives another object the same label. */
 export function wordsOf(label: Label): LabelChange {
   const { on: _on, ...words } = label;

@@ -1,7 +1,7 @@
 // The column noun: its flags, its help pages and its line in `show`.
 
 import type { Diagram } from "../../objects/diagram.ts";
-import { labelOf } from "../../objects/labels.ts";
+import { andLabel, labelOf } from "../../objects/labels.ts";
 import { nodesIn } from "../../objects/places.ts";
 import { COLUMN_ATTRIBUTES } from "../../objects/regions/column.ts";
 import { IDS, type Noun, place } from "./shared.ts";
@@ -17,7 +17,6 @@ export const column: Noun = {
       about: "make columns, or change them; nodes follow one with node --set --column",
       args: [IDS("the columns, comma-separated")],
       flags: [
-        ["--label <text>", "a heading above its first layer; - clears it"],
         ...COLUMN_ATTRIBUTES.help,
         ...place("column", "of the columns, for a new one (last by default)"),
       ],
@@ -76,11 +75,10 @@ export function showColumns(d: Diagram): string[] {
         .filter((n) => n.column === c.id)
         .map((n) => n.id),
     );
-    const words = labelOf(d, c.id);
-    const label = words?.text === undefined ? "" : ` ${JSON.stringify(words.text)}`;
-    const at = words?.at === undefined ? "" : ` label-at=${words.at}`;
+    const label = labelOf(d, c.id);
+    const at = label?.at === undefined ? "" : ` label-at=${label.at}`;
     lines.push(
-      `column ${c.id}${label}${at}${COLUMN_ATTRIBUTES.show(c)}: ${members.join(", ") || "(empty)"}`,
+      `column ${c.id}${COLUMN_ATTRIBUTES.head(andLabel(c, label))}${at}${COLUMN_ATTRIBUTES.show(c)}: ${members.join(", ") || "(empty)"}`,
     );
   }
   return lines;

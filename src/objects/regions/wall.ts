@@ -4,9 +4,10 @@
 
 import { z } from "zod";
 import { type Held, references, table } from "../file/attribute.ts";
-import { nodeId, text } from "../file/fields.ts";
+import { nodeId } from "../file/fields.ts";
+import { labelText } from "../file/label-text.ts";
 import type { Read } from "../file/read.ts";
-import { ID, many, resettable } from "../file/words.ts";
+import { ID, many } from "../file/words.ts";
 import { block } from "../file/write.ts";
 
 /** The wall's attributes after its id, in the order of its block (specs/decisions, "An attribute is declared once, and its order is its block's"). */
@@ -28,6 +29,11 @@ const WALL_FIELDS = {
     to: ["node", "group", "edge"],
     about: "the edges, nodes and groups it lets through; - none",
   }),
+  /** Its divider's words. */
+  text: {
+    ...labelText("the words on its divider; - space alone", { reset: true }),
+    head: "quoted" as const,
+  },
 };
 
 /** The wall's attributes with all that comes from them. */
@@ -70,9 +76,6 @@ export function readWalls(r: Read): Record<string, unknown>[] {
 
 /** The operations on a wall, by name, as the command line takes them. */
 export const WALL_OPS = {
-  "wall.set": many(ID, {
-    ...WALL_ATTRIBUTES.words,
-    label: resettable(text),
-  }),
+  "wall.set": many(ID, WALL_ATTRIBUTES.words),
   "wall.remove": many(ID, {}),
 };

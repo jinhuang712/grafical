@@ -3,10 +3,11 @@
 
 import { z } from "zod";
 import { attribute, type Held, reference, table } from "../file/attribute.ts";
-import { nodeId, text } from "../file/fields.ts";
+import { nodeId } from "../file/fields.ts";
+import { labelText } from "../file/label-text.ts";
 import { type Block, list, type Read, value } from "../file/read.ts";
 import { OWN_LOOK, OWN_MARGINS, STYLE_MARKS } from "../file/style-attributes.ts";
-import { ID, many, one, PLACE, resettable, TEXT } from "../file/words.ts";
+import { ID, many, one, PLACE, TEXT } from "../file/words.ts";
 import { block, ref } from "../file/write.ts";
 
 /**
@@ -18,6 +19,11 @@ export type LayerLook = (typeof LAYER_LOOKS)[number];
 
 /** The layer's attributes after its id, in the order of its block (specs/decisions, "An attribute is declared once, and its order is its block's"). */
 const LAYER_FIELDS = {
+  /** Its label's words. */
+  text: {
+    ...labelText("its name, drawn only when the layer is drawn; - none", { reset: true }),
+    head: "quoted" as const,
+  },
   /** The lane this layer lies in, when lanes run as layers (specs/decisions, "Lanes run one way"). */
   lane: reference({
     to: ["lane"],
@@ -191,7 +197,6 @@ function strangers(
 /** The operations on a layer, by name, as the command line takes them. */
 export const LAYER_OPS = {
   "layer.set": many(ID, {
-    label: resettable(text),
     ...LAYER_ATTRIBUTES.words,
     ...PLACE,
   }),

@@ -1,5 +1,5 @@
 import { RESET } from "../../objects/file/words.ts";
-import { labelOf } from "../../objects/labels.ts";
+import { andLabel, labelOf } from "../../objects/labels.ts";
 import { LANE_ATTRIBUTES } from "../../objects/regions/lane.ts";
 import type { Layer } from "../../objects/regions/layer.ts";
 import type { Ctx } from "./context.ts";
@@ -60,16 +60,18 @@ export function lanesSay(cx: Ctx): void {
   const { b, a, ops, bLanes, aLanes, keptLanes } = cx;
   for (const x of aLanes) {
     const was = keptLanes.has(x.id) ? bLanes.get(x.id) : undefined;
-    const text = labelOf(a, x.id)?.text as string;
+    const now = andLabel(x, labelOf(a, x.id));
     if (was === undefined)
       ops.push({
         op: "lane.set",
         ids: [x.id],
-        label: text,
+        ...LANE_ATTRIBUTES.changes(undefined, now, ["text"]),
         ...LANE_ATTRIBUTES.changes(undefined, x, "looks"),
       });
-    else if (text !== labelOf(b, was.id)?.text)
-      ops.push({ op: "lane.set", ids: [x.id], label: text });
+    else {
+      const label = LANE_ATTRIBUTES.changes(andLabel(was, labelOf(b, was.id)), now, ["text"]);
+      if (Object.keys(label).length > 0) ops.push({ op: "lane.set", ids: [x.id], ...label });
+    }
   }
 }
 

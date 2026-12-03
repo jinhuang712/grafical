@@ -1,7 +1,7 @@
 // The layer noun: its flags, its help pages and its line in `show`.
 
 import type { Diagram } from "../../objects/diagram.ts";
-import { labelOf } from "../../objects/labels.ts";
+import { andLabel, labelOf } from "../../objects/labels.ts";
 import { marksByNode } from "../../objects/marks.ts";
 import { membersIn, nodesIn } from "../../objects/places.ts";
 import { LAYER_ATTRIBUTES } from "../../objects/regions/layer.ts";
@@ -20,7 +20,6 @@ export const layer: Noun = {
       about: "make layers, or change them",
       args: [IDS("the layers, comma-separated")],
       flags: [
-        ["--label <text>", "its name, drawn only when the layer is drawn; - none"],
         ...LAYER_ATTRIBUTES.help,
         ...place("layer", "of the layers, for a new one (last by default)"),
       ],
@@ -94,15 +93,6 @@ When to use:
   },
 };
 
-/** A layer's label as its `show` line says it: its text, and where it sits along the head. */
-function labelWords(d: Diagram, id: string): { label: string; at: string } {
-  const words = labelOf(d, id);
-  return {
-    label: words?.text === undefined ? "" : ` ${JSON.stringify(words.text)}`,
-    at: words?.at === undefined ? "" : ` label-at=${words.at}`,
-  };
-}
-
 /** One line for each layer, with the nodes and the texts of its cells in order. */
 export function showLayers(d: Diagram): string[] {
   const lines: string[] = [];
@@ -114,8 +104,11 @@ export function showLayers(d: Diagram): string[] {
     ]);
     const held = membersIn(d, l).map((id) => byId.get(id) as string);
     const nodes = held.length > 0 ? held.join(" | ") : "(empty)";
-    const { label, at } = labelWords(d, l.id);
-    lines.push(`layer ${l.id}${label}${at}${LAYER_ATTRIBUTES.show(l)}: ${nodes}`);
+    const label = labelOf(d, l.id);
+    const at = label?.at === undefined ? "" : ` label-at=${label.at}`;
+    lines.push(
+      `layer ${l.id}${LAYER_ATTRIBUTES.head(andLabel(l, label))}${at}${LAYER_ATTRIBUTES.show(l)}: ${nodes}`,
+    );
   }
   if (d.layers.length === 0) lines.push("(no layers)");
   return lines;
