@@ -28,9 +28,9 @@ Issues
 │   ├── I59: Layer labels the help's example never draws
 │   ├── I60: One name for a node's text
 │   ├── I61: A heavy arrowhead hardly larger than a thick one
-│   └── I95: A side title keeps the edges further off than it needs
+│   ├── I95: A side title keeps the edges further off than it needs
+│   └── I96: Every attribute an object holds on its line of `show`
 ├── refactor
-│   ├── I3: One declaration for each attribute
 │   ├── I21: The code's names as on the command line
 │   ├── I22: One context for the layout's stages
 │   ├── I23: Fewer repeated tries in the router
@@ -94,27 +94,6 @@ Issues
 - found: reading what the built-in styles set, 2026-11-12
 - touches: [F2.5: Spacing](../features/F2-layout.md#f25-spacing)
 - next: [Whether `compact` sets no margin on a node](TODO.md#p2discussion-whether-compact-sets-no-margin-on-a-node), a discussion in TODO
-
-## I3: One declaration for each attribute
-
-- type: refactor
-- why: An attribute of an object is written once in a table of its sort, and its type · its schema · its file form · its flag come from the table, as decision 139 "An attribute is declared once, and its order is its block's" says.
-  - A new sort of object took about six files of its own and a line in about ten lists, and the alignment of a label stood in 19 files of `src/`.
-  - On 2026-11-13 a label and the legend have no table yet.
-  - What a command does · the difference as commands · a flag's help · `show` still write each attribute out, and they differ by attribute.
-    - A difference resets `lines` with `square`, `sizing` with `auto` and the legend's run with `-`.
-  - The help's list of flags and the line of `show` follow the block's order too, as the owner said on 2026-11-12.
-  - Decision 148 "Objects say what a diagram is, the layout says where things go, and each thing has one home" widens it on 2026-11-20.
-    - The flags with their help and the line of `show` come from the declaration, with the regular part of setting and comparing.
-  - Since 2026-11-26 a sort's file takes all that comes from its table through one call of `table` in `src/objects/file/attribute.ts`, where it called six helpers.
-  - Since 2026-11-26 the attributes a style holds lie under the sorts in `src/objects/file/style-attributes.ts`.
-    - `OWN_KEYS` there lists which of them each sort holds itself, where each sort's file is to say its own.
-  - A survey of 2026-11-20 found that a table holds only the attributes after an object's first ones.
-    - Its ID, label, type, sublabel, group and ends are written out in every place.
-  - The survey estimated 3,000 to 3,500 of about 10,200 lines in the files of the sorts as plumbing a declaration could give.
-  - Related: decision 133 "One file for each sort of object in every part of the code".
-  - The owner chose on 2026-12-03 that everything every attribute does alike comes from its entry, as decision 139 records.
-- found: a review of the code, 2026-11-11 to 2026-11-12
 
 ## I5: The first numbers
 
@@ -658,3 +637,12 @@ Issues
 - touches:
   - [F2.6: How edges are drawn](../features/F2-layout.md#f26-how-edges-are-drawn)
   - [F4.7: Region labels](../features/F4-look.md#f47-region-labels)
+
+## I96: Every attribute an object holds on its line of `show`
+
+- type: fix
+- why: `show` is to give whatever the file holds, and two attributes never appear on their line.
+  - A lane's label and a wall's label hold an alignment that no line of `show` writes.
+  - The test `test/code/tables.test.ts` checks that every entry is shown, and only for the sorts it lists, so note, mark, type and style go unchecked, and an edge's label showing `align` hid the lane's and the wall's.
+- found: the last batch of the work One declaration for each attribute, 2026-12-04
+- touches: [F5.1: Show](../features/F5-checking.md#f51-show)

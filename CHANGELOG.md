@@ -77,6 +77,7 @@ What changed in each release of `grafical`, from the side of the agent that draw
 - `show <id>` names each fact of an object as the file does.
 - `show <id>` gives these on an object as blocks of their own: its label · its marks · its note.
 - A refusal of a file names the object and its attribute as the file does, such as `node db.type` or `mark db-top-left.slot`.
+- An unknown `like` or `with` in a file names the nearest IDs, as every other unknown reference does.
 - A file with a word in a `<label>` that the label of its object does not take is refused where that word had been dropped, such as `at` on an edge's label.
 - A file whose order of the layers leaves a layer out or names one twice is refused, where that layer had been dropped with its nodes.
 - A file with a `<label>` on a node or on anything else that takes none is refused, where that label had been dropped.
@@ -84,6 +85,7 @@ What changed in each release of `grafical`, from the side of the agent that draw
 - A file with `title-side` and no `title-at` is refused, where that side had been dropped.
 - `diff` prints a change as command lines a shell replays.
   - A node that takes the ID of a group that went joins its group as a node, where `diff` wrote a group's command that was refused.
+  - A type's radius, dash and head are said, and so is a layer's label taken away, where a replay lost them.
 - `check --all` reports defects and counts.
 
 ### Output

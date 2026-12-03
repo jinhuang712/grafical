@@ -35,7 +35,7 @@
 - created: 2026-11-20
 - status: OPEN
 - found: the owner's talk on the code's structure, 2026-11-20.
-- blocks: I3: One declaration for each attribute · I84: A type of diagram has fixed places.
+- blocks: I84: A type of diagram has fixed places.
 
 ### [P1][DISCUSSION] Where the documents differ from the guides of the `what-we-build` skill
 
@@ -48,6 +48,15 @@
 - status: OPEN
 - found: reading the skill's guides in full before recording the problems of 2026-11-27.
 - next: the owner says which side each point takes, and the start pass at the end of CP3: A good picture with nothing tuned carries it out.
+
+### [P2][DISCUSSION] Whether a file mark's size is quoted
+
+- description: A text mark writes its size as `size: "s"` and a file mark as `size: s`, two forms in the file for one attribute.
+  - So a file mark still writes its block by hand, while every other block comes from its table.
+  - One form changes the file format, which is the owner's to choose.
+- created: 2026-12-04
+- status: OPEN
+- found: the last batch of the work One declaration for each attribute, 2026-12-04.
 
 ### [P2][DISCUSSION] How a command names a label and a mark
 
@@ -112,7 +121,6 @@
   - The help holds 14 examples, and the one of `diagram --set` is a whole draft that I59: Layer labels the help's example never draws points at.
   - The review of 2026-11-12 suggested that the help's example be a picture composed well, and that `library` fold into the help.
   - Related work that stays where it is:
-    - I3: One declaration for each attribute, whose flags the help lists in the block's order.
     - I59: Layer labels the help's example never draws.
     - I60: One name for a node's text, which the help calls its name.
     - The badge looks of CP6.1: Looks, which give a mark's colors new words.

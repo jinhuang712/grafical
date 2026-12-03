@@ -120,7 +120,8 @@ Roadmap
 │   │   └── ⬜ More shapes
 │   └── 🟨 CP3.3: Clean up — the code after the default look and the shapes
 │       ├── ✅ Each sort is turned into geometry in one place
-│       ├── 🟨 One declaration for each attribute
+│       ├── ✅ One declaration for each attribute
+│       ├── ⬜ Every attribute an object holds on its line of `show`
 │       ├── 🟨 A shape is one file and a type of node is data
 │       ├── ⬜ A type of diagram has fixed places
 │       ├── ⬜ One registry of the sorts of object
@@ -875,7 +876,7 @@ The default stylesheet draws a picture worth keeping from facts alone. The owner
   - `bench diff` changed 0 of 20 fixtures and 89 of 2000 fuzz seeds: bends +8 · crossings -11 · width +360 px · height +224 px over all of them, and the defects are the same.
 - ⬜ Colors by hue: Every color attribute takes `#red` · `#amber` · `#green` · `#blue` · `#purple` · `#gray`, which each built-in stylesheet draws to read on its own ground.
   - The owner kept the values on 2026-11-12: `plan/evidence/hue-values.txt` holds the 18 of each stylesheet, and `plan/evidence/hues.png` draws them.
-  - It waits on [I3: One declaration for each attribute](ISSUES.md#i3-one-declaration-for-each-attribute), since the hues change what every color attribute takes.
+  - Its words come from each color attribute's entry in its sort's table, since the work One declaration for each attribute was done on 2026-12-04.
 - ⬜ A test that each built-in stylesheet reads on its ground: [I73: A test that each built-in stylesheet reads on its ground](ISSUES.md#i73-a-test-that-each-built-in-stylesheet-reads-on-its-ground)
 - ⬜ `compact` gives a node more room: [I2: `compact` gives a node more room](ISSUES.md#i2-compact-gives-a-node-more-room)
 - ⬜ A heavy arrowhead hardly larger than a thick one: [I61: A heavy arrowhead hardly larger than a thick one](ISSUES.md#i61-a-heavy-arrowhead-hardly-larger-than-a-thick-one)
@@ -945,8 +946,15 @@ Once the work of CP3: A good picture with nothing tuned is done, its code is mad
     - The fixture dispatch took 2 more bends where an edge had run 4 px off a group's side.
     - Of the 200 seeds written as files, none that drew is refused and 6 that were refused draw.
     - `pnpm bench routes` found 1 of 29 cases worse: through-group goes round its group, with crossings 1 → 0 · bends 9 → 8 · length 764 → 1072.
-- 🟨 One declaration for each attribute: [I3: One declaration for each attribute](ISSUES.md#i3-one-declaration-for-each-attribute)
-  - Open: [What the structure of 2026-11-20 leaves open](TODO.md#p1discussion-what-the-structure-of-2026-11-20-leaves-open).
+- ✅ One declaration for each attribute: each sort declares its attributes once in a table, and everything every attribute does alike comes from its entry (2026-12-04).
+  - The owner chose on 2026-12-03 that the flag with its help, the line of `show`, setting, comparing, the difference as commands and the checks of a reference come from the entry, as decision 139 records.
+  - Every sort is on its table, its first attributes too: a node's type, label and sublabel · an edge's ends · a label's place · a legend's entry.
+  - `test/code/tables.test.ts` fails when a flag has no entry with help, or an entry is never shown.
+  - The help lists the flags, and a line of `show` the attributes as `flag=value`, in the block's order, and the owner saw each change as a list.
+  - Two faults of `diff` went on the way: a type's radius, dash and head were dropped, and a layer's label taken away was never said.
+  - `src` grew from 41,666 lines to 41,877: the 14 sorts lost about 380 lines, and the shared part of about 590 lines is more, where the survey of 2026-11-20 had hoped for 3,000 fewer.
+  - `pnpm bench diff d7922a3b --seeds 200` changed 0 of 20 fixtures and 0 of 200 fuzz seeds, and every batch before it 0 of 2000.
+- ⬜ Every attribute an object holds on its line of `show`: [I96: Every attribute an object holds on its line of `show`](ISSUES.md#i96-every-attribute-an-object-holds-on-its-line-of-show)
 - 🟨 A shape is one file and a type of node is data: [I81: A shape is one file and a type of node is data](ISSUES.md#i81-a-shape-is-one-file-and-a-type-of-node-is-data)
 - ⬜ A type of diagram has fixed places: [I84: A type of diagram has fixed places](ISSUES.md#i84-a-type-of-diagram-has-fixed-places)
   - Open: [What the structure of 2026-11-20 leaves open](TODO.md#p1discussion-what-the-structure-of-2026-11-20-leaves-open).
@@ -1032,7 +1040,8 @@ Once the work of CP3: A good picture with nothing tuned is done, its code is mad
 
 **Delivers:**
 
-- [I3: One declaration for each attribute](ISSUES.md#i3-one-declaration-for-each-attribute)
+- One declaration for each attribute, done on 2026-12-04.
+- [I96: Every attribute an object holds on its line of `show`](ISSUES.md#i96-every-attribute-an-object-holds-on-its-line-of-show)
 - One function for each sort of fact of the drawing, done on 2026-11-19.
 - A node placed by steps vanishes on a text's cell, done on 2026-11-29.
 - Where nodes land is found once for each write, done on 2026-11-29.
