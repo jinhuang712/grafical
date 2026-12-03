@@ -1,115 +1,101 @@
+// Who leaves and who joins a group, a lane or a column, said by member: set on the member, never on the container.
+// Each sort's table names the references that make its objects members (specs/decisions, "An attribute is declared
+// once, and its order is its block's"), and the diff's context says what holds each member now.
+
+import type { Target } from "../../objects/file/attribute.ts";
 import { RESET } from "../../objects/file/words.ts";
+import { NODE_ATTRIBUTES } from "../../objects/nodes/node.ts";
+import { GROUP_ATTRIBUTES } from "../../objects/regions/group.ts";
+import { LAYER_ATTRIBUTES } from "../../objects/regions/layer.ts";
+import type { Op } from "../ops.ts";
 import type { Ctx } from "./context.ts";
 
-/** Who leaves and who joins one kind of container: the members that leave, and the members each container takes. */
+/** One member of a container: its sort and its id. */
+export interface Member {
+  sort: Target;
+  id: string;
+}
+
+/** Who leaves and who joins one sort of container: the members that leave, and the members each container takes. */
 interface Moves {
-  leave: string[];
-  join: Map<string, string[]>;
+  leave: Member[];
+  join: Map<string, Member[]>;
 }
 
-/** An empty list of who leaves and joins. */
-const noMoves = (): Moves => ({ leave: [], join: new Map() });
+/** A sort of object that may be a member: the references that make it one, and its objects after the change. */
+interface MemberSort {
+  sort: Target;
+  memberships: typeof NODE_ATTRIBUTES.memberships;
+  after: (cx: Ctx) => readonly object[];
+}
 
-/** Notes that `id` joins `container`, after those that joined it before. */
-const joins = (m: Moves, container: string, id: string) =>
-  m.join.set(container, [...(m.join.get(container) ?? []), id]);
+/**
+ * The sorts of object that may be members, in the order their commands are said: layers join a lane before nodes,
+ * and nodes join a group before groups.
+ */
+const MEMBER_SORTS: readonly MemberSort[] = [
+  { sort: "layer", memberships: LAYER_ATTRIBUTES.memberships, after: (cx) => cx.a.layers },
+  {
+    sort: "node",
+    memberships: NODE_ATTRIBUTES.memberships,
+    after: (cx) => [...cx.aN.values()].map((p) => p.node),
+  },
+  { sort: "group", memberships: GROUP_ATTRIBUTES.memberships, after: (cx) => cx.aGroups },
+];
 
-/** Notes that node `id` leaves its group `now` for group `to`, or for none. */
-function groupMove(
-  group: Moves,
-  id: string,
-  to: string | undefined,
-  now: string | undefined,
-): void {
+/** The sorts of container a member goes from one to another of in one command; it leaves any other first. */
+const SWITCHES: ReadonlySet<Target> = new Set(["group"]);
+
+/** Notes that `m` leaves what holds it `now` for `to`, or for none, among the moves of the containers of a sort. */
+function move(
+  [moves, container]: [Moves, Target],
+  m: Member,
+  [now, to]: [string | undefined, string | undefined],
+) {
   if (to === now) return;
-  if (to === undefined) group.leave.push(id);
-  else joins(group, to, id);
+  if (now !== undefined && (to === undefined || !SWITCHES.has(container))) moves.leave.push(m);
+  if (to !== undefined) moves.join.set(to, [...(moves.join.get(to) ?? []), m]);
 }
 
-/** Notes the nodes that leave or join a group, a column or a lane. */
-function nodesMove(cx: Ctx, group: Moves, column: Moves, lane: Moves): void {
-  const { aN, groupNow, columnNow, laneNow } = cx;
-  for (const [id, { node: n }] of aN) {
-    groupMove(group, id, n.group, groupNow(id));
-    const c = columnNow(id);
-    if (n.column !== c) {
-      if (c !== undefined) column.leave.push(id);
-      if (n.column !== undefined) joins(column, n.column, id);
-    }
-    const x = laneNow(id);
-    if (n.lane !== x) {
-      if (x !== undefined) lane.leave.push(id);
-      if (n.lane !== undefined) joins(lane, n.lane, id);
-    }
-  }
-}
-
-/** Notes the groups that leave or join a group: a group sits in the group it did before, if both are kept; a new group in none. */
-function groupsMove(cx: Ctx, group: Moves): void {
-  const { aGroups, bGroups, keptGroups } = cx;
-  for (const g of aGroups) {
-    const before = keptGroups.has(g.id) ? bGroups.get(g.id)?.in : undefined;
-    const now = before !== undefined && keptGroups.has(before) ? before : undefined;
-    if (g.in === now) continue;
-    if (g.in === undefined) group.leave.push(g.id);
-    else joins(group, g.in, g.id);
-  }
-}
-
-/** Notes the layers that leave or join a lane. */
-function layersMove(cx: Ctx, lane: Moves): void {
-  const { a, keptLanes, laneOfLayer } = cx;
-  for (const l of a.layers) {
-    const x = laneOfLayer.get(l.id);
-    const now = x !== undefined && keptLanes.has(x) ? x : undefined;
-    if (l.lane === now) continue;
-    if (now !== undefined) lane.leave.push(l.id);
-    if (l.lane !== undefined) joins(lane, l.lane, l.id);
-  }
-}
-
-/** Who joins and leaves which group, lane or column, said by member (set on the member, never on the container). */
+/** Who joins and leaves which group, lane or column, and how to say it. */
 export function membersOf(cx: Ctx) {
-  const { b, a, ops, aGroups, bGroups } = cx;
-  const column = noMoves();
-  const group = noMoves();
-  const lane = noMoves();
-  nodesMove(cx, group, column, lane);
-  groupsMove(cx, group);
-  layersMove(cx, lane);
-  // Membership is set on the member: a node's group, a group's group, a layer's or a node's lane, a node's column.
-  const isGroup = (id: string) => aGroups.some((g) => g.id === id) || bGroups.has(id);
-  const isLayer = (id: string) =>
-    a.layers.some((l) => l.id === id) || b.layers.some((l) => l.id === id);
-  const inGroup = (members: readonly string[], to: string) => {
-    const nodes = members.filter((m) => !isGroup(m));
-    const groups = members.filter(isGroup);
-    if (nodes.length > 0) ops.push({ op: "node.set", ids: nodes, group: to });
-    if (groups.length > 0) ops.push({ op: "group.set", ids: groups, in: to });
+  const moves = new Map<Target, Moves>();
+  const of = (container: Target): Moves => {
+    const m = moves.get(container) ?? { leave: [], join: new Map() };
+    moves.set(container, m);
+    return m;
   };
-  const inLane = (members: readonly string[], to: string) => {
-    const layers = members.filter(isLayer);
-    const nodes = members.filter((m) => !isLayer(m));
-    if (layers.length > 0) ops.push({ op: "layer.set", ids: layers, lane: to });
-    if (nodes.length > 0) ops.push({ op: "node.set", ids: nodes, lane: to });
-  };
+  for (const { sort, memberships, after } of MEMBER_SORTS) {
+    for (const { key, in: container } of memberships) {
+      for (const o of after(cx)) {
+        const v = o as Record<string, unknown>;
+        const m = { sort, id: v.id as string };
+        const now = cx.inNow[container]?.(sort, m.id);
+        move([of(container), container], m, [now, v[key] as string | undefined]);
+      }
+    }
+  }
   return {
-    columnLeave: column.leave,
-    columnJoin: column.join,
-    groupLeave: group.leave,
-    groupJoin: group.join,
-    laneLeave: lane.leave,
-    laneJoin: lane.join,
-    isGroup,
-    inGroup,
-    inLane,
+    /** The members that leave a sort of container. */
+    leave: (container: Target): Member[] => of(container).leave,
+    /** The members each container of a sort takes, by its id. */
+    join: (container: Target): ReadonlyMap<string, Member[]> => of(container).join,
+    /** Puts `members` in the container `to` of a sort, or takes them out with `-`: one command for each sort of member. */
+    say: (container: Target, members: readonly Member[], to: string): void => {
+      for (const { sort, memberships } of MEMBER_SORTS) {
+        const field = memberships.find((x) => x.in === container)?.field;
+        const ids = members.filter((m) => m.sort === sort).map((m) => m.id);
+        if (field !== undefined && ids.length > 0)
+          cx.ops.push({ op: `${sort}.set`, ids, [field]: to } as Op);
+      }
+    },
   };
 }
 
 export type Members = ReturnType<typeof membersOf>;
+
 /** Takes the members that leave a group or a lane out of it, before the containers change. */
 export function membersLeave(m: Members): void {
-  const { groupLeave, laneLeave, inGroup, inLane } = m;
-  if (groupLeave.length > 0) inGroup(groupLeave, RESET);
-  if (laneLeave.length > 0) inLane(laneLeave, RESET);
+  m.say("group", m.leave("group"), RESET);
+  m.say("lane", m.leave("lane"), RESET);
 }

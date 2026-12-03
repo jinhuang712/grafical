@@ -33,11 +33,10 @@ export function columnsSay(cx: Ctx): void {
 
 /** Takes the nodes that leave a column out of it, then puts those that join each column in it. */
 export function columnsJoin(cx: Ctx, m: Members): void {
-  const { ops, aColumns } = cx;
-  const { columnLeave, columnJoin } = m;
-  if (columnLeave.length > 0) ops.push({ op: "node.set", ids: columnLeave, column: RESET });
-  for (const c of aColumns) {
+  const columnJoin = m.join("column");
+  m.say("column", m.leave("column"), RESET);
+  for (const c of cx.aColumns) {
     const members = columnJoin.get(c);
-    if (members !== undefined) ops.push({ op: "node.set", ids: members, column: c });
+    if (members !== undefined) m.say("column", members, c);
   }
 }

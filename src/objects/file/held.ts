@@ -269,6 +269,15 @@ export function bundle<T extends Table>(t: T) {
     references: Object.entries(t)
       .filter(([, a]) => a.to !== undefined)
       .map(([k, a]) => kebab(fieldOf(k, a))),
+    /**
+     * The references that make the object a member of what they name: the attribute's name in the model, its
+     * operation's field, and the sort of what holds the object.
+     */
+    memberships: Object.entries(t).flatMap(([k, a]) =>
+      a.member === true && a.to !== undefined
+        ? [{ key: k, field: fieldOf(k, a), in: a.to[0] as Target }]
+        : [],
+    ),
     /** Every sort of object the references may name. */
     to: unique(Object.values(t).flatMap((a) => a.to ?? [])) as Target[],
     /** The object's attributes as its line in `show` says them: ` flag=words` for each. */

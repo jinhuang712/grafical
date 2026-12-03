@@ -42,14 +42,19 @@ export const DEFAULT_NODE_KIND: NodeKind = "service";
  */
 const NODE_FIELDS = {
   /** The group (system) this node belongs to (specs/decisions, "Layers unseen, groups as systems"). */
-  group: reference({ to: ["group"], about: "the group it is in; - out of every group" }),
+  group: reference({
+    to: ["group"],
+    about: "the group it is in; - out of every group",
+    member: true,
+  }),
   /** The lane this node lies in, when lanes run as columns (specs/decisions, "Lanes run one way"). */
   lane: reference({
     to: ["lane"],
     about: "the lane it lies in, when lanes run as columns; - none",
+    member: true,
   }),
   /** The column this node follows (specs/decisions, "Columns beside layers"). */
-  column: reference({ to: ["column"], about: "the column it follows; - none" }),
+  column: reference({ to: ["column"], about: "the column it follows; - none", member: true }),
   /** The id of a node in another layer that this node sits directly above or below. */
   align: reference({ to: ["node"], about: "sit directly above or below this node; - lets go" }),
   // Its size, and its width and height as multiples of those it would otherwise have, over its styles. Absent: the

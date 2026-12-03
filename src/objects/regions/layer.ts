@@ -19,7 +19,11 @@ export type LayerLook = (typeof LAYER_LOOKS)[number];
 /** The layer's attributes after its id, in the order of its block (specs/decisions, "An attribute is declared once, and its order is its block's"). */
 const LAYER_FIELDS = {
   /** The lane this layer lies in, when lanes run as layers (specs/decisions, "Lanes run one way"). */
-  lane: reference({ to: ["lane"], about: "the lane it lies in, when lanes run as layers; - none" }),
+  lane: reference({
+    to: ["lane"],
+    about: "the lane it lies in, when lanes run as layers; - none",
+    member: true,
+  }),
   /** How the layer is drawn; a layer with a look is drawn though no edge ends at it. Absent: the layer is drawn only once an edge ends at it, a box with no node in it and a band with nodes (specs/decisions, "A layer with no node as one bar", "Layers unseen, groups as systems"). */
   look: attribute({
     value: z.enum(LAYER_LOOKS),

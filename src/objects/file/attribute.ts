@@ -70,6 +70,11 @@ export interface Attribute<
   /** The sorts of object it names, for a reference: each id must name one, and a removed one leaves it. */
   to?: readonly Target[];
   /**
+   * true: a reference that makes the object a member of what it names, as a node is of its group: it leaves what held
+   * it before it joins another, and a diff says who leaves and who joins once the containers are made.
+   */
+  member?: true;
+  /**
    * true: a style's attribute the object holds itself, over the styles it marks (specs/decisions, "Every attribute of
    * a style may be set on the object itself").
    */
@@ -90,14 +95,15 @@ export const attribute = <
 /** The name of the words of a flag that names objects of the sorts `to`: the one sort, or any id. */
 const idWords = (to: readonly Target[]) => (to.length === 1 ? (to[0] as Target) : "id");
 
-/** A reference to one object of the sorts `to`, which `-` takes back. */
-export const reference = (r: { to: readonly Target[]; about: string }) =>
+/** A reference to one object of the sorts `to`, which `-` takes back; a member of what it names where `member` says so. */
+export const reference = (r: { to: readonly Target[]; about: string; member?: true }) =>
   attribute({
     value: nodeId,
     words: words(nodeId, { reset: true }),
     write: ref,
     help: { words: idWords(r.to), about: r.about },
     to: r.to,
+    ...(r.member === undefined ? {} : { member: r.member }),
   });
 
 /**

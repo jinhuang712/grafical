@@ -99,9 +99,9 @@ export function lanesMove(cx: Ctx): void {
 /** Puts the layers and nodes that join each lane in it, in the lanes' order. */
 export function lanesJoin(cx: Ctx, m: Members): void {
   const { aLanes } = cx;
-  const { laneJoin, inLane } = m;
+  const laneJoin = m.join("lane");
   for (const x of aLanes) {
     const members = laneJoin.get(x.id);
-    if (members !== undefined) inLane(members, x.id);
+    if (members !== undefined) m.say("lane", members, x.id);
   }
 }

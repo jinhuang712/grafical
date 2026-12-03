@@ -5,7 +5,7 @@ import { GROUP_ATTRIBUTES, type Group, groupType } from "../../objects/regions/g
 import type { GroupTitle, Label } from "../../objects/texts/label.ts";
 import type { Op } from "../ops.ts";
 import type { Ctx } from "./context.ts";
-import type { Members } from "./members.ts";
+import type { Member, Members } from "./members.ts";
 import { str } from "./shared.ts";
 
 /** Removes every group that does not keep its entry, taking it out of the group it sits in. */
@@ -134,11 +134,11 @@ export function groupsSay(cx: Ctx): void {
 /** Puts the members that join a group in it, in an order that lets none stand among another group's members on the way. */
 export function groupsJoin(cx: Ctx, m: Members): void {
   const { bGroups, aGroups, keptGroups, groupNow } = cx;
-  const { groupJoin, isGroup, inGroup } = m;
+  const groupJoin = m.join("group");
   // A group takes its new members after those leaving it for another group have joined theirs, so that no one stands
   // among its members on the way.
   const keptParent = (id: string) => (keptGroups.has(id) ? bGroups.get(id)?.in : undefined);
-  const current = (id: string) => (isGroup(id) ? keptParent(id) : groupNow(id));
+  const current = (x: Member) => (x.sort === "group" ? keptParent(x.id) : groupNow(x.id));
   const pending = aGroups.map((g) => g.id).filter((g) => groupJoin.has(g));
   while (pending.length > 0) {
     const ready =
@@ -147,6 +147,6 @@ export function groupsJoin(cx: Ctx, m: Members): void {
           !pending.some((u) => u !== t && (groupJoin.get(u) ?? []).some((x) => current(x) === t)),
       ) ?? (pending[0] as string);
     pending.splice(pending.indexOf(ready), 1);
-    inGroup(groupJoin.get(ready) as string[], ready);
+    m.say("group", groupJoin.get(ready) as Member[], ready);
   }
 }

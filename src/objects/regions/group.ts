@@ -22,7 +22,7 @@ export const DEFAULT_GROUP_KIND: GroupKind = "group";
 /** The group's attributes after its type, in the order of its block (specs/decisions, "An attribute is declared once, and its order is its block's"). */
 const GROUP_FIELDS = {
   /** The group this one sits inside, drawn as a box within its box (specs/decisions, "Every layered diagram type"). */
-  in: reference({ to: ["group"], about: "the group it sits inside; - none" }),
+  in: reference({ to: ["group"], about: "the group it sits inside; - none", member: true }),
   ...OWN_LOOK,
   ...OWN_MARGINS,
   like: likeOf("group"),

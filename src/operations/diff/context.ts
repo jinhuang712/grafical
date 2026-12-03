@@ -1,5 +1,6 @@
 import type { Diagram } from "../../objects/diagram.ts";
 import type { Edge } from "../../objects/edges/edge.ts";
+import type { Target } from "../../objects/file/attribute.ts";
 import { legendOf } from "../../objects/legend/legend.ts";
 import type { Group } from "../../objects/regions/group.ts";
 import type { Lane } from "../../objects/regions/lane.ts";
@@ -57,6 +58,11 @@ export interface Ctx {
   columnNow: (id: string) => string | undefined;
   groupLeft: Set<string>;
   groupNow: (id: string) => string | undefined;
+  /**
+   * What holds a member now, by the sort of what holds it: the group, lane or column the member of sort `sort` and id
+   * `id` is in, as the diff has changed it so far.
+   */
+  inNow: Partial<Record<Target, (sort: Target, id: string) => string | undefined>>;
   ons: Op[];
 }
 
@@ -177,21 +183,34 @@ function whereNow(
   bN: Map<string, Placed>,
   c: Containers,
   live: () => Ctx,
-): Pick<Ctx, "laneKept" | "laneNow" | "columnNow" | "groupLeft" | "groupNow"> {
+): Pick<Ctx, "laneKept" | "laneNow" | "columnNow" | "groupLeft" | "groupNow" | "inNow"> {
   const laneKept = (x: string | undefined) =>
     x !== undefined && c.keptLanes.has(x) ? x : undefined;
   const groupLeft = new Set<string>();
+  const laneNow = (id: string) => (live().lanesLeft ? undefined : laneKept(bN.get(id)?.node.lane));
+  const columnNow = (id: string) => {
+    const col = bN.get(id)?.node.column;
+    return !live().columnsLeft && col !== undefined && c.keptColumns.has(col) ? col : undefined;
+  };
+  const groupNow = (id: string) => {
+    const g = bN.get(id)?.node.group;
+    return !groupLeft.has(id) && g !== undefined && c.keptGroups.has(g) ? g : undefined;
+  };
+  // A group sits in the group it did before, if both are kept; a new group in none.
+  const parentNow = (id: string) => {
+    const before = c.keptGroups.has(id) ? c.bGroups.get(id)?.in : undefined;
+    return before !== undefined && c.keptGroups.has(before) ? before : undefined;
+  };
   return {
     laneKept,
-    laneNow: (id) => (live().lanesLeft ? undefined : laneKept(bN.get(id)?.node.lane)),
-    columnNow: (id) => {
-      const col = bN.get(id)?.node.column;
-      return !live().columnsLeft && col !== undefined && c.keptColumns.has(col) ? col : undefined;
-    },
+    laneNow,
+    columnNow,
     groupLeft,
-    groupNow: (id) => {
-      const g = bN.get(id)?.node.group;
-      return !groupLeft.has(id) && g !== undefined && c.keptGroups.has(g) ? g : undefined;
+    groupNow,
+    inNow: {
+      group: (sort, id) => (sort === "group" ? parentNow(id) : groupNow(id)),
+      lane: (sort, id) => (sort === "layer" ? laneKept(live().laneOfLayer.get(id)) : laneNow(id)),
+      column: (_, id) => columnNow(id),
     },
   };
 }
