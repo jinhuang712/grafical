@@ -1,5 +1,18 @@
-import { EPS, GRID, type Plan, type WallRoom } from "./types.ts";
+import { EPS, GRID, type Plan, type RouteExtra, type WallRoom } from "./types.ts";
 import { clamp, snap } from "./util.ts";
+
+/** What the layers forbid a vertical track where it enters one from above and where it leaves one downward. */
+export type Shut = Pick<RouteExtra, "forbidTop" | "forbidBottom">;
+
+/** What a port on a node's top or bottom side may not take: what enters its layer from above, or what leaves it downward. */
+export function sideSpans(shut: Shut, layer: number, side: "top" | "bottom"): [number, number][] {
+  return (side === "top" ? shut.forbidTop : shut.forbidBottom).get(layer) ?? [];
+}
+
+/** What a vertical track crossing gutter g may not take: what leaves layer g downward, and what enters layer g + 1 from above. */
+export function crossSpans(shut: Shut, g: number): [number, number][] {
+  return [...(shut.forbidBottom.get(g) ?? []), ...(shut.forbidTop.get(g + 1) ?? [])];
+}
 
 /** Is x inside one of the spans? */
 export function inSpans(x: number, spans: [number, number][]): boolean {

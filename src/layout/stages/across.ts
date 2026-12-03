@@ -157,8 +157,10 @@ function takenOn(c: Barred, i: number): Taken[] {
  * A bar's label sits where the agent said, or in the middle of the bar when no edge meets that stretch: 16 px clear
  * of the stand-ins of the edges that end at it, and of each edge that passes it, where the router ran it
  * (specs/decisions, "A layer with no node as one bar"). Else it takes the first such stretch from the left. Failing
- * that, left of the content and of those edges, and the bar reaches it. No edge moves for it (specs/decisions, "A
- * layer with no node as one bar", "Unreadable is refused and costly is reported").
+ * that, left of the content and of those edges, and the bar reaches it. A label at the stated fraction is fixed: the
+ * router kept the passing edges off it where it could, and one still on it is refused (specs/decisions, "What a drawn
+ * thing keeps off follows where its place comes from"). A label the engine seats moves no edge (specs/decisions, "A
+ * text the engine seats moves no node and no edge", "Unreadable is refused and costly is reported").
  */
 function seatBarLabel(c: Barred, i: number, b: BandLayer, barLeft: number): BandLayer {
   const taken = takenOn(c, i);
@@ -169,6 +171,7 @@ function seatBarLabel(c: Barred, i: number, b: BandLayer, barLeft: number): Band
     return {
       ...b,
       labelX: x,
+      stated: true,
       ...(hitsTaken(taken, x, b.labelW) ? { blocked: true as const } : {}),
     };
   }

@@ -46,7 +46,8 @@ Crossing:
   - An edge from one side to the other is refused (wall-crossed) unless the
     wall allows it: --allow names the edge, or a node or group at one of
     its ends, such as a gateway. --allow states the whole list.
-  - Any other edge whose route passes through the wall is a defect with the
+  - The router takes any other edge round the wall where it can. One it
+    cannot, such as an edge into a node right under it, is a defect with the
     same code: allow it, or move a node so that its edge goes round.
 
 Good to know:

@@ -1,23 +1,27 @@
 import type { Diagram } from "../../objects/diagram.ts";
 import { wallAllows } from "../../objects/members.ts";
+import { everyNode } from "../../objects/places.ts";
 import { laneRun, wallRun } from "../../objects/runs.ts";
+import { SHAPES } from "../../shapes/index.ts";
+import { drawnNode } from "../../theme/paint.ts";
 import { firstClear } from "../base/along.ts";
 import { cmpIds } from "../base/ids.ts";
 import { BAND, BAR, GROUP, WALL } from "../base/sizes.ts";
 import { columnOf } from "../grid/cells.ts";
 import { centreX, type PLayer, type PNode, reach } from "../place/across.ts";
+import { markRects } from "../place/size.ts";
 import { routeAcross } from "../route/index.ts";
 import type { RouteExtra, WallRoom } from "../route/types.ts";
-import type { Thing } from "../things.ts";
 import type { sides } from "./measure.ts";
 import {
+  closedAboveOf,
+  forbidBottomOf,
   forbidThroughOf,
   forbidTopOf,
   gutterSidesOf,
   gutterTextsOf,
   type Placed,
   placedThings,
-  spacesAboveOf,
 } from "./route-room.ts";
 
 type Sided = ReturnType<typeof sides>;
@@ -104,6 +108,8 @@ interface BandLayer {
   labelW: number;
   bar: boolean;
   blocked?: true;
+  /** true: a bar's label sits at the fraction the agent stated. */
+  stated?: true;
 }
 
 /** How far the nodes and groups reach across: the content's left and right, or infinite with none. */
@@ -294,7 +300,10 @@ function placedOf(c: Banded, acrossWalls: ReturnType<typeof acrossWallsOf>): Pla
       ...(g.titleAt === undefined ? {} : { title: { x: g.labelX, w: g.labelW, at: g.titleAt } }),
     })),
     lanes: laneRun(c.d) === "columns" ? placement.lanes : [],
+    layerLanes: laneRun(c.d) === "layers" ? layerLanesOf(c) : [],
     headings: headingsOf(c),
+    bars: statedBarsOf(c, bandX0, bandX1),
+    nodes: nodesOf(c),
     bands: [...c.bandLayers].flatMap(([layer, b]) =>
       b.bar || !Number.isFinite(bandX0)
         ? []
@@ -312,21 +321,61 @@ function placedOf(c: Banded, acrossWalls: ReturnType<typeof acrossWallsOf>): Pla
   };
 }
 
+/** Each run of layers in one lane, where lanes run as layers: its first and last layer. */
+function layerLanesOf(c: Banded): Placed["layerLanes"] {
+  const laneOf = (i: number) => c.d.layers[c.layers[i]?.index ?? -1]?.lane;
+  const out: Placed["layerLanes"] = [];
+  c.layers.forEach((_, i) => {
+    const id = laneOf(i);
+    const last = out[out.length - 1];
+    if (id === undefined) return;
+    if (last !== undefined && last.id === id && last.last === i - 1) last.last = i;
+    else out.push({ id, first: i, last: i });
+  });
+  return out;
+}
+
 /**
- * Where an edge between two nodes of a layer may not take the gutter above it: a wall's space lies in it, or, where
- * lanes run as layers, a lane's border runs below its tracks.
+ * Each bar whose label sits at the agent's stated fraction, with the label where it sits along the bar: as wide as
+ * the group's clearance the checker keeps it from the edges that pass it, past a text's.
  */
-function closedAboveOf(c: Banded, things: Thing[], run: ReturnType<typeof laneRun>): Spans<number> {
-  const { d, layers } = c;
-  const closedAbove = spacesAboveOf(things, layers.length);
-  if (run === "layers") {
-    const laneOf = (i: number) => d.layers[layers[i]?.index ?? -1]?.lane;
-    for (let i = 1; i < layers.length; i++) {
-      if (laneOf(i) !== laneOf(i - 1))
-        closedAbove.set(i, [...(closedAbove.get(i) ?? []), [-Infinity, Infinity]]);
-    }
-  }
-  return closedAbove;
+function statedBarsOf(c: Banded, x0: number, x1: number): Placed["bars"] {
+  const more = GROUP.clear - GROUP.labelClear;
+  return [...c.bandLayers].flatMap(([layer, b]) => {
+    const at = layerAt(c, layer);
+    if (!b.bar || b.label === undefined || at === undefined || !Number.isFinite(x0)) return [];
+    const label = { x: c.headX(at, b.labelW) - more, w: b.labelW + 2 * more };
+    return [{ id: b.id, x0, x1, layer, label }];
+  });
+}
+
+/** Each node across with its corner marks, whose place its node's fixes. */
+function nodesOf(c: Banded): Placed["nodes"] {
+  const types = new Map(everyNode(c.d).map((n) => [n.id, n.type] as const));
+  return c.layers.flatMap((l, layer) =>
+    l.nodes.flatMap((n) => {
+      const marks = c.marks.get(n.id);
+      const type = types.get(n.id);
+      if (marks === undefined || type === undefined) return [];
+      const shape = SHAPES[drawnNode(c.theme.paint, c.d.types, type).shape];
+      const rects = markRects(marks, { x: n.x, y: 0, w: n.w, h: 0 }, c.m, shape);
+      const corners = rects.filter((r) => r.slot !== "left");
+      if (corners.length === 0) return [];
+      return [
+        {
+          id: n.id,
+          x0: n.x,
+          x1: n.x + n.w,
+          layer,
+          marks: corners.map((r) => ({
+            x0: r.rect.x,
+            x1: r.rect.x + r.rect.w,
+            top: r.slot.startsWith("top"),
+          })),
+        },
+      ];
+    }),
+  );
 }
 
 /** Where no track may run in a gap, by `${layer}:${k}`: the label of an edge that runs sideways, in the gap it crosses. */
@@ -390,12 +439,13 @@ export function forbidden(c: Banded) {
   const extra: RouteExtra = {
     sideways: c.sideways,
     forbidTop: forbidTopOf(things, c.layers.length),
+    forbidBottom: forbidBottomOf(things, c.layers.length),
     forbidThrough: forbidThroughOf(things, c.layers.length),
     forbidGap: forbidGapOf(c),
     sideLabelX: placement.sideLabels,
     alone: new Set(c.ends.ends.keys()),
     bandEnds: bandEndsOf(c),
-    closedAbove: closedAboveOf(c, things, run),
+    closedAbove: closedAboveOf(things, c.layers.length),
     boxes: placement.groups.map((g) => ({
       id: g.id,
       x0: g.x0,
@@ -405,7 +455,7 @@ export function forbidden(c: Banded) {
       members: new Set(g.members),
     })),
     gutterSides: gutterSidesOf(things, c.layers.length),
-    gutterTexts: gutterTextsOf(placed),
+    gutterTexts: gutterTextsOf(things, c.layers.length),
     walls: wallRoomsOf(d, placed),
     noSideExit: noSideExitOf(c, run),
     paint: c.theme.paint,

@@ -80,7 +80,7 @@ function routeOnce(pass: Pass, below: ReadonlySet<string>): Round {
   chooseUturnGutters(plans, layers, extra.forbidTop, extra.closedAbove, below);
   chooseSideExits(plans, layers, extra);
   chooseSideEntries(plans, layers, extra);
-  placePorts(plans, extra.forbidTop);
+  placePorts(plans, extra);
   straightenPorts(plans);
   centreEdges(plans, extra);
   return { plans, ...channels(plans, layers, pitch, pass.sides) };

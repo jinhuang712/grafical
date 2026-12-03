@@ -49,7 +49,7 @@ describe("edge labels and group sides", () => {
   });
 });
 
-describe('a label no gutter holds (specs/decisions, "A label moves no node and no edge")', () => {
+describe('a label no gutter holds (specs/decisions, "A text the engine seats moves no node and no edge")', () => {
   // Until 2026-10-17 the middle edge stepped out of the crowd with four bends to carry its label.
   it("moves no edge for it, and refuses it as label-blocked, naming the edge across it", () => {
     const d = readDiagram(`<diagram> {

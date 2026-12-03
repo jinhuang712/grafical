@@ -14,6 +14,8 @@ export interface RouteExtra {
    * a wall's space, and the side of each frame that runs through the whole gutter above, which no track runs along.
    */
   forbidTop: Map<number, [number, number][]>;
+  /** x spans, by layer, no vertical track may take where it leaves the layer downward: a text in its feet or a mark at its nodes' bottoms, and the side of each frame that runs through the gutter below. */
+  forbidBottom: Map<number, [number, number][]>;
   /** x spans, by layer, no vertical track may take where it runs through the layer: those of forbidTop, and each frame's side through its row. */
   forbidThrough: Map<number, [number, number][]>;
   /** x spans no track may take in a gap, by `${layer}:${k}`: labels of sideways edges. */
@@ -72,6 +74,7 @@ export interface Box {
 export const NO_EXTRA: RouteExtra = {
   sideways: new Map(),
   forbidTop: new Map(),
+  forbidBottom: new Map(),
   forbidThrough: new Map(),
   forbidGap: new Map(),
   sideLabelX: new Map(),
@@ -237,7 +240,7 @@ export interface Routing {
   rows: number[];
   /**
    * The edges whose label no gutter of their path could hold clear of the other edges, each
-   * with those gutters (specs/decisions, "A label moves no node and no edge"). The label sits in the slot
+   * with those gutters (specs/decisions, "A text the engine seats moves no node and no edge"). The label sits in the slot
    * that costs least, and the write is refused.
    */
   blocked: Map<string, number[]>;

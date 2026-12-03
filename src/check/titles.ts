@@ -5,7 +5,7 @@ import { inset, rectsOverlap, segmentCrossesRect, segmentsOf } from "../core/geo
 import { GROUP, HEADING } from "../layout/base/sizes.ts";
 import { layout } from "../layout/index.ts";
 import type { Scene } from "../layout/scene.ts";
-import { thingsOf } from "../layout/things.ts";
+import { TITLE_SORTS, thingsOf } from "../layout/things.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import { labelOf, titleOf, withLabel } from "../objects/labels.ts";
 import { GROUP_TITLES, type GroupTitle } from "../objects/texts/label.ts";
@@ -41,9 +41,12 @@ export interface CheckOptions {
 }
 
 /**
- * A label at a place the agent stated moves no edge and no node, so an edge across it is the
- * agent's to fix: another place, or none (specs/decisions, "A region's label sits at a fraction of a side").
- * The facts name the places where no edge would come near it.
+ * An edge near a group's title or a column's heading. A title at a place the agent stated and a heading are fixed: the
+ * router keeps every edge off them where it can, so an edge still across one is one it could not, and the agent's to
+ * fix: another place, or none (specs/decisions, "What a drawn thing keeps off follows where its place comes from",
+ * "A region's label sits at a fraction of a side"). A title the engine seats moves no edge where no seat is clear
+ * (specs/decisions, "A text the engine seats moves no node and no edge"). The facts name the places where no edge
+ * would come near it.
  */
 export function checkTitles(
   facts: Diagram,
@@ -52,7 +55,7 @@ export function checkTitles(
   options: CheckOptions,
   out: Found[],
 ): void {
-  // A column's heading moves no edge either: the agent moves a node, removes the edge, or sets the heading elsewhere.
+  // An edge the router could not keep off a column's heading: the agent moves a node, removes the edge, or sets the heading elsewhere.
   for (const column of facts.columns ?? []) {
     const acrossEdges = acrossHeading(scene, column.id);
     if (acrossEdges.length === 0) continue;
@@ -101,7 +104,7 @@ export function checkBarsAcross(scene: Scene, out: Found[]): void {
   const seen = new Set<string>();
   for (const b of all.filter((t) => t.across === true)) {
     for (const t of all) {
-      if (t.sort !== "group-title" || !rectsOverlap(t.rect, b.rect)) continue;
+      if (!TITLE_SORTS.includes(t.sort) || !rectsOverlap(t.rect, b.rect)) continue;
       const f: Found = {
         code: "bar-in-group",
         elements: [b.id, t.id],

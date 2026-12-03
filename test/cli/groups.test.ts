@@ -216,16 +216,17 @@ describe('groups inside groups on the command line (specs/decisions, "Every laye
     const wrong = await run("label", "set", f, "vpc", "--at", "middle");
     expect(wrong.code).not.toBe(0);
     expect(wrong.err + wrong.out).toContain("bad-type");
-    // An edge runs out of the vpc's last layer where its long label would sit in the foot.
+    // An edge runs out of the vpc's last layer under the left of its foot, where its long label would sit: the router
+    // keeps the edge off a stated place where it can, and this one it cannot.
     writeFileSync(join(dir, f), writeDiagram(longVpc));
     const before = read(f);
-    const blocked = await run("label", "set", f, "vpc", "--at", "0.5", "--side", "bottom");
+    const blocked = await run("label", "set", f, "vpc", "--at", "0", "--side", "bottom");
     expect(blocked.code).not.toBe(0);
     expect(blocked.out).toContain(
-      "  DEFECT title-blocked\n    description: An edge runs where a region's title sits, and no edge moves for a title.\n",
+      "  DEFECT title-blocked\n    description: An edge runs where a region's title or a column's heading sits: the router could not keep it off a stated place, or no seat was clear.\n",
     );
     expect(blocked.out).toContain(
-      "    detail:\n      owner: agent\n      group: vpc\n      edge: db-backup\n      place: 0.5 bottom inside\n      clear: 0.5 top inside, ",
+      "    detail:\n      owner: agent\n      group: vpc\n      edge: db-backup\n      place: 0 bottom inside\n      clear: 0.5 top inside, ",
     );
     expect(blocked.out).toMatch(
       /\n {4}next: node --move, edge --remove, label --set\n<\/problems>\n$/,

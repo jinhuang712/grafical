@@ -251,6 +251,19 @@ function onSideOf(pl: Plan, c: Choice, span: [number, number]): [number, number]
   return [Math.max(lo, beyond[1]), hi];
 }
 
+/** Whether the corridor [lo, hi] holds a track for each of the team in every layer pl passes: a trunk is one. */
+function holdsTeam(pl: Plan, c: Choice, [lo, hi]: [number, number], team: Plan[]): boolean {
+  const tracks = new Set(team.map((m) => m.bundle ?? m)).size;
+  return pl.between.every((m) =>
+    (c.gapsByLayer[m] ?? []).some(
+      (g) =>
+        g.lo <= lo + EPS &&
+        g.hi >= hi - EPS &&
+        capacity({ ...g, lo: Math.max(g.lo, lo), hi: Math.min(g.hi, hi) }) >= tracks,
+    ),
+  );
+}
+
 /** Whether pl, passing at x, would run along its first or last gutter across a text that lies there. */
 function overText(pl: Plan, c: Choice, x: number): boolean {
   const { xs, xt } = endsOf(pl, c.extra);
@@ -262,7 +275,7 @@ function overText(pl: Plan, c: Choice, x: number): boolean {
 }
 
 /**
- * The corridors pl may take, best first: one a mate already took, then one whose runs along
+ * The corridors pl may take that hold its team, best first: one a mate already took, then one whose runs along
  * the gutters cross no text, then the least travel, then the shortest move of the source,
  * then the leftmost. The edge goes on into the lower end's top side, past any band label
  * there, and crosses no wall across that does not let it through.
@@ -280,6 +293,7 @@ function rankedCorridors(pl: Plan, c: Choice, xs: number): Corridor[] {
     .map((s) => onSideOf(pl, c, s))
     .filter(([lo, hi]) => hi > lo)
     .flatMap(([lo, hi]) => freeParts(lo, hi, lower))
+    .filter((s) => holdsTeam(pl, c, s, team))
     .map(([lo, hi]) => ({
       lo,
       hi,

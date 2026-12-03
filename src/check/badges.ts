@@ -4,10 +4,11 @@
 import { toBorder, toRect, toSegment } from "../core/geometry.ts";
 import { arrowheads } from "../layout/labels/ride.ts";
 import type { Scene, SceneEdge } from "../layout/scene.ts";
-import { letsIn, linesOf, type Thing, thingsOf, together } from "../layout/things.ts";
+import { type Thing, thingsOf, together } from "../layout/things.ts";
 import { hasHead, strokeLook } from "../theme/paint.ts";
 import { PAINT } from "../theme/themes.ts";
 import type { Found } from "./found.ts";
+import { letsIn, linesOf } from "./labels.ts";
 
 /** How near a step's badge may come to anything else before it touches it (specs/decisions, "Step badges ride the edge"). */
 export const STEP_CLEAR = 1;

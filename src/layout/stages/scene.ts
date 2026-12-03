@@ -125,7 +125,7 @@ function middleOf(c: Framed, text: string): number {
 /**
  * Where a label the agent did not place starts: the leftmost seat in its group's head, every
  * 4 px, that no edge and no edge's label comes nearer than the engine keeps its edges. No edge or node moves for it: where no seat is clear, it sits at
- * the left, and the write is refused as title-blocked (specs/decisions, "A label moves no node and no edge").
+ * the left, and the write is refused as title-blocked (specs/decisions, "A text the engine seats moves no node and no edge").
  */
 function groupSeat(c: Framed, assembled: Assembled, g: FGroup, ly: number): number {
   const { centre, m, T } = c;
@@ -197,6 +197,7 @@ function groupScene(c: Framed, assembled: Assembled, g: FGroup): SceneGroup {
   const depth = depthOf(c.groups, g);
   if (depth > 1) out.depth = depth;
   if (sublabel !== undefined) out.sublabel = sublabel;
+  if (g.titleAt !== undefined) out.stated = true;
   return out;
 }
 
@@ -217,7 +218,8 @@ function barScene(c: Framed, i: number, b: FBand): SceneBand {
     ? placeLine("layer-label", b.label, { x: centre + b.labelX, top }, m, T)
     : empty("layer-label", centre + b.labelX, top);
   const blocked = b.blocked === true ? { blocked: true as const } : {};
-  return { id: b.id, rect, label, bar: true, ...box, ...blocked };
+  const stated = b.stated === true ? { stated: true as const } : {};
+  return { id: b.id, rect, label, bar: true, ...box, ...blocked, ...stated };
 }
 
 /** A layer drawn as a band around its row, its heads and its paddings, its label in its head. */

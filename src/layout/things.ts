@@ -2,7 +2,7 @@
 // layout's stages, the checker and the renderer ask `thingsOf` by those five and name no sort. Pure.
 
 import type { Point, Rect, Segment } from "../core/geometry.ts";
-import { segmentCrossesRect, segmentsOf } from "../core/geometry.ts";
+import { segmentsOf } from "../core/geometry.ts";
 import type { PlacedText, Scene, SceneBadge, SceneNote, SceneWall } from "./scene.ts";
 
 /**
@@ -14,37 +14,50 @@ import type { PlacedText, Scene, SceneBadge, SceneNote, SceneWall } from "./scen
 export type What = "solid" | "text" | "frame" | "line" | "space";
 
 /**
- * Each sort of drawn thing: which of the five it is, and the stage at which its place is settled. A thing keeps clear
- * of what was settled before it; two of one stage, of each other once.
+ * Where a thing's place comes from: fixed by the facts, stated or following from fixed things alone; routed, an edge's
+ * route; or seated by the engine clear of the edges (a "stated-" sort is the fixed one of two). A later tier keeps off
+ * an earlier one by which of the five it is: round a solid or a text, across a frame but never along it, through a
+ * space only where it lets it.
+ */
+export type Tier = "fixed" | "routed" | "seated";
+
+/**
+ * Each sort of drawn thing: which of the five it is, its tier, and the stage at which its place is settled. A thing
+ * keeps clear of what was settled before it; two of one stage, of each other once.
  */
 export const SORTS = {
-  node: { what: "solid", stage: 0 },
-  "cell-text": { what: "solid", stage: 0 },
-  bar: { what: "solid", stage: 0 },
-  mark: { what: "text", stage: 0 },
-  group: { what: "frame", stage: 0 },
-  band: { what: "frame", stage: 0 },
-  lane: { what: "frame", stage: 0 },
-  title: { what: "text", stage: 1 },
-  subtitle: { what: "text", stage: 1 },
-  caption: { what: "text", stage: 1 },
-  legend: { what: "text", stage: 1 },
-  "side-text": { what: "text", stage: 1 },
-  "lane-head": { what: "text", stage: 1 },
-  "band-label": { what: "text", stage: 2 },
-  edge: { what: "line", stage: 3 },
-  "bar-label": { what: "text", stage: 4 },
-  "group-title": { what: "text", stage: 4 },
-  heading: { what: "text", stage: 4 },
-  wall: { what: "space", stage: 5 },
-  "edge-label": { what: "text", stage: 6 },
-  "wall-label": { what: "text", stage: 7 },
-  "wall-line": { what: "line", stage: 7 },
-  step: { what: "text", stage: 8 },
-  note: { what: "text", stage: 9 },
-  "note-line": { what: "line", stage: 9 },
-  "footnote-number": { what: "text", stage: 9 },
-} as const satisfies Record<string, { what: What; stage: number }>;
+  node: { what: "solid", tier: "fixed", stage: 0 },
+  "cell-text": { what: "solid", tier: "fixed", stage: 0 },
+  bar: { what: "solid", tier: "fixed", stage: 0 },
+  mark: { what: "text", tier: "fixed", stage: 0 },
+  group: { what: "frame", tier: "fixed", stage: 0 },
+  band: { what: "frame", tier: "fixed", stage: 0 },
+  lane: { what: "frame", tier: "fixed", stage: 0 },
+  title: { what: "text", tier: "fixed", stage: 1 },
+  subtitle: { what: "text", tier: "fixed", stage: 1 },
+  caption: { what: "text", tier: "fixed", stage: 1 },
+  legend: { what: "text", tier: "fixed", stage: 1 },
+  "side-text": { what: "text", tier: "fixed", stage: 1 },
+  "lane-head": { what: "text", tier: "fixed", stage: 1 },
+  "band-label": { what: "text", tier: "fixed", stage: 2 },
+  edge: { what: "line", tier: "routed", stage: 3 },
+  "stated-bar-label": { what: "text", tier: "fixed", stage: 4 },
+  "bar-label": { what: "text", tier: "seated", stage: 4 },
+  "stated-title": { what: "text", tier: "fixed", stage: 4 },
+  "group-title": { what: "text", tier: "seated", stage: 4 },
+  heading: { what: "text", tier: "fixed", stage: 4 },
+  wall: { what: "space", tier: "fixed", stage: 5 },
+  "edge-label": { what: "text", tier: "seated", stage: 6 },
+  "wall-label": { what: "text", tier: "seated", stage: 7 },
+  "wall-line": { what: "line", tier: "seated", stage: 7 },
+  step: { what: "text", tier: "seated", stage: 8 },
+  note: { what: "text", tier: "seated", stage: 9 },
+  "note-line": { what: "line", tier: "seated", stage: 9 },
+  "footnote-number": { what: "text", tier: "seated", stage: 9 },
+} as const satisfies Record<string, { what: What; tier: Tier; stage: number }>;
+
+/** The sorts of a group's title, wherever its place comes from. */
+export const TITLE_SORTS: readonly Sort[] = ["stated-title", "group-title"];
 
 export type Sort = keyof typeof SORTS;
 
@@ -54,6 +67,7 @@ export interface Thing {
   id: string;
   sort: Sort;
   what: What;
+  tier: Tier;
   stage: number;
   rect: Rect;
   /** The element it sits on or in, which it never keeps clear of: a mark's node, an edge's label's edge. */
@@ -81,10 +95,12 @@ export interface DrawnEdge {
 
 /** A text as far as what it draws: its box. */
 type DrawnText = { bbox: Rect };
-/** A region or a wall as far as what it draws: its box, and what is placed on it so far. */
+/** A region or a wall as far as what it draws: its box, what is placed on it so far, and whether its label is stated. */
 type Boxed = { id: string; rect: Rect };
-export type DrawnGroup = Boxed & { label?: DrawnText; sublabel?: DrawnText };
-export type DrawnBand = Boxed & { bar?: true; label?: DrawnText; blocked?: true };
+export type DrawnGroup = Boxed & { label?: DrawnText; sublabel?: DrawnText; stated?: true };
+export type DrawnBand = Boxed & { bar?: true; label?: DrawnText; blocked?: true; stated?: true };
+/** A node as far as what it draws: its box and its marks. */
+type DrawnNode = { id: string; rect: Rect; marks?: { rect: Rect }[] };
 export type DrawnLane = Boxed & { head?: Rect };
 export type DrawnWall = Boxed & { label?: DrawnText; line?: SceneWall["line"]; blocked?: true };
 
@@ -99,12 +115,13 @@ export type Drawn = {
   lanes?: DrawnLane[];
   walls?: DrawnWall[];
   headings?: { id: string; label: DrawnText }[];
-} & Partial<Pick<Scene, SceneTexts | "legendFrame" | "notes" | "nodes">>;
+  nodes?: DrawnNode[];
+} & Partial<Pick<Scene, SceneTexts | "legendFrame" | "notes">>;
 
 /** A thing of a sort, with what its sort is. */
 function thing(id: string, sort: Sort, rect: Rect, more: Partial<Thing> = {}): Thing {
-  const { what, stage } = SORTS[sort];
-  return { id, sort, what, stage, rect, ...more };
+  const { what, tier, stage } = SORTS[sort];
+  return { id, sort, what, tier, stage, rect, ...more };
 }
 
 /** The box around a badge's ring. */
@@ -152,7 +169,9 @@ function groupThings(g: DrawnGroup): Thing[] {
   const titles = [g.label, g.sublabel].flatMap((t) => (t === undefined ? [] : [t]));
   return [
     thing(g.id, "group", g.rect),
-    ...titles.map((t) => thing(g.id, "group-title", t.bbox, { on: g.id })),
+    ...titles.map((t) =>
+      thing(g.id, g.stated === true ? "stated-title" : "group-title", t.bbox, { on: g.id }),
+    ),
   ];
 }
 
@@ -162,7 +181,8 @@ function bandThings(b: DrawnBand): Thing[] {
   const out = [thing(b.id, bar ? "bar" : "band", b.rect, bar ? { across: true } : {})];
   if (b.label === undefined) return out;
   const more = { on: b.id, ...blockedOf(b) };
-  return [...out, thing(b.id, bar ? "bar-label" : "band-label", b.label.bbox, more)];
+  const sort = b.stated === true ? "stated-bar-label" : "bar-label";
+  return [...out, thing(b.id, bar ? sort : "band-label", b.label.bbox, more)];
 }
 
 /** The groups, bands, bars and lanes, with their labels and heads, and the columns' headings. */
@@ -283,22 +303,6 @@ const sitsOn = (a: Thing, b: Thing) => a.on === b.id && b.what !== "text";
 /** Whether a and b are parts of one thing, or one sits on the other: such never keep clear of each other. */
 export function together(a: Thing, b: Thing): boolean {
   return (a.id === b.id && a.sort === b.sort) || sitsOn(a, b) || sitsOn(b, a);
-}
-
-/**
- * Whether a space lets a text in: the text rides a line, an edge's label or badge on its edge, and that line runs
- * through the space, as an edge a wall allows does. A wall's line breaks around such a text.
- */
-export function letsIn(space: Thing, text: Thing, lines: ReadonlyMap<string, Thing>): boolean {
-  const line = text.on === undefined ? undefined : lines.get(text.on);
-  return line !== undefined && (line.runs ?? []).some((r) => segmentCrossesRect(r, space.rect));
-}
-
-/** The lines among the things, by id. */
-export function linesOf(things: Thing[]): Map<string, Thing> {
-  const out = new Map<string, Thing>();
-  for (const t of things) if (t.what === "line" && !out.has(t.id)) out.set(t.id, t);
-  return out;
 }
 
 /** The box of every element an edge may end at or a wall may name, by its id: what is solid or a frame. */

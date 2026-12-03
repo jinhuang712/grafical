@@ -175,7 +175,7 @@ describe("text-crossing", () => {
     ).toEqual([["a-b", "c-d"]]);
   });
 
-  // No edge moves for a label no gutter of its path could hold (specs/decisions, "A label moves no node and no edge").
+  // No edge moves for a label no gutter of its path could hold (specs/decisions, "A text the engine seats moves no node and no edge").
   it("refuses a label no gutter held as label-blocked, the agent's, naming the edges across it", () => {
     const own = down();
     own.label = box("edge-label", 95, 140);

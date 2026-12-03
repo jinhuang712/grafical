@@ -155,8 +155,9 @@ function placeNodes(d: Diagram, rows: Rows, make: (o: Occupant) => PNode): Place
 /**
  * The room each group's label takes past its members. A stated label place takes only its own room
  * (specs/decisions, "A region's label sits at a fraction of a side"): a strip inside the box beside its layers, or
- * room past its left or right side. Where an edge runs under it, the write is refused as title-blocked; no node
- * moves for it (specs/decisions, "A label moves no node and no edge").
+ * room past its left or right side. No node moves for it; the router keeps the edges off it where it can, and where an
+ * edge still runs under it, the write is refused as title-blocked (specs/decisions, "What a drawn thing keeps off
+ * follows where its place comes from").
  */
 function titleRoom(d: Diagram, text: PlaceText, tree: GroupTree): TitleRoom {
   const titleOf = (g: string) => (isGroup(d, g) ? titleIn(labelOf(d, g)) : undefined);

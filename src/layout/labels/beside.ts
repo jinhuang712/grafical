@@ -102,7 +102,7 @@ function firstBeside(
  * the text in a place, which a step's badge may push out of it (specs/decisions, "Step
  * badges ride the edge"): the text too must be clear. Failing every place, no edge
  * moves for the label: it takes the first place `free` accepts across the border,
- * or else the first place, and is not clear (specs/decisions, "A label moves no node and no edge").
+ * or else the first place, and is not clear (specs/decisions, "A text the engine seats moves no node and no edge").
  */
 export function besideRoute(
   points: Point[],

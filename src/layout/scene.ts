@@ -67,6 +67,8 @@ export interface SceneGroup {
   sublabel?: PlacedText;
   /** How many nodes it sits in, itself counted, when it sits in another (specs/decisions, "Every layered diagram type"). Absent: 1. */
   depth?: number;
+  /** true: its label sits at the place the agent stated, so the facts fix it; absent: the engine seated it. */
+  stated?: true;
 }
 
 /** A layer drawn as a band across the content, because an edge ends at it (specs/decisions, "Edges that end at containers"). */
@@ -84,6 +86,8 @@ export interface SceneBand {
   look?: Look;
   /** true: an edge runs through the place the agent stated for the bar's label, and the write is refused. */
   blocked?: true;
+  /** true: the bar's label sits at the fraction the agent stated, so the facts fix it; absent: the engine seated it. */
+  stated?: true;
 }
 
 /** A lane (specs/decisions, "Lanes run one way"): its whole area, the header that holds its label, and the label. */
@@ -120,7 +124,7 @@ export interface SceneWall {
   label?: PlacedText;
   /**
    * true: no place along the wall keeps its label clear of the edges across it, so the label lies
-   * across one, and the write is refused (specs/decisions, "A label moves no node and no edge").
+   * across one, and the write is refused (specs/decisions, "A text the engine seats moves no node and no edge").
    */
   blocked?: true;
 }
@@ -255,7 +259,7 @@ export interface SceneEdge {
   /**
    * The gutters its label, or its step's badge, tried when none could hold it clear of the other
    * edges, each as the layers above and below it joined by a slash. No edge moves for it, so it lies
-   * across another edge, and the write is refused (specs/decisions, "A label moves no node and no edge").
+   * across another edge, and the write is refused (specs/decisions, "A text the engine seats moves no node and no edge").
    */
   blocked?: string[];
 }

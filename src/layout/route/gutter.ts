@@ -15,7 +15,7 @@
 //    squeezes (specs/decisions, "Layout computed again on every change"): the fixed order guarantees such a row further down.
 // A label with no free slot at all is returned, so that it can move to another
 // gutter of its path. When it has none left, no edge moves for it: it takes the slot
-// that costs least, and the write is refused (specs/decisions, "A label moves no node and no edge").
+// that costs least, and the write is refused (specs/decisions, "A text the engine seats moves no node and no edge").
 //
 // The runs of one fan-out or fan-in carry the same `bundle`: their stubs at one x are
 // the shared trunk, one line, and never count against each other.

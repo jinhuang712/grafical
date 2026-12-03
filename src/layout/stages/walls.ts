@@ -70,7 +70,7 @@ const roomFor = (c: Edged, own: string): Thing[] =>
 /**
  * Seats the label of each labelled wall and draws its line: a wall across, above its line at the first place along
  * it that is clear; a wall up and down, at the first height down it that is clear, its line below. Where no place is
- * clear, the label sits at the first, and the write is refused (specs/decisions, "A label moves no node and no edge").
+ * clear, the label sits at the first, and the write is refused (specs/decisions, "A text the engine seats moves no node and no edge").
  * Each line then breaks where it would cross text.
  */
 export function labelWalls(c: Edged): void {
@@ -92,7 +92,7 @@ export function labelWalls(c: Edged): void {
 /**
  * Seats the label of a wall across above its line, at the first place along it that keeps its clearance from what is
  * drawn there. Along the wall, and nowhere else: where no place is clear, the label sits at the start, and the write is
- * refused (specs/decisions, "A label moves no node and no edge").
+ * refused (specs/decisions, "A text the engine seats moves no node and no edge").
  */
 function labelAcross(c: Edged, out: SceneWall, label: string): void {
   const { m, T } = c;
@@ -112,8 +112,8 @@ function labelAcross(c: Edged, out: SceneWall, label: string): void {
 
 /**
  * Seats the label of a wall up and down and draws its line below the label. Down the wall from its top, and nowhere
- * else: where no place is clear, the label sits at the top, and the write is refused (specs/decisions, "A label moves
- * no node and no edge").
+ * else: where no place is clear, the label sits at the top, and the write is refused (specs/decisions, "A text the
+ * engine seats moves no node and no edge").
  */
 function labelBeside(c: Edged, out: SceneWall, b: BesideWall): void {
   const { m, T, withText } = c;

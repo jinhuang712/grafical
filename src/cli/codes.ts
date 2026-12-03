@@ -84,7 +84,7 @@ export const DESCRIPTIONS: Record<Code, string> = {
   "side-blocked":
     "No route leaves or enters by the stated side, and no edge takes another side unasked.",
   "label-blocked":
-    "A text has no place clear of the edges and nodes around it, and no edge moves for a text.",
+    "A text has no place clear of the edges and nodes around it: no seat was clear, or no edge could go round a bar's stated label.",
   "label-collision":
     "A label or a heading lies on a node, a bar, a text, an edge or another label.",
   "lane-gap":
@@ -136,7 +136,8 @@ export const DESCRIPTIONS: Record<Code, string> = {
   "text-crossing": "An edge runs across a text.",
   "text-in-bar": "A text sits in a layer drawn as a bar, and a bar holds no text.",
   "tight-edges": "Two edges run side by side less than 12 px apart for more than 100 px.",
-  "title-blocked": "An edge runs where a region's title sits, and no edge moves for a title.",
+  "title-blocked":
+    "An edge runs where a region's title or a column's heading sits: the router could not keep it off a stated place, or no seat was clear.",
   "unknown-column": "No column has the id.",
   "unknown-command": "No command has the name.",
   "unknown-edge": "No edge has the id.",

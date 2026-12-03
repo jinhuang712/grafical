@@ -11,7 +11,7 @@ import {
   segmentsOf,
 } from "../core/geometry.ts";
 import type { Scene } from "../layout/scene.ts";
-import { letsIn, linesOf, type Thing, thingsOf, together } from "../layout/things.ts";
+import { type Thing, TITLE_SORTS, thingsOf, together } from "../layout/things.ts";
 import { lineCrosses, once, pairIds } from "./boxes.ts";
 import type { Found } from "./found.ts";
 
@@ -30,6 +30,22 @@ export function frameSides(r: Rect): Segment[] {
   ]);
 }
 
+/**
+ * Whether a space lets a text in: the text rides a line, an edge's label or badge on its edge, and that line runs
+ * through the space, as an edge a wall allows does. A wall's line breaks around such a text.
+ */
+export function letsIn(space: Thing, text: Thing, lines: ReadonlyMap<string, Thing>): boolean {
+  const line = text.on === undefined ? undefined : lines.get(text.on);
+  return line !== undefined && (line.runs ?? []).some((r) => segmentCrossesRect(r, space.rect));
+}
+
+/** The lines among the things, by id. */
+export function linesOf(things: Thing[]): Map<string, Thing> {
+  const out = new Map<string, Thing>();
+  for (const t of things) if (t.what === "line" && !out.has(t.id)) out.set(t.id, t);
+  return out;
+}
+
 /** Whether a frame's border runs through a text: the text lies neither wholly inside nor wholly outside it. */
 export function acrossBorder(frame: Rect, text: Rect): boolean {
   const box = inset(text, TEXT_TOLERANCE);
@@ -41,8 +57,9 @@ export function acrossBorder(frame: Rect, text: Rect): boolean {
  * agent's title-blocked, and a bar over a group's title is the agent's bar-in-group.
  */
 function ownedElsewhere(t: Thing, o: Thing): boolean {
-  const title = t.sort === "group-title" || t.sort === "heading";
-  return (title && o.sort === "edge") || (t.sort === "group-title" && o.across === true);
+  const groupTitle = TITLE_SORTS.includes(t.sort);
+  const title = groupTitle || t.sort === "heading";
+  return (title && o.sort === "edge") || (groupTitle && o.across === true);
 }
 
 /** What a text's meetings are read against: the things across the picture, and the lines by id. */

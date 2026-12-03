@@ -321,7 +321,7 @@ export function mechanical(d: Defects): string[] {
  */
 export function textCrossings(s: Scene): string[] {
   // A group's label and an edge's label no gutter could hold are the agent's: title-blocked and
-  // label-blocked (specs/decisions, "A label moves no node and no edge").
+  // label-blocked (specs/decisions, "A text the engine seats moves no node and no edge").
   const texts: { id: string; box: Rect; owner?: string }[] = [
     { id: "title", box: s.title.bbox },
     ...s.nodes.flatMap((n) => n.texts.map((t, i) => ({ id: `node ${n.id}#${i}`, box: t.bbox }))),

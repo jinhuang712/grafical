@@ -128,17 +128,19 @@ function reachOf(want: number[], gap: Gap, away: [number, number][][]): { lo: nu
   };
 }
 
-/** What the tracks of a gap keep out of beyond the gap's own spans: groups' margins, and the walls across. */
+/** What the tracks of a gap keep out of beyond the gap's own spans: groups' margins, the walls across, and the texts along each gutter. */
 interface Keep {
   boxes: Box[];
   walls: WallRoom[];
+  texts: [number, number][][];
 }
 
 /**
  * Where the tracks of one gap sit, in their order. Each track keeps out of the margins of
  * the groups its edge is a stranger to, and clear of the tracks of the layer above, which
  * face it across one gutter; no track passes a label in this gap or a band label above it,
- * nor a wall across in the gutter above or below that does not let its edges through.
+ * nor a wall across in the gutter above or below that does not let its edges through, and
+ * its run along the gutter above, from where its edge came, crosses no text that lies there.
  * The port pitch where the gap has room, so that edges from neighbouring ports pass
  * through it straight; closer where it has less.
  */
@@ -156,7 +158,16 @@ function trackXs(list: Track[], gap: Gap, keep: Keep, facing: Placed[]): number[
     const own = list[i]?.members.map((m) => m.pl) ?? [];
     return facing.every((f) => Math.abs(f.x - x) >= radius || f.plans.some((p) => own.includes(p)));
   };
-  const free = (i: number, x: number) => !inSpans(x, gap.forbid) && !inSpans(x, walled[i] ?? []);
+  const came = list.map(
+    (t) => facing.find((f) => t.members.some((m) => f.plans.includes(m.pl)))?.x ?? t.from,
+  );
+  const texts = keep.texts[gap.layer - 1] ?? [];
+  const runsOver = (i: number, x: number) => {
+    const [a, b] = [Math.min(x, came[i] ?? x), Math.max(x, came[i] ?? x)];
+    return texts.some(([p, q]) => p < b && q > a);
+  };
+  const free = (i: number, x: number) =>
+    !inSpans(x, gap.forbid) && !inSpans(x, walled[i] ?? []) && !runsOver(i, x);
   const atPitch = (pitch: number, ok: (i: number, x: number) => boolean, offset = 0) =>
     onGrid({ want, weights }, { lo, hi, pitch, offset }, ok);
   for (const t of TRACK_TIERS) {
@@ -198,6 +209,6 @@ function placeGap(list: Track[], keep: Keep, placed: Map<number, Placed[]>): voi
 export function assignGapTracks(plans: Plan[], extra: RouteExtra): void {
   const gaps = tracksByGap(plans);
   const placed = new Map<number, Placed[]>();
-  const keep: Keep = { boxes: extra.boxes, walls: extra.walls };
+  const keep: Keep = { boxes: extra.boxes, walls: extra.walls, texts: extra.gutterTexts };
   for (const k of [...gaps.keys()].sort(byGapKey)) placeGap(gaps.get(k) ?? [], keep, placed);
 }

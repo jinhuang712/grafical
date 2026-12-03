@@ -346,7 +346,9 @@ export const DEFECT_OWNER: Record<DefectCode, DefectOwner> = {
   overflow: "agent",
   "missing-glyph": "agent",
   "mark-covers": "agent",
-  // The agent's nodes lead the edge through the wall; it allows the edge or moves one (specs/decisions, "Walls as space").
+  // The router takes every edge a wall does not let through round it where it can; the agent's nodes leave this one no
+  // way round: it allows the edge or moves one (specs/decisions, "Walls as space", "What a drawn thing keeps off follows
+  // where its place comes from").
   "wall-crossed": "agent",
   "node-overlap": "engine",
   "edge-through-node": "engine",
@@ -359,13 +361,18 @@ export const DEFECT_OWNER: Record<DefectCode, DefectOwner> = {
   "lane-stray": "engine",
   // One x would have served both ends of the edge (specs/decisions, "Who chose is punished").
   "needless-bend": "engine",
-  // An edge runs where a group's label sits, and no edge moves for it: the agent states a place (specs/decisions, "A label moves no node and no edge").
+  // An edge runs where a group's title or a column's heading sits. A title at a stated place and a heading are fixed: the
+  // router keeps edges off them where it can, and an edge it could not is the agent's (specs/decisions, "What a drawn
+  // thing keeps off follows where its place comes from"). A title the engine seats moves no edge where no seat is clear
+  // (specs/decisions, "A text the engine seats moves no node and no edge"). The agent states another place, or moves a node.
   "title-blocked": "agent",
   // A bar crosses a group where it would cover the group's title, and no title moves for a bar: the agent places the title
   // elsewhere or moves the layer (specs/decisions, "A layer with no node as one bar").
   "bar-in-group": "agent",
-  // No gutter of its path holds an edge's label clear, and no edge moves for it: the agent shortens
-  // or drops the text, or changes layers (specs/decisions, "A label moves no node and no edge").
+  // No seat is clear for a text the engine seats, an edge's label among them, and no edge moves for it (specs/decisions,
+  // "A text the engine seats moves no node and no edge"); or the router could not keep an edge off a bar's label at its
+  // stated fraction (specs/decisions, "What a drawn thing keeps off follows where its place comes from"). The agent
+  // shortens or drops the text, states another place, or changes layers.
   "label-blocked": "agent",
   // The router has no route by a stated side, and takes no other: the agent changes the side or the layers
   // (specs/decisions, "An agent may state the side of an edge").

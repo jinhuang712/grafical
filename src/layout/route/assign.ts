@@ -3,7 +3,7 @@ import { ROUTE } from "../base/sizes.ts";
 import { centreX, type PNode } from "../place/across.ts";
 import { evenly, onGrid, type Wants } from "./arrange.ts";
 import { allowedBy, type End, type Mark, type Seat, seatSlots, slotsOf } from "./slots.ts";
-import { nearestFree } from "./spans.ts";
+import { crossSpans, nearestFree, type Shut, sideSpans } from "./spans.ts";
 import { direct } from "./traits.ts";
 import { CLEAR, GRID, type Plan, type Side, STRAIGHT, TRACK_MIN } from "./types.ts";
 import { clamp, cmp, PORT_EDGE, snap, step } from "./util.ts";
@@ -50,15 +50,14 @@ function corridorWish(pl: Plan): Wish {
 
 /**
  * The ports of an edge between neighbouring layers: one x for both when the sides overlap,
- * clear of a band label on the lower node's top side; else each leans toward the other.
+ * clear of what the gutter between forbids a crossing; else each leans toward the other.
  */
-function neighbourLayerWish(pl: Plan, forbidTop: Map<number, [number, number][]>): Wish {
+function neighbourLayerWish(pl: Plan, shut: Shut): Wish {
   const { u, v } = pl;
   const lo = Math.max(portLo(u), portLo(v));
   const hi = Math.min(portHi(u), portHi(v));
   if (hi >= lo) {
-    const lower = pl.kind === "down" ? v : u;
-    const spans = forbidTop.get(lower.layer) ?? [];
+    const spans = crossSpans(shut, Math.min(u.layer, v.layer));
     const x = nearestFree((centreX(u) + centreX(v)) / 2, lo, hi, spans);
     return { ds: x, dt: x, ws: STRAIGHT, wt: STRAIGHT, straight: true };
   }
@@ -70,7 +69,7 @@ function neighbourLayerWish(pl: Plan, forbidTop: Map<number, [number, number][]>
 }
 
 /** Where an edge that meets a top or bottom side at both ends would like its ports. */
-function wishOf(pl: Plan, forbidTop: Map<number, [number, number][]>): Wish {
+function wishOf(pl: Plan, shut: Shut): Wish {
   const { u, v } = pl;
   if (u === v) {
     // A self-loop's ends sit wide enough apart that it reads as a loop.
@@ -85,7 +84,7 @@ function wishOf(pl: Plan, forbidTop: Map<number, [number, number][]>): Wish {
   if (pl.kind === "uturn")
     return { ds: within(u, centreX(v)), dt: within(v, centreX(u)), ws: 1, wt: 1 };
   if (pl.gaps.length > 0) return corridorWish(pl);
-  return neighbourLayerWish(pl, forbidTop);
+  return neighbourLayerWish(pl, shut);
 }
 
 /** The end of pl at its source or at its target, and where it would like its port. */
@@ -125,10 +124,10 @@ function sideEnds(pl: Plan): End[] | undefined {
 }
 
 /** The ends of pl that need a port on a top or bottom side. */
-function endsOf(pl: Plan, forbidTop: Map<number, [number, number][]>, straight: Set<Plan>): End[] {
+function endsOf(pl: Plan, shut: Shut, straight: Set<Plan>): End[] {
   const side = sideEnds(pl);
   if (side !== undefined) return side;
-  const w = wishOf(pl, forbidTop);
+  const w = wishOf(pl, shut);
   if (w.straight === true) straight.add(pl);
   const back = pl.kind === "uturn";
   const ends: End[] = [];
@@ -194,7 +193,7 @@ const setPort: Seat = (pl, end, x) => {
 interface Sides {
   marks: Marks;
   straight: Set<Plan>;
-  forbidTop: Map<number, [number, number][]>;
+  shut: Shut;
 }
 
 /**
@@ -221,7 +220,7 @@ function placeSide(list: End[], ctx: Sides): void {
   );
   const g = bottom ? n.layer : n.layer - 1;
   const facing = (bottom ? ctx.marks.below.get(g) : ctx.marks.above.get(g)) ?? [];
-  const spans = bottom ? [] : (ctx.forbidTop.get(n.layer) ?? []);
+  const spans = sideSpans(ctx.shut, n.layer, bottom ? "bottom" : "top");
   const xs = portPositions(
     { want: side.slots.map((s) => s.desired), weights: side.slots.map((s) => s.weight) },
     n,
@@ -238,15 +237,15 @@ function placeSide(list: End[], ctx: Sides): void {
  * first, clear of the gap tracks below them; then top sides, clear of everything on the
  * boundary above them.
  */
-export function assignPorts(plans: Plan[], forbidTop: Map<number, [number, number][]>): void {
+export function assignPorts(plans: Plan[], shut: Shut): void {
   const sides = new Map<string, End[]>();
   const straight = new Set<Plan>();
   for (const pl of plans) {
-    for (const end of endsOf(pl, forbidTop, straight)) {
+    for (const end of endsOf(pl, shut, straight)) {
       add(sides, `${end.node.id}\u0000${end.side}`, end);
     }
   }
-  const ctx: Sides = { marks: boundaryMarks(plans), straight, forbidTop };
+  const ctx: Sides = { marks: boundaryMarks(plans), straight, shut };
   const keys = [...sides.keys()].sort(cmp);
   const on = (side: Side) => keys.filter((k) => sides.get(k)?.[0]?.side === side);
   for (const k of [...on("bottom"), ...on("top")]) placeSide(sides.get(k) ?? [], ctx);

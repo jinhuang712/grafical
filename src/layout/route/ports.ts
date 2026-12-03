@@ -2,7 +2,7 @@ import { ROUTE } from "../base/sizes.ts";
 import { centreX, type PNode } from "../place/across.ts";
 import { assignPorts } from "./assign.ts";
 import { margins } from "./choose.ts";
-import { inSpans, wallSpans } from "./spans.ts";
+import { inSpans, type Shut, sideSpans, wallSpans } from "./spans.ts";
 import { direct } from "./traits.ts";
 import {
   type Box,
@@ -22,9 +22,9 @@ import { stubsOf } from "./visits.ts";
  * leaves from its bottom or top again, and the ports are placed anew, until every
  * side exit meets its port straight.
  */
-export function placePorts(plans: Plan[], forbidTop: Map<number, [number, number][]>): void {
+export function placePorts(plans: Plan[], shut: Shut): void {
   for (;;) {
-    assignPorts(plans, forbidTop);
+    assignPorts(plans, shut);
     // Between neighbouring layers, the far end's port must sit at the turn; an edge that
     // skips layers turns at its corridor, which no port moves.
     const off = plans.filter(
@@ -150,7 +150,7 @@ interface Move {
   moving: Set<Plan>;
   d: number;
   plans: Plan[];
-  forbidTop: Map<number, [number, number][]>;
+  shut: Shut;
   boxes: Box[];
   walls: WallRoom[];
 }
@@ -193,7 +193,7 @@ function endsOf(mv: Move, m: Plan): [PNode, Side][] {
 function sidesHold(mv: Move, m: Plan, to: number): boolean {
   return endsOf(mv, m).every(([n, side]) => {
     if (to < n.x + PORT_EDGE - EPS || to > n.x + n.w - PORT_EDGE + EPS) return false;
-    return side !== "top" || !inSpans(to, mv.forbidTop.get(n.layer) ?? []);
+    return (side !== "top" && side !== "bottom") || !inSpans(to, sideSpans(mv.shut, n.layer, side));
   });
 }
 
@@ -285,7 +285,7 @@ function canMove(mv: Move, m: Plan): boolean {
 function moveOf(
   pl: Plan,
   plans: Plan[],
-  keep: Pick<RouteExtra, "forbidTop" | "boxes" | "walls">,
+  keep: { shut: Shut; boxes: Box[]; walls: WallRoom[] },
 ): Move | undefined {
   const x = column(pl);
   const c = centreX(pl.u);
@@ -311,9 +311,9 @@ function moveOf(
  * a self-loop on a side it meets: its run and label sit under that side.
  */
 export function centreEdges(plans: Plan[], extra: RouteExtra): void {
-  const { forbidTop, boxes, walls } = extra;
+  const { boxes, walls } = extra;
   for (const pl of plans) {
-    const mv = moveOf(pl, plans, { forbidTop, boxes, walls });
+    const mv = moveOf(pl, plans, { shut: extra, boxes, walls });
     if (mv === undefined || !mv.movers.every((m) => canMove(mv, m))) continue;
     for (const m of mv.movers) {
       m.srcPort += mv.d;

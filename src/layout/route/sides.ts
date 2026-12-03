@@ -3,7 +3,7 @@ import { ROUTE } from "../base/sizes.ts";
 import { centreX, type PLayer, type PNode } from "../place/across.ts";
 import { sidePitch } from "../place/sideways.ts";
 import { spreadOf } from "./assign.ts";
-import { inSpans, nearestFree, wallSpans } from "./spans.ts";
+import { crossSpans, inSpans, nearestFree, type Shut, wallSpans } from "./spans.ts";
 import { direct, mayEnter, mayExit, sideways, stated, statedFirst } from "./traits.ts";
 import {
   addRun,
@@ -54,7 +54,7 @@ function exitSide(pl: Plan, corridor: number | undefined): Turning | undefined {
 interface ExitContext {
   plans: Plan[];
   layers: PLayer[];
-  forbidTop: Map<number, [number, number][]>;
+  shut: Shut;
   forbidThrough: Map<number, [number, number][]>;
   walls: WallRoom[];
   taken: Set<string>;
@@ -75,7 +75,7 @@ function intoTarget(pl: Plan, at: Beside, ctx: ExitContext): number | undefined 
   const phi = Math.min(at.hi, v.x + v.w - portInset(v.w));
   if (phi < plo) return undefined;
   const spans = [
-    ...(ctx.forbidTop.get(Math.max(u.layer, v.layer)) ?? []),
+    ...crossSpans(ctx.shut, Math.min(u.layer, v.layer)),
     ...wallSpans(ctx.walls, pl, pl.gutters),
   ];
   const x = nearestFree(centreX(v), plo, phi, spans);
@@ -98,15 +98,19 @@ function exitX(pl: Plan, turning: Turning, at: Beside, ctx: ExitContext): number
   return intoTarget(pl, at, ctx);
 }
 
-/** Whether pl's source lies under a wall across in the gutter it leaves into that does not let it through: its top or bottom would cross the wall. */
-function walledIn(pl: Plan, walls: WallRoom[]): boolean {
-  const { u } = pl;
-  return wallSpans(walls, pl, pl.gutters.slice(0, 1)).some(([a, b]) => a < u.x + u.w && b > u.x);
+/**
+ * Whether pl's source (or its target) lies by a wall across in the gutter it leaves into (or arrives from) that does
+ * not let it through: its top or bottom there would cross the wall.
+ */
+function walledIn(pl: Plan, walls: WallRoom[], end: "source" | "target"): boolean {
+  const n = end === "source" ? pl.u : pl.v;
+  const g = end === "source" ? pl.gutters.slice(0, 1) : pl.gutters.slice(-1);
+  return wallSpans(walls, pl, g).some(([a, b]) => a < n.x + n.w && b > n.x);
 }
 
-/** After the edges with a stated side, those that would cross a wall by their source's top or bottom take a side first. */
-function wallsFirst(plans: Plan[], walls: WallRoom[]): Plan[] {
-  const first = (pl: Plan) => !stated(pl) && walledIn(pl, walls);
+/** After the edges with a stated side, those that would cross a wall by that end's top or bottom take a side first. */
+function wallsFirst(plans: Plan[], walls: WallRoom[], end: "source" | "target"): Plan[] {
+  const first = (pl: Plan) => !stated(pl) && walledIn(pl, walls, end);
   return [
     ...plans.filter((pl) => stated(pl)),
     ...plans.filter(first),
@@ -160,13 +164,13 @@ export function chooseSideExits(plans: Plan[], layers: PLayer[], extra: RouteExt
   const ctx: ExitContext = {
     plans,
     layers,
-    forbidTop: extra.forbidTop,
+    shut: extra,
     forbidThrough: extra.forbidThrough,
     walls: extra.walls,
     taken: neighbourSides(plans),
     gapRuns: new Map(),
   };
-  for (const pl of wallsFirst(statedFirst(plans), extra.walls)) {
+  for (const pl of wallsFirst(statedFirst(plans), extra.walls, "source")) {
     if (!mayLeaveBySide(pl, noSideExit)) continue;
     const exit = sideExitOf(pl, ctx);
     if (exit === undefined) continue;
@@ -205,7 +209,7 @@ interface EntryRun {
 interface EntryContext {
   plans: Plan[];
   layers: PLayer[];
-  forbidTop: Map<number, [number, number][]>;
+  shut: Shut;
   forbidThrough: Map<number, [number, number][]>;
   walls: WallRoom[];
   taken: Set<string>;
@@ -272,7 +276,7 @@ function searchedX(pl: Plan, entry: Entry, ctx: EntryContext): number | undefine
   const phi = Math.min(entry.at.hi, u.x + u.w - portInset(u.w));
   if (phi < plo) return undefined;
   const spans = [
-    ...(ctx.forbidTop.get(pl.kind === "up" ? u.layer : v.layer) ?? []),
+    ...crossSpans(ctx.shut, Math.min(u.layer, v.layer)),
     ...wallSpans(ctx.walls, pl, pl.gutters),
   ];
   const ports = ctx.fixed.get(`${u.id}:${pl.srcSide}`) ?? [];
@@ -359,7 +363,7 @@ function entryContext(plans: Plan[], layers: PLayer[], extra: RouteExtra): Entry
   const ctx: EntryContext = {
     plans,
     layers,
-    forbidTop: extra.forbidTop,
+    shut: extra,
     forbidThrough: extra.forbidThrough,
     walls: extra.walls,
     taken: neighbourSides(plans),
@@ -401,7 +405,7 @@ export function chooseSideEntries(plans: Plan[], layers: PLayer[], extra: RouteE
   // side too, so the pass repeats while it adds an entry.
   for (let added = true; added; ) {
     added = false;
-    for (const pl of statedFirst(plans)) {
+    for (const pl of wallsFirst(statedFirst(plans), extra.walls, "target")) {
       if (!mayEnterBySide(pl, noSideExit)) continue;
       const chosen = sideEntryOf(pl, ctx);
       if (chosen === undefined) continue;
