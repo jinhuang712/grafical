@@ -16,7 +16,7 @@ import { bendsOf } from "../layout/index.ts";
 import type { Scene, SceneEdge } from "../layout/scene.ts";
 import { type Thing, thingsOf } from "../layout/things.ts";
 import type { Diagram } from "../objects/diagram.ts";
-import { wallAllows } from "../operations/checks/walls.ts";
+import { wallAllows } from "../objects/members.ts";
 import { lineOf, type Paint } from "../theme/paint.ts";
 import { PAINT } from "../theme/themes.ts";
 import type { Found } from "./found.ts";
