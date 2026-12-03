@@ -27,7 +27,7 @@ const EXPECTED = {
     png: "fc6b4be4333c56e0a9850b48aa28016e984a512f5522508f523d6e17bcf75798",
   },
   grouped: {
-    svg: "60f175af8cb84953e2d62f12099fc12a1a289b72e9f61b3ec0844cbad9c944ef",
+    svg: "63eeeb4d90d2798f8c13087b4595dd7b5ca521711e7d8e45f58e3dfcaebdc545",
     png: "dd549ddde1f7e22761aa8a59ccec3bca98c1414759e047d60c573df55d5c4f89",
   },
   escape: {

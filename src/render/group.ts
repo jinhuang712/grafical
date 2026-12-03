@@ -66,12 +66,12 @@ function groupTexts(g: SceneGroup, P: Paint): string[] {
   return out;
 }
 
-/** A group as its frame and its texts. */
-function groupShapes(g: SceneGroup, types: OwnTypes, P: Paint): string[] {
-  return [groupFrame(g, types, P), ...groupTexts(g, P)];
+/** The groups' frames, outer first. */
+export function drawGroups(scene: Scene, P: Paint): string[] {
+  return (scene.groups ?? []).map((g) => groupFrame(g, scene.types, P));
 }
 
-/** The groups, outer first. */
-export function drawGroups(scene: Scene, P: Paint): string[] {
-  return (scene.groups ?? []).flatMap((g) => groupShapes(g, scene.types, P));
+/** The groups' titles, over every frame, outer first. */
+export function drawGroupTitles(scene: Scene, P: Paint): string[] {
+  return (scene.groups ?? []).flatMap((g) => groupTexts(g, P));
 }

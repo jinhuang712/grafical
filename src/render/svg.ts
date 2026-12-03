@@ -1,7 +1,8 @@
 // The SVG writer (DESIGNS.md, "The same file gives the same picture on any machine", specs/decisions, "Our own SVG writer"). Fixed element and attribute order, no
 // timestamps, numbers with at most 2 decimals. Pure: no Node APIs.
 //
-// Draw order: background, bands, groups, bars, edges and their labels, the dots where edges
+// Draw order: background, the frames' fills (lanes, bands, groups), the frames' texts (lane labels,
+// headings, band labels, group titles), bars, walls, edges and their labels, the dots where edges
 // merge, nodes and their texts, title, subtitle, legend, footnote. Layer layers are
 // not drawn (specs/decisions, "Layers unseen, groups as systems").
 // Nodes come after edges so that ports look clean.
@@ -13,9 +14,9 @@ import { behindOf } from "./behind.ts";
 import { drawHeadings } from "./column.ts";
 import { drawEdges, drawJoins } from "./edge.ts";
 import { drawCaption, drawFrameTop, drawTitles } from "./frame.ts";
-import { drawGroups } from "./group.ts";
-import { drawLanes } from "./lane.ts";
-import { drawBands, drawBars } from "./layer.ts";
+import { drawGroups, drawGroupTitles } from "./group.ts";
+import { drawLaneLabels, drawLanes } from "./lane.ts";
+import { drawBandLabels, drawBands, drawBars } from "./layer.ts";
 import { legendShapes } from "./legend.ts";
 import { drawNodes } from "./node.ts";
 import { drawNotes } from "./note.ts";
@@ -29,11 +30,15 @@ export function renderSvg(scene: Scene): string {
   const behindAt = behindOf(scene, P);
   const out = [
     ...drawFrameTop(scene, P),
-    // Lanes lie behind everything else, and a column's heading is text alone.
+    // The frames' fills lie behind everything else, lanes first; every text lies over every frame.
     ...drawLanes(scene, P),
-    ...drawHeadings(scene, P),
     ...drawBands(scene, P),
     ...drawGroups(scene, P),
+    ...drawLaneLabels(scene, P),
+    ...drawHeadings(scene, P),
+    ...drawBandLabels(scene, P),
+    ...drawGroupTitles(scene, P),
+    // A bar is solid and runs over the groups, whole, its label on its own fill.
     ...drawBars(scene, P),
     ...drawWalls(scene, P),
     ...drawEdges(scene, P, behindAt),

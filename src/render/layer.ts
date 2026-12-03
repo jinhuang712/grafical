@@ -41,14 +41,15 @@ function bandInk(b: SceneBand, P: Paint): string {
   return b.look?.color ?? (boxPaint(b, P) ? P.text.nodeLabel : P.text.groupLabelMuted);
 }
 
-/** One band or bar: its box, then its label. */
-function bandShapes(b: SceneBand, P: Paint): string[] {
+/** A band's or bar's box. */
+function bandFrame(b: SceneBand, P: Paint): string {
   const { fill, stroke, width, radius } = bandBox(b, P);
-  return [
-    `<rect${b.bar === true ? ' class="bar"' : ""} ${rectAttrs(b.rect)} rx="${num(radius)}" fill="${fill}" stroke="${stroke}" stroke-width="${num(width)}"/>`,
-    ...(b.label === undefined ? [] : texts(b.label, bandInk(b, P))),
-  ];
+  return `<rect${b.bar === true ? ' class="bar"' : ""} ${rectAttrs(b.rect)} rx="${num(radius)}" fill="${fill}" stroke="${stroke}" stroke-width="${num(width)}"/>`;
 }
+
+/** A band's or bar's label, if it has one. */
+const bandLabel = (b: SceneBand, P: Paint): string[] =>
+  b.label === undefined ? [] : texts(b.label, bandInk(b, P));
 
 /**
  * A layer in the box look takes the paint of a node of the default type and a node's label colour (specs/decisions, "A layer with no node as one bar").
@@ -56,7 +57,12 @@ function bandShapes(b: SceneBand, P: Paint): string[] {
  * (specs/decisions, "An attribute means the same on every object it fits").
  */
 export function drawBands(scene: Scene, P: Paint): string[] {
-  return (scene.bands ?? []).filter((b) => b.bar !== true).flatMap((b) => bandShapes(b, P));
+  return (scene.bands ?? []).filter((b) => b.bar !== true).map((b) => bandFrame(b, P));
+}
+
+/** The bands' labels, over every frame. */
+export function drawBandLabels(scene: Scene, P: Paint): string[] {
+  return (scene.bands ?? []).flatMap((b) => (b.bar === true ? [] : bandLabel(b, P)));
 }
 
 /**
@@ -64,5 +70,7 @@ export function drawBands(scene: Scene, P: Paint): string[] {
  * and below it (specs/decisions, "A layer with no node as one bar").
  */
 export function drawBars(scene: Scene, P: Paint): string[] {
-  return (scene.bands ?? []).filter((b) => b.bar === true).flatMap((b) => bandShapes(b, P));
+  return (scene.bands ?? [])
+    .filter((b) => b.bar === true)
+    .flatMap((b) => [bandFrame(b, P), ...bandLabel(b, P)]);
 }
