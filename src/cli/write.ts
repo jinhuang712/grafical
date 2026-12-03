@@ -3,6 +3,7 @@
 // A refusal becomes a block for each problem.
 
 import type { Op } from "../operations/ops.ts";
+import type { Disk } from "../pipeline/disk.ts";
 import { isReport, type Report, type WriteMode } from "../pipeline/pipeline.ts";
 import { IN_FILE, type Origin } from "../pipeline/source.ts";
 import { tryOp, write } from "../pipeline/write.ts";
@@ -32,12 +33,13 @@ export function refused(r: Report): Answer {
  * unwritten.
  */
 export async function runWrite(
+  disk: Disk,
   file: string,
   op: Op,
   origin: Origin,
   mode: WriteMode = "change",
 ): Promise<Answer> {
-  const w = await write(file, op, origin, mode);
+  const w = await write(disk, file, op, origin, mode);
   if (isReport(w)) return refused(w);
   if (w.outcome === "UNCHANGED") return { outcome: "UNCHANGED" };
   const { added, moves } = warningMoves(w.before, w.after);
@@ -54,8 +56,8 @@ export async function runWrite(
  * the counts of the drawing before and after it, with nothing written. The agent decides what to try; grafical
  * measures.
  */
-export async function tryWrite(file: string, op: Op, origin: Origin): Promise<Answer> {
-  const t = await tryOp(file, op, origin);
+export async function tryWrite(disk: Disk, file: string, op: Op, origin: Origin): Promise<Answer> {
+  const t = await tryOp(disk, file, op, origin);
   if (isReport(t)) return refused(t);
   return {
     outcome: "TRIED",

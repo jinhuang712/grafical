@@ -19,6 +19,7 @@ import {
 } from "../objects/nodes/mark.ts";
 import type { Op } from "../operations/ops.ts";
 import { markKey, provideMarkImage } from "../render/mark.ts";
+import type { Disk } from "./disk.ts";
 
 const require = createRequire(import.meta.url);
 
@@ -113,6 +114,7 @@ function providePicture(
  * has no picture. Returns the file's hash for a file, so that a caller can bind it.
  */
 function prepare(
+  disk: Disk,
   folder: string,
   mark: string | Mark,
   index: number,
@@ -126,8 +128,8 @@ function prepare(
     };
   }
   const path = join(folder, file);
-  if (!existsSync(path)) return { error: problem("mark-file-not-found", index, path) };
-  const bytes = readFileSync(path);
+  if (!disk.exists(path)) return { error: problem("mark-file-not-found", index, path) };
+  const bytes = disk.readBytes(path);
   const hash = fileHash(bytes);
   if (typeof mark !== "string" && "hash" in mark && mark.hash !== hash) {
     return {
@@ -141,7 +143,12 @@ function prepare(
  * Reads every mark of a diagram. Returns the errors of the ones that cannot be
  * drawn: a missing or changed file, an unsafe SVG, an emoji with no picture.
  */
-export function loadMarks(file: string, d: Diagram, setting: Set<string> = new Set()): OpError[] {
+export function loadMarks(
+  disk: Disk,
+  file: string,
+  d: Diagram,
+  setting: Set<string> = new Set(),
+): OpError[] {
   const folder = dirname(file);
   const errors: OpError[] = [];
   for (const [node, marks] of marksByNode(d)) {
@@ -151,7 +158,7 @@ export function loadMarks(file: string, d: Diagram, setting: Set<string> = new S
       // A mark that an operation sets or clears is read again by that operation, so it
       // may be the one that fixes a changed or missing file.
       if (setting.has(markSlotKey(node, slot))) continue;
-      const { error } = prepare(folder, mark, 0);
+      const { error } = prepare(disk, folder, mark, 0);
       if (error !== undefined) errors.push({ ...error, field: `mark ${node}-${slot}` });
     }
   }
@@ -175,14 +182,14 @@ export function settingSlots(ops: Op[]): Set<string> {
  * Fills in the hash of each file mark an operation sets, and reads its picture, so
  * that applying the operation stays pure. Returns the errors of the ones it cannot read.
  */
-export function bindMarkOps(file: string, ops: Op[]): { ops: Op[]; errors: OpError[] } {
+export function bindMarkOps(disk: Disk, file: string, ops: Op[]): { ops: Op[]; errors: OpError[] } {
   const folder = dirname(file);
   const errors: OpError[] = [];
   const bound = ops.map((op, i) => {
     if (op.op !== "mark.set") return op;
     const mark = op.file ?? op.text;
     if (mark === undefined) return op;
-    const { hash, error } = prepare(folder, mark, i);
+    const { hash, error } = prepare(disk, folder, mark, i);
     if (error !== undefined) {
       errors.push(error);
       return op;

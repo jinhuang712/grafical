@@ -2,10 +2,10 @@
 // twice changes nothing"): every noun has --set, which makes an object or changes the attributes it names, and
 // --remove, and some have --move and a verb of their own. One flag sets one attribute, named as the file's.
 
-import { existsSync } from "node:fs";
 import { type Command, Option } from "commander";
 import { OWN_KEYS, type OwnSort } from "../../objects/file/style-attributes.ts";
 import type { OpName } from "../../operations/ops.ts";
+import type { Disk } from "../../pipeline/disk.ts";
 import { column } from "./column.ts";
 import { diagram } from "./diagram.ts";
 import { edge } from "./edge.ts";
@@ -134,7 +134,12 @@ function addOwn(c: Command, v: (typeof VERBS)[number]): readonly string[] {
 }
 
 /** The nouns, each with its verbs, on the program. */
-export function addNouns(program: Command, write: Write, json: (c: Command) => Command): void {
+export function addNouns(
+  program: Command,
+  write: Write,
+  json: (c: Command) => Command,
+  disk: Disk,
+): void {
   const nouns = new Map<string, Command>();
   for (const v of VERBS) {
     const noun = nounCommand(program, nouns, v.noun);
@@ -148,7 +153,12 @@ export function addNouns(program: Command, write: Write, json: (c: Command) => C
     json(c).action(async (file: string, ...rest: unknown[]) => {
       const opts = rest[v.args.length] as Opts;
       const raw = rawOf(op, v.args, fields, rest);
-      await write(file, raw, opts, op === "diagram.set" && !existsSync(file) ? "create" : "change");
+      await write(
+        file,
+        raw,
+        opts,
+        op === "diagram.set" && !disk.exists(file) ? "create" : "change",
+      );
     });
   }
 }

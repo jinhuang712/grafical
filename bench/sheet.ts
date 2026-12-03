@@ -13,6 +13,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, extname } from "node:path";
 import { layout } from "../src/layout/index.ts";
+import { diskAt } from "../src/pipeline/disk.ts";
 import { inspect, isReport, loadDiagram } from "../src/pipeline/pipeline.ts";
 import { escapeXml } from "../src/render/draw.ts";
 import { renderPng, renderSvg } from "../src/render/index.ts";
@@ -289,7 +290,7 @@ function readPng(file: string): Buffer {
 
 /** A diagram drawn as `grafical render` draws it at scale 2: refused, and so not drawn, when it has defects. */
 function renderGrafical(file: string, m: Measurer): Buffer {
-  const d = loadDiagram(file);
+  const d = loadDiagram(diskAt(process.cwd()), file);
   const refusal = (codes: string[]) =>
     new SheetError(`sheet: ${file}: render refused (${codes.join(", ")})`, 1);
   if (isReport(d)) throw refusal(d.errors.map((e) => e.code));

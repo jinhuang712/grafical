@@ -1,7 +1,6 @@
 // The write path shared by every write command (DESIGNS.md, "The command line comes first, and it holds all an agent needs", specs/decisions, "Defects owned by who can fix them"):
 // read, apply, lay out, check, and write only if nothing is wrong.
 
-import { existsSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { check } from "../check/index.ts";
 import type { Defect, ErrorCode, Facts, OpError, Warning } from "../core/errors.ts";
@@ -21,6 +20,7 @@ import {
   unknownWeights,
 } from "../theme/themes.ts";
 import { applyOps, LOADED, readDiagram } from "./apply.ts";
+import type { Disk } from "./disk.ts";
 import { inFile, WEIGHTS } from "./in-file.ts";
 import { bindMarkOps, loadMarks, settingSlots } from "./marks.ts";
 import { IN_FILE, type Origin } from "./source.ts";
@@ -60,13 +60,17 @@ function isSystemError(e: unknown): boolean {
  * Reads and validates a diagram file. A problem of its text is already in the file; one of reading it is the
  * command's, and gets its source from the caller.
  */
-export function loadDiagram(file: string, setting: Set<string> = new Set()): Diagram | Report {
-  if (!existsSync(file)) {
+export function loadDiagram(
+  disk: Disk,
+  file: string,
+  setting: Set<string> = new Set(),
+): Diagram | Report {
+  if (!disk.exists(file)) {
     return fileError("file-not-found", file);
   }
   let text: string;
   try {
-    text = readFileSync(file, "utf8");
+    text = disk.readText(file);
   } catch (e) {
     // A file the system cannot read is the file's problem; any other error is grafical's own, and goes on.
     if (!isSystemError(e)) throw e;
@@ -75,9 +79,9 @@ export function loadDiagram(file: string, setting: Set<string> = new Set()): Dia
   const inFile = (errors: OpError[]) => failure(sourced(errors, () => IN_FILE));
   const d = readDiagram(text);
   if (Array.isArray(d)) return inFile(d);
-  const marks = loadMarks(file, d, setting);
+  const marks = loadMarks(disk, file, d, setting);
   if (marks.length > 0) return inFile(marks);
-  const styles = loadStyles(file, stylesheetRefs(d, []));
+  const styles = loadStyles(disk, file, stylesheetRefs(d, []));
   if (styles !== undefined) return inFile(styles.errors);
   // The file is read before its stylesheet, so a weight level is checked here (specs/decisions, "Edge weights").
   const weights = unknownWeights(d);
@@ -94,6 +98,7 @@ export function loadDiagram(file: string, setting: Set<string> = new Set()): Dia
  * name is left for the model to refuse.
  */
 export function loadStyles(
+  disk: Disk,
   file: string,
   refs: string[],
   sourceOf?: (ref: string) => { source: string; index: number },
@@ -102,11 +107,11 @@ export function loadStyles(
     sourceOf === undefined ? r : failure(r.errors.map((e) => ({ ...e, ...sourceOf(ref) })));
   for (const ref of refs) {
     if (stylesheetProblem(ref, LOADED.builtIn) !== undefined) continue;
-    const path = resolve(dirname(file), ref);
-    if (!existsSync(path)) {
+    const path = resolve(disk.where(dirname(file)), ref);
+    if (!disk.exists(path)) {
       return of(ref, fileError("style-not-found", path));
     }
-    const theme = parseStylesheet(readFileSync(path, "utf8"), ref);
+    const theme = parseStylesheet(disk.readText(path), ref);
     if (Array.isArray(theme)) return of(ref, failure(theme));
     provideStylesheet(ref, theme);
   }
@@ -116,13 +121,6 @@ export function loadStyles(
 /** True when a step returned a report, which ends the command, and not its result. */
 export function isReport<T extends object>(x: T | Report): x is Report {
   return "ok" in x;
-}
-
-/** Writes a file whole or not at all: to a file beside it first, then renamed over it. */
-export function writeAtomic(file: string, content: string | Uint8Array) {
-  const tmp = `${file}.tmp`;
-  writeFileSync(tmp, content);
-  renameSync(tmp, file);
 }
 
 /** What every write would refuse in the file as it is, or where its nodes land when it passes. */
@@ -158,14 +156,20 @@ export interface Planned {
  * The diagram a write starts from: none for a new file, which must not exist yet, or the file's diagram. A problem
  * reading it is the command's.
  */
-function baseOf(file: string, op: Op, mode: WriteMode, origin: Origin): Diagram | null | Report {
+function baseOf(
+  disk: Disk,
+  file: string,
+  op: Op,
+  mode: WriteMode,
+  origin: Origin,
+): Diagram | null | Report {
   const command = () => origin.command;
   if (mode === "create") {
-    return existsSync(file)
+    return disk.exists(file)
       ? failure(sourced(fileError("file-exists", file).errors, command))
       : null;
   }
-  const loaded = loadDiagram(file, settingSlots([op]));
+  const loaded = loadDiagram(disk, file, settingSlots([op]));
   return isReport(loaded) ? failure(sourced(loaded.errors, command)) : loaded;
 }
 
@@ -175,21 +179,22 @@ function baseOf(file: string, op: Op, mode: WriteMode, origin: Origin): Diagram 
  * and an existing file is refused. A refusal's problems carry their sources, from `origin`.
  */
 export async function plan(
+  disk: Disk,
   file: string,
   op: Op,
   mode: WriteMode,
   origin: Origin,
 ): Promise<Planned | Report> {
-  const base = baseOf(file, op, mode, origin);
+  const base = baseOf(disk, file, op, mode, origin);
   if (base !== null && isReport(base)) return base;
   const named = op.op === "diagram.set" && op.stylesheet !== "-" ? op.stylesheet : undefined;
   // A stylesheet the operation names is the command's; the others are the file's.
-  const styles = loadStyles(file, stylesheetRefs(base, [named]), (ref) =>
+  const styles = loadStyles(disk, file, stylesheetRefs(base, [named]), (ref) =>
     ref === named ? { source: origin.command, index: 0 } : { source: IN_FILE, index: -1 },
   );
   if (styles !== undefined) return styles;
   const m = await createMeasurer();
-  const bound = bindMarkOps(file, [op]);
+  const bound = bindMarkOps(disk, file, [op]);
   if (bound.errors.length > 0) {
     return failure(sourced(bound.errors, () => origin.command));
   }

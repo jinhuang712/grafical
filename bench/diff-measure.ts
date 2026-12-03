@@ -4,7 +4,7 @@
 //   node bench/diff-measure.ts <root> <manifest.json> <out.json> [<svg-dir>]
 
 import { createHash } from "node:crypto";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Item, Measure } from "./diff.ts";
 import { loaderOf } from "./diff-load.ts";
@@ -16,6 +16,12 @@ const pipeline = await load(
   "src/engine/pipeline.ts",
   "src/cli/pipeline.ts",
 );
+// An engine with a disk value reads paths through it; an older one reads the path itself.
+const disk = existsSync(join(root, "src/pipeline/disk.ts"))
+  ? (await load("src/pipeline/disk.ts")).diskAt(process.cwd())
+  : undefined;
+const loadDiagram = (file: string) =>
+  disk === undefined ? pipeline.loadDiagram(file) : pipeline.loadDiagram(disk, file);
 const { layout } = await load("src/layout/index.ts");
 const { check } = await load("src/check/index.ts");
 const { countCrossings } = await load("src/check/measures.ts", "src/check/taste.ts");
@@ -62,8 +68,7 @@ const items: Item[] = JSON.parse(readFileSync(manifest, "utf8"));
 const result: Measure[] = [];
 for (const [i, item] of items.entries()) {
   try {
-    const d =
-      item.file !== undefined ? pipeline.loadDiagram(item.file) : generate(item.seed, m).diagram;
+    const d = item.file !== undefined ? loadDiagram(item.file) : generate(item.seed, m).diagram;
     if (pipeline.isReport(d)) {
       result.push({ id: item.id, error: d.errors?.[0]?.code ?? "report" });
       continue;

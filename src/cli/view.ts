@@ -6,7 +6,7 @@
 // `grafical diff` between the last good file and the new one (specs/decisions, "Git as the history").
 
 import { spawn } from "node:child_process";
-import { existsSync, readFileSync, watch } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 import { basename, dirname } from "node:path";
 import type { Rect } from "../core/geometry.ts";
@@ -16,6 +16,7 @@ import { STYLESHEET_SUFFIX } from "../objects/file/fields.ts";
 import { everyNode } from "../objects/places.ts";
 import { diffDiagrams } from "../operations/diff/index.ts";
 import type { Op } from "../operations/ops.ts";
+import type { Disk } from "../pipeline/disk.ts";
 import { isReport, loadDiagram, type Report } from "../pipeline/pipeline.ts";
 import { type Viewed, viewFile } from "../pipeline/read.ts";
 import { FONT_FILES } from "../text/fonts.ts";
@@ -247,8 +248,8 @@ function drawnFrame(state: ViewState, file: string, d: Diagram, made: ReturnType
 }
 
 /** Reads and draws the file again; true when the frame shows something new. */
-function redraw(state: ViewState, file: string, m: Measurer): boolean {
-  const d = loadDiagram(file);
+function redraw(state: ViewState, disk: Disk, file: string, m: Measurer): boolean {
+  const d = loadDiagram(disk, file);
   if (isReport(d)) return refusedFrame(state, file, d);
   let made: ReturnType<typeof drawn>;
   try {
@@ -296,7 +297,7 @@ function serveEvents(
 }
 
 /** Serves the live view of `file` on 127.0.0.1. Port 0 picks a free one. */
-export async function startViewer(file: string, port = 0): Promise<Viewer> {
+export async function startViewer(disk: Disk, file: string, port = 0): Promise<Viewer> {
   const m = await createMeasurer();
   const state: ViewState = {
     frame: { svg: "", width: 0, height: 0, changed: [], problems: [], stale: true },
@@ -304,16 +305,16 @@ export async function startViewer(file: string, port = 0): Promise<Viewer> {
   };
   const clients = new Set<ServerResponse>();
   const send = (res: ServerResponse) => res.write(`data: ${JSON.stringify(state.frame)}\n\n`);
-  redraw(state, file, m);
+  redraw(state, disk, file, m);
 
   // Writes replace the file by renaming over it, so the folder is watched, not the file.
   let timer: ReturnType<typeof setTimeout> | undefined;
-  const watcher = watch(dirname(file), (_event, name) => {
+  const watcher = disk.watch(dirname(file), (_event, name) => {
     const n = name === null ? "" : String(name);
     if (n !== basename(file) && !n.endsWith(STYLESHEET_SUFFIX)) return;
     if (timer !== undefined) clearTimeout(timer);
     timer = setTimeout(() => {
-      if (redraw(state, file, m)) for (const c of clients) send(c);
+      if (redraw(state, disk, file, m)) for (const c of clients) send(c);
     }, SETTLE_MS);
   });
 

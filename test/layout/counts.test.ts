@@ -13,6 +13,7 @@ import { drawing, warningsOf } from "../../src/check/drawing.ts";
 import { check } from "../../src/check/index.ts";
 import { record } from "../../src/core/records.ts";
 import { layout } from "../../src/layout/index.ts";
+import { diskAt } from "../../src/pipeline/disk.ts";
 import { isReport, loadDiagram } from "../../src/pipeline/pipeline.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 
@@ -26,7 +27,7 @@ describe("the counts of every saved fixture", () => {
     for (const name of readdirSync(FIXTURES)
       .filter((f) => f.endsWith(".grafical"))
       .sort()) {
-      const d = loadDiagram(join(FIXTURES, name));
+      const d = loadDiagram(diskAt(FIXTURES), name);
       if (isReport(d)) throw new Error(`${name}: ${d.errors?.[0]?.code ?? "unreadable"}`);
       const scene = layout(d, m);
       const dr = drawing(d, scene);

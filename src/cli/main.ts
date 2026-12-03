@@ -5,6 +5,7 @@
 import { Command, CommanderError } from "commander";
 import { USAGE_CODES, type UsageCode } from "../core/errors.ts";
 import { closest, editDistance } from "../objects/file/suggest.ts";
+import { diskAt } from "../pipeline/disk.ts";
 import { commandLine } from "../pipeline/source.ts";
 import { type Answer, answerJson, answerText } from "./answer.ts";
 import {
@@ -66,8 +67,9 @@ export function build(typed: readonly string[] = process.argv.slice(2)): Command
     .addHelpText("after", PROGRAM_AFTER.trimEnd());
 
   const json = (c: Command): Command => c.option("--json", "print the report as JSON");
-  const io = speaker(typed);
-  addNouns(program, io.write, json);
+  const disk = diskAt(process.cwd());
+  const io = speaker(typed, disk);
+  addNouns(program, io.write, json, disk);
   addShow(program, json, io);
   addDiff(program, json, io);
   addCheck(program, json, io);

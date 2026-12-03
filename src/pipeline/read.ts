@@ -9,14 +9,8 @@ import type { Diagram } from "../objects/diagram.ts";
 import { renderPng, renderSvg } from "../render/index.ts";
 import { createMeasurer } from "../text/index.ts";
 import type { Measurer } from "../text/types.ts";
-import {
-  checkedDiagram,
-  inspect,
-  isReport,
-  kindsOf,
-  type Report,
-  writeAtomic,
-} from "./pipeline.ts";
+import type { Disk } from "./disk.ts";
+import { checkedDiagram, inspect, isReport, kindsOf, type Report } from "./pipeline.ts";
 
 /** What a read found in a diagram that was drawn: its problems, and the counts of its drawing. */
 export interface Checked {
@@ -73,6 +67,7 @@ export async function checkFile(d: Diagram, owners: "agent" | "all"): Promise<Re
  * render writes nothing.
  */
 export async function renderFile(
+  disk: Disk,
   d: Diagram,
   out: Pictures,
   scale: number,
@@ -84,11 +79,11 @@ export async function renderFile(
   const svg = renderSvg(scene);
   const files: string[] = [];
   if (out.svg !== undefined) {
-    writeAtomic(out.svg, svg);
+    disk.write(out.svg, svg);
     files.push(out.svg);
   }
   if (out.png !== undefined) {
-    writeAtomic(out.png, renderPng(svg, scale));
+    disk.write(out.png, renderPng(svg, scale));
     files.push(out.png);
   }
   const dr = drawing(d, scene);

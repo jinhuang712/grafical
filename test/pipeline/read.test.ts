@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 import type { Diagram } from "../../src/objects/diagram.ts";
 import { nodesIn } from "../../src/objects/places.ts";
+import { diskAt } from "../../src/pipeline/disk.ts";
 import { isReport } from "../../src/pipeline/pipeline.ts";
 import { checkFile, drawingOf, renderFile, viewFile } from "../../src/pipeline/read.ts";
 import { createMeasurer } from "../../src/text/index.ts";
@@ -12,6 +13,7 @@ import { tiny } from "../fixtures/diagrams.ts";
 
 const dir = mkdtempSync(join(tmpdir(), "grafical-pipeline-read-"));
 afterAll(() => rmSync(dir, { recursive: true, force: true }));
+const disk = diskAt(dir);
 
 /** The tiny diagram with a label too long for its fixed node: a defect the agent owns. */
 function overflowing(): Diagram {
@@ -67,14 +69,14 @@ describe("the commands that only read, carried to their end", () => {
 
   it("renders only the pictures named, in the order SVG then PNG", async () => {
     const both = { svg: join(dir, "both.svg"), png: join(dir, "both.png") };
-    const r = await renderFile(tiny, both, 1);
+    const r = await renderFile(disk, tiny, both, 1);
     if (isReport(r)) throw new Error(`refused: ${JSON.stringify(r)}`);
     expect(r.files).toEqual([both.svg, both.png]);
     expect(readFileSync(both.svg, "utf8").startsWith("<svg")).toBe(true);
     expect(readFileSync(both.png).subarray(1, 4).toString()).toBe("PNG");
     expect(r.report).toMatchObject({ ok: true, defects: [] });
 
-    const only = await renderFile(tiny, { png: join(dir, "only.png") }, 1);
+    const only = await renderFile(disk, tiny, { png: join(dir, "only.png") }, 1);
     if (isReport(only)) throw new Error("refused");
     expect(only.files).toEqual([join(dir, "only.png")]);
     expect(existsSync(join(dir, "only.svg"))).toBe(false);
@@ -82,7 +84,7 @@ describe("the commands that only read, carried to their end", () => {
 
   it("refuses to render a diagram with a defect and writes nothing", async () => {
     const out = { svg: join(dir, "refused.svg"), png: join(dir, "refused.png") };
-    const r = await renderFile(overflowing(), out, 1);
+    const r = await renderFile(disk, overflowing(), out, 1);
     if (!isReport(r)) throw new Error("not refused");
     expect(r.defects.length).toBeGreaterThan(0);
     expect(existsSync(out.svg) || existsSync(out.png)).toBe(false);

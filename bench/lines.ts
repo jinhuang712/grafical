@@ -5,6 +5,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { arrangementCost, troubledEdges } from "../src/layout/index.ts";
 import { nodesIn } from "../src/objects/places.ts";
+import { diskAt } from "../src/pipeline/disk.ts";
 import { isReport, loadDiagram } from "../src/pipeline/pipeline.ts";
 import { createMeasurer } from "../src/text/index.ts";
 import { RUNS } from "./arms.ts";
@@ -47,7 +48,7 @@ export async function measureLines(round: string): Promise<LineMeasure[]> {
     if (!existsSync(join(home, "steps"))) continue;
     const file = readdirSync(home).find((f) => f.endsWith(".grafical"));
     if (file === undefined) continue;
-    const d = loadDiagram(join(home, file));
+    const d = loadDiagram(diskAt(process.cwd()), join(home, file));
     if (isReport(d)) continue;
     const cost = arrangementCost(d, m);
     const transcript = join(home, "steps", "e1", "transcript.jsonl");

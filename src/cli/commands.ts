@@ -1,7 +1,6 @@
 // The commands that are no noun's: show, diff, check, render, view, guide and library (CLI.md), each added to the
 // command line with its action, and how a command says its answer.
 
-import { existsSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { type Command, CommanderError } from "commander";
 import { drawingText } from "../check/drawing.ts";
@@ -11,6 +10,7 @@ import type { Diagram } from "../objects/diagram.ts";
 import { closest } from "../objects/file/suggest.ts";
 import { diffDiagrams } from "../operations/diff/index.ts";
 import { parseOp } from "../operations/ops.ts";
+import type { Disk } from "../pipeline/disk.ts";
 import type { WriteMode } from "../pipeline/pipeline.ts";
 import { failure, isReport, loadDiagram } from "../pipeline/pipeline.ts";
 import { checkFile, drawingOf, type Pictures, renderFile } from "../pipeline/read.ts";
@@ -56,6 +56,8 @@ export function usage(code: UsageCode, given: { field?: string; found?: string }
 
 /** How the commands answer, for one command line as typed. */
 export interface Speaker {
+  /** The disk as the run sees it. */
+  disk: Disk;
   /** Prints the answer in the format and sets the exit code. */
   say: (a: Answer, format: Format) => void;
   /** Runs an operation built from flags through the shared write path. */
@@ -67,8 +69,11 @@ export interface Speaker {
   ) => Promise<void>;
 }
 
-/** How the commands answer for the command line `typed`: each problem with the command line as its source where nothing else caused it. */
-export function speaker(typed: readonly string[]): Speaker {
+/**
+ * How the commands answer for the command line `typed`: each problem with the command line as its source where nothing
+ * else caused it, every path read through `disk`.
+ */
+export function speaker(typed: readonly string[], disk: Disk): Speaker {
   const asTyped = (): Origin => ({ command: commandLine(typed) });
   const own = (a: Answer): Answer => {
     if (a.problems === undefined) return a;
@@ -98,10 +103,10 @@ export function speaker(typed: readonly string[]): Speaker {
     const format = formatOf(opts);
     const op = parseOp(raw, 0);
     if (Array.isArray(op)) say(refused(failure(op)), format);
-    else if (opts.try === true) say(await tryWrite(file, op, asTyped()), format);
-    else say(await runWrite(file, op, asTyped(), mode), format);
+    else if (opts.try === true) say(await tryWrite(disk, file, op, asTyped()), format);
+    else say(await runWrite(disk, file, op, asTyped(), mode), format);
   };
-  return { say, write };
+  return { disk, say, write };
 }
 
 /** The path a render writes beside the file, without its extension. */
@@ -142,7 +147,7 @@ export function addShow(program: Command, json: (c: Command) => Command, io: Spe
       .argument("[id]", "an object: its facts and what refers to it")
       .option("--drawn", "how it is drawn: each node, edge and group, as facts and counts"),
   ).action(async (file: string, id: string | undefined, opts: Opts) => {
-    const d = loadDiagram(file);
+    const d = loadDiagram(io.disk, file);
     if (isReport(d)) io.say(refused(d), formatOf(opts));
     else io.say(await showBody(d, id, opts), formatOf(opts));
   });
@@ -157,7 +162,7 @@ export function addDiff(program: Command, json: (c: Command) => Command, io: Spe
       .argument("<file>")
       .argument("[rev]", "a git revision", "HEAD"),
   ).action((file: string, rev: string, opts: Opts) => {
-    const now = loadDiagram(file);
+    const now = loadDiagram(io.disk, file);
     if (isReport(now)) {
       io.say(refused(now), formatOf(opts));
       return;
@@ -196,7 +201,7 @@ export function addCheck(program: Command, json: (c: Command) => Command, io: Sp
       .argument("<file>")
       .option("--all", "also report engine-owned defects, which are engine bugs"),
   ).action(async (file: string, opts: Opts) => {
-    const d = loadDiagram(file);
+    const d = loadDiagram(io.disk, file);
     if (isReport(d)) io.say(refused(d), formatOf(opts));
     else io.say(await checkAnswer(d, opts), formatOf(opts));
   });
@@ -214,8 +219,14 @@ function picturesOf(file: string, opts: Opts): Pictures {
 }
 
 /** What render answers of a diagram that loaded: refused with its defects, or the files it wrote. */
-async function renderAnswer(file: string, d: Diagram, scale: number, opts: Opts): Promise<Answer> {
-  const r = await renderFile(d, picturesOf(file, opts), scale);
+async function renderAnswer(
+  disk: Disk,
+  file: string,
+  d: Diagram,
+  scale: number,
+  opts: Opts,
+): Promise<Answer> {
+  const r = await renderFile(disk, d, picturesOf(file, opts), scale);
   if (isReport(r)) return refused(r);
   return { outcome: "OK", files: r.files, counts: r.counts, problems: blocks(r.report) };
 }
@@ -235,9 +246,9 @@ export function addRender(program: Command, json: (c: Command) => Command, io: S
     if (!Number.isFinite(scale) || scale < SCALE.min || scale > SCALE.max) {
       throw usage("bad-scale", { field: "--scale", found: String(opts.scale) }, { ...SCALE });
     }
-    const d = loadDiagram(file);
+    const d = loadDiagram(io.disk, file);
     if (isReport(d)) io.say(refused(d), formatOf(opts));
-    else io.say(await renderAnswer(file, d, scale, opts), formatOf(opts));
+    else io.say(await renderAnswer(io.disk, file, d, scale, opts), formatOf(opts));
   });
 }
 
@@ -259,10 +270,10 @@ export function addView(program: Command, io: Speaker): void {
         );
       }
       // The file need not exist yet: the window can open before the agent starts drawing.
-      if (!existsSync(dirname(file))) {
+      if (!io.disk.exists(dirname(file))) {
         throw usage("no-folder", { field: "file", found: dirname(file) });
       }
-      const viewer = await startViewer(file, port);
+      const viewer = await startViewer(io.disk, file, port);
       io.say(
         { outcome: "OK", body: { name: "address", lines: [viewer.url], json: viewer.url } },
         "text",

@@ -14,6 +14,7 @@ import { layout } from "../../src/layout/index.ts";
 import type { Diagram } from "../../src/objects/diagram.ts";
 import { writeDiagram } from "../../src/objects/io.ts";
 import { applyOps } from "../../src/pipeline/apply.ts";
+import { diskAt } from "../../src/pipeline/disk.ts";
 import type { Origin } from "../../src/pipeline/source.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { tiny } from "../fixtures/diagrams.ts";
@@ -24,6 +25,7 @@ const here: Origin = { command: "grafical node label d.grafical api --label orde
 
 const m = await createMeasurer();
 const dir = tempDir("view");
+const disk = diskAt(dir);
 
 function edited(d: Diagram, ...ops: Parameters<typeof applyOps>[1]): Diagram {
   const r = applyOps(d, ops);
@@ -148,7 +150,7 @@ describe("startViewer", () => {
   it("serves the page and pushes a new picture when the file or its stylesheet changes", async () => {
     const file = join(dir, "live.grafical");
     writeFileSync(file, writeDiagram(tiny));
-    const viewer = await startViewer(file, 0);
+    const viewer = await startViewer(disk, file, 0);
     const stream = await frames(viewer.url);
     try {
       const page = await (await fetch(viewer.url)).text();
@@ -164,7 +166,8 @@ describe("startViewer", () => {
 
       // An edit by another process, the way an agent makes it.
       expect(
-        (await runWrite(file, { op: "node.set", ids: ["api"], label: "orders-svc" }, here)).outcome,
+        (await runWrite(disk, file, { op: "node.set", ids: ["api"], label: "orders-svc" }, here))
+          .outcome,
       ).toBe("WRITTEN");
       const renamed = await stream.next();
       expect(renamed.svg).toContain("orders-svc");
@@ -207,7 +210,7 @@ describe("startViewer", () => {
 
   it("opens before the file exists and draws it once it is written", async () => {
     const file = join(dir, "later.grafical");
-    const viewer = await startViewer(file, 0);
+    const viewer = await startViewer(disk, file, 0);
     const stream = await frames(viewer.url);
     try {
       const waiting = await stream.next();
@@ -215,7 +218,7 @@ describe("startViewer", () => {
       expect(waiting.stale).toBe(true);
       expect(waiting.problems.join("\n")).toContain("file-not-found");
       expect(
-        (await runWrite(file, { op: "diagram.set", title: "Later" }, here, "create")).outcome,
+        (await runWrite(disk, file, { op: "diagram.set", title: "Later" }, here, "create")).outcome,
       ).toBe("WRITTEN");
       const drawn = await stream.next();
       expect(drawn.stale).toBe(false);
@@ -229,7 +232,7 @@ describe("startViewer", () => {
   it("answers 404 for anything but the page, the events and the fonts", async () => {
     const file = join(dir, "other.grafical");
     writeFileSync(file, writeDiagram(tiny));
-    const viewer = await startViewer(file, 0);
+    const viewer = await startViewer(disk, file, 0);
     try {
       expect((await fetch(`${viewer.url}nope`)).status).toBe(404);
       expect((await fetch(`${viewer.url}fonts/nope`)).status).toBe(404);

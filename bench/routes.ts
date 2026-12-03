@@ -11,6 +11,7 @@ import { countCrossings } from "../src/check/measures.ts";
 import { layout } from "../src/layout/index.ts";
 import type { Scene } from "../src/layout/scene.ts";
 import { routeStats } from "../src/layout/stats.ts";
+import { diskAt } from "../src/pipeline/disk.ts";
 import { isReport, loadDiagram } from "../src/pipeline/pipeline.ts";
 import { renderPng, renderSvg } from "../src/render/index.ts";
 import { createMeasurer } from "../src/text/index.ts";
@@ -75,7 +76,7 @@ function detourOf(edges: readonly { points: readonly Pt[] }[]): number {
 
 /** Lays out one case and counts what its routes cost. */
 function measureCase(c: Case, m: Measurer): { numbers: Numbers; scene: Scene } {
-  const d = loadDiagram(c.file ?? join(HOME, `${c.name}.grafical`));
+  const d = loadDiagram(diskAt(process.cwd()), c.file ?? join(HOME, `${c.name}.grafical`));
   if (isReport(d)) throw new Error(`${c.name}: ${d.errors?.[0]?.code ?? "unreadable"}`);
   const scene = layout(d, m);
   const stats = routeStats(scene.edges.map((e) => e.points));

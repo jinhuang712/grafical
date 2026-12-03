@@ -22,6 +22,7 @@ import { join } from "node:path";
 import { answerText } from "../src/cli/answer.ts";
 import { refused } from "../src/cli/write.ts";
 import { layout } from "../src/layout/index.ts";
+import { diskAt } from "../src/pipeline/disk.ts";
 import { isReport, loadDiagram } from "../src/pipeline/pipeline.ts";
 import { renderSvg } from "../src/render/index.ts";
 import { createMeasurer } from "../src/text/index.ts";
@@ -303,7 +304,7 @@ function checkStep(dir: string, m: Measurer): StepGeometry | undefined {
   const file = diagramFile(dir);
   const drawn = join(dir, "diagram.svg");
   if (existsSync(file)) {
-    const d = loadDiagram(file);
+    const d = loadDiagram(diskAt(process.cwd()), file);
     return isReport(d)
       ? { source: "grafical", defects: [], error: answerText(refused(d)).trim() }
       : { source: "grafical", defects: checkSvg(renderSvg(layout(d, m)), m) };
