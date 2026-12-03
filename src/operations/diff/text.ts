@@ -23,7 +23,7 @@ interface TextSides {
 }
 /** Whether a kept text that is not in a cell stands somewhere other than `where` says. */
 const standsElsewhere = (where: Partial<DiagramText>, t: DiagramText) =>
-  where.side !== t.side || where.at !== t.at || where.foot !== t.foot || where.layer !== undefined;
+  Object.keys(TEXT_ATTRIBUTES.changes(where, t, ["layer", "side", "at", "foot"])).length > 0;
 /**
  * The texts made again in creation order, each at the end of its layer when it is in a cell, and the kept texts outside
  * a cell moved to where they now stand.

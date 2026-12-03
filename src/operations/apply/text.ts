@@ -2,6 +2,7 @@ import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import type { EdgeSide } from "../../objects/file/fields.ts";
 import { closest } from "../../objects/file/suggest.ts";
+import { among } from "../../objects/members.ts";
 import { dropMember, membersIn, orderMembers } from "../../objects/places.ts";
 import { type DiagramText, TEXT_ATTRIBUTES } from "../../objects/texts/text.ts";
 import type { OpOf } from "../ops.ts";
@@ -15,9 +16,9 @@ import {
   missingField,
   type Run,
   type State,
+  settled,
   touch,
 } from "./shared.ts";
-import { ownOf } from "./style.ts";
 
 // --- Texts (specs/decisions, "A text is the picture's own words, and a note is words about one object") ---
 
@@ -169,8 +170,7 @@ function createText(
   d.texts = [...(d.texts ?? []), made];
   const errors = placeText(s, made, at.given, i);
   if (errors.length > 0) return errors;
-  ownOf(s, TEXT_ATTRIBUTES.own, made, id, op);
-  return [];
+  return settled(s, id, TEXT_ATTRIBUTES.put(made, op, TEXT_ATTRIBUTES.own, among(d), i));
 }
 
 /** Sets a text's words; a place `text --set` gives must be where the text already is, since `text --move` moves it. */
@@ -189,8 +189,7 @@ function changeText(
     x.text = op.text;
     touch(s, id);
   }
-  ownOf(s, TEXT_ATTRIBUTES.own, x, id, op);
-  return [];
+  return settled(s, id, TEXT_ATTRIBUTES.put(x, op, TEXT_ATTRIBUTES.own, among(s.d), i));
 }
 
 /** Moves each text `text --move` names to the place it gives. */
