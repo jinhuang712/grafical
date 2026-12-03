@@ -113,6 +113,7 @@ Issues
     - Its ID, label, type, sublabel, group and ends are written out in every place.
   - The survey estimated 3,000 to 3,500 of about 10,200 lines in the files of the sorts as plumbing a declaration could give.
   - Related: decision 133 "One file for each sort of object in every part of the code".
+  - The owner chose on 2026-12-03 that everything every attribute does alike comes from its entry, as decision 139 records.
 - found: a review of the code, 2026-11-11 to 2026-11-12
 
 ## I5: The first numbers

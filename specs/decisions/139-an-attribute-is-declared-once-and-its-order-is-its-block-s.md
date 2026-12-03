@@ -20,6 +20,10 @@ The owner chose on 2026-11-12, after a try on the diagram and on a style.
     - A note's alignment is `labelAlign` in the model and `align` in the file and on the command line.
   - An entry's check leaves the default out, so a file that holds a default is refused, as the file's form leaves a default out.
   - What only one attribute does stays code in one place, such as the check that a stylesheet exists.
+- Everything that every attribute does alike comes from its entry too, as the owner chose on 2026-12-03.
+  - That is its flag with the flag's help · its line in `show` · the record of a change · setting it and taking it back with `-`.
+  - It is also comparing it · writing a difference as a command · checking that a reference names an object · dropping a removed one.
+  - What only one attribute does stays code beside its entry, such as a wall's rule for the edges between its sides.
 - The table's order is the order of the sort's block in the file ("The file is blocks of attributes, and a reference carries @").
   - Every place that the table gives follows that order.
 - Each sort of object takes two steps.
@@ -31,8 +35,10 @@ The owner chose on 2026-11-12, after a try on the diagram and on a style.
 
 - Each place keeps the order it had, named again beside the table.
   - Built for the diagram on 2026-11-12: every output stayed the same, an attribute was named five times where it had been named seven, and three orders that nobody chose stayed.
-- A table that also holds what a command does with the attribute.
+- A table that also holds what a command does with the attribute alone.
   - That differs by attribute, and a table of code is no shorter than the code.
+- Only the file form and the flags from the table, with setting, comparing and the difference written out for each attribute.
+  - On 2026-12-03 a wall's `allow` stood in its table and was still written out in 7 files, and a new attribute took about as many.
 - Every sort of object in one change.
   - One sort to a commit lets each be compared with the outputs before it.
 
