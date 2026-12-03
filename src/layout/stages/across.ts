@@ -1,3 +1,4 @@
+import type { Point } from "../../core/geometry.ts";
 import { lineHeight } from "../base/lines.ts";
 import { BAND, GROUP, LANE } from "../base/sizes.ts";
 import { ceil4 } from "../base/snap.ts";
@@ -11,6 +12,7 @@ import {
 } from "../base/space.ts";
 import { columnOf, nodeOf } from "../grid/cells.ts";
 import { type PGroup, type PNode, reach } from "../place/across.ts";
+import { type DrawnEdge, thingsOf } from "../things.ts";
 import { firstOnHead, type forbidden, hitsTaken, type Taken } from "./bars.ts";
 
 type Barred = ReturnType<typeof forbidden>;
@@ -111,18 +113,44 @@ function seatBarLabels(c: Barred): number {
   );
 }
 
-/** The stretches of bar i that the stand-ins of the edges ending at it, and the edges passing it, take, from the left. */
+/** Where layer i lies down the page, and the gutter below it, while the layers have no y: by their order alone. */
+const rowY = (i: number) => 2 * i;
+const gutterY = (i: number) => 2 * i + 1;
+
+/**
+ * Each routed edge as a line in rows, its x as routed and its y by the order of the layers alone: as assembled, it
+ * leaves its first end at its port, runs down through each layer between its ends at its gap's x, turning in the
+ * gutters, and meets its last end at its port.
+ */
+function routedRows(c: Barred): DrawnEdge[] {
+  return c.routing.plans.flatMap((pl) => {
+    if (pl.u.layer === pl.v.layer) return [];
+    const xs = [pl.turn ?? pl.srcPort];
+    for (let j = 0; j < pl.between.length; j++) xs.push(pl.gapX[j] ?? (xs[j] as number));
+    const across = pl.dstSide === "top" || pl.dstSide === "bottom";
+    xs.push(across ? pl.dstPort : (pl.turnIn ?? (xs[xs.length - 1] as number)));
+    const layers = [pl.u.layer, ...pl.between, pl.v.layer];
+    const points: Point[] = [{ x: xs[0] as number, y: rowY(pl.u.layer) }];
+    for (let k = 1; k < layers.length; k++) {
+      const [x0, x1] = [xs[k - 1] as number, xs[k] as number];
+      const g = gutterY(Math.min(layers[k - 1] as number, layers[k] as number));
+      points.push({ x: x0, y: g }, { x: x1, y: g }, { x: x1, y: rowY(layers[k] as number) });
+    }
+    return [{ id: pl.edge.id, points }];
+  });
+}
+
+/**
+ * The stretches of bar i that what is drawn takes, from the left: each line that meets the bar or passes it, where
+ * the router ran it.
+ */
 function takenOn(c: Barred, i: number): Taken[] {
-  const taken: Taken[] = (c.barStands.get(i) ?? []).map((s) => [s.x, s.x + s.w]);
-  for (const pl of c.routing.plans) {
-    // As assembled: an edge runs down through each layer between its ends at its gap's x.
-    let x = pl.turn ?? pl.srcPort;
-    pl.between.forEach((li, j) => {
-      x = pl.gapX[j] ?? x;
-      if (li === i) taken.push([x, x]);
-    });
-  }
-  return taken.sort((p, q) => p[0] - q[0] || p[1] - q[1]);
+  const y = rowY(i);
+  return thingsOf({ edges: routedRows(c) })
+    .filter((t) => t.what === "line")
+    .flatMap((t) => t.runs ?? [])
+    .filter((s) => s.a.x === s.b.x && Math.min(s.a.y, s.b.y) <= y && Math.max(s.a.y, s.b.y) >= y)
+    .map((s): Taken => [s.a.x, s.a.x]);
 }
 
 /**

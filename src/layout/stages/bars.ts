@@ -37,7 +37,7 @@ export function bars(c: Sided) {
   const routeNodes = new Map(nodes);
   for (const stands of barStands.values()) for (const n of stands) routeNodes.set(n.id, n);
 
-  return { ...c, barStands, standOf, routeEdges, routeLayers, routeNodes };
+  return { ...c, standOf, routeEdges, routeLayers, routeNodes };
 }
 
 /** Where the edges meet bar l, from left to right: at the x of each edge's other end. */
