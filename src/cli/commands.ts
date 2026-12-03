@@ -17,6 +17,7 @@ import { checkFile, drawingOf, type Pictures, renderFile } from "../pipeline/rea
 import { commandLine, type Origin } from "../pipeline/source.ts";
 import { THEMES } from "../theme/themes.ts";
 import { type Answer, answerJson, answerText, exitOf } from "./answer.ts";
+import type { Context } from "./context.ts";
 import { atRevision, commandLines } from "./diff.ts";
 import { GUIDES, guideList, guideNamed } from "./guides.ts";
 import type { Opts } from "./nouns/shared.ts";
@@ -58,6 +59,8 @@ export function usage(code: UsageCode, given: { field?: string; found?: string }
 export interface Speaker {
   /** The disk as the run sees it. */
   disk: Disk;
+  /** Writes to standard output. */
+  out: (text: string) => void;
   /** Prints the answer in the format and sets the exit code. */
   say: (a: Answer, format: Format) => void;
   /** Runs an operation built from flags through the shared write path. */
@@ -67,13 +70,17 @@ export interface Speaker {
     opts: Opts,
     mode?: WriteMode,
   ) => Promise<void>;
+  /** The exit code the answers so far set: 0 until one sets another. */
+  code: () => number;
 }
 
 /**
- * How the commands answer for the command line `typed`: each problem with the command line as its source where nothing
- * else caused it, every path read through `disk`.
+ * How the commands answer for a run: each problem with the command line as typed as its source where nothing else
+ * caused it, every path read against the run's folder.
  */
-export function speaker(typed: readonly string[], disk: Disk): Speaker {
+export function speaker(ctx: Context, disk: Disk): Speaker {
+  const typed = ctx.words;
+  let code = 0;
   const asTyped = (): Origin => ({ command: commandLine(typed) });
   const own = (a: Answer): Answer => {
     if (a.problems === undefined) return a;
@@ -85,10 +92,8 @@ export function speaker(typed: readonly string[], disk: Disk): Speaker {
   };
   const say = (a: Answer, format: Format) => {
     const mine = own(a);
-    process.stdout.write(
-      format === "json" ? `${JSON.stringify(answerJson(mine))}\n` : answerText(mine),
-    );
-    process.exitCode = exitOf(mine);
+    ctx.out(format === "json" ? `${JSON.stringify(answerJson(mine))}\n` : answerText(mine));
+    code = exitOf(mine);
   };
   /**
    * With --try (FEATURES.md, "Trying a change") it writes nothing, and a command it would refuse is refused as the
@@ -106,7 +111,7 @@ export function speaker(typed: readonly string[], disk: Disk): Speaker {
     else if (opts.try === true) say(await tryWrite(disk, file, op, asTyped()), format);
     else say(await runWrite(disk, file, op, asTyped(), mode), format);
   };
-  return { disk, say, write };
+  return { disk, out: ctx.out, say, write, code: () => code };
 }
 
 /** The path a render writes beside the file, without its extension. */
@@ -153,8 +158,13 @@ export function addShow(program: Command, json: (c: Command) => Command, io: Spe
   });
 }
 
-/** `diff`: the changes since a revision, as command lines. */
-export function addDiff(program: Command, json: (c: Command) => Command, io: Speaker): void {
+/** `diff`: the changes since a revision, as command lines; git runs in the run's folder with its environment. */
+export function addDiff(
+  program: Command,
+  json: (c: Command) => Command,
+  io: Speaker,
+  ctx: Context,
+): void {
   json(
     program
       .command("diff")
@@ -167,16 +177,16 @@ export function addDiff(program: Command, json: (c: Command) => Command, io: Spe
       io.say(refused(now), formatOf(opts));
       return;
     }
-    const was = atRevision(file, rev);
+    const was = atRevision(file, rev, ctx);
     if (was !== null && isReport(was)) {
       io.say(refused(was), formatOf(opts));
       return;
     }
     const found = commandLines(diffDiagrams(was, now), file, program);
     if (opts.json === true) {
-      process.stdout.write(`${JSON.stringify({ outcome: "OK", commands: found })}\n`);
+      io.out(`${JSON.stringify({ outcome: "OK", commands: found })}\n`);
     } else {
-      process.stdout.write(found.length > 0 ? `${found.join("\n")}\n` : "# no changes\n");
+      io.out(found.length > 0 ? `${found.join("\n")}\n` : "# no changes\n");
     }
   });
 }
@@ -291,14 +301,14 @@ export function addView(program: Command, io: Speaker): void {
  * `guide`: best practice apart from the help, for an agent that wants it (specs/decisions, "Help for the tool, guides
  * for best practice").
  */
-export function addGuide(program: Command): void {
+export function addGuide(program: Command, io: Speaker): void {
   program
     .command("guide")
     .description("how common kinds of diagram are usually drawn, if you want it")
     .argument("[name]", "a guide; without one, the list of them")
     .action((name: string | undefined) => {
       if (name === undefined) {
-        process.stdout.write(`${guideList()}\n`);
+        io.out(`${guideList()}\n`);
         return;
       }
       const guide = guideNamed(name);
@@ -309,7 +319,7 @@ export function addGuide(program: Command): void {
           { likely: closest(name, Object.keys(GUIDES), GUIDES_LIKELY) },
         );
       }
-      process.stdout.write(`${guide.text}\n`);
+      io.out(`${guide.text}\n`);
     });
 }
 

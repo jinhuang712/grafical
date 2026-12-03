@@ -11,11 +11,11 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { commandLines } from "../../src/cli/diff.ts";
-import { build } from "../../src/cli/main.ts";
-import { inward } from "../../src/cli/surface.ts";
+import { run as runCommandLine } from "../../src/cli/main.ts";
 import type { Diagram } from "../../src/objects/diagram.ts";
 import { diffDiagrams } from "../../src/operations/diff/index.ts";
 import { readDiagram } from "../../src/pipeline/apply.ts";
+import { commandTree } from "./commands.ts";
 import { GIT_FREE_ENV, MAIN, runTyped, tempDir } from "./sandbox.ts";
 
 const dir = tempDir("diff");
@@ -104,9 +104,9 @@ describe('grafical diff (specs/decisions, "Git as the history")', () => {
         for (const line of commandLines(
           diffDiagrams(null, readDiagram(text) as Diagram),
           file,
-          build(),
+          commandTree(),
         )) {
-          const out = await inProcess(shellWords(line).slice(1));
+          const out = await inProcess(into, shellWords(line).slice(1));
           expect(out.code, `${name}: ${line}\n${out.text}`).toBe(0);
         }
         expect(readFileSync(file, "utf8"), name).toBe(text);
@@ -140,20 +140,11 @@ function shellWords(line: string): string[] {
 }
 
 /** A command run in this process: its exit code and what it printed. */
-async function inProcess(words: string[]): Promise<{ code: number; text: string }> {
+async function inProcess(cwd: string, words: string[]): Promise<{ code: number; text: string }> {
   let text = "";
-  const write = process.stdout.write;
-  process.stdout.write = ((s: string) => {
+  const write = (s: string) => {
     text += s;
-    return true;
-  }) as typeof process.stdout.write;
-  process.exitCode = 0;
-  try {
-    await build().parseAsync(inward(words) as string[], { from: "user" });
-  } finally {
-    process.stdout.write = write;
-  }
-  const code = Number(process.exitCode ?? 0);
-  process.exitCode = 0;
+  };
+  const code = await runCommandLine({ words, cwd, env: process.env, out: write, err: write });
   return { code, text };
 }

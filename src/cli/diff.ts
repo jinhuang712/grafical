@@ -8,13 +8,22 @@ import type { Diagram } from "../objects/diagram.ts";
 import { OP_NAMES, type Op, type OpName } from "../operations/ops.ts";
 import { readDiagram } from "../pipeline/apply.ts";
 import { failure, fileError, type Report } from "../pipeline/pipeline.ts";
+import type { Context } from "./context.ts";
 import { surfaceName } from "./surface.ts";
 
-/** The diagram as the revision holds it, or null when the revision has no such file. */
-export function atRevision(file: string, rev: string): Diagram | null | Report {
+/**
+ * The diagram as the revision holds it, or null when the revision has no such file. Git runs in the run's folder, with
+ * its environment.
+ */
+export function atRevision(
+  file: string,
+  rev: string,
+  run: Pick<Context, "cwd" | "env">,
+): Diagram | null | Report {
   const r = spawnSync("git", ["-C", dirname(file), "show", `${rev}:./${basename(file)}`], {
+    cwd: run.cwd,
     encoding: "utf8",
-    env: { ...process.env, LC_ALL: "C" },
+    env: { ...run.env, LC_ALL: "C" },
   });
   if (r.error !== undefined) {
     return fileError("not-in-git", file);

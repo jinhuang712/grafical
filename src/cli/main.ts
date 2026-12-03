@@ -16,10 +16,12 @@ import {
   addRender,
   addShow,
   addView,
+  type Speaker,
   speaker,
   UsageError,
   usage,
 } from "./commands.ts";
+import type { Context } from "./context.ts";
 import { opCommands } from "./diff.ts";
 import { PAGES, PROGRAM_ABOUT, PROGRAM_AFTER } from "./help.ts";
 import { addNouns } from "./nouns/index.ts";
@@ -46,36 +48,36 @@ function givePages(parent: Command, path: string[] = []): void {
 /** Help prints this many columns wide on every terminal, so that it is the same text for every agent. */
 const HELP_WIDTH = 80;
 
-/**
- * The command line, every command and its help; the tests read it too. `typed` is the command line as typed, after
- * `grafical`, which each problem names as its source where nothing else caused it.
- */
-export function build(typed: readonly string[] = process.argv.slice(2)): Command {
+/** The command line for a run, every command and its help, with how its commands answer. */
+function assemble(ctx: Context): { program: Command; io: Speaker } {
   const program = new Command("grafical").configureHelp(SURFACE_HELP);
   program
     .exitOverride()
     .configureOutput({
-      writeOut: (s) => process.stdout.write(s),
-      writeErr: (s) => process.stderr.write(s),
+      writeOut: ctx.out,
+      writeErr: ctx.err,
       // The same help on every terminal, so that it is the same text for every agent.
       getOutHelpWidth: () => HELP_WIDTH,
       getErrHelpWidth: () => HELP_WIDTH,
-      // The parser's sentence is replaced by a record in main().
+      // Plain text whatever the streams are, so that a run does not ask the process what its streams are.
+      getOutHasColors: () => false,
+      getErrHasColors: () => false,
+      // The parser's sentence is replaced by a record in run().
       outputError: () => {},
     })
     .showHelpAfterError(false)
     .addHelpText("after", PROGRAM_AFTER.trimEnd());
 
   const json = (c: Command): Command => c.option("--json", "print the report as JSON");
-  const disk = diskAt(process.cwd());
-  const io = speaker(typed, disk);
+  const disk = diskAt(ctx.cwd);
+  const io = speaker(ctx, disk);
   addNouns(program, io.write, json, disk);
   addShow(program, json, io);
-  addDiff(program, json, io);
+  addDiff(program, json, io, ctx);
   addCheck(program, json, io);
   addRender(program, json, io);
   addView(program, io);
-  addGuide(program);
+  addGuide(program, io);
   addLibrary(program, io);
 
   // Every command that writes may be tried first: with --try it writes nothing and prints the counts before and after.
@@ -89,19 +91,28 @@ export function build(typed: readonly string[] = process.argv.slice(2)): Command
   // A command's page is <command> --help, the one way to it: commander's own help command would be a second, which
   // takes one word and prints the entry page for a wrong one.
   for (const c of [program, ...program.commands]) c.helpCommand(false);
-  return program;
+  return { program, io };
+}
+
+/**
+ * The command line of a run, every command and its help; the tests read it too. Each problem names the run's words as
+ * its source where nothing else caused it.
+ */
+export function build(ctx: Context): Command {
+  return assemble(ctx).program;
 }
 
 /**
  * Prints a usage error as any refusal is said (specs/decisions, "Refusals say what happened and which commands can
  * change it"): with --json its object on standard output, else its text on standard error.
  */
-function sayUsage(b: Block, words: readonly string[]) {
+function sayUsage(ctx: Context, b: Block) {
+  const words = ctx.words;
   const end = words.indexOf("--");
   const json = (end < 0 ? words : words.slice(0, end)).includes("--json");
   const answer: Answer = { outcome: "REFUSED", problems: [b] };
-  if (json) process.stdout.write(`${JSON.stringify(answerJson(answer))}\n`);
-  else process.stderr.write(answerText(answer));
+  if (json) ctx.out(`${JSON.stringify(answerJson(answer))}\n`);
+  else ctx.err(answerText(answer));
 }
 
 /** The arguments a command takes, as its usage names them: <file>, [at], <nodes...>. */
@@ -211,10 +222,13 @@ export function wrongCommand(program: Command, args: string[]): Block | undefine
   );
 }
 
-/** Runs the command line: a usage error is said as a block with exit 2, and help exits 0. */
-async function main(argv: string[]) {
-  const typed = argv.slice(2);
-  const program = build(typed);
+/**
+ * Runs the command line once and gives its exit code: 0 success, 1 an operation error or a defect, 2 a usage error,
+ * said as a block. Help exits 0.
+ */
+export async function run(ctx: Context): Promise<number> {
+  const typed = ctx.words;
+  const { program, io } = assemble(ctx);
   try {
     const words = inward(typed);
     if (!Array.isArray(words)) {
@@ -227,25 +241,35 @@ async function main(argv: string[]) {
     await program.parseAsync(words, { from: "user" });
   } catch (err) {
     if (!(err instanceof CommanderError)) throw err;
-    process.exitCode = commanderExit(err, program, typed);
+    return commanderExit(ctx, err, program);
   }
+  return io.code();
 }
 
 /**
  * Says what commander stopped on and gives the exit code: 0 for help, else 2, with a usage error as a block
  * (specs/decisions, "Refusals say what happened and which commands can change it") in place of commander's sentence.
  */
-function commanderExit(err: CommanderError, program: Command, words: readonly string[]): number {
+function commanderExit(ctx: Context, err: CommanderError, program: Command): number {
   if (err.code === "commander.helpDisplayed" || err.code === "commander.version") return 0;
+  const words = ctx.words;
   const source = commandLine(words);
-  if (err instanceof UsageError) sayUsage({ ...err.problem, source }, words);
+  if (err instanceof UsageError) sayUsage(ctx, { ...err.problem, source });
   else if (err.code.startsWith("commander.") && err.code !== "commander.help") {
     const inner = inward([...words]);
     const read = Array.isArray(inner) ? inner : [...words];
-    sayUsage({ ...parserError(err, program, read), source }, words);
+    sayUsage(ctx, { ...parserError(err, program, read), source });
   }
   return 2;
 }
 
 // Run only as the command, not when a test imports the command line to read it.
-if (import.meta.main) await main(process.argv);
+if (import.meta.main) {
+  process.exitCode = await run({
+    words: process.argv.slice(2),
+    cwd: process.cwd(),
+    env: process.env,
+    out: (s) => process.stdout.write(s),
+    err: (s) => process.stderr.write(s),
+  });
+}

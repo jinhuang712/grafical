@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import { opCommands } from "../../src/cli/diff.ts";
 import { GUIDES } from "../../src/cli/guides.ts";
 import { PAGES } from "../../src/cli/help.ts";
-import { build, wrongCommand } from "../../src/cli/main.ts";
+import { wrongCommand } from "../../src/cli/main.ts";
 import { FILE_COMMANDS, NOUNS } from "../../src/cli/surface.ts";
 import { DEFECT_CODES, ERROR_CODES, WARNING_CODES } from "../../src/core/errors.ts";
 import { writeDiagram } from "../../src/objects/io.ts";
@@ -15,6 +15,7 @@ import { OP_NAMES } from "../../src/operations/ops.ts";
 import { edgeTypes, nodeTypes } from "../../src/theme/paint.ts";
 import { PAINT } from "../../src/theme/themes.ts";
 import { edgeLooks } from "../fixtures/diagrams.ts";
+import { commandTree } from "./commands.ts";
 import { MAIN, runTyped, tempDir } from "./sandbox.ts";
 
 // Each page runs the real command line.
@@ -42,7 +43,7 @@ function page(c: Command): string {
 
 describe('help pages (specs/decisions, "Help for the tool, guides for best practice")', () => {
   it("each page belongs to a command, shows its paragraph and sections, and fits a terminal", () => {
-    build();
+    commandTree();
     for (const path of ["", ...Object.keys(PAGES)]) {
       const r = run(...(path === "" ? [] : path.split(" ")), "--help");
       expect(r.code, path).toBe(0);
@@ -95,7 +96,7 @@ describe('help pages (specs/decisions, "Help for the tool, guides for best pract
 
   it("the entry page names every subcommand in its group's line", () => {
     const entry = run("--help").out.replace(/\s+/g, " ");
-    for (const g of build().commands.filter((c) => c.commands.length > 0)) {
+    for (const g of commandTree().commands.filter((c) => c.commands.length > 0)) {
       // The line is the group's summary, as the entry page prints it: "rows: add, move, ...".
       const named = (g.description().split(": ")[1] ?? "").split(", ");
       expect(entry, g.name()).toContain(g.description());
@@ -104,12 +105,12 @@ describe('help pages (specs/decisions, "Help for the tool, guides for best pract
   });
 
   it("every operation runs as one command", () => {
-    const commands = opCommands(build());
+    const commands = opCommands(commandTree());
     expect([...commands.keys()].sort()).toEqual([...OP_NAMES].sort());
   });
 
   it("every command names its arguments and options as its operation's fields", () => {
-    for (const [op, c] of opCommands(build())) {
+    for (const [op, c] of opCommands(commandTree())) {
       const fields = OP_KEYS[op] ?? [];
       for (const a of c.registeredArguments.filter((a) => a.name() !== "file"))
         expect(fields, `${op} <${a.name()}>`).toContain(a.name());
@@ -146,13 +147,13 @@ describe('help pages (specs/decisions, "Help for the tool, guides for best pract
   });
 
   it("has one way to a page, --help: no page lists a help command", () => {
-    const program = build();
+    const program = commandTree();
     for (const c of [program, ...program.commands])
       expect(page(c), c.name()).not.toMatch(/^ +help \[command\]/m);
   });
 
   it("answers a command it has not with the word it most likely means, as a value", () => {
-    const program = build();
+    const program = commandTree();
     const wrong = (...args: string[]) => {
       const b = wrongCommand(program, args);
       return b === undefined ? undefined : { found: b.detail.found, likely: b.detail.likely };
