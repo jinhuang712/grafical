@@ -38,6 +38,7 @@ What changed in each release of `grafical`, from the side of the agent that draw
 - Edges are drawn square or round with `diagram --set --lines`.
 - A label, a badge, a note or a wall's label keeps clear of every mark, every frame and every wall, and no group, band or lane hides a text under its fill.
   - A write whose text has no such place is refused, where it was drawn across a frame or inside a wall.
+- An edge to a lane that runs past a text in a cell is drawn, where it was left out of the picture.
 
 ### Looks
 

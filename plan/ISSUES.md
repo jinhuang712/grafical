@@ -618,17 +618,13 @@ Issues
 ## I83: Each sort is turned into geometry in one place
 
 - type: refactor
-- why: Some sorts still reach the layout's geometry by more than one way.
-  - The search for the first clear place along a run is written about 6 times.
-  - A text of a cell and an edge's end at a bar are each handed on as a made-up node of the type `service` and told apart again later.
-  - The router names no type of node and no shape, and what closes its way is built in `forbidden` of `src/layout/stages/bars.ts`.
+- why: The router still names the sorts that close its way, in `forbidden` of `src/layout/stages/bars.ts`.
+  - A lane's side forbids a track along it and a lane's border across closes a gutter, while a group's frame is a box with members whose sides forbid nothing.
+  - So an edge runs along a group's frame where it never runs along a lane's: 8 runs in 6 of 200 fuzz seeds and none of the 20 fixtures on 2026-12-03, such as seeds 11 and 115.
+  - Asking the router by the five things gives a group's frame the lane's rule, which changes routes in grouped pictures.
   - The stages hand on one object that grows to about 100 fields, which I22: One context for the layout's stages is to end.
   - A list that changes may change pictures, and the owner sees each such change with its picture before and after.
   - Since 2026-12-03 each drawn thing is one of five things and every list asks by them, as decision 155 "Each drawn thing is one of five things, and every part asks by them" records.
-  - What is left:
-    - The router's `forbidden` still names its sorts, since most texts are seated after routing.
-    - A bar's label is seated before anything else has a place on the canvas, so it still reads the bar's stand-ins and the edges that pass.
-    - An edge to a layer may take a text of a cell as its stand-in, since the layer's nodes include its cell texts, which was not run.
 - found: four surveys of the code, 2026-11-20
 
 ## I84: A type of diagram has fixed places

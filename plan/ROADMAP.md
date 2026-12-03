@@ -931,6 +931,11 @@ Once the work of CP3: A good picture with nothing tuned is done, its code is mad
     - The fixture order-lanes moved its label `in stock` 6 px up, off a lane's border.
     - Of the 200 seeds written as files, 2 that drew are refused: a wall's label across a group's side, and an edge's label inside a wall.
     - `pnpm bench routes` found 0 of 29 cases better and 0 worse.
+  - Done on 2026-12-03: a cell holds a node or a text and no node is made up, one search finds the first clear place along a run, and a bar's label keeps off the lines drawn through it.
+    - An edge to a layer or a lane no longer takes a text of a cell as its stand-in, and an edge to a lane beside a text is drawn where it was left out.
+    - `pnpm bench diff bae4227f --seeds 200` changed 13 of 20 fixtures and 97 of 200 fuzz seeds, with bends, crossings, sizes and defects the same.
+    - Most labels moved under 1 px onto the 4 px grid, and the bars of clinic-rows and order-bus moved their labels to the middle and 16 px left.
+    - None of the 200 seeds written as files changed whether it draws.
 - 🟨 One declaration for each attribute: [I3: One declaration for each attribute](ISSUES.md#i3-one-declaration-for-each-attribute)
   - Open: [What the structure of 2026-11-20 leaves open](TODO.md#p1discussion-what-the-structure-of-2026-11-20-leaves-open).
 - 🟨 A shape is one file and a type of node is data: [I81: A shape is one file and a type of node is data](ISSUES.md#i81-a-shape-is-one-file-and-a-type-of-node-is-data)

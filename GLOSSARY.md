@@ -119,7 +119,7 @@ The words `grafical` uses, one name for each thing. Each entry gives the meaning
 - **Bundle:** edges of one style and weight that leave one side of a node through one port and split near their targets.
   - Lost name: *bus*.
 - **Fan-in:** edges that enter one crowded side of a node through one port.
-- **Stand-in:** the node that an edge to a group, a layer or a lane is routed to before it is cut at the container.
+- **Stand-in:** what an edge to a group, a layer or a lane is routed to before it is cut at the container: a member node, or an end on a bar straight past the edge's other end.
 - **Hop:** the small arc where one edge passes over another.
 - **Seat:** a place a text outside a node may take, such as an edge's label or a group's title.
   - In code: `slot`.

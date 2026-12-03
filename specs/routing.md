@@ -4,7 +4,7 @@ Routing draws every edge once the nodes have their places. An edge is made of ho
 
 ## The steps
 
-Routing works in two turns around placement. Before the nodes have their x, it does what placement needs to know: it gives each edge that ends at a container a stand-in node to aim at, and it picks the edges that cross straight between two neighbours, so that placement can make their gap wide enough. Once every node has its x, it routes all the edges together:
+Routing works in two turns around placement. Before the nodes have their x, it does what placement needs to know: it gives each edge that ends at a container a stand-in to aim at, and it picks the edges that cross straight between two neighbours, so that placement can make their gap wide enough. Once every node has its x, it routes all the edges together:
 
 ```text
  1. kind        down, up, along its own layer, or straight across to a neighbour
@@ -124,9 +124,9 @@ Placement turns the number of rows a gutter holds into its height. Each track's 
 
 ## Edges that end at a container
 
-The router knows only nodes. An edge to a group, a layer or a lane is routed to a stand-in: the member of the container that faces the other end. For a bar, the stand-in is a short piece of the bar beside the other end, and stand-ins that lie close together become one. After routing, the route is cut where it meets the container's frame or band, so the edge ends at the container's border. An edge into a band runs straight on into it past its other end. An edge to a container gets a port of its own and never joins a bundle or a fan-in.
+The router knows what takes each cell of a layer: a node, a text, or an end on a bar. A text has no ports, so no edge ends at it. An edge to a group, a layer or a lane is routed to a stand-in: the member node of the container that faces the other end, and never a text of a cell. For a bar, the stand-in is a short piece of the bar beside the other end, and stand-ins that lie close together become one. After routing, the route is cut where it meets the container's frame or band, so the edge ends at the container's border. An edge into a band runs straight on into it past its other end. An edge to a container gets a port of its own and never joins a bundle or a fan-in.
 
-An edge that passes a bar without ending at it is refused as `bar-crossed`, unless the agent said it may. One that may runs straight through the bar, since in the bar's layer only the stand-ins count as nodes.
+An edge that passes a bar without ending at it is refused as `bar-crossed`, unless the agent said it may. One that may runs straight through the bar, since in the bar's layer only the ends on it take cells.
 
 ## Walls
 
