@@ -2,7 +2,7 @@
 
 import type { Marks } from "../../objects/marks.ts";
 import { MARK_SLOTS, markStyle, markText } from "../../objects/nodes/mark.ts";
-import { type DiagramNode, NODE_ATTRIBUTES } from "../../objects/nodes/node.ts";
+import { type DiagramNode, NODE_ATTRIBUTES, NODE_HEAD } from "../../objects/nodes/node.ts";
 import { IDS, type Noun, place } from "./shared.ts";
 
 export const node: Noun = {
@@ -16,11 +16,8 @@ export const node: Noun = {
       about: "make nodes, or change them",
       args: [IDS("the nodes, comma-separated")],
       flags: [
-        ["--label <text>", "the name, short, as a reader would say it; \\n breaks it"],
-        ["--sublabel <text>", "a second, smaller line, such as a port; - clears it"],
-        ["--type <type>", "a built-in type or one of your own; - its built-in type"],
+        ...NODE_HEAD.help,
         ...NODE_ATTRIBUTES.help,
-        ["--layer <layer>", "the layer of a new node"],
         ...place("node", "in its layer, for a new node"),
       ],
     },
@@ -131,11 +128,9 @@ function marksText(marks: Marks | undefined): string {
 
 /**
  * A node as one line of `show`: its id, label and type, its sublabel and how its text lines up, then the attributes it
- * holds in the order of its block, and its marks.
+ * holds in the order of its block, and its marks. Its layer's line lists it.
  */
 export function nodeText(n: DiagramNode, marks: Marks | undefined): string {
-  let s = `${n.id} ${JSON.stringify(n.text)} ${n.type}`;
-  if (n.sublabel !== undefined) s += ` sub=${JSON.stringify(n.sublabel)}`;
-  if (n.textAlign !== undefined) s += ` [label ${n.textAlign}]`;
-  return s + NODE_ATTRIBUTES.show(n) + marksText(marks);
+  const head = NODE_HEAD.head(n, ["text", "type", "sublabel", "textAlign"]);
+  return `${n.id}${head}${NODE_ATTRIBUTES.show(n)}${marksText(marks)}`;
 }

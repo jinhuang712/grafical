@@ -8,6 +8,7 @@
 
 import { z } from "zod";
 import { nodeId } from "./fields.ts";
+import type { Head } from "./held.ts";
 import * as held from "./held.ts";
 import { type Block, list, take } from "./read.ts";
 import { type Words, words } from "./words.ts";
@@ -22,12 +23,6 @@ export type Target = "node" | "group" | "layer" | "lane" | "column" | "edge";
  * last, letting go before taking on, so that no step passes through a circle.
  */
 export type Step = "looks" | "likes";
-
-/**
- * Where a line of `show` writes an attribute that it writes in the line's head rather than as ` flag=words` in its
- * tail: its words quoted, as `"Orders"`; as `sub="..."`; or as ` flag=words` before the rest of the line.
- */
-export type Head = "quoted" | "sub" | "flag";
 
 /** What a flag says in the help: the name of its words and what it sets. */
 export interface Help {
@@ -94,7 +89,7 @@ export interface Attribute<
   own?: true;
   /** The step of the diff every sort shares at which a change of it is said. Absent: its sort's own code says it. */
   step?: Step;
-  /** Where a line of `show` writes it in the line's head, and in which form. Absent: in the line's tail. */
+  /** The form in which the head of a line of `show` writes it (held.ts). Absent: the line's tail writes it. */
   head?: Head;
   /**
    * true: the object's label holds it, in the label's block (specs/grafical-file.md, "`<label>`"), as a group's name:

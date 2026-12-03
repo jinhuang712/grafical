@@ -51,7 +51,7 @@ describe('grafical diff (specs/decisions, "Git as the history")', () => {
     expect(d.code).toBe(0);
     expect(d.out).toBe(
       [
-        "grafical -f d.grafical node --set b --label 'B'\\''s' --type service --layer row --after a",
+        "grafical -f d.grafical node --set b --type service --label 'B'\\''s' --layer row --after a",
         "grafical -f d.grafical node --set a --label 'Alpha beta'",
         "grafical -f d.grafical edge --set a-b --from a --to b --label 'reads\\nwrites' --type call",
         "",

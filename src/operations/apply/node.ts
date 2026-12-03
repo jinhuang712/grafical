@@ -2,7 +2,7 @@ import type { OpError } from "../../core/errors.ts";
 import { builtInType } from "../../objects/classes/type.ts";
 import { RESET } from "../../objects/file/words.ts";
 import { among } from "../../objects/members.ts";
-import { type DiagramNode, NODE_ATTRIBUTES } from "../../objects/nodes/node.ts";
+import { type DiagramNode, NODE_ATTRIBUTES, NODE_HEAD } from "../../objects/nodes/node.ts";
 import { everyNode, type Found, findNode, takeNode } from "../../objects/places.ts";
 import { shapeOf } from "../../theme/paint.ts";
 import type { OpOf } from "../ops.ts";
@@ -158,18 +158,10 @@ function multiplesOf(s: State, n: DiagramNode, op: OpOf<"node.set">, i: number):
   return [];
 }
 
-/** The facts `node --set` changes on a node that exists. */
+/** The label, sublabel and type `node --set` gives a node that exists. */
 function nodeFacts(s: State, at: Found, op: OpOf<"node.set">, i: number): OpError[] {
   const n = at.node;
-  if (op.label !== undefined) {
-    n.text = op.label;
-    touch(s, n.id);
-  }
-  if (op.sublabel !== undefined) {
-    if (op.sublabel === RESET) delete n.sublabel;
-    else n.sublabel = op.sublabel;
-    touch(s, n.id);
-  }
+  settled(s, n.id, NODE_HEAD.put(n, op, ["text", "sublabel"], among(s.d), i));
   return op.type === undefined ? [] : nodeType(s, n, op.type, i);
 }
 

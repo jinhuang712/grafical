@@ -5,7 +5,7 @@
 // beside its sort's table.
 
 import type { OpError } from "../../core/errors.ts";
-import type { Given, Head, Held, Step, Table, Target } from "./attribute.ts";
+import type { Given, Held, Step, Table, Target } from "./attribute.ts";
 import {
   type Among,
   type Entry,
@@ -54,20 +54,48 @@ const help = (t: Table, sort: string | undefined): [string, string][] =>
     return [[`--${kebab(fieldOf(k, a))} <${a.help.words}>`, about]];
   });
 
-/** An attribute as the head of a line of `show` writes it, in the form its entry names, from its flag and its words. */
-const HEADS: Record<Head, (flag: string, words: string) => string> = {
-  quoted: (_, w) => ` ${JSON.stringify(w)}`,
-  sub: (_, w) => ` sub=${JSON.stringify(w)}`,
-  flag: (f, w) => ` ${f}=${w}`,
+/**
+ * The forms in which the head of a line of `show` writes an attribute, from its flag and its words: the head says what
+ * the object is, where the tail writes ` flag=words`. Each sort's head is its own, and its code puts the forms together.
+ */
+const HEADS = {
+  /** Its words quoted, as ` "Orders"`. */
+  quoted: (_: string, w: string) => ` ${JSON.stringify(w)}`,
+  sub: (_: string, w: string) => ` sub=${JSON.stringify(w)}`,
+  /** ` flag=words` before the rest of the line. */
+  flag: (f: string, w: string) => ` ${f}=${w}`,
+  /** Its words as they are, as a node's type, or quoted where they break a line. */
+  word: (_: string, w: string) => ` ${w.includes("\n") ? JSON.stringify(w) : w}`,
+  /** ` [words]`, as an edge's type. */
+  tag: (_: string, w: string) => ` [${w}]`,
+  /** An edge's ends, which say ` (from->to)` together. */
+  from: (_: string, w: string) => ` (${w}`,
+  to: (_: string, w: string) => `->${w})`,
+  /** A line of its own after the object's, as the diagram's `subtitle "..."`. */
+  line: (f: string, w: string) => `\n${f} ${JSON.stringify(w)}`,
+  /** The head of the line that lists the object, as a node's `layer top`: the object's own line leaves it out. */
+  listed: (f: string, w: string) => `${f} ${w}`,
+  /** ` [label words]`, as a node's text alignment or an edge label's seat. */
+  label: (_: string, w: string) => ` [label ${w}]`,
+  /** ` [label flag words]`, as an edge label's styles. */
+  "label flag": (f: string, w: string) => ` [label ${f} ${w}]`,
+  /** Where a region's label sits, after its owner's name for the place: `=at`, then `,side` and `,place`. */
+  value: (_: string, w: string) => `=${w}`,
+  next: (_: string, w: string) => `,${w}`,
 };
 
+/** A form in which the head of a line of `show` writes an attribute. */
+export type Head = keyof typeof HEADS;
+
 /**
- * What an object holds of a table's attributes as a line of `show` says it: those of the line's head in their forms,
- * or those of its tail as ` flag=words` each.
+ * What an object holds of a table's attributes as a line of `show` says them: those of the tail as ` flag=words` each,
+ * in the table's order, or those of the head in their forms, in the order `keys` gives or else the table's.
  */
-function show(t: Table, o: object, where: "head" | "tail"): string {
+function show(t: Table, o: object, where: "head" | "tail", keys?: readonly string[]): string {
   const v = o as Record<string, unknown>;
-  return Object.entries(t)
+  const entries =
+    keys === undefined ? Object.entries(t) : keys.map((k) => [k, t[k] as Entry] as const);
+  return entries
     .filter(([k, a]) => v[k] !== undefined && (a.head === undefined) === (where === "tail"))
     .map(([k, a]) => HEADS[a.head ?? "flag"](kebab(fieldOf(k, a)), said(a, v[k])))
     .join("");
@@ -131,8 +159,11 @@ export function bundle<T extends Table>(t: T, sort?: string) {
     ),
     /** Every sort of object the references may name. */
     to: unique(Object.values(t).flatMap((a) => a.to ?? [])) as Target[],
-    /** The attributes the head of the object's line in `show` says, each in the form its entry names. */
-    head: (o: Given<T>): string => show(t, o, "head"),
+    /**
+     * The attributes the head of the object's line in `show` says, each in the form its entry names: those `keys`
+     * names in its order, or else all in the table's.
+     */
+    head: (o: Given<T>, keys?: readonly Key<T>[]): string => show(t, o, "head", keys),
     /** The other attributes of the object, as the tail of its line in `show` says them: ` flag=words` for each. */
     show: (o: Given<T>): string => show(t, o, "tail"),
     /** Whether two objects hold the same attributes. */

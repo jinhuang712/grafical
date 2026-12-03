@@ -19,7 +19,7 @@ import { EDGE_ATTRIBUTES, EDGE_HEAD } from "../../src/objects/edges/edge.ts";
 import { STYLE_ATTRIBUTES } from "../../src/objects/file/style-attributes.ts";
 import { andLabel, labelOf } from "../../src/objects/labels.ts";
 import { LEGEND_ENTRY, legendOf } from "../../src/objects/legend/legend.ts";
-import { NODE_ATTRIBUTES } from "../../src/objects/nodes/node.ts";
+import { NODE_ATTRIBUTES, NODE_HEAD } from "../../src/objects/nodes/node.ts";
 import { everyNode } from "../../src/objects/places.ts";
 import { COLUMN_ATTRIBUTES } from "../../src/objects/regions/column.ts";
 import { GROUP_ATTRIBUTES } from "../../src/objects/regions/group.ts";
@@ -47,7 +47,7 @@ interface Told {
 const TABLES: Record<string, readonly Told[]> = {
   diagram: [DIAGRAM_ATTRIBUTES],
   layer: [LAYER_ATTRIBUTES],
-  node: [NODE_ATTRIBUTES],
+  node: [NODE_HEAD, NODE_ATTRIBUTES],
   edge: [EDGE_HEAD, EDGE_ATTRIBUTES],
   group: [GROUP_ATTRIBUTES],
   lane: [LANE_ATTRIBUTES],
