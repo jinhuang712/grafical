@@ -7,7 +7,7 @@ import { z } from "zod";
 import type { ErrorCode, OpError } from "../../core/errors.ts";
 import type { Table, Target } from "./attribute.ts";
 import { closest } from "./suggest.ts";
-import { listOf, ON_OFF, RESET } from "./words.ts";
+import { listOf, RESET } from "./words.ts";
 
 /** The ids of the objects of some sorts in the diagram at hand: what a reference may name. */
 export type Among = (to: readonly Target[]) => ReadonlySet<string>;
@@ -24,8 +24,8 @@ export type Key<T extends Table> = keyof T & string;
 /** Whether an attribute holds a list, as its value says. */
 export const isList = (a: Entry) => a.value instanceof z.ZodArray;
 
-/** Whether an attribute is a switch, which its flag turns on and `off` takes back. */
-export const isSwitch = (a: Entry) => a.words === ON_OFF;
+/** Whether an attribute is a switch, which holds true or nothing: its flag's `on` turns it on. */
+const isSwitch = (a: Entry) => a.value.safeParse(true).success;
 
 /** The ids a reference names: those of its list, or its one id. */
 export function named(a: Entry, v: unknown): string[] {
@@ -87,7 +87,9 @@ function wordsValue(a: Entry, v: unknown): unknown {
   if (v === RESET && resets(a)) return undefined;
   if (isSwitch(a)) return v === "on" ? true : undefined;
   if (a.words?.list === true) return listOf(v as string);
-  return a.number === true ? Number(v) : v;
+  const x = a.number === true ? Number(v) : v;
+  // Words that are no value, such as `auto` or `grid`, give the attribute back to its default.
+  return a.value.safeParse(x).success ? x : undefined;
 }
 
 /** An object's attributes where an operation gives them, and the object `was`'s where it gives none. */

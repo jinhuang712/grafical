@@ -53,6 +53,8 @@ export interface Attribute<
   number?: true;
   /** false: its flag takes no `-`, since the attribute is never taken back by itself. Absent: `-` resets it. */
   reset?: false;
+  /** The words a diff says for a value the object no longer holds. Absent: `off` for a switch's on|off, else `-`. */
+  none?: string;
   /** Its flags, where they are not one flag under its own name. */
   flags?: F;
   /** The value as the file writes it, a list with one item on each line. Absent: as it is. */

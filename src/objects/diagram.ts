@@ -78,6 +78,7 @@ export const DIAGRAM_FIELDS = {
   lines: attribute({
     value: z.enum(["round"]),
     words: resettable(z.enum(["square", "round"])),
+    none: "square",
     help: { words: "lines", about: "square or round" },
   }),
   /**
@@ -99,6 +100,7 @@ export const DIAGRAM_FIELDS = {
   sizing: attribute({
     value: z.enum(["fixed"]),
     words: resettable(z.enum(SIZINGS)),
+    none: "auto",
     help: { words: "mode", about: "auto or fixed: how a node without --size is sized" },
   }),
 };

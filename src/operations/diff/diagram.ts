@@ -1,18 +1,22 @@
-import { DIAGRAM_ATTRIBUTES, type Diagram } from "../../objects/diagram.ts";
+import { DIAGRAM_ATTRIBUTES, type DIAGRAM_FIELDS, type Diagram } from "../../objects/diagram.ts";
 import { RESET } from "../../objects/file/words.ts";
 import type { Op } from "../ops.ts";
 import type { Ctx } from "./context.ts";
-import { str } from "./shared.ts";
+
+/** The name of one of the diagram's attributes in the model. */
+type DiagramKey = keyof typeof DIAGRAM_FIELDS;
 
 /** The first command of a diagram built from nothing, and `after` as that command leaves it. */
 export function diagramCreated(after: Diagram): { created: Op; empty: Diagram } {
   const created: Op = {
     op: "diagram.set",
     title: after.title,
-    ...(after.sizing === "fixed" ? { sizing: "fixed" } : {}),
-    ...(after.stylesheet === undefined ? {} : { stylesheet: after.stylesheet }),
-    ...(after.subtitle === undefined ? {} : { subtitle: after.subtitle }),
-    ...(after.caption === undefined ? {} : { caption: after.caption }),
+    ...DIAGRAM_ATTRIBUTES.changes(undefined, after, [
+      "sizing",
+      "stylesheet",
+      "subtitle",
+      "caption",
+    ]),
   };
   // Only what the first command makes: every other fact is said by a command of its own.
   const empty: Diagram = { ...after, layers: [], edges: [] };
@@ -36,12 +40,18 @@ export function diagramCreated(after: Diagram): { created: Op; empty: Diagram } 
   for (const k of DIAGRAM_ATTRIBUTES.own) delete empty[k];
   return { created, empty };
 }
+/** The command for each of the diagram's attributes `keys` names that changed, one each in that order. */
+function each(ops: Op[], [b, a]: [Diagram, Diagram], keys: readonly DiagramKey[]): void {
+  for (const k of keys) {
+    const changed = DIAGRAM_ATTRIBUTES.changes(b, a, [k]);
+    if (Object.keys(changed).length > 0) ops.push({ op: "diagram.set", ...changed });
+  }
+}
+
 /** The commands for what changed of the diagram's words, its lines and where its title sits. */
 function diagramWords(ops: Op[], b: Diagram, a: Diagram): void {
   if (a.title !== b.title) ops.push({ op: "diagram.set", title: a.title });
-  if (a.subtitle !== b.subtitle) ops.push({ op: "diagram.set", subtitle: str(a.subtitle) });
-  if (a.caption !== b.caption) ops.push({ op: "diagram.set", caption: str(a.caption) });
-  if (a.lines !== b.lines) ops.push({ op: "diagram.set", lines: a.lines ?? "square" });
+  each(ops, [b, a], ["subtitle", "caption", "lines"]);
   if (a.titleAt !== b.titleAt || a.titleSide !== b.titleSide) {
     ops.push(
       a.titleAt === undefined
@@ -51,34 +61,12 @@ function diagramWords(ops: Op[], b: Diagram, a: Diagram): void {
   }
 }
 
-/** The commands for what changed of the legend's run, place and frame. */
-function diagramLegend(ops: Op[], b: Diagram, a: Diagram): void {
-  if (a.legendRun !== b.legendRun) {
-    ops.push({ op: "diagram.set", legendRun: a.legendRun ?? RESET });
-  }
-  if (a.legendPlace !== b.legendPlace) {
-    ops.push({ op: "diagram.set", legendPlace: a.legendPlace ?? RESET });
-  }
-  if (a.legendFrame !== b.legendFrame) {
-    ops.push({ op: "diagram.set", legendFrame: a.legendFrame === true ? "on" : RESET });
-  }
-}
-
-/** The commands for what changed of the diagram's sizing and stylesheet. */
-function diagramPage(ops: Op[], b: Diagram, a: Diagram): void {
-  if ((a.sizing ?? "auto") !== (b.sizing ?? "auto")) {
-    ops.push({ op: "diagram.set", sizing: a.sizing ?? "auto" });
-  }
-  if (a.stylesheet !== b.stylesheet) ops.push({ op: "diagram.set", stylesheet: str(a.stylesheet) });
-}
-
-/** Says what changed of the diagram's settings (step 1). */
+/** Says what changed of the diagram's settings (step 1): its words, the legend's run, place and frame, its page. */
 export function diagramSettings(cx: Ctx): void {
   const { b, a, ops } = cx;
   // 1. Diagram settings.
   diagramWords(ops, b, a);
-  diagramLegend(ops, b, a);
-  diagramPage(ops, b, a);
+  each(ops, [b, a], ["legendRun", "legendPlace", "legendFrame", "sizing", "stylesheet"]);
 }
 
 /** Says what changed of the styles the diagram marks and the look it holds itself. */

@@ -12,7 +12,6 @@ import {
   fieldOf,
   given,
   isList,
-  isSwitch,
   type Key,
   kept,
   made,
@@ -23,11 +22,11 @@ import {
   unique,
   unknown,
 } from "./set.ts";
-import { RESET } from "./words.ts";
+import { ON_OFF, RESET } from "./words.ts";
 import { kebab } from "./write.ts";
 
-/** The words that take an attribute back: `off` for a switch, and `-` for any other. */
-const takenBack = (a: Entry) => (isSwitch(a) ? "off" : RESET);
+/** The words a diff says for an attribute the object no longer holds: its own, `off` for on|off, else `-`. */
+const takenBack = (a: Entry) => a.none ?? (a.words === ON_OFF ? "off" : RESET);
 
 /** Some attributes of a table: those said at a step of the diff, or those named in a list. */
 type Which = Step | readonly string[];
