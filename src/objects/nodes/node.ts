@@ -7,7 +7,7 @@ import { attribute, type Held, table } from "../file/attribute.ts";
 import type { LabelAlign } from "../file/fields.ts";
 import { LABEL_ALIGNS, nodeId, text } from "../file/fields.ts";
 import { type Block, type Read, take } from "../file/read.ts";
-import { LIKE, ownTable, SIZE_TABLE, STYLE_MARKS } from "../file/style-attributes.ts";
+import { likeOf, ownTable, SIZE_TABLE, STYLE_MARKS } from "../file/style-attributes.ts";
 import { ID, many, one, PLACE, resettable, TEXT } from "../file/words.ts";
 import { block, opt, quote, ref } from "../file/write.ts";
 
@@ -47,7 +47,7 @@ const NODE_FIELDS = {
   // engine sizes the node to its text, unless the diagram's sizing is fixed (specs/decisions, "Nodes sized to their text").
   ...SIZE_TABLE,
   ...ownTable("node"),
-  like: LIKE,
+  like: likeOf("node"),
   /** The styles it marks, a later one over an earlier one. */
   style: STYLE_MARKS,
 };

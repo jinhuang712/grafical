@@ -162,13 +162,22 @@ export const ownTable = <S extends OwnSort>(sort: S) =>
     [K in (typeof OWN_KEYS)[S][number]]: (typeof STYLE_TABLE)[K];
   };
 
-/** The object of its own sort whose look an object follows (specs/decisions, "`like` follows an object's look and nothing else"). */
-export const LIKE = attribute({ value: nodeId, write: ref });
+/** The object of its own sort `sort` whose look an object follows (specs/decisions, "`like` follows an object's look and nothing else"). */
+export const likeOf = (sort: string) =>
+  attribute({
+    value: nodeId,
+    write: ref,
+    help: { words: sort, about: `follow another ${sort}'s look; - lets go` },
+  });
 
 /** The styles an object marks, a later one over an earlier one, which the file writes as `@a @b`. */
 export const STYLE_MARKS = attribute({
   value: z.array(nodeId).min(1),
   words: STYLE,
+  help: {
+    words: "styles",
+    about: "mark styles: a,b exactly these, +a adds one, -a takes one away, - clears them",
+  },
   write: (v) => v.map(ref).join(" "),
   read: (raw) => (typeof raw === "string" ? raw.split(" ").map((x) => x.slice(1)) : undefined),
 });

@@ -6,14 +6,14 @@ import { z } from "zod";
 import { type Held, table } from "../file/attribute.ts";
 import { nodeId } from "../file/fields.ts";
 import { type Read, readHeads } from "../file/read.ts";
-import { LIKE, ownTable, STYLE_MARKS } from "../file/style-attributes.ts";
+import { likeOf, ownTable, STYLE_MARKS } from "../file/style-attributes.ts";
 import { ID, many, PLACE, TEXT } from "../file/words.ts";
 import { writeHeads } from "../file/write.ts";
 
 /** The lane's attributes after its id, in the order of its block (specs/decisions, "An attribute is declared once, and its order is its block's"). */
 const LANE_FIELDS = {
   ...ownTable("lane"),
-  like: LIKE,
+  like: likeOf("lane"),
   /** The styles it marks. */
   style: STYLE_MARKS,
 };

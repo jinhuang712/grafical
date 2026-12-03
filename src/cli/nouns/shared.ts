@@ -1,7 +1,13 @@
 // What every noun's file uses: the shape of a noun and its verbs, the flags that many verbs share, and the pieces
 // of a `show` line.
 
-import { OWN_KEYS, type OwnSort } from "../../objects/file/style-attributes.ts";
+import { helpLine } from "../../objects/file/held.ts";
+import {
+  likeOf,
+  OWN_KEYS,
+  type OwnSort,
+  STYLE_MARKS,
+} from "../../objects/file/style-attributes.ts";
 import type { WriteMode } from "../../pipeline/pipeline.ts";
 
 /** A command's options, by name. */
@@ -17,16 +23,11 @@ export type Write = (
 /** An option: its flag with its value, and what it says. */
 export type Flag = [string, string];
 
-export const STYLE: Flag = [
-  "--style <styles>",
-  "mark styles: a,b exactly these, +a adds one, -a takes one away, - clears them",
-];
+/** The `--style` flag of a noun: the styles it marks. */
+export const STYLE: Flag = helpLine("style", STYLE_MARKS.help);
 
 /** The `--like` flag of a noun: follow another one's look. */
-export const like = (noun: string): Flag => [
-  `--like <${noun}>`,
-  `follow another ${noun}'s look; - lets go`,
-];
+export const like = (noun: string): Flag => helpLine("like", likeOf(noun).help);
 
 /** The flags that place a new or moved object among its siblings: first, last, before or after one. */
 export const place = (noun: string, made: string): Flag[] => [

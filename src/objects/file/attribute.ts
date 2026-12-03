@@ -16,6 +16,12 @@ import { type Attr, kebab, quote, ref } from "./write.ts";
 /** The sorts of object a reference may name. */
 export type Target = "node" | "group" | "edge";
 
+/** What a flag says in the help: the name of its words and what it sets. */
+export interface Help {
+  words: string;
+  about: string;
+}
+
 /** An attribute's form in the file where it is not one line under its own name. */
 interface Lines<V> {
   /** The names its lines take. */
@@ -50,20 +56,37 @@ export interface Attribute<
   lines?: Lines<z.output<V>>;
   /** true: the object cannot be without it, and the file and the command that make the object must give it. */
   required?: boolean;
-  /** What its flag says in the help: the name of its words and what it sets. Absent: it has no help line here. */
-  help?: { words: string; about: string };
-  /** The sorts of object it names, for a list of references: each id must name one, and a removed one leaves it. */
+  /** What its flag says in the help. Absent: it has no line of its own, and no noun can list it. */
+  help?: Help;
+  /** The sorts of object it names, for a reference: each id must name one, and a removed one leaves it. */
   to?: readonly Target[];
 }
 
-/** One attribute, which keeps the type of its value and the names of its flags. */
+/** An attribute that keeps whether it has a help line: one with a line holds it for sure. */
+type Helped<A, H> = A & (H extends Help ? { help: H } : unknown);
+
+/** One attribute, which keeps the type of its value, the names of its flags and whether it has a help line. */
 export const attribute = <
   V extends z.ZodType,
   const F extends Record<string, Words> | undefined = undefined,
   const N extends string | undefined = undefined,
+  const H extends Help | undefined = undefined,
 >(
-  a: Attribute<V, F, N>,
-): Attribute<V, F, N> => a;
+  a: Attribute<V, F, N> & { help?: H },
+): Helped<Attribute<V, F, N>, H> => a as unknown as Helped<Attribute<V, F, N>, H>;
+
+/** The name of the words of a flag that names objects of the sorts `to`: the one sort, or any id. */
+const idWords = (to: readonly Target[]) => (to.length === 1 ? (to[0] as Target) : "id");
+
+/** A reference to one object of the sorts `to`, which `-` takes back. */
+export const reference = (r: { to: readonly Target[]; about: string }) =>
+  attribute({
+    value: nodeId,
+    words: words(nodeId, { reset: true }),
+    write: ref,
+    help: { words: idWords(r.to), about: r.about },
+    to: r.to,
+  });
 
 /**
  * A list of references to objects of the sorts `to`, each once, in the order given. A list that may name an edge
@@ -82,7 +105,7 @@ export function references<const R extends boolean = false>(r: {
       words: words(quoted ? z.string() : nodeId, { list: true, reset: r.required !== true }),
       write: (v: string[]) => v.map(quoted ? quote : ref),
       read: list,
-      help: { words: "ids", about: r.about },
+      help: { words: `${idWords(r.to)}s`, about: r.about },
       to: r.to,
     }),
     required: (r.required ?? false) as R,

@@ -4,8 +4,9 @@
 // what was removed. Each goes through the table in its order, so that refusals and words keep the block's order.
 // What one attribute does alone stays beside its sort's table.
 
-import type { OpError } from "../../core/errors.ts";
-import type { Given, Held, Table, Target } from "./attribute.ts";
+import { z } from "zod";
+import type { ErrorCode, OpError } from "../../core/errors.ts";
+import type { Given, Held, Help, Table, Target } from "./attribute.ts";
 import { closest } from "./suggest.ts";
 import { listOf, RESET } from "./words.ts";
 import { kebab } from "./write.ts";
@@ -16,55 +17,88 @@ export type Among = (to: readonly Target[]) => ReadonlySet<string>;
 /** The name an attribute's flag and its operation's field take: the one it names, or its own. */
 const fieldOf = (k: string, a: { name?: string | undefined }) => a.name ?? k;
 
+/** One attribute of a table. */
+type Entry = Table[string];
+
+/** Whether an attribute holds a list, as its value says. */
+const isList = (a: Entry) => a.value instanceof z.ZodArray;
+
 /** A value as its flag's words say it: a list comma-separated, and none as nothing. */
-function said(v: unknown): string {
+function said(a: Entry, v: unknown): string {
   if (v === undefined) return "";
-  return Array.isArray(v) ? v.join(",") : String(v);
+  return isList(a) ? (v as string[]).join(",") : String(v);
 }
 
-/** Whether an attribute's flag takes `-` to take it back. */
-const resets = (a: Table[string]) => (a.words === undefined ? a.reset !== false : a.words.reset);
+/** The ids a reference names: those of its list, or its one id. */
+function named(a: Entry, v: unknown): string[] {
+  if (v === undefined) return [];
+  return isList(a) ? (v as string[]) : [v as string];
+}
 
-/** The refusals of the ids in `ids` that are not among `among`, each with the ids nearest to it. */
+/** The refusal of an id that names nothing, by the first sort a reference may name. */
+const UNKNOWN: Record<Target, ErrorCode> = {
+  node: "unknown-node",
+  group: "unknown-group",
+  edge: "unknown-edge",
+};
+
+/** Whether an attribute's flag takes `-` to take it back. */
+const resets = (a: Entry) => (a.words === undefined ? a.reset !== false : a.words.reset);
+
+/** The refusals of the ids in `ids` that no object of the sorts `to` has, each with the ids nearest to it. */
 function unknownIds(
   ids: readonly string[],
   field: string,
-  among: ReadonlySet<string>,
+  [to, among]: [readonly Target[], Among],
   i: number,
 ): OpError[] {
+  const known = among(to);
   return ids
-    .filter((id) => !among.has(id))
+    .filter((id) => !known.has(id))
     .map((id) => ({
-      code: "unknown-node",
+      code: UNKNOWN[to[0] as Target],
       index: i,
       field,
       found: id,
-      facts: { near: closest(id, [...among]) },
+      facts: { near: closest(id, [...known]) },
     }));
 }
 
 /** The ids, each once, in the order they first come. */
 const unique = (ids: readonly string[]) => [...new Set(ids)];
 
-/** The flags of a table's attributes that have a help line, each with what it says, in the table's order. */
-const help = (t: Table): [string, string][] =>
-  Object.entries(t).flatMap(([k, a]): [string, string][] =>
-    a.help === undefined ? [] : [[`--${kebab(fieldOf(k, a))} <${a.help.words}>`, a.help.about]],
-  );
+/** A flag's line in the help: the flag with the name of its words, and what it sets. */
+export const helpLine = (field: string, h: Help): [string, string] => [
+  `--${kebab(field)} <${h.words}>`,
+  h.about,
+];
+
+/** The help line of each attribute of a table that has one, by its name in the model. */
+type Lines<T extends Table> = {
+  [K in keyof T as T[K] extends { help: Help } ? K : never]: [string, string];
+};
+
+/** The help line of each attribute of a table that has one, by its name in the model. */
+const help = <T extends Table>(t: T): Lines<T> =>
+  Object.fromEntries(
+    Object.entries(t).flatMap(([k, a]) =>
+      a.help === undefined ? [] : [[k, helpLine(fieldOf(k, a), a.help)]],
+    ),
+  ) as Lines<T>;
 
 /** What an object holds of a table's attributes as its line in `show` says it: ` flag=words` for each. */
 function show(t: Table, o: object): string {
   const v = o as Record<string, unknown>;
   return Object.entries(t)
     .filter(([k]) => v[k] !== undefined)
-    .map(([k, a]) => ` ${kebab(fieldOf(k, a))}=${said(v[k])}`)
+    .map(([k, a]) => ` ${kebab(fieldOf(k, a))}=${said(a, v[k])}`)
     .join("");
 }
 
 /** Whether two objects hold the same of a table's attributes, an empty list as none. */
 function same(t: Table, x: object, y: object): boolean {
   const [a, b] = [x as Record<string, unknown>, y as Record<string, unknown>];
-  return Object.keys(t).every((k) => said(a[k]) === said(b[k]));
+  return Object.entries(t).every(([k, e]) => said(e, a[k]) === said(e, b[k]));
 }
 
 /** What an object holds of a table's attributes as the operation's fields that set them, an empty list left out. */
@@ -73,8 +107,8 @@ function flags(t: Table, o: object): Record<string, unknown> {
   return Object.fromEntries(
     Object.entries(t).flatMap(([k, a]) => {
       const x = v[k];
-      if (x === undefined || (Array.isArray(x) && x.length === 0)) return [];
-      return [[fieldOf(k, a), Array.isArray(x) ? x.join(",") : x]];
+      if (x === undefined || (isList(a) && (x as string[]).length === 0)) return [];
+      return [[fieldOf(k, a), isList(a) ? said(a, x) : x]];
     }),
   );
 }
@@ -82,9 +116,7 @@ function flags(t: Table, o: object): Record<string, unknown> {
 /** Every id an object's references name. */
 function ids(t: Table, o: object): string[] {
   const v = o as Record<string, unknown>;
-  return Object.entries(t).flatMap(([k, a]) =>
-    a.to === undefined ? [] : ((v[k] as string[] | undefined) ?? []),
-  );
+  return Object.entries(t).flatMap(([k, a]) => (a.to === undefined ? [] : named(a, v[k])));
 }
 
 /** What an operation gives of a table's attributes: each value it sets, and none for each it takes back with `-`. */
@@ -95,7 +127,8 @@ function given(t: Table, op: object): Record<string, unknown> {
     const v = raw[fieldOf(k, a)];
     if (v === undefined) continue;
     if (v === RESET && resets(a)) out[k] = undefined;
-    else out[k] = a.words?.list === true ? listOf(v as string) : v;
+    else if (a.words?.list === true) out[k] = listOf(v as string);
+    else out[k] = a.number === true ? Number(v) : v;
   }
   return out;
 }
@@ -122,9 +155,7 @@ function unknown(
 ): OpError[] {
   const v = o as Record<string, unknown>;
   return Object.entries(t).flatMap(([k, a]) =>
-    a.to === undefined
-      ? []
-      : unknownIds((v[k] as string[] | undefined) ?? [], field(fieldOf(k, a)), among(a.to), i),
+    a.to === undefined ? [] : unknownIds(named(a, v[k]), field(fieldOf(k, a)), [a.to, among], i),
   );
 }
 
@@ -135,8 +166,8 @@ function made(t: Table, o: object): Record<string, unknown> {
   for (const [k, a] of Object.entries(t)) {
     const x = v[k];
     if (x === undefined) continue;
-    if (!Array.isArray(x)) out[k] = x;
-    else if (x.length > 0 || a.required === true) out[k] = unique(x);
+    if (!isList(a)) out[k] = x;
+    else if ((x as string[]).length > 0 || a.required === true) out[k] = unique(x as string[]);
   }
   return out;
 }
@@ -150,14 +181,14 @@ type Done = { errors: OpError[]; changed: boolean };
  */
 function setList(
   v: Record<string, unknown>,
-  [k, a]: [string, Table[string]],
+  [k, a]: [string, Entry],
   want: unknown,
   among: Among,
   i: number,
 ): Done {
   const [had, to] = [(v[k] ?? []) as string[], (want ?? []) as string[]];
   const come = unique(to.filter((x) => !had.includes(x)));
-  const errors = a.to === undefined ? [] : unknownIds(come, fieldOf(k, a), among(a.to), i);
+  const errors = a.to === undefined ? [] : unknownIds(come, fieldOf(k, a), [a.to, among], i);
   if (errors.length > 0) return { errors, changed: false };
   const through = [...had.filter((x) => to.includes(x)), ...come];
   if (through.join(",") === had.join(",")) return { errors: [], changed: false };
@@ -166,9 +197,18 @@ function setList(
   return { errors: [], changed: true };
 }
 
-/** Sets one value on an object, or takes it back where it is none. */
-function setValue(v: Record<string, unknown>, k: string, want: unknown): Done {
+/** Sets one value on an object, or takes it back where it is none; a reference must name an object. */
+function setValue(
+  v: Record<string, unknown>,
+  [k, a]: [string, Entry],
+  want: unknown,
+  among: Among,
+  i: number,
+): Done {
   if (want === v[k]) return { errors: [], changed: false };
+  const errors =
+    a.to === undefined ? [] : unknownIds(named(a, want), fieldOf(k, a), [a.to, among], i);
+  if (errors.length > 0) return { errors, changed: false };
   if (want === undefined) delete v[k];
   else v[k] = want;
   return { errors: [], changed: true };
@@ -183,8 +223,8 @@ function set(t: Table, o: object, give: object, among: Among, i: number): Done {
   let changed = false;
   for (const [k, a] of Object.entries(t)) {
     if (!(k in g)) continue;
-    const list = Array.isArray(g[k]) || (g[k] === undefined && Array.isArray(v[k]));
-    const done = list ? setList(v, [k, a], g[k], among, i) : setValue(v, k, g[k]);
+    const one = isList(a) ? setList : setValue;
+    const done = one(v, [k, a], g[k], among, i);
     if (done.errors.length > 0) return { errors: done.errors, changed };
     changed ||= done.changed;
   }
@@ -203,14 +243,14 @@ function prune<O extends object>(
   const out = { ...o } as Record<string, unknown>;
   let changed = false;
   for (const [k, a] of Object.entries(t)) {
-    const had = out[k] as string[] | undefined;
-    if (a.to === undefined || had === undefined) continue;
+    if (a.to === undefined) continue;
+    const had = named(a, out[k]);
     const left = had.filter((id) => !gone.has(id));
     if (left.length === had.length) continue;
     changed = true;
     if (left.length === 0 && a.required === true) return { changed };
-    if (left.length > 0) out[k] = left;
-    else delete out[k];
+    if (left.length === 0) delete out[k];
+    else out[k] = isList(a) ? left : left[0];
   }
   return { changed, kept: out as O };
 }
@@ -218,7 +258,7 @@ function prune<O extends object>(
 /** What every attribute of a table does alike, for `table` to give with the table. */
 export function bundle<T extends Table>(t: T) {
   return {
-    /** The flags of the attributes that have a help line, each with what it says. */
+    /** The help line of each attribute that has one, by its name in the model, for the noun to list in its order. */
     help: help(t),
     /** The flags of the attributes that name other objects, for what a change of the object relates to. */
     references: Object.entries(t)
