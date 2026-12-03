@@ -41,6 +41,9 @@ function named(a: Entry, v: unknown): string[] {
 const UNKNOWN: Record<Target, ErrorCode> = {
   node: "unknown-node",
   group: "unknown-group",
+  layer: "unknown-layer",
+  lane: "unknown-lane",
+  column: "unknown-column",
   edge: "unknown-edge",
 };
 

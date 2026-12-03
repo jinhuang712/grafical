@@ -19,7 +19,6 @@ export const node: Noun = {
         ["--label <text>", "the name, short, as a reader would say it; \\n breaks it"],
         ["--sublabel <text>", "a second, smaller line, such as a port; - clears it"],
         ["--type <type>", "a built-in type or one of your own; - its built-in type"],
-        ["--group <group>", "the group it is in; - out of every group"],
         ...NODE_ATTRIBUTES.help,
         ["--layer <layer>", "the layer of a new node"],
         ...place("node", "in its layer, for a new node"),
@@ -131,13 +130,12 @@ function marksText(marks: Marks | undefined): string {
 }
 
 /**
- * A node as one line of `show`: its id, label and type, its sublabel, how its text lines up and its group, then the
- * attributes it holds in the order of its block, and its marks.
+ * A node as one line of `show`: its id, label and type, its sublabel and how its text lines up, then the attributes it
+ * holds in the order of its block, and its marks.
  */
 export function nodeText(n: DiagramNode, marks: Marks | undefined): string {
   let s = `${n.id} ${JSON.stringify(n.text)} ${n.type}`;
   if (n.sublabel !== undefined) s += ` sub=${JSON.stringify(n.sublabel)}`;
   if (n.textAlign !== undefined) s += ` [label ${n.textAlign}]`;
-  if (n.group !== undefined) s += ` group=${n.group}`;
   return s + NODE_ATTRIBUTES.show(n) + marksText(marks);
 }

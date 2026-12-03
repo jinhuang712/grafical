@@ -141,7 +141,7 @@ function setLane(s: State, t: { layers: Layer[]; nodes: DiagramNode[] }, lane: s
   }
 }
 
-/** Layers or nodes lie in a lane, or in none when `lane` is `-`. */
+/** Layers or nodes lie in a lane, which exists, or in none when `lane` is `-`. */
 export function laneOf(
   s: State,
   id: string,
@@ -157,7 +157,6 @@ export function laneOf(
     setLane(s, t, undefined);
     return [];
   }
-  if (!(s.d.lanes ?? []).some((x) => x.id === lane)) return [unknownLane(s.d, lane, i, "lane")];
   const t = laneTargets(s.d, [id], i, "id");
   if (Array.isArray(t)) return t;
   setLane(s, t, lane);

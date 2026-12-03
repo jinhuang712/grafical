@@ -2,7 +2,13 @@
 
 import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
-import { DEFAULT_NODE_KIND, type DiagramNode, type NodeKind } from "../../objects/nodes/node.ts";
+import { among } from "../../objects/members.ts";
+import {
+  DEFAULT_NODE_KIND,
+  type DiagramNode,
+  NODE_ATTRIBUTES,
+  type NodeKind,
+} from "../../objects/nodes/node.ts";
 import {
   dropMember,
   type Found,
@@ -53,8 +59,9 @@ export function checkAlign(
   target: string,
   i: number,
 ): OpError | undefined {
-  const at = findNode(d, target);
-  if (!at) return unknownNode(d, target, i, "align");
+  const unknown = NODE_ATTRIBUTES.unknown({ align: target }, among(d), i)[0];
+  if (unknown !== undefined) return unknown;
+  const at = findNode(d, target) as Found;
   if (at.layer.id === nodeLayer) {
     return {
       code: "align-same-layer",

@@ -2,11 +2,10 @@
 
 import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
-import { closest } from "../../objects/file/suggest.ts";
-import { inGroup } from "../../objects/members.ts";
-import type { DiagramNode } from "../../objects/nodes/node.ts";
+import { among, inGroup } from "../../objects/members.ts";
+import { type DiagramNode, NODE_ATTRIBUTES } from "../../objects/nodes/node.ts";
 import { nodesIn } from "../../objects/places.ts";
-import type { Layer } from "../../objects/regions/layer.ts";
+import { LAYER_ATTRIBUTES, type Layer } from "../../objects/regions/layer.ts";
 import { laneRun } from "../../objects/runs.ts";
 
 /** Lane rules: members name an existing lane, one way per diagram, layer lanes touch, groups stay in one lane. */
@@ -31,16 +30,13 @@ export function checkLanes(d: Diagram, index: number): OpError[] {
 
 /** The refusal of each layer and each node, in turn, that names a lane that is not there. */
 function unknownLanes(d: Diagram, index: number): OpError[] {
-  const ids = (d.lanes ?? []).map((x) => x.id);
-  const named = d.layers.flatMap((l) => [
-    { lane: l.lane, field: `layer ${l.id}.lane` },
-    ...nodesIn(d, l).map((n) => ({ lane: n.lane, field: `node ${n.id}.lane` })),
+  const names = among(d);
+  return d.layers.flatMap((l) => [
+    ...LAYER_ATTRIBUTES.unknown({ lane: l.lane }, names, index, (f) => `layer ${l.id}.${f}`),
+    ...nodesIn(d, l).flatMap((n) =>
+      NODE_ATTRIBUTES.unknown({ lane: n.lane }, names, index, (f) => `node ${n.id}.${f}`),
+    ),
   ]);
-  return named.flatMap(({ lane, field }) =>
-    lane === undefined || ids.includes(lane)
-      ? []
-      : [{ code: "unknown-lane", index, field, found: lane, facts: { near: closest(lane, ids) } }],
-  );
 }
 
 function layerGaps(d: Diagram, index: number): OpError[] {

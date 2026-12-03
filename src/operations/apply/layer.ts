@@ -2,6 +2,7 @@ import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import { RESET } from "../../objects/file/words.ts";
 import { setLabel, takeLabel } from "../../objects/labels.ts";
+import { among } from "../../objects/members.ts";
 import type { DiagramNode } from "../../objects/nodes/node.ts";
 import {
   emptyLayer,
@@ -81,6 +82,7 @@ function layerLooks(
     touch(s, id);
   }
   return firstRefusal([
+    () => LAYER_ATTRIBUTES.unknown({ lane: optional(op.lane) }, among(s.d), i),
     () => (op.lane === undefined ? [] : laneOf(s, id, op.lane, at.lane, i)),
     () => (op.style === undefined ? [] : styleOf(s, layer, id, op.style, i)),
     () => {

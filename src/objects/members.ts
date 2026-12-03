@@ -86,13 +86,24 @@ export function sideNodes(d: Diagram, ids: readonly string[]): string[] {
   return [...new Set(ids.flatMap((id) => endNodes(d, id)))];
 }
 
-/** The ids of the diagram's objects of the sorts `to`, as a reference may name them: nodes, then groups, then edges. */
+/** The ids of each sort of object a reference may name, in the order a reference's ids are suggested from. */
+const NAMES: Record<Target, (d: Diagram) => string[]> = {
+  node: (d) => everyNode(d).map((n) => n.id),
+  group: (d) => (d.groups ?? []).map((g) => g.id),
+  layer: (d) => d.layers.map((l) => l.id),
+  lane: (d) => (d.lanes ?? []).map((x) => x.id),
+  column: (d) => (d.columns ?? []).map((c) => c.id),
+  edge: (d) => d.edges.map((e) => e.id),
+};
+
+/**
+ * The ids of the diagram's objects of the sorts `to`, as a reference may name them: nodes, groups, layers, lanes,
+ * columns, then edges.
+ */
 export function namesOf(d: Diagram, to: readonly Target[]): Set<string> {
-  return new Set([
-    ...(to.includes("node") ? everyNode(d).map((n) => n.id) : []),
-    ...(to.includes("group") ? (d.groups ?? []).map((g) => g.id) : []),
-    ...(to.includes("edge") ? d.edges.map((e) => e.id) : []),
-  ]);
+  return new Set(
+    (Object.keys(NAMES) as Target[]).flatMap((t) => (to.includes(t) ? NAMES[t](d) : [])),
+  );
 }
 
 /** What a reference may name in the diagram `d`. */

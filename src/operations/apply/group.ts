@@ -114,19 +114,17 @@ function addGroup(s: State, n: NewGroup, i: number): OpError[] {
 }
 
 /**
- * Nodes, and groups that move inside this one with everything in them, join a group. `field` names the operation's
- * field that gave the group; the members always come from `id`.
+ * Nodes, and groups that move inside this one with everything in them, join the group `group`, which exists. The
+ * members always come from `id`.
  */
 export function joinGroup(
   s: State,
   group: string,
   members: readonly string[],
   i: number,
-  field: string,
 ): OpError[] {
   const d = s.d;
-  const g = d.groups?.find((x) => x.id === group);
-  if (!g) return [unknownGroup(d, group, i, field)];
+  const g = d.groups?.find((x) => x.id === group) as Group;
   const errors = missingNodes(
     d,
     members.filter((id) => !isGroup(d, id)),
@@ -242,7 +240,9 @@ function groupFacts(s: State, op: OpOf<"group.set">, g: Group, i: number): OpErr
     if (g.in !== undefined) leaveGroup(s, [g.id]);
     return [];
   }
-  return parent === g.in ? [] : joinGroup(s, parent, [g.id], i, "in");
+  if (parent === g.in) return [];
+  const unknown = GROUP_ATTRIBUTES.unknown({ in: parent }, among(s.d), i);
+  return unknown.length > 0 ? unknown : joinGroup(s, parent, [g.id], i);
 }
 
 /** The type, style, own attributes and look to follow that `group --set` gives a group. */

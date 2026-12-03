@@ -3,8 +3,8 @@
 
 import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
-import { closest } from "../../objects/file/suggest.ts";
 import { among } from "../../objects/members.ts";
+import { NODE_ATTRIBUTES } from "../../objects/nodes/node.ts";
 import { everyNode } from "../../objects/places.ts";
 import {
   GROUP_ATTRIBUTES,
@@ -19,24 +19,13 @@ import {
  */
 export function checkGroups(d: Diagram, index: number): OpError[] {
   const groups = d.groups ?? [];
-  const ids = groups.map((g) => g.id);
-  return [...memberErrors(d, ids, index), ...groups.flatMap((g) => nestingErrors(d, g, index))];
+  return [...memberErrors(d, index), ...groups.flatMap((g) => nestingErrors(d, g, index))];
 }
 
 /** The unknown-group errors of the nodes whose group does not exist. */
-function memberErrors(d: Diagram, ids: string[], index: number): OpError[] {
+function memberErrors(d: Diagram, index: number): OpError[] {
   return everyNode(d).flatMap((n) =>
-    n.group === undefined || ids.includes(n.group)
-      ? []
-      : [
-          {
-            code: "unknown-group",
-            index,
-            field: `node ${n.id}.group`,
-            found: n.group,
-            facts: { near: closest(n.group, ids) },
-          },
-        ],
+    NODE_ATTRIBUTES.unknown({ group: n.group }, among(d), index, (f) => `node ${n.id}.${f}`),
   );
 }
 

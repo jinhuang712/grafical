@@ -82,7 +82,7 @@ function setColumn(s: State, nodes: DiagramNode[], column: string | undefined) {
   }
 }
 
-/** A node follows a column, or none when `column` is `-`. */
+/** A node follows a column, which exists, or none when `column` is `-`. */
 export function columnOf(
   s: State,
   id: string,
@@ -97,9 +97,6 @@ export function columnOf(
     if (isErrors(nodes)) return nodes;
     setColumn(s, nodes, undefined);
     return [];
-  }
-  if (!(s.d.columns ?? []).some((c) => c.id === column)) {
-    return [unknownColumn(s.d, column, i, "column")];
   }
   const nodes = columnMembers(s.d, [id], i, "id");
   if (isErrors(nodes)) return nodes;

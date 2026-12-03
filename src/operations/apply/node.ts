@@ -2,6 +2,7 @@ import type { OpError } from "../../core/errors.ts";
 import { builtInType } from "../../objects/classes/type.ts";
 import type { SizeMultiple } from "../../objects/file/style-attributes.ts";
 import { RESET } from "../../objects/file/words.ts";
+import { among } from "../../objects/members.ts";
 import { type DiagramNode, NODE_ATTRIBUTES } from "../../objects/nodes/node.ts";
 import { everyNode, type Found, findNode, takeNode } from "../../objects/places.ts";
 import type { SizeStep } from "../../shapes/sizes.ts";
@@ -100,12 +101,17 @@ function changeNode(s: State, op: OpOf<"node.set">, at: Found, k: number, i: num
   return nodeFacts(s, at, op, i);
 }
 
-/** The group, lane and column `node --set` puts a node in. */
+/** The group, lane and column `node --set` puts a node in, each of which must exist. */
 function nodeTies(s: State, op: OpOf<"node.set">, at: Named, i: number): OpError[] {
   const { id, prev } = at;
+  const unknown = (given: Parameters<typeof NODE_ATTRIBUTES.unknown>[0]) =>
+    NODE_ATTRIBUTES.unknown(given, among(s.d), i);
   return firstRefusal([
+    () => unknown({ group: optional(op.group) }),
     () => nodeGroup(s, op, at, i),
+    () => unknown({ lane: optional(op.lane) }),
     () => (op.lane === undefined ? [] : laneOf(s, id, op.lane, prev?.lane, i)),
+    () => unknown({ column: optional(op.column) }),
     () => (op.column === undefined ? [] : columnOf(s, id, op.column, prev?.column, i)),
   ]);
 }
@@ -114,7 +120,7 @@ function nodeTies(s: State, op: OpOf<"node.set">, at: Named, i: number): OpError
 function nodeGroup(s: State, op: OpOf<"node.set">, at: Named, i: number): OpError[] {
   if (op.group === undefined) return [];
   const group = orNone(op.group);
-  if (group !== undefined) return joinGroup(s, group, [at.id], i, "group");
+  if (group !== undefined) return joinGroup(s, group, [at.id], i);
   if (at.prev?.group !== undefined) leaveGroup(s, [at.id]);
   return [];
 }

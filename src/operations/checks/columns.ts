@@ -2,7 +2,8 @@
 
 import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
-import { closest } from "../../objects/file/suggest.ts";
+import { among } from "../../objects/members.ts";
+import { NODE_ATTRIBUTES } from "../../objects/nodes/node.ts";
 import { nodesIn } from "../../objects/places.ts";
 import { laneRun } from "../../objects/runs.ts";
 
@@ -10,18 +11,14 @@ import { laneRun } from "../../objects/runs.ts";
 export function checkColumns(d: Diagram, index: number): OpError[] {
   const errors: OpError[] = [];
   const ids = (d.columns ?? []).map((c) => c.id);
-  d.layers.forEach((l) => {
-    nodesIn(d, l).forEach((n) => {
-      if (n.column === undefined || ids.includes(n.column)) return;
-      errors.push({
-        code: "unknown-column",
-        index,
-        field: `node ${n.id}.column`,
-        found: n.column,
-        facts: { near: closest(n.column, ids) },
-      });
-    });
-  });
+  const names = among(d);
+  for (const l of d.layers) {
+    for (const n of nodesIn(d, l)) {
+      errors.push(
+        ...NODE_ATTRIBUTES.unknown({ column: n.column }, names, index, (f) => `node ${n.id}.${f}`),
+      );
+    }
+  }
   if (ids.length > 0 && laneRun(d) === "columns") {
     errors.push({
       code: "column-lanes",

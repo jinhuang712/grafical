@@ -3,7 +3,7 @@
 // and its rules over the whole diagram in operations/checks/aligns.ts and sizes.ts.
 
 import { z } from "zod";
-import { attribute, type Held, table } from "../file/attribute.ts";
+import { type Held, reference, table } from "../file/attribute.ts";
 import type { LabelAlign } from "../file/fields.ts";
 import { LABEL_ALIGNS, nodeId, text } from "../file/fields.ts";
 import { type Block, type Read, take } from "../file/read.ts";
@@ -31,36 +31,27 @@ export interface DiagramNode extends Held<typeof NODE_FIELDS> {
   layer: string;
   /** A second, smaller edge, such as a port or a topic name. */
   sublabel?: string;
-  /** The id of the group (system) this node belongs to (specs/decisions, "Layers unseen, groups as systems"). */
-  group?: string;
 }
 
 /** The type a node takes when it states none. */
 export const DEFAULT_NODE_KIND: NodeKind = "service";
 
 /**
- * The node's attributes after its group, in the order of its block (specs/decisions, "An attribute is declared once,
+ * The node's attributes after its layer, in the order of its block (specs/decisions, "An attribute is declared once,
  * and its order is its block's").
  */
 const NODE_FIELDS = {
+  /** The group (system) this node belongs to (specs/decisions, "Layers unseen, groups as systems"). */
+  group: reference({ to: ["group"], about: "the group it is in; - out of every group" }),
   /** The lane this node lies in, when lanes run as columns (specs/decisions, "Lanes run one way"). */
-  lane: attribute({
-    value: nodeId,
-    write: ref,
-    help: { words: "lane", about: "the lane it lies in, when lanes run as columns; - none" },
+  lane: reference({
+    to: ["lane"],
+    about: "the lane it lies in, when lanes run as columns; - none",
   }),
   /** The column this node follows (specs/decisions, "Columns beside layers"). */
-  column: attribute({
-    value: nodeId,
-    write: ref,
-    help: { words: "column", about: "the column it follows; - none" },
-  }),
+  column: reference({ to: ["column"], about: "the column it follows; - none" }),
   /** The id of a node in another layer that this node sits directly above or below. */
-  align: attribute({
-    value: nodeId,
-    write: ref,
-    help: { words: "node", about: "sit directly above or below this node; - lets go" },
-  }),
+  align: reference({ to: ["node"], about: "sit directly above or below this node; - lets go" }),
   // Its size, and its width and height as multiples of those it would otherwise have, over its styles. Absent: the
   // engine sizes the node to its text, unless the diagram's sizing is fixed (specs/decisions, "Nodes sized to their text").
   size: { ...SIZE_TABLE.size, help: { words: "size", about: "s, m or l; - sized to its text" } },
@@ -88,7 +79,6 @@ export const nodeSchema = z.strictObject({
   layer: z.string(),
   sublabel: text.optional(),
   textAlign: z.enum(LABEL_ALIGNS).optional(),
-  group: nodeId.optional(),
   ...NODE_ATTRIBUTES.schema,
 });
 
@@ -97,7 +87,6 @@ export function buildNode(n: z.output<typeof nodeSchema>): DiagramNode {
   const node: DiagramNode = { id: n.id, text: n.text, type: n.type, layer: n.layer };
   if (n.sublabel !== undefined) node.sublabel = n.sublabel;
   if (n.textAlign !== undefined) node.textAlign = n.textAlign;
-  if (n.group !== undefined) node.group = n.group;
   NODE_ATTRIBUTES.copy(n, node);
   return node;
 }
@@ -109,7 +98,6 @@ export const NODE_ATTRS = [
   "sublabel",
   "text-align",
   "layer",
-  "group",
   ...NODE_ATTRIBUTES.names,
 ];
 
@@ -122,7 +110,6 @@ export function writeNodes(nodes: readonly DiagramNode[]): string[] {
       ["sublabel", opt(n.sublabel, quote)],
       ["text-align", n.textAlign],
       ["layer", ref(n.layer)],
-      ["group", opt(n.group)],
       ...NODE_ATTRIBUTES.write(n),
     ]),
   );
@@ -139,7 +126,6 @@ export function readNode(b: Block): Record<string, unknown> {
       sublabel: "sublabel",
       "text-align": "textAlign",
       layer: "layer",
-      group: "group",
     },
     o,
   );
@@ -161,7 +147,6 @@ export const NODE_OPS = {
     label: TEXT,
     sublabel: resettable(text),
     type: resettable(nodeId),
-    group: resettable(nodeId),
     ...NODE_ATTRIBUTES.words,
     layer: ID,
     ...PLACE,

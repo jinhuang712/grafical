@@ -14,7 +14,7 @@ import { type Words, words } from "./words.ts";
 import { type Attr, kebab, quote, ref } from "./write.ts";
 
 /** The sorts of object a reference may name. */
-export type Target = "node" | "group" | "edge";
+export type Target = "node" | "group" | "layer" | "lane" | "column" | "edge";
 
 /**
  * A step of the diff that every sort shares, at which a change of an attribute is said: `looks` with the styles of
@@ -155,7 +155,9 @@ type Own<T extends Table> = { [K in keyof T]: T[K] extends { own: true } ? K : n
   string;
 
 /** Any of a table's attributes, as an operation gives them or an object is made of. */
-export type Given<T extends Table> = { -readonly [K in keyof T]?: z.output<T[K]["value"]> };
+export type Given<T extends Table> = {
+  -readonly [K in keyof T]?: z.output<T[K]["value"]> | undefined;
+};
 
 /** The flags of a table: one under each attribute's name, or the flags an attribute names itself. */
 type Flags<T extends Table> = {
