@@ -8,7 +8,7 @@
 import type { Diagram } from "./diagram.ts";
 import type { Edge } from "./edges/edge.ts";
 import type { Target } from "./file/attribute.ts";
-import type { Among } from "./file/held.ts";
+import type { Among } from "./file/set.ts";
 import type { DiagramNode } from "./nodes/node.ts";
 import { everyNode, nodesIn } from "./places.ts";
 import { groupChain } from "./regions/group.ts";

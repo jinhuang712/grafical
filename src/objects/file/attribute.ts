@@ -4,7 +4,7 @@
 // file, its block as written, its reading and its flags all come from the table, which `table` gives a sort's file in
 // one bundle, with what every attribute does alike: its flag's help, its words in `show`, its comparison and its
 // flags in a diff, its setting and taking back, the check of what it names and the pruning of what was removed
-// (held.ts).
+// (held.ts, set.ts).
 
 import { z } from "zod";
 import { nodeId } from "./fields.ts";

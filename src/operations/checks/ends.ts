@@ -16,7 +16,7 @@ import type { Facts, OpError } from "../../core/errors.ts";
 import { barLayers, isBar } from "../../objects/bars.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import { EDGE_ENDS, type Edge } from "../../objects/edges/edge.ts";
-import type { Among } from "../../objects/file/held.ts";
+import type { Among } from "../../objects/file/set.ts";
 import { meeting } from "../../objects/meeting.ts";
 import { among, type EndKind, endKind, endLayers, endNodes } from "../../objects/members.ts";
 import { nodesIn } from "../../objects/places.ts";

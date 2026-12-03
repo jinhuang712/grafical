@@ -1,26 +1,24 @@
 import type { OpError } from "../../core/errors.ts";
 import { builtInType } from "../../objects/classes/type.ts";
-import type { SizeMultiple } from "../../objects/file/style-attributes.ts";
 import { RESET } from "../../objects/file/words.ts";
 import { among } from "../../objects/members.ts";
 import { type DiagramNode, NODE_ATTRIBUTES } from "../../objects/nodes/node.ts";
 import { everyNode, type Found, findNode, takeNode } from "../../objects/places.ts";
-import type { SizeStep } from "../../shapes/sizes.ts";
 import { shapeOf } from "../../theme/paint.ts";
 import type { OpOf } from "../ops.ts";
 import { columnOf } from "./column.ts";
 import { paintOf, unknownNode } from "./find.ts";
 import { joinGroup, leaveGroup } from "./group.ts";
 import { laneOf } from "./lane.ts";
-import { follow } from "./like.ts";
+import { likeCycle } from "./like.ts";
 import { dropAligns } from "./merge.ts";
 import {
   addNode,
-  checkAlign,
   moveNode,
   type NewNode,
   type NodePlace,
   nodeKindOf,
+  sameLayer,
 } from "./node-place.ts";
 import { placed, placeOf } from "./place.ts";
 import {
@@ -32,9 +30,10 @@ import {
   orNone,
   type Run,
   type State,
+  settled,
   touch,
 } from "./shared.ts";
-import { ownOf, styleOf } from "./style.ts";
+import { styleOf } from "./style.ts";
 import { setType } from "./type.ts";
 
 /** A node `node --set` names: its id, and the node as it was before the operation, when it existed. */
@@ -49,6 +48,7 @@ export const nodeSet: Run<"node.set"> = (s, op, i) => {
     const at = findNode(s.d, id);
     const errors = firstRefusal([
       () => (at === undefined ? createNode(s, op, { id, k }, i) : changeNode(s, op, at, k, i)),
+      () => nodeAlign(s, op, id, i),
       () => nodeTies(s, op, { id, prev: at?.node }, i),
       () => nodeLooks(s, op, id, i),
     ]);
@@ -81,7 +81,6 @@ function createNode(
     label: op.label,
     type,
     sublabel: optional(op.sublabel),
-    size: optional(op.size) as SizeStep | undefined,
     align: optional(op.align),
     ...placeGiven(op, at.k, op.layer),
   };
@@ -125,47 +124,35 @@ function nodeGroup(s: State, op: OpOf<"node.set">, at: Named, i: number): OpErro
   return [];
 }
 
-/** The style, own attributes, multiples of size and look to follow that `node --set` gives a node. */
+/** The style, size, own attributes and look to follow that `node --set` gives a node. */
 function nodeLooks(s: State, op: OpOf<"node.set">, id: string, i: number): OpError[] {
   const d = s.d;
   const node = findNode(d, id)?.node as DiagramNode;
   return firstRefusal([
     () => (op.style === undefined ? [] : styleOf(s, node, id, op.style, i)),
-    () => {
-      ownOf(s, NODE_ATTRIBUTES.own, node, id, op);
-      return multiplesOf(s, node, op, i);
-    },
-    () =>
-      op.like === undefined
-        ? []
-        : follow(
-            s,
-            id,
-            op.like,
-            { all: everyNode(d), unknown: (x) => unknownNode(d, x, i, "like") },
-            i,
-          ),
+    () => multiplesOf(s, node, op, i),
+    () => settled(s, id, NODE_ATTRIBUTES.put(node, op, ["like"], among(d), i)),
+    () => likeCycle(everyNode(d), node, i),
   ]);
 }
 
 /**
- * A node's multiples of its width and height (specs/decisions, "A node's width and height take a multiple of its
- * size"). A dot or a choice has one size, so it takes none, and a type that makes a node with one a dot is refused.
+ * A node's size and own attributes, with the multiples of its width and height (specs/decisions, "A node's width and
+ * height take a multiple of its size"). A dot or a choice has one size, so it takes none, and a type that makes a
+ * node with one a dot is refused.
  */
 function multiplesOf(s: State, n: DiagramNode, op: OpOf<"node.set">, i: number): OpError[] {
   const fixed = (field: string, found: string): OpError[] => [
     { code: "fixed-size", index: i, field, found, facts: { type: n.type, node: n.id } },
   ];
-  const dot = () => shapeOf(paintOf(s), s.d.types, n.type).dot;
+  const dot = shapeOf(paintOf(s), s.d.types, n.type).dot;
   for (const k of ["width", "height"] as const) {
     const v = op[k];
-    if (v === undefined) continue;
-    if (v === RESET) delete n[k];
-    else if (dot()) return fixed(k, v);
-    else n[k] = Number(v) as SizeMultiple;
-    touch(s, n.id);
+    if (v !== undefined && v !== RESET && dot) return fixed(k, v);
   }
-  if (op.type !== undefined && dot()) {
+  const keys = ["size", "width", "height", ...NODE_ATTRIBUTES.own] as const;
+  settled(s, n.id, NODE_ATTRIBUTES.put(n, op, keys, among(s.d), i));
+  if (op.type !== undefined && dot) {
     if (n.width !== undefined || n.height !== undefined) return fixed("type", op.type);
   }
   return [];
@@ -183,13 +170,7 @@ function nodeFacts(s: State, at: Found, op: OpOf<"node.set">, i: number): OpErro
     else n.sublabel = op.sublabel;
     touch(s, n.id);
   }
-  return firstRefusal([
-    () => (op.type === undefined ? [] : nodeType(s, n, op.type, i)),
-    () => {
-      nodeSize(s, n, op.size);
-      return op.align === undefined ? [] : nodeAlign(s, at, op.align, i);
-    },
-  ]);
+  return op.type === undefined ? [] : nodeType(s, n, op.type, i);
 }
 
 /** Sets a node's type: a built-in one or one of the diagram's own, and `-` for the built-in type it starts from. */
@@ -203,26 +184,17 @@ function nodeType(s: State, n: DiagramNode, raw: string, i: number): OpError[] {
   return [];
 }
 
-/** Sets a node's size step, or takes it off with `-`. */
-function nodeSize(s: State, n: DiagramNode, size: string | undefined) {
-  if (size === undefined) return;
-  if (size === RESET) delete n.size;
-  else n.size = size as SizeStep;
-  touch(s, n.id);
-}
-
-/** Aligns a node of a layer to a node of another layer, or takes its alignment off with `-`. */
-function nodeAlign(s: State, at: Found, raw: string, i: number): OpError[] {
-  const n = at.node;
-  const to = orNone(raw);
-  if (to === undefined) delete n.align;
-  else {
-    const e = checkAlign(s.d, at.layer.id, to, i);
-    if (e) return [e];
-    n.align = to;
-  }
-  touch(s, n.id);
-  return [];
+/** Aligns a node to a node of another layer, or takes its alignment off with `-`. */
+function nodeAlign(s: State, op: OpOf<"node.set">, id: string, i: number): OpError[] {
+  const at = findNode(s.d, id) as Found;
+  return firstRefusal([
+    () => settled(s, id, NODE_ATTRIBUTES.put(at.node, op, ["align"], among(s.d), i)),
+    () => {
+      const to = optional(op.align);
+      const e = to === undefined ? undefined : sameLayer(s.d, at.layer.id, to, i);
+      return e === undefined ? [] : [e];
+    },
+  ]);
 }
 
 /** Moves each node `node --move` names to the place it gives. */

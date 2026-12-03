@@ -21,6 +21,12 @@ export function touch(s: State, ...ids: string[]) {
   for (const id of ids) if (!s.changed.includes(id)) s.changed.push(id);
 }
 
+/** What setting attributes through a table did: its refusals, and records the object `id` as changed where it changed. */
+export function settled(s: State, id: string, done: { errors: OpError[]; changed: boolean }) {
+  if (done.changed) touch(s, id);
+  return done.errors;
+}
+
 /** Words that may reset an attribute: none for `-`. */
 export const orNone = (v: string): string | undefined => (v === RESET ? undefined : v);
 

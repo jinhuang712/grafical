@@ -19,7 +19,6 @@ import {
   takeNode,
 } from "../../objects/places.ts";
 import type { Layer } from "../../objects/regions/layer.ts";
-import type { SizeStep } from "../../shapes/sizes.ts";
 import { isNodeType, type Paint } from "../../theme/paint.ts";
 import { paintOf, unknownLayer, unknownNode } from "./find.ts";
 import {
@@ -43,7 +42,6 @@ export interface NewNode extends NodePlace {
   label: string;
   type?: string | undefined;
   sublabel?: string | undefined;
-  size?: SizeStep | undefined;
   align?: string | undefined;
 }
 
@@ -53,14 +51,19 @@ export function nodeKindOf(P: Paint, type: string | undefined): NodeKind | undef
 }
 
 /** The refusal of aligning a node of the layer `nodeLayer` to `target`: a node the diagram lacks, or one of the same layer. */
-export function checkAlign(
+function checkAlign(d: Diagram, nodeLayer: string, target: string, i: number): OpError | undefined {
+  return (
+    NODE_ATTRIBUTES.unknown({ align: target }, among(d), i)[0] ?? sameLayer(d, nodeLayer, target, i)
+  );
+}
+
+/** The refusal of aligning a node of the layer `nodeLayer` to the node `target`, which lies in the same layer. */
+export function sameLayer(
   d: Diagram,
   nodeLayer: string,
   target: string,
   i: number,
 ): OpError | undefined {
-  const unknown = NODE_ATTRIBUTES.unknown({ align: target }, among(d), i)[0];
-  if (unknown !== undefined) return unknown;
   const at = findNode(d, target) as Found;
   if (at.layer.id === nodeLayer) {
     return {
@@ -82,7 +85,6 @@ function newNode(s: State, n: NewNode, layer: Layer): DiagramNode {
     type: nodeKindOf(paintOf(s), n.type) ?? DEFAULT_NODE_KIND,
     layer: layer.id,
   };
-  if (n.size !== undefined) node.size = n.size;
   if (n.sublabel !== undefined) node.sublabel = n.sublabel;
   return node;
 }
@@ -109,9 +111,7 @@ function addToLayer(s: State, n: NewNode, layer: Layer, errors: OpError[], i: nu
   const slot = resolveSlot(d, { list, layer: layer.id, pos: n, self: n.id, noun: "node" }, i);
   if ("error" in slot) errors.push(slot.error);
   if (errors.length > 0) return errors;
-  const node = newNode(s, n, layer);
-  if (n.align !== undefined) node.align = n.align;
-  if ("at" in slot) putNode(d, node, layer, slot.at);
+  if ("at" in slot) putNode(d, newNode(s, n, layer), layer, slot.at);
   touch(s, n.id);
   return [];
 }
