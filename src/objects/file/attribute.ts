@@ -2,12 +2,19 @@
 // names each attribute of a sort of object in the order of its block: what the model and the file hold, the words its
 // flag takes and how the file writes it. The object's type, its schema, its copy from a parsed file, its names in the
 // file, its block as written, its reading and its flags all come from the table, which `table` gives a sort's file in
-// one bundle.
+// one bundle, with what every attribute does alike: its flag's help, its words in `show`, its comparison and its
+// flags in a diff, its setting and taking back, the check of what it names and the pruning of what was removed
+// (held.ts).
 
-import type { z } from "zod";
-import { type Block, take } from "./read.ts";
+import { z } from "zod";
+import { nodeId } from "./fields.ts";
+import * as held from "./held.ts";
+import { type Block, list, take } from "./read.ts";
 import { type Words, words } from "./words.ts";
-import { type Attr, kebab } from "./write.ts";
+import { type Attr, kebab, quote, ref } from "./write.ts";
+
+/** The sorts of object a reference may name. */
+export type Target = "node" | "group" | "edge";
 
 /** An attribute's form in the file where it is not one line under its own name. */
 interface Lines<V> {
@@ -41,6 +48,12 @@ export interface Attribute<
   read?: (raw: string | string[]) => unknown;
   /** Its lines in the file, where they are not one line under its own name. */
   lines?: Lines<z.output<V>>;
+  /** true: the object cannot be without it, and the file and the command that make the object must give it. */
+  required?: boolean;
+  /** What its flag says in the help: the name of its words and what it sets. Absent: it has no help line here. */
+  help?: { words: string; about: string };
+  /** The sorts of object it names, for a list of references: each id must name one, and a removed one leaves it. */
+  to?: readonly Target[];
 }
 
 /** One attribute, which keeps the type of its value and the names of its flags. */
@@ -53,10 +66,34 @@ export const attribute = <
 ): Attribute<V, F, N> => a;
 
 /**
+ * A list of references to objects of the sorts `to`, each once, in the order given. A list that may name an edge
+ * holds its ids quoted, since an edge's id is no node's; any other writes each as a reference. One the object cannot
+ * be without takes no `-`.
+ */
+export function references<const R extends boolean = false>(r: {
+  to: readonly Target[];
+  required?: R;
+  about: string;
+}) {
+  const quoted = r.to.includes("edge");
+  return {
+    ...attribute({
+      value: z.array(quoted ? z.string().min(1) : nodeId).min(1),
+      words: words(quoted ? z.string() : nodeId, { list: true, reset: r.required !== true }),
+      write: (v: string[]) => v.map(quoted ? quote : ref),
+      read: list,
+      help: { words: "ids", about: r.about },
+      to: r.to,
+    }),
+    required: (r.required ?? false) as R,
+  };
+}
+
+/**
  * Attributes of a sort of object by their names in the model. Their writers are methods, so that an attribute whose
  * writer takes a narrower value still sits in a table of any value.
  */
-type Table = Record<
+export type Table = Record<
   string,
   Attribute<z.ZodType, Record<string, Words> | undefined, string | undefined>
 >;
@@ -68,8 +105,18 @@ type Named<A, K> = A extends { name?: infer N }
     : NonNullable<N>
   : K;
 
-/** What an object holds of a table's attributes. */
-export type Held<T extends Table> = { -readonly [K in keyof T]?: z.output<T[K]["value"]> };
+/** The attributes of a table the object cannot be without. */
+type Required<T extends Table> = {
+  [K in keyof T]: T[K] extends { required: true } ? K : never;
+}[keyof T];
+
+/** What an object holds of a table's attributes: those it cannot be without, and any of the others. */
+export type Held<T extends Table> = {
+  -readonly [K in Exclude<keyof T, Required<T>>]?: z.output<T[K]["value"]>;
+} & { -readonly [K in Required<T>]: z.output<T[K]["value"]> };
+
+/** Any of a table's attributes, as an operation gives them or an object is made of. */
+export type Given<T extends Table> = { -readonly [K in keyof T]?: z.output<T[K]["value"]> };
 
 /** The flags of a table: one under each attribute's name, or the flags an attribute names itself. */
 type Flags<T extends Table> = {
@@ -95,15 +142,20 @@ type All<U> = [U] extends [never]
     ? I
     : never;
 
-/** The schema of each attribute, which a file may leave out. */
-function attributeFields<T extends Table>(t: T): { [K in keyof T]: z.ZodOptional<T[K]["value"]> } {
-  return Object.fromEntries(Object.entries(t).map(([k, a]) => [k, a.value.optional()])) as {
-    [K in keyof T]: z.ZodOptional<T[K]["value"]>;
-  };
+/** The schema of each attribute, which a file may leave out unless the object cannot be without it. */
+type Schema<T extends Table> = {
+  [K in keyof T]: T[K] extends { required: true } ? T[K]["value"] : z.ZodOptional<T[K]["value"]>;
+};
+
+/** The schema of each attribute, which a file may leave out unless the object cannot be without it. */
+function attributeFields<T extends Table>(t: T): Schema<T> {
+  return Object.fromEntries(
+    Object.entries(t).map(([k, a]) => [k, a.required === true ? a.value : a.value.optional()]),
+  ) as Schema<T>;
 }
 
 /** Copies what a parsed object holds of a table's attributes, in the table's order. */
-function copyAttributes<T extends Table>(t: T, from: object, to: Held<T>): void {
+function copyAttributes<T extends Table>(t: T, from: object, to: Given<T>): void {
   const src = from as Record<string, unknown>;
   const dst = to as Record<string, unknown>;
   for (const k of Object.keys(t)) if (src[k] !== undefined) dst[k] = src[k];
@@ -114,7 +166,7 @@ const attributeNames = (t: Table): string[] =>
   Object.entries(t).flatMap(([k, a]) => a.lines?.names ?? [kebab(a.name ?? k)]);
 
 /** A table's attributes as the file writes them, in the table's order. */
-function writeAttributes<T extends Table>(t: T, o: Held<T>): Attr[] {
+function writeAttributes<T extends Table>(t: T, o: Given<T>): Attr[] {
   const held = o as Record<string, unknown>;
   return Object.entries(t).flatMap(([k, a]): Attr[] => {
     const v = held[k];
@@ -170,10 +222,17 @@ export function table<T extends Table>(fields: T) {
     /** The flags of the attributes, in the table's order. */
     words: attributeWords(fields),
     /** Copies what a parsed object holds of the attributes, in the table's order. */
-    copy: (from: object, to: Held<T>): void => copyAttributes(fields, from, to),
+    copy: (from: object, to: Given<T>): void => copyAttributes(fields, from, to),
+    /** What a parsed object holds of the attributes, in the table's order. */
+    of: (from: object): Held<T> => {
+      const to: Given<T> = {};
+      copyAttributes(fields, from, to);
+      return to as Held<T>;
+    },
     /** What a block holds of the attributes, as the model names them. */
     take: (b: Block, o: Record<string, unknown>): void => takeAttributes(b, fields, o),
     /** The attributes of an object as the file writes them, in the table's order. */
-    write: (o: Held<T>): Attr[] => writeAttributes(fields, o),
+    write: (o: Given<T>): Attr[] => writeAttributes(fields, o),
+    ...held.bundle(fields),
   };
 }
