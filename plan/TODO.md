@@ -65,28 +65,19 @@
 - found: checking `show <id>` in the file's words, 2026-11-26.
 - related: [069. One name for each thing, and a name says what it is](../specs/decisions/069-one-name-for-each-thing-and-a-name-says-what-it-is.md)
 
-### [P2][DISCUSSION] Whether a node of its own may sit off the grid
+### [P2][DISCUSSION] Whether a node may sit off the grid
 
-- description: Every node that is no part of another lies in a layer and on the column grid since steps went on 2026-11-29, and the owner asked three times for a freer place.
+- description: Every node lies in a layer and on the column grid since steps went on 2026-11-29 and attachments on 2026-12-03, and the owner asked three times for a freer place.
   - On 2026-10-14, for steps: "a box that can belong to no row / column meaning no grid is allowed", then "we still want a free-er feature".
   - On 2026-11-07 the owner called a picture that stayed on the grid rigid, and an offset by part of a cell was chosen and never built.
   - On 2026-11-27 decision 152 "An agent states relations, and the engine turns them into cells of its grid" quotes the owner on a node "somewhere above another node to the right".
   - Today a peer above another to the right takes a layer and a column, as the routing case waterfall draws it, and nothing places a node between two columns.
   - No picture so far needed more: the cases and the fuzz generator that used steps or attachments for peers draw the same with layers and columns.
 - created: 2026-11-29
+- updated: 2026-12-03
 - status: OPEN
 - found: narrowing attachments to a part of a node, 2026-11-29.
-- related: [153. Where a thing sits is said by eight relations, each held exactly](../specs/decisions/153-where-a-thing-sits-is-said-by-eight-relations-each-held-exactly.md)
-
-### [P2][DISCUSSION] Whether the file writes an attached node's lane
-
-- description: An attached node takes its node's group and lane, and the engine writes its group in the file as the owner chose on 2026-11-29, while its lane is written nowhere.
-  - The two answer the same question, which frame holds the part, in two ways.
-  - Proposed: the engine writes the lane too, since a reader of the file then sees both without following the attachment.
-- created: 2026-11-29
-- status: OPEN
-- found: the owner's choice that the engine writes an attached node's group, 2026-11-29.
-- related: [F2.5: Attachments](../features/F2-layout.md#f25-attachments)
+- related: [153. Where a thing sits is said by seven relations, each held exactly](../specs/decisions/153-where-a-thing-sits-is-said-by-seven-relations-each-held-exactly.md)
 
 ### [P2][DISCUSSION] Why a test of the viewer fails at times
 

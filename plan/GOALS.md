@@ -171,7 +171,7 @@ What the router does on small cases that each test one standard of a good route.
 
 **Checks:**
 
-- [F2.7: How edges are drawn](../features/F2-layout.md#f27-how-edges-are-drawn)
+- [F2.6: How edges are drawn](../features/F2-layout.md#f26-how-edges-are-drawn)
 - [5. The engine routes every edge, in plain forms](../DESIGNS.md#5-the-engine-routes-every-edge-in-plain-forms)
 
 **How:** `pnpm bench routes`, over the cases in `bench/routes/`, with the pictures for the owner.

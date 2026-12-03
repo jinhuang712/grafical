@@ -34,7 +34,6 @@ An operation can only check what it touches. Some problems can only be seen in t
 1. Integrity: the rules a schema cannot state.
    - Every id is unique and every edge's ends exist.
    - An alignment points to a node in another layer.
-   - An attached node's anchor is a node in a layer, one side holds one attached node, the attached node lies in its anchor's group, and no edge ends at it.
    - An edge between a wall's two sides is refused as `wall-crossed` unless the wall allows it.
    - A wall allows an edge it names, an edge with an end it names and an edge with an end in a group it names.
 2. Alignments: every alignment can hold with the order of the layers.
@@ -42,7 +41,7 @@ An operation can only check what it touches. Some problems can only be seen in t
 
 The rules of the integrity check lie in `src/operations/checks/`, one file for each. A rule that links two sorts of object belongs to neither, so the file of a sort holds only its fields, its form in the file and the facts that other parts ask of it, such as the nodes an edge's end stands for.
 
-The last two checks (alignments and groups) read the column grid built once by `land` (`src/layout/stages/land.ts`), run by the pipeline after the operations' integrity check and handed straight to layout when they pass. Each gives back its problems with the nodes in the way, and no position. The rule of walls reads the diagram's facts directly, parting each attached node with its anchor through its room.
+The last two checks (alignments and groups) read the column grid built once by `land` (`src/layout/stages/land.ts`), run by the pipeline after the operations' integrity check and handed straight to layout when they pass. Each gives back its problems with the nodes in the way, and no position. The rule of walls reads the diagram's facts directly.
 
 On the write path a fourth check follows them: every weight an edge names is a level the stylesheet knows. Each error from these checks carries the number of the check that found it. A diagram refused by a later check has passed the earlier ones, and telling whether the file already had a problem relies on that.
 
@@ -65,7 +64,7 @@ No operation reorders a layer on its own. Only lanes and columns move nodes in a
 
 Every id in the copy follows one rule. The copy is the id the agent names. Every inner group, node and edge gets its original's id with the suffix.
 
-The copied group keeps the original's sublabel, its type, its title's place and the group it sits in. Each copied node keeps everything its original has, and its group, alignment and attachment point to the copies where they pointed inside. Each copied node joins its original's layer, before the first or after the last node of the group named as the place. Attached nodes are copied too, while notes and walls are not.
+The copied group keeps the original's sublabel, its type, its title's place and the group it sits in. Each copied node keeps everything its original has, and its group and alignment point to the copies where they pointed inside. Each copied node joins its original's layer, before the first or after the last node of the group named as the place. Notes and walls are not copied.
 
 The copy is refused rather than changed, so that what it makes is always what the agent asked for:
 
@@ -87,7 +86,6 @@ the diagram's settings, types and styles, and the styles of what stays
 → alignments of nodes that wait, then nodes, groups and lanes that go
 → members leave lanes, columns and groups where staying would block a move
 → layers, then nodes, in their new places
-→ attached nodes on their sides, in the order of their blocks
 → layers that go, now empty
 → the nodes' own facts
 → groups, lanes and columns, and who joins them
@@ -99,8 +97,6 @@ the diagram's settings, types and styles, and the styles of what stays
 ```
 
 An alignment that a move would break is cleared before the move and set again after it. The order of layers, and of the nodes in a layer, is compared as the longest sequence the two share, so that only the nodes that truly moved get a move. Groups and edges keep the order they were made in, and an operation can only add one at the end. So the ones a new order puts out of step are removed and added again, and only the longest start that keeps its order stays. A lane both files hold stays, and a new order of lanes comes out as `lane --move`, with a new lane moved to its place once it is made. While lanes change order their members leave them and join again after the move, so that no member shifts.
-
-An attached node that does not keep its place waits in a layer while the nodes go and move, so that no node is removed while another is attached to it. It then takes its own side in the order of its block, and while another node holds that side it waits on a free side of a node in its group, or in a layer where no side is free. A node that waited in a layer comes back last in the list, so the attached nodes after it leave their sides and take them again until the file's order holds. Its group is its anchor's, which the engine writes, so no line gives it.
 
 ## Decisions
 

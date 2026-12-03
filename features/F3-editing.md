@@ -22,7 +22,7 @@ Every failure leaves the file as it was and says what happened, in the block des
   - The ones about names are in [F3.3: IDs](#f33-ids).
 - **The picture would draw wrong:** the write is refused as a defect.
   - `overflow` for a label that does not fit ([F1.1.2: Labels and sublabels](F1-elements.md#f112-labels-and-sublabels)).
-  - `label-blocked` for a label with no place ([F2.7: How edges are drawn](F2-layout.md#f27-how-edges-are-drawn), [F1.3.6: Walls](F1-elements.md#f136-walls) and [F1.3.7: Notes](F1-elements.md#f137-notes)).
+  - `label-blocked` for a label with no place ([F2.6: How edges are drawn](F2-layout.md#f26-how-edges-are-drawn), [F1.3.6: Walls](F1-elements.md#f136-walls) and [F1.3.7: Notes](F1-elements.md#f137-notes)).
   - `title-blocked` for a group's label ([F1.3.1: Groups](F1-elements.md#f131-groups)).
 - **The picture holds a measured condition:** written, and reported as a warning ([F5.3: Warnings](F5-checking.md#f53-warnings)).
 - **A file cannot be read:** nothing is drawn from it.
@@ -165,9 +165,7 @@ Several nodes become one, and a node goes with its edges.
   - It keeps each of their edges once and drops the edges between them.
   - It may reuse a merged node's ID.
   - Nodes aligned to a merged node lose the alignment.
-  - Nodes attached to a merged node are attached to the new one.
 - `node --remove` takes the node's edges with it and reports their IDs.
-  - A node that others are attached to stays while they are (`attach-anchor`).
 
 - **Design:**
   - [1. Operations are the only way a diagram changes](../DESIGNS.md#1-operations-are-the-only-way-a-diagram-changes)
@@ -205,7 +203,7 @@ One operation for a common edit or a common shape, such as "put a cache between 
   - Several objects keep the order given among themselves.
   - One that cannot move refuses them all.
 - A swap is one move, such as `node --move b --before a`.
-- A move changes only a place: an order, and for a node its layer or the side of the node it is attached to.
+- A move changes only a place: an order, and for a node its layer.
   - A member joins or leaves a group, a lane or a column with `--set`.
 
 - **Stance:** [Why does a diagram get worse as it grows?](../PHILOSOPHY.md#why-does-a-diagram-get-worse-as-it-grows)

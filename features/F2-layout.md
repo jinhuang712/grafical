@@ -8,18 +8,17 @@ F2: Layout
 ├── F2.4: Columns — a second placement fact beside layers
 │   ├── F2.4.1: Column headings — a label above a column
 │   └── F2.4.2: Column dividers — a dashed line between neighbouring columns
-├── F2.5: Attachments — a part attached to a side of its node
-├── F2.6: Spacing — margins and gaps set on an object or in its styles
-├── F2.7: How edges are drawn — grafical routes every edge
-│   ├── F2.7.1: Edge sides — the side an edge leaves or enters by
-│   ├── F2.7.2: Edge shapes — square or round
-│   ├── F2.7.3: Labels on edges — an edge carries its label
-│   ├── F2.7.4: Steering an edge — where an edge passes and turns, as facts
-│   ├── F2.7.5: Clean edges — the rules set on 2026-11-07
-│   ├── F2.7.6: Straight edges — an edge with no bend
-│   ├── F2.7.7: Bends — where an edge turns
-│   └── F2.7.8: Stretches — how far a detour reaches
-└── F2.8: Flow direction — a diagram that reads left to right
+├── F2.5: Spacing — margins and gaps set on an object or in its styles
+├── F2.6: How edges are drawn — grafical routes every edge
+│   ├── F2.6.1: Edge sides — the side an edge leaves or enters by
+│   ├── F2.6.2: Edge shapes — square or round
+│   ├── F2.6.3: Labels on edges — an edge carries its label
+│   ├── F2.6.4: Steering an edge — where an edge passes and turns, as facts
+│   ├── F2.6.5: Clean edges — the rules set on 2026-11-07
+│   ├── F2.6.6: Straight edges — an edge with no bend
+│   ├── F2.6.7: Bends — where an edge turns
+│   └── F2.6.8: Stretches — how far a detour reaches
+└── F2.7: Flow direction — a diagram that reads left to right
 ```
 
 Where everything goes. The agent states places as facts and never as positions, and `grafical` turns those facts into a picture with every node placed and every edge drawn, again after every change.
@@ -125,7 +124,7 @@ A second placement fact beside layers. A column is a guide, and only its heading
 - **How it works:** [Placement: columns](../specs/placement.md#columns)
 - **Why:**
   - [027. Columns beside layers](../specs/decisions/027-columns-beside-layers.md)
-  - [153. Where a thing sits is said by eight relations, each held exactly](../specs/decisions/153-where-a-thing-sits-is-said-by-eight-relations-each-held-exactly.md)
+  - [153. Where a thing sits is said by seven relations, each held exactly](../specs/decisions/153-where-a-thing-sits-is-said-by-seven-relations-each-held-exactly.md)
 
 **Stories:**
 
@@ -156,36 +155,7 @@ A dashed line between two neighbouring columns, so that a reader sees where one 
 
 - It runs between the columns from the first layer to the last.
 
-## F2.5: Attachments
-
-A part of a node that sits on one of its sides, such as a service's own database, and takes no layer of its own. A peer of a node, such as the next step of a flow, takes a layer and a column of its own instead.
-
-- **Commands:** [`node`](../CLI.md#node)
-
-- A node is attached to one of 8 sides of a node in a layer: top-left · top · top-right · left · right · bottom-left · bottom · bottom-right.
-  - The sides are those of the screen, whatever way the diagram flows.
-- It moves with the node it is attached to, and it takes that node's group and lane.
-  - `grafical` writes its group in the file and changes it when its node changes group.
-  - A layer, a column, an alignment, a group or a lane given to it is refused as `conflicting-position`, since its place is its node's.
-- No edge ends at it, and no node is attached to it.
-  - An edge to it is refused as `attach-edge`, and so is attaching a node that has an edge.
-  - Attaching a node to an attached node, or attaching a node that others are attached to, is refused as `attach-chain`.
-- How far it sits from its node is the room its margins and the diagram's gaps give, and no other fact moves it.
-- It takes no place in the order of a layer, and it takes room as part of its node.
-  - The nodes beside them move aside as they do for a wider node, and keep their layers and their order.
-- A second node on a side that one already holds is refused as `attach-blocked`, which names the node there.
-- Removing a node that others are attached to is refused as `attach-anchor`.
-
-- **Design:** [2. Places are facts, never coordinates](../DESIGNS.md#2-places-are-facts-never-coordinates)
-- **Why:**
-  - [152. An agent states relations, and the engine turns them into cells of its grid](../specs/decisions/152-an-agent-states-relations-and-the-engine-turns-them-into-cells-of-its-grid.md)
-  - [153. Where a thing sits is said by eight relations, each held exactly](../specs/decisions/153-where-a-thing-sits-is-said-by-eight-relations-each-held-exactly.md)
-
-**Stories:**
-
-- An agent attaches a database below its service, to show the service's own store without giving it a layer.
-
-## F2.6: Spacing
+## F2.5: Spacing
 
 How far apart things sit comes from margins and gaps, set on an object or in the styles it marks, as in CSS. A margin is room outside an object's own box on that side. It changes no fact.
 
@@ -221,7 +191,7 @@ How far apart things sit comes from margins and gaps, set on an object or in the
 
 - An agent gives one crowded place more room, to settle it without spreading the whole picture.
 
-## F2.7: How edges are drawn
+## F2.6: How edges are drawn
 
 The agent says what connects. `grafical` draws every edge.
 
@@ -258,7 +228,7 @@ The agent says what connects. `grafical` draws every edge.
 - An agent states what connects, to get edges that avoid nodes and text without drawing any.
 - A strong model states where an edge passes, to tune a picture without a coordinate.
 
-### F2.7.1: Edge sides
+### F2.6.1: Edge sides
 
 An agent may state the side an edge leaves by or enters by. A side left unstated stays `grafical`'s.
 
@@ -272,7 +242,7 @@ An agent may state the side an edge leaves by or enters by. A side left unstated
 
 - **Why:** [058. An agent may state the side of an edge](../specs/decisions/058-an-agent-may-state-the-side-of-an-edge.md)
 
-### F2.7.2: Edge shapes
+### F2.6.2: Edge shapes
 
 All the edges of a diagram share one shape, and the routes stay the same.
 
@@ -283,7 +253,7 @@ All the edges of a diagram share one shape, and the routes stay the same.
 
 - **Why:** [059. Edges may be drawn square or round](../specs/decisions/059-edges-may-be-drawn-square-or-round.md)
 
-### F2.7.3: Labels on edges
+### F2.6.3: Labels on edges
 
 An edge carries its label, and the edge passes through it. An agent may take one label off its edge.
 
@@ -298,7 +268,7 @@ An edge carries its label, and the edge passes through it. An agent may take one
 
 - **Why:** [066. An edge's label sits on its edge](../specs/decisions/066-an-edge-s-label-sits-on-its-edge.md)
 
-### F2.7.4: Steering an edge
+### F2.6.4: Steering an edge
 
 An agent steers an edge with facts and never with a coordinate. Each fact is stated on one edge, and the engine still routes the edge.
 
@@ -318,7 +288,7 @@ An agent steers an edge with facts and never with a coordinate. Each fact is sta
   - [096. An edge is steered by facts and never by coordinates](../specs/decisions/096-an-edge-is-steered-by-facts-and-never-by-coordinates.md)
   - [103. The canvas grows with what it holds](../specs/decisions/103-the-canvas-grows-with-what-it-holds.md)
 
-### F2.7.5: Clean edges
+### F2.6.5: Clean edges
 
 Edges meet the rules the owner set on 2026-11-07, so that the eye can follow them.
 
@@ -332,7 +302,7 @@ Edges meet the rules the owner set on 2026-11-07, so that the eye can follow the
   - [097. The router draws clean edges and the agent makes their room](../specs/decisions/097-the-router-draws-clean-edges-and-the-agent-makes-their-room.md)
   - [102. Routing trouble that placement can fix is the agent's](../specs/decisions/102-routing-trouble-that-placement-can-fix-is-the-agent-s.md)
 
-### F2.7.6: Straight edges
+### F2.6.6: Straight edges
 
 An agent states an edge with no bend, and an edge that cannot run straight is refused as `not-straight`.
 
@@ -340,7 +310,7 @@ An agent states an edge with no bend, and an edge that cannot run straight is re
 
 - It changes only which nodes share a column, so a node may shift sideways.
 
-### F2.7.7: Bends
+### F2.6.7: Bends
 
 An agent states where the longest inner run of an edge sits between its neighbours, and a bend that cannot hold is refused as `bend-blocked`.
 
@@ -348,7 +318,7 @@ An agent states where the longest inner run of an edge sits between its neighbou
 
 - It needs an inner run whose neighbours lie on either side of it.
 
-### F2.7.8: Stretches
+### F2.6.8: Stretches
 
 An agent states how far a detour reaches, and a stretch that cannot hold is refused as `stretch-blocked`.
 
@@ -356,7 +326,7 @@ An agent states how far a detour reaches, and a stretch that cannot hold is refu
 
 - It needs an inner run whose neighbours lie on the same side.
 
-## F2.8: Flow direction
+## F2.7: Flow direction
 
 Layers become columns, so that a diagram reads left to right.
 

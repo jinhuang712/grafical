@@ -17,8 +17,7 @@ What changed in each release of `grafical`, from the side of the agent that draw
 
 ### Drawing
 
-- An agent states facts and never a coordinate: a node's layer and order · an alignment · a column · a side of another node · a group · a lane.
-- A part of a node such as a service's own database attaches to one of its 8 sides with `node --set --attach --side`, and moves with it.
+- An agent states facts and never a coordinate: a node's layer and order · an alignment · a column · a group · a lane.
 - `grafical` places every node, routes every edge through the gaps and draws the picture again after every change.
 - A change keeps every fact it does not name.
 - Containers gather nodes:

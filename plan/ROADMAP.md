@@ -119,7 +119,6 @@ Roadmap
 │   ├── ⬜ CP3.2: More shapes — the shapes diagrams use by convention
 │   │   └── ⬜ More shapes
 │   └── 🟨 CP3.3: Clean up — the code after the default look and the shapes
-│       ├── ⬜ A part beside a wall's span left out where the wall runs across
 │       ├── ⬜ The tests of the command line start it for each command
 │       ├── ⬜ Each sort is turned into geometry in one place
 │       ├── 🟨 One declaration for each attribute
@@ -130,6 +129,7 @@ Roadmap
 │       ├── ⬜ A weight level is checked in one place
 │       ├── 🟨 Every smell `broom` finds is cleared
 │       ├── ⬜ Keep and extend
+│       ├── ✅ No node is attached to another node
 │       ├── ✅ The column grid lies with the layout
 │       ├── ✅ Attachments
 │       ├── ✅ Where nodes land is found once for each write
@@ -569,7 +569,7 @@ Places beside a layer and an order.
 
 - ✅ Equal heights in a layer: Nodes of a layer share one height.
 - ✅ Columns: Columns are a placement fact.
-- ✅ Steps from another node: A node sat some cells from another, until a part attached to a side of its node took their place on 2026-11-29.
+- ✅ Steps from another node: A node sat some cells from another, until steps went on 2026-11-29 and layers, columns and alignments took their place.
 - ✅ Optional layer labels: A layer needs no label and a layer with a look is drawn.
 
 **Delivers:**
@@ -600,7 +600,7 @@ What an edge can say past joining two ends.
 
 - [F1.2.3: Weight](../features/F1-elements.md#f123-weight)
 - [F1.2.4: Numbered steps](../features/F1-elements.md#f124-numbered-steps)
-- [F2.7.1: Edge sides](../features/F2-layout.md#f271-edge-sides)
+- [F2.6.1: Edge sides](../features/F2-layout.md#f261-edge-sides)
 
 **Exit criteria:**
 
@@ -637,7 +637,7 @@ One command is one write, every noun makes or changes an object with `--set`, an
 - [F3.1: Operations](../features/F3-editing.md#f31-operations)
 - [F3.2: Trying a change](../features/F3-editing.md#f32-trying-a-change)
 - [F6.4: Diff](../features/F6-output.md#f64-diff)
-- [F2.6: Spacing](../features/F2-layout.md#f26-spacing)
+- [F2.5: Spacing](../features/F2-layout.md#f25-spacing)
 - [F3.7: Moving](../features/F3-editing.md#f37-moving)
 
 **Exit criteria:**
@@ -678,7 +678,7 @@ A node takes a multiple of its size, and any object holds the attributes of a st
 - [F1.1.7: Node looks](../features/F1-elements.md#f117-node-looks)
 - [F1.2.6: Edge looks](../features/F1-elements.md#f126-edge-looks)
 - [F1.3.8: Container looks](../features/F1-elements.md#f138-container-looks)
-- [F2.6: Spacing](../features/F2-layout.md#f26-spacing)
+- [F2.5: Spacing](../features/F2-layout.md#f25-spacing)
 
 **Exit criteria:**
 
@@ -924,7 +924,6 @@ Once the work of CP3: A good picture with nothing tuned is done, its code is mad
 
 **Tasks:**
 
-- ⬜ A part beside a wall's span left out where the wall runs across: [I94: A part beside a wall's span left out where the wall runs across](ISSUES.md#i94-a-part-beside-a-walls-span-left-out-where-the-wall-runs-across)
 - ⬜ The tests of the command line start it for each command: [I92: The tests of the command line start it for each command](ISSUES.md#i92-the-tests-of-the-command-line-start-it-for-each-command)
 - ⬜ Each sort is turned into geometry in one place: [I83: Each sort is turned into geometry in one place](ISSUES.md#i83-each-sort-is-turned-into-geometry-in-one-place)
   - Open: [What the structure of 2026-11-20 leaves open](TODO.md#p1discussion-what-the-structure-of-2026-11-20-leaves-open).
@@ -938,6 +937,14 @@ Once the work of CP3: A good picture with nothing tuned is done, its code is mad
 - ⬜ A weight level is checked in one place: [I86: A weight level is checked in one place](ISSUES.md#i86-a-weight-level-is-checked-in-one-place)
 - 🟨 Every smell `broom` finds is cleared: [I68: Every smell `broom` finds is cleared](ISSUES.md#i68-every-smell-broom-finds-is-cleared)
 - ⬜ Keep and extend: Refactor what the checkpoint's work made tangled · delete what it made dead · settle what it left open.
+- ✅ No node is attached to another node: a node's place is its layer, its order, its column, its alignment, its group and its lane, and `node --attach` · `--side` with the codes `attach-blocked` · `attach-anchor` · `attach-chain` · `attach-edge` went (2026-12-03).
+  - The owner held on 2026-12-03 that a node attached to a node as its part is the wrong abstraction, since a part is a mark, a label, a badge or a note.
+  - The open issue of a part left out where a wall runs across went with it.
+  - `pnpm bench diff c75eba36 --seeds 200` changed 0 of 20 fixtures and 131 of 200 fuzz seeds: bends 13535 → 13376 · crossings 14071 → 14212 · `wall-crossed` 22 → 19 · `needless-bend` 33 → 37 · `overflow` 2 → 2.
+  - The seeds changed only because the fuzz generator draws no attachment and so shifts its later draws: the old and the new engine draw the new generator's 200 seeds as the same SVG bytes.
+  - The refused seeds of the diff sweep went from 3 · 16 · 33 · 42 · 56 · 59 to 3 · 16 · 21 · 33 · 42 · 59, since seed 21 now draws another diagram.
+  - `pnpm bench routes` found 0 of 29 cases better and 0 worse.
+  - Related: decision 153 "Where a thing sits is said by seven relations, each held exactly".
 - ✅ The column grid lies with the layout: the column grid moved from `src/objects/cells/` to `src/layout/grid/`, and the pipeline runs its checks of alignments and groups after the operations (2026-11-29).
   - `src/operations/` reads nothing of `src/layout/`, and `test/code/layers.test.ts` holds `grid` between `place` and `base` inside the layout.
   - `pnpm bench diff af5aea87 --seeds 200` changed 0 of 20 fixtures and 0 of 200 fuzz seeds.
@@ -950,7 +957,8 @@ Once the work of CP3: A good picture with nothing tuned is done, its code is mad
   - The fuzz generator attaches new parts with no edge to nodes of a layer in about one seed of four, where it placed nodes by steps.
   - `pnpm bench diff a7c86078 --seeds 200` changed 0 of 20 fixtures and the 51 of 200 seeds that now hold a part: bends 13499 → 13535 · crossings 14019 → 14071 · `wall-crossed` 56 → 22 · `needless-bend` 37 → 33 · `overflow` 2 → 2.
   - `pnpm bench routes` found 0 of 29 cases better and 0 worse.
-  - Related: decision 153 "Where a thing sits is said by eight relations, each held exactly".
+  - Related: decision 153 "Where a thing sits is said by seven relations, each held exactly".
+  - Taken out on 2026-12-03, as the task No node is attached to another node records.
 - ✅ Where nodes land is found once for each write: `land` in `src/layout/stages/land.ts` places attached nodes in rows, orders layers by lanes and columns, inserts cell texts and container stand-ins, and builds the column grid once per write and per `check`, with no optional parameter or fallback (`StageInput.landed`, `layoutLanded`) (2026-11-29).
   - Removed `src/layout/grid/checks.ts` and the duplicate `placeAttached` and `buildGrid` calls across `src/pipeline/apply.ts`, `src/operations/schema.ts`, `src/layout/`, `src/check/index.ts`, and `src/check/drawing.ts`.
   - Added `members` to `SceneLane`, matching `SceneGroup`, so `checkLaneStray` reads only `Scene`.
@@ -1003,9 +1011,8 @@ Once the work of CP3: A good picture with nothing tuned is done, its code is mad
 - One function for each sort of fact of the drawing, done on 2026-11-19.
 - A node placed by steps vanishes on a text's cell, done on 2026-11-29.
 - Where nodes land is found once for each write, done on 2026-11-29.
+- No node is attached to another node, done on 2026-12-03.
 - The column grid lies with the layout, done on 2026-11-29.
-- [I94: A part beside a wall's span left out where the wall runs across](ISSUES.md#i94-a-part-beside-a-walls-span-left-out-where-the-wall-runs-across)
-- [F2.5: Attachments](../features/F2-layout.md#f25-attachments)
 - A node placed by steps drawn off the cell its steps name, done on 2026-11-29.
 - The main tests check one behaviour each, done on 2026-11-27.
 - [I92: The tests of the command line start it for each command](ISSUES.md#i92-the-tests-of-the-command-line-start-it-for-each-command)
@@ -1185,9 +1192,9 @@ The engine draws clean edges and labels for the places the agent gives. Drawing 
 
 **Delivers:**
 
-- [F2.7: How edges are drawn](../features/F2-layout.md#f27-how-edges-are-drawn)
-- [F2.7.3: Labels on edges](../features/F2-layout.md#f273-labels-on-edges)
-- [F2.7.5: Clean edges](../features/F2-layout.md#f275-clean-edges)
+- [F2.6: How edges are drawn](../features/F2-layout.md#f26-how-edges-are-drawn)
+- [F2.6.3: Labels on edges](../features/F2-layout.md#f263-labels-on-edges)
+- [F2.6.5: Clean edges](../features/F2-layout.md#f265-clean-edges)
 - [F1.1.1: Types and shapes](../features/F1-elements.md#f111-types-and-shapes)
 - [F1.1.4: Marks](../features/F1-elements.md#f114-marks)
 - [I7: What clean edges leave open](ISSUES.md#i7-what-clean-edges-leave-open)
@@ -1235,11 +1242,11 @@ A strong model steers an edge with facts and draws it square or round. Three of 
 
 **Delivers:**
 
-- [F2.7.2: Edge shapes](../features/F2-layout.md#f272-edge-shapes)
-- [F2.7.4: Steering an edge](../features/F2-layout.md#f274-steering-an-edge)
-- [F2.7.6: Straight edges](../features/F2-layout.md#f276-straight-edges)
-- [F2.7.7: Bends](../features/F2-layout.md#f277-bends)
-- [F2.7.8: Stretches](../features/F2-layout.md#f278-stretches)
+- [F2.6.2: Edge shapes](../features/F2-layout.md#f262-edge-shapes)
+- [F2.6.4: Steering an edge](../features/F2-layout.md#f264-steering-an-edge)
+- [F2.6.6: Straight edges](../features/F2-layout.md#f266-straight-edges)
+- [F2.6.7: Bends](../features/F2-layout.md#f267-bends)
+- [F2.6.8: Stretches](../features/F2-layout.md#f268-stretches)
 
 **Exit criteria:**
 
@@ -1903,7 +1910,7 @@ A diagram that reads left to right, and other ways to read one diagram, which bu
 
 **Delivers:**
 
-- [F2.8: Flow direction](../features/F2-layout.md#f28-flow-direction)
+- [F2.7: Flow direction](../features/F2-layout.md#f27-flow-direction)
 - [F10.1: Views of one file](../features/F10-many-views.md#f101-views-of-one-file)
 - [F10.2: Folded groups](../features/F10-many-views.md#f102-folded-groups)
 

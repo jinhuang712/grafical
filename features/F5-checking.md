@@ -155,7 +155,6 @@ A write prints a warning block for each measured condition the picture now holds
 `lonely-node` names a node no edge reaches.
 
 - It has no edge of its own and none to its group, layer or lane.
-- An attached node is reached when the node it is attached to is, since no edge ends at it.
 - Detail: `node`.
 
 ### F5.3.7: An edge per member
@@ -164,7 +163,6 @@ A write prints a warning block for each measured condition the picture now holds
 
 - The edges are alike in all of these: type · label · weight · arrowheads.
 - A group inside one with the same edges is left out.
-- An attached node is no member it counts, since no edge ends at it.
 - Detail: `group` · `edges` ([050. An edge from every node of a group is a warning](../specs/decisions/050-an-edge-from-every-node-of-a-group-is-a-warning.md)).
 
 ### F5.3.8: Crossings

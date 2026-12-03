@@ -1,6 +1,6 @@
 # Placement
 
-Placement turns the facts of a diagram into the place and size of every node. The agent states only facts: which layer a node sits in, its order in the layer, its group, its lane, its column, what it aligns to and the side of a node it is attached to. Placement works out the rest, from which column of the grid each node takes to how tall each layer is and how big the canvas is. It stores nothing: every write places the whole diagram again from its facts. It routes no edge and seats no label, but it leaves the room both need. It lives in `src/layout/`.
+Placement turns the facts of a diagram into the place and size of every node. The agent states only facts: which layer a node sits in, its order in the layer, its group, its lane, its column and what it aligns to. Placement works out the rest, from which column of the grid each node takes to how tall each layer is and how big the canvas is. It stores nothing: every write places the whole diagram again from its facts. It routes no edge and seats no label, but it leaves the room both need. It lives in `src/layout/`.
 
 ## How a diagram is placed
 
@@ -9,7 +9,7 @@ Placement solves the two directions separately. Across, every node takes a colum
 The two are solved at different times. A gutter's height depends on how many edges run through it, which routing decides, and routing needs every node's x first. So placement works in three turns, with routing between them:
 
 ```text
-facts ──> land: attached rows, lane/column order, cell texts, container stand-ins, the column grid
+facts ──> land: lane/column order, cell texts, container stand-ins, the column grid
                                                                 │
           sizes, and edges between neighbours ──> the x of every node, group, lane and wall, and the canvas's width
                                                                 │
@@ -87,18 +87,6 @@ A diagram's lanes all run one way. Layers as members make lanes that run as laye
   - Each lane has 16 px of padding at the top and bottom, and its border runs below the gutter's tracks and walls.
 
 A lane's side keeps edges 8 px off on either side.
-
-## Attachments
-
-An attached node has no layer of its own. Its anchor is a node in a layer, and the attached node lies in a row beside it before anything is sized, in its anchor's lane and column:
-
-- A node attached left or right lies in its anchor's row.
-- A node attached above, below or at a corner lies in a row `grafical` adds directly above or below its anchor's row, which holds only attached nodes.
-  - `show --drawn` names that row `-`.
-
-Across, a node attached left or right sits past its anchor's box at the diagram's `column-gap` and the two facing margins, and one attached above or below is centred on its anchor. A corner sits as left or right does, in the row above or below. Down, an added row is spaced as a layer is.
-
-An anchor takes room together with what is attached to it: the column grid gives its column the reach of the whole, as a node's margins widen its column. So the anchor's neighbours stand aside and keep their layers and their order.
 
 ## Groups
 
@@ -187,4 +175,4 @@ The stability tests in `test/layout/stability.ts` apply single operations and as
 - [106. Styles set spacing as CSS does, and a later style wins](decisions/106-styles-set-spacing-as-css-does-and-a-later-style-wins.md)
 - [111. An attribute means the same on every object it fits](decisions/111-an-attribute-means-the-same-on-every-object-it-fits.md)
 - [152. An agent states relations, and the engine turns them into cells of its grid](decisions/152-an-agent-states-relations-and-the-engine-turns-them-into-cells-of-its-grid.md)
-- [153. Where a thing sits is said by eight relations, each held exactly](decisions/153-where-a-thing-sits-is-said-by-eight-relations-each-held-exactly.md)
+- [153. Where a thing sits is said by seven relations, each held exactly](decisions/153-where-a-thing-sits-is-said-by-seven-relations-each-held-exactly.md)

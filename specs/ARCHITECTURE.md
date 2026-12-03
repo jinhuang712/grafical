@@ -35,7 +35,7 @@ command line   prints the outcome and a block per problem
 The three parts of the layout take turns, because each needs what the one before it decided:
 
 ```text
-land        attached nodes in their rows, layer order, cell texts, container stand-ins and the column grid
+land        layer order, cell texts, container stand-ins and the column grid
 placement   sizes, and which edges cross between neighbours
 placement   the x of every node from the column grid, with room for those edges and their labels
 text        each band's label, which the edges keep clear of
@@ -117,7 +117,7 @@ Folder: `src/layout/labels/`.
 
 ## The stages of the layout
 
-Run `land` (`src/layout/stages/land.ts`) once before the pixel stages to place attached nodes, order layers, insert cell texts and container stand-ins, and build the column grid, then run the turns that placement, routing and text placement take, handing each the picture so far. What they give back is the laid-out picture, which the checker reads and the renderer draws: every node, edge, region and text with its position and its paint. What the three share is beside them: the grid lengths snap to, the layout's fixed sizes, the room between things and the lines of a text.
+Run `land` (`src/layout/stages/land.ts`) once before the pixel stages to order layers, insert cell texts and container stand-ins, and build the column grid, then run the turns that placement, routing and text placement take, handing each the picture so far. What they give back is the laid-out picture, which the checker reads and the renderer draws: every node, edge, region and text with its position and its paint. What the three share is beside them: the grid lengths snap to, the layout's fixed sizes, the room between things and the lines of a text.
 
 Folder: `src/layout/stages/`, and `src/layout/base/` for what the three share. The form of the laid-out picture lies at the root of `src/layout/`.
 

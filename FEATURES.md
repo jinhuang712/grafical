@@ -50,18 +50,17 @@ Features
 │   ├── 🚧 F2.4: Columns [better to have] — a second placement fact beside layers (dividers not built)
 │   │   ├── ✅ F2.4.1: Column headings [better to have] — a label above a column
 │   │   └── ⬜ F2.4.2: Column dividers [better to have · normal] — a dashed line between neighbouring columns
-│   ├── ✅ F2.5: Attachments [better to have] — a part attached to a side of its node
-│   ├── ✅ F2.6: Spacing [better to have] — margins and gaps set on an object or in its styles
-│   ├── 🚧 F2.7: How edges are drawn [must have] — grafical routes every edge (most rules for clean edges are not built)
-│   │   ├── ✅ F2.7.1: Edge sides [better to have] — the side an edge leaves or enters by
-│   │   ├── ✅ F2.7.2: Edge shapes [better to have] — square or round
-│   │   ├── ✅ F2.7.3: Labels on edges [better to have · urgent] — an edge carries its label
-│   │   ├── 🚧 F2.7.4: Steering an edge [better to have · urgent] — where an edge passes and turns, as facts (a detour cannot grow the canvas)
-│   │   ├── 🚧 F2.7.5: Clean edges [better to have · urgent] — the rules set on 2026-11-07 (only the end run in a gutter is built)
-│   │   ├── 🚧 F2.7.6: Straight edges [better to have · urgent] — an edge with no bend (no picture shows it helps yet)
-│   │   ├── 🚧 F2.7.7: Bends [better to have · urgent] — where an edge turns (no picture shows it helps yet)
-│   │   └── 🚧 F2.7.8: Stretches [better to have · urgent] — how far a detour reaches (no picture shows it helps yet)
-│   └── ⬜ F2.8: Flow direction [better to have · normal] — a diagram that reads left to right
+│   ├── ✅ F2.5: Spacing [better to have] — margins and gaps set on an object or in its styles
+│   ├── 🚧 F2.6: How edges are drawn [must have] — grafical routes every edge (most rules for clean edges are not built)
+│   │   ├── ✅ F2.6.1: Edge sides [better to have] — the side an edge leaves or enters by
+│   │   ├── ✅ F2.6.2: Edge shapes [better to have] — square or round
+│   │   ├── ✅ F2.6.3: Labels on edges [better to have · urgent] — an edge carries its label
+│   │   ├── 🚧 F2.6.4: Steering an edge [better to have · urgent] — where an edge passes and turns, as facts (a detour cannot grow the canvas)
+│   │   ├── 🚧 F2.6.5: Clean edges [better to have · urgent] — the rules set on 2026-11-07 (only the end run in a gutter is built)
+│   │   ├── 🚧 F2.6.6: Straight edges [better to have · urgent] — an edge with no bend (no picture shows it helps yet)
+│   │   ├── 🚧 F2.6.7: Bends [better to have · urgent] — where an edge turns (no picture shows it helps yet)
+│   │   └── 🚧 F2.6.8: Stretches [better to have · urgent] — how far a detour reaches (no picture shows it helps yet)
+│   └── ⬜ F2.7: Flow direction [better to have · normal] — a diagram that reads left to right
 ├── 🚧 F3: Editing — how a diagram changes (more combinations, moving a group across layers, IDs from the engine and speed not built)
 │   ├── ✅ F3.1: Operations [must have] — one named command per change
 │   ├── ✅ F3.2: Trying a change [magical] — see counts before writing
@@ -163,6 +162,7 @@ Features
 - **The same facts always giving the same picture whatever order they arrived in:** the file fixes the picture ([024. Same file exact, same facts mostly](specs/decisions/024-same-file-exact-same-facts-mostly.md)).
 - **A layer reordered by the engine to tidy it:** the engine does not choose an order, and the agent compares orders with `--try` ([033. The agent states every order](specs/decisions/033-the-agent-states-every-order.md)).
 - **Docking to an edge or placement such as "between":** columns and the order of a layer cover them, and a second way to say one thing is one more choice.
+- **A node attached to a side of another node:** a node is never a part of another node, and a group says that one node belongs with another ([153. Where a thing sits is said by seven relations, each held exactly](specs/decisions/153-where-a-thing-sits-is-said-by-seven-relations-each-held-exactly.md)).
 - **Zones:** walls and groups cover them.
 - **Ports and tags:** they add choices with little gain, and a sublabel holds a port.
 - **Rules a diagram sets itself:** an agent reads its own picture through `show`, and the owner judged them invalid ([120. A feature is weighed by its class and not by a measure](specs/decisions/120-a-feature-is-weighed-by-its-class-and-not-by-a-measure.md)).

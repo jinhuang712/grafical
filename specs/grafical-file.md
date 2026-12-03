@@ -138,7 +138,7 @@ An object with `like` takes the look of another of its sort and changes with it.
 
 ## A place as a relation
 
-A place is a relation between objects, so every place is a reference. A node names its layer or the node it is attached to, and an `<order>` says the order inside a region. An `<order>` names every member of its region and nothing else, or the file is refused.
+A place is a relation between objects, so every place is a reference. A node names its layer, and an `<order>` says the order inside a region. An `<order>` names every member of its region and nothing else, or the file is refused.
 
 ## The sorts
 
@@ -245,9 +245,7 @@ A style holds any look `grafical` can draw, the room around what marks it and a 
 | `sublabel` | text |
 | `text-align` | `left`, `center` or `right` |
 | `layer` | a layer |
-| `group` | a group, its anchor's for an attached node, which `grafical` writes |
-| `attach` | a node in a layer, for a node in no layer |
-| `side` | `top-left` · `top` · `top-right` · `left` · `right` · `bottom-left` · `bottom` · `bottom-right` |
+| `group` | a group |
 | `lane` | a lane |
 | `column` | a column |
 | `align` | a node |
@@ -393,6 +391,13 @@ A reference to a type or a style that does not exist refuses the file, as every 
     @orders
 }
 
+<order> data-row {
+  of: @data
+  axis: across
+  items:
+    @orders-db
+}
+
 <node> web {
   type: @actor
   text: "Web"
@@ -409,15 +414,20 @@ A reference to a type or a style that does not exist refuses the file, as every 
 <node> orders-db {
   type: @db
   text: "Orders DB"
+  layer: @data
   group: @pay
-  attach: @orders
-  side: bottom
+  align: @orders
 }
 
 <edge> web-to-orders {
   from: @web
   to: @orders
   weight: thick
+}
+
+<edge> orders-to-db {
+  from: @orders
+  to: @orders-db
 }
 
 <label> pay-name {

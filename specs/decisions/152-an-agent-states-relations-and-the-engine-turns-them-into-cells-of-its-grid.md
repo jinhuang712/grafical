@@ -23,10 +23,9 @@ The owner put the question on 2026-11-27 and answered it the same day:
 - The agent states a place as a relation to something the diagram names, and it never sees the grid.
   - A layer, an order, a group, a lane, a column and an alignment are such relations.
   - A place relative to another node is one too, such as beside it or above it to the right.
-    - The owner narrowed it on 2026-11-29 to a part attached to a side of its node, and a node of its own takes a layer and a column.
+    - The owner took it out on 2026-12-03, since a node is never a part of another node, and a node above another to the right takes a layer and a column.
 - The engine turns every place of a layered diagram into a cell of its grid, and every cell into coordinates.
   - The grid has strict rows and columns, which keep the alignments and the straight edges.
-  - A place relative to another node lands on finer cells of the same grid, so that it lines up with the rest.
 - That dirty work is the engine's, and it is one of the greatest values the engine gives.
 - Each relation is a hard fact, and the engine holds it exactly or refuses it.
   - The same words give the same place, found by a rule and not by a search.
@@ -48,4 +47,4 @@ The owner put the question on 2026-11-27 and answered it the same day:
 
 ## Consequences
 
-Steps from another node, which counted the columns of the grid, and an offset by part of a cell, which was measured from the grid, give way to an attachment ("Where a thing sits is said by eight relations, each held exactly"). No fact counts the grid's cells since, so the grid moves from the objects to the layout. That settles where its solver lies, which "Objects say what a diagram is, the layout says where things go, and each thing has one home" left open, and the family of cells among the objects goes with it.
+Steps from another node, which counted the columns of the grid, and an offset by part of a cell, which was measured from the grid, went on 2026-11-29, and the attachment that took their place went on 2026-12-03 ("Where a thing sits is said by seven relations, each held exactly"). No fact counts the grid's cells since, so the grid moves from the objects to the layout. That settles where its solver lies, which "Objects say what a diagram is, the layout says where things go, and each thing has one home" left open, and the family of cells among the objects goes with it.

@@ -27,8 +27,7 @@ Issues
 │   ├── I33: A render that hung
 │   ├── I59: Layer labels the help's example never draws
 │   ├── I60: One name for a node's text
-│   ├── I61: A heavy arrowhead hardly larger than a thick one
-│   └── I94: A part beside a wall's span left out where the wall runs across
+│   └── I61: A heavy arrowhead hardly larger than a thick one
 ├── refactor
 │   ├── I3: One declaration for each attribute
 │   ├── I21: The code's names as on the command line
@@ -94,7 +93,7 @@ Issues
   - The name says less room, and the node gets more.
   - On 2026-11-13 the built-in `compact` still sets 24 on every side.
 - found: reading what the built-in styles set, 2026-11-12
-- touches: [F2.6: Spacing](../features/F2-layout.md#f26-spacing)
+- touches: [F2.5: Spacing](../features/F2-layout.md#f25-spacing)
 - next: [Whether `compact` sets no margin on a node](TODO.md#p2discussion-whether-compact-sets-no-margin-on-a-node), a discussion in TODO
 
 ## I3: One declaration for each attribute
@@ -132,7 +131,7 @@ Issues
   - A stated top in the first layer and a side `via` on a tight layer are refused by how the router is built.
   - Related: decision 095 "A good route is one the eye can follow".
 - evidence: [end-runs.png](evidence/end-runs.png) · [two-layers-skip-jogs.png](evidence/two-layers-skip-jogs.png) · [false-line.png](evidence/false-line.png)
-- touches: [F2.7.5: Clean edges](../features/F2-layout.md#f275-clean-edges)
+- touches: [F2.6.5: Clean edges](../features/F2-layout.md#f265-clean-edges)
 - next: [Whether edges share a run only when every pair it implies is real](TODO.md#p2discussion-whether-edges-share-a-run-only-when-every-pair-it-implies-is-real), a discussion in TODO
 
 ## I8: Labels in a crowded gutter
@@ -145,14 +144,14 @@ Issues
   - An empty layer between the two layers only lengthened the edges.
   - Neither try was landed, and nobody looked again since labels came to sit on their edges.
   - Related: decision 066 "An edge's label sits on its edge".
-- touches: [F2.7.3: Labels on edges](../features/F2-layout.md#f273-labels-on-edges)
+- touches: [F2.6.3: Labels on edges](../features/F2-layout.md#f263-labels-on-edges)
 
 ## I9: Seven labels off their edges
 
 - type: fix
 - why: 7 of the 54 labels of the fixtures stay off their edges.
   - The count was not taken again on 2026-11-13, since no command counts it.
-- touches: [F2.7.3: Labels on edges](../features/F2-layout.md#f273-labels-on-edges)
+- touches: [F2.6.3: Labels on edges](../features/F2-layout.md#f263-labels-on-edges)
 
 ## I10: A label on a short run
 
@@ -161,7 +160,7 @@ Issues
   - The edge shows only two short pieces past the label, and the owner finds it less natural than the others.
   - A seat on a run keeps 8 px from each corner today.
   - On 2026-11-13 the label still takes most of its run.
-- touches: [F2.7.3: Labels on edges](../features/F2-layout.md#f273-labels-on-edges)
+- touches: [F2.6.3: Labels on edges](../features/F2-layout.md#f263-labels-on-edges)
 
 ## I11: A hidden arrowhead
 
@@ -170,7 +169,7 @@ Issues
   - The edge runs from `push-provider` up the picture's edge and turns into the left side of `rider-app` at the very end.
   - The cause is not known.
   - On 2026-11-13, since the larger arrowheads of 2026-11-12, the head shows clearly, and the owner has not looked yet.
-- touches: [F2.7: How edges are drawn](../features/F2-layout.md#f27-how-edges-are-drawn)
+- touches: [F2.6: How edges are drawn](../features/F2-layout.md#f26-how-edges-are-drawn)
 - next: the owner looks at it again, and it is done if the head reads
 
 ## I12: A diamond's slanted edges
@@ -200,7 +199,7 @@ Issues
 
 - type: fix
 - why: The edges that leave and enter a node keep clear of its self-loop.
-- touches: [F2.7: How edges are drawn](../features/F2-layout.md#f27-how-edges-are-drawn)
+- touches: [F2.6: How edges are drawn](../features/F2-layout.md#f26-how-edges-are-drawn)
 
 ## I16: Even ports
 
@@ -210,13 +209,13 @@ Issues
   - The code spreads ports evenly first and then pulls each toward the x its edge wants.
   - The features say "spread evenly" today.
 - branch: `wt-centred-ports`, a try of 2026-11-09 on a commit that `main` no longer holds, still apart from `main` on 2026-11-13
-- touches: [F2.7: How edges are drawn](../features/F2-layout.md#f27-how-edges-are-drawn)
+- touches: [F2.6: How edges are drawn](../features/F2-layout.md#f26-how-edges-are-drawn)
 
 ## I17: The canvas grows for every route
 
 - type: fix
 - why: A step after routing grows the canvas as layout does.
-- touches: [F2.7.4: Steering an edge](../features/F2-layout.md#f274-steering-an-edge)
+- touches: [F2.6.4: Steering an edge](../features/F2-layout.md#f264-steering-an-edge)
 
 ## I18: An edge to a bar straight past its other end
 
@@ -229,7 +228,7 @@ Issues
   - Related: decision 038 "A layer with no node as one bar".
   - On 2026-11-13 the same move still draws the two edges with a jog and a crossing.
 - evidence: [bar-end-off-line.png](evidence/bar-end-off-line.png), drawn from the fixture order-bus after `node --move mail,stats,ledger --first`
-- touches: [F2.7: How edges are drawn](../features/F2-layout.md#f27-how-edges-are-drawn)
+- touches: [F2.6: How edges are drawn](../features/F2-layout.md#f26-how-edges-are-drawn)
 
 ## I19: A card off a bar
 
@@ -669,14 +668,3 @@ Issues
   - The cause is a guess not yet measured: `runMain` in `test/cli/sandbox.ts` starts the command line with `spawnSync` for every command.
   - A command took a median of 249 to 256 ms on 2026-11-20, as T1: Speed records.
 - found: ranking the tests by their time once the sweeps left `pnpm test`, 2026-11-27
-
-## I94: A part beside a wall's span left out where the wall runs across
-
-- type: fix
-- why: A part in a row the engine adds, inside the layers a wall spans, is not counted where the wall is drawn across when that row holds neither side of the wall.
-  - A worker found it on 2026-11-28 while carrying attachments through walls, and it was not checked again after attachments were narrowed to parts.
-  - No test shows the picture it draws.
-- found: building attachments, 2026-11-28
-- touches:
-  - [F2.5: Attachments](../features/F2-layout.md#f25-attachments)
-  - [F1.3.6: Walls](../features/F1-elements.md#f136-walls)
