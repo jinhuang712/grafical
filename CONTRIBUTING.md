@@ -65,11 +65,14 @@ The parts of `pnpm bench`:
 - `lines` measures a round's lines and how often the agent tried a command with `--try`.
 - `reflections` prints the report each agent writes after its chain.
 - `summary` turns a round's runs into its results file in `bench/results/`.
-- `diff <ref>` lays out every fixture and fuzz seed with the engine at `<ref>` and with the working tree.
+- `diff <ref>` lays out every fixture and the fuzz seeds with the engine at `<ref>` and with the working tree.
   - It prints key=value records of what changed: bends · crossings · sizes · defects.
   - The fuzz generator shortens or drops a label with no place, so the fuzz seeds show `label-blocked` near 0 whatever an engine does.
     - Its `fitted` record counts those labels for each engine by sort, which is the number to quote for labels.
-  - `--seeds <n>` sets the number of fuzz seeds, 2000 by default.
+  - `--seeds <n>` sets the number of fuzz seeds.
+  - Without it, it lays out 2000 when the code that draws changed since `<ref>`, and a sample of 200 when it did not, and its first record says which as `seeds_why`.
+    - The code that draws is `src/layout` · `src/render` · `src/shapes` · `src/text` · `src/theme` · the fuzz generator `test/fuzz/gen.ts`.
+    - The tool picks, since a brief that left the count out ran 2000 seeds after each of six batches of a refactor that drew nothing, on 2026-12-04.
   - `--render <dir>` writes the PNGs before and after.
   - Quote its numbers in an engine commit message.
 

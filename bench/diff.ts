@@ -2,7 +2,8 @@
 // Lays out two corpora with the engine at <ref> and with the working tree, and
 // prints key=value records (specs/decisions, "Records over prose"). No model calls, no cost.
 //   fixtures  test/fixtures/*.grafical
-//   fuzz      seeds 1..N of test/fuzz/gen.ts (--seeds <n>, default 2000)
+//   fuzz      seeds 1..N of test/fuzz/gen.ts (--seeds <n>; by default 2000 when the code that draws
+//             changed since <ref>, and a sample of 200 when it did not)
 // Each engine lays out the fuzz diagrams its own generator draws, since two engines may hold a diagram
 // in memory in two forms. A generator fits each diagram to its engine: a label with no place is
 // shortened or dropped, so `label-blocked` stays near 0 whatever an engine does. What tells two
@@ -329,9 +330,41 @@ function renderChanged(o: {
   }
 }
 
+/** The code that decides a picture, and the generator of the fuzz seeds: a change there may move one. */
+const DRAWING = [
+  "src/layout",
+  "src/render",
+  "src/shapes",
+  "src/text",
+  "src/theme",
+  "test/fuzz/gen.ts",
+];
+/** The seeds of a change that may move a picture. */
+const ALL_SEEDS = 2000;
+/** The sample of a change that draws nothing, such as a series that only moves code (AGENTS.md, What done means). */
+const SAMPLE_SEEDS = 200;
+
+/** How many fuzz seeds a diff against `ref` lays out, and why: as asked, or by whether the code that draws changed. */
+export function seedsFor(
+  ref: string,
+  cwd: string,
+  asked: string | undefined,
+): { seeds: number; why: string } {
+  if (asked !== undefined) return { seeds: Number(asked), why: "asked" };
+  const git = (args: string[]) => execFileSync("git", args, { cwd, encoding: "utf8" }).trim();
+  const changed =
+    git(["diff", "--name-only", ref, "--", ...DRAWING]) !== "" ||
+    git(["ls-files", "--others", "--exclude-standard", "--", ...DRAWING]) !== "";
+  return changed
+    ? { seeds: ALL_SEEDS, why: "drawing-changed" }
+    : { seeds: SAMPLE_SEEDS, why: "drawing-same" };
+}
+
 export interface DiffOptions {
   ref: string;
   seeds: number;
+  /** Why it lays out that many seeds. */
+  why: string;
   renderDir?: string | undefined;
   /** The working tree. */
   cwd: string;
@@ -350,7 +383,7 @@ export async function runDiff(o: DiffOptions): Promise<string[]> {
   try {
     const modules = join(main, "node_modules");
     if (existsSync(modules)) symlinkSync(modules, join(old, "node_modules"));
-    const lines = [`diff ref=${o.ref} sha=${sha} seeds=${o.seeds}`];
+    const lines = [`diff ref=${o.ref} sha=${sha} seeds=${o.seeds} seeds_why=${o.why}`];
     const render = o.renderDir ? resolve(o.renderDir) : undefined;
     for (const corpus of CORPORA) {
       const fittedBefore = corpus === "fuzz" ? fittedAt(old, o.seeds, tmp) : undefined;

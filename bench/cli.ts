@@ -13,7 +13,7 @@
 //   geometry --round <name>                   mechanical defects: check every step's picture's geometry
 //   lines --round <name>                      measure each final diagram's edges, and the agent's tries (specs/decisions, "Records over prose")
 //   reflections --round <name>                every chain's reflection, as one Markdown document (specs/benchmark.md)
-//   diff <ref> [--seeds 2000] [--render <dir>]
+//   diff <ref> [--seeds <n>] [--render <dir>]
 //                                             what the working tree's engine changes against <ref>, over the fixtures and fuzz seeds; costs nothing
 //   routes [--write] [--render <dir>]         every routing case against its baseline; costs nothing
 //   speed                                     speed: time one operation and one command
@@ -28,7 +28,7 @@ import { dirname, join } from "node:path";
 import { type Arm, chainName, RUNS } from "./arms.ts";
 import { prepareChainDir } from "./chain-dir.ts";
 import { loadChanges } from "./chain-script.ts";
-import { runDiff } from "./diff.ts";
+import { runDiff, seedsFor } from "./diff.ts";
 import { buildGallery, SITE } from "./gallery.ts";
 import { checkRound } from "./geometry.ts";
 import { formatLines, measureLines } from "./lines.ts";
@@ -49,8 +49,6 @@ const EXIT_USAGE = 2;
 const COST_DIGITS = 3;
 /** Decimals of a dollar amount in a step's line, where Haiku steps cost a fraction of a cent. */
 const STEP_COST_DIGITS = 4;
-/** The number of fuzz seeds `diff` lays out when `--seeds` is not given. */
-const DEFAULT_SEEDS = 2000;
 /** The round of a command that takes no `--round`. */
 const DEFAULT_ROUND = "smoke";
 const NOT_APPROVED =
@@ -239,7 +237,7 @@ function diff(args: string[]): void {
   }
   runDiff({
     ref,
-    seeds: Number(flag(args, "seeds") ?? DEFAULT_SEEDS),
+    ...seedsFor(ref, process.cwd(), flag(args, "seeds")),
     renderDir: flag(args, "render"),
     cwd: process.cwd(),
   }).then((rows) => out(rows.join("\n")));
