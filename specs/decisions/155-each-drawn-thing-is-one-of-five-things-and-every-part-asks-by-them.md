@@ -1,0 +1,34 @@
+# 155. Each drawn thing is one of five things, and every part asks by them
+
+Decided: 2026-12-03
+
+## The problem
+
+The layout, the checker and the renderer each ask the laid-out picture what a text, an edge or a rounded corner must keep clear of, and on 2026-12-03 about 20 lists answered, each naming the sorts it holds. They disagreed at about 15 points. A text of a cell was solid for the checker and missing for a rounded corner, a mark stuck out of its node and only a badge kept off it, the layout kept an edge's label off a group's title and the checker never looked, and a blocked bar label was reported twice. Each new sort of drawn thing meant a line in each list, and nothing said which list was right.
+
+## The choice
+
+- Each sort of drawn thing says once which of five things it is, and its footprint is the box it draws.
+  - **Solid:** nothing is drawn over it and edges go round it, such as a node, a text of a cell or a bar.
+  - **Text:** words or a picture outside a node, which an edge does not cross and another text keeps off, such as a label, a badge, a title, a note, a mark or the legend.
+  - **Frame:** the outline of a region, which a text lies wholly inside or wholly outside, such as a group, a band or a lane.
+  - **Line:** an edge, a wall's divider or a note's dotted line, which a text keeps off.
+  - **Space:** a wall, which no text enters and an edge crosses only where it allows.
+- Every part that keeps one thing clear of another asks by these five and names no sort.
+  - Each seeker keeps its own distances, which the specs give, such as 4 px for an edge's label and 8 px for a note's card.
+  - A seeker sees what was drawn before it, so the order in which the layout seats things still decides what each one meets.
+- Where two lists disagreed, the answer follows what the thing is, as the owner chose on 2026-12-03.
+  - A picture that changes for it goes to the owner before and after.
+
+## Not chosen
+
+- Each list kept as it was, with its sorts named.
+  - The lists disagree and a new sort has to be added to each.
+- Today's answer kept wherever a picture would change.
+  - It keeps an exception to hold a picture still, where each question has one answer in one place.
+- A table of every sort against every part that asks.
+  - It has a cell for each pair, and the cells drift apart as the lists did.
+
+## Consequences
+
+A new sort of drawn thing says what it is in one place, and every part keeps clear of it from then on. Pictures change where a list had left a thing out, such as a rounded corner that now keeps off a text of a cell. What each seeker keeps off and how far is still the seeker's, so a spec that lists what a text keeps clear of names the five things and not the sorts.

@@ -627,6 +627,11 @@ Issues
   - The router names no type of node and no shape, and what closes its way is built in `forbidden` of `src/layout/stages/bars.ts`.
   - The stages hand on one object that grows to about 100 fields, which I22: One context for the layout's stages is to end.
   - A list that changes may change pictures, and the owner sees each such change with its picture before and after.
+  - A survey of 2026-12-03 found about 20 such lists that disagree at about 15 points.
+    - A blocked bar label is reported twice: as `label-blocked` and as `text-crossing`.
+    - An edge to a layer may take a text of a cell as its stand-in, since the layer's nodes include its cell texts, which was not run.
+    - A lane's label and a lane's head are two boxes, and the lists pick one or the other.
+  - The owner chose on 2026-12-03 that the answer follows what a thing is, as decision 155 "Each drawn thing is one of five things, and every part asks by them" records.
 - found: four surveys of the code, 2026-11-20
 
 ## I84: A type of diagram has fixed places

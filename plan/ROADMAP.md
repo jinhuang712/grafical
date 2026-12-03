@@ -925,7 +925,6 @@ Once the work of CP3: A good picture with nothing tuned is done, its code is mad
 **Tasks:**
 
 - ⬜ Each sort is turned into geometry in one place: [I83: Each sort is turned into geometry in one place](ISSUES.md#i83-each-sort-is-turned-into-geometry-in-one-place)
-  - Open: [What the structure of 2026-11-20 leaves open](TODO.md#p1discussion-what-the-structure-of-2026-11-20-leaves-open).
 - 🟨 One declaration for each attribute: [I3: One declaration for each attribute](ISSUES.md#i3-one-declaration-for-each-attribute)
   - Open: [What the structure of 2026-11-20 leaves open](TODO.md#p1discussion-what-the-structure-of-2026-11-20-leaves-open).
 - 🟨 A shape is one file and a type of node is data: [I81: A shape is one file and a type of node is data](ISSUES.md#i81-a-shape-is-one-file-and-a-type-of-node-is-data)

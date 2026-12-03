@@ -132,3 +132,4 @@ Only decisions in force are kept, and git keeps the rest. A decision that anothe
 - [150. A sort's file reads no other sort, and what links two sorts lies with the whole diagram](150-a-sort-s-file-reads-no-other-sort-and-what-links-two-sorts-lies-with-the-whole-diagram.md) (2026-11-26)
 - [151. The file and the model in the code are one thing in two forms](151-the-file-and-the-model-in-the-code-are-one-thing-in-two-forms.md) (2026-11-26)
 - [154. A command runs on one context, and a typed path meets its folder only at the disk](154-a-command-runs-on-one-context-and-a-typed-path-meets-its-folder-only-at-the-disk.md) (2026-12-03)
+- [155. Each drawn thing is one of five things, and every part asks by them](155-each-drawn-thing-is-one-of-five-things-and-every-part-asks-by-them.md) (2026-12-03)

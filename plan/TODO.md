@@ -24,7 +24,7 @@
 
 ### [P1][DISCUSSION] What the structure of 2026-11-20 leaves open
 
-- description: Decision 148 "Objects say what a diagram is, the layout says where things go, and each thing has one home" sets the structure of the code, and seven points of it are not settled.
+- description: Decision 148 "Objects say what a diagram is, the layout says where things go, and each thing has one home" sets the structure of the code, and six points of it are not settled.
   - What a region is by its meaning, since GLOSSARY only lists the regions.
     - Proposed: a part of the picture that the agent names and the engine sizes, which holds nodes or keeps them apart.
   - Where the three things of `src/core/` lie, since the folder is named by who may read it: the problems · the records · points and boxes.
@@ -33,13 +33,12 @@
   - Whether an operation's name and words lie with the operations, since each sort's file in `src/objects/` declares them today.
   - How far setting and comparing an attribute come from its declaration, since decision 139 found a table of what a command does no shorter than the code.
     - Proposed: the regular part only, and what one attribute does alone stays in its entry.
-  - Which list holds where two of today's lists of sorts disagree, such as whether a text of a cell is solid for a rounded corner.
   - Whether nodes and edges are shared by every type of diagram, which only a second type can show.
   - Whether the rule of which margin and which gap wins lies with the theme, since `marginOf` and `spacingOf` in `src/layout/base/space.ts` read an object's own value, its styles and the stylesheet as the rule of a look does.
 - created: 2026-11-20
 - status: OPEN
 - found: the owner's talk on the code's structure, 2026-11-20.
-- blocks: I3: One declaration for each attribute · I83: Each sort is turned into geometry in one place · I84: A type of diagram has fixed places.
+- blocks: I3: One declaration for each attribute · I84: A type of diagram has fixed places.
 
 ### [P1][DISCUSSION] Where the documents differ from the guides of the `what-we-build` skill
 
