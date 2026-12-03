@@ -5,7 +5,7 @@ import { setLabel } from "../../objects/labels.ts";
 import { inGroup } from "../../objects/members.ts";
 import type { DiagramNode } from "../../objects/nodes/node.ts";
 import { type Found, findNode, nodesIn } from "../../objects/places.ts";
-import type { Lane, LaneRun } from "../../objects/regions/lane.ts";
+import { LANE_ATTRIBUTES, type Lane, type LaneRun } from "../../objects/regions/lane.ts";
 import type { Layer } from "../../objects/regions/layer.ts";
 import { laneRun } from "../../objects/runs.ts";
 import type { OpOf } from "../ops.ts";
@@ -217,7 +217,7 @@ function laneLooks(s: State, op: OpOf<"lane.set">, id: string, i: number): OpErr
   return firstRefusal([
     () => (op.style === undefined ? [] : styleOf(s, now, id, op.style, i)),
     () => {
-      ownOf(s, "lane", now, id, op);
+      ownOf(s, LANE_ATTRIBUTES.own, now, id, op);
       if (op.like === undefined) return [];
       return follow(
         s,

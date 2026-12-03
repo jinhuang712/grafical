@@ -6,7 +6,7 @@ import { z } from "zod";
 import { attribute, type Held, table } from "../file/attribute.ts";
 import { EDGE_SIDES, nodeId, text } from "../file/fields.ts";
 import { type Read, take } from "../file/read.ts";
-import { ownTable } from "../file/style-attributes.ts";
+import { OWN_LOOK } from "../file/style-attributes.ts";
 import { ID, many, ON_OFF, PLACE, TEXT } from "../file/words.ts";
 import { block, quote, ref } from "../file/write.ts";
 
@@ -19,10 +19,10 @@ const TEXT_FIELDS = {
   at: attribute({ value: z.number().min(0).max(1), number: true, reset: false }),
   /** true: a line below the picture, in the order the texts were made. */
   foot: attribute({ value: z.literal(true), words: ON_OFF, write: () => "true" }),
-  ...ownTable("text"),
+  ...OWN_LOOK,
 };
 
-const TEXT_ATTRIBUTES = table(TEXT_FIELDS);
+export const TEXT_ATTRIBUTES = table(TEXT_FIELDS);
 
 /**
  * A text (specs/decisions, "A text is the picture's own words, and a note is words about one object"): words of the picture's own about

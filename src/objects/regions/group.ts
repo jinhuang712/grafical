@@ -6,7 +6,7 @@ import { z } from "zod";
 import { type Held, reference, table } from "../file/attribute.ts";
 import { idSuffix, nodeId, text } from "../file/fields.ts";
 import { type Read, take } from "../file/read.ts";
-import { likeOf, ownTable, STYLE_MARKS } from "../file/style-attributes.ts";
+import { likeOf, OWN_LOOK, OWN_MARGINS, STYLE_MARKS } from "../file/style-attributes.ts";
 import { ID, many, one, PLACE, resettable, TEXT, words } from "../file/words.ts";
 import { block, opt } from "../file/write.ts";
 
@@ -23,7 +23,8 @@ export const DEFAULT_GROUP_KIND: GroupKind = "group";
 const GROUP_FIELDS = {
   /** The group this one sits inside, drawn as a box within its box (specs/decisions, "Every layered diagram type"). */
   in: reference({ to: ["group"], about: "the group it sits inside; - none" }),
-  ...ownTable("group"),
+  ...OWN_LOOK,
+  ...OWN_MARGINS,
   like: likeOf("group"),
   /** The styles it marks. */
   style: STYLE_MARKS,

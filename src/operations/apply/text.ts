@@ -3,7 +3,7 @@ import type { Diagram } from "../../objects/diagram.ts";
 import type { EdgeSide } from "../../objects/file/fields.ts";
 import { closest } from "../../objects/file/suggest.ts";
 import { dropMember, membersIn, orderMembers } from "../../objects/places.ts";
-import type { DiagramText } from "../../objects/texts/text.ts";
+import { type DiagramText, TEXT_ATTRIBUTES } from "../../objects/texts/text.ts";
 import type { OpOf } from "../ops.ts";
 import { unknownLayer } from "./find.ts";
 import { oneOfPlaces, type Place, placed, placeOf, resolveSlot, type Slot } from "./place.ts";
@@ -169,7 +169,7 @@ function createText(
   d.texts = [...(d.texts ?? []), made];
   const errors = placeText(s, made, at.given, i);
   if (errors.length > 0) return errors;
-  ownOf(s, "text", made, id, op);
+  ownOf(s, TEXT_ATTRIBUTES.own, made, id, op);
   return [];
 }
 
@@ -189,7 +189,7 @@ function changeText(
     x.text = op.text;
     touch(s, id);
   }
-  ownOf(s, "text", x, id, op);
+  ownOf(s, TEXT_ATTRIBUTES.own, x, id, op);
   return [];
 }
 

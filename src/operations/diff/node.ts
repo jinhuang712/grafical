@@ -1,7 +1,7 @@
 import type { Diagram } from "../../objects/diagram.ts";
 import { RESET } from "../../objects/file/words.ts";
 import { marksByNode } from "../../objects/marks.ts";
-import type { DiagramNode } from "../../objects/nodes/node.ts";
+import { type DiagramNode, NODE_ATTRIBUTES } from "../../objects/nodes/node.ts";
 import { nodesIn } from "../../objects/places.ts";
 import type { Op } from "../ops.ts";
 import type { Ctx } from "./context.ts";
@@ -36,7 +36,7 @@ function madeFlags(n: DiagramNode): Record<string, string> {
     ...(n.sublabel === undefined ? {} : { sublabel: n.sublabel }),
     ...sizeFlags(n),
     ...styleFlag(n.style),
-    ...ownFlags("node", undefined, n),
+    ...ownFlags(NODE_ATTRIBUTES.own, undefined, n),
   };
 }
 /** Removes every node that `after` does not hold. */

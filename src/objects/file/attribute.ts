@@ -60,6 +60,11 @@ export interface Attribute<
   help?: Help;
   /** The sorts of object it names, for a reference: each id must name one, and a removed one leaves it. */
   to?: readonly Target[];
+  /**
+   * true: a style's attribute the object holds itself, over the styles it marks (specs/decisions, "Every attribute of
+   * a style may be set on the object itself").
+   */
+  own?: true;
 }
 
 /** An attribute that keeps whether it has a help line: one with a line holds it for sure. */

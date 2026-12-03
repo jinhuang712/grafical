@@ -1,6 +1,5 @@
 import type { Diagram } from "../../objects/diagram.ts";
 import type { LabelAlign } from "../../objects/file/fields.ts";
-import { OWN_KEYS, type OwnSort } from "../../objects/file/style-attributes.ts";
 import { RESET } from "../../objects/file/words.ts";
 import { labelsOf } from "../../objects/labels.ts";
 import type { Op } from "../ops.ts";
@@ -53,14 +52,14 @@ export function keptStart(before: readonly string[], after: readonly string[]): 
   return kept;
 }
 /**
- * The flags of what an object holds of a style's attributes itself and did not hold so before, a reset for each it
- * held and no longer does (specs/decisions, "Every attribute of a style may be set on the object itself").
+ * The flags of what an object holds of a style's attributes `own` itself and did not hold so before, a reset for each
+ * it held and no longer does (specs/decisions, "Every attribute of a style may be set on the object itself").
  */
-export function ownFlags(sort: OwnSort, was: object | undefined, now: object | undefined) {
+export function ownFlags(own: readonly string[], was: object | undefined, now: object | undefined) {
   const a = (was ?? {}) as Record<string, unknown>;
   const b = (now ?? {}) as Record<string, unknown>;
   const out: Record<string, string> = {};
-  for (const k of OWN_KEYS[sort]) if (a[k] !== b[k]) out[k] = str(b[k]);
+  for (const k of own) if (a[k] !== b[k]) out[k] = str(b[k]);
   return out;
 }
 /** A style list as `--style` takes it, when there is one. */

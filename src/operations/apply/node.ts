@@ -2,7 +2,7 @@ import type { OpError } from "../../core/errors.ts";
 import { builtInType } from "../../objects/classes/type.ts";
 import type { SizeMultiple } from "../../objects/file/style-attributes.ts";
 import { RESET } from "../../objects/file/words.ts";
-import type { DiagramNode } from "../../objects/nodes/node.ts";
+import { type DiagramNode, NODE_ATTRIBUTES } from "../../objects/nodes/node.ts";
 import { everyNode, type Found, findNode, takeNode } from "../../objects/places.ts";
 import type { SizeStep } from "../../shapes/sizes.ts";
 import { shapeOf } from "../../theme/paint.ts";
@@ -126,7 +126,7 @@ function nodeLooks(s: State, op: OpOf<"node.set">, id: string, i: number): OpErr
   return firstRefusal([
     () => (op.style === undefined ? [] : styleOf(s, node, id, op.style, i)),
     () => {
-      ownOf(s, "node", node, id, op);
+      ownOf(s, NODE_ATTRIBUTES.own, node, id, op);
       return multiplesOf(s, node, op, i);
     },
     () =>

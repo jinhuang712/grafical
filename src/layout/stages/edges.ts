@@ -1,5 +1,5 @@
 import type { Point, Rect } from "../../core/geometry.ts";
-import { copyOwn } from "../../objects/file/style-attributes.ts";
+import { LABEL_LOOK } from "../../objects/texts/label.ts";
 import { type Looking, lookOf } from "../../theme/look.ts";
 import { edgeWidth } from "../../theme/paint.ts";
 import { segmentHits } from "../base/rects.ts";
@@ -132,7 +132,7 @@ function labelLookOf(c: Noded, e: Edge) {
   const label = c.labels.get(e.id);
   if (label === undefined) return lookOf(c.d, undefined);
   const held: Looking = { id: e.id };
-  copyOwn("label", label, held);
+  LABEL_LOOK.copy(label, held);
   if (label.style !== undefined) held.style = [...label.style];
   return lookOf(c.d, held);
 }

@@ -4,6 +4,7 @@ import type { Diagram } from "../../objects/diagram.ts";
 import { labelOf } from "../../objects/labels.ts";
 import { marksByNode } from "../../objects/marks.ts";
 import { membersIn, nodesIn } from "../../objects/places.ts";
+import { LAYER_ATTRIBUTES } from "../../objects/regions/layer.ts";
 import { nodeText } from "./node.ts";
 import { IDS, type Noun, owned, place, STYLE, styled } from "./shared.ts";
 import { textText } from "./text.ts";
@@ -15,7 +16,7 @@ export const layer: Noun = {
     {
       noun: "layer",
       verb: "set",
-      own: "layer",
+      own: LAYER_ATTRIBUTES.own,
       about: "make layers, or change them",
       args: [IDS("the layers, comma-separated")],
       flags: [
@@ -119,7 +120,7 @@ export function showLayers(d: Diagram): string[] {
     const look = l.look === undefined ? "" : ` look=${l.look}`;
     const { label, at } = labelWords(d, l.id);
     lines.push(
-      `layer ${l.id}${label}${lane}${look}${at}${owned("layer", l)}${styled(l)}: ${nodes}`,
+      `layer ${l.id}${label}${lane}${look}${at}${owned(LAYER_ATTRIBUTES.own, l)}${styled(l)}: ${nodes}`,
     );
   }
   if (d.layers.length === 0) lines.push("(no layers)");

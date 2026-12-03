@@ -8,9 +8,9 @@
 // own block.
 
 import type { Diagram } from "./diagram.ts";
-import { OWN_KEYS } from "./file/style-attributes.ts";
 import {
   type GroupTitle,
+  LABEL_LOOK,
   LABEL_WORDS,
   type Label,
   type LabelledSort,
@@ -25,7 +25,7 @@ export type LabelChange = { [K in Exclude<keyof Label, "on">]?: Label[K] | undef
 
 /** The words of a label each sort holds. A group's at, side and place are its place, set together. */
 const WORDS: Record<LabelledSort, readonly (keyof Label)[]> = {
-  edge: ["text", "seat", "align", "style", ...OWN_KEYS.label],
+  edge: ["text", "seat", "align", "style", ...LABEL_LOOK.own],
   layer: ["text", "at"],
   group: ["text", "sublabel"],
   lane: ["text", "align", "at"],

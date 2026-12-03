@@ -253,7 +253,7 @@ function groupLooks(s: State, op: OpOf<"group.set">, id: string, i: number): OpE
     () => (op.type === undefined ? [] : groupType(s, group, id, op.type, i)),
     () => (op.style === undefined ? [] : styleOf(s, group, id, op.style, i)),
     () => {
-      ownOf(s, "group", group, id, op);
+      ownOf(s, GROUP_ATTRIBUTES.own, group, id, op);
       if (op.like === undefined) return [];
       return follow(
         s,

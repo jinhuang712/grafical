@@ -6,19 +6,20 @@ import { z } from "zod";
 import { type Held, table } from "../file/attribute.ts";
 import { nodeId } from "../file/fields.ts";
 import { type Read, readHeads } from "../file/read.ts";
-import { likeOf, ownTable, STYLE_MARKS } from "../file/style-attributes.ts";
+import { likeOf, OWN_LOOK, OWN_MARGINS, STYLE_MARKS } from "../file/style-attributes.ts";
 import { ID, many, PLACE, TEXT } from "../file/words.ts";
 import { writeHeads } from "../file/write.ts";
 
 /** The lane's attributes after its id, in the order of its block (specs/decisions, "An attribute is declared once, and its order is its block's"). */
 const LANE_FIELDS = {
-  ...ownTable("lane"),
+  ...OWN_LOOK,
+  ...OWN_MARGINS,
   like: likeOf("lane"),
   /** The styles it marks. */
   style: STYLE_MARKS,
 };
 
-const LANE_ATTRIBUTES = table(LANE_FIELDS);
+export const LANE_ATTRIBUTES = table(LANE_FIELDS);
 
 /**
  * A lane: a labelled band that names who owns what (specs/decisions, "Lanes run one way"). Its members name

@@ -12,7 +12,7 @@ import {
   orderMembers,
   orderNodes,
 } from "../../objects/places.ts";
-import type { Layer, LayerLook } from "../../objects/regions/layer.ts";
+import { LAYER_ATTRIBUTES, type Layer, type LayerLook } from "../../objects/regions/layer.ts";
 import { cellTexts } from "../../objects/texts/text.ts";
 import type { OpOf } from "../ops.ts";
 import { unknownLayer, unknownNode } from "./find.ts";
@@ -84,7 +84,7 @@ function layerLooks(
     () => (op.lane === undefined ? [] : laneOf(s, id, op.lane, at.lane, i)),
     () => (op.style === undefined ? [] : styleOf(s, layer, id, op.style, i)),
     () => {
-      ownOf(s, "layer", layer, id, op);
+      ownOf(s, LAYER_ATTRIBUTES.own, layer, id, op);
       return [];
     },
   ]);

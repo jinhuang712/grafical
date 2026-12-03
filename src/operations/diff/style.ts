@@ -1,5 +1,11 @@
+import { EDGE_ATTRIBUTES } from "../../objects/edges/edge.ts";
 import { labelsOf } from "../../objects/labels.ts";
+import { NODE_ATTRIBUTES } from "../../objects/nodes/node.ts";
 import { everyNode } from "../../objects/places.ts";
+import { COLUMN_ATTRIBUTES } from "../../objects/regions/column.ts";
+import { GROUP_ATTRIBUTES } from "../../objects/regions/group.ts";
+import { LANE_ATTRIBUTES } from "../../objects/regions/lane.ts";
+import { LAYER_ATTRIBUTES } from "../../objects/regions/layer.ts";
 import type { Ctx } from "./context.ts";
 import { fields, joined, type Noun, ownFlags, resets, said, same } from "./shared.ts";
 
@@ -55,7 +61,7 @@ export function stylesKept(cx: Ctx): void {
   // out with the spacing and looks of the end (specs/decisions, "Styles set spacing as CSS does, and a later style
   // wins"). What is made later marks its styles as it is made.
   const marksKept = <T extends { id: string; style?: string[] }>(
-    noun: Noun,
+    [noun, own]: [Noun, readonly string[]],
     was: readonly T[],
     now: readonly T[],
     kept: (id: string) => boolean,
@@ -64,17 +70,21 @@ export function stylesKept(cx: Ctx): void {
       if (!kept(x.id)) continue;
       const old = was.find((y) => y.id === x.id);
       if (!same(old?.style, x.style)) ops.push(said(noun, x.id, { style: joined(x.style) }));
-      const flags = ownFlags(noun, old, x);
+      const flags = ownFlags(own, old, x);
       if (Object.keys(flags).length > 0) ops.push(said(noun, x.id, flags));
     }
   };
   const bLayerIds = new Set(b.layers.map((l) => l.id));
-  marksKept("layer", b.layers, a.layers, (id) => bLayerIds.has(id));
-  marksKept("node", everyNode(b), everyNode(a), (id) => bN.has(id));
-  marksKept("group", b.groups ?? [], a.groups ?? [], (id) => keptGroups.has(id));
-  marksKept("lane", b.lanes ?? [], a.lanes ?? [], (id) => keptLanes.has(id));
-  marksKept("column", b.columns ?? [], a.columns ?? [], (id) => keptColumns.has(id));
-  marksKept("edge", b.edges, a.edges, (id) => keptEdges.has(id));
+  marksKept(["layer", LAYER_ATTRIBUTES.own], b.layers, a.layers, (id) => bLayerIds.has(id));
+  marksKept(["node", NODE_ATTRIBUTES.own], everyNode(b), everyNode(a), (id) => bN.has(id));
+  marksKept(["group", GROUP_ATTRIBUTES.own], b.groups ?? [], a.groups ?? [], (id) =>
+    keptGroups.has(id),
+  );
+  marksKept(["lane", LANE_ATTRIBUTES.own], b.lanes ?? [], a.lanes ?? [], (id) => keptLanes.has(id));
+  marksKept(["column", COLUMN_ATTRIBUTES.own], b.columns ?? [], a.columns ?? [], (id) =>
+    keptColumns.has(id),
+  );
+  marksKept(["edge", EDGE_ATTRIBUTES.own], b.edges, a.edges, (id) => keptEdges.has(id));
   labelStylesKept(cx);
 }
 

@@ -1,10 +1,10 @@
 import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import type { EdgeSide, LabelAlign } from "../../objects/file/fields.ts";
-import { copyOwn, OWN_KEYS } from "../../objects/file/style-attributes.ts";
 import { RESET } from "../../objects/file/words.ts";
 import { labelOf, setLabel, titleOf } from "../../objects/labels.ts";
 import { findNode } from "../../objects/places.ts";
+import { LABEL_LOOK } from "../../objects/texts/label.ts";
 import type { OpOf } from "../ops.ts";
 import { unknownEdge } from "./find.ts";
 import { badValue, firstRefusal, type Run, type State, touch } from "./shared.ts";
@@ -51,13 +51,13 @@ function labelStyle(s: State, op: LabelOp, id: string, i: number): OpError[] {
 
 /** What an edge's label holds itself, over the styles it marks. */
 function labelOwn(s: State, op: LabelOp, id: string, i: number): OpError[] {
-  if (!namesOwn("label", op)) return [];
+  if (!namesOwn(LABEL_LOOK.own, op)) return [];
   const refused = notLabelledEdge(s, id, i);
   if (refused !== undefined) return [refused];
   const look: Record<string, unknown> = {};
-  copyOwn("label", labelOf(s.d, id) ?? {}, look);
-  ownOf(s, "label", look, id, op);
-  setLabel(s.d, id, Object.fromEntries(OWN_KEYS.label.map((k) => [k, look[k]])));
+  LABEL_LOOK.copy(labelOf(s.d, id) ?? {}, look);
+  ownOf(s, LABEL_LOOK.own, look, id, op);
+  setLabel(s.d, id, Object.fromEntries(LABEL_LOOK.own.map((k) => [k, look[k]])));
   return [];
 }
 

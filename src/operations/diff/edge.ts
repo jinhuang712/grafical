@@ -1,7 +1,7 @@
-import type { Edge } from "../../objects/edges/edge.ts";
+import { EDGE_ATTRIBUTES, type Edge } from "../../objects/edges/edge.ts";
 import { RESET } from "../../objects/file/words.ts";
 import { labelsOf } from "../../objects/labels.ts";
-import type { Label } from "../../objects/texts/label.ts";
+import { LABEL_LOOK, type Label } from "../../objects/texts/label.ts";
 import type { Op } from "../ops.ts";
 import type { Ctx } from "./context.ts";
 import { labelAligns, onOff, ownFlags, str } from "./shared.ts";
@@ -61,7 +61,7 @@ function edgeAdd(e: Edge, made: ReadonlySet<string>): Op {
     ...edgeSides(e),
     ...edgeSteering(e, made),
     ...edgeLooks(e),
-    ...ownFlags("edge", undefined, e),
+    ...ownFlags(EDGE_ATTRIBUTES.own, undefined, e),
   };
 }
 /** How an edge is weighted: thin is no weight (specs/decisions, "Edge weights"). */
@@ -99,7 +99,7 @@ function labelSays(id: string, label: Label): Op[] {
   if (label.seat !== undefined) texts.push({ op: "label.set", ids: [id], seat: label.seat });
   if (label.style !== undefined && label.style.length > 0)
     texts.push({ op: "label.set", ids: [id], style: label.style.join(",") });
-  const look = ownFlags("label", undefined, label);
+  const look = ownFlags(LABEL_LOOK.own, undefined, label);
   if (label.text !== undefined && Object.keys(look).length > 0)
     texts.push({ op: "label.set", ids: [id], ...look });
   return texts;
@@ -142,7 +142,7 @@ function endsAndLabel(ops: Op[], e: Edge, was: Edge, { had, now }: Labels): void
   if (now.text !== had.text) ops.push(set(e.id, { label: str(now.text) }));
   // A label's own look goes with its label, so only a label that stays or comes says it.
   if (now.text !== undefined) {
-    const look = ownFlags("label", had.text === undefined ? undefined : had, now);
+    const look = ownFlags(LABEL_LOOK.own, had.text === undefined ? undefined : had, now);
     if (Object.keys(look).length > 0) ops.push({ op: "label.set", ids: [e.id], ...look });
   }
 }

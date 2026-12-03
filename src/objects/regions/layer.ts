@@ -5,7 +5,7 @@ import { z } from "zod";
 import { attribute, type Held, table } from "../file/attribute.ts";
 import { nodeId, text } from "../file/fields.ts";
 import { type Block, list, type Read, value } from "../file/read.ts";
-import { ownTable, STYLE_MARKS } from "../file/style-attributes.ts";
+import { OWN_LOOK, OWN_MARGINS, STYLE_MARKS } from "../file/style-attributes.ts";
 import { ID, many, one, PLACE, resettable, TEXT } from "../file/words.ts";
 import { block, ref } from "../file/write.ts";
 
@@ -22,12 +22,13 @@ const LAYER_FIELDS = {
   lane: attribute({ value: nodeId, write: ref }),
   /** How the layer is drawn; a layer with a look is drawn though no edge ends at it. Absent: the layer is drawn only once an edge ends at it, a box with no node in it and a band with nodes (specs/decisions, "A layer with no node as one bar", "Layers unseen, groups as systems"). */
   look: attribute({ value: z.enum(LAYER_LOOKS) }),
-  ...ownTable("layer"),
+  ...OWN_LOOK,
+  ...OWN_MARGINS,
   /** The styles it marks (specs/decisions, "Styles set spacing as CSS does, and a later style wins"). */
   style: STYLE_MARKS,
 };
 
-const LAYER_ATTRIBUTES = table(LAYER_FIELDS);
+export const LAYER_ATTRIBUTES = table(LAYER_FIELDS);
 
 export interface Layer extends Held<typeof LAYER_FIELDS> {
   id: string;

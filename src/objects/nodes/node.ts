@@ -7,7 +7,13 @@ import { attribute, type Held, table } from "../file/attribute.ts";
 import type { LabelAlign } from "../file/fields.ts";
 import { LABEL_ALIGNS, nodeId, text } from "../file/fields.ts";
 import { type Block, type Read, take } from "../file/read.ts";
-import { likeOf, ownTable, SIZE_TABLE, STYLE_MARKS } from "../file/style-attributes.ts";
+import {
+  likeOf,
+  OWN_LOOK,
+  OWN_MARGINS,
+  SIZE_TABLE,
+  STYLE_MARKS,
+} from "../file/style-attributes.ts";
 import { ID, many, one, PLACE, resettable, TEXT } from "../file/words.ts";
 import { block, opt, quote, ref } from "../file/write.ts";
 
@@ -46,13 +52,14 @@ const NODE_FIELDS = {
   // Its size, and its width and height as multiples of those it would otherwise have, over its styles. Absent: the
   // engine sizes the node to its text, unless the diagram's sizing is fixed (specs/decisions, "Nodes sized to their text").
   ...SIZE_TABLE,
-  ...ownTable("node"),
+  ...OWN_LOOK,
+  ...OWN_MARGINS,
   like: likeOf("node"),
   /** The styles it marks, a later one over an earlier one. */
   style: STYLE_MARKS,
 };
 
-const NODE_ATTRIBUTES = table(NODE_FIELDS);
+export const NODE_ATTRIBUTES = table(NODE_FIELDS);
 
 export const nodeSchema = z.strictObject({
   id: nodeId,

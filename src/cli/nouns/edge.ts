@@ -1,9 +1,14 @@
 // The edge noun: its flags, its help pages and its line in `show`.
 
 import type { Diagram } from "../../objects/diagram.ts";
-import { DEFAULT_EDGE_KIND, type Edge, STEP_NUMBER_MAX } from "../../objects/edges/edge.ts";
+import {
+  DEFAULT_EDGE_KIND,
+  EDGE_ATTRIBUTES,
+  type Edge,
+  STEP_NUMBER_MAX,
+} from "../../objects/edges/edge.ts";
 import { labelsOf } from "../../objects/labels.ts";
-import type { Label } from "../../objects/texts/label.ts";
+import { LABEL_LOOK, type Label } from "../../objects/texts/label.ts";
 import { IDS, like, type Noun, owned, STYLE, styled } from "./shared.ts";
 
 export const edge: Noun = {
@@ -13,7 +18,7 @@ export const edge: Noun = {
     {
       noun: "edge",
       verb: "set",
-      own: "edge",
+      own: EDGE_ATTRIBUTES.own,
       about: "make edges, or change them",
       args: [IDS("the edges, comma-separated, such as api-db")],
       flags: [
@@ -111,9 +116,9 @@ function edgeLook(e: Edge, label: Label): string {
 /** An edge as one line of `show`: its id and ends, its tags, and its label. */
 function edgeText(e: Edge, label: Label): string {
   let s = `${e.id} (${e.from}->${e.to})${edgeLook(e, label)}`;
-  s += owned("label", label, (k, v) => ` [label ${k} ${v}]`);
+  s += owned(LABEL_LOOK.own, label, (k, v) => ` [label ${k} ${v}]`);
   s += tag("out", e.out) + tag("in", e.in) + tag("weight", e.weight) + tag("number", e.number);
-  s += owned("edge", e, (k, v) => ` [${k} ${v}]`);
+  s += owned(EDGE_ATTRIBUTES.own, e, (k, v) => ` [${k} ${v}]`);
   s += styled(e);
   const text = label.text;
   if (text !== undefined) s += ` ${text.includes("\n") ? JSON.stringify(text) : text}`;

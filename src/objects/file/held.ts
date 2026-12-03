@@ -255,6 +255,12 @@ function prune<O extends object>(
   return { changed, kept: out as O };
 }
 
+/** The attributes of a table that are a style's attributes the object holds itself, by their names in the model. */
+export type Own<T extends Table> = {
+  [K in keyof T]: T[K] extends { own: true } ? K : never;
+}[keyof T] &
+  string;
+
 /** What every attribute of a table does alike, for `table` to give with the table. */
 export function bundle<T extends Table>(t: T) {
   return {
@@ -264,6 +270,10 @@ export function bundle<T extends Table>(t: T) {
     references: Object.entries(t)
       .filter(([, a]) => a.to !== undefined)
       .map(([k, a]) => kebab(fieldOf(k, a))),
+    /** The style's attributes the object holds itself, by their names in the model, in the table's order. */
+    own: Object.entries(t)
+      .filter(([, a]) => a.own === true)
+      .map(([k]) => k) as Own<T>[],
     /** Every sort of object the references may name. */
     to: unique(Object.values(t).flatMap((a) => a.to ?? [])) as Target[],
     /** The object's attributes as its line in `show` says them: ` flag=words` for each. */

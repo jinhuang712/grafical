@@ -6,6 +6,7 @@ import { setLabel, takeLabel } from "../../objects/labels.ts";
 import { groupNodes } from "../../objects/members.ts";
 import type { DiagramNode } from "../../objects/nodes/node.ts";
 import { findNode, nodesIn } from "../../objects/places.ts";
+import { COLUMN_ATTRIBUTES } from "../../objects/regions/column.ts";
 import type { OpOf } from "../ops.ts";
 import { nodeIds } from "./find.ts";
 import { conflicting, givenPlaces, type Place, placed, placeOf } from "./place.ts";
@@ -223,6 +224,6 @@ function columnLooks(s: State, op: OpOf<"column.set">, id: string, i: number): O
     else setLabel(s.d, id, { text: op.label });
     touch(s, id);
   }
-  ownOf(s, "column", column, id, op);
+  ownOf(s, COLUMN_ATTRIBUTES.own, column, id, op);
   return [];
 }

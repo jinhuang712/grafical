@@ -4,6 +4,7 @@
 
 import { z } from "zod";
 import type { OpError } from "../../core/errors.ts";
+import { type Given, table } from "../file/attribute.ts";
 import {
   EDGE_SIDES,
   type EdgeSide,
@@ -13,15 +14,7 @@ import {
   text,
 } from "../file/fields.ts";
 import { type Block, type Read, take, value } from "../file/read.ts";
-import {
-  OWN_KEYS,
-  type Own,
-  own,
-  ownAttrs,
-  ownFields,
-  ownWords,
-  takeOwn,
-} from "../file/style-attributes.ts";
+import { OWN_LOOK } from "../file/style-attributes.ts";
 import { many, resettable, resettableNumber, STYLE, TEXT } from "../file/words.ts";
 import { block, kebab, marks, opt, quote, ref } from "../file/write.ts";
 
@@ -64,7 +57,7 @@ export const GROUP_TITLES: readonly GroupTitle[] = [
  * align · a group's its text, sublabel, and at, side and place together. A block may state no text, and then holds
  * only its other words, which the file does not write.
  */
-export interface Label extends Readonly<Own<"label">> {
+export interface Label extends Readonly<Given<typeof OWN_LOOK>> {
   /** The ID of the edge or the region it is on. */
   readonly on: string;
   readonly text?: string;
@@ -84,6 +77,9 @@ export interface Label extends Readonly<Own<"label">> {
   readonly style?: readonly string[];
 }
 
+/** What an edge's label holds of a style's attributes itself, over the styles it marks. */
+export const LABEL_LOOK = table(OWN_LOOK);
+
 /** The words of a label after its `on`, in the order of its block. */
 export const LABEL_WORDS = [
   "text",
@@ -93,7 +89,7 @@ export const LABEL_WORDS = [
   "place",
   "seat",
   "align",
-  ...OWN_KEYS.label,
+  ...(Object.keys(OWN_LOOK) as (keyof typeof OWN_LOOK)[]),
   "style",
 ] as const satisfies readonly (keyof Label)[];
 
@@ -116,7 +112,7 @@ const SCHEMAS = {
     text: text.optional(),
     align: z.enum(LABEL_ALIGNS).optional(),
     style: styleNames,
-    ...ownFields("label"),
+    ...LABEL_LOOK.schema,
     seat: z.enum(["beside"]).optional(),
   }),
   layer: z.strictObject({ on, text: text.optional(), at: fraction.optional() }),
@@ -201,7 +197,7 @@ function labelBlock(l: Label & { text: string }): string {
     ["place", l.place],
     ["seat", l.seat],
     ["align", l.align],
-    ...own("label", l),
+    ...LABEL_LOOK.write(l),
     ["style", marks(l.style === undefined ? undefined : [...l.style])],
   ]);
 }
@@ -225,7 +221,7 @@ function readLabel(b: Block, id: string): Record<string, unknown> {
   take(b, { side: "side", place: "place", seat: "seat", align: "align" }, o);
   const style = b.attrs.get("style");
   if (typeof style === "string") o.style = style.split(" ").map((x) => x.slice(1));
-  takeOwn(b, "label", o);
+  LABEL_LOOK.take(b, o);
   return o;
 }
 
@@ -273,7 +269,7 @@ export function strayLook(r: Read): { name: string; line: number } | undefined {
   for (const b of r.of("label")) {
     const on = b.attrs.get("on");
     if (typeof on !== "string" || edgeIds.has(value(on) as string)) continue;
-    for (const name of [...ownAttrs("label"), "style"]) {
+    for (const name of [...LABEL_LOOK.names, "style"]) {
       const line = b.at.get(name);
       if (line !== undefined) return { name, line };
     }
@@ -290,6 +286,6 @@ export const LABEL_OPS = {
     side: resettable(z.enum(EDGE_SIDES)),
     place: resettable(z.enum(LABEL_PLACES)),
     seat: resettable(z.enum(["on", "beside"])),
-    ...ownWords("label"),
+    ...LABEL_LOOK.words,
   }),
 };

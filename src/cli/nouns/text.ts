@@ -1,7 +1,7 @@
 // The text noun: its flags, its help pages and its line in `show`.
 
 import type { Diagram } from "../../objects/diagram.ts";
-import type { DiagramText } from "../../objects/texts/text.ts";
+import { type DiagramText, TEXT_ATTRIBUTES } from "../../objects/texts/text.ts";
 import { IDS, type Noun, owned, place } from "./shared.ts";
 
 export const text: Noun = {
@@ -11,7 +11,7 @@ export const text: Noun = {
     {
       noun: "text",
       verb: "set",
-      own: "text",
+      own: TEXT_ATTRIBUTES.own,
       about: "make texts of the picture's own, or change them",
       args: [IDS("the texts, comma-separated")],
       flags: [
@@ -92,7 +92,7 @@ export function textText(t: DiagramText, line: "layer's line" | "own line"): str
   if (line === "own line" && t.layer !== undefined) s += ` layer=${t.layer}`;
   if (t.side !== undefined) s += ` side=${t.side} at=${t.at ?? 0}`;
   if (t.foot === true) s += " foot=on";
-  return s + owned("text", t);
+  return s + owned(TEXT_ATTRIBUTES.own, t);
 }
 
 /** The texts that sit at a side or at the foot; a text in a cell is on its layer's line. */

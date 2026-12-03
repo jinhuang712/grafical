@@ -12,7 +12,7 @@ import { buildEdge, edgeSchema } from "./edges/edge.ts";
 import { attribute, type Held, table } from "./file/attribute.ts";
 import { text } from "./file/fields.ts";
 import { type Block, take } from "./file/read.ts";
-import { ownTable, STYLE_MARKS } from "./file/style-attributes.ts";
+import { OWN_MARGINS, own, STYLE_MARKS } from "./file/style-attributes.ts";
 import { one, resettable, TEXT } from "./file/words.ts";
 import { block, quote } from "./file/write.ts";
 import type { Legend } from "./legend/legend.ts";
@@ -60,7 +60,8 @@ export const DIAGRAM_FIELDS = {
   caption: attribute({ value: text, write: quote }),
   /** A built-in stylesheet's name, or a stylesheet's path relative to the file (specs/decisions, "A stylesheet is a .grafical file, and the built-in ones form a library"). Absent: the default. */
   stylesheet: attribute({ value: text, write: quote }),
-  ...ownTable("diagram"),
+  ...OWN_MARGINS,
+  ...own("rowGap", "columnGap"),
   /** The styles the diagram marks, such as its spacing (specs/decisions, "Styles set spacing as CSS does, and a later style wins"). */
   style: STYLE_MARKS,
   /** How edges are drawn. Absent: square corners, or the stylesheet's (specs/decisions, "Edges may be drawn square or round"). */
@@ -92,7 +93,7 @@ export const DIAGRAM_FIELDS = {
   sizing: attribute({ value: z.enum(["fixed"]), words: resettable(z.enum(SIZINGS)) }),
 };
 
-const DIAGRAM_ATTRIBUTES = table(DIAGRAM_FIELDS);
+export const DIAGRAM_ATTRIBUTES = table(DIAGRAM_FIELDS);
 
 export interface Diagram extends Held<typeof DIAGRAM_FIELDS> {
   /** The format version (DESIGNS.md, "What `grafical` cannot fully read, it refuses"). */

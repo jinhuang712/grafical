@@ -14,7 +14,7 @@ export const group: Noun = {
     {
       noun: "group",
       verb: "set",
-      own: "group",
+      own: GROUP_ATTRIBUTES.own,
       about: "make groups, or change them; nodes join one with node --set --group",
       args: [IDS("the groups, comma-separated")],
       flags: [
@@ -142,7 +142,7 @@ export function showGroups(d: Diagram): string[] {
     const inner = (d.groups ?? []).filter((x) => x.in === g.id).map((x) => `group ${x.id}`);
     const label = labelOf(d, g.id);
     lines.push(
-      `group ${g.id} ${JSON.stringify(label?.text)}${groupFacts(g, label)}${owned("group", g)}${styled(g)}: ${[...members, ...inner].join(", ") || "(empty)"}`,
+      `group ${g.id} ${JSON.stringify(label?.text)}${groupFacts(g, label)}${owned(GROUP_ATTRIBUTES.own, g)}${styled(g)}: ${[...members, ...inner].join(", ") || "(empty)"}`,
     );
   }
   return lines;

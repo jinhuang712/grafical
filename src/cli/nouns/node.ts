@@ -2,7 +2,7 @@
 
 import type { Marks } from "../../objects/marks.ts";
 import { MARK_SLOTS, markStyle, markText } from "../../objects/nodes/mark.ts";
-import type { DiagramNode } from "../../objects/nodes/node.ts";
+import { type DiagramNode, NODE_ATTRIBUTES } from "../../objects/nodes/node.ts";
 import { IDS, like, type Noun, owned, place, STYLE, styled } from "./shared.ts";
 
 export const node: Noun = {
@@ -12,7 +12,7 @@ export const node: Noun = {
     {
       noun: "node",
       verb: "set",
-      own: "node",
+      own: NODE_ATTRIBUTES.own,
       about: "make nodes, or change them",
       args: [IDS("the nodes, comma-separated")],
       flags: [
@@ -151,5 +151,5 @@ export function nodeText(n: DiagramNode, marks: Marks | undefined): string {
   for (const k of PLACE_KEYS) s += kv(k, n[k]);
   if (n.sublabel !== undefined) s += ` sub=${JSON.stringify(n.sublabel)}`;
   if (n.textAlign !== undefined) s += ` [label ${n.textAlign}]`;
-  return s + owned("node", n) + styled(n) + marksText(marks);
+  return s + owned(NODE_ATTRIBUTES.own, n) + styled(n) + marksText(marks);
 }

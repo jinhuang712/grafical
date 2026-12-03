@@ -6,18 +6,18 @@ import { z } from "zod";
 import { type Held, table } from "../file/attribute.ts";
 import { nodeId, text } from "../file/fields.ts";
 import { type Read, readHeads } from "../file/read.ts";
-import { ownTable, STYLE_MARKS } from "../file/style-attributes.ts";
+import { OWN_MARGINS, STYLE_MARKS } from "../file/style-attributes.ts";
 import { ID, many, PLACE, resettable } from "../file/words.ts";
 import { writeHeads } from "../file/write.ts";
 
 /** The column's attributes after its id, in the order of its block (specs/decisions, "An attribute is declared once, and its order is its block's"). */
 const COLUMN_FIELDS = {
-  ...ownTable("column"),
+  ...OWN_MARGINS,
   /** The styles it marks (specs/decisions, "Styles set spacing as CSS does, and a later style wins"). */
   style: STYLE_MARKS,
 };
 
-const COLUMN_ATTRIBUTES = table(COLUMN_FIELDS);
+export const COLUMN_ATTRIBUTES = table(COLUMN_FIELDS);
 
 /** A column (specs/decisions, "Columns beside layers"): a guide that its nodes follow, left of the next column's in every layer. */
 export interface Column extends Held<typeof COLUMN_FIELDS> {

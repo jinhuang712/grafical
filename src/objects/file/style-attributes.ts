@@ -6,9 +6,8 @@ import { z } from "zod";
 import { SIZE_STEPS } from "../../shapes/sizes.ts";
 import { attribute, type Held, table } from "./attribute.ts";
 import { nodeId } from "./fields.ts";
-import { type Block, take } from "./read.ts";
 import { STYLE, type Words } from "./words.ts";
-import { type Attr, kebab, ref } from "./write.ts";
+import { ref } from "./write.ts";
 
 /** Three quarters: the one multiple below 1, since a smaller node would seldom fit its text (refused as `overflow`). */
 const SIZE_THREE_QUARTERS = 0.75;
@@ -98,69 +97,21 @@ export const STYLE_KEYS = Object.keys(STYLE_TABLE) as StyleKey[];
 export const SIZE_KEYS = ["size", "width", "height"] as const;
 
 /**
- * The attributes of a style each sort also holds itself, over the styles it marks, in the order of the `<style>`
- * table (specs/decisions, "Every attribute of a style may be set on the object itself"). Each means one thing on every
- * sort it fits: `fill`, `border` and `border-width` the inside and the outline, `color` the ink (the text, or an
- * edge's line), and a margin the room outside the object's own box on that side. `label` is an edge's label, which
- * holds its own under the edge's `labelLook`.
+ * A style's attributes an object holds itself, over the styles it marks, as attributes of its sort's table
+ * (specs/decisions, "Every attribute of a style may be set on the object itself"). Each means one thing on every sort
+ * it fits: `fill`, `border` and `border-width` the inside and the outline, `color` the ink (the text, or an edge's
+ * line), and a margin the room outside the object's own box on that side.
  */
-export const OWN_KEYS = {
-  diagram: ["marginTop", "marginRight", "marginBottom", "marginLeft", "rowGap", "columnGap"],
-  layer: [
-    "fill",
-    "border",
-    "borderWidth",
-    "color",
-    "marginTop",
-    "marginRight",
-    "marginBottom",
-    "marginLeft",
-  ],
-  node: [
-    "fill",
-    "border",
-    "borderWidth",
-    "color",
-    "marginTop",
-    "marginRight",
-    "marginBottom",
-    "marginLeft",
-  ],
-  edge: ["color"],
-  group: [
-    "fill",
-    "border",
-    "borderWidth",
-    "color",
-    "marginTop",
-    "marginRight",
-    "marginBottom",
-    "marginLeft",
-  ],
-  lane: [
-    "fill",
-    "border",
-    "borderWidth",
-    "color",
-    "marginTop",
-    "marginRight",
-    "marginBottom",
-    "marginLeft",
-  ],
-  column: ["marginTop", "marginRight", "marginBottom", "marginLeft"],
-  label: ["fill", "border", "borderWidth", "color"],
-  text: ["fill", "border", "borderWidth", "color"],
-} as const satisfies Record<string, readonly StyleKey[]>;
-export type OwnSort = keyof typeof OWN_KEYS;
-
-/** What an object of a sort holds of a style's attributes itself. */
-export type Own<S extends OwnSort> = Pick<Look, (typeof OWN_KEYS)[S][number]>;
-
-/** What a sort holds of a style's attributes itself, as attributes of the sort's own table. */
-export const ownTable = <S extends OwnSort>(sort: S) =>
-  Object.fromEntries(OWN_KEYS[sort].map((k) => [k, STYLE_TABLE[k]])) as {
-    [K in (typeof OWN_KEYS)[S][number]]: (typeof STYLE_TABLE)[K];
+export const own = <const K extends StyleKey>(...keys: K[]) =>
+  Object.fromEntries(keys.map((k) => [k, { ...STYLE_TABLE[k], own: true }])) as {
+    [P in K]: (typeof STYLE_TABLE)[P] & { own: true };
   };
+
+/** The inside, the outline and the ink of an object, which it holds itself. */
+export const OWN_LOOK = own("fill", "border", "borderWidth", "color");
+
+/** The room outside an object's own box on each side, which it holds itself. */
+export const OWN_MARGINS = own("marginTop", "marginRight", "marginBottom", "marginLeft");
 
 /** The object of its own sort `sort` whose look an object follows (specs/decisions, "`like` follows an object's look and nothing else"). */
 export const likeOf = (sort: string) =>
@@ -193,15 +144,6 @@ export const LOOK_TABLE = {
   color: STYLE_TABLE.color,
 };
 
-/** The schema of what a sort holds of a style's attributes itself (specs/decisions, "Every attribute of a style may be set on the object itself"). */
-export function ownFields<S extends OwnSort>(
-  sort: S,
-): { [K in (typeof OWN_KEYS)[S][number]]: (typeof styleFields)[K] } {
-  return Object.fromEntries(OWN_KEYS[sort].map((k) => [k, styleFields[k]])) as {
-    [K in (typeof OWN_KEYS)[S][number]]: (typeof styleFields)[K];
-  };
-}
-
 /** A node's size, which a style holds too, as attributes of a table: its step and the multiples of its width and height. */
 export const SIZE_TABLE = {
   size: STYLE_TABLE.size,
@@ -209,38 +151,5 @@ export const SIZE_TABLE = {
   height: STYLE_TABLE.height,
 };
 
-/** Copies what an object holds of a style's attributes itself, in the table's order. */
-export function copyOwn(sort: OwnSort, from: object, to: object): void {
-  const src = from as Record<string, unknown>;
-  const dst = to as Record<string, unknown>;
-  for (const k of OWN_KEYS[sort]) if (src[k] !== undefined) dst[k] = src[k];
-}
-
-/**
- * What an object holds of a style's attributes itself, in the order of the `<style>` table (specs/decisions, "Every
- * attribute of a style may be set on the object itself"). It comes right before the object's `like` and `style`.
- */
-export function own(sort: OwnSort, o: object | undefined): Attr[] {
-  const v = (o ?? {}) as Record<string, unknown>;
-  return OWN_KEYS[sort].map((k): Attr => [kebab(k), v[k] === undefined ? undefined : String(v[k])]);
-}
-
-/** The file's names of what a sort holds of a style's attributes itself. */
-export const ownAttrs = (sort: OwnSort): string[] => OWN_KEYS[sort].map(kebab);
-
-/** What a block holds of a style's attributes itself, as the model names them. */
-export function takeOwn(b: Block, sort: OwnSort, o: Record<string, unknown>): void {
-  take(b, Object.fromEntries(OWN_KEYS[sort].map((k) => [kebab(k), k])), o);
-}
-
 /** A style's attributes as flags, checked as the file's are; `-` takes one away. */
 export const STYLE_WORDS: Record<StyleKey, Words> = STYLE_ATTRIBUTES.words;
-
-/**
- * The flags of a style's attributes that a sort holds itself (specs/decisions, "Every attribute of a style may be set
- * on the object itself"); `-` gives one back to its styles.
- */
-export const ownWords = <S extends OwnSort>(sort: S) =>
-  Object.fromEntries(OWN_KEYS[sort].map((k) => [k, STYLE_WORDS[k]])) as {
-    [K in (typeof OWN_KEYS)[S][number]]: Words;
-  };

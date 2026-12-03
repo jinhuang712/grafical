@@ -1,5 +1,5 @@
 import { labelOf } from "../../objects/labels.ts";
-import type { Layer } from "../../objects/regions/layer.ts";
+import { LAYER_ATTRIBUTES, type Layer } from "../../objects/regions/layer.ts";
 import type { Op } from "../ops.ts";
 import type { Ctx } from "./context.ts";
 import { ownFlags, str, styleFlag } from "./shared.ts";
@@ -23,7 +23,7 @@ function layerMade(
     ids: [l.id],
     ...(text === undefined ? {} : { label: text }),
     ...styleFlag(l.style),
-    ...ownFlags("layer", undefined, l),
+    ...ownFlags(LAYER_ATTRIBUTES.own, undefined, l),
     ...newLayerPlace(prev, order),
   };
 }

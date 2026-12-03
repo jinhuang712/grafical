@@ -6,7 +6,7 @@ import { z } from "zod";
 import { attribute, type Held, table } from "../file/attribute.ts";
 import { EDGE_SIDES, nodeId, STEP_NUMBER, text, WEIGHT } from "../file/fields.ts";
 import { type Read, take, value } from "../file/read.ts";
-import { likeOf, ownTable, STYLE_MARKS } from "../file/style-attributes.ts";
+import { likeOf, own, STYLE_MARKS } from "../file/style-attributes.ts";
 import { ID, many, ON_OFF, resettable } from "../file/words.ts";
 import { block, ref } from "../file/write.ts";
 
@@ -113,13 +113,13 @@ const EDGE_FIELDS = {
   bendAt: attribute({ value: z.literal(EDGE_BENDS), number: true }),
   /** How many times its default a detour reaches. */
   stretch: attribute({ value: z.literal(EDGE_STRETCHES), number: true }),
-  ...ownTable("edge"),
+  ...own("color"),
   like: likeOf("edge"),
   /** The styles it marks. */
   style: STYLE_MARKS,
 };
 
-const EDGE_ATTRIBUTES = table(EDGE_FIELDS);
+export const EDGE_ATTRIBUTES = table(EDGE_FIELDS);
 
 export const edgeSchema = z.strictObject({
   id: nodeId,

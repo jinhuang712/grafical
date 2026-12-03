@@ -3,6 +3,7 @@
 import type { Diagram } from "../../objects/diagram.ts";
 import { labelOf } from "../../objects/labels.ts";
 import { nodesIn } from "../../objects/places.ts";
+import { COLUMN_ATTRIBUTES } from "../../objects/regions/column.ts";
 import { IDS, type Noun, owned, place, STYLE, styled } from "./shared.ts";
 
 export const column: Noun = {
@@ -12,7 +13,7 @@ export const column: Noun = {
     {
       noun: "column",
       verb: "set",
-      own: "column",
+      own: COLUMN_ATTRIBUTES.own,
       about: "make columns, or change them; nodes follow one with node --set --column",
       args: [IDS("the columns, comma-separated")],
       flags: [
@@ -79,7 +80,7 @@ export function showColumns(d: Diagram): string[] {
     const label = words?.text === undefined ? "" : ` ${JSON.stringify(words.text)}`;
     const at = words?.at === undefined ? "" : ` label-at=${words.at}`;
     lines.push(
-      `column ${c.id}${label}${at}${owned("column", c)}${styled(c)}: ${members.join(", ") || "(empty)"}`,
+      `column ${c.id}${label}${at}${owned(COLUMN_ATTRIBUTES.own, c)}${styled(c)}: ${members.join(", ") || "(empty)"}`,
     );
   }
   return lines;

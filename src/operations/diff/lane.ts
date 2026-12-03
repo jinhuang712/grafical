@@ -1,5 +1,6 @@
 import { RESET } from "../../objects/file/words.ts";
 import { labelOf } from "../../objects/labels.ts";
+import { LANE_ATTRIBUTES } from "../../objects/regions/lane.ts";
 import type { Layer } from "../../objects/regions/layer.ts";
 import type { Ctx } from "./context.ts";
 import type { Members } from "./members.ts";
@@ -66,7 +67,7 @@ export function lanesSay(cx: Ctx): void {
         ids: [x.id],
         label: text,
         ...styleFlag(x.style),
-        ...ownFlags("lane", undefined, x),
+        ...ownFlags(LANE_ATTRIBUTES.own, undefined, x),
       });
     else if (text !== labelOf(b, was.id)?.text)
       ops.push({ op: "lane.set", ids: [x.id], label: text });

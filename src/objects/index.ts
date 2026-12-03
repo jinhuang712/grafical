@@ -24,9 +24,6 @@ export {
 export { LABEL_ALIGNS, type LabelAlign } from "./file/fields.ts";
 export {
   type Look,
-  OWN_KEYS,
-  type Own,
-  type OwnSort,
   SIZE_KEYS,
   SPACING_KEYS,
   type SpacingKey,

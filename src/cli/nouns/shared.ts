@@ -2,12 +2,7 @@
 // of a `show` line.
 
 import { helpLine } from "../../objects/file/held.ts";
-import {
-  likeOf,
-  OWN_KEYS,
-  type OwnSort,
-  STYLE_MARKS,
-} from "../../objects/file/style-attributes.ts";
+import { likeOf, STYLE_MARKS } from "../../objects/file/style-attributes.ts";
 import type { WriteMode } from "../../pipeline/pipeline.ts";
 
 /** A command's options, by name. */
@@ -47,8 +42,8 @@ export interface Verb {
   flags: Flag[];
   /** Options the call cannot leave out. */
   required?: Flag[];
-  /** The sort whose style attributes it also takes as flags of their own (specs/decisions, "Every attribute of a style may be set on the object itself"). */
-  own?: OwnSort;
+  /** The style's attributes its object holds itself, which it also takes as flags of their own (specs/decisions, "Every attribute of a style may be set on the object itself"). */
+  own?: readonly string[];
 }
 
 /** The `<ids>` argument of a command, with what the ids name. */
@@ -68,14 +63,14 @@ export interface Noun {
 /** A field as the command line names it: borderWidth is border-width. */
 export const kebab = (k: string) => k.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
 
-/** What an object holds of a style's attributes itself, each as its flag and its value (specs/decisions, "Every attribute of a style may be set on the object itself"). */
+/** What an object holds of a style's attributes `own` itself, each as its flag and its value (specs/decisions, "Every attribute of a style may be set on the object itself"). */
 export function owned(
-  sort: OwnSort,
+  own: readonly string[],
   o: object | undefined,
   as = (k: string, v: unknown) => ` ${k}=${v}`,
 ) {
   const v = (o ?? {}) as Record<string, unknown>;
-  return OWN_KEYS[sort]
+  return own
     .filter((k) => v[k] !== undefined)
     .map((k) => as(kebab(k), v[k]))
     .join("");

@@ -1,5 +1,4 @@
-import type { Diagram } from "../../objects/diagram.ts";
-import { OWN_KEYS } from "../../objects/file/style-attributes.ts";
+import { DIAGRAM_ATTRIBUTES, type Diagram } from "../../objects/diagram.ts";
 import { RESET } from "../../objects/file/words.ts";
 import type { Op } from "../ops.ts";
 import type { Ctx } from "./context.ts";
@@ -34,7 +33,7 @@ export function diagramCreated(after: Diagram): { created: Op; empty: Diagram } 
   delete empty.texts;
   delete empty.legend;
   delete empty.style;
-  for (const k of OWN_KEYS.diagram) delete empty[k];
+  for (const k of DIAGRAM_ATTRIBUTES.own) delete empty[k];
   return { created, empty };
 }
 /** The commands for what changed of the diagram's words, its lines and where its title sits. */
@@ -86,6 +85,6 @@ export function diagramSettings(cx: Ctx): void {
 export function diagramStyled(cx: Ctx): void {
   const { b, a, ops } = cx;
   if (!same(b.style, a.style)) ops.push({ op: "diagram.set", style: joined(a.style) });
-  const diagramOwn = ownFlags("diagram", b, a);
+  const diagramOwn = ownFlags(DIAGRAM_ATTRIBUTES.own, b, a);
   if (Object.keys(diagramOwn).length > 0) ops.push({ op: "diagram.set", ...diagramOwn });
 }

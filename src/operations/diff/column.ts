@@ -1,5 +1,6 @@
 import { RESET } from "../../objects/file/words.ts";
 import { labelOf } from "../../objects/labels.ts";
+import { COLUMN_ATTRIBUTES } from "../../objects/regions/column.ts";
 import type { Ctx } from "./context.ts";
 import type { Members } from "./members.ts";
 import { ownFlags, str, styleFlag } from "./shared.ts";
@@ -22,7 +23,7 @@ export function columnsSay(cx: Ctx): void {
         ids: [c.id],
         ...(text === undefined ? {} : { label: text }),
         ...styleFlag(c.style),
-        ...ownFlags("column", undefined, c),
+        ...ownFlags(COLUMN_ATTRIBUTES.own, undefined, c),
       });
     else {
       const was = (b.columns ?? []).some((y) => y.id === c.id) ? labelOf(b, c.id)?.text : undefined;

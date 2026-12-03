@@ -1,6 +1,6 @@
 // The diagram noun: its flags, its help pages and its line in `show`.
 
-import type { Diagram } from "../../objects/diagram.ts";
+import { DIAGRAM_ATTRIBUTES, type Diagram } from "../../objects/diagram.ts";
 import { type Noun, owned, STYLE, styled } from "./shared.ts";
 
 /** The example of `grafical diagram --set --help`: a whole draft, one command a line, which the tests build and check. */
@@ -41,7 +41,7 @@ export const diagram: Noun = {
     {
       noun: "diagram",
       verb: "set",
-      own: "diagram",
+      own: DIAGRAM_ATTRIBUTES.own,
       about: "make the file, or change the whole diagram",
       args: [],
       flags: [
@@ -99,7 +99,7 @@ export function showDiagramHead(d: Diagram): string[] {
     (d.legendPlace === undefined ? "" : ` legend-place=${d.legendPlace}`) +
     (d.legendFrame === true ? " legend-frame=on" : "");
   const lines = [
-    `diagram ${JSON.stringify(d.title)}${sheet}${sizing}${legendSet}${owned("diagram", d)}${styled(d)}`,
+    `diagram ${JSON.stringify(d.title)}${sheet}${sizing}${legendSet}${owned(DIAGRAM_ATTRIBUTES.own, d)}${styled(d)}`,
   ];
   if (d.subtitle !== undefined) lines.push(`subtitle ${JSON.stringify(d.subtitle)}`);
   if (d.caption !== undefined) lines.push(`caption ${JSON.stringify(d.caption)}`);

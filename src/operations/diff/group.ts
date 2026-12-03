@@ -1,7 +1,7 @@
 import { RESET } from "../../objects/file/words.ts";
 import { labelOf, titleOf } from "../../objects/labels.ts";
 import { nodesIn } from "../../objects/places.ts";
-import { type Group, groupType } from "../../objects/regions/group.ts";
+import { GROUP_ATTRIBUTES, type Group, groupType } from "../../objects/regions/group.ts";
 import type { GroupTitle, Label } from "../../objects/texts/label.ts";
 import type { Op } from "../ops.ts";
 import type { Ctx } from "./context.ts";
@@ -97,7 +97,7 @@ function groupMade(ops: Op[], g: Group, label: Label): void {
     ...(label.sublabel === undefined ? {} : { sublabel: label.sublabel }),
     ...(g.type === undefined ? {} : { type: g.type }),
     ...styleFlag(g.style),
-    ...ownFlags("group", undefined, g),
+    ...ownFlags(GROUP_ATTRIBUTES.own, undefined, g),
   });
   const title = titleOf(label);
   if (title !== undefined) ops.push(titleAt(g.id, title));

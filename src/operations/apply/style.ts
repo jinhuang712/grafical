@@ -1,6 +1,5 @@
 import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
-import { OWN_KEYS, type OwnSort } from "../../objects/file/style-attributes.ts";
 import { listOf, RESET } from "../../objects/file/words.ts";
 import { labelOf, setLabel } from "../../objects/labels.ts";
 import { everyNode } from "../../objects/places.ts";
@@ -197,13 +196,13 @@ export function styleOf(
 }
 
 /**
- * What an object holds of a style's attributes itself, over the styles it marks; `-` gives one back to them
- * (specs/decisions, "Every attribute of a style may be set on the object itself").
+ * What an object holds of a style's attributes itself, `own` of its table, over the styles it marks; `-` gives one
+ * back to them (specs/decisions, "Every attribute of a style may be set on the object itself").
  */
-export function ownOf(s: State, sort: OwnSort, o: object, id: string, op: object): void {
+export function ownOf(s: State, own: readonly string[], o: object, id: string, op: object): void {
   const given = op as Record<string, unknown>;
   const to = o as Record<string, unknown>;
-  for (const k of OWN_KEYS[sort]) {
+  for (const k of own) {
     const v = given[k];
     if (typeof v !== "string") continue;
     if (v === RESET) delete to[k];
@@ -212,9 +211,9 @@ export function ownOf(s: State, sort: OwnSort, o: object, id: string, op: object
   }
 }
 
-/** Whether an operation names any of a style's attributes a sort holds itself. */
-export const namesOwn = (sort: OwnSort, op: object) =>
-  OWN_KEYS[sort].some((k) => (op as Record<string, unknown>)[k] !== undefined);
+/** Whether an operation names any of a style's attributes `own` that an object holds itself. */
+export const namesOwn = (own: readonly string[], op: object) =>
+  own.some((k) => (op as Record<string, unknown>)[k] !== undefined);
 
 /** Whether what reading a list of styles gave is its errors rather than the styles. */
 export const isStyleErrors = (x: string[] | undefined | OpError[]): x is OpError[] =>

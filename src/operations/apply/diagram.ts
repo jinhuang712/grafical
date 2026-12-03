@@ -1,5 +1,5 @@
 import type { OpError } from "../../core/errors.ts";
-import type { Diagram } from "../../objects/diagram.ts";
+import { DIAGRAM_ATTRIBUTES, type Diagram } from "../../objects/diagram.ts";
 import { stylesheetProblem } from "../../objects/file/fields.ts";
 import { RESET } from "../../objects/file/words.ts";
 import type { OpOf } from "../ops.ts";
@@ -45,7 +45,7 @@ function diagramLook(s: State, op: OpOf<"diagram.set">, i: number, said: Said): 
     else d.style = styles;
     touch(s, "style");
   }
-  ownOf(s, "diagram", d, "style", op);
+  ownOf(s, DIAGRAM_ATTRIBUTES.own, d, "style", op);
   if (op.lines !== undefined) {
     if (op.lines === "round") d.lines = "round";
     else delete d.lines;

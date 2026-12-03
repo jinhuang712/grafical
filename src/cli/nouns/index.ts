@@ -3,7 +3,6 @@
 // --remove, and some have --move and a verb of their own. One flag sets one attribute, named as the file's.
 
 import { type Command, Option } from "commander";
-import { OWN_KEYS, type OwnSort } from "../../objects/file/style-attributes.ts";
 import type { OpName } from "../../operations/ops.ts";
 import type { Disk } from "../../pipeline/disk.ts";
 import { column } from "./column.ts";
@@ -62,12 +61,12 @@ const HELP_WIDTH = 80;
  * The one line of a page that names the style flags a noun takes, each as `style --set` takes it and over the styles
  * its object marks; they are left out of the options so that the page stays short.
  */
-function ownLine(sort: OwnSort): string {
+function ownLine(noun: string, own: readonly string[]): string {
   const head =
-    sort === "label"
+    noun === "label"
       ? "Style flags of an edge's label, as style --set takes them, over its styles:"
       : "Style flags, as style --set takes them, over its styles:";
-  const words = [...head.split(" "), ...OWN_KEYS[sort].map(kebab)];
+  const words = [...head.split(" "), ...own.map(kebab)];
   const lines: string[] = [];
   let line = "";
   for (const w of words) {
@@ -124,12 +123,12 @@ function rawOf(
  * names them, and gives their fields.
  */
 function addOwn(c: Command, v: (typeof VERBS)[number]): readonly string[] {
-  if (v.own === undefined) return [];
-  const own = OWN_KEYS[v.own];
+  const own = v.own;
+  if (own === undefined) return [];
   for (const k of own) {
     c.addOption(new Option(`${kebab(k)} ${OWN_VALUE[k] ?? "<px>"}`).hideHelp());
   }
-  c.addHelpText("after", `\n${ownLine(v.own)}`);
+  c.addHelpText("after", `\n${ownLine(v.noun, own)}`);
   return own;
 }
 

@@ -3,6 +3,7 @@ import { builtInType } from "../../objects/classes/type.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import {
   DEFAULT_EDGE_KIND,
+  EDGE_ATTRIBUTES,
   type Edge,
   type EdgeBend,
   type EdgeKind,
@@ -173,7 +174,7 @@ export const edgeSet: Run<"edge.set"> = (s, op, i) => {
       () => {
         const e = d.edges.find((x) => x.id === id) as Edge;
         const steered = steering(s, e, op, i);
-        if (steered.length === 0) ownOf(s, "edge", e, id, op);
+        if (steered.length === 0) ownOf(s, EDGE_ATTRIBUTES.own, e, id, op);
         return steered;
       },
     ]);

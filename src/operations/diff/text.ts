@@ -2,7 +2,7 @@ import type { Diagram } from "../../objects/diagram.ts";
 import { syncOrders } from "../../objects/order.ts";
 import { membersIn, nodesIn, orderMembers } from "../../objects/places.ts";
 import type { Layer } from "../../objects/regions/layer.ts";
-import type { DiagramText } from "../../objects/texts/text.ts";
+import { type DiagramText, TEXT_ATTRIBUTES } from "../../objects/texts/text.ts";
 import type { Op } from "../ops.ts";
 import type { Ctx } from "./context.ts";
 import { keptStart, ownFlags } from "./shared.ts";
@@ -38,7 +38,7 @@ function textsPlaced(s: TextSides): Op[] {
         text: t.text,
         ...textPlaceFlags(t),
         ...(t.layer === undefined ? {} : { last: true }),
-        ...ownFlags("text", undefined, t),
+        ...ownFlags(TEXT_ATTRIBUTES.own, undefined, t),
       } as Op);
       continue;
     }
@@ -169,7 +169,9 @@ export function textsOf(
       .filter((t) => {
         const u = aTextById.get(t.id);
         return (
-          u !== undefined && u.text === t.text && Object.keys(ownFlags("text", t, u)).length === 0
+          u !== undefined &&
+          u.text === t.text &&
+          Object.keys(ownFlags(TEXT_ATTRIBUTES.own, t, u)).length === 0
         );
       })
       .map((t) => t.id),
