@@ -1,4 +1,5 @@
 import { laneRun, wallRun } from "../../objects/runs.ts";
+import { firstClear } from "../base/along.ts";
 import { cmpIds } from "../base/ids.ts";
 import { BAND, BAR, GROUP, LANE, WALL } from "../base/sizes.ts";
 import { centreX, type PLayer, type PNode, reach } from "../place/across.ts";
@@ -195,29 +196,34 @@ function cutsAt(c: Barred, i: number): [number, number][] {
   return cuts;
 }
 
+/** A stretch across a band's head or a bar that a label keeps a group's clearance from, from its left to its right. */
+export type Taken = [number, number];
+
+/** Whether a label w wide at x comes nearer a taken stretch than a group keeps clear. */
+export const hitsTaken = (taken: Taken[], x: number, w: number) =>
+  taken.some((s) => s[0] - GROUP.clear < x + w && x < s[1] + GROUP.clear);
+
+/**
+ * The first place from the left along a band's head or a bar, from inside its left end to inside its right, where a
+ * label w wide keeps a group's clearance from every taken stretch; undefined for none.
+ */
+export function firstOnHead(
+  { contentLeft, contentRight }: { contentLeft: number; contentRight: number },
+  taken: Taken[],
+  w: number,
+): number | undefined {
+  const lo = contentLeft - BAND.padX + BAND.labelInset;
+  const hi = contentRight + BAND.padX - BAND.labelInset - w;
+  return firstClear({ lo, hi }, "up", (x) => !hitsTaken(taken, x, w));
+}
+
 /**
  * Where a band's label w wide starts: above the first stretch of its layer with no node below it, so that no edge
  * into a node's top must cross it, and no frame's side across it; failing that, left of the content.
  */
-function freeHead(
-  { contentLeft, contentRight }: Content,
-  l: PLayer,
-  w: number,
-  cuts: [number, number][],
-): number {
-  const need = w + 2 * GROUP.clear;
-  let edge = contentLeft - BAND.padX + BAND.labelInset - GROUP.clear;
-  const taken: [number, number][] = [
-    ...l.nodes.map((n): [number, number] => [n.x, n.x + n.w]),
-    ...cuts,
-  ];
-  taken.sort((p, q) => p[0] - q[0] || p[1] - q[1]);
-  for (const n of [...taken, undefined]) {
-    const end = n === undefined ? contentRight + BAND.padX - BAND.labelInset + GROUP.clear : n[0];
-    if (end - edge >= need) return edge + GROUP.clear;
-    if (n !== undefined) edge = Math.max(edge, n[1]);
-  }
-  return contentLeft - BAND.padX - w - GROUP.clear;
+function freeHead(content: Content, l: PLayer, w: number, cuts: Taken[]): number {
+  const taken: Taken[] = [...l.nodes.map((n): Taken => [n.x, n.x + n.w]), ...cuts];
+  return firstOnHead(content, taken, w) ?? content.contentLeft - BAND.padX - w - GROUP.clear;
 }
 
 type Banded = ReturnType<typeof bands>;

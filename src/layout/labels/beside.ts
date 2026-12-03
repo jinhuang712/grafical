@@ -2,9 +2,10 @@
 // containers"): beside a part of the route that remains, clear of the container's border. Pure.
 
 import type { Point, Rect } from "../../core/geometry.ts";
+import { firstAlong } from "../base/along.ts";
 import { overlaps, type Part, partsOf } from "../base/rects.ts";
 import { ROUTE } from "../base/sizes.ts";
-import { GRID } from "../base/snap.ts";
+
 import type { AssembledLabel } from "../route/index.ts";
 
 /** How far past the label gap a label may lie from a part of its route and still count as beside it. */
@@ -60,23 +61,35 @@ function pastEnd(p: Point, q: Point, at: Rect): Point[] {
   return [p.y - gap - at.h, p.y + gap].map((y) => ({ x, y }));
 }
 
-/** Every place beside its route a label may move to, in the order it tries them. */
-function placesBeside(points: Point[], parts: Part[], at: Rect): Point[] {
+/**
+ * The first place beside its route, in the order a label tries them, that `take` accepts. Right beside each part
+ * first, the longest first; then, where other edges crowd it, stepping away from it, up to twice the label's size,
+ * past the edges in the way. Last, past an end of the route, beside where the edge would go on: a part too short for
+ * the label, cut at a border, leaves it room only outside the border.
+ */
+function firstBeside(
+  points: Point[],
+  parts: Part[],
+  at: Rect,
+  take: (r: Rect) => boolean,
+): Rect | undefined {
+  const box = (p: Point): Rect => ({ x: p.x, y: p.y, w: at.w, h: at.h });
   const longest = [...parts].sort((p, q) => span(q) - span(p));
-  // Right beside each part first; then, where other edges crowd it, stepping away
-  // from it, up to twice the label's size, past the edges in the way.
   const reach = 2 * Math.max(at.w, at.h);
-  const places: Point[] = [];
-  for (let away = 0; away <= reach; away += GRID) {
-    places.push(...longest.flatMap((part) => besidePart(part, at, away)));
-  }
-  // Last, past an end of the route, beside where the edge would go on: a part too short for
-  // the label, cut at a border, leaves it room only outside the border.
+  const beside = firstAlong({ lo: 0, hi: reach }, "up", (away) =>
+    longest
+      .flatMap((part) => besidePart(part, at, away))
+      .map(box)
+      .find(take),
+  );
+  if (beside !== undefined) return beside;
   const [p0, p1] = [points[0], points[1]];
   const [pn, pm] = [points[points.length - 1], points[points.length - 2]];
-  if (p0 !== undefined && p1 !== undefined) places.push(...pastEnd(p0, p1, at));
-  if (pn !== undefined && pm !== undefined) places.push(...pastEnd(pn, pm, at));
-  return places;
+  const ends = [
+    ...(p0 !== undefined && p1 !== undefined ? pastEnd(p0, p1, at) : []),
+    ...(pn !== undefined && pm !== undefined ? pastEnd(pn, pm, at) : []),
+  ];
+  return ends.map(box).find(take);
 }
 
 /**
@@ -106,9 +119,8 @@ export function besideRoute(
   const clear = (r: Rect) => !across(r) && !across(drawn(r)) && fits(r);
   const parts = partsOf(points);
   if (clear(at) && nearRoute(parts, at)) return { at, clear: true };
-  const rects = placesBeside(points, parts, at).map((p) => ({ x: p.x, y: p.y, w: at.w, h: at.h }));
-  const place = rects.find(clear);
+  const place = firstBeside(points, parts, at, clear);
   if (place !== undefined) return { at: { ...at, ...place }, clear: true };
-  const first = rects.find(fits) ?? rects[0];
+  const first = firstBeside(points, parts, at, fits) ?? firstBeside(points, parts, at, () => true);
   return { at: first === undefined ? at : { ...at, ...first }, clear: false };
 }

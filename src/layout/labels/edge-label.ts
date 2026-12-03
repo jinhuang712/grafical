@@ -4,9 +4,9 @@
 import type { Point, Rect } from "../../core/geometry.ts";
 import type { Measurer } from "../../text/types.ts";
 import type { TypeRamp } from "../../theme/themes.ts";
+import { firstAlong, type Run as Room } from "../base/along.ts";
 import { partsOf, segmentHits } from "../base/rects.ts";
 import { ROUTE } from "../base/sizes.ts";
-import { GRID, ROUNDING_SLACK } from "../base/snap.ts";
 import { ON_CLEAR } from "../route/gutter-boxes.ts";
 import type { AssembledLabel, LabelForm } from "../route/index.ts";
 
@@ -73,18 +73,18 @@ function roomOn(a: Point, b: Point, at: Rect): { down: boolean; lo: number; hi: 
   return { down, lo: Math.min(p, q) + pad, hi: Math.max(p, q) - pad - size };
 }
 
-/** The label moved from `at.y` toward `mid` in 4 px steps, at the first place within lo..hi that `free` accepts. */
+/** The label at the first place `free` accepts from the middle of lo..hi back toward `at.y`, or where it is. */
 function towardMiddle(
   at: AssembledLabel,
-  { lo, hi }: { lo: number; hi: number },
+  { lo, hi }: Room,
   free: (r: Rect) => boolean,
 ): AssembledLabel {
   const mid = (lo + hi) / 2;
-  const way = at.y < mid ? -GRID : GRID;
-  for (let y = mid; way < 0 ? y > at.y : y < at.y; y += way) {
-    if (y >= lo && y <= hi && free({ ...at, y })) return { ...at, y };
-  }
-  return at;
+  // From the middle, the places between it and where the label is, within lo..hi.
+  const run =
+    at.y < mid ? { lo: Math.max(lo, at.y), hi: mid } : { lo: mid, hi: Math.min(hi, at.y) };
+  const take = (y: number) => (free({ ...at, y }) ? { ...at, y } : undefined);
+  return firstAlong(run, at.y < mid ? "down" : "up", take) ?? at;
 }
 
 /**
@@ -140,7 +140,7 @@ function ontoRun(
 ): AssembledLabel | undefined {
   const { down, lo, hi } = roomOn(a, b, at);
   if (hi < lo) return undefined;
-  return nearestAlong(lo, hi, (lo + hi) / 2, (p) => {
+  return firstAlong({ lo, hi }, { near: (lo + hi) / 2 }, (p) => {
     const r = down ? { ...at, x: a.x - at.w / 2, y: p } : { ...at, x: p, y: a.y - at.h / 2 };
     return others.every((o) => !segmentHits(o.a, o.b, r)) && free(r) ? r : undefined;
   });
@@ -169,26 +169,6 @@ export function ontoEdge(
 }
 
 /**
- * The first place `take` accepts along lo..hi, from `from` outward in 4 px steps, the
- * nearer side first: where a label moves along its run.
- */
-export function nearestAlong<T>(
-  lo: number,
-  hi: number,
-  from: number,
-  take: (p: number) => T | undefined,
-): T | undefined {
-  for (let d = 0; d <= Math.max(from - lo, hi - from) + ROUNDING_SLACK; d += GRID) {
-    for (const p of d > 0 ? [from - d, from + d] : [from]) {
-      if (p < lo - ROUNDING_SLACK || p > hi + ROUNDING_SLACK) continue;
-      const got = take(p);
-      if (got !== undefined) return got;
-    }
-  }
-  return undefined;
-}
-
-/**
  * The places along the run an edge's label sits on, clear of the run's ends as `ontoEdge`
  * keeps them, nearest first, the first `free` accepts; undefined for a label off its edge.
  */
@@ -199,7 +179,7 @@ export function alongRun(points: Point[], at: Rect, free: (r: Rect) => boolean):
   if (run === undefined) return undefined;
   const { down, lo, hi } = roomOn(run[0], run[1], at);
   if (hi < lo) return undefined;
-  return nearestAlong(lo, hi, down ? at.y : at.x, (v) => {
+  return firstAlong({ lo, hi }, { near: down ? at.y : at.x }, (v) => {
     const r = down ? { ...at, y: v } : { ...at, x: v };
     return free(r) ? r : undefined;
   });

@@ -6,6 +6,7 @@ import type { Layer } from "../../objects/regions/layer.ts";
 import type { Label } from "../../objects/texts/label.ts";
 import type { Line } from "../../text/types.ts";
 import { lookOf, lookPart } from "../../theme/look.ts";
+import { firstClear } from "../base/along.ts";
 import { alignedIn, empty, lineHeight, placeLine, placeLines } from "../base/lines.ts";
 import { BAND, GROUP, LANE } from "../base/sizes.ts";
 import { ceil4 } from "../base/snap.ts";
@@ -29,10 +30,6 @@ type FGroup = Framed["groups"][number];
 type FBand = Framed["bandLayers"] extends Map<number, infer B> ? B : never;
 type Assembled = ReturnType<typeof assemble>;
 
-/** The step a group's label tries its seats at across its head: the 4 px grid every x of the layout keeps. */
-const SEAT_STEP = 4;
-/** What a seat may fall short of the last one and still be it: float error, never a real pixel. */
-const SEAT_SLACK = 1e-6;
 /** Where along its run a label sits when the agent gave it no place: the middle. */
 const MIDDLE = 0.5;
 
@@ -127,8 +124,7 @@ function middleOf(c: Framed, text: string): number {
 
 /**
  * Where a label the agent did not place starts: the leftmost seat in its group's head, every
- * 4 px and the rightmost exactly, that no edge and no edge's label comes nearer than the
- * engine keeps its edges. No edge or node moves for it: where no seat is clear, it sits at
+ * 4 px, that no edge and no edge's label comes nearer than the engine keeps its edges. No edge or node moves for it: where no seat is clear, it sits at
  * the left, and the write is refused as title-blocked (specs/decisions, "A label moves no node and no edge").
  */
 function groupSeat(c: Framed, assembled: Assembled, g: FGroup, ly: number): number {
@@ -136,9 +132,6 @@ function groupSeat(c: Framed, assembled: Assembled, g: FGroup, ly: number): numb
   const first = centre + g.x0 + GROUP.labelInset;
   if (!c.withText) return first;
   const last = centre + g.x1 - GROUP.labelInset - g.labelW;
-  const xs: number[] = [];
-  for (let x = first; x <= last + SEAT_SLACK; x += SEAT_STEP) xs.push(x);
-  if (xs.length > 0 && (xs[xs.length - 1] as number) < last - SEAT_SLACK) xs.push(last);
   // The label and its sublabel take one span, as high as the label.
   const ink = placeLine("group-label", g.label, { x: first, top: ly }, m, T).bbox;
   const clr = GROUP.labelClear;
@@ -152,7 +145,7 @@ function groupSeat(c: Framed, assembled: Assembled, g: FGroup, ly: number): numb
   const room = thingsOf({ ...drawnOf(c), edges }).filter((t) => t.what !== "frame");
   const clear = (x: number) =>
     clearOf({ x: x - clr, y: ink.y - clr, w: g.labelW + 2 * clr, h: ink.h + 2 * clr }, room);
-  return xs.find(clear) ?? first;
+  return firstClear({ lo: first, hi: last }, "up", clear) ?? first;
 }
 
 /** The top of the head a group's label sits in: its head, its foot, or a head's height outside its top or bottom side. */

@@ -3,6 +3,7 @@
 // label at the first place along it that is clear, and its dashed line, which breaks around text.
 
 import type { Point, Rect } from "../../core/geometry.ts";
+import { firstClear } from "../base/along.ts";
 import { alignedIn, lineBox, lineHeight, placeLine, placeLines } from "../base/lines.ts";
 import { WALL } from "../base/sizes.ts";
 import type { SceneNode, SceneWall } from "../scene.ts";
@@ -15,9 +16,6 @@ type Noded = ReturnType<typeof regions> & { sceneNodes: SceneNode[] };
 type Edged = ReturnType<typeof edges>;
 type AcrossWall = Noded["acrossWalls"][number];
 type BesideWall = Noded["besideWalls"][number];
-
-/** The step a wall's label up and down tries its places at: the 4 px grid every height of the layout keeps. */
-const WALL_LABEL_STEP = 4;
 
 /** The space of every wall whose sides are drawn: the walls across, stacked in their gutters in the order they come, then those up and down. */
 export function wallSpaces(c: Noded): SceneWall[] {
@@ -91,27 +89,6 @@ export function labelWalls(c: Edged): void {
   breakLines(c);
 }
 
-/** A thing's stretch across, by what it is, at the height from top to bottom: where a label there may not lie. */
-function takenAt(t: Thing, top: number, bottom: number): [number, number][] {
-  const { x, y, w, h } = t.rect;
-  if (y >= bottom || y + h <= top) return [];
-  if (t.what === "line") {
-    return (t.runs ?? []).flatMap((s) => {
-      const lo = Math.min(s.a.y, s.b.y);
-      const hi = Math.max(s.a.y, s.b.y);
-      if (lo >= bottom || hi <= top) return [];
-      return [[Math.min(s.a.x, s.b.x), Math.max(s.a.x, s.b.x)] as [number, number]];
-    });
-  }
-  // A frame's sides cut the height where they run through it; its top or bottom side, the whole of it.
-  if (t.what === "frame" && y <= top && y + h >= bottom)
-    return [
-      [x, x],
-      [x + w, x + w],
-    ];
-  return [[x, x + w]];
-}
-
 /**
  * Seats the label of a wall across above its line, at the first place along it that keeps its clearance from what is
  * drawn there. Along the wall, and nowhere else: where no place is clear, the label sits at the start, and the write is
@@ -124,28 +101,13 @@ function labelAcross(c: Edged, out: SceneWall, label: string): void {
   const lh = lineBox("layer-label", m, T);
   const w = m.measure(label, T["layer-label"]).width;
   const top = mid - WALL.labelGap - lh;
-  const taken = roomFor(c, out.id)
-    .flatMap((t) => takenAt(t, top, mid))
-    .sort((p, q) => p[0] - q[0] || p[1] - q[1]);
-  const placed = firstFree(taken, w, x0 + WALL.reach, x1 - WALL.reach);
+  const room = roomFor(c, out.id);
+  // A place is clear when nothing drawn between the label's top and the line comes within its clearance across.
+  const k = WALL.labelClear;
+  const clear = (x: number) => clearOf({ x: x - k, y: top, w: w + 2 * k, h: mid - top }, room);
+  const placed = firstClear({ lo: x0 + WALL.reach, hi: x1 - WALL.reach - w }, "up", clear);
   if (placed === undefined) out.blocked = true;
   out.label = placeLine("layer-label", label, { x: placed ?? x0 + WALL.reach, top }, m, T);
-}
-
-/** The first place from x on where a label w wide stays clear of every taken stretch, or undefined past the end. */
-function firstFree(
-  taken: [number, number][],
-  w: number,
-  from: number,
-  end: number,
-): number | undefined {
-  let x = from;
-  for (const [lo, hi] of taken) {
-    if (hi < x - WALL.labelClear) continue;
-    if (lo > x + w + WALL.labelClear) break;
-    x = Math.max(x, hi + WALL.labelClear);
-  }
-  return x + w <= end ? x : undefined;
 }
 
 /**
@@ -166,9 +128,7 @@ function labelBeside(c: Edged, out: SceneWall, b: BesideWall): void {
   const k = WALL.labelClear;
   const clear = (top: number) =>
     clearOf({ x: mid - w / 2 - k, y: top - k, w: w + 2 * k, h: h + 2 * k }, room);
-  const tops: number[] = [];
-  for (let t = y0; t + h <= y1; t += WALL_LABEL_STEP) tops.push(t);
-  const placed = tops.find(clear);
+  const placed = firstClear({ lo: y0, hi: y1 - h }, "up", clear);
   if (placed === undefined && withText) out.blocked = true;
   const y = placed ?? y0;
   if (withText) {

@@ -11,6 +11,7 @@ import {
   toRect,
   toSegment,
 } from "../../core/geometry.ts";
+import { placesAlong } from "../base/along.ts";
 import { overlaps, segmentHits } from "../base/rects.ts";
 import { ROUTE, STEP } from "../base/sizes.ts";
 import type { PlacedText, SceneBadge, SceneEdge } from "../scene.ts";
@@ -36,10 +37,8 @@ export interface BadgeRoom {
   label: (r: Rect) => boolean;
 }
 
-/** Step between the places a badge tries along its edge. */
-const SLIDE = 2;
-/** The places along each edge two badges try together, nearest first. */
-const PAIR = 40;
+/** The places along each edge two badges try together, nearest first: 40 px each way. */
+const PAIR = 20;
 /** How far, in badge radii, a badge tries places on an edge's way into a container it ends at. */
 const INTO_RADII = 3;
 /** How far apart, in badge radii past their rings and clearances, two badges may be and still move together. */
@@ -51,10 +50,11 @@ export interface Settle {
   room: BadgeRoom;
 }
 
-/** A place a badge may take, with how far along its edge it lies. */
-interface Spot {
-  p: Point;
-  d: number;
+/** A stretch of the edge a whole badge may lie on, from d0 to d1 along it, and the point at each distance along. */
+interface Stretch {
+  d0: number;
+  d1: number;
+  at: (d: number) => Point;
 }
 
 /** Whether a badge's ring at c, `need` past its radius, clears the room's solids, borders and lines. */
@@ -106,50 +106,61 @@ function liesOn(a: Point, q: Point, b: Point): boolean {
   );
 }
 
+/** The point `t` from a toward q. */
+function toward(a: Point, q: Point, t: number): Point {
+  return { x: a.x + Math.sign(q.x - a.x) * t, y: a.y + Math.sign(q.y - a.y) * t };
+}
+
 /**
- * The places, SLIDE apart, where the whole badge lies on a straight part of the edge;
- * how far along the edge the badge b sits now, 0 when off every part; and the edge's length.
+ * The stretches where the whole badge lies on a straight part of the edge; how far along the edge the badge b sits
+ * now, or undefined when off every part; and the edge's length.
  */
-function partSpots(
+function partStretches(
   pts: Point[],
   heads: Heads,
   b: SceneBadge,
-): { spots: Spot[]; now: number; total: number } {
-  const spots: Spot[] = [];
+): { stretches: Stretch[]; on: number | undefined; total: number } {
+  const stretches: Stretch[] = [];
   let start = 0;
-  let now = 0;
+  let on: number | undefined;
   for (let i = 0; i < pts.length - 1; i++) {
     const a = pts[i] as Point;
     const q = pts[i + 1] as Point;
-    const across = a.y === q.y;
-    if (liesOn(a, q, b)) now = start + walk(b, a);
+    if (liesOn(a, q, b)) on = start + walk(b, a);
     const [lo, hi] = span(pts, i, heads);
-    for (let t = lo; t <= hi + EPS; t += SLIDE) {
-      const p = across ? { x: t, y: a.y } : { x: a.x, y: t };
-      spots.push({ p, d: start + walk(p, a) });
-    }
+    const p = a.y === q.y ? a.x : a.y;
+    const [t0, t1] = [Math.abs(lo - p), Math.abs(hi - p)].sort((u, v) => u - v) as [number, number];
+    const from = start;
+    if (lo <= hi + EPS)
+      stretches.push({ d0: from + t0, d1: from + t1, at: (d) => toward(a, q, d - from) });
     start += walk(q, a);
   }
-  return { spots, now, total: start };
+  return { stretches, on, total: start };
 }
 
-/** The places on an edge's way into a container from its end p, away from q, `from` along it, counted by `sign`. */
-function intoSpots(p: Point, q: Point, from: number, sign: number): Spot[] {
-  const spots: Spot[] = [];
-  for (let t = 0; t <= INTO_RADII * STEP.r; t += SLIDE) {
-    const at = { x: p.x + Math.sign(p.x - q.x) * t, y: p.y + Math.sign(p.y - q.y) * t };
-    spots.push({ p: at, d: from + sign * t });
-  }
-  return spots;
+/** The stretch on an edge's way into a container from its end p, away from q, which lies `from` along the edge, counted by `sign`. */
+function intoStretch(p: Point, q: Point, from: number, sign: number): Stretch {
+  const reach = INTO_RADII * STEP.r;
+  const away = { x: 2 * p.x - q.x, y: 2 * p.y - q.y };
+  const [d0, d1] = sign < 0 ? [from - reach, from] : [from, from + reach];
+  return { d0, d1, at: (d) => toward(p, away, Math.abs(d - from)) };
 }
 
-/** How far along the edge to measure from: where the badge sits, or the nearest place when it sits off every one. */
-function measureFrom(spots: Spot[], now: number, b: SceneBadge): number {
-  if (spots.length === 0 || spots.some((s) => Math.abs(s.d - now) < EPS)) return now;
-  // A badge off every straight part, as beside a short run's end, measures from the part nearest it.
-  return spots.reduce((u, s) =>
-    Math.hypot(s.p.x - b.x, s.p.y - b.y) < Math.hypot(u.p.x - b.x, u.p.y - b.y) ? s : u,
-  ).d;
+/** The point at d along the edge, or undefined where d lies on no stretch. */
+function pointAt(stretches: Stretch[], d: number): Point | undefined {
+  return stretches.find((x) => d >= x.d0 - EPS && d <= x.d1 + EPS)?.at(d);
+}
+
+/** How far along the edge to measure from: where the badge sits, or the nearest place of a stretch when it sits off every one. */
+function measureFrom(stretches: Stretch[], on: number | undefined, b: SceneBadge): number {
+  if (on !== undefined && pointAt(stretches, on) !== undefined) return on;
+  // A badge off every stretch, as beside a short run's end, measures from the stretch's end nearest it.
+  const ends = stretches.flatMap((x) => [x.d0, x.d1]);
+  const gap = (d: number) => {
+    const p = pointAt(stretches, d) as Point;
+    return Math.hypot(p.x - b.x, p.y - b.y);
+  };
+  return ends.reduce((u, d) => (gap(d) < gap(u) ? d : u), ends[0] ?? on ?? 0);
 }
 
 /**
@@ -158,15 +169,19 @@ function measureFrom(spots: Spot[], now: number, b: SceneBadge): number {
  */
 function spotsOf(room: BadgeRoom, e: SceneEdge, b: SceneBadge): Point[] {
   const pts = e.points;
-  const { spots, now: on, total } = partSpots(pts, room.heads(e), b);
+  const { stretches, on, total } = partStretches(pts, room.heads(e), b);
   const inside = room.inside(e);
   const n = pts.length;
-  if (inside.start && n > 1) spots.push(...intoSpots(pts[0] as Point, pts[1] as Point, 0, -1));
+  if (inside.start && n > 1) stretches.push(intoStretch(pts[0] as Point, pts[1] as Point, 0, -1));
   if (inside.end && n > 1)
-    spots.push(...intoSpots(pts[n - 1] as Point, pts[n - 2] as Point, total, 1));
-  const now = measureFrom(spots, on, b);
-  spots.sort((u, v) => Math.abs(u.d - now) - Math.abs(v.d - now) || u.d - v.d);
-  return spots.map((s) => s.p);
+    stretches.push(intoStretch(pts[n - 1] as Point, pts[n - 2] as Point, total, 1));
+  if (stretches.length === 0) return [];
+  const run = {
+    lo: Math.min(...stretches.map((x) => x.d0)),
+    hi: Math.max(...stretches.map((x) => x.d1)),
+  };
+  const near = measureFrom(stretches, on, b);
+  return placesAlong(run, { near }).flatMap((d) => pointAt(stretches, d) ?? []);
 }
 
 /** Moves e's badge b to p. */

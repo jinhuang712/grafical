@@ -11,12 +11,10 @@ import {
 } from "../base/space.ts";
 import { columnOf, nodeOf } from "../grid/cells.ts";
 import { type PGroup, type PNode, reach } from "../place/across.ts";
-import type { forbidden } from "./bars.ts";
+import { firstOnHead, type forbidden, hitsTaken, type Taken } from "./bars.ts";
 
 type Barred = ReturnType<typeof forbidden>;
 type BandLayer = Barred["bandLayers"] extends Map<number, infer B> ? B : never;
-/** A stretch across a bar that an edge or a stand-in takes, from its left to its right. */
-type Taken = [number, number];
 
 /**
  * How many times at most the bars' label seats are drawn again from the bar they made. The code says "a few times";
@@ -127,21 +125,6 @@ function takenOn(c: Barred, i: number): Taken[] {
   return taken.sort((p, q) => p[0] - q[0] || p[1] - q[1]);
 }
 
-/** Whether a label w wide at x comes nearer a taken stretch than a group keeps clear. */
-const hits = (taken: Taken[], x: number, w: number) =>
-  taken.some((s) => s[0] - GROUP.clear < x + w && x < s[1] + GROUP.clear);
-
-/** The left of the first stretch of the bar, from the left, that holds a label w wide clear of what is taken. */
-function firstStretch(c: Barred, taken: Taken[], w: number): number | undefined {
-  let edge = c.contentLeft - BAND.padX + BAND.labelInset;
-  for (const s of [...taken, undefined]) {
-    const end = s === undefined ? c.contentRight + BAND.padX - BAND.labelInset : s[0] - GROUP.clear;
-    if (end - edge >= w) return edge;
-    if (s !== undefined) edge = Math.max(edge, s[1] + GROUP.clear);
-  }
-  return undefined;
-}
-
 /**
  * A bar's label sits where the agent said, or in the middle of the bar when no edge meets that stretch: 16 px clear
  * of the stand-ins of the edges that end at it, and of each edge that passes it, where the router ran it
@@ -155,15 +138,19 @@ function seatBarLabel(c: Barred, i: number, b: BandLayer, barLeft: number): Band
   const stated = layer === undefined ? undefined : c.labels.get(layer.id)?.at;
   if (stated !== undefined) {
     const x = c.headX(stated, b.labelW);
-    return { ...b, labelX: x, ...(hits(taken, x, b.labelW) ? { blocked: true as const } : {}) };
+    return {
+      ...b,
+      labelX: x,
+      ...(hitsTaken(taken, x, b.labelW) ? { blocked: true as const } : {}),
+    };
   }
   const middle = (barLeft + c.contentRight + BAND.padX - b.labelW) / 2;
-  if (!hits(taken, middle, b.labelW)) return { ...b, labelX: middle };
+  if (!hitsTaken(taken, middle, b.labelW)) return { ...b, labelX: middle };
   const left = Math.min(
     c.contentLeft - BAND.padX - BAND.labelInset,
     ...taken.map((s) => s[0] - GROUP.clear),
   );
-  return { ...b, labelX: firstStretch(c, taken, b.labelW) ?? left - b.labelW };
+  return { ...b, labelX: firstOnHead(c, taken, b.labelW) ?? left - b.labelW };
 }
 
 /** How far the nodes, groups, bands, side labels and routes reach across. */
