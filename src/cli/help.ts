@@ -37,8 +37,7 @@ Ways to draw, by the story each tells:
                           layer decides most crossings (node --move)
   a thing, step or state  node --set --type; node --merge for several a reader
                           need not tell apart; mark --set for a mark
-  a node beside a node    node --set --attach <node> --side right, which moves
-                          with it; node --set --align, directly above or below
+  a node over a node      node --set --align puts it directly above or below
   what talks to what      edge --set --from --to --type; an end may be a group,
                           a layer or a lane, for one line to the whole
   one path, in order      edge --set --number numbers its edges; --weight
@@ -96,17 +95,15 @@ Good to know:
            draws, and each named mark, by address (type:async); text=- has
            no entry
     place counts from 1 at the layer's left, and of is how many nodes the
-    layer holds; an attached node has layer=-, and its place and of count
-    the attached nodes level with it. sides counts a node's edges by side,
-    as top:1,bottom:2, and reach is their length together. direct is the
-    shortest an edge between its two ends could be, and detour its length
-    over direct. skip counts the layers between its ends' layers. passes
-    names the layers it runs through without meeting a node of. gutter is
-    the space between two neighbouring layers that hold nodes: the edges
-    with a run in it, and the crossings, tight pairs and crowded labels in
-    it, counted as check's counts are. Sizes and lengths are in pixels; -
-    means none. Judge the drawing from them, and change what you decide to
-    change.
+    layer holds. sides counts a node's edges by side, as top:1,bottom:2, and
+    reach is their length together. direct is the shortest an edge between
+    its two ends could be, and detour its length over direct. skip counts
+    the layers between its ends' layers. passes names the layers it runs
+    through without meeting a node of. gutter is the space between two
+    neighbouring layers that hold nodes: the edges with a run in it, and the
+    crossings, tight pairs and crowded labels in it, counted as check's
+    counts are. Sizes and lengths are in pixels; - means none. Judge the
+    drawing from them, and change what you decide to change.
   - bundle names the edges an edge leaves or arrives with as one: three or
     more lines of one style and width from one side of a node, or two on a
     side too crowded for a port each. A labelled edge is never bundled, so

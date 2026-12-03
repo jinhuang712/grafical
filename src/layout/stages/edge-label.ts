@@ -1,5 +1,4 @@
 import type { Point, Rect } from "../../core/geometry.ts";
-import { attachRow } from "../../objects/attached.ts";
 import { edgeWidth, hasHead, strokeLook } from "../../theme/paint.ts";
 import { alignedIn, placeLine, placeLines } from "../base/lines.ts";
 import { overlaps, segmentHits } from "../base/rects.ts";
@@ -63,21 +62,12 @@ export function insideOf(c: Noded, id: string) {
   return { start: plan?.from !== undefined, end: plan?.to !== undefined };
 }
 
-/** The agent's layer nearest row `from`, going by `step`, past the rows the engine adds; "-" when there is none. */
-function agentLayer(c: Noded, from: number, step: number): string {
-  for (let r = from; r >= 0 && r < c.layers.length; r += step) {
-    const id = c.layers[r]?.id;
-    if (id !== undefined && !attachRow(id)) return id;
-  }
-  return "-";
-}
+/** The layer at row `r`; "-" when there is none. */
+const layerAt = (c: Noded, r: number): string => c.layers[r]?.id ?? "-";
 
-/**
- * Gutters as a refusal names them: the agent's layers above and below each, past any row the engine adds, so that a
- * gutter on either side of such a row is named once.
- */
+/** Gutters as a refusal names them: the layers above and below each. */
 export const gutterNames = (c: Noded, gs: number[]) => [
-  ...new Set(gs.map((g) => `${agentLayer(c, g, -1)}/${agentLayer(c, g + 1, 1)}`)),
+  ...new Set(gs.map((g) => `${layerAt(c, g)}/${layerAt(c, g + 1)}`)),
 ];
 
 /** Whether a label of edge id may lie at r: off what is solid, wholly inside or outside each box, off other labels and edges. */

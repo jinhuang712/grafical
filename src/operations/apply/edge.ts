@@ -16,7 +16,6 @@ import { closest } from "../../objects/file/suggest.ts";
 import { numberOf, RESET } from "../../objects/file/words.ts";
 import { setLabel, takeLabel } from "../../objects/labels.ts";
 import { endIds, endKind, passable } from "../../objects/members.ts";
-import { findNode } from "../../objects/places.ts";
 import { hasHead, isEdgeType, type Paint, stated } from "../../theme/paint.ts";
 import { weightLevels } from "../../theme/themes.ts";
 import type { OpOf } from "../ops.ts";
@@ -55,10 +54,7 @@ export function badStyle(
   };
 }
 
-/**
- * The ends of an edge that name nothing an edge can end at: no object, or an attached node, which is a part of its node
- * (specs/decisions, "Where a thing sits is said by eight relations, each held exactly").
- */
+/** The ends of an edge that name nothing an edge can end at. */
 export function badEnds(
   d: Diagram,
   ends: { from?: string | undefined; to?: string | undefined },
@@ -76,8 +72,6 @@ export function badEnds(
         found: end,
         facts: { near: closest(end, endIds(d)) },
       });
-    } else if (findNode(d, end)?.node.attach !== undefined) {
-      errors.push({ code: "attach-edge", index: i, field, found: end, facts: { node: end } });
     }
   }
   return errors;

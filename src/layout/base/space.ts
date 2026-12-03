@@ -127,14 +127,6 @@ export function layerMargins(d: Diagram): (layer: string) => Margin {
   };
 }
 
-/**
- * A node's margins left and right, its own (specs/decisions, "Styles set spacing as CSS does, and a later style
- * wins"). A node's margin widens its whole column in every layer, which placement does.
- */
-export function nodeMargins(d: Diagram): (node: Spaced) => Margin {
-  return (n) => marginOf(d, n);
-}
-
 /** Each column's and each lane's margins, by id: room outside its strip or its band. */
 export function regionMargins(d: Diagram): (id: string | undefined) => Margin {
   const at = new Map<string, Margin>();

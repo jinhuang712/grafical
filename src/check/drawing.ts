@@ -11,12 +11,11 @@ import { segmentCrossesRect, segmentsOf } from "../core/geometry.ts";
 import { record } from "../core/records.ts";
 import { asideNodes, bendsOf, crossingsOf, legendEntries } from "../layout/index.ts";
 import type { Scene, SceneEdge, SceneText } from "../layout/scene.ts";
-import { attachRow } from "../objects/attached.ts";
 import { builtInType } from "../objects/classes/type.ts";
 import type { Diagram, DiagramText } from "../objects/index.ts";
 import { labelsOf } from "../objects/labels.ts";
 import { endKind, endLayers, endNodes } from "../objects/members.ts";
-import { everyNode, nodesIn } from "../objects/places.ts";
+import { nodesIn } from "../objects/places.ts";
 import { groupChain } from "../objects/regions/group.ts";
 import { withFollowedWeights } from "../theme/look.ts";
 import { themeOf } from "../theme/themes.ts";
@@ -51,7 +50,7 @@ import {
 /** A detour is rounded to two decimals: its ratio is multiplied by this, rounded, and divided back. */
 const DETOUR_SCALE = 100;
 
-/** What every sort of fact is read from: the diagram with its attached nodes in rows, and the scene drawn from it. */
+/** What every sort of fact is read from: the diagram, and the scene drawn from it. */
 interface Ground {
   d: Diagram;
   scene: Scene;
@@ -61,15 +60,9 @@ interface Ground {
   spans: Map<string, Span>;
 }
 
-/** A layer's name in the output: a layer the engine added is "-". */
-function layerName(id: string): string {
-  return attachRow(id) ? "-" : id;
-}
-
 /**
- * The agent's layers between an edge's ends, as `skip`, and those of them it runs through without meeting a node of,
- * as `passes`. A row the engine adds is no layer of the agent's, so it counts in neither (specs/decisions, "An agent
- * states relations, and the engine turns them into cells of its grid").
+ * The layers between an edge's ends, as `skip`, and those of them it runs through without meeting a node of, as
+ * `passes`.
  */
 function passesOf(g: Ground, e: SceneEdge): { skip: number; passes: string[] } {
   const a = endLayers(g.d, e.from);
@@ -130,28 +123,19 @@ function drawnNodesOf(g: Ground, edges: DrawnEdge[]): DrawnNode[] {
   for (const l of edges) {
     for (const id of new Set([l.from, l.to])) reach.set(id, (reach.get(id) ?? 0) + l.length);
   }
-  // An attached node has no layer, wherever it is drawn: it counts among the attached nodes level with it.
-  const attached = new Set(
-    everyNode(g.d)
-      .filter((n) => n.attach !== undefined)
-      .map((n) => n.id),
-  );
   return g.scene.layers.flatMap((layer) => {
     const row = g.scene.nodes
       .filter((n) => n.layer === layer.id)
       .sort((p, q) => p.rect.x - q.rect.x);
-    const own = row.filter((n) => !attached.has(n.id));
-    const loose = row.filter((n) => attached.has(n.id));
-    return [
-      ...own.map((n, i) => ({ n, layer: layerName(layer.id), place: i + 1, of: own.length })),
-      ...loose.map((n, i) => ({ n, layer: "-", place: i + 1, of: loose.length })),
-    ].map(({ n, ...at }) => {
+    return row.map((n, i) => {
       const met = atNode.get(n.id) ?? {};
       const sides: Partial<Record<Side, number>> = {};
       for (const s of SIDES) if (met[s] !== undefined) sides[s] = met[s];
       return {
         id: n.id,
-        ...at,
+        layer: layer.id,
+        place: i + 1,
+        of: row.length,
         width: Math.round(n.rect.w),
         height: Math.round(n.rect.h),
         edges: Object.values(sides).reduce((s, x) => s + (x ?? 0), 0),
@@ -231,7 +215,7 @@ function drawnLegendOf(facts: Diagram): DrawnLegend[] {
   }));
 }
 
-/** The agent's layer with the most nodes of its own, attached ones left out; ties go to the first. */
+/** The layer with the most nodes; ties go to the first. */
 function fullestOf(d: Diagram): Counts["fullest"] {
   let fullest: Counts["fullest"] = null;
   for (const layer of d.layers) {
@@ -241,10 +225,7 @@ function fullestOf(d: Diagram): Counts["fullest"] {
   return fullest;
 }
 
-/**
- * One gutter for each pair of neighbouring layers of the agent's that have a span, top to bottom: a row the engine
- * adds between them lies inside the gutter.
- */
+/** One gutter for each pair of neighbouring layers that have a span, top to bottom. */
 function guttersOf(g: Ground, comp: Composition, at: Point[]): Gutter[] {
   const gutters: Gutter[] = [];
   const drawn = g.d.layers.filter((l) => g.spans.has(l.id));
@@ -329,10 +310,8 @@ function firstEdgesBySort(d: Diagram, inside: Set<string>): Map<string, Map<stri
  */
 function edgesPerMember(d: Diagram): { group: string; edges: string[] }[] {
   const found: { group: string; key: string; edges: string[] }[] = [];
-  const parts = new Set(partsOf(d).keys());
   for (const g of d.groups ?? []) {
-    // An attached node is a part of its node and has no edge of its own: the group's nodes are the others.
-    const endIds = endNodes(d, g.id).filter((id) => !parts.has(id));
+    const endIds = endNodes(d, g.id);
     if (endIds.length < 2) continue;
     for (const [key, firsts] of firstEdgesBySort(d, new Set(endIds))) {
       if (firsts.size === endIds.length)
@@ -345,13 +324,6 @@ function edgesPerMember(d: Diagram): { group: string; edges: string[] }[] {
       return !found.some((o) => o.key === x.key && outer.includes(o.group));
     })
     .map(({ group, edges }) => ({ group, edges }));
-}
-
-/** Each attached node, a part of its node, with the node it is attached to. */
-function partsOf(d: Diagram): Map<string, string> {
-  return new Map(
-    everyNode(d).flatMap((n) => (n.attach === undefined ? [] : [[n.id, n.attach] as const])),
-  );
 }
 
 /**
@@ -374,8 +346,6 @@ export function warningsOf(dr: Drawing, facts: Diagram): Warning[] {
   );
   const edgeCount = new Map(dr.nodes.map((b) => [b.id, b.edges]));
   const lonely = (id: string) => (edgeCount.get(id) ?? 0) === 0 && !reached.has(id);
-  // An attached node is a part of its node, which no edge ends at: it is reached when its node is.
-  const parts = partsOf(d);
   return [
     ...bentEdges(dr.edges).map(
       (l): Warning => ({ code: "bent-edge", facts: { edge: l.id, bends: l.bends, skip: l.skip } }),
@@ -395,7 +365,7 @@ export function warningsOf(dr: Drawing, facts: Diagram): Warning[] {
     ),
     ...c.crowded.map((x): Warning => ({ code: "crowded-label", facts: { edge: x.id } })),
     ...dr.nodes
-      .filter((b) => lonely(b.id) && lonely(parts.get(b.id) ?? b.id))
+      .filter((b) => lonely(b.id))
       .map((b): Warning => ({ code: "lonely-node", facts: { node: b.id } })),
     ...dr.aside.map(
       (a): Warning => ({ code: "node-aside", facts: { node: a.node, nodes: a.users } }),

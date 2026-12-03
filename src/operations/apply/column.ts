@@ -14,7 +14,6 @@ import {
   elsewhere,
   firstRefusal,
   holds,
-  onAttached,
   orNone,
   type Run,
   type State,
@@ -55,11 +54,9 @@ function columnMembers(
   const groups = (d.groups ?? []).map((g) => g.id);
   for (const id of list) {
     const at = findNode(d, id);
-    if (at?.layer === undefined && at !== undefined) errors.push(onAttached(id, i, field, id));
-    else if (at) nodes.push(at.node);
-    // A group brings the nodes of its layers; an attached node follows no column.
-    else if (groups.includes(id))
-      nodes.push(...groupNodes(d, id).filter((n) => n.layer !== undefined));
+    if (at) nodes.push(at.node);
+    // A group brings the nodes of its layers.
+    else if (groups.includes(id)) nodes.push(...groupNodes(d, id));
     else {
       errors.push({
         code: "unknown-node",

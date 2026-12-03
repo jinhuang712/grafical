@@ -353,28 +353,28 @@ describe('a label no gutter holds (specs/decisions, "A label moves no node and n
   });
 
   // Found by trying every fix a refusal suggested, on 2026-10-17: no larger node held this label. The seed it was found
-  // in lost the case on 2026-11-27, and seed 0 holds it with no attached node.
+  // in lost the case on 2026-11-27, and seed 0 lost it on 2026-12-03, when the generator changed; seed 4 holds it.
   it("where no larger node holds the label, it names the command that drops it, and grafical accepts that", () => {
-    // A second edge from n20 to n0: the seed has one.
+    // A second edge from n12 to n19: the seed has one.
     const add: Op = {
       op: "edge.set",
-      ids: ["n20-n0-2"],
-      from: "n20",
-      to: "n0",
+      ids: ["n12-n19-2"],
+      from: "n12",
+      to: "n19",
       label: "a long label for this line",
     };
     const checked = (ops: Op[]) => {
-      const r = applyOps(generate(0, m).diagram, ops);
+      const r = applyOps(generate(4, m).diagram, ops);
       if ("errors" in r) throw new Error(JSON.stringify(r.errors));
       return check(r.diagram, layout(r.diagram, m), m);
     };
     const found = checked([add]).filter((x) => x.code === "label-blocked");
-    expect(found.map((x) => x.elements[0])).toEqual(["n20-n0"]);
-    const r = applyOps(generate(0, m).diagram, [add]);
+    expect(found.map((x) => x.elements[0])).toEqual(["n12-n19"]);
+    const r = applyOps(generate(4, m).diagram, [add]);
     if ("errors" in r) throw new Error(JSON.stringify(r.errors));
     expect(found.map((x) => defectBlock(x, kindsOf(r.diagram)).next)).toEqual([
       ["layer --move", "node --set", "node --move", "edge --set"],
     ]);
-    expect(checked([add, { op: "edge.set", ids: ["n20-n0"], label: "-" }])).toEqual([]);
+    expect(checked([add, { op: "edge.set", ids: ["n12-n19"], label: "-" }])).toEqual([]);
   });
 });

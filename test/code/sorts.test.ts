@@ -17,7 +17,6 @@ const OBJECTS = "src/objects/";
 
 /** The files of the whole diagram: which objects it holds, what links two sorts, and the reading and writing of a file. */
 const WHOLE: readonly string[] = [
-  "attached",
   "bars",
   "diagram",
   "index",

@@ -12,7 +12,6 @@ import {
   widest,
 } from "../base/space.ts";
 import type { PLayer, PNode } from "./across.ts";
-import type { Reach } from "./attach.ts";
 
 /** The room placement keeps between neighbours across: the column gap, and the margins of nodes and regions. */
 export interface Spaces {
@@ -26,22 +25,20 @@ export interface Spaces {
 
 /**
  * The margins of each grid column. A node's margin widens its whole column in every layer (specs/decisions, "Styles
- * set spacing as CSS does, and a later style wins"): each column keeps the largest left and right margin of the nodes
- * in it, a node's being those past what is attached to it. A layer's left and right margins are room outside its
- * content (specs/decisions, "Every attribute of a style may be set on the object itself"): its first node's column
- * takes the left one and its last node's the right one, as a node's own margin does; the layout keeps them from the
- * canvas side too.
+ * set spacing as CSS does, and a later style wins"): each column keeps the largest left and right margin of the
+ * nodes in it. A layer's left and right margins are room outside its content (specs/decisions, "Every attribute of a
+ * style may be set on the object itself"): its first node's column takes the left one and its last node's the right
+ * one, as a node's own margin does; the layout keeps them from the canvas side too.
  */
 function columnMargins(
   d: Diagram,
   nodes: Map<string, PNode>,
   layers: PLayer[],
-  reach: (n: PNode) => Reach,
 ): Map<number, Margin> {
   const colMargin = new Map<number, Margin>();
   const widen = (col: number, m: Margin) =>
     colMargin.set(col, widest(colMargin.get(col) ?? NO_MARGIN, m));
-  for (const n of nodes.values()) widen(n.col, reach(n).margin);
+  for (const n of nodes.values()) widen(n.col, marginOf(d, n.node));
   const sideOf = layerSides(d);
   for (const l of layers) {
     const m = sideOf(l.id);
@@ -53,20 +50,16 @@ function columnMargins(
   return colMargin;
 }
 
-/**
- * The room between neighbours across, from the diagram's facts; `laneRanks` holds a rank when lanes run as columns, and
- * `reach` says how far each node reaches across from its column's x.
- */
+/** The room between neighbours across, from the diagram's facts; `laneRanks` holds a rank when lanes run as columns. */
 export function spacesOf(
   d: Diagram,
   nodes: Map<string, PNode>,
   layers: PLayer[],
   laneRanks: Map<string, number>,
-  reach: (n: PNode) => Reach,
 ): Spaces {
   const byLane = laneRanks.size > 0;
   const columnGap = spacingOf(d).columnGap;
-  const colMargin = columnMargins(d, nodes, layers, reach);
+  const colMargin = columnMargins(d, nodes, layers);
   const left = (c: number) => colMargin.get(c)?.left ?? 0;
   const right = (c: number) => colMargin.get(c)?.right ?? 0;
   // A column's and a lane's margins are room outside its strip or its band: they part it from the column, the lane
@@ -83,7 +76,7 @@ export function spacesOf(
     return room;
   };
   const between = (a: PNode, b: PNode) =>
-    reach(a).right + right(a.col) + columnGap + apart(a, b) + left(b.col) + reach(b).left;
+    a.w / 2 + right(a.col) + columnGap + apart(a, b) + left(b.col) + b.w / 2;
   const groupById = new Map((d.groups ?? []).map((g) => [g.id, g]));
   return {
     between,

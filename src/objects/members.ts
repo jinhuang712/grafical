@@ -5,7 +5,6 @@
 // operations/checks/ends.ts. It holds too what a name holds across the sorts: every node, the nodes of a group, a lane
 // or a side of a wall, and what an edge may pass or a wall may name.
 
-import { attachedSeats } from "./attached.ts";
 import type { Diagram } from "./diagram.ts";
 import type { DiagramNode } from "./nodes/node.ts";
 import { everyNode, nodesIn } from "./places.ts";
@@ -66,7 +65,7 @@ export function inGroup(d: Diagram, n: DiagramNode, id: string): boolean {
   return groupChain(d.groups, n.group).includes(id);
 }
 
-/** The nodes of a group, its own and its inner groups', in layer order, then the attached ones. */
+/** The nodes of a group, its own and its inner groups', in layer order. */
 export function groupNodes(d: Diagram, id: string): DiagramNode[] {
   return everyNode(d).filter((n) => inGroup(d, n, id));
 }
@@ -78,25 +77,9 @@ export function laneNodes(d: Diagram, id: string): string[] {
   );
 }
 
-/**
- * The nodes a side names: each node, and every node of each group, inner groups' included, each with the nodes of its
- * anchor's room. An attached node takes room as part of its anchor, a node in a layer (specs/decisions, "Where a thing
- * sits is said by eight relations, each held exactly"), so a side that names either takes both, and everything else
- * attached to that anchor.
- */
+/** The nodes a side names: each node, and every node of each group, inner groups' included. */
 export function sideNodes(d: Diagram, ids: readonly string[]): string[] {
-  const seats = attachedSeats(d);
-  const anchorOf = (id: string) => seats.get(id)?.anchor ?? id;
-  const room = new Map<string, string[]>();
-  for (const [id, seat] of seats) room.set(seat.anchor, [...(room.get(seat.anchor) ?? []), id]);
-  const out = new Set<string>();
-  for (const id of ids) {
-    for (const n of endNodes(d, id)) {
-      const anchor = anchorOf(n);
-      for (const m of [anchor, ...(room.get(anchor) ?? [])]) out.add(m);
-    }
-  }
-  return [...out];
+  return [...new Set(ids.flatMap((id) => endNodes(d, id)))];
 }
 
 /** Every id a wall may name: nodes, groups and edges. */

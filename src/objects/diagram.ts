@@ -20,7 +20,7 @@ import { buildLegend, LEGEND_PLACES, LEGEND_RUNS, legendSchema } from "./legend/
 import { marksInFileOrder } from "./marks.ts";
 import { type SlotMark, slotMarkSchema } from "./nodes/mark.ts";
 import type { DiagramNode } from "./nodes/node.ts";
-import { anyNodeSchema, buildNode } from "./nodes/node.ts";
+import { buildNode, nodeSchema } from "./nodes/node.ts";
 import type { Column } from "./regions/column.ts";
 import { buildColumn, columnSchema } from "./regions/column.ts";
 import type { Group } from "./regions/group.ts";
@@ -107,8 +107,8 @@ export interface Diagram extends Held<typeof DIAGRAM_FIELDS> {
   /** Ordered top to bottom. */
   layers: Layer[];
   /**
-   * Every node. Those of a layer name it and run in its order across; those in no layer are each attached to another
-   * node, in creation order. Absent: none. Asked and changed through objects/places.ts alone.
+   * Every node. Each names its layer, and those of a layer run in its order across. Absent: none. Asked and changed
+   * through objects/places.ts alone.
    */
   nodes?: DiagramNode[];
   /** The order across each layer's members that has any, nodes and texts both. Absent: none. Asked and changed through objects/places.ts alone. */
@@ -148,7 +148,7 @@ const diagramSchema = z.strictObject({
   styles: z.array(styleSchema).default([]),
   legend: legendSchema.optional(),
   layers: z.array(layerSchema).default([]),
-  nodes: z.array(anyNodeSchema).default([]),
+  nodes: z.array(nodeSchema).default([]),
   marks: z.array(slotMarkSchema).default([]),
   orders: z.array(layerOrderSchema).default([]),
   groups: z.array(groupSchema).default([]),

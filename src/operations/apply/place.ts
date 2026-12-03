@@ -23,17 +23,6 @@ export function placeOf(op: Place, k: number, ids: readonly string[]): Place {
   return out;
 }
 
-/** The layer and place an operation gives, which an attachment refuses beside it. */
-export const given = (
-  op: Place & { layer?: string | undefined },
-): Place & { layer?: string | undefined } => ({
-  layer: op.layer,
-  first: op.first,
-  last: op.last,
-  before: op.before,
-  after: op.after,
-});
-
 /** Whether an operation names a place among the members of a layer. */
 export const placed = (op: Place) =>
   op.first === true || op.last === true || op.before !== undefined || op.after !== undefined;

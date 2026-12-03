@@ -16,7 +16,6 @@ import {
   dupError,
   firstRefusal,
   missingField,
-  onAttached,
   orNone,
   type Run,
   type State,
@@ -117,7 +116,6 @@ function layerTarget(d: Diagram, t: Targets, layer: Layer, at: Named): OpError[]
 /** A node in a layer is a member while lanes run as columns. */
 function nodeTarget(t: Targets, node: Found, at: Named): OpError[] {
   const id = node.node.id;
-  if (node.layer === undefined) return [onAttached(id, at.i, at.field, id)];
   if (t.run === "columns") {
     t.nodes.push(node.node);
     return [];

@@ -48,7 +48,6 @@ function longestOf(edges: DrawnEdge[]): Counts["longest"] {
 
 /** What the totals are counted from: the drawn nodes and edges, the composition, the crossing points and the fullest layer. */
 export interface Counted {
-  /** The diagram with its attached nodes in rows. */
   d: Diagram;
   scene: Scene;
   nodes: DrawnNode[];

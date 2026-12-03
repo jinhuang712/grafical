@@ -47,16 +47,13 @@ function keepInGap(
  * could stand between members of the group it is about to leave.
  */
 export function groupsLeave(cx: Ctx): void {
-  const { b, ops, bN, aN, keptGroups, groupLeft, groupNow } = cx;
+  const { b, ops, aN, keptGroups, groupLeft, groupNow } = cx;
   const parent = new Map((b.groups ?? []).map((g) => [g.id, g.in]));
   const within = (g: string | undefined, top: string): boolean =>
     g !== undefined && (g === top || within(parent.get(g), top));
   const leavers = new Set(
     [...aN]
-      .filter(
-        ([id, { node }]) =>
-          groupNow(id) !== undefined && node.group !== groupNow(id) && bN.get(id)?.layer !== "",
-      )
+      .filter(([id, { node }]) => groupNow(id) !== undefined && node.group !== groupNow(id))
       .map(([id]) => id),
   );
   const rows = b.layers.map((l) =>

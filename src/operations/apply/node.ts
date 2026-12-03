@@ -2,12 +2,11 @@ import type { OpError } from "../../core/errors.ts";
 import { builtInType } from "../../objects/classes/type.ts";
 import type { SizeMultiple } from "../../objects/file/style-attributes.ts";
 import { RESET } from "../../objects/file/words.ts";
-import type { AttachSide, DiagramNode } from "../../objects/nodes/node.ts";
-import { attachedNodes, everyNode, type Found, findNode, takeNode } from "../../objects/places.ts";
+import type { DiagramNode } from "../../objects/nodes/node.ts";
+import { everyNode, type Found, findNode, takeNode } from "../../objects/places.ts";
 import type { SizeStep } from "../../shapes/sizes.ts";
 import { shapeOf } from "../../theme/paint.ts";
 import type { OpOf } from "../ops.ts";
-import { attaches } from "./attach.ts";
 import { columnOf } from "./column.ts";
 import { paintOf, unknownNode } from "./find.ts";
 import { joinGroup, leaveGroup } from "./group.ts";
@@ -22,13 +21,12 @@ import {
   type NodePlace,
   nodeKindOf,
 } from "./node-place.ts";
-import { given, placed, placeOf } from "./place.ts";
+import { placed, placeOf } from "./place.ts";
 import {
   elsewhere,
   firstRefusal,
   holds,
   missingField,
-  onAttached,
   optional,
   orNone,
   type Run,
@@ -58,17 +56,12 @@ export const nodeSet: Run<"node.set"> = (s, op, i) => {
   return [];
 };
 
-/**
- * The place an operation gives the node at `k` of its ids, with `layer` as its layer when it gives no attachment. An
- * attachment comes with every other place the operation gives, which refuse it.
- */
+/** The place an operation gives the node at `k` of its ids, with `layer` as its layer. */
 function placeGiven(
   op: OpOf<"node.set"> | OpOf<"node.move">,
   k: number,
   layer: string | undefined,
 ): Omit<NodePlace, "id"> {
-  if (attaches(op))
-    return { ...given(op), attach: op.attach, side: op.side as AttachSide | undefined };
   return { layer, ...placeOf(op, k, op.ids) };
 }
 
@@ -100,8 +93,8 @@ function createNode(
 /** Moves a node that exists to the place `node --set` gives, when it gives one, then sets its facts. */
 function changeNode(s: State, op: OpOf<"node.set">, at: Found, k: number, i: number): OpError[] {
   const id = at.node.id;
-  if (placed(op) || attaches(op) || op.layer !== undefined) {
-    const move: NodePlace = { id, ...placeGiven(op, k, op.layer ?? at.layer?.id) };
+  if (placed(op) || op.layer !== undefined) {
+    const move: NodePlace = { id, ...placeGiven(op, k, op.layer ?? at.layer.id) };
     if (!holds(s, (x) => moveNode(x, move, i))) return [elsewhere(id, "node", i)];
   }
   return nodeFacts(s, at, op, i);
@@ -117,14 +110,9 @@ function nodeTies(s: State, op: OpOf<"node.set">, at: Named, i: number): OpError
   ]);
 }
 
-/**
- * The group `node --set` puts a node in, or takes it out of with `-`. An attached node lies in its anchor's, which the
- * engine writes.
- */
+/** The group `node --set` puts a node in, or takes it out of with `-`. */
 function nodeGroup(s: State, op: OpOf<"node.set">, at: Named, i: number): OpError[] {
   if (op.group === undefined) return [];
-  if (findNode(s.d, at.id)?.node.attach !== undefined)
-    return [onAttached(at.id, i, "group", op.group)];
   const group = orNone(op.group);
   if (group !== undefined) return joinGroup(s, group, [at.id], i, "group");
   if (at.prev?.group !== undefined) leaveGroup(s, [at.id]);
@@ -193,7 +181,7 @@ function nodeFacts(s: State, at: Found, op: OpOf<"node.set">, i: number): OpErro
     () => (op.type === undefined ? [] : nodeType(s, n, op.type, i)),
     () => {
       nodeSize(s, n, op.size);
-      return op.align === undefined ? [] : nodeAlign(s, n, op.align, i);
+      return op.align === undefined ? [] : nodeAlign(s, at, op.align, i);
     },
   ]);
 }
@@ -218,13 +206,12 @@ function nodeSize(s: State, n: DiagramNode, size: string | undefined) {
 }
 
 /** Aligns a node of a layer to a node of another layer, or takes its alignment off with `-`. */
-function nodeAlign(s: State, n: DiagramNode, raw: string, i: number): OpError[] {
+function nodeAlign(s: State, at: Found, raw: string, i: number): OpError[] {
+  const n = at.node;
   const to = orNone(raw);
   if (to === undefined) delete n.align;
   else {
-    const layer = findNode(s.d, n.id)?.layer;
-    if (layer === undefined) return [onAttached(n.id, i, "align", to)];
-    const e = checkAlign(s.d, layer.id, to, i);
+    const e = checkAlign(s.d, at.layer.id, to, i);
     if (e) return [e];
     n.align = to;
   }
@@ -241,21 +228,11 @@ export const nodeMove: Run<"node.move"> = (s, op, i) => {
   return [];
 };
 
-/** Removes a node and its edges, unless other nodes are attached to it. */
+/** Removes a node and its edges. */
 export function removeNode(s: State, id: string, i: number): OpError[] {
   const d = s.d;
   const at = findNode(d, id);
   if (!at) return [unknownNode(d, id, i, "id")];
-  // A node others are attached to stays while they are (specs/decisions, "Where a thing sits is said by eight
-  // relations, each held exactly").
-  const attached = attachedNodes(d)
-    .filter((n) => n.attach === id)
-    .map((n) => n.id);
-  if (attached.length > 0) {
-    return [
-      { code: "attach-anchor", index: i, field: "id", found: id, facts: { nodes: attached } },
-    ];
-  }
   takeNode(d, id);
   touch(s, id);
   const gone = d.edges.filter((e) => e.from === id || e.to === id);

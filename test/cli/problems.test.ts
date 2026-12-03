@@ -2,13 +2,9 @@
 // sentence per code, and next names real commands only, in the order the help lists them.
 
 import { describe, expect, it } from "vitest";
-import { parse } from "yaml";
 import { CODES, DESCRIPTIONS } from "../../src/cli/codes.ts";
-import { defectBlock, errorBlock, NEXT, nextOf } from "../../src/cli/problems.ts";
+import { defectBlock, NEXT, nextOf } from "../../src/cli/problems.ts";
 import { surfaceName } from "../../src/cli/surface.ts";
-import type { Diagram } from "../../src/objects/index.ts";
-import type { Op } from "../../src/operations/ops.ts";
-import { applyOps, validateDiagram } from "../../src/pipeline/apply.ts";
 import { commandOrder } from "./commands.ts";
 
 /** Every list of commands NEXT holds, with the code and variant it is for. */
@@ -39,56 +35,6 @@ describe("problems", () => {
       "node --move",
       "label --set",
     ]);
-  });
-
-  // Found by review on 2026-10-18: a node leaving its layer that keeps an alignment was refused with only node move.
-  it("a node being attached names the commands that take away its alignment, column or lane", () => {
-    const read = (text: string) => {
-      const d = validateDiagram(parse(text));
-      if (Array.isArray(d)) throw new Error(JSON.stringify(d));
-      return d;
-    };
-    const rows = `layers:
-  - {id: top}
-  - {id: low}
-nodes:
-  - {id: web, text: Web, layer: top}
-  - {id: api, text: API, layer: top}
-  - {id: db, text: DB, align: web, lane: ops, layer: low}
-  - {id: cache, text: Cache, column: left, layer: low}
-edges: []
-`;
-    const laned = read(`format: 1
-title: attached
-lanes:
-  - {id: ops}
-labels:
-  - {on: top, text: Top}
-  - {on: low, text: Low}
-  - {on: ops, text: Ops}
-${rows.replace(", column: left", "")}`);
-    const columned = read(`format: 1
-title: attached
-columns:
-  - {id: left}
-labels:
-  - {on: top, text: Top}
-  - {on: low, text: Low}
-${rows.replace(", lane: ops", "")}`);
-    const next = (d: Diagram, op: Op) => {
-      const r = applyOps(d, [op]);
-      if (!("errors" in r)) throw new Error(JSON.stringify(op));
-      return r.errors
-        .filter((e) => e.code === "conflicting-position")
-        .map((e) => `${e.field}: ${errorBlock(e).next.join(", ")}`);
-    };
-    expect(next(laned, { op: "node.move", ids: ["db"], attach: "api", side: "bottom" })).toEqual([
-      "attach,align: node --set, node --move",
-      "attach,lane: node --set, node --move",
-    ]);
-    expect(
-      next(columned, { op: "node.move", ids: ["cache"], attach: "web", side: "bottom" }),
-    ).toEqual(["attach,column: node --set, node --move"]);
   });
 
   // Found by review on 2026-10-18: a defect's ids were lists even of one, an error's and a warning's not.

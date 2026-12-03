@@ -2,7 +2,7 @@ import type { Diagram } from "../../objects/diagram.ts";
 import { RESET } from "../../objects/file/words.ts";
 import { marksByNode } from "../../objects/marks.ts";
 import type { DiagramNode } from "../../objects/nodes/node.ts";
-import { attachedNodes, nodesIn } from "../../objects/places.ts";
+import { nodesIn } from "../../objects/places.ts";
 import type { Op } from "../ops.ts";
 import type { Ctx } from "./context.ts";
 import { marksOf } from "./mark.ts";
@@ -10,7 +10,7 @@ import { lcs, ownFlags, str, styleFlag } from "./shared.ts";
 
 export interface Placed {
   node: DiagramNode;
-  /** The node's layer; "" for an attached node, in no layer. */
+  /** The node's layer. */
   layer: string;
 }
 /** Every node of a diagram by id, with the layer it sits in. */
@@ -19,7 +19,6 @@ export function nodesOf(d: Diagram): Map<string, Placed> {
     ...d.layers.flatMap((l) =>
       nodesIn(d, l).map((node) => [node.id, { node, layer: l.id }] as const),
     ),
-    ...attachedNodes(d).map((node) => [node.id, { node, layer: "" }] as const),
   ]);
 }
 /** A new node's size step and the multiples of its width and height, as `node --set` takes them. */
@@ -31,7 +30,7 @@ function sizeFlags(n: DiagramNode): Record<string, string> {
   return out;
 }
 /** What a new node is said with after its place: its type, sublabel, size, styles and own look. */
-export function madeFlags(n: DiagramNode): Record<string, string> {
+function madeFlags(n: DiagramNode): Record<string, string> {
   return {
     type: n.type,
     ...(n.sublabel === undefined ? {} : { sublabel: n.sublabel }),
@@ -40,50 +39,6 @@ export function madeFlags(n: DiagramNode): Record<string, string> {
     ...ownFlags("node", undefined, n),
   };
 }
-/** Clears an alignment to or from a node that is about to wait: the node's place in its layer would not hold it. */
-function waitersUnalign(cx: Ctx, waits: (id: string) => boolean): void {
-  const { ops, bN, aN, cleared } = cx;
-  for (const id of aN.keys()) {
-    const was = bN.get(id)?.node.align;
-    if (was === undefined || !aN.has(was) || (!waits(id) && !waits(was))) continue;
-    ops.push({ op: "node.set", ids: [id], align: RESET });
-    cleared.add(id);
-  }
-}
-/** A place in a layer that a node waits in: last, or after a node. */
-export type WaitPlace = { layer: string } & ({ last: true } | { after: string });
-
-/**
- * Where an attached node waits in a layer of `b` no node of which sits above or below it. It waits beside a member of
- * its own group where there is one, so that it splits no group, and never in a layer with no node, which it would turn
- * from a bar into a band.
- */
-export function waitIn(b: Diagram, id: string, group: string | undefined): WaitPlace | undefined {
-  const rows = b.layers.filter(
-    (l) => nodesIn(b, l).length > 0 && !nodesIn(b, l).some((n) => n.align === id),
-  );
-  const mate = (l: (typeof rows)[number]) =>
-    [...nodesIn(b, l)].reverse().find((n) => group !== undefined && n.group === group);
-  const row = rows.find((l) => mate(l) !== undefined) ?? rows[0] ?? b.layers[0];
-  if (row === undefined) return undefined;
-  const beside = mate(row);
-  return beside === undefined ? { layer: row.id, last: true } : { layer: row.id, after: beside.id };
-}
-/**
- * Parks in a layer every attached node that does not keep its entry, so that no node is removed while another is
- * attached to it; it goes to the end of the list once the layers are in place. An alignment to or from a node about to
- * wait goes first.
- */
-export function nodesWait(cx: Ctx): void {
-  const { b, ops, bN, bAttached, keptAttached } = cx;
-  waitersUnalign(cx, (x) => bAttached.includes(x) && !keptAttached.has(x));
-  for (const id of bAttached) {
-    if (keptAttached.has(id)) continue;
-    const at = waitIn(b, id, bN.get(id)?.node.group);
-    if (at !== undefined) ops.push({ op: "node.move", ids: [id], ...at });
-  }
-}
-
 /** Removes every node that `after` does not hold. */
 export function nodesGo(cx: Ctx): void {
   const { ops, bN, aN } = cx;

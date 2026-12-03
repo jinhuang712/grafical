@@ -43,7 +43,7 @@ export function check(
   const out: Found[] = [];
   checkOverflow(facts, scene, out);
   checkLaneLabels(scene, out);
-  checkNodeOverlap(facts, scene, out);
+  checkNodeOverlap(scene, out);
   checkMarkCovers(scene, out);
   checkEdgeThroughNode(scene, out);
   checkLabelCollision(scene, out);

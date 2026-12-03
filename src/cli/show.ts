@@ -18,7 +18,6 @@ import { showGroups } from "./nouns/group.ts";
 import { showLanes } from "./nouns/lane.ts";
 import { showLayers } from "./nouns/layer.ts";
 import { showLegend } from "./nouns/legend.ts";
-import { showNodes } from "./nouns/node.ts";
 import { showNotes } from "./nouns/note.ts";
 import { showTexts } from "./nouns/text.ts";
 import { showWalls } from "./nouns/wall.ts";
@@ -29,7 +28,6 @@ export function showDiagram(d: Diagram): string {
     ...showDiagramHead(d),
     ...showLegend(d),
     ...showLayers(d),
-    ...showNodes(d),
     ...showGroups(d),
     ...showLanes(d),
     ...showColumns(d),
@@ -53,12 +51,8 @@ export const diagramJson = (d: Diagram): unknown => inFileWords(d);
 
 /** What refers to an object: the edges that end at it, the nodes, layers, groups and texts it holds or places. */
 function refsTo(d: Diagram, id: string): string[] {
-  const placedBy = (n: { group?: string; lane?: string; column?: string; align?: string }) => {
-    const place = n as { attach?: string };
-    return (
-      n.group === id || n.lane === id || n.column === id || n.align === id || place.attach === id
-    );
-  };
+  const placedBy = (n: { group?: string; lane?: string; column?: string; align?: string }) =>
+    n.group === id || n.lane === id || n.column === id || n.align === id;
   return [
     ...d.edges.filter((e) => e.from === id || e.to === id).map((e) => `edge ${e.id}`),
     ...everyNode(d)

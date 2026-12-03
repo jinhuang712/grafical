@@ -7,32 +7,21 @@ import type { Edge } from "../../objects/edges/edge.ts";
 import { labelsOf } from "../../objects/labels.ts";
 import { takeMarks } from "../../objects/marks.ts";
 import type { DiagramNode } from "../../objects/nodes/node.ts";
-import {
-  attachedNodes,
-  type Found,
-  findNode,
-  nodesIn,
-  orderNodes,
-  takeNode,
-} from "../../objects/places.ts";
+import { type Found, findNode, nodesIn, orderNodes, takeNode } from "../../objects/places.ts";
 import type { Paint } from "../../theme/paint.ts";
 import type { OpOf } from "../ops.ts";
-import { inAnchorGroup } from "./attach.ts";
 import { missingNodes, paintOf } from "./find.ts";
 import { nodeKindOf } from "./node-place.ts";
-import { dupError, onAttached, type State, touch } from "./shared.ts";
+import { dupError, type State, touch } from "./shared.ts";
 
 /** Nodes become one new node, at the first one's place, that keeps all their edges. */
 export function mergeNodes(s: State, op: OpOf<"node.merge">, i: number): OpError[] {
   const d = s.d;
   const errors = mergeErrors(d, op, i);
   if (errors.length > 0) return errors;
-  // The merged node takes the first part's place in its layer, so every part is in a layer.
-  for (const id of op.nodes) {
-    if (findNode(d, id)?.layer === undefined) return [onAttached(id, i, "nodes", id)];
-  }
+  // The merged node takes the first part's place in its layer.
   const first = findNode(d, op.nodes[0] as string);
-  if (first?.layer === undefined) return [];
+  if (first === undefined) return [];
   const node = mergedNode(first, op, { P: paintOf(s), types: d.types });
   const layer = first.layer;
   orderNodes(
@@ -45,7 +34,6 @@ export function mergeNodes(s: State, op: OpOf<"node.merge">, i: number): OpError
   // The new node holds none of the marks of the parts, even when it takes the id of one.
   takeMarks(d, op.id);
   touch(s, op.id, ...op.nodes);
-  anchorAtMerged(s, merged, op.id);
   dropAligns(s, merged);
   mergeEdges(s, merged, op.id);
   return [];
@@ -89,16 +77,6 @@ function mergedNode(
   if (first.node.group !== undefined) node.group = first.node.group;
   if (first.node.lane !== undefined) node.lane = first.node.lane;
   return node;
-}
-
-/** A node attached to a merged node is attached to the new one `id`, in its group. */
-function anchorAtMerged(s: State, merged: ReadonlySet<string>, id: string) {
-  for (const n of attachedNodes(s.d)) {
-    if (n.attach === undefined || !merged.has(n.attach)) continue;
-    n.attach = id;
-    inAnchorGroup(s.d, n);
-    touch(s, n.id);
-  }
 }
 
 /** Alignments to the nodes `gone` are dropped, and the nodes that had them reported. */

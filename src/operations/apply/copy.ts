@@ -10,7 +10,7 @@ import { groupNodes, inGroup } from "../../objects/members.ts";
 import type { MarkSlot } from "../../objects/nodes/mark.ts";
 import type { DiagramNode } from "../../objects/nodes/node.ts";
 import { orderByColumns, orderByLanes } from "../../objects/order.ts";
-import { attachedNodes, nodesIn, orderNodes, putAttached } from "../../objects/places.ts";
+import { nodesIn, orderNodes } from "../../objects/places.ts";
 import { type Group, groupChain } from "../../objects/regions/group.ts";
 import type { Layer } from "../../objects/regions/layer.ts";
 import { laneRun } from "../../objects/runs.ts";
@@ -128,10 +128,7 @@ function copyPlace(
   return { field, other };
 }
 
-/**
- * An alignment to a node outside the group, which cannot hold for the node and its copy at once. An attached member
- * lies in its anchor's group, so its anchor is a member too.
- */
+/** An alignment to a node outside the group, which cannot hold for the node and its copy at once. */
 function tiedOutside(c: Copy, i: number): OpError[] {
   return c.members.flatMap((n): OpError[] =>
     n.align === undefined || c.copyOf.has(n.align)
@@ -188,13 +185,12 @@ function takenIds(d: Diagram, made: string[], copies: Edge[], i: number): OpErro
   return errors;
 }
 
-/** A copy of node `n` whose group, alignment and attachment point to the copies where they pointed inside. */
+/** A copy of node `n` whose group and alignment point to the copies where they pointed inside. */
 function copyNode(c: Copy, n: DiagramNode): DiagramNode {
   const out = structuredClone(n);
   out.id = mapped(c, n.id);
   if (n.group !== undefined) out.group = mapped(c, n.group);
   if (n.align !== undefined) out.align = mapped(c, n.align);
-  if (n.attach !== undefined) out.attach = mapped(c, n.attach);
   return out;
 }
 
@@ -207,8 +203,6 @@ function placeCopies(d: Diagram, c: Copy, place: CopyPlace): void {
     const copies = nodes.filter((n) => c.copyOf.has(n.id)).map((n) => copyNode(c, n));
     orderNodes(d, l, [...nodes.slice(0, at), ...copies, ...nodes.slice(at)]);
   }
-  const attached = attachedNodes(d).filter((n) => c.copyOf.has(n.id));
-  for (const n of attached) putAttached(d, copyNode(c, n));
   copyMarks(
     d,
     c.members.map((n) => [n.id, mapped(c, n.id)] as const),

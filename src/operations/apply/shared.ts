@@ -76,17 +76,6 @@ export function elsewhere(id: string, noun: string, i: number): OpError {
   return { code: "placed-elsewhere", index: i, field: "id", found: id, facts: { [noun]: id } };
 }
 
-/** A fact about where a node is in a layer, on an attached node: it goes back to a layer first. */
-export function onAttached(id: string, i: number, field: string, found: string): OpError {
-  return {
-    code: "conflicting-position",
-    index: i,
-    field,
-    found,
-    facts: { node: id },
-  };
-}
-
 /** Whether a move leaves the file as it is: a place on `set` that already holds. */
 export function holds(s: State, move: (x: State) => OpError[]): boolean {
   const x: State = { d: structuredClone(s.d), changed: [], themes: s.themes };

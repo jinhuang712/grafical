@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import type { Diagram } from "../../src/objects/diagram.ts";
 import type { DiagramNode } from "../../src/objects/nodes/node.ts";
 import {
-  attachedNodes,
   dropMember,
   emptyLayer,
   everyNode,
@@ -12,7 +11,6 @@ import {
   orderIn,
   orderMembers,
   orderNodes,
-  putAttached,
   putNode,
   takeNode,
   withLayers,
@@ -25,7 +23,7 @@ const node = (id: string, extra: Partial<DiagramNode> = {}): DiagramNode => ({
   ...extra,
 });
 
-/** Two layers, a text in the second's cell, and two attached nodes. */
+/** Two layers, and a text in the second's cell. */
 function sample(): Diagram {
   return {
     format: 1,
@@ -37,8 +35,6 @@ function sample(): Diagram {
       node("c", { layer: "top" }),
       node("d", { layer: "bot" }),
       node("e", { layer: "bot" }),
-      node("s", { attach: "a", side: "right" }),
-      node("t", { attach: "s", side: "bottom" }),
     ],
     orders: [
       { of: "top", items: ["a", "b", "c"] },
@@ -54,8 +50,8 @@ const layer = (d: Diagram, id: string) =>
   d.layers.find((l) => l.id === id) as Diagram["layers"][number];
 
 describe("the questions of where a node is", () => {
-  it("lists every node: each layer's in order, then the attached ones", () => {
-    expect(ids(everyNode(sample()))).toEqual(["a", "b", "c", "d", "e", "s", "t"]);
+  it("lists every node: each layer's in order", () => {
+    expect(ids(everyNode(sample()))).toEqual(["a", "b", "c", "d", "e"]);
   });
 
   it("lists the nodes of one layer in order across", () => {
@@ -64,19 +60,10 @@ describe("the questions of where a node is", () => {
     expect(ids(nodesIn(d, layer(d, "bot")))).toEqual(["d", "e"]);
   });
 
-  it("lists the attached nodes in creation order, and none when there are none", () => {
+  it("finds a node's layer, and nothing for an unknown id", () => {
     const d = sample();
-    expect(ids(attachedNodes(d))).toEqual(["s", "t"]);
-    takeNode(d, "s");
-    takeNode(d, "t");
-    expect(attachedNodes(d)).toEqual([]);
-  });
-
-  it("finds a node's layer, none for an attached node, and nothing for an unknown id", () => {
-    const d = sample();
-    expect(findNode(d, "e")?.layer?.id).toBe("bot");
+    expect(findNode(d, "e")?.layer.id).toBe("bot");
     expect(findNode(d, "e")?.node.text).toBe("E");
-    expect(findNode(d, "t")).toEqual({ node: node("t", { attach: "s", side: "bottom" }) });
     expect(findNode(d, "zz")).toBeUndefined();
   });
 
@@ -104,18 +91,10 @@ describe("the changes of where a node is", () => {
     expect(orderIn(d, layer(d, "bot"))).toEqual(["d", "note", "x", "e"]);
   });
 
-  it("puts a node last among the attached ones, out of its layer", () => {
-    const d = sample();
-    putAttached(d, node("u", { attach: "a", side: "bottom" }));
-    const [d0] = nodesIn(d, layer(d, "bot"));
-    putAttached(d, { ...(d0 as DiagramNode), attach: "a", side: "top" });
-    expect(ids(attachedNodes(d))).toEqual(["s", "t", "u", "d"]);
-  });
-
   it("takes a node out of its layer, leaves the layer's order, and says where it was", () => {
     const d = sample();
     const was = takeNode(d, "d");
-    expect(was?.layer?.id).toBe("bot");
+    expect(was?.layer.id).toBe("bot");
     expect(was?.node.id).toBe("d");
     expect(ids(nodesIn(d, layer(d, "bot")))).toEqual(["e"]);
     expect(orderIn(d, layer(d, "bot"))).toEqual(["d", "note", "e"]);
@@ -129,14 +108,6 @@ describe("the changes of where a node is", () => {
     expect(orderIn(d, layer(d, "bot"))).toEqual(["note", "e"]);
     expect(orderIn(d, layer(d, "top"))).toBeUndefined();
     expect(ids(nodesIn(d, layer(d, "bot")))).toEqual(["d", "e"]);
-  });
-
-  it("takes an attached node out of their list, which goes once it is empty", () => {
-    const d = sample();
-    expect(takeNode(d, "s")?.layer).toBeUndefined();
-    expect(ids(attachedNodes(d))).toEqual(["t"]);
-    takeNode(d, "t");
-    expect(attachedNodes(d)).toEqual([]);
   });
 
   it("gives a layer a new order of its nodes, which the caller's list does not share", () => {
@@ -182,6 +153,5 @@ describe("the derived diagrams", () => {
     ]);
     expect(orderIn(out, out.layers[1] as Diagram["layers"][number])).toEqual(["d", "note", "e"]);
     expect(ids(nodesIn(d, bot))).toEqual(["d", "e"]);
-    expect(ids(attachedNodes(out))).toEqual(["s", "t"]);
   });
 });

@@ -1,8 +1,6 @@
 import type { Diagram } from "../../objects/diagram.ts";
 import type { Edge } from "../../objects/edges/edge.ts";
 import { legendOf } from "../../objects/legend/legend.ts";
-import type { DiagramNode } from "../../objects/nodes/node.ts";
-import { attachedNodes } from "../../objects/places.ts";
 import type { Group } from "../../objects/regions/group.ts";
 import type { Lane } from "../../objects/regions/lane.ts";
 import type { DiagramText } from "../../objects/texts/text.ts";
@@ -46,9 +44,6 @@ export interface Ctx {
   aTexts: DiagramText[];
   keptTexts: Set<string>;
   parked: Set<string>;
-  bAttached: string[];
-  aAttached: readonly DiagramNode[];
-  keptAttached: Set<string>;
   cleared: Set<string>;
   movesLayer: (id: string) => boolean;
   order: string[];
@@ -171,27 +166,6 @@ function keptEdgesOf(s: EdgeSides): Set<string> {
 }
 
 /**
- * The attached nodes that keep their entry. They keep creation order, and only the end of the list takes a node. One
- * attached before and after, to a node that stays in a layer, keeps its entry while in step; every other one waits in a layer, so
- * that no node is removed while another is attached to it, and goes to the end of the list once the layers are in
- * place.
- */
-function attachedOf(s: EdgeSides): Pick<Ctx, "bAttached" | "aAttached" | "keptAttached"> {
-  const { b, a, bN, aN } = s;
-  const bAttached = attachedNodes(b).map((n) => n.id);
-  const aAttached = attachedNodes(a);
-  const keptAttached = keptStart(
-    bAttached.filter((id) => {
-      const was = bN.get(id)?.node;
-      const anchor = was?.attach === undefined ? undefined : aN.get(was.attach);
-      return anchor !== undefined && anchor.layer !== "" && aN.get(id)?.layer === "";
-    }),
-    aAttached.map((n) => n.id),
-  );
-  return { bAttached, aAttached, keptAttached };
-}
-
-/**
  * Where a node is in the lanes, columns and groups that stay, as the diff changes it: `live` gives the context, whose
  * flags say when the members have left. Lanes and columns order the layers on every write, and a lane of layers must
  * stay whole. So when who is in them changes, or a layer moves while layers lie in lanes, every member leaves them
@@ -278,7 +252,6 @@ export function makeContext(before: Diagram, after: Diagram): Ctx {
     keptWalls: keptWallsOf(b, a, removed),
     keptNotes: keptNotesOf(b, a, removed),
     ...textsOf(b, a),
-    ...attachedOf(sides),
     cleared: new Set<string>(),
     movesLayer: (id) => {
       const was = bN.get(id);

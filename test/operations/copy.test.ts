@@ -125,20 +125,6 @@ describe("group copy", () => {
     expect(edgeList(toGroup)).toContain("lb-zone-b lb>zone-b call");
   });
 
-  it("attaches a copied node to the copy of the node it is attached to", () => {
-    const d = ok(zone, [
-      {
-        op: "node.set",
-        ids: ["cache"],
-        label: "Cache",
-        attach: "db",
-        side: "bottom",
-      },
-      copy(),
-    ]);
-    expect(node(d, "cache-b")).toMatchObject({ attach: "db-b", side: "bottom", group: "subnet-b" });
-  });
-
   it("is shown by diff as the operations that build it", () => {
     const d = ok(zone, [copy({ outside: true })]);
     const ops = diffDiagrams(zone, d);

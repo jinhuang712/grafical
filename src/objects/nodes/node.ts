@@ -1,6 +1,6 @@
 // A node: its fields, its schema, its form in the .grafical file, its checks and the table of its operations.
 // Its operations run in operations/apply/node.ts, its difference in operations/diff/node.ts
-// and its rules over the whole diagram in operations/checks/aligns.ts, attached.ts and sizes.ts.
+// and its rules over the whole diagram in operations/checks/aligns.ts and sizes.ts.
 
 import { z } from "zod";
 import { attribute, type Held, table } from "../file/attribute.ts";
@@ -8,7 +8,7 @@ import type { LabelAlign } from "../file/fields.ts";
 import { LABEL_ALIGNS, nodeId, text } from "../file/fields.ts";
 import { type Block, type Read, take } from "../file/read.ts";
 import { LIKE, ownTable, SIZE_TABLE, STYLE_MARKS } from "../file/style-attributes.ts";
-import { ID, many, one, PLACE, resettable, TEXT, words } from "../file/words.ts";
+import { ID, many, one, PLACE, resettable, TEXT } from "../file/words.ts";
 import { block, opt, quote, ref } from "../file/write.ts";
 
 /** A built-in type of node: a type the theme declares, which the operations judge with the theme they are handed. */
@@ -21,18 +21,12 @@ export interface DiagramNode extends Held<typeof NODE_FIELDS> {
   textAlign?: LabelAlign;
   /** The type it is: a built-in type or one of the diagram's own. */
   type: string;
-  /** The layer it lies in. Absent: it is attached to the node `attach` names. */
+  /** The layer it lies in. Absent only on a node made and not yet put in its layer (objects/places.ts). */
   layer?: string;
   /** A second, smaller edge, such as a port or a topic name. */
   sublabel?: string;
   /** The id of the group (system) this node belongs to (specs/decisions, "Layers unseen, groups as systems"). */
   group?: string;
-  /**
-   * The node a node in no layer is attached to, on the side below (specs/decisions, "Where a thing sits is said by
-   * eight relations, each held exactly").
-   */
-  attach?: string;
-  side?: AttachSide;
   /** Layout only, never in a file: a text of a cell, laid out as a node of this box (specs/decisions, "A text is the picture's own words, and a note is words about one object"). */
   box?: { w: number; h: number };
 }
@@ -40,23 +34,9 @@ export interface DiagramNode extends Held<typeof NODE_FIELDS> {
 /** The type a node takes when it states none. */
 export const DEFAULT_NODE_KIND: NodeKind = "service";
 
-/** The sides a node may be attached to, those of the screen whatever way the diagram flows. */
-export const ATTACH_SIDES = [
-  "top-left",
-  "top",
-  "top-right",
-  "left",
-  "right",
-  "bottom-left",
-  "bottom",
-  "bottom-right",
-] as const;
-export type AttachSide = (typeof ATTACH_SIDES)[number];
-
 /**
- * The node's attributes after its group and its attachment, in the order of its block (specs/decisions, "An attribute
- * is declared once, and its order is its block's"). Its group and its attachment stay out: the attachment sits between
- * its group and its lane in the block, and only an attached node holds it.
+ * The node's attributes after its group, in the order of its block (specs/decisions, "An attribute is declared once,
+ * and its order is its block's").
  */
 const NODE_FIELDS = {
   /** The lane this node lies in, when lanes run as columns (specs/decisions, "Lanes run one way"). */
@@ -80,55 +60,21 @@ export const nodeSchema = z.strictObject({
   id: nodeId,
   text,
   type: z.string().default(DEFAULT_NODE_KIND),
+  layer: z.string(),
   sublabel: text.optional(),
   textAlign: z.enum(LABEL_ALIGNS).optional(),
   group: nodeId.optional(),
   ...NODE_ATTRIBUTES.schema,
 });
 
-/** A node in no layer, attached to a side of another node. It has no layer, alignment, column or lane. */
-const attachNodeSchema = nodeSchema.omit({ align: true, lane: true, column: true }).extend({
-  attach: nodeId,
-  side: z.enum(ATTACH_SIDES),
-});
-
-/** A node in a layer, which names it: the layer's own schema checks its id. */
-const layerNodeSchema = nodeSchema.extend({ layer: z.string() });
-
-/**
- * A node of a parsed file: one that names its layer, or one attached to another node. Each is checked by its own
- * schema, so that a refusal names the attributes the node takes.
- */
-export const anyNodeSchema = z.unknown().transform((v, ctx) => {
-  const inLayer = v !== null && typeof v === "object" && "layer" in v;
-  const r = (inLayer ? layerNodeSchema : attachNodeSchema).safeParse(v);
-  if (r.success) return r.data;
-  for (const issue of r.error.issues) ctx.addIssue(issue as Parameters<typeof ctx.addIssue>[0]);
-  return z.NEVER;
-});
-
-/** A node of a parsed file, as the model holds it: one in a layer, or one attached to another node. */
-export function buildNode(n: z.output<typeof anyNodeSchema>): DiagramNode {
-  const node: DiagramNode = { id: n.id, text: n.text, type: n.type };
-  if ("layer" in n) node.layer = n.layer;
+/** A node of a parsed file, as the model holds it. */
+export function buildNode(n: z.output<typeof nodeSchema>): DiagramNode {
+  const node: DiagramNode = { id: n.id, text: n.text, type: n.type, layer: n.layer };
   if (n.sublabel !== undefined) node.sublabel = n.sublabel;
   if (n.textAlign !== undefined) node.textAlign = n.textAlign;
   if (n.group !== undefined) node.group = n.group;
   NODE_ATTRIBUTES.copy(n, node);
-  if ("attach" in n) {
-    node.attach = n.attach;
-    node.side = n.side;
-  }
   return node;
-}
-
-/** The attached node among `nodes` that holds a side of a node, other than node `id`; none when the side is free. */
-export function sideHolder(
-  nodes: readonly DiagramNode[],
-  place: { attach: string; side: AttachSide },
-  id: string,
-): DiagramNode | undefined {
-  return nodes.find((n) => n.id !== id && n.attach === place.attach && n.side === place.side);
 }
 
 /** The attribute names a node block takes in the file. */
@@ -139,12 +85,10 @@ export const NODE_ATTRS = [
   "text-align",
   "layer",
   "group",
-  "attach",
-  "side",
   ...NODE_ATTRIBUTES.names,
 ];
 
-/** The node blocks of the file, in the order given: the layers' nodes in order, then the attached nodes. */
+/** The node blocks of the file, in the order given: the layers' nodes in order. */
 export function writeNodes(nodes: readonly DiagramNode[]): string[] {
   return nodes.map((n) =>
     block("node", n.id, [
@@ -154,8 +98,6 @@ export function writeNodes(nodes: readonly DiagramNode[]): string[] {
       ["text-align", n.textAlign],
       ["layer", opt(n.layer)],
       ["group", opt(n.group)],
-      ["attach", opt(n.attach, ref)],
-      ["side", n.side],
       ...NODE_ATTRIBUTES.write(n),
     ]),
   );
@@ -173,8 +115,6 @@ export function readNode(b: Block): Record<string, unknown> {
       "text-align": "textAlign",
       layer: "layer",
       group: "group",
-      attach: "attach",
-      side: "side",
     },
     o,
   );
@@ -182,16 +122,13 @@ export function readNode(b: Block): Record<string, unknown> {
   return o;
 }
 
-/** The nodes in no layer, each attached to another node. */
-export function readPlacedNodes(r: Read): Record<string, unknown>[] {
+/** The node blocks that name no layer, read so that the schema refuses them. */
+export function readLooseNodes(r: Read): Record<string, unknown>[] {
   return r
     .of("node")
     .filter((b) => !b.attrs.has("layer"))
     .map((b) => readNode(b));
 }
-
-/** The node a node is attached to and the side, which the command line takes together. */
-const ATTACH = { attach: ID, side: words(z.enum(ATTACH_SIDES)) };
 
 /** The operations on a node, by name, as the command line takes them. */
 export const NODE_OPS = {
@@ -203,9 +140,8 @@ export const NODE_OPS = {
     ...NODE_ATTRIBUTES.words,
     layer: ID,
     ...PLACE,
-    ...ATTACH,
   }),
-  "node.move": many(ID, { layer: ID, ...PLACE, ...ATTACH }),
+  "node.move": many(ID, { layer: ID, ...PLACE }),
   "node.merge": one(
     { id: ID, nodes: z.array(nodeId).min(2), label: TEXT, sublabel: TEXT, type: ID },
     ["id", "nodes", "label"],

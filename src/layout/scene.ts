@@ -93,7 +93,7 @@ export interface SceneLane {
   look?: Look;
   /** Layers: the header is on the left. Columns: on top. */
   run: "layers" | "columns";
-  /** Ids of the member nodes in this lane, attached ones included. */
+  /** Ids of the member nodes in this lane. */
   members: string[];
   rect: Rect;
   head: Rect;

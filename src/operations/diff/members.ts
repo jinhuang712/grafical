@@ -26,14 +26,11 @@ function groupMove(
   else joins(group, to, id);
 }
 
-/**
- * Notes the nodes that leave or join a group, a column or a lane. An attached node's group is its anchor's, which the
- * engine writes: no line says it.
- */
+/** Notes the nodes that leave or join a group, a column or a lane. */
 function nodesMove(cx: Ctx, group: Moves, column: Moves, lane: Moves): void {
   const { aN, groupNow, columnNow, laneNow } = cx;
   for (const [id, { node: n }] of aN) {
-    if (n.attach === undefined) groupMove(group, id, n.group, groupNow(id));
+    groupMove(group, id, n.group, groupNow(id));
     const c = columnNow(id);
     if (n.column !== c) {
       if (c !== undefined) column.leave.push(id);

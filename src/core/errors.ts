@@ -29,8 +29,6 @@ export interface Facts {
   free?: string;
   /** The layer, group, node, edge, lane or wall it concerns. */
   layer?: string;
-  /** The side of a node an attached node takes. */
-  side?: string;
   group?: string;
   node?: string;
   edge?: string;
@@ -104,7 +102,6 @@ export const FACT_ORDER: readonly (keyof Facts)[] = [
   "is",
   "type",
   "node",
-  "side",
   "layer",
   "group",
   "edge",
@@ -154,10 +151,6 @@ export const FACT_ORDER: readonly (keyof Facts)[] = [
 export const ERROR_CODES = [
   "align-same-layer",
   "alignment-conflict",
-  "attach-anchor",
-  "attach-blocked",
-  "attach-chain",
-  "attach-edge",
   "bad-file",
   "bad-id",
   "bad-line",
@@ -319,7 +312,6 @@ export interface OpError {
 export const DEFECT_CODES = [
   "overflow",
   "node-overlap",
-  "attach-blocked",
   "edge-through-node",
   "label-collision",
   "step-collision",
@@ -357,9 +349,6 @@ export const DEFECT_OWNER: Record<DefectCode, DefectOwner> = {
   // The agent's nodes lead the edge through the wall; it allows the edge or moves one (specs/decisions, "Walls as space").
   "wall-crossed": "agent",
   "node-overlap": "engine",
-  // Two relations the agent stated put an attached node where another thing is, and the engine moves neither
-  // (specs/decisions, "Where a thing sits is said by eight relations, each held exactly").
-  "attach-blocked": "agent",
   "edge-through-node": "engine",
   "label-collision": "engine",
   // A step's badge rides its edge, which only the engine places (specs/decisions, "Step badges ride the edge").

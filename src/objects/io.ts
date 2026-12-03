@@ -14,7 +14,7 @@ import { labelsOf } from "./labels.ts";
 import { LEGEND_ATTRS, readLegend, writeLegend } from "./legend/legend.ts";
 import { fileMarks } from "./marks.ts";
 import { MARK_ATTRS, readMarks, strayMark, writeMarks } from "./nodes/mark.ts";
-import { NODE_ATTRS, readNode, readPlacedNodes, writeNodes } from "./nodes/node.ts";
+import { NODE_ATTRS, readLooseNodes, readNode, writeNodes } from "./nodes/node.ts";
 import { everyNode, membersIn } from "./places.ts";
 import { COLUMN_ATTRS, readColumns, writeColumns } from "./regions/column.ts";
 import { GROUP_ATTRS, readGroups, writeGroups } from "./regions/group.ts";
@@ -176,7 +176,7 @@ function readObjects(r: Read, root: Block): Record<string, unknown> | OpError[] 
   out.layers = readLayers(r, orders);
   const line = badOrder(r, orders);
   if (line !== undefined) return [bad(r.text, line)];
-  const nodes = [...readLayerNodes(r, orders), ...readPlacedNodes(r)];
+  const nodes = [...readLayerNodes(r, orders), ...readLooseNodes(r)];
   if (nodes.length > 0) out.nodes = nodes;
   const kept = readTextOrders(r, orders);
   if (kept.length > 0) out.orders = kept;

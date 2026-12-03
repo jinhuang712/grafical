@@ -1,5 +1,5 @@
 // Where each node is (specs/decisions, "A sort's file reads no other sort, and what links two sorts lies with the whole
-// diagram"): which nodes a layer holds and in what order, the order across its nodes and texts, the attached nodes,
+// diagram"): which nodes a layer holds and in what order, the order across its nodes and texts,
 // and the changes that put a node in a place or take it out. A diagram holds its nodes and its orders as the
 // file does (specs/decisions, "The file and the model in the code are one thing in two forms"): a node names its
 // layer, the diagram's nodes run in each layer in order across, and a layer's order across its members is an object
@@ -12,9 +12,9 @@ import type { DiagramNode } from "./nodes/node.ts";
 import type { Layer, LayerOrder } from "./regions/layer.ts";
 import { cellTexts } from "./texts/text.ts";
 
-/** Where a node is: its layer, or none for a node attached to another (specs/decisions, "Where a thing sits is said by eight relations, each held exactly"). */
+/** Where a node is: its layer. */
 export interface Found {
-  layer?: Layer;
+  layer: Layer;
   node: DiagramNode;
 }
 
@@ -26,14 +26,13 @@ export interface Row {
 
 // --- The index ---
 
-/** The diagram's nodes by the layer each names, in order across, the attached nodes, and the nodes by ID. */
+/** The diagram's nodes by the layer each names, in order across, and the nodes by ID. */
 interface Index {
   rows: Map<string, DiagramNode[]>;
-  attached: DiagramNode[];
   byId: Map<string, DiagramNode[]>;
 }
 
-const NO_NODES: Index = { rows: new Map(), attached: [], byId: new Map() };
+const NO_NODES: Index = { rows: new Map(), byId: new Map() };
 
 const NO_ROW: readonly DiagramNode[] = [];
 
@@ -49,10 +48,9 @@ function indexOf(d: Diagram): Index {
   if (nodes === undefined || nodes.length === 0) return NO_NODES;
   const known = INDEXES.get(nodes);
   if (known !== undefined) return known;
-  const made: Index = { rows: new Map(), attached: [], byId: new Map() };
+  const made: Index = { rows: new Map(), byId: new Map() };
   for (const n of nodes) {
-    if (n.layer === undefined) made.attached.push(n);
-    else {
+    if (n.layer !== undefined) {
       const row = made.rows.get(n.layer);
       if (row === undefined) made.rows.set(n.layer, [n]);
       else row.push(n);
@@ -78,11 +76,10 @@ const holdsText = (d: Diagram, layer: string): boolean => cellTexts(d.texts, lay
 
 // --- The questions ---
 
-/** Every node: each layer's, in order, then the attached nodes. */
+/** Every node: each layer's, in order. */
 export function everyNode(d: Diagram): DiagramNode[] {
   const index = indexOf(d);
-  const out = d.layers.flatMap((l) => index.rows.get(l.id) ?? NO_ROW);
-  return index.attached.length === 0 ? out : [...out, ...index.attached];
+  return d.layers.flatMap((l) => index.rows.get(l.id) ?? NO_ROW);
 }
 
 /** The nodes of a layer, in order across. It is a view for reading: it may change with the diagram. */
@@ -90,18 +87,12 @@ export function nodesIn(d: Diagram, layer: Layer): readonly DiagramNode[] {
   return indexOf(d).rows.get(layer.id) ?? NO_ROW;
 }
 
-/** The nodes in no layer, each attached to another node (specs/decisions, "Where a thing sits is said by eight relations, each held exactly"), in creation order. */
-export function attachedNodes(d: Diagram): readonly DiagramNode[] {
-  return indexOf(d).attached;
-}
-
-/** Where the node `id` is, or nothing when the diagram has no such node: the first of each layer's in order, then of the attached ones. */
+/** Where the node `id` is, or nothing when the diagram has no such node: the first of each layer's in order. */
 export function findNode(d: Diagram, id: string): Found | undefined {
   const same = indexOf(d).byId.get(id);
   if (same === undefined) return undefined;
   const [only] = same;
   if (same.length === 1 && only !== undefined) {
-    if (only.layer === undefined) return { node: only };
     const layer = d.layers.find((l) => l.id === only.layer);
     return layer === undefined ? undefined : { layer, node: only };
   }
@@ -109,8 +100,7 @@ export function findNode(d: Diagram, id: string): Found | undefined {
     const node = same.find((n) => n.layer === layer.id);
     if (node !== undefined) return { layer, node };
   }
-  const node = same.find((n) => n.layer === undefined);
-  return node === undefined ? undefined : { node };
+  return undefined;
 }
 
 /** The ids of a layer's members in order across: its nodes and the texts that sit in its cells. */
@@ -164,16 +154,9 @@ export function putNode(d: Diagram, node: DiagramNode, layer: Layer, at: number)
   if (holdsText(d, layer.id)) setOrder(d, layer.id, ids);
 }
 
-/** Puts a node last among the attached nodes, out of its layer. */
-export function putAttached(d: Diagram, node: DiagramNode): void {
-  delete node.layer;
-  setNodes(d, [...(d.nodes ?? []).filter((n) => n !== node), node]);
-}
-
 /**
- * Takes the node `id` out of its place: out of its layer, or out of the attached nodes. A layer's order across
- * nodes and texts keeps the id until syncOrders mends it, or dropMember takes it out. Returns where the node was, or
- * nothing when the diagram has no such node.
+ * Takes the node `id` out of its layer. A layer's order across nodes and texts keeps the id until syncOrders mends
+ * it, or dropMember takes it out. Returns where the node was, or nothing when the diagram has no such node.
  */
 export function takeNode(d: Diagram, id: string): Found | undefined {
   const at = findNode(d, id);
@@ -182,8 +165,7 @@ export function takeNode(d: Diagram, id: string): Found | undefined {
     d,
     (d.nodes ?? []).filter((n) => n !== at.node),
   );
-  delete at.node.layer;
-  if (at.layer !== undefined) followNodes(d, at.layer.id);
+  followNodes(d, at.layer.id);
   return at;
 }
 
@@ -226,7 +208,7 @@ export function dropMember(d: Diagram, layer: Layer, id: string): void {
 
 /**
  * Puts the diagram's nodes and orders in the order the file writes them, so that one file is one diagram: each
- * layer's nodes in order across, the layers top to bottom, then the rest, the attached nodes in creation order;
+ * layer's nodes in order across, the layers top to bottom, then the rest;
  * and each layer's order in the order of the layers.
  */
 export function inFileOrder(d: Diagram): void {
@@ -249,16 +231,14 @@ export function emptyLayer(id: string): Layer {
 }
 
 /**
- * A diagram like `d` whose layers are `rows`, each holding the nodes given with it, and whose attached nodes are
- * those of `d` whose id no row holds. A node given in a row it does not name is a copy that names it. Each layer
- * keeps the order across that it keeps in `d`. `d` is not changed.
+ * A diagram like `d` whose layers are `rows`, each holding the nodes given with it. A node given in a row it does not
+ * name is a copy that names it. Each layer keeps the order across that it keeps in `d`. `d` is not changed.
  */
 export function withLayers(d: Diagram, rows: readonly Row[]): Diagram {
-  const held = new Set(rows.flatMap((r) => r.nodes.map((n) => n.id)));
   const nodes = rows.flatMap(({ layer, nodes }) =>
     nodes.map((n) => (n.layer === layer.id ? n : { ...n, layer: layer.id })),
   );
   const out: Diagram = { ...d, layers: rows.map((r) => r.layer) };
-  setNodes(out, [...nodes, ...attachedNodes(d).filter((n) => !held.has(n.id))]);
+  setNodes(out, nodes);
   return out;
 }

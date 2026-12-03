@@ -5,10 +5,8 @@
 // edges that run sideways between neighbours, and edges that pass a layer through
 // an empty column. Columns are
 // packed from the left, as close as that room allows, and the picture is centred
-// on one centre line. Every x here is relative to that line. A node attached to another takes no column: it sits by
-// its anchor, and its anchor's column takes its room (attach.ts).
+// on one centre line. Every x here is relative to that line.
 
-import { withoutAttached } from "../../objects/attached.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import { labelOf, labelsOf, titleOf as titleIn } from "../../objects/labels.ts";
 import type { DiagramNode } from "../../objects/nodes/node.ts";
@@ -17,10 +15,8 @@ import type { GroupTitle } from "../../objects/texts/label.ts";
 import { BOX } from "../../shapes/index.ts";
 import { GROUP } from "../base/sizes.ts";
 import { ceilTo, GRID } from "../base/snap.ts";
-import { marginOf } from "../base/space.ts";
 import type { AlignmentProblem } from "../grid/align.ts";
 import type { Grid, GroupProblem } from "../grid/index.ts";
-import { type Reach, type Units, unitsOf } from "./attach.ts";
 import { type Across, columnXs, type TitleRoom } from "./column-room.ts";
 import { spacesOf } from "./column-spaces.ts";
 import { type GroupTree, groupTree } from "./group-tree.ts";
@@ -130,14 +126,14 @@ interface Placed {
 }
 
 /** Every node of the diagram in its layer, as `make` gives it with its layer and order, and each layer's height. */
-function placeNodes(d: Diagram, make: (node: DiagramNode) => PNode | undefined): Placed {
+function placeNodes(d: Diagram, make: (node: DiagramNode) => PNode): Placed {
   const nodes = new Map<string, PNode>();
   const labels = labelsOf(d);
   const layers: PLayer[] = d.layers.map((layer, index) => {
     const placed: PNode[] = [];
     for (const node of nodesIn(d, layer)) {
-      const pn = nodes.has(node.id) ? undefined : make(node);
-      if (pn === undefined) continue;
+      if (nodes.has(node.id)) continue;
+      const pn = make(node);
       pn.layer = index;
       pn.order = placed.length;
       nodes.set(node.id, pn);
@@ -283,13 +279,7 @@ function centreOf(nodes: Map<string, PNode>, groups: PGroup[], lanes: PLane[]): 
 }
 
 /** What placement across knows of the grid's nodes and their rooms, before any column has an x. */
-function acrossOf(
-  d: Diagram,
-  text: PlaceText,
-  grid: Grid,
-  placed: Placed,
-  reach: Across["reach"],
-): Across {
+function acrossOf(d: Diagram, text: PlaceText, grid: Grid, placed: Placed): Across {
   const { nodes, layers } = placed;
   const tree = groupTree(d, grid.groupProblems, layers);
   const lanes = laneBlocks(d, nodes);
@@ -303,33 +293,12 @@ function acrossOf(
     lanes,
     columnOrder: columnBlocks(d, nodes),
     title: titleRoom(d, text, tree),
-    spaces: spacesOf(d, nodes, layers, lanes.ranks, reach),
-    reach,
+    spaces: spacesOf(d, nodes, layers, lanes.ranks),
   };
-}
-
-/** How far a node reaches across from its centre: with what is attached to it for an anchor, its own box for any other. */
-function reachOf(d: Diagram, units: Units): (n: PNode) => Reach {
-  return (n) =>
-    units.reach.get(n.id) ?? { left: n.w / 2, right: n.w / 2, margin: marginOf(d, n.node) };
-}
-
-/** An attached node, beside its anchor as the units put it; none when it is attached to no node of a layer. */
-function besideAnchor(
-  node: DiagramNode,
-  box: PNode,
-  units: Units,
-  anchors: Map<string, PNode>,
-): PNode | undefined {
-  const anchor = anchors.get(units.anchor.get(node.id) ?? "");
-  if (anchor === undefined) return undefined;
-  const x = anchor.x + anchor.w / 2 + (units.offset.get(node.id) ?? 0) - box.w / 2;
-  return { ...box, col: anchor.col, x };
 }
 
 /** Places every node, group and column lane across, centred on one line, using the solved column `grid`. */
 export function placeAcross(d: Diagram, grid: Grid, text: PlaceText = NO_TEXT): Placement {
-  const base = withoutAttached(d);
   const heights = layerHeights(d);
   const shape = shapesOf(d);
   // compute() has sized every node (size.ts).
@@ -347,19 +316,14 @@ export function placeAcross(d: Diagram, grid: Grid, text: PlaceText = NO_TEXT): 
       h,
     };
   };
-  const units = unitsOf(d, (n) => sized(n).w);
-  const inGrid = placeNodes(base, sized);
-  const across = acrossOf(base, text, grid, inGrid, reachOf(d, units));
+  const all = placeNodes(d, sized);
+  const across = acrossOf(d, text, grid, all);
   const xs = columnXs(across);
-  for (const n of inGrid.nodes.values()) n.x = (xs[n.col] ?? 0) - n.w / 2;
-  const all = placeNodes(
-    d,
-    (node) => inGrid.nodes.get(node.id) ?? besideAnchor(node, sized(node), units, inGrid.nodes),
-  );
+  for (const n of all.nodes.values()) n.x = (xs[n.col] ?? 0) - n.w / 2;
   return framed(d, text, grid, all, across);
 }
 
-/** Frames the groups and column lanes around every node, attached ones too, and centres the picture on one line. */
+/** Frames the groups and column lanes around every node, and centres the picture on one line. */
 function framed(d: Diagram, text: PlaceText, grid: Grid, all: Placed, across: Across): Placement {
   const { nodes, layers } = all;
   const tree = groupTree(d, grid.groupProblems, layers);

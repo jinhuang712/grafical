@@ -1,13 +1,11 @@
-import { check } from "../../src/check/index.ts";
-import { land, layout } from "../../src/layout/index.ts";
+import { land } from "../../src/layout/index.ts";
 import { fits } from "../../src/layout/place/size.ts";
 import type { Diagram } from "../../src/objects/diagram.ts";
 import { type Edge, STEP_NUMBER_MAX } from "../../src/objects/edges/edge.ts";
 import { setLabel } from "../../src/objects/labels.ts";
 import { markAt } from "../../src/objects/marks.ts";
-import { ATTACH_SIDES, type AttachSide, type DiagramNode } from "../../src/objects/nodes/node.ts";
 import { orderByColumns } from "../../src/objects/order.ts";
-import { attachedNodes, nodesIn, putAttached } from "../../src/objects/places.ts";
+import { nodesIn } from "../../src/objects/places.ts";
 import { laneRun } from "../../src/objects/runs.ts";
 import { checkEnds } from "../../src/operations/checks/ends.ts";
 import type { Op } from "../../src/operations/ops.ts";
@@ -127,43 +125,6 @@ export function addStepNumbers(d: Diagram, r: () => number): void {
     if (r() >= share) continue;
     if (n === 0 || r() >= 0.15) n = Math.min(n + 1, STEP_NUMBER_MAX);
     e.number = n;
-  }
-}
-
-/**
- * One to three attached nodes (specs/decisions, "Where a thing sits is said by eight relations, each held exactly"),
- * drawn last, in three seeds of ten: each a new node no edge ends at, a part attached to a free side of a node in a
- * layer, in that node's group as the engine writes it. A part that a check refuses, or that the picture puts where
- * another thing is, as a write refuses it, is dropped, as an agent would drop the operation.
- */
-export function addAttachments(d: Diagram, r: () => number, m: Measurer): void {
-  const { int } = draws(r);
-  if (r() < 0.7) return;
-  const tries = int(1, 3);
-  for (let t = 0; t < tries; t++) {
-    const anchors = d.layers.flatMap((l) => nodesIn(d, l));
-    if (anchors.length === 0) return;
-    const anchor = anchors[int(0, anchors.length - 1)] as DiagramNode;
-    const held = attachedNodes(d)
-      .filter((x) => x.attach === anchor.id)
-      .map((x) => x.side);
-    const sides = ATTACH_SIDES.filter((x) => !held.includes(x));
-    if (sides.length === 0) continue;
-    const part: DiagramNode = {
-      id: `part${t}`,
-      text: `Part ${t}`,
-      type: "store",
-      attach: anchor.id,
-      side: sides[int(0, sides.length - 1)] as AttachSide,
-    };
-    if (anchor.group !== undefined) part.group = anchor.group;
-    const trial: Diagram = structuredClone(d);
-    putAttached(trial, part);
-    const refused =
-      checkIntegrity(trial, LOADED).length > 0 ||
-      check(trial, layout(trial, m), m).some((x) => x.code === "attach-blocked");
-    if (refused) continue;
-    keepPlaces(d, trial);
   }
 }
 

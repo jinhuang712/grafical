@@ -9,7 +9,6 @@ import { GROUP, LANE, ROUTE, STEP, WALL } from "../base/sizes.ts";
 import { ceilTo, GRID } from "../base/snap.ts";
 import type { Grid } from "../grid/index.ts";
 import type { PLayer, PlaceText, PNode } from "./across.ts";
-import type { Reach } from "./attach.ts";
 import type { Spaces } from "./column-spaces.ts";
 import type { GroupTree } from "./group-tree.ts";
 import type { LaneBlocks } from "./lane-blocks.ts";
@@ -40,8 +39,6 @@ export interface Across {
   columnOrder: PNode[][];
   title: TitleRoom;
   spaces: Spaces;
-  /** How far each node reaches across from its column's x: a node with what is attached to it (attach.ts). */
-  reach: (n: PNode) => Reach;
 }
 
 /** Asks column j to lie at least dist right of column i. */
@@ -108,7 +105,7 @@ function bordersOf(a: Across, add: Add): Borders {
     return [
       ...(tree.membersOf.get(g) ?? []).map((m) => ({
         col: m.col,
-        d: a.reach(m).left + GROUP.pad * tree.levels(m, g) + room,
+        d: m.w / 2 + GROUP.pad * tree.levels(m, g) + room,
       })),
       ...tree
         .innerOf(g)
@@ -121,8 +118,8 @@ function bordersOf(a: Across, add: Add): Borders {
     const room = title.strip(g).right + title.outRoom(g).right;
     return [
       ...(tree.membersOf.get(g) ?? []).flatMap((m) => [
-        { col: m.col, d: a.reach(m).right + GROUP.pad * tree.levels(m, g) + room },
-        { col: m.col, d: -a.reach(m).left - GROUP.pad * tree.levels(m, g) + title.labelSpan(g) },
+        { col: m.col, d: m.w / 2 + GROUP.pad * tree.levels(m, g) + room },
+        { col: m.col, d: -m.w / 2 - GROUP.pad * tree.levels(m, g) + title.labelSpan(g) },
       ]),
       ...tree
         .innerOf(g)
@@ -131,11 +128,11 @@ function bordersOf(a: Across, add: Add): Borders {
   };
   const rightTerms = (n: PNode, other: PNode): Term[] => {
     const g = tree.outerOf(n, other);
-    return g === undefined ? [{ col: n.col, d: a.reach(n).right }] : rightEdge(g);
+    return g === undefined ? [{ col: n.col, d: n.w / 2 }] : rightEdge(g);
   };
   const leftTerms = (n: PNode, other: PNode): Term[] => {
     const g = tree.outerOf(n, other);
-    return g === undefined ? [{ col: n.col, d: a.reach(n).left }] : leftEdge(g);
+    return g === undefined ? [{ col: n.col, d: n.w / 2 }] : leftEdge(g);
   };
   const room = (x: string | undefined, y: string | undefined): number =>
     (x !== undefined && y !== undefined ? GROUP.gap : GROUP.clear) +
@@ -352,9 +349,9 @@ function sharedRoom(a: Across, add: Add): void {
       const ms = a.tree.membersOf.get(g) ?? [];
       const pad = (m: PNode) => GROUP.pad * a.tree.levels(m, g);
       if (ms.every((m) => m.col < n.col)) {
-        for (const m of ms) add(m.col, n.col, a.reach(m).right + pad(m) + GROUP.gap / 2);
+        for (const m of ms) add(m.col, n.col, m.w / 2 + pad(m) + GROUP.gap / 2);
       } else if (ms.every((m) => m.col > n.col)) {
-        for (const m of ms) add(n.col, m.col, GROUP.gap / 2 + pad(m) + a.reach(m).left);
+        for (const m of ms) add(n.col, m.col, GROUP.gap / 2 + pad(m) + m.w / 2);
       }
     }
   }
@@ -367,8 +364,8 @@ function corridorRoom(a: Across, add: Add): void {
       const list = a.layers[r]?.nodes ?? [];
       const left = list.filter((n) => n.col < c).pop();
       const right = list.find((n) => n.col > c);
-      if (left !== undefined) add(left.col, c, a.reach(left).right + ROUTE.corridorPad);
-      if (right !== undefined) add(c, right.col, ROUTE.corridorPad + a.reach(right).left);
+      if (left !== undefined) add(left.col, c, left.w / 2 + ROUTE.corridorPad);
+      if (right !== undefined) add(c, right.col, ROUTE.corridorPad + right.w / 2);
     }
   }
 }

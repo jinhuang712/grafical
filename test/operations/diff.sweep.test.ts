@@ -21,11 +21,11 @@ const PAIRS = 40;
 
 /**
  * The seeds whose replay is refused on the way, each by a defect of the agent's at an edge's line: a group's title
- * (title-blocked: 16, 33, 42, 59) or an edge's label (label-blocked: 3, 56) that an edge comes near while fewer edges
- * are drawn than in the end. Each is refused with the generator's attached nodes left out too. The list may only
- * shrink while the generator stays the same; a change to the generator lists anew the seeds it refuses.
+ * (title-blocked: 16, 21, 33, 42, 59) or an edge's label (label-blocked: 3) that an edge comes near while fewer edges
+ * are drawn than in the end. The list may only shrink while the generator stays the same; a change to the generator
+ * lists anew the seeds it refuses.
  */
-const REFUSED = [3, 16, 33, 42, 56, 59];
+const REFUSED = [3, 16, 21, 33, 42, 59];
 
 describe("diff replay", () => {
   it(

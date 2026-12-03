@@ -19,10 +19,6 @@ type Next = readonly string[];
 export const NEXT: Record<Code, Next | Readonly<Record<string, Next>>> = {
   "align-same-layer": ["node set", "node move"],
   "alignment-conflict": ["node set", "node move"],
-  "attach-anchor": ["node move"],
-  "attach-blocked": ["node set", "node move"],
-  "attach-chain": ["node move"],
-  "attach-edge": ["node move", "edge set", "edge remove"],
   "bad-file": [],
   "bad-id": [],
   "bad-line": [],
@@ -45,13 +41,7 @@ export const NEXT: Record<Code, Next | Readonly<Record<string, Next>>> = {
   "column-order": ["node set", "node move"],
   "conflicting-fields": [],
   "conflicting-option": [],
-  "conflicting-position": {
-    placed: [],
-    attached: ["node move"],
-    align: ["node set", "node move"],
-    column: ["node set", "node move"],
-    lane: ["node set", "node move"],
-  },
+  "conflicting-position": [],
   "copy-conflict": ["node set", "node move"],
   "crowded-label": ["node move", "edge set"],
   crossing: ["layer move", "node move", "group move"],
@@ -203,16 +193,6 @@ function placedVariant(facts: Facts): string {
   return "column";
 }
 
-/**
- * A node attached that keeps an alignment, a column or a lane can lose that, or not be attached; an attached node given
- * a place in a layer goes back to a layer.
- */
-function positionVariant(facts: Facts, field: string | undefined): string {
-  if (facts.node === undefined) return "placed";
-  const tie = /^attach,(align|column|lane)$/.exec(field ?? "");
-  return tie?.[1] ?? "attached";
-}
-
 /** Whose text a blocked or overflowing text is: a note's, or that of the object it names. */
 function textVariant(facts: Facts, field: string | undefined, of?: string): string {
   return facts.is === "note" || field === "note" ? "note" : (of ?? facts.is ?? "node");
@@ -233,7 +213,6 @@ const VARIANTS: Partial<
   "title-blocked": (_facts, _field, of) => (of === "column" ? "column" : "group"),
   "unknown-weight": (facts) =>
     facts.edge !== undefined || facts.edges !== undefined ? "edge" : "legend",
-  "conflicting-position": positionVariant,
   "duplicate-id": (facts) => facts.is ?? "other",
   "label-blocked": textVariant,
   overflow: textVariant,

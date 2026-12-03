@@ -17,11 +17,10 @@ import {
 } from "../objects/diagram.ts";
 import { parseGrafical } from "../objects/io.ts";
 import { badFileChoice, issuesToErrors } from "../objects/issues.ts";
-import { attachedNodes, everyNode, nodesIn } from "../objects/places.ts";
+import { everyNode, nodesIn } from "../objects/places.ts";
 import { builtInTypes, typeKinds } from "../theme/paint.ts";
 import type { Themes } from "../theme/themes.ts";
 import { checkAligns } from "./checks/aligns.ts";
-import { checkAttachments } from "./checks/attached.ts";
 import { checkColumns } from "./checks/columns.ts";
 import { checkEnds } from "./checks/ends.ts";
 import { checkGroups } from "./checks/groups.ts";
@@ -46,7 +45,6 @@ export function checkIntegrity(d: Diagram, themes: Themes, index = 0): OpError[]
   return [
     ...duplicateIds(d, index),
     ...checkGroups(d, index),
-    ...checkAttachments(d, index),
     ...checkLanes(d, index),
     ...checkEnds(d, index),
     ...checkColumns(d, index),
@@ -71,7 +69,6 @@ function everyId(d: Diagram): [id: string, where: string, is: string][] {
       [l.id, `layer ${l.id}`, "layer"],
       ...named(nodesIn(d, l), "node"),
     ]),
-    ...named(attachedNodes(d), "node"),
     ...named(d.groups, "group"),
     ...named(d.lanes, "lane"),
     ...named(d.columns, "column"),
@@ -94,7 +91,7 @@ function duplicateIds(d: Diagram, index: number): OpError[] {
   return errors;
 }
 
-/** The ids of the nodes in the layers, then of the attached ones. */
+/** The ids of the nodes in the layers. */
 const everyNodeId = (d: Diagram): string[] => everyNode(d).map((n) => n.id);
 
 /** Validates a parsed file, handed the themes the pipeline read. Returns the diagram, or every error found. */

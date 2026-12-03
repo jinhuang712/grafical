@@ -2,7 +2,6 @@
 // and the edges that cross them.
 
 import type { Facts, OpError } from "../../core/errors.ts";
-import { attachRow } from "../../objects/attached.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import type { Edge } from "../../objects/edges/edge.ts";
 import { closest } from "../../objects/file/suggest.ts";
@@ -120,7 +119,7 @@ function crossings(d: Diagram, w: Wall, a: string[], b: string[], index: number)
 /** The first layer both sides hold nodes in, with those nodes; or the nodes of a side that is empty. */
 function sharedLayer(d: Diagram, a: string[], b: string[]): { layer?: string; nodes: string[] } {
   if (a.length === 0 || b.length === 0) return { nodes: [] };
-  for (const l of d.layers.filter((x) => !attachRow(x.id))) {
+  for (const l of d.layers) {
     const here = nodesIn(d, l)
       .filter((n) => a.includes(n.id) || b.includes(n.id))
       .map((n) => n.id);

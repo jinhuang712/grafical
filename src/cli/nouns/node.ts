@@ -1,11 +1,9 @@
 // The node noun: its flags, its help pages and its line in `show`.
 
-import type { Diagram } from "../../objects/diagram.ts";
-import { type Marks, marksByNode } from "../../objects/marks.ts";
+import type { Marks } from "../../objects/marks.ts";
 import { MARK_SLOTS, markStyle, markText } from "../../objects/nodes/mark.ts";
 import type { DiagramNode } from "../../objects/nodes/node.ts";
-import { attachedNodes } from "../../objects/places.ts";
-import { ATTACH, IDS, like, type Noun, owned, place, STYLE, styled } from "./shared.ts";
+import { IDS, like, type Noun, owned, place, STYLE, styled } from "./shared.ts";
 
 export const node: Noun = {
   name: "node",
@@ -32,7 +30,6 @@ export const node: Noun = {
         like("node"),
         ["--layer <layer>", "the layer of a new node"],
         ...place("node", "in its layer, for a new node"),
-        ...ATTACH,
       ],
     },
     {
@@ -40,11 +37,7 @@ export const node: Noun = {
       verb: "move",
       about: "move nodes, in the order given",
       args: [IDS("the nodes, comma-separated")],
-      flags: [
-        ["--layer <layer>", "the layer they move into"],
-        ...place("node", "in the layer"),
-        ...ATTACH,
-      ],
+      flags: [["--layer <layer>", "the layer they move into"], ...place("node", "in the layer")],
     },
     {
       noun: "node",
@@ -72,8 +65,7 @@ export const node: Noun = {
     "node set": {
       about: `Make nodes, or change them. A new node goes in a layer at the place you give:
 --first, --last, --before or --after; only the first node of an empty layer needs
-none. Or it is a part of a node in a layer, on a side of it: --attach with --side.
-A node that exists keeps its place.`,
+none. A node that exists keeps its place.`,
       after: `
 Types:
   service    something that runs: an app, an API, a job, a step (default)
@@ -95,11 +87,6 @@ Good to know:
   - Several nodes take one value at once: node --set a,b,c --group payments.
   - The order of a layer decides most crossings. Compare two orders with
     --try on node --move and keep the one with fewer.
-  - An attached node is a part that sits on the outside of its node,
-    such as a service's own database: beside it, or above or below it, and
-    it moves with it; the nodes beside them stand aside. The sides are the
-    screen's, whatever way the diagram flows. It lies in its node's group,
-    which grafical keeps as its node's changes.
   - Give - to an option to clear it, as --group - takes a node out of every
     group.
 
@@ -112,9 +99,6 @@ Common mistakes:
 Limits:
   - A sublabel holds one line, about 30 characters, and a label must fit
     the large node; longer text is refused (overflow).
-  - An attached node takes no layer, position, --align, column, lane or
-    group, and no edge ends at it. Its node is in a layer: nothing is
-    attached to an attached node. One side of a node holds one.
 
 See also: node --move, node --merge, mark --set, edge --set
 
@@ -136,8 +120,7 @@ When to use:
     "node move": {
       about: `Move nodes to another layer or place. Several nodes keep the order given, so
 c,a,b with --first states a layer's whole order. Into another layer, give the place
-too, as for a new node. --attach with --side takes a node out of its layer; --layer
-puts it back in one.`,
+too, as for a new node.`,
     },
   },
 };
@@ -168,12 +151,5 @@ export function nodeText(n: DiagramNode, marks: Marks | undefined): string {
   for (const k of PLACE_KEYS) s += kv(k, n[k]);
   if (n.sublabel !== undefined) s += ` sub=${JSON.stringify(n.sublabel)}`;
   if (n.textAlign !== undefined) s += ` [label ${n.textAlign}]`;
-  s += kv("attach", n.attach) + kv("side", n.side);
   return s + owned("node", n) + styled(n) + marksText(marks);
-}
-
-/** The attached nodes, in no layer (specs/decisions, "Where a thing sits is said by eight relations, each held exactly"). */
-export function showNodes(d: Diagram): string[] {
-  const marks = marksByNode(d);
-  return attachedNodes(d).map((n) => `node ${nodeText(n, marks.get(n.id))}`);
 }
