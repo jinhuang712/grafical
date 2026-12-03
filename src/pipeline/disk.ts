@@ -1,5 +1,6 @@
 // The one way grafical touches the disk with a path it was given. A path stays as it was typed everywhere, and answers
-// name it so; the folder it is typed in is applied here alone, at the moment the disk is touched.
+// name it so; the folder it is typed in is applied here alone, at the moment the disk is touched (specs/decisions, "A
+// command runs on one context, and a typed path meets its folder only at the disk").
 
 import {
   existsSync,

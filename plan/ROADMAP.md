@@ -119,7 +119,6 @@ Roadmap
 │   ├── ⬜ CP3.2: More shapes — the shapes diagrams use by convention
 │   │   └── ⬜ More shapes
 │   └── 🟨 CP3.3: Clean up — the code after the default look and the shapes
-│       ├── ⬜ The tests of the command line start it for each command
 │       ├── ⬜ Each sort is turned into geometry in one place
 │       ├── 🟨 One declaration for each attribute
 │       ├── 🟨 A shape is one file and a type of node is data
@@ -129,6 +128,7 @@ Roadmap
 │       ├── ⬜ A weight level is checked in one place
 │       ├── 🟨 Every smell `broom` finds is cleared
 │       ├── ⬜ Keep and extend
+│       ├── ✅ The tests of the command line run in their own process
 │       ├── ✅ No node is attached to another node
 │       ├── ✅ The column grid lies with the layout
 │       ├── ✅ Attachments
@@ -924,7 +924,6 @@ Once the work of CP3: A good picture with nothing tuned is done, its code is mad
 
 **Tasks:**
 
-- ⬜ The tests of the command line start it for each command: [I92: The tests of the command line start it for each command](ISSUES.md#i92-the-tests-of-the-command-line-start-it-for-each-command)
 - ⬜ Each sort is turned into geometry in one place: [I83: Each sort is turned into geometry in one place](ISSUES.md#i83-each-sort-is-turned-into-geometry-in-one-place)
   - Open: [What the structure of 2026-11-20 leaves open](TODO.md#p1discussion-what-the-structure-of-2026-11-20-leaves-open).
 - 🟨 One declaration for each attribute: [I3: One declaration for each attribute](ISSUES.md#i3-one-declaration-for-each-attribute)
@@ -937,6 +936,13 @@ Once the work of CP3: A good picture with nothing tuned is done, its code is mad
 - ⬜ A weight level is checked in one place: [I86: A weight level is checked in one place](ISSUES.md#i86-a-weight-level-is-checked-in-one-place)
 - 🟨 Every smell `broom` finds is cleared: [I68: Every smell `broom` finds is cleared](ISSUES.md#i68-every-smell-broom-finds-is-cleared)
 - ⬜ Keep and extend: Refactor what the checkpoint's work made tangled · delete what it made dead · settle what it left open.
+- ✅ The tests of the command line run in their own process: a command is a function of one context, and the tests call it where they started a child process for every command (2026-12-03).
+  - `pnpm test` took 8.8 s on the clock where it took 43.3 s, and `test/cli/` 6.7 s where it took 41.3 s.
+  - A start had cost about 195 ms for `--help` and 245 ms for `check`, against 35 ms for an empty Node process.
+  - A path stays as typed in every answer, and the folder is applied only where the disk is touched.
+  - `test/cli/shell.test.ts` starts the real program for exit 0 · 1 · 2, and two tests replay the lines of `diff` through a shell.
+  - `pnpm bench diff 45a1bae4 --seeds 200` changed 0 of 20 fixtures and 0 of 200 fuzz seeds, and 26 commands printed and wrote the same bytes on the old and the new command line.
+  - Related: decision 154 "A command runs on one context, and a typed path meets its folder only at the disk".
 - ✅ No node is attached to another node: a node's place is its layer, its order, its column, its alignment, its group and its lane, and `node --attach` · `--side` with the codes `attach-blocked` · `attach-anchor` · `attach-chain` · `attach-edge` went (2026-12-03).
   - The owner held on 2026-12-03 that a node attached to a node as its part is the wrong abstraction, since a part is a mark, a label, a badge or a note.
   - The open issue of a part left out where a wall runs across went with it.
@@ -959,7 +965,7 @@ Once the work of CP3: A good picture with nothing tuned is done, its code is mad
   - `pnpm bench routes` found 0 of 29 cases better and 0 worse.
   - Related: decision 153 "Where a thing sits is said by seven relations, each held exactly".
   - Taken out on 2026-12-03, as the task No node is attached to another node records.
-- ✅ Where nodes land is found once for each write: `land` in `src/layout/stages/land.ts` places attached nodes in rows, orders layers by lanes and columns, inserts cell texts and container stand-ins, and builds the column grid once per write and per `check`, with no optional parameter or fallback (`StageInput.landed`, `layoutLanded`) (2026-11-29).
+- ✅ Where nodes land is found once for each write: `land` in `src/layout/stages/land.ts` orders layers by lanes and columns, inserts cell texts and container stand-ins, and builds the column grid once per write and per `check`, with no optional parameter or fallback (`StageInput.landed`, `layoutLanded`) (2026-11-29).
   - Removed `src/layout/grid/checks.ts` and the duplicate `placeAttached` and `buildGrid` calls across `src/pipeline/apply.ts`, `src/operations/schema.ts`, `src/layout/`, `src/check/index.ts`, and `src/check/drawing.ts`.
   - Added `members` to `SceneLane`, matching `SceneGroup`, so `checkLaneStray` reads only `Scene`.
   - `pnpm bench diff d95516b1 --seeds 200`: 3 of 20 fixtures (`lanes-columns`, `lanes-layers`, `order-lanes`) and 99 of 200 fuzz seeds changed in scene hash solely from adding `SceneLane.members`, with 0 changes in bends (`525`/`13535`), crossings (`286`/`14071`), canvas size (`20016×14560`/`476616×264056`), or defects (`none` / `agent:overflow:2,agent:wall-crossed:22,engine:needless-bend:33`), `fitted` unchanged (`5544` labels), and byte-identical PNGs on all 3 fixtures.
@@ -1015,7 +1021,7 @@ Once the work of CP3: A good picture with nothing tuned is done, its code is mad
 - The column grid lies with the layout, done on 2026-11-29.
 - A node placed by steps drawn off the cell its steps name, done on 2026-11-29.
 - The main tests check one behaviour each, done on 2026-11-27.
-- [I92: The tests of the command line start it for each command](ISSUES.md#i92-the-tests-of-the-command-line-start-it-for-each-command)
+- The tests of the command line run in their own process, done on 2026-12-03.
 - The operations of the model load one another, done on 2026-11-19.
 - The column grid's builder in parts, done on 2026-11-19.
 - The router's steps load one another, done on 2026-11-19.

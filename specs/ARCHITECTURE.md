@@ -67,13 +67,13 @@ The layout's folders keep an order of their own: the stages, then text placement
 
 ## The command line
 
-Turns a command's words into an operation, hands a write or a read to the pipeline, and prints what comes back as records. It also holds the help, the guides, the refusal texts, the live viewer, `show` and `diff`. How it answers is in [how `grafical` answers](answers.md).
+Turns a command's words into an operation, hands a write or a read to the pipeline, and prints what comes back as records. It also holds the help, the guides, the refusal texts, the live viewer, `show` and `diff`. A command runs on one context: the words as typed, the working folder, the environment and the two streams. The shell entry builds it from the process, and a test builds its own. How it answers is in [how `grafical` answers](answers.md).
 
 Folder: `src/cli/`.
 
 ## The pipeline
 
-Carries one command from the file to its end. For a write it reads the diagram with the files of its marks and stylesheets, applies the operation through the operations, finds where every node lands once (`land`), checks alignments and groups from that column grid, hands the same landing to layout (`layoutLanded`), checks the scene and writes the file. It hands the operations the themes it read, since a stylesheet is another file, and it says where each problem came from, the command or the file as it was. `--try` takes the same way and writes nothing. For `check` it lands and checks the diagram once and hands that landing to layout; for the other reads it lays the diagram out once, checks it and hands back the problems and the counts, and for `render` it writes the pictures.
+Carries one command from the file to its end. For a write it reads the diagram with the files of its marks and stylesheets, applies the operation through the operations, finds where every node lands once (`land`), checks alignments and groups from that column grid, hands the same landing to layout (`layoutLanded`), checks the scene and writes the file. It reads and writes a file only through the disk it is handed, which reads a path as typed against the command's folder. It hands the operations the themes it read, since a stylesheet is another file, and it says where each problem came from, the command or the file as it was. `--try` takes the same way and writes nothing. For `check` it lands and checks the diagram once and hands that landing to layout; for the other reads it lays the diagram out once, checks it and hands back the problems and the counts, and for `render` it writes the pictures.
 
 Folder: `src/pipeline/`.
 

@@ -45,8 +45,7 @@ Issues
 ├── perf
 │   └── I31: Cut the cost of a first draft
 ├── test
-│   ├── I73: A test that each built-in stylesheet reads on its ground
-│   └── I92: The tests of the command line start it for each command
+│   └── I73: A test that each built-in stylesheet reads on its ground
 ├── docs
 │   ├── I28: What the check of 2026-11-09 left
 │   ├── I40: Set the red line
@@ -658,13 +657,3 @@ Issues
 - why: Whether a stylesheet knows a weight level is judged twice: by the model when an operation sets one, and by `unknownWeights` of `src/theme/themes.ts` when a file is loaded and after every operation.
   - The second is the fifth check of a whole diagram, and its number is the constant `WEIGHTS` in `src/pipeline/in-file.ts`, apart from the model's list of the first four.
 - found: reading the path of a write, 2026-11-20
-
-## I92: The tests of the command line start it for each command
-
-- type: test
-- why: The tests of `test/cli/` take most of the time of `pnpm test`.
-  - On 2026-11-27 the 118 tests of `test/cli/` took 191.9 s of the 227.3 s that the 1110 tests of `pnpm test` took.
-  - All 11 tests of 5 s or more are among them, the longest `writes every example on every page with its file first` of `test/cli/help.test.ts` at 15.7 s.
-  - The cause is a guess not yet measured: `runMain` in `test/cli/sandbox.ts` starts the command line with `spawnSync` for every command.
-  - A command took a median of 249 to 256 ms on 2026-11-20, as T1: Speed records.
-- found: ranking the tests by their time once the sweeps left `pnpm test`, 2026-11-27
