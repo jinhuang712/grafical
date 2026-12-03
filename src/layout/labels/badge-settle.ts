@@ -5,6 +5,7 @@ import type { Point, Rect } from "../../core/geometry.ts";
 import {
   inset,
   type Segment,
+  segmentCrossesRect,
   segmentsOf,
   toBorder,
   toRect,
@@ -18,17 +19,19 @@ import { arrowheads, EPS, type Heads, type Inside, span, walk } from "./ride.ts"
 
 /** What every badge keeps clear of, besides the edges, labels and badges of the edges. */
 export interface BadgeRoom {
-  /** Nodes, texts, marks and every other solid thing. */
+  /** What is solid and every text. */
   solid: Rect[];
+  /** The walls' space, which lets in the badge of an edge that runs through it. */
+  spaces: Rect[];
   /** Lines that are not edges, such as a labelled wall's divider. */
   lines: Segment[];
-  /** Areas whose border is drawn as a line: groups and bands. */
+  /** The frames, whose border is drawn as a line. */
   borders: { id: string; rect: Rect }[];
   heads: (e: SceneEdge) => Heads;
   inside: (e: SceneEdge) => Inside;
   /**
    * Whether an edge's label may stand at r as far as all but edges, labels and badges go:
-   * off nodes, bars and text, wholly inside or outside each group, band and lane, out of a wall.
+   * off what is solid and text, wholly inside or outside each frame, out of every wall.
    */
   label: (r: Rect) => boolean;
 }
@@ -57,6 +60,9 @@ interface Spot {
 /** Whether a badge's ring at c, `need` past its radius, clears the room's solids, borders and lines. */
 function clearOfRoom(room: BadgeRoom, e: SceneEdge, c: Point, need: number): boolean {
   if (room.solid.some((b) => toRect(c, b) < need)) return false;
+  const runs = segmentsOf(e.points);
+  const through = (r: Rect) => runs.some((s) => segmentCrossesRect(s, r));
+  if (room.spaces.some((r) => !through(r) && toRect(c, r) < need)) return false;
   // An edge that ends at a group or a band meets its border there.
   const own = (id: string) => id === e.from || id === e.to;
   if (room.borders.some((b) => !own(b.id) && toBorder(c, b.rect) < need)) return false;

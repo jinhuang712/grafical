@@ -12,7 +12,7 @@ import type { Note } from "../../objects/texts/note.ts";
 import type { Line, Measurer } from "../../text/types.ts";
 import type { TypeRamp } from "../../theme/themes.ts";
 import { alignedIn, lineHeight, placeLines } from "../base/lines.ts";
-import { NOTE } from "../base/sizes.ts";
+import { NOTE, STEP } from "../base/sizes.ts";
 import type {
   PlacedText,
   SceneBadge,
@@ -21,6 +21,7 @@ import type {
   SceneNode,
   SceneNote,
 } from "../scene.ts";
+import type { Thing } from "../things.ts";
 import {
   besideBox,
   besideLine,
@@ -35,13 +36,12 @@ import {
 
 /** What a card keeps clear of, and where it and the footnotes may go. */
 export interface NoteRoom {
+  /** The targets a note may be on: nodes, groups and edges. */
   nodes: SceneNode[];
   groups: SceneGroup[];
   edges: SceneEdge[];
-  /** Texts and other solid boxes, besides the nodes. */
-  solid: Rect[];
-  /** Areas a card lies wholly inside or wholly outside: groups, lanes and bands. */
-  areas: Rect[];
+  /** Everything drawn: what is solid, a text or a space a card keeps off, the lines, the frames it lies wholly inside or outside. */
+  things: Thing[];
   /** Where a card may lie. */
   bounds: Rect;
   /** The footnote list: its left edge, its top and its width. */
@@ -129,7 +129,7 @@ function meets(a: Point, b: Point, c: Point, d: Point): boolean {
   return ax0 <= cx1 && cx0 <= ax1 && ay0 <= cy1 && cy0 <= ay1;
 }
 
-/** A part of an edge, with the edge it belongs to. */
+/** A part of a line, with the element it belongs to. */
 type EdgeSeg = Seg & { edge?: string };
 
 /** What every note is seated against: the room, the edges' parts, the targets by id, and what notes already took. */
@@ -162,10 +162,10 @@ interface Keyed {
 
 /** The seating for the notes of a picture, with nothing taken yet. */
 function seatingOf(room: NoteRoom, m: Measurer, T: TypeRamp): Seating {
-  const segs = room.edges.flatMap((e) =>
-    e.points.slice(1).map((b, j): EdgeSeg => {
-      const s = [e.points[j] as Point, b] as EdgeSeg;
-      s.edge = e.id;
+  const segs = room.things.flatMap((t) =>
+    (t.runs ?? []).map((r): EdgeSeg => {
+      const s = [r.a, r.b] as EdgeSeg;
+      s.edge = t.id;
       return s;
     }),
   );
@@ -182,23 +182,35 @@ function seatingOf(room: NoteRoom, m: Measurer, T: TypeRamp): Seating {
   };
 }
 
-/** Whether a card at r keeps clear of everything, within the bounds and wholly in or out of each area. */
+/** What is solid, a text or a space: the boxes a note keeps off. */
+const boxesIn = (s: Seating) =>
+  s.room.things.filter((t) => t.what === "solid" || t.what === "text" || t.what === "space");
+
+/** Whether a card at r keeps clear of everything, within the bounds and wholly in or out of each frame. */
 function cardClear(s: Seating, card: Rect): boolean {
   const { room } = s;
   const wide = grow(card, NOTE.clear);
   if (!contains(room.bounds, card)) return false;
-  if (room.nodes.some((n) => overlaps(n.rect, wide))) return false;
-  if (room.solid.some((r) => overlaps(r, wide))) return false;
+  if (boxesIn(s).some((t) => overlaps(t.rect, wide))) return false;
   if (s.taken.some((t) => overlaps(t, wide))) return false;
-  if (room.areas.some((a) => overlaps(a, card) && !contains(a, card))) return false;
+  const frames = room.things.filter((t) => t.what === "frame");
+  if (frames.some((a) => overlaps(a.rect, card) && !contains(a.rect, card))) return false;
   return !s.segs.some(([a, b]) => hits(a, b, wide));
 }
 
-/** Whether a card's dotted line meets only its own target: no other node, text, card or edge. */
+/** Whether `t` is what a note on `on` sits on: its target, but no text of it. */
+const target = (t: Thing, on: string) => t.id === on && t.what !== "text";
+
+/**
+ * Whether a card's dotted line meets only its own target: nothing else solid, no text, space, card or line. It keeps
+ * a badge's clearance from a badge, as the badge keeps from it.
+ */
 function linkClear(s: Seating, [p, q]: Seg, on: string): boolean {
-  const { room } = s;
-  if (room.nodes.some((n) => n.id !== on && hits(p, q, n.rect))) return false;
-  if (room.solid.some((r) => hits(p, q, r)) || s.taken.some((t) => hits(p, q, t))) return false;
+  for (const t of boxesIn(s)) {
+    if (target(t, on)) continue;
+    if (hits(p, q, t.ring === undefined ? t.rect : grow(t.rect, STEP.clear))) return false;
+  }
+  if (s.taken.some((t) => hits(p, q, t))) return false;
   return !s.segs.some((g) => g.edge !== on && meets(p, q, g[0], g[1]));
 }
 
@@ -241,19 +253,16 @@ function placeCard(s: Seating, x: Note, target: Target, at: Point): SceneNote {
   };
 }
 
-/** Whether a footnote's number on target `on` at p keeps clear of everything but its target, and of its marks too. */
+/** Whether a footnote's number on target `on` at p keeps clear of everything but its target, its marks too. */
 function numberFree(s: Seating, on: string, p: Point): boolean {
-  const { room } = s;
   const r = NOTE.badge;
   const box = grow({ x: p.x - r, y: p.y - r, w: 2 * r, h: 2 * r }, NUMBER_CLEAR);
   if (s.segs.some(([a, b]) => hits(a, b, box))) return false;
-  if (room.nodes.some((x) => x.id !== on && overlaps(x.rect, box))) return false;
-  if (room.solid.some((x) => overlaps(x, box)) || s.taken.some((t) => overlaps(t, box)))
-    return false;
-  // As a card does, the number lies wholly inside a group, lane or band, or wholly outside it.
-  if (room.areas.some((a) => overlaps(a, box) && !contains(a, box))) return false;
-  const marks = room.nodes.find((x) => x.id === on)?.marks ?? [];
-  return !marks.some((mk) => overlaps(mk.rect, box));
+  if (boxesIn(s).some((t) => !target(t, on) && overlaps(t.rect, box))) return false;
+  if (s.taken.some((t) => overlaps(t, box))) return false;
+  // As a card does, the number lies wholly inside a frame, or wholly outside it.
+  const frames = s.room.things.filter((t) => t.what === "frame");
+  return !frames.some((a) => overlaps(a.rect, box) && !contains(a.rect, box));
 }
 
 /** The places a footnote's number tries on its target: a node's corners, after a group's label, beside an edge. */

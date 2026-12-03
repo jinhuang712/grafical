@@ -1,5 +1,4 @@
 import type { Rect } from "../../core/geometry.ts";
-import { segmentCrossesRect, segmentsOf } from "../../core/geometry.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import type { LabelAlign } from "../../objects/file/fields.ts";
 import { laneNodes } from "../../objects/members.ts";
@@ -8,7 +7,6 @@ import type { Label } from "../../objects/texts/label.ts";
 import type { Line } from "../../text/types.ts";
 import { lookOf, lookPart } from "../../theme/look.ts";
 import { alignedIn, empty, lineHeight, placeLine, placeLines } from "../base/lines.ts";
-import { overlaps } from "../base/rects.ts";
 import { BAND, GROUP, LANE } from "../base/sizes.ts";
 import { ceil4 } from "../base/snap.ts";
 import { atSide, outsideOf } from "../place/across.ts";
@@ -22,6 +20,8 @@ import type {
   SceneLane,
   SceneLayer,
 } from "../scene.ts";
+import { thingsOf } from "../things.ts";
+import { clearOf, drawnOf } from "./drawn.ts";
 import type { frame } from "./frame.ts";
 
 type Framed = ReturnType<typeof frame>;
@@ -142,14 +142,16 @@ function groupSeat(c: Framed, assembled: Assembled, g: FGroup, ly: number): numb
   // The label and its sublabel take one span, as high as the label.
   const ink = placeLine("group-label", g.label, { x: first, top: ly }, m, T).bbox;
   const clr = GROUP.labelClear;
-  const clear = (x: number) => {
-    const r = { x: x - clr, y: ink.y - clr, w: g.labelW + 2 * clr, h: ink.h + 2 * clr };
-    for (const a of assembled.values()) {
-      if (segmentsOf(a.points).some((s) => segmentCrossesRect(s, r))) return false;
-      if (a.label !== undefined && overlaps(a.label, r)) return false;
-    }
-    return true;
-  };
+  // What is drawn so far: the picture's own words and the texts at its sides, and the edges as routed with their
+  // labels' slots. The frames are drawn with the titles.
+  const edges = [...assembled].map(([id, a]) => ({
+    id,
+    points: a.points,
+    ...(a.label === undefined ? {} : { label: { bbox: a.label } }),
+  }));
+  const room = thingsOf({ ...drawnOf(c), edges }).filter((t) => t.what !== "frame");
+  const clear = (x: number) =>
+    clearOf({ x: x - clr, y: ink.y - clr, w: g.labelW + 2 * clr, h: ink.h + 2 * clr }, room);
   return xs.find(clear) ?? first;
 }
 

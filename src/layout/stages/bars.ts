@@ -172,20 +172,53 @@ function bandLayer(c: Barred, content: Content, l: PLayer, i: number): BandLayer
   if (fraction !== undefined) {
     return { id: l.id, label, labelX: content.headX(fraction, labelW), labelW, bar: false };
   }
-  return { id: l.id, label, labelX: freeHead(content, l, labelW), labelW, bar: false };
+  return {
+    id: l.id,
+    label,
+    labelX: freeHead(content, l, labelW, cutsAt(c, i)),
+    labelW,
+    bar: false,
+  };
+}
+
+/**
+ * Where the frames cut the head above layer i, from the left: each side of a column lane and of a group that runs down
+ * through it, and the whole of a group whose top lies in it. A band's label lies wholly inside or outside each frame,
+ * as every text does; its place is settled before anything is drawn, so it reads the frames as placed.
+ */
+function cutsAt(c: Barred, i: number): [number, number][] {
+  const cuts: [number, number][] = [];
+  for (const g of c.placement.groups) {
+    if (g.top === i) cuts.push([g.x0, g.x1]);
+    else if (g.top < i && g.bottom >= i) cuts.push([g.x0, g.x0], [g.x1, g.x1]);
+  }
+  if (laneRun(c.d) === "columns") {
+    for (const l of c.placement.lanes) cuts.push([l.x0, l.x0], [l.x1, l.x1]);
+  }
+  return cuts;
 }
 
 /**
  * Where a band's label w wide starts: above the first stretch of its layer with no node below it, so that no edge
- * into a node's top must cross it; failing that, left of the content.
+ * into a node's top must cross it, and no frame's side across it; failing that, left of the content.
  */
-function freeHead({ contentLeft, contentRight }: Content, l: PLayer, w: number): number {
+function freeHead(
+  { contentLeft, contentRight }: Content,
+  l: PLayer,
+  w: number,
+  cuts: [number, number][],
+): number {
   const need = w + 2 * GROUP.clear;
   let edge = contentLeft - BAND.padX + BAND.labelInset - GROUP.clear;
-  for (const n of [...l.nodes, undefined]) {
-    const end = n === undefined ? contentRight + BAND.padX - BAND.labelInset + GROUP.clear : n.x;
+  const taken: [number, number][] = [
+    ...l.nodes.map((n): [number, number] => [n.x, n.x + n.w]),
+    ...cuts,
+  ];
+  taken.sort((p, q) => p[0] - q[0] || p[1] - q[1]);
+  for (const n of [...taken, undefined]) {
+    const end = n === undefined ? contentRight + BAND.padX - BAND.labelInset + GROUP.clear : n[0];
     if (end - edge >= need) return edge + GROUP.clear;
-    if (n !== undefined) edge = Math.max(edge, n.x + n.w);
+    if (n !== undefined) edge = Math.max(edge, n[1]);
   }
   return contentLeft - BAND.padX - w - GROUP.clear;
 }

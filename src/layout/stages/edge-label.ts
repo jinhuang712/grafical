@@ -1,14 +1,17 @@
 import type { Point, Rect } from "../../core/geometry.ts";
+import { segmentCrossesRect, segmentsOf } from "../../core/geometry.ts";
 import { edgeWidth, hasHead, strokeLook } from "../../theme/paint.ts";
 import { alignedIn, placeLine, placeLines } from "../base/lines.ts";
 import { overlaps, segmentHits } from "../base/rects.ts";
-import { ROUTE, STEP, WALL } from "../base/sizes.ts";
+import { ROUTE, STEP } from "../base/sizes.ts";
 import { stepPlace } from "../labels/badge.ts";
 import { besideRoute } from "../labels/beside.ts";
 import { centred, ontoEdge } from "../labels/edge-label.ts";
 import { numberBadge } from "../labels/note.ts";
 import type { AssembledLabel } from "../route/index.ts";
 import type { SceneEdge } from "../scene.ts";
+import type { Thing } from "../things.ts";
+import { clearOf } from "./drawn.ts";
 import type { nodes } from "./nodes.ts";
 
 export type Noded = ReturnType<typeof nodes>;
@@ -29,17 +32,11 @@ export const widen = (r: Rect, p: number): Rect => ({
   h: r.h + 2 * p,
 });
 
-/** Whether box b holds rectangle r wholly. */
-const holds = (b: Rect, r: Rect) =>
-  r.x >= b.x && r.x + r.w <= b.x + b.w && r.y >= b.y && r.y + r.h <= b.y + b.h;
-
 /** What the edges stage works with as it goes. */
 export interface EdgeWork {
   c: Noded;
-  /** The texts of the regions: group, band and lane labels, headings and texts. */
-  captions: Rect[];
-  /** What no label lies on: the nodes, the bars and the captions. */
-  solid: Rect[];
+  /** Everything drawn before the edges: what a label keeps clear of besides the edges. */
+  room: Thing[];
   /** Where each edge's label lies: its slot in the gutter, then its seat once the edge is drawn. */
   labelAt: Map<string, Rect>;
   /** Each edge's route as drawn. */
@@ -70,20 +67,27 @@ export const gutterNames = (c: Noded, gs: number[]) => [
   ...new Set(gs.map((g) => `${layerAt(c, g)}/${layerAt(c, g + 1)}`)),
 ];
 
-/** Whether a label of edge id may lie at r: off what is solid, wholly inside or outside each box, off other labels and edges. */
-const labelClear = (w: EdgeWork, id: string) => (r: Rect) => {
-  const wide = widen(r, ROUTE.labelClear / 2);
-  return offBoxes(w, wide) && offLabels(w, id, wide) && offEdges(w, id, wide);
-};
+/**
+ * Whether a label of edge id may lie at r: clear of everything drawn before the edges, a frame's border with it unless
+ * `frames` leaves that to the caller, and off other labels and edges.
+ */
+const labelClear =
+  (w: EdgeWork, id: string, frames: "frames" | "not frames" = "frames") =>
+  (r: Rect) => {
+    const wide = widen(r, ROUTE.labelClear / 2);
+    const room = w.room.filter((t) => frames === "frames" || t.what !== "frame");
+    return clearOf(wide, room) && offLabels(w, id, wide) && offEdges(w, id, wide);
+  };
 
 /**
- * Whether a widened label lies off what is solid. The border of a group or a band is an edge: the label lies wholly
- * inside the box or wholly outside it.
+ * What the slot of a label of edge id may not lie on: everything drawn before the edges, but a wall's space its edge
+ * runs through, which lets the label in. A label that moves moves into no wall.
  */
-function offBoxes(w: EdgeWork, wide: Rect): boolean {
-  if (w.solid.some((s) => overlaps(wide, s))) return false;
-  const borders = [...w.c.sceneGroups, ...w.c.sceneBands].map((x) => x.rect);
-  return !borders.some((b) => overlaps(wide, b) && !holds(b, wide));
+function roomFor(w: EdgeWork, id: string): Thing[] {
+  const runs = segmentsOf(w.routes.get(id) ?? []);
+  return w.room.filter(
+    (t) => t.what !== "space" || !runs.some((s) => segmentCrossesRect(s, t.rect)),
+  );
 }
 
 /** Whether a widened label of edge id lies off every other label, seated or, still to come, where the gutter seated it. */
@@ -111,10 +115,6 @@ function offEdges(w: EdgeWork, id: string, wide: Rect): boolean {
   }
   return true;
 }
-
-/** Whether a rectangle lies across a wall's space in a gutter. */
-const inWall = (c: Noded, r: Rect) =>
-  [...c.wallTops].some(([g, y]) => r.y < y + c.wallsAt(g) * WALL.space && r.y + r.h > y);
 
 /** An edge being labelled: the edge, its scene edge, its slot in the gutter, its route as routed and as drawn, its text. */
 export interface LabelJob {
@@ -183,42 +183,40 @@ export function labelEdge(w: EdgeWork, job: LabelJob): void {
 }
 
 /**
- * Where an edge's label is seated: beside what is left of a cut route, then on its line where nothing is near.
+ * Where an edge's label is seated: beside what is left of a cut route, or of a route whose slot lies on what was drawn
+ * before it, then on its line where nothing is near.
  * `drawn` says where the text lies for a slot.
  */
 function seatLabel(w: EdgeWork, job: LabelJob, drawn: (r: Rect) => Rect): AssembledLabel {
   const { c } = w;
   const { e, edge, slot, points } = job;
-  let at = slot;
-  if (points !== job.routed) {
-    const { to, from } = endBoxes(c, e.id);
-    // A lane's border is kept clear of as the container's is.
-    const cutAt = [to, from, ...c.sceneLanes.map((x) => x.rect)].filter(
-      (b): b is Rect => b !== undefined,
-    );
-    const moved = besideRoute(points, slot, cutAt, labelClear(w, e.id), drawn);
-    at = moved.at;
-    // No place beside what is left of the edge holds it: the write is refused.
-    if (!moved.clear) edge.blocked ??= gutterNames(c, w.planOf.get(e.id)?.gutters ?? []);
-  }
-  if (e.number === undefined && c.labels.get(e.id)?.seat === undefined)
-    at = onLine(w, e.id, points, at);
-  return at;
+  const seated = c.labels.get(e.id)?.seat !== undefined;
+  // A slot whose text lies on what was drawn before the edges, as a wall's space, moves as a cut route's does.
+  const lies = !seated && !clearOf(drawn(slot), roomFor(w, e.id));
+  const at = points !== job.routed || lies ? besideCut(w, job, drawn) : slot;
+  return e.number === undefined && !seated ? onLine(w, e.id, points, at) : at;
+}
+
+/** A label moved beside what is left of its route, or blocked across what is in its way where no place is clear. */
+function besideCut(w: EdgeWork, job: LabelJob, drawn: (r: Rect) => Rect): AssembledLabel {
+  const { e, edge, slot, points } = job;
+  // Clear of every frame's border, the containers' it was cut at among them; failing that, across one.
+  const frames = w.room.filter((t) => t.what === "frame").map((t) => t.rect);
+  const moved = besideRoute(points, slot, frames, labelClear(w, e.id, "not frames"), drawn);
+  // No place beside what is left of the edge holds it: the write is refused.
+  if (!moved.clear) edge.blocked ??= gutterNames(w.c, w.planOf.get(e.id)?.gutters ?? []);
+  return moved.at;
 }
 
 /**
  * A label without a step or a seat of the agent's sits on its line, clear of what is near as a label in a gutter is,
- * and of a lane's border and a wall. Step badges look for their places once every label has its seat, so a picture
- * with steps keeps the seats the gutters left them room around.
+ * with room around it. Step badges look for their places once every label has its seat, so a picture with steps keeps
+ * the seats the gutters left them room around.
  */
 function onLine(w: EdgeWork, id: string, points: Point[], at: AssembledLabel): AssembledLabel {
   const { c } = w;
   const clearHere = labelClear(w, id);
-  const open = (r: Rect) => {
-    const wide = widen(r, ON_LINE_ROOM);
-    const cut = c.sceneLanes.some((l) => overlaps(wide, l.rect) && !holds(l.rect, wide));
-    return !cut && !inWall(c, wide) && clearHere(wide);
-  };
+  const open = (r: Rect) => clearHere(widen(r, ON_LINE_ROOM));
   const numbered = c.d.edges.some((x) => x.number !== undefined);
   return centred(points, numbered ? at : ontoEdge(points, at, open), open);
 }

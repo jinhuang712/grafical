@@ -1,16 +1,19 @@
 // Whether a line an edge is steered to is clear (specs/decisions, "An edge is steered by facts and never by
-// coordinates"): of every node but its ends, of every label, of the runs of other edges, and of the canvas's edge.
+// coordinates"): of everything solid but its ends, of every text and label, of the runs of other edges, and of the canvas's edge.
 
 import type { Point, Rect } from "../../core/geometry.ts";
 import type { Edge } from "../../objects/edges/edge.ts";
 import type { SceneEdge } from "../scene.ts";
 
-/** What edges are steered among: the drawn edges, their facts, and the boxes of nodes and groups by id. */
+/** What edges are steered among: the drawn edges, their facts, what is solid by id, the texts, and every box by id. */
 export interface World {
   edges: SceneEdge[];
   facts: Map<string, Edge>;
+  /** What is solid and an edge goes round, by id: nodes and texts in cells. */
   nodes: Map<string, Rect>;
-  /** Nodes and groups by id, for what an edge passes. */
+  /** The texts drawn but the edges' own, which an edge does not cross. */
+  texts: Rect[];
+  /** What an edge may pass or end at, by id, for what an edge passes. */
   objects: Map<string, Rect>;
 }
 
@@ -49,14 +52,14 @@ function overlaps(a: Point, b: Point, c: Point, d: Point): boolean {
   return hi - lo > EPS;
 }
 
-/** Whether the run a-b crosses a node: any node but the edge's ends, or the inside of an end. */
+/** Whether the run a-b crosses a node or a text: any node but the edge's ends, or the inside of an end. */
 function hitsNode({ w, e }: Steering, a: Point, b: Point): boolean {
   for (const [id, r] of w.nodes) {
     const end = id === e.from || id === e.to;
     const box = end ? { x: r.x + 1, y: r.y + 1, w: r.w - 2, h: r.h - 2 } : r;
     if (hitsRect(a, b, box)) return true;
   }
-  return false;
+  return w.texts.some((r) => hitsRect(a, b, r));
 }
 
 /** Whether the run a-b crosses another edge's label, or lies on a run of another edge that is not its kin. */

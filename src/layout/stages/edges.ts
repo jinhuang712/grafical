@@ -5,7 +5,8 @@ import { edgeWidth } from "../../theme/paint.ts";
 import { segmentHits } from "../base/rects.ts";
 import { ROUTE } from "../base/sizes.ts";
 import { cutRoute, straightIntoBand } from "../route/ends.ts";
-import type { SceneBand, SceneEdge } from "../scene.ts";
+import type { SceneEdge } from "../scene.ts";
+import { roomOf } from "./drawn.ts";
 import {
   type Edge,
   type EdgeWork,
@@ -24,41 +25,21 @@ import {
  */
 const RUN_TOUCH = 1;
 
-/**
- * The bars among the bands. A bar is one thing across the picture, as a node is: no label lies on it, though an edge
- * may pass it (specs/decisions, "A layer with no node as one bar").
- */
-const barRects = (bands: SceneBand[]): Rect[] =>
-  bands.filter((b) => b.bar === true).map((b) => b.rect);
-
 /** The scene's edges, their labels and badges. */
 export function edges(c: Noded) {
-  // What a label moved off a cut route must keep clear of: nodes, edges, other labels and text.
+  // What a label moved off a cut route must keep clear of: everything drawn so far, and the edges as they move.
   const labelAt = new Map<string, Rect>();
   for (const [id, a] of c.assembled) if (a.label !== undefined) labelAt.set(id, a.label);
-  const captions: Rect[] = [
-    ...c.sceneGroups.flatMap((g) => [g.label.bbox, ...(g.sublabel ? [g.sublabel.bbox] : [])]),
-    ...c.sceneBands.flatMap((b) => (b.label === undefined ? [] : [b.label.bbox])),
-    ...c.sceneLanes.map((x) => x.head),
-    ...c.sceneHeadings.map((h) => h.label.bbox),
-    ...c.sceneTexts.map((x) => x.rect),
-  ];
-  const solid: Rect[] = [
-    ...c.sceneNodes.map((n) => n.rect),
-    ...barRects(c.sceneBands),
-    ...captions,
-  ];
   const w: EdgeWork = {
     c,
-    captions,
-    solid,
+    room: roomOf(c),
     labelAt,
     routes: cutRoutes(c),
     planOf: new Map(c.routing.plans.map((p) => [p.edge.id, p])),
   };
   intoBands(w);
   const sceneEdges: SceneEdge[] = c.d.edges.flatMap((e) => sceneEdge(w, e) ?? []);
-  return { ...c, captions, solid, insideOf: (id: string) => insideOf(c, id), sceneEdges };
+  return { ...c, insideOf: (id: string) => insideOf(c, id), sceneEdges };
 }
 
 /** Each edge's route, stopped at the box of a container it ends at. */
@@ -95,21 +76,28 @@ function intoBands(w: EdgeWork): void {
 }
 
 /**
- * Whether a straight run from a to b of edge id is clear: of every node and text, of the router's label slots, and of
- * every other edge.
+ * Whether a straight run from a to b of edge id is clear: of everything drawn so far an edge keeps off, of the
+ * router's label slots, and of every other edge.
  */
 const runClear = (w: EdgeWork, id: string) => (a: Point, b: Point) =>
   !inTheWay(w, id, a, b) &&
   ![...w.routes].some(([other, pts]) => other !== id && runsNear(pts, a, b));
 
-/** Whether a node, a text or another edge's label slot lies in the way of the run from a to b of edge id. */
+/**
+ * Whether what is solid but its own ends and a bar it may pass, a text, a wall's space or another edge's label slot
+ * lies in the way of the run from a to b of edge id.
+ */
 function inTheWay(w: EdgeWork, id: string, a: Point, b: Point): boolean {
   const { c } = w;
-  // The edge starts at its own end node; every other node and text is in its way.
   const real = c.factsById.get(id);
   const own = new Set([real?.from, real?.to]);
-  const inWay = [...c.sceneNodes.filter((n) => !own.has(n.id)).map((n) => n.rect), ...w.captions];
-  if (inWay.some((r) => segmentHits(a, b, widen(r, ROUTE.labelClear)))) return true;
+  const inWay = w.room.filter(
+    (t) =>
+      (t.what === "solid" && !own.has(t.id) && t.across !== true) ||
+      t.what === "text" ||
+      t.what === "space",
+  );
+  if (inWay.some((t) => segmentHits(a, b, widen(t.rect, ROUTE.labelClear)))) return true;
   for (const [other, o] of c.assembled) {
     if (
       other !== id &&

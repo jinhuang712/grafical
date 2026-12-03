@@ -4,6 +4,7 @@
 import { describe, expect, it } from "vitest";
 import { check } from "../../src/check/index.ts";
 import { defectBlock } from "../../src/cli/problems.ts";
+import { rectsOverlap } from "../../src/core/geometry.ts";
 import { MARK, MARK_STEP } from "../../src/layout/base/sizes.ts";
 import { layout } from "../../src/layout/index.ts";
 import type { Diagram } from "../../src/objects/diagram.ts";
@@ -25,7 +26,7 @@ function marked(id: string, marks: Partial<Record<MarkSlot, Mark>>): Diagram {
 }
 
 describe("marks in the layout", () => {
-  it("a corner mark moves nothing: nodes, texts and edges stay where they were", () => {
+  it("a corner mark moves no node and no edge: nodes, their texts and routes stay where they were", () => {
     const before = layout(tiny, m);
     const after = layout(
       marked("api", {
@@ -38,7 +39,12 @@ describe("marks in the layout", () => {
     );
     expect(after.width).toBe(before.width);
     expect(after.height).toBe(before.height);
-    expect(after.edges).toEqual(before.edges);
+    // A mark is a text: an edge's label keeps off it, and so may move along its edge, which stays.
+    expect(after.edges.map((e) => e.points)).toEqual(before.edges.map((e) => e.points));
+    const marks = after.nodes.flatMap((n) => (n.marks ?? []).map((x) => x.rect));
+    for (const e of after.edges) {
+      for (const r of marks) if (e.label) expect(rectsOverlap(e.label.bbox, r)).toBe(false);
+    }
     expect(after.nodes.map((n) => [n.id, n.rect, n.texts])).toEqual(
       before.nodes.map((n) => [n.id, n.rect, n.texts]),
     );

@@ -8,19 +8,13 @@ import { alignedIn, lineHeight, placeLines } from "../base/lines.ts";
 import { seatText, type TextBox } from "../labels/text.ts";
 import { leftInset, markRects, nodeLines } from "../place/size.ts";
 import type { PlacedText, SceneNode } from "../scene.ts";
+import { boxesOf } from "../things.ts";
+import { drawnOf } from "./drawn.ts";
 import type { regions } from "./scene.ts";
+import { wallSpaces } from "./walls.ts";
 
 type Regioned = ReturnType<typeof regions>;
 type PlacedNode = Regioned["layers"][number]["nodes"][number];
-
-/** The box of every group, band and lane, by its id. */
-function boxesOf(c: Regioned): Map<string, Rect> {
-  const boxOf = new Map<string, Rect>();
-  for (const g of c.sceneGroups) boxOf.set(g.id, g.rect);
-  for (const b of c.sceneBands) boxOf.set(b.id, b.rect);
-  for (const x of c.sceneLanes) boxOf.set(x.id, x.rect);
-  return boxOf;
-}
 
 /** A node's label and sublabel, centred in what its left mark leaves. */
 function nodeTexts(c: Regioned, n: PlacedNode, at: { rect: Rect; shape: ShapeDef }): PlacedText[] {
@@ -61,7 +55,7 @@ function nodeScene(c: Regioned, layer: string, n: PlacedNode, rect: Rect): Scene
   };
 }
 
-/** The scene's nodes, and the cell texts seated where their cells are. */
+/** The scene's nodes, the cell texts seated where their cells are, and the walls' space between them. */
 export function nodes(c: Regioned) {
   const { centre, sceneTexts, nodeTop } = c;
   const factsById = new Map(c.facts.edges.map((e) => [e.id, e]));
@@ -79,5 +73,7 @@ export function nodes(c: Regioned) {
       sceneNodes.push(nodeScene(c, l.id, n, rect));
     }
   }
-  return { ...c, boxOf: boxesOf(c), factsById, sceneNodes };
+  const placed = { ...c, sceneNodes };
+  // The walls' space is drawn with the nodes, before any label.
+  return { ...placed, boxOf: boxesOf(drawnOf(placed)), factsById, sceneWalls: wallSpaces(placed) };
 }
