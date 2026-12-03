@@ -49,3 +49,5 @@ An attribute of a style is written once where it was written eight times, and so
 A file that says `sizing: auto` was read as one that says nothing, while one that says `lines: square` was refused; since 2026-11-12 both are refused.
 
 Two sorts of object still write each attribute out: a label · the legend. On the others what is required stays written out, and an attribute that lives in a label's block, such as a column's heading, stays written out in its object. So do the four places outside an object's file: what a command does · the difference as commands · a flag's help · `show`. The owner said on 2026-11-12 that the help's list of flags and the line of `show` follow the block's order too, which comes when the table gives them.
+
+Since 2026-12-04 the help's flags, the attributes on a line of `show`, the looks an object holds itself and the steps of a difference that say looks and likes come from the tables, so a line of `show` writes `style=a,b` where it wrote `[style a,b]`, `pass=on` where it wrote `[passes bars]`, and shows `like` and an edge's `via` where it showed neither.

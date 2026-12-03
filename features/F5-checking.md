@@ -29,6 +29,7 @@ The agent's view of a diagram, in place of reading the file.
 - **Commands:** [`show`](../CLI.md#show)
 
 - `show` prints the diagram in the same words as the operations, with every object in its order.
+  - A line says what an object is, such as its ID, label, type and members, then each attribute it holds as `flag=value` in the order of its block, `style=a,b` and `like=x` included.
 - `show <id>` gives one object with its own values in the words of the file, and [F5.1.1: Everything about one object](#f511-everything-about-one-object) gives the rest.
 - `show <id>` gives these on the object as blocks of their own: its label · its marks · its note.
 - `show` gives whatever the picture shows, and never a coordinate or how the engine worked.

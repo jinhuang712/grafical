@@ -560,7 +560,7 @@ Every built-in stylesheet holds the styles `compact` · `airy` · `emphasis`.
 
 **Called by:** both
 
-**Prints:** `OK` and a `<diagram>` section in the words of the operations on stdout, an `<object>` section for one ID, or a `<drawing>` section of records with `--drawn`. The `<object>` section names each fact as the file does, in the order of the object's block, then gives the label, the marks and the note on the object as blocks of their own, such as `label api-db-label`, and then what else refers to it.
+**Prints:** `OK` and a `<diagram>` section in the words of the operations on stdout, where a line says what an object is and then each attribute it holds as `flag=value` in the order of its block, an `<object>` section for one ID, or a `<drawing>` section of records with `--drawn`. The `<object>` section names each fact as the file does, in the order of the object's block, then gives the label, the marks and the note on the object as blocks of their own, such as `label api-db-label`, and then what else refers to it.
 
 **Status of its planned output:** ⬜ `show <id>` takes any object, styles and types too, and its `<object>` section gives its place, what it touches, each look with its source, its drawn record and the problems that name it.
 

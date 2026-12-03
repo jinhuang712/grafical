@@ -14,6 +14,7 @@ What changed in each release of `grafical`, from the side of the agent that draw
 - One command is one write, and a shell chains many commands in one call.
 - `--try` on a command that writes shows the counts it would give, and writes nothing.
 - `--help` on every command is the whole reference, and a wrong command names the right one.
+- A command's help lists its flags, and a line of `show` its attributes as `flag=value`, in the order of the object's block in the file.
 
 ### Drawing
 
