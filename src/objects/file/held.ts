@@ -120,15 +120,20 @@ function flags(t: Table, o: object): Record<string, unknown> {
 }
 
 /**
- * The attributes of `which` that an object holds otherwise than it did, as the operation's fields that set them: each
- * as its flag's words, and the words that take it back for one it no longer holds. An object `was` that is none held
- * none.
+ * The attributes of `which` that `whether` keeps, given their words before and after, as the operation's fields that
+ * set them: each as its flag's words, and the words that take it back for one the object no longer holds. An object
+ * `was` that is none held none.
  */
-function changes(t: Table, was: object | undefined, now: object, which: Which) {
+function saying(
+  t: Table,
+  [was, now]: [object | undefined, object],
+  which: Which,
+  whether: (before: string, after: string) => boolean,
+) {
   const [w, n] = [(was ?? {}) as Record<string, unknown>, now as Record<string, unknown>];
   return Object.fromEntries(
     Object.entries(t)
-      .filter(([k, a]) => isOf(k, a, which) && said(a, w[k]) !== said(a, n[k]))
+      .filter(([k, a]) => isOf(k, a, which) && whether(said(a, w[k]), said(a, n[k])))
       .map(([k, a]) => [fieldOf(k, a), n[k] === undefined ? takenBack(a) : said(a, n[k])]),
   ) as Record<string, string>;
 }
@@ -175,7 +180,13 @@ export function bundle<T extends Table>(t: T, sort?: string) {
      * that set them: `-`, or `off` for a switch, for one it no longer holds.
      */
     changes: (was: Given<T> | undefined, now: Given<T>, which: Step | readonly Key<T>[]) =>
-      changes(t, was, now, which),
+      saying(t, [was, now], which, (before, after) => before !== after),
+    /**
+     * Every attribute the object holds, as the flags that set them, and the words that take back each that `was` held
+     * and it no longer holds: what a command says to make the object whole again.
+     */
+    again: (was: Given<T> | undefined, now: Given<T>) =>
+      saying(t, [was, now], Object.keys(t), (before, after) => before !== "" || after !== ""),
     /** Every id the object's references name. */
     ids: (o: Given<T>): string[] => ids(t, o),
     /** What an operation gives of the attributes, or of those `keys` names: none for one it takes back. */

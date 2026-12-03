@@ -19,6 +19,7 @@ import { EDGE_ATTRIBUTES, EDGE_HEAD } from "../../src/objects/edges/edge.ts";
 import { STYLE_ATTRIBUTES } from "../../src/objects/file/style-attributes.ts";
 import { andLabel, labelOf } from "../../src/objects/labels.ts";
 import { LEGEND_ENTRY, legendOf } from "../../src/objects/legend/legend.ts";
+import { MARK_ATTRIBUTES } from "../../src/objects/nodes/mark.ts";
 import { NODE_ATTRIBUTES, NODE_HEAD } from "../../src/objects/nodes/node.ts";
 import { everyNode } from "../../src/objects/places.ts";
 import { COLUMN_ATTRIBUTES } from "../../src/objects/regions/column.ts";
@@ -57,6 +58,7 @@ const TABLES: Record<string, readonly Told[]> = {
   text: [TEXT_ATTRIBUTES],
   label: [LABEL_ATTRIBUTES],
   legend: [LEGEND_ENTRY],
+  mark: [MARK_ATTRIBUTES],
   note: [NOTE_ATTRIBUTES],
   type: [TYPE_ATTRIBUTES],
   style: [STYLE_ATTRIBUTES],

@@ -6,8 +6,8 @@ import { z } from "zod";
 import type { OpError } from "../../core/errors.ts";
 import { attribute, type Held, table } from "../file/attribute.ts";
 import { text } from "../file/fields.ts";
-import { type Read, take, value } from "../file/read.ts";
-import { many, resettable, TEXT, words } from "../file/words.ts";
+import { type Read, value } from "../file/read.ts";
+import { many, resettable, TEXT } from "../file/words.ts";
 import { type Attr, block, opt, quote, ref } from "../file/write.ts";
 
 /**
@@ -35,26 +35,76 @@ export type MarkShape = (typeof MARK_SHAPES)[number];
 
 const hexColor = z.string().regex(/^#[0-9a-f]{6}$/);
 
+/** A text mark's words: an emoji or a short text. */
+const markWords = z
+  .string()
+  .min(1)
+  .refine((v) => graphemes(v).length <= MARK_TEXT_MAX, { message: "mark-too-long" });
+
 /**
  * What a text mark may set beyond its text, in the order of its block (specs/decisions, "Marks of any kind").
- * Colors are `#rrggbb`, kept as hex.
+ * Colors are `#rrggbb`, kept as hex: `mark --set` turns a name of MARK_COLORS into its hex.
  */
-const MARK_FIELDS = {
-  bg: attribute({ value: hexColor, words: resettable(text), write: quote }),
-  border: attribute({ value: hexColor, words: resettable(text), write: quote }),
-  fg: attribute({ value: hexColor, words: resettable(text), write: quote }),
-  shape: attribute({ value: z.enum(MARK_SHAPES), write: quote }),
-  size: attribute({ value: z.enum(MARK_SIZES), write: quote }),
+const STYLE_FIELDS = {
+  bg: attribute({
+    value: hexColor,
+    words: resettable(text),
+    write: quote,
+    help: { words: "color", about: "a text mark's background: a name or #rrggbb; - dark" },
+  }),
+  border: attribute({
+    value: hexColor,
+    words: resettable(text),
+    write: quote,
+    help: { words: "color", about: "a text mark's outline; - none" },
+  }),
+  fg: attribute({
+    value: hexColor,
+    words: resettable(text),
+    write: quote,
+    help: { words: "color", about: "a text mark's text color; - one that reads on it" },
+  }),
+  shape: attribute({
+    value: z.enum(MARK_SHAPES),
+    write: quote,
+    help: { words: "shape", about: "square, rounded or pill; - rounded" },
+  }),
+  size: attribute({
+    value: z.enum(MARK_SIZES),
+    write: quote,
+    help: { words: "size", about: "s, m or l; - m" },
+  }),
 };
 
-const MARK_ATTRIBUTES = table(MARK_FIELDS);
+/** The mark's words after its node and its slot, in the order of its block: what it is, and how a text mark looks. */
+const MARK_FIELDS = {
+  /** An SVG or PNG file beside the diagram file. */
+  file: attribute({
+    value: text,
+    words: TEXT,
+    write: quote,
+    help: { words: "file", about: "an .svg or .png beside the diagram file" },
+  }),
+  /** The file's hash, which the command line reads before the operation is applied. */
+  hash: attribute({ value: z.string().regex(/^[0-9a-f]{64}$/), reset: false, write: quote }),
+  ...STYLE_FIELDS,
+  /** An emoji or a short text. */
+  text: attribute({
+    value: markWords,
+    words: TEXT,
+    write: quote,
+    help: { words: "text", about: "an emoji or a short text" },
+  }),
+};
+
+export const MARK_ATTRIBUTES = table(MARK_FIELDS);
 
 /**
  * What a text mark may set beyond its text (specs/decisions, "Marks of any kind").
  * Every field is absent when it holds its default: a dark badge, light or dark text
  * that reads on it, no border, a rounded shape, the medium size.
  */
-export interface MarkStyle extends Held<typeof MARK_FIELDS> {}
+export interface MarkStyle extends Held<typeof STYLE_FIELDS> {}
 
 export const DEFAULT_MARK_SIZE: MarkSize = "m";
 
@@ -126,13 +176,8 @@ export function markNameTooLong(name: string): boolean {
   return !isMarkFile(name) && graphemes(name).length > MARK_TEXT_MAX;
 }
 
-const markText1 = z
-  .string()
-  .min(1)
-  .refine((v) => graphemes(v).length <= MARK_TEXT_MAX, { message: "mark-too-long" });
-
 /** The attribute names a mark block takes in the file. */
-export const MARK_ATTRS = ["on", "slot", "file", "hash", ...MARK_ATTRIBUTES.names, "text"];
+export const MARK_ATTRS = ["on", "slot", ...MARK_ATTRIBUTES.names];
 
 /**
  * A mark as the diagram holds it, in the words of the `<mark>` block: the node it is on and its slot, then what it is,
@@ -148,7 +193,7 @@ export interface SlotMark extends MarkStyle {
 }
 
 /** The words of a mark after its `on` and its `slot`, in the order of its block. */
-const SLOT_WORDS = ["file", "hash", ...MARK_ATTRIBUTES.names, "text"] as const;
+const SLOT_WORDS = Object.keys(MARK_FIELDS) as (keyof typeof MARK_FIELDS)[];
 
 /** The mark `mark` in a slot of the node `on`, as the diagram holds it. */
 export function slotMark(on: string, slot: MarkSlot, mark: Mark): SlotMark {
@@ -176,7 +221,7 @@ export function markOf(m: SlotMark): Mark {
     };
   }
   const style: Record<string, unknown> = {};
-  for (const name of MARK_ATTRIBUTES.names) {
+  for (const name of Object.keys(STYLE_FIELDS)) {
     const v = (m as unknown as Record<string, unknown>)[name];
     if (v !== undefined) style[name] = v;
   }
@@ -198,13 +243,7 @@ export const slotMarkSchema = z
   .strictObject({
     on: z.string(),
     slot: z.enum(MARK_SLOTS),
-    file: text.optional(),
-    hash: z
-      .string()
-      .regex(/^[0-9a-f]{64}$/)
-      .optional(),
     ...MARK_ATTRIBUTES.schema,
-    text: markText1.optional(),
   })
   .superRefine((m, ctx) => {
     const bad = () => ctx.addIssue({ code: "custom", message: BAD_MARK, input: m });
@@ -224,7 +263,7 @@ export const markId = (on: string, slot: string): string => `${on}-${slot}`;
 function markBlock(m: SlotMark): string {
   const attrs: Attr[] =
     m.file === undefined
-      ? [...MARK_ATTRIBUTES.write(m), ["text", opt(m.text, quote)]]
+      ? MARK_ATTRIBUTES.write(m)
       : [
           ["file", quote(m.file)],
           ["hash", opt(m.hash, quote)],
@@ -248,9 +287,7 @@ export function readMarks(r: Read): Record<string, unknown>[] {
     const on = value(b.attrs.get("on") as string) as string;
     const slot = b.attrs.get("slot") as string;
     const o: Record<string, unknown> = { on, slot };
-    take(b, { file: "file", hash: "hash" }, o);
     MARK_ATTRIBUTES.take(b, o);
-    take(b, { text: "text" }, o);
     const key = JSON.stringify([on, slot]);
     at.delete(key);
     at.set(key, o);
@@ -280,12 +317,6 @@ export function strayMark(r: Read): OpError | undefined {
 
 /** The operations on a mark, by name, as the command line takes them. */
 export const MARK_OPS = {
-  "mark.set": many(TEXT, {
-    text: TEXT,
-    file: TEXT,
-    ...MARK_ATTRIBUTES.words,
-    /** The file's hash, which the command line reads before the operation is applied. */
-    hash: words(z.string().regex(/^[0-9a-f]{64}$/)),
-  }),
+  "mark.set": many(TEXT, MARK_ATTRIBUTES.words),
   "mark.remove": many(TEXT, {}),
 };

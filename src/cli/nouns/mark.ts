@@ -1,6 +1,6 @@
 // The mark noun: its flags, its help pages and its line in `show`.
 
-import { MARK_COLORS, MARK_SHAPES, MARK_SIZES } from "../../objects/nodes/mark.ts";
+import { MARK_ATTRIBUTES, MARK_COLORS, MARK_SHAPES, MARK_SIZES } from "../../objects/nodes/mark.ts";
 import { IDS, type Noun } from "./shared.ts";
 
 export const mark: Noun = {
@@ -12,15 +12,7 @@ export const mark: Noun = {
       verb: "set",
       about: "put marks on nodes, or change them",
       args: [IDS("the node and the slot of each, such as api:top-left, comma-separated")],
-      flags: [
-        ["--text <text>", "an emoji or a short text"],
-        ["--file <file>", "an .svg or .png beside the diagram file"],
-        ["--bg <color>", "a text mark's background: a name or #rrggbb; - dark"],
-        ["--fg <color>", "a text mark's text color; - one that reads on it"],
-        ["--border <color>", "a text mark's outline; - none"],
-        ["--shape <shape>", "square, rounded or pill; - rounded"],
-        ["--size <size>", "s, m or l; - m"],
-      ],
+      flags: MARK_ATTRIBUTES.help,
     },
     {
       noun: "mark",
