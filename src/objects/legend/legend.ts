@@ -4,7 +4,7 @@
 
 import { z } from "zod";
 import type { OpError } from "../../core/errors.ts";
-import { attribute } from "../file/attribute.ts";
+import { attribute, table } from "../file/attribute.ts";
 import { nodeId, text } from "../file/fields.ts";
 import { bad, type Read } from "../file/read.ts";
 import { many, resettable, TEXT } from "../file/words.ts";
@@ -73,12 +73,28 @@ export function weightKey(w: string | number): string {
   return typeof w === "number" ? String(w) : w;
 }
 
-/** A legend entry's words (specs/decisions, "The legend says only what the agent named"). */
-const entryWords = text;
+/**
+ * A legend entry's attributes after what it names (specs/decisions, "The legend says only what the agent named"): its
+ * words, which it cannot be without and the head of its line in `show` says.
+ */
+const ENTRY_FIELDS = {
+  text: {
+    ...attribute({
+      value: text,
+      reset: false,
+      head: "quoted",
+      help: { words: "text", about: "what it means" },
+    }),
+    required: true as const,
+  },
+};
+
+/** A legend entry's attributes with all that comes from them. */
+export const LEGEND_ENTRY = table(ENTRY_FIELDS);
 
 /** One list of the legend: the names of its sort, each with the agent's words, in the order the agent gave. */
 export const legendList = (key: z.ZodType<string>) =>
-  z.array(z.strictObject({ id: key, text: entryWords }));
+  z.array(z.strictObject({ id: key, ...LEGEND_ENTRY.schema }));
 
 /** A width in pixels, written as a legend's key (specs/decisions, "The legend says only what the agent named"). */
 export const WIDTH_KEY = /^[0-9]+(\.[0-9]+)?$/;
@@ -252,7 +268,7 @@ const LEGEND_PLACE = { first: z.boolean(), last: z.boolean(), before: TEXT, afte
 
 /** The operations on a legend, by name, as the command line takes them. */
 export const LEGEND_OPS = {
-  "legend.set": many(TEXT, { text: TEXT }, ["text"]),
+  "legend.set": many(TEXT, LEGEND_ENTRY.words, ["text"]),
   "legend.move": many(TEXT, LEGEND_PLACE),
   "legend.remove": many(TEXT, {}),
 };

@@ -1,7 +1,7 @@
 // The legend noun: its flags, its help pages and its line in `show`.
 
 import type { Diagram } from "../../objects/diagram.ts";
-import { entryId, legendOf } from "../../objects/legend/legend.ts";
+import { entryId, LEGEND_ENTRY, legendOf } from "../../objects/legend/legend.ts";
 import { IDS, type Noun, place } from "./shared.ts";
 
 export const legend: Noun = {
@@ -18,7 +18,7 @@ export const legend: Noun = {
         ),
       ],
       flags: [],
-      required: [["--text <text>", "what it means"]],
+      required: LEGEND_ENTRY.help,
     },
     {
       noun: "legend",
@@ -87,5 +87,5 @@ that order. The kinds are type:, style:, weight: and mark:; one move holds entri
 
 /** The legend lines of `show`: one for each entry, its address and its words. */
 export function showLegend(d: Diagram): string[] {
-  return legendOf(d.legend).map((e) => `legend ${entryId(e.sort, e.id)} ${JSON.stringify(e.text)}`);
+  return legendOf(d.legend).map((e) => `legend ${entryId(e.sort, e.id)}${LEGEND_ENTRY.head(e)}`);
 }

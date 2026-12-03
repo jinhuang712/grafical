@@ -1,5 +1,6 @@
 import type { LegendSort } from "../../objects/legend/legend.ts";
-import { entryId, LEGEND_SORTS } from "../../objects/legend/legend.ts";
+import { entryId, LEGEND_ENTRY, LEGEND_SORTS } from "../../objects/legend/legend.ts";
+import type { Op } from "../ops.ts";
 import type { Ctx } from "./context.ts";
 
 /** The id a legend entry goes by. */
@@ -20,11 +21,11 @@ export function legendSays(cx: Ctx): void {
   const { ops, bEntries, aEntries, wanted } = cx;
   // The legend's words, and each list in the order the agent gave (specs/decisions, "The legend says only what the agent
   // named"): a new entry goes last in its list, and each entry out of place moves to its own.
-  const was = new Map(bEntries.map((e) => [entry(e), e.text]));
+  const was = new Map(bEntries.map((e) => [entry(e), e]));
   for (const e of aEntries) {
-    if (was.get(entry(e)) !== e.text) {
-      ops.push({ op: "legend.set", ids: [entry(e)], text: e.text });
-    }
+    const said = LEGEND_ENTRY.changes(was.get(entry(e)), e, ["text"]);
+    if (Object.keys(said).length > 0)
+      ops.push({ op: "legend.set", ids: [entry(e)], ...said } as Op);
   }
   for (const sort of LEGEND_SORTS) {
     const want = aEntries.filter((e) => e.sort === sort).map((e) => e.id);
