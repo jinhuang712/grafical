@@ -928,20 +928,20 @@ Once the work of CP3: A good picture with nothing tuned is done, its code is mad
 - ✅ Each sort is turned into geometry in one place: each drawn thing says once what it is and its tier, and the layout, the checker, the renderer and the router ask by them and name no sort (2026-12-03).
   - Done on 2026-12-03: each drawn thing is solid, text, frame, line or space, and the layout's stages, the checker and the renderer ask by those five, as decision 155 records.
     - Every text is drawn above the fills of groups, bands and lanes, and an edge meets its own end node only at its port.
-    - `pnpm bench diff c15631db --seeds 200` changed 1 of 20 fixtures and 24 of 200 fuzz seeds: bends 13376 → 13386 · crossings 14212 → 14208 · defects the same by code.
+    - `pnpm bench diff 54639087 --seeds 200` changed 1 of 20 fixtures and 24 of 200 fuzz seeds: bends 13376 → 13386 · crossings 14212 → 14208 · defects the same by code.
     - The fixture order-lanes moved its label `in stock` 6 px up, off a lane's border.
     - Of the 200 seeds written as files, 2 that drew are refused: a wall's label across a group's side, and an edge's label inside a wall.
     - `pnpm bench routes` found 0 of 29 cases better and 0 worse.
   - Done on 2026-12-03: a cell holds a node or a text and no node is made up, one search finds the first clear place along a run, and a bar's label keeps off the lines drawn through it.
     - An edge to a layer or a lane no longer takes a text of a cell as its stand-in, and an edge to a lane beside a text is drawn where it was left out.
-    - `pnpm bench diff bae4227f --seeds 200` changed 13 of 20 fixtures and 97 of 200 fuzz seeds, with bends, crossings, sizes and defects the same.
+    - `pnpm bench diff 17473c36 --seeds 200` changed 13 of 20 fixtures and 97 of 200 fuzz seeds, with bends, crossings, sizes and defects the same.
     - Most labels moved under 1 px onto the 4 px grid, and the bars of clinic-rows and order-bus moved their labels to the middle and 16 px left.
     - None of the 200 seeds written as files changed whether it draws.
   - Done on 2026-12-03: an edge crosses every frame and never runs along it, and what a drawn thing keeps off follows its tier, as decision 156 records.
     - The owner asked on 2026-12-03 for one rule for every sort in place of a boundary for each.
     - The router goes round a wall across and every fixed text, such as a group's title at a stated place, where an edge near one was refused.
     - `edge-overlap` counts an edge along a frame's side: 31 runs on main's pictures and 0 after.
-    - `pnpm bench diff c3580063 --seeds 200` changed 1 of 20 fixtures and 113 of 200 fuzz seeds: bends 13386 → 13517 · crossings 14208 → 14118 · `wall-crossed` 19 → 9 · `needless-bend` 37 → 37 · `overflow` 2 → 2.
+    - `pnpm bench diff c4601aca --seeds 200` changed 1 of 20 fixtures and 113 of 200 fuzz seeds: bends 13386 → 13517 · crossings 14208 → 14118 · `wall-crossed` 19 → 9 · `needless-bend` 37 → 37 · `overflow` 2 → 2.
     - The fixture dispatch took 2 more bends where an edge had run 4 px off a group's side.
     - Of the 200 seeds written as files, none that drew is refused and 6 that were refused draw.
     - `pnpm bench routes` found 1 of 29 cases worse: through-group goes round its group, with crossings 1 → 0 · bends 9 → 8 · length 764 → 1072.
@@ -960,19 +960,19 @@ Once the work of CP3: A good picture with nothing tuned is done, its code is mad
   - A start had cost about 195 ms for `--help` and 245 ms for `check`, against 35 ms for an empty Node process.
   - A path stays as typed in every answer, and the folder is applied only where the disk is touched.
   - `test/cli/shell.test.ts` starts the real program for exit 0 · 1 · 2, and two tests replay the lines of `diff` through a shell.
-  - `pnpm bench diff 45a1bae4 --seeds 200` changed 0 of 20 fixtures and 0 of 200 fuzz seeds, and 26 commands printed and wrote the same bytes on the old and the new command line.
+  - `pnpm bench diff f3c70378 --seeds 200` changed 0 of 20 fixtures and 0 of 200 fuzz seeds, and 26 commands printed and wrote the same bytes on the old and the new command line.
   - Related: decision 154 "A command runs on one context, and a typed path meets its folder only at the disk".
 - ✅ No node is attached to another node: a node's place is its layer, its order, its column, its alignment, its group and its lane, and `node --attach` · `--side` with the codes `attach-blocked` · `attach-anchor` · `attach-chain` · `attach-edge` went (2026-12-03).
   - The owner held on 2026-12-03 that a node attached to a node as its part is the wrong abstraction, since a part is a mark, a label, a badge or a note.
   - The open issue of a part left out where a wall runs across went with it.
-  - `pnpm bench diff c75eba36 --seeds 200` changed 0 of 20 fixtures and 131 of 200 fuzz seeds: bends 13535 → 13376 · crossings 14071 → 14212 · `wall-crossed` 22 → 19 · `needless-bend` 33 → 37 · `overflow` 2 → 2.
+  - `pnpm bench diff c98d761b --seeds 200` changed 0 of 20 fixtures and 131 of 200 fuzz seeds: bends 13535 → 13376 · crossings 14071 → 14212 · `wall-crossed` 22 → 19 · `needless-bend` 33 → 37 · `overflow` 2 → 2.
   - The seeds changed only because the fuzz generator draws no attachment and so shifts its later draws: the old and the new engine draw the new generator's 200 seeds as the same SVG bytes.
   - The refused seeds of the diff sweep went from 3 · 16 · 33 · 42 · 56 · 59 to 3 · 16 · 21 · 33 · 42 · 59, since seed 21 now draws another diagram.
   - `pnpm bench routes` found 0 of 29 cases better and 0 worse.
   - Related: decision 153 "Where a thing sits is said by seven relations, each held exactly".
 - ✅ The column grid lies with the layout: the column grid moved from `src/objects/cells/` to `src/layout/grid/`, and the pipeline runs its checks of alignments and groups after the operations (2026-11-29).
   - `src/operations/` reads nothing of `src/layout/`, and `test/code/layers.test.ts` holds `grid` between `place` and `base` inside the layout.
-  - `pnpm bench diff af5aea87 --seeds 200` changed 0 of 20 fixtures and 0 of 200 fuzz seeds.
+  - `pnpm bench diff 0aa57dd2 --seeds 200` changed 0 of 20 fixtures and 0 of 200 fuzz seeds.
   - `pnpm bench routes` found 0 of 29 cases better and 0 worse.
   - Related: decision 152 "An agent states relations, and the engine turns them into cells of its grid".
 - ✅ Attachments: a part of a node is attached to one of its 8 sides, in place of steps from another node (2026-11-29).
@@ -980,14 +980,14 @@ Once the work of CP3: A good picture with nothing tuned is done, its code is mad
   - Built first as a node of its own, its uses turned out to be peers of their nodes, and the owner narrowed it on 2026-11-29 to a part: no edge ends at it, no node is attached to it, and its group is its node's, which the engine writes.
   - Steps from another node and their codes went, and the routing cases dropdown and waterfall place their nodes by layers and columns with the same pixels as before.
   - The fuzz generator attaches new parts with no edge to nodes of a layer in about one seed of four, where it placed nodes by steps.
-  - `pnpm bench diff a7c86078 --seeds 200` changed 0 of 20 fixtures and the 51 of 200 seeds that now hold a part: bends 13499 → 13535 · crossings 14019 → 14071 · `wall-crossed` 56 → 22 · `needless-bend` 37 → 33 · `overflow` 2 → 2.
+  - `pnpm bench diff 7688ebf4 --seeds 200` changed 0 of 20 fixtures and the 51 of 200 seeds that now hold a part: bends 13499 → 13535 · crossings 14019 → 14071 · `wall-crossed` 56 → 22 · `needless-bend` 37 → 33 · `overflow` 2 → 2.
   - `pnpm bench routes` found 0 of 29 cases better and 0 worse.
   - Related: decision 153 "Where a thing sits is said by seven relations, each held exactly".
   - Taken out on 2026-12-03, as the task No node is attached to another node records.
 - ✅ Where nodes land is found once for each write: `land` in `src/layout/stages/land.ts` orders layers by lanes and columns, inserts cell texts and container stand-ins, and builds the column grid once per write and per `check`, with no optional parameter or fallback (`StageInput.landed`, `layoutLanded`) (2026-11-29).
   - Removed `src/layout/grid/checks.ts` and the duplicate `placeAttached` and `buildGrid` calls across `src/pipeline/apply.ts`, `src/operations/schema.ts`, `src/layout/`, `src/check/index.ts`, and `src/check/drawing.ts`.
   - Added `members` to `SceneLane`, matching `SceneGroup`, so `checkLaneStray` reads only `Scene`.
-  - `pnpm bench diff d95516b1 --seeds 200`: 3 of 20 fixtures (`lanes-columns`, `lanes-layers`, `order-lanes`) and 99 of 200 fuzz seeds changed in scene hash solely from adding `SceneLane.members`, with 0 changes in bends (`525`/`13535`), crossings (`286`/`14071`), canvas size (`20016×14560`/`476616×264056`), or defects (`none` / `agent:overflow:2,agent:wall-crossed:22,engine:needless-bend:33`), `fitted` unchanged (`5544` labels), and byte-identical PNGs on all 3 fixtures.
+  - `pnpm bench diff 96e6ab95 --seeds 200`: 3 of 20 fixtures (`lanes-columns`, `lanes-layers`, `order-lanes`) and 99 of 200 fuzz seeds changed in scene hash solely from adding `SceneLane.members`, with 0 changes in bends (`525`/`13535`), crossings (`286`/`14071`), canvas size (`20016×14560`/`476616×264056`), or defects (`none` / `agent:overflow:2,agent:wall-crossed:22,engine:needless-bend:33`), `fitted` unchanged (`5544` labels), and byte-identical PNGs on all 3 fixtures.
   - `pnpm bench routes`: 29 cases, 0 better, 0 worse, 16 crossings, 125 bends, 18812 length, 0 defects.
   - `pnpm bench speed`: in-process operation median 25.9 ms, worst 107.0 ms; wall time node rename median 294 ms, check median 253 ms, render median 466 ms.
   - Related: decision 152 "An agent states relations, and the engine turns them into cells of its grid".

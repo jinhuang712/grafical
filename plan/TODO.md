@@ -13,7 +13,7 @@
     - Five more carry a reason that was inferred and not confirmed: `LINK_INSET` · `BESIDE_EXTRA` · `BESIDE_SLACK` of `labels/badge-place.ts` · `SPACE_MAX` · `BORDER_WIDTH_MAX`.
   - Whether the modules the clean-up split out get tests of their own, since the tests of the layout and the fuzz test reach them and none calls the column grid or the gutter directly.
   - Whether the tenth of speed the clean-up cost is won back now or in CP7.1: Speed.
-    - `pnpm bench speed` measured a median of 23.0 ms an operation against 20.4 ms at `9b1abd2`, one run each on 2026-11-20.
+    - `pnpm bench speed` measured a median of 23.0 ms an operation against 20.4 ms at `13d4ad4`, one run each on 2026-11-20.
     - 180 layouts of fuzz seeds 1 to 60 took 2419 to 2438 ms of CPU time against 2127 to 2283 ms, four runs each.
     - Where the time goes was not profiled.
   - How the stages of the layout share their state: the column grid took a class of its own, and the other splits pass objects of their own shapes, while I22: One context for the layout's stages asks for one context.

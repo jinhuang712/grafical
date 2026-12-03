@@ -487,10 +487,10 @@ Issues
 
 - type: refactor
 - why: The owner judged on 2026-11-19 that the code's quality stops the work, and asked that every smell `broom` finds be cleared, as decision 145 "Every smell `broom` finds is cleared before the work goes on" records.
-  - `broom diagnose` found 906 smells in 322 files at `9b1abd2` on 2026-11-19, and 195 of them past a hard limit.
-  - On 2026-11-20 at `cabf8e0` `broom compare 9b1abd2` counts 5 and none past a hard limit, after `src` moved to its layers.
-  - No picture changed: `pnpm bench diff 9b1abd2 --seeds 200` laid out 20 fixtures and 200 fuzz seeds with 0 changed, and `pnpm bench routes` found 0 cases better and 0 worse.
-  - On 2026-11-20 at `1e0028e` the model reads no part above it and the list of `test/code/layers.txt` is empty, as decision 147 "A diagram is judged by its own file, and the themes are handed in" records.
+  - `broom diagnose` found 906 smells in 322 files at `13d4ad4` on 2026-11-19, and 195 of them past a hard limit.
+  - On 2026-11-20 at `709f31c` `broom compare 13d4ad4` counts 5 and none past a hard limit, after `src` moved to its layers.
+  - No picture changed: `pnpm bench diff 13d4ad4 --seeds 200` laid out 20 fixtures and 200 fuzz seeds with 0 changed, and `pnpm bench routes` found 0 cases better and 0 worse.
+  - On 2026-11-20 at `2351f8c` the model reads no part above it and the list of `test/code/layers.txt` is empty, as decision 147 "A diagram is judged by its own file, and the themes are handed in" records.
   - One smell is left: `CODES` in `src/cli/codes.ts` is used only by a test.
   - The clean-up made one operation about a tenth slower, as T1: Speed records.
 - found: `broom diagnose`, 2026-11-19
@@ -566,20 +566,20 @@ Issues
 - type: refactor
 - why: A shape is reached only through a type of node, so a new shape or a new built-in type is written in many places.
   - Decision 149 "The code is cut by five concepts: element, shape, class, theme and layout" sets the cut on 2026-11-26: a shape states its own facts and names no type, and a built-in type is a `<type>` block of a built-in stylesheet that names its shape.
-  - Done on 2026-11-26 at `6823faf0`: the shapes are a part of their own in `src/shapes/` that names no type of node, with their sizes beside them.
+  - Done on 2026-11-26 at `a7abd932`: the shapes are a part of their own in `src/shapes/` that names no type of node, with their sizes beside them.
     - Each shape says whether it has one size and a slot left of its text, so `FIXED_SIZE` and `NO_LEFT_SLOT` are gone.
-    - `pnpm bench diff 7829fc9d --seeds 200` laid out 20 fixtures and 200 fuzz seeds with 0 changed, and the SVG of every fixture kept its bytes.
-  - Done on 2026-11-26 at `48040f4a`: a built-in type of node is a `<type>` block of the built-in default stylesheet that names its shape, and the theme holds each type's shape with its paint.
+    - `pnpm bench diff 0100bb94 --seeds 200` laid out 20 fixtures and 200 fuzz seeds with 0 changed, and the SVG of every fixture kept its bytes.
+  - Done on 2026-11-26 at `fadfc255`: a built-in type of node is a `<type>` block of the built-in default stylesheet that names its shape, and the theme holds each type's shape with its paint.
     - `NODE_KINDS` · `KIND_SHAPE` · `SHAPE_KINDS` are gone, and the layout, the checks and the operations ask the theme which types of node there are and which shape each draws.
     - A drawn node carries its shape and its paint, so the renderer and the checker look nothing up by a type's name.
     - A stylesheet of the agent's adds no type and gives none another shape, and it sets a radius only on a type that draws the round shape.
     - The old and the new command line print the same bytes on the 20 fixtures, and 200 fuzz seeds keep their SVG.
-  - Done on 2026-11-26 at `4f7fc680`: a type of the diagram's own that names a shape keeps the paint and the dash of the built-in type it starts from.
+  - Done on 2026-11-26 at `c49afd11`: a type of the diagram's own that names a shape keeps the paint and the dash of the built-in type it starts from.
     - It had been drawn as the built-in type of that shape: one with the base `queue` and the shape `cylinder` in the paint of `store`, and one with the base `external` without its dash.
-    - Only such pictures changed: `pnpm bench diff 48040f4a --seeds 200` laid out 20 fixtures and 200 fuzz seeds with 0 changed.
+    - Only such pictures changed: `pnpm bench diff fadfc255 --seeds 200` laid out 20 fixtures and 200 fuzz seeds with 0 changed.
     - Evidence: `plan/evidence/own-type-shape.png`, five such types before and after.
     - Next: the owner looks at the picture.
-  - Done on 2026-11-26 at `302e5d2a`: the built-in types of edge and of group are data of the stylesheet too.
+  - Done on 2026-11-26 at `71946aeb`: the built-in types of edge and of group are data of the stylesheet too.
     - Every built-in type says what it is a type of with `base`, as a type of the diagram's own does: `base: @node` · `base: @edge` · `base: @group`.
     - A type of edge that draws no arrowhead says `head: off`, and `boundary` is a type of group with a dash.
     - `EDGE_KINDS` · `GROUP_KINDS` · the line style of each type of edge by name · the comparisons with `link` and `boundary` are gone.
@@ -587,10 +587,10 @@ Issues
   - A type is read as one chain, as the owner chose on 2026-11-26: a type of the diagram's own, the built-in type it starts from and the type the engine itself knows at the end, such as `db` · `store` · `node`.
     - A built-in type such as `store` stays ready-made, and it is the result of what it inherits and what it changes, which no code knows by name.
     - The chain had been read in two halves: the built-in half when a stylesheet is read and the diagram's own half at layout, with a function of its own for a shape · a paint · a dash · a head · a look.
-    - Done on 2026-11-26 at `4685c751`: a node, an edge and a group hold one `type`, as their block does, and `builtInType` in `src/objects/classes/type.ts` reads a type's chain to the built-in type at its end.
+    - Done on 2026-11-26 at `035a951a`: a node, an edge and a group hold one `type`, as their block does, and `builtInType` in `src/objects/classes/type.ts` reads a type's chain to the built-in type at its end.
       - `show --json` prints `type`, and a refusal's fact that names an object's type is `type` where it was `kind`.
       - A file whose type ends in a built-in type of another sort is refused with the type as written, such as `db`, where it named the built-in type `initial`.
-    - Done on 2026-11-27 at `4729d485`: one function reads a type's shape, radius, dash and head from the nearest type of its chain that states it, and a type of the diagram's own states every attribute a built-in type of its sort states, as decision 151 "The file and the model in the code are one thing in two forms" records.
+    - Done on 2026-11-27 at `1f030869`: one function reads a type's shape, radius, dash and head from the nearest type of its chain that states it, and a type of the diagram's own states every attribute a built-in type of its sort states, as decision 151 "The file and the model in the code are one thing in two forms" records.
       - `type --set` takes `--radius` · `--dash` · `--head`, and `round` is no shape: `state` is a box with a radius in every built-in stylesheet.
       - A stylesheet of the agent's may set a radius on any type of node.
       - A `<type>` block of a file that holds an attribute its sort's types do not take is refused, where it had been read.
