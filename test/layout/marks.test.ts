@@ -1,4 +1,4 @@
-// Marks on nodes (specs/decisions, "Marks of any kind"): corner marks take no room, the left mark takes a
+// Marks on nodes (DECISIONS.md, "Marks of any kind"): corner marks take no room, the left mark takes a
 // column of its node, and a mark that meets text is a defect.
 
 import { describe, expect, it } from "vitest";

@@ -1,6 +1,6 @@
 // What every saved fixture's picture measures, held as one record a fixture in test/fixtures/counts.txt.
 // A pinned hash says only that a picture changed. This says what changed: crossings, bends, length, size, the
-// composition counts, warnings and defects. The test judges nothing (specs/decisions, "A warning states a measured
+// composition counts, warnings and defects. The test judges nothing (DECISIONS.md, "A warning states a measured
 // condition and judges nothing"): a number that moves fails it either way, and the commit that means the change
 // saves the new records with
 //   UPDATE_COUNTS=1 pnpm test test/layout/counts.test.ts

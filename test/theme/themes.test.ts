@@ -39,7 +39,7 @@ const SHEET = `<stylesheet> {
 }
 `;
 
-describe('stylesheets (specs/decisions, "A stylesheet is a .grafical file, and the built-in ones form a library")', () => {
+describe('stylesheets (DECISIONS.md, "A stylesheet is a .grafical file, and the built-in ones form a library")', () => {
   it("start from a base theme and override any value", () => {
     const t = parseStylesheet(SHEET, "brand.grafical") as Theme;
     expect(Array.isArray(t)).toBe(false);
@@ -50,7 +50,7 @@ describe('stylesheets (specs/decisions, "A stylesheet is a .grafical file, and t
     expect(t.type.title.weight).toBe(600);
   });
 
-  it('dash a boundary in every built-in theme, and let a stylesheet change its dash (specs/decisions, "A type sets a shape and a dash, and one object cannot change them")', () => {
+  it('dash a boundary in every built-in theme, and let a stylesheet change its dash (DECISIONS.md, "A type sets a shape and a dash, and one object cannot change them")', () => {
     for (const name of ["default", "dark", "print"]) {
       expect(THEMES[name]?.paint.group.kinds.boundary?.dash, name).toBe(
         PAINT.group.kinds.boundary?.dash,
@@ -109,7 +109,7 @@ describe('stylesheets (specs/decisions, "A stylesheet is a .grafical file, and t
     expect(at("type widget")).toBeDefined();
   });
 
-  it('declare each type of node by its shape in the built-in ones only (specs/decisions, "The code is cut by five concepts: element, shape, class, theme and layout")', () => {
+  it('declare each type of node by its shape in the built-in ones only (DECISIONS.md, "The code is cut by five concepts: element, shape, class, theme and layout")', () => {
     for (const name of Object.keys(THEMES)) {
       const kinds = (THEMES[name] as Theme).paint.node.kinds;
       expect(Object.keys(kinds), name).toEqual(Object.keys(PAINT.node.kinds));
@@ -131,7 +131,7 @@ describe('stylesheets (specs/decisions, "A stylesheet is a .grafical file, and t
     ]);
   });
 
-  it('declare each type of edge and of group by its base in the built-in ones only (specs/decisions, "The code is cut by five concepts: element, shape, class, theme and layout")', () => {
+  it('declare each type of edge and of group by its base in the built-in ones only (DECISIONS.md, "The code is cut by five concepts: element, shape, class, theme and layout")', () => {
     for (const name of Object.keys(THEMES)) {
       const P = (THEMES[name] as Theme).paint;
       expect(edgeTypes(P), name).toEqual(edgeTypes(PAINT));
@@ -176,7 +176,7 @@ describe('stylesheets (specs/decisions, "A stylesheet is a .grafical file, and t
     });
   });
 
-  it('tell nested frames apart by alternating fills or by shades, and nothing else (specs/decisions, "Every layered diagram type")', () => {
+  it('tell nested frames apart by alternating fills or by shades, and nothing else (DECISIONS.md, "Every layered diagram type")', () => {
     const sheet = (nesting: string) =>
       parseStylesheet(
         `<stylesheet> {\n  format: 1\n}\n\n<type> group {\n  nesting: ${nesting}\n}\n`,

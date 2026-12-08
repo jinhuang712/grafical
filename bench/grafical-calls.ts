@@ -84,7 +84,7 @@ function kindOf(part: string): "help" | "guide" | "write" | "read" {
   return writes ? "write" : "read";
 }
 
-/** What a step read before its first write (specs/decisions, "Help for the tool, guides for best practice"). */
+/** What a step read before its first write (DECISIONS.md, "Help for the tool, guides for best practice"). */
 function beforeWrite(events: TranscriptEvent[]): BeforeWrite {
   const results = toolResults(events);
   const seen: BeforeWrite = { help: 0, guides: 0, unknownCommands: 0 };
@@ -133,7 +133,7 @@ function classifyJson(text: string): Outcome | undefined {
 /**
  * How one grafical call ended. The harness's refusal comes first: its text starts with
  * "Permission to use". Then grafical's own answer, as JSON or as plain text: the blocks `ERROR <code>` and
- * `DEFECT <code>` (specs/decisions, "An answer says what happened, and a write reports only what it changed"). A warning
+ * `DEFECT <code>` (DECISIONS.md, "An answer says what happened, and a write reports only what it changed"). A warning
  * is a success. A refusal with neither is an operation error. The help quotes these lines with placeholders, so a line
  * counts only with a real code.
  */

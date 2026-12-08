@@ -21,7 +21,7 @@ import { keepLabels, keepPlaces, withText } from "../fixtures/build.ts";
 import { draws, type Text } from "./random.ts";
 
 /**
- * Up to two walls across (specs/decisions, "Walls as space"), drawn last: one to three nodes of a layer against one
+ * Up to two walls across (DECISIONS.md, "Walls as space"), drawn last: one to three nodes of a layer against one
  * to three of the layers below it, letting through every edge of either side, some of
  * them labelled. A wall the model refuses is dropped, as an agent would drop it, and
  * an edge the drawing finds through a wall is let through, as an agent would allow it.
@@ -56,7 +56,7 @@ export function addWalls(d: Diagram, r: () => number, text: Text, m: Measurer): 
 }
 
 /**
- * Up to one wall up and down (specs/decisions, "Walls as space"), drawn after the walls across: in one or two
+ * Up to one wall up and down (DECISIONS.md, "Walls as space"), drawn after the walls across: in one or two
  * neighbouring layers of two nodes or more, the node left of a cut against the one
  * right of it, letting through every edge of either side. A wall the model or the
  * grid refuses is dropped, and an edge the drawing finds through it is let through.
@@ -124,7 +124,7 @@ function wrapped(
 }
 
 /**
- * Groups inside groups (specs/decisions, "Every layered diagram type"): a group may be wrapped in a new outer group, which may
+ * Groups inside groups (DECISIONS.md, "Every layered diagram type"): a group may be wrapped in a new outer group, which may
  * take a free node beside the group in one of its layers, and that outer group again
  * in a third. Done last, so that every seed's diagram is the same as before up to
  * here. A wrap the model refuses is dropped, as an agent would drop it.
@@ -154,7 +154,7 @@ export function addNesting(d: Diagram, r: () => number, text: Text): void {
 }
 
 /**
- * Up to three edges that end at a group or a layer (specs/decisions, "Edges that end at containers"), each kept only if the
+ * Up to three edges that end at a group or a layer (DECISIONS.md, "Edges that end at containers"), each kept only if the
  * model's end rules allow it, as an agent keeps only what grafical accepts.
  */
 export function addContainerEdges(d: Diagram, r: () => number, text: Text): void {
@@ -260,7 +260,7 @@ function addLaneEdges(d: Diagram, lanes: LaneSpec[], r: () => number, text: Text
 }
 
 /**
- * Lanes (specs/decisions, "Lanes run one way") in half the seeds: as layers, runs of one to three neighbouring layers
+ * Lanes (DECISIONS.md, "Lanes run one way") in half the seeds: as layers, runs of one to three neighbouring layers
  * with some layers left out; as columns, two to four lanes over the nodes with
  * some nodes left out, each group in its first member's lane. Alignments that
  * column lanes make impossible are dropped, as an agent would drop them. Then up
@@ -295,7 +295,7 @@ export function addLanes(d: Diagram, r: () => number, text: Text): void {
 }
 
 /**
- * Up to three groups (specs/decisions, "Layers unseen, groups as systems"), each a block of neighbouring nodes in one to three
+ * Up to three groups (DECISIONS.md, "Layers unseen, groups as systems"), each a block of neighbouring nodes in one to three
  * neighbouring layers. The model has no group operations on this branch yet, so
  * they are set on the diagram directly. A group that cannot be one frame with the
  * ones before it is dropped, as an agent would drop an operation that failed.

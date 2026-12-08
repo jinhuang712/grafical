@@ -1,4 +1,4 @@
-// Styles set spacing as CSS does (specs/decisions, "Styles set spacing as CSS does, and a later style wins"): the
+// Styles set spacing as CSS does (DECISIONS.md, "Styles set spacing as CSS does, and a later style wins"): the
 // stylesheet gives the row gap, the column gap and the diagram's margin, and a style any region or node marks adds a
 // margin of its own. Where two styles say one thing, the one defined later wins.
 

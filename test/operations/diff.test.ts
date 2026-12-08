@@ -14,7 +14,7 @@ function edited(d: Diagram, ops: Op[]): Diagram {
   return r.diagram;
 }
 
-describe('diff as operations (specs/decisions, "Git as the history")', () => {
+describe('diff as operations (DECISIONS.md, "Git as the history")', () => {
   it("reports nothing for the same diagram", () => {
     expect(diffDiagrams(catalogSyncGrouped, structuredClone(catalogSyncGrouped))).toEqual([]);
   });
@@ -53,7 +53,7 @@ describe('diff as operations (specs/decisions, "Git as the history")', () => {
     }
   });
 
-  it('reports a step cleared, and an added edge with its step (specs/decisions, "Step badges ride the edge")', () => {
+  it('reports a step cleared, and an added edge with its step (DECISIONS.md, "Step badges ride the edge")', () => {
     const numbered = edited(catalogSyncGrouped, [
       { op: "edge.set", ids: ["relay-line_topics"], number: "2" },
     ]);
@@ -91,7 +91,7 @@ describe('diff as operations (specs/decisions, "Git as the history")', () => {
     ]);
   });
 
-  it('replays groups that move between groups, and removed groups that held others (specs/decisions, "Every layered diagram type")', () => {
+  it('replays groups that move between groups, and removed groups that held others (DECISIONS.md, "Every layered diagram type")', () => {
     const moved = edited(nested, [
       { op: "group.set", ids: ["public"], in: "region" },
       { op: "node.set", ids: ["api"], group: "vpc" },
@@ -141,7 +141,7 @@ describe('diff as operations (specs/decisions, "Git as the history")', () => {
     replays(unnamed, placed);
   });
 
-  it('gives a group its type, built-in or its own (specs/decisions, "A type sets a shape and a dash, and one object cannot change them")', () => {
+  it('gives a group its type, built-in or its own (DECISIONS.md, "A type sets a shape and a dash, and one object cannot change them")', () => {
     const [first, second] = (nested.groups ?? []).map((g) => g.id);
     if (first === undefined || second === undefined) throw new Error("nested has two groups");
     const typed = edited(nested, [

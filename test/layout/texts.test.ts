@@ -1,4 +1,4 @@
-// Texts in the picture (specs/decisions, "A text is the picture's own words, and a note is words about one object"):
+// Texts in the picture (DECISIONS.md, "A text is the picture's own words, and a note is words about one object"):
 // words alone in a cell, at a side or at the foot, clear of every node and edge, the picture growing to hold them.
 
 import { beforeAll, describe, expect, it } from "vitest";

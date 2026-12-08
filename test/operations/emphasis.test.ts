@@ -1,4 +1,4 @@
-// Emphasis is a built-in style that any node may mark (specs/decisions, "Built-in hues are color values, and
+// Emphasis is a built-in style that any node may mark (DECISIONS.md, "Built-in hues are color values, and
 // each stylesheet draws them its own way"): every built-in stylesheet holds it, any number of nodes mark it, and a node holds no flag of its own.
 
 import { describe, expect, it } from "vitest";

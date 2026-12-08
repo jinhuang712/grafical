@@ -1,4 +1,4 @@
-// Marks through the command line (DESIGNS.md, "The same file gives the same picture on any machine", specs/decisions, "Marks of any kind"): an emoji, text, an SVG and a
+// Marks through the command line (DESIGNS.md, "The same file gives the same picture on any machine", DECISIONS.md, "Marks of any kind"): an emoji, text, an SVG and a
 // PNG file; a changed or unsafe file is refused; the same file gives the same SVG.
 
 import { readFileSync, writeFileSync } from "node:fs";

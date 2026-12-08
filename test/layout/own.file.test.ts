@@ -1,4 +1,4 @@
-// A style's attributes set on the object itself, read from and written to a file (specs/decisions, "Every attribute of a style may be set on the object itself").
+// A style's attributes set on the object itself, read from and written to a file (DECISIONS.md, "Every attribute of a style may be set on the object itself").
 
 import { describe, expect, it } from "vitest";
 import { writeGrafical } from "../../src/objects/io.ts";

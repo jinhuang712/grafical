@@ -1,4 +1,4 @@
-// Texts (specs/decisions, "A text is the picture's own words, and a note is words about one object"): words of the
+// Texts (DECISIONS.md, "A text is the picture's own words, and a note is words about one object"): words of the
 // picture's own, with an ID of their own, in a cell, at a side or at the foot.
 
 import { describe, expect, it } from "vitest";

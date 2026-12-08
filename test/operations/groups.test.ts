@@ -63,13 +63,13 @@ describe("file format", () => {
     expect(r[0]?.code).toBe("unknown-group");
   });
 
-  it('round-trips a group inside a group, with in after the label (specs/decisions, "Every layered diagram type")', () => {
+  it('round-trips a group inside a group, with in after the label (DECISIONS.md, "Every layered diagram type")', () => {
     const text = writeDiagram(nested);
     expect(text).toContain("<group> vpc {\n  in: @region\n}");
     expect(readDiagram(text)).toEqual(nested);
   });
 
-  it('rejects a group in a missing group, in itself, or four deep (specs/decisions, "Every layered diagram type")', () => {
+  it('rejects a group in a missing group, in itself, or four deep (DECISIONS.md, "Every layered diagram type")', () => {
     // The groups given, with the labels the texts give them over the labels they had.
     const withGroups = (groups: NonNullable<Diagram["groups"]>, texts: Record<string, string>) =>
       readDiagram(
@@ -188,7 +188,7 @@ describe("group operations", () => {
     expect(made.groups?.map((g) => g.id)).toEqual(["g", "zz"]);
   });
 
-  it("a group's frame spans a layer it has no member in, and that layer's nodes sit beside it (specs/decisions, \"Layers unseen, groups as systems\")", async () => {
+  it("a group's frame spans a layer it has no member in, and that layer's nodes sit beside it (DECISIONS.md, \"Layers unseen, groups as systems\")", async () => {
     const d = ok(base, [
       { op: "group.set", ids: ["g"], label: "G" },
       { op: "node.set", ids: ["a", "c"], group: "g" },
@@ -210,7 +210,7 @@ describe("group operations", () => {
     ).toBeUndefined();
   });
 
-  it('group-split: a non-member between members in one layer is refused by the layout (specs/decisions, "Layers unseen, groups as systems")', () => {
+  it('group-split: a non-member between members in one layer is refused by the layout (DECISIONS.md, "Layers unseen, groups as systems")', () => {
     const withLayer = ok(empty, [
       { op: "layer.set", ids: ["r"], label: "R" },
       { op: "node.set", ids: ["x"], layer: "r", label: "X", last: true },
@@ -290,7 +290,7 @@ describe("group operations", () => {
   });
 });
 
-describe('groups inside groups (specs/decisions, "Every layered diagram type")', () => {
+describe('groups inside groups (DECISIONS.md, "Every layered diagram type")', () => {
   const parentOf = (d: Diagram, id: string) => d.groups?.find((g) => g.id === id)?.in;
   const groupOfNode = (d: Diagram, id: string) =>
     d.layers.flatMap((l) => nodesIn(d, l)).find((n) => n.id === id)?.group;

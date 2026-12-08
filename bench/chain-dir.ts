@@ -8,7 +8,7 @@ import { type Arm, MMDC_HOME, REPO, type Task } from "./arms.ts";
 /** The permission bits of a wrapper script: the owner may run and write it, others may run it. */
 const EXECUTABLE = 0o755;
 
-/** Whether the grafical arm's tool prints its hint lines (specs/decisions, "Records over prose"). */
+/** Whether the grafical arm's tool prints its hint lines (DECISIONS.md, "Records over prose"). */
 export type Hints = "shown" | "hidden";
 
 /** Writes an executable script `bin/<name>` in the chain's directory. */
@@ -52,7 +52,7 @@ function mermaidWrapper(dir: string): void {
 
 /**
  * A new, empty directory with the task's brief and the arm's tool, and nothing else.
- * With `hints` hidden, the grafical arm's tool prints no hint lines (specs/decisions, "Records over prose"), for comparing.
+ * With `hints` hidden, the grafical arm's tool prints no hint lines (DECISIONS.md, "Records over prose"), for comparing.
  */
 export function prepareChainDir(dir: string, arm: Arm, task?: Task, hints: Hints = "shown"): void {
   if (existsSync(dir)) throw new Error(`run directory exists, refusing to reuse it: ${dir}`);

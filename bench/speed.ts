@@ -92,7 +92,7 @@ function timeOperation(d: Diagram, ops: Op[], m: Measurer): number[] {
     const s = layout(r.diagram, m);
     check(r.diagram, s, m);
     // A write says what it changed and how the warnings moved, so the diagram before it is laid out too
-    // (specs/decisions, "An answer says what happened, and a write reports only what it changed").
+    // (DECISIONS.md, "An answer says what happened, and a write reports only what it changed").
     const after = warningsOf(drawing(r.diagram, s), r.diagram);
     warningMoves(warningsOf(drawing(d, layout(d, m)), d), after);
     changesOf(d, r.diagram, ops[0] as Op);

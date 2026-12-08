@@ -63,7 +63,7 @@ describe("grouped diagrams", () => {
       /^WRITTEN\n<changes>\n {2}CHANGED node=a fields=group\n {2}CHANGED node=b fields=group\n<\/changes>\n/,
     );
     expect((await run("node", "set", f, "c", "--group", "g")).code).toBe(0);
-    // Leaving the middle layer: the node still spans it (specs/decisions, "Layers unseen, groups as systems").
+    // Leaving the middle layer: the node still spans it (DECISIONS.md, "Layers unseen, groups as systems").
     expect((await run("node", "set", f, "b", "--group", "-")).code).toBe(0);
     expect((await run("node", "set", f, "b", "--group", "g")).code).toBe(0);
     expect((await run("node", "set", f, "a", "--group", "zz")).out).toContain("unknown-group");
@@ -103,7 +103,7 @@ describe("grouped diagrams", () => {
     expect(read(f)).not.toContain("lane");
   });
 
-  it('check reports the counts, in text and JSON, with no threshold (specs/decisions, "Records over prose")', async () => {
+  it('check reports the counts, in text and JSON, with no threshold (DECISIONS.md, "Records over prose")', async () => {
     const f = "big.grafical";
     const ops: Op[] = [
       { op: "diagram.set", title: "Big" },
@@ -137,7 +137,7 @@ describe("grouped diagrams", () => {
     expect(body.counts.nodes).toBe(17);
   });
 
-  it('group copy writes the copy, and prints its refusals as blocks (specs/decisions, "A group copy holds its inside")', async () => {
+  it('group copy writes the copy, and prints its refusals as blocks (DECISIONS.md, "A group copy holds its inside")', async () => {
     const f = "copy.grafical";
     await run("diagram", "set", f, "--title", "Copy");
     for (const words of [
@@ -204,8 +204,8 @@ describe("grouped diagrams", () => {
 
 const longVpc = withLabel(nested, "vpc", { text: "virtual private cloud network" });
 
-describe('groups inside groups on the command line (specs/decisions, "Every layered diagram type")', () => {
-  it("label set says where a group's label sits, and show prints it (specs/decisions, \"A region's label sits at a fraction of a side\")", async () => {
+describe('groups inside groups on the command line (DECISIONS.md, "Every layered diagram type")', () => {
+  it("label set says where a group's label sits, and show prints it (DECISIONS.md, \"A region's label sits at a fraction of a side\")", async () => {
     const f = "titled.grafical";
     writeFileSync(join(dir, f), writeDiagram(nested));
     expect((await run("label", "set", f, "vpc", "--at", "1")).code).toBe(0);

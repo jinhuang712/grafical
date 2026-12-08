@@ -7,7 +7,7 @@ import { PAINT } from "../../src/theme/themes.ts";
 /** The shape a type of node draws in the default theme. */
 const shapeOf = (kind: string) => drawnShape(PAINT, undefined, kind);
 
-describe('node shapes (specs/decisions, "Every layered diagram type")', () => {
+describe('node shapes (DECISIONS.md, "Every layered diagram type")', () => {
   const r = { x: 0, y: 0, w: 184, h: 80 };
 
   it("lays a decision out in a larger box than a plain node", () => {

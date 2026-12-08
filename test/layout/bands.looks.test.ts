@@ -1,4 +1,4 @@
-// Layers drawn for their look, and bands in lanes (specs/decisions, "Layers unseen, groups as systems").
+// Layers drawn for their look, and bands in lanes (DECISIONS.md, "Layers unseen, groups as systems").
 
 import { describe, expect, it } from "vitest";
 import { drawing } from "../../src/check/drawing.ts";
@@ -10,7 +10,7 @@ import { labelOf } from "../../src/objects/labels.ts";
 import { applyOps, readDiagram } from "../../src/pipeline/apply.ts";
 import { fromYaml, m, node } from "./bands.shared.ts";
 
-describe('a layer with a look (specs/decisions, "Layers unseen, groups as systems")', () => {
+describe('a layer with a look (DECISIONS.md, "Layers unseen, groups as systems")', () => {
   const layered = (core = "", bundle = "") =>
     fromYaml(`format: 1
 title: looks
@@ -96,7 +96,7 @@ edges:
   });
 });
 
-describe('a band in a lane of its name (specs/decisions, "Layers unseen, groups as systems")', () => {
+describe('a band in a lane of its name (DECISIONS.md, "Layers unseen, groups as systems")', () => {
   const inLane = (lane: string) =>
     fromYaml(`format: 1
 title: lane

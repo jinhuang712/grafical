@@ -96,7 +96,7 @@ describe("edge cases", () => {
     });
   }
 
-  it('draws a self-loop wide and deep enough to read as a loop (specs/decisions, "Edges meet any side")', () => {
+  it('draws a self-loop wide and deep enough to read as a loop (DECISIONS.md, "Edges meet any side")', () => {
     const loop = layout(edgeCases, m).edges.find((x) => x.from === x.to);
     const [a, b, c, d] = loop?.points ?? [];
     expect(loop?.points).toHaveLength(4);
@@ -127,7 +127,7 @@ describe("edge cases", () => {
   });
 });
 
-describe('stability (specs/decisions, "Layout computed again on every change")', () => {
+describe('stability (DECISIONS.md, "Layout computed again on every change")', () => {
   let ops = 0;
   let moved = 0;
   let routes = 0;
@@ -199,7 +199,7 @@ describe('stability (specs/decisions, "Layout computed again on every change")',
       expect(out).toEqual([]);
     });
 
-    // specs/decisions, "Layers unseen, groups as systems": the look draws that layer and moves no node across, nor anything above it.
+    // DECISIONS.md, "Layers unseen, groups as systems": the look draws that layer and moves no node across, nor anything above it.
     it(`${name}: give each layer a look, which draws only that layer`, () => {
       const before = layoutFramed(d, m);
       const across = (f: typeof before) =>

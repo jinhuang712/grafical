@@ -27,7 +27,7 @@ describe("write commands", () => {
       "--json",
     );
     expect(r.code).toBe(0);
-    // The new node has no edges yet: a warning the write brought, from the command (specs/decisions, "An answer says
+    // The new node has no edges yet: a warning the write brought, from the command (DECISIONS.md, "An answer says
     // what happened, and a write reports only what it changed").
     expect(r.out).toBe(
       `${JSON.stringify({
@@ -220,7 +220,7 @@ describe("write commands", () => {
         "",
       ].join("\n"),
     );
-    // Run twice, a command changes nothing (specs/decisions, "One command is one write, and running it twice changes nothing").
+    // Run twice, a command changes nothing (DECISIONS.md, "One command is one write, and running it twice changes nothing").
     expect((await run("edge", "set", "e.grafical", "p-q", "--from", "p", "--to", "q")).out).toBe(
       "UNCHANGED\n",
     );
@@ -263,7 +263,7 @@ describe("write commands", () => {
     );
   });
 
-  it('edge number numbers an edge, show prints it, and no --n clears it (specs/decisions, "Step badges ride the edge")', async () => {
+  it('edge number numbers an edge, show prints it, and no --n clears it (DECISIONS.md, "Step badges ride the edge")', async () => {
     await run("diagram", "set", "s.grafical", "--title", "S");
     await run("layer", "set", "s.grafical", "a", "--label", "A");
     await run("layer", "set", "s.grafical", "b", "--label", "B");

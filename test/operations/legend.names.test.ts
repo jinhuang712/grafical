@@ -1,4 +1,4 @@
-// The legend's entries by what they explain, the file's lists, and the entries a removal takes with it (specs/decisions, "The legend says only what the agent named").
+// The legend's entries by what they explain, the file's lists, and the entries a removal takes with it (DECISIONS.md, "The legend says only what the agent named").
 
 import { describe, expect, it } from "vitest";
 import { answerText, changesOf } from "../../src/cli/answer.ts";
@@ -11,7 +11,7 @@ import { fail, ok } from "../fixtures/apply.ts";
 import { catalogSyncGrouped as fx } from "../fixtures/diagrams.ts";
 import { addresses, reread } from "./legend.shared.ts";
 
-describe('an entry is named by what it explains (specs/decisions, "The legend says only what the agent named")', () => {
+describe('an entry is named by what it explains (DECISIONS.md, "The legend says only what the agent named")', () => {
   it("takes a type, built in or the diagram's own, and a style, the stylesheet's or the diagram's own", () => {
     const d = ok(fx, [
       { op: "type.set", ids: ["ledger"], base: "store", fill: "#ffeeaa" },

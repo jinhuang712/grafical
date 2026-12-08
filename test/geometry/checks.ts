@@ -1,4 +1,4 @@
-// Geometry checks on a scene, written as test helpers. The real checker (specs/decisions, "Defects owned by who can fix them") is
+// Geometry checks on a scene, written as test helpers. The real checker (DECISIONS.md, "Defects owned by who can fix them") is
 // another module's job; these only keep the layout honest.
 
 import type { Point, Rect } from "../../src/core/geometry.ts";
@@ -45,7 +45,7 @@ export function segmentHitsRect(s: Seg, r: Rect): boolean {
   return Math.min(hi, r.x + r.w) - Math.max(lo, r.x) > 1e-9;
 }
 
-/** Edges that share a source node and an edge style may run together as a bundle (specs/decisions, "Our own gap router"). */
+/** Edges that share a source node and an edge style may run together as a bundle (DECISIONS.md, "Our own gap router"). */
 export function sameBundle(a: SceneEdge, b: SceneEdge): boolean {
   return a.from === b.from && lineOf(PAINT, undefined, a.type) === lineOf(PAINT, undefined, b.type);
 }
@@ -137,7 +137,7 @@ function runsThroughLabel(o: SceneEdge, e: SceneEdge, box: Rect): boolean {
 
 /**
  * Labels: clear of nodes, other text, other edges, and their own line. Layers are not drawn
- * (specs/decisions, "Layers unseen, groups as systems"), so their labels do not count.
+ * (DECISIONS.md, "Layers unseen, groups as systems"), so their labels do not count.
  */
 function labelDefects(s: Scene, out: Defects): void {
   const texts = [
@@ -300,7 +300,7 @@ function sorted(a: number, b: number): [number, number] {
   return a < b ? [a, b] : [b, a];
 }
 
-/** Every defect the specs/decisions, "Defects owned by who can fix them" list names, flattened, for assertions. */
+/** Every defect the DECISIONS.md, "Defects owned by who can fix them" list names, flattened, for assertions. */
 export function mechanical(d: Defects): string[] {
   return [
     ...d.notOrthogonal.map((x) => `not orthogonal: ${x}`),
@@ -315,13 +315,13 @@ export function mechanical(d: Defects): string[] {
 }
 
 /**
- * Edges that cross text (specs/decisions, "Defects owned by who can fix them"): a run through the box of a node's
+ * Edges that cross text (DECISIONS.md, "Defects owned by who can fix them"): a run through the box of a node's
  * text, another edge's label, a group's label, the title, subtitle, footnote or a
  * legend label. Like the checker, a line may graze a text box by 2 px.
  */
 export function textCrossings(s: Scene): string[] {
   // A group's label and an edge's label no gutter could hold are the agent's: title-blocked and
-  // label-blocked (specs/decisions, "A text the engine seats moves no node and no edge").
+  // label-blocked (DECISIONS.md, "A text the engine seats moves no node and no edge").
   const texts: { id: string; box: Rect; owner?: string }[] = [
     { id: "title", box: s.title.bbox },
     ...s.nodes.flatMap((n) => n.texts.map((t, i) => ({ id: `node ${n.id}#${i}`, box: t.bbox }))),
@@ -347,7 +347,7 @@ export function textCrossings(s: Scene): string[] {
   return out;
 }
 
-/** Nodes inside a group's frame that are not its members (specs/decisions, "Layers unseen, groups as systems", "Defects owned by who can fix them"). */
+/** Nodes inside a group's frame that are not its members (DECISIONS.md, "Layers unseen, groups as systems", "Defects owned by who can fix them"). */
 export function groupIntruders(s: Scene): string[] {
   const out: string[] = [];
   for (const g of s.groups ?? []) {

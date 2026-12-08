@@ -1,4 +1,4 @@
-// An object follows another's look (specs/decisions, "`like` follows an object's look and nothing else").
+// An object follows another's look (DECISIONS.md, "`like` follows an object's look and nothing else").
 
 import { describe, expect, it } from "vitest";
 import { layout } from "../../src/layout/index.ts";

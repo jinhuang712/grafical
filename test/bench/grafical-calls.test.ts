@@ -112,7 +112,7 @@ describe("grafical calls: errors, defects, denials, successes", () => {
       classify({ text: "WRITTEN\n<changes>\n  MADE node=a\n</changes>", isError: false }),
     ).toBe("success");
     expect(classify({ text: "UNCHANGED", isError: false })).toBe("success");
-    // The blocks (specs/decisions, "An answer says what happened, and a write reports only what it changed").
+    // The blocks (DECISIONS.md, "An answer says what happened, and a write reports only what it changed").
     expect(
       classify({ text: "Exit code 1\nREFUSED\n<problems>\n  ERROR unknown-node\n", isError: true }),
     ).toBe("opError");

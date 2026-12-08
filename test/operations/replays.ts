@@ -1,5 +1,5 @@
 // The diff of two diagrams said as commands and run one after another, each a write of its own as an agent runs them
-// (specs/decisions, "One command is one write, and running it twice changes nothing").
+// (DECISIONS.md, "One command is one write, and running it twice changes nothing").
 
 import { expect } from "vitest";
 import type { Diagram } from "../../src/objects/index.ts";

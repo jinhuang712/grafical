@@ -64,7 +64,7 @@ interface Build extends ReturnType<typeof draws> {
 function startBuild(seed: number): Build {
   const r = rng(seed);
   const dr = draws(r);
-  // A diagram's spacing: the stylesheet's, or a built-in style that makes it tighter or roomier (specs/decisions,
+  // A diagram's spacing: the stylesheet's, or a built-in style that makes it tighter or roomier (DECISIONS.md,
   // "Styles set spacing as CSS does, and a later style wins").
   const spacing = dr.chance(0.6) ? "normal" : dr.pick(["compact", "normal", "airy"] as const);
   const d: Diagram = {

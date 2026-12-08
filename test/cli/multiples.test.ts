@@ -1,4 +1,4 @@
-// A node's width and height on the command line (specs/decisions, "A node's width and height take a multiple of its
+// A node's width and height on the command line (DECISIONS.md, "A node's width and height take a multiple of its
 // size"): `node --set` and `style --set` take them, a region and an edge do not, and a dot refuses them.
 
 import { readFileSync } from "node:fs";

@@ -1,4 +1,4 @@
-// The legend's words (specs/decisions, "The legend says only what the agent named"): naming types, styles, widths and
+// The legend's words (DECISIONS.md, "The legend says only what the agent named"): naming types, styles, widths and
 // marks, through the operation and the file.
 
 import { describe, expect, it } from "vitest";
@@ -9,7 +9,7 @@ import { fail, ok } from "../fixtures/apply.ts";
 import { catalogSyncGrouped as fx } from "../fixtures/diagrams.ts";
 import { addresses, entries, markEntries, marked, reread, weighted } from "./legend.shared.ts";
 
-describe('the legend names edge widths (specs/decisions, "The legend says only what the agent named")', () => {
+describe('the legend names edge widths (DECISIONS.md, "The legend says only what the agent named")', () => {
   it("widths it does not name have no entry", () => {
     expect(entries(weighted).filter((x) => x.id.startsWith("weight:"))).toEqual([]);
   });
@@ -89,7 +89,7 @@ describe('the legend names edge widths (specs/decisions, "The legend says only w
   });
 });
 
-describe('the legend names marks (specs/decisions, "The legend says only what the agent named")', () => {
+describe('the legend names marks (DECISIONS.md, "The legend says only what the agent named")', () => {
   it("a mark is in the legend only once it is named, and once for each name", () => {
     expect(markEntries(marked)).toEqual([]);
     const d = ok(marked, [

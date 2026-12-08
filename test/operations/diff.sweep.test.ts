@@ -1,5 +1,5 @@
 // The diff of a random diagram from nothing, replayed one command line at a time through the write path, layout and
-// checks included, as a shell runs `grafical diff` (specs/decisions, "One command is one write, and running it twice
+// checks included, as a shell runs `grafical diff` (DECISIONS.md, "One command is one write, and running it twice
 // changes nothing"). A diagram with a defect the agent owns is left out: no write can make it, in any order.
 
 import { describe, expect, it } from "vitest";

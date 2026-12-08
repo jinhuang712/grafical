@@ -81,7 +81,7 @@ describe("ordering", () => {
 });
 
 describe("owner", () => {
-  it('gives the agent what it can fix, and the engine the rest (specs/decisions, "Defects owned by who can fix them")', () => {
+  it('gives the agent what it can fix, and the engine the rest (DECISIONS.md, "Defects owned by who can fix them")', () => {
     const s = scene([node("b", 60, 40, "a very long label indeed"), node("a", 40, 40)]);
     expect(run(s).map((d) => [d.code, d.owner])).toEqual([
       ["overflow", "agent"],
@@ -175,7 +175,7 @@ describe("text-crossing", () => {
     ).toEqual([["a-b", "c-d"]]);
   });
 
-  // No edge moves for a label no gutter of its path could hold (specs/decisions, "A text the engine seats moves no node and no edge").
+  // No edge moves for a label no gutter of its path could hold (DECISIONS.md, "A text the engine seats moves no node and no edge").
   it("refuses a label no gutter held as label-blocked, the agent's, naming the edges across it", () => {
     const own = down();
     own.label = box("edge-label", 95, 140);

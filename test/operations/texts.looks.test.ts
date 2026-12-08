@@ -1,4 +1,4 @@
-// A text's id and looks, and a text in the file, in show and in the diff (specs/decisions, "A text is the picture's own words, and a note is words about one object").
+// A text's id and looks, and a text in the file, in show and in the diff (DECISIONS.md, "A text is the picture's own words, and a note is words about one object").
 
 import { describe, expect, it } from "vitest";
 import { showDiagram } from "../../src/cli/show.ts";

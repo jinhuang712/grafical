@@ -31,7 +31,7 @@ function run(ops: Op[], from: Diagram = base) {
   return r.diagram;
 }
 
-describe('mark --set (specs/decisions, "Marks of any kind")', () => {
+describe('mark --set (DECISIONS.md, "Marks of any kind")', () => {
   it("sets a text or emoji mark in a slot, and one slot holds one mark", () => {
     const d = run([
       { op: "mark.set", ids: ["x:top-left"], text: "⚠️" },

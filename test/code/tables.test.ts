@@ -1,4 +1,4 @@
-// The tables of attributes miss nothing (specs/decisions, "An attribute is declared once, and its order is its
+// The tables of attributes miss nothing (DECISIONS.md, "An attribute is declared once, and its order is its
 // block's"): every flag a noun's `--set` takes is the line of an entry with its help, and every entry of a sort that
 // has a line in `show` is shown by its table, in the head or in the tail of the line.
 

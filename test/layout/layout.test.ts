@@ -110,7 +110,7 @@ function crossLikeJunctions(edges: SceneEdge[]): string[] {
   return out;
 }
 
-describe('groups inside groups (specs/decisions, "Every layered diagram type")', () => {
+describe('groups inside groups (DECISIONS.md, "Every layered diagram type")', () => {
   let scene: Scene;
   beforeAll(async () => {
     scene = layout(nested, await createMeasurer());
@@ -264,7 +264,7 @@ describe("the target look", () => {
     ).toBe("persist");
   });
 
-  it('bundles a fan-out of three or more unlabelled edges into one port and trunk (specs/decisions, "Fan-outs of three bundle")', () => {
+  it('bundles a fan-out of three or more unlabelled edges into one port and trunk (DECISIONS.md, "Fan-outs of three bundle")', () => {
     const crossings = edgeTrouble(catalogSyncGrouped, m).crossings;
     for (const from of ["pipelines", "service"]) {
       const out = scene.edges.filter(
@@ -277,7 +277,7 @@ describe("the target look", () => {
     }
   });
 
-  it('gives each edge a port of its own when two leave a side with room (specs/decisions, "Edges meet any side")', () => {
+  it('gives each edge a port of its own when two leave a side with room (DECISIONS.md, "Edges meet any side")', () => {
     const two: Diagram = {
       format: 1,
       title: "Two",
@@ -322,7 +322,7 @@ describe("the target look", () => {
   it("has a subtitle, a footnote and a legend of the two edge types it names", () => {
     expect(scene.subtitle?.runs.length).toBeGreaterThan(0);
     expect(scene.note?.runs.length).toBeGreaterThan(0);
-    // It names nothing, so it draws no legend (specs/decisions, "The legend says only what the agent named").
+    // It names nothing, so it draws no legend (DECISIONS.md, "The legend says only what the agent named").
     expect(scene.legend).toEqual([]);
     const named = layout(
       {

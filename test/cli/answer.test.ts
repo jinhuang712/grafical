@@ -1,4 +1,4 @@
-// What a command answers (specs/decisions, "An answer says what happened, and a write reports only what it changed"):
+// What a command answers (DECISIONS.md, "An answer says what happened, and a write reports only what it changed"):
 // the word for what happened, the objects a write touched found by comparing the diagram before and after, how the
 // warnings moved, and the sections in their fixed order.
 

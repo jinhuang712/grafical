@@ -1,4 +1,4 @@
-// The legend (DESIGNS.md, "Looks are free, while shape and dash follow the type", specs/decisions, "The legend says
+// The legend (DESIGNS.md, "Looks are free, while shape and dash follow the type", DECISIONS.md, "The legend says
 // only what the agent named", "A legend is a grid beside the title unless the agent states otherwise"): what it draws
 // and how its grid sits.
 

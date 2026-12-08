@@ -1,4 +1,4 @@
-// Columns in the picture (specs/decisions, "Columns beside layers"): every node of a column left of every node of
+// Columns in the picture (DECISIONS.md, "Columns beside layers"): every node of a column left of every node of
 // the next, in every layer, with nothing drawn.
 
 import { describe, expect, it } from "vitest";
@@ -14,7 +14,7 @@ import { edgeLooks } from "../fixtures/diagrams.ts";
 
 const m = await createMeasurer();
 
-describe('columns in the picture (specs/decisions, "Columns beside layers")', () => {
+describe('columns in the picture (DECISIONS.md, "Columns beside layers")', () => {
   it("photo sharing: requests left, processing right, narrower and with a bend less", () => {
     const r = applyOps(edgeLooks, [
       { op: "column.set", ids: ["requests"] },
@@ -40,7 +40,7 @@ describe('columns in the picture (specs/decisions, "Columns beside layers")', ()
     expect(scene.walls).toBeUndefined();
   });
 
-  it('hold across layers that share no node (specs/decisions, "Columns beside layers")', () => {
+  it('hold across layers that share no node (DECISIONS.md, "Columns beside layers")', () => {
     const d: Diagram = {
       format: 1,
       title: "T",

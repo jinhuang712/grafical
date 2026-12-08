@@ -1,4 +1,4 @@
-// An edge steered by facts (specs/decisions, "An edge is steered by facts and never by coordinates").
+// An edge steered by facts (DECISIONS.md, "An edge is steered by facts and never by coordinates").
 
 import { describe, expect, it } from "vitest";
 import { check } from "../../src/check/index.ts";

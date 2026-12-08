@@ -23,7 +23,7 @@ const toLayer: Op[] = [
   { op: "edge.set", ids: ["pipelines-deps"], from: "pipelines", to: "deps", label: "calls" },
 ];
 
-describe('edge ends at a container (specs/decisions, "Edges that end at containers")', () => {
+describe('edge ends at a container (DECISIONS.md, "Edges that end at containers")', () => {
   it("accepts a group or a layer as an end", () => {
     const d = ok(catalogSyncGrouped, [...toGroup, ...toLayer]);
     expect(d.edges.map((e) => e.id)).toContain("callers-catalog-api");
@@ -88,7 +88,7 @@ describe('edge ends at a container (specs/decisions, "Edges that end at containe
   });
 });
 
-describe('a layer with no node as one bar (specs/decisions, "A layer with no node as one bar")', () => {
+describe('a layer with no node as one bar (DECISIONS.md, "A layer with no node as one bar")', () => {
   const base = readDiagram(`<diagram> {
   format: 1
   title: "bar"
@@ -222,7 +222,7 @@ describe('a layer with no node as one bar (specs/decisions, "A layer with no nod
     });
   });
 
-  // A bar may cross a group's frame (specs/decisions, "A layer with no node as one bar"); only what it would cover is refused, by
+  // A bar may cross a group's frame (DECISIONS.md, "A layer with no node as one bar"); only what it would cover is refused, by
   // the layout's check.
   it("accepts a bar between the first and last layers of a group", () => {
     const d = ok(base, [
@@ -293,7 +293,7 @@ describe('a layer with no node as one bar (specs/decisions, "A layer with no nod
     expect(diffDiagrams(a, b)).toEqual([{ op: "layer.set", ids: ["gateway"], look: "band" }]);
   });
 
-  // specs/decisions, "Layers unseen, groups as systems".
+  // DECISIONS.md, "Layers unseen, groups as systems".
   it("checks a layer with no node and a look as a bar, though no edge ends at it", () => {
     const passing = ok(base, [
       { op: "edge.set", ids: ["driver-payments"], from: "driver", to: "payments" },

@@ -1,4 +1,4 @@
-// The legend beside the title, and where it sits, how it runs and its frame (specs/decisions, "A legend is a grid beside the title unless the agent states otherwise").
+// The legend beside the title, and where it sits, how it runs and its frame (DECISIONS.md, "A legend is a grid beside the title unless the agent states otherwise").
 
 import { describe, expect, it } from "vitest";
 import type { OpError } from "../../src/core/errors.ts";

@@ -40,7 +40,7 @@ function page(c: Command): string {
   return out;
 }
 
-describe('help pages (specs/decisions, "Help for the tool, guides for best practice")', () => {
+describe('help pages (DECISIONS.md, "Help for the tool, guides for best practice")', () => {
   it("each page belongs to a command, shows its paragraph and sections, and fits a terminal", async () => {
     commandTree();
     for (const path of ["", ...Object.keys(PAGES)]) {
@@ -125,7 +125,7 @@ describe('help pages (specs/decisions, "Help for the tool, guides for best pract
     for (const code of [...ERROR_CODES, ...DEFECT_CODES]) expect(src, code).toContain(`"${code}"`);
   });
 
-  it('names every warning in check\'s Output (specs/decisions, "An answer says what happened, and a write reports only what it changed")', async () => {
+  it('names every warning in check\'s Output (DECISIONS.md, "An answer says what happened, and a write reports only what it changed")', async () => {
     const output = PAGES.check?.after?.split("Output:\n")[1]?.split("\n\n")[0] ?? "";
     for (const code of WARNING_CODES)
       expect(output, code).toMatch(new RegExp(`^ {4}${code} `, "m"));
@@ -203,7 +203,7 @@ describe('help pages (specs/decisions, "Help for the tool, guides for best pract
   });
 });
 
-describe('guides (specs/decisions, "Help for the tool, guides for best practice")', () => {
+describe('guides (DECISIONS.md, "Help for the tool, guides for best practice")', () => {
   it("library lists the built-in stylesheets and finds them by a word", async () => {
     const all = await run("library");
     expect(all.code).toBe(0);
@@ -253,7 +253,7 @@ describe('guides (specs/decisions, "Help for the tool, guides for best practice"
   });
 });
 
-describe('the counts in place of hints (specs/decisions, "Records over prose")', () => {
+describe('the counts in place of hints (DECISIONS.md, "Records over prose")', () => {
   /** The photo-sharing diagram, where an edge bends more than twice round the upload queue. */
   function photos(): string {
     writeFileSync(join(dir, "photos.grafical"), writeDiagram(edgeLooks));
@@ -262,7 +262,7 @@ describe('the counts in place of hints (specs/decisions, "Records over prose")',
 
   it("check prints the counts, and an edge bent more than twice as a warning, with no advice", async () => {
     // The edge round the upload queue is a warning of what happened, with the commands that can change it, and the file
-    // as its source (specs/decisions, "An answer says what happened, and a write reports only what it changed").
+    // as its source (DECISIONS.md, "An answer says what happened, and a write reports only what it changed").
     const bent = [
       "  WARNING bent-edge",
       "    description: An edge bends more than twice, mostly because it skips layers.",
@@ -279,7 +279,7 @@ describe('the counts in place of hints (specs/decisions, "Records over prose")',
     );
     expect(out).toContain(`<problems>\n${bent}\n</problems>\n`);
     expect(out).not.toMatch(/^(hint|lines):/m);
-    // A write that leaves it as it is says only that it is still there (specs/decisions, "Who chose is
+    // A write that leaves it as it is says only that it is still there (DECISIONS.md, "Who chose is
     // punished").
     expect((await run("diagram", "set", photos(), "--subtitle", "Uploads")).out).toBe(
       "WRITTEN\n<changes>\n  CHANGED diagram fields=subtitle\n</changes>\n<warnings>\n  new=0 cleared=0 total=1\n</warnings>\n",

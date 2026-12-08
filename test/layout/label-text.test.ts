@@ -1,4 +1,4 @@
-// An agent sets a label's breaks and its alignment (specs/decisions, "An agent sets a label's breaks and its alignment").
+// An agent sets a label's breaks and its alignment (DECISIONS.md, "An agent sets a label's breaks and its alignment").
 
 import { describe, expect, it } from "vitest";
 import { check } from "../../src/check/index.ts";

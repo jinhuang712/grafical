@@ -49,7 +49,7 @@ const base: Op[] = [
 ];
 const shop = ok(null, base).diagram;
 
-describe('lanes in the model (specs/decisions, "Lanes run one way")', () => {
+describe('lanes in the model (DECISIONS.md, "Lanes run one way")', () => {
   it("runs as layers when layers join, and the file keeps it", () => {
     const { diagram: d } = ok(shop, [
       { op: "lane.set", ids: ["customer"], label: "Customer" },
@@ -178,7 +178,7 @@ describe('lanes in the model (specs/decisions, "Lanes run one way")', () => {
   });
 });
 
-describe('lanes in the picture (specs/decisions, "Lanes run one way")', () => {
+describe('lanes in the picture (DECISIONS.md, "Lanes run one way")', () => {
   it("draws layer lanes as bands with a header on the left, around their layers only", () => {
     const { diagram: d } = ok(shop, [
       { op: "lane.set", ids: ["customer"], label: "Customer" },

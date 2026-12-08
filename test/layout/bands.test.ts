@@ -53,7 +53,7 @@ edges:
   });
 });
 
-describe('a layer with no node as one bar (specs/decisions, "A layer with no node as one bar")', () => {
+describe('a layer with no node as one bar (DECISIONS.md, "A layer with no node as one bar")', () => {
   const bar = (look = "") =>
     fromYaml(`format: 1
 title: bar
@@ -191,7 +191,7 @@ edges:
   });
 });
 
-describe('a bar\'s name (specs/decisions, "A layer with no node as one bar")', () => {
+describe('a bar\'s name (DECISIONS.md, "A layer with no node as one bar")', () => {
   const named = (edges: string, at = "") =>
     fromYaml(`format: 1
 title: bar name
@@ -247,7 +247,7 @@ ${edges}
   });
 });
 
-describe('a bar across a group (specs/decisions, "A layer with no node as one bar")', () => {
+describe('a bar across a group (DECISIONS.md, "A layer with no node as one bar")', () => {
   const across = (bar: string, edges: string) =>
     fromYaml(`format: 1
 title: across

@@ -1,4 +1,4 @@
-// Edges bent for no reason (specs/decisions, "Who chose is punished"): between nodes in neighbouring layers, when one
+// Edges bent for no reason (DECISIONS.md, "Who chose is punished"): between nodes in neighbouring layers, when one
 // x would have served both ends, the edge runs straight, and a bend is an engine defect.
 
 import { readFileSync } from "node:fs";
@@ -59,7 +59,7 @@ const diagram: Diagram = {
   edges: [{ id: "a-b", from: "a", to: "b", type: "call" }],
 };
 
-describe('edges bent for no reason (specs/decisions, "Who chose is punished")', () => {
+describe('edges bent for no reason (DECISIONS.md, "Who chose is punished")', () => {
   it("are an engine defect when one x would have served both ends", () => {
     const bent = makeEdge("a-b", "a", "b", [
       [150, 88],

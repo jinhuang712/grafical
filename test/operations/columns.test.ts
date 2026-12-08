@@ -1,4 +1,4 @@
-// Columns (specs/decisions, "Columns beside layers"): a guide that nodes follow beside their layers.
+// Columns (DECISIONS.md, "Columns beside layers"): a guide that nodes follow beside their layers.
 
 import { describe, expect, it } from "vitest";
 import { showDiagram } from "../../src/cli/show.ts";
@@ -32,7 +32,7 @@ const base: Diagram = twoRows(
   ],
 );
 
-describe('columns (specs/decisions, "Columns beside layers")', () => {
+describe('columns (DECISIONS.md, "Columns beside layers")', () => {
   it("are kept in the file, read back, and shown", () => {
     const r = ok(base, [
       { op: "column.set", ids: ["requests"] },

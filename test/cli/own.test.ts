@@ -1,4 +1,4 @@
-// A style's attributes set on the object itself, on the command line (specs/decisions, "Every attribute of a style
+// A style's attributes set on the object itself, on the command line (DECISIONS.md, "Every attribute of a style
 // may be set on the object itself"): each noun's `--set` takes the ones it draws, `-` gives one back to its styles,
 // and the page names them on one line.
 

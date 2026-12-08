@@ -1,4 +1,4 @@
-// A text in a cell is no node (specs/decisions, "A text is the picture's own words, and a note is words about one
+// A text in a cell is no node (DECISIONS.md, "A text is the picture's own words, and a note is words about one
 // object"): an edge that ends at a layer or a lane never stands in by one, and a text between two members keeps no
 // edge from being drawn.
 

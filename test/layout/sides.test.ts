@@ -1,4 +1,4 @@
-// Side turns (specs/decisions, "Edges meet any side"): an edge that leaves or enters a node by its side turns once.
+// Side turns (DECISIONS.md, "Edges meet any side"): an edge that leaves or enters a node by its side turns once.
 
 import { readFileSync } from "node:fs";
 import { join } from "node:path";

@@ -1,4 +1,4 @@
-// Styles an object marks (specs/decisions, "An object names the styles it uses", "Styles set spacing as CSS does,
+// Styles an object marks (DECISIONS.md, "An object names the styles it uses", "Styles set spacing as CSS does,
 // and a later style wins").
 
 import { copyFileSync, readFileSync, rmSync } from "node:fs";

@@ -1,4 +1,4 @@
-// Emphasis on the command line (specs/decisions, "Built-in hues are color values, and each stylesheet draws them its own way"): a node marks
+// Emphasis on the command line (DECISIONS.md, "Built-in hues are color values, and each stylesheet draws them its own way"): a node marks
 // the style with --style, and --emphasis is no flag.
 
 import { readFileSync } from "node:fs";

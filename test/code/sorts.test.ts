@@ -1,4 +1,4 @@
-// The levels of src/objects (specs/decisions, "A sort's file reads no other sort, and what links two sorts lies with
+// The levels of src/objects (DECISIONS.md, "A sort's file reads no other sort, and what links two sorts lies with
 // the whole diagram"): the whole diagram reads the sorts, a sort's file reads no other sort and nothing of the whole
 // diagram, and the words the sorts share read neither. An import that runs against the levels is held as one record
 // in test/code/sorts.txt, "<importer> -> <imported>". The list can only shrink: a record that is not there fails, and

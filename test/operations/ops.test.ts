@@ -226,7 +226,7 @@ describe("node --set, --move and --remove", () => {
     expect(ids(r.diagram, "top")).toEqual(["b"]);
     expect(ids(r.diagram, "bottom")).toEqual(["a", "c"]);
   });
-  it('refuses a move into a layer with nodes and no place (specs/decisions, "The agent states every order")', () => {
+  it('refuses a move into a layer with nodes and no place (DECISIONS.md, "The agent states every order")', () => {
     expect(fail(base, [{ op: "node.move", ids: ["a"], layer: "bottom" }])[0]).toMatchObject({
       code: "missing-field",
       field: "place",

@@ -1,4 +1,4 @@
-// Walls in the picture (specs/decisions, "Walls as space"): space where they run, a dashed divider when
+// Walls in the picture (DECISIONS.md, "Walls as space"): space where they run, a dashed divider when
 // labelled, and an edge through one that it does not allow.
 
 import { describe, expect, it } from "vitest";
@@ -26,7 +26,7 @@ const net = (label?: string): Op => ({
 const overlaps = (a: Rect, b: Rect) =>
   a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
 
-describe('a wall across (specs/decisions, "Walls as space")', () => {
+describe('a wall across (DECISIONS.md, "Walls as space")', () => {
   it("is space below the upper side's lowest layer, as long as the sides' nodes", () => {
     const before = layout(fx, m);
     const scene = layout(ok(fx, [net()]), m);
@@ -73,7 +73,7 @@ describe('a wall across (specs/decisions, "Walls as space")', () => {
   });
 
   // Until 2026-10-17 such a label went across the picture past the wall's end, or left of
-  // everything in a second layout (specs/decisions, "A text the engine seats moves no node and no edge").
+  // everything in a second layout (DECISIONS.md, "A text the engine seats moves no node and no edge").
   it("refuses a label no place along the wall holds clear of the edges, and keeps it on the wall", () => {
     const d = ok(fx, [
       net("the private network that no request from outside may cross on its way to the catalog"),

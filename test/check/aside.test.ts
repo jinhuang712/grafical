@@ -1,4 +1,4 @@
-// Nodes beside every node they connect to (specs/decisions, "Who chose is punished"): the engine counts one it placed
+// Nodes beside every node they connect to (DECISIONS.md, "Who chose is punished"): the engine counts one it placed
 // as it counts a crossing, and warns of it.
 
 import { describe, expect, it } from "vitest";
@@ -43,7 +43,7 @@ function diagram(store: DiagramNode, low: DiagramNode[] = []): Diagram {
 const asides = (d: Diagram) =>
   warningsOf(drawing(d, layout(d, m)), d).filter((w) => w.code === "node-aside");
 
-describe('a node beside every node it connects to (specs/decisions, "Who chose is punished")', () => {
+describe('a node beside every node it connects to (DECISIONS.md, "Who chose is punished")', () => {
   it("warns in a layer, and counts like a crossing", () => {
     // db last in a layer where p and q sit under a and b: right of both of its users.
     const last = diagram(makeNode("db", "low", { type: "store" }), [

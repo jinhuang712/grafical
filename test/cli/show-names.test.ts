@@ -1,4 +1,4 @@
-// show <id> names each fact as a command does (specs/decisions, "One name for each thing, and a name says what it
+// show <id> names each fact as a command does (DECISIONS.md, "One name for each thing, and a name says what it
 // is"): a type and not a kind, a number and not a step, border-width and not borderWidth.
 
 import { beforeAll, describe, expect, it } from "vitest";

@@ -1,5 +1,5 @@
 # The routing cases: `pnpm bench routes` lays each out and compares it with baseline.yaml.
-# standard: the standard it tests, from specs/decisions, "A good route is one the eye can follow".
+# standard: the standard it tests, from DECISIONS.md, "A good route is one the eye can follow".
 # floor: the fewest crossings the facts allow, where that is known.
 - {name: same-layer-pair, standard: 2, tests: "two lines along a layer crowd one gutter past open room above"}
 - {name: swapped-pair, standard: 4, floor: 1, tests: "one crossing that cannot go, and how clean it is"}

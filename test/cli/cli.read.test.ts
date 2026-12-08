@@ -52,7 +52,7 @@ describe("read commands", () => {
     expect(readFileSync(join(dir, "single.svg"), "utf8").startsWith("<svg")).toBe(true);
   });
 
-  it('show --drawn prints the drawing as facts and counts (specs/decisions, "Records over prose")', async () => {
+  it('show --drawn prints the drawing as facts and counts (DECISIONS.md, "Records over prose")', async () => {
     const r = await run("show", "single.grafical", "--drawn");
     expect(r.code).toBe(0);
     expect(r.out).toMatch(/^OK\n<drawing>\n {2}counts nodes=\d+ edges=\d+ crossings=\d+/);
@@ -70,7 +70,7 @@ describe("read commands", () => {
     expect(json.drawing.composition).toBeUndefined();
   });
 
-  it('--try reports the counts before and after a command, and writes nothing (specs/decisions, "Records over prose")', async () => {
+  it('--try reports the counts before and after a command, and writes nothing (DECISIONS.md, "Records over prose")', async () => {
     const before = readFileSync(join(dir, "single.grafical"), "utf8");
     const r = await run("node", "set", "single.grafical", "api", "--label", "API service", "--try");
     expect(r.code).toBe(0);
@@ -128,7 +128,7 @@ describe("read commands", () => {
     expect(beside.out).toMatch(/^OK\n<files>\n {2}single.png\n<\/files>\n<counts>\n {2}nodes=/);
   });
 
-  // No size limit while the help's correctness comes first (specs/decisions, "Help for the tool, guides for best practice").
+  // No size limit while the help's correctness comes first (DECISIONS.md, "Help for the tool, guides for best practice").
   it("the help read before a draft is byte-stable", async () => {
     const a = await run("--help");
     const b = await run("--help");

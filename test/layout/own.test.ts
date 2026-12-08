@@ -1,4 +1,4 @@
-// Every attribute of a style may be set on the object itself (specs/decisions, "Every attribute of a style may be set
+// Every attribute of a style may be set on the object itself (DECISIONS.md, "Every attribute of a style may be set
 // on the object itself"): what an object holds beats the styles it marks, which beat what it follows and its type, and
 // a margin it holds moves the picture as the same margin from a style does.
 
@@ -66,7 +66,7 @@ describe("a look an object holds itself", () => {
     expect(Array.isArray(bad) && bad[0]?.field).toBe("margin-top");
   });
 
-  it('is drawn on a layer that is drawn, a bar as a band (specs/decisions, "A layer with no node as one bar")', () => {
+  it('is drawn on a layer that is drawn, a bar as a band (DECISIONS.md, "A layer with no node as one bar")', () => {
     const svg = (d: Diagram) => renderSvg(scene(d));
     const bar = go(
       BASE,
@@ -297,7 +297,7 @@ describe("a margin is room outside the object's own box", () => {
 });
 
 describe("a border width", () => {
-  // specs/decisions, "An attribute means the same on every object it fits"
+  // DECISIONS.md, "An attribute means the same on every object it fits"
   it("of 0 draws no border, and one past 8 is refused", () => {
     const none = go(BASE, { op: "node.set", ids: ["x"], border: "#cc0000", borderWidth: "0" });
     expect(node(none, "x").look?.borderWidth).toBe(0);

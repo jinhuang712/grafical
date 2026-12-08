@@ -33,7 +33,7 @@ function git(...args: string[]) {
   if (r.status !== 0) throw new Error(r.stderr);
 }
 
-describe('grafical diff (specs/decisions, "Git as the history")', () => {
+describe('grafical diff (DECISIONS.md, "Git as the history")', () => {
   it("reports changes since a revision as command lines that replay them", async () => {
     git("init", "-q");
     const f = "d.grafical";

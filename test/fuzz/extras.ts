@@ -18,7 +18,7 @@ import { keepLabels, keepPlaces } from "../fixtures/build.ts";
 import { draws, type Text } from "./random.ts";
 
 /**
- * A bar in three seeds of ten (specs/decisions, "A layer with no node as one bar"): a layer with no node put between two layers, or
+ * A bar in three seeds of ten (DECISIONS.md, "A layer with no node as one bar"): a layer with no node put between two layers, or
  * above or below them all, with one to four edges between it and nodes or groups. Every
  * edge that then passes it says it may, as an agent does after a bar-crossed refusal,
  * and one bar in four is drawn as a band. A bar that a check refuses is dropped.
@@ -68,7 +68,7 @@ export function addBars(d: Diagram, r: () => number): void {
 }
 
 /**
- * Layers drawn for their look alone (specs/decisions, "Layers unseen, groups as systems"). In two seeds of ten a layer with nodes
+ * Layers drawn for their look alone (DECISIONS.md, "Layers unseen, groups as systems"). In two seeds of ten a layer with nodes
  * that no edge ends at takes a look, box or band. In one seed of ten a layer with no node and a look is put between two
  * layers, or above or below them all, with no edge to it: every edge that passes it says it may, and one that a check
  * refuses, such as inside a group's layers, is dropped.
@@ -113,7 +113,7 @@ export function addLayerLooks(d: Diagram, r: () => number): void {
 }
 
 /**
- * Numbered edges (specs/decisions, "Step badges ride the edge"), drawn last, in four seeds of ten: a share of the edges,
+ * Numbered edges (DECISIONS.md, "Step badges ride the edge"), drawn last, in four seeds of ten: a share of the edges,
  * from a few to all, numbered in the order they were added, now and then two with one
  * number, and past 9 where there are enough of them.
  */
@@ -129,7 +129,7 @@ export function addStepNumbers(d: Diagram, r: () => number): void {
 }
 
 /**
- * Two or three columns (specs/decisions, "Columns beside layers"), drawn last, in three seeds of ten: each node follows one
+ * Two or three columns (DECISIONS.md, "Columns beside layers"), drawn last, in three seeds of ten: each node follows one
  * at random, or none, and every layer is put in column order. Columns that a check
  * refuses are dropped, as an agent would drop the operation.
  */
@@ -156,7 +156,7 @@ export function addColumns(d: Diagram, r: () => number): void {
 }
 
 /**
- * In one seed of eight, one to three texts (specs/decisions, "A text is the picture's own words, and a note is words about one object"), mostly in cells, at a random place of
+ * In one seed of eight, one to three texts (DECISIONS.md, "A text is the picture's own words, and a note is words about one object"), mostly in cells, at a random place of
  * their layer, the rest at a side or the foot. A text the model refuses, as one that would split a group, is dropped, as
  * an agent would drop it. Returns whether any was made.
  */
@@ -194,7 +194,7 @@ export function addTexts(d: Diagram, r: () => number, text: Text): boolean {
 }
 
 /**
- * Up to four notes (specs/decisions, "Notes as callouts or footnotes"), drawn last: on nodes, groups and edges at random, each a
+ * Up to four notes (DECISIONS.md, "Notes as callouts or footnotes"), drawn last: on nodes, groups and edges at random, each a
  * few words to a sentence, so that some find room for a card and some are footnotes.
  */
 export function addNotes(d: Diagram, r: () => number, text: Text): void {
@@ -214,7 +214,7 @@ export function addNotes(d: Diagram, r: () => number, text: Text): void {
 }
 
 /**
- * Phase 1d's node kinds (specs/decisions, "Every layered diagram type"), drawn last. A diamond holds less text than a node, so a
+ * Phase 1d's node kinds (DECISIONS.md, "Every layered diagram type"), drawn last. A diamond holds less text than a node, so a
  * node becomes one only when its text still fits, as grafical refuses a write otherwise.
  */
 export function addNodeKinds(d: Diagram, r: () => number, m: Measurer): void {
@@ -232,7 +232,7 @@ export function addNodeKinds(d: Diagram, r: () => number, m: Measurer): void {
   }
 }
 
-/** Phase 1d's edge looks (specs/decisions, "Edges meet any side"), drawn last: links, optional calls, two-way edges and a main path. */
+/** Phase 1d's edge looks (DECISIONS.md, "Edges meet any side"), drawn last: links, optional calls, two-way edges and a main path. */
 export function addEdgeLooks(d: Diagram, r: () => number): void {
   for (const e of d.edges) {
     const x = r();

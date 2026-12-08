@@ -1,4 +1,4 @@
-// A type of the diagram's own is a sort of one kind of object (specs/decisions, "A type holds attributes", "A type
+// A type of the diagram's own is a sort of one kind of object (DECISIONS.md, "A type holds attributes", "A type
 // sets a shape and a dash, and one object cannot change them"): it keeps the sort it was made for, and only a node's type chooses a shape.
 
 import { describe, expect, it } from "vitest";
@@ -99,7 +99,7 @@ describe("a type of one's own", () => {
   });
 });
 
-describe('a type\'s radius, dash and head (specs/decisions, "The file and the model in the code are one thing in two forms")', () => {
+describe('a type\'s radius, dash and head (DECISIONS.md, "The file and the model in the code are one thing in two forms")', () => {
   const typeOf = (d: Diagram, id: string) => d.types?.find((t) => t.id === id);
   const svg = (d: Diagram) => renderSvg(layout(d, m));
 
@@ -238,7 +238,7 @@ describe('a type\'s radius, dash and head (specs/decisions, "The file and the mo
   });
 });
 
-describe('a group\'s type (specs/decisions, "A type sets a shape and a dash, and one object cannot change them")', () => {
+describe('a group\'s type (DECISIONS.md, "A type sets a shape and a dash, and one object cannot change them")', () => {
   const grouped = go(
     BASE,
     { op: "group.set", ids: ["sys"], label: "System" },

@@ -1,4 +1,4 @@
-// A node's width and height take a multiple of its size (specs/decisions, "A node's width and height take a multiple of
+// A node's width and height take a multiple of its size (DECISIONS.md, "A node's width and height take a multiple of
 // its size"): 0.75, 1.25, 1.5 or 2 of the size the node would otherwise have, on the node itself or from a style it
 // marks, never through `like`, never on a region, and never on a dot or a choice. Only the node named grows.
 

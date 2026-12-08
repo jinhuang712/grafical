@@ -1,4 +1,4 @@
-// Step badges (specs/decisions, "Step badges ride the edge"): each sits on its own edge, clear of everything else, its
+// Step badges (DECISIONS.md, "Step badges ride the edge"): each sits on its own edge, clear of everything else, its
 // text beside it; and the checker finds one that touches something.
 
 import { describe, expect, it } from "vitest";
@@ -45,7 +45,7 @@ const FIXTURES = {
 
 const centre = (b: SceneBadge) => ({ x: b.x, y: b.y });
 
-describe('step badges (specs/decisions, "Step badges ride the edge")', () => {
+describe('step badges (DECISIONS.md, "Step badges ride the edge")', () => {
   for (const [name, d] of Object.entries(FIXTURES)) {
     it(`${name}, every edge numbered: each badge on its edge, its text beside it, nothing touched`, () => {
       const facts = numbered(d);

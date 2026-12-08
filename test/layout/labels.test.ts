@@ -49,7 +49,7 @@ describe("edge labels and group sides", () => {
   });
 });
 
-describe('a label no gutter holds (specs/decisions, "A text the engine seats moves no node and no edge")', () => {
+describe('a label no gutter holds (DECISIONS.md, "A text the engine seats moves no node and no edge")', () => {
   // Until 2026-10-17 the middle edge stepped out of the crowd with four bends to carry its label.
   it("moves no edge for it, and refuses it as label-blocked, naming the edge across it", () => {
     const d = readDiagram(`<diagram> {
@@ -331,7 +331,7 @@ describe('a label no gutter holds (specs/decisions, "A text the engine seats mov
 `) as Diagram;
     const found = check(d, layout(d, m), m);
     // The block names the edge, the lanes across its label and the gaps it tried, and the commands that can change
-    // it, edge label among them (specs/decisions, "Refusals say what happened and which commands can change it").
+    // it, edge label among them (DECISIONS.md, "Refusals say what happened and which commands can change it").
     expect(found.map((x) => defectBlock(x, kindsOf(d)))).toEqual([
       {
         kind: "defect",

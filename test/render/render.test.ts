@@ -50,7 +50,7 @@ describe("determinism", () => {
   }
 });
 
-describe('frames inside frames (specs/decisions, "Every layered diagram type")', () => {
+describe('frames inside frames (DECISIONS.md, "Every layered diagram type")', () => {
   it("fills them by depth: the group fill and the background in turn, or shades", () => {
     const scene = layout(nested, createStubMeasurer());
     const frame = new RegExp(
@@ -75,7 +75,7 @@ describe('frames inside frames (specs/decisions, "Every layered diagram type")',
     expect(shades[3]).toBe(shades[2]);
   });
 
-  it('dashes the frame of a boundary only (specs/decisions, "A type sets a shape and a dash, and one object cannot change them")', () => {
+  it('dashes the frame of a boundary only (DECISIONS.md, "A type sets a shape and a dash, and one object cannot change them")', () => {
     const scene = layout(nested, createStubMeasurer());
     const frame = new RegExp(`<rect [^>]*rx="8" [^>]*stroke="${PAINT.group.stroke}"[^>]*/>`, "g");
     const frames = (svg: string) =>
@@ -94,7 +94,7 @@ describe('frames inside frames (specs/decisions, "Every layered diagram type")',
   });
 });
 
-describe('the patch behind a label and a badge (specs/decisions, "Every attribute of a style may be set on the object itself")', () => {
+describe('the patch behind a label and a badge (DECISIONS.md, "Every attribute of a style may be set on the object itself")', () => {
   it("takes the fill its group or its lane is drawn with", () => {
     for (const into of [
       [
@@ -124,7 +124,7 @@ describe('the patch behind a label and a badge (specs/decisions, "Every attribut
   });
 });
 
-describe('crossings and joins (specs/decisions, "Edges meet any side")', () => {
+describe('crossings and joins (DECISIONS.md, "Edges meet any side")', () => {
   /** Plain edges, which carry no arrowhead, alone on the tiny scene's canvas. */
   const drawEdges = (edges: SceneEdge[]): string => renderSvg({ ...tinyScene(), nodes: [], edges });
   const edge = (id: string, points: Point[]): SceneEdge => ({
@@ -169,7 +169,7 @@ describe('crossings and joins (specs/decisions, "Edges meet any side")', () => {
     expect(svg).toContain('d="M180 60L108 60A8 4 0 0 0 92 60L20 60"');
   });
 
-  it('rounds a corner as far as its stretches allow in the curved style (specs/decisions, "Edges meet any side")', () => {
+  it('rounds a corner as far as its stretches allow in the curved style (DECISIONS.md, "Edges meet any side")', () => {
     const zed = edge("z", [
       { x: 20, y: 20 },
       { x: 20, y: 60 },
@@ -308,7 +308,7 @@ describe("the target look", () => {
     expect(out.match(/<path d="M236 248[^>]*>/)?.[0]).not.toContain("dasharray");
   });
 
-  it('draws an optional edge dotted, and a link with no arrowhead (specs/decisions, "Edges meet any side")', () => {
+  it('draws an optional edge dotted, and a link with no arrowhead (DECISIONS.md, "Edges meet any side")', () => {
     const s = mixedScene();
     const data = s.edges.find((e) => e.type === "data");
     expect(data).toBeDefined();

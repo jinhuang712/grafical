@@ -35,7 +35,7 @@ describe("layers", () => {
     ]);
     expect(d.layers.map((l) => l.id)).toEqual(["entry", "topics", "work", "deps", "sources"]);
     expect(labelOf(d, d.layers[3]?.id ?? "")?.text).toBe("Outside");
-    // A layer moved between a group's layers: the box spans it, and its nodes stay beside the box (specs/decisions, "Layers unseen, groups as systems").
+    // A layer moved between a group's layers: the box spans it, and its nodes stay beside the box (DECISIONS.md, "Layers unseen, groups as systems").
     const moved = ok(fx, [{ op: "layer.move", ids: ["deps"], before: "work" }]);
     expect(check(moved, layout(moved, m), m)).toEqual([]);
     expect(fail(fx, [{ op: "layer.move", ids: ["deps"] }])[0]?.code).toBe("missing-field");
@@ -148,7 +148,7 @@ describe("edges", () => {
     });
   });
 
-  it('the thick weight draws the main path, and the legend names it once the agent does (specs/decisions, "Edges meet any side")', () => {
+  it('the thick weight draws the main path, and the legend names it once the agent does (DECISIONS.md, "Edges meet any side")', () => {
     const d = ok(fx, [
       { op: "edge.set", ids: ["pipelines-mongo", "service-mongo"], weight: "thick" },
     ]);
@@ -166,7 +166,7 @@ describe("edges", () => {
     });
   });
 
-  it('both draws arrowheads at both ends, and a link takes none (specs/decisions, "Edges meet any side")', () => {
+  it('both draws arrowheads at both ends, and a link takes none (DECISIONS.md, "Edges meet any side")', () => {
     const d = ok(fx, [
       { op: "edge.set", ids: ["pipelines-mongo"], both: "on" },
       { op: "edge.set", ids: ["handlers-geo"], from: "handlers", to: "geo", both: "on" },
@@ -221,7 +221,7 @@ describe("edges", () => {
     );
   });
 
-  it('step numbers an edge as the agent states it, and no number clears it (specs/decisions, "Step badges ride the edge")', () => {
+  it('step numbers an edge as the agent states it, and no number clears it (DECISIONS.md, "Step badges ride the edge")', () => {
     const d = ok(fx, [
       { op: "edge.set", ids: ["callers-handlers"], number: "1" },
       { op: "edge.set", ids: ["handlers-service"], number: "2" },
@@ -272,7 +272,7 @@ describe("edges", () => {
 });
 
 describe("dots", () => {
-  it('a start and an end keep their label in the file, and draw none (specs/decisions, "Every layered diagram type")', () => {
+  it('a start and an end keep their label in the file, and draw none (DECISIONS.md, "Every layered diagram type")', () => {
     const d = ok(fx, [
       {
         op: "node.set",

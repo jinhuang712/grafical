@@ -342,7 +342,7 @@ export interface ChainOptions {
   task?: Task;
   /** Where the round's directory lives, when not under bench/runs (private briefs). */
   runs?: string;
-  /** false: the grafical tool prints no hints (specs/decisions, "Records over prose"). */
+  /** false: the grafical tool prints no hints (DECISIONS.md, "Records over prose"). */
   hints?: boolean;
 }
 

@@ -57,7 +57,7 @@ const skipping: Diagram = {
   edges: [e("a", "m1", "call"), e("a", "m2", "call"), e("m1", "z", "call"), e("a", "z", "call")],
 };
 
-describe('the drawing as facts (specs/decisions, "Records over prose")', () => {
+describe('the drawing as facts (DECISIONS.md, "Records over prose")', () => {
   it("names each node's layer, place and edges by side, and each edge's sides and crossings", () => {
     const dr = drawing(crossed, layout(crossed, m));
     expect(dr.counts).toMatchObject({ nodes: 4, edges: 2, crossings: 1, busiest: { edges: 1 } });
@@ -146,7 +146,7 @@ describe('the drawing as facts (specs/decisions, "Records over prose")', () => {
     expect(dr.counts).toMatchObject({ length: 390, longest: { id: "a-z", length: 390 } });
   });
 
-  it('names the edges each edge leaves or arrives with as one bundle (specs/decisions, "Fan-outs of three bundle")', () => {
+  it('names the edges each edge leaves or arrives with as one bundle (DECISIONS.md, "Fan-outs of three bundle")', () => {
     const fan = (label?: string): Diagram => ({
       format: 1,
       title: "Fan",
@@ -203,7 +203,7 @@ describe('the drawing as facts (specs/decisions, "Records over prose")', () => {
   });
 });
 
-describe('composition counts (specs/decisions, "Composition counts")', () => {
+describe('composition counts (DECISIONS.md, "Composition counts")', () => {
   const rect = (x: number, y: number, w: number, h: number) => ({ x, y, w, h });
   const edge = (
     id: string,

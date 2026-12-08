@@ -27,7 +27,7 @@ const OTHER = "service-mongo";
 const edge = (d: Diagram, id: string) => d.edges.find((e) => e.id === id);
 const widthOf = (d: Diagram, id: string) => layout(d, m).edges.find((e) => e.id === id)?.width;
 
-describe('edge weights (specs/decisions, "Edge weights")', () => {
+describe('edge weights (DECISIONS.md, "Edge weights")', () => {
   it("a level or a width sets how thick an edge is drawn; thin is the default", () => {
     const d = ok(fx, [
       { op: "edge.set", ids: [EDGE], weight: "heavy" },
@@ -105,7 +105,7 @@ describe('edge weights (specs/decisions, "Edge weights")', () => {
     const d = ok(fx, [{ op: "edge.set", ids: [EDGE], weight: "heavy" }]);
     expect(layout(d, m).legend).toEqual([]);
     const named = ok(d, [{ op: "legend.set", ids: ["weight:heavy"], text: "critical" }]);
-    // Drawn at the width it stands for (specs/decisions, "The legend says only what the agent named").
+    // Drawn at the width it stands for (DECISIONS.md, "The legend says only what the agent named").
     expect(layout(named, m).legend?.at(-1)).toMatchObject({
       id: "weight:heavy",
       sample: { width: 4 },
@@ -148,7 +148,7 @@ describe('edge weights (specs/decisions, "Edge weights")', () => {
   });
 });
 
-describe('weights in a stylesheet (specs/decisions, "Edge weights")', () => {
+describe('weights in a stylesheet (DECISIONS.md, "Edge weights")', () => {
   const sheet = (body: string) =>
     parseStylesheet(`<stylesheet> {\n  format: 1\n}\n\n${body}`, "w.grafical");
 

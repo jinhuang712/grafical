@@ -20,13 +20,13 @@ import {
 
 describe("defect split from grafical check --all", () => {
   it("counts engine and agent defects", () => {
-    // An answer with no problems leaves the section out (specs/decisions, "An answer says what happened, and a write
+    // An answer with no problems leaves the section out (DECISIONS.md, "An answer says what happened, and a write
     // reports only what it changed").
     expect(parseCheckAll('{"outcome":"OK","counts":{"nodes":1}}')).toEqual({
       engineDefects: 0,
       agentDefects: 0,
     });
-    // A warning is no defect (specs/decisions, "Refusals say what happened and which commands can change it").
+    // A warning is no defect (DECISIONS.md, "Refusals say what happened and which commands can change it").
     const blocks = JSON.stringify({
       outcome: "REFUSED",
       problems: [

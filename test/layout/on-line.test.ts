@@ -1,4 +1,4 @@
-// An edge carries its label (specs/decisions, "An edge's label sits on its edge").
+// An edge carries its label (DECISIONS.md, "An edge's label sits on its edge").
 
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";

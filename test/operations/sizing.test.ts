@@ -27,7 +27,7 @@ const width = (d: Diagram) => layout(d, m).nodes[0]?.rect.w;
 const overflow = (d: Diagram) =>
   check(d, layout(d, m), m).filter((x) => x.code === "overflow").length;
 
-describe('auto size (specs/decisions, "Nodes sized to their text")', () => {
+describe('auto size (DECISIONS.md, "Nodes sized to their text")', () => {
   it("gives a node with no size a medium node, or a large one when its text needs it", () => {
     expect(
       fits({ id: "a", text: LONG, type: "service", layer: "r" }, "m", m, { left: undefined }),
@@ -69,7 +69,7 @@ describe('auto size (specs/decisions, "Nodes sized to their text")', () => {
   });
 });
 
-describe('sizing fixed (specs/decisions, "Nodes sized to their text")', () => {
+describe('sizing fixed (DECISIONS.md, "Nodes sized to their text")', () => {
   it("makes nodes with no size medium, as before, so that long text overflows", () => {
     const d = ok(one(LONG), [{ op: "diagram.set", sizing: "fixed" }]);
     expect(width(d)).toBe(BOX.m.w);

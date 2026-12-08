@@ -1,4 +1,4 @@
-// The order of the legend's entries, and that the legend says only what the agent named (specs/decisions, "The legend says only what the agent named").
+// The order of the legend's entries, and that the legend says only what the agent named (DECISIONS.md, "The legend says only what the agent named").
 
 import { describe, expect, it } from "vitest";
 import { drawing, drawingText } from "../../src/check/drawing.ts";
@@ -12,7 +12,7 @@ import { fail, ok } from "../fixtures/apply.ts";
 import { catalogSyncGrouped as fx } from "../fixtures/diagrams.ts";
 import { addresses, entries, m, marked, reread, weighted } from "./legend.shared.ts";
 
-describe('the entries keep the order the agent gives (specs/decisions, "The legend says only what the agent named")', () => {
+describe('the entries keep the order the agent gives (DECISIONS.md, "The legend says only what the agent named")', () => {
   const base = ok(fx, [
     { op: "legend.set", ids: ["type:store"], text: "Database" },
     { op: "legend.set", ids: ["type:async"], text: "Async" },
@@ -138,7 +138,7 @@ describe('the entries keep the order the agent gives (specs/decisions, "The lege
   });
 });
 
-describe('the legend says only what the agent named (specs/decisions, "The legend says only what the agent named")', () => {
+describe('the legend says only what the agent named (DECISIONS.md, "The legend says only what the agent named")', () => {
   it("a diagram that names nothing draws no legend", () => {
     expect(layout(fx, m).legend).toEqual([]);
     expect(layout(weighted, m).legend).toEqual([]);

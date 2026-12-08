@@ -109,7 +109,7 @@ describe("readDiagram and writeDiagram", () => {
         "format: 1\ntitle: T\nlayers:\n  - id: a\nlabels:\n  - on: a\n    text: A\nnodes:\n  - id: n\n    text: N\n    layer: a\n",
       ),
     ) as Diagram;
-    // No size: the engine sizes the node to its text (specs/decisions, "Nodes sized to their text").
+    // No size: the engine sizes the node to its text (DECISIONS.md, "Nodes sized to their text").
     expect(row(d, 0)[0]).toEqual({ id: "n", text: "N", type: "service", layer: "a" });
     const out = writeDiagram(d);
     expect(out).not.toContain("size");

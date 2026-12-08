@@ -1,4 +1,4 @@
-// Texts through the command line (specs/decisions, "A text is the picture's own words, and a note is words about one
+// Texts through the command line (DECISIONS.md, "A text is the picture's own words, and a note is words about one
 // object"): `text --set`, `--move` and `--remove`, a place stated as a fact, and the refusals that name their commands.
 
 import { readFileSync } from "node:fs";

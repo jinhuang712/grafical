@@ -12,7 +12,7 @@ const layerOps: Op[] = [
   { op: "layer.set", ids: ["bot"], label: "Bot" },
 ];
 
-describe('order (specs/decisions, "The agent states every order")', () => {
+describe('order (DECISIONS.md, "The agent states every order")', () => {
   it("takes the first node of an empty layer without a place", () => {
     const r = applyOps(empty, [
       ...layerOps,

@@ -1,4 +1,4 @@
-// Notes (specs/decisions, "Notes as callouts or footnotes"): a short text about a node, a group or an edge.
+// Notes (DECISIONS.md, "Notes as callouts or footnotes"): a short text about a node, a group or an edge.
 
 import { describe, expect, it } from "vitest";
 import { showDiagram } from "../../src/cli/show.ts";
@@ -12,7 +12,7 @@ import { catalogSyncGrouped as fx } from "../fixtures/diagrams.ts";
 
 const retry: Op = { op: "note.set", ids: ["retry"], text: "retries 5 times, then the DLQ" };
 
-describe('notes (specs/decisions, "Notes as callouts or footnotes")', () => {
+describe('notes (DECISIONS.md, "Notes as callouts or footnotes")', () => {
   it("are kept in the file, read back, and shown", () => {
     const r = ok(fx, [retry, { op: "note.set", ids: ["service-mongo"], text: "Find only" }]);
     expect(r.changed).toEqual(["retry", "service-mongo"]);
@@ -78,7 +78,7 @@ describe('notes (specs/decisions, "Notes as callouts or footnotes")', () => {
     expect(writeDiagram(ok(d, ops).diagram)).toBe(writeDiagram(changed));
   });
 
-  // The agent states a footnote; the engine never makes one (specs/decisions, "Notes as callouts or footnotes").
+  // The agent states a footnote; the engine never makes one (DECISIONS.md, "Notes as callouts or footnotes").
   it("a footnote is stated, kept in the file, shown, and diffed", () => {
     const foot: Op = { ...retry, footnote: "on" };
     const d = ok(fx, [foot]).diagram;

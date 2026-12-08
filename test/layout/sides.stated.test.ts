@@ -1,4 +1,4 @@
-// An agent may state the side of an edge (specs/decisions, "An agent may state the side of an edge").
+// An agent may state the side of an edge (DECISIONS.md, "An agent may state the side of an edge").
 
 import { describe, expect, it } from "vitest";
 import { check } from "../../src/check/index.ts";

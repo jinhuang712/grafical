@@ -1,4 +1,4 @@
-// Notes in the picture (specs/decisions, "Notes as callouts or footnotes") over random diagrams, beside the cases of
+// Notes in the picture (DECISIONS.md, "Notes as callouts or footnotes") over random diagrams, beside the cases of
 // notes.test.ts.
 
 import { describe, expect, it } from "vitest";
@@ -10,7 +10,7 @@ import { generate } from "../fuzz/gen.ts";
 
 const SEEDS = 40;
 
-describe('notes in the picture (specs/decisions, "Notes as callouts or footnotes")', () => {
+describe('notes in the picture (DECISIONS.md, "Notes as callouts or footnotes")', () => {
   it(
     `a footnote's number lies wholly inside a group, lane or band, or wholly outside it, in ${SEEDS} random diagrams`,
     async () => {

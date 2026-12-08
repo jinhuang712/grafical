@@ -1,4 +1,4 @@
-// The measured conditions of a drawing, as warnings (specs/decisions, "An answer says what happened, and a write reports only what it changed"): each is a place that one
+// The measured conditions of a drawing, as warnings (DECISIONS.md, "An answer says what happened, and a write reports only what it changed"): each is a place that one
 // of the counts counts, or a node with no edges, or a pair of edges that cross, and names what it is about.
 
 import { readFileSync } from "node:fs";
@@ -50,7 +50,7 @@ const KEYS: Record<WarningCode, string[]> = {
   crossing: ["edges"],
 };
 
-describe('warnings (specs/decisions, "An answer says what happened, and a write reports only what it changed")', () => {
+describe('warnings (DECISIONS.md, "An answer says what happened, and a write reports only what it changed")', () => {
   it("are the places the counts count, each naming what it is about, in the order of their codes", () => {
     const diagrams = [
       fixture("dispatch"),
@@ -100,7 +100,7 @@ describe('warnings (specs/decisions, "An answer says what happened, and a write 
     expect([...seen].sort()).toEqual([...WARNING_CODES].sort());
   });
 
-  it('name no bar an edge was let past, which its drawn record still names (specs/decisions, "A layer with no node as one bar")', () => {
+  it('name no bar an edge was let past, which its drawn record still names (DECISIONS.md, "A layer with no node as one bar")', () => {
     for (const name of ["order-bus", "clinic-rows"]) {
       const d = fixture(name);
       const dr = drawing(d, layout(d, m));

@@ -1,4 +1,4 @@
-// The command line a caller types (specs/decisions, "Every noun is changed by `--set`, `--move` and `--remove`").
+// The command line a caller types (DECISIONS.md, "Every noun is changed by `--set`, `--move` and `--remove`").
 
 import { describe, expect, it } from "vitest";
 import { inward, surfaceName } from "../../src/cli/surface.ts";

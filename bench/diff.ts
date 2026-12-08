@@ -1,6 +1,6 @@
 // `pnpm bench diff <ref>`: what an engine change does to every picture we have.
 // Lays out two corpora with the engine at <ref> and with the working tree, and
-// prints key=value records (specs/decisions, "Records over prose"). No model calls, no cost.
+// prints key=value records (DECISIONS.md, "Records over prose"). No model calls, no cost.
 //   fixtures  test/fixtures/*.grafical
 //   fuzz      seeds 1..N of test/fuzz/gen.ts (--seeds <n>; by default 2000 when the code that draws
 //             changed since <ref>, and a sample of 200 when it did not)

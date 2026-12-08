@@ -1,7 +1,7 @@
 // Regression: Haiku's own build of the public brief, replayed operation by
 // operation the way the command line applies it, with the real measurer. In the
 // phase 1 smoke test five of these writes failed on defects the engine owns. Now
-// no write may leave a defect the engine owns (specs/decisions, "Defects owned by who can fix them"), nor an edge through text or a
+// no write may leave a defect the engine owns (DECISIONS.md, "Defects owned by who can fix them"), nor an edge through text or a
 // node inside a group it does not belong to.
 //
 // Since phase 1b nodes are 136 px wide, so one of Haiku's sublabels no
@@ -9,7 +9,7 @@
 // fix with a shorter sublabel. Those are counted, not failed.
 //
 // The run was recorded while grafical still picked the slot of a node added without
-// a place. Since the agent states every order (specs/decisions, "The agent states every
+// a place. Since the agent states every order (DECISIONS.md, "The agent states every
 // order"), such a node is replayed with --last, the order Haiku wrote them in.
 
 import { describe, expect, it } from "vitest";
