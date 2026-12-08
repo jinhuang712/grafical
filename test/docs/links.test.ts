@@ -1,6 +1,5 @@
 // A link from one document to another names a file and often a heading in it (CONTRIBUTING.md, "The documents"):
-// an ID that is renumbered or a heading that is renamed changes in every link. This test fails on a link whose file
-// is gone or whose heading is no heading of that file.
+// This test fails on a link whose file is gone or whose target is no heading and no anchor of that file.
 
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
@@ -30,11 +29,13 @@ const anchor = (heading: string) =>
     .replace(/[^\p{L}\p{N}\p{M}_\- ]/gu, "")
     .replaceAll(" ", "-");
 
-/** Every anchor of a document; a heading that repeats takes `-1`, `-2` and so on. */
+/** Every anchor of a document: those `pmo` writes, and those of its headings, where one that repeats takes `-1`, `-2` and so on. */
 function anchors(path: string): Set<string> {
   const seen = new Map<string, number>();
   const out = new Set<string>();
   for (const [, line] of prose(path)) {
+    const written = /^<a id="([^"]+)"><\/a>$/.exec(line)?.[1];
+    if (written !== undefined) out.add(written);
     if (!line.startsWith("#")) continue;
     const a = anchor(line.replace(/^#+/, ""));
     const n = seen.get(a) ?? 0;

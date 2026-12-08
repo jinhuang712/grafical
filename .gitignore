@@ -11,3 +11,5 @@ bench/runs/
 
 # Kept local, not published (private brief, runs and handoff)
 .local/
+project.pmo.lock
+pmo.html

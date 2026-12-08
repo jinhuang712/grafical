@@ -3,24 +3,13 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 // Code and documents cite a section of a document by its heading, such as
-// GOALS.md, "Speed", or a decision by its title, such as specs/decisions,
+// GOALS.md, "Speed", or a decision by its title, such as DECISIONS.md,
 // "Our own gap router". Headings are addresses: this test fails when a
 // citation names a heading that is gone, or when an old number is left in
 // place of one.
 
 const ROOT = join(import.meta.dirname, "..", "..");
-const DECISIONS = "specs/decisions";
 const PLAN = "plan";
-const FEATURES = "features";
-
-/** Where a cited document lives. A citation names the file alone, such as GOALS.md. */
-function located(doc: string): string[] {
-  if (["GOALS.md", "ROADMAP.md", "TODO.md"].includes(doc)) return [join(PLAN, doc)];
-  // FEATURES.md is the index; each group's features live in a file of their own.
-  if (doc === "FEATURES.md")
-    return [doc, ...readdirSync(join(ROOT, FEATURES)).map((name) => join(FEATURES, name))];
-  return [doc];
-}
 
 /** The files that may cite: the documents, the specs, the code, the tests and the benchmark code. */
 function sources(): string[] {
@@ -33,7 +22,6 @@ function sources(): string[] {
     }
   };
   walk(PLAN, /\.md$/);
-  walk(FEATURES, /\.md$/);
   walk("specs", /\.md$/);
   walk("src", /\.(ts|yaml|svg)$/);
   walk("test", /\.(ts|yaml|svg)$/);
@@ -47,42 +35,21 @@ function sources(): string[] {
   return files;
 }
 
-/**
- * The name a heading is cited by. A goal, a feature or a checkpoint goes without
- * its ID (`T2: Speed` is cited as "Speed"), a guideline without its number, a TODO
- * item without its priority and type, and a status mark goes too.
- */
-function cited(heading: string): string {
-  return heading
-    .replace(/ (✅|🚧|🟨|⬜)$/u, "")
-    .replace(/^(?:O|M|B|C|T|R|F|CP)\d+(?:\.\d+)*: /, "")
-    .replace(/^\d+\. /, "")
-    .replace(/^\[P\d\]\[[A-Z]+\] /, "");
-}
+/** The name a heading is cited by: without the number `pmo` writes before the title of an item. */
+const cited = (heading: string) => heading.replace(/^\d+(?:\.\d+)* /, "");
 
-/** A document's headings, as they are cited. The decisions are the titles of the files in specs/decisions. */
+/** A document's headings, as they are cited. */
 function headings(doc: string): Set<string> {
   const out = new Set<string>();
-  if (doc === DECISIONS) {
-    for (const name of readdirSync(join(ROOT, DECISIONS))) {
-      if (name === "README.md") continue;
-      const first = readFileSync(join(ROOT, DECISIONS, name), "utf8").split("\n")[0] ?? "";
-      const m = /^# \d+\. (.+)$/.exec(first);
-      if (m?.[1]) out.add(m[1]);
-    }
-    return out;
-  }
-  for (const path of located(doc)) {
-    for (const line of readFileSync(join(ROOT, path), "utf8").split("\n")) {
-      const m = /^#{1,6} (.+)$/.exec(line);
-      if (m?.[1]) out.add(cited(m[1]));
-    }
+  for (const line of readFileSync(join(ROOT, doc), "utf8").split("\n")) {
+    const m = /^#{1,6} (.+)$/.exec(line);
+    if (m?.[1]) out.add(cited(m[1]));
   }
   return out;
 }
 
 // A title may run over a line break in a comment, so a quote may hold one, up to a title's length.
-const CITATION = /\b([A-Z]+\.md|specs\/decisions), ((?:\\?"[^"\\]{1,200}\\?"(?:, )?)+)/g;
+const CITATION = /\b([A-Z]+\.md), ((?:\\?"[^"\\]{1,200}\\?"(?:, )?)+)/g;
 
 /** A title as one line: a break in a comment, and the comment's marks after it, read as one space. */
 const oneLine = (title: string) => title.replace(/\s*\n\s*(?:\*(?!\/)|\/\/|#)?\s*/g, " ");
@@ -111,9 +78,7 @@ describe("citations of document headings", () => {
     const left: string[] = [];
     for (const file of files) {
       let text = readFileSync(join(ROOT, file), "utf8");
-      // The decisions' index keeps the old numbers under "Former IDs", and specs/benchmark.md under "Former numbers".
-      if (file === join(DECISIONS, "README.md"))
-        text = text.slice(0, text.indexOf("## Former IDs"));
+      // specs/benchmark.md keeps the old numbers under "Former numbers".
       if (file === join("specs", "benchmark.md"))
         text = text.slice(0, text.indexOf("## Former numbers"));
       for (const m of text.matchAll(/\bD\d{1,2}\b(?!")|\b[Bb]enchmarks? \d|\b[Gg]oal \d\b/g)) {
