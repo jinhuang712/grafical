@@ -1,11 +1,11 @@
-// A dot: a filled circle of one size, and no label drawn (specs/decisions, "Every layered diagram type").
+// A dot: a filled circle of one size, and no label drawn (DECISIONS.md, "Every layered diagram type").
 
 import type { Point, Rect } from "../core/geometry.ts";
 import { lineRoom, textInside, textTop } from "./common.ts";
 import { num } from "./draw.ts";
 import type { ShapeDef } from "./types.ts";
 
-/** The one size of a dot and a ring (specs/decisions, "Every layered diagram type"). */
+/** The one size of a dot and a ring (DECISIONS.md, "Every layered diagram type"). */
 export const DOT = 24;
 
 /** Where an edge along the node's side meets a dot's round outline. */

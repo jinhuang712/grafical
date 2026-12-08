@@ -1,4 +1,4 @@
-// What a problem is, in grafical's words (specs/decisions, "Refusals say what happened and which commands can change it"):
+// What a problem is, in grafical's words (DECISIONS.md, "Refusals say what happened and which commands can change it"):
 // its code's sentence (codes.ts) and the commands that can change it, by name only, both fixed per code and never
 // made for the case at hand, as one block with its source and detail.
 
@@ -238,7 +238,7 @@ export function nextOf(code: Code, facts: Facts, field?: string, of?: string): N
   return (named ?? []).map(surfaceName);
 }
 
-/** The kinds of problem (specs/decisions, "Refusals say what happened and which commands can change it"). */
+/** The kinds of problem (DECISIONS.md, "Refusals say what happened and which commands can change it"). */
 export type Kind = "error" | "defect" | "warning";
 
 /** One problem as grafical prints it: its kind and code, its code's sentence, its source, its facts, and next. */

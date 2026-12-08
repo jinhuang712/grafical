@@ -1,4 +1,4 @@
-// What a write did to each object (specs/decisions, "An answer says what happened, and a write reports only what it
+// What a write did to each object (DECISIONS.md, "An answer says what happened, and a write reports only what it
 // changed"): every object of the diagram before and after it as the commands that build it say it, their places, and
 // what caused each change the command did not name.
 

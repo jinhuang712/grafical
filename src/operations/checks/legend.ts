@@ -1,4 +1,4 @@
-// The legend (specs/decisions, "The legend says only what the agent named"), checked over the whole diagram: what its
+// The legend (DECISIONS.md, "The legend says only what the agent named"), checked over the whole diagram: what its
 // entries name, held against the types, the weights of edges and the marks.
 
 import type { Facts, OpError } from "../../core/errors.ts";
@@ -10,7 +10,7 @@ import { LEGEND_LISTS, LEGEND_SORTS, WIDTH_KEY, wordsOf } from "../../objects/le
 import { MARK_TEXT_MAX, markNameTooLong } from "../../objects/nodes/mark.ts";
 
 /**
- * What a legend may name as a weight (specs/decisions, "The legend says only what the agent named"): a level other than thin, or a width in
+ * What a legend may name as a weight (DECISIONS.md, "The legend says only what the agent named"): a level other than thin, or a width in
  * pixels within the limits. Returns the facts of a refusal, or undefined. `levels` are
  * the levels the stylesheet has; whether a level exists is checked once it is read.
  */

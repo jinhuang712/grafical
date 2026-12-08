@@ -1,4 +1,4 @@
-// Text measurement interface (specs/decisions, "Bundled fonts", "Our own SVG writer").
+// Text measurement interface (DECISIONS.md, "Bundled fonts", "Our own SVG writer").
 // The layout measures and wraps every label through a Measurer, and the
 // renderer writes one <text> element per run.
 
@@ -45,7 +45,7 @@ export interface Measurer {
   /** One line, never wrapped. */
   measure(text: string, style: TextStyle): Line;
   /**
-   * Lines no wider than maxWidth where a break is possible (specs/decisions, "Bundled fonts"). A piece
+   * Lines no wider than maxWidth where a break is possible (DECISIONS.md, "Bundled fonts"). A piece
    * that cannot break is kept whole, so a line may still exceed maxWidth:
    * the checker reports that as overflow.
    */

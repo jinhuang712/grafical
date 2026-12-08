@@ -1,4 +1,4 @@
-// The notes (specs/decisions, "Notes as callouts or footnotes"), checked over the whole diagram: what each is about.
+// The notes (DECISIONS.md, "Notes as callouts or footnotes"), checked over the whole diagram: what each is about.
 
 import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";
@@ -6,7 +6,7 @@ import { closest } from "../../objects/file/suggest.ts";
 import { everyNode } from "../../objects/places.ts";
 import { noteId } from "../../objects/texts/note.ts";
 
-/** Note rules (specs/decisions, "Notes as callouts or footnotes"): a note is about a node, a group or an edge that exists, one note each. */
+/** Note rules (DECISIONS.md, "Notes as callouts or footnotes"): a note is about a node, a group or an edge that exists, one note each. */
 export function checkNotes(d: Diagram, index: number): OpError[] {
   const errors: OpError[] = [];
   const targets = noteTargets(d);

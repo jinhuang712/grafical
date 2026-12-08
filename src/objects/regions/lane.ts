@@ -11,7 +11,7 @@ import { likeOf, OWN_LOOK, OWN_MARGINS, STYLE_MARKS } from "../file/style-attrib
 import { ID, many, PLACE } from "../file/words.ts";
 import { writeHeads } from "../file/write.ts";
 
-/** The lane's attributes after its id, in the order of its block (specs/decisions, "An attribute is declared once, and its order is its block's"). */
+/** The lane's attributes after its id, in the order of its block (DECISIONS.md, "An attribute is declared once, and its order is its block's"). */
 const LANE_FIELDS = {
   /** Its label's words, which it cannot be without. */
   text: { ...labelText("who owns what lies in it", { reset: false }), head: "quoted" as const },
@@ -25,7 +25,7 @@ const LANE_FIELDS = {
 export const LANE_ATTRIBUTES = table(LANE_FIELDS);
 
 /**
- * A lane: a labelled band that names who owns what (specs/decisions, "Lanes run one way"). Its members name
+ * A lane: a labelled band that names who owns what (DECISIONS.md, "Lanes run one way"). Its members name
  * it: layers, when lanes run as layers, or nodes, when lanes run as columns. All
  * lanes of a diagram run one way.
  */
@@ -45,7 +45,7 @@ export function buildLane(x: z.output<typeof laneSchema>): Lane {
   return lane;
 }
 
-// Lanes (specs/decisions, "Lanes run one way"). A lane's members name it: layers, when lanes run as
+// Lanes (DECISIONS.md, "Lanes run one way"). A lane's members name it: layers, when lanes run as
 // layers, or nodes, when lanes run as columns. The way lanes run follows from which
 // members name them, so a diagram cannot hold both. Layer lanes span neighbouring
 // layers. Column lanes go left to right in list order and span the whole height;

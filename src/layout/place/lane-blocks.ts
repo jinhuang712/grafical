@@ -1,4 +1,4 @@
-// Lanes that run as columns (specs/decisions, "Lanes run one way") and columns (specs/decisions, "Columns beside
+// Lanes that run as columns (DECISIONS.md, "Lanes run one way") and columns (DECISIONS.md, "Columns beside
 // layers") as blocks of nodes in order across, which placement keeps apart.
 
 import type { Diagram } from "../../objects/diagram.ts";
@@ -169,7 +169,7 @@ export function laneSides(
   const ids = inLanes.map((b) => (all[rankOf(b) as number] as { id: string }).id);
   const between = sideBetween(spans, ids, kept);
   // Two lanes with a margin between them each keep their own side, with the room between their bands
-  // (specs/decisions, "Every attribute of a style may be set on the object itself").
+  // (DECISIONS.md, "Every attribute of a style may be set on the object itself").
   const region = regionMargins(d);
   const parted = (k: number) => region(ids[k]).right + region(ids[k + 1]).left > 0;
   return inLanes.map((b, k) => {

@@ -27,7 +27,7 @@ import { neighbourEnds, portUse } from "./scene-facts.ts";
 export const MIN_SHARED_LENGTH = 8;
 
 /**
- * No edge passes through a wall's space unless the wall allows it (specs/decisions, "Walls as space"). An edge
+ * No edge passes through a wall's space unless the wall allows it (DECISIONS.md, "Walls as space"). An edge
  * between the two sides is refused before layout; this finds the others.
  */
 export function checkWalls(diagram: Diagram, scene: Scene, out: Found[]): void {
@@ -54,7 +54,7 @@ function sharedEndpoints(a: SceneEdge, b: SceneEdge): string[] {
 
 /**
  * The router draws a fan-out of unlabelled edges of one line from one node as a
- * bundle: one trunk that branches (specs/decisions, "Our own gap router"). Its members share runs on purpose, and
+ * bundle: one trunk that branches (DECISIONS.md, "Our own gap router"). Its members share runs on purpose, and
  * a reader loses nothing, since they carry no label and look the same.
  */
 function isBus(a: SceneEdge, b: SceneEdge, scene: Scene, P: Paint): boolean {
@@ -154,7 +154,7 @@ export function checkEdgeOverlap(scene: Scene, out: Found[]): void {
 /**
  * An edge between nodes in neighbouring layers, from the upper one's bottom into the lower
  * one's top, that bends although each of its ports lies within the other node's side:
- * one x would have served both ends (specs/decisions, "Who chose is punished"). The edges of a bundle share a port and bend
+ * one x would have served both ends (DECISIONS.md, "Who chose is punished"). The edges of a bundle share a port and bend
  * where they part, by design.
  */
 export function checkNeedlessBend(scene: Scene, out: Found[]): void {

@@ -238,7 +238,7 @@ function mayEnterBySide(pl: Plan, noSideExit: Set<string>): boolean {
   if (pl.bundle !== undefined) return false;
   // An edge between neighbouring layers turns once: by a side exit or a side entry.
   if (pl.between.length === 0 && pl.turn !== undefined) return false;
-  // Only between two nodes: a container end is cut at the container's node (specs/decisions, "Edges that end at containers").
+  // Only between two nodes: a container end is cut at the container's node (DECISIONS.md, "Edges that end at containers").
   return pl.edge.from === pl.u.id && pl.edge.to === pl.v.id && !noSideExit.has(pl.edge.id);
 }
 
@@ -385,7 +385,7 @@ function entryContext(plans: Plan[], layers: PLayer[], extra: RouteExtra): Entry
 }
 
 /**
- * Side entries (specs/decisions, "Edges meet any side"), for edges that could not leave by a side: an edge between
+ * Side entries (DECISIONS.md, "Edges meet any side"), for edges that could not leave by a side: an edge between
  * neighbouring layers whose target lies wholly left or right of its source runs
  * straight out of the source's top or bottom, beside the target, and turns into the
  * target's facing side at the middle of its layer: one bend, where a route through the

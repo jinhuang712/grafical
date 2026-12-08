@@ -134,7 +134,7 @@ function textOps(
 /** Removes the texts that do not keep their entry, and parks at the foot a kept one whose layer goes. */
 export function textsGo(cx: Ctx): void {
   const { ops, aLayerSet, bTexts, keptTexts, parked } = cx;
-  // Texts (specs/decisions, "A text is the picture's own words, and a note is words about one object") keep creation order the way notes do: the
+  // Texts (DECISIONS.md, "A text is the picture's own words, and a note is words about one object") keep creation order the way notes do: the
   // longest start of the texts that stay as they are keeps its entry, and every other text goes now and is said again once
   // the layers and nodes have their places. A kept text whose layer goes waits at the foot.
   for (const t of bTexts) {
@@ -153,7 +153,7 @@ export function textsSay(cx: Ctx): void {
 }
 
 /**
- * The texts that keep their entry (specs/decisions, "A text is the picture's own words, and a note is words about one
+ * The texts that keep their entry (DECISIONS.md, "A text is the picture's own words, and a note is words about one
  * object"), the way notes do: the longest start of the texts that stay as they are. Every other text goes now and is
  * said again once the layers and nodes have their places. A kept text whose layer goes waits at the foot.
  */

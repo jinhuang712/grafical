@@ -14,7 +14,7 @@ import type { GroupTree } from "./group-tree.ts";
 import type { LaneBlocks } from "./lane-blocks.ts";
 import type { SideSlot } from "./sideways.ts";
 
-/** The room a group's label takes past its members (specs/decisions, "A region's label sits at a fraction of a side"). */
+/** The room a group's label takes past its members (DECISIONS.md, "A region's label sits at a fraction of a side"). */
 export interface TitleRoom {
   /** The strip a label beside a group's layers takes inside its box, clear of every member. */
   strip: (g: string) => { left: number; right: number };
@@ -251,7 +251,7 @@ function wallSides(a: Across, w: Wall): { left: PNode[]; right: PNode[] } | unde
 }
 
 /**
- * Walls up and down (specs/decisions, "Walls as space"): what lies left of a wall in its layers, nodes included,
+ * Walls up and down (DECISIONS.md, "Walls as space"): what lies left of a wall in its layers, nodes included,
  * keeps the wall's space from what lies right of it.
  */
 function wallRoom(a: Across, b: Borders): void {

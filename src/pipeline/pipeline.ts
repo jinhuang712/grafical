@@ -1,4 +1,4 @@
-// The write path shared by every write command (DESIGNS.md, "The command line comes first, and it holds all an agent needs", specs/decisions, "Defects owned by who can fix them"):
+// The write path shared by every write command (DESIGNS.md, "The command line comes first, and it holds all an agent needs", DECISIONS.md, "Defects owned by who can fix them"):
 // read, apply, lay out, check, and write only if nothing is wrong.
 
 import { dirname, resolve } from "node:path";
@@ -83,17 +83,17 @@ export function loadDiagram(
   if (marks.length > 0) return inFile(marks);
   const styles = loadStyles(disk, file, stylesheetRefs(d, []));
   if (styles !== undefined) return inFile(styles.errors);
-  // The file is read before its stylesheet, so a weight level is checked here (specs/decisions, "Edge weights").
+  // The file is read before its stylesheet, so a weight level is checked here (DECISIONS.md, "Edge weights").
   const weights = unknownWeights(d);
   if (weights.length > 0) return inFile(weights);
-  // A style the diagram marks may be its stylesheet's (specs/decisions, "Styles set spacing as CSS does, and a later style wins").
+  // A style the diagram marks may be its stylesheet's (DECISIONS.md, "Styles set spacing as CSS does, and a later style wins").
   const styles2 = unknownStyles(d);
   return styles2.length > 0 ? inFile(styles2) : d;
 }
 
 /**
  * Reads the stylesheets a diagram names, relative to its folder, and hands them
- * to layout (specs/decisions, "A stylesheet is a .grafical file, and the built-in ones form a library"). Returns a report for the first one that is missing or wrong,
+ * to layout (DECISIONS.md, "A stylesheet is a .grafical file, and the built-in ones form a library"). Returns a report for the first one that is missing or wrong,
  * its errors with the source and the operation's index `sourceOf` gives the stylesheet. A style that is not a valid
  * name is left for the model to refuse.
  */
@@ -132,7 +132,7 @@ export function checkedDiagram(d: Diagram): Landed | Report {
 /**
  * Checks the picture of a diagram as it is in its file, so that each defect is already in the file. With `agent`,
  * only the defects the agent can fix: engine-owned ones are the engine's to avoid, and only `check --all` reports
- * them (specs/decisions, "Defects owned by who can fix them").
+ * them (DECISIONS.md, "Defects owned by who can fix them").
  */
 export function inspect(
   d: Diagram,

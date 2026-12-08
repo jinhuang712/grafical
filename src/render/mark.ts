@@ -1,7 +1,7 @@
-// Marks in the SVG (specs/decisions, "Marks of any kind"). Pure: no Node APIs. An emoji or a file is
+// Marks in the SVG (DECISIONS.md, "Marks of any kind"). Pure: no Node APIs. An emoji or a file is
 // drawn as an image that the SVG holds as a data URI, so the output never links to
 // a file (DESIGNS.md, "The same file gives the same picture on any machine"). The command line reads the files and gives their bytes in here
-// before it renders, the way it gives in stylesheets (specs/decisions, "A stylesheet is a .grafical file, and the built-in ones form a library").
+// before it renders, the way it gives in stylesheets (DECISIONS.md, "A stylesheet is a .grafical file, and the built-in ones form a library").
 
 import type { Rect } from "../core/geometry.ts";
 import { markRadius, markTextSize } from "../layout/base/sizes.ts";
@@ -18,7 +18,7 @@ import { num } from "../shapes/draw.ts";
 import { FONT_FAMILY } from "../text/faces.ts";
 import { escapeXml } from "./draw.ts";
 
-/** A mark and the rect it is drawn in: on a node, or in the legend (specs/decisions, "Marks of any kind", "The legend says only what the agent named"). */
+/** A mark and the rect it is drawn in: on a node, or in the legend (DECISIONS.md, "Marks of any kind", "The legend says only what the agent named"). */
 type DrawnMark = Pick<SceneMark, "mark" | "rect">;
 
 /** The picture a mark draws, as the bytes an SVG holds in a data URI. */

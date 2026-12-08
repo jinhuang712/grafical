@@ -1,4 +1,4 @@
-// Texts (specs/decisions, "A text is the picture's own words, and a note is words about one object"): words of the
+// Texts (DECISIONS.md, "A text is the picture's own words, and a note is words about one object"): words of the
 // picture's own, 12 px in the colour of a group's label, with no box unless the agent gave a fill or a border. A text
 // in a cell takes room as a node does, so the placement treats it as a node of the box its words need; a text at a side
 // or at the foot is placed around the drawing by the layout.

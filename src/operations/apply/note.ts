@@ -8,7 +8,7 @@ import { noteTargets } from "../checks/notes.ts";
 import type { OpOf } from "../ops.ts";
 import { badValue, firstRefusal, missingField, type Run, type State, touch } from "./shared.ts";
 
-// --- Notes (specs/decisions, "Notes as callouts or footnotes"): a note is named by its target, which has one at most. ---
+// --- Notes (DECISIONS.md, "Notes as callouts or footnotes"): a note is named by its target, which has one at most. ---
 
 /** The refusal of a note the diagram does not hold, with the targets nearest to it. */
 function unknownNote(d: Diagram, on: string, i: number): OpError {

@@ -1,6 +1,6 @@
-// What a name stands for (specs/decisions, "Edges that end at containers"). An edge joins two nodes, or a node and a
+// What a name stands for (DECISIONS.md, "Edges that end at containers"). An edge joins two nodes, or a node and a
 // container, or two containers. A container is a group, drawn as its system box, a layer, drawn as a band across
-// the diagram once an edge ends at it, or a lane (specs/decisions, "Lanes run one way"). What an end is and holds
+// the diagram once an edge ends at it, or a lane (DECISIONS.md, "Lanes run one way"). What an end is and holds
 // lies here: its kind, its nodes and the layers it covers. The rules for the two ends of one edge lie in
 // operations/checks/ends.ts. It holds too what a name holds across the sorts: every node, the nodes of a group, a lane
 // or a side of a wall, what an edge may pass or a reference may name, and which edges a wall lets through.

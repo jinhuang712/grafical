@@ -1,4 +1,4 @@
-// Paint: every colour and stroke value of a theme, by role (DESIGNS.md, "Looks are free, while shape and dash follow the type", specs/decisions, "A stylesheet is a .grafical file, and the built-in ones form a library").
+// Paint: every colour and stroke value of a theme, by role (DESIGNS.md, "Looks are free, while shape and dash follow the type", DECISIONS.md, "A stylesheet is a .grafical file, and the built-in ones form a library").
 // The SVG writer reads roles from a scene's paint and never holds a hex code itself.
 // The values of each theme live in its stylesheet in presets/ (themes.ts).
 
@@ -30,7 +30,7 @@ export interface NodeType extends NodePaint {
 
 export interface EdgePaint {
   stroke: string;
-  /** Dash pattern of a type of edge its stylesheet dashes (DESIGNS.md, "Looks are free, while shape and dash follow the type", specs/decisions, "Edges meet any side"). */
+  /** Dash pattern of a type of edge its stylesheet dashes (DESIGNS.md, "Looks are free, while shape and dash follow the type", DECISIONS.md, "Edges meet any side"). */
   dash?: string;
 }
 
@@ -62,7 +62,7 @@ export interface Paint {
     title: string;
     subtitle: string;
     note: string;
-    /** The words of a text of the picture's own (specs/decisions, "A text is the picture's own words, and a note is words about one object"). */
+    /** The words of a text of the picture's own (DECISIONS.md, "A text is the picture's own words, and a note is words about one object"). */
     text: string;
     legend: string;
     groupLabel: string;
@@ -73,23 +73,23 @@ export interface Paint {
     nodeSublabel: string;
     edgeLabel: string;
   };
-  /** The frame a legend may be drawn in (specs/decisions, "A legend is a grid beside the title unless the agent states otherwise"). */
+  /** The frame a legend may be drawn in (DECISIONS.md, "A legend is a grid beside the title unless the agent states otherwise"). */
   legend: { fill: string; stroke: string };
   /**
-   * A system box behind its nodes (specs/decisions, "Layers unseen, groups as systems"). Layers are not drawn. Its
+   * A system box behind its nodes (DECISIONS.md, "Layers unseen, groups as systems"). Layers are not drawn. Its
    * types beyond the one every group has with no type of its own, in the order of their blocks: what each sets apart
-   * (specs/decisions, "A type sets a shape and a dash, and one object cannot change them").
+   * (DECISIONS.md, "A type sets a shape and a dash, and one object cannot change them").
    */
   group: BoxPaint & { kinds: Record<string, GroupType> };
   /**
-   * How a box inside a box is told apart (specs/decisions, "Every layered diagram type"). alternate: the fill and the
+   * How a box inside a box is told apart (DECISIONS.md, "Every layered diagram type"). alternate: the fill and the
    * background take turns by depth. shade: each level a shade nearer the border
    * colour, which is darker on a light theme.
    */
   nesting: "alternate" | "shade";
-  /** A layer an edge ends at, drawn behind its groups: lighter than a group (specs/decisions, "Edges that end at containers"). */
+  /** A layer an edge ends at, drawn behind its groups: lighter than a group (DECISIONS.md, "Edges that end at containers"). */
   band: BoxPaint;
-  /** A lane, drawn behind everything else (specs/decisions, "Lanes run one way"). Lanes side by side share a border. */
+  /** A lane, drawn behind everything else (DECISIONS.md, "Lanes run one way"). Lanes side by side share a border. */
   lane: LanePaint;
   node: {
     radius: number;
@@ -102,10 +102,10 @@ export interface Paint {
     /** The types of edge, in the order of their blocks. */
     kinds: Record<EdgeKind, EdgeType>;
     arrow: { length: number; halfWidth: number };
-    /** An edge on the main path: a thicker edge and a larger arrowhead (specs/decisions, "Edges meet any side"). */
+    /** An edge on the main path: a thicker edge and a larger arrowhead (DECISIONS.md, "Edges meet any side"). */
     main: { strokeWidth: number; arrow: { length: number; halfWidth: number } };
     /**
-     * More weight levels (specs/decisions, "Edge weights"): a name and a width. `thin` is `strokeWidth` and `thick` is
+     * More weight levels (DECISIONS.md, "Edge weights"): a name and a width. `thin` is `strokeWidth` and `thick` is
      * `main.strokeWidth`; every other level lives here.
      */
     weights: Record<string, number>;
@@ -161,7 +161,7 @@ function builtInStates(P: Paint, id: string): { [W in keyof Stated]?: Stated[W] 
 
 /**
  * The nearest type of a type's chain that states an attribute, with the value it states: the diagram's own types from
- * `type` on, and then the built-in type of the theme at its end (specs/decisions, "The file and the model in the code
+ * `type` on, and then the built-in type of the theme at its end (DECISIONS.md, "The file and the model in the code
  * are one thing in two forms"). Undefined: no type of the chain states it.
  */
 export function stated<W extends keyof Stated>(
@@ -190,7 +190,7 @@ export function typeValue<W extends keyof Stated>(
 
 /**
  * What a node of a type is drawn with: the shape, the dash and the radius its type's chain states, in the paint of the
- * built-in type it starts from (specs/decisions, "A type sets a shape and a dash, and one object cannot change them").
+ * built-in type it starts from (DECISIONS.md, "A type sets a shape and a dash, and one object cannot change them").
  */
 export function drawnNode(
   P: Paint,
@@ -240,7 +240,7 @@ export function isEdgeType(P: Paint, name: string | undefined): name is EdgeKind
 
 /**
  * Whether an edge of a type draws an arrowhead at its end: unless the nearest type of its chain that says so says
- * `head: off`, as a link says two things are related with no direction (specs/decisions, "Edges meet any side").
+ * `head: off`, as a link says two things are related with no direction (DECISIONS.md, "Edges meet any side").
  */
 export function hasHead(P: Paint, types: OwnTypes, type: string): boolean {
   return typeValue(P, types, type, "head") !== "off";
@@ -248,7 +248,7 @@ export function hasHead(P: Paint, types: OwnTypes, type: string): boolean {
 
 /**
  * What tells the line of a type of edge from another's, so that edges of one line may share a trunk and a reader still
- * tells them apart (DESIGNS.md, "Looks are free, while shape and dash follow the type", specs/decisions, "Edges meet
+ * tells them apart (DESIGNS.md, "Looks are free, while shape and dash follow the type", DECISIONS.md, "Edges meet
  * any side"): a dashed line is that of the type that states its dash, and every solid type draws the same line, with an
  * arrowhead or with none.
  */
@@ -282,10 +282,10 @@ export function builtInTypes(P: Paint): string[] {
   return [...nodeTypes(P), ...edgeTypes(P), ...groupTypes(P)];
 }
 
-/** The longest arrowhead a heavy edge grows to, unless the thick one is longer (specs/decisions, "Edge weights"). */
+/** The longest arrowhead a heavy edge grows to, unless the thick one is longer (DECISIONS.md, "Edge weights"). */
 const ARROW_MAX = 12;
 
-/** The width of an edge in pixels, or undefined for a level the paint lacks (specs/decisions, "Edge weights"). */
+/** The width of an edge in pixels, or undefined for a level the paint lacks (DECISIONS.md, "Edge weights"). */
 export function edgeWidth(e: { weight?: string | number }, P: Paint): number | undefined {
   const w = e.weight ?? "thin";
   if (typeof w === "number") return w;
@@ -296,7 +296,7 @@ export function edgeWidth(e: { weight?: string | number }, P: Paint): number | u
 }
 
 /**
- * The width and arrowhead of an edge (specs/decisions, "Edge weights"). At the thin width the arrowhead is the thin
+ * The width and arrowhead of an edge (DECISIONS.md, "Edge weights"). At the thin width the arrowhead is the thin
  * one and at the thick width it is the main-path one. Between and past them it grows by
  * the same step per pixel, up to a length of ARROW_MAX. A narrower edge keeps the thin one.
  */

@@ -1,4 +1,4 @@
-// The groups the nodes and groups sit in (specs/decisions, "Layers unseen, groups as systems", "Every layered diagram
+// The groups the nodes and groups sit in (DECISIONS.md, "Layers unseen, groups as systems", "Every layered diagram
 // type"), checked over the whole diagram.
 
 import type { OpError } from "../../core/errors.ts";
@@ -15,7 +15,7 @@ import {
 
 /**
  * Group rules: members and inner groups name an existing group, and groups sit
- * inside each other at most three deep, with no group inside itself (specs/decisions, "Layers unseen, groups as systems", "Every layered diagram type").
+ * inside each other at most three deep, with no group inside itself (DECISIONS.md, "Layers unseen, groups as systems", "Every layered diagram type").
  */
 export function checkGroups(d: Diagram, index: number): OpError[] {
   const groups = d.groups ?? [];

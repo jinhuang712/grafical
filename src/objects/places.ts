@@ -1,7 +1,7 @@
-// Where each node is (specs/decisions, "A sort's file reads no other sort, and what links two sorts lies with the whole
+// Where each node is (DECISIONS.md, "A sort's file reads no other sort, and what links two sorts lies with the whole
 // diagram"): which nodes a layer holds and in what order, the order across its nodes and texts,
 // and the changes that put a node in a place or take it out. A diagram holds its nodes and its orders as the
-// file does (specs/decisions, "The file and the model in the code are one thing in two forms"): a node names its
+// file does (DECISIONS.md, "The file and the model in the code are one thing in two forms"): a node names its
 // layer, the diagram's nodes run in each layer in order across, and a layer's order across its members is an object
 // of its own. Every question about a node's place, and every change of one, asks here and nowhere else. A question
 // hands out no list for its caller to change: a change is asked for by name, and it gives the diagram new lists, so
@@ -108,7 +108,7 @@ export function membersIn(d: Diagram, layer: Layer): readonly string[] {
 
 /**
  * The order across that a layer keeps while a text sits in it, nodes and texts both, or undefined when it keeps none
- * (specs/decisions, "A text is the picture's own words, and a note is words about one object"). A layer with no text
+ * (DECISIONS.md, "A text is the picture's own words, and a note is words about one object"). A layer with no text
  * keeps its order in its nodes alone.
  */
 export function orderIn(d: Diagram, layer: Layer): readonly string[] | undefined {

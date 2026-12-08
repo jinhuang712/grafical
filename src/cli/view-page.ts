@@ -1,4 +1,4 @@
-// The page of `grafical view` (specs/decisions, "A viewer that only shows"): the picture, the list of changes beside it
+// The page of `grafical view` (DECISIONS.md, "A viewer that only shows"): the picture, the list of changes beside it
 // and the problems below, kept up to date from the server's events. The page and its script are one text each.
 
 import { FONT_FILES } from "../text/fonts.ts";

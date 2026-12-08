@@ -25,9 +25,9 @@ export interface Spaces {
 }
 
 /**
- * The margins of each grid column. A node's margin widens its whole column in every layer (specs/decisions, "Styles
+ * The margins of each grid column. A node's margin widens its whole column in every layer (DECISIONS.md, "Styles
  * set spacing as CSS does, and a later style wins"): each column keeps the largest left and right margin of the
- * nodes in it. A layer's left and right margins are room outside its content (specs/decisions, "Every attribute of a
+ * nodes in it. A layer's left and right margins are room outside its content (DECISIONS.md, "Every attribute of a
  * style may be set on the object itself"): its first node's column takes the left one and its last node's the right
  * one, as a node's own margin does; the layout keeps them from the canvas side too.
  */

@@ -53,7 +53,7 @@ export function endBoxes(c: Noded, id: string): { to?: Rect; from?: Rect } {
   return { ...(to === undefined ? {} : { to }), ...(from === undefined ? {} : { from }) };
 }
 
-/** Which ends of an edge meet a group, a layer or a lane it ends at (specs/decisions, "Step badges ride the edge"). */
+/** Which ends of an edge meet a group, a layer or a lane it ends at (DECISIONS.md, "Step badges ride the edge"). */
 export function insideOf(c: Noded, id: string) {
   const plan = c.ends.ends.get(id);
   return { start: plan?.from !== undefined, end: plan?.to !== undefined };
@@ -145,7 +145,7 @@ function stepper(w: EdgeWork, job: LabelJob, size: { w: number; h: number }) {
 }
 
 /**
- * Labels an edge: the text takes the slot, or stands off the step's badge in it (specs/decisions, "Step badges ride
+ * Labels an edge: the text takes the slot, or stands off the step's badge in it (DECISIONS.md, "Step badges ride
  * the edge").
  */
 export function labelEdge(w: EdgeWork, job: LabelJob): void {

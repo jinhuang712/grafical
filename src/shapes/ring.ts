@@ -1,4 +1,4 @@
-// A ring: a circle around a smaller filled dot, of one size (specs/decisions, "Every layered diagram type").
+// A ring: a circle around a smaller filled dot, of one size (DECISIONS.md, "Every layered diagram type").
 
 import { dot } from "./dot.ts";
 import { num } from "./draw.ts";

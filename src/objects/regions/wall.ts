@@ -10,7 +10,7 @@ import type { Read } from "../file/read.ts";
 import { ID, many } from "../file/words.ts";
 import { block } from "../file/write.ts";
 
-/** The wall's attributes after its id, in the order of its block (specs/decisions, "An attribute is declared once, and its order is its block's"). */
+/** The wall's attributes after its id, in the order of its block (DECISIONS.md, "An attribute is declared once, and its order is its block's"). */
 const WALL_FIELDS = {
   /** The nodes and groups of one side. */
   between: references({
@@ -40,7 +40,7 @@ const WALL_FIELDS = {
 export const WALL_ATTRIBUTES = table(WALL_FIELDS);
 
 /**
- * A wall (specs/decisions, "Walls as space"): empty space between two sides, each a list of nodes and groups. An edge
+ * A wall (DECISIONS.md, "Walls as space"): empty space between two sides, each a list of nodes and groups. An edge
  * from one side to the other crosses it only where `allow` names the edge, or a node or
  * group at one of its ends.
  */
@@ -48,7 +48,7 @@ export interface Wall extends Held<typeof WALL_FIELDS> {
   id: string;
 }
 
-/** Empty space between two sides (specs/decisions, "Walls as space"): nodes and groups; it lets through edges, nodes and groups. */
+/** Empty space between two sides (DECISIONS.md, "Walls as space"): nodes and groups; it lets through edges, nodes and groups. */
 export const wallSchema = z.strictObject({ id: nodeId, ...WALL_ATTRIBUTES.schema });
 
 /** A wall of a parsed file, as the model holds it. */

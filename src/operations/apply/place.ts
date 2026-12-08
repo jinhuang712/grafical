@@ -27,7 +27,7 @@ export function placeOf(op: Place, k: number, ids: readonly string[]): Place {
 export const placed = (op: Place) =>
   op.first === true || op.last === true || op.before !== undefined || op.after !== undefined;
 
-/** The fields that give a node its place in a layer (specs/decisions, "The agent states every order"). */
+/** The fields that give a node its place in a layer (DECISIONS.md, "The agent states every order"). */
 export const POSITION_FIELDS = ["first", "last", "before", "after"] as const;
 
 /** The refusal of a place that names more than one of the fields in `set`, of which one may be given. */
@@ -76,7 +76,7 @@ export interface SlotAsk {
 
 /**
  * Where in `list` the place puts a node. `self` is not in `list`. A place is required unless the layer is empty:
- * the agent states the order, and the engine never picks it (specs/decisions, "The agent states every order").
+ * the agent states the order, and the engine never picks it (DECISIONS.md, "The agent states every order").
  */
 export function resolveSlot(d: Diagram, ask: SlotAsk, i: number): Slot {
   const { list, pos } = ask;

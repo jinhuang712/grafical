@@ -36,7 +36,7 @@ const MIDDLE = 0.5;
 /**
  * How a drawn layer is painted. Its look is the agent's: without one, it is drawn as plain says, a bar as a box and a
  * band as a band. Over that paint lies what the layer's styles set and what it holds itself, as on a node
- * (specs/decisions, "A layer with no node as one bar", "An attribute means the same on every object it fits").
+ * (DECISIONS.md, "A layer with no node as one bar", "An attribute means the same on every object it fits").
  */
 function drawnAs(
   d: Diagram,
@@ -125,7 +125,7 @@ function middleOf(c: Framed, text: string): number {
 /**
  * Where a label the agent did not place starts: the leftmost seat in its group's head, every
  * 4 px, that no edge and no edge's label comes nearer than the engine keeps its edges. No edge or node moves for it: where no seat is clear, it sits at
- * the left, and the write is refused as title-blocked (specs/decisions, "A text the engine seats moves no node and no edge").
+ * the left, and the write is refused as title-blocked (DECISIONS.md, "A text the engine seats moves no node and no edge").
  */
 function groupSeat(c: Framed, assembled: Assembled, g: FGroup, ly: number): number {
   const { centre, m, T } = c;

@@ -18,10 +18,10 @@ type Edged = ReturnType<typeof edges>;
 export function walls(c: Edged) {
   steer(c);
   labelWalls(c);
-  // A badge its label's slot left touching something slides along its edge (specs/decisions, "Step badges ride the edge").
+  // A badge its label's slot left touching something slides along its edge (DECISIONS.md, "Step badges ride the edge").
   if (c.withText) settle(c);
 
-  // Notes (specs/decisions, "Notes as callouts or footnotes"): a card beside its target, or a footnote where the agent says so.
+  // Notes (DECISIONS.md, "Notes as callouts or footnotes"): a card beside its target, or a footnote where the agent says so.
   const placedNotes = c.withText ? notes(c) : [];
 
   return { ...c, placedNotes };

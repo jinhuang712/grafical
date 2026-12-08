@@ -1,4 +1,4 @@
-// What every attribute of a table does alike beyond its form in the file (specs/decisions, "An attribute is declared
+// What every attribute of a table does alike beyond its form in the file (DECISIONS.md, "An attribute is declared
 // once, and its order is its block's"): its flag's help, its words in `show`, its comparison and its flags in a diff,
 // and, from set.ts, its setting, its taking back, the check of what it names and the pruning of what was removed. Each
 // goes through the table in its order, so that words keep the block's order. What one attribute does alone stays

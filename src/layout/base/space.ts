@@ -1,7 +1,7 @@
-// How far apart things sit (specs/decisions, "Styles set spacing as CSS does, and a later style wins"): the
+// How far apart things sit (DECISIONS.md, "Styles set spacing as CSS does, and a later style wins"): the
 // stylesheet's diagram type gives the row gap, the column gap and the diagram's margin, the styles the diagram marks
 // change them, and the styles any region or node marks give it a margin of its own. What an object holds itself beats
-// the styles it marks (specs/decisions, "Every attribute of a style may be set on the object itself"). Pure.
+// the styles it marks (DECISIONS.md, "Every attribute of a style may be set on the object itself"). Pure.
 
 import type { Diagram } from "../../objects/diagram.ts";
 import type { Look } from "../../objects/file/style-attributes.ts";
@@ -83,7 +83,7 @@ export function spacingOf(d: Diagram): Spacing {
 /**
  * A layer's margins above and below, by its id: the largest of its own, its nodes', and those of the groups and the
  * columns whose first layer it is (above) or whose last layer it is (below). A margin is room outside an object's own
- * box (specs/decisions, "Every attribute of a style may be set on the object itself"), so a lane's is not here: it
+ * box (DECISIONS.md, "Every attribute of a style may be set on the object itself"), so a lane's is not here: it
  * lies outside the lane's band, which the layout places.
  */
 export function layerMargins(d: Diagram): (layer: string) => Margin {

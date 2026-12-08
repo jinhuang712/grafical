@@ -1,4 +1,4 @@
-// The columns the nodes follow (specs/decisions, "Columns beside layers"), checked over the whole diagram.
+// The columns the nodes follow (DECISIONS.md, "Columns beside layers"), checked over the whole diagram.
 
 import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";

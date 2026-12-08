@@ -38,7 +38,7 @@ function notLabelledEdge(s: State, id: string, i: number): OpError | undefined {
   return undefined;
 }
 
-/** What an edge's label looks like (specs/decisions, "An object names the styles it uses"). */
+/** What an edge's label looks like (DECISIONS.md, "An object names the styles it uses"). */
 function labelStyle(s: State, op: LabelOp, id: string, i: number): OpError[] {
   if (op.style === undefined) return [];
   const refused = notLabelledEdge(s, id, i);
@@ -63,7 +63,7 @@ function labelOwn(s: State, op: LabelOp, id: string, i: number): OpError[] {
 }
 
 /**
- * How a text's lines line up (specs/decisions, "An agent sets a label's breaks and its alignment"). A lane's default
+ * How a text's lines line up (DECISIONS.md, "An agent sets a label's breaks and its alignment"). A lane's default
  * depends on how it runs, so every lane keeps what was stated.
  */
 function labelAlign(s: State, op: LabelOp, id: string, i: number): OpError[] {
@@ -135,7 +135,7 @@ function orHad<T extends string>(given: string | undefined, had: T | undefined, 
   return given as T;
 }
 
-/** Where a group's label sits (specs/decisions, "A region's label sits at a fraction of a side"). */
+/** Where a group's label sits (DECISIONS.md, "A region's label sits at a fraction of a side"). */
 function groupTitleAt(d: Diagram, id: string, op: LabelOp) {
   if (op.at === RESET) {
     setLabel(d, id, { at: undefined });

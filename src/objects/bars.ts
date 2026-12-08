@@ -1,4 +1,4 @@
-// Which layers are drawn as bars (specs/decisions, "A layer with no node as one bar"). A layer with no node is a bar
+// Which layers are drawn as bars (DECISIONS.md, "A layer with no node as one bar"). A layer with no node is a bar
 // once an edge ends at it or it has a look, which needs the layers and the edges together, so it lies with the whole
 // diagram and not in the file of a layer.
 
@@ -12,7 +12,7 @@ export function isBar(d: Diagram, id: string): boolean {
 
 /**
  * The layers drawn as bars: those with no node that an edge ends at or that have a look
- * (specs/decisions, "A layer with no node as one bar", "Layers unseen, groups as systems").
+ * (DECISIONS.md, "A layer with no node as one bar", "Layers unseen, groups as systems").
  */
 export function barLayers(d: Diagram): Set<string> {
   const ends = new Set(d.edges.flatMap((e) => [e.from, e.to]));

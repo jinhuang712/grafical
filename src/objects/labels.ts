@@ -1,6 +1,6 @@
-// The labels of the diagram (specs/decisions, "A sort's file reads no other sort, and what links two sorts lies with the
+// The labels of the diagram (DECISIONS.md, "A sort's file reads no other sort, and what links two sorts lies with the
 // whole diagram"): what the `<label>` block on an edge or a region says, and the changes that set it or take it off.
-// A diagram holds its labels as the file does (specs/decisions, "The file and the model in the code are one thing in
+// A diagram holds its labels as the file does (DECISIONS.md, "The file and the model in the code are one thing in
 // two forms"): each is an object of its own that names what it is on, in the file's order of labels. Every question
 // about a label, and every change of one, asks here and nowhere else. A question hands out a value for reading: a
 // change is asked for by name, and it gives the diagram a new list, so that a list handed out before stays as it

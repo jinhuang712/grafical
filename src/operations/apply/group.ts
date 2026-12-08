@@ -34,7 +34,7 @@ import {
 } from "./shared.ts";
 import { styleOf } from "./style.ts";
 
-// --- Groups (specs/decisions, "Every layered diagram type") ---
+// --- Groups (DECISIONS.md, "Every layered diagram type") ---
 
 /** Puts nodes in a group, or takes them out of every group. */
 function setGroup(s: State, ids: readonly string[], group: string | undefined) {
@@ -170,7 +170,7 @@ export function removeGroup(s: State, id: string, how: { out: boolean }, i: numb
   d.groups = groups.filter((x) => x.id !== g.id);
   touch(s, g.id);
   setGroup(s, members, into);
-  // The edges that end at the group go with it, as a node's do (specs/decisions, "Edges that end at containers").
+  // The edges that end at the group go with it, as a node's do (DECISIONS.md, "Edges that end at containers").
   const gone = d.edges.filter((e) => e.from === g.id || e.to === g.id);
   d.edges = d.edges.filter((e) => e.from !== g.id && e.to !== g.id);
   touch(s, ...gone.map((e) => e.id));
@@ -184,7 +184,7 @@ export function setGroupType(g: Group, type: string): void {
 }
 
 /**
- * A group's type (specs/decisions, "A type sets a shape and a dash, and one object cannot change them"): a built-in one, one of
+ * A group's type (DECISIONS.md, "A type sets a shape and a dash, and one object cannot change them"): a built-in one, one of
  * the diagram's own group types, or `-` for the built-in type that draws it.
  */
 function groupType(s: State, g: Group, id: string, raw: string, i: number): OpError[] {
@@ -261,7 +261,7 @@ function groupLooks(s: State, op: OpOf<"group.set">, id: string, i: number): OpE
 
 /**
  * Puts groups, each with its inner groups, as one block in the order given: before or after another group, or first or
- * last among the groups and nodes beside them, in every layer they span (specs/decisions, "Every noun is changed by
+ * last among the groups and nodes beside them, in every layer they span (DECISIONS.md, "Every noun is changed by
  * `--set`, `--move` and `--remove`").
  */
 export function moveGroups(s: State, op: OpOf<"group.move">, i: number): OpError[] {
@@ -295,7 +295,7 @@ function unknownMoved(d: Diagram, op: OpOf<"group.move">, i: number): OpError | 
 }
 
 /**
- * A group's borders are its own and its inner groups' (specs/decisions, "Every layered diagram type"), so a group
+ * A group's borders are its own and its inner groups' (DECISIONS.md, "Every layered diagram type"), so a group
  * cannot go beside itself or a group around or inside it, and no group of one move holds another. The group it goes
  * beside must share a layer with it.
  */

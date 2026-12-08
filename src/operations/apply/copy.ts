@@ -1,4 +1,4 @@
-// Copying a group (specs/decisions, "A group copy holds its inside"): the copy, the groups inside it, its nodes and the
+// Copying a group (DECISIONS.md, "A group copy holds its inside"): the copy, the groups inside it, its nodes and the
 // edges between them, and with `outside` its edges to everything else.
 
 import type { OpError } from "../../core/errors.ts";
@@ -36,8 +36,8 @@ interface CopyPlace {
 
 /**
  * Copies a group, the groups inside it, its nodes and the edges between them, and with `outside` its edges to
- * everything else (specs/decisions, "A group copy holds its inside"). Each copied node joins its original's layer,
- * before or after the other group's borders there, as group.move puts them (specs/decisions, "The agent states every
+ * everything else (DECISIONS.md, "A group copy holds its inside"). Each copied node joins its original's layer,
+ * before or after the other group's borders there, as group.move puts them (DECISIONS.md, "The agent states every
  * order").
  */
 export function copyGroup(s: State, op: OpOf<"group.copy">, i: number): OpError[] {

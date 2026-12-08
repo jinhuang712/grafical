@@ -40,7 +40,7 @@ export function layoutFramed(diagram: Diagram, m: Measurer): { scene: Scene; cen
 
 /**
  * Nodes that lie wholly beside the nodes they connect to, which their edges must then
- * reach across (specs/decisions, "Who chose is punished"): a node with edges to two or more nodes whose centres lie at least
+ * reach across (DECISIONS.md, "Who chose is punished"): a node with edges to two or more nodes whose centres lie at least
  * its own width apart, left of the leftmost centre or right of the rightmost.
  */
 export function asideNodes(scene: Scene): { node: string; users: string[] }[] {
@@ -72,7 +72,7 @@ export function asideNodes(scene: Scene): { node: string; users: string[] }[] {
 
 /**
  * How bad the routes of a scene are, compared in order: crossings plus edges with
- * more than two bends plus nodes aside of what they connect to (specs/decisions, "Who chose is punished"), then
+ * more than two bends plus nodes aside of what they connect to (DECISIONS.md, "Who chose is punished"), then
  * crossings, then bends, then length.
  */
 function routeCost(scene: Scene): number[] {
@@ -81,14 +81,14 @@ function routeCost(scene: Scene): number[] {
   return [s.crossings + over + asideNodes(scene).length, s.crossings, s.bends, s.length];
 }
 
-/** A diagram's route cost (see routeCost), laid out without text: for comparing arrangements (specs/decisions, "Who chose is punished", "Records over prose"). */
+/** A diagram's route cost (see routeCost), laid out without text: for comparing arrangements (DECISIONS.md, "Who chose is punished", "Records over prose"). */
 export function arrangementCost(diagram: Diagram, m: Measurer): number[] {
   return routeCost(compute({ landed: land(diagram), m, withText: false }).scene);
 }
 
 /** What makes a diagram's edges hard to read: pairs that cross, and edges over two bends. */
 export interface EdgeTrouble {
-  /** Every point where two routes cross, as the route cost counts them (specs/decisions, "Who chose is punished"). */
+  /** Every point where two routes cross, as the route cost counts them (DECISIONS.md, "Who chose is punished"). */
   points: number;
   /** Pairs of edge ids whose routes cross, each pair once, in id order. */
   crossings: [string, string][];
@@ -168,7 +168,7 @@ export function bendsOf(points: Point[]): number {
   return bends;
 }
 
-/** The pairs of edges that cross, and the edges that bend more than twice (specs/decisions, "Records over prose"). */
+/** The pairs of edges that cross, and the edges that bend more than twice (DECISIONS.md, "Records over prose"). */
 export function edgeTrouble(diagram: Diagram, m: Measurer): EdgeTrouble {
   const { scene } = compute({ landed: land(diagram), m, withText: false });
   const { points, pairs } = crossingsOf(scene.edges);

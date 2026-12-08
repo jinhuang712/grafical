@@ -9,7 +9,7 @@ import type { Label } from "../../objects/texts/label.ts";
 import type { OpOf } from "../ops.ts";
 import { dupError, missingField, orNone, type Run, type State, touch } from "./shared.ts";
 
-// --- Walls (specs/decisions, "Walls as space") ---
+// --- Walls (DECISIONS.md, "Walls as space") ---
 // What the wall's attributes do alike comes from its table: their setting, their taking back and the refusal of ids
 // that do not exist. A wall with new sides is made again, since its sides are its identity, and its label lies with
 // the labels. Whether the sides lie above or beside each other, and which edges cross, is checked once the operation

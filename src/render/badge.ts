@@ -5,7 +5,7 @@ import type { Behind } from "./behind.ts";
 import { texts } from "./draw.ts";
 
 /**
- * Steps (specs/decisions, "Step badges ride the edge"): a ring in the edge's colour, centred on the edge, that hides
+ * Steps (DECISIONS.md, "Step badges ride the edge"): a ring in the edge's colour, centred on the edge, that hides
  * the edge inside it, and the number in the labels' colour.
  */
 export function drawSteps(scene: Scene, P: Paint, behindAt: Behind): string[] {

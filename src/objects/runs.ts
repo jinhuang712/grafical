@@ -1,4 +1,4 @@
-// Which way the lanes and the walls of a diagram run, and how they cut its layers (specs/decisions, "Lanes run one way",
+// Which way the lanes and the walls of a diagram run, and how they cut its layers (DECISIONS.md, "Lanes run one way",
 // "Walls as space"). Each answer needs the layers and nodes as well as the lanes or the walls, so it lies with the whole
 // diagram and not in the file of a lane or a wall.
 
@@ -48,7 +48,7 @@ function outsideRank(k: number, first: number, lanes: number): number {
   return first >= 0 && k < first ? -1 : lanes;
 }
 
-// Walls (specs/decisions, "Walls as space"): empty space between two sides, each a list of nodes and
+// Walls (DECISIONS.md, "Walls as space"): empty space between two sides, each a list of nodes and
 // groups. Which way a wall runs follows from the layers of its sides: across when one
 // side lies wholly above the other, up and down when they share layers and one side
 // sits left of the other in each. An edge from one side to the other crosses only
@@ -123,7 +123,7 @@ function cutOf(
 }
 
 /**
- * How a wall up and down splits each layer it spans (specs/decisions, "Walls as space"): in a layer with nodes of the
+ * How a wall up and down splits each layer it spans (DECISIONS.md, "Walls as space"): in a layer with nodes of the
  * left side, the nodes up to its last one lie left; in a layer with only nodes of the
  * right side, the nodes before its first one. A node between the two sides would
  * stand in the wall, and a layer with neither side has no place for it: both are

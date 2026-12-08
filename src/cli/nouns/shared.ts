@@ -33,7 +33,7 @@ export interface Verb {
   flags: Flag[];
   /** Options the call cannot leave out. */
   required?: Flag[];
-  /** The style's attributes its object holds itself, which it also takes as flags of their own (specs/decisions, "Every attribute of a style may be set on the object itself"). */
+  /** The style's attributes its object holds itself, which it also takes as flags of their own (DECISIONS.md, "Every attribute of a style may be set on the object itself"). */
   own?: readonly string[];
 }
 

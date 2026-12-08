@@ -22,7 +22,7 @@ export interface RouteExtra {
   forbidGap: Map<string, [number, number][]>;
   /** Left end of the label of each sideways edge that has one. */
   sideLabelX: Map<string, number>;
-  /** Edges routed to a stand-in for a container (specs/decisions, "Edges that end at containers"): they never share a port or trunk. */
+  /** Edges routed to a stand-in for a container (DECISIONS.md, "Edges that end at containers"): they never share a port or trunk. */
   alone: Set<string>;
   /**
    * The ends, by edge id, that meet a band across layers: the band spans the content, so
@@ -30,11 +30,11 @@ export interface RouteExtra {
    */
   bandEnds: Map<string, { from: boolean; to: boolean }>;
   /**
-   * Edges that never leave by a side: those to a column lane (specs/decisions, "Lanes run one way"), whose border
+   * Edges that never leave by a side: those to a column lane (DECISIONS.md, "Lanes run one way"), whose border
    * runs the whole height and would leave a side exit only a stub.
    */
   noSideExit: Set<string>;
-  /** Group nodes across, with the layers they span and the nodes inside them (specs/decisions, "Layers unseen, groups as systems", "Every layered diagram type"). */
+  /** Group nodes across, with the layers they span and the nodes inside them (DECISIONS.md, "Layers unseen, groups as systems", "Every layered diagram type"). */
   boxes: Box[];
   /**
    * x spans, by layer, where an edge between two nodes of the layer may not run through the
@@ -104,12 +104,12 @@ export interface LabelBox {
   h: number;
   /**
    * A step's badge rides the edge at one end of the node, which must lie over a straight
-   * part (specs/decisions, "Step badges ride the edge"): how far the edge's arrowheads reach, at its start and end.
+   * part (DECISIONS.md, "Step badges ride the edge"): how far the edge's arrowheads reach, at its start and end.
    */
   badge?: { start: number; end: number };
   /** The label wrapped onto more lines, narrower: asked for only when it does not fit on one. */
   narrower?: () => LabelForm[];
-  /** The agent took the label off its edge (specs/decisions, "An edge's label sits on its edge"). */
+  /** The agent took the label off its edge (DECISIONS.md, "An edge's label sits on its edge"). */
   beside?: boolean;
 }
 
@@ -171,7 +171,7 @@ export interface Plan {
    */
   turn: number | undefined;
   /**
-   * A side entry (specs/decisions, "Edges meet any side"): the edge leaves its source's top or bottom at this x, runs
+   * A side entry (DECISIONS.md, "Edges meet any side"): the edge leaves its source's top or bottom at this x, runs
    * straight to the target's layer, and turns into its left or right side at the
    * middle of the layer. Undefined for every other edge.
    */
@@ -226,7 +226,7 @@ export interface VisitLabel {
   maxWidth: number;
   narrower: (() => LabelForm[]) | undefined;
   /**
-   * A step's badge rides the edge at one end of the label (specs/decisions, "Step badges ride the edge"): how far the edge's
+   * A step's badge rides the edge at one end of the label (DECISIONS.md, "Step badges ride the edge"): how far the edge's
    * arrowheads reach into the gutter from its top and from its bottom, where the edge meets a node.
    */
   badge?: { top: number; bottom: number };
@@ -240,7 +240,7 @@ export interface Routing {
   rows: number[];
   /**
    * The edges whose label no gutter of their path could hold clear of the other edges, each
-   * with those gutters (specs/decisions, "A text the engine seats moves no node and no edge"). The label sits in the slot
+   * with those gutters (DECISIONS.md, "A text the engine seats moves no node and no edge"). The label sits in the slot
    * that costs least, and the write is refused.
    */
   blocked: Map<string, number[]>;

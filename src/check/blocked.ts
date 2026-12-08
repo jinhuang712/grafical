@@ -59,7 +59,7 @@ function checkUnmetSides(scene: Scene, out: Found[]): void {
   }
 }
 
-/** A fact stated to steer an edge that could not hold (specs/decisions, "An edge is steered by facts and never by coordinates"). */
+/** A fact stated to steer an edge that could not hold (DECISIONS.md, "An edge is steered by facts and never by coordinates"). */
 function checkRefusedSteers(scene: Scene, out: Found[]): void {
   for (const e of scene.edges) {
     for (const code of e.refused ?? []) out.push({ code, elements: [e.id], facts: {} });
@@ -111,7 +111,7 @@ function checkBlockedWalls(scene: Scene, out: Found[]): void {
  * An edge's label, or its step's badge, that no gutter of its path could hold clear of the
  * other edges, a wall's label that no place along its wall holds clear of the edges across
  * it, and a note's card with no place beside its target: no edge moves for it, so it lies
- * across them (specs/decisions, "Unreadable is refused and costly is reported"). The agent shortens or drops the text,
+ * across them (DECISIONS.md, "Unreadable is refused and costly is reported"). The agent shortens or drops the text,
  * widens a node, changes layers, or makes the note a footnote; the engine never widens a node for
  * its edges (decided by the owner on 2026-10-17). The elements name the edge, the wall or the
  * note's target, then what lies across the text: edges, and for an edge's label the borders of

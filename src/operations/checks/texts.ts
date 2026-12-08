@@ -1,4 +1,4 @@
-// The texts (specs/decisions, "A text is the picture's own words, and a note is words about one object"), checked over
+// The texts (DECISIONS.md, "A text is the picture's own words, and a note is words about one object"), checked over
 // the whole diagram: the place of each and the orders of the layers that hold them.
 
 import type { OpError } from "../../core/errors.ts";
@@ -10,7 +10,7 @@ import { orderId } from "../../objects/regions/layer.ts";
 import type { DiagramText } from "../../objects/texts/text.ts";
 
 /**
- * Text rules (specs/decisions, "A text is the picture's own words, and a note is words about one object"): a text has one place, a cell of a layer that
+ * Text rules (DECISIONS.md, "A text is the picture's own words, and a note is words about one object"): a text has one place, a cell of a layer that
  * exists, a side with a fraction, or the foot, and its layer's order lists its members in the order of its nodes. No edge ends at a text.
  */
 export function checkTexts(d: Diagram, index: number): OpError[] {

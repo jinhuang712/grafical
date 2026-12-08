@@ -1,4 +1,4 @@
-// The answers of a write (specs/decisions, "An answer says what happened, and a write reports only what it changed"):
+// The answers of a write (DECISIONS.md, "An answer says what happened, and a write reports only what it changed"):
 // what the pipeline did (src/pipeline/write.ts) is said back as the outcome, the changes and the warnings that moved.
 // A refusal becomes a block for each problem.
 
@@ -27,7 +27,7 @@ export function refused(r: Report): Answer {
 
 /**
  * Applies an operation to the file's diagram and writes it, or refuses and writes nothing
- * (specs/decisions, "An answer says what happened, and a write reports only what it changed"). It answers what it did
+ * (DECISIONS.md, "An answer says what happened, and a write reports only what it changed"). It answers what it did
  * to each object, found by comparing the diagram before and after, and how the warnings moved: the ones it brought,
  * with the command as their source, and the ones it cleared. A file it would leave byte for byte as it is stays
  * unwritten.
@@ -52,7 +52,7 @@ export async function runWrite(
 }
 
 /**
- * What a command would do, with --try (specs/decisions, "Records over prose"): what it would do to each object, and
+ * What a command would do, with --try (DECISIONS.md, "Records over prose"): what it would do to each object, and
  * the counts of the drawing before and after it, with nothing written. The agent decides what to try; grafical
  * measures.
  */

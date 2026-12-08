@@ -82,7 +82,7 @@ function straightSlots(v: Visit, lab: VisitLabel): Candidate[] {
 }
 
 /**
- * On the run, clear of its corners, so that the edge reads through the label (specs/decisions, "An edge's label sits
+ * On the run, clear of its corners, so that the edge reads through the label (DECISIONS.md, "An edge's label sits
  * on its edge"). A run too short for the label carries it on the edge where it comes in or goes out, the edge passing
  * through it.
  */
@@ -108,7 +108,7 @@ function offRunSlots(v: Visit, lab: VisitLabel): Candidate[] {
   const len = v.hi - v.lo;
   const c = (v.lo + v.hi) / 2;
   const reach = Math.max(0, (len + lab.w) / 2 - Math.min(TOUCH, len));
-  // A step's badge sits on the run itself, under one end of the label (specs/decisions, "Step badges ride the edge").
+  // A step's badge sits on the run itself, under one end of the label (DECISIONS.md, "Step badges ride the edge").
   const fits = (x0: number) =>
     lab.badge === undefined || onRun(v, x0) || onRun(v, x0 + lab.w - 2 * STEP.r);
   const out: Candidate[] = [];
@@ -183,7 +183,7 @@ function badgeCrowded(g: SlotGutter, v: Visit, lab: VisitLabel, c: Candidate): b
 /**
  * Whether a slot is closed whatever the order: a group side runs through it, the label's own edge crosses it, or,
  * for a badge beside its text, which sits on the edge itself, another edge passes near it, up or down, at any layer
- * (specs/decisions, "Step badges ride the edge").
+ * (DECISIONS.md, "Step badges ride the edge").
  */
 function closed(g: SlotGutter, v: Visit, lab: VisitLabel, c: Candidate): boolean {
   const { x0, x1 } = spanOf(lab, c);

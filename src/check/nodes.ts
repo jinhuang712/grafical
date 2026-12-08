@@ -14,7 +14,7 @@ import type { Found } from "./found.ts";
 
 /** An edge may graze a node's rect by this much, at its ports. */
 export const PORT_TOLERANCE = 4;
-/** How far a text's box may reach under a corner mark before the mark covers it (specs/decisions, "Marks of any kind"). */
+/** How far a text's box may reach under a corner mark before the mark covers it (DECISIONS.md, "Marks of any kind"). */
 export const MARK_TEXT_SLACK = 3;
 
 /** What is solid: the nodes, the texts in cells and the bars. */
@@ -42,7 +42,7 @@ export function checkNodeOverlap(scene: Scene, out: Found[]): void {
 }
 
 /**
- * A mark must not cover text or another node (specs/decisions, "Marks of any kind"). A corner mark sticks out of its
+ * A mark must not cover text or another node (DECISIONS.md, "Marks of any kind"). A corner mark sticks out of its
  * node, so a long label or a close neighbour can meet it.
  */
 export function checkMarkCovers(scene: Scene, out: Found[]): void {
@@ -91,7 +91,7 @@ export function checkEdgeThroughNode(scene: Scene, out: Found[]): void {
   }
 }
 
-/** A node that is not a member lies inside a group's border (specs/decisions, "Layers unseen, groups as systems"). */
+/** A node that is not a member lies inside a group's border (DECISIONS.md, "Layers unseen, groups as systems"). */
 export function checkGroupIntruder(scene: Scene, out: Found[]): void {
   for (const g of scene.groups ?? []) {
     const members = new Set(g.members);
@@ -106,7 +106,7 @@ export function checkGroupIntruder(scene: Scene, out: Found[]): void {
   }
 }
 
-/** Every node of a lane lies inside it, and no other node does (specs/decisions, "Lanes run one way"). */
+/** Every node of a lane lies inside it, and no other node does (DECISIONS.md, "Lanes run one way"). */
 export function checkLaneStray(scene: Scene, out: Found[]): void {
   for (const x of scene.lanes ?? []) {
     const members = new Set(x.members);

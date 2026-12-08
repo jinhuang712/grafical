@@ -31,7 +31,7 @@ export interface ShapeDef {
   name: Shape;
   /** A dot has one size, a small box of no step, and draws no label. */
   dot: boolean;
-  /** Has it a slot for a mark left of its text (specs/decisions, "Marks of any kind")? */
+  /** Has it a slot for a mark left of its text (DECISIONS.md, "Marks of any kind")? */
   leftSlot: boolean;
   /** Does the room for text narrow as the text block grows? Only a diamond's does. */
   narrowsWithText: boolean;

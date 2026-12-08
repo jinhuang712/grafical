@@ -1,5 +1,5 @@
 // Who leaves and who joins a group, a lane or a column, said by member: set on the member, never on the container.
-// Each sort's table names the references that make its objects members (specs/decisions, "An attribute is declared
+// Each sort's table names the references that make its objects members (DECISIONS.md, "An attribute is declared
 // once, and its order is its block's"), and the diff's context says what holds each member now.
 
 import type { Target } from "../../objects/file/attribute.ts";

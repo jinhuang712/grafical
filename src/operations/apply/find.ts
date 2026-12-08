@@ -129,7 +129,7 @@ export const paintOf = ({ d, themes }: Told): Paint => themes.of(d.stylesheet).p
 
 /**
  * Every style a diagram may mark, in the order that decides between them: its stylesheet's, then its own
- * (specs/decisions, "Styles set spacing as CSS does, and a later style wins").
+ * (DECISIONS.md, "Styles set spacing as CSS does, and a later style wins").
  */
 const styleIds = ({ d, themes }: Told): string[] => [
   ...themes.of(d.stylesheet).styles.map((x) => x.id),
@@ -147,11 +147,11 @@ export function unknownStyle(s: Told, id: string, i: number, field: string): OpE
   };
 }
 
-/** Whether the diagram or its stylesheet names a style (specs/decisions, "Styles set spacing as CSS does, and a later style wins"). */
+/** Whether the diagram or its stylesheet names a style (DECISIONS.md, "Styles set spacing as CSS does, and a later style wins"). */
 export const knownStyle = (s: Told, name: string) => styleIds(s).includes(name);
 
 /**
- * An edge whose type draws no arrowhead, as a link has no direction, takes no arrowheads at all (specs/decisions,
+ * An edge whose type draws no arrowhead, as a link has no direction, takes no arrowheads at all (DECISIONS.md,
  * "Edges meet any side"): the refusal names the edge and its type.
  */
 export function bothOnLink(

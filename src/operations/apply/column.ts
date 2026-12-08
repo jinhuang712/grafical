@@ -23,7 +23,7 @@ import {
 } from "./shared.ts";
 import { styleOf } from "./style.ts";
 
-// --- Columns (specs/decisions, "Columns beside layers") ---
+// --- Columns (DECISIONS.md, "Columns beside layers") ---
 // Members are nodes, or groups that bring their nodes. Layers are put in column order once the operation is applied.
 
 /** A column as the diagram holds it. */

@@ -1,5 +1,5 @@
 // A stylesheet is a .grafical file of looks: one <stylesheet> block, then <type>, <style> and <weight>
-// blocks that say every value of a theme (specs/decisions, "A stylesheet is a .grafical file, and the built-in ones form a library").
+// blocks that say every value of a theme (DECISIONS.md, "A stylesheet is a .grafical file, and the built-in ones form a library").
 // The built-in themes are stylesheets too, and a stylesheet an agent writes starts from one of them.
 
 import type { OpError } from "../core/errors.ts";
@@ -23,7 +23,7 @@ export interface Reading {
 /** The attribute by which a type of a built-in stylesheet says the sort of object it is a type of: `base: @edge`. */
 const BASE = "base";
 
-/** A style's value as stored, or undefined when it is not one (specs/decisions, "Styles set spacing as CSS does, and a later style wins"). */
+/** A style's value as stored, or undefined when it is not one (DECISIONS.md, "Styles set spacing as CSS does, and a later style wins"). */
 export function styleValue(name: string, raw: unknown): unknown {
   if (name in SPACE_ATTRS) return check("space", raw);
   if (name === "border-width") return check("width", raw);

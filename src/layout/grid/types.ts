@@ -3,7 +3,7 @@ import type { AlignmentProblem } from "./align.ts";
 
 export type GroupCode = "group-split" | "group-conflict" | "wall-sides" | "column-order";
 
-/** A group whose members cannot be boxed together (specs/decisions, "Layers unseen, groups as systems"). */
+/** A group whose members cannot be boxed together (DECISIONS.md, "Layers unseen, groups as systems"). */
 export interface GroupProblem {
   code: GroupCode;
   group: string;

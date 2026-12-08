@@ -1,4 +1,4 @@
-// A write carried to its end (specs/decisions, "An answer says what happened, and a write reports only what it
+// A write carried to its end (DECISIONS.md, "An answer says what happened, and a write reports only what it
 // changed"): what src/pipeline/pipeline.ts planned is written, or only measured with --try, and handed back as plain
 // data for the command line to answer with.
 

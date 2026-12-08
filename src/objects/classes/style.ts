@@ -10,7 +10,7 @@ import { ID, many } from "../file/words.ts";
 import { block } from "../file/write.ts";
 
 /**
- * A named look that objects mark (specs/decisions, "An object names the styles it uses", "Styles set spacing as CSS
+ * A named look that objects mark (DECISIONS.md, "An object names the styles it uses", "Styles set spacing as CSS
  * does, and a later style wins"). Spacing is in pixels on the 4 px grid. An attribute that does not apply to the
  * object marking it is left out, as in CSS.
  */

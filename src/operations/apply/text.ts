@@ -20,7 +20,7 @@ import {
   touch,
 } from "./shared.ts";
 
-// --- Texts (specs/decisions, "A text is the picture's own words, and a note is words about one object") ---
+// --- Texts (DECISIONS.md, "A text is the picture's own words, and a note is words about one object") ---
 
 /** The refusal of a text the diagram does not hold, with the ids nearest to it. */
 function unknownText(d: Diagram, id: string, i: number, field: string): OpError {
@@ -38,7 +38,7 @@ function unknownText(d: Diagram, id: string, i: number, field: string): OpError 
   };
 }
 
-/** The place an operation gives a text: a cell, a side with a fraction, or the foot (specs/decisions, "A text is the picture's own words, and a note is words about one object"). */
+/** The place an operation gives a text: a cell, a side with a fraction, or the foot (DECISIONS.md, "A text is the picture's own words, and a note is words about one object"). */
 interface TextAt extends Place {
   layer?: string | undefined;
   side?: string | undefined;

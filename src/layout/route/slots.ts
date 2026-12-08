@@ -47,7 +47,7 @@ const SHARED = "\u0001";
  * starts at the node's left corner: out along the node's own boundary to the left,
  * across the far boundary from left to right, and back along the node's boundary
  * from the right. Ports in this order, left to right, give runs that need not
- * cross (specs/decisions, "Edges meet any side"). `centre` is the node's centre.
+ * cross (DECISIONS.md, "Edges meet any side"). `centre` is the node's centre.
  */
 function around(e: End, centre: number): [number, number] {
   const n = e.node;

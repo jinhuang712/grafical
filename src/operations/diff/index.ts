@@ -1,4 +1,4 @@
-// The difference between two diagrams, as operations (specs/decisions, "Git as the history", "One command is one
+// The difference between two diagrams, as operations (DECISIONS.md, "Git as the history", "One command is one
 // write, and running it twice changes nothing"). Applied to `before` one after another, each a write of its own, the
 // operations give `after`, file for file. Each is placed so that it leaves a diagram the model accepts where an order
 // can; a picture in between may still draw wrong, and that write refuses it, as the owner expects. Each fact that

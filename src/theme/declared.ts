@@ -1,6 +1,6 @@
 // Which types a stylesheet may set and what each type's block holds: a built-in stylesheet declares the types of node,
 // edge and group by their `base`, and a stylesheet of the agent's sets only those its base declares
-// (specs/decisions, "The code is cut by five concepts: element, shape, class, theme and layout").
+// (DECISIONS.md, "The code is cut by five concepts: element, shape, class, theme and layout").
 
 import type { TypeSort } from "../objects/classes/type.ts";
 import type { Block } from "../objects/file/read.ts";

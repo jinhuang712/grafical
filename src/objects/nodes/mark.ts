@@ -11,7 +11,7 @@ import { many, resettable, TEXT } from "../file/words.ts";
 import { type Attr, block, opt, quote, ref } from "../file/write.ts";
 
 /**
- * Where a mark sits on a node (specs/decisions, "Marks of any kind"): over one of its four corners, or in a column
+ * Where a mark sits on a node (DECISIONS.md, "Marks of any kind"): over one of its four corners, or in a column
  * inside the box, left of the text.
  */
 export const MARK_SLOTS = ["top-left", "top-right", "bottom-left", "bottom-right", "left"] as const;
@@ -19,7 +19,7 @@ export type MarkSlot = (typeof MARK_SLOTS)[number];
 
 /**
  * A mark: an emoji or a short text, or an SVG or PNG file next to the diagram file.
- * A file is kept with its SHA-256, so a changed file is caught (DESIGNS.md, "The same file gives the same picture on any machine", specs/decisions, "Marks of any kind").
+ * A file is kept with its SHA-256, so a changed file is caught (DESIGNS.md, "The same file gives the same picture on any machine", DECISIONS.md, "Marks of any kind").
  */
 export type Mark =
   | string
@@ -42,7 +42,7 @@ const markWords = z
   .refine((v) => graphemes(v).length <= MARK_TEXT_MAX, { message: "mark-too-long" });
 
 /**
- * What a text mark may set beyond its text, in the order of its block (specs/decisions, "Marks of any kind").
+ * What a text mark may set beyond its text, in the order of its block (DECISIONS.md, "Marks of any kind").
  * Colors are `#rrggbb`, kept as hex: `mark --set` turns a name of MARK_COLORS into its hex.
  */
 const STYLE_FIELDS = {
@@ -100,7 +100,7 @@ const MARK_FIELDS = {
 export const MARK_ATTRIBUTES = table(MARK_FIELDS);
 
 /**
- * What a text mark may set beyond its text (specs/decisions, "Marks of any kind").
+ * What a text mark may set beyond its text (DECISIONS.md, "Marks of any kind").
  * Every field is absent when it holds its default: a dark badge, light or dark text
  * that reads on it, no border, a rounded shape, the medium size.
  */
@@ -139,12 +139,12 @@ export function markText(m: Mark): string | undefined {
   return "text" in m ? m.text : undefined;
 }
 
-/** What the legend names a mark by: its emoji or text, or its file's name (specs/decisions, "The legend says only what the agent named"). */
+/** What the legend names a mark by: its emoji or text, or its file's name (DECISIONS.md, "The legend says only what the agent named"). */
 export function markName(m: Mark): string {
   return markText(m) ?? (m as { file: string }).file;
 }
 
-/** The most characters a text mark may hold; a longer text belongs in the label (specs/decisions, "Marks of any kind"). */
+/** The most characters a text mark may hold; a longer text belongs in the label (DECISIONS.md, "Marks of any kind"). */
 export const MARK_TEXT_MAX = 6;
 
 /** The characters a person sees, so that one emoji counts as one. */
@@ -154,7 +154,7 @@ export function graphemes(s: string): string[] {
   );
 }
 
-/** Does this text hold one emoji? Anything else short is drawn as text (specs/decisions, "Marks of any kind"). */
+/** Does this text hold one emoji? Anything else short is drawn as text (DECISIONS.md, "Marks of any kind"). */
 export function isEmoji(text: string): boolean {
   return /^\p{Extended_Pictographic}/u.test(text) && graphemes(text).length === 1;
 }
@@ -171,7 +171,7 @@ export function isMarkFile(v: string): boolean {
   return /\.(svg|png)$/i.test(v);
 }
 
-/** Is this longer than any mark can be, so that no mark is named by it (specs/decisions, "The legend says only what the agent named")? */
+/** Is this longer than any mark can be, so that no mark is named by it (DECISIONS.md, "The legend says only what the agent named")? */
 export function markNameTooLong(name: string): boolean {
   return !isMarkFile(name) && graphemes(name).length > MARK_TEXT_MAX;
 }

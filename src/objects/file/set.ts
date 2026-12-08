@@ -1,4 +1,4 @@
-// What every attribute of a table does alike when an operation sets it (specs/decisions, "An attribute is declared
+// What every attribute of a table does alike when an operation sets it (DECISIONS.md, "An attribute is declared
 // once, and its order is its block's"): its value from the operation's words, its setting and its taking back with
 // `-`, the check that what it names exists, and the pruning of what was removed. Each goes through the table in its
 // order, so that refusals keep the block's order. What one attribute does alone stays beside its sort's table.

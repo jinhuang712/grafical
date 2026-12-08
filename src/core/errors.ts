@@ -1,7 +1,7 @@
-// What grafical reports back to the caller (DESIGNS.md, "Every write is checked, and each defect has an owner", "The command line comes first, and it holds all an agent needs", specs/decisions, "Defects owned by who can fix them").
+// What grafical reports back to the caller (DESIGNS.md, "Every write is checked, and each defect has an owner", "The command line comes first, and it holds all an agent needs", DECISIONS.md, "Defects owned by who can fix them").
 
 /**
- * What is there, as discrete values (specs/decisions, "Records over prose", "Refusals say what happened and which commands
+ * What is there, as discrete values (DECISIONS.md, "Records over prose", "Refusals say what happened and which commands
  * can change it"): never a sentence, and never a command to run. The code says what happened; these say what is
  * there. They print in FACT_ORDER.
  */
@@ -145,7 +145,7 @@ export const FACT_ORDER: readonly (keyof Facts)[] = [
 
 /**
  * Every code an operation error may carry. A code names the kind of problem, so that the agent and the harness
- * can tell one from another; what to change is in the error's own facts, never in a page to look up (specs/decisions,
+ * can tell one from another; what to change is in the error's own facts, never in a page to look up (DECISIONS.md,
  * "Help for the tool, guides for best practice").
  */
 export const ERROR_CODES = [
@@ -236,7 +236,7 @@ export type ErrorCode = (typeof ERROR_CODES)[number];
 
 /**
  * The codes of a command line grafical cannot read: commander's refusals, in kebab case, and grafical's own. Each
- * exits 2 (specs/decisions, "Refusals say what happened and which commands can change it").
+ * exits 2 (DECISIONS.md, "Refusals say what happened and which commands can change it").
  */
 export const USAGE_CODES = [
   "bad-port",
@@ -255,11 +255,11 @@ export const USAGE_CODES = [
 export type UsageCode = (typeof USAGE_CODES)[number];
 
 /**
- * The codes of a warning: written, exit 0, and a measured condition (specs/decisions, "Refusals say what happened and which
+ * The codes of a warning: written, exit 0, and a measured condition (DECISIONS.md, "Refusals say what happened and which
  * commands can change it", "An answer says what happened, and a write reports only what it changed"), in the order they
- * print: an edge with more than two bends (specs/decisions, "Who chose is punished"), the places the counts passing, across,
- * tight and crowded count (specs/decisions, "Composition counts"), a node no edge reaches, an edge alike from every node of
- * a group to one end (specs/decisions, "An edge from every node of a group is a warning"), and two edges that cross.
+ * print: an edge with more than two bends (DECISIONS.md, "Who chose is punished"), the places the counts passing, across,
+ * tight and crowded count (DECISIONS.md, "Composition counts"), a node no edge reaches, an edge alike from every node of
+ * a group to one end (DECISIONS.md, "An edge from every node of a group is a warning"), and two edges that cross.
  */
 export const WARNING_CODES = [
   "bent-edge",
@@ -276,7 +276,7 @@ export type WarningCode = (typeof WARNING_CODES)[number];
 
 /**
  * A measured condition, which is written: its code and what is there. Its identity is its code and its facts, so
- * that a write reports only the warnings it brought and those it cleared (specs/decisions, "An answer says what
+ * that a write reports only the warnings it brought and those it cleared (DECISIONS.md, "An answer says what
  * happened, and a write reports only what it changed").
  */
 export interface Warning {
@@ -297,7 +297,7 @@ export interface OpError {
   facts?: Facts;
   /**
    * Found in the whole diagram the operation makes, so that the write path asks whether the file already had it
-   * (specs/decisions, "Refusals say what happened and which commands can change it").
+   * (DECISIONS.md, "Refusals say what happened and which commands can change it").
    */
   whole?: true;
   /**
@@ -336,7 +336,7 @@ export const DEFECT_CODES = [
 export type DefectCode = (typeof DEFECT_CODES)[number];
 
 /**
- * Who can fix a defect (specs/decisions, "Defects owned by who can fix them"). The agent can shorten a label or change a
+ * Who can fix a defect (DECISIONS.md, "Defects owned by who can fix them"). The agent can shorten a label or change a
  * character. Only the engine can move an edge or a node, so it must avoid the
  * rest itself.
  */
@@ -347,35 +347,35 @@ export const DEFECT_OWNER: Record<DefectCode, DefectOwner> = {
   "missing-glyph": "agent",
   "mark-covers": "agent",
   // The router takes every edge a wall does not let through round it where it can; the agent's nodes leave this one no
-  // way round: it allows the edge or moves one (specs/decisions, "Walls as space", "What a drawn thing keeps off follows
+  // way round: it allows the edge or moves one (DECISIONS.md, "Walls as space", "What a drawn thing keeps off follows
   // where its place comes from").
   "wall-crossed": "agent",
   "node-overlap": "engine",
   "edge-through-node": "engine",
   "label-collision": "engine",
-  // A step's badge rides its edge, which only the engine places (specs/decisions, "Step badges ride the edge").
+  // A step's badge rides its edge, which only the engine places (DECISIONS.md, "Step badges ride the edge").
   "step-collision": "engine",
   "edge-overlap": "engine",
   "text-crossing": "engine",
   "group-intruder": "engine",
   "lane-stray": "engine",
-  // One x would have served both ends of the edge (specs/decisions, "Who chose is punished").
+  // One x would have served both ends of the edge (DECISIONS.md, "Who chose is punished").
   "needless-bend": "engine",
   // An edge runs where a group's title or a column's heading sits. A title at a stated place and a heading are fixed: the
-  // router keeps edges off them where it can, and an edge it could not is the agent's (specs/decisions, "What a drawn
+  // router keeps edges off them where it can, and an edge it could not is the agent's (DECISIONS.md, "What a drawn
   // thing keeps off follows where its place comes from"). A title the engine seats moves no edge where no seat is clear
-  // (specs/decisions, "A text the engine seats moves no node and no edge"). The agent states another place, or moves a node.
+  // (DECISIONS.md, "A text the engine seats moves no node and no edge"). The agent states another place, or moves a node.
   "title-blocked": "agent",
   // A bar crosses a group where it would cover the group's title, and no title moves for a bar: the agent places the title
-  // elsewhere or moves the layer (specs/decisions, "A layer with no node as one bar").
+  // elsewhere or moves the layer (DECISIONS.md, "A layer with no node as one bar").
   "bar-in-group": "agent",
-  // No seat is clear for a text the engine seats, an edge's label among them, and no edge moves for it (specs/decisions,
+  // No seat is clear for a text the engine seats, an edge's label among them, and no edge moves for it (DECISIONS.md,
   // "A text the engine seats moves no node and no edge"); or the router could not keep an edge off a bar's label at its
-  // stated fraction (specs/decisions, "What a drawn thing keeps off follows where its place comes from"). The agent
+  // stated fraction (DECISIONS.md, "What a drawn thing keeps off follows where its place comes from"). The agent
   // shortens or drops the text, states another place, or changes layers.
   "label-blocked": "agent",
   // The router has no route by a stated side, and takes no other: the agent changes the side or the layers
-  // (specs/decisions, "An agent may state the side of an edge").
+  // (DECISIONS.md, "An agent may state the side of an edge").
   "side-blocked": "agent",
   "via-blocked": "agent",
   "not-straight": "agent",
@@ -387,7 +387,7 @@ export const DEFECT_OWNER: Record<DefectCode, DefectOwner> = {
 /**
  * A mechanical flaw in the laid-out picture. A write that leaves an agent-owned
  * defect fails. An engine-owned one is an engine bug: the write goes ahead, and
- * only `grafical check --all` reports it (specs/decisions, "Defects owned by who can fix them").
+ * only `grafical check --all` reports it (DECISIONS.md, "Defects owned by who can fix them").
  */
 export interface Defect {
   code: DefectCode;

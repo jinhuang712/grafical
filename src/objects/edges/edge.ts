@@ -18,7 +18,7 @@ export interface Edge extends Held<typeof HEAD_FIELDS>, Held<typeof EDGE_FIELDS>
   id: string;
 }
 
-/** The highest step number: two digits fit the badge (specs/decisions, "Step badges ride the edge"). */
+/** The highest step number: two digits fit the badge (DECISIONS.md, "Step badges ride the edge"). */
 export const STEP_NUMBER_MAX = 99;
 
 /** The sides an edge may pass an object by. */
@@ -37,7 +37,7 @@ const BEND_HALF = 0.5;
 /** Three quarters of that way. */
 const BEND_THREE_QUARTERS = 0.75;
 
-/** Where between its neighbours an edge's longest inner run may sit (specs/decisions, "An edge is steered by facts and never by coordinates"). */
+/** Where between its neighbours an edge's longest inner run may sit (DECISIONS.md, "An edge is steered by facts and never by coordinates"). */
 export const EDGE_BENDS = [BEND_QUARTER, BEND_HALF, BEND_THREE_QUARTERS] as const;
 export type EdgeBend = (typeof EDGE_BENDS)[number];
 
@@ -46,31 +46,31 @@ const STRETCH_A_QUARTER_MORE = 1.25;
 /** A detour that reaches half again as far as its default. */
 const STRETCH_A_HALF_MORE = 1.5;
 
-/** How many times its default an edge's detour may reach (specs/decisions, "An edge is steered by facts and never by coordinates"). */
+/** How many times its default an edge's detour may reach (DECISIONS.md, "An edge is steered by facts and never by coordinates"). */
 export const EDGE_STRETCHES = [STRETCH_A_QUARTER_MORE, STRETCH_A_HALF_MORE, 2] as const;
 export type EdgeStretch = (typeof EDGE_STRETCHES)[number];
 
 /** The type an edge takes when it states none. */
 export const DEFAULT_EDGE_KIND: EdgeKind = "call";
 
-/** The narrowest and widest width of one edge, in pixels (specs/decisions, "Edge weights"). */
+/** The narrowest and widest width of one edge, in pixels (DECISIONS.md, "Edge weights"). */
 export const WEIGHT_MIN = 0.5;
 export const WEIGHT_MAX = 8;
-/** A weight level's name (specs/decisions, "Edge weights"). */
+/** A weight level's name (DECISIONS.md, "Edge weights"). */
 export const WEIGHT_LEVEL = /^[a-z][a-z0-9-]*$/;
 
-/** Whether a stylesheet with these levels beyond thin and thick has the level `weight` (specs/decisions, "Edge weights"). */
+/** Whether a stylesheet with these levels beyond thin and thick has the level `weight` (DECISIONS.md, "Edge weights"). */
 export function hasLevel(weight: string, levels: readonly string[]): boolean {
   return weight === "thin" || weight === "thick" || levels.includes(weight);
 }
 
-/** An edge weight: a level name, or a width in pixels (specs/decisions, "Edge weights"). Whether the level exists is checked once the stylesheet is read. */
+/** An edge weight: a level name, or a width in pixels (DECISIONS.md, "Edge weights"). Whether the level exists is checked once the stylesheet is read. */
 export const weightValue = z.union([
   z.string().regex(WEIGHT_LEVEL, { message: WEIGHT }),
   z.number().min(WEIGHT_MIN, { message: WEIGHT }).max(WEIGHT_MAX, { message: WEIGHT }),
 ]);
 
-/** An edge's step number (specs/decisions, "Step badges ride the edge"): a whole number from 1 to STEP_NUMBER_MAX. */
+/** An edge's step number (DECISIONS.md, "Step badges ride the edge"): a whole number from 1 to STEP_NUMBER_MAX. */
 export const stepNumber = z
   .number()
   .int({ message: STEP_NUMBER })
@@ -78,7 +78,7 @@ export const stepNumber = z
   .max(STEP_NUMBER_MAX, { message: STEP_NUMBER });
 
 /**
- * The edge's first attributes, in the order of its block: its ends (specs/decisions, "Edges that end at containers"),
+ * The edge's first attributes, in the order of its block: its ends (DECISIONS.md, "Edges that end at containers"),
  * each of which names a node, a group, a layer or a lane, and an edge whose end goes goes with it; its label's words;
  * and its type.
  */
@@ -119,7 +119,7 @@ const HEAD_FIELDS = {
 /** The edge's first attributes with all that comes from them. */
 export const EDGE_HEAD = table(HEAD_FIELDS);
 
-/** The edge's attributes after its ends, its label and its type, in the order of its block (specs/decisions, "An attribute is declared once, and its order is its block's"). */
+/** The edge's attributes after its ends, its label and its type, in the order of its block (DECISIONS.md, "An attribute is declared once, and its order is its block's"). */
 const EDGE_FIELDS = {
   /** The side it leaves by, where the agent states one. Absent: the router's. */
   out: attribute({
@@ -134,33 +134,33 @@ const EDGE_FIELDS = {
     value: z.enum(EDGE_SIDES),
     help: { words: "side", about: "the side it enters by; - the engine's" },
   }),
-  /** A weight level the stylesheet names, or a width in pixels (specs/decisions, "Edge weights"). Absent: thin. */
+  /** A weight level the stylesheet names, or a width in pixels (DECISIONS.md, "Edge weights"). Absent: thin. */
   weight: attribute({
     value: weightValue,
     number: true,
     help: { words: "weight", about: "a level, such as thick, or a width from 0.5 to 8; - thin" },
   }),
-  /** true: an arrowhead at both ends. A link has none (specs/decisions, "Edges meet any side"). */
+  /** true: an arrowhead at both ends. A link has none (DECISIONS.md, "Edges meet any side"). */
   both: attribute({
     value: z.literal(true),
     words: ON_OFF,
     write: () => "true",
     help: { words: "on|off", about: "arrowheads at both ends" },
   }),
-  /** true: the edge may pass the layers with no node between its ends (specs/decisions, "A layer with no node as one bar"). */
+  /** true: the edge may pass the layers with no node between its ends (DECISIONS.md, "A layer with no node as one bar"). */
   pass: attribute({
     value: z.literal(true),
     words: ON_OFF,
     write: () => "true",
     help: { words: "on|off", about: "may pass the bars between its ends" },
   }),
-  /** Its number in a process, drawn as a badge on the edge (specs/decisions, "Step badges ride the edge"). Absent: none. */
+  /** Its number in a process, drawn as a badge on the edge (DECISIONS.md, "Step badges ride the edge"). Absent: none. */
   number: attribute({
     value: stepNumber,
     number: true,
     help: { words: "n", about: `a step number from 1 to ${STEP_NUMBER_MAX}; - none` },
   }),
-  /** The object it passes and on which side (specs/decisions, "An edge is steered by facts and never by coordinates"). */
+  /** The object it passes and on which side (DECISIONS.md, "An edge is steered by facts and never by coordinates"). */
   via: attribute({
     value: z.strictObject({ object: nodeId, side: z.enum(VIA_SIDES) }),
     words: resettable(text),

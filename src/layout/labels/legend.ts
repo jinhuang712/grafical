@@ -1,4 +1,4 @@
-// The legend (specs/decisions, "The legend says only what the agent named", "A legend is a grid beside the title unless
+// The legend (DECISIONS.md, "The legend says only what the agent named", "A legend is a grid beside the title unless
 // the agent states otherwise"): which entries the picture draws, each with its sample from legend-samples.ts, then the
 // grid they sit in. Pure.
 
@@ -280,7 +280,7 @@ function layRows(
 }
 
 /**
- * The legend's entries in rows (specs/decisions, "A legend is a grid beside the title unless the agent states
+ * The legend's entries in rows (DECISIONS.md, "A legend is a grid beside the title unless the agent states
  * otherwise"). grid: a row for each kind of entry that has one, the k-th entry of every row starting at one x, each column as
  * wide as its widest entry. across: the entries in one sequence, in the grid's order, in rows that wrap at `room` with no
  * columns lined up. down: one entry to a row. The rows are placed with their top left corner at (0, 0).

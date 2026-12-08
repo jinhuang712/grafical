@@ -39,13 +39,13 @@ import { buildText, type DiagramText, textSchema } from "./texts/text.ts";
 
 export const FORMAT_VERSION = 1;
 
-/** How the engine sizes a node that has no size (specs/decisions, "Nodes sized to their text"). */
+/** How the engine sizes a node that has no size (DECISIONS.md, "Nodes sized to their text"). */
 export const SIZINGS = ["auto", "fixed"] as const;
 export type Sizing = (typeof SIZINGS)[number];
 
 /**
  * The diagram's attributes after its format, in the order of its block, which is their order wherever they are told
- * (specs/decisions, "An attribute is declared once, and its order is its block's").
+ * (DECISIONS.md, "An attribute is declared once, and its order is its block's").
  */
 export const DIAGRAM_FIELDS = {
   /** The title, which the head of its line in `show` says and the file is made with. */
@@ -59,21 +59,21 @@ export const DIAGRAM_FIELDS = {
     }),
     required: true as const,
   },
-  /** One sentence under the title (specs/decisions, "Curation stays with the agent"). */
+  /** One sentence under the title (DECISIONS.md, "Curation stays with the agent"). */
   subtitle: attribute({
     value: text,
     write: quote,
     head: "line",
     help: { words: "text", about: "one sentence under the title; - clears it" },
   }),
-  /** A footnote, such as "Not shown: …" (specs/decisions, "Curation stays with the agent"). */
+  /** A footnote, such as "Not shown: …" (DECISIONS.md, "Curation stays with the agent"). */
   caption: attribute({
     value: text,
     write: quote,
     head: "line",
     help: { words: "text", about: "what the picture leaves out, at its foot; - clears it" },
   }),
-  /** A built-in stylesheet's name, or a stylesheet's path relative to the file (specs/decisions, "A stylesheet is a .grafical file, and the built-in ones form a library"). Absent: the default. */
+  /** A built-in stylesheet's name, or a stylesheet's path relative to the file (DECISIONS.md, "A stylesheet is a .grafical file, and the built-in ones form a library"). Absent: the default. */
   stylesheet: attribute({
     value: text,
     write: quote,
@@ -85,9 +85,9 @@ export const DIAGRAM_FIELDS = {
   }),
   ...OWN_MARGINS,
   ...own("rowGap", "columnGap"),
-  /** The styles the diagram marks, such as its spacing (specs/decisions, "Styles set spacing as CSS does, and a later style wins"). */
+  /** The styles the diagram marks, such as its spacing (DECISIONS.md, "Styles set spacing as CSS does, and a later style wins"). */
   style: STYLE_MARKS,
-  /** How edges are drawn. Absent: square corners, or the stylesheet's (specs/decisions, "Edges may be drawn square or round"). */
+  /** How edges are drawn. Absent: square corners, or the stylesheet's (DECISIONS.md, "Edges may be drawn square or round"). */
   lines: attribute({
     value: z.enum(["round"]),
     words: resettable(z.enum(["square", "round"])),
@@ -95,7 +95,7 @@ export const DIAGRAM_FIELDS = {
     help: { words: "lines", about: "square or round" },
   }),
   /**
-   * Where the title sits (specs/decisions, "A region's label sits at a fraction of a side"): `titleAt` runs from 0 to 1
+   * Where the title sits (DECISIONS.md, "A region's label sits at a fraction of a side"): `titleAt` runs from 0 to 1
    * across the picture, and the title's own point at this fraction meets the width's, on `titleSide`. A diagram holds
    * both or neither. Absent: top left.
    */
@@ -109,7 +109,7 @@ export const DIAGRAM_FIELDS = {
     help: { words: "side", about: "top or bottom" },
   }),
   ...LEGEND_SETTINGS,
-  /** "fixed": a node with no size is a medium box, whatever its text. Absent: auto (specs/decisions, "Nodes sized to their text"). */
+  /** "fixed": a node with no size is a medium box, whatever its text. Absent: auto (DECISIONS.md, "Nodes sized to their text"). */
   sizing: attribute({
     value: z.enum(["fixed"]),
     words: resettable(z.enum(SIZINGS)),
@@ -128,7 +128,7 @@ export interface Diagram extends Held<typeof DIAGRAM_FIELDS> {
   types?: TypeDef[];
   /** Named looks, in creation order. Absent: none. */
   styles?: Style[];
-  /** The legend's words (specs/decisions, "The legend says only what the agent named"). */
+  /** The legend's words (DECISIONS.md, "The legend says only what the agent named"). */
   legend?: Legend;
   /** Ordered top to bottom. */
   layers: Layer[];
@@ -139,17 +139,17 @@ export interface Diagram extends Held<typeof DIAGRAM_FIELDS> {
   nodes?: DiagramNode[];
   /** The order across each layer's members that has any, nodes and texts both. Absent: none. Asked and changed through objects/places.ts alone. */
   orders?: LayerOrder[];
-  /** The systems, in creation order. Absent or empty: no groups. Members name their group (specs/decisions, "Layers unseen, groups as systems"). */
+  /** The systems, in creation order. Absent or empty: no groups. Members name their group (DECISIONS.md, "Layers unseen, groups as systems"). */
   groups?: Group[];
-  /** The swimlanes. Lanes that run as columns go left to right in this order (specs/decisions, "Lanes run one way"). */
+  /** The swimlanes. Lanes that run as columns go left to right in this order (DECISIONS.md, "Lanes run one way"). */
   lanes?: Lane[];
-  /** Columns, left to right (specs/decisions, "Columns beside layers"). */
+  /** Columns, left to right (DECISIONS.md, "Columns beside layers"). */
   columns?: Column[];
-  /** Empty space between two sides, in creation order (specs/decisions, "Walls as space"). */
+  /** Empty space between two sides, in creation order (DECISIONS.md, "Walls as space"). */
   walls?: Wall[];
-  /** One note at most per node, group or edge, in creation order (specs/decisions, "Notes as callouts or footnotes"). */
+  /** One note at most per node, group or edge, in creation order (DECISIONS.md, "Notes as callouts or footnotes"). */
   notes?: Note[];
-  /** Words of the picture's own, in creation order (specs/decisions, "A text is the picture's own words, and a note is words about one object"). Absent or empty: none. */
+  /** Words of the picture's own, in creation order (DECISIONS.md, "A text is the picture's own words, and a note is words about one object"). Absent or empty: none. */
   texts?: DiagramText[];
   /** Ordered: list order is creation order, and decides nothing visual. */
   edges: Edge[];

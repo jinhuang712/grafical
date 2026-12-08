@@ -11,7 +11,7 @@ import { OWN_MARGINS, STYLE_MARKS } from "../file/style-attributes.ts";
 import { ID, many, PLACE } from "../file/words.ts";
 import { writeHeads } from "../file/write.ts";
 
-/** The column's attributes after its id, in the order of its block (specs/decisions, "An attribute is declared once, and its order is its block's"). */
+/** The column's attributes after its id, in the order of its block (DECISIONS.md, "An attribute is declared once, and its order is its block's"). */
 const COLUMN_FIELDS = {
   /** Its heading's words. */
   text: {
@@ -19,13 +19,13 @@ const COLUMN_FIELDS = {
     head: "quoted" as const,
   },
   ...OWN_MARGINS,
-  /** The styles it marks (specs/decisions, "Styles set spacing as CSS does, and a later style wins"). */
+  /** The styles it marks (DECISIONS.md, "Styles set spacing as CSS does, and a later style wins"). */
   style: STYLE_MARKS,
 };
 
 export const COLUMN_ATTRIBUTES = table(COLUMN_FIELDS);
 
-/** A column (specs/decisions, "Columns beside layers"): a guide that its nodes follow, left of the next column's in every layer. */
+/** A column (DECISIONS.md, "Columns beside layers"): a guide that its nodes follow, left of the next column's in every layer. */
 export interface Column extends Held<typeof COLUMN_FIELDS> {
   id: string;
 }
@@ -42,7 +42,7 @@ export function buildColumn(x: z.output<typeof columnSchema>): Column {
   return column;
 }
 
-// Columns (specs/decisions, "Columns beside layers"): a guide that nodes follow beside their layers. Every node of
+// Columns (DECISIONS.md, "Columns beside layers"): a guide that nodes follow beside their layers. Every node of
 // a column lies left of every node of the next, in every layer; a node in no column keeps
 // its place beside the node left of it. Nothing is drawn.
 

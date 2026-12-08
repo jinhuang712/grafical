@@ -33,7 +33,7 @@ type Spans<K> = Map<K, [number, number][]>;
 /** The bars: layers with no node that an edge ends at. */
 export function bars(c: Sided) {
   const { ends, layers, nodes, refined } = c;
-  // Bars (specs/decisions, "A layer with no node as one bar"): a layer with no node that an edge ends at, or that has a look,
+  // Bars (DECISIONS.md, "A layer with no node as one bar"): a layer with no node that an edge ends at, or that has a look,
   // is one bar high, and each edge meets it straight past its other end. The router knows only nodes, so a
   // narrow stand-in sits in the bar there, shared by edges whose other ends lie close.
   const barStands = new Map<number, PNode[]>();
@@ -130,7 +130,7 @@ function contentReach(c: Barred): { contentLeft: number; contentRight: number } 
 
 /** The bands: layers an edge ends at or that have a look. */
 export function bands(c: Barred) {
-  // Bands (specs/decisions, "Edges that end at containers", "Layers unseen, groups as systems"): the layers an edge ends at or
+  // Bands (DECISIONS.md, "Edges that end at containers", "Layers unseen, groups as systems"): the layers an edge ends at or
   // that have a look, drawn across the content. Each band's label sits in its head above the layer, at the content's
   // left edge.
   const { contentLeft, contentRight } = contentReach(c);
@@ -174,11 +174,11 @@ function bandLayer(c: Barred, content: Content, l: PLayer, i: number): BandLayer
   const { d } = c;
   const { contentLeft } = content;
   const bar = c.ends.bars.has(l.id);
-  // The lane already says it (specs/decisions, "Layers unseen, groups as systems").
+  // The lane already says it (DECISIONS.md, "Layers unseen, groups as systems").
   const laneId = d.layers.find((x) => x.id === l.id)?.lane;
   const inLane = laneText(c, laneId) === l.label;
   const label = inLane ? undefined : l.label;
-  // A layer with no label draws no name (specs/decisions, "Layers unseen, groups as systems"), and its band has no head.
+  // A layer with no label draws no name (DECISIONS.md, "Layers unseen, groups as systems"), and its band has no head.
   if (label === undefined) {
     const labelX = contentLeft - BAND.padX + BAND.labelInset;
     return { id: l.id, labelX, labelW: 0, bar };
@@ -248,7 +248,7 @@ function freeHead(content: Content, l: PLayer, w: number, cuts: Taken[]): number
 type Banded = ReturnType<typeof bands>;
 
 /**
- * Walls that run across (specs/decisions, "Walls as space"): each takes its own space in the gutter just below the
+ * Walls that run across (DECISIONS.md, "Walls as space"): each takes its own space in the gutter just below the
  * lowest layer of its upper side, after the gutter's tracks.
  */
 function acrossWallsOf(c: Banded) {

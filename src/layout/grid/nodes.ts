@@ -38,7 +38,7 @@ export interface GridNodes {
   index: Map<string, number>;
   /** Each layer's nodes, left to right. */
   rows: number[][];
-  /** The groups around each node, innermost first (specs/decisions, "Every layered diagram type"). */
+  /** The groups around each node, innermost first (DECISIONS.md, "Every layered diagram type"). */
   chainOf: string[][];
   /** The node each node aligns to, if any. */
   alignOf: (string | undefined)[];

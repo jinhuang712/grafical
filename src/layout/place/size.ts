@@ -1,7 +1,7 @@
-// Node sizes (specs/decisions, "Nodes sized to their text"). A node with no size takes a medium box, or a large
+// Node sizes (DECISIONS.md, "Nodes sized to their text"). A node with no size takes a medium box, or a large
 // one when its text does not fit the medium box. A diagram whose sizing is fixed
-// gives every such node a medium box, as before specs/decisions, "Nodes sized to their text". The fit test is the checker's
-// overflow rule (specs/decisions, "Defects owned by who can fix them"), so a node the engine sizes overflows only when its text
+// gives every such node a medium box, as before DECISIONS.md, "Nodes sized to their text". The fit test is the checker's
+// overflow rule (DECISIONS.md, "Defects owned by who can fix them"), so a node the engine sizes overflows only when its text
 // does not fit the large box either.
 
 import type { Rect } from "../../core/geometry.ts";
@@ -30,7 +30,7 @@ import type { Box, Occupant, Rows } from "../grid/cells.ts";
 import type { SceneMark } from "../scene.ts";
 
 /**
- * How wide a mark is (specs/decisions, "Marks of any kind"). A picture is a square. A text sits on a badge that is as
+ * How wide a mark is (DECISIONS.md, "Marks of any kind"). A picture is a square. A text sits on a badge that is as
  * wide as the text and its padding, and at least a square, so that `NEW` fits.
  */
 export function markWidth(mark: Mark, m: Measurer): number {
@@ -41,19 +41,19 @@ export function markWidth(mark: Mark, m: Measurer): number {
   return Math.max(step.h, Math.ceil(m.measure(text, { size, weight: 600 }).width + 2 * step.padX));
 }
 
-/** How high a mark is (specs/decisions, "Marks of any kind"). */
+/** How high a mark is (DECISIONS.md, "Marks of any kind"). */
 export function markHeight(mark: Mark): number {
   return MARK_STEP[markStyle(mark).size ?? DEFAULT_MARK_SIZE].h;
 }
 
-/** The width a node's text gives up for its left mark `mark` (specs/decisions, "Marks of any kind"). A diamond and a dot have no left slot. */
+/** The width a node's text gives up for its left mark `mark` (DECISIONS.md, "Marks of any kind"). A diamond and a dot have no left slot. */
 export function leftInset(mark: Mark | undefined, m: Measurer, shape: ShapeDef): number {
   if (mark === undefined || !shape.leftSlot) return 0;
   return markWidth(mark, m) + MARK.leftGap;
 }
 
 /**
- * Where a node's marks go (specs/decisions, "Marks of any kind"). A corner mark is centred on its corner, on the height
+ * Where a node's marks go (DECISIONS.md, "Marks of any kind"). A corner mark is centred on its corner, on the height
  * of the mark: half of it lies outside the node on each axis, so a large mark covers the
  * corner as a small one does. A wide badge grows inward along the edge. The left mark is
  * inside the box, centred in its column. A diamond and a dot have corner marks only.
@@ -91,13 +91,13 @@ const REWRAPS = 4;
 /** How far a line or a block may run past its room and still fit: float noise, never a real pixel. */
 const FIT_SLACK = 1e-6;
 
-/** A node's label and sublabel, wrapped to the room its shape gives its text (specs/decisions, "Every layered diagram type"). */
+/** A node's label and sublabel, wrapped to the room its shape gives its text (DECISIONS.md, "Every layered diagram type"). */
 export function nodeLines(
   node: Pick<DiagramNode, "text" | "sublabel">,
   at: { box: { w: number; h: number }; shape: ShapeDef },
   m: Measurer,
   T: TypeRamp,
-  /** Width the text gives up on the left, for a left mark (specs/decisions, "Marks of any kind"). */
+  /** Width the text gives up on the left, for a left mark (DECISIONS.md, "Marks of any kind"). */
   inset = 0,
 ): { label: Line[]; sub: Line[]; room: number } {
   const { text: label, sublabel } = node;
@@ -192,7 +192,7 @@ function autoSize(
 
 /**
  * The step a node is drawn at: its own, or else the one its styles give it, or else the one its text fits beside its
- * left mark `left` (specs/decisions, "A node's width and height take a multiple of its size").
+ * left mark `left` (DECISIONS.md, "A node's width and height take a multiple of its size").
  */
 export function sizeOf(
   node: DiagramNode,
@@ -219,7 +219,7 @@ export function shapesOf(d: Diagram): (n: DiagramNode) => ShapeDef {
 
 /**
  * The box a node is laid out in: its step's, times its multiples of width and height, rounded up to 8 px across and
- * 4 px down so that its centre and sides stay on the 4 px grid (specs/decisions, "A node's width and height take a
+ * 4 px down so that its centre and sides stay on the 4 px grid (DECISIONS.md, "A node's width and height take a
  * multiple of its size"). A dot and a choice keep their one size. The node must be sized (withSizes), and `shape` is
  * the one it draws.
  */
@@ -233,7 +233,7 @@ export function boxOf(n: DiagramNode, shape: ShapeDef): { w: number; h: number }
 }
 
 /**
- * The box what takes a cell is laid out in: a node's, by the shape it draws, or the box a text's words need (specs/decisions,
+ * The box what takes a cell is laid out in: a node's, by the shape it draws, or the box a text's words need (DECISIONS.md,
  * "A text is the picture's own words, and a note is words about one object").
  */
 export function cellBox(o: Occupant, shape: (n: DiagramNode) => ShapeDef): Box {

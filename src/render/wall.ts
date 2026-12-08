@@ -31,7 +31,7 @@ function wallLine(line: WallLine, P: Paint): string[] {
   });
 }
 
-/** A wall is space (specs/decisions, "Walls as space"); a labelled one draws a dashed line over the groups, under the edges. */
+/** A wall is space (DECISIONS.md, "Walls as space"); a labelled one draws a dashed line over the groups, under the edges. */
 export function drawWalls(scene: Scene, P: Paint): string[] {
   return (scene.walls ?? []).flatMap((wl) => [
     ...(wl.line === undefined ? [] : wallLine(wl.line, P)),

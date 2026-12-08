@@ -1,4 +1,4 @@
-// Themes and stylesheets (specs/decisions, "A stylesheet is a .grafical file, and the built-in ones form a library").
+// Themes and stylesheets (DECISIONS.md, "A stylesheet is a .grafical file, and the built-in ones form a library").
 // A theme is every value of the look: paint (colours, strokes, radii) and the type ramp. The built-in themes are
 // stylesheets in presets/, and a stylesheet an agent writes starts from one of them and overrides some of its values.
 // A diagram names its stylesheet; layout and rendering read the result.
@@ -38,7 +38,7 @@ export type TextRole =
 
 export type TypeRamp = Record<TextRole, TextStyle>;
 
-/** The diagram's spacing the stylesheet gives, in pixels (specs/decisions, "Styles set spacing as CSS does, and a later style wins"). */
+/** The diagram's spacing the stylesheet gives, in pixels (DECISIONS.md, "Styles set spacing as CSS does, and a later style wins"). */
 export interface Space {
   marginTop: number;
   marginRight: number;
@@ -145,7 +145,7 @@ export function stylesheetRefs(d: Diagram | null, named: (string | undefined)[])
 
 /**
  * Every style a diagram may mark, in the order that decides between them: the stylesheet's, then the diagram's own
- * (specs/decisions, "Styles set spacing as CSS does, and a later style wins"). A style of the diagram with a
+ * (DECISIONS.md, "Styles set spacing as CSS does, and a later style wins"). A style of the diagram with a
  * stylesheet style's name adds to it, as a second rule for one name does in CSS.
  */
 export function stylesOf(d: { stylesheet?: string; styles?: Style[] }): Style[] {
@@ -183,7 +183,7 @@ function unknownStyle(name: string, field: string, known: Set<string>, index: nu
 export function unknownStyles(d: Diagram, index = 0): OpError[] {
   const known = new Set(stylesOf(d).map((s) => s.id));
   const marked = styleMarkers(d).flatMap((o) => [...(o.style ?? []), ...(o.labelStyle ?? [])]);
-  // A style the legend explains must be there too (specs/decisions, "The legend says only what the agent named").
+  // A style the legend explains must be there too (DECISIONS.md, "The legend says only what the agent named").
   const explained = (d.legend?.styles ?? []).map((x) => x.id);
   return [
     ...marked
@@ -227,7 +227,7 @@ export function parseStylesheet(text: string, ref: string): Theme | OpError[] {
 
 /**
  * An error for each edge weight, and each width the legend names, that is a level the
- * diagram's stylesheet lacks (specs/decisions, "Edge weights", "The legend says only what the agent named").
+ * diagram's stylesheet lacks (DECISIONS.md, "Edge weights", "The legend says only what the agent named").
  * Run after the stylesheet is provided, because the file is read before its stylesheet.
  */
 export function unknownWeights(d: Diagram, index = 0): OpError[] {
@@ -244,7 +244,7 @@ export function unknownWeights(d: Diagram, index = 0): OpError[] {
       facts: { edge: e.id, near: closest(e.weight, allowed), allowed },
     });
   });
-  // The legend may name a level only the stylesheet has (specs/decisions, "The legend says only what the agent named").
+  // The legend may name a level only the stylesheet has (DECISIONS.md, "The legend says only what the agent named").
   for (const { id: key } of d.legend?.weights ?? []) {
     if (!WEIGHT_LEVEL.test(key) || key === "thin" || edgeWidth({ weight: key }, P) !== undefined) {
       continue;

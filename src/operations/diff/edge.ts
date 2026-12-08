@@ -33,7 +33,7 @@ function edgeAdd(e: Edge, made: ReadonlySet<string>): Op {
     ...EDGE_ATTRIBUTES.changes(undefined, e, "looks"),
   };
 }
-/** How an edge is weighted: thin is no weight (specs/decisions, "Edge weights"). */
+/** How an edge is weighted: thin is no weight (DECISIONS.md, "Edge weights"). */
 function weightLook(e: Edge | undefined): string {
   if (e === undefined) return "thin";
   if (e.weight !== undefined) return e.weight === "thin" ? "thin" : `w:${e.weight}`;

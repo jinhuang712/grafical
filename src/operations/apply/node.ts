@@ -137,7 +137,7 @@ function nodeLooks(s: State, op: OpOf<"node.set">, id: string, i: number): OpErr
 }
 
 /**
- * A node's size and own attributes, with the multiples of its width and height (specs/decisions, "A node's width and
+ * A node's size and own attributes, with the multiples of its width and height (DECISIONS.md, "A node's width and
  * height take a multiple of its size"). A dot or a choice has one size, so it takes none, and a type that makes a
  * node with one a dot is refused.
  */

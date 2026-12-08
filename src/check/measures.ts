@@ -3,7 +3,7 @@
 import { EPS, type Segment, segmentsOf } from "../core/geometry.ts";
 import type { SceneEdge } from "../layout/scene.ts";
 
-/** An edge with more bends is a warning (specs/decisions, "Who chose is punished"). */
+/** An edge with more bends is a warning (DECISIONS.md, "Who chose is punished"). */
 export const MAX_BENDS = 2;
 
 const isH = (s: Segment): boolean => Math.abs(s.a.y - s.b.y) < EPS;

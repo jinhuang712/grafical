@@ -36,7 +36,7 @@ export function notesCome(cx: Ctx): void {
 }
 
 /**
- * The notes that keep their entry (specs/decisions, "Notes as callouts or footnotes"), the way walls do: one that
+ * The notes that keep their entry (DECISIONS.md, "Notes as callouts or footnotes"), the way walls do: one that
  * changes, or whose target is removed and added again, goes first and comes back last.
  */
 export function keptNotesOf(b: Diagram, a: Diagram, removed: ReadonlySet<string>): Set<string> {

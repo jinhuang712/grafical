@@ -158,7 +158,7 @@ function readLayerNodes(r: Read, orders: Map<string, string[]>): Record<string, 
 
 /**
  * The order of each layer whose order lists a text, in the diagram's order of the layers: the nodes' own order says
- * the rest (specs/decisions, "A text is the picture's own words, and a note is words about one object").
+ * the rest (DECISIONS.md, "A text is the picture's own words, and a note is words about one object").
  */
 function readTextOrders(r: Read, orders: Map<string, string[]>): Record<string, unknown>[] {
   const texts = new Set(r.of("text").map((b) => b.id as string));

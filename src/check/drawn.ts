@@ -1,4 +1,4 @@
-// The shapes of the drawing's facts (specs/decisions, "Records over prose"): what `drawing` returns for each node,
+// The shapes of the drawing's facts (DECISIONS.md, "Records over prose"): what `drawing` returns for each node,
 // edge, group, wall, note, text and legend entry, and the totals. Types only, with the order of a node's sides.
 
 import type { Composition, Gutter } from "./composition.ts";
@@ -40,9 +40,9 @@ export interface DrawnEdge {
   crosses: string[];
   /** Layers between its ends that it runs through, among their nodes, without meeting a node of, and the bars it was let past. */
   passes: string[];
-  /** The edges it leaves or arrives with through one port, drawn as one bundle there (specs/decisions, "Fan-outs of three bundle"), in id order. */
+  /** The edges it leaves or arrives with through one port, drawn as one bundle there (DECISIONS.md, "Fan-outs of three bundle"), in id order. */
   bundle: string[];
-  /** Its step's number, drawn on it (specs/decisions, "Step badges ride the edge"); absent for an edge with none. */
+  /** Its step's number, drawn on it (DECISIONS.md, "Step badges ride the edge"); absent for an edge with none. */
   step?: number;
 }
 
@@ -55,7 +55,7 @@ export interface DrawnGroup {
 
 /**
  * A style, a type, an edge width or a mark the picture draws, or a mark the diagram names, in the legend's grid order
- * (specs/decisions, "The legend says only what the agent named").
+ * (DECISIONS.md, "The legend says only what the agent named").
  */
 export interface DrawnLegend {
   /** The entry's address: `style:<style>`, `type:<type>`, `weight:<level>` or `mark:<text>`. */
@@ -66,7 +66,7 @@ export interface DrawnLegend {
   text: string | null;
 }
 
-/** A wall (specs/decisions, "Walls as space"): which way it runs, how long and how thick it is, and the edges through it. */
+/** A wall (DECISIONS.md, "Walls as space"): which way it runs, how long and how thick it is, and the edges through it. */
 export interface DrawnWall {
   id: string;
   run: string;
@@ -76,7 +76,7 @@ export interface DrawnWall {
   edges: string[];
 }
 
-/** A note (specs/decisions, "Notes as callouts or footnotes"): what it is about, and how it is drawn: a callout, or a footnote and its number. */
+/** A note (DECISIONS.md, "Notes as callouts or footnotes"): what it is about, and how it is drawn: a callout, or a footnote and its number. */
 export interface DrawnNote {
   on: string;
   as: string;
@@ -85,7 +85,7 @@ export interface DrawnNote {
 }
 
 /**
- * A text (specs/decisions, "A text is the picture's own words, and a note is words about one object"): where it sits, the layer of its cell or the side it
+ * A text (DECISIONS.md, "A text is the picture's own words, and a note is words about one object"): where it sits, the layer of its cell or the side it
  * sits at, how far along that side from 0 to 1, its size and the lines its words take.
  */
 export interface DrawnText {
@@ -104,7 +104,7 @@ export interface Counts {
   /** Every point where two edges cross. */
   crossings: number;
   bends: number;
-  /** Edges with more than two bends (specs/decisions, "Who chose is punished"). */
+  /** Edges with more than two bends (DECISIONS.md, "Who chose is punished"). */
   bent: number;
   /** The length of every edge together. */
   length: number;
@@ -120,7 +120,7 @@ export interface Counts {
   across: number;
   /** Pairs of runs of two edges, not one bundle, closer than 12 px side by side for over 100 px. */
   tight: number;
-  /** Edge labels with under 8 px of room on two or more sides (specs/decisions, "Composition counts"). */
+  /** Edge labels with under 8 px of room on two or more sides (DECISIONS.md, "Composition counts"). */
   crowded: number;
 }
 

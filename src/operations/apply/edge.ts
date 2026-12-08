@@ -38,7 +38,7 @@ import { setType } from "./type.ts";
 
 // --- Edges ---
 
-/** A style that names no built-in stylesheet and no .grafical file (specs/decisions, "A stylesheet is a .grafical file, and the built-in ones form a library"). */
+/** A style that names no built-in stylesheet and no .grafical file (DECISIONS.md, "A stylesheet is a .grafical file, and the built-in ones form a library"). */
 export function badStyle(
   style: string,
   problem: ErrorCode,
@@ -115,7 +115,7 @@ export function edgeType(s: State, e: Edge, raw: string, i: number): OpError[] {
   return setType(s, e, type, "edge", i);
 }
 
-/** An edge's weight: a level, a width in pixels, or thin again (specs/decisions, "Edge weights"). */
+/** An edge's weight: a level, a width in pixels, or thin again (DECISIONS.md, "Edge weights"). */
 export function edgeWeight(s: State, e: Edge, raw: string, i: number): OpError[] {
   const weight = raw === RESET ? undefined : numberOf(raw);
   if (typeof weight === "string") {
@@ -224,7 +224,7 @@ const PLAIN = [
 ] as const;
 
 /**
- * What steers an edge, new or not (specs/decisions, "An edge is steered by facts and never by coordinates"), its
+ * What steers an edge, new or not (DECISIONS.md, "An edge is steered by facts and never by coordinates"), its
  * weight, number, styles and the look it follows. `-` gives a fact back to the engine.
  */
 function steering(s: State, e: Edge, op: OpOf<"edge.set">, i: number): OpError[] {

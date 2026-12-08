@@ -12,7 +12,7 @@ import { many, resettable, TEXT } from "../file/words.ts";
 import { block, kebab, opt, quote, ref } from "../file/write.ts";
 
 /**
- * Where a group's label sits, as the agent states it (specs/decisions, "A region's label sits at a fraction of a side"):
+ * Where a group's label sits, as the agent states it (DECISIONS.md, "A region's label sits at a fraction of a side"):
  * in the head or the foot, at the node's left, middle or right, or centred just outside its
  * top or bottom side, or beside its layers inside or outside its left or right side. Absent:
  * in the head, where the edges into the group's first layer keep their centres.
@@ -44,7 +44,7 @@ export const GROUP_TITLES: readonly GroupTitle[] = [
 ];
 
 /**
- * The label's words after its `on`, its text and its second line, in the order of its block (specs/decisions, "An
+ * The label's words after its `on`, its text and its second line, in the order of its block (DECISIONS.md, "An
  * attribute is declared once, and its order is its block's"). Its owner's line in `show` says them: where a region's
  * label sits after the owner's name for the place, and an edge's label's seat, alignment and styles as tags.
  */
@@ -274,9 +274,9 @@ export function strayLabel(r: Read): OpError | undefined {
   return undefined;
 }
 
-/** The line of the first label with a look of its own that is not an edge's, or undefined (specs/decisions, "An object names the styles it uses"). */
+/** The line of the first label with a look of its own that is not an edge's, or undefined (DECISIONS.md, "An object names the styles it uses"). */
 export function strayLook(r: Read): { name: string; line: number } | undefined {
-  // Only an edge's label holds a look of its own (specs/decisions, "An object names the styles it uses").
+  // Only an edge's label holds a look of its own (DECISIONS.md, "An object names the styles it uses").
   const edgeIds = new Set(r.of("edge").map((b) => b.id));
   for (const b of r.of("label")) {
     const on = b.attrs.get("on");

@@ -1,4 +1,4 @@
-// The nouns and their verbs (specs/decisions, "Every noun is changed by `--set`, `--move` and `--remove`", "One command is one write, and running it
+// The nouns and their verbs (DECISIONS.md, "Every noun is changed by `--set`, `--move` and `--remove`", "One command is one write, and running it
 // twice changes nothing"): every noun has --set, which makes an object or changes the attributes it names, and
 // --remove, and some have --move and a verb of their own. One flag sets one attribute, named as the file's.
 

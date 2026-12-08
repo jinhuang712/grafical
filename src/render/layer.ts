@@ -52,9 +52,9 @@ const bandLabel = (b: SceneBand, P: Paint): string[] =>
   b.label === undefined ? [] : texts(b.label, bandInk(b, P));
 
 /**
- * A layer in the box look takes the paint of a node of the default type and a node's label colour (specs/decisions, "A layer with no node as one bar").
+ * A layer in the box look takes the paint of a node of the default type and a node's label colour (DECISIONS.md, "A layer with no node as one bar").
  * A band with nodes lies behind the groups. What the layer's styles set and what it holds itself lies over either paint
- * (specs/decisions, "An attribute means the same on every object it fits").
+ * (DECISIONS.md, "An attribute means the same on every object it fits").
  */
 export function drawBands(scene: Scene, P: Paint): string[] {
   return (scene.bands ?? []).filter((b) => b.bar !== true).map((b) => bandFrame(b, P));
@@ -67,7 +67,7 @@ export function drawBandLabels(scene: Scene, P: Paint): string[] {
 
 /**
  * A bar runs over the groups, with its name, so that it is whole across the picture and a group's frame shows above
- * and below it (specs/decisions, "A layer with no node as one bar").
+ * and below it (DECISIONS.md, "A layer with no node as one bar").
  */
 export function drawBars(scene: Scene, P: Paint): string[] {
   return (scene.bands ?? [])

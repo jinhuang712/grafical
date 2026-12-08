@@ -156,10 +156,10 @@ function takenOn(c: Barred, i: number): Taken[] {
 /**
  * A bar's label sits where the agent said, or in the middle of the bar when no edge meets that stretch: 16 px clear
  * of the stand-ins of the edges that end at it, and of each edge that passes it, where the router ran it
- * (specs/decisions, "A layer with no node as one bar"). Else it takes the first such stretch from the left. Failing
+ * (DECISIONS.md, "A layer with no node as one bar"). Else it takes the first such stretch from the left. Failing
  * that, left of the content and of those edges, and the bar reaches it. A label at the stated fraction is fixed: the
- * router kept the passing edges off it where it could, and one still on it is refused (specs/decisions, "What a drawn
- * thing keeps off follows where its place comes from"). A label the engine seats moves no edge (specs/decisions, "A
+ * router kept the passing edges off it where it could, and one still on it is refused (DECISIONS.md, "What a drawn
+ * thing keeps off follows where its place comes from"). A label the engine seats moves no edge (DECISIONS.md, "A
  * text the engine seats moves no node and no edge", "Unreadable is refused and costly is reported").
  */
 function seatBarLabel(c: Barred, i: number, b: BandLayer, barLeft: number): BandLayer {
@@ -231,7 +231,7 @@ const outerFrames = (groups: readonly PGroup[]) =>
 
 /**
  * A margin is room outside an object's own box, added to what parts it from its neighbour on that side, and the canvas
- * side is a neighbour (specs/decisions, "Every attribute of a style may be set on the object itself"): a node outside
+ * side is a neighbour (DECISIONS.md, "Every attribute of a style may be set on the object itself"): a node outside
  * every group, an outermost group's frame, a column's strip and a layer's content each keep their left and right
  * margins from it, or from the lane header when lanes run as layers. Inside a frame the frame is the neighbour, and
  * above and below the layers' margins already reach the canvas.
@@ -330,8 +330,8 @@ interface LaneFrom {
 }
 
 /**
- * Lanes (specs/decisions, "Lanes run one way"). Layer lanes share one header column, left of everything the layers
- * hold, edges included. A lane's margins are room outside its band (specs/decisions, "Every attribute of a style may
+ * Lanes (DECISIONS.md, "Lanes run one way"). Layer lanes share one header column, left of everything the layers
+ * hold, edges included. A lane's margins are room outside its band (DECISIONS.md, "Every attribute of a style may
  * be set on the object itself"). Layer lanes share their left and right sides, so the widest margin of those lanes on
  * such a side keeps all of them from what lies past it.
  */

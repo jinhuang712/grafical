@@ -1,4 +1,4 @@
-// Where every node lands (specs/decisions, "An agent states relations, and the engine turns them into cells of its grid"):
+// Where every node lands (DECISIONS.md, "An agent states relations, and the engine turns them into cells of its grid"):
 // lanes and columns in order, cell texts in their layers, container stand-ins, and the column
 // grid. Pure topology and zero pixels, found once per write and once per check, then handed to layout.
 

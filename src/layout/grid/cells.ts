@@ -1,4 +1,4 @@
-// What takes each cell of the grid (specs/decisions, "A text is the picture's own words, and a note is words about one
+// What takes each cell of the grid (DECISIONS.md, "A text is the picture's own words, and a note is words about one
 // object"): a node, or a text of a cell. A text takes room as a node does, so the column grid, placement and the router
 // keep their gaps and edges clear of it; it is solid, has no port, and takes no shape, room or margin of a node type.
 // An edge's end at a bar stands in the router as a bar's end, which no cell holds. Pure.
@@ -19,7 +19,7 @@ export type Occupant =
   | { kind: "node"; id: string; node: DiagramNode }
   | { kind: "text"; id: string; text: DiagramText; box: Box; lane?: string };
 
-/** Where an edge meets a bar (specs/decisions, "A layer with no node as one bar"): straight past its other end. */
+/** Where an edge meets a bar (DECISIONS.md, "A layer with no node as one bar"): straight past its other end. */
 export interface BarEnd {
   kind: "bar-end";
   id: string;
@@ -52,7 +52,7 @@ export const nodeOf = (o: Occupant | BarEnd): DiagramNode | undefined =>
 /**
  * Each layer's occupants: its nodes, and each text of a cell in the place the layer's order gives it, of the box `size`
  * gives. Lanes run as columns: a text joins the lane of the member before it, or of the one after it, so that it stands
- * within a lane and splits none (specs/decisions, "Lanes run one way").
+ * within a lane and splits none (DECISIONS.md, "Lanes run one way").
  */
 export function cellsOf(d: Diagram, size: (t: DiagramText) => Box): Rows {
   const cell = new Map((d.texts ?? []).filter((t) => t.layer !== undefined).map((t) => [t.id, t]));

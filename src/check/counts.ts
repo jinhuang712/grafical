@@ -8,13 +8,13 @@ import type { Composition } from "./composition.ts";
 import type { Counts, DrawnEdge, DrawnNode } from "./drawn.ts";
 import { MAX_BENDS } from "./measures.ts";
 
-/** The edges drawn with more than two bends (specs/decisions, "Who chose is punished"), in drawing order. */
+/** The edges drawn with more than two bends (DECISIONS.md, "Who chose is punished"), in drawing order. */
 export function bentEdges(drawnAll: DrawnEdge[]): DrawnEdge[] {
   return drawnAll.filter((l) => l.bends > MAX_BENDS);
 }
 
 /**
- * The layers that hold no node, which an edge passes only as a bar the agent let it pass with `--pass on` (specs/decisions,
+ * The layers that hold no node, which an edge passes only as a bar the agent let it pass with `--pass on` (DECISIONS.md,
  * "A layer with no node as one bar"). An edge names such a bar in `passes`, and neither `passing` nor `passing-layer`
  * counts it, since the edge already says it passes.
  */

@@ -1,4 +1,4 @@
-// The scene: everything the engine computes from a diagram (specs/decisions, "Layout computed again on every change", "Our own gap router").
+// The scene: everything the engine computes from a diagram (DECISIONS.md, "Layout computed again on every change", "Our own gap router").
 // The layout produces it, the checker inspects it, the renderer draws it.
 // Coordinates are px, origin top left, y down.
 
@@ -40,7 +40,7 @@ export interface PlacedText {
 }
 
 /**
- * A layer as it is laid out. Layers are not drawn (specs/decisions, "Layers unseen, groups as systems"): the band and label stay in the scene
+ * A layer as it is laid out. Layers are not drawn (DECISIONS.md, "Layers unseen, groups as systems"): the band and label stay in the scene
  * for the checker and for debugging, and the renderer skips them.
  */
 export interface SceneLayer {
@@ -49,14 +49,14 @@ export interface SceneLayer {
   label: PlacedText;
 }
 
-/** A system box around its member nodes (specs/decisions, "Layers unseen, groups as systems"). */
+/** A system box around its member nodes (DECISIONS.md, "Layers unseen, groups as systems"). */
 export interface SceneGroup {
   id: string;
   rect: Rect;
   /** What its styles set. */
   look?: Look;
   /**
-   * Its type, a built-in one or one of the diagram's own, whose chain says the dash of its frame (specs/decisions, "A
+   * Its type, a built-in one or one of the diagram's own, whose chain says the dash of its frame (DECISIONS.md, "A
    * type sets a shape and a dash, and one object cannot change them"). Absent: a solid frame.
    */
   type?: string;
@@ -65,22 +65,22 @@ export interface SceneGroup {
   members: string[];
   /** The label's second, quieter part, such as "write side", after the label. */
   sublabel?: PlacedText;
-  /** How many nodes it sits in, itself counted, when it sits in another (specs/decisions, "Every layered diagram type"). Absent: 1. */
+  /** How many nodes it sits in, itself counted, when it sits in another (DECISIONS.md, "Every layered diagram type"). Absent: 1. */
   depth?: number;
   /** true: its label sits at the place the agent stated, so the facts fix it; absent: the engine seated it. */
   stated?: true;
 }
 
-/** A layer drawn as a band across the content, because an edge ends at it (specs/decisions, "Edges that end at containers"). */
+/** A layer drawn as a band across the content, because an edge ends at it (DECISIONS.md, "Edges that end at containers"). */
 export interface SceneBand {
   /** The layer's id. */
   id: string;
   rect: Rect;
-  /** Absent for a layer with no label (specs/decisions, "Layers unseen, groups as systems"). */
+  /** Absent for a layer with no label (DECISIONS.md, "Layers unseen, groups as systems"). */
   label?: PlacedText;
-  /** A layer with no node, drawn as one bar that edges meet and may pass (specs/decisions, "A layer with no node as one bar"). */
+  /** A layer with no node, drawn as one bar that edges meet and may pass (DECISIONS.md, "A layer with no node as one bar"). */
   bar?: true;
-  /** Drawn with a box's paint and a dark label, not the band's (specs/decisions, "A layer with no node as one bar"). */
+  /** Drawn with a box's paint and a dark label, not the band's (DECISIONS.md, "A layer with no node as one bar"). */
   box?: true;
   /** What the layer holds itself and what its styles set. Absent: the paint of its box or band alone. */
   look?: Look;
@@ -90,7 +90,7 @@ export interface SceneBand {
   stated?: true;
 }
 
-/** A lane (specs/decisions, "Lanes run one way"): its whole area, the header that holds its label, and the label. */
+/** A lane (DECISIONS.md, "Lanes run one way"): its whole area, the header that holds its label, and the label. */
 export interface SceneLane {
   id: string;
   /** What its styles set. */
@@ -104,7 +104,7 @@ export interface SceneLane {
   label: PlacedText;
 }
 
-/** A column's heading above the first layer (specs/decisions, "Columns beside layers"): text only. */
+/** A column's heading above the first layer (DECISIONS.md, "Columns beside layers"): text only. */
 export interface SceneHeading {
   /** The column's id. */
   id: string;
@@ -112,7 +112,7 @@ export interface SceneHeading {
 }
 
 /**
- * A wall (specs/decisions, "Walls as space"): the empty space it keeps between its sides, as long as the sides
+ * A wall (DECISIONS.md, "Walls as space"): the empty space it keeps between its sides, as long as the sides
  * need. A labelled wall draws a dashed line through the middle, the label above it.
  */
 export interface SceneWall {
@@ -124,14 +124,14 @@ export interface SceneWall {
   label?: PlacedText;
   /**
    * true: no place along the wall keeps its label clear of the edges across it, so the label lies
-   * across one, and the write is refused (specs/decisions, "A text the engine seats moves no node and no edge").
+   * across one, and the write is refused (DECISIONS.md, "A text the engine seats moves no node and no edge").
    */
   blocked?: true;
 }
 
 /**
- * A small numbered circle: a footnote's number on its target, or before its text (specs/decisions, "Notes as callouts or footnotes"); or a
- * edge's step, on the edge (specs/decisions, "Step badges ride the edge").
+ * A small numbered circle: a footnote's number on its target, or before its text (DECISIONS.md, "Notes as callouts or footnotes"); or a
+ * edge's step, on the edge (DECISIONS.md, "Step badges ride the edge").
  */
 export interface SceneBadge {
   x: number;
@@ -141,7 +141,7 @@ export interface SceneBadge {
 }
 
 /**
- * A note (specs/decisions, "Notes as callouts or footnotes"), as grafical drew it: a callout card beside its target, joined to it
+ * A note (DECISIONS.md, "Notes as callouts or footnotes"), as grafical drew it: a callout card beside its target, joined to it
  * by a dotted line; or a footnote, a number on the target and its text in the list
  * at the bottom.
  */
@@ -158,13 +158,13 @@ export interface SceneNote {
   key?: SceneBadge;
   /**
    * true: a card with no place beside its target clear of everything else, drawn at the first
-   * place anyway; the write is refused (specs/decisions, "Notes as callouts or footnotes").
+   * place anyway; the write is refused (DECISIONS.md, "Notes as callouts or footnotes").
    */
   blocked?: true;
 }
 
 /**
- * A text (specs/decisions, "A text is the picture's own words, and a note is words about one object"): words alone, or
+ * A text (DECISIONS.md, "A text is the picture's own words, and a note is words about one object"): words alone, or
  * with a box of its own when it holds a fill or a border. A text in a cell takes room as a node does, but is no node of
  * the scene: no edge ends at it.
  */
@@ -181,7 +181,7 @@ export interface SceneText {
 }
 
 /**
- * What a legend entry's sample draws (specs/decisions, "A legend is a grid beside the title unless the agent states otherwise"):
+ * What a legend entry's sample draws (DECISIONS.md, "A legend is a grid beside the title unless the agent states otherwise"):
  * a short edge in its line, the outline of a node's shape, a small group frame, a swatch of a style's colors, or a mark.
  */
 export type LegendSample =
@@ -198,7 +198,7 @@ export type LegendSample =
   | { kind: "swatch"; fill: string; stroke: string; strokeWidth: number }
   | { kind: "mark"; mark: Mark };
 
-/** One entry of the legend: its address, its sample in a rect, and the agent's words beside it (specs/decisions, "A legend is a grid beside the title unless the agent states otherwise"). */
+/** One entry of the legend: its address, its sample in a rect, and the agent's words beside it (DECISIONS.md, "A legend is a grid beside the title unless the agent states otherwise"). */
 export interface SceneLegendItem {
   /** The entry's address, such as `type:async`. */
   id: string;
@@ -207,7 +207,7 @@ export interface SceneLegendItem {
   label: PlacedText;
 }
 
-/** A mark on a node, in a square the layout fixed (specs/decisions, "Marks of any kind"). */
+/** A mark on a node, in a square the layout fixed (DECISIONS.md, "Marks of any kind"). */
 export interface SceneMark {
   slot: MarkSlot;
   rect: Rect;
@@ -246,55 +246,55 @@ export interface SceneEdge {
   label?: PlacedText;
   /** What the styles its label marks set. Absent: a patch the color behind it, and the labels' color. */
   labelLook?: Look;
-  /** true: a second arrowhead at the first point (specs/decisions, "Edges meet any side"). */
+  /** true: a second arrowhead at the first point (DECISIONS.md, "Edges meet any side"). */
   both?: boolean;
-  /** The edge width in pixels when it is not the thin one: a heavier edge (specs/decisions, "Edges meet any side", "Edge weights"). */
+  /** The edge width in pixels when it is not the thin one: a heavier edge (DECISIONS.md, "Edges meet any side", "Edge weights"). */
   width?: number;
-  /** Its step's number in a ring centred on the edge (specs/decisions, "Step badges ride the edge"). */
+  /** Its step's number in a ring centred on the edge (DECISIONS.md, "Step badges ride the edge"). */
   step?: SceneBadge;
-  /** The stated side the edge could not take, and the side it took (specs/decisions, "An agent may state the side of an edge"). */
+  /** The stated side the edge could not take, and the side it took (DECISIONS.md, "An agent may state the side of an edge"). */
   unmet?: { end: "out" | "in"; stated: string; drawn: string }[];
-  /** The facts stated to steer it that could not hold (specs/decisions, "An edge is steered by facts and never by coordinates"). */
+  /** The facts stated to steer it that could not hold (DECISIONS.md, "An edge is steered by facts and never by coordinates"). */
   refused?: SteerCode[];
   /**
    * The gutters its label, or its step's badge, tried when none could hold it clear of the other
    * edges, each as the layers above and below it joined by a slash. No edge moves for it, so it lies
-   * across another edge, and the write is refused (specs/decisions, "A text the engine seats moves no node and no edge").
+   * across another edge, and the write is refused (DECISIONS.md, "A text the engine seats moves no node and no edge").
    */
   blocked?: string[];
 }
 
 export interface Scene {
-  /** The paint of the diagram's theme (specs/decisions, "A stylesheet is a .grafical file, and the built-in ones form a library"). Absent: the default theme. */
+  /** The paint of the diagram's theme (DECISIONS.md, "A stylesheet is a .grafical file, and the built-in ones form a library"). Absent: the default theme. */
   paint?: Paint;
   /** The diagram's own types, which the chain of an edge's or a group's type reads first. Absent: none. */
   types?: TypeDef[];
-  /** Round corners where room allows, from `diagram --lines round` (specs/decisions, "Edges may be drawn square or round"). Absent: square. */
+  /** Round corners where room allows, from `diagram --lines round` (DECISIONS.md, "Edges may be drawn square or round"). Absent: square. */
   lines?: "round";
   width: number;
   height: number;
   title: PlacedText;
-  /** One sentence under the title (specs/decisions, "Curation stays with the agent"). */
+  /** One sentence under the title (DECISIONS.md, "Curation stays with the agent"). */
   subtitle?: PlacedText;
-  /** The footnote at the bottom (specs/decisions, "Curation stays with the agent"). */
+  /** The footnote at the bottom (DECISIONS.md, "Curation stays with the agent"). */
   note?: PlacedText;
   /** The edge styles the diagram uses, top right (DESIGNS.md, "Looks are free, while shape and dash follow the type"). Empty when it has no edges. */
   legend?: SceneLegendItem[];
-  /** The frame the legend is drawn in, when the agent asked for one (specs/decisions, "A legend is a grid beside the title unless the agent states otherwise"). */
+  /** The frame the legend is drawn in, when the agent asked for one (DECISIONS.md, "A legend is a grid beside the title unless the agent states otherwise"). */
   legendFrame?: Rect;
   layers: SceneLayer[];
-  /** System nodes, drawn behind nodes and edges (specs/decisions, "Layers unseen, groups as systems"). */
+  /** System nodes, drawn behind nodes and edges (DECISIONS.md, "Layers unseen, groups as systems"). */
   groups?: SceneGroup[];
   /** Layers an edge ends at, drawn behind the groups. Absent when there are none. */
   bands?: SceneBand[];
   lanes?: SceneLane[];
   /** The headings of the columns that carry one, above the first layer. Absent when there are none. */
   headings?: SceneHeading[];
-  /** Walls (specs/decisions, "Walls as space"), drawn over the groups and under the edges. Absent when there are none. */
+  /** Walls (DECISIONS.md, "Walls as space"), drawn over the groups and under the edges. Absent when there are none. */
   walls?: SceneWall[];
-  /** Notes (specs/decisions, "Notes as callouts or footnotes"), drawn over everything but the edges' arrowheads. Absent when there are none. */
+  /** Notes (DECISIONS.md, "Notes as callouts or footnotes"), drawn over everything but the edges' arrowheads. Absent when there are none. */
   notes?: SceneNote[];
-  /** Texts (specs/decisions, "A text is the picture's own words, and a note is words about one object"), in creation order. Absent when there are none. */
+  /** Texts (DECISIONS.md, "A text is the picture's own words, and a note is words about one object"), in creation order. Absent when there are none. */
   texts?: SceneText[];
   nodes: SceneNode[];
   edges: SceneEdge[];

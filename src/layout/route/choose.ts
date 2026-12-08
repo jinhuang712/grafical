@@ -70,7 +70,7 @@ function crossesIn(p: Pass, o: Plan, j: number): boolean {
 
 /**
  * How many edges pl would cross if it passed its layers at x, counting only the
- * crossings that placement already makes certain (specs/decisions, "Who chose is punished"): an edge straight through
+ * crossings that placement already makes certain (DECISIONS.md, "Who chose is punished"): an edge straight through
  * pl's first or last gutter where pl runs along it, an edge along a gutter that pl
  * passes straight through, and a sideways edge across a layer that pl passes.
  */
@@ -207,7 +207,7 @@ const reach = (n: PNode, lo: number, hi: number) =>
 /**
  * The x a path's ends would have it pass at. A band spans the content, so an end that
  * meets one lies straight past the other end, and every corridor reaches it
- * (specs/decisions, "Edges that end at containers").
+ * (DECISIONS.md, "Edges that end at containers").
  */
 function endsOf(pl: Plan, extra: RouteExtra): { xs: number; xt: number } {
   const band = extra.bandEnds.get(pl.edge.id);

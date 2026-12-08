@@ -1,4 +1,4 @@
-// The looks objects follow (specs/decisions, "`like` follows an object's look and nothing else"), checked over the
+// The looks objects follow (DECISIONS.md, "`like` follows an object's look and nothing else"), checked over the
 // whole diagram.
 
 import type { OpError } from "../../core/errors.ts";

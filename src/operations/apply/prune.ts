@@ -1,4 +1,4 @@
-// What follows the removal of an object (specs/decisions, "`like` follows an object's look and nothing else", "Walls as
+// What follows the removal of an object (DECISIONS.md, "`like` follows an object's look and nothing else", "Walls as
 // space", "Notes as callouts or footnotes", "An edge is steered by facts and never by coordinates"): the followers, the
 // steering of edges, the notes and the walls that named it let go. A change to the diagram that follows from an
 // operation lies with the operations, and not in the file of a sort.

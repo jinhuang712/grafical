@@ -25,7 +25,7 @@ export function acrossTitle(scene: Scene, id: string): string[] {
     .map((e) => e.id);
 }
 
-/** The edges within HEADING.clear of a column's heading, by id (specs/decisions, "Columns beside layers"). */
+/** The edges within HEADING.clear of a column's heading, by id (DECISIONS.md, "Columns beside layers"). */
 export function acrossHeading(scene: Scene, id: string): string[] {
   const h = scene.headings?.find((x) => x.id === id);
   if (h === undefined) return [];
@@ -43,9 +43,9 @@ export interface CheckOptions {
 /**
  * An edge near a group's title or a column's heading. A title at a place the agent stated and a heading are fixed: the
  * router keeps every edge off them where it can, so an edge still across one is one it could not, and the agent's to
- * fix: another place, or none (specs/decisions, "What a drawn thing keeps off follows where its place comes from",
+ * fix: another place, or none (DECISIONS.md, "What a drawn thing keeps off follows where its place comes from",
  * "A region's label sits at a fraction of a side"). A title the engine seats moves no edge where no seat is clear
- * (specs/decisions, "A text the engine seats moves no node and no edge"). The facts name the places where no edge
+ * (DECISIONS.md, "A text the engine seats moves no node and no edge"). The facts name the places where no edge
  * would come near it.
  */
 export function checkTitles(
@@ -97,7 +97,7 @@ function clearTitles(facts: Diagram, id: string, measurer: Measurer): string[] {
 /**
  * A bar runs over the groups it crosses, and covers no title: a group's title in a side strip runs the whole height of
  * the group, so a bar between its layers can meet it, and no title moves for a bar. The agent places the title elsewhere
- * or moves the layer (specs/decisions, "A layer with no node as one bar").
+ * or moves the layer (DECISIONS.md, "A layer with no node as one bar").
  */
 export function checkBarsAcross(scene: Scene, out: Found[]): void {
   const all = thingsOf(scene);

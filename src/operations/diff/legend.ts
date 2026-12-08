@@ -8,7 +8,7 @@ export const entry = (e: { sort: LegendSort; id: string }) => entryId(e.sort, e.
 /** Removes every legend entry that goes, before anything it names changes or goes. */
 export function legendGoes(cx: Ctx): void {
   const { ops, bEntries, wanted } = cx;
-  // A legend entry that goes is removed before anything it names changes or goes (specs/decisions, "The legend says
+  // A legend entry that goes is removed before anything it names changes or goes (DECISIONS.md, "The legend says
   // only what the agent named"); the entries that come or change are said once the types and styles
   // are there.
   for (const e of bEntries) {
@@ -19,7 +19,7 @@ export function legendGoes(cx: Ctx): void {
 /** Says the legend's words that changed, and moves each entry out of place to its own in its list. */
 export function legendSays(cx: Ctx): void {
   const { ops, bEntries, aEntries, wanted } = cx;
-  // The legend's words, and each list in the order the agent gave (specs/decisions, "The legend says only what the agent
+  // The legend's words, and each list in the order the agent gave (DECISIONS.md, "The legend says only what the agent
   // named"): a new entry goes last in its list, and each entry out of place moves to its own.
   const was = new Map(bEntries.map((e) => [entry(e), e]));
   for (const e of aEntries) {

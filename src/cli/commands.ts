@@ -298,7 +298,7 @@ export function addView(program: Command, io: Speaker): void {
 }
 
 /**
- * `guide`: best practice apart from the help, for an agent that wants it (specs/decisions, "Help for the tool, guides
+ * `guide`: best practice apart from the help, for an agent that wants it (DECISIONS.md, "Help for the tool, guides
  * for best practice").
  */
 export function addGuide(program: Command, io: Speaker): void {

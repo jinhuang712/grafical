@@ -1,4 +1,4 @@
-// Whether a problem a write would bring was already in the file (specs/decisions, "Refusals say what happened and
+// Whether a problem a write would bring was already in the file (DECISIONS.md, "Refusals say what happened and
 // which commands can change it"): a problem's identity across two diagrams, and the file checked once for all of them.
 
 import { check } from "../check/index.ts";
@@ -88,7 +88,7 @@ function applied(base: Diagram | null): Applied {
 }
 
 /**
- * Whether a problem of the diagram a write makes was already in the file (specs/decisions, "Refusals say what happened
+ * Whether a problem of the diagram a write makes was already in the file (DECISIONS.md, "Refusals say what happened
  * and which commands can change it"). It runs only on a refused write, so a write that succeeds costs nothing more,
  * and the file is checked once for all the problems. A file refused for another problem cannot tell, unless a later
  * check refused it after the one that finds this problem passed.

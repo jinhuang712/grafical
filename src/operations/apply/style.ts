@@ -10,7 +10,7 @@ import { unname } from "./legend.ts";
 import { conflicting } from "./place.ts";
 import { missingField, type Run, type State, touch } from "./shared.ts";
 
-/** Named looks and spacing (specs/decisions, "Styles set spacing as CSS does, and a later style wins"). */
+/** Named looks and spacing (DECISIONS.md, "Styles set spacing as CSS does, and a later style wins"). */
 export const styleSet: Run<"style.set"> = (s, op, i) => {
   for (const id of op.ids) {
     const list = s.d.styles ?? [];
@@ -106,7 +106,7 @@ function unmarkAll(d: Diagram, id: string) {
 }
 
 /**
- * The styles an object marks after `--style` (specs/decisions, "Styles set spacing as CSS does, and a later style
+ * The styles an object marks after `--style` (DECISIONS.md, "Styles set spacing as CSS does, and a later style
  * wins"): `a,b` marks exactly these, `+a` adds one, `-a` takes one away, and `-` clears them. Undefined: none.
  */
 function marked(raw: string, now: readonly string[] | undefined): string[] | undefined {

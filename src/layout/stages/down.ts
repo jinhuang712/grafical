@@ -24,9 +24,9 @@ const inFoot = (g: PGroup) => g.titleAt?.side === "bottom" && g.titleAt.place ==
 
 /**
  * The room above a group's first layer: what its title takes outside, its head or padding, and the heads of the groups
- * inside it that start in the same layer, which sit below its own (specs/decisions, "Every layered diagram type"). A
+ * inside it that start in the same layer, which sit below its own (DECISIONS.md, "Every layered diagram type"). A
  * label in the foot leaves a padding's at the top; a label outside the group takes a head's height outside its side and
- * leaves a padding's inside (specs/decisions, "A region's label sits at a fraction of a side").
+ * leaves a padding's inside (DECISIONS.md, "A region's label sits at a fraction of a side").
  */
 function headsOf(groups: readonly PGroup[], g: PGroup): number {
   const inner = groups.filter((c) => c.parent === g.id && c.top === g.top);
@@ -185,7 +185,7 @@ function layerDown(w: Walk, i: number, from: number): number {
   tops.endPads.push(g.pad);
   if (!g.last && c.laneAt(i) !== c.laneAt(i + 1)) return laneBorder(w, i, g, y);
   if (g.walls > 0) {
-    // Nothing is placed in a wall: the heads below it take their full room (specs/decisions, "Walls as space").
+    // Nothing is placed in a wall: the heads below it take their full room (DECISIONS.md, "Walls as space").
     y += g.pad + g.tracks;
     tops.wallTops.set(i, y);
     return y + (g.walls * WALL.space + g.below + headRoom(c, rooms, i, 0));
@@ -208,7 +208,7 @@ function topTexts(c: Framed, sceneTexts: SceneText[], from: number): number {
 }
 
 /**
- * Column headings (specs/decisions, "Columns beside layers"): one row above the first layer, below the title block and
+ * Column headings (DECISIONS.md, "Columns beside layers"): one row above the first layer, below the title block and
  * above any head that starts there. Each is centred across its column's span and wraps at its width.
  */
 function headings(c: Framed) {

@@ -28,7 +28,7 @@ function mix(from: string, to: string, share: number): string {
 const SHADE_STEPS = 3;
 
 /**
- * A box inside a box is told apart by its fill (specs/decisions, "Every layered diagram type"): the group fill and the
+ * A box inside a box is told apart by its fill (DECISIONS.md, "Every layered diagram type"): the group fill and the
  * background take turns by depth, or each level is a third of the way nearer the
  * border colour.
  */
@@ -41,7 +41,7 @@ export function groupFill(g: SceneGroup, P: Paint): string {
 /** A group's frame: its box in its fill and border, dashed when its type is. */
 function groupFrame(g: SceneGroup, types: OwnTypes, P: Paint): string {
   const p = P.group;
-  // A frame is dashed by its type, as an edge's line is (specs/decisions, "A type sets a shape and a
+  // A frame is dashed by its type, as an edge's line is (DECISIONS.md, "A type sets a shape and a
   // dash, and one object cannot change them").
   const dash = dashAttr(g.type === undefined ? undefined : typeValue(P, types, g.type, "dash"));
   return `<rect ${rectAttrs(g.rect)} rx="${num(p.radius)}" fill="${g.look?.fill ?? groupFill(g, P)}" stroke="${g.look?.border ?? p.stroke}" stroke-width="${num(g.look?.borderWidth ?? p.strokeWidth)}"${dash}/>`;
@@ -50,7 +50,7 @@ function groupFrame(g: SceneGroup, types: OwnTypes, P: Paint): string {
 /** The texts of a group's title and its quieter second part. */
 function groupTexts(g: SceneGroup, P: Paint): string[] {
   const out: string[] = [];
-  // A group's ink, where it has one, is every text of its title (specs/decisions, "Every attribute of a style may be
+  // A group's ink, where it has one, is every text of its title (DECISIONS.md, "Every attribute of a style may be
   // set on the object itself"); the quieter parts stay quieter by their face.
   const ink = g.look?.color;
   for (const r of g.label.runs) {

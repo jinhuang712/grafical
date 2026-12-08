@@ -1,4 +1,4 @@
-// The walls (specs/decisions, "Walls as space"), checked over the whole diagram: their sides, what they let through
+// The walls (DECISIONS.md, "Walls as space"), checked over the whole diagram: their sides, what they let through
 // and the edges that cross them.
 
 import type { Facts, OpError } from "../../core/errors.ts";

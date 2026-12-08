@@ -1,4 +1,4 @@
-// The order of the nodes within a layer (specs/decisions, "Lanes run one way", "Layers unseen, groups as systems"): the
+// The order of the nodes within a layer (DECISIONS.md, "Lanes run one way", "Layers unseen, groups as systems"): the
 // order that lists a layer's nodes and texts, and the layers sorted by lane or by column. Each
 // needs the layers together with the texts, the lanes or the columns, so it lies with the whole diagram and not in
 // the file of one sort. How an order is written to the file lies in layer.ts.

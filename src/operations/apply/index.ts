@@ -1,5 +1,5 @@
 // Applying operations (DESIGNS.md, "Operations are the only way a diagram changes", "Every write is checked, and
-// each defect has an owner", specs/decisions, "Operations over whole-file rewrites", "The agent states every order",
+// each defect has an owner", DECISIONS.md, "Operations over whole-file rewrites", "The agent states every order",
 // "One command is one write, and running it twice changes nothing"). Each operation is a write of its own: it makes
 // an object when its ID is new and otherwise changes only the attributes it names, and the diagram it makes is
 // checked whole. A place on `set` places only a new object, and one that does not hold is refused. An operation that
@@ -151,7 +151,7 @@ function write(diagram: Diagram | null, op: Op, themes: Themes, i: number): Appl
     const named = s.d.walls !== undefined || s.d.notes !== undefined;
     const before = named ? namesOf(s.d, WALL_ATTRIBUTES.to) : undefined;
     errors = run(s, op, i);
-    // The walls forget what the operation removed (specs/decisions, "Walls as space"), and notes go with their targets (specs/decisions, "Notes as callouts or footnotes").
+    // The walls forget what the operation removed (DECISIONS.md, "Walls as space"), and notes go with their targets (DECISIONS.md, "Notes as callouts or footnotes").
     if (errors.length === 0 && before !== undefined) {
       const now = namesOf(s.d, WALL_ATTRIBUTES.to);
       const gone = new Set([...before].filter((id) => !now.has(id)));
@@ -166,11 +166,11 @@ function write(diagram: Diagram | null, op: Op, themes: Themes, i: number): Appl
     };
   }
   touch(s, ...pruneLikes(s.d), ...pruneSteer(s.d));
-  // Column lanes keep each layer in lane order (specs/decisions, "Lanes run one way").
+  // Column lanes keep each layer in lane order (DECISIONS.md, "Lanes run one way").
   touch(s, ...orderByLanes(s.d));
-  // Columns keep each layer in column order (specs/decisions, "Columns beside layers").
+  // Columns keep each layer in column order (DECISIONS.md, "Columns beside layers").
   touch(s, ...orderByColumns(s.d));
-  // Each layer's order lists its nodes and the texts in its cells (specs/decisions, "A text is the picture's own words, and a note is words about one object").
+  // Each layer's order lists its nodes and the texts in its cells (DECISIONS.md, "A text is the picture's own words, and a note is words about one object").
   syncOrders(s.d);
   const checked = checkFacts(s.d, themes, i);
   return "errors" in checked ? checked : { diagram: checked.diagram, changed: s.changed };

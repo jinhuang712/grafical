@@ -28,7 +28,7 @@ export function stylesSet(cx: Ctx): void {
 /** Moves each style after the one before it where the order changed. */
 export function stylesOrder(cx: Ctx): void {
   const { b, a, ops } = cx;
-  // A style's place decides between two that say one thing (specs/decisions, "Styles set spacing as CSS does, and a
+  // A style's place decides between two that say one thing (DECISIONS.md, "Styles set spacing as CSS does, and a
   // later style wins"): each takes its place after the one before it.
   const styleOrder = (b.styles ?? []).map((x) => x.id);
   for (const x of a.styles ?? []) if (!styleOrder.includes(x.id)) styleOrder.push(x.id);
@@ -47,7 +47,7 @@ export function stylesOrder(cx: Ctx): void {
 export function stylesKept(cx: Ctx): void {
   const { b, a, ops, bN, keptGroups, keptLanes, keptColumns, keptEdges } = cx;
   // The styles the diagram and what stays mark come next, before anything is placed, so that every later step is laid
-  // out with the spacing and looks of the end (specs/decisions, "Styles set spacing as CSS does, and a later style
+  // out with the spacing and looks of the end (DECISIONS.md, "Styles set spacing as CSS does, and a later style
   // wins"). What is made later marks its styles as it is made.
   const looksKept = <T extends { id: string }>(
     [noun, t]: [Noun, Stepped<NoInfer<T>>],

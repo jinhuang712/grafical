@@ -1,4 +1,4 @@
-// Defect checker (specs/decisions, "Defects owned by who can fix them"). Pure: it reads the diagram, the scene and a
+// Defect checker (DECISIONS.md, "Defects owned by who can fix them"). Pure: it reads the diagram, the scene and a
 // measurer, and returns every mechanical flaw, in a deterministic order.
 
 import { DEFECT_CODES, DEFECT_OWNER, type Defect } from "../core/errors.ts";
@@ -30,7 +30,7 @@ function compare(a: string, b: string): number {
 }
 
 /**
- * Every defect, agent-owned and engine-owned, in a deterministic order (specs/decisions, "Defects owned by who can fix them").
+ * Every defect, agent-owned and engine-owned, in a deterministic order (DECISIONS.md, "Defects owned by who can fix them").
  * With `places: false`, a blocked title does not list the places clear of edges, each of which takes a layout: for the
  * write path, which only asks which defects a diagram has while it finds where one comes from.
  */

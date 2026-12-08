@@ -9,7 +9,7 @@ import { type Read, take } from "../file/read.ts";
 import { ID, many, ON_OFF } from "../file/words.ts";
 import { block, quote, ref } from "../file/write.ts";
 
-/** The note's attributes after what it is on, in the order of its block (specs/decisions, "An attribute is declared once, and its order is its block's"). */
+/** The note's attributes after what it is on, in the order of its block (DECISIONS.md, "An attribute is declared once, and its order is its block's"). */
 const NOTE_FIELDS = {
   /** Its words. */
   text: {
@@ -28,7 +28,7 @@ const NOTE_FIELDS = {
   }),
   /**
    * true: a footnote, a number on its target and its text in a list at the bottom. Absent: a card
-   * beside its target, refused where there is no room for one (specs/decisions, "Notes as callouts or footnotes").
+   * beside its target, refused where there is no room for one (DECISIONS.md, "Notes as callouts or footnotes").
    */
   footnote: attribute({
     value: z.literal(true),
@@ -43,7 +43,7 @@ const NOTE_FIELDS = {
 
 export const NOTE_ATTRIBUTES = table(NOTE_FIELDS);
 
-/** A note (specs/decisions, "Notes as callouts or footnotes"): a short text about a node, a group or an edge, drawn as a callout or a footnote. */
+/** A note (DECISIONS.md, "Notes as callouts or footnotes"): a short text about a node, a group or an edge, drawn as a callout or a footnote. */
 export interface Note extends Held<typeof NOTE_FIELDS> {
   /** The id of the node, group or edge it is about. */
   on: string;
@@ -59,7 +59,7 @@ export function buildNote(x: z.output<typeof noteSchema>): Note {
   return { on: x.on, ...NOTE_ATTRIBUTES.of(x) };
 }
 
-// Notes (specs/decisions, "Notes as callouts or footnotes"): a short text about a node, a group or an edge. The agent
+// Notes (DECISIONS.md, "Notes as callouts or footnotes"): a short text about a node, a group or an edge. The agent
 // states only what it is about and its words; the layout draws it as a callout
 // beside its target, or as a numbered footnote.
 

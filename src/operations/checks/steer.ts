@@ -1,4 +1,4 @@
-// What edges state to steer them (specs/decisions, "An edge is steered by facts and never by coordinates"), checked
+// What edges state to steer them (DECISIONS.md, "An edge is steered by facts and never by coordinates"), checked
 // over the whole diagram.
 
 import type { OpError } from "../../core/errors.ts";

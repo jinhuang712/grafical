@@ -4,7 +4,7 @@ import type { Paint } from "../theme/paint.ts";
 import { texts } from "./draw.ts";
 
 /**
- * Notes (specs/decisions, "Notes as callouts or footnotes"): a card and its dotted line, or a footnote's numbers; over the nodes,
+ * Notes (DECISIONS.md, "Notes as callouts or footnotes"): a card and its dotted line, or a footnote's numbers; over the nodes,
  * so that a number on a node's corner shows.
  */
 export function drawNotes(scene: Scene, P: Paint): string[] {

@@ -12,7 +12,7 @@ import { ID, many, one, PLACE, resettable, TEXT, words } from "../file/words.ts"
 import { block, ref } from "../file/write.ts";
 
 /**
- * A built-in type of group (specs/decisions, "A type sets a shape and a dash, and one object cannot change them"): a type
+ * A built-in type of group (DECISIONS.md, "A type sets a shape and a dash, and one object cannot change them"): a type
  * the theme declares, which the operations judge with the theme they are handed.
  */
 export type GroupKind = string;
@@ -21,7 +21,7 @@ export type GroupKind = string;
 export const DEFAULT_GROUP_KIND: GroupKind = "group";
 
 /**
- * The group's attributes, in the order of its block (specs/decisions, "An attribute is declared once, and its order is
+ * The group's attributes, in the order of its block (DECISIONS.md, "An attribute is declared once, and its order is
  * its block's"), after its label's words, which the head of its line in `show` says with its type.
  */
 const GROUP_FIELDS = {
@@ -51,7 +51,7 @@ const GROUP_FIELDS = {
     head: "flag",
     help: { words: "type", about: "group, boundary or one of your own; - its built-in type" },
   }),
-  /** The group this one sits inside, drawn as a box within its box (specs/decisions, "Every layered diagram type"). */
+  /** The group this one sits inside, drawn as a box within its box (DECISIONS.md, "Every layered diagram type"). */
   in: reference({ to: ["group"], about: "the group it sits inside; - none", member: true }),
   ...OWN_LOOK,
   ...OWN_MARGINS,
@@ -63,7 +63,7 @@ const GROUP_FIELDS = {
 /** The group's attributes with all that comes from them. */
 export const GROUP_ATTRIBUTES = table(GROUP_FIELDS);
 
-/** A system drawn as one box around its member nodes, which may sit in several layers (specs/decisions, "Layers unseen, groups as systems"). */
+/** A system drawn as one box around its member nodes, which may sit in several layers (DECISIONS.md, "Layers unseen, groups as systems"). */
 export interface Group extends Held<typeof GROUP_FIELDS> {
   id: string;
 }
@@ -87,7 +87,7 @@ export function buildGroup(g: z.output<typeof groupSchema>): Group {
   return group;
 }
 
-// Groups inside groups (specs/decisions, "Layers unseen, groups as systems", "Every layered diagram type"): which groups hold a node or a group, through
+// Groups inside groups (DECISIONS.md, "Layers unseen, groups as systems", "Every layered diagram type"): which groups hold a node or a group, through
 // every level. A group names the group it sits in; a node names its innermost one.
 
 /** Groups may sit inside each other this deep: a region, a network in it, a host group in that. */

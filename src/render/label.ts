@@ -5,7 +5,7 @@ import type { Paint } from "../theme/paint.ts";
 import type { Behind } from "./behind.ts";
 import { texts } from "./draw.ts";
 
-/** An edge's label: a patch of what lies behind it, then its words (specs/decisions, "An object names the styles it uses"). */
+/** An edge's label: a patch of what lies behind it, then its words (DECISIONS.md, "An object names the styles it uses"). */
 export function drawEdgeLabel(e: SceneEdge, P: Paint, behindAt: Behind): string[] {
   if (!e.label) return [];
   const lb = P.edge.labelBackground;

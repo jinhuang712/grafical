@@ -169,7 +169,7 @@ export function removeLayer(s: State, id: string, i: number): OpError[] {
   const k = d.layers.findIndex((l) => l.id === id);
   const layer = d.layers[k];
   if (layer === undefined) return [unknownLayer(d, id, i, "id")];
-  // A text that sits in the layer holds it as a node does (specs/decisions, "A text is the picture's own words, and a note is words about one object").
+  // A text that sits in the layer holds it as a node does (DECISIONS.md, "A text is the picture's own words, and a note is words about one object").
   const texts = cellTexts(d.texts, id).map((x) => x.id);
   const nodes = nodesIn(d, layer);
   if (nodes.length + texts.length > 0) {
@@ -199,7 +199,7 @@ export function removeLayer(s: State, id: string, i: number): OpError[] {
 /** The fewest nodes a layer can split from: one stays and one goes. */
 const SPLIT_MIN = 2;
 
-/** Moves a layer's nodes from `from` on, or its second half, into a new layer below it (specs/decisions, "Curation stays with the agent"). */
+/** Moves a layer's nodes from `from` on, or its second half, into a new layer below it (DECISIONS.md, "Curation stays with the agent"). */
 export function splitLayer(s: State, op: OpOf<"layer.split">, i: number): OpError[] {
   const d = s.d;
   const k = d.layers.findIndex((l) => l.id === op.id);

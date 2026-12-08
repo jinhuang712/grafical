@@ -85,7 +85,7 @@ Example:
 
 /**
  * A text with the attributes it holds in the order of its block, but for its layer, whose line lists it
- * (specs/decisions, "A text is the picture's own words, and a note is words about one object").
+ * (DECISIONS.md, "A text is the picture's own words, and a note is words about one object").
  */
 export function textText(t: DiagramText): string {
   return `text ${t.id}${TEXT_ATTRIBUTES.head(t, ["text"])}${TEXT_ATTRIBUTES.show(t)}`;

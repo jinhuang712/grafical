@@ -47,7 +47,7 @@ function markAddress(id: string, i: number): { node: string; slot: MarkSlot } | 
 const isError = (x: unknown): x is OpError =>
   typeof x === "object" && x !== null && "code" in x && "index" in x;
 
-/** Small marks on a node (specs/decisions, "Marks of any kind"): a mark keeps what the operation does not name. */
+/** Small marks on a node (DECISIONS.md, "Marks of any kind"): a mark keeps what the operation does not name. */
 export const markSet: Run<"mark.set"> = (s, op, i) => {
   for (const id of op.ids) {
     const errors = setMark(s, op, id, i);
@@ -192,7 +192,7 @@ function markError(
 }
 
 /**
- * The mark a spec makes, or its errors (specs/decisions, "Marks of any kind"). A style that holds its default is
+ * The mark a spec makes, or its errors (DECISIONS.md, "Marks of any kind"). A style that holds its default is
  * left out, so the file shows only what was chosen. A picture, that is an emoji or a file, takes a size and nothing
  * else: it has its own colors and outline. `field` is the flag the mark came from.
  */

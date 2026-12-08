@@ -1,4 +1,4 @@
-// The operations handed the themes (specs/decisions, "The parts of src are layers, and a part reads only the parts
+// The operations handed the themes (DECISIONS.md, "The parts of src are layers, and a part reads only the parts
 // under it"): a stylesheet is another file than the diagram's, so the pipeline, which reads it, hands the operations
 // the themes it read, runs the column grid's checks after them, and every write, read and check of a diagram goes
 // through here.
@@ -30,7 +30,7 @@ export const LOADED: Themes = {
   of: (name) => themeOf(name === undefined ? {} : { stylesheet: name }),
 };
 
-/** An alignment that cannot hold with the order of its layers is an operation error (specs/decisions, "Layout computed again on every change"). */
+/** An alignment that cannot hold with the order of its layers is an operation error (DECISIONS.md, "Layout computed again on every change"). */
 function alignmentErrors(grid: Grid, index: number): OpError[] {
   return grid.alignProblems.map((p) => ({
     code: p.code,
@@ -42,7 +42,7 @@ function alignmentErrors(grid: Grid, index: number): OpError[] {
 }
 
 /**
- * A group the engine cannot draw without a non-member inside is an operation error (specs/decisions, "Layers unseen,
+ * A group the engine cannot draw without a non-member inside is an operation error (DECISIONS.md, "Layers unseen,
  * groups as systems"). A layer between members that holds none is boxed over, its nodes beside the box. No field of an
  * operation is at fault, so the facts name what is there.
  */

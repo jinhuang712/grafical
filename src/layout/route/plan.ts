@@ -327,10 +327,10 @@ function groupsOf(
 }
 
 /**
- * Every edge meets its node side at a port of its own (specs/decisions, "Edges meet any side"), with two exceptions.
+ * Every edge meets its node side at a port of its own (DECISIONS.md, "Edges meet any side"), with two exceptions.
  * Unlabelled edges of one line that leave one side leave as a bundle, one port
  * and one trunk that splits near their targets: three or more of them from any
- * side (specs/decisions, "Fan-outs of three bundle"), two or more from a side with more edges than slots. Of the rest, a
+ * side (DECISIONS.md, "Fan-outs of three bundle"), two or more from a side with more edges than slots. Of the rest, a
  * fan-in of unlabelled edges of one line into such a crowded side arrives through
  * one port.
  */
@@ -342,8 +342,8 @@ export function assignBundles(
   const load = loadOf(plans);
   const roomy = (n: PNode, side: Side) => (load.get(`${n.id}:${side}`) ?? 0) <= portsOn(n);
   // A two-way edge has an arrowhead at its start, so it never shares a trunk from there, and
-  // a main-path edge shares one only with main-path edges, which are as thick (specs/decisions, "Edges meet any side").
-  // Edges of one weight share a trunk (specs/decisions, "Edge weights").
+  // a main-path edge shares one only with main-path edges, which are as thick (DECISIONS.md, "Edges meet any side").
+  // Edges of one weight share a trunk (DECISIONS.md, "Edge weights").
   const look = (pl: Plan) => `${lineOf(paint, types, pl.edge.type)}:${pl.edge.weight ?? ""}`;
   const fanOuts = groupsOf(
     plans,

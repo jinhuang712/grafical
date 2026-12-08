@@ -1,4 +1,4 @@
-// Notes (specs/decisions, "Notes as callouts or footnotes"): each note is drawn as a callout card beside what it is
+// Notes (DECISIONS.md, "Notes as callouts or footnotes"): each note is drawn as a callout card beside what it is
 // about, or, where the agent says so, as a numbered footnote: a number on its target and
 // its text in a list at the bottom. A card keeps clear of every node, edge, text and
 // other card, and lies wholly inside or outside each group, lane and band. Nothing
@@ -318,7 +318,7 @@ function placeFootnotes(s: Seating, d: Diagram, keyed: Keyed[], out: Map<string,
  * Every note: a footnote when its target is in `footnotes`, as the agent states, and a
  * callout card at the first place beside its target that is clear otherwise. A card with no
  * clear place takes the first place anyway and is marked blocked: no note becomes a
- * footnote unless the agent says so (specs/decisions, "Notes as callouts or footnotes").
+ * footnote unless the agent says so (DECISIONS.md, "Notes as callouts or footnotes").
  */
 export function placeNotes(
   d: Diagram,
@@ -343,7 +343,7 @@ export function placeNotes(
   return notes.flatMap((x) => out.get(x.on) ?? []);
 }
 
-/** A numbered circle of radius r centred at (x, y): a footnote's number, or an edge's step (specs/decisions, "Step badges ride the edge"). */
+/** A numbered circle of radius r centred at (x, y): a footnote's number, or an edge's step (DECISIONS.md, "Step badges ride the edge"). */
 export function numberBadge(n: number, at: Point, r: number, m: Measurer, T: TypeRamp): SceneBadge {
   const { x, y } = at;
   const lines = m.wrap(String(n), T.note, NUMBER_WRAP);

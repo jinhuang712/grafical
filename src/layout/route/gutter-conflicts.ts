@@ -146,7 +146,7 @@ function badgeAgainst(g: Box | undefined, other: Seat, pitch: number): number {
 
 /**
  * A step's badge reaches across its run, past its label's box, and keeps clear of the other's edges, label and
- * badge there (specs/decisions, "Step badges ride the edge").
+ * badge there (DECISIONS.md, "Step badges ride the edge").
  */
 function badges(a: Seat, b: Seat, pitch: number): number {
   const gv = badgeOf(a.v, a.row, pitch);

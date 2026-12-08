@@ -46,7 +46,7 @@ export interface SeatedLegend {
 }
 
 /**
- * Texts at the left and the right side of the picture sit between the drawing and the margin (specs/decisions, "A
+ * Texts at the left and the right side of the picture sit between the drawing and the margin (DECISIONS.md, "A
  * text is the picture's own words, and a note is words about one object"): the picture grows by the widest of each
  * side and a gap. The title, the subtitle and the legend take the top, and the drawing starts below them.
  */
@@ -145,8 +145,8 @@ function headWords(c: ReturnType<typeof across>, half: number) {
 const widest = (lines: { width: number }[]) => Math.max(0, ...lines.map((l) => l.width));
 
 /**
- * The legend's grid and the room it takes. It draws only what the agent named (specs/decisions, "The legend says only
- * what the agent named"), where the agent put it, as it runs and with a frame or none (specs/decisions, "A legend is a
+ * The legend's grid and the room it takes. It draws only what the agent named (DECISIONS.md, "The legend says only
+ * what the agent named"), where the agent put it, as it runs and with a frame or none (DECISIONS.md, "A legend is a
  * grid beside the title unless the agent states otherwise"). A legend that names nothing draws nothing, whatever its
  * settings.
  */
@@ -222,7 +222,7 @@ export function seatBeside(c: Titling, title: PlacedText): SeatedLegend {
 }
 
 /**
- * A stated title at its fraction of the picture's width, short of the legend, with its top at y (specs/decisions, "A
+ * A stated title at its fraction of the picture's width, short of the legend, with its top at y (DECISIONS.md, "A
  * region's label sits at a fraction of a side").
  */
 export function titleLine(c: Titling, y: number): PlacedText {

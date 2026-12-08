@@ -261,7 +261,7 @@ const PORT_TIERS: { pitch: number; inset: number; clear: number }[] = [
   { pitch: GRID, inset: GRID, clear: CLEAR / 2 },
 ];
 
-/** The widest pitch the ports of one side spread to (specs/decisions, "Edges meet any side"). */
+/** The widest pitch the ports of one side spread to (DECISIONS.md, "Edges meet any side"). */
 const SPREAD_MAX = 48;
 
 /** The pitch that `count` ports spread to over a side of n. */
@@ -299,7 +299,7 @@ function crowdedPorts(wants: Wants, n: PNode, allowed: Allowed): number[] {
 
 /**
  * Ports along one side, in order. They spread evenly over the side first, up to
- * SPREAD_MAX apart, so that its edges never read as one bundle (specs/decisions, "Edges meet any side"); then the
+ * SPREAD_MAX apart, so that its edges never read as one bundle (DECISIONS.md, "Edges meet any side"); then the
  * preferred pitch and corner inset; when those would bend an edge that could run
  * straight, the ports that do not keep an edge straight may come closer to the
  * corner, and then closer to each other. A port keeps clear of the edges on the

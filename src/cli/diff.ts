@@ -1,4 +1,4 @@
-// `grafical -f <file> diff [<rev>]` (specs/decisions, "Git as the history"): how the file on disk differs from a git
+// `grafical -f <file> diff [<rev>]` (DECISIONS.md, "Git as the history"): how the file on disk differs from a git
 // revision, as one command line per operation. Run in order on the revision's file, the lines give the file on disk.
 
 import { spawnSync } from "node:child_process";

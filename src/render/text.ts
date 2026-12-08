@@ -27,7 +27,7 @@ function textShapes(x: SceneText, P: Paint): string[] {
 }
 
 /**
- * Texts (specs/decisions, "A text is the picture's own words, and a note is words about one object"): words alone, or in a box when a fill or a border of
+ * Texts (DECISIONS.md, "A text is the picture's own words, and a note is words about one object"): words alone, or in a box when a fill or a border of
  * their own draws one.
  */
 export function drawTexts(scene: Scene, P: Paint): string[] {

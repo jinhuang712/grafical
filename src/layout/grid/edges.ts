@@ -65,7 +65,7 @@ function endScore(nodes: GridNodes, partners: Partners, a: number, b: number): n
 
 /**
  * The edges whose ends may join, each with its score. An edge stated straight takes its column before any other
- * (specs/decisions, "An edge is steered by facts and never by coordinates"). A shared node joins no edge's column.
+ * (DECISIONS.md, "An edge is steered by facts and never by coordinates"). A shared node joins no edge's column.
  */
 export function candidates(
   d: Diagram,

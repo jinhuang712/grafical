@@ -10,7 +10,7 @@ import { PAINT } from "../theme/themes.ts";
 import type { Found } from "./found.ts";
 import { letsIn, linesOf } from "./labels.ts";
 
-/** How near a step's badge may come to anything else before it touches it (specs/decisions, "Step badges ride the edge"). */
+/** How near a step's badge may come to anything else before it touches it (DECISIONS.md, "Step badges ride the edge"). */
 export const STEP_CLEAR = 1;
 
 /** True when a badge touches its own edge's arrowheads: from the tip of each back along the edge. */
@@ -42,7 +42,7 @@ function touches(b: Thing, o: Thing, ends: string[], lines: ReadonlyMap<string, 
 /**
  * A step's badge sits on its own edge, clear of everything settled before it, as a label keeps clear of it: what is
  * solid, every text, every other line and badge, a wall's space and the border of every region its edge does not end
- * at (specs/decisions, "Step badges ride the edge"). It never covers an arrowhead of its own edge. A badge no gutter
+ * at (DECISIONS.md, "Step badges ride the edge"). It never covers an arrowhead of its own edge. A badge no gutter
  * could hold is the agent's: label-blocked.
  */
 export function checkSteps(scene: Scene, out: Found[]): void {

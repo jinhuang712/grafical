@@ -1,5 +1,5 @@
 // Operations as data, one for each command (DESIGNS.md, "Operations are the only way a diagram changes",
-// specs/decisions, "Operations over whole-file rewrites", "One command is one write, and running it twice changes
+// DECISIONS.md, "Operations over whole-file rewrites", "One command is one write, and running it twice changes
 // nothing"). Each noun has `set`, which makes an object or changes the attributes it names, and `remove`, and some
 // have `move` and a verb of their own. A field is a flag in camelCase and holds the flag's words as typed: `-` resets
 // an attribute, a switch is `on` or `off`, and a list is comma separated. Each operation's schema checks the words

@@ -10,7 +10,7 @@ import { OWN_LOOK } from "../file/style-attributes.ts";
 import { ID, many, ON_OFF, PLACE } from "../file/words.ts";
 import { block, quote, ref } from "../file/write.ts";
 
-/** The text's attributes after its id, in the order of its block (specs/decisions, "An attribute is declared once, and its order is its block's"). */
+/** The text's attributes after its id, in the order of its block (DECISIONS.md, "An attribute is declared once, and its order is its block's"). */
 const TEXT_FIELDS = {
   /** Its words, which the head of its line in `show` says. */
   text: {
@@ -59,8 +59,8 @@ const TEXT_FIELDS = {
 export const TEXT_ATTRIBUTES = table(TEXT_FIELDS);
 
 /**
- * A text (specs/decisions, "A text is the picture's own words, and a note is words about one object"): words of the picture's own about
- * no single object, with an ID of its own. It sits where the agent states (specs/decisions, "A text is the picture's own words, and
+ * A text (DECISIONS.md, "A text is the picture's own words, and a note is words about one object"): words of the picture's own about
+ * no single object, with an ID of its own. It sits where the agent states (DECISIONS.md, "A text is the picture's own words, and
  * a note is words about one object"): in a cell of a layer, at a side of the picture or at its foot. A text has one place: `layer` (the layer's `order`
  * says where), `side` with `at`, or `foot`.
  */
@@ -79,7 +79,7 @@ export function textPlace(t: DiagramText): TextPlace {
   return "foot";
 }
 
-/** A text: words of the picture's own, in one place (specs/decisions, "A text is the picture's own words, and a note is words about one object"). */
+/** A text: words of the picture's own, in one place (DECISIONS.md, "A text is the picture's own words, and a note is words about one object"). */
 export const textSchema = z.strictObject({
   id: nodeId,
   ...TEXT_ATTRIBUTES.schema,
@@ -92,7 +92,7 @@ export function buildText(x: z.output<typeof textSchema>): DiagramText {
   return t;
 }
 
-// Texts (specs/decisions, "A text is the picture's own words, and a note is words about one object"): words of the
+// Texts (DECISIONS.md, "A text is the picture's own words, and a note is words about one object"): words of the
 // picture's own with an ID of their own. A text in a cell is a member of its layer's order, which lists it with the
 // nodes (specs/grafical-file.md, "A place as a relation"); a text at a side or at the foot belongs to no layer.
 

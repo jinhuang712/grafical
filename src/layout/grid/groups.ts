@@ -101,7 +101,7 @@ function splitHolds(s: Classes, members: number[], list: number[], split: number
 }
 
 /**
- * A layer inside the group's span with no member (specs/decisions, "Layers unseen, groups as systems"): the box
+ * A layer inside the group's span with no member (DECISIONS.md, "Layers unseen, groups as systems"): the box
  * spans it, so each of its nodes sits wholly left or right of the box, the layer keeping its order.
  */
 function boxGap(w: Boxing, box: Box, r: number, list: number[]): GroupProblem | undefined {
@@ -211,7 +211,7 @@ function boxGroup(w: Boxing, g: string): GroupProblem | undefined {
  * Group constraints: in each layer of a group's layers, its members are one block,
  * the nodes left of the block come before every member, and the nodes right of it
  * after every member. A group's members are its inner groups' nodes too, and the
- * outer groups come first (specs/decisions, "Every layered diagram type"). Groups that share layers, neither inside the other,
+ * outer groups come first (DECISIONS.md, "Every layered diagram type"). Groups that share layers, neither inside the other,
  * keep their side of each other. A group whose constraints cannot hold with the
  * ones before it is reported, and its constraints are left out.
  */

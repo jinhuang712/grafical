@@ -1,5 +1,5 @@
 // What a stylesheet's attributes are: for each block a stylesheet may hold, the attributes it may set, the place each lands
-// in a theme and the kind of value it takes (specs/decisions, "A stylesheet is a .grafical file, and the built-in ones form a library").
+// in a theme and the kind of value it takes (DECISIONS.md, "A stylesheet is a .grafical file, and the built-in ones form a library").
 
 import { WEIGHT_LEVEL, WEIGHT_MAX, WEIGHT_MIN } from "../objects/edges/edge.ts";
 import { DASH, SIZE_MAX } from "../objects/file/style-attributes.ts";
@@ -22,7 +22,7 @@ export type Kind =
 export const SPACE_MAX = 400;
 
 /**
- * The spacing attributes as the file writes them, with the field each sets (specs/decisions, "Styles set spacing as
+ * The spacing attributes as the file writes them, with the field each sets (DECISIONS.md, "Styles set spacing as
  * CSS does, and a later style wins"). The diagram's type gives every one; a style may give any.
  */
 export const SPACE_ATTRS = {
@@ -34,7 +34,7 @@ export const SPACE_ATTRS = {
   "column-gap": "columnGap",
 } as const;
 
-/** A node's size, which a style may give the nodes that mark it (specs/decisions, "A node's width and height take a multiple of its size"). */
+/** A node's size, which a style may give the nodes that mark it (DECISIONS.md, "A node's width and height take a multiple of its size"). */
 export const SIZE_ATTRS = { size: "size", width: "width", height: "height" } as const;
 
 /** What a style may say beside its spacing. */
@@ -92,7 +92,7 @@ function diagramAttrs(): Record<string, Attr> {
   };
 }
 
-/** The legend's text, and the frame of its own (specs/decisions, "A legend is a grid beside the title unless the agent states otherwise"). */
+/** The legend's text, and the frame of its own (DECISIONS.md, "A legend is a grid beside the title unless the agent states otherwise"). */
 function legendAttrs(): Record<string, Attr> {
   const id = "legend";
   return {

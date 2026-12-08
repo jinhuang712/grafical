@@ -36,7 +36,7 @@ export function wallsCome(cx: Ctx): void {
 }
 
 /**
- * The walls that keep their entry (specs/decisions, "Walls as space"): one that changes goes first and comes back
+ * The walls that keep their entry (DECISIONS.md, "Walls as space"): one that changes goes first and comes back
  * last, once all it names exists, and so does one that names something `removed` and added again, which would forget it.
  */
 export function keptWallsOf(b: Diagram, a: Diagram, removed: ReadonlySet<string>): Set<string> {

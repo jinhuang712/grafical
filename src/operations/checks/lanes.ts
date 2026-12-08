@@ -1,4 +1,4 @@
-// The lanes the layers and nodes lie in (specs/decisions, "Lanes run one way"), checked over the whole diagram.
+// The lanes the layers and nodes lie in (DECISIONS.md, "Lanes run one way"), checked over the whole diagram.
 
 import type { OpError } from "../../core/errors.ts";
 import type { Diagram } from "../../objects/diagram.ts";

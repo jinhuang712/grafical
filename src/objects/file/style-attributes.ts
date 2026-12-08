@@ -16,7 +16,7 @@ const SIZE_A_QUARTER_MORE = 1.25;
 /** Half again: the step decision 080 sets between a quarter more and twice the size. */
 const SIZE_A_HALF_MORE = 1.5;
 
-/** The multiples a node's width or height may take of the size it would otherwise have (specs/decisions, "A node's width and height take a multiple of its size"). */
+/** The multiples a node's width or height may take of the size it would otherwise have (DECISIONS.md, "A node's width and height take a multiple of its size"). */
 export const SIZE_MULTIPLES = [
   SIZE_THREE_QUARTERS,
   SIZE_A_QUARTER_MORE,
@@ -42,10 +42,10 @@ export const SIZE_MAX = 64;
 /** A dash pattern as SVG writes it: the lengths of a dash and a gap, in turn, parted by spaces. */
 export const DASH = /^\d+(\.\d+)?( \d+(\.\d+)?)*$/;
 
-/** A margin or a gap: pixels on the 4 px grid, never negative (specs/decisions, "Styles set spacing as CSS does, and a later style wins"). */
+/** A margin or a gap: pixels on the 4 px grid, never negative (DECISIONS.md, "Styles set spacing as CSS does, and a later style wins"). */
 export const space = z.number().int().min(0).max(SPACE_MAX).multipleOf(SPACE_GRID);
 
-/** A multiple of a node's width or height (specs/decisions, "A node's width and height take a multiple of its size"). */
+/** A multiple of a node's width or height (DECISIONS.md, "A node's width and height take a multiple of its size"). */
 export const sizeMultiple = z.literal(SIZE_MULTIPLES);
 
 /** The help of a look a type holds too, where `-` gives the type its base's: what it sets, and that. */
@@ -100,7 +100,7 @@ const STYLE_TABLE = {
     number: true,
     help: { words: "px", about: "the diagram's room between two nodes of a layer" },
   }),
-  /** A node's size step (specs/decisions, "A node's width and height take a multiple of its size"). */
+  /** A node's size step (DECISIONS.md, "A node's width and height take a multiple of its size"). */
   size: attribute({
     value: z.enum(SIZE_STEPS),
     help: { words: "size", about: "a node's size: s, m or l" },
@@ -144,7 +144,7 @@ export const SIZE_KEYS = ["size", "width", "height"] as const;
 
 /**
  * A style's attributes an object holds itself, over the styles it marks, as attributes of its sort's table
- * (specs/decisions, "Every attribute of a style may be set on the object itself"). Each means one thing on every sort
+ * (DECISIONS.md, "Every attribute of a style may be set on the object itself"). Each means one thing on every sort
  * it fits: `fill`, `border` and `border-width` the inside and the outline, `color` the ink (the text, or an edge's
  * line), and a margin the room outside the object's own box on that side.
  */
@@ -159,7 +159,7 @@ export const OWN_LOOK = own("fill", "border", "borderWidth", "color");
 /** The room outside an object's own box on each side, which it holds itself. */
 export const OWN_MARGINS = own("marginTop", "marginRight", "marginBottom", "marginLeft");
 
-/** The object of its own sort `sort` whose look an object follows (specs/decisions, "`like` follows an object's look and nothing else"). */
+/** The object of its own sort `sort` whose look an object follows (DECISIONS.md, "`like` follows an object's look and nothing else"). */
 export const likeOf = (sort: Target) =>
   attribute({
     value: nodeId,
@@ -185,7 +185,7 @@ export const STYLE_MARKS = attribute({
 /** Every attribute of a style, checked as `style --set` checks it. */
 export const styleFields = STYLE_ATTRIBUTES.schema;
 
-/** A style's values (specs/decisions, "An object names the styles it uses"), which a type holds too, as attributes of a table. */
+/** A style's values (DECISIONS.md, "An object names the styles it uses"), which a type holds too, as attributes of a table. */
 export const LOOK_TABLE = {
   fill: STYLE_TABLE.fill,
   border: STYLE_TABLE.border,

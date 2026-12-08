@@ -56,7 +56,7 @@ export function onRun(v: Visit, x0: number): boolean {
 }
 
 /**
- * The square a step's badge takes when its run lies on layer `row` (specs/decisions, "Step badges ride the edge"):
+ * The square a step's badge takes when its run lies on layer `row` (DECISIONS.md, "Step badges ride the edge"):
  * centred on the run under the start of the label's text, or its end where the start is off the run; or on the edge
  * beside a label level with it.
  */

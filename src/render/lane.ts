@@ -13,7 +13,7 @@ function laneFrame(x: SceneLane, P: Paint): string[] {
   ];
 }
 
-/** The lanes' frames, which lie behind everything else (specs/decisions, "Lanes run one way"); lanes side by side share a border. */
+/** The lanes' frames, which lie behind everything else (DECISIONS.md, "Lanes run one way"); lanes side by side share a border. */
 export function drawLanes(scene: Scene, P: Paint): string[] {
   return (scene.lanes ?? []).flatMap((x) => laneFrame(x, P));
 }

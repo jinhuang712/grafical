@@ -1,4 +1,4 @@
-// Whether a line an edge is steered to is clear (specs/decisions, "An edge is steered by facts and never by
+// Whether a line an edge is steered to is clear (DECISIONS.md, "An edge is steered by facts and never by
 // coordinates"): of everything solid but its ends, of every text and label, of the runs of other edges, and of the canvas's edge.
 
 import type { Point, Rect } from "../../core/geometry.ts";

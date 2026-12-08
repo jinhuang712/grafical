@@ -1,10 +1,10 @@
-// The SVG writer (DESIGNS.md, "The same file gives the same picture on any machine", specs/decisions, "Our own SVG writer"). Fixed element and attribute order, no
+// The SVG writer (DESIGNS.md, "The same file gives the same picture on any machine", DECISIONS.md, "Our own SVG writer"). Fixed element and attribute order, no
 // timestamps, numbers with at most 2 decimals. Pure: no Node APIs.
 //
 // Draw order: background, the frames' fills (lanes, bands, groups), the frames' texts (lane labels,
 // headings, band labels, group titles), bars, walls, edges and their labels, the dots where edges
 // merge, nodes and their texts, title, subtitle, legend, footnote. Layer layers are
-// not drawn (specs/decisions, "Layers unseen, groups as systems").
+// not drawn (DECISIONS.md, "Layers unseen, groups as systems").
 // Nodes come after edges so that ports look clean.
 
 import type { Scene } from "../layout/scene.ts";
@@ -25,7 +25,7 @@ import { drawWalls } from "./wall.ts";
 
 /** A scene as the text of an SVG: every object drawn in a fixed order, so that the same scene gives the same bytes. */
 export function renderSvg(scene: Scene): string {
-  // The scene carries its theme's paint (specs/decisions, "A stylesheet is a .grafical file, and the built-in ones form a library"); a scene without one is the default theme.
+  // The scene carries its theme's paint (DECISIONS.md, "A stylesheet is a .grafical file, and the built-in ones form a library"); a scene without one is the default theme.
   const P = scene.paint ?? PAINT;
   const behindAt = behindOf(scene, P);
   const out = [

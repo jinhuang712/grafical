@@ -1,4 +1,4 @@
-// Node shapes (DESIGNS.md, "Looks are free, while shape and dash follow the type", specs/decisions, "Every layered
+// Node shapes (DESIGNS.md, "Looks are free, while shape and dash follow the type", DECISIONS.md, "Every layered
 // diagram type"). Every node is laid out as a box, and its shape is the outline drawn inside that box: how much room
 // its text has, where the text block sits, and where an edge that ends at the node's side meets the outline. Layout,
 // the checker and the renderer all ask the shape, so they agree.

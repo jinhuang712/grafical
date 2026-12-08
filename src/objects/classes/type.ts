@@ -15,7 +15,7 @@ export type { Shape };
 
 /**
  * The type's attributes, in the order of its block: its base, what a built-in type of its sort states, in the words
- * and the values of the built-in stylesheets, then the values a style holds too (specs/decisions, "The file and the
+ * and the values of the built-in stylesheets, then the values a style holds too (DECISIONS.md, "The file and the
  * model in the code are one thing in two forms").
  */
 const TYPE_FIELDS = {
@@ -32,7 +32,7 @@ const TYPE_FIELDS = {
     }),
     required: true as const,
   },
-  /** The shape a type of node chooses (specs/decisions, "A type sets a shape and a dash, and one object cannot change them"). */
+  /** The shape a type of node chooses (DECISIONS.md, "A type sets a shape and a dash, and one object cannot change them"). */
   shape: attribute({
     value: z.enum(Object.keys(SHAPES) as [Shape, ...Shape[]]),
     help: {
@@ -73,7 +73,7 @@ export const TYPE_FITS = {
 /** The type's attributes with all that comes from them, which word their help as a type's. */
 export const TYPE_ATTRIBUTES = table(TYPE_FIELDS, "type");
 
-/** A sort of node, edge or group an agent defines (specs/decisions, "A type holds attributes"). */
+/** A sort of node, edge or group an agent defines (DECISIONS.md, "A type holds attributes"). */
 export interface TypeDef extends Held<typeof TYPE_FIELDS> {
   id: string;
 }
@@ -90,7 +90,7 @@ export function buildType(s: z.output<typeof typeSchema>): TypeDef {
   return t;
 }
 
-// What a type is drawn as (specs/decisions, "A type holds attributes", "A type sets a shape and a dash, and one object cannot change them"): the kind that
+// What a type is drawn as (DECISIONS.md, "A type holds attributes", "A type sets a shape and a dash, and one object cannot change them"): the kind that
 // draws it, the sort of object it is for and the types an object has. Pure.
 
 /** The sorts of object a type may be made for. */

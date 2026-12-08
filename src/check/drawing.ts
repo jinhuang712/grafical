@@ -1,4 +1,4 @@
-// The drawing as discrete facts (specs/decisions, "Records over prose"): for each node its layer, its place in the
+// The drawing as discrete facts (DECISIONS.md, "Records over prose"): for each node its layer, its place in the
 // layer, its size, its edges on each side and their length; for each edge the sides it
 // leaves and enters, its bends, its length against the shortest it could be, the layers
 // between its ends, the edges it crosses and the layers it passes without connecting; the
@@ -305,7 +305,7 @@ function firstEdgesBySort(d: Diagram, inside: Set<string>): Map<string, Map<stri
 
 /**
  * The groups each of whose nodes, two or more, has an edge to one end outside the group, or from it, the edges alike in
- * kind, label, weight and arrowheads, with those edges (specs/decisions, "An edge from every node of a group is a warning").
+ * kind, label, weight and arrowheads, with those edges (DECISIONS.md, "An edge from every node of a group is a warning").
  * A group inside another that has the same edges is left out.
  */
 function edgesPerMember(d: Diagram): { group: string; edges: string[] }[] {
@@ -327,7 +327,7 @@ function edgesPerMember(d: Diagram): { group: string; edges: string[] }[] {
 }
 
 /**
- * The measured conditions of the drawing, as warnings, in the order of their codes (specs/decisions, "An answer says
+ * The measured conditions of the drawing, as warnings, in the order of their codes (DECISIONS.md, "An answer says
  * what happened, and a write reports only what it changed"): the edges bent more than twice, the edges that pass layers, the edges across a group's border, the tight runs,
  * the crowded labels, the nodes no edge reaches, the nodes beside all they connect to, the groups each of whose nodes has an edge alike to one end, and each
  * pair of edges that cross. The first five are the places that bent, passing, across, tight and crowded count. `facts`

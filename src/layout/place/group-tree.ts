@@ -1,4 +1,4 @@
-// The groups placement boxes, and how their boxes nest (specs/decisions, "Every layered diagram type"): a group's
+// The groups placement boxes, and how their boxes nest (DECISIONS.md, "Every layered diagram type"): a group's
 // members are its own nodes and those of its inner groups, and a group the grid cannot box draws no box.
 
 import type { Diagram } from "../../objects/diagram.ts";

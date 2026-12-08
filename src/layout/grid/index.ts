@@ -1,8 +1,8 @@
-// The column grid (specs/decisions, "Layers unseen, groups as systems", "Layout computed again on every change"): every node gets a column of one grid shared
+// The column grid (DECISIONS.md, "Layers unseen, groups as systems", "Layout computed again on every change"): every node gets a column of one grid shared
 // by all layers. Within a layer, columns follow node order. The facts decide the
 // columns, deterministically, in four steps:
 // 1. Order: each layer's nodes come left to right, each lane that runs as a column
-//    takes a block of columns of its own (specs/decisions, "Lanes run one way"), and each group's members fill a
+//    takes a block of columns of its own (DECISIONS.md, "Lanes run one way"), and each group's members fill a
 //    block of columns that no other node of the group's layers enters. These are
 //    "left of" constraints between nodes.
 // 2. Columns: nodes that share a column form a class. Alignment facts join

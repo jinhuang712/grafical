@@ -1,9 +1,9 @@
 // What every command answers
-// (specs/decisions, "An answer says what happened, and a write reports only what it changed"): one word for what
+// (DECISIONS.md, "An answer says what happened, and a write reports only what it changed"): one word for what
 // happened, then sections in a fixed order, each in a tag and indented, each left out when it is empty. A write says
 // each object it made, changed or removed, found by comparing the diagram before and after it, and how the warnings
 // moved. --json says the same answer, one key a section. Its records and blocks keep their own decisions
-// (specs/decisions, "Records over prose") (specs/decisions, "Refusals say what happened and which commands can change it").
+// (DECISIONS.md, "Records over prose") (DECISIONS.md, "Refusals say what happened and which commands can change it").
 
 import type { Counts } from "../check/drawn.ts";
 import type { Warning } from "../core/errors.ts";

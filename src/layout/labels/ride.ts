@@ -1,4 +1,4 @@
-// How a step's badge rides its edge (specs/decisions, "Step badges ride the edge"): how far each arrowhead reaches, the
+// How a step's badge rides its edge (DECISIONS.md, "Step badges ride the edge"): how far each arrowhead reaches, the
 // stretch of each part a whole badge lies on, and the stretch each arrowhead covers. Pure.
 
 import type { Point, Segment } from "../../core/geometry.ts";

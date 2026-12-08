@@ -58,7 +58,7 @@ export function checkOverflow(diagram: Diagram, scene: Scene, out: Found[]): voi
   }
 }
 
-/** A lane's label stays inside its header (specs/decisions, "Lanes run one way"). Layer lane headers are narrow, so a long label can run out below. */
+/** A lane's label stays inside its header (DECISIONS.md, "Lanes run one way"). Layer lane headers are narrow, so a long label can run out below. */
 export function checkLaneLabels(scene: Scene, out: Found[]): void {
   for (const x of scene.lanes ?? []) {
     if (rectInside(x.label.bbox, x.head)) continue;
@@ -72,7 +72,7 @@ export function checkLaneLabels(scene: Scene, out: Found[]): void {
   }
 }
 
-/** A note takes at most four lines at its width (specs/decisions, "Notes as callouts or footnotes"); the agent shortens it. */
+/** A note takes at most four lines at its width (DECISIONS.md, "Notes as callouts or footnotes"); the agent shortens it. */
 export function checkNotes(diagram: Diagram, measurer: Measurer, out: Found[]): void {
   const style = themeOf(diagram).type.note;
   for (const x of diagram.notes ?? []) {
@@ -131,8 +131,8 @@ function regionTexts(diagram: Diagram, labels: ReadonlyMap<string, Label>): Stat
 
 /**
  * Every text the diagram states that the picture draws: its title, subtitle and caption, the regions' labels, the
- * legend's words, the layers and nodes, the edges' labels, the walls' labels (specs/decisions, "Walls as space"), the
- * notes (specs/decisions, "Notes as callouts or footnotes") and the texts.
+ * legend's words, the layers and nodes, the edges' labels, the walls' labels (DECISIONS.md, "Walls as space"), the
+ * notes (DECISIONS.md, "Notes as callouts or footnotes") and the texts.
  */
 function statedTexts(diagram: Diagram): Stated[] {
   const labels = labelsOf(diagram);
@@ -168,7 +168,7 @@ function statedTexts(diagram: Diagram): Stated[] {
 export function checkMissingGlyphs(diagram: Diagram, m: Measurer, out: Found[]): void {
   for (const { id, field, text, wraps } of statedTexts(diagram)) {
     if (!text) continue;
-    // A text that wraps keeps a stated break (specs/decisions, "An agent sets a label's breaks and its alignment").
+    // A text that wraps keeps a stated break (DECISIONS.md, "An agent sets a label's breaks and its alignment").
     const missing = m.missingGlyphs(wraps ? text.replaceAll("\n", "") : text);
     if (missing.length === 0) continue;
     out.push({

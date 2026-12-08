@@ -1,7 +1,7 @@
-// Placement across (specs/decisions, "Layers unseen, groups as systems", "Layout computed again on every change"): every node sits on a column of one grid
+// Placement across (DECISIONS.md, "Layers unseen, groups as systems", "Layout computed again on every change"): every node sits on a column of one grid
 // shared by all layers (src/layout/grid/). Each column gets an x from the room its nodes need:
 // box widths and the gap between neighbours, group boxes and the space between a
-// node and the nodes outside it, the space between column lanes (specs/decisions, "Lanes run one way"), labels of
+// node and the nodes outside it, the space between column lanes (DECISIONS.md, "Lanes run one way"), labels of
 // edges that run sideways between neighbours, and edges that pass a layer through
 // an empty column. Columns are
 // packed from the left, as close as that room allows, and the picture is centred
@@ -53,7 +53,7 @@ export interface PLayer {
 export interface PGroup {
   id: string;
   label: string;
-  /** The boxed group this one sits in (specs/decisions, "Every layered diagram type"). */
+  /** The boxed group this one sits in (DECISIONS.md, "Every layered diagram type"). */
   parent?: string;
   /** Member ids, its inner groups' included, layer by layer, in order. */
   members: string[];
@@ -66,7 +66,7 @@ export interface PGroup {
   /** Left end of the label. */
   labelX: number;
   labelW: number;
-  /** Where the agent said the label sits (specs/decisions, "A region's label sits at a fraction of a side"). */
+  /** Where the agent said the label sits (DECISIONS.md, "A region's label sits at a fraction of a side"). */
   titleAt?: GroupTitle;
 }
 
@@ -95,7 +95,7 @@ export interface PlaceText {
   sideways: Map<string, SideSlot>;
   /** One-line width of an edge's label, or undefined for none. */
   edgeLabelW: (id: string) => number | undefined;
-  /** The least room between its neighbours a sideways edge needs past its label's, such as for step badges (specs/decisions, "Step badges ride the edge"). */
+  /** The least room between its neighbours a sideways edge needs past its label's, such as for step badges (DECISIONS.md, "Step badges ride the edge"). */
   sideRoom?: (id: string) => number;
   /** How far the longer arrowhead of a sideways edge reaches along it, 0 where it has none: its label keeps clear of the head, at each end. */
   sideHead?: (id: string) => number;
@@ -106,7 +106,7 @@ export interface PlaceText {
    * that stands for the other end. The label sits between that node and the lane.
    */
   laneEnds?: Map<string, { lane: string; node: string }>;
-  /** The space a wall that runs up and down keeps between its sides (specs/decisions, "Walls as space"). */
+  /** The space a wall that runs up and down keeps between its sides (DECISIONS.md, "Walls as space"). */
   wallSpace?: (id: string) => number;
 }
 
@@ -154,9 +154,9 @@ function placeNodes(d: Diagram, rows: Rows, make: (o: Occupant) => PNode): Place
 
 /**
  * The room each group's label takes past its members. A stated label place takes only its own room
- * (specs/decisions, "A region's label sits at a fraction of a side"): a strip inside the box beside its layers, or
+ * (DECISIONS.md, "A region's label sits at a fraction of a side"): a strip inside the box beside its layers, or
  * room past its left or right side. No node moves for it; the router keeps the edges off it where it can, and where an
- * edge still runs under it, the write is refused as title-blocked (specs/decisions, "What a drawn thing keeps off
+ * edge still runs under it, the write is refused as title-blocked (DECISIONS.md, "What a drawn thing keeps off
  * follows where its place comes from").
  */
 function titleRoom(d: Diagram, text: PlaceText, tree: GroupTree): TitleRoom {

@@ -1,4 +1,4 @@
-// What caused a problem (specs/decisions, "Refusals say what happened and which commands can change it"): the command line
+// What caused a problem (DECISIONS.md, "Refusals say what happened and which commands can change it"): the command line
 // as typed, or what was already in the file.
 
 /** The source of a problem the file had before the command. */

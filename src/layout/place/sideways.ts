@@ -1,4 +1,4 @@
-// Edges between neighbours in one layer run straight sideways (specs/decisions, "Our own gap router"): from one
+// Edges between neighbours in one layer run straight sideways (DECISIONS.md, "Our own gap router"): from one
 // node's side to the other's, at the layer's middle. Which edges do, and where on the
 // side, depends only on the facts and the measured labels, so that placement can
 // leave room for the labels before anything is routed.
@@ -87,7 +87,7 @@ function spotsOf(d: Diagram, rows: Rows): Map<string, Spot> {
 function sideways(e: Edge, u: Spot | undefined, v: Spot | undefined): boolean {
   if (u === undefined || v === undefined || e.from === e.to || u.layer !== v.layer) return false;
   if (Math.abs(u.order - v.order) !== 1) return false;
-  // A stated top or bottom goes round through a gutter (specs/decisions, "An agent may state the side of an edge").
+  // A stated top or bottom goes round through a gutter (DECISIONS.md, "An agent may state the side of an edge").
   return ![e.out, e.in].some((s) => s === "top" || s === "bottom");
 }
 

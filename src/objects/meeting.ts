@@ -1,4 +1,4 @@
-// How the two ends of an edge face each other (specs/decisions, "Edges that end at containers"): across layers,
+// How the two ends of an edge face each other (DECISIONS.md, "Edges that end at containers"): across layers,
 // or beside each other in a shared layer. What each end holds lies in members.ts.
 
 import type { Diagram } from "./diagram.ts";

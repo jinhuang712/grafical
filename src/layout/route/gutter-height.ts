@@ -1,4 +1,4 @@
-// How tall a gutter is for the tracks it holds (specs/decisions, "Styles set spacing as CSS does, and a later style
+// How tall a gutter is for the tracks it holds (DECISIONS.md, "Styles set spacing as CSS does, and a later style
 // wins"). Pure.
 
 import { ROUTE } from "../base/sizes.ts";

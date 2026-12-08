@@ -32,7 +32,7 @@ import { inward, learn, SURFACE_HELP, surfaceName } from "./surface.ts";
 const paragraph = (text: string) => text.replace(/(\S)\n(?=\S)/g, "$1 ");
 
 /**
- * Gives each command its help page (specs/decisions, "Help for the tool, guides for best practice"): the one-line description
+ * Gives each command its help page (DECISIONS.md, "Help for the tool, guides for best practice"): the one-line description
  * stays the summary in its parent's list, and the page's paragraph and its sections show on its own help.
  */
 function givePages(parent: Command, path: string[] = []): void {
@@ -103,7 +103,7 @@ export function build(ctx: Context): Command {
 }
 
 /**
- * Prints a usage error as any refusal is said (specs/decisions, "Refusals say what happened and which commands can
+ * Prints a usage error as any refusal is said (DECISIONS.md, "Refusals say what happened and which commands can
  * change it"): with --json its object on standard output, else its text on standard error.
  */
 function sayUsage(ctx: Context, b: Block) {
@@ -187,7 +187,7 @@ const LETTERS_PER_EDIT = 3;
 
 /**
  * A word where a command belongs that names none, as a block that gives the word it most likely means as a value
- * (specs/decisions, "Refusals say what happened and which commands can change it"): "help" means --help, "node set" or
+ * (DECISIONS.md, "Refusals say what happened and which commands can change it"): "help" means --help, "node set" or
  * node.set is two names in one word, and nodee a misspelling. Undefined when the command line names commands only;
  * commander reads the rest. Commander would print the entry page for a wrong name with --help, and say nothing of
  * what was meant.
@@ -248,7 +248,7 @@ export async function run(ctx: Context): Promise<number> {
 
 /**
  * Says what commander stopped on and gives the exit code: 0 for help, else 2, with a usage error as a block
- * (specs/decisions, "Refusals say what happened and which commands can change it") in place of commander's sentence.
+ * (DECISIONS.md, "Refusals say what happened and which commands can change it") in place of commander's sentence.
  */
 function commanderExit(ctx: Context, err: CommanderError, program: Command): number {
   if (err.code === "commander.helpDisplayed" || err.code === "commander.version") return 0;

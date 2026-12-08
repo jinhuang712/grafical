@@ -103,7 +103,7 @@ function bottomPorts(other: Plan, n: PNode): number[] {
  * An edge between neighbouring layers whose lower port was pushed off its upper port, by
  * the ports that must sit before it on the lower node's top side or by a band label
  * there, takes its upper port along when the upper node's side has room: one x then
- * serves both ends, and the edge runs straight (specs/decisions, "Who chose is punished"). Only where every other run of
+ * serves both ends, and the edge runs straight (DECISIONS.md, "Who chose is punished"). Only where every other run of
  * the gutter that goes across that x had to cross the edge where it bent, so that no crossing comes of it.
  */
 export function straightenPorts(plans: Plan[]): void {

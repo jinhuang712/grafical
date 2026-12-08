@@ -21,7 +21,7 @@ export function drawNodes(scene: Scene, P: Paint): string[] {
   const out: string[] = [];
   for (const n of scene.nodes) {
     out.push(...nodeShape(n, P));
-    // A node's ink, where it has one, is its label and its sublabel alike (specs/decisions, "Every attribute of a
+    // A node's ink, where it has one, is its label and its sublabel alike (DECISIONS.md, "Every attribute of a
     // style may be set on the object itself"), so that a dark fill can take light text; the sublabel stays quieter by
     // its smaller and lighter face.
     for (const t of n.texts) {

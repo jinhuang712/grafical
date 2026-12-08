@@ -14,7 +14,7 @@ export interface Words {
   number: boolean;
   /** The words are a comma-separated list, each item checked. */
   list: boolean;
-  /** The words mark styles: `a,b`, `+a`, `-a` or `-` (specs/decisions, "Styles set spacing as CSS does, and a later style wins"). */
+  /** The words mark styles: `a,b`, `+a`, `-a` or `-` (DECISIONS.md, "Styles set spacing as CSS does, and a later style wins"). */
   marks: boolean;
 }
 

@@ -55,7 +55,7 @@ function sides(
 }
 
 /**
- * Columns (specs/decisions, "Columns beside layers"): every node of a column lies left of every node of a later
+ * Columns (DECISIONS.md, "Columns beside layers"): every node of a column lies left of every node of a later
  * column, in every layer. Layers are already in column order, so only another fact can contradict it: the first
  * pair that cannot hold is refused.
  */
@@ -83,7 +83,7 @@ function columnOrder(
 }
 
 /**
- * Walls up and down (specs/decisions, "Walls as space"): every node left of a wall, in the layers it spans, lies
+ * Walls up and down (DECISIONS.md, "Walls as space"): every node left of a wall, in the layers it spans, lies
  * left of every node right of it, so that the wall's space can run between their columns.
  */
 function wallOrder(model: ModelFacts, nodes: GridNodes, s: Classes): GroupProblem[] {

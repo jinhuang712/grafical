@@ -104,7 +104,7 @@ function idOf(raw: unknown, list: string, k: number): string | undefined {
 
 /**
  * A place of a parsed file as a refusal names it, by the object's sort and ID and the attribute's name in the file
- * (specs/decisions, "The file and the model in the code are one thing in two forms"): `node db.type`, `node db` for
+ * (DECISIONS.md, "The file and the model in the code are one thing in two forms"): `node db.type`, `node db` for
  * the object itself, `label api-label.text` for a label's word and `label api-label.color` for its look,
  * `mark db-left.text` for a mark, and `diagram.title` for the diagram's own attributes.
  */
@@ -299,7 +299,7 @@ function messageError(issue: z.core.$ZodIssue, at: IssueAt): OpError | undefined
   return undefined;
 }
 
-/** A mark is a text or a file: a text that is refused is too long (specs/decisions, "Marks of any kind"). */
+/** A mark is a text or a file: a text that is refused is too long (DECISIONS.md, "Marks of any kind"). */
 function markError(at: IssueAt): OpError {
   if (typeof at.found === "string") {
     return {

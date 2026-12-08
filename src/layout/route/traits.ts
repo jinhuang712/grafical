@@ -35,7 +35,7 @@ export function mayEnter(pl: Plan): boolean {
 /**
  * An edge between neighbouring layers, from the upper node's bottom into the lower node's
  * top through ports of its own, that bends although each port lies within the other
- * node's side: one x would have served both (specs/decisions, "Who chose is punished").
+ * node's side: one x would have served both (DECISIONS.md, "Who chose is punished").
  */
 export function needless(pl: Plan): boolean {
   if ((pl.kind !== "down" && pl.kind !== "up") || pl.between.length > 0) return false;

@@ -1,4 +1,4 @@
-// The gap router (specs/decisions, "Our own gap router"): orthogonal routes through the gutters between
+// The gap router (DECISIONS.md, "Our own gap router"): orthogonal routes through the gutters between
 // layers and the gaps between neighbouring nodes, never through a node.
 //
 // It works in three passes, so that a change spreads to another channel only
@@ -18,7 +18,7 @@
 // For the target look: edges between neighbours run straight sideways
 // (place/sideways.ts); every edge meets its node side at a port of its own, unless the side
 // has more edges than room, where unlabelled edges of one kind that leave it share
-// a trunk and those that arrive at it share a port (specs/decisions, "Edges meet any side"); a path that skips layers
+// a trunk and those that arrive at it share a port (DECISIONS.md, "Edges meet any side"); a path that skips layers
 // takes one corridor, an x that is free in every layer it passes; and no vertical
 // edge passes a band's label or the label of a sideways edge.
 
@@ -117,7 +117,7 @@ function sentBack(r: Round, base: Round): Plan[] {
  * nodes and adds a run to that gutter. It goes back below, and everything is routed
  * again, while an edge in that gutter or at one of its nodes bends for nothing, or a
  * label in that gutter steps out of the crowd, that did not while every such edge ran
- * below (specs/decisions, "Who chose is punished").
+ * below (DECISIONS.md, "Who chose is punished").
  */
 function routeAll(pass: Pass): Round {
   const below = new Set<string>();

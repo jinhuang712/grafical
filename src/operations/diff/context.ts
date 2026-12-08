@@ -94,7 +94,7 @@ function containersOf(b: Diagram, a: Diagram): Containers {
   const bLanes = new Map((b.lanes ?? []).map((x) => [x.id, x]));
   const aLanes = (a.lanes ?? []) as Lane[];
   // Groups out of creation order are removed and added again. Lanes stay, and `lane --move` puts them in their new
-  // order (specs/decisions, "Every noun is changed by `--set`, `--move` and `--remove`").
+  // order (DECISIONS.md, "Every noun is changed by `--set`, `--move` and `--remove`").
   const keptGroups = keptStart(
     [...bGroups.keys()],
     aGroups.map((g) => g.id),
@@ -105,7 +105,7 @@ function containersOf(b: Diagram, a: Diagram): Containers {
     orderKey(aLanes.map((x) => x.id).filter((x) => keptLanes.has(x)));
   const goneGroups = [...bGroups.keys()].filter((g) => !keptGroups.has(g));
   const goneLanes = [...bLanes.keys()].filter((x) => !keptLanes.has(x));
-  // Columns (specs/decisions, "Columns beside layers") keep their order the same way: those out of step go and come back.
+  // Columns (DECISIONS.md, "Columns beside layers") keep their order the same way: those out of step go and come back.
   const aColumns = (a.columns ?? []).map((c) => c.id);
   const keptColumns = keptStart(
     (b.columns ?? []).map((c) => c.id),

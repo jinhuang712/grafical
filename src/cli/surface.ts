@@ -1,4 +1,4 @@
-// The command line a caller meets (specs/decisions, "Every noun is changed by `--set`, `--move` and `--remove`", "One
+// The command line a caller meets (DECISIONS.md, "Every noun is changed by `--set`, `--move` and `--remove`", "One
 // name for each thing, and a name says what it is"): `grafical -f <file> edge --look <id>`. Inside, each verb stays a
 // subcommand of its noun that takes the file first, so that commander parses its arguments, options and help. This file
 // turns the words one way on the way in, and tells commander how to print a usage line and a list of verbs on the way

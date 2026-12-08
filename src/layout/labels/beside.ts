@@ -1,4 +1,4 @@
-// Where an edge's label goes when the route it sat on was cut at a container (specs/decisions, "Edges that end at
+// Where an edge's label goes when the route it sat on was cut at a container (DECISIONS.md, "Edges that end at
 // containers"): beside a part of the route that remains, clear of the container's border. Pure.
 
 import type { Point, Rect } from "../../core/geometry.ts";
@@ -94,15 +94,15 @@ function firstBeside(
 
 /**
  * A label stays where the router put it while it still lies beside its edge, clear. A
- * route cut at a container (specs/decisions, "Edges that end at containers") can lose the part the label sat on, or leave
+ * route cut at a container (DECISIONS.md, "Edges that end at containers") can lose the part the label sat on, or leave
  * the label across the container's border: the label then moves beside a part
  * that remains, the longest first, above or below it, or right or left of it,
  * at its middle or one of its ends, stepping away from it while other edges
  * crowd it: the first place `free` accepts, clear of the border. `drawn` gives
- * the text in a place, which a step's badge may push out of it (specs/decisions, "Step
+ * the text in a place, which a step's badge may push out of it (DECISIONS.md, "Step
  * badges ride the edge"): the text too must be clear. Failing every place, no edge
  * moves for the label: it takes the first place `free` accepts across the border,
- * or else the first place, and is not clear (specs/decisions, "A text the engine seats moves no node and no edge").
+ * or else the first place, and is not clear (DECISIONS.md, "A text the engine seats moves no node and no edge").
  */
 export function besideRoute(
   points: Point[],

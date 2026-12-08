@@ -17,7 +17,7 @@ export interface LegendWords {
   text: string;
 }
 
-/** The sorts of name a legend holds, each with the key of its list, in the order the file holds them (specs/decisions, "The legend says only what the agent named"). */
+/** The sorts of name a legend holds, each with the key of its list, in the order the file holds them (DECISIONS.md, "The legend says only what the agent named"). */
 export const LEGEND_LISTS = {
   type: "types",
   style: "styles",
@@ -27,30 +27,30 @@ export const LEGEND_LISTS = {
 export type LegendSort = keyof typeof LEGEND_LISTS;
 
 /**
- * The legend's words (specs/decisions, "The legend says only what the agent named"): one list for each sort of name,
- * each in the order the agent gave (specs/decisions, "The legend says only what the agent named"). A weight is named by
+ * The legend's words (DECISIONS.md, "The legend says only what the agent named"): one list for each sort of name,
+ * each in the order the agent gave (DECISIONS.md, "The legend says only what the agent named"). A weight is named by
  * its level or, for a width in pixels, by its number written as a string; a mark by its name. What is not named has no
- * entry (specs/decisions, "The legend says only what the agent named").
+ * entry (DECISIONS.md, "The legend says only what the agent named").
  */
 export type Legend = { [S in LegendSort as (typeof LEGEND_LISTS)[S]]?: LegendWords[] };
 
-/** How a legend's entries run (specs/decisions, "A legend is a grid beside the title unless the agent states otherwise"). */
+/** How a legend's entries run (DECISIONS.md, "A legend is a grid beside the title unless the agent states otherwise"). */
 export const LEGEND_RUNS = ["grid", "across", "down"] as const;
 export type LegendRun = (typeof LEGEND_RUNS)[number];
 
-/** Where a legend sits (specs/decisions, "A legend is a grid beside the title unless the agent states otherwise"). */
+/** Where a legend sits (DECISIONS.md, "A legend is a grid beside the title unless the agent states otherwise"). */
 export const LEGEND_PLACES = ["beside-title", "under-title", "under-picture"] as const;
 export type LegendPlace = (typeof LEGEND_PLACES)[number];
 
 /** How the legend runs, where it sits and whether it has a frame, which the diagram's block holds among its attributes. */
 export const LEGEND_SETTINGS = {
-  /** How the legend runs. Absent: a grid by kind (specs/decisions, "A legend is a grid beside the title unless the agent states otherwise"). */
+  /** How the legend runs. Absent: a grid by kind (DECISIONS.md, "A legend is a grid beside the title unless the agent states otherwise"). */
   legendRun: attribute({
     value: z.enum(["across", "down"]),
     words: resettable(z.enum(LEGEND_RUNS)),
     help: { words: "run", about: "how the legend runs: grid, across or down; - grid" },
   }),
-  /** Where the legend sits. Absent: beside the title (specs/decisions, "A legend is a grid beside the title unless the agent states otherwise"). */
+  /** Where the legend sits. Absent: beside the title (DECISIONS.md, "A legend is a grid beside the title unless the agent states otherwise"). */
   legendPlace: attribute({
     value: z.enum(["under-title", "under-picture"]),
     words: resettable(z.enum(LEGEND_PLACES)),
@@ -68,13 +68,13 @@ export const LEGEND_SETTINGS = {
   }),
 };
 
-/** How the legend names an edge's weight: its level, or its width in pixels as text (specs/decisions, "The legend says only what the agent named"). */
+/** How the legend names an edge's weight: its level, or its width in pixels as text (DECISIONS.md, "The legend says only what the agent named"). */
 export function weightKey(w: string | number): string {
   return typeof w === "number" ? String(w) : w;
 }
 
 /**
- * A legend entry's attributes after what it names (specs/decisions, "The legend says only what the agent named"): its
+ * A legend entry's attributes after what it names (DECISIONS.md, "The legend says only what the agent named"): its
  * words, which it cannot be without and the head of its line in `show` says.
  */
 const ENTRY_FIELDS = {
@@ -96,7 +96,7 @@ export const LEGEND_ENTRY = table(ENTRY_FIELDS);
 export const legendList = (key: z.ZodType<string>) =>
   z.array(z.strictObject({ id: key, ...LEGEND_ENTRY.schema }));
 
-/** A width in pixels, written as a legend's key (specs/decisions, "The legend says only what the agent named"). */
+/** A width in pixels, written as a legend's key (DECISIONS.md, "The legend says only what the agent named"). */
 export const WIDTH_KEY = /^[0-9]+(\.[0-9]+)?$/;
 
 export const legendSchema = z.strictObject({
@@ -122,7 +122,7 @@ export function buildLegend(p: z.output<typeof legendSchema>): Legend | undefine
   return Object.keys(legend).length > 0 ? legend : undefined;
 }
 
-// The legend's entries (specs/decisions, "The legend says only what the agent named"): each is named by its address,
+// The legend's entries (DECISIONS.md, "The legend says only what the agent named"): each is named by its address,
 // such as `type:async`, and sits in the list of its sort, in the order it was first named. Pure.
 
 /** The sorts, in the order the file holds their lists. */

@@ -65,7 +65,7 @@ export function crossedBy(pairs: [string, string][]): Map<string, string[]> {
 
 /**
  * For each edge, the edges that share one of its ports: every edge meets its node at a port of its own, except the
- * edges of a bundle (specs/decisions, "Edges meet any side", "Fan-outs of three bundle").
+ * edges of a bundle (DECISIONS.md, "Edges meet any side", "Fan-outs of three bundle").
  */
 export function bundlesOf(edges: SceneEdge[]): Map<string, Set<string>> {
   const ends = (e: SceneEdge) => [

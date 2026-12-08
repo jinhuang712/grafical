@@ -1,4 +1,4 @@
-// The help pages: how to use grafical (specs/decisions, "Help for the tool, guides for best practice"). The entry page
+// The help pages: how to use grafical (DECISIONS.md, "Help for the tool, guides for best practice"). The entry page
 // is read once, before a first draft: what grafical is, how to work, and every way to draw, by the story each tells. A
 // command's page is read when the command is used: commander's usage and options, then this file's sections, always in
 // this order: When to use, Types, Good to know, Common mistakes, Limits, Output, See also, Example. A page shows the

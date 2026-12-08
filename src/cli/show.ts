@@ -46,7 +46,7 @@ function inFileWords(v: unknown): unknown {
   return Object.fromEntries(Object.entries(v).map(([k, x]) => [kebab(k), inFileWords(x)]));
 }
 
-/** The diagram as `show --json` prints it, in the file's words (specs/decisions, "The file and the model in the code are one thing in two forms"). */
+/** The diagram as `show --json` prints it, in the file's words (DECISIONS.md, "The file and the model in the code are one thing in two forms"). */
 export const diagramJson = (d: Diagram): unknown => inFileWords(d);
 
 /** What refers to an object: the edges that end at it, the nodes, layers, groups and texts it holds or places. */
@@ -104,7 +104,7 @@ function blocksOn(d: Diagram, id: string): [string, string, object][] {
 }
 
 /**
- * One object and what refers to it (specs/decisions, "The file is blocks of attributes, and a reference carries @"), or
+ * One object and what refers to it (DECISIONS.md, "The file is blocks of attributes, and a reference carries @"), or
  * undefined when no object has the ID. Nobody searches the file as text: this is how an agent finds what touches a name.
  */
 export function showObject(d: Diagram, id: string): string | undefined {

@@ -49,7 +49,7 @@ function simplify(points: Point[]): Point[] {
   return out;
 }
 
-/** Radius of the hop an edge makes over another where the two cross (specs/decisions, "Edges meet any side"). */
+/** Radius of the hop an edge makes over another where the two cross (DECISIONS.md, "Edges meet any side"). */
 const HOP = 4;
 
 /** The x where one horizontal stretch of an edge, at y, crosses another edge's vertical stretch. */
@@ -59,7 +59,7 @@ interface Hop {
 }
 
 /**
- * Where each edge's horizontal stretches cross another edge's vertical one (specs/decisions, "Edges meet any side").
+ * Where each edge's horizontal stretches cross another edge's vertical one (DECISIONS.md, "Edges meet any side").
  * The horizontal edge hops there, so that a crossing never reads as a join.
  */
 function hopsOf(edges: SceneEdge[]): Map<string, Hop[]> {
@@ -125,7 +125,7 @@ interface Room {
   edges: { id: string; a: Point; b: Point }[];
 }
 
-/** Least distance a curved corner keeps from a node, a label or another edge (specs/decisions, "Edges meet any side"). */
+/** Least distance a curved corner keeps from a node, a label or another edge (DECISIONS.md, "Edges meet any side"). */
 const CURVE_CLEAR = 4;
 
 /** The least length two stretches must run side by side, in px, before they count as running along each other. */
@@ -205,7 +205,7 @@ function clearCorner(corner: Corner, a: Point, b: Point, room: Room): boolean {
  * A route as a path with corners rounded by a quadratic curve, hopping over
  * crossings. In the curved style a corner is as round as half of each of its two
  * stretches, halved while it would come near a node, a label or another edge, and
- * never less round than the orthogonal style (specs/decisions, "Edges meet any side").
+ * never less round than the orthogonal style (DECISIONS.md, "Edges meet any side").
  */
 function roundedPath(pts: Point[], P: Paint, hops: Hop[] = [], room?: Room, id = ""): string {
   const first = pts[0] as Point;
@@ -258,7 +258,7 @@ function alongRoute(pts: Point[], s: Point, t: Point): boolean {
 
 /**
  * Where an edge leaves another it ran along, or joins one: a merge on purpose,
- * such as the branch of a trunk, which a dot marks (specs/decisions, "Edges meet any side").
+ * such as the branch of a trunk, which a dot marks (DECISIONS.md, "Edges meet any side").
  */
 function joinsOf(edges: SceneEdge[]): { at: Point; edge: SceneEdge }[] {
   const routes = edges.map((e) => ({ e, pts: simplify(e.points) }));
@@ -278,7 +278,7 @@ function joinsOf(edges: SceneEdge[]): { at: Point; edge: SceneEdge }[] {
   return [...out.values()];
 }
 
-/** Moves a route's end from its node's side onto the drawn outline (specs/decisions, "Every layered diagram type"). */
+/** Moves a route's end from its node's side onto the drawn outline (DECISIONS.md, "Every layered diagram type"). */
 function ontoOutline(end: Point, next: Point, n: SceneNode | undefined): Point {
   return n === undefined ? end : SHAPES[n.shape].meet(n.rect, end, next);
 }
@@ -291,7 +291,7 @@ function kindLook(e: SceneEdge, types: OwnTypes, P: Paint): { stroke: string; da
 
 /**
  * The arrowheads of a route, and the route cut back to their bases: its end takes the head of its kind where `drawn`
- * says the kind has one, and a two-way edge gets a second head at its start (specs/decisions, "Edges meet any side").
+ * says the kind has one, and a two-way edge gets a second head at its start (DECISIONS.md, "Edges meet any side").
  */
 function arrowHeads(
   e: SceneEdge & { drawn: boolean },
@@ -311,7 +311,7 @@ function arrowHeads(
   return { ...(head ? { head } : {}), ...(tail ? { tail } : {}) };
 }
 
-/** The edge stops at the arrowhead's base, if its kind has one (DESIGNS.md, "Looks are free, while shape and dash follow the type", specs/decisions, "Edges meet any side"). */
+/** The edge stops at the arrowhead's base, if its kind has one (DESIGNS.md, "Looks are free, while shape and dash follow the type", DECISIONS.md, "Edges meet any side"). */
 function edgeShapes(
   e: SceneEdge,
   scene: { nodes: Map<string, SceneNode>; types: OwnTypes },

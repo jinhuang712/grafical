@@ -41,7 +41,7 @@ function nodeScene(c: Regioned, layer: string, n: PlacedNode, rect: Rect): Scene
   const { shape: name, paint } = drawnNode(c.theme.paint, c.d.types, n.node.type);
   const shape = SHAPES[name];
   const marks = markRects(c.marks.get(n.id), rect, c.m, shape);
-  // A dot's label stays in the file and in show, but is not drawn (specs/decisions, "Every layered diagram type").
+  // A dot's label stays in the file and in show, but is not drawn (DECISIONS.md, "Every layered diagram type").
   const texts = c.withText && !shape.dot ? nodeTexts(c, n, { rect, shape }) : [];
   return {
     id: n.id,

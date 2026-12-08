@@ -1,4 +1,4 @@
-// The facts an edge states about its edge, met once the edges are drawn (specs/decisions, "An edge is steered by
+// The facts an edge states about its edge, met once the edges are drawn (DECISIONS.md, "An edge is steered by
 // facts and never by coordinates"). A fact that cannot hold leaves the edge as it was and names itself, which refuses
 // the write. Nothing here moves a node or another edge.
 

@@ -1,4 +1,4 @@
-// An attribute declared once (specs/decisions, "An attribute is declared once, and its order is its block's"). A table
+// An attribute declared once (DECISIONS.md, "An attribute is declared once, and its order is its block's"). A table
 // names each attribute of a sort of object in the order of its block: what the model and the file hold, the words its
 // flag takes and how the file writes it. The object's type, its schema, its copy from a parsed file, its names in the
 // file, its block as written, its reading and its flags all come from the table, which `table` gives a sort's file in
@@ -83,7 +83,7 @@ export interface Attribute<
    */
   member?: true;
   /**
-   * true: a style's attribute the object holds itself, over the styles it marks (specs/decisions, "Every attribute of
+   * true: a style's attribute the object holds itself, over the styles it marks (DECISIONS.md, "Every attribute of
    * a style may be set on the object itself").
    */
   own?: true;

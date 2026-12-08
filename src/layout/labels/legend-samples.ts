@@ -92,7 +92,7 @@ export function groupTypeSample(f: Sampling, id: string): LegendSample {
   };
 }
 
-/** A mark's sample: the mark at the small size, as the legend draws it (specs/decisions, "The legend says only what the agent named"). */
+/** A mark's sample: the mark at the small size, as the legend draws it (DECISIONS.md, "The legend says only what the agent named"). */
 export function markSample(mk: Mark): LegendSample {
   return {
     kind: "mark",

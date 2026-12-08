@@ -16,11 +16,11 @@ export const BOX: Record<SizeStep, { w: number; h: number }> = {
 export const SHAPE = {
   /**
    * Horizontal padding inside a node. Its text wraps to the box width minus twice
-   * this, which is the room the checker allows (specs/decisions, "Defects owned by who can fix them"), so that an edge that fits is
+   * this, which is the room the checker allows (DECISIONS.md, "Defects owned by who can fix them"), so that an edge that fits is
    * never wrapped.
    */
   textPad: 8,
-  /** Vertical padding inside a node, the room the checker allows above and below text (specs/decisions, "Defects owned by who can fix them"). */
+  /** Vertical padding inside a node, the room the checker allows above and below text (DECISIONS.md, "Defects owned by who can fix them"). */
   textPadY: 4,
   /** Half the height of a cylinder's elliptical lid and bottom. Its text sits up to half this lower, below the lid. */
   cylinderLid: 7,

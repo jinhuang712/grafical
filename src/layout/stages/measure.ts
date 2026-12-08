@@ -51,7 +51,7 @@ function prepared(c: StageInput, T: Theme["type"]) {
 export function measure(c: StageInput) {
   const { facts } = c.landed;
   const { m } = c;
-  // The diagram's theme decides the type sizes here and the paint in the scene (specs/decisions, "A stylesheet is a .grafical file, and the built-in ones form a library").
+  // The diagram's theme decides the type sizes here and the paint in the scene (DECISIONS.md, "A stylesheet is a .grafical file, and the built-in ones form a library").
   const theme = themeOf(facts);
   const T = theme.type;
   const { placed, rows, ends, d } = prepared(c, T);
@@ -85,7 +85,7 @@ export function measure(c: StageInput) {
     ends,
     d,
     sp: spacingOf(d),
-    // A layer's margins: its own, its nodes', its lane's and those of the groups that start or end in it (specs/decisions,
+    // A layer's margins: its own, its nodes', its lane's and those of the groups that start or end in it (DECISIONS.md,
     // "Styles set spacing as CSS does, and a later style wins").
     marginAt: layerMargins(d),
     followable: everyNode(d),
@@ -116,7 +116,7 @@ interface Labels {
 
 /**
  * The room a label asks for, w by h: as it is, or with a step's badge. A step's badge rides the edge under one end of
- * its label's text, and the text stands off it (specs/decisions, "Step badges ride the edge"): the router finds room
+ * its label's text, and the text stands off it (DECISIONS.md, "Step badges ride the edge"): the router finds room
  * for both. A badge with no text takes its own width and less than a line.
  */
 function withBadge(e: DiagramEdge, text: string | undefined, w: number, h: number) {
@@ -131,7 +131,7 @@ function labelBox(l: Labels, e: DiagramEdge): LabelBox | undefined {
   const label = l.texts.get(e.id);
   const text = label?.text === "" ? undefined : label?.text;
   if (text === undefined && e.number === undefined) return undefined;
-  // A stated break holds on every form (specs/decisions, "An agent sets a label's breaks and its alignment").
+  // A stated break holds on every form (DECISIONS.md, "An agent sets a label's breaks and its alignment").
   const stated = text === undefined ? [] : m.wrap(text, l.labelStyle, Number.POSITIVE_INFINITY);
   const w = Math.max(0, ...stated.map((x) => x.width));
   const h = l.labelH + Math.max(0, stated.length - 1) * l.labelMetrics.lineHeight;
@@ -168,7 +168,7 @@ function groupWidths(c: Measured): Map<string, number> {
   );
 }
 
-/** Edges that meet a column lane beside it (specs/decisions, "Lanes run one way"), and the node at their other end. */
+/** Edges that meet a column lane beside it (DECISIONS.md, "Lanes run one way"), and the node at their other end. */
 function laneEndsOf(c: Measured): Map<string, { lane: string; node: string }> {
   const laneEnds = new Map<string, { lane: string; node: string }>();
   if (laneRun(c.d) !== "columns") return laneEnds;
@@ -185,7 +185,7 @@ function laneEndsOf(c: Measured): Map<string, { lane: string; node: string }> {
 
 /**
  * The room a sideways edge asks of its gap. Two numbered edges between the same neighbours need room for both badges
- * side by side, each clear of its edge's arrowheads (specs/decisions, "Step badges ride the edge").
+ * side by side, each clear of its edge's arrowheads (DECISIONS.md, "Step badges ride the edge").
  */
 function sideRooms(c: Measured, sideways: ReturnType<typeof planSideways>) {
   const { headsOf } = c;
@@ -253,7 +253,7 @@ export function sides(c: Measured) {
       return s?.badge === undefined && s?.beside !== true;
     },
   );
-  // Walls up and down (specs/decisions, "Walls as space"): each label wraps to a few words, and the wall is as wide as
+  // Walls up and down (DECISIONS.md, "Walls as space"): each label wraps to a few words, and the wall is as wide as
   // its widest line, or its least space.
   const wallStyle = T["layer-label"];
   const wallLines = new Map(

@@ -7,7 +7,7 @@ import { SHAPE, type SizeStep } from "./sizes.ts";
 import type { DrawnNode, SampleOf, ShapeDef } from "./types.ts";
 
 /**
- * A diamond's box per size step (specs/decisions, "Every layered diagram type"). A diamond holds text only in its middle, so
+ * A diamond's box per size step (DECISIONS.md, "Every layered diagram type"). A diamond holds text only in its middle, so
  * its box is larger than a plain box of the same step: medium fits "Within 30
  * days?" on one line, large two short lines of about 115 px.
  */

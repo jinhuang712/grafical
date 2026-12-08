@@ -1,8 +1,8 @@
-// One gutter channel (specs/decisions, "Our own gap router"): orders the horizontal runs inside a gutter,
+// One gutter channel (DECISIONS.md, "Our own gap router"): orders the horizontal runs inside a gutter,
 // gives each a row, and places the labels the gutter carries. It sees only the
 // visits inside this gutter.
 //
-// The rows are built so that no two edges and no label touch (specs/decisions, "Defects owned by who can fix them"):
+// The rows are built so that no two edges and no label touch (DECISIONS.md, "Defects owned by who can fix them"):
 // 1. Two edges that would run on top of each other fix an order: the one that
 //    enters from the top ends above the one that enters from the bottom.
 // 2. Each label takes the best slot along its run that no edge crosses from top to
@@ -12,10 +12,10 @@
 // 3. The runs are ordered for few crossings, within the fixed order.
 // 4. Each run, in that order, takes the first layer from its earliest one where it
 //    and its label touch nothing placed so far. The gutter grows rather than
-//    squeezes (specs/decisions, "Layout computed again on every change"): the fixed order guarantees such a row further down.
+//    squeezes (DECISIONS.md, "Layout computed again on every change"): the fixed order guarantees such a row further down.
 // A label with no free slot at all is returned, so that it can move to another
 // gutter of its path. When it has none left, no edge moves for it: it takes the slot
-// that costs least, and the write is refused (specs/decisions, "A text the engine seats moves no node and no edge").
+// that costs least, and the write is refused (DECISIONS.md, "A text the engine seats moves no node and no edge").
 //
 // The runs of one fan-out or fan-in carry the same `bundle`: their stubs at one x are
 // the shared trunk, one line, and never count against each other.
@@ -44,7 +44,7 @@ const CLOSE = 4;
 const MEET_REACHES = [SAME_X, CLOSE, NEAR] as const;
 /**
  * A self-loop runs two layers deeper, so that its arrowhead has room to turn back: layers count from the layer's
- * bottom, which a node reaches since every node takes its layer's height (specs/decisions, "Fan-outs of three bundle").
+ * bottom, which a node reaches since every node takes its layer's height (DECISIONS.md, "Fan-outs of three bundle").
  */
 const SELF_LOOP_ROWS = 2;
 

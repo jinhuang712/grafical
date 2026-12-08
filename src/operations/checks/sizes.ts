@@ -1,4 +1,4 @@
-// The nodes of one size (specs/decisions, "A node's width and height take a multiple of its size"), checked over the
+// The nodes of one size (DECISIONS.md, "A node's width and height take a multiple of its size"), checked over the
 // whole diagram: a shape that is a dot has one size, so its node holds no multiple of it.
 
 import type { OpError } from "../../core/errors.ts";
@@ -8,7 +8,7 @@ import { everyNode } from "../../objects/places.ts";
 import { type Paint, shapeOf } from "../../theme/paint.ts";
 
 /**
- * A dot or a choice holds no multiple of its width or height, since it has one size (specs/decisions, "A node's width
+ * A dot or a choice holds no multiple of its width or height, since it has one size (DECISIONS.md, "A node's width
  * and height take a multiple of its size"). One from a style leaves it as it is. The theme's paint gives each type's shape.
  */
 export function fixedSizeProblems(d: Diagram, index: number, P: Paint): OpError[] {

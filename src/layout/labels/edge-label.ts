@@ -1,4 +1,4 @@
-// Where an edge's label sits once the edges are drawn (specs/labels.md; specs/decisions, "An edge's label sits on
+// Where an edge's label sits once the edges are drawn (specs/labels.md; DECISIONS.md, "An edge's label sits on
 // its edge"): the narrower forms of a label, and a place on its own run. Pure.
 
 import type { Point, Rect } from "../../core/geometry.ts";
@@ -89,7 +89,7 @@ function towardMiddle(
 
 /**
  * A label on a vertical run of its edge sits at the run's middle, or as near it as `free`
- * allows, on its way back to where the gutter seated it (specs/decisions, "An edge's label
+ * allows, on its way back to where the gutter seated it (DECISIONS.md, "An edge's label
  * sits on its edge"). It keeps off the run's ends, which may carry a corner or an arrowhead.
  */
 export function centred(
@@ -149,7 +149,7 @@ function ontoRun(
 /**
  * A label the gutter seated off its edge goes onto its edge where `free` finds room: the gutter
  * counts every edge in its height, though a run may leave the label's own height clear. Longest
- * run first, nearest the run's middle first (specs/decisions, "An edge's label sits on its edge").
+ * run first, nearest the run's middle first (DECISIONS.md, "An edge's label sits on its edge").
  */
 export function ontoEdge(
   points: Point[],

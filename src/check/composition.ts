@@ -1,4 +1,4 @@
-// How the edges sit against each other and against the nodes, as three separate counts (specs/decisions, "Composition
+// How the edges sit against each other and against the nodes, as three separate counts (DECISIONS.md, "Composition
 // counts"). Each is a count of places, never a score: grafical adds nothing up and judges nothing.
 
 import type { Point, Rect } from "../core/geometry.ts";
@@ -196,7 +196,7 @@ export interface Gutter {
 
 /**
  * What lies between two neighbouring layers, from the bottom of the nodes above to the top of the nodes below
- * (specs/decisions, "Composition counts"): the edges with a run in it, the crossings, the tight pairs and the crowded
+ * (DECISIONS.md, "Composition counts"): the edges with a run in it, the crossings, the tight pairs and the crowded
  * labels. An edge's run that only passes through counts.
  */
 export function gutterOf(

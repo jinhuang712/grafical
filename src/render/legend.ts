@@ -12,7 +12,7 @@ function legendSample(item: SceneLegendItem, P: Paint): string[] {
   const { sample, rect } = item;
   if (sample.kind === "mark") return markShape({ mark: sample.mark, rect });
   if (sample.kind === "shape") {
-    // The outline of a node's shape in the small room of a legend sample (specs/decisions, "A legend is a grid beside
+    // The outline of a node's shape in the small room of a legend sample (DECISIONS.md, "A legend is a grid beside
     // the title unless the agent states otherwise"): the shape the kind draws on a node, in the sample's colours.
     return SHAPES[sample.shape].sample({
       rect,

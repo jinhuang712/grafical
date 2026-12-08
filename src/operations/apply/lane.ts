@@ -24,7 +24,7 @@ import {
 } from "./shared.ts";
 import { styleOf } from "./style.ts";
 
-// --- Lanes (specs/decisions, "Lanes run one way") ---
+// --- Lanes (DECISIONS.md, "Lanes run one way") ---
 
 /** What lane members stand for: the way the lanes run, and the layers or the nodes the members name. */
 interface Targets {
@@ -175,7 +175,7 @@ export function removeLane(s: State, id: string, i: number): OpError[] {
     if (l.lane === lane.id) setLane(s, { layers: [l], nodes: [] }, undefined);
     setLane(s, { layers: [], nodes: nodesIn(d, l).filter((n) => n.lane === lane.id) }, undefined);
   }
-  // The edges that end at the lane go with it, as a group's do (specs/decisions, "Edges that end at containers").
+  // The edges that end at the lane go with it, as a group's do (DECISIONS.md, "Edges that end at containers").
   const gone = d.edges.filter((e) => e.from === lane.id || e.to === lane.id);
   d.edges = d.edges.filter((e) => e.from !== lane.id && e.to !== lane.id);
   touch(s, ...gone.map((e) => e.id));
@@ -224,7 +224,7 @@ function laneLooks(s: State, op: OpOf<"lane.set">, id: string, i: number): OpErr
 
 /**
  * Puts lanes in the order given: first or last, or before or after another lane. Lanes that run as columns order every
- * layer by it, and the layers of lanes that run as layers move with their lane as one block (specs/decisions, "Every
+ * layer by it, and the layers of lanes that run as layers move with their lane as one block (DECISIONS.md, "Every
  * noun is changed by `--set`, `--move` and `--remove`").
  */
 export function moveLanes(s: State, op: OpOf<"lane.move">, i: number): OpError[] {

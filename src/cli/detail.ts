@@ -1,4 +1,4 @@
-// A problem's detail (specs/decisions, "Refusals say what happened and which commands can change it"): its facts in
+// A problem's detail (DECISIONS.md, "Refusals say what happened and which commands can change it"): its facts in
 // their fixed order, with the ids a defect names under the key of what each one is.
 
 import { type Defect, FACT_ORDER, type Facts } from "../core/errors.ts";
@@ -6,7 +6,7 @@ import type { Value } from "../core/records.ts";
 
 /**
  * The keys that may name several things. Each holds a list, even of one; every other key holds one value
- * (specs/decisions, "Refusals say what happened and which commands can change it").
+ * (DECISIONS.md, "Refusals say what happened and which commands can change it").
  */
 const LISTS: ReadonlySet<keyof Facts> = new Set<keyof Facts>([
   "likely",

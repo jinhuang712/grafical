@@ -80,7 +80,7 @@ export interface Thing {
   ring?: SceneBadge;
   /** true: no place was clear for it, and the write is refused; it is still drawn where it stands. */
   blocked?: true;
-  /** true: it runs across the picture: an edge may pass it, and no region holds it (specs/decisions, "A layer with no node as one bar"). */
+  /** true: it runs across the picture: an edge may pass it, and no region holds it (DECISIONS.md, "A layer with no node as one bar"). */
   across?: true;
 }
 

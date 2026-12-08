@@ -75,7 +75,7 @@ function underPicture(c: Drawn): Seated {
 }
 
 /**
- * Below the drawing: the texts at the bottom, a legend under the picture, the footnotes (specs/decisions, "Notes as
+ * Below the drawing: the texts at the bottom, a legend under the picture, the footnotes (DECISIONS.md, "Notes as
  * callouts or footnotes") above the caption, the texts at the foot and the caption, and a title at the bottom with
  * what it takes along.
  */
@@ -83,7 +83,7 @@ export function foot(c: Drawn) {
   const { d, sp, m, T } = c;
   const above = underPicture(c);
   const listTop = ceil4(above.bottom + FRAME.noteGap);
-  // A note is a footnote where the agent says so (specs/decisions, "Notes as callouts or footnotes").
+  // A note is a footnote where the agent says so (DECISIONS.md, "Notes as callouts or footnotes").
   const footnotes = new Set((d.notes ?? []).filter((x) => x.footnote === true).map((x) => x.on));
   const listH = c.withText ? footnotesHeight(d, footnotes, c.textW, m, T) : 0;
   const y = footTexts(c, listH > 0 ? listTop + listH : above.bottom);

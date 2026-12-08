@@ -140,7 +140,7 @@ export function groupSplitProblem(
   const left = members.filter((x) => x < at0).at(-1) ?? s.first;
   const right = members.find((x) => x > at0) ?? s.last;
   const between = [left, right].map((k) => idOf(nodes, s.list[k] as number));
-  // A text is no node, so the facts name it as a text (specs/decisions, "A text is the picture's own words, and a
+  // A text is no node, so the facts name it as a text (DECISIONS.md, "A text is the picture's own words, and a
   // note is words about one object").
   const stands = nodes.kind[s.node] === "text" ? { text: id } : { node: id };
   return {

@@ -1,4 +1,4 @@
-// Which look wins (specs/decisions, "Every attribute of a style may be set on the object itself"): the theme gives an
+// Which look wins (DECISIONS.md, "Every attribute of a style may be set on the object itself"): the theme gives an
 // object its final look from what it holds itself, the styles it marks, what it follows and its type. Pure. It says too
 // which weight an edge follows.
 
@@ -51,7 +51,7 @@ function typeLook(d: Diagram, type: string | undefined): Look {
 
 /**
  * What an object's look is: its type's, under what it follows, under the styles it marks, of which the one defined
- * later wins, under what it holds itself (specs/decisions, "An object names the styles it uses", "Styles set spacing
+ * later wins, under what it holds itself (DECISIONS.md, "An object names the styles it uses", "Styles set spacing
  * as CSS does, and a later style wins", "Every attribute of a style may be set on the object itself").
  */
 export function lookOf(
@@ -60,7 +60,7 @@ export function lookOf(
   among: readonly Looking[] = [],
 ): Look | undefined {
   const look = typeLook(d, o?.type);
-  // A followed look sits over the type and under the object's own styles (specs/decisions, "`like` follows an object's look and nothing else").
+  // A followed look sits over the type and under the object's own styles (DECISIONS.md, "`like` follows an object's look and nothing else").
   const followed = among.find((x) => x.id === o?.like);
   if (followed !== undefined) Object.assign(look, lookOf(d, followed, among));
   // Spacing is placement's: only the paint of a style is a look.
