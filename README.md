@@ -104,7 +104,6 @@ agent ──────command───────> command line ──records
 - [CLI.md](CLI.md): every command, what it prints and how it fails.
 - [GOALS.md](GOALS.md): the checks that say whether it works, and [plan/GOALS.md](plan/GOALS.md) how they are read.
 - [ROADMAP.md](ROADMAP.md): what is done and what comes next.
-- [ISSUES.md](ISSUES.md): the work that adds no feature, the bugs, and the questions nobody has settled yet.
 - [DECISIONS.md](DECISIONS.md): the forks taken, and why.
 - [specs/ARCHITECTURE.md](specs/ARCHITECTURE.md): the parts and how they connect.
   - [specs/operations.md](specs/operations.md): the operations.

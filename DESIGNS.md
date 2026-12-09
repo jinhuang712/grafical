@@ -434,8 +434,8 @@ A reader sees the structure of a picture before following any edge, so a design 
 
 **Relates** (2):
 
-- ⬜ [Pages for the owner's verdicts](ISSUES.md#pages-for-the-owner-s-verdicts)
-- ⬜ [A model screens pictures by the rubric](ISSUES.md#a-model-screens-pictures-by-the-rubric)
+- ⬜ Pages for the owner's verdicts (`pages-for-the-owner-s-verdicts`)
+- ⬜ A model screens pictures by the rubric (`a-model-screens-pictures-by-the-rubric`)
 
 ---
 

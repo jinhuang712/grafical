@@ -63,7 +63,7 @@ At most 50 ms in process to apply, lay out and check one operation at 50 nodes, 
 
 **Status:** ❌ not met on 2026-12-03. One operation took a median of 21.6 ms and at most 98.1 ms, since a write lays out the diagram as it was before to tell new warnings from old. A command took a median of 239 to 264 ms, and a render 400 ms. On 2026-11-20 an operation took a median of 23.0 ms and at most 97.4 ms, about a tenth slower than the engine before the clean-up of 2026-11-19, which took a median of 20.4 ms and at most 85.4 ms on the same machine the same day.
 
-**Open:** [How fast one operation must be once a write lays out the diagram twice](ISSUES.md#how-fast-one-operation-must-be-once-a)
+**Open:** How fast one operation must be once a write lays out the diagram twice (`how-fast-one-operation-must-be-once-a`)
 
 | Target | Last value | Result |
 |---|---|---|
@@ -499,7 +499,7 @@ The good and the bad picture of `pyramid` are [the hand drawing](plan/evidence/p
 
 **Status:** ⬜ not run.
 
-**Open:** [A model screens pictures by the rubric](ISSUES.md#a-model-screens-pictures-by-the-rubric)
+**Open:** A model screens pictures by the rubric (`a-model-screens-pictures-by-the-rubric`)
 
 | Target | Last value | Result |
 |---|---|---|
@@ -879,7 +879,7 @@ M1 = times an agent wanted to state something no operation could express
 
 **Last value:** not measured.
 
-**Open:** [A round answers what agents lack and what a picture costs](ISSUES.md#a-round-answers-what-agents-lack-and)
+**Open:** A round answers what agents lack and what a picture costs (`a-round-answers-what-agents-lack-and`)
 
 | Target | Last value | Result |
 |---|---|---|

@@ -256,7 +256,7 @@ A type of your own names a sort of node with its own shape and look. It may also
 
 **Relates** (1):
 
-- ✅ [A shape is one file and a type of node is data](ISSUES.md#a-shape-is-one-file-and-a-type-of-node)
+- ✅ A shape is one file and a type of node is data (`a-shape-is-one-file-and-a-type-of-node`)
 
 <a id="labels-and-sublabels"></a>
 #### 1.1.2 Labels and sublabels
@@ -429,7 +429,7 @@ A node takes its colors from itself or from the styles it marks, so that a color
 
 **Shipped by** (1):
 
-- ⬜ [0.1.0](RELEASES.md#v0-1-0)
+- ⬜ 0.1.0 (`v0-1-0`)
 
 **Shaped by** (4):
 
@@ -534,7 +534,7 @@ Five shapes past the seven `grafical` drew, for diagrams that use them by conven
 
 **Relates** (1):
 
-- ✅ [A shape is one file and a type of node is data](ISSUES.md#a-shape-is-one-file-and-a-type-of-node)
+- ✅ A shape is one file and a type of node is data (`a-shape-is-one-file-and-a-type-of-node`)
 
 <a id="rich-content"></a>
 #### 1.1.10 Rich content
@@ -664,7 +664,7 @@ Some edges are thicker than others, to say they matter more.
 
 **Relates** (1):
 
-- ⬜ [Two defaults that mislead: `compact` on a node and the heavy arrowhead](ISSUES.md#two-defaults-that-mislead)
+- ⬜ Two defaults that mislead: `compact` on a node and the heavy arrowhead (`two-defaults-that-mislead`)
 
 <a id="numbered-steps"></a>
 #### 1.2.4 Numbered steps
@@ -689,7 +689,7 @@ A number on an edge, so that a reader can follow a request or a process in order
 
 **Relates** (1):
 
-- ⬜ [Things that do not keep clear of each other](ISSUES.md#things-that-do-not-keep-clear)
+- ⬜ Things that do not keep clear of each other (`things-that-do-not-keep-clear`)
 
 <a id="ends-at-a-group-a-layer-or-a-lane"></a>
 #### 1.2.5 Ends at a group, a layer or a lane
@@ -751,7 +751,7 @@ An edge takes its color from itself or from the styles it marks, so that a color
 
 **Shipped by** (1):
 
-- ⬜ [0.1.0](RELEASES.md#v0-1-0)
+- ⬜ 0.1.0 (`v0-1-0`)
 
 **Shaped by** (3):
 
@@ -1048,7 +1048,7 @@ A short text attached to a node, an edge or a group, to keep detail out of extra
 
 **Relates** (1):
 
-- ⬜ [Things that do not keep clear of each other](ISSUES.md#things-that-do-not-keep-clear)
+- ⬜ Things that do not keep clear of each other (`things-that-do-not-keep-clear`)
 
 <a id="container-looks"></a>
 #### 1.3.8 Container looks
@@ -1078,7 +1078,7 @@ A group, a lane or a layer that is drawn takes its colors from itself or from th
 
 **Shipped by** (1):
 
-- ⬜ [0.1.0](RELEASES.md#v0-1-0)
+- ⬜ 0.1.0 (`v0-1-0`)
 
 **Shaped by** (4):
 
@@ -1239,7 +1239,7 @@ The agent never computes a position. `grafical` works out every node's position 
 
 **Relates** (1):
 
-- ⬜ [A parent off the middle of its children](ISSUES.md#a-parent-off-the-middle-of-its-children)
+- ⬜ A parent off the middle of its children (`a-parent-off-the-middle-of-its-children`)
 
 <a id="layers-and-order"></a>
 ### 2.2 Layers and order
@@ -1467,7 +1467,7 @@ How far apart things sit comes from margins and gaps, set on an object or in the
 
 **Relates** (1):
 
-- ⬜ [Two defaults that mislead: `compact` on a node and the heavy arrowhead](ISSUES.md#two-defaults-that-mislead)
+- ⬜ Two defaults that mislead: `compact` on a node and the heavy arrowhead (`two-defaults-that-mislead`)
 
 <a id="how-edges-are-drawn"></a>
 ### 2.6 How edges are drawn
@@ -1521,9 +1521,9 @@ The agent says what connects. `grafical` draws every edge.
 
 **Relates** (3):
 
-- ✅ [A hidden arrowhead](ISSUES.md#a-hidden-arrowhead)
-- ⬜ [Where an edge meets its end](ISSUES.md#where-an-edge-meets-its-end)
-- ⬜ [Things that do not keep clear of each other](ISSUES.md#things-that-do-not-keep-clear)
+- ✅ A hidden arrowhead (`a-hidden-arrowhead`)
+- ⬜ Where an edge meets its end (`where-an-edge-meets-its-end`)
+- ⬜ Things that do not keep clear of each other (`things-that-do-not-keep-clear`)
 
 <a id="edge-sides"></a>
 #### 2.6.1 Edge sides
@@ -1600,7 +1600,7 @@ An edge carries its label, and the edge passes through it. An agent may take one
 
 **Relates** (1):
 
-- ⬜ [Labels that sit badly on their edges](ISSUES.md#labels-that-sit-badly-on-their-edges)
+- ⬜ Labels that sit badly on their edges (`labels-that-sit-badly-on-their-edges`)
 
 <a id="steering-an-edge"></a>
 #### 2.6.4 Steering an edge
@@ -1711,7 +1711,7 @@ Edges meet the rules the owner set on 2026-11-07, so that the eye can follow the
   - A stated top in the first layer and a side `via` on a tight layer are refused by how the router is built.
   - Related: decision [A good route is one the eye can follow](DECISIONS.md#a-good-route-is-one-the-eye-can-follow).
 - **Evidence**: [end-runs.png](plan/evidence/end-runs.png) · [two-layers-skip-jogs.png](plan/evidence/two-layers-skip-jogs.png) · [false-line.png](plan/evidence/false-line.png)
-- **Next**: [Whether edges share a run only when every pair it implies is real](ISSUES.md#whether-edges-share-a-run-only-when), a discussion in TODO
+- **Next**: Whether edges share a run only when every pair it implies is real (`whether-edges-share-a-run-only-when`), a discussion in TODO
 
 **Files** (3):
 
@@ -1725,7 +1725,7 @@ Edges meet the rules the owner set on 2026-11-07, so that the eye can follow the
 
 **Blocked by** (1):
 
-- ⏸️ [Whether edges share a run only when every pair it implies is real](ISSUES.md#whether-edges-share-a-run-only-when)
+- ⏸️ Whether edges share a run only when every pair it implies is real (`whether-edges-share-a-run-only-when`)
 
 **Shaped by** (2):
 
@@ -2155,7 +2155,7 @@ Every operation and every command answers fast enough that an agent never waits 
 
 **On the road**: One operation and one command within the time the goals set, at the size of picture an agent draws.
   - A write lays out the diagram as it was before to tell new warnings from old, and one operation took up to 87.3 ms on 2026-11-10.
-  - Open: [How fast one operation must be once a write lays out the diagram twice](ISSUES.md#how-fast-one-operation-must-be-once-a).
+  - Open: How fast one operation must be once a write lays out the diagram twice (`how-fast-one-operation-must-be-once-a`).
 
 **A command starts in half the time from cached or bundled code**
 
@@ -2619,7 +2619,7 @@ A diagram, a group, a layer, a lane and a column are all regions, and each place
 
 **Relates** (1):
 
-- ⬜ [Things that do not keep clear of each other](ISSUES.md#things-that-do-not-keep-clear)
+- ⬜ Things that do not keep clear of each other (`things-that-do-not-keep-clear`)
 
 <a id="label-looks"></a>
 ### 4.8 Label looks
@@ -2978,7 +2978,7 @@ A warning for each fault the owner's eye finds in a picture and a measure can st
 - An agent that drew seven edges into one side of a node reads a warning that names the node, to give it room.
 
 **On the road**: A warning states each of the nine faults of 2026-11-12 that a measure can state.
-  - Open: [Which measure states each of the nine faults](ISSUES.md#which-measure-states-each-of-the-nine).
+  - Open: Which measure states each of the nine faults (`which-measure-states-each-of-the-nine`).
 
 **Delivered by** (1):
 
@@ -2986,8 +2986,8 @@ A warning for each fault the owner's eye finds in a picture and a measure can st
 
 **Blocked by** (2):
 
-- ⬜ [A round with today's commands](ISSUES.md#a-round-with-today-s-commands)
-- ⏸️ [Which measure states each of the nine faults](ISSUES.md#which-measure-states-each-of-the-nine)
+- ⬜ A round with today's commands (`a-round-with-today-s-commands`)
+- ⏸️ Which measure states each of the nine faults (`which-measure-states-each-of-the-nine`)
 
 **Shaped by** (2):
 
@@ -2996,7 +2996,7 @@ A warning for each fault the owner's eye finds in a picture and a measure can st
 
 **Relates** (1):
 
-- ⬜ [A model screens pictures by the rubric](ISSUES.md#a-model-screens-pictures-by-the-rubric)
+- ⬜ A model screens pictures by the rubric (`a-model-screens-pictures-by-the-rubric`)
 
 <a id="check"></a>
 ### 5.4 Check
@@ -3479,7 +3479,7 @@ An agent looks at its picture and checks it against a list before it stops.
 
 - **Why**: The example of `diagram --set --help` gives its four layers labels, and a layer's label is drawn only when the layer is drawn, so the example teaches labels that never show.
   - An agent reads the help's example before it draws.
-  - A Haiku session of 2026-11-06 did not see the labels of its layers in its picture, as [A round answers what agents lack and what a picture costs](ISSUES.md#a-round-answers-what-agents-lack-and) records.
+  - A Haiku session of 2026-11-06 did not see the labels of its layers in its picture, as A round answers what agents lack and what a picture costs (`a-round-answers-what-agents-lack-and`) records.
   - On 2026-11-13 the example still labels `row-callers` · `row-entry` · `row-core` · `row-store`.
 - **Found**: a review of the command line, 2026-11-11
 
@@ -3496,7 +3496,7 @@ An agent looks at its picture and checks it against a list before it stops.
 **Relates** (2):
 
 - ✅ [Help](#help-feature)
-- ⬜ [A model screens pictures by the rubric](ISSUES.md#a-model-screens-pictures-by-the-rubric)
+- ⬜ A model screens pictures by the rubric (`a-model-screens-pictures-by-the-rubric`)
 
 <a id="what-comes-next"></a>
 ### 7.3 What comes next
@@ -3546,7 +3546,7 @@ Diagrams that do not fit layers. Each is a type that sets a diagram's space and 
 
 **Relates** (1):
 
-- ⬜ [A type of diagram has fixed places](ISSUES.md#a-type-of-diagram-has-fixed-places)
+- ⬜ A type of diagram has fixed places (`a-type-of-diagram-has-fixed-places`)
 
 <a id="sequence-diagrams"></a>
 ### 8.1 Sequence diagrams

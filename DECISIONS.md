@@ -4195,7 +4195,7 @@ On 2026-11-12 the owner found that the code's design stood in the way of every f
 
 **Consequences**
 
-The issues that clear one part stay their own, and [Every smell `broom` finds is cleared](ISSUES.md#every-smell-broom-finds-is-cleared-issue) holds the rest. The files of `src/layout/` split by what they do take names that say it. Since 2026-12-09 the rest of the clean-up goes with the work that needs it, as [Models draw first, and the release holds what the MVP bar needs](#models-draw-first-and-the-release-holds) records. Whether `broom`'s limits replace the bar of CONTRIBUTING is decided once both counts stand at zero.
+The issues that clear one part stay their own, and Every smell `broom` finds is cleared (`every-smell-broom-finds-is-cleared-issue`) holds the rest. The files of `src/layout/` split by what they do take names that say it. Since 2026-12-09 the rest of the clean-up goes with the work that needs it, as [Models draw first, and the release holds what the MVP bar needs](#models-draw-first-and-the-release-holds) records. Whether `broom`'s limits replace the bar of CONTRIBUTING is decided once both counts stand at zero.
 
 ---
 
@@ -4689,7 +4689,7 @@ Since the same day the default look and the new shapes come before the rest of t
 **Shapes** (2):
 
 - 🟨 [A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
-- ⬜ [0.1.0](RELEASES.md#v0-1-0)
+- ⬜ 0.1.0 (`v0-1-0`)
 
 ---
 

@@ -148,7 +148,7 @@ A diagram is objects with types and styles, in a form of its own, before the fir
 
 **Shipped by** (1):
 
-- ⬜ [0.1.0](RELEASES.md#v0-1-0)
+- ⬜ 0.1.0 (`v0-1-0`)
 
 **Must pass** (4):
 
@@ -323,7 +323,7 @@ Once the work of [Drawing more](#drawing-more) is done, its code is made easy to
 
 **Shipped by** (1):
 
-- ⬜ [0.1.0](RELEASES.md#v0-1-0)
+- ⬜ 0.1.0 (`v0-1-0`)
 
 **Must pass** (3):
 
@@ -373,9 +373,9 @@ An agent is told each fault of 2026-11-12 that a measure can state. The first dr
 
 Models draw with today's commands, and the owner looks. Its first chain ran on 2026-12-09, and the rest waits for the default look and the new shapes, as decision [The default look and the shapes come before the rest of the round](DECISIONS.md#the-default-look-and-the-shapes-come) records.
 
-1. [A round with today's commands](ISSUES.md#a-round-with-today-s-commands): the weakest model on sale draws the basic tasks, and the weakest and the strongest each draw the brief of 50 components.
-2. [Pages for the owner's verdicts](ISSUES.md#pages-for-the-owner-s-verdicts): the owner looks.
-3. [A round answers what agents lack and what a picture costs](ISSUES.md#a-round-answers-what-agents-lack-and): what the runs say.
+1. A round with today's commands (`a-round-with-today-s-commands`): the weakest model on sale draws the basic tasks, and the weakest and the strongest each draw the brief of 50 components.
+2. Pages for the owner's verdicts (`pages-for-the-owner-s-verdicts`): the owner looks.
+3. A round answers what agents lack and what a picture costs (`a-round-answers-what-agents-lack-and`): what the runs say.
 
 The same small round runs again at the end of [Commands an agent learns from](#commands-an-agent-learns-from) and of [Layout](#layout-checkpoint). The owner approves the cost of each round first.
 
@@ -383,7 +383,7 @@ The same small round runs again at the end of [Commands an agent learns from](#c
 
 **Clean up** 🟨
 
-Once the work of [A good picture with nothing tuned](#a-good-picture-with-nothing-tuned) is done, its code is made easy to keep and to extend, which is the only aim of a clean-up. One task began ahead of that work on 2026-11-12, when the owner found that the code's design stood in the way of every fix. On 2026-11-19 the owner put the whole clean-up ahead of the checkpoint's work and asked that every smell `broom` finds be cleared, as decision [Every smell `broom` finds is cleared before the work goes on](DECISIONS.md#every-smell-broom-finds-is-cleared) records. On 2026-11-20 the owner chose the structure the code is to take and asked for all of it, as decision [Objects say what a diagram is, the layout says where things go, and each thing has one home](DECISIONS.md#objects-say-what-a-diagram-is-the-layout) records, and seven tasks carry it out. On 2026-11-26 the owner cut the looks by five concepts, as decision [The code is cut by five concepts: element, shape, class, theme and layout](DECISIONS.md#the-code-is-cut-by-five-concepts-element) records, and the last two tasks carry that out with the task of the shapes. The same day the owner held that a sort's file reads no other sort, as decision [A sort's file reads no other sort, and what links two sorts lies with the whole diagram](DECISIONS.md#a-sort-s-file-reads-no-other-sort-and) records, so the model in memory comes here from A tuned file form of [Commands an agent learns from](#commands-an-agent-learns-from). On 2026-11-27 the owner asked that every problem found be recorded and put in order. What is left of it is [Every smell `broom` finds is cleared](ISSUES.md#every-smell-broom-finds-is-cleared-issue) and Clean up after A good picture with nothing tuned (`clean-up-after-a-good-picture-with`), and every other refactor goes with the work that needs it.
+Once the work of [A good picture with nothing tuned](#a-good-picture-with-nothing-tuned) is done, its code is made easy to keep and to extend, which is the only aim of a clean-up. One task began ahead of that work on 2026-11-12, when the owner found that the code's design stood in the way of every fix. On 2026-11-19 the owner put the whole clean-up ahead of the checkpoint's work and asked that every smell `broom` finds be cleared, as decision [Every smell `broom` finds is cleared before the work goes on](DECISIONS.md#every-smell-broom-finds-is-cleared) records. On 2026-11-20 the owner chose the structure the code is to take and asked for all of it, as decision [Objects say what a diagram is, the layout says where things go, and each thing has one home](DECISIONS.md#objects-say-what-a-diagram-is-the-layout) records, and seven tasks carry it out. On 2026-11-26 the owner cut the looks by five concepts, as decision [The code is cut by five concepts: element, shape, class, theme and layout](DECISIONS.md#the-code-is-cut-by-five-concepts-element) records, and the last two tasks carry that out with the task of the shapes. The same day the owner held that a sort's file reads no other sort, as decision [A sort's file reads no other sort, and what links two sorts lies with the whole diagram](DECISIONS.md#a-sort-s-file-reads-no-other-sort-and) records, so the model in memory comes here from A tuned file form of [Commands an agent learns from](#commands-an-agent-learns-from). On 2026-11-27 the owner asked that every problem found be recorded and put in order. What is left of it is Every smell `broom` finds is cleared (`every-smell-broom-finds-is-cleared-issue`) and Clean up after A good picture with nothing tuned (`clean-up-after-a-good-picture-with`), and every other refactor goes with the work that needs it.
 
 **Exit criteria:**
 
@@ -397,11 +397,11 @@ Once the work of [A good picture with nothing tuned](#a-good-picture-with-nothin
 - ✅ [Colors by hue](FEATURES.md#colors-by-hue)
 - ✅ [A default look that needs no tuning](FEATURES.md#a-default-look-that-needs-no-tuning)
 - ⬜ [The faults a reader meets](FEATURES.md#the-faults-a-reader-meets)
-- ⬜ [Pages for the owner's verdicts](ISSUES.md#pages-for-the-owner-s-verdicts)
-- ⬜ [A round with today's commands](ISSUES.md#a-round-with-today-s-commands)
-- ✅ [Every smell `broom` finds is cleared](ISSUES.md#every-smell-broom-finds-is-cleared-issue)
-- ⬜ [A round answers what agents lack and what a picture costs](ISSUES.md#a-round-answers-what-agents-lack-and)
-- ✅ [A shape is one file and a type of node is data](ISSUES.md#a-shape-is-one-file-and-a-type-of-node)
+- ⬜ Pages for the owner's verdicts (`pages-for-the-owner-s-verdicts`)
+- ⬜ A round with today's commands (`a-round-with-today-s-commands`)
+- ✅ Every smell `broom` finds is cleared (`every-smell-broom-finds-is-cleared-issue`)
+- ⬜ A round answers what agents lack and what a picture costs (`a-round-answers-what-agents-lack-and`)
+- ✅ A shape is one file and a type of node is data (`a-shape-is-one-file-and-a-type-of-node`)
 - ✅ Each sort is turned into geometry in one place (`each-sort-is-turned-into-geometry-in-one`)
 - ✅ One declaration for each attribute (`one-declaration-for-each-attribute`)
 - ⬜ Clean up after A good picture with nothing tuned (`clean-up-after-a-good-picture-with`)
@@ -426,7 +426,7 @@ Once the work of [A good picture with nothing tuned](#a-good-picture-with-nothin
 
 **Shipped by** (1):
 
-- ⬜ [0.1.0](RELEASES.md#v0-1-0)
+- ⬜ 0.1.0 (`v0-1-0`)
 
 **Shaped by** (3):
 
@@ -474,7 +474,7 @@ The owner settles them in one talk: [IDs from the engine](FEATURES.md#ids-from-t
 
 **A check before stopping** ⬜
 
-An agent knows its picture from `show` and checks it against the list in `grafical guide` before it stops. The help, the guides and what comes next are designed as one, as [How the help, the guides and what comes next fit together](ISSUES.md#how-the-help-the-guides-and-what-comes) asks.
+An agent knows its picture from `show` and checks it against the list in `grafical guide` before it stops. The help, the guides and what comes next are designed as one, as How the help, the guides and what comes next fit together (`how-the-help-the-guides-and-what-comes`) asks.
 
 **Exit criteria:** none yet.
 
@@ -501,7 +501,7 @@ Once the work of [Commands an agent learns from](#commands-an-agent-learns-from)
 
 **Shipped by** (1):
 
-- ⬜ [0.1.0](RELEASES.md#v0-1-0)
+- ⬜ 0.1.0 (`v0-1-0`)
 
 **Must pass** (3):
 
@@ -581,13 +581,13 @@ Once the work of [Layout](#layout-checkpoint) is done, its code is made easy to 
 - ✅ [Merging](FEATURES.md#merging)
 - ⬜ [Moving a group across layers](FEATURES.md#moving-a-group-across-layers)
 - ✅ [A stylesheet of your own](FEATURES.md#a-stylesheet-of-your-own)
-- ⬜ [Labels that sit badly on their edges](ISSUES.md#labels-that-sit-badly-on-their-edges)
-- ✅ [A hidden arrowhead](ISSUES.md#a-hidden-arrowhead)
-- ⬜ [Where an edge meets its end](ISSUES.md#where-an-edge-meets-its-end)
-- ⬜ [Things that do not keep clear of each other](ISSUES.md#things-that-do-not-keep-clear)
-- ⬜ [A parent off the middle of its children](ISSUES.md#a-parent-off-the-middle-of-its-children)
-- ⬜ [The layout is handed all it reads](ISSUES.md#one-context-for-the-layout-s-stages)
-- ⬜ [Fewer repeated tries in the router](ISSUES.md#fewer-repeated-tries-in-the-router)
+- ⬜ Labels that sit badly on their edges (`labels-that-sit-badly-on-their-edges`)
+- ✅ A hidden arrowhead (`a-hidden-arrowhead`)
+- ⬜ Where an edge meets its end (`where-an-edge-meets-its-end`)
+- ⬜ Things that do not keep clear of each other (`things-that-do-not-keep-clear`)
+- ⬜ A parent off the middle of its children (`a-parent-off-the-middle-of-its-children`)
+- ⬜ The layout is handed all it reads (`one-context-for-the-layout-s-stages`)
+- ⬜ Fewer repeated tries in the router (`fewer-repeated-tries-in-the-router`)
 - ✅ Layers not drawn (`layers-not-drawn`)
 - ✅ Groups as systems (`groups-as-systems`)
 - ✅ One column grid (`one-column-grid`)
@@ -608,7 +608,7 @@ Once the work of [Layout](#layout-checkpoint) is done, its code is made easy to 
 
 **Shipped by** (1):
 
-- ⬜ [0.1.0](RELEASES.md#v0-1-0)
+- ⬜ 0.1.0 (`v0-1-0`)
 
 **Must pass** (3):
 
@@ -706,8 +706,8 @@ Once the work of [The hardest pictures](#the-hardest-pictures) is done, its code
 **Delivers** (9):
 
 - ⬜ [Someone else's picture](FEATURES.md#someone-else-s-picture)
-- ⬜ [The round of the MVP bar, with the private reference brief](ISSUES.md#the-round-of-the-mvp-bar)
-- ⬜ [Set the red line and stand inside it](ISSUES.md#set-the-red-line)
+- ⬜ The round of the MVP bar, with the private reference brief (`the-round-of-the-mvp-bar`)
+- ⬜ Set the red line and stand inside it (`set-the-red-line`)
 - ✅ The first round (`the-first-round`)
 - ✅ The rerun (`the-rerun`)
 - ✅ Fewer blocked labels (`fewer-blocked-labels`)
@@ -717,7 +717,7 @@ Once the work of [The hardest pictures](#the-hardest-pictures) is done, its code
 
 **Shipped by** (1):
 
-- ⬜ [0.1.0](RELEASES.md#v0-1-0)
+- ⬜ 0.1.0 (`v0-1-0`)
 
 **Must pass** (9):
 
@@ -799,14 +799,14 @@ Once the work of [Release 0.1.0](#release-0-1-0) is done, its code is made easy 
 - ⬜ [Speed](FEATURES.md#speed)
 - ⬜ [The npm package](FEATURES.md#the-npm-package)
 - ⬜ [A skill for agents](FEATURES.md#a-skill-for-agents)
-- ⬜ [Fonts and emoji under their licenses](ISSUES.md#fonts-and-emoji-under-their-licenses)
-- ⬜ [Pictures in the proposal](ISSUES.md#pictures-in-the-proposal)
-- ⬜ [A check for the rules of a commit](ISSUES.md#a-check-for-the-rules-of-a-commit)
+- ⬜ Fonts and emoji under their licenses (`fonts-and-emoji-under-their-licenses`)
+- ⬜ Pictures in the proposal (`pictures-in-the-proposal`)
+- ⬜ A check for the rules of a commit (`a-check-for-the-rules-of-a-commit`)
 - ⬜ Clean up after Release 0.1.0 (`clean-up-after-release-0-1-0`)
 
 **Shipped by** (1):
 
-- ⬜ [0.1.0](RELEASES.md#v0-1-0)
+- ⬜ 0.1.0 (`v0-1-0`)
 
 **Must pass** (3):
 
@@ -970,10 +970,10 @@ The magical features with no plan yet: what a node holds past its label, and two
 - ⬜ [Folded groups](FEATURES.md#folded-groups)
 - ⬜ [One catalog of systems](FEATURES.md#one-catalog-of-systems)
 - ⬜ [An MCP server](FEATURES.md#an-mcp-server)
-- ⬜ [Two defaults that mislead: `compact` on a node and the heavy arrowhead](ISSUES.md#two-defaults-that-mislead)
-- ⬜ [The space the router works in](ISSUES.md#the-space-the-router-works-in)
-- ⬜ [A model screens pictures by the rubric](ISSUES.md#a-model-screens-pictures-by-the-rubric)
-- ⬜ [A type of diagram has fixed places](ISSUES.md#a-type-of-diagram-has-fixed-places)
+- ⬜ Two defaults that mislead: `compact` on a node and the heavy arrowhead (`two-defaults-that-mislead`)
+- ⬜ The space the router works in (`the-space-the-router-works-in`)
+- ⬜ A model screens pictures by the rubric (`a-model-screens-pictures-by-the-rubric`)
+- ⬜ A type of diagram has fixed places (`a-type-of-diagram-has-fixed-places`)
 - ⬜ A curve end to end (`a-curve-end-to-end`)
 - ⬜ An HTML export (`an-html-export`)
 - ⬜ An SVG a model can tune (`an-svg-a-model-can-tune`)

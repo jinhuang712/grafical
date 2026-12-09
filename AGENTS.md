@@ -27,7 +27,7 @@ Then read these documents in full and in this order:
 5. [Glossary](GLOSSARY.md)
 6. [Architecture](specs/ARCHITECTURE.md)
 
-`pmo show <id>` prints one item in full, `pmo find <text>` searches all of them, and `pmo help` lists every command. Ask `pmo` in place of reading `project.pmo`, `FEATURES.md`, `DECISIONS.md` or `ISSUES.md` in full, since they grow with the project.
+`pmo show <id>` prints one item in full, `pmo find <text>` searches all of them, and `pmo help` lists every command. Ask `pmo` in place of reading `FEATURES.md` or `DECISIONS.md` in full, since they grow with the project.
 
 | Where | What |
 |---|---|
