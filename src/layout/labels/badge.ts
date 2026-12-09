@@ -7,7 +7,7 @@
 
 import type { Point, Rect } from "../../core/geometry.ts";
 import { STEP } from "../base/sizes.ts";
-import type { SceneBadge, SceneEdge } from "../scene.ts";
+import type { SceneEdge } from "../scene.ts";
 import {
   besideAt,
   intoContainer,
@@ -21,11 +21,6 @@ import {
 } from "./badge-place.ts";
 import { type BadgeRoom, makeWay, slideAlone, slideInPairs } from "./badge-settle.ts";
 import type { Heads, Inside } from "./ride.ts";
-
-/** The square a badge takes. */
-export function badgeRect(b: SceneBadge): Rect {
-  return { x: b.x - b.r, y: b.y - b.r, w: 2 * b.r, h: 2 * b.r };
-}
 
 /**
  * Where a step's badge goes on its edge, and where its label's text then goes. `slot` is

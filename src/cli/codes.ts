@@ -1,24 +1,15 @@
 // Every code a problem may carry, and what happened, one fixed sentence per code (DECISIONS.md, "Refusals say what
 // happened and which commands can change it"): it says what happened and never what to do.
 
-import {
-  DEFECT_CODES,
-  type DefectCode,
-  ERROR_CODES,
-  type ErrorCode,
-  USAGE_CODES,
-  type UsageCode,
-  WARNING_CODES,
-  type WarningCode,
-} from "../core/errors.ts";
+import type { DefectCode, ErrorCode, UsageCode, WarningCode } from "../core/errors.ts";
 
 /** Every code a problem may carry. */
 export type Code = ErrorCode | DefectCode | UsageCode | WarningCode;
-export const CODES: readonly Code[] = [
-  ...new Set<Code>([...ERROR_CODES, ...DEFECT_CODES, ...USAGE_CODES, ...WARNING_CODES]),
-];
 
-/** What happened, one sentence per code. A code that is both an error and a defect has one sentence for both. */
+/**
+ * What happened, one sentence per code. A code that is both an error and a defect has one sentence for both, and its
+ * type holds every code, so none goes without.
+ */
 export const DESCRIPTIONS: Record<Code, string> = {
   "align-same-layer":
     "A node is aligned with a node in its own layer, and an alignment joins two layers.",

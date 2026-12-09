@@ -189,7 +189,7 @@ export function labelEdge(w: EdgeWork, job: LabelJob): void {
  */
 function seatLabel(w: EdgeWork, job: LabelJob, drawn: (r: Rect) => Rect): AssembledLabel {
   const { c } = w;
-  const { e, edge, slot, points } = job;
+  const { e, slot, points } = job;
   const seated = c.labels.get(e.id)?.seat !== undefined;
   // A slot whose text lies on what was drawn before the edges, as a wall's space, moves as a cut route's does.
   const lies = !seated && !clearOf(drawn(slot), roomFor(w, e.id));

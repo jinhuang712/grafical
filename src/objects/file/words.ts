@@ -36,7 +36,6 @@ export const STYLE = words(nodeId, { marks: true });
 export const resettable = (check: z.ZodType) => words(check, { reset: true });
 
 /** Words that read as a number, or `-` to reset the attribute. */
-export const resettableNumber = (check: z.ZodType) => words(check, { reset: true, number: true });
 
 /** A place among an object's kind: first, last, or before or after one of them. */
 export const PLACE = { first: z.boolean(), last: z.boolean(), before: ID, after: ID };

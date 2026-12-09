@@ -35,9 +35,6 @@ export function writeHeads<H extends { id: string }>(
 export const opt = (v: string | undefined, f: (s: string) => string = ref) =>
   v === undefined ? undefined : f(v);
 
-/** A number that may be absent, as the file writes it. */
-export const num = (v: number | undefined) => (v === undefined ? undefined : String(v));
-
 /** The styles an object marks, as references on one line. */
 export const marks = (v: string[] | undefined) =>
   v === undefined ? undefined : v.map(ref).join(" ");
