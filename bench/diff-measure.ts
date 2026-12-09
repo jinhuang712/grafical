@@ -6,8 +6,9 @@
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import type { Item, Measure } from "./diff.ts";
+import type { Item } from "./diff.ts";
 import { loaderOf } from "./diff-load.ts";
+import type { Measure } from "./diff-summary.ts";
 
 const [root, manifest, out, svgDir] = process.argv.slice(2) as [string, string, string, string?];
 const load = loaderOf(root);

@@ -4,8 +4,8 @@
 //   node bench/diff-fitted.ts <root> <n> <out.json>
 
 import { writeFileSync } from "node:fs";
-import { type Fitted, sortOf } from "./diff.ts";
 import { loaderOf } from "./diff-load.ts";
+import { type Fitted, sortOf } from "./diff-summary.ts";
 
 const [root, seeds, out] = process.argv.slice(2) as [string, string, string];
 const load = loaderOf(root);

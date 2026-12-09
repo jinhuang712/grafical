@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatFitted, formatSummary, type Measure, summarize } from "../../bench/diff.ts";
+import { formatFitted, formatSummary, type Measure, summarize } from "../../bench/diff-summary.ts";
 
 const one = (id: string, o: Partial<Extract<Measure, { hash: string }>> = {}): Measure => ({
   id,
