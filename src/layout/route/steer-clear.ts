@@ -3,7 +3,7 @@
 
 import type { Point, Rect } from "../../core/geometry.ts";
 import type { Edge } from "../../objects/edges/edge.ts";
-import type { SceneEdge } from "../scene.ts";
+import type { SceneEdge } from "../scene/scene.ts";
 
 /** What edges are steered among: the drawn edges, their facts, what is solid by id, the texts, and every box by id. */
 export interface World {

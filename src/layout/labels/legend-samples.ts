@@ -14,7 +14,7 @@ import {
   type Paint,
   typeValue,
 } from "../../theme/paint.ts";
-import type { LegendSample } from "../scene.ts";
+import type { LegendSample } from "../scene/scene.ts";
 
 /** What a sample is drawn from: the diagram with its weights followed, the paint, and the look each type sets itself. */
 export interface Sampling {

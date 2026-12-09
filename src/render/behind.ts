@@ -1,7 +1,7 @@
 // What lies behind a point, for a label's patch and a badge's fill.
 
 import type { Rect } from "../core/geometry.ts";
-import type { Scene, SceneBand } from "../layout/scene.ts";
+import type { Scene, SceneBand } from "../layout/scene/scene.ts";
 import { defaultNodePaint, type Paint } from "../theme/paint.ts";
 import { groupFill } from "./group.ts";
 

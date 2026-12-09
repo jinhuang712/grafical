@@ -5,7 +5,7 @@ import { edgeWidth } from "../../theme/paint.ts";
 import { segmentHits } from "../base/rects.ts";
 import { ROUTE } from "../base/sizes.ts";
 import { cutRoute, straightIntoBand } from "../route/ends.ts";
-import type { SceneEdge } from "../scene.ts";
+import type { SceneEdge } from "../scene/scene.ts";
 import { roomOf } from "./drawn.ts";
 import {
   type Edge,

@@ -15,7 +15,7 @@ import type {
   SceneNote,
   SceneText,
   SceneWall,
-} from "../scene.ts";
+} from "../scene/scene.ts";
 
 /** A point with its coordinates rounded. */
 function roundPoint(p: Point): Point {

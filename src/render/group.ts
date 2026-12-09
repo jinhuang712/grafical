@@ -1,4 +1,4 @@
-import type { Scene, SceneGroup } from "../layout/scene.ts";
+import type { Scene, SceneGroup } from "../layout/scene/scene.ts";
 import { dashAttr, num, rectAttrs } from "../shapes/draw.ts";
 import { FONT_FAMILY } from "../text/faces.ts";
 import { TEXT_WEIGHT } from "../text/types.ts";

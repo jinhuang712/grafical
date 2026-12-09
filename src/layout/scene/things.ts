@@ -1,8 +1,8 @@
 // What each drawn thing is, for every part that keeps one thing clear of another. Each sort of drawn thing says once which of five things it is, and when it is drawn; the
 // layout's stages, the checker and the renderer ask `thingsOf` by those five and name no sort. Pure.
 
-import type { Point, Rect, Segment } from "../core/geometry.ts";
-import { segmentsOf } from "../core/geometry.ts";
+import type { Point, Rect, Segment } from "../../core/geometry.ts";
+import { segmentsOf } from "../../core/geometry.ts";
 import type { PlacedText, Scene, SceneBadge, SceneNote, SceneWall } from "./scene.ts";
 
 /**

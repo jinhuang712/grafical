@@ -2,7 +2,7 @@
 
 import type { Rect } from "../core/geometry.ts";
 import { segmentCrossesRect } from "../core/geometry.ts";
-import type { Thing } from "../layout/things.ts";
+import type { Thing } from "../layout/scene/things.ts";
 
 /** Whether a line's runs pass through the open inside of r. */
 export function lineCrosses(t: Thing, r: Rect): boolean {

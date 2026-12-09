@@ -27,7 +27,7 @@ import { lineHeight } from "../base/lines.ts";
 import { FRAME, MARK, MARK_STEP, markTextSize } from "../base/sizes.ts";
 import { ceil4, ceil8 } from "../base/snap.ts";
 import type { Box, Occupant, Rows } from "../grid/cells.ts";
-import type { SceneMark } from "../scene.ts";
+import type { SceneMark } from "../scene/scene.ts";
 
 /**
  * How wide a mark is (DECISIONS.md, "Marks of any kind"). A picture is a square. A text sits on a badge that is as

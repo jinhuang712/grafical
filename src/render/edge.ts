@@ -1,6 +1,6 @@
 import type { Point, Rect } from "../core/geometry.ts";
-import type { Scene, SceneEdge, SceneNode } from "../layout/scene.ts";
-import { thingsOf } from "../layout/things.ts";
+import type { Scene, SceneEdge, SceneNode } from "../layout/scene/scene.ts";
+import { thingsOf } from "../layout/scene/things.ts";
 import { dashAttr, num } from "../shapes/draw.ts";
 import { SHAPES } from "../shapes/index.ts";
 import { edgePaint, hasHead, type OwnTypes, type Paint, strokeLook } from "../theme/paint.ts";

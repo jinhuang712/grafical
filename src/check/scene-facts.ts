@@ -2,7 +2,7 @@
 // the sides, gaps and lengths of routes, the sides edges meet and the ports they share. Pure.
 
 import type { Point, Rect } from "../core/geometry.ts";
-import type { Scene, SceneEdge, SceneNode } from "../layout/scene.ts";
+import type { Scene, SceneEdge, SceneNode } from "../layout/scene/scene.ts";
 import { type DrawnEdge, SIDES, type Side } from "./drawn.ts";
 
 /** The span of a layer's nodes, or of a bar, top to bottom and left to right. */

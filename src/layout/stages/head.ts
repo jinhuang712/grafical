@@ -15,7 +15,7 @@ import {
 } from "../labels/legend.ts";
 import { measureText } from "../labels/text.ts";
 import { outsideOf } from "../place/across.ts";
-import type { PlacedText, SceneLegendItem } from "../scene.ts";
+import type { PlacedText, SceneLegendItem } from "../scene/scene.ts";
 import type { across } from "./across.ts";
 
 /** The least half width of a picture, so that one with little in it is still wide enough to read as a picture. */

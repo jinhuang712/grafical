@@ -10,8 +10,8 @@ import {
   segmentCrossesRect,
   segmentsOf,
 } from "../core/geometry.ts";
-import type { Scene } from "../layout/scene.ts";
-import { type Thing, TITLE_SORTS, thingsOf, together } from "../layout/things.ts";
+import type { Scene } from "../layout/scene/scene.ts";
+import { type Thing, TITLE_SORTS, thingsOf, together } from "../layout/scene/things.ts";
 import { lineCrosses, once, pairIds } from "./boxes.ts";
 import type { Found } from "./found.ts";
 

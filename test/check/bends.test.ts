@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { check } from "../../src/check/index.ts";
 import { layout } from "../../src/layout/index.ts";
-import type { PlacedText, Scene, SceneEdge, SceneNode } from "../../src/layout/scene.ts";
+import type { PlacedText, Scene, SceneEdge, SceneNode } from "../../src/layout/scene/scene.ts";
 import type { Diagram } from "../../src/objects/index.ts";
 import { readDiagram } from "../../src/pipeline/apply.ts";
 import { createMeasurer, createStubMeasurer } from "../../src/text/index.ts";

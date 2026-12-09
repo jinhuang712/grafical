@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { check } from "../../src/check/index.ts";
 import { defectBlock } from "../../src/cli/problems.ts";
 import type { Defect } from "../../src/core/errors.ts";
-import type { PlacedText, Scene, SceneEdge, SceneGroup } from "../../src/layout/scene.ts";
+import type { PlacedText, Scene, SceneEdge, SceneGroup } from "../../src/layout/scene/scene.ts";
 import { setLabel } from "../../src/objects/labels.ts";
 import { nodesIn } from "../../src/objects/places.ts";
 import { kindsOf } from "../../src/pipeline/pipeline.ts";

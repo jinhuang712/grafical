@@ -1,6 +1,6 @@
 // The drawing primitives every drawn object shares: XML-safe text and the text elements of a placed text.
 
-import type { PlacedText } from "../layout/scene.ts";
+import type { PlacedText } from "../layout/scene/scene.ts";
 import { num } from "../shapes/draw.ts";
 import { FONT_FAMILY } from "../text/faces.ts";
 

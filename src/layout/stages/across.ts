@@ -12,7 +12,7 @@ import {
 } from "../base/space.ts";
 import { columnOf, nodeOf } from "../grid/cells.ts";
 import { type PGroup, type PNode, reach } from "../place/across.ts";
-import { type DrawnEdge, thingsOf } from "../things.ts";
+import { type DrawnEdge, thingsOf } from "../scene/things.ts";
 import { firstOnHead, type forbidden, hitsTaken, type Taken } from "./bars.ts";
 
 type Barred = ReturnType<typeof forbidden>;

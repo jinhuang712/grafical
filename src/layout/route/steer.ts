@@ -5,7 +5,7 @@
 import type { Point, Rect } from "../../core/geometry.ts";
 import type { Edge, EdgeBend } from "../../objects/edges/edge.ts";
 import { round4 } from "../base/snap.ts";
-import type { SceneEdge, SteerCode } from "../scene.ts";
+import type { SceneEdge, SteerCode } from "../scene/scene.ts";
 import { simplify } from "./index.ts";
 import { clear, EPS, flat, type Steering, type World } from "./steer-clear.ts";
 

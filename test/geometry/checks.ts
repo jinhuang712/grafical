@@ -2,7 +2,7 @@
 // another module's job; these only keep the layout honest.
 
 import type { Point, Rect } from "../../src/core/geometry.ts";
-import type { Scene, SceneEdge } from "../../src/layout/scene.ts";
+import type { Scene, SceneEdge } from "../../src/layout/scene/scene.ts";
 import { lineOf } from "../../src/theme/paint.ts";
 import { PAINT } from "../../src/theme/themes.ts";
 

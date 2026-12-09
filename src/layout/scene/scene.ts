@@ -2,17 +2,17 @@
 // The layout produces it, the checker inspects it, the renderer draws it.
 // Coordinates are px, origin top left, y down.
 
-import type { Point, Rect } from "../core/geometry.ts";
-import type { TypeDef } from "../objects/classes/type.ts";
-import type { EdgeKind } from "../objects/edges/edge.ts";
-import type { Look } from "../objects/file/style-attributes.ts";
-import type { Mark, MarkSlot } from "../objects/nodes/mark.ts";
-import type { NodeKind } from "../objects/nodes/node.ts";
-import type { TextPlace } from "../objects/texts/text.ts";
-import type { Shape } from "../shapes/index.ts";
-import type { FontFace } from "../text/types.ts";
-import type { NodePaint, Paint } from "../theme/paint.ts";
-import type { TextRole } from "../theme/themes.ts";
+import type { Point, Rect } from "../../core/geometry.ts";
+import type { TypeDef } from "../../objects/classes/type.ts";
+import type { EdgeKind } from "../../objects/edges/edge.ts";
+import type { Look } from "../../objects/file/style-attributes.ts";
+import type { Mark, MarkSlot } from "../../objects/nodes/mark.ts";
+import type { NodeKind } from "../../objects/nodes/node.ts";
+import type { TextPlace } from "../../objects/texts/text.ts";
+import type { Shape } from "../../shapes/index.ts";
+import type { FontFace } from "../../text/types.ts";
+import type { NodePaint, Paint } from "../../theme/paint.ts";
+import type { TextRole } from "../../theme/themes.ts";
 
 /** A fact stated to steer an edge that could not hold, by what stood in its way. */
 export type SteerCode =

@@ -4,7 +4,7 @@ import { FRAME, TEXT } from "../base/sizes.ts";
 import { ceil4 } from "../base/snap.ts";
 import { footnotesHeight } from "../labels/note.ts";
 import { measureText, seatText, type TextBox } from "../labels/text.ts";
-import type { PlacedText, SceneLegendItem } from "../scene.ts";
+import type { PlacedText, SceneLegendItem } from "../scene/scene.ts";
 import type { down } from "./down.ts";
 import { seatBeside, seatedParts, seatLegend, subtitleAt, titleLine } from "./head.ts";
 

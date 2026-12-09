@@ -6,7 +6,7 @@ import { check } from "../../src/check/index.ts";
 import type { Rect } from "../../src/core/geometry.ts";
 import { TEXT } from "../../src/layout/base/sizes.ts";
 import { layout } from "../../src/layout/index.ts";
-import type { Scene } from "../../src/layout/scene.ts";
+import type { Scene } from "../../src/layout/scene/scene.ts";
 import { renderSvg } from "../../src/render/svg.ts";
 import { PAINT } from "../../src/theme/themes.ts";
 import { base, clear, m, ok, only, overlap, text } from "./texts.shared.ts";

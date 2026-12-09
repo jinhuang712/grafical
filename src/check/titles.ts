@@ -4,8 +4,8 @@
 import { inset, rectsOverlap, segmentCrossesRect, segmentsOf } from "../core/geometry.ts";
 import { GROUP, HEADING } from "../layout/base/sizes.ts";
 import { layout } from "../layout/index.ts";
-import type { Scene } from "../layout/scene.ts";
-import { TITLE_SORTS, thingsOf } from "../layout/things.ts";
+import type { Scene } from "../layout/scene/scene.ts";
+import { TITLE_SORTS, thingsOf } from "../layout/scene/things.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import { labelOf, titleOf, withLabel } from "../objects/labels.ts";
 import { GROUP_TITLES, type GroupTitle } from "../objects/texts/label.ts";

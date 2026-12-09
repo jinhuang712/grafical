@@ -15,8 +15,8 @@ import type {
   SceneNote,
   SceneText,
   SceneWall,
-} from "../scene.ts";
-import { type Drawn, type Thing, thingsOf } from "../things.ts";
+} from "../scene/scene.ts";
+import { type Drawn, type Thing, thingsOf } from "../scene/things.ts";
 
 /** The parts of a scene a stage holds, under the names the stages give them. */
 export interface SoFar {

@@ -3,7 +3,7 @@
 import { check } from "../../src/check/index.ts";
 import type { Defect, DefectCode } from "../../src/core/errors.ts";
 import type { Rect } from "../../src/core/geometry.ts";
-import type { PlacedText, Scene, SceneEdge, SceneNode } from "../../src/layout/scene.ts";
+import type { PlacedText, Scene, SceneEdge, SceneNode } from "../../src/layout/scene/scene.ts";
 import type { Diagram } from "../../src/objects/diagram.ts";
 import { createStubMeasurer } from "../../src/text/index.ts";
 import type { Measurer } from "../../src/text/types.ts";

@@ -13,7 +13,7 @@ import {
   type DrawnWall,
   type Thing,
   thingsOf,
-} from "../things.ts";
+} from "../scene/things.ts";
 
 /** Spans across, by layer or gutter, that a track may not take. */
 export type Spans = Map<number, [number, number][]>;

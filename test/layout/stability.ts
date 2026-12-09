@@ -11,7 +11,7 @@
 // Movement is measured, not limited: how many nodes and routes moved, relative to
 // the centre line.
 
-import type { Scene } from "../../src/layout/scene.ts";
+import type { Scene } from "../../src/layout/scene/scene.ts";
 import type { Diagram } from "../../src/objects/diagram.ts";
 import { nodesIn } from "../../src/objects/places.ts";
 import { rectsOverlap } from "../geometry/checks.ts";

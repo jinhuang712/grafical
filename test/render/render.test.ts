@@ -3,7 +3,7 @@ import { PNG } from "pngjs";
 import { describe, expect, it } from "vitest";
 import type { Point } from "../../src/core/geometry.ts";
 import { layout } from "../../src/layout/index.ts";
-import type { SceneEdge, SceneNode } from "../../src/layout/scene.ts";
+import type { SceneEdge, SceneNode } from "../../src/layout/scene/scene.ts";
 import type { Op } from "../../src/operations/ops.ts";
 import { applyOps } from "../../src/pipeline/apply.ts";
 import { renderPng, renderSvg } from "../../src/render/index.ts";

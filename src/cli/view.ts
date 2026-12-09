@@ -10,7 +10,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 import { basename, dirname } from "node:path";
 import type { Rect } from "../core/geometry.ts";
-import type { Scene, SceneEdge, SceneNode } from "../layout/scene.ts";
+import type { Scene, SceneEdge, SceneNode } from "../layout/scene/scene.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import { STYLESHEET_SUFFIX } from "../objects/file/fields.ts";
 import { everyNode } from "../objects/places.ts";

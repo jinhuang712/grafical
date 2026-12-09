@@ -1,4 +1,4 @@
-import type { Scene } from "../scene.ts";
+import type { Scene } from "../scene/scene.ts";
 import { across } from "./across.ts";
 import { bands, bars, forbidden } from "./bars.ts";
 import { edges } from "./edges.ts";

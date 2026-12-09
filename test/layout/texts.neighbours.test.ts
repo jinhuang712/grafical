@@ -5,7 +5,7 @@ import { drawing, drawingText, warningsOf } from "../../src/check/drawing.ts";
 import { check } from "../../src/check/index.ts";
 import type { Rect } from "../../src/core/geometry.ts";
 import { layout, layoutFramed } from "../../src/layout/index.ts";
-import type { Scene } from "../../src/layout/scene.ts";
+import type { Scene } from "../../src/layout/scene/scene.ts";
 import { nodesIn } from "../../src/objects/places.ts";
 import { applyOps } from "../../src/pipeline/apply.ts";
 import { renderSvg } from "../../src/render/svg.ts";

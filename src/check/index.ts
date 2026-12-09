@@ -2,7 +2,7 @@
 // measurer, and returns every mechanical flaw, in a deterministic order.
 
 import { DEFECT_CODES, DEFECT_OWNER, type Defect } from "../core/errors.ts";
-import type { Scene } from "../layout/scene.ts";
+import type { Scene } from "../layout/scene/scene.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import type { Measurer } from "../text/types.ts";
 import { checkSteps } from "./badges.ts";

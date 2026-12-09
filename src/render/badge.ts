@@ -1,4 +1,4 @@
-import type { Scene } from "../layout/scene.ts";
+import type { Scene } from "../layout/scene/scene.ts";
 import { num } from "../shapes/draw.ts";
 import { edgePaint, type Paint } from "../theme/paint.ts";
 import type { Behind } from "./behind.ts";

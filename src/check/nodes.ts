@@ -8,8 +8,8 @@ import {
   segmentCrossesRect,
   segmentsOf,
 } from "../core/geometry.ts";
-import type { Scene } from "../layout/scene.ts";
-import { type Thing, thingsOf } from "../layout/things.ts";
+import type { Scene } from "../layout/scene/scene.ts";
+import { type Thing, thingsOf } from "../layout/scene/things.ts";
 import type { Found } from "./found.ts";
 
 /** An edge may graze a node's rect by this much, at its ports. */

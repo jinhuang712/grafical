@@ -6,7 +6,7 @@ import { checkEdgeOverlap } from "../../src/check/edges.ts";
 import type { Found } from "../../src/check/found.ts";
 import { check } from "../../src/check/index.ts";
 import { layout } from "../../src/layout/index.ts";
-import type { Scene } from "../../src/layout/scene.ts";
+import type { Scene } from "../../src/layout/scene/scene.ts";
 import type { Diagram } from "../../src/objects/index.ts";
 import { diskAt } from "../../src/pipeline/disk.ts";
 import { loadDiagram } from "../../src/pipeline/pipeline.ts";

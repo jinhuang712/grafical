@@ -1,7 +1,7 @@
 // The totals of the drawing (specs/checks.md, "Counts"): one line of numbers with no threshold, and the edges the
 // bent and passing counts take. Pure.
 
-import type { Scene } from "../layout/scene.ts";
+import type { Scene } from "../layout/scene/scene.ts";
 import type { Diagram } from "../objects/index.ts";
 import { nodesIn } from "../objects/places.ts";
 import type { Composition } from "./composition.ts";

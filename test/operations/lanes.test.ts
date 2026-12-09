@@ -3,7 +3,7 @@ import { check } from "../../src/check/index.ts";
 import { showDiagram } from "../../src/cli/show.ts";
 import type { Rect } from "../../src/core/geometry.ts";
 import { layout } from "../../src/layout/index.ts";
-import type { Scene } from "../../src/layout/scene.ts";
+import type { Scene } from "../../src/layout/scene/scene.ts";
 import { writeDiagram } from "../../src/objects/io.ts";
 import { nodesIn } from "../../src/objects/places.ts";
 import type { Op } from "../../src/operations/ops.ts";

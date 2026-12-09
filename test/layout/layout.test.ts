@@ -2,7 +2,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { check as checker } from "../../src/check/index.ts";
 import type { Point, Rect } from "../../src/core/geometry.ts";
 import { edgeTrouble, land, layout, routeStats } from "../../src/layout/index.ts";
-import type { Scene, SceneEdge } from "../../src/layout/scene.ts";
+import type { Scene, SceneEdge } from "../../src/layout/scene/scene.ts";
 import type { Diagram } from "../../src/objects/diagram.ts";
 import { withLabel } from "../../src/objects/labels.ts";
 import { nodesIn } from "../../src/objects/places.ts";

@@ -3,7 +3,7 @@ import { composition } from "../../src/check/composition.ts";
 import { delta, drawing, drawingText } from "../../src/check/drawing.ts";
 import { answerText } from "../../src/cli/answer.ts";
 import { layout } from "../../src/layout/index.ts";
-import type { Scene } from "../../src/layout/scene.ts";
+import type { Scene } from "../../src/layout/scene/scene.ts";
 import type { Diagram } from "../../src/objects/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { defaultNodePaint } from "../../src/theme/paint.ts";

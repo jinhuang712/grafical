@@ -4,7 +4,7 @@
 import { drawing, warningsOf } from "../check/drawing.ts";
 import type { Counts, Drawing } from "../check/drawn.ts";
 import { layout, layoutLanded } from "../layout/index.ts";
-import type { Scene } from "../layout/scene.ts";
+import type { Scene } from "../layout/scene/scene.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import { renderPng, renderSvg } from "../render/index.ts";
 import { createMeasurer } from "../text/index.ts";

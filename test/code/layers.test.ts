@@ -27,7 +27,10 @@ const SRC: readonly (readonly string[])[] = [
   ["core"],
 ];
 
-/** The folders of src/layout from the top down, under its entry. */
+/**
+ * The folders of src/layout from the top down, under its entry. The last, scene, is what the layout gives back: the
+ * picture with its positions, and what each thing drawn in it is, which every other folder reads.
+ */
 const LAYOUT: readonly (readonly string[])[] = [
   ["stages"],
   ["labels"],
@@ -35,13 +38,11 @@ const LAYOUT: readonly (readonly string[])[] = [
   ["place"],
   ["grid"],
   ["base"],
+  ["scene"],
 ];
 
 /** The entry of the package and the entry of the layout read every layer under them, and nothing reads the first. */
 const ENTRIES: readonly string[] = ["src/index.ts", "src/layout/index.ts", "src/layout/stats.ts"];
-
-/** What the layout gives back, the picture with its positions, and what each thing drawn in it is: every folder of the layout reads them, and they read none of them. */
-const PRODUCTS = ["src/layout/scene.ts", "src/layout/things.ts"];
 
 const IMPORT = /(?:from|import)\s+"(\.{1,2}\/[^"\n]+)"/g;
 
@@ -72,8 +73,6 @@ function breaks(importer: string, imported: string): boolean {
   if (ENTRIES.includes(importer)) return false;
   const [from, to] = [srcFolder(importer), srcFolder(imported)];
   if (from !== to) return against(SRC, from, to);
-  if (from === "layout" && PRODUCTS.includes(imported)) return false;
-  if (PRODUCTS.includes(importer)) return !PRODUCTS.includes(imported);
   if (from !== "layout" || ENTRIES.includes(imported)) return ENTRIES.includes(imported);
   return against(LAYOUT, layoutFolder(importer), layoutFolder(imported));
 }
@@ -99,7 +98,7 @@ describe("the layers of src", () => {
   it("names every folder of src and of the layout in an order", () => {
     const files = execFileSync("git", ["ls-files", "src"], { cwd: ROOT, encoding: "utf8" })
       .split("\n")
-      .filter((f) => f.endsWith(".ts") && !ENTRIES.includes(f) && !PRODUCTS.includes(f));
+      .filter((f) => f.endsWith(".ts") && !ENTRIES.includes(f));
     const unnamed = files.filter(
       (f) =>
         levelOf(SRC, srcFolder(f)) < 0 ||

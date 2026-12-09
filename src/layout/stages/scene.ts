@@ -20,8 +20,8 @@ import type {
   SceneHeading,
   SceneLane,
   SceneLayer,
-} from "../scene.ts";
-import { thingsOf } from "../things.ts";
+} from "../scene/scene.ts";
+import { thingsOf } from "../scene/things.ts";
 import { clearOf, drawnOf } from "./drawn.ts";
 import type { frame } from "./frame.ts";
 

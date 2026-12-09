@@ -1,4 +1,4 @@
-import type { Scene } from "../layout/scene.ts";
+import type { Scene } from "../layout/scene/scene.ts";
 import type { Paint } from "../theme/paint.ts";
 import { texts } from "./draw.ts";
 

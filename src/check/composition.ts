@@ -3,8 +3,8 @@
 
 import type { Point, Rect } from "../core/geometry.ts";
 import { EPS, type Segment, segmentCrossesRect, segmentsOf } from "../core/geometry.ts";
-import type { Scene, SceneEdge } from "../layout/scene.ts";
-import { boxesOf, type Thing, thingsOf, together } from "../layout/things.ts";
+import type { Scene, SceneEdge } from "../layout/scene/scene.ts";
+import { boxesOf, type Thing, thingsOf, together } from "../layout/scene/things.ts";
 
 /** Two runs of different edges closer than this, for longer than TIGHT_OVER, are tight: a track is 12 px. */
 export const TRACK = 12;

@@ -5,7 +5,7 @@
 
 import type { Rect } from "../core/geometry.ts";
 import { markRadius, markTextSize } from "../layout/base/sizes.ts";
-import type { SceneMark } from "../layout/scene.ts";
+import type { SceneMark } from "../layout/scene/scene.ts";
 import {
   DEFAULT_MARK_SHAPE,
   DEFAULT_MARK_SIZE,

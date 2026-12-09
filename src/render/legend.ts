@@ -1,5 +1,5 @@
 import { FRAME } from "../layout/base/sizes.ts";
-import type { Scene, SceneLegendItem } from "../layout/scene.ts";
+import type { Scene, SceneLegendItem } from "../layout/scene/scene.ts";
 import { dashAttr, num, rectAttrs } from "../shapes/draw.ts";
 import { SHAPES } from "../shapes/index.ts";
 import { type Paint, strokeLook } from "../theme/paint.ts";

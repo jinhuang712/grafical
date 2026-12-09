@@ -5,8 +5,8 @@
 import type { Rect } from "../core/geometry.ts";
 import { inset, rectsOverlap, segmentCrossesRect, segmentsOf } from "../core/geometry.ts";
 import { GROUP, NOTE, WALL } from "../layout/base/sizes.ts";
-import type { Scene, SceneEdge } from "../layout/scene.ts";
-import { ringBox, thingsOf } from "../layout/things.ts";
+import type { Scene, SceneEdge } from "../layout/scene/scene.ts";
+import { ringBox, thingsOf } from "../layout/scene/things.ts";
 import type { Found } from "./found.ts";
 import { acrossBorder, TEXT_TOLERANCE } from "./labels.ts";
 

@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import type { OpError } from "../../src/core/errors.ts";
 import type { Rect } from "../../src/core/geometry.ts";
 import { layout } from "../../src/layout/index.ts";
-import type { Scene } from "../../src/layout/scene.ts";
+import type { Scene } from "../../src/layout/scene/scene.ts";
 import type { Diagram } from "../../src/objects/index.ts";
 import { writeDiagram, writeGrafical } from "../../src/objects/io.ts";
 import { diffDiagrams } from "../../src/operations/diff/index.ts";

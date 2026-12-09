@@ -20,8 +20,8 @@ import type {
   SceneGroup,
   SceneNode,
   SceneNote,
-} from "../scene.ts";
-import type { Thing } from "../things.ts";
+} from "../scene/scene.ts";
+import type { Thing } from "../scene/things.ts";
 import {
   besideBox,
   besideLine,

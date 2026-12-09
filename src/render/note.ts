@@ -1,4 +1,4 @@
-import type { Scene, SceneBadge } from "../layout/scene.ts";
+import type { Scene, SceneBadge } from "../layout/scene/scene.ts";
 import { num, rectAttrs } from "../shapes/draw.ts";
 import type { Paint } from "../theme/paint.ts";
 import { texts } from "./draw.ts";

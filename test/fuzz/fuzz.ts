@@ -5,7 +5,7 @@
 // the layout's own geometry checks count them.
 
 import type { Defect, DefectCode } from "../../src/core/errors.ts";
-import type { Scene } from "../../src/layout/scene.ts";
+import type { Scene } from "../../src/layout/scene/scene.ts";
 import { groupIntruders, textCrossings } from "../geometry/checks.ts";
 
 export const ENGINE_OWNED: readonly DefectCode[] = [

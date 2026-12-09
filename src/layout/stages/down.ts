@@ -6,7 +6,7 @@ import { columnOf } from "../grid/cells.ts";
 import { seatText, type TextBox } from "../labels/text.ts";
 import { outsideOf, type PGroup } from "../place/across.ts";
 import { gutterHeight } from "../route/gutter-height.ts";
-import type { SceneText } from "../scene.ts";
+import type { SceneText } from "../scene/scene.ts";
 import type { head } from "./head.ts";
 
 type Framed = ReturnType<typeof head>;

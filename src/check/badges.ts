@@ -3,8 +3,8 @@
 
 import { toBorder, toRect, toSegment } from "../core/geometry.ts";
 import { arrowheads } from "../layout/labels/ride.ts";
-import type { Scene, SceneEdge } from "../layout/scene.ts";
-import { type Thing, thingsOf, together } from "../layout/things.ts";
+import type { Scene, SceneEdge } from "../layout/scene/scene.ts";
+import { type Thing, thingsOf, together } from "../layout/scene/things.ts";
 import { hasHead, strokeLook } from "../theme/paint.ts";
 import { PAINT } from "../theme/themes.ts";
 import type { Found } from "./found.ts";

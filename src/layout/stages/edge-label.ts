@@ -9,8 +9,8 @@ import { besideRoute } from "../labels/beside.ts";
 import { centred, ontoEdge } from "../labels/edge-label.ts";
 import { numberBadge } from "../labels/note.ts";
 import type { AssembledLabel } from "../route/index.ts";
-import type { SceneEdge } from "../scene.ts";
-import type { Thing } from "../things.ts";
+import type { SceneEdge } from "../scene/scene.ts";
+import type { Thing } from "../scene/things.ts";
 import { clearOf } from "./drawn.ts";
 import type { nodes } from "./nodes.ts";
 

@@ -18,7 +18,7 @@ import { stylesOf, type TypeRamp } from "../../theme/themes.ts";
 import { lineBox, placeLine } from "../base/lines.ts";
 import { FRAME, MARK_STEP } from "../base/sizes.ts";
 import { markWidth } from "../place/size.ts";
-import type { LegendSample, PlacedText, SceneLegendItem } from "../scene.ts";
+import type { LegendSample, PlacedText, SceneLegendItem } from "../scene/scene.ts";
 import {
   edgeStyleSample,
   edgeTypeSample,

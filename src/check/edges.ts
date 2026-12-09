@@ -13,8 +13,8 @@ import {
 } from "../core/geometry.ts";
 import { LANE, ROUTE } from "../layout/base/sizes.ts";
 import { bendsOf } from "../layout/index.ts";
-import type { Scene, SceneEdge } from "../layout/scene.ts";
-import { type Thing, thingsOf } from "../layout/things.ts";
+import type { Scene, SceneEdge } from "../layout/scene/scene.ts";
+import { type Thing, thingsOf } from "../layout/scene/things.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import { wallAllows } from "../objects/members.ts";
 import { lineOf, type Paint } from "../theme/paint.ts";

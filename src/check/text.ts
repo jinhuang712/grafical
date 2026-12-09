@@ -3,7 +3,7 @@
 
 import { rectInside } from "../core/geometry.ts";
 import { NOTE } from "../layout/base/sizes.ts";
-import type { PlacedText, Scene } from "../layout/scene.ts";
+import type { PlacedText, Scene } from "../layout/scene/scene.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import { labelsOf } from "../objects/labels.ts";
 import { entryId, legendOf } from "../objects/legend/legend.ts";

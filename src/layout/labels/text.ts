@@ -12,7 +12,7 @@ import { lookOf } from "../../theme/look.ts";
 import type { TypeRamp } from "../../theme/themes.ts";
 import { lineHeight, placeLines } from "../base/lines.ts";
 import { TEXT } from "../base/sizes.ts";
-import type { PlacedText, SceneText } from "../scene.ts";
+import type { PlacedText, SceneText } from "../scene/scene.ts";
 
 /** The words of a text, wrapped, and the box they take. */
 export interface TextBox {

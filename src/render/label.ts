@@ -1,5 +1,5 @@
 import type { Rect } from "../core/geometry.ts";
-import type { SceneEdge } from "../layout/scene.ts";
+import type { SceneEdge } from "../layout/scene/scene.ts";
 import { num, rectAttrs } from "../shapes/draw.ts";
 import type { Paint } from "../theme/paint.ts";
 import type { Behind } from "./behind.ts";

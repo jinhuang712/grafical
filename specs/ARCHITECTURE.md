@@ -131,7 +131,7 @@ Folder: `src/layout/labels/`.
 
 Run `land` (`src/layout/stages/land.ts`) once before the pixel stages to order layers, insert cell texts and container stand-ins, and build the column grid, then run the turns that placement, routing and text placement take, handing each the picture so far. What they give back is the laid-out picture, which the checker reads and the renderer draws: every node, edge, region and text with its position and its paint. What the three share is beside them: the grid lengths snap to, the layout's fixed sizes, the room between things and the lines of a text. What each drawn thing is, solid, text, frame, line or space, is said once beside the form of the laid-out picture, and the stages, the checker and the renderer ask it when they keep one thing clear of another. So is its tier, fixed, routed or seated, which says what it keeps off.
 
-Folder: `src/layout/stages/`, and `src/layout/base/` for what the three share. The form of the laid-out picture lies at the root of `src/layout/`.
+Folder: `src/layout/stages/`, and `src/layout/base/` for what the three share. The form of the laid-out picture and what each thing drawn in it is lie in `src/layout/scene/`, which every folder of the layout reads, and the root holds only the entries.
 
 <a id="spec-architecture-the-text-measurer"></a>
 ## The text measurer

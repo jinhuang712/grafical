@@ -1,5 +1,5 @@
 import { TEXT } from "../layout/base/sizes.ts";
-import type { Scene, SceneText } from "../layout/scene.ts";
+import type { Scene, SceneText } from "../layout/scene/scene.ts";
 import { num, rectAttrs } from "../shapes/draw.ts";
 import type { Paint } from "../theme/paint.ts";
 import { texts } from "./draw.ts";

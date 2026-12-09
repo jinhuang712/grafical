@@ -4,7 +4,7 @@ export { check } from "./check/index.ts";
 export type { Defect, DefectCode, OpError } from "./core/errors.ts";
 export type { Point, Rect } from "./core/geometry.ts";
 export { layout } from "./layout/index.ts";
-export type * from "./layout/scene.ts";
+export type * from "./layout/scene/scene.ts";
 export * from "./objects/index.ts";
 export { renderPng, renderSvg } from "./render/index.ts";
 export { createMeasurer, createStubMeasurer } from "./text/index.ts";
