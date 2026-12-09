@@ -8,16 +8,13 @@ import type { Grid } from "../layout/grid/index.ts";
 import { type Landed, land } from "../layout/index.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import { writeDiagram } from "../objects/io.ts";
-import { applyOp, checkFacts } from "../operations/apply/index.ts";
+import { applyOp, checkFacts, INTEGRITY_STAGE } from "../operations/apply/index.ts";
 import type { Op } from "../operations/ops.ts";
 import {
   readDiagram as readModel,
   validateDiagram as validateModel,
 } from "../operations/schema.ts";
-import { THEMES, type Themes, themeOf } from "../theme/themes.ts";
-
-/** Stage number of the first column grid check, after the whole-diagram integrity check at 1. */
-const GRID_STAGE_BASE = 2;
+import { THEMES, type Themes, themeOf, unknownWeights } from "../theme/themes.ts";
 
 /** What applying operations returns: the diagram, changed ids and where its nodes landed, or refusal errors. */
 export type Applied =
@@ -51,15 +48,20 @@ function groupErrors(grid: Grid, index: number): OpError[] {
 }
 
 /**
- * The column grid's checks of the whole diagram, after integrity: alignments, then groups. Each stops the rest, and
- * its errors carry their `stage` so a diagram one check refuses is known to pass those before it.
+ * The checks of the whole diagram after its integrity, in order: the column grid's alignments and groups, then the
+ * weight levels its stylesheet knows (DECISIONS.md, "Edge weights"). Each stops the rest, and its errors carry their
+ * `stage` so a diagram one check refuses is known to pass those before it.
  */
-function checkGrid(grid: Grid, index: number): OpError[] {
-  const checks = [() => alignmentErrors(grid, index), () => groupErrors(grid, index)];
+function checkWhole(d: Diagram, grid: Grid, index: number): OpError[] {
+  const checks = [
+    () => alignmentErrors(grid, index),
+    () => groupErrors(grid, index),
+    () => unknownWeights(d, index),
+  ];
   for (const [k, check] of checks.entries()) {
     const errors = check();
     if (errors.length > 0) {
-      return errors.map((e) => ({ ...e, whole: true, stage: GRID_STAGE_BASE + k }));
+      return errors.map((e) => ({ ...e, whole: true, stage: INTEGRITY_STAGE + 1 + k }));
     }
   }
   return [];
@@ -72,8 +74,8 @@ export function applyOps(diagram: Diagram | null, ops: readonly Op[]): Applied {
     const r = checkFacts(structuredClone(diagram), LOADED, 0);
     if ("errors" in r) return r;
     const landed = land(r.diagram);
-    const grid = checkGrid(landed.grid, 0);
-    return grid.length > 0 ? { errors: grid } : { ...r, landed };
+    const whole = checkWhole(r.diagram, landed.grid, 0);
+    return whole.length > 0 ? { errors: whole } : { ...r, landed };
   }
   let d = diagram;
   let landed: Landed | undefined;
@@ -82,8 +84,8 @@ export function applyOps(diagram: Diagram | null, ops: readonly Op[]): Applied {
     const r = applyOp(d, given, LOADED, i);
     if ("errors" in r) return r;
     const next = land(r.diagram);
-    const grid = checkGrid(next.grid, i);
-    if (grid.length > 0) return { errors: grid };
+    const whole = checkWhole(r.diagram, next.grid, i);
+    if (whole.length > 0) return { errors: whole };
     landed = next;
     if (d !== null && writeDiagram(r.diagram) === writeDiagram(d)) continue;
     changed = [...new Set([...changed, ...r.changed])];

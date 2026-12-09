@@ -115,8 +115,8 @@ export function run(s: State, op: Op, i: number): OpError[] {
   return (RUNS[op.op] as Run<Op["op"]>)(s, op as never, i);
 }
 
-/** Stage number of the whole-diagram integrity check, ahead of the column grid's checks. */
-const INTEGRITY_STAGE = 1;
+/** Stage number of the whole-diagram integrity check, the first of the checks of a whole diagram. */
+export const INTEGRITY_STAGE = 1;
 
 /**
  * Checks the integrity of the whole diagram and clears empty container lists so the file omits them.

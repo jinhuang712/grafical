@@ -21,7 +21,7 @@ import {
 } from "../theme/themes.ts";
 import { applyOps, LOADED, readDiagram } from "./apply.ts";
 import type { Disk } from "./disk.ts";
-import { inFile, WEIGHTS } from "./in-file.ts";
+import { inFile } from "./in-file.ts";
 import { bindMarkOps, loadMarks, settingSlots } from "./marks.ts";
 import { IN_FILE, type Origin } from "./source.ts";
 
@@ -213,17 +213,12 @@ export function attempt(
   m: Measurer,
 ): Report | { next: Diagram; scene: Scene } {
   const result = applyOps(base, [op]);
-  const weights = "errors" in result ? [] : unknownWeights(result.diagram);
-  if ("errors" in result || weights.length > 0) {
-    const errors =
-      "errors" in result
-        ? result.errors
-        : weights.map((e) => ({ ...e, whole: true as const, stage: WEIGHTS }));
+  if ("errors" in result) {
     const was = inFile(base, m);
     // An error of the whole diagram is the file's when the file already had it, else the command's. One that cannot be
     // told is no operation's: it has no index.
     return failure(
-      errors.map((e) => {
+      result.errors.map((e) => {
         if (e.whole === undefined) return { ...e, source: origin.command };
         const s = was.error(e);
         if (s === "present") return { ...e, source: IN_FILE };

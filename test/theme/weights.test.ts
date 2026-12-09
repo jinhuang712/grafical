@@ -55,7 +55,7 @@ describe('edge weights (DECISIONS.md, "Edge weights")', () => {
   it("refuses an unknown level, a width out of range and an unknown edge", () => {
     expect(fail(fx, [{ op: "edge.set", ids: [EDGE], weight: "huge" }])[0]).toMatchObject({
       code: "unknown-weight",
-      field: "weight",
+      field: `edge ${EDGE}.weight`,
       found: "huge",
       facts: { allowed: ["thin", "thick", "heavy"] },
     });

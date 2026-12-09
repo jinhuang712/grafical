@@ -3835,6 +3835,7 @@ rank: l
 - `show <id>` gives these on an object as blocks of their own: its label · its marks · its note.
 - A refusal of a file names the object and its attribute as the file does, such as `node db.type` or `mark db-top-left.slot`.
 - An unknown `like` or `with` in a file names the nearest IDs, as every other unknown reference does.
+- A weight level the stylesheet does not know is refused with the edge named as the file does, such as `edge api-db.weight`.
 - A file with a word in a `<label>` that the label of its object does not take is refused where that word had been dropped, such as `at` on an edge's label.
 - A file whose order of the layers leaves a layer out or names one twice is refused, where that layer had been dropped with its nodes.
 - A file with a `<label>` on a node or on anything else that takes none is refused, where that label had been dropped.
@@ -3986,6 +3987,9 @@ link: relates show
 - **Why**: Whether a stylesheet knows a weight level is judged twice: by the model when an operation sets one, and by `unknownWeights` of `src/theme/themes.ts` when a file is loaded and after every operation.
   - The second is the fifth check of a whole diagram, and its number is the constant `WEIGHTS` in `src/pipeline/in-file.ts`, apart from the model's list of the first four.
 - **Found**: reading the path of a write, 2026-11-20
+- **Done** on 2026-12-09: the weights are the fourth check of a whole diagram, in one list with the alignments and the groups, and no operation judges a level on its own.
+  - The checks had been numbered in three files, and the weights as 5 after a 4 no check had.
+  - A refusal of an unknown level names the edge as the file does, `edge api-db.weight`, where it named the flag `weight`.
 
 **Every attribute an object holds on its line of `show`**
 
@@ -16406,7 +16410,7 @@ apply the operation to a copy
   ▼
 put each layer in lane order, then in column order
   ▼
-check the whole diagram, in turn: integrity → alignments → groups
+check the whole diagram, in turn: integrity → alignments → groups → weights
   ▼
 lay out and check the picture ── a defect the agent owns refuses the write
   ▼
@@ -16427,7 +16431,7 @@ parent: spec-operations
 rank: j
 
 ---
-An operation can only check what it touches. Some problems can only be seen in the whole diagram, such as a node that a move puts inside a group it is not in. Three checks look for them in turn, and the first that finds one stops the rest:
+An operation can only check what it touches. Some problems can only be seen in the whole diagram, such as a node that a move puts inside a group it is not in. Four checks look for them in turn, and the first that finds one stops the rest:
 
 1. Integrity: the rules a schema cannot state.
    - Every id is unique and every edge's ends exist.
@@ -16436,12 +16440,14 @@ An operation can only check what it touches. Some problems can only be seen in t
    - A wall allows an edge it names, an edge with an end it names and an edge with an end in a group it names.
 2. Alignments: every alignment can hold with the order of the layers.
 3. Groups: every group can be boxed without a node inside it that is not a member.
+4. Weights: every weight an edge or the legend names is a level the stylesheet knows.
+   - It is checked here alone and not by the operation that sets it, since a change of stylesheet can leave a level unknown too.
 
 The rules of the integrity check lie in `src/operations/checks/`, one file for each. A rule that links two sorts of object belongs to neither, so the file of a sort holds only its fields, its form in the file and the facts that other parts ask of it, such as the nodes an edge's end stands for.
 
-The last two checks (alignments and groups) read the column grid built once by `land` (`src/layout/stages/land.ts`), run by the pipeline after the operations' integrity check and handed straight to layout when they pass. Each gives back its problems with the nodes in the way, and no position. The rule of walls reads the diagram's facts directly.
+The alignments and the groups read the column grid built once by `land` (`src/layout/stages/land.ts`), run by the pipeline after the operations' integrity check and handed straight to layout when they pass. Each gives back its problems with the nodes in the way, and no position. The rule of walls reads the diagram's facts directly.
 
-On the write path a fourth check follows them: every weight an edge names is a level the stylesheet knows. Each error from these checks carries the number of the check that found it. A diagram refused by a later check has passed the earlier ones, and telling whether the file already had a problem relies on that.
+Each error from these checks carries the number of the check that found it, from one list in `src/pipeline/apply.ts`. A diagram refused by a later check has passed the earlier ones, and telling whether the file already had a problem relies on that.
 
 The new diagram then goes to the layout and the checker. A defect the agent owns refuses the write. Otherwise the file is written to a temporary file beside it and renamed over it, so that a reader never sees half a file. `--try` takes the same path without the last step.
 

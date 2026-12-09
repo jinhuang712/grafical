@@ -6,7 +6,6 @@ import type { Defect, Facts, OpError } from "../core/errors.ts";
 import { type Landed, layoutLanded } from "../layout/index.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import type { Measurer } from "../text/types.ts";
-import { unknownWeights } from "../theme/themes.ts";
 import { applyOps } from "./apply.ts";
 
 /**
@@ -59,9 +58,6 @@ export function defectKey(d: Defect): string {
   );
 }
 
-/** The check of a whole diagram that finds an edge weight its stylesheet lacks: after those of applyOps. */
-export const WEIGHTS = 5;
-
 /**
  * What the file says of a problem: there, not there, or unknown, when the file is refused for another problem: the
  * checks of a whole diagram stop at the first set that fails, and a refused diagram is not laid out.
@@ -81,9 +77,6 @@ function applied(base: Diagram | null): Applied {
   const r = applyOps(base, []);
   if ("errors" in r)
     return { errors: new Set(r.errors.map(errorKey)), stage: r.errors[0]?.stage ?? 0 };
-  const weights = unknownWeights(r.diagram);
-  if (weights.length > 0)
-    return { errors: new Set(weights.map((e) => errorKey({ ...e, whole: true }))), stage: WEIGHTS };
   return { diagram: r.diagram, landed: r.landed };
 }
 

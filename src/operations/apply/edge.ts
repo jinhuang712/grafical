@@ -8,16 +8,13 @@ import {
   type Edge,
   type EdgeKind,
   type EdgeVia,
-  hasLevel,
   type ViaSide,
 } from "../../objects/edges/edge.ts";
 import { stylesheetsAllowed } from "../../objects/file/fields.ts";
-import { closest } from "../../objects/file/suggest.ts";
 import { numberOf, RESET } from "../../objects/file/words.ts";
 import { setLabel, takeLabel } from "../../objects/labels.ts";
 import { among, passable } from "../../objects/members.ts";
 import { hasHead, isEdgeType, type Paint, stated } from "../../theme/paint.ts";
-import { weightLevels } from "../../theme/themes.ts";
 import type { OpOf } from "../ops.ts";
 import { bothOnLink, paintOf, unknownNode } from "./find.ts";
 import { likeCycle } from "./like.ts";
@@ -115,24 +112,12 @@ export function edgeType(s: State, e: Edge, raw: string, i: number): OpError[] {
   return setType(s, e, type, "edge", i);
 }
 
-/** An edge's weight: a level, a width in pixels, or thin again (DECISIONS.md, "Edge weights"). */
+/**
+ * An edge's weight: a level, a width in pixels, or thin again (DECISIONS.md, "Edge weights"). Whether the stylesheet
+ * knows a level is a check of the whole diagram, since a change of stylesheet can leave a level unknown too.
+ */
 export function edgeWeight(s: State, e: Edge, raw: string, i: number): OpError[] {
   const weight = raw === RESET ? undefined : numberOf(raw);
-  if (typeof weight === "string") {
-    const levels = weightLevels(s.themes.of(s.d.stylesheet));
-    if (!hasLevel(weight, levels)) {
-      const allowed = ["thin", "thick", ...levels];
-      return [
-        {
-          code: "unknown-weight",
-          index: i,
-          field: "weight",
-          found: weight,
-          facts: { edges: [e.id], near: closest(weight, allowed), allowed },
-        },
-      ];
-    }
-  }
   const given = { weight: weight === "thin" ? undefined : weight };
   return settled(s, e.id, EDGE_ATTRIBUTES.set(e, given, among(s.d), i));
 }

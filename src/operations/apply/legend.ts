@@ -1,7 +1,7 @@
 import type { OpError } from "../../core/errors.ts";
 import { typeNames } from "../../objects/classes/type.ts";
 import type { Diagram } from "../../objects/diagram.ts";
-import { hasLevel, WEIGHT_MAX, WEIGHT_MIN, weightValue } from "../../objects/edges/edge.ts";
+import { WEIGHT_MAX, WEIGHT_MIN, weightValue } from "../../objects/edges/edge.ts";
 import { closest } from "../../objects/file/suggest.ts";
 import { numberOf } from "../../objects/file/words.ts";
 import {
@@ -62,7 +62,7 @@ function typeName(types: string[], at: { id: string; i: number }): OpError[] | s
   ];
 }
 
-/** A weight's key as the legend writes it, when it is a weight and the stylesheet has its level. */
+/** A weight's key as the legend writes it, when it is a weight the legend takes. */
 function weightName(s: State, id: string, i: number): OpError[] | string {
   const weight = numberOf(id);
   if (!weightValue.safeParse(weight).success) {
@@ -74,17 +74,7 @@ function weightName(s: State, id: string, i: number): OpError[] | string {
   const levels = ["thick", ...sheet];
   const facts = legendWeightProblem(key, levels);
   if (facts !== undefined) return [{ code: "bad-value", index: i, field: "id", found: key, facts }];
-  if (typeof weight === "string" && !hasLevel(weight, sheet)) {
-    return [
-      {
-        code: "unknown-weight",
-        index: i,
-        field: "id",
-        found: key,
-        facts: { near: closest(key, levels), allowed: levels },
-      },
-    ];
-  }
+  // Whether the stylesheet has the level is a check of the whole diagram, as for an edge's weight.
   return key;
 }
 

@@ -19,7 +19,7 @@ apply the operation to a copy
   ▼
 put each layer in lane order, then in column order
   ▼
-check the whole diagram, in turn: integrity → alignments → groups
+check the whole diagram, in turn: integrity → alignments → groups → weights
   ▼
 lay out and check the picture ── a defect the agent owns refuses the write
   ▼
@@ -33,7 +33,7 @@ The operation works on a copy of the loaded diagram, so a refused write leaves n
 <a id="spec-operations-checks-of-the-whole"></a>
 ## Checks of the whole diagram
 
-An operation can only check what it touches. Some problems can only be seen in the whole diagram, such as a node that a move puts inside a group it is not in. Three checks look for them in turn, and the first that finds one stops the rest:
+An operation can only check what it touches. Some problems can only be seen in the whole diagram, such as a node that a move puts inside a group it is not in. Four checks look for them in turn, and the first that finds one stops the rest:
 
 1. Integrity: the rules a schema cannot state.
    - Every id is unique and every edge's ends exist.
@@ -42,12 +42,14 @@ An operation can only check what it touches. Some problems can only be seen in t
    - A wall allows an edge it names, an edge with an end it names and an edge with an end in a group it names.
 2. Alignments: every alignment can hold with the order of the layers.
 3. Groups: every group can be boxed without a node inside it that is not a member.
+4. Weights: every weight an edge or the legend names is a level the stylesheet knows.
+   - It is checked here alone and not by the operation that sets it, since a change of stylesheet can leave a level unknown too.
 
 The rules of the integrity check lie in `src/operations/checks/`, one file for each. A rule that links two sorts of object belongs to neither, so the file of a sort holds only its fields, its form in the file and the facts that other parts ask of it, such as the nodes an edge's end stands for.
 
-The last two checks (alignments and groups) read the column grid built once by `land` (`src/layout/stages/land.ts`), run by the pipeline after the operations' integrity check and handed straight to layout when they pass. Each gives back its problems with the nodes in the way, and no position. The rule of walls reads the diagram's facts directly.
+The alignments and the groups read the column grid built once by `land` (`src/layout/stages/land.ts`), run by the pipeline after the operations' integrity check and handed straight to layout when they pass. Each gives back its problems with the nodes in the way, and no position. The rule of walls reads the diagram's facts directly.
 
-On the write path a fourth check follows them: every weight an edge names is a level the stylesheet knows. Each error from these checks carries the number of the check that found it. A diagram refused by a later check has passed the earlier ones, and telling whether the file already had a problem relies on that.
+Each error from these checks carries the number of the check that found it, from one list in `src/pipeline/apply.ts`. A diagram refused by a later check has passed the earlier ones, and telling whether the file already had a problem relies on that.
 
 The new diagram then goes to the layout and the checker. A defect the agent owns refuses the write. Otherwise the file is written to a temporary file beside it and renamed over it, so that a reader never sees half a file. `--try` takes the same path without the last step.
 
