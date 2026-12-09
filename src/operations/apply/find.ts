@@ -68,6 +68,9 @@ export function unknownGroup(d: Diagram, id: string, i: number, field: string): 
   };
 }
 
+/** Whether the diagram has the group `id`. */
+export const isGroup = (d: Diagram, id: string) => (d.groups ?? []).some((x) => x.id === id);
+
 /** The refusal of an edge the diagram does not hold, with the ids nearest to it. */
 export function unknownEdge(d: Diagram, id: string, i: number, field: string): OpError {
   return {
