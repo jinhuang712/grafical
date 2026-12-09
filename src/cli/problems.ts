@@ -68,6 +68,7 @@ export const NEXT: Record<Code, Next | Readonly<Record<string, Next>>> = {
   "file-not-found": ["diagram set"],
   "file-unreadable": [],
   "fixed-size": ["node set", "type set"],
+  "solid-shape": ["type set"],
   "group-across-lanes": ["layer set", "node set"],
   "group-conflict": ["node set", "node move"],
   "group-cycle": ["group set"],

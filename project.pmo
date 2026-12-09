@@ -2015,6 +2015,8 @@ A node's shape came with its built-in type, so an agent that wanted one look had
 
 A shape no longer says one thing across diagrams, so a type with its own shape needs the legend to say what it means ("The legend says only what the agent named"). Only a dashed type takes a dash, so a stylesheet may change its pattern and cannot dash a solid type.
 
+On 2026-12-09 the owner held that a shape draws the dash of its type or refuses it, and never drops it: a cylinder draws a dash, and a type that gives a dot or a ring one is refused, since they are too small to show it.
+
 == a-typo-that-makes-an-object
 kind: task
 
@@ -3831,6 +3833,7 @@ rank: l
 - An edge the agent let pass a bar brings no warning for it, since `--pass on` already says it passes.
 - `show` prints the diagram as facts, and `show --json` holds them as the file does: a node names its layer · each layer's order is a list of its own · every key is the file's word such as `border-width`.
 - `show <id>` names each fact of an object as the file does.
+- A type of node drawn as a cylinder draws its dash, and one whose dot or ring would have dropped its dash is refused as `solid-shape`.
 - `view` draws again on a change in its folder whose file the system does not name, where it had kept the old picture.
 - `show` names every edge's type, `[call]` too, and a lane's and a wall's line say how their label lines up.
 - `show <id>` gives these on an object as blocks of their own: its label · its marks · its note.
@@ -4107,6 +4110,7 @@ link: relates show
   - The guesses stay unchecked, and where the words about each type live goes to the talk on the words of [[commands-an-agent-learns-from]].
 - A cylinder, a dot and a ring draw no dash, so a dash on a type of one of those shapes draws nothing and is not refused.
   - The owner's word on 2026-12-09: a cylinder draws its dash, and a type that gives a dot or a ring a dash is refused.
+  - Done on 2026-12-09: a shape says whether it shows a dash, the cylinder draws one on its body and its lid, and `solid-shape` refuses a type of node whose chain gives a dot or a ring one.
 - The refusal `both-on-link` keeps its name and its sentence about a link, while it holds for any type with no arrowhead.
 - The owner has not looked at `plan/evidence/own-type-shape.png` yet.
   - The owner looked on 2026-12-09 and agreed: a type of the diagram's own that names a shape keeps the paint and the dash of its base.
@@ -17519,7 +17523,7 @@ rank: j
 ---
 The sizes of nodes by size step lie with the shapes. The steps a gutter grows by, the 12 px between tracks and the distances the router keeps are constants of the layout, in `src/layout/base/sizes.ts`. No stylesheet changes any of them. Spacing comes from the stylesheet, the styles an object marks and the object itself. The node sizes and the spacing are multiples of 4 px, and the widths of plain nodes, decision diamonds, circles and dots multiples of 8, so that their centres and sides stay on the 4 px grid.
 
-A node's type decides the shape drawn inside its node, and the shape says the rest: how much room its text has, where the text sits, where an edge that ends at its side meets the outline and where a corner mark sits on it. A shape is one file and names no type. A type is read as one chain: its shape, the radius of its corners, its dash and whether it draws an arrowhead come from the nearest type of the chain that states them, from the diagram's own types to the built-in type of the theme. A type of the diagram's own may name another shape than the built-in type it starts from, and its node is drawn in that shape with the paint and the dash of its chain. A box's corners take the radius of its chain, or the theme's node radius where none states one, so `state` is a box with a larger radius. A type's look is read apart, since it ranks below `like` and the styles. The outline follows the node's box, so a multiple of its width or height stretches it, while a box's corners, a cylinder's lid, a pipe's ends, a document's wave and the lean of a parallelogram's and a hexagon's sides keep the theme's fixed sizes. A dot or a small diamond has one size, and its label is not drawn.
+A node's type decides the shape drawn inside its node, and the shape says the rest: how much room its text has, where the text sits, where an edge that ends at its side meets the outline and where a corner mark sits on it. A shape is one file and names no type. A type is read as one chain: its shape, the radius of its corners, its dash and whether it draws an arrowhead come from the nearest type of the chain that states them, from the diagram's own types to the built-in type of the theme. A type of the diagram's own may name another shape than the built-in type it starts from, and its node is drawn in that shape with the paint and the dash of its chain. A box's corners take the radius of its chain, or the theme's node radius where none states one, so `state` is a box with a larger radius. A type's look is read apart, since it ranks below `like` and the styles. The outline follows the node's box, so a multiple of its width or height stretches it, while a box's corners, a cylinder's lid, a pipe's ends, a document's wave and the lean of a parallelogram's and a hexagon's sides keep the theme's fixed sizes. A dot or a small diamond has one size, and its label is not drawn. Every shape draws the dash of its chain but a dot and a ring, which are too small to show one, so a type of node whose chain gives one of them a dash is refused as `solid-shape`.
 
 == spec-theme-stylesheets
 kind: section

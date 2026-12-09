@@ -44,6 +44,7 @@ function footAt(r: Rect, x: number): number {
 export const document: ShapeDef = {
   name: "document",
   dot: false,
+  dashes: true,
   leftSlot: true,
   narrowsWithText: false,
   ownHeight: false,

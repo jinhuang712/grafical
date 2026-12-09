@@ -56,6 +56,8 @@ export const DESCRIPTIONS: Record<Code, string> = {
   "file-not-found": "No file is there.",
   "file-unreadable": "The file cannot be read.",
   "fixed-size": "A dot or a choice has one size, so it takes no multiple of its width or height.",
+  "solid-shape":
+    "A dot or a ring is too small to show a dash, so a type that draws one takes none.",
   "group-across-lanes": "A group's borders lie in more than one lane, and a group lies in one.",
   "group-conflict":
     "A group's border covers every layer from its top member to its bottom one, and a node or group there would sit on both sides of it.",

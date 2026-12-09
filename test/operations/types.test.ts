@@ -92,6 +92,22 @@ describe("a type of one's own", () => {
     });
   });
 
+  it("draws a cylinder's dash, and refuses a dash on a dot or a ring", () => {
+    const d = go(BASE, { op: "type.set", ids: ["db"], base: "external", shape: "cylinder" });
+    const dash = PAINT.node.kinds.external?.dash;
+    const paths = renderSvg(layout(d, m)).match(/<path [^>]*stroke-dasharray="[^"]*"/g) ?? [];
+    expect(paths.filter((x) => x.includes(`stroke-dasharray="${dash}"`))).toHaveLength(2);
+    // A dot and a ring would have dropped the dash their base gives them.
+    for (const shape of ["dot", "ring"]) {
+      expect(
+        refused(BASE, { op: "type.set", ids: ["db"], base: "external", shape })[0],
+      ).toMatchObject({ code: "solid-shape", field: "type db.dash", facts: { type: "db", shape } });
+    }
+    expect(
+      refused(BASE, { op: "type.set", ids: ["start"], base: "initial", dash: "4 3" })[0],
+    ).toMatchObject({ code: "solid-shape", field: "type start.dash", found: "4 3" });
+  });
+
   it("leaves a file that reads back as it was written", () => {
     const d = go(BASE, { op: "type.set", ids: ["db"], base: "queue" });
     const again = readDiagram(writeGrafical(d));

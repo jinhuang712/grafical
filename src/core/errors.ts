@@ -13,6 +13,8 @@ export interface Facts {
    * array or object.
    */
   type?: string;
+  /** The shape a type draws. */
+  shape?: string;
   /** The closest existing ids, nearest first; none when nothing of the sort exists. */
   near?: readonly string[];
   /** What the found value most likely means, in the allowed words, most likely first. */
@@ -101,6 +103,7 @@ export const FACT_ORDER: readonly (keyof Facts)[] = [
   "free",
   "is",
   "type",
+  "shape",
   "node",
   "layer",
   "group",
@@ -204,12 +207,14 @@ export const ERROR_CODES = [
   "newer-format",
   "no-diagram",
   "no-shared-layer",
+  "no-trunk",
   "not-allowed",
   "not-in-git",
   "not-in-layer",
   "placed-elsewhere",
   "same-layer",
   "self-alignment",
+  "solid-shape",
   "style-not-found",
   "text-in-bar",
   "title-blocked",
@@ -220,13 +225,12 @@ export const ERROR_CODES = [
   "unknown-lane",
   "unknown-layer",
   "unknown-legend",
-  "unknown-style",
-  "unknown-type",
   "unknown-node",
-  "no-trunk",
   "unknown-note",
   "unknown-op",
+  "unknown-style",
   "unknown-text",
+  "unknown-type",
   "unknown-wall",
   "unknown-weight",
   "wall-crossed",

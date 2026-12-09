@@ -10,6 +10,7 @@ export const DOT = 24;
 export const dot: ShapeDef = {
   name: "dot",
   dot: true,
+  dashes: false,
   leftSlot: false,
   narrowsWithText: false,
   ownHeight: true,

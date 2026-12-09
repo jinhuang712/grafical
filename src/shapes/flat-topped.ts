@@ -30,6 +30,7 @@ export function flatTopped({ sidesAt, endsAt, ...own }: Own): ShapeDef {
   return {
     ...own,
     dot: false,
+    dashes: true,
     leftSlot: true,
     narrowsWithText: false,
     ownHeight: false,

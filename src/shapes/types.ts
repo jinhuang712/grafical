@@ -34,6 +34,8 @@ export interface ShapeDef {
   name: Shape;
   /** A dot has one size, a small box of no step, and draws no label. */
   dot: boolean;
+  /** Does its outline show a dash? A dot and a ring are too small for one, so a type that draws them takes none. */
+  dashes: boolean;
   /** Has it a slot for a mark left of its text (DECISIONS.md, "Marks of any kind")? */
   leftSlot: boolean;
   /** Does the room for text narrow as the text block grows, as a diamond's and a circle's do? */

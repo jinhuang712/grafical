@@ -22,6 +22,7 @@ import { builtInTypes, typeKinds } from "../theme/paint.ts";
 import type { Themes } from "../theme/themes.ts";
 import { checkAligns } from "./checks/aligns.ts";
 import { checkColumns } from "./checks/columns.ts";
+import { solidShapeProblems } from "./checks/dashes.ts";
 import { checkEnds } from "./checks/ends.ts";
 import { checkGroups } from "./checks/groups.ts";
 import { checkLanes } from "./checks/lanes.ts";
@@ -54,6 +55,7 @@ export function checkIntegrity(d: Diagram, themes: Themes, index = 0): OpError[]
     ...likeProblems(d, index),
     ...steerProblems(d, index),
     ...fixedSizeProblems(d, index, paint),
+    ...solidShapeProblems(d, index, paint),
     ...checkStylesheet(d, themes.builtIn, index),
     ...checkLegend(d, index, builtInTypes(paint)),
     ...checkAligns(d, index, layerOf, everyNodeId(d)),

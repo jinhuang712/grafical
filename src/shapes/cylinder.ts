@@ -3,7 +3,7 @@
 
 import type { Point, Rect } from "../core/geometry.ts";
 import { corner, ellipseInset, lineRoom, textInside } from "./common.ts";
-import { num } from "./draw.ts";
+import { dashAttr, num, type OutlinePaint } from "./draw.ts";
 import { BOX, SHAPE } from "./sizes.ts";
 import type { ShapeDef } from "./types.ts";
 
@@ -13,13 +13,8 @@ import type { ShapeDef } from "./types.ts";
  * touches the node top and the bottom's front edge the node bottom, so edges meet
  * the shape where they meet the node at its middle.
  */
-function outline(
-  r: Rect,
-  fill: string,
-  stroke: string,
-  sw: number,
-  ry: number = SHAPE.cylinderLid,
-): string[] {
+function outline(r: Rect, paint: OutlinePaint, ry: number = SHAPE.cylinderLid): string[] {
+  const { fill, stroke, sw, dash } = paint;
   const hw = r.w / 2;
   const x0 = r.x;
   const x1 = r.x + r.w;
@@ -32,8 +27,8 @@ function outline(
     `${arc(x0, bottom, 1)}Z`;
   const lid = `M${num(x0)} ${num(top)}${arc(x1, top, 0)}`;
   return [
-    `<path d="${body}" fill="${fill}" stroke="${stroke}" stroke-width="${num(sw)}"/>`,
-    `<path d="${lid}" fill="none" stroke="${stroke}" stroke-width="${num(sw)}"/>`,
+    `<path d="${body}" fill="${fill}" stroke="${stroke}" stroke-width="${num(sw)}"${dashAttr(dash)}/>`,
+    `<path d="${lid}" fill="none" stroke="${stroke}" stroke-width="${num(sw)}"${dashAttr(dash)}/>`,
   ];
 }
 
@@ -52,6 +47,7 @@ const ON_SIDE = 0.01;
 export const cylinder: ShapeDef = {
   name: "cylinder",
   dot: false,
+  dashes: true,
   leftSlot: true,
   narrowsWithText: false,
   ownHeight: false,
@@ -76,6 +72,6 @@ export const cylinder: ShapeDef = {
     if (Math.abs(end.y - bottom) < ON_SIDE && next.y > end.y) return { x: end.x, y: end.y - inset };
     return end;
   },
-  draw: (n) => outline(n.rect, n.fill, n.stroke, n.sw),
-  sample: (s) => outline(s.rect, s.fill, s.stroke, s.sw, SHAPE.sampleLid),
+  draw: (n) => outline(n.rect, n),
+  sample: (s) => outline(s.rect, s, SHAPE.sampleLid),
 };

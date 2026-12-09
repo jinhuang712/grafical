@@ -3007,6 +3007,8 @@ A node's shape came with its built-in type, so an agent that wanted one look had
 
 A shape no longer says one thing across diagrams, so a type with its own shape needs the legend to say what it means ("The legend says only what the agent named"). Only a dashed type takes a dash, so a stylesheet may change its pattern and cannot dash a solid type.
 
+On 2026-12-09 the owner held that a shape draws the dash of its type or refuses it, and never drops it: a cylinder draws a dash, and a type that gives a dot or a ring one is refused, since they are too small to show it.
+
 **Shapes** (5):
 
 - 🟨 [Nodes](FEATURES.md#nodes)

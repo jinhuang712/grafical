@@ -16,6 +16,7 @@ const DIAGONAL = (1 - Math.SQRT1_2) / 2;
 export const circle: ShapeDef = {
   name: "circle",
   dot: false,
+  dashes: true,
   leftSlot: false,
   narrowsWithText: true,
   ownHeight: true,

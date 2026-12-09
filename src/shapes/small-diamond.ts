@@ -10,6 +10,7 @@ export const SMALL_DIAMOND = 28;
 export const smallDiamond: ShapeDef = {
   name: "small-diamond",
   dot: true,
+  dashes: true,
   leftSlot: false,
   narrowsWithText: false,
   ownHeight: true,
