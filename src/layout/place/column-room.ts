@@ -1,72 +1,15 @@
 // The room between the columns of the grid (specs/placement.md, "The column grid"): every fact that keeps two things
 // apart across asks a least distance between two columns, and each column takes the leftmost x that keeps them all.
 
-import type { Diagram } from "../../objects/diagram.ts";
 import type { Edge } from "../../objects/edges/edge.ts";
 import type { Wall } from "../../objects/regions/wall.ts";
 import { wallRun, wallSplit } from "../../objects/runs.ts";
 import { GROUP, LANE, ROUTE, STEP, WALL } from "../base/sizes.ts";
 import { ceilTo, GRID } from "../base/snap.ts";
-import type { Grid } from "../grid/index.ts";
-import type { PLayer, PlaceText, PNode } from "./across.ts";
-import type { Spaces } from "./column-spaces.ts";
-import type { GroupTree } from "./group-tree.ts";
-import type { LaneBlocks } from "./lane-blocks.ts";
+import type { PNode } from "./across.ts";
+import { bordersOf } from "./column-borders.ts";
+import type { Across, Add, Borders } from "./column-facts.ts";
 import type { SideSlot } from "./sideways.ts";
-
-/** The room a group's label takes past its members (DECISIONS.md, "A region's label sits at a fraction of a side"). */
-export interface TitleRoom {
-  /** The strip a label beside a group's layers takes inside its box, clear of every member. */
-  strip: (g: string) => { left: number; right: number };
-  /** The room a label outside a group's left or right side takes past its box. */
-  outRoom: (g: string) => { left: number; right: number };
-  /** The width a label above or below the layers takes; one beside them takes none. */
-  labelSpan: (g: string) => number;
-  /** Whether a group, or one inside it, takes room past its members for its label. */
-  grows: (g: string) => boolean;
-}
-
-/** What placement across knows before any column has an x. */
-export interface Across {
-  d: Diagram;
-  text: PlaceText;
-  grid: Grid;
-  nodes: Map<string, PNode>;
-  layers: PLayer[];
-  tree: GroupTree;
-  lanes: LaneBlocks;
-  /** The nodes of each column that holds one, columns left to right. */
-  columnOrder: PNode[][];
-  title: TitleRoom;
-  spaces: Spaces;
-}
-
-/** Asks column j to lie at least dist right of column i. */
-type Add = (i: number, j: number, dist: number) => void;
-
-/** A side of a node or a box as the x of a column plus d. */
-interface Term {
-  col: number;
-  d: number;
-}
-
-/** The sides of what lies either side of a gap, and how far apart they keep. */
-interface Borders {
-  /** The left side of a group's box, as terms x - d from each member. */
-  leftEdge: (g: string) => Term[];
-  /** The right side of a group's box, as terms x + d. */
-  rightEdge: (g: string) => Term[];
-  /** The right side of what lies left of a gap beside `other`: the node, or its outermost box `other` is not in. */
-  rightTerms: (n: PNode, other: PNode) => Term[];
-  /** The left side of what lies right of a gap beside `other`. */
-  leftTerms: (n: PNode, other: PNode) => Term[];
-  /** The space between two groups, or between a group and a node, with their margins. */
-  room: (x: string | undefined, y: string | undefined) => number;
-  /** Keeps every right side in `rights` `space` left of every left side in `lefts`. */
-  keep: (rights: Term[], lefts: Term[], space: number) => void;
-  /** Keeps what lies right of a, and the box it is in, `space` left of what lies left of b. */
-  keepApart: (a: PNode, b: PNode, space: number) => void;
-}
 
 /** The x of every column, relative to column 0, packed from the left as close as every fact allows. */
 export function columnXs(a: Across): number[] {
@@ -94,56 +37,6 @@ export function columnXs(a: Across): number[] {
     xs.push(x);
   }
   return xs;
-}
-
-/** The sides of nodes and group boxes, as terms of their columns. */
-function bordersOf(a: Across, add: Add): Borders {
-  const { tree, title } = a;
-  const leftEdge = (g: string): Term[] => {
-    // The room its label takes, past its members and past its inner boxes alike.
-    const room = title.strip(g).left + title.outRoom(g).left;
-    return [
-      ...(tree.membersOf.get(g) ?? []).map((m) => ({
-        col: m.col,
-        d: m.w / 2 + GROUP.pad * tree.levels(m, g) + room,
-      })),
-      ...tree
-        .innerOf(g)
-        .filter(title.grows)
-        .flatMap((c) => leftEdge(c).map((t) => ({ col: t.col, d: t.d + GROUP.pad + room }))),
-    ];
-  };
-  // Past each member by a box's padding per level, and past the label of the group and of each inner group.
-  const rightEdge = (g: string): Term[] => {
-    const room = title.strip(g).right + title.outRoom(g).right;
-    return [
-      ...(tree.membersOf.get(g) ?? []).flatMap((m) => [
-        { col: m.col, d: m.w / 2 + GROUP.pad * tree.levels(m, g) + room },
-        { col: m.col, d: -m.w / 2 - GROUP.pad * tree.levels(m, g) + title.labelSpan(g) },
-      ]),
-      ...tree
-        .innerOf(g)
-        .flatMap((c) => rightEdge(c).map((t) => ({ col: t.col, d: t.d + GROUP.pad + room }))),
-    ];
-  };
-  const rightTerms = (n: PNode, other: PNode): Term[] => {
-    const g = tree.outerOf(n, other);
-    return g === undefined ? [{ col: n.col, d: n.w / 2 }] : rightEdge(g);
-  };
-  const leftTerms = (n: PNode, other: PNode): Term[] => {
-    const g = tree.outerOf(n, other);
-    return g === undefined ? [{ col: n.col, d: n.w / 2 }] : leftEdge(g);
-  };
-  const room = (x: string | undefined, y: string | undefined): number =>
-    (x !== undefined && y !== undefined ? GROUP.gap : GROUP.clear) +
-    (x === undefined ? 0 : a.spaces.group(x).right) +
-    (y === undefined ? 0 : a.spaces.group(y).left);
-  const keep = (rights: Term[], lefts: Term[], space: number) => {
-    for (const r of rights) for (const s of lefts) add(r.col, s.col, r.d + space + s.d);
-  };
-  const keepApart = (p: PNode, q: PNode, space: number) =>
-    keep(rightTerms(p, q), leftTerms(q, p), space);
-  return { leftEdge, rightEdge, rightTerms, leftTerms, room, keep, keepApart };
 }
 
 /** Neighbours in a layer keep the column gap and their margins between them. */
