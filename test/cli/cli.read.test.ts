@@ -23,7 +23,7 @@ describe("read commands", () => {
         '  layer services "Services": api "API" service style=emphasis | worker "Worker" service',
         '  layer storage "Storage": db "DB" store | mq "MQ" queue',
         "  edges:",
-        "  web-api (web->api) call",
+        "  web-api (web->api) [call] call",
         "  api-db (api->db) [data]",
         "  api-mq (api->mq) [async]",
         "  mq-worker (mq->worker) [async]",

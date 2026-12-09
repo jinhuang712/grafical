@@ -236,6 +236,7 @@
 <label> l1-label {
   on: @l1
   text: "L1"
+  align: right
 }
 
 <label> l2-label {
@@ -251,6 +252,7 @@
 <label> w1-label {
   on: @w1
   text: "W"
+  align: left
 }
 
 <label> a-b-label {

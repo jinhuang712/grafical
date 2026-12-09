@@ -2,7 +2,6 @@
 
 import type { Diagram } from "../../objects/diagram.ts";
 import {
-  DEFAULT_EDGE_KIND,
   EDGE_ATTRIBUTES,
   EDGE_HEAD,
   type Edge,
@@ -82,15 +81,11 @@ function labelTags(label: Label): string {
 }
 
 /**
- * An edge as one line of `show`: its id, its ends and its type unless it is the default, its label's tags, the
- * attributes it holds in the order of its block, and its label's words.
+ * An edge as one line of `show`: its id, its ends and its type, its label's tags, the attributes it holds in the order
+ * of its block, and its label's words.
  */
 function edgeText(e: Edge, label: Label): string {
-  const head = EDGE_HEAD.head(e.type === DEFAULT_EDGE_KIND ? { ...e, type: undefined } : e, [
-    "from",
-    "to",
-    "type",
-  ]);
+  const head = EDGE_HEAD.head(e, ["from", "to", "type"]);
   const words = EDGE_HEAD.head({ text: label.text }, ["text"]);
   return `${e.id}${head}${labelTags(label)}${EDGE_ATTRIBUTES.show(e)}${words}`;
 }

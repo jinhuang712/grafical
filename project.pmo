@@ -3831,6 +3831,7 @@ rank: l
 - An edge the agent let pass a bar brings no warning for it, since `--pass on` already says it passes.
 - `show` prints the diagram as facts, and `show --json` holds them as the file does: a node names its layer · each layer's order is a list of its own · every key is the file's word such as `border-width`.
 - `show <id>` names each fact of an object as the file does.
+- `show` names every edge's type, `[call]` too, and a lane's and a wall's line say how their label lines up.
 - `show <id>` gives these on an object as blocks of their own: its label · its marks · its note.
 - A refusal of a file names the object and its attribute as the file does, such as `node db.type` or `mark db-top-left.slot`.
 - An unknown `like` or `with` in a file names the nearest IDs, as every other unknown reference does.
@@ -3992,6 +3993,10 @@ link: relates show
   - A lane's label and a wall's label hold an alignment that no line of `show` writes.
   - The test `test/code/tables.test.ts` checks that every entry is shown, and only for the sorts it lists, so note, mark, type and style go unchecked, and an edge's label showing `align` hid the lane's and the wall's.
 - **Found**: the last batch of the work One declaration for each attribute, 2026-12-04
+- **Done** on 2026-12-09: a lane's and a wall's line tag their label's alignment, as an edge's does, such as `[label left]`.
+  - The test checks each object's own entries on its own line, and a label's on its owner's, so one object that shows an entry no longer hides another that does not.
+  - It then found an edge of the default type shown with no type, while the file writes `type: @call` and a node's line names `service`: the line names `[call]` now.
+  - Left to [[everything-about-one-object]]: a note's and a mark's words in `show` are written by hand and not by their tables, and `show` gives no type and no style.
 
 **Which crossings the counts count**
 

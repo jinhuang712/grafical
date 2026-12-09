@@ -88,6 +88,7 @@ What changed in each release of `grafical`, from the side of the agent that draw
 - An edge the agent let pass a bar brings no warning for it, since `--pass on` already says it passes.
 - `show` prints the diagram as facts, and `show --json` holds them as the file does: a node names its layer · each layer's order is a list of its own · every key is the file's word such as `border-width`.
 - `show <id>` names each fact of an object as the file does.
+- `show` names every edge's type, `[call]` too, and a lane's and a wall's line say how their label lines up.
 - `show <id>` gives these on an object as blocks of their own: its label · its marks · its note.
 - A refusal of a file names the object and its attribute as the file does, such as `node db.type` or `mark db-top-left.slot`.
 - An unknown `like` or `with` in a file names the nearest IDs, as every other unknown reference does.

@@ -5,7 +5,7 @@ import { andLabel, labelOf } from "../../objects/labels.ts";
 import { laneNodes } from "../../objects/members.ts";
 import { LANE_ATTRIBUTES } from "../../objects/regions/lane.ts";
 import { laneRun } from "../../objects/runs.ts";
-import { sitting } from "../../objects/texts/label.ts";
+import { aligned, sitting } from "../../objects/texts/label.ts";
 import { IDS, type Noun, place } from "./shared.ts";
 
 export const lane: Noun = {
@@ -81,7 +81,7 @@ export function showLanes(d: Diagram): string[] {
     const label = labelOf(d, x.id);
     const at = sitting("label-at", label);
     lines.push(
-      `lane ${x.id}${LANE_ATTRIBUTES.head(andLabel(x, label))}${way}${at}${LANE_ATTRIBUTES.show(x)}: ${members.join(", ") || "(empty)"}`,
+      `lane ${x.id}${LANE_ATTRIBUTES.head(andLabel(x, label))}${aligned(label)}${way}${at}${LANE_ATTRIBUTES.show(x)}: ${members.join(", ") || "(empty)"}`,
     );
   }
   return lines;

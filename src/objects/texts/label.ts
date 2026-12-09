@@ -129,6 +129,11 @@ export function sitting(name: string, l: Label | undefined): string {
   return at === "" ? "" : ` ${name}${at}`;
 }
 
+/** How a lane's or a wall's label lines up, as its owner's line tags it, such as ` [label left]`. */
+export function aligned(l: Label | undefined): string {
+  return l === undefined ? "" : LABEL_ATTRIBUTES.head(l, ["align"]);
+}
+
 /** The sorts of object a label may be on. */
 export const LABELLED_SORTS = ["layer", "group", "lane", "column", "wall", "edge"] as const;
 export type LabelledSort = (typeof LABELLED_SORTS)[number];

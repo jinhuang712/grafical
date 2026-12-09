@@ -4,6 +4,7 @@ import type { Diagram } from "../../objects/diagram.ts";
 import { andLabel, labelOf } from "../../objects/labels.ts";
 import { WALL_ATTRIBUTES } from "../../objects/regions/wall.ts";
 import { wallRun } from "../../objects/runs.ts";
+import { aligned } from "../../objects/texts/label.ts";
 import { IDS, type Noun } from "./shared.ts";
 
 export const wall: Noun = {
@@ -67,7 +68,8 @@ Example:
 export function showWalls(d: Diagram): string[] {
   const lines: string[] = [];
   for (const w of d.walls ?? []) {
-    const head = WALL_ATTRIBUTES.head(andLabel(w, labelOf(d, w.id)));
+    const label = labelOf(d, w.id);
+    const head = WALL_ATTRIBUTES.head(andLabel(w, label)) + aligned(label);
     const way = wallRun(d, w)?.run;
     lines.push(
       `wall ${w.id}${head}${way === undefined ? "" : ` (${way})`}:${WALL_ATTRIBUTES.show(w)}`,
