@@ -5,17 +5,15 @@
 // that `render` writes. A side panel lists each change as operations, taken from
 // `grafical diff` between the last good file and the new one (DECISIONS.md, "Git as the history").
 
-import { spawn } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 import { basename, dirname } from "node:path";
 import type { Rect } from "../core/geometry.ts";
-import type { Scene, SceneEdge, SceneNode } from "../layout/scene/scene.ts";
+import type { Scene } from "../layout/scene/scene.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import { STYLESHEET_SUFFIX } from "../objects/file/fields.ts";
 import { everyNode } from "../objects/places.ts";
 import { diffDiagrams } from "../operations/diff/index.ts";
-import type { Op } from "../operations/ops.ts";
 import type { Disk } from "../pipeline/disk.ts";
 import { isReport, loadDiagram, type Report } from "../pipeline/pipeline.ts";
 import { type Viewed, viewFile } from "../pipeline/read.ts";
@@ -23,7 +21,8 @@ import { FONT_FILES } from "../text/fonts.ts";
 import { createMeasurer } from "../text/index.ts";
 import type { FontFace, Measurer } from "../text/types.ts";
 import { answerText } from "./answer.ts";
-import { BARS, MIN_WINDOW, page, SIDE } from "./view-page.ts";
+import { changedParts, describeOp } from "./view-changes.ts";
+import { page } from "./view-page.ts";
 import { blocks, refused } from "./write.ts";
 
 /** An answer's lines as the window lists them: without its word and without the blank lines between blocks. */
@@ -56,89 +55,7 @@ export interface ViewEvent {
   lines: string[];
 }
 
-/**
- * One operation in a few words, for people: `node add search "search-api" in
- * services`, `edge add bff → search "query"`, `lane join webteam search`.
- * Places within a layer are left out.
- */
-export function describeOp(op: Op): string {
-  const o = op as unknown as Record<string, unknown>;
-  const [noun, verb] = String(o.op).split(".");
-  const words = [noun as string, `--${verb}`];
-  const say = (v: unknown) => {
-    const text = Array.isArray(v) ? v.join(",") : String(v);
-    return /^[^\s"]+$/.test(text) ? text : JSON.stringify(text);
-  };
-  for (const [key, v] of Object.entries(o)) {
-    // The command line reads a mark file's hash itself.
-    if (key === "op" || key === "hash" || v === undefined || v === false) continue;
-    if (key === "ids" || key === "id") {
-      words.push(say(v));
-      continue;
-    }
-    const flag = `--${key.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)}`;
-    words.push(v === true ? flag : `${flag} ${say(v)}`);
-  }
-  return words.join(" ");
-}
-
 const nodeCount = (d: Diagram) => everyNode(d).length;
-
-/** How far the box that marks a changed edge reaches past its route, in px. */
-const MARK_PAD = 4;
-
-function bounds(points: { x: number; y: number }[], pad: number): Rect {
-  const xs = points.map((p) => p.x);
-  const ys = points.map((p) => p.y);
-  const x0 = Math.min(...xs) - pad;
-  const y0 = Math.min(...ys) - pad;
-  return { x: x0, y: y0, w: Math.max(...xs) + pad - x0, h: Math.max(...ys) + pad - y0 };
-}
-
-/** The words of texts, as one string. */
-const words = (texts: { runs: { text: string }[] }[]) =>
-  texts.map((t) => t.runs.map((r) => r.text).join("")).join("\n");
-
-/** True when a node is new, or its size, words, kind or look changed. */
-function nodeChanged(was: SceneNode | undefined, n: SceneNode): boolean {
-  if (was === undefined) return true;
-  const resized = was.rect.w !== n.rect.w || was.rect.h !== n.rect.h;
-  return (
-    resized ||
-    words(was.texts) !== words(n.texts) ||
-    was.kind !== n.kind ||
-    JSON.stringify(was.look) !== JSON.stringify(n.look)
-  );
-}
-
-/** True when an edge is new, or its ends, kind or label changed. */
-function edgeChanged(was: SceneEdge | undefined, e: SceneEdge): boolean {
-  const label = (x: SceneEdge) => (x.label === undefined ? "" : words([x.label]));
-  const same =
-    was !== undefined &&
-    was.from === e.from &&
-    was.to === e.to &&
-    was.type === e.type &&
-    label(was) === label(e);
-  return !same;
-}
-
-/**
- * Boxes around what an agent changed since `before`: new nodes and edges, text
- * that changed, a node that changed size, an edge with new ends, kind or label.
- * Elements that only moved because the layout re-flowed are not marked.
- */
-export function changedParts(before: Scene | undefined, after: Scene): Rect[] {
-  if (before === undefined) return [];
-  const nodes = new Map(before.nodes.map((n) => [n.id, n]));
-  const edges = new Map(before.edges.map((e) => [e.id, e]));
-  return [
-    ...after.nodes.filter((n) => nodeChanged(nodes.get(n.id), n)).map((n) => n.rect),
-    ...after.edges
-      .filter((e) => e.points.length > 0 && edgeChanged(edges.get(e.id), e))
-      .map((e) => bounds(e.points, MARK_PAD)),
-  ];
-}
 
 export interface Viewer {
   url: string;
@@ -342,53 +259,4 @@ export async function startViewer(disk: Disk, file: string, port = 0): Promise<V
         server.close(() => resolve());
       }),
   };
-}
-
-/** The window before there is a picture, and the screen a window fits within, a small laptop's, in px. */
-const NO_PICTURE = { width: 1200, height: 860 };
-const SCREEN = { width: 1440, height: 900 };
-
-/**
- * A window that fits the picture at its own size and the list of changes beside
- * it, shrunk to fit within 1440 x 900 (a small laptop screen), and never
- * smaller than 760 x 520. Without a picture yet: 1200 x 860.
- */
-export function windowSize(picture?: { width: number; height: number }): {
-  width: number;
-  height: number;
-} {
-  if (picture === undefined || picture.width <= 0) return { ...NO_PICTURE };
-  const room = { width: SCREEN.width - SIDE - BARS.width, height: SCREEN.height - BARS.height };
-  const scale = Math.min(1, room.width / picture.width, room.height / picture.height);
-  return {
-    width: Math.max(MIN_WINDOW.width, Math.round(picture.width * scale + SIDE + BARS.width)),
-    height: Math.max(MIN_WINDOW.height, Math.round(picture.height * scale + BARS.height)),
-  };
-}
-
-/** Opens the page in a window without browser tabs where Chrome is installed, else in the browser. */
-export function openWindow(url: string, size = windowSize()): void {
-  const detached = (cmd: string, args: string[]) => {
-    const p = spawn(cmd, args, { detached: true, stdio: "ignore" });
-    p.on("error", () => {});
-    p.unref();
-  };
-  if (process.platform === "darwin") {
-    if (existsSync("/Applications/Google Chrome.app")) {
-      detached("open", [
-        "-na",
-        "Google Chrome",
-        "--args",
-        `--app=${url}`,
-        `--window-size=${size.width},${size.height}`,
-      ]);
-    } else detached("open", [url]);
-  } else if (process.platform === "win32") {
-    detached("cmd", ["/c", "start", "", url]);
-  } else {
-    detached("sh", [
-      "-c",
-      `google-chrome --app='${url}' --window-size=${size.width},${size.height} || chromium --app='${url}' --window-size=${size.width},${size.height} || xdg-open '${url}'`,
-    ]);
-  }
 }

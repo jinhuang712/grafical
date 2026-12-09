@@ -19,7 +19,8 @@ import { GUIDES, guideList, guideNamed } from "./guides.ts";
 import type { Opts } from "./nouns/shared.ts";
 import { diagramJson, showDiagram, showObject } from "./show.ts";
 import { formatOf, type Speaker, usage } from "./speaker.ts";
-import { openWindow, startViewer, windowSize } from "./view.ts";
+import { startViewer } from "./view.ts";
+import { openWindow, windowSize } from "./view-window.ts";
 import { blocks, refused } from "./write.ts";
 
 /** The lowest and the highest scale a PNG is rendered at. */

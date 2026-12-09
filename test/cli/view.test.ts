@@ -1,14 +1,9 @@
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import {
-  changedParts,
-  describeOp,
-  type Frame,
-  startViewer,
-  type ViewEvent,
-  windowSize,
-} from "../../src/cli/view.ts";
+import { type Frame, startViewer, type ViewEvent } from "../../src/cli/view.ts";
+import { changedParts, describeOp } from "../../src/cli/view-changes.ts";
+import { windowSize } from "../../src/cli/view-window.ts";
 import { runWrite } from "../../src/cli/write.ts";
 import { layout } from "../../src/layout/index.ts";
 import type { Diagram } from "../../src/objects/diagram.ts";
