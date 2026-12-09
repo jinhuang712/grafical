@@ -3,7 +3,8 @@
 
 import type { Point, Rect } from "../../core/geometry.ts";
 import { toSegment } from "../../core/geometry.ts";
-import { ROUTE, STEP } from "../base/sizes.ts";
+import { STEP } from "../base/sizes.ts";
+import { BESIDE_GAP } from "../route/gutter-boxes.ts";
 import { arrowheads, EPS, type Heads, type Inside, span, walk } from "./ride.ts";
 
 /** Where a badge and its label's text go. */
@@ -14,12 +15,10 @@ export interface StepPlace {
   text: Point;
 }
 
-/** How far past the label gap a slot beside its edge keeps from it, as the gutter seats it. */
-const BESIDE_EXTRA = 2;
 /** Half a pixel more than a beside slot keeps, so that a slot at just that distance still counts as beside. */
 const BESIDE_SLACK = 0.5;
 /** How far a slot may sit from its edge and still be beside it. */
-const NEAR = ROUTE.labelGap + BESIDE_EXTRA + BESIDE_SLACK;
+const NEAR = BESIDE_GAP + BESIDE_SLACK;
 
 /** Whether v lies within [lo, hi], give or take EPS. */
 function within(v: number, [lo, hi]: [number, number]): boolean {

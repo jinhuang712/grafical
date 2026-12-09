@@ -14,11 +14,8 @@ export interface Spot {
   link: Seg;
 }
 
-/**
- * How far in from a card's corner its dotted line meets the card, at the least: as far as the card's corner is
- * round, since render/note.ts draws the card with a corner of 4 px.
- */
-const LINK_INSET = 4;
+/** How far in from a card's corner its dotted line meets the card, at the least: as far as the corner is round. */
+const LINK_INSET = NOTE.corner;
 /** The middle of a part, as a fraction of the way along it. */
 const MIDDLE = 0.5;
 /** A card's other places along an edge's longest part: a quarter of the way from either end. */

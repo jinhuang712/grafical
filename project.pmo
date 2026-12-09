@@ -4052,6 +4052,27 @@ link: relates show
     - The root of `src/layout/`: `BESIDE_SLACK` · `WIDTH_HALVINGS` · `REWRAPS` · `CANVAS_CLEAR`.
     - Five more carry a reason that was inferred and not confirmed: `LINK_INSET` · `BESIDE_EXTRA` · `BESIDE_SLACK` of `labels/badge-place.ts` · `SPACE_MAX` · `BORDER_WIDTH_MAX`.
     - The owner's word on 2026-12-09: the reasons are looked for in the history first, and the owner gives those that cannot be found.
+    - Looked for on 2026-12-09: the history states why `BESIDE_SLACK` is 0.5 and what `BAR_PASSES` is for, and it bears out what the comments of `WIDTH_HALVINGS`, `LINK_INSET` and `BESIDE_EXTRA` say.
+    - Done on 2026-12-09: `LINK_INSET` takes the card's corner from `NOTE.corner`, which the renderer draws with too, and `BESIDE_EXTRA` gave way to the gutter's `BESIDE_GAP`, which it copied.
+    - 15 have no reason for their value in the code or its history, as `BAR_PASSES` has only its purpose: each came as a bare number in the commit that built its feature, and the owner is asked for those the owner knows.
+
+      | Number | What it holds | Came with |
+      |---|---|---|
+      | `INTO_RADII` = 3 | how far a badge slides into the container its edge ends at, in radii | `c224ad41` the steps of a line |
+      | `PAIR_RADII` = 4 | how near two badges must be to move together, in radii | `c224ad41` |
+      | `NUMBER_OFF_NEAR` = 4 | how far a footnote's number stands off an edge, first | `e019a69f` notes |
+      | `NUMBER_OFF_FAR` = 10 | the same, next | `e019a69f` |
+      | `NUMBER_NEAR_END` = 0.3 | where along a part a footnote's number tries after the middle | `e019a69f` |
+      | `NUMBER_FAR_END` = 0.15 | the same, last | `e019a69f` |
+      | `NUMBER_CLEAR` = 2 | the least space around a footnote's number | `e019a69f` |
+      | `ON_LINE_ROOM` = 2 | the room kept around a label on its line | `a206fa43` a line's label on its line |
+      | `RUN_TOUCH` = 1 | how near a run may pass a band's end and still be blocked | before the split of the edges stage |
+      | `BAR_PASSES` = 4 | how often a bar's labels are seated again, at most | `17aced1f` a bar's name in its middle |
+      | `ROUTE_REACH` = 16 | how far the drawing reaches past the outermost run | `79743a7e` the scene |
+      | `REWRAPS` = 4 | how often a diamond's lines are wrapped again, at most | `24d76d73` diamonds |
+      | `CANVAS_CLEAR` = 8 | how near a steered run may come to the canvas's top and left | `a580bf8c` steering |
+      | `SPACE_MAX` = 400 | the widest margin or gap a style may set | `e6a4d1d6` spacing by styles |
+      | `BORDER_WIDTH_MAX` = 8 | the widest border a style may set | `22093a0d` styles |
   - Whether the modules the clean-up split out get tests of their own, since the tests of the layout and the fuzz test reach them and none calls the column grid or the gutter directly.
     - The owner's word on 2026-12-09: no tests of their own; a module gets a named case where a bug is traced to it.
   - Whether the tenth of speed the clean-up cost is won back now or in Speed of [[release-0-1-0]].

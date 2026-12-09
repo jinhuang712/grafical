@@ -167,6 +167,8 @@ export const NOTE = {
   wrap: 160,
   /** The most lines a note may take. */
   maxLines: 4,
+  /** Radius of a card's corners. */
+  corner: 4,
   /** Space between a card's side and its text, across and down. */
   padX: 8,
   padY: 6,

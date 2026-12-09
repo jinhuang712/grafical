@@ -1,3 +1,4 @@
+import { NOTE } from "../layout/base/sizes.ts";
 import type { Scene, SceneBadge } from "../layout/scene/scene.ts";
 import { num, rectAttrs } from "../shapes/draw.ts";
 import type { Paint } from "../theme/paint.ts";
@@ -23,7 +24,7 @@ export function drawNotes(scene: Scene, P: Paint): string[] {
     }
     if (x.card !== undefined) {
       out.push(
-        `<rect ${rectAttrs(x.card)} rx="4" fill="${P.background}" stroke="${P.band.stroke}" stroke-width="1"/>`,
+        `<rect ${rectAttrs(x.card)} rx="${NOTE.corner}" fill="${P.background}" stroke="${P.band.stroke}" stroke-width="1"/>`,
       );
     }
     if (x.mark !== undefined) out.push(...circle(x.mark));
