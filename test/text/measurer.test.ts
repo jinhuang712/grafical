@@ -271,18 +271,19 @@ describe("missing glyphs", () => {
 });
 
 describe("speed", () => {
-  it("measures 1,000 labels", () => {
+  it("measures 1,000 labels, and gives the same widths again from its cache", () => {
     const words = ["Catalog", "同步", "Order", "服务", "gRPC", "读取", "cache", "队列"];
     const labels: string[] = [];
     for (let i = 0; i < 1000; i++) {
       labels.push(`${words[i % 8]} ${words[(i * 3 + 1) % 8]} ${i}`);
     }
     const t0 = performance.now();
-    for (const l of labels) m.measure(l, { size: 13, weight: 600 });
+    const first = labels.map((l) => m.measure(l, { size: 13, weight: 600 }).width);
     const cold = performance.now() - t0;
     const t1 = performance.now();
-    for (const l of labels) m.measure(l, { size: 13, weight: 600 });
+    const again = labels.map((l) => m.measure(l, { size: 13, weight: 600 }).width);
     const warm = performance.now() - t1;
+    expect(again).toEqual(first);
     say(
       `measure 1000 labels: ${cold.toFixed(1)} ms cold, ${warm.toFixed(1)} ms cached; ` +
         `50 labels cached ~${((warm * 50) / 1000).toFixed(2)} ms`,

@@ -7,10 +7,8 @@ import type { Diagram } from "../../src/objects/index.ts";
 import { writeDiagram } from "../../src/objects/io.ts";
 import { labelOf } from "../../src/objects/labels.ts";
 import { nodesIn } from "../../src/objects/places.ts";
-import { diffDiagrams } from "../../src/operations/diff/index.ts";
-import type { Op } from "../../src/operations/ops.ts";
-import { applyOps } from "../../src/pipeline/apply.ts";
 import { go, refused } from "../fixtures/apply.ts";
+import { replay } from "./replays.ts";
 
 const rows = (d: Diagram) =>
   d.layers.map((l) =>
@@ -44,14 +42,6 @@ function movesOnlyOrder(before: Diagram, after: Diagram) {
 }
 
 /** The diff of a and b, run on a one command at a time, gives b file for file. */
-function replays(a: Diagram, b: Diagram): Op[] {
-  const ops = diffDiagrams(a, b);
-  const r = applyOps(a, ops);
-  if ("errors" in r) throw new Error(JSON.stringify(r.errors.slice(0, 3)));
-  expect(writeDiagram(r.diagram)).toBe(writeDiagram(b));
-  return ops;
-}
-
 // Layers a and b; g1 holds p and p2, g2 holds q and q2, g3 holds r in layer a only.
 const GROUPS = go(
   null,
@@ -224,12 +214,13 @@ describe("diff of a lane's new order", () => {
       [COLUMN_LANES, go(COLUMN_LANES, { op: "lane.move", ids: ["qa", "ops"], first: true })],
       [LAYER_LANES, go(LAYER_LANES, { op: "lane.move", ids: ["dev"], first: true })],
     ] as const) {
-      const ops = replays(a, b);
+      const { ops, file } = replay(a, b);
+      expect(file).toBe(writeDiagram(b));
       expect(ops.some((o) => o.op === "lane.move")).toBe(true);
       expect(ops.some((o) => o.op === "lane.remove" || (o.op === "lane.set" && "label" in o))).toBe(
         false,
       );
-      replays(b, a);
+      expect(replay(b, a).file).toBe(writeDiagram(a));
     }
   });
 
@@ -241,7 +232,7 @@ describe("diff of a lane's new order", () => {
       { op: "node.set", ids: ["w"], layer: "a", label: "W", after: "x", lane: "sec" },
     );
     expect(lanes(b)).toEqual(["ops", "sec", "dev", "qa"]);
-    replays(COLUMN_LANES, b);
-    replays(b, COLUMN_LANES);
+    expect(replay(COLUMN_LANES, b).file).toBe(writeDiagram(b));
+    expect(replay(b, COLUMN_LANES).file).toBe(writeDiagram(COLUMN_LANES));
   });
 });

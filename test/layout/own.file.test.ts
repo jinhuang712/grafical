@@ -3,7 +3,7 @@
 import { describe, expect, it } from "vitest";
 import { writeGrafical } from "../../src/objects/io.ts";
 import { readDiagram } from "../../src/pipeline/apply.ts";
-import { expectDiffsReplay, go } from "../fixtures/apply.ts";
+import { go, replayedFiles } from "../fixtures/apply.ts";
 import { BASE } from "./own.shared.ts";
 
 describe("the file", () => {
@@ -50,6 +50,6 @@ describe("the file", () => {
   });
 
   it("diff says each as a command, and the commands give the file again", () => {
-    expectDiffsReplay(BASE, full);
+    expect(replayedFiles(BASE, full)).toEqual([full, full, BASE].map(writeGrafical));
   });
 });

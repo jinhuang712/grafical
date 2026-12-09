@@ -4,11 +4,11 @@ import { describe, expect, it } from "vitest";
 import { showDiagram } from "../../src/cli/show.ts";
 import type { Diagram } from "../../src/objects/index.ts";
 import { writeDiagram } from "../../src/objects/io.ts";
-import { diffDiagrams } from "../../src/operations/diff/index.ts";
 import type { Op } from "../../src/operations/ops.ts";
-import { applyOps, readDiagram } from "../../src/pipeline/apply.ts";
+import { readDiagram } from "../../src/pipeline/apply.ts";
 import { fail, applied as ok } from "../fixtures/apply.ts";
 import { catalogSyncGrouped as fx } from "../fixtures/diagrams.ts";
+import { replay } from "./replays.ts";
 import { base, order, utc, words } from "./texts.shared.ts";
 
 describe("a text's id and its looks", () => {
@@ -135,24 +135,15 @@ describe("a text in the file and in show", () => {
 });
 
 describe("a text and the diff", () => {
-  /** What the commands that turn a into b give, file for file. */
-  function replays(a: Diagram | null, b: Diagram): Op[] {
-    const ops = diffDiagrams(a, b);
-    const r = applyOps(a, ops);
-    if ("errors" in r)
-      throw new Error(`${JSON.stringify(r.errors.slice(0, 2))} in ${JSON.stringify(ops)}`);
-    expect(writeDiagram(r.diagram)).toBe(writeDiagram(b));
-    return ops;
-  }
-
   it("says a text as the command that makes it, and replays it from nothing", () => {
     const all = ok(base, [
       utc,
       { op: "text.set", ids: ["side"], text: "Side words", side: "right", at: "0.5" },
       { op: "text.set", ids: ["foot"], text: "Foot words", foot: "on", fill: "#fbf6e6" },
     ]).diagram;
-    replays(null, all);
-    const ops = replays(base, all);
+    expect(replay(null, all).file).toBe(writeDiagram(all));
+    const { ops, file } = replay(base, all);
+    expect(file).toBe(writeDiagram(all));
     expect(ops.filter((o) => o.op.startsWith("text."))).toEqual(
       expect.arrayContaining([
         expect.objectContaining({ op: "text.set", ids: ["side"], side: "right", at: "0.5" }),
@@ -188,19 +179,20 @@ describe("a text and the diff", () => {
       ],
       [{ op: "text.set", ids: ["utc"], fill: "#fbf6e6" }],
     ];
-    for (const ops of steps) replays(start, ok(start, ops).diagram);
+    for (const ops of steps) {
+      const next = ok(start, ops).diagram;
+      expect(replay(start, next).file).toBe(writeDiagram(next));
+    }
     // A text that stays while its layer goes waits at the foot.
     const roomy = ok(start, [
       { op: "layer.set", ids: ["empty"], last: true },
       { op: "text.set", ids: ["e1"], text: "kept", layer: "empty" },
     ]).diagram;
-    replays(
-      roomy,
-      ok(roomy, [
-        { op: "text.move", ids: ["e1"], side: "top", at: "0.5" },
-        { op: "layer.remove", ids: ["empty"] },
-      ]).diagram,
-    );
+    const moved = ok(roomy, [
+      { op: "text.move", ids: ["e1"], side: "top", at: "0.5" },
+      { op: "layer.remove", ids: ["empty"] },
+    ]).diagram;
+    expect(replay(roomy, moved).file).toBe(writeDiagram(moved));
   });
 
   it("replays between two diagrams of one fixture with texts added", () => {
@@ -214,7 +206,7 @@ describe("a text and the diff", () => {
         first: true,
       },
     ]).diagram;
-    replays(fx, withTexts);
-    replays(withTexts, fx);
+    expect(replay(fx, withTexts).file).toBe(writeDiagram(withTexts));
+    expect(replay(withTexts, fx).file).toBe(writeDiagram(fx));
   });
 });

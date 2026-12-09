@@ -8,21 +8,23 @@ import type { Diagram } from "../../src/objects/index.ts";
 import { parseGrafical } from "../../src/objects/io.ts";
 import { readDiagram } from "../../src/pipeline/apply.ts";
 import { row } from "../fixtures/build.ts";
-import { roundTrip } from "./round-trip.ts";
+import { readBack, written } from "./round-trip.ts";
 
 const FIXTURES = join(import.meta.dirname, "..", "fixtures");
 const saved = readdirSync(FIXTURES).filter((f) => f.endsWith(".grafical"));
 
 describe("the .grafical file", () => {
   it("holds every fixture with nothing lost", () => {
-    for (const f of saved)
-      roundTrip(readDiagram(readFileSync(join(FIXTURES, f), "utf8")) as Diagram);
+    for (const f of saved) {
+      const d = readDiagram(readFileSync(join(FIXTURES, f), "utf8")) as Diagram;
+      expect(readBack(d), f).toEqual(written(d));
+    }
   });
 
   it("takes any text", () => {
     const d = readDiagram(readFileSync(join(FIXTURES, saved[0] as string), "utf8")) as Diagram;
     d.title = 'a: "b" \n 中文 🚀 { } <node>';
-    roundTrip(d);
+    expect(readBack(d)).toEqual(written(d));
   });
 
   it("refuses an order that leaves out a member or names a stranger", () => {
@@ -112,7 +114,7 @@ describe("the .grafical file", () => {
     const d = readDiagram(FILE);
     if (Array.isArray(d)) throw new Error(JSON.stringify(d));
     expect(row(d, 0)[0]?.id).toBe("node");
-    roundTrip(d);
+    expect(readBack(d)).toEqual(written(d));
   });
 
   it("refuses an unknown attribute, on any sort", () => {

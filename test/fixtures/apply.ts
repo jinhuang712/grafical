@@ -1,6 +1,5 @@
 // Operations applied for a test: the result, the diagram, or the errors that refused them.
 
-import { expect } from "vitest";
 import type { OpError } from "../../src/core/errors.ts";
 import type { Diagram } from "../../src/objects/index.ts";
 import { writeGrafical } from "../../src/objects/io.ts";
@@ -40,7 +39,8 @@ export const refused = (d: Diagram, ...ops: object[]) => {
  * Checks that the commands `diffDiagrams` gives for each way between `base` and `full` (from nothing,
  * forward and back) build the file of the diagram they lead to.
  */
-export function expectDiffsReplay(base: Diagram, full: Diagram): void {
+export function replayedFiles(base: Diagram, full: Diagram): string[] {
+  const out: string[] = [];
   for (const [before, after] of [
     [null, full],
     [base, full],
@@ -48,6 +48,7 @@ export function expectDiffsReplay(base: Diagram, full: Diagram): void {
   ] as const) {
     let d: Diagram | null = before;
     for (const op of diffDiagrams(before, after)) d = go(d, op);
-    expect(writeGrafical(d as Diagram)).toBe(writeGrafical(after));
+    out.push(writeGrafical(d as Diagram));
   }
+  return out;
 }

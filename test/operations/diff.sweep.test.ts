@@ -12,7 +12,7 @@ import { attempt, isReport } from "../../src/pipeline/pipeline.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { hangGuard } from "../fuzz/fuzz.ts";
 import { generate } from "../fuzz/gen.ts";
-import { replays } from "./replays.ts";
+import { replay } from "./replays.ts";
 
 const SEEDS = 60;
 
@@ -62,9 +62,9 @@ describe("diff replay", () => {
       for (let seed = 1; seed <= PAIRS; seed++) {
         const a = generate(seed, m).diagram;
         const b = generate(seed + 5000, m).diagram;
-        replays(a, b);
-        replays(b, a);
-        replays(null, b);
+        expect(replay(a, b).file).toBe(writeDiagram(b));
+        expect(replay(b, a).file).toBe(writeDiagram(a));
+        expect(replay(null, b).file).toBe(writeDiagram(b));
       }
     },
     hangGuard(2 * PAIRS),

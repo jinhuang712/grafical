@@ -84,7 +84,9 @@ describe("a text is no node", () => {
   it("an edge label does not lie on it", () => {
     const labelled = ok(base, [text({ layer: "app", after: "pay" })]);
     const sc = layout(labelled, m);
-    for (const e of sc.edges) if (e.label) expect(overlap(e.label.bbox, only(sc).rect)).toBe(false);
+    const labels = sc.edges.flatMap((e) => (e.label === undefined ? [] : [e.label.bbox]));
+    expect(labels.length).toBeGreaterThan(0);
+    expect(labels.filter((b) => overlap(b, only(sc).rect))).toEqual([]);
   });
 });
 

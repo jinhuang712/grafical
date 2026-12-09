@@ -2,11 +2,12 @@
 
 import { describe, expect, it } from "vitest";
 import type { Diagram } from "../../src/objects/index.ts";
+import { writeDiagram } from "../../src/objects/io.ts";
 import { diffDiagrams } from "../../src/operations/diff/index.ts";
 import type { Op } from "../../src/operations/ops.ts";
 import { applyOps } from "../../src/pipeline/apply.ts";
 import { catalogSyncGrouped, nested } from "../fixtures/diagrams.ts";
-import { replays } from "./replays.ts";
+import { replay } from "./replays.ts";
 
 function edited(d: Diagram, ops: Op[]): Diagram {
   const r = applyOps(d, ops);
@@ -74,7 +75,7 @@ describe('diff as operations (DECISIONS.md, "Git as the history")', () => {
         number: "7",
       },
     ]);
-    replays(null, added);
+    expect(replay(null, added).file).toBe(writeDiagram(added));
   });
 
   it("reports an added edge and a removed node with its edges", () => {
@@ -98,10 +99,10 @@ describe('diff as operations (DECISIONS.md, "Git as the history")', () => {
     ]);
     const gone = edited(nested, [{ op: "group.remove", ids: ["vpc"] }]);
     for (const b of [moved, gone, catalogSyncGrouped]) {
-      replays(nested, b);
-      replays(b, nested);
+      expect(replay(nested, b).file).toBe(writeDiagram(b));
+      expect(replay(b, nested).file).toBe(writeDiagram(nested));
     }
-    replays(null, nested);
+    expect(replay(null, nested).file).toBe(writeDiagram(nested));
   });
 
   it("builds a diagram's types, styles, edge shape and title place from nothing", () => {
@@ -113,7 +114,7 @@ describe('diff as operations (DECISIONS.md, "Git as the history")', () => {
     ]);
     const ops = diffDiagrams(null, looked);
     expect(ops.filter((o) => o.op === "type.set" || o.op === "style.set")).toHaveLength(3);
-    replays(null, looked);
+    expect(replay(null, looked).file).toBe(writeDiagram(looked));
   });
 
   it("says a type's radius, dash and head, so that a replay keeps them", () => {
@@ -125,8 +126,8 @@ describe('diff as operations (DECISIONS.md, "Git as the history")', () => {
       { op: "type.set", ids: ["ev"], base: "async", dash: "4 3", head: "off", color: "#112233" },
       { op: "type.set", ids: ["round"], base: "service", radius: "8" },
     ]);
-    replays(catalogSyncGrouped, typed);
-    replays(typed, catalogSyncGrouped);
+    expect(replay(catalogSyncGrouped, typed).file).toBe(writeDiagram(typed));
+    expect(replay(typed, catalogSyncGrouped).file).toBe(writeDiagram(catalogSyncGrouped));
   });
 
   it("takes a layer's label away, as `layer --set --label -` does", () => {
@@ -134,11 +135,11 @@ describe('diff as operations (DECISIONS.md, "Git as the history")', () => {
     expect(diffDiagrams(catalogSyncGrouped, unnamed)).toEqual([
       { op: "layer.set", ids: ["deps"], label: "-" },
     ]);
-    replays(catalogSyncGrouped, unnamed);
+    expect(replay(catalogSyncGrouped, unnamed).file).toBe(writeDiagram(unnamed));
     const placed = edited(catalogSyncGrouped, [{ op: "label.set", ids: ["deps"], at: "0.25" }]);
     expect(diffDiagrams(placed, unnamed)).toEqual([{ op: "layer.set", ids: ["deps"], label: "-" }]);
-    replays(placed, unnamed);
-    replays(unnamed, placed);
+    expect(replay(placed, unnamed).file).toBe(writeDiagram(unnamed));
+    expect(replay(unnamed, placed).file).toBe(writeDiagram(placed));
   });
 
   it('gives a group its type, built-in or its own (DECISIONS.md, "A type sets a shape and a dash, and one object cannot change them")', () => {
@@ -151,10 +152,10 @@ describe('diff as operations (DECISIONS.md, "Git as the history")', () => {
     ]);
     const untyped = edited(typed, [{ op: "group.set", ids: [first], type: "group" }]);
     for (const b of [typed, untyped]) {
-      replays(nested, b);
-      replays(b, nested);
-      replays(null, b);
+      expect(replay(nested, b).file).toBe(writeDiagram(b));
+      expect(replay(b, nested).file).toBe(writeDiagram(nested));
+      expect(replay(null, b).file).toBe(writeDiagram(b));
     }
-    replays(typed, untyped);
+    expect(replay(typed, untyped).file).toBe(writeDiagram(untyped));
   });
 });

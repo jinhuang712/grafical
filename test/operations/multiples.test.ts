@@ -14,7 +14,7 @@ import { readDiagram } from "../../src/pipeline/apply.ts";
 import { DIAMOND } from "../../src/shapes/diamond.ts";
 import { BOX } from "../../src/shapes/index.ts";
 import { createMeasurer } from "../../src/text/index.ts";
-import { expectDiffsReplay, go, refused } from "../fixtures/apply.ts";
+import { go, refused, replayedFiles } from "../fixtures/apply.ts";
 import { row } from "../fixtures/build.ts";
 
 const m = await createMeasurer();
@@ -219,6 +219,6 @@ describe("the file", () => {
   });
 
   it("diff says them as commands, and the commands give the file again", () => {
-    expectDiffsReplay(BASE, full);
+    expect(replayedFiles(BASE, full)).toEqual([full, full, BASE].map(writeGrafical));
   });
 });
