@@ -1,7 +1,7 @@
 // Every code a problem may carry, and what happened, one fixed sentence per code (DECISIONS.md, "Refusals say what
 // happened and which commands can change it"): it says what happened and never what to do.
 
-import type { DefectCode, ErrorCode, UsageCode, WarningCode } from "../core/errors.ts";
+import type { DefectCode, ErrorCode, UsageCode, WarningCode } from "../core/error-codes.ts";
 
 /** Every code a problem may carry. */
 export type Code = ErrorCode | DefectCode | UsageCode | WarningCode;

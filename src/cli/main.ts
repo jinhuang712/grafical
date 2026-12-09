@@ -3,7 +3,7 @@
 // operation error or a defect, 2 a usage error.
 
 import { Command, CommanderError } from "commander";
-import { USAGE_CODES, type UsageCode } from "../core/errors.ts";
+import { USAGE_CODES, type UsageCode } from "../core/error-codes.ts";
 import { closest, editDistance } from "../objects/file/suggest.ts";
 import { diskAt } from "../pipeline/disk.ts";
 import { commandLine } from "../pipeline/source.ts";

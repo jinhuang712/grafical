@@ -1,4 +1,5 @@
-import type { ErrorCode, Facts, OpError } from "../../core/errors.ts";
+import type { ErrorCode } from "../../core/error-codes.ts";
+import type { Facts, OpError } from "../../core/errors.ts";
 import { closest } from "../../objects/file/suggest.ts";
 import { RESET } from "../../objects/file/words.ts";
 import { markAt, putMark, takeMark } from "../../objects/marks.ts";

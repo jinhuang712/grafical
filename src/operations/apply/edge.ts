@@ -1,4 +1,5 @@
-import type { ErrorCode, OpError } from "../../core/errors.ts";
+import type { ErrorCode } from "../../core/error-codes.ts";
+import type { OpError } from "../../core/errors.ts";
 import { builtInType } from "../../objects/classes/type.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import {

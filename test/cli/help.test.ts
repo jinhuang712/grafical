@@ -7,7 +7,7 @@ import { GUIDES } from "../../src/cli/guides.ts";
 import { PAGES } from "../../src/cli/help.ts";
 import { wrongCommand } from "../../src/cli/main.ts";
 import { FILE_COMMANDS, NOUNS } from "../../src/cli/surface.ts";
-import { DEFECT_CODES, ERROR_CODES, WARNING_CODES } from "../../src/core/errors.ts";
+import { DEFECT_CODES, ERROR_CODES, WARNING_CODES } from "../../src/core/error-codes.ts";
 import { writeDiagram } from "../../src/objects/io.ts";
 import { OP_KEYS } from "../../src/objects/issues.ts";
 import { OP_NAMES } from "../../src/operations/ops.ts";

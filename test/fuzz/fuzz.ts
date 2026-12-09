@@ -4,7 +4,8 @@
 // engine's too (DECISIONS.md, "Layers unseen, groups as systems"); until the checker on this branch finds them,
 // the layout's own geometry checks count them.
 
-import type { Defect, DefectCode } from "../../src/core/errors.ts";
+import type { DefectCode } from "../../src/core/error-codes.ts";
+import type { Defect } from "../../src/core/errors.ts";
 import type { Scene } from "../../src/layout/scene/scene.ts";
 import { groupIntruders, textCrossings } from "../geometry/checks.ts";
 

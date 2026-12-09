@@ -2,7 +2,8 @@
 // its code's sentence (codes.ts) and the commands that can change it (next.ts), both fixed per code and never made
 // for the case at hand, as one block with its source and detail.
 
-import type { Defect, Facts, OpError, UsageCode, Warning } from "../core/errors.ts";
+import type { UsageCode } from "../core/error-codes.ts";
+import type { Defect, Facts, OpError, Warning } from "../core/errors.ts";
 import type { Value } from "../core/records.ts";
 import { type Code, DESCRIPTIONS } from "./codes.ts";
 import { ordered, typedIds } from "./detail.ts";

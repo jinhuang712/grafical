@@ -2,7 +2,8 @@
 // raises, and the speaker that prints answers and runs writes for one command line as typed.
 
 import { CommanderError } from "commander";
-import type { Facts, UsageCode } from "../core/errors.ts";
+import type { UsageCode } from "../core/error-codes.ts";
+import type { Facts } from "../core/errors.ts";
 import { parseOp } from "../operations/ops.ts";
 import type { Disk } from "../pipeline/disk.ts";
 import type { WriteMode } from "../pipeline/pipeline.ts";

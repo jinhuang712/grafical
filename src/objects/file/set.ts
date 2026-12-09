@@ -4,7 +4,8 @@
 // order, so that refusals keep the block's order. What one attribute does alone stays beside its sort's table.
 
 import { z } from "zod";
-import type { ErrorCode, OpError } from "../../core/errors.ts";
+import type { ErrorCode } from "../../core/error-codes.ts";
+import type { OpError } from "../../core/errors.ts";
 import type { Table, Target } from "./attribute.ts";
 import { closest } from "./suggest.ts";
 import { listOf, RESET } from "./words.ts";

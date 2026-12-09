@@ -1,7 +1,8 @@
 // grafical's library surface. The command line in src/cli is built on it.
 
 export { check } from "./check/index.ts";
-export type { Defect, DefectCode, OpError } from "./core/errors.ts";
+export type { DefectCode } from "./core/error-codes.ts";
+export type { Defect, OpError } from "./core/errors.ts";
 export type { Point, Rect } from "./core/geometry.ts";
 export { layout } from "./layout/index.ts";
 export type * from "./layout/scene/scene.ts";

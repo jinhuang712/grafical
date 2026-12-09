@@ -6,7 +6,8 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, isAbsolute, join, normalize } from "node:path";
-import type { ErrorCode, OpError } from "../core/errors.ts";
+import type { ErrorCode } from "../core/error-codes.ts";
+import type { OpError } from "../core/errors.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import { marksByNode } from "../objects/marks.ts";
 import {
