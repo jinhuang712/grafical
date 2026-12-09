@@ -27,6 +27,7 @@ const WHOLE: readonly string[] = [
   "meeting",
   "members",
   "order",
+  "parse-labels",
   "places",
   "runs",
 ];

@@ -8,15 +8,10 @@ import {
   type TypeSort,
   typeAttrsOf,
 } from "../objects/classes/type.ts";
-import {
-  build,
-  type Diagram,
-  FORMAT_VERSION,
-  fileSchema,
-  parseLabels,
-} from "../objects/diagram.ts";
+import { build, type Diagram, FORMAT_VERSION, fileSchema } from "../objects/diagram.ts";
 import { parseGrafical } from "../objects/io.ts";
 import { badFileChoice, issuesToErrors } from "../objects/issues.ts";
+import { parseLabels } from "../objects/parse-labels.ts";
 import { everyNode, nodesIn } from "../objects/places.ts";
 import { builtInTypes, typeKinds } from "../theme/paint.ts";
 import type { Themes } from "../theme/themes.ts";
