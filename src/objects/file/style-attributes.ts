@@ -33,8 +33,11 @@ export type SizeMultiple = (typeof SIZE_MULTIPLES)[number];
  */
 export const SPACE_MAX = 400;
 
-/** The widest border a style may set, in pixels, so that a slip is refused. The code and its history give no reason for 8. */
-const BORDER_WIDTH_MAX = 8;
+/**
+ * The widest border anything may set, in pixels, so that a slip is refused: a type, a style or a stylesheet. The
+ * code and its history give no reason for 8.
+ */
+export const BORDER_WIDTH_MAX = 8;
 
 /** The most a size of a look may be, in pixels, such as a radius: a bound past any a picture draws, so a slip is refused. */
 export const SIZE_MAX = 64;

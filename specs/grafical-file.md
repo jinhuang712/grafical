@@ -197,7 +197,7 @@ A default is left out here as everywhere, and a file that holds one is refused: 
 | `head` | `on` or `off`, for an edge type |
 | `fill` | a color |
 | `border` | a color |
-| `border-width` | a number |
+| `border-width` | pixels from 0 to 8, and 0 draws no border |
 | `color` | a color |
 
 <a id="spec-grafical-file-style"></a>
@@ -209,7 +209,7 @@ A style holds any look `grafical` can draw, the room around what marks it and a 
 |---|---|
 | `fill` | a color |
 | `border` | a color |
-| `border-width` | a number |
+| `border-width` | pixels from 0 to 8, and 0 draws no border |
 | `color` | a color |
 | `weight` | a level or a number |
 | `margin-top` `margin-right` `margin-bottom` `margin-left` | pixels |

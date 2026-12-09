@@ -109,6 +109,19 @@ describe('stylesheets (DECISIONS.md, "A stylesheet is a .grafical file, and the 
     expect(at("type widget")).toBeDefined();
   });
 
+  it("bound a border as a type or a style of the diagram's own is bounded, at 8 px", () => {
+    const sheet = (block: string) =>
+      parseStylesheet(`<stylesheet> {\n  format: 1\n}\n\n${block}\n`, "x.grafical");
+    expect((sheet("<type> node {\n  border-width: 8\n}") as Theme).paint.node.strokeWidth).toBe(8);
+    const refused = (block: string) => (sheet(block) as OpError[]).map((e) => [e.code, e.field]);
+    expect(refused("<type> node {\n  border-width: 30\n}")).toEqual([
+      ["bad-stylesheet", "type node.border-width"],
+    ]);
+    expect(refused("<type> group {\n  border-width: 30\n}")).toEqual([
+      ["bad-stylesheet", "type group.border-width"],
+    ]);
+  });
+
   it('declare each type of node by its shape in the built-in ones only (DECISIONS.md, "The code is cut by five concepts: element, shape, class, theme and layout")', () => {
     for (const name of Object.keys(THEMES)) {
       const kinds = (THEMES[name] as Theme).paint.node.kinds;

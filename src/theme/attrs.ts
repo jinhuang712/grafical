@@ -4,7 +4,7 @@
 import { GRID } from "../core/geometry.ts";
 import { WEIGHT_LEVEL, WEIGHT_MAX, WEIGHT_MIN } from "../objects/edges/edge.ts";
 import { HEX, HUES, isColor, SHADES, type Shade } from "../objects/file/color.ts";
-import { DASH, SIZE_MAX, SPACE_MAX } from "../objects/file/style-attributes.ts";
+import { BORDER_WIDTH_MAX, DASH, SIZE_MAX, SPACE_MAX } from "../objects/file/style-attributes.ts";
 import { SHAPES } from "../shapes/index.ts";
 
 /** What a value must be. */
@@ -12,6 +12,7 @@ export type Kind =
   | "color"
   | "hex"
   | "size"
+  | "border-width"
   | "width"
   | "dash"
   | "text-size"
@@ -67,7 +68,7 @@ function box(key: string): Record<string, Attr> {
   return {
     fill: a("color", "paint", key, "fill"),
     border: a("color", "paint", key, "stroke"),
-    "border-width": a("size", "paint", key, "strokeWidth"),
+    "border-width": a("border-width", "paint", key, "strokeWidth"),
     radius: a("size", "paint", key, "radius"),
   };
 }
@@ -133,7 +134,7 @@ function laneAttrs(): Record<string, Attr> {
 function nodeAttrs(): Record<string, Attr> {
   return {
     radius: a("size", "paint", "node", "radius"),
-    "border-width": a("size", "paint", "node", "strokeWidth"),
+    "border-width": a("border-width", "paint", "node", "strokeWidth"),
     color: a("color", "paint", "text", "nodeLabel"),
     "sublabel-color": a("color", "paint", "text", "nodeSublabel"),
     ...text("node-label"),
@@ -267,6 +268,7 @@ const IS_KIND: Record<Kind, (raw: unknown) => boolean> = {
   hex: (raw) => typeof raw === "string" && HEX.test(raw),
   dash: (raw) => typeof raw === "string" && DASH.test(raw),
   size: (raw) => within(raw, 0, SIZE_MAX),
+  "border-width": (raw) => within(raw, 0, BORDER_WIDTH_MAX),
   width: (raw) => within(raw, WEIGHT_MIN, WEIGHT_MAX),
   "text-size": (raw) => within(raw, TEXT_SIZE_RANGE.min, TEXT_SIZE_RANGE.max),
   "text-weight": (raw) => TEXT_WEIGHTS.includes(raw),

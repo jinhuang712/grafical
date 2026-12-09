@@ -78,6 +78,7 @@ What changed in each release of `grafical`, from the side of the agent that draw
   - The agent may run it across or down and put it under the title or the picture.
   - The agent may draw a frame round it.
 - A border width of 0 draws no border.
+- A stylesheet's `<type>` takes a border width from 0 to 8 px, as a type or a style of the diagram's own does, where it took up to 64.
 
 <a id="changelog-what-the-agent-reads-back"></a>
 ### What the agent reads back
