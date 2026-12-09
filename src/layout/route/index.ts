@@ -24,9 +24,10 @@
 
 import type { Edge } from "../../objects/edges/edge.ts";
 import type { PLayer, PNode } from "../place/across.ts";
+import { assignBundles } from "./bundles.ts";
 import { chooseGaps } from "./choose.ts";
 import { channels, gapsOf } from "./gaps.ts";
-import { assignBundles, chooseUturnGutters, makePlan } from "./plan.ts";
+import { makePlan } from "./plan.ts";
 import { centreEdges, placePorts, straightenPorts } from "./ports.ts";
 import { chooseSideEntries, chooseSideExits } from "./sides.ts";
 import { assignGapTracks } from "./tracks.ts";
@@ -41,6 +42,7 @@ import {
   type Visit,
 } from "./types.ts";
 import { cmp } from "./util.ts";
+import { chooseUturnGutters } from "./uturn.ts";
 
 /** What every routing pass reads: the placement, the edges in ID order, and what to keep clear of. */
 interface Pass {
