@@ -5,8 +5,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { check } from "../../src/check/index.ts";
-import { countCrossings } from "../../src/check/measures.ts";
-import { layout } from "../../src/layout/index.ts";
+import { crossingsOf, layout } from "../../src/layout/index.ts";
 import type { Scene } from "../../src/layout/scene/scene.ts";
 import type { Diagram } from "../../src/objects/index.ts";
 import { readDiagram } from "../../src/pipeline/apply.ts";
@@ -19,7 +18,7 @@ function crossings(s: Scene, a: string, b: string): number {
   const ea = s.edges.find((e) => e.id === a);
   const eb = s.edges.find((e) => e.id === b);
   if (ea === undefined || eb === undefined) throw new Error(`${a} ${b}`);
-  return countCrossings([ea, eb]);
+  return crossingsOf([ea, eb]).points;
 }
 
 describe("label slots", () => {

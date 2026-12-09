@@ -4014,6 +4014,17 @@ link: relates show
   - Proposed issue: one way to count crossings and bends, in Clean up of [[a-good-picture-with-nothing-tuned]].
 - **Created**: 2026-11-13
 - **Found**: looking into the names of the layout's files, 2026-11-13.
+- **Done** on 2026-12-09: `src/layout/stats.ts` counts crossings by the points where routes cross and bends by their corners, once, for the route cost, the counts, the checks, `pnpm bench` and the tests.
+  - `countCrossings` and `src/check/measures.ts` are gone, with the bend counter of `bench/diff-measure.ts`, and the limit of two bends is named once as `MAX_BENDS`.
+  - `pnpm bench diff main --seeds 200` changed 0 of 20 fixtures and 0 of 200 seeds, and it now prints crossings by points: 294 over the fixtures.
+  - The routing cases count 15 crossings by points and 15 by pairs.
+
+**Why the route of through-group grew**
+
+- **Description**: `pnpm bench routes` finds the case through-group worse than its baseline of 2026-11-08: 0 crossings where it had 1, 8 bends where it had 9, and a length of 1072 where it had 764.
+  - 150 commits changed the layout or the shapes since, and none was looked into.
+  - The baseline stays until the owner's eye judges the new route, since a longer route with fewer bends can read better or worse.
+- **Found**: counting the routing cases again for one way to count crossings, 2026-12-09.
 
 **Why a test of the viewer fails at times**
 
@@ -8836,11 +8847,11 @@ kind: eval
 
 title: Routing cases
 
-proof: 29 cases on 2026-11-11
+proof: 29 cases on 2026-12-09
 
 class: measure
 
-value: 16 crossings, 125 bends
+value: 15 crossings, 124 bends
 
 parent: clear-at-once
 
@@ -8865,11 +8876,13 @@ What the router does on small cases that each test one standard of a good route.
 **Formula:**
 
 ```
-M3 = total crossings and total bends over the cases
+M3 = total crossings, by the points where routes cross, and total bends over the cases
      with the cases better and worse than the saved baseline
 ```
 
-**Last value:** 16 crossings and 125 bends over 29 cases on 2026-11-11 with 0 defects, as on 2026-11-07.
+**Last value:** 15 crossings and 124 bends over 29 cases on 2026-12-09 with 0 defects, and one case worse than its baseline: through-group.
+
+- The crossings are counted by points from 2026-12-09, and by pairs of edges before. The two counts gave 15 on 2026-12-09.
 
 == goals-m4-command-use
 kind: eval

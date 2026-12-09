@@ -42,7 +42,7 @@ export const spikeOrder: Diagram = withLayers(
 
 if (import.meta.main) {
   const s = layout(spikeOrder, createStubMeasurer());
-  const st = routeStats(s.edges.map((e) => e.points));
+  const st = routeStats(s.edges);
   say(`spike order: crossings ${st.crossings}, bends ${st.bends}, length ${st.length}`);
   say(mechanical(defects(s)));
 }

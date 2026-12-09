@@ -1,12 +1,12 @@
 // The totals of the drawing (specs/checks.md, "Counts"): one line of numbers with no threshold, and the edges the
 // bent and passing counts take. Pure.
 
+import { MAX_BENDS } from "../layout/index.ts";
 import type { Scene } from "../layout/scene/scene.ts";
 import type { Diagram } from "../objects/index.ts";
 import { nodesIn } from "../objects/places.ts";
 import type { Composition } from "./composition.ts";
 import type { Counts, DrawnEdge, DrawnNode } from "./drawn.ts";
-import { MAX_BENDS } from "./measures.ts";
 
 /** The edges drawn with more than two bends (DECISIONS.md, "Who chose is punished"), in drawing order. */
 export function bentEdges(drawnAll: DrawnEdge[]): DrawnEdge[] {

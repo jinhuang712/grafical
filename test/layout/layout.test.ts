@@ -28,7 +28,7 @@ import { taste } from "../geometry/taste.ts";
 import { say } from "../say.ts";
 
 const m = createStubMeasurer();
-const crossings = (d: Diagram) => routeStats(layout(d, m).edges.map((x) => x.points)).crossings;
+const crossings = (d: Diagram) => routeStats(layout(d, m).edges).crossings;
 
 describe("no mechanical defects", () => {
   for (const [name, d] of layoutFixtures) {
@@ -45,7 +45,7 @@ describe("no mechanical defects", () => {
 
   it("route measures", () => {
     for (const [name, d] of layoutFixtures) {
-      const st = routeStats(layout(d, m).edges.map((x) => x.points));
+      const st = routeStats(layout(d, m).edges);
       say(`${name}: crossings ${st.crossings}, bends ${st.bends}, length ${st.length} px`);
     }
     // The phase 0 spike: 68 crossings on catalog-sync, libavoid-js 40.

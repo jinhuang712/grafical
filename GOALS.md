@@ -584,17 +584,19 @@ What the router does on small cases that each test one standard of a good route.
 **Formula:**
 
 ```
-M3 = total crossings and total bends over the cases
+M3 = total crossings, by the points where routes cross, and total bends over the cases
      with the cases better and worse than the saved baseline
 ```
 
-**Last value:** 16 crossings and 125 bends over 29 cases on 2026-11-11 with 0 defects, as on 2026-11-07.
+**Last value:** 15 crossings and 124 bends over 29 cases on 2026-12-09 with 0 defects, and one case worse than its baseline: through-group.
+
+- The crossings are counted by points from 2026-12-09, and by pairs of edges before. The two counts gave 15 on 2026-12-09.
 
 | Target | Last value | Result |
 |---|---|---|
-| none | 16 crossings, 125 bends | 📊 none |
+| none | 15 crossings, 124 bends | 📊 none |
 
-**Proof**: 29 cases on 2026-11-11
+**Proof**: 29 cases on 2026-12-09
 
 **Watched by** (1):
 

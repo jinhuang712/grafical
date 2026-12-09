@@ -7,7 +7,6 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { parse, stringify } from "yaml";
 import { check } from "../src/check/index.ts";
-import { countCrossings } from "../src/check/measures.ts";
 import { layout } from "../src/layout/index.ts";
 import type { Scene } from "../src/layout/scene/scene.ts";
 import { routeStats } from "../src/layout/stats.ts";
@@ -79,9 +78,9 @@ function measureCase(c: Case, m: Measurer): { numbers: Numbers; scene: Scene } {
   const d = loadDiagram(diskAt(process.cwd()), c.file ?? join(HOME, `${c.name}.grafical`));
   if (isReport(d)) throw new Error(`${c.name}: ${d.errors?.[0]?.code ?? "unreadable"}`);
   const scene = layout(d, m);
-  const stats = routeStats(scene.edges.map((e) => e.points));
+  const stats = routeStats(scene.edges);
   const numbers: Numbers = {
-    crossings: countCrossings(scene.edges),
+    crossings: stats.crossings,
     bends: stats.bends,
     length: stats.length,
     detour: detourOf(scene.edges),
