@@ -5,14 +5,8 @@ import type { TypeRamp } from "../../theme/themes.ts";
 import { empty, placeLine, placeLines } from "../base/lines.ts";
 import { FRAME, TEXT } from "../base/sizes.ts";
 import { ceil4, ceil8 } from "../base/snap.ts";
-import {
-  type LegendGrid,
-  legendEntries,
-  legendGrid,
-  type Named,
-  placeLegend,
-  widestEntry,
-} from "../labels/legend.ts";
+import { legendEntries, type Named } from "../labels/legend.ts";
+import { type LegendGrid, legendGrid, placeLegend, widestEntry } from "../labels/legend-grid.ts";
 import { measureText } from "../labels/text.ts";
 import { outsideOf } from "../place/group-frames.ts";
 import type { PlacedText, SceneLegendItem } from "../scene/scene.ts";
