@@ -188,7 +188,6 @@ const bandEndsOf = (c: Banded) =>
     ]),
   );
 
-/** The edges that never leave by a side: those to a column lane, and those that meet a bar at its top or bottom. */
 /** Each wall across as the router keeps edges out of it: its space, its gutter, and the edges it lets through. */
 function wallRoomsOf(d: Diagram, placed: Placed): WallRoom[] {
   return placed.acrossWalls.flatMap(({ id, x0, x1, gutter }) => {
@@ -199,6 +198,7 @@ function wallRoomsOf(d: Diagram, placed: Placed): WallRoom[] {
   });
 }
 
+/** The edges that never leave by a side: those to a column lane, and those that meet a bar at its top or bottom. */
 const noSideExitOf = (c: Banded, run: ReturnType<typeof laneRun>) =>
   new Set([
     ...(run === "columns"
