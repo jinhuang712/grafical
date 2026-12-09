@@ -16,16 +16,13 @@ import {
   addRender,
   addShow,
   addView,
-  type Speaker,
-  speaker,
-  UsageError,
-  usage,
 } from "./commands.ts";
 import type { Context } from "./context.ts";
 import { opCommands } from "./diff.ts";
 import { PAGES, PROGRAM_ABOUT, PROGRAM_AFTER } from "./help.ts";
 import { addNouns } from "./nouns/index.ts";
 import { type Block, usageBlock } from "./problems.ts";
+import { type Speaker, speaker, UsageError, usage } from "./speaker.ts";
 import { inward, learn, SURFACE_HELP, surfaceName } from "./surface.ts";
 
 /** A page's paragraph as the agent reads it: one line a paragraph, so that the help wraps it at 80 columns as it prints it. */

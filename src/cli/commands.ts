@@ -1,38 +1,26 @@
 // The commands that are no noun's: show, diff, check, render, view, guide and library (CLI.md), each added to the
-// command line with its action, and how a command says its answer.
+// command line with its action.
 
 import { basename, dirname, join } from "node:path";
-import { type Command, CommanderError } from "commander";
+import type { Command } from "commander";
 import { drawingText } from "../check/drawing.ts";
-import type { Facts, UsageCode } from "../core/errors.ts";
 import { record } from "../core/records.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import { closest } from "../objects/file/suggest.ts";
 import { diffDiagrams } from "../operations/diff/index.ts";
-import { parseOp } from "../operations/ops.ts";
 import type { Disk } from "../pipeline/disk.ts";
-import type { WriteMode } from "../pipeline/pipeline.ts";
-import { failure, isReport, loadDiagram } from "../pipeline/pipeline.ts";
+import { isReport, loadDiagram } from "../pipeline/pipeline.ts";
 import { checkFile, drawingOf, type Pictures, renderFile } from "../pipeline/read.ts";
-import { commandLine, type Origin } from "../pipeline/source.ts";
 import { THEMES } from "../theme/themes.ts";
-import { type Answer, answerJson, answerText, exitOf } from "./answer.ts";
+import type { Answer } from "./answer.ts";
 import type { Context } from "./context.ts";
 import { atRevision, commandLines } from "./diff.ts";
 import { GUIDES, guideList, guideNamed } from "./guides.ts";
 import type { Opts } from "./nouns/shared.ts";
-import { type Block, usageBlock } from "./problems.ts";
 import { diagramJson, showDiagram, showObject } from "./show.ts";
+import { formatOf, type Speaker, usage } from "./speaker.ts";
 import { openWindow, startViewer, windowSize } from "./view.ts";
-import { blocks, refused, runWrite, tryWrite } from "./write.ts";
-
-/** How an answer is printed: as text, or as one JSON object with --json. */
-export type Format = "text" | "json";
-
-/** The format a command's options ask for. */
-export function formatOf(opts: Opts): Format {
-  return opts.json === true ? "json" : "text";
-}
+import { blocks, refused } from "./write.ts";
 
 /** The lowest and the highest scale a PNG is rendered at. */
 const SCALE = { min: 1, max: 4 };
@@ -40,79 +28,6 @@ const SCALE = { min: 1, max: 4 };
 const MAX_PORT = 65535;
 /** How many likely guides a misspelt guide's name is given. */
 const GUIDES_LIKELY = 2;
-
-/** A command line grafical cannot read: exit 2, with its block in place of anything else. */
-export class UsageError extends CommanderError {
-  readonly problem: Block;
-  constructor(problem: Block) {
-    super(2, "grafical.usage", problem.code);
-    this.problem = problem;
-  }
-}
-
-/** A usage error of a code, with what was given and its facts. */
-export function usage(code: UsageCode, given: { field?: string; found?: string }, facts?: Facts) {
-  return new UsageError(usageBlock(code, given, facts));
-}
-
-/** How the commands answer, for one command line as typed. */
-export interface Speaker {
-  /** The disk as the run sees it. */
-  disk: Disk;
-  /** Writes to standard output. */
-  out: (text: string) => void;
-  /** Prints the answer in the format and sets the exit code. */
-  say: (a: Answer, format: Format) => void;
-  /** Runs an operation built from flags through the shared write path. */
-  write: (
-    file: string,
-    raw: Record<string, unknown>,
-    opts: Opts,
-    mode?: WriteMode,
-  ) => Promise<void>;
-  /** The exit code the answers so far set: 0 until one sets another. */
-  code: () => number;
-}
-
-/**
- * How the commands answer for a run: each problem with the command line as typed as its source where nothing else
- * caused it, every path read against the run's folder.
- */
-export function speaker(ctx: Context, disk: Disk): Speaker {
-  const typed = ctx.words;
-  let code = 0;
-  const asTyped = (): Origin => ({ command: commandLine(typed) });
-  const own = (a: Answer): Answer => {
-    if (a.problems === undefined) return a;
-    const command = commandLine(typed);
-    return {
-      ...a,
-      problems: a.problems.map((b) => (b.source !== undefined ? b : { ...b, source: command })),
-    };
-  };
-  const say = (a: Answer, format: Format) => {
-    const mine = own(a);
-    ctx.out(format === "json" ? `${JSON.stringify(answerJson(mine))}\n` : answerText(mine));
-    code = exitOf(mine);
-  };
-  /**
-   * With --try (FEATURES.md, "Trying a change") it writes nothing, and a command it would refuse is refused as the
-   * write would refuse it.
-   */
-  const write = async (
-    file: string,
-    raw: Record<string, unknown>,
-    opts: Opts,
-    mode: WriteMode = "change",
-  ) => {
-    const format = formatOf(opts);
-    const op = parseOp(raw, 0);
-    if (Array.isArray(op)) say(refused(failure(op)), format);
-    else if (opts.try === true) say(await tryWrite(disk, file, op, asTyped()), format);
-    else say(await runWrite(disk, file, op, asTyped(), mode), format);
-  };
-  return { disk, out: ctx.out, say, write, code: () => code };
-}
 
 /** The path a render writes beside the file, without its extension. */
 function renderName(file: string): string {
