@@ -2726,7 +2726,7 @@ The agent's view of a diagram, in place of reading the file.
 
 **Relates** (1):
 
-- ⬜ Clean up after A good picture with nothing tuned (`clean-up-after-a-good-picture-with`)
+- ✅ Clean up after A good picture with nothing tuned (`clean-up-after-a-good-picture-with`)
 
 <a id="everything-about-one-object"></a>
 #### 5.1.1 Everything about one object

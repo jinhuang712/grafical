@@ -404,7 +404,7 @@ Once the work of [A good picture with nothing tuned](#a-good-picture-with-nothin
 - ✅ A shape is one file and a type of node is data (`a-shape-is-one-file-and-a-type-of-node`)
 - ✅ Each sort is turned into geometry in one place (`each-sort-is-turned-into-geometry-in-one`)
 - ✅ One declaration for each attribute (`one-declaration-for-each-attribute`)
-- ⬜ Clean up after A good picture with nothing tuned (`clean-up-after-a-good-picture-with`)
+- ✅ Clean up after A good picture with nothing tuned (`clean-up-after-a-good-picture-with`)
 - ✅ The tests of the command line run in their own process (`the-tests-of-the-command-line-run-in`)
 - ✅ No node is attached to another node (`no-node-is-attached-to-another-node`)
 - ✅ The column grid lies with the layout (`the-column-grid-lies-with-the-layout`)
@@ -465,7 +465,7 @@ The words of the command line and of the file are settled, and then the answers,
 
 **The words** ⬜
 
-The owner settles them in one talk: [IDs from the engine](FEATURES.md#ids-from-the-engine) · [A tuned file form](FEATURES.md#a-tuned-file-form) · a diagram without a title. The registry of the sorts comes before the IDs, since four lists of the code say which sort an ID names.
+The owner settles them in one talk: [IDs from the engine](FEATURES.md#ids-from-the-engine) · [A tuned file form](FEATURES.md#a-tuned-file-form) · a diagram without a title · the name of `both-on-link`, which holds for any type with no arrowhead · where the words about each type live, which the help, the guides and the guesses of `src/objects/guesses.ts` each list by hand. The registry of the sorts comes before the IDs, since four lists of the code say which sort an ID names.
 
 **Exit criteria:**
 
@@ -794,7 +794,7 @@ Once the work of [Release 0.1.0](#release-0-1-0) is done, its code is made easy 
   - [Stability](GOALS.md#goals-r1-stability)
   - [Mechanical defects](GOALS.md#goals-r2-mechanical-defects)
 
-**Delivers** (7):
+**Delivers** (8):
 
 - ⬜ [Speed](FEATURES.md#speed)
 - ⬜ [The npm package](FEATURES.md#the-npm-package)
@@ -803,6 +803,7 @@ Once the work of [Release 0.1.0](#release-0-1-0) is done, its code is made easy 
 - ⬜ Pictures in the proposal (`pictures-in-the-proposal`)
 - ⬜ A check for the rules of a commit (`a-check-for-the-rules-of-a-commit`)
 - ⬜ Clean up after Release 0.1.0 (`clean-up-after-release-0-1-0`)
+- ⬜ A test of the viewer fails at times (`a-test-of-the-viewer-fails-at-times`)
 
 **Shipped by** (1):
 

@@ -113,10 +113,10 @@ edge-to-group:
   detour: 1
   defects: 0
 through-group:
-  crossings: 1
-  bends: 9
-  length: 764
-  detour: 1.22
+  crossings: 0
+  bends: 8
+  length: 1072
+  detour: 1.38
   defects: 0
 nested-groups:
   crossings: 0
