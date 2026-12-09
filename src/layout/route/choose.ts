@@ -1,6 +1,7 @@
 // How each path of the layered routing takes its gaps: the corridor a team of mates shares through the layers it
 // passes, ranked by travel, crossings and text (specs/routing.md), and the gap per layer where every corridor is full.
 
+import { GRID } from "../../core/geometry.ts";
 import { portInset } from "../../shapes/index.ts";
 import { ROUTE } from "../base/sizes.ts";
 import { centreX, type PNode } from "../place/across.ts";
@@ -9,7 +10,7 @@ import { certainCrossings } from "./crossings.ts";
 import { capacity } from "./gaps.ts";
 import { gapKey, trackKey } from "./keys.ts";
 import { freeParts, wallSpans } from "./spans.ts";
-import { CROSS, EPS, type Gap, GRID, JOG, type Plan, type RouteExtra } from "./types.ts";
+import { CROSS, EPS, type Gap, JOG, type Plan, type RouteExtra } from "./types.ts";
 import { clamp, dist, step } from "./util.ts";
 
 /** What the choice of every path's gaps reads and keeps. */

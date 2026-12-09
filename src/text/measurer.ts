@@ -2,6 +2,7 @@
 // It takes font bytes, so it has no file system dependency. See fonts.ts.
 
 import * as hb from "harfbuzzjs";
+import { GRID } from "../core/geometry.ts";
 import { breakPoints, isSpace } from "./breaks.ts";
 import type { FontFace, Line, Measurer, Run, TextMetrics, TextStyle, TextWeight } from "./types.ts";
 
@@ -26,9 +27,6 @@ interface Shaper {
 
 const FACES: FontFace[] = ["inter-400", "inter-600", "noto-400", "noto-600"];
 const CACHE_LIMIT = 20000;
-
-/** Line heights round up to a multiple of this many px, so that lines stay on the 4 px grid. */
-const LINE_GRID = 4;
 
 /** The smallest font size, in px, whose line height rounds to the grid; smaller sizes keep the natural height. */
 const LINE_GRID_MIN_SIZE = 4;
@@ -158,9 +156,7 @@ function createMetrics(fonts: Record<FontFace, Loaded>): (style: TextStyle) => T
       // Round up to a multiple of the grid. Tiny sizes keep the natural height.
       const natural = asc + desc;
       const lineHeight =
-        style.size >= LINE_GRID_MIN_SIZE
-          ? Math.ceil(natural / LINE_GRID - ROUND_SLACK) * LINE_GRID
-          : natural;
+        style.size >= LINE_GRID_MIN_SIZE ? Math.ceil(natural / GRID - ROUND_SLACK) * GRID : natural;
       m = { ascent: asc, descent: desc, lineHeight };
       metricsCache.set(key, m);
     }

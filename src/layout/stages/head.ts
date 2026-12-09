@@ -1,4 +1,4 @@
-import type { Point, Rect } from "../../core/geometry.ts";
+import { GRID, type Point, type Rect } from "../../core/geometry.ts";
 import type { DiagramText } from "../../objects/texts/text.ts";
 import type { Line } from "../../text/types.ts";
 import type { TypeRamp } from "../../theme/themes.ts";
@@ -14,8 +14,6 @@ import type { across } from "./across.ts";
 
 /** The least half width of a picture, so that one with little in it is still wide enough to read as a picture. */
 const MIN_HALF_WIDTH = 80;
-/** The grid the picture's centre line keeps to, as every x of the layout does. */
-const CENTRE_GRID = 4;
 
 /** The legend as the frame holds it: its grid, the room its frame adds inside, and the size it counts as. */
 export interface LegendPlan {
@@ -108,7 +106,7 @@ function centring(c: ReturnType<typeof across>, textLeft: number, textRight: num
     return { shift: 0, half: ceil4(Math.max(c.half, MIN_HALF_WIDTH)) };
   }
   const [lo, hi] = [c.drawLo - textLeft, c.drawHi + textRight];
-  const shift = Math.round((lo + hi) / (2 * CENTRE_GRID)) * CENTRE_GRID;
+  const shift = Math.round((lo + hi) / (2 * GRID)) * GRID;
   return { shift, half: ceil4(Math.max(Math.max(shift - lo, hi - shift), MIN_HALF_WIDTH)) };
 }
 

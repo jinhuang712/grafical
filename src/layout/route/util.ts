@@ -1,5 +1,5 @@
+import { GRID } from "../../core/geometry.ts";
 import { ROUTE } from "../base/sizes.ts";
-import { GRID } from "./types.ts";
 
 /** Orders two strings by their code units, the same on every machine and in every locale. */
 export function cmp(a: string, b: string): number {

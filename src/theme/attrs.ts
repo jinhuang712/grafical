@@ -1,9 +1,10 @@
 // What a stylesheet's attributes are: for each block a stylesheet may hold, the attributes it may set, the place each lands
 // in a theme and the kind of value it takes (DECISIONS.md, "A stylesheet is a .grafical file, and the built-in ones form a library").
 
+import { GRID } from "../core/geometry.ts";
 import { WEIGHT_LEVEL, WEIGHT_MAX, WEIGHT_MIN } from "../objects/edges/edge.ts";
 import { HEX, HUES, isColor, SHADES, type Shade } from "../objects/file/color.ts";
-import { DASH, SIZE_MAX } from "../objects/file/style-attributes.ts";
+import { DASH, SIZE_MAX, SPACE_MAX } from "../objects/file/style-attributes.ts";
 import { SHAPES } from "../shapes/index.ts";
 
 /** What a value must be. */
@@ -19,9 +20,6 @@ export type Kind =
   | "space"
   | "shape"
   | "head";
-
-/** The most a margin or a gap may be, in pixels. */
-export const SPACE_MAX = 400;
 
 /**
  * The spacing attributes as the file writes them, with the field each sets (DECISIONS.md, "Styles set spacing as
@@ -258,9 +256,6 @@ const SEMIBOLD_WEIGHT = 600;
 /** The two weights a text may take: regular and semibold, which the bundled fonts carry. */
 const TEXT_WEIGHTS: readonly unknown[] = [REGULAR_WEIGHT, SEMIBOLD_WEIGHT];
 
-/** A spacing is a multiple of this many pixels, so that it keeps the 4 px grid. */
-const SPACE_GRID = 4;
-
 /** Whether a raw value is a number from `min` to `max`. */
 function within(raw: unknown, min: number, max: number): raw is number {
   return typeof raw === "number" && raw >= min && raw <= max;
@@ -276,7 +271,7 @@ const IS_KIND: Record<Kind, (raw: unknown) => boolean> = {
   "text-size": (raw) => within(raw, TEXT_SIZE_RANGE.min, TEXT_SIZE_RANGE.max),
   "text-weight": (raw) => TEXT_WEIGHTS.includes(raw),
   nesting: (raw) => raw === "alternate" || raw === "shade",
-  space: (raw) => within(raw, 0, SPACE_MAX) && raw % SPACE_GRID === 0,
+  space: (raw) => within(raw, 0, SPACE_MAX) && raw % GRID === 0,
   shape: (raw) => typeof raw === "string" && Object.hasOwn(SHAPES, raw),
   head: (raw) => raw === "on" || raw === "off",
 };

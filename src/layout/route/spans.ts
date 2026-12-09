@@ -1,4 +1,5 @@
-import { EPS, GRID, type Plan, type RouteExtra, type WallRoom } from "./types.ts";
+import { GRID } from "../../core/geometry.ts";
+import { EPS, type Plan, type RouteExtra, type WallRoom } from "./types.ts";
 import { clamp, snap } from "./util.ts";
 
 /** What the layers forbid a vertical track where it enters one from above and where it leaves one downward. */

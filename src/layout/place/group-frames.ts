@@ -1,11 +1,12 @@
 // The boxes drawn around groups across, and where their labels sit (DECISIONS.md, "A region's label sits at a
 // fraction of a side"): the room each label takes, the sides of each box and how far its border and label reach.
 
+import { GRID } from "../../core/geometry.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import { labelOf, titleOf as titleIn } from "../../objects/labels.ts";
 import type { GroupTitle } from "../../objects/texts/label.ts";
 import { GROUP } from "../base/sizes.ts";
-import { ceilTo, GRID } from "../base/snap.ts";
+import { ceilTo } from "../base/snap.ts";
 import type { PGroup, PlaceText } from "./across.ts";
 import type { Across, TitleRoom } from "./column-facts.ts";
 import type { GroupTree } from "./group-tree.ts";

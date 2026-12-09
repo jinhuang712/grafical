@@ -28,7 +28,7 @@ export interface Steering {
 export const EPS = 0.01;
 /** How far apart two runs of one axis stay, one track pitch. */
 const CLEAR = 12;
-/** How near a steered run may come to the canvas's top and left edges. */
+/** How near a steered run may come to the canvas's top and left edges. The code and its history give no reason for 8 px. */
 const CANVAS_CLEAR = 8;
 /** Whether the run a-b is horizontal. */
 export const flat = (a: Point, b: Point) => Math.abs(a.y - b.y) < EPS;

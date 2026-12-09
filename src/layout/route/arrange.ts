@@ -1,4 +1,5 @@
-import { EPS, GRID } from "./types.ts";
+import { GRID } from "../../core/geometry.ts";
+import { EPS } from "./types.ts";
 
 /** count points spread evenly over [lo, hi], or its middle for one point. */
 export function evenly(count: number, lo: number, hi: number): number[] {

@@ -1,8 +1,8 @@
 // How tall a gutter is for the tracks it holds (DECISIONS.md, "Styles set spacing as CSS does, and a later style
 // wins"). Pure.
 
+import { GRID } from "../../core/geometry.ts";
 import { ROUTE } from "../base/sizes.ts";
-import { GRID } from "../base/snap.ts";
 import type { Spacing } from "../base/space.ts";
 
 /** How far a gutter's first track lies below its top, and its last track above its bottom. */

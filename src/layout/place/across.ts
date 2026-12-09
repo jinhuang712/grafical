@@ -7,11 +7,11 @@
 // packed from the left, as close as that room allows, and the picture is centred
 // on one centre line. Every x here is relative to that line.
 
+import { GRID } from "../../core/geometry.ts";
 import type { Diagram } from "../../objects/diagram.ts";
 import { labelsOf } from "../../objects/labels.ts";
 import type { GroupTitle } from "../../objects/texts/label.ts";
 import { BOX } from "../../shapes/index.ts";
-import { GRID } from "../base/snap.ts";
 import type { AlignmentProblem } from "../grid/align.ts";
 import type { BarEnd, Occupant, Rows } from "../grid/cells.ts";
 import type { Grid, GroupProblem } from "../grid/index.ts";

@@ -1,3 +1,4 @@
+import { GRID } from "../../core/geometry.ts";
 import { portInset, SHAPE } from "../../shapes/index.ts";
 import { ROUTE } from "../base/sizes.ts";
 import { centreX, type PNode } from "../place/across.ts";
@@ -5,7 +6,7 @@ import { evenly, onGrid, type Wants } from "./arrange.ts";
 import { allowedBy, type End, type Mark, type Seat, seatSlots, slotsOf } from "./slots.ts";
 import { crossSpans, nearestFree, type Shut, sideSpans } from "./spans.ts";
 import { direct } from "./traits.ts";
-import { CLEAR, GRID, type Plan, type Side, STRAIGHT, TRACK_MIN } from "./types.ts";
+import { CLEAR, type Plan, type Side, STRAIGHT, TRACK_MIN } from "./types.ts";
 import { clamp, cmp, PORT_EDGE, snap, step } from "./util.ts";
 
 // Pass 2b: ports ------------------------------------------------------------

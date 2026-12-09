@@ -1,6 +1,7 @@
 // Side entries (DECISIONS.md, "Edges meet any side"): the edges that arrive at their target by a left or
 // right side, each turning at a height of its own.
 
+import { GRID } from "../../core/geometry.ts";
 import { portInset } from "../../shapes/index.ts";
 import { ROUTE } from "../base/sizes.ts";
 import { centreX, type PLayer, type PNode } from "../place/across.ts";
@@ -22,15 +23,7 @@ import {
   type Turning,
   trackCrossed,
 } from "./turns.ts";
-import {
-  EPS,
-  GRID,
-  type Plan,
-  type RouteExtra,
-  type Side,
-  TRACK_MIN,
-  type WallRoom,
-} from "./types.ts";
+import { EPS, type Plan, type RouteExtra, type Side, TRACK_MIN, type WallRoom } from "./types.ts";
 
 /** The side of its target a side entry arrives by: the one that faces the source or the corridor, or a stated side away. */
 function entrySide(pl: Plan, corridor: number | undefined): Turning | undefined {

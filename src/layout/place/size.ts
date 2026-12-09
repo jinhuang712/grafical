@@ -87,7 +87,10 @@ export function markRects(
   return out;
 }
 
-/** How many times the lines of a diamond or a circle are wrapped again at most, each for the taller block the last wrap needed. */
+/**
+ * How many times the lines of a diamond or a circle are wrapped again at most, each for the taller block the last
+ * wrap needed. The code and its history give no reason for 4.
+ */
 const REWRAPS = 4;
 /** How far a line or a block may run past its room and still fit: float noise, never a real pixel. */
 const FIT_SLACK = 1e-6;

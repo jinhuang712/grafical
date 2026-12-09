@@ -171,7 +171,7 @@ Folder: `src/render/`.
 <a id="spec-architecture-the-core"></a>
 ## The core
 
-What every part reads and that reads no part: the problems with their codes and facts, the records `grafical` prints, and points and boxes with the small geometry helpers the layout and the checker share. The library entry point that the command line is built on is `src/index.ts`.
+What every part reads and that reads no part: the problems with their codes and facts, the records `grafical` prints, and points and boxes with the small geometry helpers the layout and the checker share, and the 4 px grid every part keeps. The library entry point that the command line is built on is `src/index.ts`.
 
 Folder: `src/core/`.
 

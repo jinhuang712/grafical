@@ -3,7 +3,8 @@
 // the run, the order it tries the places in, and its own test; the places are the run's two ends and the points
 // between of the 4 px grid every position of the layout keeps. Pure.
 
-import { GRID, ROUNDING_SLACK } from "./snap.ts";
+import { GRID } from "../../core/geometry.ts";
+import { ROUNDING_SLACK } from "./snap.ts";
 
 /** A run of places, from lo to hi: where along it a thing may start. */
 export interface Run {

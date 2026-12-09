@@ -39,9 +39,15 @@ export interface BadgeRoom {
 
 /** The places along each edge two badges try together, nearest first: 40 px each way. */
 const PAIR = 20;
-/** How far, in badge radii, a badge tries places on an edge's way into a container it ends at. */
+/**
+ * How far, in badge radii, a badge tries places on an edge's way into a container it ends at. The code and its
+ * history give no reason for 3.
+ */
 const INTO_RADII = 3;
-/** How far apart, in badge radii past their rings and clearances, two badges may be and still move together. */
+/**
+ * How far apart, in badge radii past their rings and clearances, two badges may be and still move together. The
+ * code and its history give no reason for 4.
+ */
 const PAIR_RADII = 4;
 
 /** The badges' edges and what every badge keeps clear of. */

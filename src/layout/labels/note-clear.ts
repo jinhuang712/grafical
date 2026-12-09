@@ -124,7 +124,7 @@ export function linkClear(s: Seating, [p, q]: Seg, on: string): boolean {
   return !s.segs.some((g) => g.edge !== on && meets(p, q, g[0], g[1]));
 }
 
-/** Least space between a footnote's number and anything else. */
+/** Least space between a footnote's number and anything else. The code and its history give no reason for 2 px. */
 const NUMBER_CLEAR = 2;
 
 /** Whether a footnote's number on target `on` at p keeps clear of everything but its target, its marks too. */

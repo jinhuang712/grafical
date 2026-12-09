@@ -3,6 +3,7 @@
 // A style, which is a look with an id, is in ../style.ts.
 
 import { z } from "zod";
+import { GRID } from "../../core/geometry.ts";
 import { SIZE_STEPS } from "../../shapes/sizes.ts";
 import { attribute, type Held, type Help, type Target, table } from "./attribute.ts";
 import { color } from "./color.ts";
@@ -26,13 +27,13 @@ export const SIZE_MULTIPLES = [
 ] as const;
 export type SizeMultiple = (typeof SIZE_MULTIPLES)[number];
 
-/** The grid every margin and gap lies on, in pixels: the layout's 4 px grid, so that sides stay on it. */
-const SPACE_GRID = 4;
+/**
+ * The largest margin or gap a style may set, in pixels, so that a slip is refused. The code and its history give no
+ * reason for 400.
+ */
+export const SPACE_MAX = 400;
 
-/** The largest margin or gap a style may set, in pixels: a bound well past the spacing of any picture, so a slip is refused. */
-const SPACE_MAX = 400;
-
-/** The widest border a style may set, in pixels: a bound past any outline a picture draws, so a slip is refused. */
+/** The widest border a style may set, in pixels, so that a slip is refused. The code and its history give no reason for 8. */
 const BORDER_WIDTH_MAX = 8;
 
 /** The most a size of a look may be, in pixels, such as a radius: a bound past any a picture draws, so a slip is refused. */
@@ -42,7 +43,7 @@ export const SIZE_MAX = 64;
 export const DASH = /^\d+(\.\d+)?( \d+(\.\d+)?)*$/;
 
 /** A margin or a gap: pixels on the 4 px grid, never negative (DECISIONS.md, "Styles set spacing as CSS does, and a later style wins"). */
-export const space = z.number().int().min(0).max(SPACE_MAX).multipleOf(SPACE_GRID);
+export const space = z.number().int().min(0).max(SPACE_MAX).multipleOf(GRID);
 
 /** A multiple of a node's width or height (DECISIONS.md, "A node's width and height take a multiple of its size"). */
 export const sizeMultiple = z.literal(SIZE_MULTIPLES);

@@ -1,5 +1,8 @@
 // Small geometry helpers that the layout and the checker share, so that both keep to the same rule. Pure.
 
+/** The grid, in px, that a picture keeps: every position and height, every margin and gap, every line's height. */
+export const GRID = 4;
+
 /** A point of the picture in px: the origin is the top left, and y grows down. */
 export interface Point {
   x: number;

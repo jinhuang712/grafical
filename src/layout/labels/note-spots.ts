@@ -24,13 +24,19 @@ const QUARTER = 0.25;
 const CARD_ALONG = [MIDDLE, QUARTER, 1 - QUARTER];
 /** How far inside a footnote's number a node's corner lies, so that the digits stand just outside the node. */
 const CORNER_IN = 2;
-/** How far a footnote's number stands off an edge past its radius, tried first, in px. */
+/** How far a footnote's number stands off an edge past its radius, tried first, in px. The code and its history give no reason for 4. */
 const NUMBER_OFF_NEAR = 4;
-/** How far a footnote's number stands off an edge past its radius, tried next, in px. */
+/** How far a footnote's number stands off an edge past its radius, tried next, in px. The code and its history give no reason for 10. */
 const NUMBER_OFF_FAR = 10;
-/** The fraction of the way from either end of a part that a footnote's number tries after the middle. */
+/**
+ * The fraction of the way from either end of a part that a footnote's number tries after the middle. The code and
+ * its history give no reason for 0.3.
+ */
 const NUMBER_NEAR_END = 0.3;
-/** The fraction of the way from either end of a part that a footnote's number tries last. */
+/**
+ * The fraction of the way from either end of a part that a footnote's number tries last. The code and its history
+ * give no reason for 0.15.
+ */
 const NUMBER_FAR_END = 0.15;
 /** Where along each part of an edge a footnote's number tries, from the middle outward. */
 const NUMBER_ALONG = [
