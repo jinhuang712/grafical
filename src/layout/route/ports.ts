@@ -1,7 +1,7 @@
 import { ROUTE } from "../base/sizes.ts";
 import { centreX, type PNode } from "../place/across.ts";
 import { assignPorts } from "./assign.ts";
-import { margins } from "./choose.ts";
+import { margins } from "./corridors.ts";
 import { inSpans, type Shut, sideSpans, wallSpans } from "./spans.ts";
 import { direct } from "./traits.ts";
 import {

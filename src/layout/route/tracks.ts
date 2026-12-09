@@ -1,6 +1,6 @@
 import { ROUTE } from "../base/sizes.ts";
 import { evenly, onGrid } from "./arrange.ts";
-import { margins } from "./choose.ts";
+import { margins } from "./corridors.ts";
 import { gapKey, trunkKey } from "./keys.ts";
 import { inSpans, wallSpans } from "./spans.ts";
 import {
