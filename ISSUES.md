@@ -58,11 +58,11 @@ Issues
 
 **Delivered by** (1):
 
-- 🟨 [3 A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
+- 🟨 [A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
 
 **Relates** (1):
 
-- [14 A picture is judged by how it reads](DESIGNS.md#a-picture-is-judged-by-how-it-design)
+- [A picture is judged by how it reads](DESIGNS.md#a-picture-is-judged-by-how-it-design)
 
 ---
 
@@ -85,16 +85,16 @@ Issues
 
 - **Why**: Each kind of diagram that a guide covers is drawn in a round from its loose prompt, so that the hardest pictures are measured kind by kind.
   - The prompts: `order-states` · `refund-flow` · `checkout-dependencies` · the public brief with groups · `laptop-swimlane` · `steps-data-flow` · `delivery-events` · `booking-c4` · `photo-cloud` · `catalog-deployment`.
-- **Found**: the roadmap's Every kind of diagram of [6 The hardest pictures](ROADMAP.md#the-hardest-pictures), merged on 2026-11-13
+- **Found**: the roadmap's Every kind of diagram of [The hardest pictures](ROADMAP.md#the-hardest-pictures), merged on 2026-11-13
 
 **Delivered by** (1):
 
-- 🟨 [3 A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
+- 🟨 [A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
 
 **Blocks** (2):
 
-- ⬜ [1.1.9 More shapes](FEATURES.md#more-shapes)
-- ⬜ [5.3.10 The faults a reader meets](FEATURES.md#the-faults-a-reader-meets)
+- ⬜ [More shapes](FEATURES.md#more-shapes)
+- ⬜ [The faults a reader meets](FEATURES.md#the-faults-a-reader-meets)
 
 ---
 
@@ -119,7 +119,7 @@ Issues
 
 **Delivered by** (1):
 
-- 🟨 [5 Layout](ROADMAP.md#layout-checkpoint)
+- 🟨 [Layout](ROADMAP.md#layout-checkpoint)
 
 ---
 
@@ -134,15 +134,15 @@ Issues
   - Dropping the check that sends an edge back below its layer changed no fixture and 7 seeds, with 12 needless bends more.
   - Dropping the way above a layer as well changed 2 fixtures and 206 seeds, with 4.5% more crossings.
   - No picture of the three was looked at.
-- **Next**: [27 Which of the router's repeated tries go](#which-of-the-router-s-repeated-tries-go), a discussion in TODO
+- **Next**: [Which of the router's repeated tries go](#which-of-the-router-s-repeated-tries-go), a discussion in TODO
 
 **Delivered by** (1):
 
-- 🟨 [5 Layout](ROADMAP.md#layout-checkpoint)
+- 🟨 [Layout](ROADMAP.md#layout-checkpoint)
 
 **Blocked by** (1):
 
-- ⏸️ [27 Which of the router's repeated tries go](#which-of-the-router-s-repeated-tries-go)
+- ⏸️ [Which of the router's repeated tries go](#which-of-the-router-s-repeated-tries-go)
 
 ---
 
@@ -155,7 +155,7 @@ Issues
 
 **Delivered by** (1):
 
-- 🟨 [6 The hardest pictures](ROADMAP.md#the-hardest-pictures)
+- 🟨 [The hardest pictures](ROADMAP.md#the-hardest-pictures)
 
 ---
 
@@ -174,7 +174,7 @@ Issues
 
 **Delivered by** (1):
 
-- 🟨 [6 The hardest pictures](ROADMAP.md#the-hardest-pictures)
+- 🟨 [The hardest pictures](ROADMAP.md#the-hardest-pictures)
 
 ---
 
@@ -194,7 +194,7 @@ Issues
 
 **Delivered by** (1):
 
-- ⬜ [7 Release 0.1.0](ROADMAP.md#release-0-1-0)
+- ⬜ [Release 0.1.0](ROADMAP.md#release-0-1-0)
 
 ---
 
@@ -214,7 +214,7 @@ Issues
 
 **Delivered by** (1):
 
-- ⬜ [7 Release 0.1.0](ROADMAP.md#release-0-1-0)
+- ⬜ [Release 0.1.0](ROADMAP.md#release-0-1-0)
 
 ---
 
@@ -232,15 +232,15 @@ Issues
   - The 112 commits are not pushed yet, and rewriting them would rewrite `main` while other windows commit to it.
   - Related: [Commit messages](CONTRIBUTING.md#contributing-commit-messages).
 - **Found**: asking whether the private hooks should move into the repository, 2026-11-12
-- **Next**: [26 Which way the rules for a commit are checked](#which-way-the-rules-for-a-commit-are), a discussion in TODO
+- **Next**: [Which way the rules for a commit are checked](#which-way-the-rules-for-a-commit-are), a discussion in TODO
 
 **Delivered by** (1):
 
-- ⬜ [7 Release 0.1.0](ROADMAP.md#release-0-1-0)
+- ⬜ [Release 0.1.0](ROADMAP.md#release-0-1-0)
 
 **Blocked by** (1):
 
-- 💭 [26 Which way the rules for a commit are checked](#which-way-the-rules-for-a-commit-are)
+- 💭 [Which way the rules for a commit are checked](#which-way-the-rules-for-a-commit-are)
 
 ---
 
@@ -254,11 +254,11 @@ Issues
   - A search trial on 2026-11-07 cut crossings, and its pictures read worse.
   - A spike on 2026-11-07 that took a node off its cell by a fraction drew offsets across with no defect.
   - In that spike offsets down ran edges through nodes.
-  - Related: decision [40 Our own gap router](DECISIONS.md#our-own-gap-router).
+  - Related: decision [Our own gap router](DECISIONS.md#our-own-gap-router).
 
 **Delivered by** (1):
 
-- 💭 [9 Later](ROADMAP.md#later)
+- 💭 [Later](ROADMAP.md#later)
 
 ---
 
@@ -267,19 +267,19 @@ Issues
 
 `every-smell-broom-finds-is-cleared-issue` · 🟨 building · #clean-up #refactor
 
-- **Why**: The owner judged on 2026-11-19 that the code's quality stops the work, and asked that every smell `broom` finds be cleared, as decision [89 Every smell `broom` finds is cleared before the work goes on](DECISIONS.md#every-smell-broom-finds-is-cleared) records.
+- **Why**: The owner judged on 2026-11-19 that the code's quality stops the work, and asked that every smell `broom` finds be cleared, as decision [Every smell `broom` finds is cleared before the work goes on](DECISIONS.md#every-smell-broom-finds-is-cleared) records.
   - `broom diagnose` found 906 smells in 322 files at `13d4ad4` on 2026-11-19, and 195 of them past a hard limit.
   - On 2026-11-20 at `709f31c` `broom compare 13d4ad4` counts 5 and none past a hard limit, after `src` moved to its layers.
   - No picture changed: `pnpm bench diff 13d4ad4 --seeds 200` laid out 20 fixtures and 200 fuzz seeds with 0 changed, and `pnpm bench routes` found 0 cases better and 0 worse.
-  - On 2026-11-20 at `2351f8c` the model reads no part above it and the list of `test/code/layers.txt` is empty, as decision [91 A diagram is judged by its own file, and the themes are handed in](DECISIONS.md#a-diagram-is-judged-by-its-own-file-and) records.
+  - On 2026-11-20 at `2351f8c` the model reads no part above it and the list of `test/code/layers.txt` is empty, as decision [A diagram is judged by its own file, and the themes are handed in](DECISIONS.md#a-diagram-is-judged-by-its-own-file-and) records.
   - On 2026-12-09 `broom smells` finds 25 and none past a hard limit: 9 tests that assert nothing · 8 cycles between folders · 5 exports only tests use · 3 deep nestings.
   - The clean-up made one operation about a tenth slower, as [Speed](GOALS.md#goals-t1-speed) records.
 - **Found**: `broom diagnose`, 2026-11-19
-- **Next**: 56 Clean up after A good picture with nothing tuned (`clean-up-after-a-good-picture-with`), a discussion in TODO
+- **Next**: Clean up after A good picture with nothing tuned (`clean-up-after-a-good-picture-with`), a discussion in TODO
 
 **Delivered by** (1):
 
-- 🟨 [3 A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
+- 🟨 [A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
 
 ---
 
@@ -290,7 +290,7 @@ Issues
 
 **A round answers what agents lack and what a picture costs**
 
-- **Why**: At each round the evaluation asks what agents lack and what a picture costs, as decision [6 The evaluation answers five questions, and the owner judges how good a picture is](DECISIONS.md#the-evaluation-answers-five-questions) says, and a round answers neither today.
+- **Why**: At each round the evaluation asks what agents lack and what a picture costs, as decision [The evaluation answers five questions, and the owner judges how good a picture is](DECISIONS.md#the-evaluation-answers-five-questions) says, and a round answers neither today.
   - Commands: every `grafical` call of a round counted by command and flag with its refusals and the pairs in a row · the commands of the help that no call used.
   - Refusals: the share of each model's calls that are refused.
   - Cost: a first draft's fresh tokens split by what spent them · the tokens a diagram adds to the conversation.
@@ -325,7 +325,7 @@ Issues
 
 **Delivered by** (1):
 
-- 🟨 [3 A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
+- 🟨 [A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
 
 ---
 
@@ -334,7 +334,7 @@ Issues
 
 `a-model-screens-pictures-by-the-rubric` · ⬜ agreed · #bench #mvp-bar
 
-- **Why**: A model screens pictures by the rubric so that the owner looks only at the pictures it is unsure of, as decision [6 The evaluation answers five questions, and the owner judges how good a picture is](DECISIONS.md#the-evaluation-answers-five-questions) says.
+- **Why**: A model screens pictures by the rubric so that the owner looks only at the pictures it is unsure of, as decision [The evaluation answers five questions, and the owner judges how good a picture is](DECISIONS.md#the-evaluation-answers-five-questions) says.
   - It passes no picture, since how good a picture is stays the owner's to say.
   - The rubric: the sixteen points of [A picture reads at a glance](GOALS.md#goals-o2-a-picture-reads-at-a-glance) become questions a reader answers by looking, with a picture for each answer.
     - The owner asked on 2026-11-13 for a rubric clear enough that a model knows how to judge a picture.
@@ -352,21 +352,21 @@ Issues
     - The 20 fixtures are small and made by hand, and the 2000 fuzz seeds are counted and never looked at.
   - The rubric's pictures and the frozen set are made once `grafical` is tuned, as a challenge it can meet with effort.
 - **Found**: the owner, talking through a vision model as a first screen, 2026-11-13
-- **Next**: [20 How the model's screening works](#how-the-model-s-screening-works), a discussion in TODO
+- **Next**: [How the model's screening works](#how-the-model-s-screening-works), a discussion in TODO
 
 **Delivered by** (1):
 
-- 💭 [9 Later](ROADMAP.md#later)
+- 💭 [Later](ROADMAP.md#later)
 
 **Blocked by** (1):
 
-- ⏸️ [20 How the model's screening works](#how-the-model-s-screening-works)
+- ⏸️ [How the model's screening works](#how-the-model-s-screening-works)
 
 **Relates** (3):
 
-- ⬜ [5.3.10 The faults a reader meets](FEATURES.md#the-faults-a-reader-meets)
-- 🟨 [7.2 Guides](FEATURES.md#guides)
-- [14 A picture is judged by how it reads](DESIGNS.md#a-picture-is-judged-by-how-it-design)
+- ⬜ [The faults a reader meets](FEATURES.md#the-faults-a-reader-meets)
+- 🟨 [Guides](FEATURES.md#guides)
+- [A picture is judged by how it reads](DESIGNS.md#a-picture-is-judged-by-how-it-design)
 
 ---
 
@@ -376,7 +376,7 @@ Issues
 `a-shape-is-one-file-and-a-type-of-node` · ✅ verified · #clean-up #refactor
 
 - **Why**: A shape is reached only through a type of node, so a new shape or a new built-in type is written in many places.
-  - decision [93 The code is cut by five concepts: element, shape, class, theme and layout](DECISIONS.md#the-code-is-cut-by-five-concepts-element) sets the cut on 2026-11-26: a shape states its own facts and names no type, and a built-in type is a `<type>` block of a built-in stylesheet that names its shape.
+  - decision [The code is cut by five concepts: element, shape, class, theme and layout](DECISIONS.md#the-code-is-cut-by-five-concepts-element) sets the cut on 2026-11-26: a shape states its own facts and names no type, and a built-in type is a `<type>` block of a built-in stylesheet that names its shape.
   - Done on 2026-11-26 at `a7abd932`: the shapes are a part of their own in `src/shapes/` that names no type of node, with their sizes beside them.
     - Each shape says whether it has one size and a slot left of its text, so `FIXED_SIZE` and `NO_LEFT_SLOT` are gone.
     - `pnpm bench diff 0100bb94 --seeds 200` laid out 20 fixtures and 200 fuzz seeds with 0 changed, and the SVG of every fixture kept its bytes.
@@ -401,7 +401,7 @@ Issues
     - Done on 2026-11-26 at `035a951a`: a node, an edge and a group hold one `type`, as their block does, and `builtInType` in `src/objects/classes/type.ts` reads a type's chain to the built-in type at its end.
       - `show --json` prints `type`, and a refusal's fact that names an object's type is `type` where it was `kind`.
       - A file whose type ends in a built-in type of another sort is refused with the type as written, such as `db`, where it named the built-in type `initial`.
-    - Done on 2026-11-27 at `1f030869`: one function reads a type's shape, radius, dash and head from the nearest type of its chain that states it, and a type of the diagram's own states every attribute a built-in type of its sort states, as decision [95 The file and the model in the code are one thing in two forms](DECISIONS.md#the-file-and-the-model-in-the-code-are) records.
+    - Done on 2026-11-27 at `1f030869`: one function reads a type's shape, radius, dash and head from the nearest type of its chain that states it, and a type of the diagram's own states every attribute a built-in type of its sort states, as decision [The file and the model in the code are one thing in two forms](DECISIONS.md#the-file-and-the-model-in-the-code-are) records.
       - `type --set` takes `--radius` · `--dash` · `--head`, and `round` is no shape: `state` is a box with a radius in every built-in stylesheet.
       - A stylesheet of the agent's may set a radius on any type of node.
       - A `<type>` block of a file that holds an attribute its sort's types do not take is refused, where it had been read.
@@ -412,18 +412,18 @@ Issues
   - The help and the guides of the command line list the types by hand, and three lists in `src/objects/issues.ts` name the built-in types for the words agents guess.
   - The refusal `both-on-link` keeps its name and its sentence about a link, while it holds for any type with no arrowhead.
 - **Found**: a survey of the code, 2026-11-20
-- **Left over**: 56 Clean up after A good picture with nothing tuned (`clean-up-after-a-good-picture-with`) holds it.
+- **Left over**: Clean up after A good picture with nothing tuned (`clean-up-after-a-good-picture-with`) holds it.
 
 **Proof**: 1f030869 on 2026-11-27: 20 fixtures under four stylesheets and 200 fuzz seeds kept their SVG
 
 **Delivered by** (1):
 
-- 🟨 [3 A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
+- 🟨 [A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
 
 **Relates** (2):
 
-- 🟨 [1.1.1 Types and shapes](FEATURES.md#types-and-shapes)
-- ⬜ [1.1.9 More shapes](FEATURES.md#more-shapes)
+- 🟨 [Types and shapes](FEATURES.md#types-and-shapes)
+- ⬜ [More shapes](FEATURES.md#more-shapes)
 
 ---
 
@@ -434,12 +434,12 @@ Issues
 
 **A type of diagram has fixed places**
 
-- **Why**: A type of diagram is to bring its own regions, cells and layout at fixed places and share the rest, as decision [92 Objects say what a diagram is, the layout says where things go, and each thing has one home](DECISIONS.md#objects-say-what-a-diagram-is-the-layout) says, and today nothing parts what belongs to a layered diagram.
+- **Why**: A type of diagram is to bring its own regions, cells and layout at fixed places and share the rest, as decision [Objects say what a diagram is, the layout says where things go, and each thing has one home](DECISIONS.md#objects-say-what-a-diagram-is-the-layout) says, and today nothing parts what belongs to a layered diagram.
   - 69 files of `src` read a diagram's layers: 33 of the model · 25 of the layout · 5 of the command line · 4 of the checker · 2 others.
   - A diagram has no type in the code, and `Diagram.layers` is required.
   - About 1,800 lines of the router work on plain geometry, and about 2,900 on layers and gutters by their numbers.
   - The drawn picture requires layers, and a blocked label names its gutters.
-  - decision [39 An optional type sets the diagram's space](DECISIONS.md#an-optional-type-sets-the-diagram-s) names what a type gives a meaning: a place across · a place down · an edge · a frame around nodes.
+  - decision [An optional type sets the diagram's space](DECISIONS.md#an-optional-type-sets-the-diagram-s) names what a type gives a meaning: a place across · a place down · an edge · a frame around nodes.
   - That nodes and edges are shared by every type is an assumption until a second type is built.
 - **Found**: four surveys of the code, 2026-11-20
 
@@ -449,15 +449,15 @@ Issues
 
 **Delivered by** (1):
 
-- 💭 [9 Later](ROADMAP.md#later)
+- 💭 [Later](ROADMAP.md#later)
 
 **Blocked by** (1):
 
-- ⏸️ [16 What the structure of 2026-11-20 leaves open](#what-the-structure-of-2026-11-20-leaves)
+- ⏸️ [What the structure of 2026-11-20 leaves open](#what-the-structure-of-2026-11-20-leaves)
 
 **Relates** (1):
 
-- ⬜ [8 Diagram types](FEATURES.md#diagram-types)
+- ⬜ [Diagram types](FEATURES.md#diagram-types)
 
 ---
 
@@ -466,7 +466,7 @@ Issues
 
 `what-the-structure-of-2026-11-20-leaves` · ⏸️ on hold, after idea · P1 · discussion
 
-- **Description**: decision [92 Objects say what a diagram is, the layout says where things go, and each thing has one home](DECISIONS.md#objects-say-what-a-diagram-is-the-layout) sets the structure of the code, and four points of it are not settled.
+- **Description**: decision [Objects say what a diagram is, the layout says where things go, and each thing has one home](DECISIONS.md#objects-say-what-a-diagram-is-the-layout) sets the structure of the code, and four points of it are not settled.
   - What a region is by its meaning, since GLOSSARY only lists the regions.
     - Proposed: a part of the picture that the agent names and the engine sizes, which holds nodes or keeps them apart.
   - Where the three things of `src/core/` lie, since the folder is named by who may read it: the problems · the records · points and boxes.
@@ -479,7 +479,7 @@ Issues
 
 **Blocks** (1):
 
-- ⬜ [15 A type of diagram has fixed places](#a-type-of-diagram-has-fixed-places)
+- ⬜ [A type of diagram has fixed places](#a-type-of-diagram-has-fixed-places)
 
 ---
 
@@ -495,7 +495,7 @@ Issues
   - The skill's start pass puts every document in its form, and AGENTS.md runs it when a checkpoint ends.
 - **Created**: 2026-11-27
 - **Found**: reading the skill's guides in full before recording the problems of 2026-11-27.
-- **Next**: the owner says which side each point takes, and the start pass at the end of [3 A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned) carries it out.
+- **Next**: the owner says which side each point takes, and the start pass at the end of [A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned) carries it out.
 - **Closed**: since 2026-12-09 `pmo` writes the documents, and the rules of the `what-we-build` skill no longer hold for them.
 
 ---
@@ -510,13 +510,13 @@ Issues
 - **Description**: Every node lies in a layer and on the column grid since steps went on 2026-11-29 and attachments on 2026-12-03, and the owner asked three times for a freer place.
   - On 2026-10-14, for steps: "a box that can belong to no row / column meaning no grid is allowed", then "we still want a free-er feature".
   - On 2026-11-07 the owner called a picture that stayed on the grid rigid, and an offset by part of a cell was chosen and never built.
-  - On 2026-11-27 decision [31 An agent states relations, and the engine turns them into cells of its grid](DECISIONS.md#an-agent-states-relations-and-the-engine) quotes the owner on a node "somewhere above another node to the right".
+  - On 2026-11-27 decision [An agent states relations, and the engine turns them into cells of its grid](DECISIONS.md#an-agent-states-relations-and-the-engine) quotes the owner on a node "somewhere above another node to the right".
   - Today a peer above another to the right takes a layer and a column, as the routing case waterfall draws it, and nothing places a node between two columns.
   - No picture so far needed more: the cases and the fuzz generator that used steps or attachments for peers draw the same with layers and columns.
 - **Created**: 2026-11-29
 - **Updated**: 2026-12-03
 - **Found**: narrowing attachments to a part of a node, 2026-11-29.
-- **Related**: [32 Where a thing sits is said by seven relations, each held exactly](DECISIONS.md#where-a-thing-sits-is-said-by-seven)
+- **Related**: [Where a thing sits is said by seven relations, each held exactly](DECISIONS.md#where-a-thing-sits-is-said-by-seven)
 
 **How freely an agent adjusts a picture**
 
@@ -524,7 +524,7 @@ Where a node sits beside another · where notes and step badges sit.
 
 - The owner takes this one dimension at a time, and each decided one is a decision.
 - Next: the owner names the next dimension when a real picture shows a gap.
-- Related: decision [2 A picture's floor and ceiling come before its cost](DECISIONS.md#a-picture-s-floor-and-ceiling-come).
+- Related: decision [A picture's floor and ceiling come before its cost](DECISIONS.md#a-picture-s-floor-and-ceiling-come).
 
 ---
 
@@ -535,7 +535,7 @@ Where a node sits beside another · where notes and step badges sit.
 
 - **Description**: The owner asked on 2026-11-13 to study the help, the guides and what comes next together as one module, since each guides an agent in its own way.
   - The owner wants what comes next to become a formal module of its own, since it needs to be reworked.
-    - Proposed: a group of its own in FEATURES with [7.3 What comes next](FEATURES.md#what-comes-next) in it · a sub-checkpoint of its own for the rework · a spec once it is built.
+    - Proposed: a group of its own in FEATURES with [What comes next](FEATURES.md#what-comes-next) in it · a sub-checkpoint of its own for the rework · a spec once it is built.
     - Proposed for it: the end of every answer · the `next` of a refusal's and a warning's block, while the `likely` and `near` of a wrong word stay with refusals.
     - Its name stays What comes next, and the owner calls it advice in talk.
   - A first draft of what each does, not yet agreed:
@@ -547,7 +547,7 @@ Where a node sits beside another · where notes and step badges sit.
   - The help is the tool's reference, which an agent looks up.
   - A guide is guidance on a good picture and on each kind of diagram, which an agent reads when it wants.
   - What comes next ends every answer, so every agent meets it at every step.
-  - Settled so far: decision [77 Every answer names what can come next](DECISIONS.md#every-answer-names-what-can-come-next) · decision [82 A guide guides and is no manual](DECISIONS.md#a-guide-guides-and-is-no-manual) · [7.2 Guides](FEATURES.md#guides) · [7.3 What comes next](FEATURES.md#what-comes-next).
+  - Settled so far: decision [Every answer names what can come next](DECISIONS.md#every-answer-names-what-can-come-next) · decision [A guide guides and is no manual](DECISIONS.md#a-guide-guides-and-is-no-manual) · [Guides](FEATURES.md#guides) · [What comes next](FEATURES.md#what-comes-next).
   - Four lines of the help's Good to know order a taste, among 63 on 27 pages on 2026-11-13:
     - `diagram --set`: "Leave --stylesheet, --sizing and --style out unless the user asks."
     - `node --set`: "Leave --size out … Shorten a long label rather than reaching for a large node."
@@ -555,15 +555,15 @@ Where a node sits beside another · where notes and step badges sit.
     - `edge --set`: "Prefer a level: levels read the same across a diagram."
   - The owner named two faults on 2026-11-12 that these lines may feed: nothing stands out · every card has one size.
   - One more line orders the work: "layers first, then nodes, then groups and lanes, then edges", as the entry page's How to work does in four steps.
-  - The help holds 14 examples, and the one of `diagram --set` is a whole draft that [7.2 Guides](FEATURES.md#guides) points at.
+  - The help holds 14 examples, and the one of `diagram --set` is a whole draft that [Guides](FEATURES.md#guides) points at.
   - The review of 2026-11-12 suggested that the help's example be a picture composed well, and that `library` fold into the help.
   - Related work that stays where it is:
-    - [7.2 Guides](FEATURES.md#guides).
-    - [6.1.2 A tuned file form](FEATURES.md#a-tuned-file-form), which the help calls its name.
-    - The badge looks of Looks of [8 Looks, marks and changes](ROADMAP.md#looks-and-marks), which give a mark's colors new words.
-    - The task A check before stopping of A check before stopping of [4 Commands an agent learns from](ROADMAP.md#commands-an-agent-learns-from).
-    - [11.3 A skill for agents](FEATURES.md#a-skill-for-agents), which meets an agent before the help does.
-  - Whether these guide agents well shows in the tags of [12 A round answers what agents lack and what a picture costs](#a-round-answers-what-agents-lack-and), such as what an agent read and whether an answer helped.
+    - [Guides](FEATURES.md#guides).
+    - [A tuned file form](FEATURES.md#a-tuned-file-form), which the help calls its name.
+    - The badge looks of Looks of [Looks, marks and changes](ROADMAP.md#looks-and-marks), which give a mark's colors new words.
+    - The task A check before stopping of A check before stopping of [Commands an agent learns from](ROADMAP.md#commands-an-agent-learns-from).
+    - [A skill for agents](FEATURES.md#a-skill-for-agents), which meets an agent before the help does.
+  - Whether these guide agents well shows in the tags of [A round answers what agents lack and what a picture costs](#a-round-answers-what-agents-lack-and), such as what an agent read and whether an answer helped.
 - **Created**: 2026-11-13
 - **Found**: the owner, talking through the help's example, 2026-11-13.
 - **Next**: agree what each does, then what each holds.
@@ -585,7 +585,7 @@ Where a node sits beside another · where notes and step badges sit.
 
 **Blocks** (1):
 
-- ⬜ [13 A model screens pictures by the rubric](#a-model-screens-pictures-by-the-rubric)
+- ⬜ [A model screens pictures by the rubric](#a-model-screens-pictures-by-the-rubric)
 
 ---
 
@@ -603,8 +603,8 @@ Where a node sits beside another · where notes and step badges sit.
     - Our own parser of the command line in place of commander, proposed to drop.
     - Two cases where a stuck badge still finds no place: a label beside its edge · a badge two labels block, proposed to drop until a picture meets them.
     - A write that changes nothing drawn says so: a style that sets only `size` marked on an edge answers `CHANGED edge=e fields=style`, proposed to keep as an idea.
-    - Answers that leave out what did not change: a write still prints `new=0 cleared=0 total=1` · `check` lists every warning in full, proposed to keep for [5.5 A clearer command line](FEATURES.md#a-clearer-command-line).
-    - `--straight` · `--bend-at` · `--stretch` removed before the form is frozen if no round uses them, proposed to keep for Steering an edge of [5 Layout](ROADMAP.md#layout-checkpoint).
+    - Answers that leave out what did not change: a write still prints `new=0 cleared=0 total=1` · `check` lists every warning in full, proposed to keep for [A clearer command line](FEATURES.md#a-clearer-command-line).
+    - `--straight` · `--bend-at` · `--stretch` removed before the form is frozen if no round uses them, proposed to keep for Steering an edge of [Layout](ROADMAP.md#layout-checkpoint).
   - Drawing more:
     - What the review could not say: a node across columns · groups clear of other layers · shadows · letter spacing · a title's size by command.
     - A column grid in half columns, so that a parent sits between its children.
@@ -638,14 +638,14 @@ Where a node sits beside another · where notes and step badges sit.
 
 - **Description**: Each needs the owner's word, and none has a date.
   - An early preview as 0.0.x.
-  - The class of [3.3.1 IDs from the engine](FEATURES.md#ids-from-the-engine), proposed as must have · not urgent and not yet confirmed.
-  - A new node with no place goes last in its layer, which decision [11 The agent states every order](DECISIONS.md#the-agent-states-every-order) rules out.
-  - One process reads many commands from standard input, which decision [19 One command is one write, and running it twice changes nothing](DECISIONS.md#one-command-is-one-write-and-running-it) took away.
+  - The class of [IDs from the engine](FEATURES.md#ids-from-the-engine), proposed as must have · not urgent and not yet confirmed.
+  - A new node with no place goes last in its layer, which decision [The agent states every order](DECISIONS.md#the-agent-states-every-order) rules out.
+  - One process reads many commands from standard input, which decision [One command is one write, and running it twice changes nothing](DECISIONS.md#one-command-is-one-write-and-running-it) took away.
   - Commands for a stylesheet of one's own, which today is written by hand.
   - 0.1.0 makes no promise that the file form is stable.
   - A review by another window at the end of each checkpoint.
   - Doors for people outside: a gallery in the README · a preview on npm · a public site · templates for issues · SECURITY.md · a code of conduct.
-  - A picture of a change, moved ahead of Magical of [9 Later](ROADMAP.md#later).
+  - A picture of a change, moved ahead of Magical of [Later](ROADMAP.md#later).
   - Small labels on cards: the owner missed them on 2026-11-12, and FEATURES rules out ports and tags under *Not planned*.
   - Two kinds of fraction: a label's place takes any value from 0 to 1, and `--bend-at` takes three.
   - Whether the documents of `bench/` are checked for the tool's name too.
@@ -661,11 +661,11 @@ Where a node sits beside another · where notes and step badges sit.
 `tasks-of-the-roadmap-that-break-the` · 🚫 not planned, after idea · P2 · discussion
 
 - **Description**: Each needs the owner to say which side moves.
-  - Other outputs of [9 Later](ROADMAP.md#later) schedules "An HTML export" and "An SVG a model can tune", and FEATURES holds no feature for either.
-  - Steering an edge of [5 Layout](ROADMAP.md#layout-checkpoint) schedules "A curve end to end", and FEATURES holds no feature for it.
-  - Rearranging in one command of [5 Layout](ROADMAP.md#layout-checkpoint) holds "How freely an agent adjusts a picture", a question still open, which the ROADMAP guide sends to TODO.
-  - Rearranging in one command of [5 Layout](ROADMAP.md#layout-checkpoint) holds "What a move needs", a question still open while moving and trying a move are built.
-  - Looks of [8 Looks, marks and changes](ROADMAP.md#looks-and-marks) schedules "Every look in a style", and FEATURES holds no feature for it.
+  - Other outputs of [Later](ROADMAP.md#later) schedules "An HTML export" and "An SVG a model can tune", and FEATURES holds no feature for either.
+  - Steering an edge of [Layout](ROADMAP.md#layout-checkpoint) schedules "A curve end to end", and FEATURES holds no feature for it.
+  - Rearranging in one command of [Layout](ROADMAP.md#layout-checkpoint) holds "How freely an agent adjusts a picture", a question still open, which the ROADMAP guide sends to TODO.
+  - Rearranging in one command of [Layout](ROADMAP.md#layout-checkpoint) holds "What a move needs", a question still open while moving and trying a move are built.
+  - Looks of [Looks, marks and changes](ROADMAP.md#looks-and-marks) schedules "Every look in a style", and FEATURES holds no feature for it.
 - **Created**: 2026-11-13
 - **Found**: moving the roadmap's work into plan/ISSUES.md on 2026-11-13, and two more on cutting build steps from it the same day.
 - **Closed**: since 2026-12-09 `pmo` writes the documents, and the rules of the `what-we-build` skill no longer hold for them.
@@ -680,15 +680,15 @@ Where a node sits beside another · where notes and step badges sit.
 - **Description**: Each of the nine faults the owner named on 2026-11-12 gets a warning only where a measure can state it, and no measure is chosen.
   - The review of 2026-11-12 offered three for even space and balance: the share of white space · the largest hole · the balance of left and right.
   - A warning judges nothing, and one that sounds on a picture with nothing to mend is not kept.
-  - The rubric of [13 A model screens pictures by the rubric](#a-model-screens-pictures-by-the-rubric) says which point each fault belongs to.
+  - The rubric of [A model screens pictures by the rubric](#a-model-screens-pictures-by-the-rubric) says which point each fault belongs to.
 - **Created**: 2026-11-13
 - **Found**: the review of 2026-11-12, talked through on 2026-11-13.
-- **Next**: take it up when A check before stopping of [4 Commands an agent learns from](ROADMAP.md#commands-an-agent-learns-from) starts.
-- **Related**: [5.3.10 The faults a reader meets](FEATURES.md#the-faults-a-reader-meets)
+- **Next**: take it up when A check before stopping of [Commands an agent learns from](ROADMAP.md#commands-an-agent-learns-from) starts.
+- **Related**: [The faults a reader meets](FEATURES.md#the-faults-a-reader-meets)
 
 **Blocks** (1):
 
-- ⬜ [5.3.10 The faults a reader meets](FEATURES.md#the-faults-a-reader-meets)
+- ⬜ [The faults a reader meets](FEATURES.md#the-faults-a-reader-meets)
 
 ---
 
@@ -704,7 +704,7 @@ Where a node sits beside another · where notes and step badges sit.
   - The review's six other missing goals were dropped on 2026-11-13, since a goal or a suggestion already holds each.
 - **Created**: 2026-11-13
 - **Found**: the review of 2026-11-12, talked through on 2026-11-13.
-- **Next**: take it up when The MVP bar of [6 The hardest pictures](ROADMAP.md#the-hardest-pictures) starts.
+- **Next**: take it up when The MVP bar of [The hardest pictures](ROADMAP.md#the-hardest-pictures) starts.
 
 ---
 
@@ -720,11 +720,11 @@ Where a node sits beside another · where notes and step badges sit.
 - **Created**: 2026-11-12
 - **Updated**: 2026-11-13
 - **Found**: reading what the built-in styles set, 2026-11-12.
-- **Related**: [60 An attribute means the same on every object it fits](DECISIONS.md#an-attribute-means-the-same-on-every)
+- **Related**: [An attribute means the same on every object it fits](DECISIONS.md#an-attribute-means-the-same-on-every)
 
 **Blocks** (1):
 
-- ⬜ [1 Two defaults that mislead: `compact` on a node and the heavy arrowhead](#two-defaults-that-mislead)
+- ⬜ [Two defaults that mislead: `compact` on a node and the heavy arrowhead](#two-defaults-that-mislead)
 
 ---
 
@@ -744,7 +744,7 @@ Where a node sits beside another · where notes and step badges sit.
 
 **Blocks** (1):
 
-- ⬜ [9 A check for the rules of a commit](#a-check-for-the-rules-of-a-commit)
+- ⬜ [A check for the rules of a commit](#a-check-for-the-rules-of-a-commit)
 
 ---
 
@@ -761,12 +761,12 @@ Where a node sits beside another · where notes and step badges sit.
   - The way above a layer is a guess, so the check goes cleanly only when the guess goes too.
 - **Created**: 2026-11-12
 - **Found**: the owner removing the guideline on capped searches, 2026-11-12.
-- **Next**: take it up when Clean up of [5 Layout](ROADMAP.md#layout-checkpoint) starts, with pictures of each way before and after.
-- **Related**: [12 Who chose is punished](DECISIONS.md#who-chose-is-punished)
+- **Next**: take it up when Clean up of [Layout](ROADMAP.md#layout-checkpoint) starts, with pictures of each way before and after.
+- **Related**: [Who chose is punished](DECISIONS.md#who-chose-is-punished)
 
 **Blocks** (1):
 
-- ⬜ [4 Fewer repeated tries in the router](#fewer-repeated-tries-in-the-router)
+- ⬜ [Fewer repeated tries in the router](#fewer-repeated-tries-in-the-router)
 
 ---
 
@@ -781,7 +781,7 @@ Where a node sits beside another · where notes and step badges sit.
   - A count of the nodes that moved would put it in the write's answer.
 - **Created**: 2026-11-12
 - **Found**: the owner's talk on PHILOSOPHY and DESIGNS, 2026-11-12.
-- **Related**: [23 A change keeps the structure and positions may shift](DECISIONS.md#a-change-keeps-the-structure-and)
+- **Related**: [A change keeps the structure and positions may shift](DECISIONS.md#a-change-keeps-the-structure-and)
 
 ---
 
@@ -793,7 +793,7 @@ Where a node sits beside another · where notes and step badges sit.
 - **Description**: A run that two edges share implies an edge between every start and end it joins, and some of those pairs are not real edges. The rule proposed is that edges share a run only when every pair it implies is real. Whether such false edges count as a hard number is open too.
 - **Created**: 2026-11-11
 - **Found**: the rules for clean edges, 2026-11-07.
-- **Next**: take it up when Clean edges and labels of [5 Layout](ROADMAP.md#layout-checkpoint) starts.
+- **Next**: take it up when Clean edges and labels of [Layout](ROADMAP.md#layout-checkpoint) starts.
 
 **Files** (1):
 
@@ -801,7 +801,7 @@ Where a node sits beside another · where notes and step badges sit.
 
 **Blocks** (1):
 
-- 🟨 [2.6.5 Clean edges](FEATURES.md#clean-edges)
+- 🟨 [Clean edges](FEATURES.md#clean-edges)
 
 ---
 
@@ -818,7 +818,7 @@ Where a node sits beside another · where notes and step badges sit.
   - A drag that only states facts such as moving a node to another layer as `node --move` does might keep "Places are facts", and nobody has tried one.
 - **Created**: 2026-11-11
 - **Updated**: 2026-11-12
-- **Found**: the owner sorting the requirements before [5 Layout](ROADMAP.md#layout-checkpoint).
+- **Found**: the owner sorting the requirements before [Layout](ROADMAP.md#layout-checkpoint).
 
 ---
 
@@ -833,11 +833,11 @@ Where a node sits beside another · where notes and step badges sit.
   - On 2026-11-11 the owner named the same need a magical "custom mode": a picture that is nearly right gets its last details by the pixel, much later.
 - **Created**: 2026-11-11
 - **Found**: the owner asking for an SVG a model can tune.
-- **Next**: take it up when Other outputs of [9 Later](ROADMAP.md#later) starts.
+- **Next**: take it up when Other outputs of [Later](ROADMAP.md#later) starts.
 
 **Blocks** (1):
 
-- ⬜ 103 An SVG a model can tune (`an-svg-a-model-can-tune`)
+- ⬜ An SVG a model can tune (`an-svg-a-model-can-tune`)
 
 ---
 
@@ -858,8 +858,8 @@ Where a node sits beside another · where notes and step badges sit.
   - It also proposed a gate on speed in CI.
 - **Created**: 2026-11-10
 - **Updated**: 2026-11-12
-- **Found**: `pnpm bench speed` on the branch that built decision [73 An answer says what happened, and a write reports only what it changed](DECISIONS.md#an-answer-says-what-happened-and-a-write) against main: median 11.0 to 19.8 ms and worst 43.9 to 87.3 ms.
-- **Next**: take it up when Speed of [7 Release 0.1.0](ROADMAP.md#release-0-1-0) starts, with options such as a target that counts both layouts or laying out the old diagram only when a warning could change.
+- **Found**: `pnpm bench speed` on the branch that built decision [An answer says what happened, and a write reports only what it changed](DECISIONS.md#an-answer-says-what-happened-and-a-write) against main: median 11.0 to 19.8 ms and worst 43.9 to 87.3 ms.
+- **Next**: take it up when Speed of [Release 0.1.0](ROADMAP.md#release-0-1-0) starts, with options such as a target that counts both layouts or laying out the old diagram only when a warning could change.
 - **Related**: [Speed](GOALS.md#goals-t1-speed)
 
 ## Bugs
@@ -888,27 +888,27 @@ Bugs
   - The name says less room, and the node gets more.
   - On 2026-11-13 the built-in `compact` still sets 24 on every side.
 - **Found**: reading what the built-in styles set, 2026-11-12
-- **Next**: [25 Whether `compact` sets no margin on a node](#whether-compact-sets-no-margin-on-a-node), a discussion in TODO
+- **Next**: [Whether `compact` sets no margin on a node](#whether-compact-sets-no-margin-on-a-node), a discussion in TODO
 
 **A heavy arrowhead hardly larger than a thick one**
 
 - **Why**: `ARROW_MAX` in `src/theme/paint.ts` stops an arrowhead at 12 px long, so every edge from about 3.1 px to 8 px wide takes the same head of 12 by 11.
   - Since the larger arrowheads of 2026-11-12 a thick edge's head is 11 by 10, so a heavy edge of 4 px gets 1 px more.
-  - Related: decision [69 Edge weights](DECISIONS.md#edge-weights).
+  - Related: decision [Edge weights](DECISIONS.md#edge-weights).
 - **Found**: making the default arrowheads larger, 2026-11-12
 
 **Delivered by** (1):
 
-- 🟨 [3 A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
+- 🟨 [A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
 
 **Blocked by** (1):
 
-- 💭 [25 Whether `compact` sets no margin on a node](#whether-compact-sets-no-margin-on-a-node)
+- 💭 [Whether `compact` sets no margin on a node](#whether-compact-sets-no-margin-on-a-node)
 
 **Relates** (2):
 
-- ✅ [1.2.3 Weight](FEATURES.md#weight)
-- ✅ [2.5 Spacing](FEATURES.md#spacing)
+- ✅ [Weight](FEATURES.md#weight)
+- ✅ [Spacing](FEATURES.md#spacing)
 
 ---
 
@@ -925,7 +925,7 @@ Bugs
   - Asking for 8 px only where a label finds room left the dispatch fixture 4 crossings worse.
   - An empty layer between the two layers only lengthened the edges.
   - Neither try was landed, and nobody looked again since labels came to sit on their edges.
-  - Related: decision [54 An edge's label sits on its edge](DECISIONS.md#an-edge-s-label-sits-on-its-edge).
+  - Related: decision [An edge's label sits on its edge](DECISIONS.md#an-edge-s-label-sits-on-its-edge).
 
 **Seven labels off their edges**
 
@@ -941,11 +941,11 @@ Bugs
 
 **Delivered by** (1):
 
-- 🟨 [5 Layout](ROADMAP.md#layout-checkpoint)
+- 🟨 [Layout](ROADMAP.md#layout-checkpoint)
 
 **Relates** (1):
 
-- ✅ [2.6.3 Labels on edges](FEATURES.md#labels-on-edges)
+- ✅ [Labels on edges](FEATURES.md#labels-on-edges)
 
 ---
 
@@ -964,11 +964,11 @@ Bugs
 
 **Delivered by** (1):
 
-- 🟨 [5 Layout](ROADMAP.md#layout-checkpoint)
+- 🟨 [Layout](ROADMAP.md#layout-checkpoint)
 
 **Relates** (1):
 
-- 🟨 [2.6 How edges are drawn](FEATURES.md#how-edges-are-drawn)
+- 🟨 [How edges are drawn](FEATURES.md#how-edges-are-drawn)
 
 ---
 
@@ -987,12 +987,12 @@ Bugs
 
 **An edge to a bar straight past its other end**
 
-- **Why**: Each edge meets a bar straight past its other end, as decision [37 A layer with no node as one bar](DECISIONS.md#a-layer-with-no-node-as-one-bar) says, and two edges of the fixture order-bus do not.
+- **Why**: Each edge meets a bar straight past its other end, as decision [A layer with no node as one bar](DECISIONS.md#a-layer-with-no-node-as-one-bar) says, and two edges of the fixture order-bus do not.
   - With the consumers in the order Mailer · Analytics · Ledger, the edge from Payments meets the lower bar 32 px right of its port.
   - The edge from the upper bar leaves it 48 px right of its port on Analytics.
   - The two jog in the gutter between the bars and cross, where two straight edges would not.
   - The order Mailer · Ledger · Analytics draws every edge straight.
-  - Related: decision [37 A layer with no node as one bar](DECISIONS.md#a-layer-with-no-node-as-one-bar).
+  - Related: decision [A layer with no node as one bar](DECISIONS.md#a-layer-with-no-node-as-one-bar).
   - On 2026-11-13 the same move still draws the two edges with a jog and a crossing.
 - **Evidence**: [bar-end-off-line.png](plan/evidence/bar-end-off-line.png), drawn from the fixture order-bus after `node --move mail,stats,ledger --first`
 
@@ -1002,11 +1002,11 @@ Bugs
 
 **Delivered by** (1):
 
-- 🟨 [5 Layout](ROADMAP.md#layout-checkpoint)
+- 🟨 [Layout](ROADMAP.md#layout-checkpoint)
 
 **Relates** (1):
 
-- 🟨 [2.6 How edges are drawn](FEATURES.md#how-edges-are-drawn)
+- 🟨 [How edges are drawn](FEATURES.md#how-edges-are-drawn)
 
 ---
 
@@ -1017,12 +1017,12 @@ Bugs
 
 **A card off a bar**
 
-- **Why**: A note's card keeps clear of a bar, as decision [57 Notes as callouts or footnotes](DECISIONS.md#notes-as-callouts-or-footnotes) asks of everything drawn.
+- **Why**: A note's card keeps clear of a bar, as decision [Notes as callouts or footnotes](DECISIONS.md#notes-as-callouts-or-footnotes) asks of everything drawn.
   - A card counts a bar as a band and lies wholly inside or outside it, so a card wholly inside a bar passes.
   - With a row gap of 32 px and no room beside or above its node, the card of a note on a node above a bar is drawn inside the bar.
   - Neither the write nor `check` says so.
   - Over fuzz seeds 1 to 700 no card met a bar, among 264 cards and 39 diagrams with a bar and a card.
-  - Related: decision [57 Notes as callouts or footnotes](DECISIONS.md#notes-as-callouts-or-footnotes) · decision [37 A layer with no node as one bar](DECISIONS.md#a-layer-with-no-node-as-one-bar).
+  - Related: decision [Notes as callouts or footnotes](DECISIONS.md#notes-as-callouts-or-footnotes) · decision [A layer with no node as one bar](DECISIONS.md#a-layer-with-no-node-as-one-bar).
   - On 2026-11-13 the same case still draws a short note's card inside the bar, and a long one is refused as `label-blocked`.
 - **Evidence**: [note-on-bar.png](plan/evidence/note-on-bar.png)
   - Three nodes over three nodes over a bar, with an edge down each column and one from the last node to the bar.
@@ -1053,14 +1053,14 @@ Bugs
 
 **Delivered by** (1):
 
-- 🟨 [5 Layout](ROADMAP.md#layout-checkpoint)
+- 🟨 [Layout](ROADMAP.md#layout-checkpoint)
 
 **Relates** (4):
 
-- ✅ [1.2.4 Numbered steps](FEATURES.md#numbered-steps)
-- ✅ [1.3.7 Notes](FEATURES.md#notes)
-- 🟨 [2.6 How edges are drawn](FEATURES.md#how-edges-are-drawn)
-- ✅ [4.7 Region labels](FEATURES.md#region-labels)
+- ✅ [Numbered steps](FEATURES.md#numbered-steps)
+- ✅ [Notes](FEATURES.md#notes)
+- 🟨 [How edges are drawn](FEATURES.md#how-edges-are-drawn)
+- ✅ [Region labels](FEATURES.md#region-labels)
 
 ---
 
@@ -1080,8 +1080,8 @@ Bugs
 
 **Delivered by** (1):
 
-- 🟨 [5 Layout](ROADMAP.md#layout-checkpoint)
+- 🟨 [Layout](ROADMAP.md#layout-checkpoint)
 
 **Relates** (1):
 
-- ✅ [2.1 Placing every node](FEATURES.md#placing-every-node)
+- ✅ [Placing every node](FEATURES.md#placing-every-node)

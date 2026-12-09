@@ -198,7 +198,7 @@ The MVP bar follows this choice ("The MVP bar is five claims, and the owner judg
 
 **Shapes** (1):
 
-- [15 A simple diagram needs no setting](DESIGNS.md#a-simple-diagram-needs-no-setting)
+- [A simple diagram needs no setting](DESIGNS.md#a-simple-diagram-needs-no-setting)
 
 ---
 
@@ -298,7 +298,7 @@ A change cannot prove itself by script, so each judgement costs the owner a look
 
 **Shapes** (1):
 
-- [14 A picture is judged by how it reads](DESIGNS.md#a-picture-is-judged-by-how-it-design)
+- [A picture is judged by how it reads](DESIGNS.md#a-picture-is-judged-by-how-it-design)
 
 ---
 
@@ -340,9 +340,9 @@ One line of the help is close to a rule in words: it says when to check, and the
 
 **Shapes** (3):
 
-- 🟨 [7.2 Guides](FEATURES.md#guides)
-- [8 Answers are data a script can read](DESIGNS.md#answers-are-data-a-script-can-read)
-- [14 A picture is judged by how it reads](DESIGNS.md#a-picture-is-judged-by-how-it-design)
+- 🟨 [Guides](FEATURES.md#guides)
+- [Answers are data a script can read](DESIGNS.md#answers-are-data-a-script-can-read)
+- [A picture is judged by how it reads](DESIGNS.md#a-picture-is-judged-by-how-it-design)
 
 ---
 
@@ -376,9 +376,9 @@ The evaluation answers five questions:
 - A model may rank a round's pictures and fill the whole rubric, and it screens the pairs of before and after so that the owner looks at those it is unsure of.
 - The owner checks a sample of what a model tags or scores.
 - No count and no score of a model passes a picture.
-- The material that only a tuned `grafical` can be judged on is made when [6 The hardest pictures](ROADMAP.md#the-hardest-pictures) starts: the reference pictures · the rubric's pictures · a frozen set of diagrams agents drew.
+- The material that only a tuned `grafical` can be judged on is made when [The hardest pictures](ROADMAP.md#the-hardest-pictures) starts: the reference pictures · the rubric's pictures · a frozen set of diagrams agents drew.
 - Each piece of that material is a challenge a tuned `grafical` can meet with effort, and no bar out of reach.
-- The pipeline has two stages: from [3 A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned) a round answers what agents lack and what a picture costs · after the release a model screens pictures by the rubric, as [99 Models draw first, and the release holds what the MVP bar needs](#models-draw-first-and-the-release-holds) says.
+- The pipeline has two stages: from [A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned) a round answers what agents lack and what a picture costs · after the release a model screens pictures by the rubric, as [Models draw first, and the release holds what the MVP bar needs](#models-draw-first-and-the-release-holds) says.
 
 **Not chosen**
 
@@ -393,7 +393,7 @@ Every question but the cost needs a round with today's commands. The owner's tim
 
 **Shapes** (1):
 
-- [14 A picture is judged by how it reads](DESIGNS.md#a-picture-is-judged-by-how-it-design)
+- [A picture is judged by how it reads](DESIGNS.md#a-picture-is-judged-by-how-it-design)
 
 ---
 
@@ -434,8 +434,8 @@ What the tool tells counts only when it is acted on. On 2026-10-12 hints that we
 
 **Shapes** (2):
 
-- ⬜ [5.3.10 The faults a reader meets](FEATURES.md#the-faults-a-reader-meets)
-- [12 The command line comes first, and it holds all an agent needs](DESIGNS.md#the-command-line-comes-first-and-it)
+- ⬜ [The faults a reader meets](FEATURES.md#the-faults-a-reader-meets)
+- [The command line comes first, and it holds all an agent needs](DESIGNS.md#the-command-line-comes-first-and-it)
 
 ---
 
@@ -525,8 +525,8 @@ The habit is a bet. No saved draft shows an agent giving a busy node room, no wa
 
 **Shapes** (2):
 
-- [3 The engine never chooses for the agent](DESIGNS.md#the-engine-never-chooses-for-the-agent)
-- [5 The engine routes every edge, in plain forms](DESIGNS.md#the-engine-routes-every-edge-in-plain)
+- [The engine never chooses for the agent](DESIGNS.md#the-engine-never-chooses-for-the-agent)
+- [The engine routes every edge, in plain forms](DESIGNS.md#the-engine-routes-every-edge-in-plain)
 
 ---
 
@@ -564,8 +564,8 @@ A diagram stays as cluttered as the agent made it. A merged node claims every ed
 
 **Shapes** (2):
 
-- ✅ [3.5 Merging](FEATURES.md#merging)
-- [3 The engine never chooses for the agent](DESIGNS.md#the-engine-never-chooses-for-the-agent)
+- ✅ [Merging](FEATURES.md#merging)
+- [The engine never chooses for the agent](DESIGNS.md#the-engine-never-chooses-for-the-agent)
 
 ---
 
@@ -605,9 +605,9 @@ A weak model's drafts may cross more: ordering the nodes of a draft together had
 
 **Shapes** (3):
 
-- ✅ [2.2 Layers and order](FEATURES.md#layers-and-order)
-- ✅ [3.2 Trying a change](FEATURES.md#trying-a-change)
-- [3 The engine never chooses for the agent](DESIGNS.md#the-engine-never-chooses-for-the-agent)
+- ✅ [Layers and order](FEATURES.md#layers-and-order)
+- ✅ [Trying a change](FEATURES.md#trying-a-change)
+- [The engine never chooses for the agent](DESIGNS.md#the-engine-never-chooses-for-the-agent)
 
 ---
 
@@ -653,8 +653,8 @@ An agent hears of a bent edge and of a node aside when a write brings one, and d
 
 **Shapes** (2):
 
-- ✅ [5.3.9 Nodes aside](FEATURES.md#nodes-aside)
-- [3 The engine never chooses for the agent](DESIGNS.md#the-engine-never-chooses-for-the-agent)
+- ✅ [Nodes aside](FEATURES.md#nodes-aside)
+- [The engine never chooses for the agent](DESIGNS.md#the-engine-never-chooses-for-the-agent)
 
 ---
 
@@ -695,8 +695,8 @@ An engine bug can reach a picture without the agent knowing, so the fuzz test ke
 
 **Shapes** (2):
 
-- ✅ [5.4 Check](FEATURES.md#check)
-- [6 Every write is checked, and each defect has an owner](DESIGNS.md#every-write-is-checked-and-each-defect)
+- ✅ [Check](FEATURES.md#check)
+- [Every write is checked, and each defect has an owner](DESIGNS.md#every-write-is-checked-and-each-defect)
 
 ---
 
@@ -742,9 +742,9 @@ Every hard case either draws in a plain form or goes back to the agent. An agent
 
 **Shapes** (3):
 
-- 🟨 [2.6 How edges are drawn](FEATURES.md#how-edges-are-drawn)
-- [5 The engine routes every edge, in plain forms](DESIGNS.md#the-engine-routes-every-edge-in-plain)
-- [14 A picture is judged by how it reads](DESIGNS.md#a-picture-is-judged-by-how-it-design)
+- 🟨 [How edges are drawn](FEATURES.md#how-edges-are-drawn)
+- [The engine routes every edge, in plain forms](DESIGNS.md#the-engine-routes-every-edge-in-plain)
+- [A picture is judged by how it reads](DESIGNS.md#a-picture-is-judged-by-how-it-design)
 
 ---
 
@@ -778,8 +778,8 @@ Every warning keeps a fixed measure, and a new warning comes with one. The docum
 
 **Shapes** (2):
 
-- ⬜ [5.3.10 The faults a reader meets](FEATURES.md#the-faults-a-reader-meets)
-- [6 Every write is checked, and each defect has an owner](DESIGNS.md#every-write-is-checked-and-each-defect)
+- ⬜ [The faults a reader meets](FEATURES.md#the-faults-a-reader-meets)
+- [Every write is checked, and each defect has an owner](DESIGNS.md#every-write-is-checked-and-each-defect)
 
 ---
 
@@ -818,7 +818,7 @@ Decided by the owner on 2026-10-19, looking at a picture an agent drew of a codi
 
 **Shapes** (1):
 
-- 🟨 [5.3 Warnings](FEATURES.md#warnings)
+- 🟨 [Warnings](FEATURES.md#warnings)
 
 ---
 
@@ -852,7 +852,7 @@ An agent that puts a large mark on a busy corner gets a refusal only where its s
 
 **Shapes** (1):
 
-- 🟨 [1.1 Nodes](FEATURES.md#nodes)
+- 🟨 [Nodes](FEATURES.md#nodes)
 
 ---
 
@@ -884,11 +884,11 @@ Every new ability needs an operation. A file written by hand is read with the sa
 
 **Shapes** (5):
 
-- ✅ [3.1 Operations](FEATURES.md#operations)
-- 🟨 [3.3 IDs](FEATURES.md#ids)
-- 🟨 [6.1 The diagram file](FEATURES.md#the-diagram-file)
-- [1 Operations are the only way a diagram changes](DESIGNS.md#operations-are-the-only-way-a-diagram)
-- [10 What `grafical` cannot fully read, it refuses](DESIGNS.md#what-grafical-cannot-fully-read-it)
+- ✅ [Operations](FEATURES.md#operations)
+- 🟨 [IDs](FEATURES.md#ids)
+- 🟨 [The diagram file](FEATURES.md#the-diagram-file)
+- [Operations are the only way a diagram changes](DESIGNS.md#operations-are-the-only-way-a-diagram)
+- [What `grafical` cannot fully read, it refuses](DESIGNS.md#what-grafical-cannot-fully-read-it)
 
 ---
 
@@ -932,9 +932,9 @@ A batch was a YAML list beside the commands, a second form to learn where a shel
 
 **Shapes** (3):
 
-- ✅ [3.1 Operations](FEATURES.md#operations)
-- ✅ [3.2 Trying a change](FEATURES.md#trying-a-change)
-- [1 Operations are the only way a diagram changes](DESIGNS.md#operations-are-the-only-way-a-diagram)
+- ✅ [Operations](FEATURES.md#operations)
+- ✅ [Trying a change](FEATURES.md#trying-a-change)
+- [Operations are the only way a diagram changes](DESIGNS.md#operations-are-the-only-way-a-diagram)
 
 ---
 
@@ -978,8 +978,8 @@ A command with no ID run twice makes two objects, and the answer's `MADE` names 
 
 **Shapes** (2):
 
-- ⬜ [3.3.1 IDs from the engine](FEATURES.md#ids-from-the-engine)
-- [1 Operations are the only way a diagram changes](DESIGNS.md#operations-are-the-only-way-a-diagram)
+- ⬜ [IDs from the engine](FEATURES.md#ids-from-the-engine)
+- [Operations are the only way a diagram changes](DESIGNS.md#operations-are-the-only-way-a-diagram)
 
 ---
 
@@ -1013,9 +1013,9 @@ A diagram kept outside git has no history and no undo. A group or an edge whose 
 
 **Shapes** (3):
 
-- 🟨 [6.1 The diagram file](FEATURES.md#the-diagram-file)
-- 🟨 [6.4 Diff](FEATURES.md#diff)
-- [1 Operations are the only way a diagram changes](DESIGNS.md#operations-are-the-only-way-a-diagram)
+- 🟨 [The diagram file](FEATURES.md#the-diagram-file)
+- 🟨 [Diff](FEATURES.md#diff)
+- [Operations are the only way a diagram changes](DESIGNS.md#operations-are-the-only-way-a-diagram)
 
 ---
 
@@ -1064,8 +1064,8 @@ Every write pays for a full layout. A gutter that grows in fixed steps makes som
 
 **Shapes** (2):
 
-- ✅ [2.1 Placing every node](FEATURES.md#placing-every-node)
-- [4 A change keeps every fact it does not name](DESIGNS.md#a-change-keeps-every-fact-it-does-not)
+- ✅ [Placing every node](FEATURES.md#placing-every-node)
+- [A change keeps every fact it does not name](DESIGNS.md#a-change-keeps-every-fact-it-does-not)
 
 ---
 
@@ -1097,7 +1097,7 @@ A node can shift sideways after a change elsewhere, and the agent is not told. T
 
 **Shapes** (1):
 
-- [4 A change keeps every fact it does not name](DESIGNS.md#a-change-keeps-every-fact-it-does-not)
+- [A change keeps every fact it does not name](DESIGNS.md#a-change-keeps-every-fact-it-does-not)
 
 ---
 
@@ -1133,10 +1133,10 @@ The same facts given in another order may give a slightly different picture. Onl
 
 **Shapes** (4):
 
-- 🟨 [6.1 The diagram file](FEATURES.md#the-diagram-file)
-- ✅ [6.2 Render](FEATURES.md#render)
-- [4 A change keeps every fact it does not name](DESIGNS.md#a-change-keeps-every-fact-it-does-not)
-- [9 The same file gives the same picture on any machine](DESIGNS.md#the-same-file-gives-the-same-picture-on)
+- 🟨 [The diagram file](FEATURES.md#the-diagram-file)
+- ✅ [Render](FEATURES.md#render)
+- [A change keeps every fact it does not name](DESIGNS.md#a-change-keeps-every-fact-it-does-not)
+- [The same file gives the same picture on any machine](DESIGNS.md#the-same-file-gives-the-same-picture-on)
 
 ---
 
@@ -1174,8 +1174,8 @@ A diagram is objects with attributes and relations, and a place is a relation. T
 
 **Shapes** (2):
 
-- ✅ [6.1.1 The object model](FEATURES.md#the-object-model)
-- [10 What `grafical` cannot fully read, it refuses](DESIGNS.md#what-grafical-cannot-fully-read-it)
+- ✅ [The object model](FEATURES.md#the-object-model)
+- [What `grafical` cannot fully read, it refuses](DESIGNS.md#what-grafical-cannot-fully-read-it)
 
 ---
 
@@ -1225,7 +1225,7 @@ The file is long, and length is no concern. An `@` that names no object is refus
 
 **Shapes** (1):
 
-- [10 What `grafical` cannot fully read, it refuses](DESIGNS.md#what-grafical-cannot-fully-read-it)
+- [What `grafical` cannot fully read, it refuses](DESIGNS.md#what-grafical-cannot-fully-read-it)
 
 ---
 
@@ -1263,9 +1263,9 @@ An agent moves one node only by a stated fraction of the grid, and every new nee
 
 **Shapes** (3):
 
-- ✅ [2.1 Placing every node](FEATURES.md#placing-every-node)
-- ✅ [2.3 Alignment](FEATURES.md#alignment)
-- [2 Places are facts, never coordinates](DESIGNS.md#places-are-facts-never-coordinates)
+- ✅ [Placing every node](FEATURES.md#placing-every-node)
+- ✅ [Alignment](FEATURES.md#alignment)
+- [Places are facts, never coordinates](DESIGNS.md#places-are-facts-never-coordinates)
 
 ---
 
@@ -1312,9 +1312,9 @@ A group's frame stretches over a layer between two of its layers that holds no m
 
 **Shapes** (3):
 
-- 🟨 [1.3 Containers](FEATURES.md#containers)
-- ✅ [2.2 Layers and order](FEATURES.md#layers-and-order)
-- [2 Places are facts, never coordinates](DESIGNS.md#places-are-facts-never-coordinates)
+- 🟨 [Containers](FEATURES.md#containers)
+- ✅ [Layers and order](FEATURES.md#layers-and-order)
+- [Places are facts, never coordinates](DESIGNS.md#places-are-facts-never-coordinates)
 
 ---
 
@@ -1350,7 +1350,7 @@ Lanes that run as columns keep every layer in lane order on every write, so that
 
 **Shapes** (1):
 
-- 🟨 [1.3 Containers](FEATURES.md#containers)
+- 🟨 [Containers](FEATURES.md#containers)
 
 ---
 
@@ -1396,9 +1396,9 @@ A picture that uses columns may grow wider, since edges between nodes of differe
 
 **Shapes** (3):
 
-- 🟨 [2.4 Columns](FEATURES.md#columns)
-- ✅ [2.4.1 Column headings](FEATURES.md#column-headings)
-- [2 Places are facts, never coordinates](DESIGNS.md#places-are-facts-never-coordinates)
+- 🟨 [Columns](FEATURES.md#columns)
+- ✅ [Column headings](FEATURES.md#column-headings)
+- [Places are facts, never coordinates](DESIGNS.md#places-are-facts-never-coordinates)
 
 ---
 
@@ -1460,7 +1460,7 @@ Steps from another node, which counted the columns of the grid, and an offset by
 
 **Shapes** (1):
 
-- [2 Places are facts, never coordinates](DESIGNS.md#places-are-facts-never-coordinates)
+- [Places are facts, never coordinates](DESIGNS.md#places-are-facts-never-coordinates)
 
 ---
 
@@ -1524,8 +1524,8 @@ A node's place is its layer, its order, its column, its alignment, its group and
 
 **Shapes** (2):
 
-- 🟨 [2.4 Columns](FEATURES.md#columns)
-- [2 Places are facts, never coordinates](DESIGNS.md#places-are-facts-never-coordinates)
+- 🟨 [Columns](FEATURES.md#columns)
+- [Places are facts, never coordinates](DESIGNS.md#places-are-facts-never-coordinates)
 
 ---
 
@@ -1568,8 +1568,8 @@ A rename can change a node's size and with it the width of its column. Text that
 
 **Shapes** (2):
 
-- 🟨 [1.1 Nodes](FEATURES.md#nodes)
-- [15 A simple diagram needs no setting](DESIGNS.md#a-simple-diagram-needs-no-setting)
+- 🟨 [Nodes](FEATURES.md#nodes)
+- [A simple diagram needs no setting](DESIGNS.md#a-simple-diagram-needs-no-setting)
 
 ---
 
@@ -1618,8 +1618,8 @@ A node taller than its neighbours brings back the look five of six judges named 
 
 **Shapes** (2):
 
-- ✅ [1.1.8 Size multiples](FEATURES.md#size-multiples)
-- [2 Places are facts, never coordinates](DESIGNS.md#places-are-facts-never-coordinates)
+- ✅ [Size multiples](FEATURES.md#size-multiples)
+- [Places are facts, never coordinates](DESIGNS.md#places-are-facts-never-coordinates)
 
 ---
 
@@ -1668,7 +1668,7 @@ Cost: edges copied with `--outside` must sometimes be changed one by one with `e
 
 **Shapes** (1):
 
-- 🟨 [1.3 Containers](FEATURES.md#containers)
+- 🟨 [Containers](FEATURES.md#containers)
 
 ---
 
@@ -1715,7 +1715,7 @@ An agent that wants an edge past a wall allows it on the wall or moves a node, a
 
 **Shapes** (1):
 
-- 🟨 [1.3 Containers](FEATURES.md#containers)
+- 🟨 [Containers](FEATURES.md#containers)
 
 ---
 
@@ -1775,8 +1775,8 @@ A bar takes 40 px instead of a band's head and padding. A group is no longer one
 
 **Shapes** (2):
 
-- 🟨 [1.2 Edges](FEATURES.md#edges)
-- ✅ [1.3.8 Container looks](FEATURES.md#container-looks)
+- 🟨 [Edges](FEATURES.md#edges)
+- ✅ [Container looks](FEATURES.md#container-looks)
 
 ---
 
@@ -1813,7 +1813,7 @@ Each new kind that layers can draw costs only shapes, kept in one module. A kind
 
 **Shapes** (1):
 
-- 🟨 [1.1 Nodes](FEATURES.md#nodes)
+- 🟨 [Nodes](FEATURES.md#nodes)
 
 ---
 
@@ -1916,8 +1916,8 @@ A spike compared it with `libavoid-js` on the public brief of 30 nodes and 41 ed
 
 **Shapes** (2):
 
-- 🟨 [2.6 How edges are drawn](FEATURES.md#how-edges-are-drawn)
-- [5 The engine routes every edge, in plain forms](DESIGNS.md#the-engine-routes-every-edge-in-plain)
+- 🟨 [How edges are drawn](FEATURES.md#how-edges-are-drawn)
+- [The engine routes every edge, in plain forms](DESIGNS.md#the-engine-routes-every-edge-in-plain)
 
 ---
 
@@ -1966,9 +1966,9 @@ Some labels have no clear seat unless two edges cross. Each rule here was kept o
 
 **Shapes** (3):
 
-- 🟨 [1.2 Edges](FEATURES.md#edges)
-- 🟨 [2.6 How edges are drawn](FEATURES.md#how-edges-are-drawn)
-- [5 The engine routes every edge, in plain forms](DESIGNS.md#the-engine-routes-every-edge-in-plain)
+- 🟨 [Edges](FEATURES.md#edges)
+- 🟨 [How edges are drawn](FEATURES.md#how-edges-are-drawn)
+- [The engine routes every edge, in plain forms](DESIGNS.md#the-engine-routes-every-edge-in-plain)
 
 ---
 
@@ -2008,8 +2008,8 @@ An edge to a band runs straight on into it from its earliest run that heads ther
 
 **Shapes** (2):
 
-- 🟨 [1.2 Edges](FEATURES.md#edges)
-- [5 The engine routes every edge, in plain forms](DESIGNS.md#the-engine-routes-every-edge-in-plain)
+- 🟨 [Edges](FEATURES.md#edges)
+- [The engine routes every edge, in plain forms](DESIGNS.md#the-engine-routes-every-edge-in-plain)
 
 ---
 
@@ -2050,8 +2050,8 @@ Three or more edges of one style read as one edge until they split, and a reader
 
 **Shapes** (2):
 
-- 🟨 [2.6 How edges are drawn](FEATURES.md#how-edges-are-drawn)
-- [5 The engine routes every edge, in plain forms](DESIGNS.md#the-engine-routes-every-edge-in-plain)
+- 🟨 [How edges are drawn](FEATURES.md#how-edges-are-drawn)
+- [The engine routes every edge, in plain forms](DESIGNS.md#the-engine-routes-every-edge-in-plain)
 
 ---
 
@@ -2088,8 +2088,8 @@ A stated side can force more bends or crossings, and those are reported as usual
 
 **Shapes** (2):
 
-- ✅ [2.6.1 Edge sides](FEATURES.md#edge-sides)
-- [5 The engine routes every edge, in plain forms](DESIGNS.md#the-engine-routes-every-edge-in-plain)
+- ✅ [Edge sides](FEATURES.md#edge-sides)
+- [The engine routes every edge, in plain forms](DESIGNS.md#the-engine-routes-every-edge-in-plain)
 
 ---
 
@@ -2126,8 +2126,8 @@ A slope over the same route reached 2 of 30 edges on the dispatch fixture, so a 
 
 **Shapes** (2):
 
-- ✅ [2.6.2 Edge shapes](FEATURES.md#edge-shapes)
-- [5 The engine routes every edge, in plain forms](DESIGNS.md#the-engine-routes-every-edge-in-plain)
+- ✅ [Edge shapes](FEATURES.md#edge-shapes)
+- [The engine routes every edge, in plain forms](DESIGNS.md#the-engine-routes-every-edge-in-plain)
 
 ---
 
@@ -2169,8 +2169,8 @@ The engine still routes every edge, and these facts bind it. Each is a constrain
 
 **Shapes** (2):
 
-- 🟨 [2.6.4 Steering an edge](FEATURES.md#steering-an-edge)
-- [5 The engine routes every edge, in plain forms](DESIGNS.md#the-engine-routes-every-edge-in-plain)
+- 🟨 [Steering an edge](FEATURES.md#steering-an-edge)
+- [The engine routes every edge, in plain forms](DESIGNS.md#the-engine-routes-every-edge-in-plain)
 
 ---
 
@@ -2212,9 +2212,9 @@ The counts show bends, crossings and length today, and detour shows in `show --d
 
 **Shapes** (3):
 
-- 🟨 [2.6 How edges are drawn](FEATURES.md#how-edges-are-drawn)
-- [5 The engine routes every edge, in plain forms](DESIGNS.md#the-engine-routes-every-edge-in-plain)
-- [14 A picture is judged by how it reads](DESIGNS.md#a-picture-is-judged-by-how-it-design)
+- 🟨 [How edges are drawn](FEATURES.md#how-edges-are-drawn)
+- [The engine routes every edge, in plain forms](DESIGNS.md#the-engine-routes-every-edge-in-plain)
+- [A picture is judged by how it reads](DESIGNS.md#a-picture-is-judged-by-how-it-design)
 
 ---
 
@@ -2272,9 +2272,9 @@ These rules come from hand drawings of `pair-both-ways`, `two-layers-skip`, `lad
 
 **Shapes** (3):
 
-- 🟨 [2.6.5 Clean edges](FEATURES.md#clean-edges)
-- [5 The engine routes every edge, in plain forms](DESIGNS.md#the-engine-routes-every-edge-in-plain)
-- [14 A picture is judged by how it reads](DESIGNS.md#a-picture-is-judged-by-how-it-design)
+- 🟨 [Clean edges](FEATURES.md#clean-edges)
+- [The engine routes every edge, in plain forms](DESIGNS.md#the-engine-routes-every-edge-in-plain)
+- [A picture is judged by how it reads](DESIGNS.md#a-picture-is-judged-by-how-it-design)
 
 ---
 
@@ -2322,8 +2322,8 @@ The router was judged not smart. A search router, a rip-up pass and more rules w
 
 **Shapes** (2):
 
-- 🟨 [2.6.5 Clean edges](FEATURES.md#clean-edges)
-- [3 The engine never chooses for the agent](DESIGNS.md#the-engine-never-chooses-for-the-agent)
+- 🟨 [Clean edges](FEATURES.md#clean-edges)
+- [The engine never chooses for the agent](DESIGNS.md#the-engine-never-chooses-for-the-agent)
 
 ---
 
@@ -2359,7 +2359,7 @@ Layout sizes the canvas to what it holds, and the steps that run after routing d
 
 **Shapes** (1):
 
-- 🟨 [2.6.4 Steering an edge](FEATURES.md#steering-an-edge)
+- 🟨 [Steering an edge](FEATURES.md#steering-an-edge)
 
 ---
 
@@ -2415,8 +2415,8 @@ A numbered edge keeps its own port, and its label stands a little further from t
 
 **Shapes** (2):
 
-- 🟨 [1.2 Edges](FEATURES.md#edges)
-- ⬜ [1.2.7 Badge looks](FEATURES.md#badge-looks)
+- 🟨 [Edges](FEATURES.md#edges)
+- ⬜ [Badge looks](FEATURES.md#badge-looks)
 
 ---
 
@@ -2450,7 +2450,7 @@ How many bends and crossings joining costs is not measured, and the numbers abov
 
 **Shapes** (1):
 
-- 🟨 [1.1 Nodes](FEATURES.md#nodes)
+- 🟨 [Nodes](FEATURES.md#nodes)
 
 ---
 
@@ -2500,8 +2500,8 @@ An agent meets more refusals and makes one more move for each. The label of an e
 
 **Shapes** (2):
 
-- 🟨 [2.6 How edges are drawn](FEATURES.md#how-edges-are-drawn)
-- [3 The engine never chooses for the agent](DESIGNS.md#the-engine-never-chooses-for-the-agent)
+- 🟨 [How edges are drawn](FEATURES.md#how-edges-are-drawn)
+- [The engine never chooses for the agent](DESIGNS.md#the-engine-never-chooses-for-the-agent)
 
 ---
 
@@ -2539,7 +2539,7 @@ A label may still find no seat. Over 2,000 fuzz seeds on 2026-11-12, 805 of 36,0
 
 **Shapes** (1):
 
-- ✅ [2.6.3 Labels on edges](FEATURES.md#labels-on-edges)
+- ✅ [Labels on edges](FEATURES.md#labels-on-edges)
 
 ---
 
@@ -2573,7 +2573,7 @@ A stated break can make a label taller than the engine would, and a label that n
 
 **Shapes** (1):
 
-- 🟨 [4.6 Label text](FEATURES.md#label-text)
+- 🟨 [Label text](FEATURES.md#label-text)
 
 ---
 
@@ -2617,9 +2617,9 @@ A fraction is stated against the label's own region, so it holds when the region
 
 **Shapes** (3):
 
-- 🟨 [1.3 Containers](FEATURES.md#containers)
-- ✅ [4.7 Region labels](FEATURES.md#region-labels)
-- [2 Places are facts, never coordinates](DESIGNS.md#places-are-facts-never-coordinates)
+- 🟨 [Containers](FEATURES.md#containers)
+- ✅ [Region labels](FEATURES.md#region-labels)
+- [Places are facts, never coordinates](DESIGNS.md#places-are-facts-never-coordinates)
 
 ---
 
@@ -2665,7 +2665,7 @@ Dense pictures seldom have room for a card, since nothing moves for one, so an a
 
 **Shapes** (1):
 
-- 🟨 [1.3 Containers](FEATURES.md#containers)
+- 🟨 [Containers](FEATURES.md#containers)
 
 ---
 
@@ -2723,7 +2723,7 @@ The command line gains the noun `text`, and a note keeps its rule that it names 
 
 **Shapes** (1):
 
-- ✅ [1.4 Texts](FEATURES.md#texts)
+- ✅ [Texts](FEATURES.md#texts)
 
 ---
 
@@ -2769,15 +2769,15 @@ Every noun's `--set` takes the flags of the style attributes that fit it, so its
 
 **Shapes** (9):
 
-- 🟨 [1.1 Nodes](FEATURES.md#nodes)
-- ✅ [1.1.7 Node looks](FEATURES.md#node-looks)
-- ✅ [1.1.8 Size multiples](FEATURES.md#size-multiples)
-- ✅ [1.2.6 Edge looks](FEATURES.md#edge-looks)
-- ✅ [1.3.8 Container looks](FEATURES.md#container-looks)
-- ✅ [2.5 Spacing](FEATURES.md#spacing)
-- 🟨 [4.8 Label looks](FEATURES.md#label-looks)
-- [11 Looks are free, while shape and dash follow the type](DESIGNS.md#looks-are-free-while-shape-and-dash)
-- [13 One shortest way for each situation](DESIGNS.md#one-shortest-way-for-each-design)
+- 🟨 [Nodes](FEATURES.md#nodes)
+- ✅ [Node looks](FEATURES.md#node-looks)
+- ✅ [Size multiples](FEATURES.md#size-multiples)
+- ✅ [Edge looks](FEATURES.md#edge-looks)
+- ✅ [Container looks](FEATURES.md#container-looks)
+- ✅ [Spacing](FEATURES.md#spacing)
+- 🟨 [Label looks](FEATURES.md#label-looks)
+- [Looks are free, while shape and dash follow the type](DESIGNS.md#looks-are-free-while-shape-and-dash)
+- [One shortest way for each situation](DESIGNS.md#one-shortest-way-for-each-design)
 
 ---
 
@@ -2807,7 +2807,7 @@ Once every attribute of a style could be set on the object itself, each object h
   - No margin reaches what lies inside its object.
 - `row-gap` and `column-gap` belong to the diagram.
 - `shape` takes one set of words on every object: `box` · `pill`.
-  - Round corners are a box's radius and no shape of their own, as decision [95 The file and the model in the code are one thing in two forms](#the-file-and-the-model-in-the-code-are) holds for a node and the owner chose for every object on 2026-11-27.
+  - Round corners are a box's radius and no shape of their own, as decision [The file and the model in the code are one thing in two forms](#the-file-and-the-model-in-the-code-are) holds for a node and the owner chose for every object on 2026-11-27.
 - A `border-width` of 0 draws no border on every object that takes one, as it does in CSS.
 - A value set on the object and the same value from a style draw the same picture.
 
@@ -2836,13 +2836,13 @@ The columns are shared by every layer, so a layer's left margin moves its first 
 
 **Shapes** (7):
 
-- ✅ [1.1.7 Node looks](FEATURES.md#node-looks)
-- ✅ [1.2.6 Edge looks](FEATURES.md#edge-looks)
-- ⬜ [1.2.7 Badge looks](FEATURES.md#badge-looks)
-- ✅ [1.3.8 Container looks](FEATURES.md#container-looks)
-- ✅ [2.5 Spacing](FEATURES.md#spacing)
-- 🟨 [4.8 Label looks](FEATURES.md#label-looks)
-- [11 Looks are free, while shape and dash follow the type](DESIGNS.md#looks-are-free-while-shape-and-dash)
+- ✅ [Node looks](FEATURES.md#node-looks)
+- ✅ [Edge looks](FEATURES.md#edge-looks)
+- ⬜ [Badge looks](FEATURES.md#badge-looks)
+- ✅ [Container looks](FEATURES.md#container-looks)
+- ✅ [Spacing](FEATURES.md#spacing)
+- 🟨 [Label looks](FEATURES.md#label-looks)
+- [Looks are free, while shape and dash follow the type](DESIGNS.md#looks-are-free-while-shape-and-dash)
 
 ---
 
@@ -2878,9 +2878,9 @@ An agent names a style on each object that wants it, and a look that follows a w
 
 **Shapes** (3):
 
-- ✅ [1.1.7 Node looks](FEATURES.md#node-looks)
-- 🟨 [4.8 Label looks](FEATURES.md#label-looks)
-- [11 Looks are free, while shape and dash follow the type](DESIGNS.md#looks-are-free-while-shape-and-dash)
+- ✅ [Node looks](FEATURES.md#node-looks)
+- 🟨 [Label looks](FEATURES.md#label-looks)
+- [Looks are free, while shape and dash follow the type](DESIGNS.md#looks-are-free-while-shape-and-dash)
 
 ---
 
@@ -2931,9 +2931,9 @@ A density set all spacing in three levels, a gap took a multiple only between tw
 
 **Shapes** (3):
 
-- ✅ [2.5 Spacing](FEATURES.md#spacing)
-- [2 Places are facts, never coordinates](DESIGNS.md#places-are-facts-never-coordinates)
-- [15 A simple diagram needs no setting](DESIGNS.md#a-simple-diagram-needs-no-setting)
+- ✅ [Spacing](FEATURES.md#spacing)
+- [Places are facts, never coordinates](DESIGNS.md#places-are-facts-never-coordinates)
+- [A simple diagram needs no setting](DESIGNS.md#a-simple-diagram-needs-no-setting)
 
 ---
 
@@ -2965,7 +2965,7 @@ A second zone stays the work of `group --copy` ("`like` follows an object's look
 
 **Shapes** (1):
 
-- 🟨 [1.1.1 Types and shapes](FEATURES.md#types-and-shapes)
+- 🟨 [Types and shapes](FEATURES.md#types-and-shapes)
 
 ---
 
@@ -3007,11 +3007,11 @@ A shape no longer says one thing across diagrams, so a type with its own shape n
 
 **Shapes** (5):
 
-- 🟨 [1.1 Nodes](FEATURES.md#nodes)
-- 🟨 [1.1.1 Types and shapes](FEATURES.md#types-and-shapes)
-- ⬜ [1.1.9 More shapes](FEATURES.md#more-shapes)
-- ✅ [1.3.9 Dashed frames](FEATURES.md#dashed-frames)
-- [11 Looks are free, while shape and dash follow the type](DESIGNS.md#looks-are-free-while-shape-and-dash)
+- 🟨 [Nodes](FEATURES.md#nodes)
+- 🟨 [Types and shapes](FEATURES.md#types-and-shapes)
+- ⬜ [More shapes](FEATURES.md#more-shapes)
+- ✅ [Dashed frames](FEATURES.md#dashed-frames)
+- [Looks are free, while shape and dash follow the type](DESIGNS.md#looks-are-free-while-shape-and-dash)
 
 ---
 
@@ -3051,10 +3051,10 @@ A node, an edge, a group or a lane may name another object with `like`, and it t
 
 **Shapes** (4):
 
-- ✅ [1.1.7 Node looks](FEATURES.md#node-looks)
-- ✅ [1.2.6 Edge looks](FEATURES.md#edge-looks)
-- ✅ [1.3.8 Container looks](FEATURES.md#container-looks)
-- [11 Looks are free, while shape and dash follow the type](DESIGNS.md#looks-are-free-while-shape-and-dash)
+- ✅ [Node looks](FEATURES.md#node-looks)
+- ✅ [Edge looks](FEATURES.md#edge-looks)
+- ✅ [Container looks](FEATURES.md#container-looks)
+- [Looks are free, while shape and dash follow the type](DESIGNS.md#looks-are-free-while-shape-and-dash)
 
 ---
 
@@ -3097,11 +3097,11 @@ Every value of a look has a block and an attribute, so the built-in stylesheets 
 
 **Shapes** (5):
 
-- 🟨 [4.3 Built-in stylesheets](FEATURES.md#built-in-stylesheets)
-- ✅ [4.4 A stylesheet of your own](FEATURES.md#a-stylesheet-of-your-own)
-- ✅ [6.1.1 The object model](FEATURES.md#the-object-model)
-- [10 What `grafical` cannot fully read, it refuses](DESIGNS.md#what-grafical-cannot-fully-read-it)
-- [11 Looks are free, while shape and dash follow the type](DESIGNS.md#looks-are-free-while-shape-and-dash)
+- 🟨 [Built-in stylesheets](FEATURES.md#built-in-stylesheets)
+- ✅ [A stylesheet of your own](FEATURES.md#a-stylesheet-of-your-own)
+- ✅ [The object model](FEATURES.md#the-object-model)
+- [What `grafical` cannot fully read, it refuses](DESIGNS.md#what-grafical-cannot-fully-read-it)
+- [Looks are free, while shape and dash follow the type](DESIGNS.md#looks-are-free-while-shape-and-dash)
 
 ---
 
@@ -3153,10 +3153,10 @@ A hue follows the stylesheet, and a hex value stays as written. A group drawn wh
 
 **Shapes** (4):
 
-- ✅ [1.1.6 Emphasis](FEATURES.md#emphasis)
-- 🟨 [4.3 Built-in stylesheets](FEATURES.md#built-in-stylesheets)
-- ⬜ [4.3.1 Colors by hue](FEATURES.md#colors-by-hue)
-- [15 A simple diagram needs no setting](DESIGNS.md#a-simple-diagram-needs-no-setting)
+- ✅ [Emphasis](FEATURES.md#emphasis)
+- 🟨 [Built-in stylesheets](FEATURES.md#built-in-stylesheets)
+- ⬜ [Colors by hue](FEATURES.md#colors-by-hue)
+- [A simple diagram needs no setting](DESIGNS.md#a-simple-diagram-needs-no-setting)
 
 ---
 
@@ -3209,9 +3209,9 @@ A mark file that changes fails the load instead of drawing differently.
 
 **Shapes** (3):
 
-- 🟨 [1.1 Nodes](FEATURES.md#nodes)
-- [10 What `grafical` cannot fully read, it refuses](DESIGNS.md#what-grafical-cannot-fully-read-it)
-- [11 Looks are free, while shape and dash follow the type](DESIGNS.md#looks-are-free-while-shape-and-dash)
+- 🟨 [Nodes](FEATURES.md#nodes)
+- [What `grafical` cannot fully read, it refuses](DESIGNS.md#what-grafical-cannot-fully-read-it)
+- [Looks are free, while shape and dash follow the type](DESIGNS.md#looks-are-free-while-shape-and-dash)
 
 ---
 
@@ -3245,8 +3245,8 @@ The file is read before its stylesheet, so a level is checked once the styleshee
 
 **Shapes** (2):
 
-- 🟨 [1.2 Edges](FEATURES.md#edges)
-- [11 Looks are free, while shape and dash follow the type](DESIGNS.md#looks-are-free-while-shape-and-dash)
+- 🟨 [Edges](FEATURES.md#edges)
+- [Looks are free, while shape and dash follow the type](DESIGNS.md#looks-are-free-while-shape-and-dash)
 
 ---
 
@@ -3310,9 +3310,9 @@ Two types drawn with the same dash take two entries with the same sample. A lege
 
 **Shapes** (3):
 
-- 🟨 [4.2 Legend](FEATURES.md#legend)
-- 🟨 [4.2.1 A legend as a small diagram](FEATURES.md#a-legend-as-a-small-diagram)
-- [11 Looks are free, while shape and dash follow the type](DESIGNS.md#looks-are-free-while-shape-and-dash)
+- 🟨 [Legend](FEATURES.md#legend)
+- 🟨 [A legend as a small diagram](FEATURES.md#a-legend-as-a-small-diagram)
+- [Looks are free, while shape and dash follow the type](DESIGNS.md#looks-are-free-while-shape-and-dash)
 
 ---
 
@@ -3372,8 +3372,8 @@ A legend of several kinds is wider than a row, so the picture may widen to hold 
 
 **Shapes** (2):
 
-- 🟨 [4.2.1 A legend as a small diagram](FEATURES.md#a-legend-as-a-small-diagram)
-- [11 Looks are free, while shape and dash follow the type](DESIGNS.md#looks-are-free-while-shape-and-dash)
+- 🟨 [A legend as a small diagram](FEATURES.md#a-legend-as-a-small-diagram)
+- [Looks are free, while shape and dash follow the type](DESIGNS.md#looks-are-free-while-shape-and-dash)
 
 ---
 
@@ -3415,10 +3415,10 @@ Counts, `show --drawn` and `--try` are records, while a refusal, a defect and a 
 
 **Shapes** (4):
 
-- ✅ [3.2 Trying a change](FEATURES.md#trying-a-change)
-- 🟨 [5.1 Show](FEATURES.md#show)
-- ✅ [5.2 Counts](FEATURES.md#counts)
-- [8 Answers are data a script can read](DESIGNS.md#answers-are-data-a-script-can-read)
+- ✅ [Trying a change](FEATURES.md#trying-a-change)
+- 🟨 [Show](FEATURES.md#show)
+- ✅ [Counts](FEATURES.md#counts)
+- [Answers are data a script can read](DESIGNS.md#answers-are-data-a-script-can-read)
 
 ---
 
@@ -3480,8 +3480,8 @@ The form that meets them:
 
 **Shapes** (2):
 
-- 🟨 [5.3 Warnings](FEATURES.md#warnings)
-- [6 Every write is checked, and each defect has an owner](DESIGNS.md#every-write-is-checked-and-each-defect)
+- 🟨 [Warnings](FEATURES.md#warnings)
+- [Every write is checked, and each defect has an owner](DESIGNS.md#every-write-is-checked-and-each-defect)
 
 ---
 
@@ -3524,8 +3524,8 @@ The agent spends a step working out the fix from the facts. Each refusal must ca
 
 **Shapes** (2):
 
-- ✅ [3.4 Refusals](FEATURES.md#refusals)
-- [7 A refusal gives the facts, and the agent writes the fix](DESIGNS.md#a-refusal-gives-the-facts-and-the-agent)
+- ✅ [Refusals](FEATURES.md#refusals)
+- [A refusal gives the facts, and the agent writes the fix](DESIGNS.md#a-refusal-gives-the-facts-and-the-agent)
 
 ---
 
@@ -3567,8 +3567,8 @@ The counts say where a picture may cost a reader and never that it is good ("A p
 
 **Shapes** (2):
 
-- ✅ [5.2 Counts](FEATURES.md#counts)
-- [6 Every write is checked, and each defect has an owner](DESIGNS.md#every-write-is-checked-and-each-defect)
+- ✅ [Counts](FEATURES.md#counts)
+- [Every write is checked, and each defect has an owner](DESIGNS.md#every-write-is-checked-and-each-defect)
 
 ---
 
@@ -3608,9 +3608,9 @@ An agent reads a diagram through `show` and never the file, yet `show` gave litt
 
 **Shapes** (3):
 
-- 🟨 [5.1 Show](FEATURES.md#show)
-- ⬜ [5.1.1 Everything about one object](FEATURES.md#everything-about-one-object)
-- [12 The command line comes first, and it holds all an agent needs](DESIGNS.md#the-command-line-comes-first-and-it)
+- 🟨 [Show](FEATURES.md#show)
+- ⬜ [Everything about one object](FEATURES.md#everything-about-one-object)
+- [The command line comes first, and it holds all an agent needs](DESIGNS.md#the-command-line-comes-first-and-it)
 
 ---
 
@@ -3646,8 +3646,8 @@ Every answer grows by a line or two that the agent carries, which the goal on co
 
 **Shapes** (2):
 
-- ⬜ [7.3 What comes next](FEATURES.md#what-comes-next)
-- [16 Every answer names what can come next](DESIGNS.md#every-answer-names-what-can-come-design)
+- ⬜ [What comes next](FEATURES.md#what-comes-next)
+- [Every answer names what can come next](DESIGNS.md#every-answer-names-what-can-come-design)
 
 ---
 
@@ -3704,9 +3704,9 @@ The command line holds 34 verbs in place of 87, and the help of a noun holds eve
 
 **Shapes** (3):
 
-- ✅ [3.1 Operations](FEATURES.md#operations)
-- 🟨 [3.7 Moving](FEATURES.md#moving)
-- [12 The command line comes first, and it holds all an agent needs](DESIGNS.md#the-command-line-comes-first-and-it)
+- ✅ [Operations](FEATURES.md#operations)
+- 🟨 [Moving](FEATURES.md#moving)
+- [The command line comes first, and it holds all an agent needs](DESIGNS.md#the-command-line-comes-first-and-it)
 
 ---
 
@@ -3740,7 +3740,7 @@ A new command must show the situation it is the shortest way for. A command or a
 
 **Shapes** (1):
 
-- [13 One shortest way for each situation](DESIGNS.md#one-shortest-way-for-each-design)
+- [One shortest way for each situation](DESIGNS.md#one-shortest-way-for-each-design)
 
 ---
 
@@ -3804,8 +3804,8 @@ Every document and help page changes its words once. `box` stays only as a look 
 
 **Shapes** (2):
 
-- ✅ [3.1 Operations](FEATURES.md#operations)
-- [13 One shortest way for each situation](DESIGNS.md#one-shortest-way-for-each-design)
+- ✅ [Operations](FEATURES.md#operations)
+- [One shortest way for each situation](DESIGNS.md#one-shortest-way-for-each-design)
 
 ---
 
@@ -3859,13 +3859,13 @@ An agent may draw straight away, and a refusal corrects it where it goes wrong. 
 
 **Shapes** (7):
 
-- ✅ [3.4 Refusals](FEATURES.md#refusals)
-- 🟨 [5.1 Show](FEATURES.md#show)
-- ✅ [7.1 Help](FEATURES.md#help-feature)
-- 🟨 [7.2 Guides](FEATURES.md#guides)
-- [7 A refusal gives the facts, and the agent writes the fix](DESIGNS.md#a-refusal-gives-the-facts-and-the-agent)
-- [12 The command line comes first, and it holds all an agent needs](DESIGNS.md#the-command-line-comes-first-and-it)
-- [13 One shortest way for each situation](DESIGNS.md#one-shortest-way-for-each-design)
+- ✅ [Refusals](FEATURES.md#refusals)
+- 🟨 [Show](FEATURES.md#show)
+- ✅ [Help](FEATURES.md#help-feature)
+- 🟨 [Guides](FEATURES.md#guides)
+- [A refusal gives the facts, and the agent writes the fix](DESIGNS.md#a-refusal-gives-the-facts-and-the-agent)
+- [The command line comes first, and it holds all an agent needs](DESIGNS.md#the-command-line-comes-first-and-it)
+- [One shortest way for each situation](DESIGNS.md#one-shortest-way-for-each-design)
 
 ---
 
@@ -3903,8 +3903,8 @@ Every guide is written again. `grafical guide` guides first and lists the kinds 
 
 **Shapes** (2):
 
-- 🟨 [7.2 Guides](FEATURES.md#guides)
-- [12 The command line comes first, and it holds all an agent needs](DESIGNS.md#the-command-line-comes-first-and-it)
+- 🟨 [Guides](FEATURES.md#guides)
+- [The command line comes first, and it holds all an agent needs](DESIGNS.md#the-command-line-comes-first-and-it)
 
 ---
 
@@ -3938,7 +3938,7 @@ The viewer serves a page on the local machine only. A node that moved only becau
 
 **Shapes** (1):
 
-- 🟨 [6.3 Live viewer](FEATURES.md#live-viewer)
+- 🟨 [Live viewer](FEATURES.md#live-viewer)
 
 ---
 
@@ -3985,8 +3985,8 @@ The 8,105-character subset costs about 516 KB more per weight, and a character o
 
 **Shapes** (2):
 
-- 🟨 [1.1 Nodes](FEATURES.md#nodes)
-- [9 The same file gives the same picture on any machine](DESIGNS.md#the-same-file-gives-the-same-picture-on)
+- 🟨 [Nodes](FEATURES.md#nodes)
+- [The same file gives the same picture on any machine](DESIGNS.md#the-same-file-gives-the-same-picture-on)
 
 ---
 
@@ -4022,8 +4022,8 @@ The writer places each label's text itself, one font at a time, because resvg-js
 
 **Shapes** (2):
 
-- ✅ [6.2 Render](FEATURES.md#render)
-- [9 The same file gives the same picture on any machine](DESIGNS.md#the-same-file-gives-the-same-picture-on)
+- ✅ [Render](FEATURES.md#render)
+- [The same file gives the same picture on any machine](DESIGNS.md#the-same-file-gives-the-same-picture-on)
 
 ---
 
@@ -4174,24 +4174,24 @@ Decided: 2026-11-19, as number 145
 
 **The problem**
 
-On 2026-11-12 the owner found that the code's design stood in the way of every fix, and a clean-up began ahead of the work of [3 A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned). On 2026-11-19 `broom diagnose` found 906 smells in 322 files, 195 of them past a hard limit: `buildGrid` is 690 lines long with a complexity of 129, and folders of `src` import one another in 107 places. The bar of 2026-11-13 counted 86 alarms and let the rest stand. The owner judged that without a clean-up the work cannot go on.
+On 2026-11-12 the owner found that the code's design stood in the way of every fix, and a clean-up began ahead of the work of [A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned). On 2026-11-19 `broom diagnose` found 906 smells in 322 files, 195 of them past a hard limit: `buildGrid` is 690 lines long with a complexity of 129, and folders of `src` import one another in 107 places. The bar of 2026-11-13 counted 86 alarms and let the rest stand. The owner judged that without a clean-up the work cannot go on.
 
 **The choice**
 
-- The clean-up of Clean up of [3 A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned) comes before the rest of [3 A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned).
+- The clean-up of Clean up of [A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned) comes before the rest of [A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned).
 - It clears every smell `broom` finds, in `src`, `bench` and `test` alike, to zero.
 - A clean-up keeps behaviour: no picture changes, and `pnpm bench diff` shows it.
 - A smell is cleared by changing the code, and never by raising a limit or by turning a smell off.
 
 **Not chosen**
 
-- The clean-up after the features of [3 A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned), as the roadmap had it: the features would be built on the code that slows them.
+- The clean-up after the features of [A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned), as the roadmap had it: the features would be built on the code that slows them.
 - Clearing only the smells past a hard limit: the owner asked to be strict, and a smell left under its limit grows past it.
 - Exempting smells that look deliberate, such as the prints of the benchmark's command line: each is cleared in the code, such as by one function that writes the output.
 
 **Consequences**
 
-The issues that clear one part stay their own, and [11 Every smell `broom` finds is cleared](ISSUES.md#every-smell-broom-finds-is-cleared-issue) holds the rest. The files of `src/layout/` split by what they do take names that say it. Since 2026-12-09 the rest of the clean-up goes with the work that needs it, as [99 Models draw first, and the release holds what the MVP bar needs](#models-draw-first-and-the-release-holds) records. Whether `broom`'s limits replace the bar of CONTRIBUTING is decided once both counts stand at zero.
+The issues that clear one part stay their own, and [Every smell `broom` finds is cleared](ISSUES.md#every-smell-broom-finds-is-cleared-issue) holds the rest. The files of `src/layout/` split by what they do take names that say it. Since 2026-12-09 the rest of the clean-up goes with the work that needs it, as [Models draw first, and the release holds what the MVP bar needs](#models-draw-first-and-the-release-holds) records. Whether `broom`'s limits replace the bar of CONTRIBUTING is decided once both counts stand at zero.
 
 ---
 
@@ -4497,7 +4497,7 @@ The model in memory turns flat as the file is, in the order nodes with their ord
 
 **Shapes** (1):
 
-- ✅ [6.1.1 The object model](FEATURES.md#the-object-model)
+- ✅ [The object model](FEATURES.md#the-object-model)
 
 ---
 
@@ -4643,7 +4643,7 @@ On 2026-12-03 `pnpm bench diff c4601aca --seeds 200` changed 1 of 20 fixtures an
 
 **Shapes** (1):
 
-- [5 The engine routes every edge, in plain forms](DESIGNS.md#the-engine-routes-every-edge-in-plain)
+- [The engine routes every edge, in plain forms](DESIGNS.md#the-engine-routes-every-edge-in-plain)
 
 ---
 
@@ -4658,11 +4658,11 @@ Decided: 2026-12-09, as number 157
 
 **The problem**
 
-Five checkpoints of building stood before the first round that asks a model to draw. The last runs of an agent are of 2026-11-06, the command line was rebuilt on 2026-11-10, and four of the five claims of the MVP bar had no result. The release waited for every look and mark, though none of the five claims needs one. The magical features stood last with no plan, while [8 A feature is weighed by its class and not by a measure](#a-feature-is-weighed-by-its-class-and) puts them before what is better to have.
+Five checkpoints of building stood before the first round that asks a model to draw. The last runs of an agent are of 2026-11-06, the command line was rebuilt on 2026-11-10, and four of the five claims of the MVP bar had no result. The release waited for every look and mark, though none of the five claims needs one. The magical features stood last with no plan, while [A feature is weighed by its class and not by a measure](#a-feature-is-weighed-by-its-class-and) puts them before what is better to have.
 
 **The choice**
 
-- Models draw first, at the start of [3 A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned), and the same small round ends each checkpoint before the MVP bar.
+- Models draw first, at the start of [A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned), and the same small round ends each checkpoint before the MVP bar.
 - Before the release comes what one of these asks for:
   - one of the five claims of the MVP bar
   - a word of the command line or the file that cannot change after the release
@@ -4684,5 +4684,5 @@ The first pictures may look bad, since nothing was tuned for them. A round at th
 
 **Shapes** (2):
 
-- 🟨 [3 A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
+- 🟨 [A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
 - ⬜ [0.1.0](RELEASES.md#v0-1-0)

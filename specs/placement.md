@@ -179,13 +179,13 @@ The stability tests in `test/layout/stability.ts` apply single operations and as
 <a id="spec-placement-decisions"></a>
 ## Decisions
 
-- [27 Facts over coordinates](../DECISIONS.md#facts-over-coordinates)
-- [28 Layers unseen, groups as systems](../DECISIONS.md#layers-unseen-groups-as-systems)
-- [22 Layout computed again on every change](../DECISIONS.md#layout-computed-again-on-every-change)
-- [30 Columns beside layers](../DECISIONS.md#columns-beside-layers)
-- [23 A change keeps the structure and positions may shift](../DECISIONS.md#a-change-keeps-the-structure-and)
-- [34 A node's width and height take a multiple of its size](../DECISIONS.md#a-node-s-width-and-height-take-a)
-- [62 Styles set spacing as CSS does, and a later style wins](../DECISIONS.md#styles-set-spacing-as-css-does-and-a)
-- [60 An attribute means the same on every object it fits](../DECISIONS.md#an-attribute-means-the-same-on-every)
-- [31 An agent states relations, and the engine turns them into cells of its grid](../DECISIONS.md#an-agent-states-relations-and-the-engine)
-- [32 Where a thing sits is said by seven relations, each held exactly](../DECISIONS.md#where-a-thing-sits-is-said-by-seven)
+- [Facts over coordinates](../DECISIONS.md#facts-over-coordinates)
+- [Layers unseen, groups as systems](../DECISIONS.md#layers-unseen-groups-as-systems)
+- [Layout computed again on every change](../DECISIONS.md#layout-computed-again-on-every-change)
+- [Columns beside layers](../DECISIONS.md#columns-beside-layers)
+- [A change keeps the structure and positions may shift](../DECISIONS.md#a-change-keeps-the-structure-and)
+- [A node's width and height take a multiple of its size](../DECISIONS.md#a-node-s-width-and-height-take-a)
+- [Styles set spacing as CSS does, and a later style wins](../DECISIONS.md#styles-set-spacing-as-css-does-and-a)
+- [An attribute means the same on every object it fits](../DECISIONS.md#an-attribute-means-the-same-on-every)
+- [An agent states relations, and the engine turns them into cells of its grid](../DECISIONS.md#an-agent-states-relations-and-the-engine)
+- [Where a thing sits is said by seven relations, each held exactly](../DECISIONS.md#where-a-thing-sits-is-said-by-seven)

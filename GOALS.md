@@ -55,7 +55,7 @@ At most 50 ms in process to apply, lay out and check one operation at 50 nodes, 
 
 **Checks:**
 
-- [4 A change keeps every fact it does not name](DESIGNS.md#a-change-keeps-every-fact-it-does-not)
+- [A change keeps every fact it does not name](DESIGNS.md#a-change-keeps-every-fact-it-does-not)
 
 **Limit:** 50 ms an operation and 400 ms a command; a render above 2 s is the kill threshold.
 
@@ -63,7 +63,7 @@ At most 50 ms in process to apply, lay out and check one operation at 50 nodes, 
 
 **Status:** ❌ not met on 2026-12-03. One operation took a median of 21.6 ms and at most 98.1 ms, since a write lays out the diagram as it was before to tell new warnings from old. A command took a median of 239 to 264 ms, and a render 400 ms. On 2026-11-20 an operation took a median of 23.0 ms and at most 97.4 ms, about a tenth slower than the engine before the clean-up of 2026-11-19, which took a median of 20.4 ms and at most 85.4 ms on the same machine the same day.
 
-**Open:** [32 How fast one operation must be once a write lays out the diagram twice](ISSUES.md#how-fast-one-operation-must-be-once-a)
+**Open:** [How fast one operation must be once a write lays out the diagram twice](ISSUES.md#how-fast-one-operation-must-be-once-a)
 
 | Target | Last value | Result |
 |---|---|---|
@@ -73,12 +73,12 @@ At most 50 ms in process to apply, lay out and check one operation at 50 nodes, 
 
 **Must pass for** (2):
 
-- ✅ [1 Drawing at all](ROADMAP.md#drawing-at-all)
-- ⬜ [7 Release 0.1.0](ROADMAP.md#release-0-1-0)
+- ✅ [Drawing at all](ROADMAP.md#drawing-at-all)
+- ⬜ [Release 0.1.0](ROADMAP.md#release-0-1-0)
 
 **Checks** (1):
 
-- [4 A change keeps every fact it does not name](DESIGNS.md#a-change-keeps-every-fact-it-does-not)
+- [A change keeps every fact it does not name](DESIGNS.md#a-change-keeps-every-fact-it-does-not)
 
 **Runs on** (1):
 
@@ -95,8 +95,8 @@ A change request is done right, quickly and cheaply.
 
 **Checks:**
 
-- [3.1 Operations](FEATURES.md#operations)
-- [4 A change keeps every fact it does not name](DESIGNS.md#a-change-keeps-every-fact-it-does-not)
+- [Operations](FEATURES.md#operations)
+- [A change keeps every fact it does not name](DESIGNS.md#a-change-keeps-every-fact-it-does-not)
 
 **Problem set:** the public brief: a draft and 8 change requests, 3 runs per arm.
 
@@ -120,16 +120,16 @@ kill = slower or costlier per change than redrawing with no tool
 
 **Must pass for** (1):
 
-- 🟨 [6 The hardest pictures](ROADMAP.md#the-hardest-pictures)
+- 🟨 [The hardest pictures](ROADMAP.md#the-hardest-pictures)
 
 **Watched by** (1):
 
-- 🟨 [3 A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
+- 🟨 [A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
 
 **Checks** (2):
 
-- ✅ [3.1 Operations](FEATURES.md#operations)
-- [4 A change keeps every fact it does not name](DESIGNS.md#a-change-keeps-every-fact-it-does-not)
+- ✅ [Operations](FEATURES.md#operations)
+- [A change keeps every fact it does not name](DESIGNS.md#a-change-keeps-every-fact-it-does-not)
 
 **Runs on** (1):
 
@@ -146,8 +146,8 @@ No fact changes that no operation named: a layer, an order, a group, a lane or a
 
 **Checks:**
 
-- [3.1 Operations](FEATURES.md#operations)
-- [4 A change keeps every fact it does not name](DESIGNS.md#a-change-keeps-every-fact-it-does-not)
+- [Operations](FEATURES.md#operations)
+- [A change keeps every fact it does not name](DESIGNS.md#a-change-keeps-every-fact-it-does-not)
 
 **Condition:** every operation changes only the facts it names.
 
@@ -163,19 +163,19 @@ No fact changes that no operation named: a layer, an order, a group, a lane or a
 
 **Must pass for** (8):
 
-- ✅ [1 Drawing at all](ROADMAP.md#drawing-at-all)
-- ✅ [2 Drawing more](ROADMAP.md#drawing-more)
-- 🟨 [3 A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
-- ⬜ [4 Commands an agent learns from](ROADMAP.md#commands-an-agent-learns-from)
-- 🟨 [5 Layout](ROADMAP.md#layout-checkpoint)
-- 🟨 [6 The hardest pictures](ROADMAP.md#the-hardest-pictures)
-- ⬜ [7 Release 0.1.0](ROADMAP.md#release-0-1-0)
-- 🟨 [8 Looks, marks and changes](ROADMAP.md#looks-and-marks)
+- ✅ [Drawing at all](ROADMAP.md#drawing-at-all)
+- ✅ [Drawing more](ROADMAP.md#drawing-more)
+- 🟨 [A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
+- ⬜ [Commands an agent learns from](ROADMAP.md#commands-an-agent-learns-from)
+- 🟨 [Layout](ROADMAP.md#layout-checkpoint)
+- 🟨 [The hardest pictures](ROADMAP.md#the-hardest-pictures)
+- ⬜ [Release 0.1.0](ROADMAP.md#release-0-1-0)
+- 🟨 [Looks, marks and changes](ROADMAP.md#looks-and-marks)
 
 **Checks** (2):
 
-- ✅ [3.1 Operations](FEATURES.md#operations)
-- [4 A change keeps every fact it does not name](DESIGNS.md#a-change-keeps-every-fact-it-does-not)
+- ✅ [Operations](FEATURES.md#operations)
+- [A change keeps every fact it does not name](DESIGNS.md#a-change-keeps-every-fact-it-does-not)
 
 <a id="goals-c2-time"></a>
 #### Time
@@ -188,8 +188,8 @@ The wall time of a first draft with `grafical`, as a multiple of the same model 
 
 **Checks:**
 
-- [7.1 Help](FEATURES.md#help-feature)
-- [12 The command line comes first, and it holds all an agent needs](DESIGNS.md#the-command-line-comes-first-and-it)
+- [Help](FEATURES.md#help-feature)
+- [The command line comes first, and it holds all an agent needs](DESIGNS.md#the-command-line-comes-first-and-it)
 
 **Against:** the same model drawing by the other ways: writing Mermaid, and writing SVG directly.
 
@@ -211,13 +211,13 @@ C2 = mean wall seconds per first draft with grafical / the same with the same mo
 
 **Watched by** (2):
 
-- 🟨 [3 A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
-- 🟨 [6 The hardest pictures](ROADMAP.md#the-hardest-pictures)
+- 🟨 [A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
+- 🟨 [The hardest pictures](ROADMAP.md#the-hardest-pictures)
 
 **Checks** (2):
 
-- ✅ [7.1 Help](FEATURES.md#help-feature)
-- [12 The command line comes first, and it holds all an agent needs](DESIGNS.md#the-command-line-comes-first-and-it)
+- ✅ [Help](FEATURES.md#help-feature)
+- [The command line comes first, and it holds all an agent needs](DESIGNS.md#the-command-line-comes-first-and-it)
 
 **Runs on** (1):
 
@@ -234,8 +234,8 @@ The money a first draft costs with `grafical`, as a multiple of the same model d
 
 **Checks:**
 
-- [7.1 Help](FEATURES.md#help-feature)
-- [12 The command line comes first, and it holds all an agent needs](DESIGNS.md#the-command-line-comes-first-and-it)
+- [Help](FEATURES.md#help-feature)
+- [The command line comes first, and it holds all an agent needs](DESIGNS.md#the-command-line-comes-first-and-it)
 
 **Against:** the same model drawing by the other ways: writing Mermaid, and writing SVG directly.
 
@@ -257,13 +257,13 @@ C4 = mean total_cost_usd per first draft with grafical / the same with the same 
 
 **Watched by** (2):
 
-- 🟨 [3 A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
-- 🟨 [6 The hardest pictures](ROADMAP.md#the-hardest-pictures)
+- 🟨 [A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
+- 🟨 [The hardest pictures](ROADMAP.md#the-hardest-pictures)
 
 **Checks** (2):
 
-- ✅ [7.1 Help](FEATURES.md#help-feature)
-- [12 The command line comes first, and it holds all an agent needs](DESIGNS.md#the-command-line-comes-first-and-it)
+- ✅ [Help](FEATURES.md#help-feature)
+- [The command line comes first, and it holds all an agent needs](DESIGNS.md#the-command-line-comes-first-and-it)
 
 **Runs on** (1):
 
@@ -280,9 +280,9 @@ The tokens a diagram adds to the agent's conversation, as a multiple of what the
 
 **Checks:**
 
-- [5.2 Counts](FEATURES.md#counts)
-- [5.3 Warnings](FEATURES.md#warnings)
-- [8 Answers are data a script can read](DESIGNS.md#answers-are-data-a-script-can-read)
+- [Counts](FEATURES.md#counts)
+- [Warnings](FEATURES.md#warnings)
+- [Answers are data a script can read](DESIGNS.md#answers-are-data-a-script-can-read)
 
 **Against:** the same model drawing by the other ways: writing Mermaid, and writing SVG directly.
 
@@ -302,14 +302,14 @@ C3 = tokens the conversation gains per first draft with grafical / the same with
 
 **Watched by** (2):
 
-- 🟨 [3 A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
-- 🟨 [6 The hardest pictures](ROADMAP.md#the-hardest-pictures)
+- 🟨 [A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
+- 🟨 [The hardest pictures](ROADMAP.md#the-hardest-pictures)
 
 **Checks** (3):
 
-- ✅ [5.2 Counts](FEATURES.md#counts)
-- 🟨 [5.3 Warnings](FEATURES.md#warnings)
-- [8 Answers are data a script can read](DESIGNS.md#answers-are-data-a-script-can-read)
+- ✅ [Counts](FEATURES.md#counts)
+- 🟨 [Warnings](FEATURES.md#warnings)
+- [Answers are data a script can read](DESIGNS.md#answers-are-data-a-script-can-read)
 
 ---
 
@@ -329,10 +329,10 @@ The weakest model on sale draws a basic diagram with `grafical` and nothing tune
 
 **Checks:**
 
-- [2 Layout](FEATURES.md#layout)
-- [4 Look](FEATURES.md#look)
-- [7.1 Help](FEATURES.md#help-feature)
-- [15 A simple diagram needs no setting](DESIGNS.md#a-simple-diagram-needs-no-setting)
+- [Layout](FEATURES.md#layout)
+- [Look](FEATURES.md#look)
+- [Help](FEATURES.md#help-feature)
+- [A simple diagram needs no setting](DESIGNS.md#a-simple-diagram-needs-no-setting)
 
 **Acceptance:** the weakest model on sale draws the first draft of each basic task 3 times with `grafical`: the public brief, the brief of 10 components and a loose prompt. It draws each by the other ways too, as Mermaid and as SVG written directly. The owner looks at the pictures of each task side by side under blind letters and answers two questions written down before the round: would I use these as they are, and are they better than the other ways. The owner's verdict passes or fails it, and its reasons are given in the sixteen points of [[A picture reads at a glance](#goals-o2-a-picture-reads-at-a-glance)](#o2-a-picture-reads-at-a-glance).
 
@@ -344,18 +344,18 @@ The weakest model on sale draws a basic diagram with `grafical` and nothing tune
 
 **Must pass for** (1):
 
-- 🟨 [6 The hardest pictures](ROADMAP.md#the-hardest-pictures)
+- 🟨 [The hardest pictures](ROADMAP.md#the-hardest-pictures)
 
 **Watched by** (1):
 
-- 🟨 [3 A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
+- 🟨 [A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
 
 **Checks** (4):
 
-- 🟨 [2 Layout](FEATURES.md#layout)
-- 🟨 [4 Look](FEATURES.md#look)
-- ✅ [7.1 Help](FEATURES.md#help-feature)
-- [15 A simple diagram needs no setting](DESIGNS.md#a-simple-diagram-needs-no-setting)
+- 🟨 [Layout](FEATURES.md#layout)
+- 🟨 [Look](FEATURES.md#look)
+- ✅ [Help](FEATURES.md#help-feature)
+- [A simple diagram needs no setting](DESIGNS.md#a-simple-diagram-needs-no-setting)
 
 **Runs on** (1):
 
@@ -372,8 +372,8 @@ Haiku with `grafical` is rated above Opus at xhigh effort drawing directly, on t
 
 **Checks:**
 
-- [2 Layout](FEATURES.md#layout)
-- [2 Places are facts, never coordinates](DESIGNS.md#places-are-facts-never-coordinates)
+- [Layout](FEATURES.md#layout)
+- [Places are facts, never coordinates](DESIGNS.md#places-are-facts-never-coordinates)
 
 **Against:** Opus at xhigh effort drawing directly.
 
@@ -396,12 +396,12 @@ target = above 0
 
 **Watched by** (1):
 
-- 🟨 [6 The hardest pictures](ROADMAP.md#the-hardest-pictures)
+- 🟨 [The hardest pictures](ROADMAP.md#the-hardest-pictures)
 
 **Checks** (2):
 
-- 🟨 [2 Layout](FEATURES.md#layout)
-- [2 Places are facts, never coordinates](DESIGNS.md#places-are-facts-never-coordinates)
+- 🟨 [Layout](FEATURES.md#layout)
+- [Places are facts, never coordinates](DESIGNS.md#places-are-facts-never-coordinates)
 
 **Runs on** (1):
 
@@ -418,8 +418,8 @@ The share of operations that are refused. It is recorded and has no limit, since
 
 **Checks:**
 
-- [3.4 Refusals](FEATURES.md#refusals)
-- [7 A refusal gives the facts, and the agent writes the fix](DESIGNS.md#a-refusal-gives-the-facts-and-the-agent)
+- [Refusals](FEATURES.md#refusals)
+- [A refusal gives the facts, and the agent writes the fix](DESIGNS.md#a-refusal-gives-the-facts-and-the-agent)
 
 **How:** the benchmark harness counts refused calls in each round.
 
@@ -439,13 +439,13 @@ M5 = refused operations / all operations, for each task of a round
 
 **Watched by** (2):
 
-- 🟨 [3 A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
-- 🟨 [6 The hardest pictures](ROADMAP.md#the-hardest-pictures)
+- 🟨 [A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
+- 🟨 [The hardest pictures](ROADMAP.md#the-hardest-pictures)
 
 **Checks** (2):
 
-- ✅ [3.4 Refusals](FEATURES.md#refusals)
-- [7 A refusal gives the facts, and the agent writes the fix](DESIGNS.md#a-refusal-gives-the-facts-and-the-agent)
+- ✅ [Refusals](FEATURES.md#refusals)
+- [A refusal gives the facts, and the agent writes the fix](DESIGNS.md#a-refusal-gives-the-facts-and-the-agent)
 
 **Runs on** (1):
 
@@ -490,16 +490,16 @@ The good and the bad picture of `pyramid` are [the hand drawing](plan/evidence/p
 
 **Checks:**
 
-- [2 Layout](FEATURES.md#layout)
-- [4 Look](FEATURES.md#look)
-- [5 The engine routes every edge, in plain forms](DESIGNS.md#the-engine-routes-every-edge-in-plain)
-- [14 A picture is judged by how it reads](DESIGNS.md#a-picture-is-judged-by-how-it-design)
+- [Layout](FEATURES.md#layout)
+- [Look](FEATURES.md#look)
+- [The engine routes every edge, in plain forms](DESIGNS.md#the-engine-routes-every-edge-in-plain)
+- [A picture is judged by how it reads](DESIGNS.md#a-picture-is-judged-by-how-it-design)
 
 **Acceptance:** the owner looks at the first drafts of a round, where the agent placed the nodes, and finds each point met or names why it cannot be.
 
 **Status:** ⬜ not run.
 
-**Open:** [13 A model screens pictures by the rubric](ISSUES.md#a-model-screens-pictures-by-the-rubric)
+**Open:** [A model screens pictures by the rubric](ISSUES.md#a-model-screens-pictures-by-the-rubric)
 
 | Target | Last value | Result |
 |---|---|---|
@@ -507,18 +507,18 @@ The good and the bad picture of `pyramid` are [the hand drawing](plan/evidence/p
 
 **Must pass for** (1):
 
-- 🟨 [5 Layout](ROADMAP.md#layout-checkpoint)
+- 🟨 [Layout](ROADMAP.md#layout-checkpoint)
 
 **Watched by** (1):
 
-- 🟨 [6 The hardest pictures](ROADMAP.md#the-hardest-pictures)
+- 🟨 [The hardest pictures](ROADMAP.md#the-hardest-pictures)
 
 **Checks** (4):
 
-- 🟨 [2 Layout](FEATURES.md#layout)
-- 🟨 [4 Look](FEATURES.md#look)
-- [5 The engine routes every edge, in plain forms](DESIGNS.md#the-engine-routes-every-edge-in-plain)
-- [14 A picture is judged by how it reads](DESIGNS.md#a-picture-is-judged-by-how-it-design)
+- 🟨 [Layout](FEATURES.md#layout)
+- 🟨 [Look](FEATURES.md#look)
+- [The engine routes every edge, in plain forms](DESIGNS.md#the-engine-routes-every-edge-in-plain)
+- [A picture is judged by how it reads](DESIGNS.md#a-picture-is-judged-by-how-it-design)
 
 <a id="goals-r2-mechanical-defects"></a>
 #### Mechanical defects
@@ -531,8 +531,8 @@ No overflow, overlap, edge through a node or label collision.
 
 **Checks:**
 
-- [5.4 Check](FEATURES.md#check)
-- [6 Every write is checked, and each defect has an owner](DESIGNS.md#every-write-is-checked-and-each-defect)
+- [Check](FEATURES.md#check)
+- [Every write is checked, and each defect has an owner](DESIGNS.md#every-write-is-checked-and-each-defect)
 
 **Condition:** no rendered picture has any of the four. Any defect in an output is a bug.
 
@@ -548,18 +548,18 @@ No overflow, overlap, edge through a node or label collision.
 
 **Must pass for** (7):
 
-- ✅ [2 Drawing more](ROADMAP.md#drawing-more)
-- 🟨 [3 A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
-- ⬜ [4 Commands an agent learns from](ROADMAP.md#commands-an-agent-learns-from)
-- 🟨 [5 Layout](ROADMAP.md#layout-checkpoint)
-- 🟨 [6 The hardest pictures](ROADMAP.md#the-hardest-pictures)
-- ⬜ [7 Release 0.1.0](ROADMAP.md#release-0-1-0)
-- 🟨 [8 Looks, marks and changes](ROADMAP.md#looks-and-marks)
+- ✅ [Drawing more](ROADMAP.md#drawing-more)
+- 🟨 [A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
+- ⬜ [Commands an agent learns from](ROADMAP.md#commands-an-agent-learns-from)
+- 🟨 [Layout](ROADMAP.md#layout-checkpoint)
+- 🟨 [The hardest pictures](ROADMAP.md#the-hardest-pictures)
+- ⬜ [Release 0.1.0](ROADMAP.md#release-0-1-0)
+- 🟨 [Looks, marks and changes](ROADMAP.md#looks-and-marks)
 
 **Checks** (2):
 
-- ✅ [5.4 Check](FEATURES.md#check)
-- [6 Every write is checked, and each defect has an owner](DESIGNS.md#every-write-is-checked-and-each-defect)
+- ✅ [Check](FEATURES.md#check)
+- [Every write is checked, and each defect has an owner](DESIGNS.md#every-write-is-checked-and-each-defect)
 
 **Runs on** (1):
 
@@ -576,8 +576,8 @@ What the router does on small cases that each test one standard of a good route.
 
 **Checks:**
 
-- [2.6 How edges are drawn](FEATURES.md#how-edges-are-drawn)
-- [5 The engine routes every edge, in plain forms](DESIGNS.md#the-engine-routes-every-edge-in-plain)
+- [How edges are drawn](FEATURES.md#how-edges-are-drawn)
+- [The engine routes every edge, in plain forms](DESIGNS.md#the-engine-routes-every-edge-in-plain)
 
 **How:** `pnpm bench routes`, over the cases in `bench/routes/`, with the pictures for the owner.
 
@@ -598,12 +598,12 @@ M3 = total crossings and total bends over the cases
 
 **Watched by** (1):
 
-- 🟨 [5 Layout](ROADMAP.md#layout-checkpoint)
+- 🟨 [Layout](ROADMAP.md#layout-checkpoint)
 
 **Checks** (2):
 
-- 🟨 [2.6 How edges are drawn](FEATURES.md#how-edges-are-drawn)
-- [5 The engine routes every edge, in plain forms](DESIGNS.md#the-engine-routes-every-edge-in-plain)
+- 🟨 [How edges are drawn](FEATURES.md#how-edges-are-drawn)
+- [The engine routes every edge, in plain forms](DESIGNS.md#the-engine-routes-every-edge-in-plain)
 
 **Runs on** (1):
 
@@ -627,8 +627,8 @@ The same file gives the same SVG bytes and the same PNG pixels on macOS and Linu
 
 **Checks:**
 
-- [6.2 Render](FEATURES.md#render)
-- [9 The same file gives the same picture on any machine](DESIGNS.md#the-same-file-gives-the-same-picture-on)
+- [Render](FEATURES.md#render)
+- [The same file gives the same picture on any machine](DESIGNS.md#the-same-file-gives-the-same-picture-on)
 
 **Condition:** any difference is a failure.
 
@@ -644,13 +644,13 @@ The same file gives the same SVG bytes and the same PNG pixels on macOS and Linu
 
 **Must pass for** (2):
 
-- ✅ [1 Drawing at all](ROADMAP.md#drawing-at-all)
-- 🟨 [6 The hardest pictures](ROADMAP.md#the-hardest-pictures)
+- ✅ [Drawing at all](ROADMAP.md#drawing-at-all)
+- 🟨 [The hardest pictures](ROADMAP.md#the-hardest-pictures)
 
 **Checks** (2):
 
-- ✅ [6.2 Render](FEATURES.md#render)
-- [9 The same file gives the same picture on any machine](DESIGNS.md#the-same-file-gives-the-same-picture-on)
+- ✅ [Render](FEATURES.md#render)
+- [The same file gives the same picture on any machine](DESIGNS.md#the-same-file-gives-the-same-picture-on)
 
 **Runs on** (1):
 
@@ -674,8 +674,8 @@ The `.grafical` file does what a plain data file cannot promise:
 
 **Checks:**
 
-- [6.1.1 The object model](FEATURES.md#the-object-model)
-- [10 What `grafical` cannot fully read, it refuses](DESIGNS.md#what-grafical-cannot-fully-read-it)
+- [The object model](FEATURES.md#the-object-model)
+- [What `grafical` cannot fully read, it refuses](DESIGNS.md#what-grafical-cannot-fully-read-it)
 
 **Condition:** any of these that does not hold is a failure.
 
@@ -691,15 +691,15 @@ The `.grafical` file does what a plain data file cannot promise:
 
 **Must pass for** (4):
 
-- ✅ [1 Drawing at all](ROADMAP.md#drawing-at-all)
-- ✅ [2 Drawing more](ROADMAP.md#drawing-more)
-- ⬜ [4 Commands an agent learns from](ROADMAP.md#commands-an-agent-learns-from)
-- 🟨 [6 The hardest pictures](ROADMAP.md#the-hardest-pictures)
+- ✅ [Drawing at all](ROADMAP.md#drawing-at-all)
+- ✅ [Drawing more](ROADMAP.md#drawing-more)
+- ⬜ [Commands an agent learns from](ROADMAP.md#commands-an-agent-learns-from)
+- 🟨 [The hardest pictures](ROADMAP.md#the-hardest-pictures)
 
 **Checks** (2):
 
-- ✅ [6.1.1 The object model](FEATURES.md#the-object-model)
-- [10 What `grafical` cannot fully read, it refuses](DESIGNS.md#what-grafical-cannot-fully-read-it)
+- ✅ [The object model](FEATURES.md#the-object-model)
+- [What `grafical` cannot fully read, it refuses](DESIGNS.md#what-grafical-cannot-fully-read-it)
 
 <a id="goals-m2-diff-size"></a>
 #### Diff size
@@ -712,7 +712,7 @@ How much a change touches in the `.grafical` file. It is measured in every round
 
 **Checks:**
 
-- [6.1.1 The object model](FEATURES.md#the-object-model)
+- [The object model](FEATURES.md#the-object-model)
 
 **How:** the change steps of a round, written as `.grafical` files and compared with `git diff`.
 
@@ -732,13 +732,13 @@ M2 = mean changed lines, and mean changed characters, per change step
 
 **Watched by** (3):
 
-- ✅ [1 Drawing at all](ROADMAP.md#drawing-at-all)
-- 🟨 [6 The hardest pictures](ROADMAP.md#the-hardest-pictures)
-- ⬜ [7 Release 0.1.0](ROADMAP.md#release-0-1-0)
+- ✅ [Drawing at all](ROADMAP.md#drawing-at-all)
+- 🟨 [The hardest pictures](ROADMAP.md#the-hardest-pictures)
+- ⬜ [Release 0.1.0](ROADMAP.md#release-0-1-0)
 
 **Checks** (1):
 
-- ✅ [6.1.1 The object model](FEATURES.md#the-object-model)
+- ✅ [The object model](FEATURES.md#the-object-model)
 
 **Runs on** (1):
 
@@ -762,9 +762,9 @@ Given a picture someone else drew, an agent redraws it with `grafical`, shows th
 
 **Checks:**
 
-- [2 Layout](FEATURES.md#layout)
-- [4 Look](FEATURES.md#look)
-- [2 Places are facts, never coordinates](DESIGNS.md#places-are-facts-never-coordinates)
+- [Layout](FEATURES.md#layout)
+- [Look](FEATURES.md#look)
+- [Places are facts, never coordinates](DESIGNS.md#places-are-facts-never-coordinates)
 
 **Acceptance:** on a fixed set of reference pictures the owner chose, the strongest model on sale redraws each one with the same content. The owner looks at each redrawing beside its original and answers a question written down before the round: is this redrawing as good as its original or better. The owner's verdict passes or fails it. For a picture that falls short, what no fact could say is named and goes to the open items. The time each takes is recorded with no limit. The pictures stay outside the repository and only the verdicts are committed, since their licenses are not known.
 
@@ -776,13 +776,13 @@ Given a picture someone else drew, an agent redraws it with `grafical`, shows th
 
 **Must pass for** (1):
 
-- 🟨 [6 The hardest pictures](ROADMAP.md#the-hardest-pictures)
+- 🟨 [The hardest pictures](ROADMAP.md#the-hardest-pictures)
 
 **Checks** (3):
 
-- 🟨 [2 Layout](FEATURES.md#layout)
-- 🟨 [4 Look](FEATURES.md#look)
-- [2 Places are facts, never coordinates](DESIGNS.md#places-are-facts-never-coordinates)
+- 🟨 [Layout](FEATURES.md#layout)
+- 🟨 [Look](FEATURES.md#look)
+- [Places are facts, never coordinates](DESIGNS.md#places-are-facts-never-coordinates)
 
 **Runs on** (1):
 
@@ -806,9 +806,9 @@ On a complex diagram a strong model draws a better picture with `grafical` than 
 
 **Checks:**
 
-- [2 Layout](FEATURES.md#layout)
-- [3 The engine never chooses for the agent](DESIGNS.md#the-engine-never-chooses-for-the-agent)
-- [14 A picture is judged by how it reads](DESIGNS.md#a-picture-is-judged-by-how-it-design)
+- [Layout](FEATURES.md#layout)
+- [The engine never chooses for the agent](DESIGNS.md#the-engine-never-chooses-for-the-agent)
+- [A picture is judged by how it reads](DESIGNS.md#a-picture-is-judged-by-how-it-design)
 
 **Against:** the weakest model on sale, on the same task.
 
@@ -829,17 +829,17 @@ target = better on every complex task, with what the strong model did that the w
 
 **Must pass for** (1):
 
-- 🟨 [6 The hardest pictures](ROADMAP.md#the-hardest-pictures)
+- 🟨 [The hardest pictures](ROADMAP.md#the-hardest-pictures)
 
 **Watched by** (1):
 
-- 🟨 [3 A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
+- 🟨 [A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
 
 **Checks** (3):
 
-- 🟨 [2 Layout](FEATURES.md#layout)
-- [3 The engine never chooses for the agent](DESIGNS.md#the-engine-never-chooses-for-the-agent)
-- [14 A picture is judged by how it reads](DESIGNS.md#a-picture-is-judged-by-how-it-design)
+- 🟨 [Layout](FEATURES.md#layout)
+- [The engine never chooses for the agent](DESIGNS.md#the-engine-never-chooses-for-the-agent)
+- [A picture is judged by how it reads](DESIGNS.md#a-picture-is-judged-by-how-it-design)
 
 **Runs on** (1):
 
@@ -863,8 +863,8 @@ How often an agent wanted to state something that no operation could express, an
 
 **Checks:**
 
-- [3.1 Operations](FEATURES.md#operations)
-- [2 Places are facts, never coordinates](DESIGNS.md#places-are-facts-never-coordinates)
+- [Operations](FEATURES.md#operations)
+- [Places are facts, never coordinates](DESIGNS.md#places-are-facts-never-coordinates)
 
 **How:** read from the refusals and the agents' own notes in a benchmark round.
 
@@ -877,7 +877,7 @@ M1 = times an agent wanted to state something no operation could express
 
 **Last value:** not measured.
 
-**Open:** [12 A round answers what agents lack and what a picture costs](ISSUES.md#a-round-answers-what-agents-lack-and)
+**Open:** [A round answers what agents lack and what a picture costs](ISSUES.md#a-round-answers-what-agents-lack-and)
 
 | Target | Last value | Result |
 |---|---|---|
@@ -885,13 +885,13 @@ M1 = times an agent wanted to state something no operation could express
 
 **Watched by** (2):
 
-- 🟨 [3 A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
-- ⬜ [7 Release 0.1.0](ROADMAP.md#release-0-1-0)
+- 🟨 [A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
+- ⬜ [Release 0.1.0](ROADMAP.md#release-0-1-0)
 
 **Checks** (2):
 
-- ✅ [3.1 Operations](FEATURES.md#operations)
-- [2 Places are facts, never coordinates](DESIGNS.md#places-are-facts-never-coordinates)
+- ✅ [Operations](FEATURES.md#operations)
+- [Places are facts, never coordinates](DESIGNS.md#places-are-facts-never-coordinates)
 
 ---
 
@@ -906,9 +906,9 @@ Which commands and flags agents call most, which pairs of commands they run one 
 
 **Checks:**
 
-- [3.1 Operations](FEATURES.md#operations)
-- [7.1 Help](FEATURES.md#help-feature)
-- [13 One shortest way for each situation](DESIGNS.md#one-shortest-way-for-each-design)
+- [Operations](FEATURES.md#operations)
+- [Help](FEATURES.md#help-feature)
+- [One shortest way for each situation](DESIGNS.md#one-shortest-way-for-each-design)
 
 **How:** the logs of a round, where every `grafical` command counts, also those chained in one Bash command.
 
@@ -928,13 +928,13 @@ M4 = for each command and flag: calls, and refused calls / calls
 
 **Watched by** (1):
 
-- 🟨 [3 A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
+- 🟨 [A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
 
 **Checks** (3):
 
-- ✅ [3.1 Operations](FEATURES.md#operations)
-- ✅ [7.1 Help](FEATURES.md#help-feature)
-- [13 One shortest way for each situation](DESIGNS.md#one-shortest-way-for-each-design)
+- ✅ [Operations](FEATURES.md#operations)
+- ✅ [Help](FEATURES.md#help-feature)
+- [One shortest way for each situation](DESIGNS.md#one-shortest-way-for-each-design)
 
 ---
 
@@ -949,8 +949,8 @@ A first draft with `grafical` costs and takes at most a multiple of the same mod
 
 **Checks:**
 
-- [7.1 Help](FEATURES.md#help-feature)
-- [12 The command line comes first, and it holds all an agent needs](DESIGNS.md#the-command-line-comes-first-and-it)
+- [Help](FEATURES.md#help-feature)
+- [The command line comes first, and it holds all an agent needs](DESIGNS.md#the-command-line-comes-first-and-it)
 
 **Limit:** open. The owner sets the multiple once a round has measured it and before release, and until then the threshold is not met.
 
@@ -964,16 +964,16 @@ A first draft with `grafical` costs and takes at most a multiple of the same mod
 
 **Must pass for** (1):
 
-- 🟨 [6 The hardest pictures](ROADMAP.md#the-hardest-pictures)
+- 🟨 [The hardest pictures](ROADMAP.md#the-hardest-pictures)
 
 **Watched by** (1):
 
-- 🟨 [3 A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
+- 🟨 [A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
 
 **Checks** (2):
 
-- ✅ [7.1 Help](FEATURES.md#help-feature)
-- [12 The command line comes first, and it holds all an agent needs](DESIGNS.md#the-command-line-comes-first-and-it)
+- ✅ [Help](FEATURES.md#help-feature)
+- [The command line comes first, and it holds all an agent needs](DESIGNS.md#the-command-line-comes-first-and-it)
 
 ## Task sets
 

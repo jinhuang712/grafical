@@ -105,4 +105,4 @@ A report run is how a test picture gets made. One clean session draws one pictur
 <a id="spec-benchmark-decisions"></a>
 ## Decisions
 
-- [3 The MVP bar is five claims, and the owner judges the pictures](../DECISIONS.md#the-mvp-bar-is-five-claims-and-the-owner)
+- [The MVP bar is five claims, and the owner judges the pictures](../DECISIONS.md#the-mvp-bar-is-five-claims-and-the-owner)

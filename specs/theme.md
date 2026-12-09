@@ -40,8 +40,8 @@ The arrowhead grows with the width, from the thin edge's size to the main path's
 <a id="spec-theme-decisions"></a>
 ## Decisions
 
-- [66 A stylesheet is a .grafical file, and the built-in ones form a library](../DECISIONS.md#a-stylesheet-is-a-grafical-file-and-the)
-- [69 Edge weights](../DECISIONS.md#edge-weights)
-- [62 Styles set spacing as CSS does, and a later style wins](../DECISIONS.md#styles-set-spacing-as-css-does-and-a)
-- [67 Built-in hues are color values, and each stylesheet draws them its own way](../DECISIONS.md#built-in-hues-are-color-values-and-each)
-- [95 The file and the model in the code are one thing in two forms](../DECISIONS.md#the-file-and-the-model-in-the-code-are)
+- [A stylesheet is a .grafical file, and the built-in ones form a library](../DECISIONS.md#a-stylesheet-is-a-grafical-file-and-the)
+- [Edge weights](../DECISIONS.md#edge-weights)
+- [Styles set spacing as CSS does, and a later style wins](../DECISIONS.md#styles-set-spacing-as-css-does-and-a)
+- [Built-in hues are color values, and each stylesheet draws them its own way](../DECISIONS.md#built-in-hues-are-color-values-and-each)
+- [The file and the model in the code are one thing in two forms](../DECISIONS.md#the-file-and-the-model-in-the-code-are)

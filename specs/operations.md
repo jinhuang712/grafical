@@ -108,12 +108,12 @@ An alignment that a move would break is cleared before the move and set again af
 <a id="spec-operations-decisions"></a>
 ## Decisions
 
-- [18 Operations over whole-file rewrites](../DECISIONS.md#operations-over-whole-file-rewrites)
-- [21 Git as the history](../DECISIONS.md#git-as-the-history)
-- [11 The agent states every order](../DECISIONS.md#the-agent-states-every-order)
-- [35 A group copy holds its inside](../DECISIONS.md#a-group-copy-holds-its-inside)
-- [19 One command is one write, and running it twice changes nothing](../DECISIONS.md#one-command-is-one-write-and-running-it)
-- [78 Every noun is changed by `--set`, `--move` and `--remove`](../DECISIONS.md#every-noun-is-changed-by-set-move-and)
-- [90 The parts of src are layers, and a part reads only the parts under it](../DECISIONS.md#the-parts-of-src-are-layers-and-a-part)
-- [91 A diagram is judged by its own file, and the themes are handed in](../DECISIONS.md#a-diagram-is-judged-by-its-own-file-and)
-- [92 Objects say what a diagram is, the layout says where things go, and each thing has one home](../DECISIONS.md#objects-say-what-a-diagram-is-the-layout)
+- [Operations over whole-file rewrites](../DECISIONS.md#operations-over-whole-file-rewrites)
+- [Git as the history](../DECISIONS.md#git-as-the-history)
+- [The agent states every order](../DECISIONS.md#the-agent-states-every-order)
+- [A group copy holds its inside](../DECISIONS.md#a-group-copy-holds-its-inside)
+- [One command is one write, and running it twice changes nothing](../DECISIONS.md#one-command-is-one-write-and-running-it)
+- [Every noun is changed by `--set`, `--move` and `--remove`](../DECISIONS.md#every-noun-is-changed-by-set-move-and)
+- [The parts of src are layers, and a part reads only the parts under it](../DECISIONS.md#the-parts-of-src-are-layers-and-a-part)
+- [A diagram is judged by its own file, and the themes are handed in](../DECISIONS.md#a-diagram-is-judged-by-its-own-file-and)
+- [Objects say what a diagram is, the layout says where things go, and each thing has one home](../DECISIONS.md#objects-say-what-a-diagram-is-the-layout)

@@ -42,10 +42,10 @@ Every change is a named operation, such as `node --set`, applied to a diagram fi
 
 **Shaped by** (4):
 
-- [18 Operations over whole-file rewrites](DECISIONS.md#operations-over-whole-file-rewrites)
-- [19 One command is one write, and running it twice changes nothing](DECISIONS.md#one-command-is-one-write-and-running-it)
-- [20 An object takes the agent's ID and otherwise one the engine makes](DECISIONS.md#an-object-takes-the-agent-s-id-and)
-- [21 Git as the history](DECISIONS.md#git-as-the-history)
+- [Operations over whole-file rewrites](DECISIONS.md#operations-over-whole-file-rewrites)
+- [One command is one write, and running it twice changes nothing](DECISIONS.md#one-command-is-one-write-and-running-it)
+- [An object takes the agent's ID and otherwise one the engine makes](DECISIONS.md#an-object-takes-the-agent-s-id-and)
+- [Git as the history](DECISIONS.md#git-as-the-history)
 
 ---
 
@@ -65,14 +65,14 @@ A node's place is its layer, its order in the layer, its group, its lane, its co
 
 **Shaped by** (8):
 
-- [27 Facts over coordinates](DECISIONS.md#facts-over-coordinates)
-- [28 Layers unseen, groups as systems](DECISIONS.md#layers-unseen-groups-as-systems)
-- [30 Columns beside layers](DECISIONS.md#columns-beside-layers)
-- [31 An agent states relations, and the engine turns them into cells of its grid](DECISIONS.md#an-agent-states-relations-and-the-engine)
-- [32 Where a thing sits is said by seven relations, each held exactly](DECISIONS.md#where-a-thing-sits-is-said-by-seven)
-- [34 A node's width and height take a multiple of its size](DECISIONS.md#a-node-s-width-and-height-take-a)
-- [56 A region's label sits at a fraction of a side](DECISIONS.md#a-region-s-label-sits-at-a-fraction-of-a)
-- [62 Styles set spacing as CSS does, and a later style wins](DECISIONS.md#styles-set-spacing-as-css-does-and-a)
+- [Facts over coordinates](DECISIONS.md#facts-over-coordinates)
+- [Layers unseen, groups as systems](DECISIONS.md#layers-unseen-groups-as-systems)
+- [Columns beside layers](DECISIONS.md#columns-beside-layers)
+- [An agent states relations, and the engine turns them into cells of its grid](DECISIONS.md#an-agent-states-relations-and-the-engine)
+- [Where a thing sits is said by seven relations, each held exactly](DECISIONS.md#where-a-thing-sits-is-said-by-seven)
+- [A node's width and height take a multiple of its size](DECISIONS.md#a-node-s-width-and-height-take-a)
+- [A region's label sits at a fraction of a side](DECISIONS.md#a-region-s-label-sits-at-a-fraction-of-a)
+- [Styles set spacing as CSS does, and a later style wins](DECISIONS.md#styles-set-spacing-as-css-does-and-a)
 
 **Checked by** (3):
 
@@ -100,12 +100,12 @@ The engine never adds, drops, merges or reorders what the agent stated, and neve
 
 **Shaped by** (6):
 
-- [9 A fact is the agent's and a coordinate is the engine's](DECISIONS.md#a-fact-is-the-agent-s-and-a-coordinate)
-- [10 Curation stays with the agent](DECISIONS.md#curation-stays-with-the-agent)
-- [11 The agent states every order](DECISIONS.md#the-agent-states-every-order)
-- [12 Who chose is punished](DECISIONS.md#who-chose-is-punished)
-- [49 Routing trouble that placement can fix is the agent's](DECISIONS.md#routing-trouble-that-placement-can-fix)
-- [53 A text the engine seats moves no node and no edge](DECISIONS.md#a-text-the-engine-seats-moves-no-node)
+- [A fact is the agent's and a coordinate is the engine's](DECISIONS.md#a-fact-is-the-agent-s-and-a-coordinate)
+- [Curation stays with the agent](DECISIONS.md#curation-stays-with-the-agent)
+- [The agent states every order](DECISIONS.md#the-agent-states-every-order)
+- [Who chose is punished](DECISIONS.md#who-chose-is-punished)
+- [Routing trouble that placement can fix is the agent's](DECISIONS.md#routing-trouble-that-placement-can-fix)
+- [A text the engine seats moves no node and no edge](DECISIONS.md#a-text-the-engine-seats-moves-no-node)
 
 **Checked by** (1):
 
@@ -129,9 +129,9 @@ The layout is computed again from the facts after every write, and positions are
 
 **Shaped by** (3):
 
-- [22 Layout computed again on every change](DECISIONS.md#layout-computed-again-on-every-change)
-- [23 A change keeps the structure and positions may shift](DECISIONS.md#a-change-keeps-the-structure-and)
-- [24 Same file exact, same facts mostly](DECISIONS.md#same-file-exact-same-facts-mostly)
+- [Layout computed again on every change](DECISIONS.md#layout-computed-again-on-every-change)
+- [A change keeps the structure and positions may shift](DECISIONS.md#a-change-keeps-the-structure-and)
+- [Same file exact, same facts mostly](DECISIONS.md#same-file-exact-same-facts-mostly)
 
 **Checked by** (3):
 
@@ -159,18 +159,18 @@ Edges run through the gaps between layers and nodes, and how an edge is drawn ov
 
 **Shaped by** (12):
 
-- [9 A fact is the agent's and a coordinate is the engine's](DECISIONS.md#a-fact-is-the-agent-s-and-a-coordinate)
-- [14 Unreadable is refused and costly is reported](DECISIONS.md#unreadable-is-refused-and-costly-is)
-- [40 Our own gap router](DECISIONS.md#our-own-gap-router)
-- [41 Edges meet any side](DECISIONS.md#edges-meet-any-side)
-- [42 Edges that end at containers](DECISIONS.md#edges-that-end-at-containers)
-- [43 Fan-outs of three bundle](DECISIONS.md#fan-outs-of-three-bundle)
-- [44 An agent may state the side of an edge](DECISIONS.md#an-agent-may-state-the-side-of-an-edge)
-- [45 Edges may be drawn square or round](DECISIONS.md#edges-may-be-drawn-square-or-round)
-- [46 An edge is steered by facts and never by coordinates](DECISIONS.md#an-edge-is-steered-by-facts-and-never-by)
-- [47 A good route is one the eye can follow](DECISIONS.md#a-good-route-is-one-the-eye-can-follow)
-- [48 The router draws clean edges and the agent makes their room](DECISIONS.md#the-router-draws-clean-edges-and-the)
-- [98 What a drawn thing keeps off follows where its place comes from](DECISIONS.md#what-a-drawn-thing-keeps-off-follows)
+- [A fact is the agent's and a coordinate is the engine's](DECISIONS.md#a-fact-is-the-agent-s-and-a-coordinate)
+- [Unreadable is refused and costly is reported](DECISIONS.md#unreadable-is-refused-and-costly-is)
+- [Our own gap router](DECISIONS.md#our-own-gap-router)
+- [Edges meet any side](DECISIONS.md#edges-meet-any-side)
+- [Edges that end at containers](DECISIONS.md#edges-that-end-at-containers)
+- [Fan-outs of three bundle](DECISIONS.md#fan-outs-of-three-bundle)
+- [An agent may state the side of an edge](DECISIONS.md#an-agent-may-state-the-side-of-an-edge)
+- [Edges may be drawn square or round](DECISIONS.md#edges-may-be-drawn-square-or-round)
+- [An edge is steered by facts and never by coordinates](DECISIONS.md#an-edge-is-steered-by-facts-and-never-by)
+- [A good route is one the eye can follow](DECISIONS.md#a-good-route-is-one-the-eye-can-follow)
+- [The router draws clean edges and the agent makes their room](DECISIONS.md#the-router-draws-clean-edges-and-the)
+- [What a drawn thing keeps off follows where its place comes from](DECISIONS.md#what-a-drawn-thing-keeps-off-follows)
 
 **Checked by** (2):
 
@@ -195,10 +195,10 @@ A defect the agent can fix fails the write and changes nothing. A defect only th
 
 **Shaped by** (4):
 
-- [13 Defects owned by who can fix them](DECISIONS.md#defects-owned-by-who-can-fix-them)
-- [15 A warning states a measured condition and judges nothing](DECISIONS.md#a-warning-states-a-measured-condition)
-- [73 An answer says what happened, and a write reports only what it changed](DECISIONS.md#an-answer-says-what-happened-and-a-write)
-- [75 Composition counts](DECISIONS.md#composition-counts)
+- [Defects owned by who can fix them](DECISIONS.md#defects-owned-by-who-can-fix-them)
+- [A warning states a measured condition and judges nothing](DECISIONS.md#a-warning-states-a-measured-condition)
+- [An answer says what happened, and a write reports only what it changed](DECISIONS.md#an-answer-says-what-happened-and-a-write)
+- [Composition counts](DECISIONS.md#composition-counts)
 
 **Checked by** (1):
 
@@ -222,8 +222,8 @@ When `grafical` refuses a write, it says what went wrong, what caused it and whi
 
 **Shaped by** (2):
 
-- [74 Refusals say what happened and which commands can change it](DECISIONS.md#refusals-say-what-happened-and-which)
-- [81 Help for the tool, guides for best practice](DECISIONS.md#help-for-the-tool-guides-for-best)
+- [Refusals say what happened and which commands can change it](DECISIONS.md#refusals-say-what-happened-and-which)
+- [Help for the tool, guides for best practice](DECISIONS.md#help-for-the-tool-guides-for-best)
 
 **Checked by** (1):
 
@@ -247,8 +247,8 @@ every answer is records in one grammar, and never advice
 
 **Shaped by** (2):
 
-- [5 An agent checks its own picture against a list](DECISIONS.md#an-agent-checks-its-own-picture-against)
-- [72 Records over prose](DECISIONS.md#records-over-prose)
+- [An agent checks its own picture against a list](DECISIONS.md#an-agent-checks-its-own-picture-against)
+- [Records over prose](DECISIONS.md#records-over-prose)
 
 **Checked by** (1):
 
@@ -274,9 +274,9 @@ Under one version of `grafical`, the same file and stylesheet give the same SVG 
 
 **Shaped by** (3):
 
-- [24 Same file exact, same facts mostly](DECISIONS.md#same-file-exact-same-facts-mostly)
-- [84 Bundled fonts](DECISIONS.md#bundled-fonts)
-- [85 Our own SVG writer](DECISIONS.md#our-own-svg-writer)
+- [Same file exact, same facts mostly](DECISIONS.md#same-file-exact-same-facts-mostly)
+- [Bundled fonts](DECISIONS.md#bundled-fonts)
+- [Our own SVG writer](DECISIONS.md#our-own-svg-writer)
 
 **Checked by** (1):
 
@@ -300,11 +300,11 @@ A file of a newer format, a field the schema does not know, a mark file that cha
 
 **Shaped by** (5):
 
-- [18 Operations over whole-file rewrites](DECISIONS.md#operations-over-whole-file-rewrites)
-- [25 A diagram is objects with attributes and relations](DECISIONS.md#a-diagram-is-objects-with-attributes-and)
-- [26 The file is blocks of attributes, and a reference carries @](DECISIONS.md#the-file-is-blocks-of-attributes-and-a)
-- [66 A stylesheet is a .grafical file, and the built-in ones form a library](DECISIONS.md#a-stylesheet-is-a-grafical-file-and-the)
-- [68 Marks of any kind](DECISIONS.md#marks-of-any-kind)
+- [Operations over whole-file rewrites](DECISIONS.md#operations-over-whole-file-rewrites)
+- [A diagram is objects with attributes and relations](DECISIONS.md#a-diagram-is-objects-with-attributes-and)
+- [The file is blocks of attributes, and a reference carries @](DECISIONS.md#the-file-is-blocks-of-attributes-and-a)
+- [A stylesheet is a .grafical file, and the built-in ones form a library](DECISIONS.md#a-stylesheet-is-a-grafical-file-and-the)
+- [Marks of any kind](DECISIONS.md#marks-of-any-kind)
 
 **Checked by** (1):
 
@@ -330,16 +330,16 @@ Any object may take any color, a mark may be any emoji, text or file, and an edg
 
 **Shaped by** (10):
 
-- [59 Every attribute of a style may be set on the object itself](DECISIONS.md#every-attribute-of-a-style-may-be-set-on)
-- [60 An attribute means the same on every object it fits](DECISIONS.md#an-attribute-means-the-same-on-every)
-- [61 An object names the styles it uses](DECISIONS.md#an-object-names-the-styles-it-uses)
-- [64 A type sets a shape and a dash, and one object cannot change them](DECISIONS.md#a-type-sets-a-shape-and-a-dash-and-one)
-- [65 `like` follows an object's look and nothing else](DECISIONS.md#like-follows-an-object-s-look-and)
-- [66 A stylesheet is a .grafical file, and the built-in ones form a library](DECISIONS.md#a-stylesheet-is-a-grafical-file-and-the)
-- [68 Marks of any kind](DECISIONS.md#marks-of-any-kind)
-- [69 Edge weights](DECISIONS.md#edge-weights)
-- [70 The legend says only what the agent named](DECISIONS.md#the-legend-says-only-what-the-agent)
-- [71 A legend is a grid beside the title unless the agent states otherwise](DECISIONS.md#a-legend-is-a-grid-beside-the-title)
+- [Every attribute of a style may be set on the object itself](DECISIONS.md#every-attribute-of-a-style-may-be-set-on)
+- [An attribute means the same on every object it fits](DECISIONS.md#an-attribute-means-the-same-on-every)
+- [An object names the styles it uses](DECISIONS.md#an-object-names-the-styles-it-uses)
+- [A type sets a shape and a dash, and one object cannot change them](DECISIONS.md#a-type-sets-a-shape-and-a-dash-and-one)
+- [`like` follows an object's look and nothing else](DECISIONS.md#like-follows-an-object-s-look-and)
+- [A stylesheet is a .grafical file, and the built-in ones form a library](DECISIONS.md#a-stylesheet-is-a-grafical-file-and-the)
+- [Marks of any kind](DECISIONS.md#marks-of-any-kind)
+- [Edge weights](DECISIONS.md#edge-weights)
+- [The legend says only what the agent named](DECISIONS.md#the-legend-says-only-what-the-agent)
+- [A legend is a grid beside the title unless the agent states otherwise](DECISIONS.md#a-legend-is-a-grid-beside-the-title)
 
 ---
 
@@ -361,11 +361,11 @@ Every operation is a command, and every write reports what it changed, so that t
 
 **Shaped by** (5):
 
-- [7 An agent learns from the tool's answers and its own looking, before the help and the guides](DECISIONS.md#an-agent-learns-from-the-tool-s-answers)
-- [76 `show` gives what the picture shows and never the engine's inside](DECISIONS.md#show-gives-what-the-picture-shows-and)
-- [78 Every noun is changed by `--set`, `--move` and `--remove`](DECISIONS.md#every-noun-is-changed-by-set-move-and)
-- [81 Help for the tool, guides for best practice](DECISIONS.md#help-for-the-tool-guides-for-best)
-- [82 A guide guides and is no manual](DECISIONS.md#a-guide-guides-and-is-no-manual)
+- [An agent learns from the tool's answers and its own looking, before the help and the guides](DECISIONS.md#an-agent-learns-from-the-tool-s-answers)
+- [`show` gives what the picture shows and never the engine's inside](DECISIONS.md#show-gives-what-the-picture-shows-and)
+- [Every noun is changed by `--set`, `--move` and `--remove`](DECISIONS.md#every-noun-is-changed-by-set-move-and)
+- [Help for the tool, guides for best practice](DECISIONS.md#help-for-the-tool-guides-for-best)
+- [A guide guides and is no manual](DECISIONS.md#a-guide-guides-and-is-no-manual)
 
 **Checked by** (3):
 
@@ -391,10 +391,10 @@ In one situation an agent has one shortest way to do a thing, since a choice wit
 
 **Shaped by** (4):
 
-- [59 Every attribute of a style may be set on the object itself](DECISIONS.md#every-attribute-of-a-style-may-be-set-on)
-- [79 One shortest way for each situation](DECISIONS.md#one-shortest-way-for-each-situation)
-- [80 One name for each thing, and a name says what it is](DECISIONS.md#one-name-for-each-thing-and-a-name-says)
-- [81 Help for the tool, guides for best practice](DECISIONS.md#help-for-the-tool-guides-for-best)
+- [Every attribute of a style may be set on the object itself](DECISIONS.md#every-attribute-of-a-style-may-be-set-on)
+- [One shortest way for each situation](DECISIONS.md#one-shortest-way-for-each-situation)
+- [One name for each thing, and a name says what it is](DECISIONS.md#one-name-for-each-thing-and-a-name-says)
+- [Help for the tool, guides for best practice](DECISIONS.md#help-for-the-tool-guides-for-best)
 
 **Checked by** (1):
 
@@ -420,12 +420,12 @@ A reader sees the structure of a picture before following any edge, so a design 
 
 **Shaped by** (6):
 
-- [4 A picture is judged by how it reads](DECISIONS.md#a-picture-is-judged-by-how-it-reads)
-- [5 An agent checks its own picture against a list](DECISIONS.md#an-agent-checks-its-own-picture-against)
-- [6 The evaluation answers five questions, and the owner judges how good a picture is](DECISIONS.md#the-evaluation-answers-five-questions)
-- [14 Unreadable is refused and costly is reported](DECISIONS.md#unreadable-is-refused-and-costly-is)
-- [47 A good route is one the eye can follow](DECISIONS.md#a-good-route-is-one-the-eye-can-follow)
-- [48 The router draws clean edges and the agent makes their room](DECISIONS.md#the-router-draws-clean-edges-and-the)
+- [A picture is judged by how it reads](DECISIONS.md#a-picture-is-judged-by-how-it-reads)
+- [An agent checks its own picture against a list](DECISIONS.md#an-agent-checks-its-own-picture-against)
+- [The evaluation answers five questions, and the owner judges how good a picture is](DECISIONS.md#the-evaluation-answers-five-questions)
+- [Unreadable is refused and costly is reported](DECISIONS.md#unreadable-is-refused-and-costly-is)
+- [A good route is one the eye can follow](DECISIONS.md#a-good-route-is-one-the-eye-can-follow)
+- [The router draws clean edges and the agent makes their room](DECISIONS.md#the-router-draws-clean-edges-and-the)
 
 **Checked by** (2):
 
@@ -434,8 +434,8 @@ A reader sees the structure of a picture before following any edge, so a design 
 
 **Relates** (2):
 
-- ⬜ [1 Pages for the owner's verdicts](ISSUES.md#pages-for-the-owner-s-verdicts)
-- ⬜ [13 A model screens pictures by the rubric](ISSUES.md#a-model-screens-pictures-by-the-rubric)
+- ⬜ [Pages for the owner's verdicts](ISSUES.md#pages-for-the-owner-s-verdicts)
+- ⬜ [A model screens pictures by the rubric](ISSUES.md#a-model-screens-pictures-by-the-rubric)
 
 ---
 
@@ -455,10 +455,10 @@ Every attribute has a default that draws a simple diagram well, so an agent that
 
 **Shaped by** (4):
 
-- [2 A picture's floor and ceiling come before its cost](DECISIONS.md#a-picture-s-floor-and-ceiling-come)
-- [33 Nodes sized to their text](DECISIONS.md#nodes-sized-to-their-text)
-- [62 Styles set spacing as CSS does, and a later style wins](DECISIONS.md#styles-set-spacing-as-css-does-and-a)
-- [67 Built-in hues are color values, and each stylesheet draws them its own way](DECISIONS.md#built-in-hues-are-color-values-and-each)
+- [A picture's floor and ceiling come before its cost](DECISIONS.md#a-picture-s-floor-and-ceiling-come)
+- [Nodes sized to their text](DECISIONS.md#nodes-sized-to-their-text)
+- [Styles set spacing as CSS does, and a later style wins](DECISIONS.md#styles-set-spacing-as-css-does-and-a)
+- [Built-in hues are color values, and each stylesheet draws them its own way](DECISIONS.md#built-in-hues-are-color-values-and-each)
 
 **Checked by** (1):
 
@@ -466,7 +466,7 @@ Every attribute has a default that draws a simple diagram well, so an agent that
 
 **Relates** (1):
 
-- ⬜ [4.3.1 Colors by hue](FEATURES.md#colors-by-hue)
+- ⬜ [Colors by hue](FEATURES.md#colors-by-hue)
 
 ---
 
@@ -486,4 +486,4 @@ Every answer ends with what can follow it: the commands that can come next and t
 
 **Shaped by** (1):
 
-- [77 Every answer names what can come next](DECISIONS.md#every-answer-names-what-can-come-next)
+- [Every answer names what can come next](DECISIONS.md#every-answer-names-what-can-come-next)

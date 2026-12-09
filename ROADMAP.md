@@ -97,54 +97,54 @@ A diagram is objects with types and styles, in a form of its own, before the fir
 
 **Delivers** (48):
 
-- ✅ [1.1.2 Labels and sublabels](FEATURES.md#labels-and-sublabels)
-- ✅ [1.2.1 Types](FEATURES.md#types)
-- ✅ [1.2.2 Arrowheads at both ends](FEATURES.md#arrowheads-at-both-ends)
-- ✅ [2.1 Placing every node](FEATURES.md#placing-every-node)
-- ✅ [2.2 Layers and order](FEATURES.md#layers-and-order)
-- ✅ [3.1 Operations](FEATURES.md#operations)
-- ✅ [3.2 Trying a change](FEATURES.md#trying-a-change)
-- 🟨 [3.3 IDs](FEATURES.md#ids)
-- ✅ [3.4 Refusals](FEATURES.md#refusals)
-- 🟨 [5.1 Show](FEATURES.md#show)
-- ✅ [5.2 Counts](FEATURES.md#counts)
-- 🟨 [5.3 Warnings](FEATURES.md#warnings)
-- ✅ [5.4 Check](FEATURES.md#check)
-- 🟨 [6.1 The diagram file](FEATURES.md#the-diagram-file)
-- ✅ [6.1.1 The object model](FEATURES.md#the-object-model)
-- ✅ [6.2 Render](FEATURES.md#render)
-- 🟨 [6.3 Live viewer](FEATURES.md#live-viewer)
-- 🟨 [6.4 Diff](FEATURES.md#diff)
-- ✅ [7.1 Help](FEATURES.md#help-feature)
-- ✅ 1 Our own gap router (`our-own-gap-router-task`)
-- ✅ 2 Text shaping (`text-shaping`)
-- ✅ 3 Chinese font subset (`chinese-font-subset`)
-- ✅ 4 The npm name (`the-npm-name`)
-- ✅ 5 Same pixels on both systems (`same-pixels-on-both-systems`)
-- ✅ 6 Package, tests and CI (`package-tests-and-ci`)
-- ✅ 7 The public brief (`the-public-brief`)
-- ✅ 8 The full operation set (`the-full-operation-set`)
-- ✅ 9 New edge types (`new-edge-types`)
-- ✅ 10 Flowchart and state machine types (`flowchart-and-state-machine-types`)
-- ✅ 11 The stability rule (`the-stability-rule`)
-- ✅ 12 The help as the reference (`the-help-as-the-reference`)
-- ✅ 13 Records (`records`)
-- ✅ 14 Every order stated (`every-order-stated`)
-- ✅ 15 Blocks that name the way out (`blocks-that-name-the-way-out`)
-- ✅ 16 Warnings on every write (`warnings-on-every-write`)
-- ✅ 17 One entry page of help (`one-entry-page-of-help`)
-- ✅ 18 A wrong command names the right one (`a-wrong-command-names-the-right-one`)
-- ✅ 19 No slot search (`no-slot-search`)
-- ✅ 20 The worst operation measured (`the-worst-operation-measured`)
-- ✅ 21 The file flag (`the-file-flag`)
-- ✅ 22 One name for each thing (`one-name-for-each-thing`)
-- ✅ 23 Verbs as flags (`verbs-as-flags`)
-- ✅ 24 One way for each situation (`one-way-for-each-situation`)
-- ✅ 25 Design the model and its form (`design-the-model-and-its-form`)
-- ✅ 26 Stylesheets as .grafical files (`stylesheets-as-grafical-files`)
-- ✅ 27 The colon after an attribute (`the-colon-after-an-attribute`)
-- ✅ 28 The README's pictures in the file form (`the-readme-s-pictures-in-the-file-form`)
-- ✅ 29 No YAML diagram (`no-yaml-diagram`)
+- ✅ [Labels and sublabels](FEATURES.md#labels-and-sublabels)
+- ✅ [Types](FEATURES.md#types)
+- ✅ [Arrowheads at both ends](FEATURES.md#arrowheads-at-both-ends)
+- ✅ [Placing every node](FEATURES.md#placing-every-node)
+- ✅ [Layers and order](FEATURES.md#layers-and-order)
+- ✅ [Operations](FEATURES.md#operations)
+- ✅ [Trying a change](FEATURES.md#trying-a-change)
+- 🟨 [IDs](FEATURES.md#ids)
+- ✅ [Refusals](FEATURES.md#refusals)
+- 🟨 [Show](FEATURES.md#show)
+- ✅ [Counts](FEATURES.md#counts)
+- 🟨 [Warnings](FEATURES.md#warnings)
+- ✅ [Check](FEATURES.md#check)
+- 🟨 [The diagram file](FEATURES.md#the-diagram-file)
+- ✅ [The object model](FEATURES.md#the-object-model)
+- ✅ [Render](FEATURES.md#render)
+- 🟨 [Live viewer](FEATURES.md#live-viewer)
+- 🟨 [Diff](FEATURES.md#diff)
+- ✅ [Help](FEATURES.md#help-feature)
+- ✅ Our own gap router (`our-own-gap-router-task`)
+- ✅ Text shaping (`text-shaping`)
+- ✅ Chinese font subset (`chinese-font-subset`)
+- ✅ The npm name (`the-npm-name`)
+- ✅ Same pixels on both systems (`same-pixels-on-both-systems`)
+- ✅ Package, tests and CI (`package-tests-and-ci`)
+- ✅ The public brief (`the-public-brief`)
+- ✅ The full operation set (`the-full-operation-set`)
+- ✅ New edge types (`new-edge-types`)
+- ✅ Flowchart and state machine types (`flowchart-and-state-machine-types`)
+- ✅ The stability rule (`the-stability-rule`)
+- ✅ The help as the reference (`the-help-as-the-reference`)
+- ✅ Records (`records`)
+- ✅ Every order stated (`every-order-stated`)
+- ✅ Blocks that name the way out (`blocks-that-name-the-way-out`)
+- ✅ Warnings on every write (`warnings-on-every-write`)
+- ✅ One entry page of help (`one-entry-page-of-help`)
+- ✅ A wrong command names the right one (`a-wrong-command-names-the-right-one`)
+- ✅ No slot search (`no-slot-search`)
+- ✅ The worst operation measured (`the-worst-operation-measured`)
+- ✅ The file flag (`the-file-flag`)
+- ✅ One name for each thing (`one-name-for-each-thing`)
+- ✅ Verbs as flags (`verbs-as-flags`)
+- ✅ One way for each situation (`one-way-for-each-situation`)
+- ✅ Design the model and its form (`design-the-model-and-its-form`)
+- ✅ Stylesheets as .grafical files (`stylesheets-as-grafical-files`)
+- ✅ The colon after an attribute (`the-colon-after-an-attribute`)
+- ✅ The README's pictures in the file form (`the-readme-s-pictures-in-the-file-form`)
+- ✅ No YAML diagram (`no-yaml-diagram`)
 
 **Shipped by** (1):
 
@@ -219,7 +219,7 @@ One command is one write, every noun makes or changes an object with `--set`, an
 
 **Nodes** ✅ (2026-10-13 to 2026-11-11)
 
-A node takes a multiple of its size, and any object holds the attributes of a style itself. Checking a corner mark against the edges beside it moved to Clean edges and labels of [5 Layout](#layout-checkpoint) on 2026-11-11, since it draws marks better and lets a picture hold nothing more.
+A node takes a multiple of its size, and any object holds the attributes of a style itself. Checking a corner mark against the edges beside it moved to Clean edges and labels of [Layout](#layout-checkpoint) on 2026-11-11, since it draws marks better and lets a picture hold nothing more.
 
 **Exit criteria:**
 
@@ -258,7 +258,7 @@ Words of the picture's own stand on it in a cell, at a side or at the foot, apar
 
 **Clean up** ✅ (2026-11-11)
 
-Once the work of [2 Drawing more](#drawing-more) is done, its code is made easy to keep and to extend, which is the only aim of a clean-up.
+Once the work of [Drawing more](#drawing-more) is done, its code is made easy to keep and to extend, which is the only aim of a clean-up.
 
 **Exit criteria:**
 
@@ -268,58 +268,58 @@ Once the work of [2 Drawing more](#drawing-more) is done, its code is made easy 
 
 **Delivers** (52):
 
-- ✅ [1.1.3 Sizes](FEATURES.md#sizes)
-- ✅ [1.1.6 Emphasis](FEATURES.md#emphasis)
-- ✅ [1.1.7 Node looks](FEATURES.md#node-looks)
-- ✅ [1.1.8 Size multiples](FEATURES.md#size-multiples)
-- ✅ [1.2.3 Weight](FEATURES.md#weight)
-- ✅ [1.2.4 Numbered steps](FEATURES.md#numbered-steps)
-- ✅ [1.2.5 Ends at a group, a layer or a lane](FEATURES.md#ends-at-a-group-a-layer-or-a-lane)
-- ✅ [1.2.6 Edge looks](FEATURES.md#edge-looks)
-- ✅ [1.3.1 Groups](FEATURES.md#groups)
-- ✅ [1.3.2 Copying a group](FEATURES.md#copying-a-group)
-- ✅ [1.3.4 Lanes](FEATURES.md#lanes)
-- ✅ [1.3.6 Walls](FEATURES.md#walls)
-- ✅ [1.3.7 Notes](FEATURES.md#notes)
-- ✅ [1.3.8 Container looks](FEATURES.md#container-looks)
-- ✅ [1.3.9 Dashed frames](FEATURES.md#dashed-frames)
-- ✅ [1.4 Texts](FEATURES.md#texts)
-- ✅ [2.3 Alignment](FEATURES.md#alignment)
-- 🟨 [2.4 Columns](FEATURES.md#columns)
-- ✅ [2.4.1 Column headings](FEATURES.md#column-headings)
-- ✅ [2.5 Spacing](FEATURES.md#spacing)
-- ✅ [2.6.1 Edge sides](FEATURES.md#edge-sides)
-- ✅ [3.1 Operations](FEATURES.md#operations)
-- ✅ [3.2 Trying a change](FEATURES.md#trying-a-change)
-- 🟨 [3.7 Moving](FEATURES.md#moving)
-- 🟨 [4.2 Legend](FEATURES.md#legend)
-- 🟨 [4.2.1 A legend as a small diagram](FEATURES.md#a-legend-as-a-small-diagram)
-- ✅ [4.7 Region labels](FEATURES.md#region-labels)
-- 🟨 [6.4 Diff](FEATURES.md#diff)
-- ✅ 30 Edges that end at containers (`edges-that-end-at-containers-task`)
-- ✅ 31 Nested groups (`nested-groups`)
-- ✅ 32 Bar names clear of edges (`bar-names-clear-of-edges`)
-- ✅ 33 Equal heights in a layer (`equal-heights-in-a-layer`)
-- ✅ 34 Columns (`columns-task`)
-- ✅ 35 Steps from another node (`steps-from-another-node`)
-- ✅ 36 Optional layer labels (`optional-layer-labels`)
-- ✅ 37 Edges on any side (`edges-on-any-side`)
-- ✅ 38 Hops and dots (`hops-and-dots`)
-- ✅ 39 One command is one write (`one-command-is-one-write`)
-- ✅ 40 A `diff` that replays (`a-diff-that-replays`)
-- ✅ 41 A typo that makes an object (`a-typo-that-makes-an-object`)
-- ✅ 42 `--set` on every noun (`set-on-every-noun`)
-- ✅ 43 Answers that say what happened (`answers-that-say-what-happened`)
-- ✅ 44 Styles set spacing (`styles-set-spacing`)
-- ✅ 45 Marks (`marks-task`)
-- ✅ 46 Attributes on the object (`attributes-on-the-object`)
-- ✅ 47 Emphasis as a style (`emphasis-as-a-style`)
-- ✅ 48 Bars across groups (`bars-across-groups`)
-- ✅ 49 Stacked bars (`stacked-bars`)
-- ✅ 50 The richer legend (`the-richer-legend`)
-- ✅ 51 Design the legend (`design-the-legend`)
-- ✅ 52 Design texts (`design-texts`)
-- ✅ 53 Clean up after Drawing more (`clean-up-after-drawing-more`)
+- ✅ [Sizes](FEATURES.md#sizes)
+- ✅ [Emphasis](FEATURES.md#emphasis)
+- ✅ [Node looks](FEATURES.md#node-looks)
+- ✅ [Size multiples](FEATURES.md#size-multiples)
+- ✅ [Weight](FEATURES.md#weight)
+- ✅ [Numbered steps](FEATURES.md#numbered-steps)
+- ✅ [Ends at a group, a layer or a lane](FEATURES.md#ends-at-a-group-a-layer-or-a-lane)
+- ✅ [Edge looks](FEATURES.md#edge-looks)
+- ✅ [Groups](FEATURES.md#groups)
+- ✅ [Copying a group](FEATURES.md#copying-a-group)
+- ✅ [Lanes](FEATURES.md#lanes)
+- ✅ [Walls](FEATURES.md#walls)
+- ✅ [Notes](FEATURES.md#notes)
+- ✅ [Container looks](FEATURES.md#container-looks)
+- ✅ [Dashed frames](FEATURES.md#dashed-frames)
+- ✅ [Texts](FEATURES.md#texts)
+- ✅ [Alignment](FEATURES.md#alignment)
+- 🟨 [Columns](FEATURES.md#columns)
+- ✅ [Column headings](FEATURES.md#column-headings)
+- ✅ [Spacing](FEATURES.md#spacing)
+- ✅ [Edge sides](FEATURES.md#edge-sides)
+- ✅ [Operations](FEATURES.md#operations)
+- ✅ [Trying a change](FEATURES.md#trying-a-change)
+- 🟨 [Moving](FEATURES.md#moving)
+- 🟨 [Legend](FEATURES.md#legend)
+- 🟨 [A legend as a small diagram](FEATURES.md#a-legend-as-a-small-diagram)
+- ✅ [Region labels](FEATURES.md#region-labels)
+- 🟨 [Diff](FEATURES.md#diff)
+- ✅ Edges that end at containers (`edges-that-end-at-containers-task`)
+- ✅ Nested groups (`nested-groups`)
+- ✅ Bar names clear of edges (`bar-names-clear-of-edges`)
+- ✅ Equal heights in a layer (`equal-heights-in-a-layer`)
+- ✅ Columns (`columns-task`)
+- ✅ Steps from another node (`steps-from-another-node`)
+- ✅ Optional layer labels (`optional-layer-labels`)
+- ✅ Edges on any side (`edges-on-any-side`)
+- ✅ Hops and dots (`hops-and-dots`)
+- ✅ One command is one write (`one-command-is-one-write`)
+- ✅ A `diff` that replays (`a-diff-that-replays`)
+- ✅ A typo that makes an object (`a-typo-that-makes-an-object`)
+- ✅ `--set` on every noun (`set-on-every-noun`)
+- ✅ Answers that say what happened (`answers-that-say-what-happened`)
+- ✅ Styles set spacing (`styles-set-spacing`)
+- ✅ Marks (`marks-task`)
+- ✅ Attributes on the object (`attributes-on-the-object`)
+- ✅ Emphasis as a style (`emphasis-as-a-style`)
+- ✅ Bars across groups (`bars-across-groups`)
+- ✅ Stacked bars (`stacked-bars`)
+- ✅ The richer legend (`the-richer-legend`)
+- ✅ Design the legend (`design-the-legend`)
+- ✅ Design texts (`design-texts`)
+- ✅ Clean up after Drawing more (`clean-up-after-drawing-more`)
 
 **Shipped by** (1):
 
@@ -346,12 +346,12 @@ A diagram whose agent sets no look comes out worth keeping, and a node takes the
 
 Models draw with today's commands, and the owner looks before more is built. The last runs of an agent are of 2026-11-06, and the command line was rebuilt on 2026-11-10, so the order of all later work rests on no run.
 
-1. [2 A round with today's commands](ISSUES.md#a-round-with-today-s-commands): the weakest model on sale draws the basic tasks, and the weakest and the strongest each draw the brief of 50 components.
-2. [1 Pages for the owner's verdicts](ISSUES.md#pages-for-the-owner-s-verdicts): the owner looks.
-3. [12 A round answers what agents lack and what a picture costs](ISSUES.md#a-round-answers-what-agents-lack-and): what the runs say.
+1. [A round with today's commands](ISSUES.md#a-round-with-today-s-commands): the weakest model on sale draws the basic tasks, and the weakest and the strongest each draw the brief of 50 components.
+2. [Pages for the owner's verdicts](ISSUES.md#pages-for-the-owner-s-verdicts): the owner looks.
+3. [A round answers what agents lack and what a picture costs](ISSUES.md#a-round-answers-what-agents-lack-and): what the runs say.
 4. One run for each kind of diagram, which shows the shapes that are missing.
 
-The same small round runs again at the end of this checkpoint, of [4 Commands an agent learns from](#commands-an-agent-learns-from) and of [5 Layout](#layout-checkpoint). The owner approves the cost of each round first.
+The same small round runs again at the end of this checkpoint, of [Commands an agent learns from](#commands-an-agent-learns-from) and of [Layout](#layout-checkpoint). The owner approves the cost of each round first.
 
 **Exit criteria:** the owner has looked at the pictures, and the order of the later work was read again against them.
 
@@ -384,7 +384,7 @@ An agent is told each fault of 2026-11-12 that a measure can state. The first dr
 
 **Clean up** 🟨
 
-Once the work of [3 A good picture with nothing tuned](#a-good-picture-with-nothing-tuned) is done, its code is made easy to keep and to extend, which is the only aim of a clean-up. One task began ahead of that work on 2026-11-12, when the owner found that the code's design stood in the way of every fix. On 2026-11-19 the owner put the whole clean-up ahead of the checkpoint's work and asked that every smell `broom` finds be cleared, as decision [89 Every smell `broom` finds is cleared before the work goes on](DECISIONS.md#every-smell-broom-finds-is-cleared) records. On 2026-11-20 the owner chose the structure the code is to take and asked for all of it, as decision [92 Objects say what a diagram is, the layout says where things go, and each thing has one home](DECISIONS.md#objects-say-what-a-diagram-is-the-layout) records, and seven tasks carry it out. On 2026-11-26 the owner cut the looks by five concepts, as decision [93 The code is cut by five concepts: element, shape, class, theme and layout](DECISIONS.md#the-code-is-cut-by-five-concepts-element) records, and the last two tasks carry that out with the task of the shapes. The same day the owner held that a sort's file reads no other sort, as decision [94 A sort's file reads no other sort, and what links two sorts lies with the whole diagram](DECISIONS.md#a-sort-s-file-reads-no-other-sort-and) records, so the model in memory comes here from A tuned file form of [4 Commands an agent learns from](#commands-an-agent-learns-from). On 2026-11-27 the owner asked that every problem found be recorded and put in order. What is left of it is [11 Every smell `broom` finds is cleared](ISSUES.md#every-smell-broom-finds-is-cleared-issue) and 56 Clean up after A good picture with nothing tuned (`clean-up-after-a-good-picture-with`), and every other refactor goes with the work that needs it.
+Once the work of [A good picture with nothing tuned](#a-good-picture-with-nothing-tuned) is done, its code is made easy to keep and to extend, which is the only aim of a clean-up. One task began ahead of that work on 2026-11-12, when the owner found that the code's design stood in the way of every fix. On 2026-11-19 the owner put the whole clean-up ahead of the checkpoint's work and asked that every smell `broom` finds be cleared, as decision [Every smell `broom` finds is cleared before the work goes on](DECISIONS.md#every-smell-broom-finds-is-cleared) records. On 2026-11-20 the owner chose the structure the code is to take and asked for all of it, as decision [Objects say what a diagram is, the layout says where things go, and each thing has one home](DECISIONS.md#objects-say-what-a-diagram-is-the-layout) records, and seven tasks carry it out. On 2026-11-26 the owner cut the looks by five concepts, as decision [The code is cut by five concepts: element, shape, class, theme and layout](DECISIONS.md#the-code-is-cut-by-five-concepts-element) records, and the last two tasks carry that out with the task of the shapes. The same day the owner held that a sort's file reads no other sort, as decision [A sort's file reads no other sort, and what links two sorts lies with the whole diagram](DECISIONS.md#a-sort-s-file-reads-no-other-sort-and) records, so the model in memory comes here from A tuned file form of [Commands an agent learns from](#commands-an-agent-learns-from). On 2026-11-27 the owner asked that every problem found be recorded and put in order. What is left of it is [Every smell `broom` finds is cleared](ISSUES.md#every-smell-broom-finds-is-cleared-issue) and Clean up after A good picture with nothing tuned (`clean-up-after-a-good-picture-with`), and every other refactor goes with the work that needs it.
 
 **Exit criteria:**
 
@@ -394,37 +394,37 @@ Once the work of [3 A good picture with nothing tuned](#a-good-picture-with-noth
 
 **Delivers** (31):
 
-- ⬜ [1.1.9 More shapes](FEATURES.md#more-shapes)
-- ⬜ [4.3.1 Colors by hue](FEATURES.md#colors-by-hue)
-- ✅ [4.3.2 A default look that needs no tuning](FEATURES.md#a-default-look-that-needs-no-tuning)
-- ⬜ [5.3.10 The faults a reader meets](FEATURES.md#the-faults-a-reader-meets)
-- ⬜ [1 Pages for the owner's verdicts](ISSUES.md#pages-for-the-owner-s-verdicts)
-- ⬜ [1 Two defaults that mislead: `compact` on a node and the heavy arrowhead](ISSUES.md#two-defaults-that-mislead)
-- ⬜ [2 A round with today's commands](ISSUES.md#a-round-with-today-s-commands)
-- 🟨 [11 Every smell `broom` finds is cleared](ISSUES.md#every-smell-broom-finds-is-cleared-issue)
-- ⬜ [12 A round answers what agents lack and what a picture costs](ISSUES.md#a-round-answers-what-agents-lack-and)
-- ✅ [14 A shape is one file and a type of node is data](ISSUES.md#a-shape-is-one-file-and-a-type-of-node)
-- ✅ 54 Each sort is turned into geometry in one place (`each-sort-is-turned-into-geometry-in-one`)
-- ✅ 55 One declaration for each attribute (`one-declaration-for-each-attribute`)
-- ⬜ 56 Clean up after A good picture with nothing tuned (`clean-up-after-a-good-picture-with`)
-- ✅ 57 The tests of the command line run in their own process (`the-tests-of-the-command-line-run-in`)
-- ✅ 58 No node is attached to another node (`no-node-is-attached-to-another-node`)
-- ✅ 59 The column grid lies with the layout (`the-column-grid-lies-with-the-layout`)
-- ✅ 60 Attachments (`attachments`)
-- ✅ 61 Where nodes land is found once for each write (`where-nodes-land-is-found-once-for-each`)
-- ✅ 62 A node placed by steps vanishes on a text's cell (`a-node-placed-by-steps-vanishes-on-a`)
-- ✅ 63 A node placed by steps drawn off the cell its steps name (`a-node-placed-by-steps-drawn-off-the`)
-- ✅ 64 The main tests check one behaviour each (`the-main-tests-check-one-behaviour-each`)
-- ✅ 65 The operations of the model load one another (`the-operations-of-the-model-load-one`)
-- ✅ 66 The router's steps load one another (`the-router-s-steps-load-one-another`)
-- ✅ 67 The column grid's builder in parts (`the-column-grid-s-builder-in-parts`)
-- ✅ 68 One function for each sort of fact of the drawing (`one-function-for-each-sort-of-fact-of`)
-- ✅ 69 A check of the code's bar (`a-check-of-the-code-s-bar`)
-- ✅ 70 The folders of `src` follow what a diagram is (`the-folders-of-src-follow-what-a-diagram`)
-- ✅ 71 The model in memory holds objects as the file does (`the-model-in-memory-holds-objects-as-the`)
-- ✅ 72 The model's words are the file's (`the-model-s-words-are-the-file-s`)
-- ✅ 73 The operations ask the theme and the shape (`the-operations-ask-the-theme-and-the`)
-- ✅ 74 The theme holds which value wins, and the layout its own fixed sizes (`the-theme-holds-which-value-wins-and-the`)
+- ⬜ [More shapes](FEATURES.md#more-shapes)
+- ⬜ [Colors by hue](FEATURES.md#colors-by-hue)
+- ✅ [A default look that needs no tuning](FEATURES.md#a-default-look-that-needs-no-tuning)
+- ⬜ [The faults a reader meets](FEATURES.md#the-faults-a-reader-meets)
+- ⬜ [Pages for the owner's verdicts](ISSUES.md#pages-for-the-owner-s-verdicts)
+- ⬜ [Two defaults that mislead: `compact` on a node and the heavy arrowhead](ISSUES.md#two-defaults-that-mislead)
+- ⬜ [A round with today's commands](ISSUES.md#a-round-with-today-s-commands)
+- 🟨 [Every smell `broom` finds is cleared](ISSUES.md#every-smell-broom-finds-is-cleared-issue)
+- ⬜ [A round answers what agents lack and what a picture costs](ISSUES.md#a-round-answers-what-agents-lack-and)
+- ✅ [A shape is one file and a type of node is data](ISSUES.md#a-shape-is-one-file-and-a-type-of-node)
+- ✅ Each sort is turned into geometry in one place (`each-sort-is-turned-into-geometry-in-one`)
+- ✅ One declaration for each attribute (`one-declaration-for-each-attribute`)
+- ⬜ Clean up after A good picture with nothing tuned (`clean-up-after-a-good-picture-with`)
+- ✅ The tests of the command line run in their own process (`the-tests-of-the-command-line-run-in`)
+- ✅ No node is attached to another node (`no-node-is-attached-to-another-node`)
+- ✅ The column grid lies with the layout (`the-column-grid-lies-with-the-layout`)
+- ✅ Attachments (`attachments`)
+- ✅ Where nodes land is found once for each write (`where-nodes-land-is-found-once-for-each`)
+- ✅ A node placed by steps vanishes on a text's cell (`a-node-placed-by-steps-vanishes-on-a`)
+- ✅ A node placed by steps drawn off the cell its steps name (`a-node-placed-by-steps-drawn-off-the`)
+- ✅ The main tests check one behaviour each (`the-main-tests-check-one-behaviour-each`)
+- ✅ The operations of the model load one another (`the-operations-of-the-model-load-one`)
+- ✅ The router's steps load one another (`the-router-s-steps-load-one-another`)
+- ✅ The column grid's builder in parts (`the-column-grid-s-builder-in-parts`)
+- ✅ One function for each sort of fact of the drawing (`one-function-for-each-sort-of-fact-of`)
+- ✅ A check of the code's bar (`a-check-of-the-code-s-bar`)
+- ✅ The folders of `src` follow what a diagram is (`the-folders-of-src-follow-what-a-diagram`)
+- ✅ The model in memory holds objects as the file does (`the-model-in-memory-holds-objects-as-the`)
+- ✅ The model's words are the file's (`the-model-s-words-are-the-file-s`)
+- ✅ The operations ask the theme and the shape (`the-operations-ask-the-theme-and-the`)
+- ✅ The theme holds which value wins, and the layout its own fixed sizes (`the-theme-holds-which-value-wins-and-the`)
 
 **Shipped by** (1):
 
@@ -432,7 +432,7 @@ Once the work of [3 A good picture with nothing tuned](#a-good-picture-with-noth
 
 **Shaped by** (1):
 
-- [99 Models draw first, and the release holds what the MVP bar needs](DECISIONS.md#models-draw-first-and-the-release-holds)
+- [Models draw first, and the release holds what the MVP bar needs](DECISIONS.md#models-draw-first-and-the-release-holds)
 
 **Must pass** (2):
 
@@ -465,7 +465,7 @@ The words of the command line and of the file are settled, and then the answers,
 
 **The words** ⬜
 
-The owner settles them in one talk: [3.3.1 IDs from the engine](FEATURES.md#ids-from-the-engine) · [6.1.2 A tuned file form](FEATURES.md#a-tuned-file-form) · a diagram without a title. The registry of the sorts comes before the IDs, since four lists of the code say which sort an ID names.
+The owner settles them in one talk: [IDs from the engine](FEATURES.md#ids-from-the-engine) · [A tuned file form](FEATURES.md#a-tuned-file-form) · a diagram without a title. The registry of the sorts comes before the IDs, since four lists of the code say which sort an ID names.
 
 **Exit criteria:**
 
@@ -474,13 +474,13 @@ The owner settles them in one talk: [3.3.1 IDs from the engine](FEATURES.md#ids-
 
 **A check before stopping** ⬜
 
-An agent knows its picture from `show` and checks it against the list in `grafical guide` before it stops. The help, the guides and what comes next are designed as one, as [19 How the help, the guides and what comes next fit together](ISSUES.md#how-the-help-the-guides-and-what-comes) asks.
+An agent knows its picture from `show` and checks it against the list in `grafical guide` before it stops. The help, the guides and what comes next are designed as one, as [How the help, the guides and what comes next fit together](ISSUES.md#how-the-help-the-guides-and-what-comes) asks.
 
 **Exit criteria:** none yet.
 
 **Clean up** ⬜
 
-Once the work of [4 Commands an agent learns from](#commands-an-agent-learns-from) is done, its code is made easy to keep and to extend, which is the only aim of a clean-up.
+Once the work of [Commands an agent learns from](#commands-an-agent-learns-from) is done, its code is made easy to keep and to extend, which is the only aim of a clean-up.
 
 **Exit criteria:**
 
@@ -490,14 +490,14 @@ Once the work of [4 Commands an agent learns from](#commands-an-agent-learns-fro
 
 **Delivers** (8):
 
-- ⬜ [3.3.1 IDs from the engine](FEATURES.md#ids-from-the-engine)
-- 🟨 [4.1 Title, subtitle and caption](FEATURES.md#title-subtitle-and-caption)
-- ⬜ [5.1.1 Everything about one object](FEATURES.md#everything-about-one-object)
-- ⬜ [5.5 A clearer command line](FEATURES.md#a-clearer-command-line)
-- ⬜ [6.1.2 A tuned file form](FEATURES.md#a-tuned-file-form)
-- 🟨 [7.2 Guides](FEATURES.md#guides)
-- ⬜ [7.3 What comes next](FEATURES.md#what-comes-next)
-- ⬜ 75 Clean up after Commands an agent learns from (`clean-up-after-commands-an-agent-learns`)
+- ⬜ [IDs from the engine](FEATURES.md#ids-from-the-engine)
+- 🟨 [Title, subtitle and caption](FEATURES.md#title-subtitle-and-caption)
+- ⬜ [Everything about one object](FEATURES.md#everything-about-one-object)
+- ⬜ [A clearer command line](FEATURES.md#a-clearer-command-line)
+- ⬜ [A tuned file form](FEATURES.md#a-tuned-file-form)
+- 🟨 [Guides](FEATURES.md#guides)
+- ⬜ [What comes next](FEATURES.md#what-comes-next)
+- ⬜ Clean up after Commands an agent learns from (`clean-up-after-commands-an-agent-learns`)
 
 **Shipped by** (1):
 
@@ -518,7 +518,7 @@ Once the work of [4 Commands an agent learns from](#commands-an-agent-learns-fro
 
 routing · overlap · arrangement, better to have and urgent
 
-Every edge and label is drawn clean, an agent steers an edge with facts, and a picture is rearranged in one command. Everything here is better to have and urgent, since it changes the quality of every picture. 104 Copy two pictures to find what facts cannot say (`copy-two-pictures`) comes first, then the faults that most pictures show, and the rare ones last.
+Every edge and label is drawn clean, an agent steers an edge with facts, and a picture is rearranged in one command. Everything here is better to have and urgent, since it changes the quality of every picture. Copy two pictures to find what facts cannot say (`copy-two-pictures`) comes first, then the faults that most pictures show, and the rare ones last.
 
 **The target look** ✅ (2026-10-11 to 2026-10-14)
 
@@ -562,7 +562,7 @@ The agent fixes a picture by placing nodes, so a move costs one command and show
 
 **Clean up** ⬜
 
-Once the work of [5 Layout](#layout-checkpoint) is done, its code is made easy to keep and to extend, which is the only aim of a clean-up.
+Once the work of [Layout](#layout-checkpoint) is done, its code is made easy to keep and to extend, which is the only aim of a clean-up.
 
 **Exit criteria:**
 
@@ -572,39 +572,39 @@ Once the work of [5 Layout](#layout-checkpoint) is done, its code is made easy t
 
 **Delivers** (33):
 
-- 🟨 [1.1.1 Types and shapes](FEATURES.md#types-and-shapes)
-- 🟨 [1.1.4 Marks](FEATURES.md#marks)
-- ✅ [2.6.2 Edge shapes](FEATURES.md#edge-shapes)
-- ✅ [2.6.3 Labels on edges](FEATURES.md#labels-on-edges)
-- 🟨 [2.6.4 Steering an edge](FEATURES.md#steering-an-edge)
-- 🟨 [2.6.5 Clean edges](FEATURES.md#clean-edges)
-- ✅ [3.5 Merging](FEATURES.md#merging)
-- ⬜ [3.7.1 Moving a group across layers](FEATURES.md#moving-a-group-across-layers)
-- ✅ [4.4 A stylesheet of your own](FEATURES.md#a-stylesheet-of-your-own)
-- ⬜ [2 Labels that sit badly on their edges](ISSUES.md#labels-that-sit-badly-on-their-edges)
-- ✅ [3 A hidden arrowhead](ISSUES.md#a-hidden-arrowhead)
-- ⬜ [4 Where an edge meets its end](ISSUES.md#where-an-edge-meets-its-end)
-- ⬜ [5 Things that do not keep clear of each other](ISSUES.md#things-that-do-not-keep-clear)
-- ⬜ [6 A parent off the middle of its children](ISSUES.md#a-parent-off-the-middle-of-its-children)
-- ⬜ [3 The layout is handed all it reads](ISSUES.md#one-context-for-the-layout-s-stages)
-- ⬜ [4 Fewer repeated tries in the router](ISSUES.md#fewer-repeated-tries-in-the-router)
-- ✅ 76 Layers not drawn (`layers-not-drawn`)
-- ✅ 77 Groups as systems (`groups-as-systems`)
-- ✅ 78 One column grid (`one-column-grid`)
-- ✅ 79 Measured rules (`measured-rules`)
-- ✅ 80 Edges on the new engine (`edges-on-the-new-engine`)
-- ✅ 81 Themes and stylesheets (`themes-and-stylesheets`)
-- ✅ 82 Bundled fan-outs (`bundled-fan-outs`)
-- ✅ 83 Room around stores (`room-around-stores`)
-- ✅ 84 Labels on straight edges (`labels-on-straight-edges`)
-- ✅ 85 Choice diamonds (`choice-diamonds`)
-- ✅ 86 Footnote numbers (`footnote-numbers`)
-- ✅ 87 Routing cases (`routing-cases`)
-- ✅ 88 `--with` (`with`)
-- ✅ 89 `--via` (`via`)
-- ✅ 91 What a move needs (`what-a-move-needs`)
-- ⬜ 92 Clean up after Layout (`clean-up-after-layout`)
-- ⬜ 104 Copy two pictures to find what facts cannot say (`copy-two-pictures`)
+- 🟨 [Types and shapes](FEATURES.md#types-and-shapes)
+- 🟨 [Marks](FEATURES.md#marks)
+- ✅ [Edge shapes](FEATURES.md#edge-shapes)
+- ✅ [Labels on edges](FEATURES.md#labels-on-edges)
+- 🟨 [Steering an edge](FEATURES.md#steering-an-edge)
+- 🟨 [Clean edges](FEATURES.md#clean-edges)
+- ✅ [Merging](FEATURES.md#merging)
+- ⬜ [Moving a group across layers](FEATURES.md#moving-a-group-across-layers)
+- ✅ [A stylesheet of your own](FEATURES.md#a-stylesheet-of-your-own)
+- ⬜ [Labels that sit badly on their edges](ISSUES.md#labels-that-sit-badly-on-their-edges)
+- ✅ [A hidden arrowhead](ISSUES.md#a-hidden-arrowhead)
+- ⬜ [Where an edge meets its end](ISSUES.md#where-an-edge-meets-its-end)
+- ⬜ [Things that do not keep clear of each other](ISSUES.md#things-that-do-not-keep-clear)
+- ⬜ [A parent off the middle of its children](ISSUES.md#a-parent-off-the-middle-of-its-children)
+- ⬜ [The layout is handed all it reads](ISSUES.md#one-context-for-the-layout-s-stages)
+- ⬜ [Fewer repeated tries in the router](ISSUES.md#fewer-repeated-tries-in-the-router)
+- ✅ Layers not drawn (`layers-not-drawn`)
+- ✅ Groups as systems (`groups-as-systems`)
+- ✅ One column grid (`one-column-grid`)
+- ✅ Measured rules (`measured-rules`)
+- ✅ Edges on the new engine (`edges-on-the-new-engine`)
+- ✅ Themes and stylesheets (`themes-and-stylesheets`)
+- ✅ Bundled fan-outs (`bundled-fan-outs`)
+- ✅ Room around stores (`room-around-stores`)
+- ✅ Labels on straight edges (`labels-on-straight-edges`)
+- ✅ Choice diamonds (`choice-diamonds`)
+- ✅ Footnote numbers (`footnote-numbers`)
+- ✅ Routing cases (`routing-cases`)
+- ✅ `--with` (`with`)
+- ✅ `--via` (`via`)
+- ✅ What a move needs (`what-a-move-needs`)
+- ⬜ Clean up after Layout (`clean-up-after-layout`)
+- ⬜ Copy two pictures to find what facts cannot say (`copy-two-pictures`)
 
 **Shipped by** (1):
 
@@ -695,7 +695,7 @@ A round with the owner's approval of its cost first. The owner's budget for stag
 
 **Clean up** ⬜
 
-Once the work of [6 The hardest pictures](#the-hardest-pictures) is done, its code is made easy to keep and to extend, which is the only aim of a clean-up.
+Once the work of [The hardest pictures](#the-hardest-pictures) is done, its code is made easy to keep and to extend, which is the only aim of a clean-up.
 
 **Exit criteria:**
 
@@ -705,15 +705,15 @@ Once the work of [6 The hardest pictures](#the-hardest-pictures) is done, its co
 
 **Delivers** (9):
 
-- ⬜ [9.4 Someone else's picture](FEATURES.md#someone-else-s-picture)
-- ⬜ [5 The round of the MVP bar, with the private reference brief](ISSUES.md#the-round-of-the-mvp-bar)
-- ⬜ [6 Set the red line and stand inside it](ISSUES.md#set-the-red-line)
-- ✅ 95 The first round (`the-first-round`)
-- ✅ 96 The rerun (`the-rerun`)
-- ✅ 97 Fewer blocked labels (`fewer-blocked-labels`)
-- ✅ 98 An edge ID in a shell (`an-edge-id-in-a-shell`)
-- ✅ 99 Run Opus at xhigh effort (`run-opus-at-xhigh-effort`)
-- ⬜ 100 Clean up after The hardest pictures (`clean-up-after-the-hardest-pictures`)
+- ⬜ [Someone else's picture](FEATURES.md#someone-else-s-picture)
+- ⬜ [The round of the MVP bar, with the private reference brief](ISSUES.md#the-round-of-the-mvp-bar)
+- ⬜ [Set the red line and stand inside it](ISSUES.md#set-the-red-line)
+- ✅ The first round (`the-first-round`)
+- ✅ The rerun (`the-rerun`)
+- ✅ Fewer blocked labels (`fewer-blocked-labels`)
+- ✅ An edge ID in a shell (`an-edge-id-in-a-shell`)
+- ✅ Run Opus at xhigh effort (`run-opus-at-xhigh-effort`)
+- ⬜ Clean up after The hardest pictures (`clean-up-after-the-hardest-pictures`)
 
 **Shipped by** (1):
 
@@ -750,7 +750,7 @@ Once the work of [6 The hardest pictures](#the-hardest-pictures) is done, its co
 
 the five claims of the MVP bar hold in one round, and the owner judges the pictures
 
-The bar is in [3 The MVP bar is five claims, and the owner judges the pictures](DECISIONS.md#the-mvp-bar-is-five-claims-and-the-owner).
+The bar is in [The MVP bar is five claims, and the owner judges the pictures](DECISIONS.md#the-mvp-bar-is-five-claims-and-the-owner).
 
 ---
 
@@ -761,7 +761,7 @@ The bar is in [3 The MVP bar is five claims, and the owner judges the pictures](
 
 `grafical` on npm
 
-Publish `grafical` on npm once The MVP bar of [6 The hardest pictures](#the-hardest-pictures) is met. A recorded decision may recalibrate any target, and only the owner changes what the MVP bar holds.
+Publish `grafical` on npm once The MVP bar of [The hardest pictures](#the-hardest-pictures) is met. A recorded decision may recalibrate any target, and only the owner changes what the MVP bar holds.
 
 **Exit criteria:**
 
@@ -786,7 +786,7 @@ Every operation and every command answers fast enough that an agent never waits 
 
 **Clean up** ⬜
 
-Once the work of [7 Release 0.1.0](#release-0-1-0) is done, its code is made easy to keep and to extend, which is the only aim of a clean-up.
+Once the work of [Release 0.1.0](#release-0-1-0) is done, its code is made easy to keep and to extend, which is the only aim of a clean-up.
 
 **Exit criteria:**
 
@@ -796,13 +796,13 @@ Once the work of [7 Release 0.1.0](#release-0-1-0) is done, its code is made eas
 
 **Delivers** (7):
 
-- ⬜ [3.8 Speed](FEATURES.md#speed)
-- ⬜ [11.1 The npm package](FEATURES.md#the-npm-package)
-- ⬜ [11.3 A skill for agents](FEATURES.md#a-skill-for-agents)
-- ⬜ [7 Fonts and emoji under their licenses](ISSUES.md#fonts-and-emoji-under-their-licenses)
-- ⬜ [8 Pictures in the proposal](ISSUES.md#pictures-in-the-proposal)
-- ⬜ [9 A check for the rules of a commit](ISSUES.md#a-check-for-the-rules-of-a-commit)
-- ⬜ 101 Clean up after Release 0.1.0 (`clean-up-after-release-0-1-0`)
+- ⬜ [Speed](FEATURES.md#speed)
+- ⬜ [The npm package](FEATURES.md#the-npm-package)
+- ⬜ [A skill for agents](FEATURES.md#a-skill-for-agents)
+- ⬜ [Fonts and emoji under their licenses](ISSUES.md#fonts-and-emoji-under-their-licenses)
+- ⬜ [Pictures in the proposal](ISSUES.md#pictures-in-the-proposal)
+- ⬜ [A check for the rules of a commit](ISSUES.md#a-check-for-the-rules-of-a-commit)
+- ⬜ Clean up after Release 0.1.0 (`clean-up-after-release-0-1-0`)
 
 **Shipped by** (1):
 
@@ -828,7 +828,7 @@ Once the work of [7 Release 0.1.0](#release-0-1-0) is done, its code is made eas
 
 a change drawn and a drawing watched, then the look of every object
 
-A change is drawn and a drawing is watched as it grows. Every object and label takes a look of its own, a node takes a mark by name and a line parts two columns. None of it is needed for the MVP bar, so it comes after the release. The two magical features come first, as [8 A feature is weighed by its class and not by a measure](DECISIONS.md#a-feature-is-weighed-by-its-class-and) says, and the rest is better to have and normal. A copied picture that needs one brings it forward.
+A change is drawn and a drawing is watched as it grows. Every object and label takes a look of its own, a node takes a mark by name and a line parts two columns. None of it is needed for the MVP bar, so it comes after the release. The two magical features come first, as [A feature is weighed by its class and not by a measure](DECISIONS.md#a-feature-is-weighed-by-its-class-and) says, and the rest is better to have and normal. A copied picture that needs one brings it forward.
 
 **Looks** 🟨 (since 2026-11-06)
 
@@ -851,7 +851,7 @@ Marks taken by name and a dashed line between columns.
 
 **Clean up** ⬜
 
-Once the work of [8 Looks, marks and changes](#looks-and-marks) is done, its code is made easy to keep and to extend, which is the only aim of a clean-up.
+Once the work of [Looks, marks and changes](#looks-and-marks) is done, its code is made easy to keep and to extend, which is the only aim of a clean-up.
 
 **Exit criteria:**
 
@@ -861,20 +861,20 @@ Once the work of [8 Looks, marks and changes](#looks-and-marks) is done, its cod
 
 **Delivers** (14):
 
-- ⬜ [1.1.5 Marks by name](FEATURES.md#marks-by-name)
-- ✅ [1.1.7 Node looks](FEATURES.md#node-looks)
-- ✅ [1.2.6 Edge looks](FEATURES.md#edge-looks)
-- ⬜ [1.2.7 Badge looks](FEATURES.md#badge-looks)
-- ✅ [1.3.8 Container looks](FEATURES.md#container-looks)
-- ⬜ [1.3.10 Group marks](FEATURES.md#group-marks)
-- ⬜ [2.4.2 Column dividers](FEATURES.md#column-dividers)
-- 🟨 [4.2.1 A legend as a small diagram](FEATURES.md#a-legend-as-a-small-diagram)
-- 🟨 [4.6 Label text](FEATURES.md#label-text)
-- 🟨 [4.8 Label looks](FEATURES.md#label-looks)
-- ⬜ [6.3.1 Watching it drawn](FEATURES.md#watching-it-drawn)
-- ⬜ [6.4.1 A picture of a change](FEATURES.md#a-picture-of-a-change)
-- ✅ 93 Region labels (`region-labels-task`)
-- ⬜ 94 Clean up after Looks, marks and changes (`clean-up-after-looks-and-marks`)
+- ⬜ [Marks by name](FEATURES.md#marks-by-name)
+- ✅ [Node looks](FEATURES.md#node-looks)
+- ✅ [Edge looks](FEATURES.md#edge-looks)
+- ⬜ [Badge looks](FEATURES.md#badge-looks)
+- ✅ [Container looks](FEATURES.md#container-looks)
+- ⬜ [Group marks](FEATURES.md#group-marks)
+- ⬜ [Column dividers](FEATURES.md#column-dividers)
+- 🟨 [A legend as a small diagram](FEATURES.md#a-legend-as-a-small-diagram)
+- 🟨 [Label text](FEATURES.md#label-text)
+- 🟨 [Label looks](FEATURES.md#label-looks)
+- ⬜ [Watching it drawn](FEATURES.md#watching-it-drawn)
+- ⬜ [A picture of a change](FEATURES.md#a-picture-of-a-change)
+- ✅ Region labels (`region-labels-task`)
+- ⬜ Clean up after Looks, marks and changes (`clean-up-after-looks-and-marks`)
 
 **Must pass** (2):
 
@@ -926,7 +926,7 @@ Outputs past SVG and PNG that the owner wants.
 
 **Direction and views** ⬜
 
-A diagram that reads left to right, and other ways to read one diagram, which build on the nesting of Deeper containers of [9 Later](#later).
+A diagram that reads left to right, and other ways to read one diagram, which build on the nesting of Deeper containers of [Later](#later).
 
 **Exit criteria:** none yet.
 
@@ -950,29 +950,29 @@ The magical features with no plan yet: what a node holds past its label, and two
 
 **Delivers** (26):
 
-- ⬜ [1.1.10 Rich content](FEATURES.md#rich-content)
-- ⬜ [1.2.8 End labels](FEATURES.md#end-labels)
-- ⬜ [1.3.3 Deeper nesting](FEATURES.md#deeper-nesting)
-- ⬜ [1.3.5 Lanes both ways](FEATURES.md#lanes-both-ways)
-- ⬜ [2.7 Flow direction](FEATURES.md#flow-direction)
-- ⬜ [3.6 More combinations of operations](FEATURES.md#more-combinations-of-operations)
-- ⬜ [4.5 Brand fonts](FEATURES.md#brand-fonts)
-- ⬜ [8.1 Sequence diagrams](FEATURES.md#sequence-diagrams)
-- ⬜ [8.2 Pyramids](FEATURES.md#pyramids)
-- ⬜ [8.3 Entity-relationship and class diagrams](FEATURES.md#entity-relationship-and-class-diagrams)
-- ⬜ [8.4 Gantt charts](FEATURES.md#gantt-charts)
-- ⬜ [8.5 Mind maps](FEATURES.md#mind-maps)
-- ⬜ [8.6 Overlapping sets](FEATURES.md#overlapping-sets)
-- ⬜ [9.1 Mermaid files](FEATURES.md#mermaid-files)
-- ⬜ [9.2 draw.io files](FEATURES.md#draw-io-files)
-- ⬜ [9.3 Excalidraw files](FEATURES.md#excalidraw-files)
-- ⬜ [10.1 Views of one file](FEATURES.md#views-of-one-file)
-- ⬜ [10.2 Folded groups](FEATURES.md#folded-groups)
-- ⬜ [10.3 One catalog of systems](FEATURES.md#one-catalog-of-systems)
-- ⬜ [11.2 An MCP server](FEATURES.md#an-mcp-server)
-- ⬜ [10 The space the router works in](ISSUES.md#the-space-the-router-works-in)
-- ⬜ [13 A model screens pictures by the rubric](ISSUES.md#a-model-screens-pictures-by-the-rubric)
-- ⬜ [15 A type of diagram has fixed places](ISSUES.md#a-type-of-diagram-has-fixed-places)
-- ⬜ 90 A curve end to end (`a-curve-end-to-end`)
-- ⬜ 102 An HTML export (`an-html-export`)
-- ⬜ 103 An SVG a model can tune (`an-svg-a-model-can-tune`)
+- ⬜ [Rich content](FEATURES.md#rich-content)
+- ⬜ [End labels](FEATURES.md#end-labels)
+- ⬜ [Deeper nesting](FEATURES.md#deeper-nesting)
+- ⬜ [Lanes both ways](FEATURES.md#lanes-both-ways)
+- ⬜ [Flow direction](FEATURES.md#flow-direction)
+- ⬜ [More combinations of operations](FEATURES.md#more-combinations-of-operations)
+- ⬜ [Brand fonts](FEATURES.md#brand-fonts)
+- ⬜ [Sequence diagrams](FEATURES.md#sequence-diagrams)
+- ⬜ [Pyramids](FEATURES.md#pyramids)
+- ⬜ [Entity-relationship and class diagrams](FEATURES.md#entity-relationship-and-class-diagrams)
+- ⬜ [Gantt charts](FEATURES.md#gantt-charts)
+- ⬜ [Mind maps](FEATURES.md#mind-maps)
+- ⬜ [Overlapping sets](FEATURES.md#overlapping-sets)
+- ⬜ [Mermaid files](FEATURES.md#mermaid-files)
+- ⬜ [draw.io files](FEATURES.md#draw-io-files)
+- ⬜ [Excalidraw files](FEATURES.md#excalidraw-files)
+- ⬜ [Views of one file](FEATURES.md#views-of-one-file)
+- ⬜ [Folded groups](FEATURES.md#folded-groups)
+- ⬜ [One catalog of systems](FEATURES.md#one-catalog-of-systems)
+- ⬜ [An MCP server](FEATURES.md#an-mcp-server)
+- ⬜ [The space the router works in](ISSUES.md#the-space-the-router-works-in)
+- ⬜ [A model screens pictures by the rubric](ISSUES.md#a-model-screens-pictures-by-the-rubric)
+- ⬜ [A type of diagram has fixed places](ISSUES.md#a-type-of-diagram-has-fixed-places)
+- ⬜ A curve end to end (`a-curve-end-to-end`)
+- ⬜ An HTML export (`an-html-export`)
+- ⬜ An SVG a model can tune (`an-svg-a-model-can-tune`)

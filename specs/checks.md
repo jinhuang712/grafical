@@ -132,5 +132,5 @@ The agent compares gutters to see which order of layers costs. The record gives 
 <a id="spec-checks-decisions"></a>
 ## Decisions
 
-- [97 Each drawn thing is one of five things, and every part asks by them](../DECISIONS.md#each-drawn-thing-is-one-of-five-things)
-- [98 What a drawn thing keeps off follows where its place comes from](../DECISIONS.md#what-a-drawn-thing-keeps-off-follows)
+- [Each drawn thing is one of five things, and every part asks by them](../DECISIONS.md#each-drawn-thing-is-one-of-five-things)
+- [What a drawn thing keeps off follows where its place comes from](../DECISIONS.md#what-a-drawn-thing-keeps-off-follows)

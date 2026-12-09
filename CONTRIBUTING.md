@@ -29,7 +29,7 @@ The owner decides what `grafical` is, so a change to what it can do starts with 
     - Save the shorter list with `UPDATE_ALARMS=1 pnpm test test/code/alarms.test.ts` in the commit that clears an alarm.
   - A warning prints on `pnpm lint` through `biome.warn.json`, and it fails nothing.
     - Each checkpoint's clean-up lowers the count of warnings, and no change raises it.
-  - Clean up of [3 A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned) clears every smell the `broom` plugin finds as well, as decision [89 Every smell `broom` finds is cleared before the work goes on](DECISIONS.md#every-smell-broom-finds-is-cleared) records, and its limits are stricter.
+  - Clean up of [A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned) clears every smell the `broom` plugin finds as well, as decision [Every smell `broom` finds is cleared before the work goes on](DECISIONS.md#every-smell-broom-finds-is-cleared) records, and its limits are stricter.
   - A named number says what it holds and why it has its value, which a reader checks since no tool can.
 - A runtime dependency is under one of these licenses: MIT · ISC · BSD · MPL-2.0.
   - `test/docs/licenses.test.ts` checks every installed one.

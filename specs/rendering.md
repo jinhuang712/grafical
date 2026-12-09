@@ -77,8 +77,8 @@ The command line reads a mark's file and gives its bytes to the renderer. It rea
 <a id="spec-rendering-decisions"></a>
 ## Decisions
 
-- [84 Bundled fonts](../DECISIONS.md#bundled-fonts)
-- [85 Our own SVG writer](../DECISIONS.md#our-own-svg-writer)
-- [68 Marks of any kind](../DECISIONS.md#marks-of-any-kind)
-- [60 An attribute means the same on every object it fits](../DECISIONS.md#an-attribute-means-the-same-on-every)
-- [97 Each drawn thing is one of five things, and every part asks by them](../DECISIONS.md#each-drawn-thing-is-one-of-five-things)
+- [Bundled fonts](../DECISIONS.md#bundled-fonts)
+- [Our own SVG writer](../DECISIONS.md#our-own-svg-writer)
+- [Marks of any kind](../DECISIONS.md#marks-of-any-kind)
+- [An attribute means the same on every object it fits](../DECISIONS.md#an-attribute-means-the-same-on-every)
+- [Each drawn thing is one of five things, and every part asks by them](../DECISIONS.md#each-drawn-thing-is-one-of-five-things)

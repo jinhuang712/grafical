@@ -40,8 +40,8 @@ The guides say how common kinds of diagram are usually drawn: architecture, C4, 
 <a id="spec-answers-decisions"></a>
 ## Decisions
 
-- [72 Records over prose](../DECISIONS.md#records-over-prose)
-- [81 Help for the tool, guides for best practice](../DECISIONS.md#help-for-the-tool-guides-for-best)
-- [74 Refusals say what happened and which commands can change it](../DECISIONS.md#refusals-say-what-happened-and-which)
-- [73 An answer says what happened, and a write reports only what it changed](../DECISIONS.md#an-answer-says-what-happened-and-a-write)
-- [19 One command is one write, and running it twice changes nothing](../DECISIONS.md#one-command-is-one-write-and-running-it)
+- [Records over prose](../DECISIONS.md#records-over-prose)
+- [Help for the tool, guides for best practice](../DECISIONS.md#help-for-the-tool-guides-for-best)
+- [Refusals say what happened and which commands can change it](../DECISIONS.md#refusals-say-what-happened-and-which)
+- [An answer says what happened, and a write reports only what it changed](../DECISIONS.md#an-answer-says-what-happened-and-a-write)
+- [One command is one write, and running it twice changes nothing](../DECISIONS.md#one-command-is-one-write-and-running-it)

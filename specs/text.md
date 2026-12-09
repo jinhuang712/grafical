@@ -13,7 +13,7 @@ label text ──> break points ──> greedy wrap ──> lines, each with its
 <a id="spec-text-fonts"></a>
 ## Fonts
 
-`grafical` ships four font files: Inter for Latin text and Noto Sans SC for Chinese text, each in Regular (400) and SemiBold (600). The Noto files are a subset of the Chinese font, as decision [84 Bundled fonts](../DECISIONS.md#bundled-fonts) records.
+`grafical` ships four font files: Inter for Latin text and Noto Sans SC for Chinese text, each in Regular (400) and SemiBold (600). The Noto files are a subset of the Chinese font, as decision [Bundled fonts](../DECISIONS.md#bundled-fonts) records.
 
 Each character is measured in Inter when Inter has a glyph for it, and in Noto Sans SC otherwise. A character neither font can draw is still measured and drawn in Noto, and the checker reports it as `missing-glyph` with the characters. Characters that shape to nothing, such as zero-width ones, do not count.
 
