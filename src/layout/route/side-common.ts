@@ -3,10 +3,22 @@
 
 import { ROUTE } from "../base/sizes.ts";
 import type { PLayer, PNode } from "../place/across.ts";
-import { wallSpans } from "./spans.ts";
+import { type Shut, wallSpans } from "./spans.ts";
 import { stated } from "./traits.ts";
-import { besideOf } from "./turns.ts";
+import { besideOf, type GapRuns } from "./turns.ts";
 import type { Plan, Side, WallRoom } from "./types.ts";
+
+/** What every side exit and every side entry is chosen against. */
+export interface SideContext {
+  plans: Plan[];
+  layers: PLayer[];
+  shut: Shut;
+  forbidThrough: Map<number, [number, number][]>;
+  walls: WallRoom[];
+  taken: Set<string>;
+  /** The runs of the side exits, by gap. */
+  gapRuns: GapRuns;
+}
 
 /** The open space beside a node's left or right side, a corridor's pad clear of it and of its neighbour. */
 export const besideSide = (layers: PLayer[], n: PNode, side: Side) =>

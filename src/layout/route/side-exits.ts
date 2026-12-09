@@ -3,15 +3,14 @@
 
 import { portInset } from "../../shapes/index.ts";
 import { centreX, type PLayer } from "../place/across.ts";
-import { besideSide, wallsFirst } from "./side-common.ts";
-import { crossSpans, inSpans, nearestFree, type Shut, wallSpans } from "./spans.ts";
+import { besideSide, type SideContext, wallsFirst } from "./side-common.ts";
+import { crossSpans, inSpans, nearestFree, wallSpans } from "./spans.ts";
 import { mayExit, sideways, statedFirst } from "./traits.ts";
 import {
   addRun,
   type Beside,
   corridorOf,
   corridorTurn,
-  type GapRuns,
   nearEnd,
   neighbourSides,
   runFits,
@@ -19,7 +18,7 @@ import {
   type Turning,
   trackCrossed,
 } from "./turns.ts";
-import { EPS, type Plan, type RouteExtra, type WallRoom } from "./types.ts";
+import { EPS, type Plan, type RouteExtra } from "./types.ts";
 
 /** The side of its source a side exit leaves by: the one that faces the target or the corridor, or a stated side away. */
 function exitSide(pl: Plan, corridor: number | undefined): Turning | undefined {
@@ -36,17 +35,6 @@ function exitSide(pl: Plan, corridor: number | undefined): Turning | undefined {
   return { side: left ? "left" : "right", away };
 }
 
-/** What every side exit is chosen against. */
-interface ExitContext {
-  plans: Plan[];
-  layers: PLayer[];
-  shut: Shut;
-  forbidThrough: Map<number, [number, number][]>;
-  walls: WallRoom[];
-  taken: Set<string>;
-  gapRuns: GapRuns;
-}
-
 /** May pl leave by a side at all: an edge between layers of its own, left open by the agent? */
 function mayLeaveBySide(pl: Plan, noSideExit: Set<string>): boolean {
   if (pl.kind !== "down" && pl.kind !== "up") return false;
@@ -55,7 +43,7 @@ function mayLeaveBySide(pl: Plan, noSideExit: Set<string>): boolean {
 }
 
 /** Where a side exit's turn into the target's centre stands, past the band labels above the lower of the two layers and the walls across it may not cross. */
-function intoTarget(pl: Plan, at: Beside, ctx: ExitContext): number | undefined {
+function intoTarget(pl: Plan, at: Beside, ctx: SideContext): number | undefined {
   const { u, v } = pl;
   const plo = Math.max(at.lo, v.x + portInset(v.w));
   const phi = Math.min(at.hi, v.x + v.w - portInset(v.w));
@@ -74,7 +62,7 @@ function intoTarget(pl: Plan, at: Beside, ctx: ExitContext): number | undefined 
  * source and clear of what the source's layer forbids, a frame's side among it; for a
  * stated side away, the near end of the open space; else into the target's centre.
  */
-function exitX(pl: Plan, turning: Turning, at: Beside, ctx: ExitContext): number | undefined {
+function exitX(pl: Plan, turning: Turning, at: Beside, ctx: SideContext): number | undefined {
   const corridor = pl.between.length > 0 ? pl.gapX[0] : undefined;
   if (corridor !== undefined) {
     // The turn runs up or down through the source's layer: it keeps out of what that layer forbids.
@@ -85,7 +73,7 @@ function exitX(pl: Plan, turning: Turning, at: Beside, ctx: ExitContext): number
 }
 
 /** The side pl may leave its source by: undefined when it may leave by none. */
-function exitTurning(pl: Plan, ctx: ExitContext): Turning | undefined {
+function exitTurning(pl: Plan, ctx: SideContext): Turning | undefined {
   const corridor = corridorOf(pl, 0);
   if (corridor === null) return undefined;
   const turning = exitSide(pl, corridor);
@@ -97,7 +85,7 @@ function exitTurning(pl: Plan, ctx: ExitContext): Turning | undefined {
 /** The side exit pl may take, and where it turns: undefined when it may take none. */
 function sideExitOf(
   pl: Plan,
-  ctx: ExitContext,
+  ctx: SideContext,
 ): { turning: Turning; at: Beside; x: number } | undefined {
   const { u } = pl;
   const turning = exitTurning(pl, ctx);
@@ -127,7 +115,7 @@ function sideExitOf(
  */
 export function chooseSideExits(plans: Plan[], layers: PLayer[], extra: RouteExtra): void {
   const { noSideExit } = extra;
-  const ctx: ExitContext = {
+  const ctx: SideContext = {
     plans,
     layers,
     shut: extra,

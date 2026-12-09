@@ -7,15 +7,14 @@ import { ROUTE } from "../base/sizes.ts";
 import { centreX, type PLayer, type PNode } from "../place/across.ts";
 import { sidePitch } from "../place/sideways.ts";
 import { spreadOf } from "./assign.ts";
-import { besideSide, wallsFirst } from "./side-common.ts";
-import { crossSpans, inSpans, nearestFree, type Shut, wallSpans } from "./spans.ts";
+import { besideSide, type SideContext, wallsFirst } from "./side-common.ts";
+import { crossSpans, inSpans, nearestFree, wallSpans } from "./spans.ts";
 import { direct, mayEnter, sideways, statedFirst } from "./traits.ts";
 import {
   addRun,
   type Beside,
   corridorOf,
   corridorTurn,
-  type GapRuns,
   nearEnd,
   neighbourSides,
   runFits,
@@ -23,7 +22,7 @@ import {
   type Turning,
   trackCrossed,
 } from "./turns.ts";
-import { EPS, type Plan, type RouteExtra, type Side, TRACK_MIN, type WallRoom } from "./types.ts";
+import { EPS, type Plan, type RouteExtra, type Side, TRACK_MIN } from "./types.ts";
 
 /** The side of its target a side entry arrives by: the one that faces the source or the corridor, or a stated side away. */
 function entrySide(pl: Plan, corridor: number | undefined): Turning | undefined {
@@ -49,15 +48,7 @@ interface EntryRun {
 }
 
 /** What every side entry is chosen against, and what the entries chosen so far hold. */
-interface EntryContext {
-  plans: Plan[];
-  layers: PLayer[];
-  shut: Shut;
-  forbidThrough: Map<number, [number, number][]>;
-  walls: WallRoom[];
-  taken: Set<string>;
-  /** The runs of the side exits, by gap. */
-  gapRuns: GapRuns;
+interface EntryContext extends SideContext {
   /** Entries by target side; entries into one side run at heights of their own. */
   entering: Map<string, Plan[]>;
   /** The runs of the entries by gap, which other sides' turns keep apart from. */
