@@ -21,7 +21,8 @@ import {
   type Spec,
   type Words,
 } from "../objects/file/words.ts";
-import { OP_KEYS, opIssuesToErrors, show } from "../objects/issues.ts";
+import { OP_KEYS } from "../objects/file-fields.ts";
+import { opIssuesToErrors, show } from "../objects/issues.ts";
 import { LEGEND_OPS } from "../objects/legend/legend.ts";
 import { MARK_OPS } from "../objects/nodes/mark.ts";
 import { NODE_OPS } from "../objects/nodes/node.ts";

@@ -5,14 +5,13 @@ import type { Facts, OpError } from "../core/errors.ts";
 import { STEP_NUMBER_MAX, WEIGHT_MAX, WEIGHT_MIN } from "./edges/edge.ts";
 import { BAD_COLOR, COLORS } from "./file/color.ts";
 import { ID_NODE, ID_SUFFIX, STEP_NUMBER, WEIGHT } from "./file/fields.ts";
-import { closest, editDistance } from "./file/suggest.ts";
+import { closest } from "./file/suggest.ts";
 import { kebab } from "./file/write.ts";
-import { ATTRS } from "./io.ts";
-import { BAD_MARK, MARK_TEXT_MAX, markId } from "./nodes/mark.ts";
+import { fileField, getPath, knownKeys } from "./file-fields.ts";
+import { guessedKind, nearValue } from "./guesses.ts";
+import { BAD_MARK, MARK_TEXT_MAX } from "./nodes/mark.ts";
 import { ownerSort } from "./parse-labels.ts";
-import { orderId } from "./regions/layer.ts";
-import { type LabelledSort, labelAttrsOf, labelId } from "./texts/label.ts";
-import { noteId } from "./texts/note.ts";
+import { type LabelledSort, labelAttrsOf } from "./texts/label.ts";
 
 /** The characters an id may hold. */
 const ID_CHARS = ["a-z", "0-9", ".", "_", "-"];
@@ -22,9 +21,6 @@ const SHOW_MAX = 60;
 
 /** What a value cut short to `SHOW_MAX` ends with. */
 const SHOW_CUT = "...";
-
-/** A found value counts as a misspelling of an allowed one when at most one letter in this many differs. */
-const LETTERS_PER_SLIP = 3;
 
 /** A value lowercased, with other characters than an id holds as hyphens, or nothing for a value that is no text. */
 function idLike(v: unknown): string | undefined {
@@ -50,81 +46,6 @@ export function show(v: unknown): string {
   if (v === undefined) return "";
   const s = typeof v === "string" ? v : (JSON.stringify(v) ?? String(v));
   return s.length > SHOW_MAX ? `${s.slice(0, SHOW_MAX - SHOW_CUT.length)}${SHOW_CUT}` : s;
-}
-
-/** The value at `path` in `raw`, or nothing where the path leads nowhere. */
-function getPath(raw: unknown, path: readonly PropertyKey[]): unknown {
-  let cur: unknown = raw;
-  for (const key of path) {
-    if (cur === null || typeof cur !== "object") return undefined;
-    cur = (cur as Record<PropertyKey, unknown>)[key];
-  }
-  return cur;
-}
-
-/** The sort of the objects of each list of a parsed file. */
-const SORT_OF: Record<string, string> = {
-  types: "type",
-  styles: "style",
-  layers: "layer",
-  groups: "group",
-  lanes: "lane",
-  columns: "column",
-  walls: "wall",
-  orders: "order",
-  nodes: "node",
-  edges: "edge",
-  labels: "label",
-  marks: "mark",
-  notes: "note",
-  texts: "text",
-};
-
-/** The words an ID is made from, in the objects that take none of their own: an order's, a label's, a mark's and a note's. */
-interface Made {
-  of?: unknown;
-  on?: unknown;
-  slot?: unknown;
-}
-
-/** How the file names the objects of the lists whose objects hold no ID, from what each holds and its place `k` in the list. */
-const MADE_ID: Record<string, (o: Made | undefined, k: number) => string | undefined> = {
-  notes: (_o, k) => noteId(k),
-  orders: (o) => (typeof o?.of === "string" ? orderId(o.of) : undefined),
-  labels: (o) => (typeof o?.on === "string" ? labelId(o.on) : undefined),
-  marks: (o) => markId(String(o?.on), String(o?.slot)),
-};
-
-/** The ID the file gives an object of the list `list` at `k`. */
-function idOf(raw: unknown, list: string, k: number): string | undefined {
-  const o = getPath(raw, [list, k]) as (Made & { id?: unknown }) | undefined;
-  const made = MADE_ID[list];
-  if (made !== undefined) return made(o, k);
-  return typeof o?.id === "string" ? o.id : undefined;
-}
-
-/**
- * A place of a parsed file as a refusal names it, by the object's sort and ID and the attribute's name in the file
- * (DECISIONS.md, "The file and the model in the code are one thing in two forms"): `node db.type`, `node db` for
- * the object itself, `label api-label.text` for a label's word and `label api-label.color` for its look,
- * `mark db-left.text` for a mark, and `diagram.title` for the diagram's own attributes.
- */
-export function fileField(raw: unknown, path: readonly PropertyKey[]): string {
-  const [list, k, field] = path;
-  if (typeof list !== "string") return "";
-  const sort = SORT_OF[list];
-  if (sort === undefined) return diagramField(list, k);
-  if (typeof k !== "number") return list;
-  const id = idOf(raw, list, k);
-  const named = id === undefined ? sort : `${sort} ${id}`;
-  if (typeof field !== "string" || field === "id") return named;
-  return `${named}.${kebab(field)}`;
-}
-
-/** An attribute of the diagram's own block, or of its legend's, which have no ID. */
-function diagramField(key: string, sub: PropertyKey | undefined): string {
-  if (key === "legend") return typeof sub === "string" ? `legend.${kebab(sub)}` : "legend";
-  return `diagram.${kebab(key)}`;
 }
 
 function expectedType(issue: z.core.$ZodIssue): string | undefined {
@@ -374,122 +295,3 @@ function offGrid(at: IssueAt, step: number): OpError {
   const beside = value - below <= step / 2 ? [below, below + step] : [below + step, below];
   return badValue(at, { likely: beside.map(String), allowed: [`multiples of ${step}`] });
 }
-
-/** An allowed value a few letters from the one found, as its likely meaning: servise is service. */
-function nearValue(found: unknown, values: string[]): Facts {
-  if (typeof found !== "string") return {};
-  const [near] = closest(found, values, 1);
-  if (near === undefined) return {};
-  return editDistance(found, near) <= Math.max(1, Math.floor(found.length / LETTERS_PER_SLIP))
-    ? { likely: [near] }
-    : {};
-}
-
-/** Kinds agents guess, and the kind each most likely means, for nodes and for edges. */
-const NODE_GUESS: Record<string, string[]> = {
-  // A flowchart's Start and End are terminals; a state machine's are initial and final.
-  start: ["terminal", "initial"],
-  end: ["terminal", "final"],
-  process: ["service"],
-  step: ["service"],
-  task: ["service"],
-  app: ["service"],
-  database: ["store"],
-  db: ["store"],
-  cache: ["store"],
-  topic: ["queue"],
-  stream: ["queue"],
-  user: ["actor"],
-  person: ["actor"],
-  question: ["decision"],
-  condition: ["decision"],
-  input: ["io"],
-  output: ["io"],
-  file: ["document"],
-  report: ["document"],
-  setup: ["preparation"],
-  prepare: ["preparation"],
-};
-const EDGE_GUESS: Record<string, string> = {
-  request: "call",
-  sync: "call",
-  message: "async",
-  event: "async",
-  flow: "data",
-  sometimes: "optional",
-  relation: "link",
-  // How the edges of a kind look, given as the kind.
-  solid: "call",
-  dashed: "async",
-  dotted: "optional",
-  plain: "link",
-};
-
-// How a group is drawn, given as the look.
-const GROUP_GUESS: Record<string, string> = {
-  dashed: "boundary",
-  solid: "group",
-};
-
-const GUESSES: Record<"node" | "edge" | "group", Record<string, string | string[]>> = {
-  node: NODE_GUESS,
-  edge: EDGE_GUESS,
-  group: GROUP_GUESS,
-};
-
-/** What an unknown type likely meant: a guess agents make, or a built-in or own name a few letters off. */
-export function likelyType(
-  found: string,
-  kinds: readonly string[],
-  own: string[],
-  sort: "node" | "edge" | "group",
-): string[] {
-  const guess = GUESSES[sort][found.toLowerCase()];
-  if (guess !== undefined) return typeof guess === "string" ? [guess] : guess;
-  return closest(found, [...kinds, ...own], 1);
-}
-
-/** The kinds of the values allowed, with the kind a guess agents make likely meant, for an edge, a group or a node. */
-function guessedKind(
-  raw: unknown,
-  path: readonly PropertyKey[],
-  found: unknown,
-  values: string[],
-): Facts {
-  const op = getPath(raw, ["op"]);
-  const on = (sort: string) =>
-    (typeof op === "string" && op.startsWith(`${sort}.`)) || path.includes(`${sort}s`);
-  const key = typeof found === "string" ? found.toLowerCase() : undefined;
-  const guesses = GUESSES[guessedSort(on)];
-  const guess = key === undefined ? undefined : guesses[key];
-  if (guess === undefined) return { allowed: values };
-  return { allowed: values, likely: typeof guess === "string" ? [guess] : guess };
-}
-
-/** The sort a kind is guessed for: an edge's or a group's when the issue lies on one, and a node's otherwise. */
-function guessedSort(on: (sort: string) => boolean): "node" | "edge" | "group" {
-  if (on("edge")) return "edge";
-  if (on("group")) return "group";
-  return "node";
-}
-
-/** The set of known keys of the object at `path`, found by its shape: an operation's or a diagram's object's. */
-function knownKeys(raw: unknown, path: readonly PropertyKey[]): readonly string[] {
-  const op = (raw as { op?: unknown } | null)?.op;
-  const opKeys = typeof op === "string" ? (OP_KEYS[op] ?? []) : undefined;
-  if (path.length === 0 && opKeys !== undefined) return opKeys;
-  return blockAttrs(path) ?? opKeys ?? [];
-}
-
-/** The attributes the block of the diagram's object at `path` takes, or nothing where the path is no object's. */
-function blockAttrs(path: readonly PropertyKey[]): readonly string[] | undefined {
-  const [list, k] = path;
-  if (path.length === 0) return ATTRS.diagram;
-  if (path.length === 1 && list === "legend") return ATTRS.legend;
-  if (path.length !== 2 || typeof list !== "string" || typeof k !== "number") return undefined;
-  const sort = SORT_OF[list];
-  return sort === undefined ? undefined : ATTRS[sort];
-}
-
-// Filled in by ops.ts, so that an unknown field in an operation lists the right fields.
-export const OP_KEYS: Record<string, string[]> = {};

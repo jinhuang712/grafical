@@ -19,6 +19,8 @@ const OBJECTS = "src/objects/";
 const WHOLE: readonly string[] = [
   "bars",
   "diagram",
+  "file-fields",
+  "guesses",
   "index",
   "io",
   "issues",
