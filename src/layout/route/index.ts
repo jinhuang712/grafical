@@ -29,7 +29,8 @@ import { chooseGaps } from "./choose.ts";
 import { channels, gapsOf } from "./gaps.ts";
 import { makePlan } from "./plan.ts";
 import { centreEdges, placePorts, straightenPorts } from "./ports.ts";
-import { chooseSideEntries, chooseSideExits } from "./sides.ts";
+import { chooseSideEntries } from "./side-entries.ts";
+import { chooseSideExits } from "./side-exits.ts";
 import { assignGapTracks } from "./tracks.ts";
 import { needless, stated } from "./traits.ts";
 import {
