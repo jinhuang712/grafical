@@ -14,7 +14,7 @@ import { layout } from "../../src/layout/index.ts";
 import type { Diagram } from "../../src/objects/diagram.ts";
 import { writeDiagram } from "../../src/objects/io.ts";
 import { applyOps } from "../../src/pipeline/apply.ts";
-import { diskAt } from "../../src/pipeline/disk.ts";
+import { type Disk, diskAt } from "../../src/pipeline/disk.ts";
 import type { Origin } from "../../src/pipeline/source.ts";
 import { createMeasurer } from "../../src/text/index.ts";
 import { tiny } from "../fixtures/diagrams.ts";
@@ -223,6 +223,30 @@ describe("startViewer", () => {
       const drawn = await stream.next();
       expect(drawn.stale).toBe(false);
       expect(drawn.svg).toContain("Later");
+    } finally {
+      stream.close();
+      await viewer.close();
+    }
+  });
+
+  it("draws again on a change whose file the system does not name", async () => {
+    const file = join(dir, "unnamed.grafical");
+    let told: ((event: "rename" | "change", name: string | null) => void) | undefined;
+    const deaf: Disk = {
+      ...disk,
+      watch: (folder, listener) => {
+        told = listener;
+        return disk.watch(folder, () => {});
+      },
+    };
+    const viewer = await startViewer(deaf, file, 0);
+    const stream = await frames(viewer.url);
+    try {
+      expect((await stream.next()).stale).toBe(true);
+      writeFileSync(file, writeDiagram(tiny));
+      told?.("rename", null);
+      const drawn = await stream.next();
+      expect(drawn.stale).toBe(false);
     } finally {
       stream.close();
       await viewer.close();

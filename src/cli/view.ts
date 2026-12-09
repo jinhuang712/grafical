@@ -307,11 +307,11 @@ export async function startViewer(disk: Disk, file: string, port = 0): Promise<V
   const send = (res: ServerResponse) => res.write(`data: ${JSON.stringify(state.frame)}\n\n`);
   redraw(state, disk, file, m);
 
-  // Writes replace the file by renaming over it, so the folder is watched, not the file.
+  // Writes replace the file by renaming over it, so the folder is watched, not the file. A change with no name may be
+  // the file's, since Node does not promise the name on any system.
   let timer: ReturnType<typeof setTimeout> | undefined;
   const watcher = disk.watch(dirname(file), (_event, name) => {
-    const n = name === null ? "" : String(name);
-    if (n !== basename(file) && !n.endsWith(STYLESHEET_SUFFIX)) return;
+    if (name !== null && name !== basename(file) && !name.endsWith(STYLESHEET_SUFFIX)) return;
     if (timer !== undefined) clearTimeout(timer);
     timer = setTimeout(() => {
       if (redraw(state, disk, file, m)) for (const c of clients) send(c);

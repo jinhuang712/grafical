@@ -3831,6 +3831,7 @@ rank: l
 - An edge the agent let pass a bar brings no warning for it, since `--pass on` already says it passes.
 - `show` prints the diagram as facts, and `show --json` holds them as the file does: a node names its layer · each layer's order is a list of its own · every key is the file's word such as `border-width`.
 - `show <id>` names each fact of an object as the file does.
+- `view` draws again on a change in its folder whose file the system does not name, where it had kept the old picture.
 - `show` names every edge's type, `[call]` too, and a lane's and a wall's line say how their label lines up.
 - `show <id>` gives these on an object as blocks of their own: its label · its marks · its note.
 - A refusal of a file names the object and its attribute as the file does, such as `node db.type` or `mark db-top-left.slot`.
@@ -4034,6 +4035,11 @@ link: relates show
   - Nothing of the viewer changed in the commits under test, and its cause was not looked for.
 - **Created**: 2026-11-26
 - **Found**: landing the split of `src/objects/ends.ts`, 2026-11-26.
+- **Looked into** on 2026-12-09, and not found.
+  - The test passed 25 times of 25 while `pnpm test` loaded the machine.
+  - A folder watched with `fs.watch` saw a file renamed into it 0, 5 and 20 ms after the watch began, 600 times of 600, with and without that load.
+  - Reading the viewer found one way to miss a write, now fixed with a test: a change whose file the system does not name was dropped, and Node promises the name on no system.
+  - Whether that was the failure is unknown, so the question stays open until the test fails again with its message kept.
 
 **What the clean-up of 2026-11-19 left for the owner to say**
 
