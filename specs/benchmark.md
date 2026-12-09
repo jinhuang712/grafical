@@ -66,7 +66,7 @@ Each step records the metrics below, the transcript, the final diagram file and 
 
 Command use is not built: no part of the harness counts it yet.
 
-The geometry check reads the rendered SVG and does not use `grafical`'s checker. It reads shapes only, and it treats edges of one style that leave or reach one point as a bundle or a fan-in.
+The geometry check reads the rendered SVG and does not use `grafical`'s checker. It reads shapes only, and it treats edges of one style that leave or reach one point as a bundle or a fan-in. A line meets a slanted or a round shape on its outline, and a text sits in a round shape by its box, since a text's box stands past its ink.
 
 Every headless run carries Claude Code's own system prompt, so each round starts with one empty run per model and reports results both as measured and minus that baseline. An empty run on Haiku with `--safe-mode` took 4,265 cache writes, 13,129 cache reads, $0.0010 and 2.1 s on 2026-10-11.
 

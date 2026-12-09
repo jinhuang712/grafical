@@ -93,10 +93,13 @@ function throughShape(a: Pt, b: Pt, s: Shape, port: number): boolean {
   return false;
 }
 
-/** Does the text box lie inside a shape, its outline if it has a slanted side? */
+/**
+ * Does the text box lie inside a shape, its outline if it has a slanted side? A text box stands taller and wider than
+ * its ink, so its corners pass a curve that holds the ink, and a round shape holds a text by its box.
+ */
 function textInShape(t: Box, s: Shape): boolean {
   const poly = s.poly;
-  if (poly === undefined) return inside(t, s, SLACK);
+  if (poly === undefined || s.round) return inside(t, s, SLACK);
   const corners = [
     { x: t.x, y: t.y },
     { x: t.x + t.w, y: t.y },

@@ -340,7 +340,7 @@ Once the work of [Drawing more](#drawing-more) is done, its code is made easy to
 
 a picture worth keeping from facts alone
 
-A diagram whose agent sets no look comes out worth keeping, and a node takes the shape its kind of diagram gives it by convention. The owner made this the most urgent work on 2026-11-12, after ranking two pictures in a tuned look above two in the default look. The look was settled in November and the new shapes are not designed yet.
+A diagram whose agent sets no look comes out worth keeping, and a node takes the shape its kind of diagram gives it by convention. The owner made this the most urgent work on 2026-11-12, after ranking two pictures in a tuned look above two in the default look. The look was settled in November, and the owner chose five new shapes on 2026-12-09.
 
 **The default look** 🟨
 

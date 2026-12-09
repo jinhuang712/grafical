@@ -11,6 +11,8 @@ export interface Shape extends Box {
   tag: string;
   /** The corners of a closed shape with a slanted side, such as a diamond: tests use the outline, not the box. */
   poly?: Pt[];
+  /** An ellipse or a circle, whose corners trace its curve. */
+  round?: true;
   /** A bar that lines may run across. */
   bar?: true;
 }
@@ -42,6 +44,7 @@ interface Outline {
   box: Box;
   points: Pt[];
   closed: boolean;
+  round?: true;
 }
 
 /** The font size of a text that names none, in pixels. */
@@ -140,14 +143,24 @@ function rectOutline(a: Record<string, string>): Outline {
   };
 }
 
-/** The outline of an ellipse or a circle, from its centre and radii. */
+/** How many corners an ellipse is read with: its curve lies under 0.2 px outside them up to 240 px across. */
+const ELLIPSE_CORNERS = 64;
+
+/** The outline of an ellipse or a circle, from its centre and radii: a line meets it on its curve, not on its box. */
 function ellipseOutline(a: Record<string, string>): Outline {
   const rx = num(a.rx ?? a.r);
   const ry = num(a.ry ?? a.r);
+  const cx = num(a.cx);
+  const cy = num(a.cy);
+  const points = Array.from({ length: ELLIPSE_CORNERS }, (_, k) => {
+    const turn = (2 * Math.PI * k) / ELLIPSE_CORNERS;
+    return { x: cx + rx * Math.cos(turn), y: cy + ry * Math.sin(turn) };
+  });
   return {
-    box: { x: num(a.cx) - rx, y: num(a.cy) - ry, w: 2 * rx, h: 2 * ry },
-    points: [],
+    box: { x: cx - rx, y: cy - ry, w: 2 * rx, h: 2 * ry },
+    points,
     closed: true,
+    round: true,
   };
 }
 
@@ -237,6 +250,7 @@ function shapeOf(tag: string, a: Record<string, string>, outline: Outline): Shap
   const shape: Shape = { ...outline.box, closed: true, outlined: isOutlined(a), tag };
   if (a.class === "bar") shape.bar = true;
   if (outline.points.length >= TRIANGLE && slanted(outline.points)) shape.poly = outline.points;
+  if (outline.round) shape.round = true;
   return shape;
 }
 

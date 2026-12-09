@@ -229,6 +229,14 @@ export function addNodeKinds(d: Diagram, r: () => number, m: Measurer): void {
       n.type = "decision";
     else if (x < 0.23) n.type = "initial";
     else if (x < 0.26) n.type = "final";
+    else if (x < 0.28) n.type = "io";
+    else if (x < 0.3) n.type = "document";
+    else if (x < 0.32) n.type = "preparation";
+    else if (
+      x < 0.34 &&
+      fits({ ...n, type: "event" }, n.size ?? "m", m, { left: markAt(d, n.id, "left") })
+    )
+      n.type = "event";
   }
 }
 
