@@ -1,160 +1,132 @@
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, readFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { classify, graficalStats } from "../../bench/grafical-calls.ts";
+import { callLog, prepareChainDir } from "../../bench/chain-dir.ts";
+import { classify, graficalStats, parseCalls, type ToolCall } from "../../bench/grafical-calls.ts";
 import { computeMetrics } from "../../bench/metrics.ts";
 import { PAGES } from "../../src/cli/help.ts";
-import { assistant, toolError, toolResult, toolUse } from "./transcript-events.ts";
+import { assistant, toolError, toolUse } from "./transcript-events.ts";
 
-describe("grafical calls: errors, defects, denials, successes", () => {
-  const call = (id: string, command: string) =>
-    assistant(`m-${id}`, { in: 1, cw: 1, cr: 1, out: 1 }, [toolUse(id, "Bash", { command })]);
-  const denied =
-    "Permission to use Bash has been denied because Claude Code is running in don't ask mode.";
+/** A command of grafical as the log holds it, its words split at each space. */
+const call = (line: string, said: string, code = 0): ToolCall => ({
+  words: line.split(" "),
+  code,
+  said,
+});
+const refused = (line: string, problem: string) =>
+  call(line, `REFUSED\n<problems>\n  ${problem}\n    detail: -\n</problems>\n`, 1);
+const written = (line: string) => call(line, "WRITTEN\n<changes>\n  MADE node=a\n</changes>\n");
 
-  const events = [
-    call("g", "grafical -f d.grafical check --help"), // a success, but not an edit
-    toolResult("g", PAGES.check?.after ?? ""), // it quotes the failure lines, with placeholders
-    call("1", "grafical -f d.grafical node --set a --layer nope --label A --json"),
-    toolError("1", '{"outcome":"REFUSED","problems":[{"kind":"ERROR","code":"unknown-layer"}]}'),
-    call("2", "grafical -f d.grafical node --set a --layer top --label A --json"), // retry, ok
-    toolResult(
-      "2",
-      '{"outcome":"WRITTEN","changes":[{"action":"MADE","sort":"node","id":"a"}],"warnings":{"new":0,"cleared":[],"total":0}}',
-    ),
-    call("3", "grafical -f d.grafical node --set b --layer top --label B"), // a defect, as plain text
-    toolError("3", "Exit code 1\nREFUSED\n<problems>\n  DEFECT overflow\n    detail:"),
-    call("4", 'grafical -f d.grafical node --set b --layer top --label B; echo "exit $?"'), // the harness said no
-    toolError("4", denied),
-    call("5", "grafical -f d.grafical node --set b --layer top --label B --size s"), // retry, ok
-    toolResult("5", "WRITTEN\n<changes>\n  MADE node=b\n</changes>"),
-    call(
-      "6",
-      "grafical -f d.grafical edge --set a-b --from a --to b && grafical -f d.grafical render",
-    ), // one call, two commands
-    toolResult("6", "WRITTEN\n<changes>\n  MADE edge=a-b\n</changes>"),
-    call("7", "grafical -f d.grafical node --set c --layer top"), // an operation error, as plain text
-    toolError("7", "Exit code 1\nREFUSED\n<problems>\n  ERROR missing-field\n    detail:"),
-    call("8", "ls"), // not grafical
-    toolResult("8", "d.grafical"),
+describe("the commands of a step", () => {
+  const calls = [
+    call("-f d.grafical check --help", PAGES.check?.after ?? ""), // a success, but not an edit
+    refused("-f d.grafical node --set a --layer nope", "ERROR unknown-layer"),
+    written("-f d.grafical node --set a --layer top"), // retry, ok
+    refused("-f d.grafical node --set b --layer top", "DEFECT overflow"),
+    call("-f d.grafical show", "OK\n<diagram>\n</diagram>\n"), // a read retries nothing
+    written("-f d.grafical node --set b --size s"), // retry, ok
+    refused("-f d.grafical node --set c", "ERROR missing-field"),
   ];
 
-  it("counts per call, in four separate groups", () => {
-    const s = graficalStats(events);
-    expect(s).toMatchObject({
-      calls: 8, // the chained call is one call
+  it("counts each command by how it ended", () => {
+    expect(graficalStats(calls, [])).toMatchObject({
+      calls: 7,
       successes: 4,
-      editSuccesses: 3,
+      editSuccesses: 2,
       opErrors: 2,
       defects: 1,
-      permissionDenials: 1,
+      permissionDenials: 0,
+      rejectedShare: 3 / 7,
     });
-    expect(s.successes + s.opErrors + s.defects + s.permissionDenials).toBe(s.calls);
+  });
+
+  it("counts a retry when an edit succeeds right after a failed one on the same diagram", () => {
+    expect(graficalStats(calls, [])).toMatchObject({ retries: 2, recovered: 2 });
+    const apart = [
+      refused("-f a.grafical node --set x", "ERROR unknown-layer"),
+      written("-f b.grafical node --set x"),
+    ];
+    expect(graficalStats(apart, []).retries).toBe(0);
   });
 
   it("counts what the agent read before its first write", () => {
     const read = [
-      call("a", "grafical --help"),
-      toolResult("a", "Usage: grafical [options] [command]"),
-      call("b", 'grafical "node set" --help'),
-      toolError("b", "REFUSED\n<problems>\n  ERROR unknown-command\n"),
-      call("c", "grafical node --set --help && grafical edge --set --help | head -20"),
-      toolResult("c", "Usage: grafical -f <file> node --set"),
-      call("d", "grafical guide flowchart; grafical -f d.grafical show"),
-      toolResult("d", "OK\n<diagram>"),
-      call("e", "grafical -f d.grafical nodee --set a"),
-      toolError("e", "REFUSED\n<problems>\n  ERROR unknown-command\n"),
-      call("f", "grafical -f d.grafical layer --set top --try"),
-      toolResult("f", "TRIED\n<changes>\n  MADE layer=top\n</changes>"),
-      call("f2", "grafical -f d.grafical diagram --set --title T"),
-      toolResult("f2", "WRITTEN\n<changes>\n  MADE diagram\n</changes>"),
-      call("g", "grafical node --help"),
-      toolResult("g", "Usage: grafical -f <file> node"),
-      call("h", "grafical guide composition"),
-      toolResult("h", "Composition"),
+      call("--help", "Usage: grafical"),
+      refused("nodee --help", "ERROR unknown-command"),
+      call("node --set --help", "Usage: grafical -f <file> node --set"),
+      call("guide flowchart", "Flowchart"),
+      call("-f d.grafical show", "OK"),
+      refused("-f d.grafical nodee --set a", "ERROR unknown-command"),
+      call("-f d.grafical layer --set top --try", "TRIED"),
+      written("-f d.grafical diagram --set --title T"),
+      call("node --help", "Usage: grafical -f <file> node"),
     ];
-    expect(graficalStats(read).beforeWrite).toEqual({ help: 4, guides: 1, unknownCommands: 2 });
+    const before = { help: 3, guides: 1, unknownCommands: 2 };
+    expect(graficalStats(read, []).beforeWrite).toEqual(before);
   });
 
   it("counts a refused write as the first write", () => {
     const read = [
-      call("a", "grafical -f d.grafical node --set a --layer nope --label A"),
-      toolError("a", "REFUSED\n<problems>\n  ERROR unknown-layer\n"),
-      call("b", "grafical node --set --help"),
-      toolResult("b", "Usage: grafical -f <file> node --set"),
+      refused("-f d.grafical node --set a", "ERROR unknown-layer"),
+      call("node --set --help", "Usage: grafical -f <file> node --set"),
     ];
-    expect(graficalStats(read).beforeWrite).toEqual({ help: 0, guides: 0, unknownCommands: 0 });
+    const before = { help: 0, guides: 0, unknownCommands: 0 };
+    expect(graficalStats(read, []).beforeWrite).toEqual(before);
   });
 
-  it("leaves denials out of the share grafical itself rejected", () => {
-    expect(graficalStats(events).rejectedShare).toBe(3 / 7);
-  });
-
-  it("counts a retry when an edit succeeds right after a failure on the same diagram", () => {
-    const s = graficalStats(events);
-    expect(s.retries).toBe(2); // calls 2 (after an error) and 5 (after a denial)
-    expect(s.recovered).toBe(3); // calls 1, 3 and 4 were followed by a success; call 7 was not
-  });
-
-  it("keeps different diagrams apart", () => {
-    const other = [
-      call("a", "grafical -f a.grafical node --set x --layer l --label X"),
-      toolError("a", "Exit code 1\nREFUSED\n<problems>\n  ERROR unknown-layer"),
-      call("b", "grafical -f b.grafical node --set x --layer l --label X"),
-      toolResult("b", "WRITTEN\n<changes>\n  MADE node=x\n</changes>"),
+  it("counts the Bash calls that Claude Code refused, which reach no log", () => {
+    const events = [
+      assistant("m", { in: 1, cw: 1, cr: 1, out: 1 }, [
+        toolUse("1", "Bash", { command: "grafical --help" }),
+      ]),
+      toolError("1", "Permission to use Bash has been denied."),
     ];
-    expect(graficalStats(other).retries).toBe(0);
-  });
-
-  it("classifies a result", () => {
-    expect(classify({ text: denied, isError: true })).toBe("denied");
-    expect(classify({ text: '{"outcome":"WRITTEN"}', isError: false })).toBe("success");
-    expect(classify({ text: '{"outcome":"UNCHANGED"}', isError: false })).toBe("success");
-    expect(
-      classify({ text: "WRITTEN\n<changes>\n  MADE node=a\n</changes>", isError: false }),
-    ).toBe("success");
-    expect(classify({ text: "UNCHANGED", isError: false })).toBe("success");
-    // The blocks (DECISIONS.md, "An answer says what happened, and a write reports only what it changed").
-    expect(
-      classify({ text: "Exit code 1\nREFUSED\n<problems>\n  ERROR unknown-node\n", isError: true }),
-    ).toBe("opError");
-    expect(
-      classify({ text: "Exit code 1\nREFUSED\n<problems>\n  DEFECT overflow\n", isError: true }),
-    ).toBe("defect");
-    expect(
-      classify({
-        text: "WRITTEN\n<problems>\n  WARNING bent-edge\n    next: node --move\n</problems>",
-        isError: false,
-      }),
-    ).toBe("success");
-    expect(
-      classify({
-        text: '{"outcome":"REFUSED","problems":[{"kind":"ERROR","code":"unknown-node"}]}',
-        isError: true,
-      }),
-    ).toBe("opError");
-    expect(
-      classify({
-        text: '{"outcome":"REFUSED","problems":[{"kind":"DEFECT","code":"overflow"}]}',
-        isError: true,
-      }),
-    ).toBe("defect");
-    expect(
-      classify({
-        text: '{"outcome":"WRITTEN","problems":[{"kind":"WARNING","code":"bent-edge"}]}',
-        isError: false,
-      }),
-    ).toBe("success");
-    // The help quotes the blocks with placeholders: they are not refusals.
-    expect(
-      classify({
-        text: "ERROR|DEFECT|WARNING <code>\nERROR: nothing could be applied",
-        isError: false,
-      }),
-    ).toBe("success");
-    expect(classify({ text: "boom", isError: true })).toBe("opError");
+    expect(graficalStats([], events).permissionDenials).toBe(1);
   });
 
   it("is null for the raw arm and set for the grafical arm", () => {
-    expect(computeMetrics(events, { arm: "raw", kind: "draft" }).grafical).toBeNull();
-    expect(computeMetrics(events, { arm: "grafical", kind: "draft" }).grafical?.calls).toBe(8);
+    expect(computeMetrics([], { arm: "raw", kind: "draft" }).grafical).toBeNull();
+    expect(computeMetrics([], { arm: "grafical", kind: "draft", calls }).grafical?.calls).toBe(7);
+  });
+});
+
+describe("how a command ended", () => {
+  it.each([
+    ["success", '{"outcome":"WRITTEN","problems":[{"kind":"WARNING","code":"bent-edge"}]}', 0],
+    ["success", "WRITTEN\n<problems>\n  WARNING bent-edge\n</problems>", 0],
+    ["success", "UNCHANGED", 0],
+    ["success", "OK\n<counts>", 1], // cut off by `| head`
+    ["opError", '{"outcome":"REFUSED","problems":[{"kind":"ERROR","code":"unknown-node"}]}', 1],
+    ["opError", "REFUSED\n<problems>\n  ERROR unknown-node\n", 1],
+    ["defect", '{"outcome":"REFUSED","problems":[{"kind":"DEFECT","code":"overflow"}]}', 1],
+    ["defect", "REFUSED\n<problems>\n  DEFECT overflow\n", 1],
+    ["opError", "", 1],
+  ])("%s: %s", (outcome, said, code) => {
+    expect(classify({ said, code })).toBe(outcome);
+  });
+});
+
+describe("the tool of a chain", () => {
+  it("answers as grafical does and logs every command, however the agent calls it", () => {
+    const dir = join(mkdtempSync(join(tmpdir(), "bench-")), "chain");
+    prepareChainDir(dir, "grafical");
+    const script = [
+      'G() { ./bin/grafical -f d.grafical "$@"; }',
+      'G diagram --set --title "Two words" >/dev/null',
+      "G node --set a >/dev/null 2>&1",
+      "G layer --set top && ./bin/grafical --help | head -1",
+    ].join("\n");
+    const shell = spawnSync("sh", ["-c", script], { cwd: dir, encoding: "utf8" });
+    expect(shell.stdout).toContain("WRITTEN\n<changes>\n  MADE layer=top\n");
+    const calls = parseCalls(readFileSync(callLog(dir), "utf8"));
+    expect(calls.map((c) => [c.words.slice(0, 3).join(" "), classify(c)])).toEqual([
+      ["-f d.grafical diagram", "success"],
+      ["-f d.grafical node", "opError"],
+      ["-f d.grafical layer", "success"],
+      ["--help", "success"],
+    ]);
+    expect(calls[0]?.words).toContain("Two words");
   });
 });

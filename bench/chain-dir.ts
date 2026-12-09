@@ -8,6 +8,9 @@ import { type Arm, MMDC_HOME, REPO, type Task } from "./arms.ts";
 /** The permission bits of a wrapper script: the owner may run and write it, others may run it. */
 const EXECUTABLE = 0o755;
 
+/** Where a chain's tool logs each command of the step that runs: among the steps, which hold the transcripts too. */
+export const callLog = (dir: string): string => join(dir, "steps", "calls.jsonl");
+
 /** Whether the grafical arm's tool prints its hint lines (DECISIONS.md, "Records over prose"). */
 export type Hints = "shown" | "hidden";
 
@@ -26,16 +29,18 @@ function copyBrief(dir: string, task: Task | undefined): void {
   copyFileSync(brief, join(dir, "brief.md"));
 }
 
-/** The grafical arm's tool: the command line of the repository, with or without its hint lines. */
+/** The grafical arm's tool: the command line of the repository with a log, with or without its hint lines. */
 function graficalWrapper(dir: string, hints: Hints): void {
+  const tool = `node "${REPO}/bench/tool.ts" "${callLog(dir)}" "$@"`;
+  mkdirSync(join(dir, "steps"), { recursive: true });
   if (hints === "shown") {
-    wrapper(dir, "grafical", `exec node "${REPO}/src/cli/main.ts" "$@"`);
+    wrapper(dir, "grafical", `exec ${tool}`);
     return;
   }
   wrapper(
     dir,
     "grafical",
-    `out=$(node "${REPO}/src/cli/main.ts" "$@"); code=$?\n[ -n "$out" ] && printf '%s\\n' "$out" | grep -v '^hint: '\nexit $code`,
+    `out=$(${tool}); code=$?\n[ -n "$out" ] && printf '%s\\n' "$out" | grep -v '^hint: '\nexit $code`,
   );
 }
 

@@ -16,11 +16,12 @@ import {
   mkdirSync,
   readdirSync,
   readFileSync,
+  renameSync,
   writeFileSync,
 } from "node:fs";
 import { join } from "node:path";
 import { ALLOWED_TOOLS, type Arm, chainName, REPO, RUNS, SOURCE_FILE, type Task } from "./arms.ts";
-import { chainEnv, prepareChainDir } from "./chain-dir.ts";
+import { callLog, chainEnv, prepareChainDir } from "./chain-dir.ts";
 import {
   type Change,
   chainSteps,
@@ -29,6 +30,7 @@ import {
   reflectPrompt,
   type StepSpec,
 } from "./chain-script.ts";
+import { parseCalls, type ToolCall } from "./grafical-calls.ts";
 import { computeMetrics, type Metrics, stepTotal } from "./metrics.ts";
 import { parseTranscript } from "./transcript.ts";
 
@@ -103,7 +105,9 @@ interface DefectCheck {
 /** Runs the check on the step's diagram. null counts, and the reason, when it cannot. */
 function checkAll(dir: string, file: string): DefectCheck {
   if (!existsSync(join(dir, file))) return { split: null, note: `no ${file}` };
-  const res = spawnSync(join(dir, "bin", "grafical"), ["-f", file, "check", "--all", "--json"], {
+  // The command line itself, since the chain's tool would log the check as a command of the agent.
+  const args = [join(REPO, "src", "cli", "main.ts"), "-f", file, "check", "--all", "--json"];
+  const res = spawnSync("node", args, {
     cwd: dir,
     encoding: "utf8",
     timeout: CHECK_TIMEOUT_MS,
@@ -224,6 +228,15 @@ function callStep(o: StepOptions, stepDir: string): string {
   return writeCallOutput(stepDir, runClaude(o.dir, args, env));
 }
 
+/** Keeps the log of the step's commands in the step's directory, and gives the commands: none when none ran. */
+function keepCalls(dir: string, stepDir: string): ToolCall[] {
+  const log = callLog(dir);
+  if (!existsSync(log)) return [];
+  const kept = join(stepDir, "calls.jsonl");
+  renameSync(log, kept);
+  return parseCalls(readFileSync(kept, "utf8"));
+}
+
 /** The record of a finished step: its metrics, what became of the picture and the source file, and its defects. */
 function stepRecord(
   o: StepOptions,
@@ -267,6 +280,7 @@ export function runStep(o: StepOptions): StepRecord {
   const metrics = computeMetrics(events, {
     arm: o.arm === "baseline" ? "raw" : o.arm,
     kind: o.spec.kind,
+    calls: keepCalls(o.dir, stepDir),
     ...(o.previous ? { previous: o.previous } : {}),
   });
   const record = stepRecord(o, metrics, watched, hashes);

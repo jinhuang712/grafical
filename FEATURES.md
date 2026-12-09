@@ -2727,6 +2727,7 @@ The agent's view of a diagram, in place of reading the file.
 - The warnings and defects that name it.
 - Today a style cannot be shown, and `show warm` is refused as `unknown-command`.
   - So is the ID of a label, a mark or a note, such as `show api-db-label`, though `show api-db` names it.
+  - So is the ID of an object that was removed, as an agent met in round p2a when it looked whether a node was gone.
 - How the answer reads is not designed yet.
 
 **Stories:**

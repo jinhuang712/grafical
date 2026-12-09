@@ -46,7 +46,7 @@ The change script is `bench/changes/catalog-sync.yaml`, 8 requests sent one afte
 <a id="spec-benchmark-what-each-step-records"></a>
 ## What each step records
 
-Each step records the metrics below, the transcript, the final diagram file and picture, and their hashes. It also records whether a new picture exists, whether a change step changed the diagram file at all, and the engine-owned defects that `grafical check --all` finds. One measured step answered a move request with a single `show` call and still reported success, which is why a change to the file is recorded. Raw runs go to `bench/runs/`, which is not tracked. Each result records the Claude Code version, the model IDs and `grafical`'s commit, and summary tables are committed under `bench/results/`.
+Each step records the metrics below, the transcript, the final diagram file and picture, and their hashes. It also records whether a new picture exists, whether a change step changed the diagram file at all, and the engine-owned defects that `grafical check --all` finds. One measured step answered a move request with a single `show` call and still reported success, which is why a change to the file is recorded. The chain's `grafical` command is `bench/tool.ts`, which runs the command line and logs the words, the exit code and the answer of each command to the step's `calls.jsonl`. The transcript cannot give these counts: in the first chain of round p2a the agent called `grafical` through a shell function and sent answers to `/dev/null`, so a count from the transcript found `grafical` in 1 of its 23 Bash calls, which ran 108 commands. Raw runs go to `bench/runs/`, which is not tracked. Each result records the Claude Code version, the model IDs and `grafical`'s commit, and summary tables are committed under `bench/results/`.
 
 | Metric | What it counts | Source |
 |---|---|---|
@@ -57,11 +57,11 @@ Each step records the metrics below, the transcript, the final diagram file and 
 | Cache reads | input served from the cache | `cache_read_input_tokens` |
 | Cache hit rate | cache reads ÷ all input | the fields above, per turn |
 | Image reads | times the agent opens a picture | the transcript |
-| Read before a write | `--help` commands · `grafical guide` commands · calls refused as `unknown-command`, up to the first command that tries to change a file | the transcript |
+| Read before a write | `--help` commands · `grafical guide` commands · commands refused as `unknown-command`, up to the first command that tries to change a file | the log of commands |
 | Regenerations | changes answered by redrawing everything | the transcript · the operation log |
 | Unnamed fact changes | facts changed that no operation named | `grafical diff` |
-| Operation errors | refused ÷ all operations · retries | `grafical`'s JSON output |
-| Command use | calls by command and flag · refused calls · pairs of commands in a row · commands and flags never called | the transcript |
+| Operation errors | refused commands ÷ all commands · retries | the log of commands |
+| Command use | calls by command and flag · refused calls · pairs of commands in a row · commands and flags never called | the log of commands |
 | Mechanical defects | overflow · overlap · edges through nodes · label collisions · shared runs | `pnpm bench geometry` |
 
 Command use is not built: no part of the harness counts it yet.

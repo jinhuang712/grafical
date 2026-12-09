@@ -74,7 +74,7 @@ describe("arms and prompts", () => {
     prepareChainDir(g, "grafical");
     expect(existsSync(join(g, "brief.md"))).toBe(true);
     const wrapper = join(g, "bin", "grafical");
-    expect(readFileSync(wrapper, "utf8")).toContain(`${REPO}/src/cli/main.ts`);
+    expect(readFileSync(wrapper, "utf8")).toContain(`${REPO}/bench/tool.ts`);
     expect(statSync(wrapper).mode & 0o111).not.toBe(0);
     const r = join(root, "r");
     prepareChainDir(r, "raw");

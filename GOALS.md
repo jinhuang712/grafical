@@ -910,7 +910,7 @@ Which commands and flags agents call most, which pairs of commands they run one 
 - [7.1 Help](FEATURES.md#help-feature)
 - [13 One shortest way for each situation](DESIGNS.md#one-shortest-way-for-each-design)
 
-**How:** the transcripts of a round, where every `grafical` call counts, also those chained in one Bash command.
+**How:** the logs of a round, where every `grafical` command counts, also those chained in one Bash command.
 
 **Formula:**
 

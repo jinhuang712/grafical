@@ -1,7 +1,7 @@
 // Turns a headless `stream-json` transcript (bench/transcript.ts) into the metrics of
 // specs/benchmark.md.
 
-import { type GraficalStats, graficalStats } from "./grafical-calls.ts";
+import { type GraficalStats, graficalStats, type ToolCall } from "./grafical-calls.ts";
 import { offToolCount } from "./off-tool.ts";
 import { ratio } from "./ratio.ts";
 import {
@@ -212,6 +212,8 @@ export function computeMetrics(
   o: {
     arm: DrawingArm;
     kind: StepKind;
+    /** The step's commands of grafical, from the chain's log. Omit for an arm with none. */
+    calls?: ToolCall[];
     /** The session's running totals after the previous step. Omit for a first step. */
     previous?: { costUsd: number; apiSeconds: number };
   },
@@ -231,7 +233,7 @@ export function computeMetrics(
     tokens: tokensOf(turns, result),
     perTurn: turns,
     imageReads: imageReadCount(uses),
-    grafical: o.arm === "grafical" ? graficalStats(events) : null,
+    grafical: o.arm === "grafical" ? graficalStats(o.calls ?? [], events) : null,
     offTool: offToolOf(events, o.arm),
     regenerations: regenerations(events, o.arm, o.kind),
   };
