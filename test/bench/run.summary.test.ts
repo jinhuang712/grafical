@@ -1,6 +1,7 @@
 // The defect split of a check, the summary tables and a report run.
 
 import { describe, expect, it } from "vitest";
+import { parseCheckAll } from "../../bench/defect-check.ts";
 import {
   formatReport,
   formatReportPlan,
@@ -8,7 +9,7 @@ import {
   reportRound,
   reportTask,
 } from "../../bench/report.ts";
-import { parseCheckAll, type StepRecord } from "../../bench/run.ts";
+import type { StepRecord } from "../../bench/run.ts";
 import {
   buildChainTable,
   buildNetTable,
