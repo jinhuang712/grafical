@@ -1,8 +1,9 @@
 // A text among the other things of the picture: nodes, cards and badges, groups, other operations and stylesheets.
 
 import { beforeAll, describe, expect, it } from "vitest";
-import { drawing, drawingText, warningsOf } from "../../src/check/drawing.ts";
+import { drawing, drawingText } from "../../src/check/drawing.ts";
 import { check } from "../../src/check/index.ts";
+import { warningsOf } from "../../src/check/warnings.ts";
 import type { Rect } from "../../src/core/geometry.ts";
 import { layout, layoutFramed } from "../../src/layout/index.ts";
 import type { Scene } from "../../src/layout/scene/scene.ts";

@@ -2,8 +2,9 @@
 // as it counts a crossing, and warns of it.
 
 import { describe, expect, it } from "vitest";
-import { drawing, warningsOf } from "../../src/check/drawing.ts";
+import { drawing } from "../../src/check/drawing.ts";
 import { check } from "../../src/check/index.ts";
+import { warningsOf } from "../../src/check/warnings.ts";
 import { arrangementCost, asideNodes, layout } from "../../src/layout/index.ts";
 import type { Diagram, DiagramNode, Layer } from "../../src/objects/index.ts";
 import { orderNodes, putNode } from "../../src/objects/places.ts";

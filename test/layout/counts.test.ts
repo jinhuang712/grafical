@@ -9,8 +9,9 @@
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { drawing, warningsOf } from "../../src/check/drawing.ts";
+import { drawing } from "../../src/check/drawing.ts";
 import { check } from "../../src/check/index.ts";
+import { warningsOf } from "../../src/check/warnings.ts";
 import { record } from "../../src/core/records.ts";
 import { layout } from "../../src/layout/index.ts";
 import { diskAt } from "../../src/pipeline/disk.ts";

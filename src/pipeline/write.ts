@@ -2,8 +2,9 @@
 // changed"): what src/pipeline/pipeline.ts planned is written, or only measured with --try, and handed back as plain
 // data for the command line to answer with.
 
-import { delta, drawing, warningsOf } from "../check/drawing.ts";
+import { delta, drawing } from "../check/drawing.ts";
 import type { Counts } from "../check/drawn.ts";
+import { warningsOf } from "../check/warnings.ts";
 import type { Warning } from "../core/errors.ts";
 import { layout } from "../layout/index.ts";
 import type { Diagram } from "../objects/diagram.ts";

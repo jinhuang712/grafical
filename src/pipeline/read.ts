@@ -1,8 +1,9 @@
 // The commands that only read, carried to their end (CLI.md, show, check, render and view): a diagram that loaded is
 // laid out once and checked here, and handed back as plain data for the command line to answer with.
 
-import { drawing, warningsOf } from "../check/drawing.ts";
+import { drawing } from "../check/drawing.ts";
 import type { Counts, Drawing } from "../check/drawn.ts";
+import { warningsOf } from "../check/warnings.ts";
 import { layout, layoutLanded } from "../layout/index.ts";
 import type { Scene } from "../layout/scene/scene.ts";
 import type { Diagram } from "../objects/diagram.ts";

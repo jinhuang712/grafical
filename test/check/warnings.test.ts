@@ -4,7 +4,8 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { drawing, warningsOf } from "../../src/check/drawing.ts";
+import { drawing } from "../../src/check/drawing.ts";
+import { warningsOf } from "../../src/check/warnings.ts";
 import { WARNING_CODES, type Warning, type WarningCode } from "../../src/core/errors.ts";
 import { layout } from "../../src/layout/index.ts";
 import type { Diagram } from "../../src/objects/index.ts";
