@@ -7,7 +7,7 @@ The reader of `grafical`'s answers is an agent, and often a script around it. So
 <a id="spec-answers-what-it-prints"></a>
 ## What it prints
 
-Every command builds its answer from the same parts in one order: the outcome keyword, the objects a write made, changed or removed, the warnings it brought and cleared, the records the command adds, and a block per problem. The answer is built in `src/cli/answer.ts`, and `--json` is drawn from the same answer. The descriptions live in one table in `src/cli/problems.ts`, and a test holds each code to one sentence of at most 140 characters. A code that is both an error and a defect has one sentence. A code with several cases has a list of commands for each, such as `label-blocked` for an edge or a wall or a note, and a test holds every name to a real command.
+Every command builds its answer from the same parts in one order: the outcome keyword, the objects a write made, changed or removed, the warnings it brought and cleared, the records the command adds, and a block per problem. The answer is built in `src/cli/answer.ts`, and `--json` is drawn from the same answer. The descriptions live in one table in `src/cli/codes.ts`, and a test holds each code to one sentence of at most 140 characters. A code that is both an error and a defect has one sentence. A code with several cases has a list of commands for each, such as `label-blocked` for an edge or a wall or a note, and a test holds every name to a real command.
 
 No block writes the change for the agent: there is no fix, and `next` names commands without ids or values. The detail carries what the agent needs to find the change itself, such as the first and last layers a group's frame covers.
 

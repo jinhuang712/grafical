@@ -1497,7 +1497,7 @@ link: relates types-and-shapes
       - The SVG of the 20 fixtures under the four stylesheets and of 200 fuzz seeds kept its bytes, and `pnpm bench routes` found 0 cases better and 0 worse.
     - Still read apart: a type's look in `typeLook` of `src/theme/look.ts`, since it ranks below `like` and the styles.
     - A cylinder, a dot and a ring draw no dash, so a dash on a type of one of those shapes draws nothing and is not refused.
-  - The help and the guides of the command line list the types by hand, and three lists in `src/objects/issues.ts` name the built-in types for the words agents guess.
+  - The help and the guides of the command line list the types by hand, and three lists in `src/objects/guesses.ts` name the built-in types for the words agents guess.
   - The refusal `both-on-link` keeps its name and its sentence about a link, while it holds for any type with no arrowhead.
 - **Found**: a survey of the code, 2026-11-20
 - **Left over**: [[clean-up-after-a-good-picture-with]] holds it.
@@ -4099,13 +4099,15 @@ link: relates show
   - Both counts stand at zero on 2026-12-09: `broom diagnose` finds 0 smells, and `test/code/alarms.txt` is empty.
   - The owner's word on 2026-12-09: one bar, the stricter value of each limit, as decision [[one-bar-for-the-code]] records.
     - Done on 2026-12-09: CONTRIBUTING holds the one bar, `.broom.json` gives `broom` its numbers, and the alarm test asserts that none stands.
-    - The 20 files of `src/` over 300 lines and 2 of `bench/` are split next.
+    - Done on 2026-12-09: the 20 files of `src/` over 300 lines and 2 of `bench/` are split by what they hold, in 22 commits that only move code.
+      - `pnpm lint` finds 0 warnings where it found 20, and `broom diagnose` 0 smells.
+      - `pnpm bench diff 07910c76 --seeds 200` changed 0 of 20 fixtures and 0 of 200 seeds, and `pnpm fuzz` passes 9 sweeps of 9.
 - **Created**: 2026-11-19
 - **Found**: the owner's call to clear every smell, 2026-11-19.
 
 **What the shapes left**
 
-- The help and the guides list the types by hand, and three lists in `src/objects/issues.ts` name the built-in types for the words agents guess.
+- The help and the guides list the types by hand, and three lists in `src/objects/guesses.ts` name the built-in types for the words agents guess.
   - Done in part on 2026-12-09: the test of the help checks every type of node, edge and group, as a test already checked that the guides name only types that exist.
   - The guesses stay unchecked, and where the words about each type live goes to the talk on the words of [[commands-an-agent-learns-from]].
 - A cylinder, a dot and a ring draw no dash, so a dash on a type of one of those shapes draws nothing and is not refused.
@@ -5803,7 +5805,7 @@ rank: l
   - It asserts that `next` names only commands that exist in the help's order.
   - CI runs 12 seeds.
   - Run more with `REFUSAL_SEEDS=150 pnpm exec vitest run test/check/refusals.sweep.test.ts`.
-- A new refusal code needs its sentence in `src/cli/codes.ts` and its commands in `src/cli/problems.ts`.
+- A new refusal code needs its sentence in `src/cli/codes.ts` and its commands in `src/cli/next.ts`.
   - `test/cli/problems.test.ts` holds that list.
 - The layers of `src` are held by `test/code/layers.test.ts`, as DECISIONS.md, "The parts of src are layers, and a part reads only the parts under it" says.
   - An import against the order is a record in `test/code/layers.txt`, and the list may only shrink.
@@ -14748,7 +14750,7 @@ parent: spec-answers
 rank: i
 
 ---
-Every command builds its answer from the same parts in one order: the outcome keyword, the objects a write made, changed or removed, the warnings it brought and cleared, the records the command adds, and a block per problem. The answer is built in `src/cli/answer.ts`, and `--json` is drawn from the same answer. The descriptions live in one table in `src/cli/problems.ts`, and a test holds each code to one sentence of at most 140 characters. A code that is both an error and a defect has one sentence. A code with several cases has a list of commands for each, such as `label-blocked` for an edge or a wall or a note, and a test holds every name to a real command.
+Every command builds its answer from the same parts in one order: the outcome keyword, the objects a write made, changed or removed, the warnings it brought and cleared, the records the command adds, and a block per problem. The answer is built in `src/cli/answer.ts`, and `--json` is drawn from the same answer. The descriptions live in one table in `src/cli/codes.ts`, and a test holds each code to one sentence of at most 140 characters. A code that is both an error and a defect has one sentence. A code with several cases has a list of commands for each, such as `label-blocked` for an edge or a wall or a note, and a test holds every name to a real command.
 
 No block writes the change for the agent: there is no fix, and `next` names commands without ids or values. The detail carries what the agent needs to find the change itself, such as the first and last layers a group's frame covers.
 

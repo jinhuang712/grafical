@@ -200,7 +200,7 @@ Source, documents, fixtures and the records that tests compare against are track
   - It asserts that `next` names only commands that exist in the help's order.
   - CI runs 12 seeds.
   - Run more with `REFUSAL_SEEDS=150 pnpm exec vitest run test/check/refusals.sweep.test.ts`.
-- A new refusal code needs its sentence in `src/cli/codes.ts` and its commands in `src/cli/problems.ts`.
+- A new refusal code needs its sentence in `src/cli/codes.ts` and its commands in `src/cli/next.ts`.
   - `test/cli/problems.test.ts` holds that list.
 - The layers of `src` are held by `test/code/layers.test.ts`, as DECISIONS.md, "The parts of src are layers, and a part reads only the parts under it" says.
   - An import against the order is a record in `test/code/layers.txt`, and the list may only shrink.

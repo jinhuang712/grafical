@@ -411,7 +411,7 @@ Issues
       - The SVG of the 20 fixtures under the four stylesheets and of 200 fuzz seeds kept its bytes, and `pnpm bench routes` found 0 cases better and 0 worse.
     - Still read apart: a type's look in `typeLook` of `src/theme/look.ts`, since it ranks below `like` and the styles.
     - A cylinder, a dot and a ring draw no dash, so a dash on a type of one of those shapes draws nothing and is not refused.
-  - The help and the guides of the command line list the types by hand, and three lists in `src/objects/issues.ts` name the built-in types for the words agents guess.
+  - The help and the guides of the command line list the types by hand, and three lists in `src/objects/guesses.ts` name the built-in types for the words agents guess.
   - The refusal `both-on-link` keeps its name and its sentence about a link, while it holds for any type with no arrowhead.
 - **Found**: a survey of the code, 2026-11-20
 - **Left over**: Clean up after A good picture with nothing tuned (`clean-up-after-a-good-picture-with`) holds it.
