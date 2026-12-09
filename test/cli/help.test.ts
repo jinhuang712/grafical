@@ -11,7 +11,7 @@ import { DEFECT_CODES, ERROR_CODES, WARNING_CODES } from "../../src/core/errors.
 import { writeDiagram } from "../../src/objects/io.ts";
 import { OP_KEYS } from "../../src/objects/issues.ts";
 import { OP_NAMES } from "../../src/operations/ops.ts";
-import { edgeTypes, nodeTypes } from "../../src/theme/paint.ts";
+import { edgeTypes, nodeTypes, typeKinds } from "../../src/theme/paint.ts";
 import { PAINT } from "../../src/theme/themes.ts";
 import { edgeLooks } from "../fixtures/diagrams.ts";
 import { commandTree } from "./commands.ts";
@@ -131,11 +131,11 @@ describe('help pages (DECISIONS.md, "Help for the tool, guides for best practice
       expect(output, code).toMatch(new RegExp(`^ {4}${code} `, "m"));
   });
 
-  it("lists every kind of node and edge", async () => {
-    const nodes = (await run("node", "set", "--help")).out;
-    for (const k of nodeTypes(PAINT)) expect(nodes).toMatch(new RegExp(`^ {2}${k} `, "m"));
-    const edges = (await run("edge", "set", "--help")).out;
-    for (const k of edgeTypes(PAINT)) expect(edges).toMatch(new RegExp(`^ {2}${k} `, "m"));
+  it("lists every type of node, edge and group", async () => {
+    for (const [sort, kinds] of Object.entries(typeKinds(PAINT))) {
+      const page = (await run(sort, "set", "--help")).out;
+      for (const k of kinds) expect(page, `${sort} ${k}`).toMatch(new RegExp(`^ {2}${k} `, "m"));
+    }
   });
 
   it("guides stand apart: the entry page names them once, and no page says to read one first", async () => {

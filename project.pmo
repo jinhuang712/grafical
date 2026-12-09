@@ -4045,6 +4045,7 @@ link: relates show
 
 - **Description**: The clean-up of [[every-smell-broom-finds-is-cleared-issue]] landed on 2026-11-20, and five points of it need the owner's word.
   - Whether `CODES` in `src/cli/codes.ts` goes, since only a test uses it and the test can read the codes of `DESCRIPTIONS`.
+    - Done on 2026-12-09: `CODES` is gone, since the type of `DESCRIPTIONS` already holds every code.
   - What the reason is of each number the clean-up named and could not explain, since CONTRIBUTING asks that a named number says why it has its value.
     - `src/layout/labels/`: `INTO_RADII` · `PAIR_RADII` · `NUMBER_OFF_NEAR` · `NUMBER_OFF_FAR` · `NUMBER_NEAR_END` · `NUMBER_FAR_END` · `NUMBER_CLEAR`.
     - `src/layout/stages/`: `ON_LINE_ROOM` · `RUN_TOUCH` · `BAR_PASSES` · `ROUTE_REACH`.
@@ -4066,12 +4067,15 @@ link: relates show
   - On 2026-11-19 the owner asked that every smell `broom` finds be cleared, as decision [[every-smell-broom-finds-is-cleared]] records, and `broom`'s limits are stricter: a function over 50 lines or a complexity over 10 is a smell.
   - `broom` checks every commit made in Claude Code and, through the private pre-commit hook, every commit on the owner's machine, but a contributor without it is checked by nothing of it.
   - Proposed: decide once [[every-smell-broom-finds-is-cleared-issue]] is done, when both counts stand at zero.
+  - Both counts stand at zero on 2026-12-09: `broom diagnose` finds 0 smells, and `test/code/alarms.txt` is empty.
 - **Created**: 2026-11-19
 - **Found**: the owner's call to clear every smell, 2026-11-19.
 
 **What the shapes left**
 
 - The help and the guides list the types by hand, and three lists in `src/objects/issues.ts` name the built-in types for the words agents guess.
+  - Done in part on 2026-12-09: the test of the help checks every type of node, edge and group, as a test already checked that the guides name only types that exist.
+  - The guesses stay unchecked, and where the words about each type live goes to the talk on the words of [[commands-an-agent-learns-from]].
 - A cylinder, a dot and a ring draw no dash, so a dash on a type of one of those shapes draws nothing and is not refused.
 - The refusal `both-on-link` keeps its name and its sentence about a link, while it holds for any type with no arrowhead.
 - The owner has not looked at `plan/evidence/own-type-shape.png` yet.
@@ -7739,7 +7743,9 @@ kind: issue
 
 title: Every smell `broom` finds is cleared
 
-status: building
+status: verified
+
+proof: broom diagnose: 0 smells at 9627de0, 2026-12-09
 
 rank: zzzzzzzzzzzp
 
@@ -7754,6 +7760,7 @@ tag: refactor
   - No picture changed: `pnpm bench diff 13d4ad4 --seeds 200` laid out 20 fixtures and 200 fuzz seeds with 0 changed, and `pnpm bench routes` found 0 cases better and 0 worse.
   - On 2026-11-20 at `2351f8c` the model reads no part above it and the list of `test/code/layers.txt` is empty, as decision [[a-diagram-is-judged-by-its-own-file-and]] records.
   - On 2026-12-09 `broom smells` finds 25 and none past a hard limit: 9 tests that assert nothing · 8 cycles between folders · 5 exports only tests use · 3 deep nestings.
+  - On 2026-12-09 at `9627de0` `broom diagnose` finds 0 smells with no time cut, and `broom compare 031a1700` counts 25 -> 0, after the clean-up [[clean-up-after-a-good-picture-with]].
   - The clean-up made one operation about a tenth slower, as [[goals-t1-speed]] records.
 - **Found**: `broom diagnose`, 2026-11-19
 - **Next**: [[clean-up-after-a-good-picture-with]], a discussion in TODO

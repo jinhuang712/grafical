@@ -399,7 +399,7 @@ Once the work of [A good picture with nothing tuned](#a-good-picture-with-nothin
 - ⬜ [The faults a reader meets](FEATURES.md#the-faults-a-reader-meets)
 - ⬜ [Pages for the owner's verdicts](ISSUES.md#pages-for-the-owner-s-verdicts)
 - ⬜ [A round with today's commands](ISSUES.md#a-round-with-today-s-commands)
-- 🟨 [Every smell `broom` finds is cleared](ISSUES.md#every-smell-broom-finds-is-cleared-issue)
+- ✅ [Every smell `broom` finds is cleared](ISSUES.md#every-smell-broom-finds-is-cleared-issue)
 - ⬜ [A round answers what agents lack and what a picture costs](ISSUES.md#a-round-answers-what-agents-lack-and)
 - ✅ [A shape is one file and a type of node is data](ISSUES.md#a-shape-is-one-file-and-a-type-of-node)
 - ✅ Each sort is turned into geometry in one place (`each-sort-is-turned-into-geometry-in-one`)

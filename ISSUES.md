@@ -18,7 +18,7 @@ Issues
 ├── ⬜ 8 Pictures in the proposal  [pictures-in-the-proposal]
 ├── ⬜ 9 A check for the rules of a commit  [a-check-for-the-rules-of-a-commit]
 ├── ⬜ 10 The space the router works in  [the-space-the-router-works-in]
-├── 🟨 11 Every smell `broom` finds is cleared  [every-smell-broom-finds-is-cleared-issue]
+├── ✅ 11 Every smell `broom` finds is cleared  [every-smell-broom-finds-is-cleared-issue]
 ├── ⬜ 12 A round answers what agents lack and what a picture costs  [a-round-answers-what-agents-lack-and]
 ├── ⬜ 13 A model screens pictures by the rubric  [a-model-screens-pictures-by-the-rubric]
 ├── ✅ 14 A shape is one file and a type of node is data  [a-shape-is-one-file-and-a-type-of-node]
@@ -264,7 +264,7 @@ Issues
 <a id="every-smell-broom-finds-is-cleared-issue"></a>
 ### 11 Every smell `broom` finds is cleared
 
-`every-smell-broom-finds-is-cleared-issue` · 🟨 building · #clean-up #refactor
+`every-smell-broom-finds-is-cleared-issue` · ✅ verified · #clean-up #refactor
 
 - **Why**: The owner judged on 2026-11-19 that the code's quality stops the work, and asked that every smell `broom` finds be cleared, as decision [Every smell `broom` finds is cleared before the work goes on](DECISIONS.md#every-smell-broom-finds-is-cleared) records.
   - `broom diagnose` found 906 smells in 322 files at `13d4ad4` on 2026-11-19, and 195 of them past a hard limit.
@@ -272,9 +272,12 @@ Issues
   - No picture changed: `pnpm bench diff 13d4ad4 --seeds 200` laid out 20 fixtures and 200 fuzz seeds with 0 changed, and `pnpm bench routes` found 0 cases better and 0 worse.
   - On 2026-11-20 at `2351f8c` the model reads no part above it and the list of `test/code/layers.txt` is empty, as decision [A diagram is judged by its own file, and the themes are handed in](DECISIONS.md#a-diagram-is-judged-by-its-own-file-and) records.
   - On 2026-12-09 `broom smells` finds 25 and none past a hard limit: 9 tests that assert nothing · 8 cycles between folders · 5 exports only tests use · 3 deep nestings.
+  - On 2026-12-09 at `9627de0` `broom diagnose` finds 0 smells with no time cut, and `broom compare 031a1700` counts 25 -> 0, after the clean-up Clean up after A good picture with nothing tuned (`clean-up-after-a-good-picture-with`).
   - The clean-up made one operation about a tenth slower, as [Speed](GOALS.md#goals-t1-speed) records.
 - **Found**: `broom diagnose`, 2026-11-19
 - **Next**: Clean up after A good picture with nothing tuned (`clean-up-after-a-good-picture-with`), a discussion in TODO
+
+**Proof**: broom diagnose: 0 smells at 9627de0, 2026-12-09
 
 **Delivered by** (1):
 
