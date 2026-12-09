@@ -20,14 +20,20 @@ Releases
 
 the first version on npm
 
-**Ships** (9):
+**Ships** (11):
 
+- ✅ [1.1.7 Node looks](FEATURES.md#node-looks)
+- ✅ [1.2.6 Edge looks](FEATURES.md#edge-looks)
+- ✅ [1.3.8 Container looks](FEATURES.md#container-looks)
 - ✅ [1 Drawing at all](ROADMAP.md#drawing-at-all)
 - ✅ [2 Drawing more](ROADMAP.md#drawing-more)
 - 🟨 [3 A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
-- ⬜ [4 Knowing the picture](ROADMAP.md#knowing-the-picture)
+- ⬜ [4 Commands an agent learns from](ROADMAP.md#commands-an-agent-learns-from)
 - 🟨 [5 Layout](ROADMAP.md#layout-checkpoint)
-- 🟨 [6 Looks and marks](ROADMAP.md#looks-and-marks)
-- ⬜ [7 Engineering](ROADMAP.md#engineering)
-- 🟨 [8 The hardest pictures](ROADMAP.md#the-hardest-pictures)
-- ⬜ [9 Release 0.1.0](ROADMAP.md#release-0-1-0)
+- ✅ 93 Region labels (`region-labels-task`)
+- 🟨 [6 The hardest pictures](ROADMAP.md#the-hardest-pictures)
+- ⬜ [7 Release 0.1.0](ROADMAP.md#release-0-1-0)
+
+**Shaped by** (1):
+
+- [99 Models draw first, and the release holds what the MVP bar needs](DECISIONS.md#models-draw-first-and-the-release-holds)

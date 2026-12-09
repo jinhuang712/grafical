@@ -14,7 +14,8 @@ Decisions
 │   ├── 5 An agent checks its own picture against a list — The owner's eye judges `grafical`, on the routing cases and the drafts of a round  [an-agent-checks-its-own-picture-against]
 │   ├── 6 The evaluation answers five questions, and the owner judges how good a picture is — The evaluation answers five questions  [the-evaluation-answers-five-questions]
 │   ├── 7 An agent learns from the tool's answers and its own looking, before the help and the guides — The best way is the run itself: prompts · warnings · errors  [an-agent-learns-from-the-tool-s-answers]
-│   └── 8 A feature is weighed by its class and not by a measure — Every feature and sub-feature carries one of five classes, and the owner gives it: must have: the basic needs to draw at all. magical: it changes what `grafical` can be. better to have: it draws better, more or more finely. …  [a-feature-is-weighed-by-its-class-and]
+│   ├── 8 A feature is weighed by its class and not by a measure — Every feature and sub-feature carries one of five classes, and the owner gives it: must have: the basic needs to draw at all. magical: it changes what `grafical` can be. better to have: it draws better, more or more finely. …  [a-feature-is-weighed-by-its-class-and]
+│   └── 99 Models draw first, and the release holds what the MVP bar needs — The roadmap measures before it builds, and looks come after the release  [models-draw-first-and-the-release-holds]
 ├── #who-owns-what
 │   ├── 9 A fact is the agent's and a coordinate is the engine's — What a fact can state is the agent's: content · structure · size · room · look  [a-fact-is-the-agent-s-and-a-coordinate]
 │   ├── 10 Curation stays with the agent — The agent decides what a diagram holds: what to merge · what to leave out · the order of the layers · how to split a wide layer  [curation-stays-with-the-agent]
@@ -339,7 +340,7 @@ One line of the help is close to a rule in words: it says when to check, and the
 
 **Shapes** (3):
 
-- ⬜ [7.2.1 A check before stopping](FEATURES.md#a-check-before-stopping)
+- 🟨 [7.2 Guides](FEATURES.md#guides)
 - [8 Answers are data a script can read](DESIGNS.md#answers-are-data-a-script-can-read)
 - [14 A picture is judged by how it reads](DESIGNS.md#a-picture-is-judged-by-how-it-design)
 
@@ -375,9 +376,9 @@ The evaluation answers five questions:
 - A model may rank a round's pictures and fill the whole rubric, and it screens the pairs of before and after so that the owner looks at those it is unsure of.
 - The owner checks a sample of what a model tags or scores.
 - No count and no score of a model passes a picture.
-- The material that only a tuned `grafical` can be judged on is made when [8 The hardest pictures](ROADMAP.md#the-hardest-pictures) starts: the reference pictures · the rubric's pictures · a frozen set of diagrams agents drew.
+- The material that only a tuned `grafical` can be judged on is made when [6 The hardest pictures](ROADMAP.md#the-hardest-pictures) starts: the reference pictures · the rubric's pictures · a frozen set of diagrams agents drew.
 - Each piece of that material is a challenge a tuned `grafical` can meet with effort, and no bar out of reach.
-- The pipeline has two stages: from Command use of [4 Knowing the picture](ROADMAP.md#knowing-the-picture) a round answers what agents lack and what a picture costs · from The MVP bar of [8 The hardest pictures](ROADMAP.md#the-hardest-pictures) a model screens pictures by the rubric.
+- The pipeline has two stages: from [3 A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned) a round answers what agents lack and what a picture costs · after the release a model screens pictures by the rubric, as [99 Models draw first, and the release holds what the MVP bar needs](#models-draw-first-and-the-release-holds) says.
 
 **Not chosen**
 
@@ -4190,7 +4191,7 @@ On 2026-11-12 the owner found that the code's design stood in the way of every f
 
 **Consequences**
 
-The issues that clear one part stay their own, and [25 Every smell `broom` finds is cleared](ISSUES.md#every-smell-broom-finds-is-cleared-issue) holds the rest. The files of `src/layout/` split by what they do take names that say it. Whether `broom`'s limits replace the bar of CONTRIBUTING is decided once both counts stand at zero.
+The issues that clear one part stay their own, and [11 Every smell `broom` finds is cleared](ISSUES.md#every-smell-broom-finds-is-cleared-issue) holds the rest. The files of `src/layout/` split by what they do take names that say it. Since 2026-12-09 the rest of the clean-up goes with the work that needs it, as [99 Models draw first, and the release holds what the MVP bar needs](#models-draw-first-and-the-release-holds) records. Whether `broom`'s limits replace the bar of CONTRIBUTING is decided once both counts stand at zero.
 
 ---
 
@@ -4643,3 +4644,45 @@ On 2026-12-03 `pnpm bench diff c4601aca --seeds 200` changed 1 of 20 fixtures an
 **Shapes** (1):
 
 - [5 The engine routes every edge, in plain forms](DESIGNS.md#the-engine-routes-every-edge-in-plain)
+
+---
+
+<a id="models-draw-first-and-the-release-holds"></a>
+## 99 Models draw first, and the release holds what the MVP bar needs
+
+`models-draw-first-and-the-release-holds` · #what-grafical-is-for
+
+The roadmap measures before it builds, and looks come after the release
+
+Decided: 2026-12-09, as number 157
+
+**The problem**
+
+Five checkpoints of building stood before the first round that asks a model to draw. The last runs of an agent are of 2026-11-06, the command line was rebuilt on 2026-11-10, and four of the five claims of the MVP bar had no result. The release waited for every look and mark, though none of the five claims needs one. The magical features stood last with no plan, while [8 A feature is weighed by its class and not by a measure](#a-feature-is-weighed-by-its-class-and) puts them before what is better to have.
+
+**The choice**
+
+- Models draw first, at the start of [3 A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned), and the same small round ends each checkpoint before the MVP bar.
+- Before the release comes what one of these asks for:
+  - one of the five claims of the MVP bar
+  - a word of the command line or the file that cannot change after the release
+  - a bug that draws wrong
+- After the release come the magical features that show a change, and then the looks and marks.
+- A refactor goes with the work that needs it.
+- The words of the command line are settled before the help and the guides that teach them.
+- The MVP bar stays as it is.
+
+**Not chosen**
+
+- The clean-up finished first: since `13d4ad4` the smells `broom` finds went from 883 to 25 and those past a hard limit from 184 to 0, and the rest changes no picture.
+- A model that screens the pictures before the MVP round: measuring it takes about 100 pairs judged by the owner, while the round holds few enough pictures to look at.
+- The looks and marks before the release: a field may still be added after it.
+
+**Consequences**
+
+The first pictures may look bad, since nothing was tuned for them. A round at the end of each checkpoint costs money and the owner's time. 0.1.0 ships with the looks it has today. A copied picture that needs a look brings it forward.
+
+**Shapes** (2):
+
+- 🟨 [3 A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
+- ⬜ [0.1.0](RELEASES.md#v0-1-0)

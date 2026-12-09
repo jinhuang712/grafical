@@ -435,7 +435,7 @@ A reader sees the structure of a picture before following any edge, so a design 
 **Relates** (2):
 
 - ⬜ [1 Pages for the owner's verdicts](ISSUES.md#pages-for-the-owner-s-verdicts)
-- ⬜ [28 A model screens pictures by the rubric](ISSUES.md#a-model-screens-pictures-by-the-rubric)
+- ⬜ [13 A model screens pictures by the rubric](ISSUES.md#a-model-screens-pictures-by-the-rubric)
 
 ---
 
@@ -466,7 +466,7 @@ Every attribute has a default that draws a simple diagram well, so an agent that
 
 **Relates** (1):
 
-- ⬜ [26 A test that each built-in stylesheet reads on its ground](ISSUES.md#a-test-that-each-built-in-stylesheet)
+- ⬜ [4.3.1 Colors by hue](FEATURES.md#colors-by-hue)
 
 ---
 

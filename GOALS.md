@@ -63,7 +63,7 @@ At most 50 ms in process to apply, lay out and check one operation at 50 nodes, 
 
 **Status:** ❌ not met on 2026-12-03. One operation took a median of 21.6 ms and at most 98.1 ms, since a write lays out the diagram as it was before to tell new warnings from old. A command took a median of 239 to 264 ms, and a render 400 ms. On 2026-11-20 an operation took a median of 23.0 ms and at most 97.4 ms, about a tenth slower than the engine before the clean-up of 2026-11-19, which took a median of 20.4 ms and at most 85.4 ms on the same machine the same day.
 
-**Open:** [59 How fast one operation must be once a write lays out the diagram twice](ISSUES.md#how-fast-one-operation-must-be-once-a)
+**Open:** [32 How fast one operation must be once a write lays out the diagram twice](ISSUES.md#how-fast-one-operation-must-be-once-a)
 
 | Target | Last value | Result |
 |---|---|---|
@@ -74,7 +74,7 @@ At most 50 ms in process to apply, lay out and check one operation at 50 nodes, 
 **Must pass for** (2):
 
 - ✅ [1 Drawing at all](ROADMAP.md#drawing-at-all)
-- ⬜ [7 Engineering](ROADMAP.md#engineering)
+- ⬜ [7 Release 0.1.0](ROADMAP.md#release-0-1-0)
 
 **Checks** (1):
 
@@ -120,7 +120,11 @@ kill = slower or costlier per change than redrawing with no tool
 
 **Must pass for** (1):
 
-- 🟨 [8 The hardest pictures](ROADMAP.md#the-hardest-pictures)
+- 🟨 [6 The hardest pictures](ROADMAP.md#the-hardest-pictures)
+
+**Watched by** (1):
+
+- 🟨 [3 A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
 
 **Checks** (2):
 
@@ -157,17 +161,16 @@ No fact changes that no operation named: a layer, an order, a group, a lane or a
 
 **Proof**: the stability tests on 2026-11-11
 
-**Must pass for** (9):
+**Must pass for** (8):
 
 - ✅ [1 Drawing at all](ROADMAP.md#drawing-at-all)
 - ✅ [2 Drawing more](ROADMAP.md#drawing-more)
 - 🟨 [3 A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
-- ⬜ [4 Knowing the picture](ROADMAP.md#knowing-the-picture)
+- ⬜ [4 Commands an agent learns from](ROADMAP.md#commands-an-agent-learns-from)
 - 🟨 [5 Layout](ROADMAP.md#layout-checkpoint)
-- 🟨 [6 Looks and marks](ROADMAP.md#looks-and-marks)
-- ⬜ [7 Engineering](ROADMAP.md#engineering)
-- 🟨 [8 The hardest pictures](ROADMAP.md#the-hardest-pictures)
-- ⬜ [9 Release 0.1.0](ROADMAP.md#release-0-1-0)
+- 🟨 [6 The hardest pictures](ROADMAP.md#the-hardest-pictures)
+- ⬜ [7 Release 0.1.0](ROADMAP.md#release-0-1-0)
+- 🟨 [8 Looks, marks and changes](ROADMAP.md#looks-and-marks)
 
 **Checks** (2):
 
@@ -206,9 +209,10 @@ C2 = mean wall seconds per first draft with grafical / the same with the same mo
 
 **Proof**: Haiku on 2026-10-12
 
-**Watched by** (1):
+**Watched by** (2):
 
-- 🟨 [8 The hardest pictures](ROADMAP.md#the-hardest-pictures)
+- 🟨 [3 A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
+- 🟨 [6 The hardest pictures](ROADMAP.md#the-hardest-pictures)
 
 **Checks** (2):
 
@@ -251,9 +255,10 @@ C4 = mean total_cost_usd per first draft with grafical / the same with the same 
 
 **Proof**: Haiku on 2026-10-12
 
-**Watched by** (1):
+**Watched by** (2):
 
-- 🟨 [8 The hardest pictures](ROADMAP.md#the-hardest-pictures)
+- 🟨 [3 A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
+- 🟨 [6 The hardest pictures](ROADMAP.md#the-hardest-pictures)
 
 **Checks** (2):
 
@@ -295,9 +300,10 @@ C3 = tokens the conversation gains per first draft with grafical / the same with
 |---|---|---|
 | none | none | ⬜ none |
 
-**Watched by** (1):
+**Watched by** (2):
 
-- 🟨 [8 The hardest pictures](ROADMAP.md#the-hardest-pictures)
+- 🟨 [3 A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
+- 🟨 [6 The hardest pictures](ROADMAP.md#the-hardest-pictures)
 
 **Checks** (3):
 
@@ -338,7 +344,7 @@ The weakest model on sale draws a basic diagram with `grafical` and nothing tune
 
 **Must pass for** (1):
 
-- 🟨 [8 The hardest pictures](ROADMAP.md#the-hardest-pictures)
+- 🟨 [6 The hardest pictures](ROADMAP.md#the-hardest-pictures)
 
 **Watched by** (1):
 
@@ -390,7 +396,7 @@ target = above 0
 
 **Watched by** (1):
 
-- 🟨 [8 The hardest pictures](ROADMAP.md#the-hardest-pictures)
+- 🟨 [6 The hardest pictures](ROADMAP.md#the-hardest-pictures)
 
 **Checks** (2):
 
@@ -431,9 +437,10 @@ M5 = refused operations / all operations, for each task of a round
 
 **Proof**: round p1g on 2026-10-18
 
-**Watched by** (1):
+**Watched by** (2):
 
-- 🟨 [8 The hardest pictures](ROADMAP.md#the-hardest-pictures)
+- 🟨 [3 A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
+- 🟨 [6 The hardest pictures](ROADMAP.md#the-hardest-pictures)
 
 **Checks** (2):
 
@@ -492,7 +499,7 @@ The good and the bad picture of `pyramid` are [the hand drawing](plan/evidence/p
 
 **Status:** ⬜ not run.
 
-**Open:** [28 A model screens pictures by the rubric](ISSUES.md#a-model-screens-pictures-by-the-rubric)
+**Open:** [13 A model screens pictures by the rubric](ISSUES.md#a-model-screens-pictures-by-the-rubric)
 
 | Target | Last value | Result |
 |---|---|---|
@@ -504,7 +511,7 @@ The good and the bad picture of `pyramid` are [the hand drawing](plan/evidence/p
 
 **Watched by** (1):
 
-- 🟨 [8 The hardest pictures](ROADMAP.md#the-hardest-pictures)
+- 🟨 [6 The hardest pictures](ROADMAP.md#the-hardest-pictures)
 
 **Checks** (4):
 
@@ -539,16 +546,15 @@ No overflow, overlap, edge through a node or label collision.
 
 **Proof**: `pnpm bench geometry` on 2026-11-11
 
-**Must pass for** (8):
+**Must pass for** (7):
 
 - ✅ [2 Drawing more](ROADMAP.md#drawing-more)
 - 🟨 [3 A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
-- ⬜ [4 Knowing the picture](ROADMAP.md#knowing-the-picture)
+- ⬜ [4 Commands an agent learns from](ROADMAP.md#commands-an-agent-learns-from)
 - 🟨 [5 Layout](ROADMAP.md#layout-checkpoint)
-- 🟨 [6 Looks and marks](ROADMAP.md#looks-and-marks)
-- ⬜ [7 Engineering](ROADMAP.md#engineering)
-- 🟨 [8 The hardest pictures](ROADMAP.md#the-hardest-pictures)
-- ⬜ [9 Release 0.1.0](ROADMAP.md#release-0-1-0)
+- 🟨 [6 The hardest pictures](ROADMAP.md#the-hardest-pictures)
+- ⬜ [7 Release 0.1.0](ROADMAP.md#release-0-1-0)
+- 🟨 [8 Looks, marks and changes](ROADMAP.md#looks-and-marks)
 
 **Checks** (2):
 
@@ -639,7 +645,7 @@ The same file gives the same SVG bytes and the same PNG pixels on macOS and Linu
 **Must pass for** (2):
 
 - ✅ [1 Drawing at all](ROADMAP.md#drawing-at-all)
-- 🟨 [8 The hardest pictures](ROADMAP.md#the-hardest-pictures)
+- 🟨 [6 The hardest pictures](ROADMAP.md#the-hardest-pictures)
 
 **Checks** (2):
 
@@ -687,8 +693,8 @@ The `.grafical` file does what a plain data file cannot promise:
 
 - ✅ [1 Drawing at all](ROADMAP.md#drawing-at-all)
 - ✅ [2 Drawing more](ROADMAP.md#drawing-more)
-- ⬜ [7 Engineering](ROADMAP.md#engineering)
-- 🟨 [8 The hardest pictures](ROADMAP.md#the-hardest-pictures)
+- ⬜ [4 Commands an agent learns from](ROADMAP.md#commands-an-agent-learns-from)
+- 🟨 [6 The hardest pictures](ROADMAP.md#the-hardest-pictures)
 
 **Checks** (2):
 
@@ -727,8 +733,8 @@ M2 = mean changed lines, and mean changed characters, per change step
 **Watched by** (3):
 
 - ✅ [1 Drawing at all](ROADMAP.md#drawing-at-all)
-- 🟨 [8 The hardest pictures](ROADMAP.md#the-hardest-pictures)
-- ⬜ [9 Release 0.1.0](ROADMAP.md#release-0-1-0)
+- 🟨 [6 The hardest pictures](ROADMAP.md#the-hardest-pictures)
+- ⬜ [7 Release 0.1.0](ROADMAP.md#release-0-1-0)
 
 **Checks** (1):
 
@@ -770,7 +776,7 @@ Given a picture someone else drew, an agent redraws it with `grafical`, shows th
 
 **Must pass for** (1):
 
-- 🟨 [8 The hardest pictures](ROADMAP.md#the-hardest-pictures)
+- 🟨 [6 The hardest pictures](ROADMAP.md#the-hardest-pictures)
 
 **Checks** (3):
 
@@ -823,7 +829,11 @@ target = better on every complex task, with what the strong model did that the w
 
 **Must pass for** (1):
 
-- 🟨 [8 The hardest pictures](ROADMAP.md#the-hardest-pictures)
+- 🟨 [6 The hardest pictures](ROADMAP.md#the-hardest-pictures)
+
+**Watched by** (1):
+
+- 🟨 [3 A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
 
 **Checks** (3):
 
@@ -867,15 +877,16 @@ M1 = times an agent wanted to state something no operation could express
 
 **Last value:** not measured.
 
-**Open:** [27 A round answers what agents lack and what a picture costs](ISSUES.md#a-round-answers-what-agents-lack-and)
+**Open:** [12 A round answers what agents lack and what a picture costs](ISSUES.md#a-round-answers-what-agents-lack-and)
 
 | Target | Last value | Result |
 |---|---|---|
 | none | none | ⬜ none |
 
-**Watched by** (1):
+**Watched by** (2):
 
-- ⬜ [9 Release 0.1.0](ROADMAP.md#release-0-1-0)
+- 🟨 [3 A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
+- ⬜ [7 Release 0.1.0](ROADMAP.md#release-0-1-0)
 
 **Checks** (2):
 
@@ -917,7 +928,7 @@ M4 = for each command and flag: calls, and refused calls / calls
 
 **Watched by** (1):
 
-- ⬜ [4 Knowing the picture](ROADMAP.md#knowing-the-picture)
+- 🟨 [3 A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
 
 **Checks** (3):
 
@@ -953,7 +964,11 @@ A first draft with `grafical` costs and takes at most a multiple of the same mod
 
 **Must pass for** (1):
 
-- 🟨 [8 The hardest pictures](ROADMAP.md#the-hardest-pictures)
+- 🟨 [6 The hardest pictures](ROADMAP.md#the-hardest-pictures)
+
+**Watched by** (1):
+
+- 🟨 [3 A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
 
 **Checks** (2):
 

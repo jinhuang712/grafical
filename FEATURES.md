@@ -54,10 +54,7 @@ Features
 │   │   ├── ✅ 2.6.2 Edge shapes — square or round  [edge-shapes]
 │   │   ├── ✅ 2.6.3 Labels on edges — an edge carries its label  [labels-on-edges]
 │   │   ├── 🟨 2.6.4 Steering an edge — where an edge passes and turns, as facts  [steering-an-edge]
-│   │   ├── 🟨 2.6.5 Clean edges — the rules set on 2026-11-07  [clean-edges]
-│   │   ├── 🟨 2.6.6 Straight edges — an edge with no bend  [straight-edges]
-│   │   ├── 🟨 2.6.7 Bends — where an edge turns  [bends]
-│   │   └── 🟨 2.6.8 Stretches — how far a detour reaches  [stretches]
+│   │   └── 🟨 2.6.5 Clean edges — the rules set on 2026-11-07  [clean-edges]
 │   └── ⬜ 2.7 Flow direction — a diagram that reads left to right  [flow-direction]
 ├── 🟨 3 Editing — how a diagram changes  [editing]
 │   ├── ✅ 3.1 Operations — one named command per change  [operations]
@@ -80,7 +77,6 @@ Features
 │   ├── ✅ 4.4 A stylesheet of your own — colors, widths and type sizes  [a-stylesheet-of-your-own]
 │   ├── ⬜ 4.5 Brand fonts — a team's own typeface  [brand-fonts]
 │   ├── 🟨 4.6 Label text — breaks and alignment  [label-text]
-│   │   └── ⬜ 4.6.1 Bold and monospace — part of a label set apart  [bold-and-monospace]
 │   ├── ✅ 4.7 Region labels — where any region's label sits  [region-labels]
 │   └── 🟨 4.8 Label looks — a label's background, border and color  [label-looks]
 ├── 🟨 5 Checking — how an agent knows it came out right  [checking]
@@ -112,7 +108,6 @@ Features
 ├── 🟨 7 Help — where an agent starts and what it may look up  [help]
 │   ├── ✅ 7.1 Help — the agent's whole reference  [help-feature]
 │   ├── 🟨 7.2 Guides — what a good picture means and how each kind can be drawn  [guides]
-│   │   └── ⬜ 7.2.1 A check before stopping — look at the picture and check it against a list  [a-check-before-stopping]
 │   └── ⬜ 7.3 What comes next — every answer names the commands and pages that can follow  [what-comes-next]
 ├── ⬜ 8 Diagram types — diagrams with a layout of their own  [diagram-types]
 │   ├── ⬜ 8.1 Sequence diagrams — messages in time order  [sequence-diagrams]
@@ -242,6 +237,10 @@ A type of your own names a sort of node with its own shape and look. It may also
   - [type](CLI.md#cli-type)
   - [node](CLI.md#cli-node)
 
+**A diamond's slanted edges**
+
+- **Why**: An edge meets a diamond only at a corner.
+
 **Delivered by** (1):
 
 - 🟨 [5 Layout](ROADMAP.md#layout-checkpoint)
@@ -251,10 +250,9 @@ A type of your own names a sort of node with its own shape and look. It may also
 - [63 A type holds attributes](DECISIONS.md#a-type-holds-attributes)
 - [64 A type sets a shape and a dash, and one object cannot change them](DECISIONS.md#a-type-sets-a-shape-and-a-dash-and-one)
 
-**Relates** (2):
+**Relates** (1):
 
-- ⬜ [7 A diamond's slanted edges](ISSUES.md#a-diamond-s-slanted-edges)
-- 🟨 [30 A shape is one file and a type of node is data](ISSUES.md#a-shape-is-one-file-and-a-type-of-node)
+- ✅ [14 A shape is one file and a type of node is data](ISSUES.md#a-shape-is-one-file-and-a-type-of-node)
 
 <a id="labels-and-sublabels"></a>
 #### 1.1.2 Labels and sublabels
@@ -334,13 +332,18 @@ A node can carry up to five marks, such as `⚠️` on a node that matters, or `
   - A mark that covers text or another node is a defect, `mark-covers`.
   - The edges keep off a corner mark, and one that still meets it will be the same defect, so the agent moves the mark or the edge's side.
 
+**Corner marks checked**
+
+- **Why**: A corner mark is checked against the edges that leave its node near it.
+  - Since 2026-12-03 the router keeps the edges off a corner mark, as decision [98 What a drawn thing keeps off follows where its place comes from](DECISIONS.md#what-a-drawn-thing-keeps-off-follows) records, and only the check is left.
+  - Moved from Nodes of [2 Drawing more](ROADMAP.md#drawing-more) on 2026-11-11.
+  - The owner chose on 2026-11-11 that an edge meeting a corner mark refuses the write as `mark-covers`, and the agent moves the mark or the edge's side.
+  - Related: decision [17 An edge that meets a corner mark refuses the write](DECISIONS.md#an-edge-that-meets-a-corner-mark-refuses).
+  - On 2026-11-13 `mark-covers` refuses a mark on its node's text or on another node, and no edge.
+
 **Delivered by** (1):
 
 - 🟨 [5 Layout](ROADMAP.md#layout-checkpoint)
-
-**Relates** (1):
-
-- ⬜ [9 Corner marks checked](ISSUES.md#corner-marks-checked)
 
 <a id="marks-by-name"></a>
 #### 1.1.5 Marks by name
@@ -361,7 +364,7 @@ A mark taken by name from one mark set that `grafical` bundles, so that an agent
 
 **Delivered by** (1):
 
-- 🟨 [6 Looks and marks](ROADMAP.md#looks-and-marks)
+- 🟨 [8 Looks, marks and changes](ROADMAP.md#looks-and-marks)
 
 <a id="emphasis"></a>
 #### 1.1.6 Emphasis
@@ -418,7 +421,11 @@ A node takes its colors from itself or from the styles it marks, so that a color
 **Delivered by** (2):
 
 - ✅ [2 Drawing more](ROADMAP.md#drawing-more)
-- 🟨 [6 Looks and marks](ROADMAP.md#looks-and-marks)
+- 🟨 [8 Looks, marks and changes](ROADMAP.md#looks-and-marks)
+
+**Shipped by** (1):
+
+- ⬜ [0.1.0](RELEASES.md#v0-1-0)
 
 **Shaped by** (4):
 
@@ -507,13 +514,17 @@ Shapes past the seven `grafical` draws, for diagrams that use them by convention
 
 - 🟨 [3 A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
 
+**Blocked by** (1):
+
+- ⬜ [2 A round with today's commands](ISSUES.md#a-round-with-today-s-commands)
+
 **Shaped by** (1):
 
 - [64 A type sets a shape and a dash, and one object cannot change them](DECISIONS.md#a-type-sets-a-shape-and-a-dash-and-one)
 
 **Relates** (1):
 
-- 🟨 [30 A shape is one file and a type of node is data](ISSUES.md#a-shape-is-one-file-and-a-type-of-node)
+- ✅ [14 A shape is one file and a type of node is data](ISSUES.md#a-shape-is-one-file-and-a-type-of-node)
 
 <a id="rich-content"></a>
 #### 1.1.10 Rich content
@@ -535,7 +546,7 @@ A node of a complex architecture holds more than a label: a list of what it does
 
 **Delivered by** (1):
 
-- 💭 [10 Later](ROADMAP.md#later)
+- 💭 [9 Later](ROADMAP.md#later)
 
 <a id="edges"></a>
 ### 1.2 Edges
@@ -643,7 +654,7 @@ Some edges are thicker than others, to say they matter more.
 
 **Relates** (1):
 
-- ⬜ [21 A heavy arrowhead hardly larger than a thick one](ISSUES.md#a-heavy-arrowhead-hardly-larger-than-a)
+- ⬜ [1 Two defaults that mislead: `compact` on a node and the heavy arrowhead](ISSUES.md#two-defaults-that-mislead)
 
 <a id="numbered-steps"></a>
 #### 1.2.4 Numbered steps
@@ -668,7 +679,7 @@ A number on an edge, so that a reader can follow a request or a process in order
 
 **Relates** (1):
 
-- ⬜ [8 Badges off a lane's side](ISSUES.md#badges-off-a-lane-s-side)
+- ⬜ [5 Things that do not keep clear of each other](ISSUES.md#things-that-do-not-keep-clear)
 
 <a id="ends-at-a-group-a-layer-or-a-lane"></a>
 #### 1.2.5 Ends at a group, a layer or a lane
@@ -726,7 +737,11 @@ An edge takes its color from itself or from the styles it marks, so that a color
 **Delivered by** (2):
 
 - ✅ [2 Drawing more](ROADMAP.md#drawing-more)
-- 🟨 [6 Looks and marks](ROADMAP.md#looks-and-marks)
+- 🟨 [8 Looks, marks and changes](ROADMAP.md#looks-and-marks)
+
+**Shipped by** (1):
+
+- ⬜ [0.1.0](RELEASES.md#v0-1-0)
 
 **Shaped by** (3):
 
@@ -763,12 +778,16 @@ A step's badge takes the color and width of its line, and a look of its own over
 
 **Delivered by** (1):
 
-- 🟨 [6 Looks and marks](ROADMAP.md#looks-and-marks)
+- 🟨 [8 Looks, marks and changes](ROADMAP.md#looks-and-marks)
 
 **Shaped by** (2):
 
 - [51 Step badges ride the edge](DECISIONS.md#step-badges-ride-the-edge)
 - [60 An attribute means the same on every object it fits](DECISIONS.md#an-attribute-means-the-same-on-every)
+
+**Relates** (1):
+
+- ⬜ [6.1.2 A tuned file form](#a-tuned-file-form)
 
 <a id="end-labels"></a>
 #### 1.2.8 End labels
@@ -792,7 +811,7 @@ An edge carries a short text at either end, apart from the label on it.
 
 **Delivered by** (1):
 
-- 💭 [10 Later](ROADMAP.md#later)
+- 💭 [9 Later](ROADMAP.md#later)
 
 <a id="containers"></a>
 ### 1.3 Containers
@@ -921,7 +940,7 @@ Groups nest up to five levels instead of three, as a cloud's account, region, ne
 
 **Delivered by** (1):
 
-- 💭 [10 Later](ROADMAP.md#later)
+- 💭 [9 Later](ROADMAP.md#later)
 
 <a id="lanes"></a>
 #### 1.3.4 Lanes
@@ -962,7 +981,7 @@ Lanes that run as layers and lanes that run as columns in one diagram, as a grid
 
 **Delivered by** (1):
 
-- 💭 [10 Later](ROADMAP.md#later)
+- 💭 [9 Later](ROADMAP.md#later)
 
 <a id="walls"></a>
 #### 1.3.6 Walls
@@ -1019,7 +1038,7 @@ A short text attached to a node, an edge or a group, to keep detail out of extra
 
 **Relates** (1):
 
-- ⬜ [14 A card off a bar](ISSUES.md#a-card-off-a-bar)
+- ⬜ [5 Things that do not keep clear of each other](ISSUES.md#things-that-do-not-keep-clear)
 
 <a id="container-looks"></a>
 #### 1.3.8 Container looks
@@ -1045,7 +1064,11 @@ A group, a lane or a layer that is drawn takes its colors from itself or from th
 **Delivered by** (2):
 
 - ✅ [2 Drawing more](ROADMAP.md#drawing-more)
-- 🟨 [6 Looks and marks](ROADMAP.md#looks-and-marks)
+- 🟨 [8 Looks, marks and changes](ROADMAP.md#looks-and-marks)
+
+**Shipped by** (1):
+
+- ⬜ [0.1.0](RELEASES.md#v0-1-0)
 
 **Shaped by** (4):
 
@@ -1103,7 +1126,7 @@ A group carries a small mark as a node does, such as a cloud region's icon in it
 
 **Delivered by** (1):
 
-- 🟨 [6 Looks and marks](ROADMAP.md#looks-and-marks)
+- 🟨 [8 Looks, marks and changes](ROADMAP.md#looks-and-marks)
 
 <a id="texts"></a>
 ### 1.4 Texts
@@ -1206,7 +1229,7 @@ The agent never computes a position. `grafical` works out every node's position 
 
 **Relates** (1):
 
-- ⬜ [15 A parent off the middle of its children](ISSUES.md#a-parent-off-the-middle-of-its-children)
+- ⬜ [6 A parent off the middle of its children](ISSUES.md#a-parent-off-the-middle-of-its-children)
 
 <a id="layers-and-order"></a>
 ### 2.2 Layers and order
@@ -1356,7 +1379,7 @@ A column may carry a heading above its first layer, such as a quarter.
   - An edge near a heading is `title-blocked`, whose sentence now names a region's title.
   - Notes and step badges keep clear of the headings, and the checker finds any text on one.
   - No fixture and no fuzz seed has a heading, so none moved.
-  - The owner compared four ways to tie a heading to its column and kept the text alone, and the dashed line between columns went to Marks and dividers of [6 Looks and marks](ROADMAP.md#looks-and-marks).
+  - The owner compared four ways to tie a heading to its column and kept the text alone, and the dashed line between columns went to Marks and dividers of [8 Looks, marks and changes](ROADMAP.md#looks-and-marks).
 
 **Delivered by** (1):
 
@@ -1383,7 +1406,7 @@ A dashed line between two neighbouring columns, so that a reader sees where one 
 
 **Delivered by** (1):
 
-- 🟨 [6 Looks and marks](ROADMAP.md#looks-and-marks)
+- 🟨 [8 Looks, marks and changes](ROADMAP.md#looks-and-marks)
 
 <a id="spacing"></a>
 ### 2.5 Spacing
@@ -1434,7 +1457,7 @@ How far apart things sit comes from margins and gaps, set on an object or in the
 
 **Relates** (1):
 
-- ⬜ [1 `compact` gives a node more room](ISSUES.md#compact-gives-a-node-more-room)
+- ⬜ [1 Two defaults that mislead: `compact` on a node and the heavy arrowhead](ISSUES.md#two-defaults-that-mislead)
 
 <a id="how-edges-are-drawn"></a>
 ### 2.6 How edges are drawn
@@ -1473,10 +1496,6 @@ The agent says what connects. `grafical` draws every edge.
 - An agent states what connects, to get edges that avoid nodes and text without drawing any.
 - A strong model states where an edge passes, to tune a picture without a coordinate.
 
-**Delivered by** (1):
-
-- 🟨 [5 Layout](ROADMAP.md#layout-checkpoint)
-
 **Shaped by** (6):
 
 - [14 Unreadable is refused and costly is reported](DECISIONS.md#unreadable-is-refused-and-costly-is)
@@ -1490,13 +1509,11 @@ The agent says what connects. `grafical` draws every edge.
 
 - [Routing cases](GOALS.md#goals-m3-routing-cases)
 
-**Relates** (5):
+**Relates** (3):
 
-- ⬜ [6 A hidden arrowhead](ISSUES.md#a-hidden-arrowhead)
-- ⬜ [10 Return edges off a self-loop](ISSUES.md#return-edges-off-a-self-loop)
-- ⬜ [11 Even ports](ISSUES.md#even-ports)
-- ⬜ [13 An edge to a bar straight past its other end](ISSUES.md#an-edge-to-a-bar-straight-past-its-other)
-- ⬜ [22 A side title keeps the edges further off than it needs](ISSUES.md#a-side-title-keeps-the-edges-further-off)
+- ✅ [3 A hidden arrowhead](ISSUES.md#a-hidden-arrowhead)
+- ⬜ [4 Where an edge meets its end](ISSUES.md#where-an-edge-meets-its-end)
+- ⬜ [5 Things that do not keep clear of each other](ISSUES.md#things-that-do-not-keep-clear)
 
 <a id="edge-sides"></a>
 #### 2.6.1 Edge sides
@@ -1571,11 +1588,9 @@ An edge carries its label, and the edge passes through it. An agent may take one
 
 - [54 An edge's label sits on its edge](DECISIONS.md#an-edge-s-label-sits-on-its-edge)
 
-**Relates** (3):
+**Relates** (1):
 
-- ⬜ [3 Labels in a crowded gutter](ISSUES.md#labels-in-a-crowded-gutter)
-- ⬜ [4 Seven labels off their edges](ISSUES.md#seven-labels-off-their-edges)
-- ⬜ [5 A label on a short run](ISSUES.md#a-label-on-a-short-run)
+- ⬜ [2 Labels that sit badly on their edges](ISSUES.md#labels-that-sit-badly-on-their-edges)
 
 <a id="steering-an-edge"></a>
 #### 2.6.4 Steering an edge
@@ -1601,6 +1616,54 @@ An agent steers an edge with facts and never with a coordinate. Each fact is sta
 - **Design:** [5 The engine routes every edge, in plain forms](DESIGNS.md#the-engine-routes-every-edge-in-plain)
 - **How it works:** [Facts that steer an edge](specs/routing.md#spec-routing-facts-that-steer-an-edge)
 
+**Three facts that wait for a picture**: straight edges, bends and stretches are built, and one that no copied picture and no round needs is removed before the release.
+
+**Straight edges**
+
+An edge with no bend.
+
+**Not built yet**: no picture shows it helps yet.
+
+An agent states an edge with no bend, and an edge that cannot run straight is refused as `not-straight`.
+
+- **Commands:** [edge](CLI.md#cli-edge)
+
+- It changes only which nodes share a column, so a node may shift sideways.
+
+**On the road, in Layout**: A picture where an edge with no bend reads better.
+
+**Bends**
+
+Where an edge turns.
+
+**Not built yet**: no picture shows it helps yet.
+
+An agent states where the longest inner run of an edge sits between its neighbours, and a bend that cannot hold is refused as `bend-blocked`.
+
+- **Commands:** [edge](CLI.md#cli-edge)
+
+- It needs an inner run whose neighbours lie on either side of it.
+
+**On the road, in Layout**: A picture where a stated turn reads better.
+
+**Stretches**
+
+How far a detour reaches.
+
+**Not built yet**: no picture shows it helps yet.
+
+An agent states how far a detour reaches, and a stretch that cannot hold is refused as `stretch-blocked`.
+
+- **Commands:** [edge](CLI.md#cli-edge)
+
+- It needs an inner run whose neighbours lie on the same side.
+
+**On the road, in Layout**: A picture where a wider detour reads better.
+
+**The canvas grows for every route**
+
+- **Why**: A step after routing grows the canvas as layout does.
+
 **Delivered by** (1):
 
 - 🟨 [5 Layout](ROADMAP.md#layout-checkpoint)
@@ -1609,10 +1672,6 @@ An agent steers an edge with facts and never with a coordinate. Each fact is sta
 
 - [46 An edge is steered by facts and never by coordinates](DECISIONS.md#an-edge-is-steered-by-facts-and-never-by)
 - [50 The canvas grows with what it holds](DECISIONS.md#the-canvas-grows-with-what-it-holds)
-
-**Relates** (1):
-
-- ⬜ [12 The canvas grows for every route](ISSUES.md#the-canvas-grows-for-every-route)
 
 <a id="clean-edges"></a>
 #### 2.6.5 Clean edges
@@ -1635,81 +1694,33 @@ Edges meet the rules the owner set on 2026-11-07, so that the eye can follow the
   - ✅ An edge runs at least 16 px from a node to the first track of a gutter (2026-11-08).
   - ⬜ The end run beside a gap · the level swap · a side to a side across layers · a way round the outside.
 
+**What clean edges leave open**
+
+- **Why**: A shared run that implies a false edge · a narrow gap where another route reads.
+  - Placement widens a gap for an edge through an empty column, while decision [48 The router draws clean edges and the agent makes their room](DECISIONS.md#the-router-draws-clean-edges-and-the) says the router never widens a gap.
+  - A stated top in the first layer and a side `via` on a tight layer are refused by how the router is built.
+  - Related: decision [47 A good route is one the eye can follow](DECISIONS.md#a-good-route-is-one-the-eye-can-follow).
+- **Evidence**: [end-runs.png](plan/evidence/end-runs.png) · [two-layers-skip-jogs.png](plan/evidence/two-layers-skip-jogs.png) · [false-line.png](plan/evidence/false-line.png)
+- **Next**: [29 Whether edges share a run only when every pair it implies is real](ISSUES.md#whether-edges-share-a-run-only-when), a discussion in TODO
+
+**Files** (3):
+
+- ![end-runs.png](<plan/evidence/end-runs.png>)
+- ![false-line.png](<plan/evidence/false-line.png>)
+- ![two-layers-skip-jogs.png](<plan/evidence/two-layers-skip-jogs.png>)
+
 **Delivered by** (1):
 
 - 🟨 [5 Layout](ROADMAP.md#layout-checkpoint)
+
+**Blocked by** (1):
+
+- ⏸️ [29 Whether edges share a run only when every pair it implies is real](ISSUES.md#whether-edges-share-a-run-only-when)
 
 **Shaped by** (2):
 
 - [48 The router draws clean edges and the agent makes their room](DECISIONS.md#the-router-draws-clean-edges-and-the)
 - [49 Routing trouble that placement can fix is the agent's](DECISIONS.md#routing-trouble-that-placement-can-fix)
-
-**Relates** (1):
-
-- ⬜ [2 What clean edges leave open](ISSUES.md#what-clean-edges-leave-open)
-
-<a id="straight-edges"></a>
-#### 2.6.6 Straight edges
-
-`straight-edges` · 🟨 building · P1 · good-to-have · #steering-an-edge
-
-an edge with no bend
-
-**Not built yet**: no picture shows it helps yet.
-
-An agent states an edge with no bend, and an edge that cannot run straight is refused as `not-straight`.
-
-- **Commands:** [edge](CLI.md#cli-edge)
-
-- It changes only which nodes share a column, so a node may shift sideways.
-
-**On the road, in Layout**: A picture where an edge with no bend reads better.
-
-**Delivered by** (1):
-
-- 🟨 [5 Layout](ROADMAP.md#layout-checkpoint)
-
-<a id="bends"></a>
-#### 2.6.7 Bends
-
-`bends` · 🟨 building · P1 · good-to-have · #steering-an-edge
-
-where an edge turns
-
-**Not built yet**: no picture shows it helps yet.
-
-An agent states where the longest inner run of an edge sits between its neighbours, and a bend that cannot hold is refused as `bend-blocked`.
-
-- **Commands:** [edge](CLI.md#cli-edge)
-
-- It needs an inner run whose neighbours lie on either side of it.
-
-**On the road, in Layout**: A picture where a stated turn reads better.
-
-**Delivered by** (1):
-
-- 🟨 [5 Layout](ROADMAP.md#layout-checkpoint)
-
-<a id="stretches"></a>
-#### 2.6.8 Stretches
-
-`stretches` · 🟨 building · P1 · good-to-have · #steering-an-edge
-
-how far a detour reaches
-
-**Not built yet**: no picture shows it helps yet.
-
-An agent states how far a detour reaches, and a stretch that cannot hold is refused as `stretch-blocked`.
-
-- **Commands:** [edge](CLI.md#cli-edge)
-
-- It needs an inner run whose neighbours lie on the same side.
-
-**On the road, in Layout**: A picture where a wider detour reads better.
-
-**Delivered by** (1):
-
-- 🟨 [5 Layout](ROADMAP.md#layout-checkpoint)
 
 <a id="flow-direction"></a>
 ### 2.7 Flow direction
@@ -1732,7 +1743,7 @@ Layers become columns, so that a diagram reads left to right.
 
 **Delivered by** (1):
 
-- 💭 [10 Later](ROADMAP.md#later)
+- 💭 [9 Later](ROADMAP.md#later)
 
 ---
 
@@ -1897,11 +1908,32 @@ An object the agent gives no ID takes one the engine makes, so the agent names o
   - Today the engine names them such as `api-top-left` · `x-z-label` · `a-order`, and `node --set a-order` is written beside such a block while `check` answers `OK`.
 - How the engine makes an ID and how a mark is named on the command line are not designed yet.
 
-**On the road, in Engineering**: An object takes the ID the agent gives with `--id` and otherwise one the engine makes, and no two objects share an ID.
+**On the road**: An object takes the ID the agent gives with `--id` and otherwise one the engine makes, and no two objects share an ID.
+
+**One registry of the sorts of object**
+
+- **Why**: The sorts of object are listed in about 20 places of the code, and none of them is the source.
+  - Four lists say which sort an ID names: `everyId` in `src/operations/schema.ts` · `SORTS` in `src/operations/apply/shared.ts` · `kindsOf` in `src/pipeline/pipeline.ts` · `showObject` in `src/cli/show.ts`.
+  - The nouns of the command line are listed twice: in `src/cli/nouns/index.ts` and in `src/cli/surface.ts`.
+  - Ten files import the file of each sort, among them `src/operations/ops.ts` · `src/objects/io.ts` · `src/operations/apply/index.ts` · `src/operations/diff/index.ts`.
+  - A label, a note, a mark and a legend entry are facts of their owner under names that differ by sort, so the registry has to hold a part that a sort owns.
+  - The order of a difference across the sorts is behaviour of the whole diagram and stays code.
+- **Found**: a survey of the code, 2026-11-20
+
+**How a command names a label and a mark**
+
+- **Description**: A command names a label and a mark otherwise than the file and every answer do, two names for one thing where decision [80 One name for each thing, and a name says what it is](DECISIONS.md#one-name-for-each-thing-and-a-name-says) asks for one.
+  - `label --set api-db` names a label by its object, and the file and a refusal name it `api-db-label`.
+  - `mark --set db:top-left` names a mark by its node and its slot, and the file and a refusal name it `db-top-left`.
+  - `show api-db` prints `label api-db-label` since 2026-11-26, and `show api-db-label` is refused as `unknown-command`, as [5.1.1 Everything about one object](#everything-about-one-object) records.
+  - An ID takes no `:`, so the file cannot simply take the command's name of a mark.
+- **Created**: 2026-11-26
+- **Found**: checking `show <id>` in the file's words, 2026-11-26.
+- **Related**: [80 One name for each thing, and a name says what it is](DECISIONS.md#one-name-for-each-thing-and-a-name-says)
 
 **Delivered by** (1):
 
-- ⬜ [7 Engineering](ROADMAP.md#engineering)
+- ⬜ [4 Commands an agent learns from](ROADMAP.md#commands-an-agent-learns-from)
 
 **Shaped by** (1):
 
@@ -2008,9 +2040,17 @@ One operation for a common edit or a common shape, such as "put a cache between 
 
 - An agent makes a common edit in one operation, to spend fewer steps.
 
+**Decide the form**
+
+The owner chooses what one operation may combine.
+
+**Test the candidates**
+
+A candidate stays only if a round shows it helps.
+
 **Delivered by** (1):
 
-- 💭 [10 Later](ROADMAP.md#later)
+- 💭 [9 Later](ROADMAP.md#later)
 
 <a id="moving"></a>
 ### 3.7 Moving
@@ -2050,10 +2090,9 @@ objects placed in a stated order
   - Several groups now move as one block, where `group --move g3,g1 --before g2` had been refused as `group-conflict`.
   - Related: decision [78 Every noun is changed by `--set`, `--move` and `--remove`](DECISIONS.md#every-noun-is-changed-by-set-move-and).
 
-**Delivered by** (2):
+**Delivered by** (1):
 
 - ✅ [2 Drawing more](ROADMAP.md#drawing-more)
-- 🟨 [5 Layout](ROADMAP.md#layout-checkpoint)
 
 **Shaped by** (1):
 
@@ -2104,13 +2143,26 @@ Every operation and every command answers fast enough that an agent never waits 
 
 - An agent tries a dozen orders of a layer in a row, to pick the best without waiting.
 
-**On the road, in Engineering**: One operation and one command within the time the goals set, at the size of picture an agent draws.
+**On the road**: One operation and one command within the time the goals set, at the size of picture an agent draws.
   - A write lays out the diagram as it was before to tell new warnings from old, and one operation took up to 87.3 ms on 2026-11-10.
-  - Open: [59 How fast one operation must be once a write lays out the diagram twice](ISSUES.md#how-fast-one-operation-must-be-once-a).
+  - Open: [32 How fast one operation must be once a write lays out the diagram twice](ISSUES.md#how-fast-one-operation-must-be-once-a).
+
+**A command starts in half the time from cached or bundled code**
+
+- **Description**:
+  - `--help` takes 154 ms where an empty Node process takes 17 ms, since each start loads 191 source files.
+  - Node's compile cache took `--help` from 154 ms to 85 ms, with no build step and no new dependency.
+  - One bundled file took `--help` to 69 ms and `show` on the fixture dispatch from 161 ms to 75 ms, with the same output.
+  - The cache writes files to the user's temporary folder, while a bundle needs a build step and a bundler.
+  - Building the schemas takes about 6 ms of a start, so building them only when a command needs them saves little.
+- **Created**: 2026-11-12
+- **Found**: checking how long a command takes to start, with the median of nine runs on one Mac, 2026-11-12.
+- **Next**: the owner says which of the two the package takes when The npm package of [7 Release 0.1.0](ROADMAP.md#release-0-1-0) starts.
+- **Related**: [Speed](GOALS.md#goals-t1-speed)
 
 **Delivered by** (1):
 
-- ⬜ [7 Engineering](ROADMAP.md#engineering)
+- ⬜ [7 Release 0.1.0](ROADMAP.md#release-0-1-0)
 
 ---
 
@@ -2157,12 +2209,11 @@ The title names the picture, and two more texts tell a reader what they see.
 
 - An agent sets the title and says what the picture leaves out, to tell a reader what they see.
 
-**On the road, in Looks and marks**: A diagram may leave its title out, as the owner said on 2026-11-12.
+**On the road**: A diagram may leave its title out, as the owner said on 2026-11-12.
 
-**Delivered by** (2):
+**Delivered by** (1):
 
-- 🟨 [5 Layout](ROADMAP.md#layout-checkpoint)
-- 🟨 [6 Looks and marks](ROADMAP.md#looks-and-marks)
+- ⬜ [4 Commands an agent learns from](ROADMAP.md#commands-an-agent-learns-from)
 
 <a id="legend"></a>
 ### 4.2 Legend
@@ -2253,7 +2304,7 @@ A legend is a small diagram of its own, and a picture may have one or none.
 **Delivered by** (2):
 
 - ✅ [2 Drawing more](ROADMAP.md#drawing-more)
-- 🟨 [6 Looks and marks](ROADMAP.md#looks-and-marks)
+- 🟨 [8 Looks, marks and changes](ROADMAP.md#looks-and-marks)
 
 **Shaped by** (2):
 
@@ -2295,10 +2346,6 @@ A diagram takes its whole look from a stylesheet. `grafical` ships three, and a 
 - An agent picks a built-in stylesheet, to give a diagram the look the user asks for in one word.
 - An agent fills a node with `#red`, to show a status without choosing a color value.
 
-**Delivered by** (1):
-
-- 🟨 [5 Layout](ROADMAP.md#layout-checkpoint)
-
 **Shaped by** (2):
 
 - [66 A stylesheet is a .grafical file, and the built-in ones form a library](DECISIONS.md#a-stylesheet-is-a-grafical-file-and-the)
@@ -2306,7 +2353,7 @@ A diagram takes its whole look from a stylesheet. `grafical` ships three, and a 
 
 **Relates** (1):
 
-- ⬜ [26 A test that each built-in stylesheet reads on its ground](ISSUES.md#a-test-that-each-built-in-stylesheet)
+- ⬜ [4.3.1 Colors by hue](#colors-by-hue)
 
 <a id="colors-by-hue"></a>
 #### 4.3.1 Colors by hue
@@ -2332,6 +2379,14 @@ Every color of every object takes one of six hues in place of a hex value: `#red
   - The owner kept the values on 2026-11-12: `plan/evidence/hue-values.txt` holds the 18 of each stylesheet, and `plan/evidence/hues.png` draws them.
   - Its words come from each color attribute's entry in its sort's table, since the work One declaration for each attribute was done on 2026-12-04.
 
+**A test that each built-in stylesheet reads on its ground**
+
+- **Why**: DESIGNS 15 says the built-in stylesheets must stay readable on every ground, and no test checks a color against its ground.
+  - Six hues take three shades on each of three stylesheets: 54 values in `plan/evidence/hue-values.txt`, which the owner chose by eye on 2026-11-12.
+  - A value changed later could leave a text unreadable on `dark`, and no test would fail.
+  - On 2026-11-13 no file of `src/` or `test/` checks the contrast of two colors.
+- **Found**: the review of 2026-11-12, agreed by the owner on 2026-11-13
+
 **Delivered by** (1):
 
 - 🟨 [3 A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
@@ -2340,9 +2395,10 @@ Every color of every object takes one of six hues in place of a hex value: `#red
 
 - [67 Built-in hues are color values, and each stylesheet draws them its own way](DECISIONS.md#built-in-hues-are-color-values-and-each)
 
-**Relates** (1):
+**Relates** (2):
 
-- ⬜ [26 A test that each built-in stylesheet reads on its ground](ISSUES.md#a-test-that-each-built-in-stylesheet)
+- 🟨 [4.3 Built-in stylesheets](#built-in-stylesheets)
+- [15 A simple diagram needs no setting](DESIGNS.md#a-simple-diagram-needs-no-setting)
 
 <a id="a-default-look-that-needs-no-tuning"></a>
 #### 4.3.2 A default look that needs no tuning
@@ -2447,7 +2503,7 @@ A team's own typeface in the picture.
 
 **Delivered by** (1):
 
-- 💭 [10 Later](ROADMAP.md#later)
+- 💭 [9 Later](ROADMAP.md#later)
 
 <a id="label-text"></a>
 ### 4.6 Label text
@@ -2488,20 +2544,9 @@ An agent may set where a text breaks and how its lines line up. A text the agent
   - A break in one is refused today as `missing-glyph`, which names no character.
   - Related: decision [55 An agent sets a label's breaks and its alignment](DECISIONS.md#an-agent-sets-a-label-s-breaks-and-its).
 
-**Delivered by** (1):
+**Bold and monospace**
 
-- 🟨 [6 Looks and marks](ROADMAP.md#looks-and-marks)
-
-**Shaped by** (1):
-
-- [55 An agent sets a label's breaks and its alignment](DECISIONS.md#an-agent-sets-a-label-s-breaks-and-its)
-
-<a id="bold-and-monospace"></a>
-#### 4.6.1 Bold and monospace
-
-`bold-and-monospace` · ⬜ agreed · P2 · good-to-have · #looks
-
-part of a label set apart
+Part of a label set apart.
 
 Part of a label may be bold or monospace, such as the name of a field or a command.
 
@@ -2510,7 +2555,11 @@ Part of a label may be bold or monospace, such as the name of a field or a comma
 
 **Delivered by** (1):
 
-- 🟨 [6 Looks and marks](ROADMAP.md#looks-and-marks)
+- 🟨 [8 Looks, marks and changes](ROADMAP.md#looks-and-marks)
+
+**Shaped by** (1):
+
+- [55 An agent sets a label's breaks and its alignment](DECISIONS.md#an-agent-sets-a-label-s-breaks-and-its)
 
 <a id="region-labels"></a>
 ### 4.7 Region labels
@@ -2552,7 +2601,7 @@ A diagram, a group, a layer, a lane and a column are all regions, and each place
 
 **Relates** (1):
 
-- ⬜ [22 A side title keeps the edges further off than it needs](ISSUES.md#a-side-title-keeps-the-edges-further-off)
+- ⬜ [5 Things that do not keep clear of each other](ISSUES.md#things-that-do-not-keep-clear)
 
 <a id="label-looks"></a>
 ### 4.8 Label looks
@@ -2580,9 +2629,17 @@ A label may mark styles, as any object does.
 
 - An agent gives a label a background, to make one edge's meaning stand out.
 
+**Looks for every label**
+
+The label of a node · a group · a lane marks a style as an edge's label does.
+
+**Every look in a style**
+
+`<style>` holds fill · border · border-width · color · weight, and grows to every look `grafical` draws.
+
 **Delivered by** (1):
 
-- 🟨 [6 Looks and marks](ROADMAP.md#looks-and-marks)
+- 🟨 [8 Looks, marks and changes](ROADMAP.md#looks-and-marks)
 
 **Shaped by** (3):
 
@@ -2651,7 +2708,7 @@ The agent's view of a diagram, in place of reading the file.
 
 **Relates** (1):
 
-- ⬜ [23 Every attribute an object holds on its line of `show`](ISSUES.md#every-attribute-an-object-holds-on-its)
+- ⬜ 56 Clean up after A good picture with nothing tuned (`clean-up-after-a-good-picture-with`)
 
 <a id="everything-about-one-object"></a>
 #### 5.1.1 Everything about one object
@@ -2676,11 +2733,11 @@ The agent's view of a diagram, in place of reading the file.
 
 - An agent asks why a node is red, to find the style that colors it.
 
-**On the road, in Knowing the picture**: `show <id>` takes any object and gives what the picture shows of it and as much of the file as it can.
+**On the road**: `show <id>` takes any object and gives what the picture shows of it and as much of the file as it can.
 
 **Delivered by** (1):
 
-- ⬜ [4 Knowing the picture](ROADMAP.md#knowing-the-picture)
+- ⬜ [4 Commands an agent learns from](ROADMAP.md#commands-an-agent-learns-from)
 
 **Shaped by** (1):
 
@@ -2901,16 +2958,17 @@ A warning for each fault the owner's eye finds in a picture and a measure can st
 
 - An agent that drew seven edges into one side of a node reads a warning that names the node, to give it room.
 
-**On the road, in Knowing the picture**: A warning states each of the nine faults of 2026-11-12 that a measure can state.
-  - Open: [49 Which measure states each of the nine faults](ISSUES.md#which-measure-states-each-of-the-nine).
+**On the road**: A warning states each of the nine faults of 2026-11-12 that a measure can state.
+  - Open: [23 Which measure states each of the nine faults](ISSUES.md#which-measure-states-each-of-the-nine).
 
 **Delivered by** (1):
 
-- ⬜ [4 Knowing the picture](ROADMAP.md#knowing-the-picture)
+- 🟨 [3 A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
 
-**Blocked by** (1):
+**Blocked by** (2):
 
-- ⏸️ [49 Which measure states each of the nine faults](ISSUES.md#which-measure-states-each-of-the-nine)
+- ⬜ [2 A round with today's commands](ISSUES.md#a-round-with-today-s-commands)
+- ⏸️ [23 Which measure states each of the nine faults](ISSUES.md#which-measure-states-each-of-the-nine)
 
 **Shaped by** (2):
 
@@ -2919,7 +2977,7 @@ A warning for each fault the owner's eye finds in a picture and a measure can st
 
 **Relates** (1):
 
-- ⬜ [28 A model screens pictures by the rubric](ISSUES.md#a-model-screens-pictures-by-the-rubric)
+- ⬜ [13 A model screens pictures by the rubric](ISSUES.md#a-model-screens-pictures-by-the-rubric)
 
 <a id="check"></a>
 ### 5.4 Check
@@ -2966,12 +3024,12 @@ What `grafical` prints, the state of a diagram and the live viewer read at a gla
 
 - The owner glances at the viewer, to see where a drawing stands without reading records.
 
-**On the road, in Engineering**: Answers · the state of a diagram · the live viewer, each made clearer for an agent and for the person who watches.
+**On the road**: Answers · the state of a diagram · the live viewer, each made clearer for an agent and for the person who watches.
   - The owner asked for it on 2026-11-11, after the command line was rebuilt in Commands and styles of [2 Drawing more](ROADMAP.md#drawing-more).
 
 **Delivered by** (1):
 
-- ⬜ [7 Engineering](ROADMAP.md#engineering)
+- ⬜ [4 Commands an agent learns from](ROADMAP.md#commands-an-agent-learns-from)
 
 ---
 
@@ -3049,12 +3107,9 @@ A diagram becomes objects with attributes and relations, with types an agent can
 - [A sound file](GOALS.md#goals-r4-a-sound-file)
 - [Diff size](GOALS.md#goals-m2-diff-size)
 
-**Relates** (4):
+**Relates** (1):
 
-- ⬜ [6 A name for the form's version](ISSUES.md#a-name-for-the-form-s-version)
-- ⬜ [16 Blocks that never move](ISSUES.md#blocks-that-never-move)
-- ⬜ [17 No default type in the file](ISSUES.md#no-default-type-in-the-file)
-- ⬜ [20 One name for a node's text](ISSUES.md#one-name-for-a-node-s-text)
+- ⬜ [6.1.2 A tuned file form](#a-tuned-file-form)
 
 <a id="a-tuned-file-form"></a>
 #### 6.1.2 A tuned file form
@@ -3073,11 +3128,67 @@ The file form gets its last improvements before the first release, since after i
 
 - An engineer reads a diagram's file in a review, to follow a change without the picture.
 
-**On the road, in Engineering**: What the form holds and how it reads in a diff are improved before The npm package of [9 Release 0.1.0](ROADMAP.md#release-0-1-0) publishes it.
+**On the road**: What the form holds and how it reads in a diff are improved before The npm package of [7 Release 0.1.0](ROADMAP.md#release-0-1-0) publishes it.
+
+**One name for a node's text**
+
+- **Why**: A node's words are `text:` in the file and `--label` on the command line, two names for one thing.
+  - decision [80 One name for each thing, and a name says what it is](DECISIONS.md#one-name-for-each-thing-and-a-name-says) asks for one.
+  - The file form is fixed at the first release, so the name is settled before it.
+  - On 2026-11-13 `node --set x --label X` writes `text: "X"`.
+  - The help calls the text of `--label` its name in four flags, and the refusal `unknown-type` calls a type's ID its name.
+- **Found**: a review of the file form, 2026-11-11
+- **Next**: the owner picks the one name
+
+**A name for the form's version**
+
+- **Why**: A file's `<diagram>` block opens with `format: 1`, the version of the file's form, which lets a `grafical` refuse a file written by a newer one.
+  - The owner could not tell from the name what it is, on 2026-11-12.
+  - The model holds it as `format` since 2026-11-26, and follows the name the owner picks.
+  - Related: decision [80 One name for each thing, and a name says what it is](DECISIONS.md#one-name-for-each-thing-and-a-name-says).
+- **Found**: the owner reading how the diagram's attributes are declared, 2026-11-12
+- **Next**: the owner picks the name, such as `format-version`
+
+**A mark takes the words of every object**
+
+- **Why**: A text mark's colors are `--bg` and `--fg` where every other object says `--fill` and `--color`, and its shapes are `square` · `rounded` · `pill` where a badge is to take `box` · `pill`.
+  - The planned flags of `mark` in CLI.md hold the new words.
+  - It was part of [1.2.7 Badge looks](#badge-looks), which comes after the release, while a word of the file cannot change after it.
+- **Found**: reordering the roadmap, 2026-12-09
+
+**Whether a file mark's size is quoted**
+
+- **Description**: A text mark writes its size as `size: "s"` and a file mark as `size: s`, two forms in the file for one attribute.
+  - So a file mark still writes its block by hand, while every other block comes from its table.
+  - One form changes the file format, which is the owner's to choose.
+- **Created**: 2026-12-04
+- **Found**: the last batch of the work One declaration for each attribute, 2026-12-04.
+
+**Blocks that never move**
+
+- **Why**: A block keeps its place in the file, and a new one goes after the last of its sort.
+  - The owner chose it on 2026-11-12 over blocks sorted by ID, since appending needs no rule of order.
+  - The blocks of nodes and of layers follow their places today: moving one node to another layer changes 14 lines, where 2 state the move.
+  - An edge's block stays when its ends change.
+  - Lanes and columns were not tried.
+  - Related: decision [26 The file is blocks of attributes, and a reference carries @](DECISIONS.md#the-file-is-blocks-of-attributes-and-a).
+
+**No default type in the file**
+
+- **Why**: A node of the type `service` and an edge of the type `call` write no `type`, as every other default is left out.
+  - The owner chose it on 2026-11-12 over an exception for the two in the spec.
+  - A file without those lines is read and drawn today, and the next write puts them back.
+  - The fixture dispatch holds 32 such lines in its 541.
+  - A group of the default type writes none already.
 
 **Delivered by** (1):
 
-- ⬜ [7 Engineering](ROADMAP.md#engineering)
+- ⬜ [4 Commands an agent learns from](ROADMAP.md#commands-an-agent-learns-from)
+
+**Relates** (2):
+
+- ⬜ [1.2.7 Badge looks](#badge-looks)
+- ✅ [6.1.1 The object model](#the-object-model)
 
 <a id="render"></a>
 ### 6.2 Render
@@ -3167,11 +3278,11 @@ A person watches a diagram being drawn step by step: each operation drawn in tur
 
 - The owner plays back how an agent built a picture, to see where it went wrong.
 
-**On the road, in Later**: A person plays a drawing step by step, with what each step changed marked.
+**On the road**: A person plays a drawing step by step, with what each step changed marked.
 
 **Delivered by** (1):
 
-- 💭 [10 Later](ROADMAP.md#later)
+- 🟨 [8 Looks, marks and changes](ROADMAP.md#looks-and-marks)
 
 <a id="diff"></a>
 ### 6.4 Diff
@@ -3219,11 +3330,11 @@ Two versions of a diagram drawn with what changed marked, so a reviewer sees wha
 
 - A reviewer opens a pull request that changes the architecture, to see at a glance which nodes and edges changed.
 
-**On the road, in Later**: Two versions drawn with what changed marked, for a reviewer.
+**On the road**: Two versions drawn with what changed marked, for a reviewer.
 
 **Delivered by** (1):
 
-- 💭 [10 Later](ROADMAP.md#later)
+- 🟨 [8 Looks, marks and changes](ROADMAP.md#looks-and-marks)
 
 ---
 
@@ -3289,7 +3400,7 @@ The entry page and one page per command hold everything an agent needs to use `g
 
 **Relates** (1):
 
-- ⬜ [19 Layer labels the help's example never draws](ISSUES.md#layer-labels-the-help-s-example-never)
+- 🟨 [7.2 Guides](#guides)
 
 <a id="guides"></a>
 ### 7.2 Guides
@@ -3330,27 +3441,11 @@ Guidance for an agent that wants it: what a good picture means to its reader, an
 - An agent reads how a kind of diagram can be drawn, to choose its own way with the conventions a reader knows.
 - An agent checks its picture against a list before it stops, to catch more than one fault.
 
-**On the road, in Knowing the picture**: `grafical guide` gives the general guidance, and the guide of each kind says how it can be drawn.
+**On the road**: `grafical guide` gives the general guidance, and the guide of each kind says how it can be drawn.
 
-**Delivered by** (1):
+**A check before stopping**
 
-- ⬜ [4 Knowing the picture](ROADMAP.md#knowing-the-picture)
-
-**Shaped by** (2):
-
-- [81 Help for the tool, guides for best practice](DECISIONS.md#help-for-the-tool-guides-for-best)
-- [82 A guide guides and is no manual](DECISIONS.md#a-guide-guides-and-is-no-manual)
-
-**Relates** (1):
-
-- ⬜ [28 A model screens pictures by the rubric](ISSUES.md#a-model-screens-pictures-by-the-rubric)
-
-<a id="a-check-before-stopping"></a>
-#### 7.2.1 A check before stopping
-
-`a-check-before-stopping` · ⬜ agreed · P2 · good-to-have · #check-before-stopping
-
-look at the picture and check it against a list
+Look at the picture and check it against a list.
 
 An agent looks at its picture and checks it against a list before it stops.
 
@@ -3359,19 +3454,30 @@ An agent looks at its picture and checks it against a list before it stops.
 - `grafical guide` holds the points of a good picture, written for an agent.
 - The last step of the entry page's way of working tells an agent to look at the picture and check it against `grafical guide` before it stops.
 
-**On the road, in Knowing the picture**: `grafical guide` holds the list, and the entry page points to it as the last step.
+**On the road**: `grafical guide` holds the list, and the entry page points to it as the last step.
+
+**Layer labels the help's example never draws**
+
+- **Why**: The example of `diagram --set --help` gives its four layers labels, and a layer's label is drawn only when the layer is drawn, so the example teaches labels that never show.
+  - An agent reads the help's example before it draws.
+  - A Haiku session of 2026-11-06 did not see the labels of its layers in its picture, as [12 A round answers what agents lack and what a picture costs](ISSUES.md#a-round-answers-what-agents-lack-and) records.
+  - On 2026-11-13 the example still labels `row-callers` · `row-entry` · `row-core` · `row-store`.
+- **Found**: a review of the command line, 2026-11-11
 
 **Delivered by** (1):
 
-- ⬜ [4 Knowing the picture](ROADMAP.md#knowing-the-picture)
+- ⬜ [4 Commands an agent learns from](ROADMAP.md#commands-an-agent-learns-from)
 
-**Shaped by** (1):
+**Shaped by** (3):
 
 - [5 An agent checks its own picture against a list](DECISIONS.md#an-agent-checks-its-own-picture-against)
+- [81 Help for the tool, guides for best practice](DECISIONS.md#help-for-the-tool-guides-for-best)
+- [82 A guide guides and is no manual](DECISIONS.md#a-guide-guides-and-is-no-manual)
 
-**Relates** (1):
+**Relates** (2):
 
-- ⬜ [28 A model screens pictures by the rubric](ISSUES.md#a-model-screens-pictures-by-the-rubric)
+- ✅ [7.1 Help](#help-feature)
+- ⬜ [13 A model screens pictures by the rubric](ISSUES.md#a-model-screens-pictures-by-the-rubric)
 
 <a id="what-comes-next"></a>
 ### 7.3 What comes next
@@ -3398,11 +3504,11 @@ Every answer ends with what can follow it, so an agent learns where it can go fr
 
 - An agent reads what can follow a write, to find a way it did not know `grafical` has.
 
-**On the road, in Knowing the picture**: Every answer names the commands and pages that can follow it.
+**On the road**: Every answer names the commands and pages that can follow it.
 
 **Delivered by** (1):
 
-- ⬜ [4 Knowing the picture](ROADMAP.md#knowing-the-picture)
+- ⬜ [4 Commands an agent learns from](ROADMAP.md#commands-an-agent-learns-from)
 
 **Shaped by** (1):
 
@@ -3421,7 +3527,7 @@ Diagrams that do not fit layers. Each is a type that sets a diagram's space and 
 
 **Relates** (1):
 
-- ⬜ [32 A type of diagram has fixed places](ISSUES.md#a-type-of-diagram-has-fixed-places)
+- ⬜ [15 A type of diagram has fixed places](ISSUES.md#a-type-of-diagram-has-fixed-places)
 
 <a id="sequence-diagrams"></a>
 ### 8.1 Sequence diagrams
@@ -3442,7 +3548,7 @@ Messages between parties in time order.
 
 **Delivered by** (1):
 
-- 💭 [10 Later](ROADMAP.md#later)
+- 💭 [9 Later](ROADMAP.md#later)
 
 <a id="pyramids"></a>
 ### 8.2 Pyramids
@@ -3463,7 +3569,7 @@ Layers stacked as a pyramid.
 
 **Delivered by** (1):
 
-- 💭 [10 Later](ROADMAP.md#later)
+- 💭 [9 Later](ROADMAP.md#later)
 
 <a id="entity-relationship-and-class-diagrams"></a>
 ### 8.3 Entity-relationship and class diagrams
@@ -3484,7 +3590,7 @@ Tables or classes and how they relate. These may be a diagram type or a node typ
 
 **Delivered by** (1):
 
-- 💭 [10 Later](ROADMAP.md#later)
+- 💭 [9 Later](ROADMAP.md#later)
 
 <a id="gantt-charts"></a>
 ### 8.4 Gantt charts
@@ -3505,7 +3611,7 @@ Items on one axis of time, each placed and sized by its dates.
 
 **Delivered by** (1):
 
-- 💭 [10 Later](ROADMAP.md#later)
+- 💭 [9 Later](ROADMAP.md#later)
 
 <a id="mind-maps"></a>
 ### 8.5 Mind maps
@@ -3526,7 +3632,7 @@ Ideas that branch from a centre, with depth as the distance from it.
 
 **Delivered by** (1):
 
-- 💭 [10 Later](ROADMAP.md#later)
+- 💭 [9 Later](ROADMAP.md#later)
 
 <a id="overlapping-sets"></a>
 ### 8.6 Overlapping sets
@@ -3547,7 +3653,7 @@ Sets drawn so that what two of them share lies where they overlap.
 
 **Delivered by** (1):
 
-- 💭 [10 Later](ROADMAP.md#later)
+- 💭 [9 Later](ROADMAP.md#later)
 
 ---
 
@@ -3579,7 +3685,7 @@ A diagram started from a Mermaid file.
 
 **Delivered by** (1):
 
-- 💭 [10 Later](ROADMAP.md#later)
+- 💭 [9 Later](ROADMAP.md#later)
 
 <a id="draw-io-files"></a>
 ### 9.2 draw.io files
@@ -3600,7 +3706,7 @@ A diagram started from a draw.io file.
 
 **Delivered by** (1):
 
-- 💭 [10 Later](ROADMAP.md#later)
+- 💭 [9 Later](ROADMAP.md#later)
 
 <a id="excalidraw-files"></a>
 ### 9.3 Excalidraw files
@@ -3621,7 +3727,7 @@ A diagram started from an Excalidraw file.
 
 **Delivered by** (1):
 
-- 💭 [10 Later](ROADMAP.md#later)
+- 💭 [9 Later](ROADMAP.md#later)
 
 <a id="someone-else-s-picture"></a>
 ### 9.4 Someone else's picture
@@ -3638,13 +3744,23 @@ An agent given a picture someone else drew redraws the same content with `grafic
 
 - An agent redraws a picture, to carry on from a diagram that has no source file and improve its look.
 
+**Choose the reference pictures**
+
+- **Why**: The owner picks a fixed set of pictures drawn by others.
+  - The owner chose on 2026-11-13 that they come once `grafical` is tuned, as a challenge it can meet with effort.
+  - A picture beyond what facts can say is no challenge but a bar out of reach.
+
+**Copy reference pictures**
+
+- **Why**: The strongest model on sale redraws each reference picture.
+
 **Delivered by** (1):
 
-- 🟨 [8 The hardest pictures](ROADMAP.md#the-hardest-pictures)
+- 🟨 [6 The hardest pictures](ROADMAP.md#the-hardest-pictures)
 
 **Relates** (1):
 
-- ⬜ [11 Hand an agent a picture](ISSUES.md#hand-an-agent-a-picture)
+- ⬜ 104 Copy two pictures to find what facts cannot say (`copy-two-pictures`)
 
 ---
 
@@ -3676,7 +3792,7 @@ Several pictures of parts of one file.
 
 **Delivered by** (1):
 
-- 💭 [10 Later](ROADMAP.md#later)
+- 💭 [9 Later](ROADMAP.md#later)
 
 <a id="folded-groups"></a>
 ### 10.2 Folded groups
@@ -3697,7 +3813,7 @@ A group drawn folded into one node in a view.
 
 **Delivered by** (1):
 
-- 💭 [10 Later](ROADMAP.md#later)
+- 💭 [9 Later](ROADMAP.md#later)
 
 <a id="one-catalog-of-systems"></a>
 ### 10.3 One catalog of systems
@@ -3718,7 +3834,7 @@ Many diagrams that share one list of systems.
 
 **Delivered by** (1):
 
-- 💭 [10 Later](ROADMAP.md#later)
+- 💭 [9 Later](ROADMAP.md#later)
 
 ---
 
@@ -3746,15 +3862,21 @@ install with one command
 
 - An engineer installs `grafical` with one command, to give an agent the tool.
 
+**A package that can be published**
+
+- **Why**: `package.json` is still private at version 0.0.0, as on 2026-11-13.
+
+**Publish 0.1.0**
+
+- **Why**: The first version on npm.
+
+**Install from npm**
+
+- **Why**: The install steps use npm in place of a clone.
+
 **Delivered by** (1):
 
-- ⬜ [9 Release 0.1.0](ROADMAP.md#release-0-1-0)
-
-**Relates** (3):
-
-- ⬜ [16 A package that can be published](ISSUES.md#a-package-that-can-be-published)
-- ⬜ [21 Publish 0.1.0](ISSUES.md#publish-0-1-0)
-- ⬜ [22 Install from npm](ISSUES.md#install-from-npm)
+- ⬜ [7 Release 0.1.0](ROADMAP.md#release-0-1-0)
 
 <a id="an-mcp-server"></a>
 ### 11.2 An MCP server
@@ -3775,7 +3897,7 @@ The same operations served to an agent without a shell.
 
 **Delivered by** (1):
 
-- 💭 [10 Later](ROADMAP.md#later)
+- 💭 [9 Later](ROADMAP.md#later)
 
 <a id="a-skill-for-agents"></a>
 ### 11.3 A skill for agents
@@ -3796,7 +3918,7 @@ An agent that has `grafical` installed finds it and knows when a picture calls f
 
 **Delivered by** (1):
 
-- ⬜ [9 Release 0.1.0](ROADMAP.md#release-0-1-0)
+- ⬜ [7 Release 0.1.0](ROADMAP.md#release-0-1-0)
 
 ---
 

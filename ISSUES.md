@@ -9,64 +9,37 @@ Status: 💭 idea · ⬜ agreed · 📐 specced · 🟨 building · ❔ claimed 
 ```
 Issues
 ├── ⬜ 1 Pages for the owner's verdicts  [pages-for-the-owner-s-verdicts]
-├── ⬜ 2 The first numbers  [the-first-numbers]
-├── ⬜ 3 The code's names as on the command line  [the-code-s-names-as-on-the-command-line]
-├── ⬜ 4 One context for the layout's stages  [one-context-for-the-layout-s-stages]
-├── ⬜ 5 Fewer repeated tries in the router  [fewer-repeated-tries-in-the-router]
-├── ⬜ 6 A name for the form's version  [a-name-for-the-form-s-version]
-├── ⬜ 7 What the check of 2026-11-09 left  [what-the-check-of-2026-11-09-left]
-├── ⬜ 8 Cut the cost of a first draft  [cut-the-cost-of-a-first-draft]
-├── ⬜ 9 What the first report run asked  [what-the-first-report-run-asked]
-├── ⬜ 10 Choose the reference pictures  [choose-the-reference-pictures]
-├── ⬜ 11 Hand an agent a picture  [hand-an-agent-a-picture]
-├── ⬜ 12 Copy reference pictures  [copy-reference-pictures]
-├── ⬜ 13 Private reference brief  [private-reference-brief]
-├── ⬜ 14 The other ways in a round  [the-other-ways-in-a-round]
-├── ⬜ 15 Set the red line  [set-the-red-line]
-├── ⬜ 16 A package that can be published  [a-package-that-can-be-published]
-├── ⬜ 17 Fix the font name tables  [fix-the-font-name-tables]
-├── ⬜ 18 Credit Twemoji  [credit-twemoji]
-├── ⬜ 19 Pictures in the proposal  [pictures-in-the-proposal]
-├── ⬜ 20 A check for the rules of a commit  [a-check-for-the-rules-of-a-commit]
-├── ⬜ 21 Publish 0.1.0  [publish-0-1-0]
-├── ⬜ 22 Install from npm  [install-from-npm]
-├── ⬜ 23 A name for a diagram's type  [a-name-for-a-diagram-s-type]
-├── ⬜ 24 The space the router works in  [the-space-the-router-works-in]
-├── 🟨 25 Every smell `broom` finds is cleared  [every-smell-broom-finds-is-cleared-issue]
-├── ⬜ 26 A test that each built-in stylesheet reads on its ground  [a-test-that-each-built-in-stylesheet]
-├── ⬜ 27 A round answers what agents lack and what a picture costs  [a-round-answers-what-agents-lack-and]
-├── ⬜ 28 A model screens pictures by the rubric  [a-model-screens-pictures-by-the-rubric]
-├── ⬜ 29 Every kind of diagram in a round  [every-kind-of-diagram-in-a-round]
-├── 🟨 30 A shape is one file and a type of node is data  [a-shape-is-one-file-and-a-type-of-node]
-├── ⬜ 31 One registry of the sorts of object  [one-registry-of-the-sorts-of-object]
-├── ⬜ 32 A type of diagram has fixed places  [a-type-of-diagram-has-fixed-places]
-├── ⬜ 33 A loaded diagram is one value  [a-loaded-diagram-is-one-value]
-├── ⬜ 34 A weight level is checked in one place  [a-weight-level-is-checked-in-one-place]
-├── 💭 35 What the clean-up of 2026-11-19 left for the owner to say  [what-the-clean-up-of-2026-11-19-left-for]
-├── 💭 36 What the structure of 2026-11-20 leaves open  [what-the-structure-of-2026-11-20-leaves]
-├── 💭 37 Where the documents differ from the guides of the `what-we-build` skill  [where-the-documents-differ-from-the]
-├── 💭 38 Whether a file mark's size is quoted  [whether-a-file-mark-s-size-is-quoted]
-├── 💭 39 How a command names a label and a mark  [how-a-command-names-a-label-and-a-mark]
-├── 💭 40 Whether a node may sit off the grid  [whether-a-node-may-sit-off-the-grid]
-├── 💭 41 Why a test of the viewer fails at times  [why-a-test-of-the-viewer-fails-at-times]
-├── 💭 42 How the help, the guides and what comes next fit together  [how-the-help-the-guides-and-what-comes]
-├── 💭 43 How the model's screening works  [how-the-model-s-screening-works]
-├── 💭 44 Which crossings the counts count  [which-crossings-the-counts-count]
-├── 💭 45 Whether `broom`'s limits replace the bar of CONTRIBUTING  [whether-broom-s-limits-replace-the-bar]
-├── 💭 46 Which suggestions of the review of 2026-11-12 become work  [which-suggestions-of-the-review-of-2026]
-├── 💭 47 What only the owner can settle from the review of 2026-11-12  [what-only-the-owner-can-settle-from-the]
-├── 💭 48 Tasks of the roadmap that break the skill's rules  [tasks-of-the-roadmap-that-break-the]
-├── ⏸️ 49 Which measure states each of the nine faults  [which-measure-states-each-of-the-nine]
-├── ⏸️ 50 Whether `d2` joins the other ways  [whether-d2-joins-the-other-ways]
-├── 💭 51 Whether `compact` sets no margin on a node  [whether-compact-sets-no-margin-on-a-node]
-├── 💭 52 Which way the rules for a commit are checked  [which-way-the-rules-for-a-commit-are]
-├── ⏸️ 53 Which of the router's repeated tries go  [which-of-the-router-s-repeated-tries-go]
-├── 💭 54 A write says how far the picture moved  [a-write-says-how-far-the-picture-moved]
-├── 💭 55 A command starts in half the time from cached or bundled code  [a-command-starts-in-half-the-time-from]
-├── ⏸️ 56 Whether edges share a run only when every pair it implies is real  [whether-edges-share-a-run-only-when]
-├── 💭 57 A person adjusts a picture by drags that state facts  [a-person-adjusts-a-picture-by-drags-that]
-├── ⏸️ 58 Whether an SVG a model tunes by the pixel fits the philosophy  [whether-an-svg-a-model-tunes-by-the]
-└── ⏸️ 59 How fast one operation must be once a write lays out the diagram twice  [how-fast-one-operation-must-be-once-a]
+├── ⬜ 2 A round with today's commands  [a-round-with-today-s-commands]
+├── ⬜ 3 The layout is handed all it reads  [one-context-for-the-layout-s-stages]
+├── ⬜ 4 Fewer repeated tries in the router  [fewer-repeated-tries-in-the-router]
+├── ⬜ 5 The round of the MVP bar, with the private reference brief  [the-round-of-the-mvp-bar]
+├── ⬜ 6 Set the red line and stand inside it  [set-the-red-line]
+├── ⬜ 7 Fonts and emoji under their licenses  [fonts-and-emoji-under-their-licenses]
+├── ⬜ 8 Pictures in the proposal  [pictures-in-the-proposal]
+├── ⬜ 9 A check for the rules of a commit  [a-check-for-the-rules-of-a-commit]
+├── ⬜ 10 The space the router works in  [the-space-the-router-works-in]
+├── 🟨 11 Every smell `broom` finds is cleared  [every-smell-broom-finds-is-cleared-issue]
+├── ⬜ 12 A round answers what agents lack and what a picture costs  [a-round-answers-what-agents-lack-and]
+├── ⬜ 13 A model screens pictures by the rubric  [a-model-screens-pictures-by-the-rubric]
+├── ✅ 14 A shape is one file and a type of node is data  [a-shape-is-one-file-and-a-type-of-node]
+├── ⬜ 15 A type of diagram has fixed places  [a-type-of-diagram-has-fixed-places]
+├── ⏸️ 16 What the structure of 2026-11-20 leaves open  [what-the-structure-of-2026-11-20-leaves]
+├── 🚫 17 Where the documents differ from the guides of the `what-we-build` skill  [where-the-documents-differ-from-the]
+├── 💭 18 Whether a node may sit off the grid  [whether-a-node-may-sit-off-the-grid]
+├── 💭 19 How the help, the guides and what comes next fit together  [how-the-help-the-guides-and-what-comes]
+├── ⏸️ 20 How the model's screening works  [how-the-model-s-screening-works]
+├── 💭 21 What is left of the review of 2026-11-12  [which-suggestions-of-the-review-of-2026]
+├── 🚫 22 Tasks of the roadmap that break the skill's rules  [tasks-of-the-roadmap-that-break-the]
+├── ⏸️ 23 Which measure states each of the nine faults  [which-measure-states-each-of-the-nine]
+├── ⏸️ 24 Whether `d2` joins the other ways  [whether-d2-joins-the-other-ways]
+├── 💭 25 Whether `compact` sets no margin on a node  [whether-compact-sets-no-margin-on-a-node]
+├── 💭 26 Which way the rules for a commit are checked  [which-way-the-rules-for-a-commit-are]
+├── ⏸️ 27 Which of the router's repeated tries go  [which-of-the-router-s-repeated-tries-go]
+├── 💭 28 A write says how far the picture moved  [a-write-says-how-far-the-picture-moved]
+├── ⏸️ 29 Whether edges share a run only when every pair it implies is real  [whether-edges-share-a-run-only-when]
+├── 💭 30 A person adjusts a picture by drags that state facts  [a-person-adjusts-a-picture-by-drags-that]
+├── ⏸️ 31 Whether an SVG a model tunes by the pixel fits the philosophy  [whether-an-svg-a-model-tunes-by-the]
+└── ⏸️ 32 How fast one operation must be once a write lays out the diagram twice  [how-fast-one-operation-must-be-once-a]
 ```
 
 ---
@@ -93,49 +66,56 @@ Issues
 
 ---
 
-<a id="the-first-numbers"></a>
-### 2 The first numbers
+<a id="a-round-with-today-s-commands"></a>
+### 2 A round with today's commands
 
-`the-first-numbers` · ⬜ agreed · #bench #command-use
+`a-round-with-today-s-commands` · ⬜ agreed · #bench #command-use
+
+**The first numbers**
 
 - **Why**: The counts of a round drawn with today's commands.
   - The last full round on 2026-10-18 used the old form: 434 calls led by `apply` with a batch file · `render` · `check` · `try`.
   - A round with today's commands costs money, so its total goes to the owner first.
 
-**Delivered by** (1):
+**The other ways in a round**
 
-- ⬜ [4 Knowing the picture](ROADMAP.md#knowing-the-picture)
+- **Why**: A round draws each basic task as Mermaid and as SVG written directly, by the same model.
 
----
+**Every kind of diagram in a round**
 
-<a id="the-code-s-names-as-on-the-command-line"></a>
-### 3 The code's names as on the command line
-
-`the-code-s-names-as-on-the-command-line` · ⬜ agreed · #clean-up #refactor
-
-- **Why**: The code keeps three names the command line and the documents lost, and a reader of the code has to translate each.
-  - It says `kind` where the command line says type, in two senses: the shape a type draws and the type itself.
-  - It says `slot` for a seat, while on the command line a slot is only the place of a mark on a node.
-  - It says `theme` for the look a stylesheet gives.
-  - On 2026-11-13 `src/` says `kind` 417 times, `slot` 202 times and `theme` 153 times.
-  - The owner added `slot` and `theme` to it on 2026-11-13.
-  - Since 2026-11-26 a node, an edge and a group hold one `type`, and `kind` still names a built-in type in the theme, the laid-out picture and the operations.
-    - That day `src/` says `kind` or `kinds` 352 times in 79 files, some of them for the sort of a problem or of an edge's end.
+- **Why**: Each kind of diagram that a guide covers is drawn in a round from its loose prompt, so that the hardest pictures are measured kind by kind.
+  - The prompts: `order-states` · `refund-flow` · `checkout-dependencies` · the public brief with groups · `laptop-swimlane` · `steps-data-flow` · `delivery-events` · `booking-c4` · `photo-cloud` · `catalog-deployment`.
+- **Found**: the roadmap's Every kind of diagram of [6 The hardest pictures](ROADMAP.md#the-hardest-pictures), merged on 2026-11-13
 
 **Delivered by** (1):
 
-- 🟨 [5 Layout](ROADMAP.md#layout-checkpoint)
+- 🟨 [3 A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
+
+**Blocks** (2):
+
+- ⬜ [1.1.9 More shapes](FEATURES.md#more-shapes)
+- ⬜ [5.3.10 The faults a reader meets](FEATURES.md#the-faults-a-reader-meets)
 
 ---
 
 <a id="one-context-for-the-layout-s-stages"></a>
-### 4 One context for the layout's stages
+### 3 The layout is handed all it reads
 
 `one-context-for-the-layout-s-stages` · ⬜ agreed · #clean-up #refactor
+
+**One context for the layout's stages**
 
 - **Why**: Each stage hands the next all it holds, so a value one stage writes late can go stale in the next.
   - The owner asked for it on 2026-11-12 ahead of the layout's open work, since it stands in the way of every fix there.
   - The column grid's builder shared its state through closures until 2026-11-19, when it was split into named steps over one explicit state.
+
+**A loaded diagram is one value**
+
+- **Why**: Reading a diagram's stylesheet and the pictures of its marks fills tables that the layout, the checker and the renderer read behind their arguments.
+  - `provideStylesheet` fills a table in `src/theme/themes.ts`, and `themeOf` reads it from 6 places outside the looks.
+  - `provideMarkImage` fills one in `src/render/mark.ts`, and a mark whose picture nobody provided draws nothing.
+  - The built-in stylesheets are read from disk when `src/theme/themes.ts` loads, so the SVG writer imports a module that reads files.
+- **Found**: reading the path of a write, 2026-11-20
 
 **Delivered by** (1):
 
@@ -144,7 +124,7 @@ Issues
 ---
 
 <a id="fewer-repeated-tries-in-the-router"></a>
-### 5 Fewer repeated tries in the router
+### 4 Fewer repeated tries in the router
 
 `fewer-repeated-tries-in-the-router` · ⬜ agreed · #clean-up #refactor
 
@@ -154,7 +134,7 @@ Issues
   - Dropping the check that sends an edge back below its layer changed no fixture and 7 seeds, with 12 needless bends more.
   - Dropping the way above a layer as well changed 2 fixtures and 206 seeds, with 4.5% more crossings.
   - No picture of the three was looked at.
-- **Next**: [53 Which of the router's repeated tries go](#which-of-the-router-s-repeated-tries-go), a discussion in TODO
+- **Next**: [27 Which of the router's repeated tries go](#which-of-the-router-s-repeated-tries-go), a discussion in TODO
 
 **Delivered by** (1):
 
@@ -162,214 +142,64 @@ Issues
 
 **Blocked by** (1):
 
-- ⏸️ [53 Which of the router's repeated tries go](#which-of-the-router-s-repeated-tries-go)
+- ⏸️ [27 Which of the router's repeated tries go](#which-of-the-router-s-repeated-tries-go)
 
 ---
 
-<a id="a-name-for-the-form-s-version"></a>
-### 6 A name for the form's version
+<a id="the-round-of-the-mvp-bar"></a>
+### 5 The round of the MVP bar, with the private reference brief
 
-`a-name-for-the-form-s-version` · ⬜ agreed · #refactor #tuned-file-form
-
-- **Why**: A file's `<diagram>` block opens with `format: 1`, the version of the file's form, which lets a `grafical` refuse a file written by a newer one.
-  - The owner could not tell from the name what it is, on 2026-11-12.
-  - The model holds it as `format` since 2026-11-26, and follows the name the owner picks.
-  - Related: decision [80 One name for each thing, and a name says what it is](DECISIONS.md#one-name-for-each-thing-and-a-name-says).
-- **Found**: the owner reading how the diagram's attributes are declared, 2026-11-12
-- **Next**: the owner picks the name, such as `format-version`
-
-**Delivered by** (1):
-
-- ⬜ [7 Engineering](ROADMAP.md#engineering)
-
-**Relates** (1):
-
-- ✅ [6.1.1 The object model](FEATURES.md#the-object-model)
-
----
-
-<a id="what-the-check-of-2026-11-09-left"></a>
-### 7 What the check of 2026-11-09 left
-
-`what-the-check-of-2026-11-09-left` · ⬜ agreed · #docs #documents-to-their-guides
-
-- **Why**:
-  - Guidelines 5 and 6 name mechanisms.
-  - About 70 lines repeat "and" or "or".
-
-**Delivered by** (1):
-
-- ⬜ [7 Engineering](ROADMAP.md#engineering)
-
----
-
-<a id="cut-the-cost-of-a-first-draft"></a>
-### 8 Cut the cost of a first draft
-
-`cut-the-cost-of-a-first-draft` · ⬜ agreed · #errors-and-cost #perf
-
-- **Why**: Spend less on what that split shows.
-
-**Delivered by** (1):
-
-- 🟨 [8 The hardest pictures](ROADMAP.md#the-hardest-pictures)
-
----
-
-<a id="what-the-first-report-run-asked"></a>
-### 9 What the first report run asked
-
-`what-the-first-report-run-asked` · ⬜ agreed · #bench #errors-and-cost
-
-- **Why**: What the two sessions of 2026-11-06 ran into.
-  - A Haiku session on the catalog-sync brief spent its fixes on the order of a layer and could not state it whole.
-  - It compared the `counts` of two writes by hand to see whether crossings fell.
-  - `render` writes the SVG beside the PNG though it asked for neither by name.
-  - The session took 782 s on a render of 0.24 s, and where that time went is not known.
-  - Its picture has 17 crossings.
-  - It did not widen a gap, place a label or state a side.
-  - It did not see layer labels in its picture, since a layer is not drawn.
-  - It could not see the trade between width and crossings, though `--try` shows it.
-  - The numbers of both runs are in `bench/results/report-2026-11-06.md`.
-  - `render` writing the SVG beside the PNG is what CLI.md promises when neither is named.
-- **Next**: split it into issues of one end each before the work starts
-
-**Delivered by** (1):
-
-- 🟨 [8 The hardest pictures](ROADMAP.md#the-hardest-pictures)
-
----
-
-<a id="choose-the-reference-pictures"></a>
-### 10 Choose the reference pictures
-
-`choose-the-reference-pictures` · ⬜ agreed · #chore #copying-a-picture
-
-- **Why**: The owner picks a fixed set of pictures drawn by others.
-  - The owner chose on 2026-11-13 that they come once `grafical` is tuned, as a challenge it can meet with effort.
-  - A picture beyond what facts can say is no challenge but a bar out of reach.
-
-**Delivered by** (1):
-
-- 🟨 [8 The hardest pictures](ROADMAP.md#the-hardest-pictures)
-
----
-
-<a id="hand-an-agent-a-picture"></a>
-### 11 Hand an agent a picture
-
-`hand-an-agent-a-picture` · ⬜ agreed · #bench #copying-a-picture
-
-- **Why**: The benchmark harness gives an agent a picture to copy.
-
-**Delivered by** (1):
-
-- 🟨 [8 The hardest pictures](ROADMAP.md#the-hardest-pictures)
-
-**Relates** (1):
-
-- ⬜ [9.4 Someone else's picture](FEATURES.md#someone-else-s-picture)
-
----
-
-<a id="copy-reference-pictures"></a>
-### 12 Copy reference pictures
-
-`copy-reference-pictures` · ⬜ agreed · #bench #copying-a-picture
-
-- **Why**: The strongest model on sale redraws each reference picture.
-
-**Delivered by** (1):
-
-- 🟨 [8 The hardest pictures](ROADMAP.md#the-hardest-pictures)
-
----
-
-<a id="private-reference-brief"></a>
-### 13 Private reference brief
-
-`private-reference-brief` · ⬜ agreed · #bench #mvp-bar
+`the-round-of-the-mvp-bar` · ⬜ agreed · #bench #mvp-bar
 
 - **Why**: The round on the private reference brief.
 
 **Delivered by** (1):
 
-- 🟨 [8 The hardest pictures](ROADMAP.md#the-hardest-pictures)
-
----
-
-<a id="the-other-ways-in-a-round"></a>
-### 14 The other ways in a round
-
-`the-other-ways-in-a-round` · ⬜ agreed · #bench #mvp-bar
-
-- **Why**: A round draws each basic task as Mermaid and as SVG written directly, by the same model.
-
-**Delivered by** (1):
-
-- 🟨 [8 The hardest pictures](ROADMAP.md#the-hardest-pictures)
+- 🟨 [6 The hardest pictures](ROADMAP.md#the-hardest-pictures)
 
 ---
 
 <a id="set-the-red-line"></a>
-### 15 Set the red line
+### 6 Set the red line and stand inside it
 
 `set-the-red-line` · ⬜ agreed · #docs #mvp-bar
 
+**Set the red line**
+
 - **Why**: The owner sets the multiple once a round has measured it.
 
-**Delivered by** (1):
+**Cut the cost of a first draft**
 
-- 🟨 [8 The hardest pictures](ROADMAP.md#the-hardest-pictures)
-
----
-
-<a id="a-package-that-can-be-published"></a>
-### 16 A package that can be published
-
-`a-package-that-can-be-published` · ⬜ agreed · #build #npm-package
-
-- **Why**: `package.json` is still private at version 0.0.0, as on 2026-11-13.
+- **Why**: Spend less on what the split of a draft's tokens shows.
 
 **Delivered by** (1):
 
-- ⬜ [9 Release 0.1.0](ROADMAP.md#release-0-1-0)
-
-**Relates** (1):
-
-- ⬜ [11.1 The npm package](FEATURES.md#the-npm-package)
+- 🟨 [6 The hardest pictures](ROADMAP.md#the-hardest-pictures)
 
 ---
 
-<a id="fix-the-font-name-tables"></a>
-### 17 Fix the font name tables
+<a id="fonts-and-emoji-under-their-licenses"></a>
+### 7 Fonts and emoji under their licenses
 
-`fix-the-font-name-tables` · ⬜ agreed · #build #npm-package
+`fonts-and-emoji-under-their-licenses` · ⬜ agreed · #build #npm-package
+
+**Fix the font name tables**
 
 - **Why**: The subsets' name tables still say "Thin" and the OFL reserved font name "Source" needs checking.
   - On 2026-11-13 both Noto Sans SC subsets still name themselves `Noto Sans SC Thin`.
 
-**Delivered by** (1):
-
-- ⬜ [9 Release 0.1.0](ROADMAP.md#release-0-1-0)
-
----
-
-<a id="credit-twemoji"></a>
-### 18 Credit Twemoji
-
-`credit-twemoji` · ⬜ agreed · #docs #npm-package
+**Credit Twemoji**
 
 - **Why**: CC-BY 4.0 asks for attribution of its graphics, and `LICENSE` does not name it on 2026-11-13.
 
 **Delivered by** (1):
 
-- ⬜ [9 Release 0.1.0](ROADMAP.md#release-0-1-0)
+- ⬜ [7 Release 0.1.0](ROADMAP.md#release-0-1-0)
 
 ---
 
 <a id="pictures-in-the-proposal"></a>
-### 19 Pictures in the proposal
+### 8 Pictures in the proposal
 
 `pictures-in-the-proposal` · ⬜ agreed · #docs #npm-package
 
@@ -384,12 +214,12 @@ Issues
 
 **Delivered by** (1):
 
-- ⬜ [9 Release 0.1.0](ROADMAP.md#release-0-1-0)
+- ⬜ [7 Release 0.1.0](ROADMAP.md#release-0-1-0)
 
 ---
 
 <a id="a-check-for-the-rules-of-a-commit"></a>
-### 20 A check for the rules of a commit
+### 9 A check for the rules of a commit
 
 `a-check-for-the-rules-of-a-commit` · ⬜ agreed · #chore #npm-package
 
@@ -402,67 +232,20 @@ Issues
   - The 112 commits are not pushed yet, and rewriting them would rewrite `main` while other windows commit to it.
   - Related: [Commit messages](CONTRIBUTING.md#contributing-commit-messages).
 - **Found**: asking whether the private hooks should move into the repository, 2026-11-12
-- **Next**: [52 Which way the rules for a commit are checked](#which-way-the-rules-for-a-commit-are), a discussion in TODO
+- **Next**: [26 Which way the rules for a commit are checked](#which-way-the-rules-for-a-commit-are), a discussion in TODO
 
 **Delivered by** (1):
 
-- ⬜ [9 Release 0.1.0](ROADMAP.md#release-0-1-0)
+- ⬜ [7 Release 0.1.0](ROADMAP.md#release-0-1-0)
 
 **Blocked by** (1):
 
-- 💭 [52 Which way the rules for a commit are checked](#which-way-the-rules-for-a-commit-are)
-
----
-
-<a id="publish-0-1-0"></a>
-### 21 Publish 0.1.0
-
-`publish-0-1-0` · ⬜ agreed · #chore #npm-package
-
-- **Why**: The first version on npm.
-
-**Delivered by** (1):
-
-- ⬜ [9 Release 0.1.0](ROADMAP.md#release-0-1-0)
-
-**Relates** (1):
-
-- ⬜ [11.1 The npm package](FEATURES.md#the-npm-package)
-
----
-
-<a id="install-from-npm"></a>
-### 22 Install from npm
-
-`install-from-npm` · ⬜ agreed · #docs #npm-package
-
-- **Why**: The install steps use npm in place of a clone.
-
-**Delivered by** (1):
-
-- ⬜ [9 Release 0.1.0](ROADMAP.md#release-0-1-0)
-
-**Relates** (1):
-
-- ⬜ [11.1 The npm package](FEATURES.md#the-npm-package)
-
----
-
-<a id="a-name-for-a-diagram-s-type"></a>
-### 23 A name for a diagram's type
-
-`a-name-for-a-diagram-s-type` · ⬜ agreed · #diagram-types #refactor
-
-- **Why**: A diagram's optional type and a node's `type` share a word, and the first needs a name of its own.
-
-**Delivered by** (1):
-
-- 💭 [10 Later](ROADMAP.md#later)
+- 💭 [26 Which way the rules for a commit are checked](#which-way-the-rules-for-a-commit-are)
 
 ---
 
 <a id="the-space-the-router-works-in"></a>
-### 24 The space the router works in
+### 10 The space the router works in
 
 `the-space-the-router-works-in` · ⬜ agreed · #chore #off-the-grid
 
@@ -475,12 +258,12 @@ Issues
 
 **Delivered by** (1):
 
-- 💭 [10 Later](ROADMAP.md#later)
+- 💭 [9 Later](ROADMAP.md#later)
 
 ---
 
 <a id="every-smell-broom-finds-is-cleared-issue"></a>
-### 25 Every smell `broom` finds is cleared
+### 11 Every smell `broom` finds is cleared
 
 `every-smell-broom-finds-is-cleared-issue` · 🟨 building · #clean-up #refactor
 
@@ -489,44 +272,23 @@ Issues
   - On 2026-11-20 at `709f31c` `broom compare 13d4ad4` counts 5 and none past a hard limit, after `src` moved to its layers.
   - No picture changed: `pnpm bench diff 13d4ad4 --seeds 200` laid out 20 fixtures and 200 fuzz seeds with 0 changed, and `pnpm bench routes` found 0 cases better and 0 worse.
   - On 2026-11-20 at `2351f8c` the model reads no part above it and the list of `test/code/layers.txt` is empty, as decision [91 A diagram is judged by its own file, and the themes are handed in](DECISIONS.md#a-diagram-is-judged-by-its-own-file-and) records.
-  - One smell is left: `CODES` in `src/cli/codes.ts` is used only by a test.
+  - On 2026-12-09 `broom smells` finds 25 and none past a hard limit: 9 tests that assert nothing · 8 cycles between folders · 5 exports only tests use · 3 deep nestings.
   - The clean-up made one operation about a tenth slower, as [Speed](GOALS.md#goals-t1-speed) records.
 - **Found**: `broom diagnose`, 2026-11-19
-- **Next**: [35 What the clean-up of 2026-11-19 left for the owner to say](#what-the-clean-up-of-2026-11-19-left-for), a discussion in TODO
+- **Next**: 56 Clean up after A good picture with nothing tuned (`clean-up-after-a-good-picture-with`), a discussion in TODO
 
 **Delivered by** (1):
 
 - 🟨 [3 A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
-
----
-
-<a id="a-test-that-each-built-in-stylesheet"></a>
-### 26 A test that each built-in stylesheet reads on its ground
-
-`a-test-that-each-built-in-stylesheet` · ⬜ agreed · #default-look #test
-
-- **Why**: DESIGNS 15 says the built-in stylesheets must stay readable on every ground, and no test checks a color against its ground.
-  - Six hues take three shades on each of three stylesheets: 54 values in `plan/evidence/hue-values.txt`, which the owner chose by eye on 2026-11-12.
-  - A value changed later could leave a text unreadable on `dark`, and no test would fail.
-  - On 2026-11-13 no file of `src/` or `test/` checks the contrast of two colors.
-- **Found**: the review of 2026-11-12, agreed by the owner on 2026-11-13
-
-**Delivered by** (1):
-
-- 🟨 [3 A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
-
-**Relates** (3):
-
-- 🟨 [4.3 Built-in stylesheets](FEATURES.md#built-in-stylesheets)
-- ⬜ [4.3.1 Colors by hue](FEATURES.md#colors-by-hue)
-- [15 A simple diagram needs no setting](DESIGNS.md#a-simple-diagram-needs-no-setting)
 
 ---
 
 <a id="a-round-answers-what-agents-lack-and"></a>
-### 27 A round answers what agents lack and what a picture costs
+### 12 A round answers what agents lack and what a picture costs
 
 `a-round-answers-what-agents-lack-and` · ⬜ agreed · #bench #command-use
+
+**A round answers what agents lack and what a picture costs**
 
 - **Why**: At each round the evaluation asks what agents lack and what a picture costs, as decision [6 The evaluation answers five questions, and the owner judges how good a picture is](DECISIONS.md#the-evaluation-answers-five-questions) says, and a round answers neither today.
   - Commands: every `grafical` call of a round counted by command and flag with its refusals and the pairs in a row · the commands of the help that no call used.
@@ -542,14 +304,33 @@ Issues
 - **Found**: the review of 2026-11-12, merged into one pipeline by the owner on 2026-11-13
 - **Next**: the owner chooses what the reflection asks
 
+**What the first report run asked**
+
+- **Why**: What the two sessions of 2026-11-06 ran into.
+  - A Haiku session on the catalog-sync brief spent its fixes on the order of a layer and could not state it whole.
+  - It compared the `counts` of two writes by hand to see whether crossings fell.
+  - `render` writes the SVG beside the PNG though it asked for neither by name.
+  - The session took 782 s on a render of 0.24 s, and where that time went is not known.
+  - Its picture has 17 crossings.
+  - It did not widen a gap, place a label or state a side.
+  - It did not see layer labels in its picture, since a layer is not drawn.
+  - It could not see the trade between width and crossings, though `--try` shows it.
+  - The numbers of both runs are in `bench/results/report-2026-11-06.md`.
+  - `render` writing the SVG beside the PNG is what CLI.md promises when neither is named.
+- **Next**: split it into issues of one end each before the work starts
+
+**A render that hung**
+
+- **Why**: An agent reported it once on 2026-11-09, and it was not reproduced.
+
 **Delivered by** (1):
 
-- ⬜ [4 Knowing the picture](ROADMAP.md#knowing-the-picture)
+- 🟨 [3 A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
 
 ---
 
 <a id="a-model-screens-pictures-by-the-rubric"></a>
-### 28 A model screens pictures by the rubric
+### 13 A model screens pictures by the rubric
 
 `a-model-screens-pictures-by-the-rubric` · ⬜ agreed · #bench #mvp-bar
 
@@ -571,44 +352,28 @@ Issues
     - The 20 fixtures are small and made by hand, and the 2000 fuzz seeds are counted and never looked at.
   - The rubric's pictures and the frozen set are made once `grafical` is tuned, as a challenge it can meet with effort.
 - **Found**: the owner, talking through a vision model as a first screen, 2026-11-13
-- **Next**: [43 How the model's screening works](#how-the-model-s-screening-works), a discussion in TODO
+- **Next**: [20 How the model's screening works](#how-the-model-s-screening-works), a discussion in TODO
 
 **Delivered by** (1):
 
-- 🟨 [8 The hardest pictures](ROADMAP.md#the-hardest-pictures)
+- 💭 [9 Later](ROADMAP.md#later)
 
 **Blocked by** (1):
 
-- 💭 [43 How the model's screening works](#how-the-model-s-screening-works)
+- ⏸️ [20 How the model's screening works](#how-the-model-s-screening-works)
 
-**Relates** (4):
+**Relates** (3):
 
 - ⬜ [5.3.10 The faults a reader meets](FEATURES.md#the-faults-a-reader-meets)
 - 🟨 [7.2 Guides](FEATURES.md#guides)
-- ⬜ [7.2.1 A check before stopping](FEATURES.md#a-check-before-stopping)
 - [14 A picture is judged by how it reads](DESIGNS.md#a-picture-is-judged-by-how-it-design)
 
 ---
 
-<a id="every-kind-of-diagram-in-a-round"></a>
-### 29 Every kind of diagram in a round
-
-`every-kind-of-diagram-in-a-round` · ⬜ agreed · #bench #every-kind-of-diagram
-
-- **Why**: Each kind of diagram that a guide covers is drawn in a round from its loose prompt, so that the hardest pictures are measured kind by kind.
-  - The prompts: `order-states` · `refund-flow` · `checkout-dependencies` · the public brief with groups · `laptop-swimlane` · `steps-data-flow` · `delivery-events` · `booking-c4` · `photo-cloud` · `catalog-deployment`.
-- **Found**: the roadmap's Every kind of diagram of [8 The hardest pictures](ROADMAP.md#the-hardest-pictures), merged on 2026-11-13
-
-**Delivered by** (1):
-
-- 🟨 [8 The hardest pictures](ROADMAP.md#the-hardest-pictures)
-
----
-
 <a id="a-shape-is-one-file-and-a-type-of-node"></a>
-### 30 A shape is one file and a type of node is data
+### 14 A shape is one file and a type of node is data
 
-`a-shape-is-one-file-and-a-type-of-node` · 🟨 building · #clean-up #refactor
+`a-shape-is-one-file-and-a-type-of-node` · ✅ verified · #clean-up #refactor
 
 - **Why**: A shape is reached only through a type of node, so a new shape or a new built-in type is written in many places.
   - decision [93 The code is cut by five concepts: element, shape, class, theme and layout](DECISIONS.md#the-code-is-cut-by-five-concepts-element) sets the cut on 2026-11-26: a shape states its own facts and names no type, and a built-in type is a `<type>` block of a built-in stylesheet that names its shape.
@@ -647,6 +412,9 @@ Issues
   - The help and the guides of the command line list the types by hand, and three lists in `src/objects/issues.ts` name the built-in types for the words agents guess.
   - The refusal `both-on-link` keeps its name and its sentence about a link, while it holds for any type with no arrowhead.
 - **Found**: a survey of the code, 2026-11-20
+- **Left over**: 56 Clean up after A good picture with nothing tuned (`clean-up-after-a-good-picture-with`) holds it.
+
+**Proof**: 1f030869 on 2026-11-27: 20 fixtures under four stylesheets and 200 fuzz seeds kept their SVG
 
 **Delivered by** (1):
 
@@ -659,29 +427,12 @@ Issues
 
 ---
 
-<a id="one-registry-of-the-sorts-of-object"></a>
-### 31 One registry of the sorts of object
-
-`one-registry-of-the-sorts-of-object` · ⬜ agreed · #clean-up #refactor
-
-- **Why**: The sorts of object are listed in about 20 places of the code, and none of them is the source.
-  - Four lists say which sort an ID names: `everyId` in `src/operations/schema.ts` · `SORTS` in `src/operations/apply/shared.ts` · `kindsOf` in `src/pipeline/pipeline.ts` · `showObject` in `src/cli/show.ts`.
-  - The nouns of the command line are listed twice: in `src/cli/nouns/index.ts` and in `src/cli/surface.ts`.
-  - Ten files import the file of each sort, among them `src/operations/ops.ts` · `src/objects/io.ts` · `src/operations/apply/index.ts` · `src/operations/diff/index.ts`.
-  - A label, a note, a mark and a legend entry are facts of their owner under names that differ by sort, so the registry has to hold a part that a sort owns.
-  - The order of a difference across the sorts is behaviour of the whole diagram and stays code.
-- **Found**: a survey of the code, 2026-11-20
-
-**Delivered by** (1):
-
-- 🟨 [3 A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
-
----
-
 <a id="a-type-of-diagram-has-fixed-places"></a>
-### 32 A type of diagram has fixed places
+### 15 A type of diagram has fixed places
 
 `a-type-of-diagram-has-fixed-places` · ⬜ agreed · #clean-up #refactor
+
+**A type of diagram has fixed places**
 
 - **Why**: A type of diagram is to bring its own regions, cells and layout at fixed places and share the rest, as decision [92 Objects say what a diagram is, the layout says where things go, and each thing has one home](DECISIONS.md#objects-say-what-a-diagram-is-the-layout) says, and today nothing parts what belongs to a layered diagram.
   - 69 files of `src` read a diagram's layers: 33 of the model · 25 of the layout · 5 of the command line · 4 of the checker · 2 others.
@@ -692,13 +443,17 @@ Issues
   - That nodes and edges are shared by every type is an assumption until a second type is built.
 - **Found**: four surveys of the code, 2026-11-20
 
+**A name for a diagram's type**
+
+- **Why**: A diagram's optional type and a node's `type` share a word, and the first needs a name of its own.
+
 **Delivered by** (1):
 
-- 🟨 [3 A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
+- 💭 [9 Later](ROADMAP.md#later)
 
 **Blocked by** (1):
 
-- 💭 [36 What the structure of 2026-11-20 leaves open](#what-the-structure-of-2026-11-20-leaves)
+- ⏸️ [16 What the structure of 2026-11-20 leaves open](#what-the-structure-of-2026-11-20-leaves)
 
 **Relates** (1):
 
@@ -706,66 +461,10 @@ Issues
 
 ---
 
-<a id="a-loaded-diagram-is-one-value"></a>
-### 33 A loaded diagram is one value
-
-`a-loaded-diagram-is-one-value` · ⬜ agreed · #clean-up #refactor
-
-- **Why**: Reading a diagram's stylesheet and the pictures of its marks fills tables that the layout, the checker and the renderer read behind their arguments.
-  - `provideStylesheet` fills a table in `src/theme/themes.ts`, and `themeOf` reads it from 6 places outside the looks.
-  - `provideMarkImage` fills one in `src/render/mark.ts`, and a mark whose picture nobody provided draws nothing.
-  - The built-in stylesheets are read from disk when `src/theme/themes.ts` loads, so the SVG writer imports a module that reads files.
-- **Found**: reading the path of a write, 2026-11-20
-
-**Delivered by** (1):
-
-- 🟨 [3 A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
-
----
-
-<a id="a-weight-level-is-checked-in-one-place"></a>
-### 34 A weight level is checked in one place
-
-`a-weight-level-is-checked-in-one-place` · ⬜ agreed · #clean-up #refactor
-
-- **Why**: Whether a stylesheet knows a weight level is judged twice: by the model when an operation sets one, and by `unknownWeights` of `src/theme/themes.ts` when a file is loaded and after every operation.
-  - The second is the fifth check of a whole diagram, and its number is the constant `WEIGHTS` in `src/pipeline/in-file.ts`, apart from the model's list of the first four.
-- **Found**: reading the path of a write, 2026-11-20
-
-**Delivered by** (1):
-
-- 🟨 [3 A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
-
----
-
-<a id="what-the-clean-up-of-2026-11-19-left-for"></a>
-### 35 What the clean-up of 2026-11-19 left for the owner to say
-
-`what-the-clean-up-of-2026-11-19-left-for` · 💭 idea · P1 · discussion
-
-- **Description**: The clean-up of [25 Every smell `broom` finds is cleared](#every-smell-broom-finds-is-cleared-issue) landed on 2026-11-20, and five points of it need the owner's word.
-  - Whether `CODES` in `src/cli/codes.ts` goes, since only a test uses it and the test can read the codes of `DESCRIPTIONS`.
-  - What the reason is of each number the clean-up named and could not explain, since CONTRIBUTING asks that a named number says why it has its value.
-    - `src/layout/labels/`: `INTO_RADII` · `PAIR_RADII` · `NUMBER_OFF_NEAR` · `NUMBER_OFF_FAR` · `NUMBER_NEAR_END` · `NUMBER_FAR_END` · `NUMBER_CLEAR`.
-    - `src/layout/stages/`: `ON_LINE_ROOM` · `RUN_TOUCH` · `BAR_PASSES` · `ROUTE_REACH`.
-    - The root of `src/layout/`: `BESIDE_SLACK` · `WIDTH_HALVINGS` · `REWRAPS` · `CANVAS_CLEAR`.
-    - Five more carry a reason that was inferred and not confirmed: `LINK_INSET` · `BESIDE_EXTRA` · `BESIDE_SLACK` of `labels/badge-place.ts` · `SPACE_MAX` · `BORDER_WIDTH_MAX`.
-  - Whether the modules the clean-up split out get tests of their own, since the tests of the layout and the fuzz test reach them and none calls the column grid or the gutter directly.
-  - Whether the tenth of speed the clean-up cost is won back now or in Speed of [7 Engineering](ROADMAP.md#engineering).
-    - `pnpm bench speed` measured a median of 23.0 ms an operation against 20.4 ms at `13d4ad4`, one run each on 2026-11-20.
-    - 180 layouts of fuzz seeds 1 to 60 took 2419 to 2438 ms of CPU time against 2127 to 2283 ms, four runs each.
-    - Where the time goes was not profiled.
-  - How the stages of the layout share their state: the column grid took a class of its own, and the other splits pass objects of their own shapes, while [4 One context for the layout's stages](#one-context-for-the-layout-s-stages) asks for one context.
-    - Recommended: leave it to that issue, since one context changes what every stage takes.
-- **Created**: 2026-11-20
-- **Found**: landing the clean-up, 2026-11-20.
-
----
-
 <a id="what-the-structure-of-2026-11-20-leaves"></a>
-### 36 What the structure of 2026-11-20 leaves open
+### 16 What the structure of 2026-11-20 leaves open
 
-`what-the-structure-of-2026-11-20-leaves` · 💭 idea · P1 · discussion
+`what-the-structure-of-2026-11-20-leaves` · ⏸️ on hold, after idea · P1 · discussion
 
 - **Description**: decision [92 Objects say what a diagram is, the layout says where things go, and each thing has one home](DECISIONS.md#objects-say-what-a-diagram-is-the-layout) sets the structure of the code, and four points of it are not settled.
   - What a region is by its meaning, since GLOSSARY only lists the regions.
@@ -780,14 +479,14 @@ Issues
 
 **Blocks** (1):
 
-- ⬜ [32 A type of diagram has fixed places](#a-type-of-diagram-has-fixed-places)
+- ⬜ [15 A type of diagram has fixed places](#a-type-of-diagram-has-fixed-places)
 
 ---
 
 <a id="where-the-documents-differ-from-the"></a>
-### 37 Where the documents differ from the guides of the `what-we-build` skill
+### 17 Where the documents differ from the guides of the `what-we-build` skill
 
-`where-the-documents-differ-from-the` · 💭 idea · P1 · discussion
+`where-the-documents-differ-from-the` · 🚫 not planned, after idea · P1 · discussion
 
 - **Description**: The guides of the skill read in full on 2026-11-27 ask for forms the documents do not take, and the skill asks that the owner decide each.
   - The skill's guide of AGENTS gives 5 tags `[YES]` · `[NO]` · `[MUST]` · `[NEVER]` · `[BETTER]` with their legend in AGENTS.md, and AGENTS.md uses `[YES]` · `[NO]` · `[WHEN]` with none.
@@ -797,42 +496,16 @@ Issues
 - **Created**: 2026-11-27
 - **Found**: reading the skill's guides in full before recording the problems of 2026-11-27.
 - **Next**: the owner says which side each point takes, and the start pass at the end of [3 A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned) carries it out.
-
----
-
-<a id="whether-a-file-mark-s-size-is-quoted"></a>
-### 38 Whether a file mark's size is quoted
-
-`whether-a-file-mark-s-size-is-quoted` · 💭 idea · P2 · discussion
-
-- **Description**: A text mark writes its size as `size: "s"` and a file mark as `size: s`, two forms in the file for one attribute.
-  - So a file mark still writes its block by hand, while every other block comes from its table.
-  - One form changes the file format, which is the owner's to choose.
-- **Created**: 2026-12-04
-- **Found**: the last batch of the work One declaration for each attribute, 2026-12-04.
-
----
-
-<a id="how-a-command-names-a-label-and-a-mark"></a>
-### 39 How a command names a label and a mark
-
-`how-a-command-names-a-label-and-a-mark` · 💭 idea · P2 · discussion
-
-- **Description**: A command names a label and a mark otherwise than the file and every answer do, two names for one thing where decision [80 One name for each thing, and a name says what it is](DECISIONS.md#one-name-for-each-thing-and-a-name-says) asks for one.
-  - `label --set api-db` names a label by its object, and the file and a refusal name it `api-db-label`.
-  - `mark --set db:top-left` names a mark by its node and its slot, and the file and a refusal name it `db-top-left`.
-  - `show api-db` prints `label api-db-label` since 2026-11-26, and `show api-db-label` is refused as `unknown-command`, as [5.1.1 Everything about one object](FEATURES.md#everything-about-one-object) records.
-  - An ID takes no `:`, so the file cannot simply take the command's name of a mark.
-- **Created**: 2026-11-26
-- **Found**: checking `show <id>` in the file's words, 2026-11-26.
-- **Related**: [80 One name for each thing, and a name says what it is](DECISIONS.md#one-name-for-each-thing-and-a-name-says)
+- **Closed**: since 2026-12-09 `pmo` writes the documents, and the rules of the `what-we-build` skill no longer hold for them.
 
 ---
 
 <a id="whether-a-node-may-sit-off-the-grid"></a>
-### 40 Whether a node may sit off the grid
+### 18 Whether a node may sit off the grid
 
 `whether-a-node-may-sit-off-the-grid` · 💭 idea · P2 · discussion
+
+**Whether a node may sit off the grid**
 
 - **Description**: Every node lies in a layer and on the column grid since steps went on 2026-11-29 and attachments on 2026-12-03, and the owner asked three times for a freer place.
   - On 2026-10-14, for steps: "a box that can belong to no row / column meaning no grid is allowed", then "we still want a free-er feature".
@@ -845,24 +518,18 @@ Issues
 - **Found**: narrowing attachments to a part of a node, 2026-11-29.
 - **Related**: [32 Where a thing sits is said by seven relations, each held exactly](DECISIONS.md#where-a-thing-sits-is-said-by-seven)
 
----
+**How freely an agent adjusts a picture**
 
-<a id="why-a-test-of-the-viewer-fails-at-times"></a>
-### 41 Why a test of the viewer fails at times
+Where a node sits beside another · where notes and step badges sit.
 
-`why-a-test-of-the-viewer-fails-at-times` · 💭 idea · P2 · discussion
-
-- **Description**: `test/cli/view.test.ts` "opens before the file exists and draws it once it is written" failed once in a full run of `pnpm test` on 2026-11-26 and passed alone and in the next full run.
-  - A worker saw a failure in a full run the same day while other work ran on the machine.
-  - The test waits for the viewer's next frame after a write, and the viewer watches the file.
-  - Nothing of the viewer changed in the commits under test, and its cause was not looked for.
-- **Created**: 2026-11-26
-- **Found**: landing the split of `src/objects/ends.ts`, 2026-11-26.
+- The owner takes this one dimension at a time, and each decided one is a decision.
+- Next: the owner names the next dimension when a real picture shows a gap.
+- Related: decision [2 A picture's floor and ceiling come before its cost](DECISIONS.md#a-picture-s-floor-and-ceiling-come).
 
 ---
 
 <a id="how-the-help-the-guides-and-what-comes"></a>
-### 42 How the help, the guides and what comes next fit together
+### 19 How the help, the guides and what comes next fit together
 
 `how-the-help-the-guides-and-what-comes` · 💭 idea · P2 · discussion
 
@@ -888,15 +555,15 @@ Issues
     - `edge --set`: "Prefer a level: levels read the same across a diagram."
   - The owner named two faults on 2026-11-12 that these lines may feed: nothing stands out · every card has one size.
   - One more line orders the work: "layers first, then nodes, then groups and lanes, then edges", as the entry page's How to work does in four steps.
-  - The help holds 14 examples, and the one of `diagram --set` is a whole draft that [19 Layer labels the help's example never draws](#layer-labels-the-help-s-example-never) points at.
+  - The help holds 14 examples, and the one of `diagram --set` is a whole draft that [7.2 Guides](FEATURES.md#guides) points at.
   - The review of 2026-11-12 suggested that the help's example be a picture composed well, and that `library` fold into the help.
   - Related work that stays where it is:
-    - [19 Layer labels the help's example never draws](#layer-labels-the-help-s-example-never).
-    - [20 One name for a node's text](#one-name-for-a-node-s-text), which the help calls its name.
-    - The badge looks of Looks of [6 Looks and marks](ROADMAP.md#looks-and-marks), which give a mark's colors new words.
-    - The task A check before stopping of A check before stopping of [4 Knowing the picture](ROADMAP.md#knowing-the-picture).
+    - [7.2 Guides](FEATURES.md#guides).
+    - [6.1.2 A tuned file form](FEATURES.md#a-tuned-file-form), which the help calls its name.
+    - The badge looks of Looks of [8 Looks, marks and changes](ROADMAP.md#looks-and-marks), which give a mark's colors new words.
+    - The task A check before stopping of A check before stopping of [4 Commands an agent learns from](ROADMAP.md#commands-an-agent-learns-from).
     - [11.3 A skill for agents](FEATURES.md#a-skill-for-agents), which meets an agent before the help does.
-  - Whether these guide agents well shows in the tags of [27 A round answers what agents lack and what a picture costs](#a-round-answers-what-agents-lack-and), such as what an agent read and whether an answer helped.
+  - Whether these guide agents well shows in the tags of [12 A round answers what agents lack and what a picture costs](#a-round-answers-what-agents-lack-and), such as what an agent read and whether an answer helped.
 - **Created**: 2026-11-13
 - **Found**: the owner, talking through the help's example, 2026-11-13.
 - **Next**: agree what each does, then what each holds.
@@ -904,9 +571,9 @@ Issues
 ---
 
 <a id="how-the-model-s-screening-works"></a>
-### 43 How the model's screening works
+### 20 How the model's screening works
 
-`how-the-model-s-screening-works` · 💭 idea · P2 · discussion
+`how-the-model-s-screening-works` · ⏸️ on hold, after idea · P2 · discussion
 
 - **Description**: The owner agreed on 2026-11-13 to a pipeline in which a model judges pictures by the rubric, and how it judges is not settled.
   - Pairs or scores: the review of 2026-11-12 proposed that the model picks the better of two pictures as the owner does and gives no score.
@@ -918,46 +585,16 @@ Issues
 
 **Blocks** (1):
 
-- ⬜ [28 A model screens pictures by the rubric](#a-model-screens-pictures-by-the-rubric)
-
----
-
-<a id="which-crossings-the-counts-count"></a>
-### 44 Which crossings the counts count
-
-`which-crossings-the-counts-count` · 💭 idea · P1 · discussion
-
-- **Description**: The code counts crossings in three places and two ways, and the two give different numbers.
-  - `crossingsOf` in `src/layout/index.ts` counts the points where edges cross, and the counts an agent reads use it.
-  - `routeStats` in `src/layout/stats.ts` counts points too, for the layout and the tests.
-  - `countCrossings` in `src/check/measures.ts` counts the pairs of edges that cross, and only `pnpm bench` and the tests use it, so [Routing cases](GOALS.md#goals-m3-routing-cases) is counted by pairs.
-  - Bends are counted in three more places, one of them in `bench/diff-measure.ts`.
-  - The fixture grocer has 174 crossings counted by points and 166 by pairs, on 2026-11-13.
-  - Proposed: one way only, by points as an agent reads them, with the bench following and the old values of [Routing cases](GOALS.md#goals-m3-routing-cases) marked as counted by pairs.
-  - Proposed issue: one way to count crossings and bends, in Clean up of [3 A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned).
-- **Created**: 2026-11-13
-- **Found**: looking into the names of the layout's files, 2026-11-13.
-
----
-
-<a id="whether-broom-s-limits-replace-the-bar"></a>
-### 45 Whether `broom`'s limits replace the bar of CONTRIBUTING
-
-`whether-broom-s-limits-replace-the-bar` · 💭 idea · P1 · discussion
-
-- **Description**: CONTRIBUTING holds a bar of two levels the owner set on 2026-11-13, and `pnpm test` fails on its alarms through `test/code/alarms.txt`.
-  - On 2026-11-19 the owner asked that every smell `broom` finds be cleared, as decision [89 Every smell `broom` finds is cleared before the work goes on](DECISIONS.md#every-smell-broom-finds-is-cleared) records, and `broom`'s limits are stricter: a function over 50 lines or a complexity over 10 is a smell.
-  - `broom` checks every commit made in Claude Code and, through the private pre-commit hook, every commit on the owner's machine, but a contributor without it is checked by nothing of it.
-  - Proposed: decide once [25 Every smell `broom` finds is cleared](#every-smell-broom-finds-is-cleared-issue) is done, when both counts stand at zero.
-- **Created**: 2026-11-19
-- **Found**: the owner's call to clear every smell, 2026-11-19.
+- ⬜ [13 A model screens pictures by the rubric](#a-model-screens-pictures-by-the-rubric)
 
 ---
 
 <a id="which-suggestions-of-the-review-of-2026"></a>
-### 46 Which suggestions of the review of 2026-11-12 become work
+### 21 What is left of the review of 2026-11-12
 
 `which-suggestions-of-the-review-of-2026` · 💭 idea · P2 · discussion
+
+**Which suggestions of the review of 2026-11-12 become work**
 
 - **Description**: The review left suggestions the owner never agreed to, and they go through in batches of about ten.
   - The owner chose on 2026-11-13 that each batch comes sorted into an idea to keep or a suggestion to drop, and the owner answers once a batch.
@@ -997,12 +634,7 @@ Issues
 - **Created**: 2026-11-13
 - **Found**: moving report/ into the documents, 2026-11-13.
 
----
-
-<a id="what-only-the-owner-can-settle-from-the"></a>
-### 47 What only the owner can settle from the review of 2026-11-12
-
-`what-only-the-owner-can-settle-from-the` · 💭 idea · P2 · discussion
+**What only the owner can settle from the review of 2026-11-12**
 
 - **Description**: Each needs the owner's word, and none has a date.
   - An early preview as 0.0.x.
@@ -1013,7 +645,7 @@ Issues
   - 0.1.0 makes no promise that the file form is stable.
   - A review by another window at the end of each checkpoint.
   - Doors for people outside: a gallery in the README · a preview on npm · a public site · templates for issues · SECURITY.md · a code of conduct.
-  - A picture of a change, moved ahead of Magical of [10 Later](ROADMAP.md#later).
+  - A picture of a change, moved ahead of Magical of [9 Later](ROADMAP.md#later).
   - Small labels on cards: the owner missed them on 2026-11-12, and FEATURES rules out ports and tags under *Not planned*.
   - Two kinds of fraction: a label's place takes any value from 0 to 1, and `--bend-at` takes three.
   - Whether the documents of `bench/` are checked for the tool's name too.
@@ -1024,33 +656,34 @@ Issues
 ---
 
 <a id="tasks-of-the-roadmap-that-break-the"></a>
-### 48 Tasks of the roadmap that break the skill's rules
+### 22 Tasks of the roadmap that break the skill's rules
 
-`tasks-of-the-roadmap-that-break-the` · 💭 idea · P2 · discussion
+`tasks-of-the-roadmap-that-break-the` · 🚫 not planned, after idea · P2 · discussion
 
 - **Description**: Each needs the owner to say which side moves.
-  - Other outputs of [10 Later](ROADMAP.md#later) schedules "An HTML export" and "An SVG a model can tune", and FEATURES holds no feature for either.
+  - Other outputs of [9 Later](ROADMAP.md#later) schedules "An HTML export" and "An SVG a model can tune", and FEATURES holds no feature for either.
   - Steering an edge of [5 Layout](ROADMAP.md#layout-checkpoint) schedules "A curve end to end", and FEATURES holds no feature for it.
   - Rearranging in one command of [5 Layout](ROADMAP.md#layout-checkpoint) holds "How freely an agent adjusts a picture", a question still open, which the ROADMAP guide sends to TODO.
   - Rearranging in one command of [5 Layout](ROADMAP.md#layout-checkpoint) holds "What a move needs", a question still open while moving and trying a move are built.
-  - Looks of [6 Looks and marks](ROADMAP.md#looks-and-marks) schedules "Every look in a style", and FEATURES holds no feature for it.
+  - Looks of [8 Looks, marks and changes](ROADMAP.md#looks-and-marks) schedules "Every look in a style", and FEATURES holds no feature for it.
 - **Created**: 2026-11-13
 - **Found**: moving the roadmap's work into plan/ISSUES.md on 2026-11-13, and two more on cutting build steps from it the same day.
+- **Closed**: since 2026-12-09 `pmo` writes the documents, and the rules of the `what-we-build` skill no longer hold for them.
 
 ---
 
 <a id="which-measure-states-each-of-the-nine"></a>
-### 49 Which measure states each of the nine faults
+### 23 Which measure states each of the nine faults
 
 `which-measure-states-each-of-the-nine` · ⏸️ on hold, after idea · P2 · discussion
 
 - **Description**: Each of the nine faults the owner named on 2026-11-12 gets a warning only where a measure can state it, and no measure is chosen.
   - The review of 2026-11-12 offered three for even space and balance: the share of white space · the largest hole · the balance of left and right.
   - A warning judges nothing, and one that sounds on a picture with nothing to mend is not kept.
-  - The rubric of [28 A model screens pictures by the rubric](#a-model-screens-pictures-by-the-rubric) says which point each fault belongs to.
+  - The rubric of [13 A model screens pictures by the rubric](#a-model-screens-pictures-by-the-rubric) says which point each fault belongs to.
 - **Created**: 2026-11-13
 - **Found**: the review of 2026-11-12, talked through on 2026-11-13.
-- **Next**: take it up when A check before stopping of [4 Knowing the picture](ROADMAP.md#knowing-the-picture) starts.
+- **Next**: take it up when A check before stopping of [4 Commands an agent learns from](ROADMAP.md#commands-an-agent-learns-from) starts.
 - **Related**: [5.3.10 The faults a reader meets](FEATURES.md#the-faults-a-reader-meets)
 
 **Blocks** (1):
@@ -1060,7 +693,7 @@ Issues
 ---
 
 <a id="whether-d2-joins-the-other-ways"></a>
-### 50 Whether `d2` joins the other ways
+### 24 Whether `d2` joins the other ways
 
 `whether-d2-joins-the-other-ways` · ⏸️ on hold, after idea · P2 · discussion
 
@@ -1071,12 +704,12 @@ Issues
   - The review's six other missing goals were dropped on 2026-11-13, since a goal or a suggestion already holds each.
 - **Created**: 2026-11-13
 - **Found**: the review of 2026-11-12, talked through on 2026-11-13.
-- **Next**: take it up when The MVP bar of [8 The hardest pictures](ROADMAP.md#the-hardest-pictures) starts.
+- **Next**: take it up when The MVP bar of [6 The hardest pictures](ROADMAP.md#the-hardest-pictures) starts.
 
 ---
 
 <a id="whether-compact-sets-no-margin-on-a-node"></a>
-### 51 Whether `compact` sets no margin on a node
+### 25 Whether `compact` sets no margin on a node
 
 `whether-compact-sets-no-margin-on-a-node` · 💭 idea · P2 · discussion
 
@@ -1091,12 +724,12 @@ Issues
 
 **Blocks** (1):
 
-- ⬜ [1 `compact` gives a node more room](#compact-gives-a-node-more-room)
+- ⬜ [1 Two defaults that mislead: `compact` on a node and the heavy arrowhead](#two-defaults-that-mislead)
 
 ---
 
 <a id="which-way-the-rules-for-a-commit-are"></a>
-### 52 Which way the rules for a commit are checked
+### 26 Which way the rules for a commit are checked
 
 `which-way-the-rules-for-a-commit-are` · 💭 idea · P2 · discussion
 
@@ -1111,12 +744,12 @@ Issues
 
 **Blocks** (1):
 
-- ⬜ [20 A check for the rules of a commit](#a-check-for-the-rules-of-a-commit)
+- ⬜ [9 A check for the rules of a commit](#a-check-for-the-rules-of-a-commit)
 
 ---
 
 <a id="which-of-the-router-s-repeated-tries-go"></a>
-### 53 Which of the router's repeated tries go
+### 27 Which of the router's repeated tries go
 
 `which-of-the-router-s-repeated-tries-go` · ⏸️ on hold, after idea · P2 · discussion
 
@@ -1133,12 +766,12 @@ Issues
 
 **Blocks** (1):
 
-- ⬜ [5 Fewer repeated tries in the router](#fewer-repeated-tries-in-the-router)
+- ⬜ [4 Fewer repeated tries in the router](#fewer-repeated-tries-in-the-router)
 
 ---
 
 <a id="a-write-says-how-far-the-picture-moved"></a>
-### 54 A write says how far the picture moved
+### 28 A write says how far the picture moved
 
 `a-write-says-how-far-the-picture-moved` · 💭 idea · P2 · #idea
 
@@ -1152,26 +785,8 @@ Issues
 
 ---
 
-<a id="a-command-starts-in-half-the-time-from"></a>
-### 55 A command starts in half the time from cached or bundled code
-
-`a-command-starts-in-half-the-time-from` · 💭 idea · P2 · #idea
-
-- **Description**:
-  - `--help` takes 154 ms where an empty Node process takes 17 ms, since each start loads 191 source files.
-  - Node's compile cache took `--help` from 154 ms to 85 ms, with no build step and no new dependency.
-  - One bundled file took `--help` to 69 ms and `show` on the fixture dispatch from 161 ms to 75 ms, with the same output.
-  - The cache writes files to the user's temporary folder, while a bundle needs a build step and a bundler.
-  - Building the schemas takes about 6 ms of a start, so building them only when a command needs them saves little.
-- **Created**: 2026-11-12
-- **Found**: checking how long a command takes to start, with the median of nine runs on one Mac, 2026-11-12.
-- **Next**: the owner says which of the two the package takes when The npm package of [9 Release 0.1.0](ROADMAP.md#release-0-1-0) starts.
-- **Related**: [Speed](GOALS.md#goals-t1-speed)
-
----
-
 <a id="whether-edges-share-a-run-only-when"></a>
-### 56 Whether edges share a run only when every pair it implies is real
+### 29 Whether edges share a run only when every pair it implies is real
 
 `whether-edges-share-a-run-only-when` · ⏸️ on hold, after idea · P2 · discussion
 
@@ -1186,12 +801,12 @@ Issues
 
 **Blocks** (1):
 
-- ⬜ [2 What clean edges leave open](#what-clean-edges-leave-open)
+- 🟨 [2.6.5 Clean edges](FEATURES.md#clean-edges)
 
 ---
 
 <a id="a-person-adjusts-a-picture-by-drags-that"></a>
-### 57 A person adjusts a picture by drags that state facts
+### 30 A person adjusts a picture by drags that state facts
 
 `a-person-adjusts-a-picture-by-drags-that` · 💭 idea · P2 · #idea
 
@@ -1208,7 +823,7 @@ Issues
 ---
 
 <a id="whether-an-svg-a-model-tunes-by-the"></a>
-### 58 Whether an SVG a model tunes by the pixel fits the philosophy
+### 31 Whether an SVG a model tunes by the pixel fits the philosophy
 
 `whether-an-svg-a-model-tunes-by-the` · ⏸️ on hold, after idea · P2 · discussion
 
@@ -1218,16 +833,16 @@ Issues
   - On 2026-11-11 the owner named the same need a magical "custom mode": a picture that is nearly right gets its last details by the pixel, much later.
 - **Created**: 2026-11-11
 - **Found**: the owner asking for an SVG a model can tune.
-- **Next**: take it up when Other outputs of [10 Later](ROADMAP.md#later) starts.
+- **Next**: take it up when Other outputs of [9 Later](ROADMAP.md#later) starts.
 
 **Blocks** (1):
 
-- ⬜ 109 An SVG a model can tune (`an-svg-a-model-can-tune`)
+- ⬜ 103 An SVG a model can tune (`an-svg-a-model-can-tune`)
 
 ---
 
 <a id="how-fast-one-operation-must-be-once-a"></a>
-### 59 How fast one operation must be once a write lays out the diagram twice
+### 32 How fast one operation must be once a write lays out the diagram twice
 
 `how-fast-one-operation-must-be-once-a` · ⏸️ on hold, after idea · P2 · discussion
 
@@ -1244,51 +859,43 @@ Issues
 - **Created**: 2026-11-10
 - **Updated**: 2026-11-12
 - **Found**: `pnpm bench speed` on the branch that built decision [73 An answer says what happened, and a write reports only what it changed](DECISIONS.md#an-answer-says-what-happened-and-a-write) against main: median 11.0 to 19.8 ms and worst 43.9 to 87.3 ms.
-- **Next**: take it up when Speed of [7 Engineering](ROADMAP.md#engineering) starts, with options such as a target that counts both layouts or laying out the old diagram only when a warning could change.
+- **Next**: take it up when Speed of [7 Release 0.1.0](ROADMAP.md#release-0-1-0) starts, with options such as a target that counts both layouts or laying out the old diagram only when a warning could change.
 - **Related**: [Speed](GOALS.md#goals-t1-speed)
 
 ## Bugs
 
 ```
 Bugs
-├── ⬜ 1 `compact` gives a node more room  [compact-gives-a-node-more-room]
-├── ⬜ 2 What clean edges leave open  [what-clean-edges-leave-open]
-├── ⬜ 3 Labels in a crowded gutter  [labels-in-a-crowded-gutter]
-├── ⬜ 4 Seven labels off their edges  [seven-labels-off-their-edges]
-├── ⬜ 5 A label on a short run  [a-label-on-a-short-run]
-├── ⬜ 6 A hidden arrowhead  [a-hidden-arrowhead]
-├── ⬜ 7 A diamond's slanted edges  [a-diamond-s-slanted-edges]
-├── ⬜ 8 Badges off a lane's side  [badges-off-a-lane-s-side]
-├── ⬜ 9 Corner marks checked  [corner-marks-checked]
-├── ⬜ 10 Return edges off a self-loop  [return-edges-off-a-self-loop]
-├── ⬜ 11 Even ports  [even-ports]
-├── ⬜ 12 The canvas grows for every route  [the-canvas-grows-for-every-route]
-├── ⬜ 13 An edge to a bar straight past its other end  [an-edge-to-a-bar-straight-past-its-other]
-├── ⬜ 14 A card off a bar  [a-card-off-a-bar]
-├── ⬜ 15 A parent off the middle of its children  [a-parent-off-the-middle-of-its-children]
-├── ⬜ 16 Blocks that never move  [blocks-that-never-move]
-├── ⬜ 17 No default type in the file  [no-default-type-in-the-file]
-├── ⬜ 18 A render that hung  [a-render-that-hung]
-├── ⬜ 19 Layer labels the help's example never draws  [layer-labels-the-help-s-example-never]
-├── ⬜ 20 One name for a node's text  [one-name-for-a-node-s-text]
-├── ⬜ 21 A heavy arrowhead hardly larger than a thick one  [a-heavy-arrowhead-hardly-larger-than-a]
-├── ⬜ 22 A side title keeps the edges further off than it needs  [a-side-title-keeps-the-edges-further-off]
-└── ⬜ 23 Every attribute an object holds on its line of `show`  [every-attribute-an-object-holds-on-its]
+├── ⬜ 1 Two defaults that mislead: `compact` on a node and the heavy arrowhead  [two-defaults-that-mislead]
+├── ⬜ 2 Labels that sit badly on their edges  [labels-that-sit-badly-on-their-edges]
+├── ✅ 3 A hidden arrowhead  [a-hidden-arrowhead]
+├── ⬜ 4 Where an edge meets its end  [where-an-edge-meets-its-end]
+├── ⬜ 5 Things that do not keep clear of each other  [things-that-do-not-keep-clear]
+└── ⬜ 6 A parent off the middle of its children  [a-parent-off-the-middle-of-its-children]
 ```
 
 ---
 
-<a id="compact-gives-a-node-more-room"></a>
-### 1 `compact` gives a node more room
+<a id="two-defaults-that-mislead"></a>
+### 1 Two defaults that mislead: `compact` on a node and the heavy arrowhead
 
-`compact-gives-a-node-more-room` · ⬜ agreed · #default-look #fix
+`two-defaults-that-mislead` · ⬜ agreed · #default-look #fix
+
+**`compact` gives a node more room**
 
 - **Why**: `compact` sets every margin to 24 px, where the default stylesheet gives a diagram 32 px.
   - A node's margins are 0 unless set, so `compact` marked on a node adds 24 px on every side.
   - The name says less room, and the node gets more.
   - On 2026-11-13 the built-in `compact` still sets 24 on every side.
 - **Found**: reading what the built-in styles set, 2026-11-12
-- **Next**: [51 Whether `compact` sets no margin on a node](#whether-compact-sets-no-margin-on-a-node), a discussion in TODO
+- **Next**: [25 Whether `compact` sets no margin on a node](#whether-compact-sets-no-margin-on-a-node), a discussion in TODO
+
+**A heavy arrowhead hardly larger than a thick one**
+
+- **Why**: `ARROW_MAX` in `src/theme/paint.ts` stops an arrowhead at 12 px long, so every edge from about 3.1 px to 8 px wide takes the same head of 12 by 11.
+  - Since the larger arrowheads of 2026-11-12 a thick edge's head is 11 by 10, so a heavy edge of 4 px gets 1 px more.
+  - Related: decision [69 Edge weights](DECISIONS.md#edge-weights).
+- **Found**: making the default arrowheads larger, 2026-11-12
 
 **Delivered by** (1):
 
@@ -1296,50 +903,21 @@ Bugs
 
 **Blocked by** (1):
 
-- 💭 [51 Whether `compact` sets no margin on a node](#whether-compact-sets-no-margin-on-a-node)
+- 💭 [25 Whether `compact` sets no margin on a node](#whether-compact-sets-no-margin-on-a-node)
 
-**Relates** (1):
+**Relates** (2):
 
+- ✅ [1.2.3 Weight](FEATURES.md#weight)
 - ✅ [2.5 Spacing](FEATURES.md#spacing)
 
 ---
 
-<a id="what-clean-edges-leave-open"></a>
-### 2 What clean edges leave open
+<a id="labels-that-sit-badly-on-their-edges"></a>
+### 2 Labels that sit badly on their edges
 
-`what-clean-edges-leave-open` · ⬜ agreed · #clean-edges-and-labels #fix
+`labels-that-sit-badly-on-their-edges` · ⬜ agreed · #clean-edges-and-labels #fix
 
-- **Why**: A shared run that implies a false edge · a narrow gap where another route reads.
-  - Placement widens a gap for an edge through an empty column, while decision [48 The router draws clean edges and the agent makes their room](DECISIONS.md#the-router-draws-clean-edges-and-the) says the router never widens a gap.
-  - A stated top in the first layer and a side `via` on a tight layer are refused by how the router is built.
-  - Related: decision [47 A good route is one the eye can follow](DECISIONS.md#a-good-route-is-one-the-eye-can-follow).
-- **Evidence**: [end-runs.png](plan/evidence/end-runs.png) · [two-layers-skip-jogs.png](plan/evidence/two-layers-skip-jogs.png) · [false-line.png](plan/evidence/false-line.png)
-- **Next**: [56 Whether edges share a run only when every pair it implies is real](#whether-edges-share-a-run-only-when), a discussion in TODO
-
-**Files** (3):
-
-- ![end-runs.png](<plan/evidence/end-runs.png>)
-- ![false-line.png](<plan/evidence/false-line.png>)
-- ![two-layers-skip-jogs.png](<plan/evidence/two-layers-skip-jogs.png>)
-
-**Delivered by** (1):
-
-- 🟨 [5 Layout](ROADMAP.md#layout-checkpoint)
-
-**Blocked by** (1):
-
-- ⏸️ [56 Whether edges share a run only when every pair it implies is real](#whether-edges-share-a-run-only-when)
-
-**Relates** (1):
-
-- 🟨 [2.6.5 Clean edges](FEATURES.md#clean-edges)
-
----
-
-<a id="labels-in-a-crowded-gutter"></a>
-### 3 Labels in a crowded gutter
-
-`labels-in-a-crowded-gutter` · ⬜ agreed · #clean-edges-and-labels #fix
+**Labels in a crowded gutter**
 
 - **Why**: Labels sit 4 px from the next edge, and two attempts at 8 px made pictures larger or added crossings.
   - Four labelled edges out of one node run side by side in one gutter, and the picture reads crowded though no warning fires.
@@ -1349,38 +927,12 @@ Bugs
   - Neither try was landed, and nobody looked again since labels came to sit on their edges.
   - Related: decision [54 An edge's label sits on its edge](DECISIONS.md#an-edge-s-label-sits-on-its-edge).
 
-**Delivered by** (1):
-
-- 🟨 [5 Layout](ROADMAP.md#layout-checkpoint)
-
-**Relates** (1):
-
-- ✅ [2.6.3 Labels on edges](FEATURES.md#labels-on-edges)
-
----
-
-<a id="seven-labels-off-their-edges"></a>
-### 4 Seven labels off their edges
-
-`seven-labels-off-their-edges` · ⬜ agreed · #clean-edges-and-labels #fix
+**Seven labels off their edges**
 
 - **Why**: 7 of the 54 labels of the fixtures stay off their edges.
   - The count was not taken again on 2026-11-13, since no command counts it.
 
-**Delivered by** (1):
-
-- 🟨 [5 Layout](ROADMAP.md#layout-checkpoint)
-
-**Relates** (1):
-
-- ✅ [2.6.3 Labels on edges](FEATURES.md#labels-on-edges)
-
----
-
-<a id="a-label-on-a-short-run"></a>
-### 5 A label on a short run
-
-`a-label-on-a-short-run` · ⬜ agreed · #clean-edges-and-labels #fix
+**A label on a short run**
 
 - **Why**: The `resync` label of the catalog-sync-grouped fixture takes most of its run.
   - The edge shows only two short pieces past the label, and the owner finds it less natural than the others.
@@ -1398,9 +950,9 @@ Bugs
 ---
 
 <a id="a-hidden-arrowhead"></a>
-### 6 A hidden arrowhead
+### 3 A hidden arrowhead
 
-`a-hidden-arrowhead` · ⬜ agreed · #clean-edges-and-labels #fix
+`a-hidden-arrowhead` · ✅ verified · #clean-edges-and-labels #fix
 
 - **Why**: The dashed edge at the far left of the dispatch fixture barely shows its arrowhead.
   - The edge runs from `push-provider` up the picture's edge and turns into the left side of `rider-app` at the very end.
@@ -1408,79 +960,7 @@ Bugs
   - On 2026-11-13, since the larger arrowheads of 2026-11-12, the head shows clearly, and the owner has not looked yet.
 - **Next**: the owner looks at it again, and it is done if the head reads
 
-**Delivered by** (1):
-
-- 🟨 [5 Layout](ROADMAP.md#layout-checkpoint)
-
-**Relates** (1):
-
-- 🟨 [2.6 How edges are drawn](FEATURES.md#how-edges-are-drawn)
-
----
-
-<a id="a-diamond-s-slanted-edges"></a>
-### 7 A diamond's slanted edges
-
-`a-diamond-s-slanted-edges` · ⬜ agreed · #clean-edges-and-labels #fix
-
-- **Why**: An edge meets a diamond only at a corner.
-
-**Delivered by** (1):
-
-- 🟨 [5 Layout](ROADMAP.md#layout-checkpoint)
-
-**Relates** (1):
-
-- 🟨 [1.1.1 Types and shapes](FEATURES.md#types-and-shapes)
-
----
-
-<a id="badges-off-a-lane-s-side"></a>
-### 8 Badges off a lane's side
-
-`badges-off-a-lane-s-side` · ⬜ agreed · #clean-edges-and-labels #fix
-
-- **Why**: A step's badge keeps off a lane's side, and `step-collision` counts one that touches it.
-  - On 2026-11-13 the check of a badge still lets a lane's divider run under it, as under a label.
-
-**Delivered by** (1):
-
-- 🟨 [5 Layout](ROADMAP.md#layout-checkpoint)
-
-**Relates** (1):
-
-- ✅ [1.2.4 Numbered steps](FEATURES.md#numbered-steps)
-
----
-
-<a id="corner-marks-checked"></a>
-### 9 Corner marks checked
-
-`corner-marks-checked` · ⬜ agreed · #clean-edges-and-labels #fix
-
-- **Why**: A corner mark is checked against the edges that leave its node near it.
-  - Since 2026-12-03 the router keeps the edges off a corner mark, as decision [98 What a drawn thing keeps off follows where its place comes from](DECISIONS.md#what-a-drawn-thing-keeps-off-follows) records, and only the check is left.
-  - Moved from Nodes of [2 Drawing more](ROADMAP.md#drawing-more) on 2026-11-11.
-  - The owner chose on 2026-11-11 that an edge meeting a corner mark refuses the write as `mark-covers`, and the agent moves the mark or the edge's side.
-  - Related: decision [17 An edge that meets a corner mark refuses the write](DECISIONS.md#an-edge-that-meets-a-corner-mark-refuses).
-  - On 2026-11-13 `mark-covers` refuses a mark on its node's text or on another node, and no edge.
-
-**Delivered by** (1):
-
-- 🟨 [5 Layout](ROADMAP.md#layout-checkpoint)
-
-**Relates** (1):
-
-- 🟨 [1.1.4 Marks](FEATURES.md#marks)
-
----
-
-<a id="return-edges-off-a-self-loop"></a>
-### 10 Return edges off a self-loop
-
-`return-edges-off-a-self-loop` · ⬜ agreed · #clean-edges-and-labels #fix
-
-- **Why**: The edges that leave and enter a node keep clear of its self-loop.
+**Proof**: the dispatch fixture rendered on 2026-12-09: the head at rider-app shows in full
 
 **Delivered by** (1):
 
@@ -1492,10 +972,12 @@ Bugs
 
 ---
 
-<a id="even-ports"></a>
-### 11 Even ports
+<a id="where-an-edge-meets-its-end"></a>
+### 4 Where an edge meets its end
 
-`even-ports` · ⬜ agreed · #clean-edges-and-labels #fix
+`where-an-edge-meets-its-end` · ⬜ agreed · #clean-edges-and-labels #fix
+
+**Even ports**
 
 - **Why**: One port sits at the middle of a side and k ports at its k+1 even shares.
   - The owner saw arrowheads far from the middle of a side and several on one side spread unevenly, on the dispatch fixture.
@@ -1503,37 +985,7 @@ Bugs
   - The features say "spread evenly" today.
 - **Branch**: `wt-centred-ports`, a try of 2026-11-09 on a commit that `main` no longer holds, still apart from `main` on 2026-11-13
 
-**Delivered by** (1):
-
-- 🟨 [5 Layout](ROADMAP.md#layout-checkpoint)
-
-**Relates** (1):
-
-- 🟨 [2.6 How edges are drawn](FEATURES.md#how-edges-are-drawn)
-
----
-
-<a id="the-canvas-grows-for-every-route"></a>
-### 12 The canvas grows for every route
-
-`the-canvas-grows-for-every-route` · ⬜ agreed · #clean-edges-and-labels #fix
-
-- **Why**: A step after routing grows the canvas as layout does.
-
-**Delivered by** (1):
-
-- 🟨 [5 Layout](ROADMAP.md#layout-checkpoint)
-
-**Relates** (1):
-
-- 🟨 [2.6.4 Steering an edge](FEATURES.md#steering-an-edge)
-
----
-
-<a id="an-edge-to-a-bar-straight-past-its-other"></a>
-### 13 An edge to a bar straight past its other end
-
-`an-edge-to-a-bar-straight-past-its-other` · ⬜ agreed · #clean-edges-and-labels #fix
+**An edge to a bar straight past its other end**
 
 - **Why**: Each edge meets a bar straight past its other end, as decision [37 A layer with no node as one bar](DECISIONS.md#a-layer-with-no-node-as-one-bar) says, and two edges of the fixture order-bus do not.
   - With the consumers in the order Mailer · Analytics · Ledger, the edge from Payments meets the lower bar 32 px right of its port.
@@ -1558,10 +1010,12 @@ Bugs
 
 ---
 
-<a id="a-card-off-a-bar"></a>
-### 14 A card off a bar
+<a id="things-that-do-not-keep-clear"></a>
+### 5 Things that do not keep clear of each other
 
-`a-card-off-a-bar` · ⬜ agreed · #clean-edges-and-labels #fix
+`things-that-do-not-keep-clear` · ⬜ agreed · #clean-edges-and-labels #fix
+
+**A card off a bar**
 
 - **Why**: A note's card keeps clear of a bar, as decision [57 Notes as callouts or footnotes](DECISIONS.md#notes-as-callouts-or-footnotes) asks of everything drawn.
   - A card counts a bar as a band and lies wholly inside or outside it, so a card wholly inside a bar passes.
@@ -1574,22 +1028,44 @@ Bugs
   - Three nodes over three nodes over a bar, with an edge down each column and one from the last node to the bar.
   - A style with `--row-gap 32` on the diagram, and a note on the first node above the bar.
 
-**Files** (1):
+**Badges off a lane's side**
+
+- **Why**: A step's badge keeps off a lane's side, and `step-collision` counts one that touches it.
+  - On 2026-11-13 the check of a badge still lets a lane's divider run under it, as under a label.
+
+**Return edges off a self-loop**
+
+- **Why**: The edges that leave and enter a node keep clear of its self-loop.
+
+**A side title keeps the edges further off than it needs**
+
+- **Why**: A group's title along its left or right side has no y before routing, since the gutters' heights come from the routes.
+  - So the router keeps the edges off a box of up to half a layer and a gutter around the title's point, larger than the title.
+  - In fuzz seed 184 an edge to job-21 now goes round the title `consumeob` and enters by a side about 7 px from it, where it had entered from below more than 50 px clear.
+  - The 7 px also lies under the 8 px the router keeps from a fixed text.
+- **Found**: the review of the tier rule, 2026-12-03
+- **Evidence**: [side-title-room-seed-184.png](plan/evidence/side-title-room-seed-184.png)
+
+**Files** (2):
 
 - ![note-on-bar.png](<plan/evidence/note-on-bar.png>)
+- ![side-title-room-seed-184.png](<plan/evidence/side-title-room-seed-184.png>)
 
 **Delivered by** (1):
 
 - 🟨 [5 Layout](ROADMAP.md#layout-checkpoint)
 
-**Relates** (1):
+**Relates** (4):
 
+- ✅ [1.2.4 Numbered steps](FEATURES.md#numbered-steps)
 - ✅ [1.3.7 Notes](FEATURES.md#notes)
+- 🟨 [2.6 How edges are drawn](FEATURES.md#how-edges-are-drawn)
+- ✅ [4.7 Region labels](FEATURES.md#region-labels)
 
 ---
 
 <a id="a-parent-off-the-middle-of-its-children"></a>
-### 15 A parent off the middle of its children
+### 6 A parent off the middle of its children
 
 `a-parent-off-the-middle-of-its-children` · ⬜ agreed · #fix #rearranging-in-one-command
 
@@ -1609,170 +1085,3 @@ Bugs
 **Relates** (1):
 
 - ✅ [2.1 Placing every node](FEATURES.md#placing-every-node)
-
----
-
-<a id="blocks-that-never-move"></a>
-### 16 Blocks that never move
-
-`blocks-that-never-move` · ⬜ agreed · #fix #tuned-file-form
-
-- **Why**: A block keeps its place in the file, and a new one goes after the last of its sort.
-  - The owner chose it on 2026-11-12 over blocks sorted by ID, since appending needs no rule of order.
-  - The blocks of nodes and of layers follow their places today: moving one node to another layer changes 14 lines, where 2 state the move.
-  - An edge's block stays when its ends change.
-  - Lanes and columns were not tried.
-  - Related: decision [26 The file is blocks of attributes, and a reference carries @](DECISIONS.md#the-file-is-blocks-of-attributes-and-a).
-
-**Delivered by** (1):
-
-- ⬜ [7 Engineering](ROADMAP.md#engineering)
-
-**Relates** (1):
-
-- ✅ [6.1.1 The object model](FEATURES.md#the-object-model)
-
----
-
-<a id="no-default-type-in-the-file"></a>
-### 17 No default type in the file
-
-`no-default-type-in-the-file` · ⬜ agreed · #fix #tuned-file-form
-
-- **Why**: A node of the type `service` and an edge of the type `call` write no `type`, as every other default is left out.
-  - The owner chose it on 2026-11-12 over an exception for the two in the spec.
-  - A file without those lines is read and drawn today, and the next write puts them back.
-  - The fixture dispatch holds 32 such lines in its 541.
-  - A group of the default type writes none already.
-
-**Delivered by** (1):
-
-- ⬜ [7 Engineering](ROADMAP.md#engineering)
-
-**Relates** (1):
-
-- ✅ [6.1.1 The object model](FEATURES.md#the-object-model)
-
----
-
-<a id="a-render-that-hung"></a>
-### 18 A render that hung
-
-`a-render-that-hung` · ⬜ agreed · #errors-and-cost #fix
-
-- **Why**: An agent reported it once on 2026-11-09, and it was not reproduced.
-
-**Delivered by** (1):
-
-- 🟨 [8 The hardest pictures](ROADMAP.md#the-hardest-pictures)
-
----
-
-<a id="layer-labels-the-help-s-example-never"></a>
-### 19 Layer labels the help's example never draws
-
-`layer-labels-the-help-s-example-never` · ⬜ agreed · #check-before-stopping #fix
-
-- **Why**: The example of `diagram --set --help` gives its four layers labels, and a layer's label is drawn only when the layer is drawn, so the example teaches labels that never show.
-  - An agent reads the help's example before it draws.
-  - A Haiku session of 2026-11-06 did not see the labels of its layers in its picture, as [9 What the first report run asked](#what-the-first-report-run-asked) records.
-  - On 2026-11-13 the example still labels `row-callers` · `row-entry` · `row-core` · `row-store`.
-- **Found**: a review of the command line, 2026-11-11
-
-**Delivered by** (1):
-
-- ⬜ [4 Knowing the picture](ROADMAP.md#knowing-the-picture)
-
-**Relates** (1):
-
-- ✅ [7.1 Help](FEATURES.md#help-feature)
-
----
-
-<a id="one-name-for-a-node-s-text"></a>
-### 20 One name for a node's text
-
-`one-name-for-a-node-s-text` · ⬜ agreed · #fix #tuned-file-form
-
-- **Why**: A node's words are `text:` in the file and `--label` on the command line, two names for one thing.
-  - decision [80 One name for each thing, and a name says what it is](DECISIONS.md#one-name-for-each-thing-and-a-name-says) asks for one.
-  - The file form is fixed at the first release, so the name is settled before it.
-  - On 2026-11-13 `node --set x --label X` writes `text: "X"`.
-  - The help calls the text of `--label` its name in four flags, and the refusal `unknown-type` calls a type's ID its name.
-- **Found**: a review of the file form, 2026-11-11
-- **Next**: the owner picks the one name
-
-**Delivered by** (1):
-
-- ⬜ [7 Engineering](ROADMAP.md#engineering)
-
-**Relates** (1):
-
-- ✅ [6.1.1 The object model](FEATURES.md#the-object-model)
-
----
-
-<a id="a-heavy-arrowhead-hardly-larger-than-a"></a>
-### 21 A heavy arrowhead hardly larger than a thick one
-
-`a-heavy-arrowhead-hardly-larger-than-a` · ⬜ agreed · #default-look #fix
-
-- **Why**: `ARROW_MAX` in `src/theme/paint.ts` stops an arrowhead at 12 px long, so every edge from about 3.1 px to 8 px wide takes the same head of 12 by 11.
-  - Since the larger arrowheads of 2026-11-12 a thick edge's head is 11 by 10, so a heavy edge of 4 px gets 1 px more.
-  - Related: decision [69 Edge weights](DECISIONS.md#edge-weights).
-- **Found**: making the default arrowheads larger, 2026-11-12
-
-**Delivered by** (1):
-
-- 🟨 [3 A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
-
-**Relates** (1):
-
-- ✅ [1.2.3 Weight](FEATURES.md#weight)
-
----
-
-<a id="a-side-title-keeps-the-edges-further-off"></a>
-### 22 A side title keeps the edges further off than it needs
-
-`a-side-title-keeps-the-edges-further-off` · ⬜ agreed · #clean-edges-and-labels #fix
-
-- **Why**: A group's title along its left or right side has no y before routing, since the gutters' heights come from the routes.
-  - So the router keeps the edges off a box of up to half a layer and a gutter around the title's point, larger than the title.
-  - In fuzz seed 184 an edge to job-21 now goes round the title `consumeob` and enters by a side about 7 px from it, where it had entered from below more than 50 px clear.
-  - The 7 px also lies under the 8 px the router keeps from a fixed text.
-- **Found**: the review of the tier rule, 2026-12-03
-- **Evidence**: [side-title-room-seed-184.png](plan/evidence/side-title-room-seed-184.png)
-
-**Files** (1):
-
-- ![side-title-room-seed-184.png](<plan/evidence/side-title-room-seed-184.png>)
-
-**Delivered by** (1):
-
-- 🟨 [5 Layout](ROADMAP.md#layout-checkpoint)
-
-**Relates** (2):
-
-- 🟨 [2.6 How edges are drawn](FEATURES.md#how-edges-are-drawn)
-- ✅ [4.7 Region labels](FEATURES.md#region-labels)
-
----
-
-<a id="every-attribute-an-object-holds-on-its"></a>
-### 23 Every attribute an object holds on its line of `show`
-
-`every-attribute-an-object-holds-on-its` · ⬜ agreed · #clean-up #fix
-
-- **Why**: `show` is to give whatever the file holds, and two attributes never appear on their line.
-  - A lane's label and a wall's label hold an alignment that no line of `show` writes.
-  - The test `test/code/tables.test.ts` checks that every entry is shown, and only for the sorts it lists, so note, mark, type and style go unchecked, and an edge's label showing `align` hid the lane's and the wall's.
-- **Found**: the last batch of the work One declaration for each attribute, 2026-12-04
-
-**Delivered by** (1):
-
-- 🟨 [3 A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
-
-**Relates** (1):
-
-- 🟨 [5.1 Show](FEATURES.md#show)
