@@ -3,7 +3,8 @@
 
 import { describe, expect, it } from "vitest";
 import { DESCRIPTIONS } from "../../src/cli/codes.ts";
-import { defectBlock, NEXT, nextOf } from "../../src/cli/problems.ts";
+import { NEXT, nextOf } from "../../src/cli/next.ts";
+import { defectBlock } from "../../src/cli/problems.ts";
 import { surfaceName } from "../../src/cli/surface.ts";
 import { commandOrder } from "./commands.ts";
 
