@@ -8,7 +8,6 @@ import {
   graphemes,
   isEmoji,
   isMarkFile,
-  MARK_COLORS,
   MARK_SLOTS,
   MARK_TEXT_MAX,
   type Mark,
@@ -16,7 +15,6 @@ import {
   type MarkSize,
   type MarkSlot,
   type MarkStyle,
-  markColor,
 } from "../../objects/nodes/mark.ts";
 import type { DiagramNode } from "../../objects/nodes/node.ts";
 import { findNode } from "../../objects/places.ts";
@@ -214,7 +212,7 @@ export function buildMark(
       ? undefined
       : (spec.size as MarkSize);
   const picture = spec.hash !== undefined || isEmoji(mark);
-  return picture ? pictureMark(spec, mark, size, i) : textMark(spec, mark, size, i);
+  return picture ? pictureMark(spec, mark, size, i) : textMark(spec, mark, size);
 }
 
 /** The mark of a picture, an emoji or a file, which takes a size and refuses every other style. */
@@ -234,22 +232,12 @@ function pictureMark(
   return size === undefined ? mark : { text: mark, size };
 }
 
-/** The mark of a text, with the styles that differ from their defaults; a color must be one of the mark colors or hex. */
-function textMark(
-  spec: MarkSpec,
-  mark: string,
-  size: MarkSize | undefined,
-  i: number,
-): Mark | OpError[] {
+/** The mark of a text, with the styles that differ from their defaults. */
+function textMark(spec: MarkSpec, mark: string, size: MarkSize | undefined): Mark {
   const style: MarkStyle = {};
   for (const f of ["bg", "fg", "border"] as const) {
     const v = spec[f];
-    if (v === undefined) continue;
-    const hex = markColor(v);
-    if (hex === undefined) {
-      return markError("bad-value", i, f, v, { allowed: [...Object.keys(MARK_COLORS), "#rrggbb"] });
-    }
-    style[f] = hex;
+    if (v !== undefined) style[f] = v;
   }
   if (spec.shape !== undefined && spec.shape !== DEFAULT_MARK_SHAPE)
     style.shape = spec.shape as MarkShape;

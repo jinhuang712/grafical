@@ -5,9 +5,10 @@
 import { z } from "zod";
 import type { OpError } from "../../core/errors.ts";
 import { attribute, type Held, table } from "../file/attribute.ts";
+import { color } from "../file/color.ts";
 import { text } from "../file/fields.ts";
 import { type Read, value } from "../file/read.ts";
-import { many, resettable, TEXT } from "../file/words.ts";
+import { many, TEXT } from "../file/words.ts";
 import { type Attr, block, opt, quote, ref } from "../file/write.ts";
 
 /**
@@ -33,8 +34,6 @@ export type MarkSize = (typeof MARK_SIZES)[number];
 export const MARK_SHAPES = ["square", "rounded", "pill"] as const;
 export type MarkShape = (typeof MARK_SHAPES)[number];
 
-const hexColor = z.string().regex(/^#[0-9a-f]{6}$/);
-
 /** A text mark's words: an emoji or a short text. */
 const markWords = z
   .string()
@@ -43,24 +42,20 @@ const markWords = z
 
 /**
  * What a text mark may set beyond its text, in the order of its block (DECISIONS.md, "Marks of any kind").
- * Colors are `#rrggbb`, kept as hex: `mark --set` turns a name of MARK_COLORS into its hex.
  */
 const STYLE_FIELDS = {
   bg: attribute({
-    value: hexColor,
-    words: resettable(text),
+    value: color,
     write: quote,
-    help: { words: "color", about: "a text mark's background: a name or #rrggbb; - dark" },
+    help: { words: "color", about: "a text mark's background: #rrggbb or a hue; - dark" },
   }),
   border: attribute({
-    value: hexColor,
-    words: resettable(text),
+    value: color,
     write: quote,
     help: { words: "color", about: "a text mark's outline; - none" },
   }),
   fg: attribute({
-    value: hexColor,
-    words: resettable(text),
+    value: color,
     write: quote,
     help: { words: "color", about: "a text mark's text color; - one that reads on it" },
   }),
@@ -118,21 +113,6 @@ export function markStyle(m: Mark): MarkStyle {
   return style;
 }
 
-/**
- * The colors a text mark's background may be named by. Any `#rrggbb` is allowed too.
- * A name is turned into its hex when the mark is set, so a change here never
- * changes a file that already exists (DESIGNS.md, "The same file gives the same picture on any machine").
- */
-export const MARK_COLORS = {
-  red: "#d1242f",
-  amber: "#bf8700",
-  green: "#1a7f37",
-  blue: "#0969da",
-  purple: "#8250df",
-  gray: "#57606a",
-  dark: "#1f2328",
-} as const;
-
 /** The text of a text or emoji mark, with or without a background. A file has none. */
 export function markText(m: Mark): string | undefined {
   if (typeof m === "string") return m;
@@ -157,13 +137,6 @@ export function graphemes(s: string): string[] {
 /** Does this text hold one emoji? Anything else short is drawn as text (DECISIONS.md, "Marks of any kind"). */
 export function isEmoji(text: string): boolean {
   return /^\p{Extended_Pictographic}/u.test(text) && graphemes(text).length === 1;
-}
-
-/** The `#rrggbb` a color name or a hex value means, or undefined when it means none. */
-export function markColor(v: string): string | undefined {
-  const named = (MARK_COLORS as Record<string, string>)[v.toLowerCase()];
-  if (named !== undefined) return named;
-  return /^#[0-9a-fA-F]{6}$/.test(v) ? v.toLowerCase() : undefined;
 }
 
 /** Does a mark value name an image file rather than hold a text? */

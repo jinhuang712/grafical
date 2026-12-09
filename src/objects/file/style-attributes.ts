@@ -5,6 +5,7 @@
 import { z } from "zod";
 import { SIZE_STEPS } from "../../shapes/sizes.ts";
 import { attribute, type Held, type Help, type Target, table } from "./attribute.ts";
+import { color } from "./color.ts";
 import { nodeId } from "./fields.ts";
 import { STYLE, type Words } from "./words.ts";
 import { ref } from "./write.ts";
@@ -24,8 +25,6 @@ export const SIZE_MULTIPLES = [
   2,
 ] as const;
 export type SizeMultiple = (typeof SIZE_MULTIPLES)[number];
-
-const color = z.string().regex(/^#[0-9a-fA-F]{3,8}$/);
 
 /** The grid every margin and gap lies on, in pixels: the layout's 4 px grid, so that sides stay on it. */
 const SPACE_GRID = 4;
@@ -60,8 +59,8 @@ const base = (words: string, about: string): Help => ({
  * and its flag takes `-` to take it away.
  */
 const STYLE_TABLE = {
-  fill: attribute({ value: color, help: base("color", "#rrggbb") }),
-  border: attribute({ value: color, help: base("color", "#rrggbb") }),
+  fill: attribute({ value: color, help: base("color", "#rrggbb or a hue, such as #green") }),
+  border: attribute({ value: color, help: base("color", "#rrggbb or a hue") }),
   borderWidth: attribute({
     value: z.number().min(0).max(BORDER_WIDTH_MAX),
     number: true,

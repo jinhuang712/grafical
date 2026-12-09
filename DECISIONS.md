@@ -79,7 +79,7 @@ Decisions
 │   ├── 63 A type holds attributes — What a node or an edge is called its type, written `type` on the object and declared with `<type>`  [a-type-holds-attributes]
 │   ├── 64 A type sets a shape and a dash, and one object cannot change them — `shape` is an attribute of a type, chosen from the shapes `grafical` draws  [a-type-sets-a-shape-and-a-dash-and-one]
 │   ├── 65 `like` follows an object's look and nothing else — A node, an edge, a group or a lane may name another object with `like`, and it then takes that object's look and changes with it  [like-follows-an-object-s-look-and]
-│   ├── 66 A stylesheet is a .grafical file, and the built-in ones form a library — A stylesheet is a `.grafical` file of `<type>`, `<style>` and `<weight>` blocks that says every value of a look  [a-stylesheet-is-a-grafical-file-and-the]
+│   ├── 66 A stylesheet is a .grafical file, and the built-in ones form a library — A stylesheet is a `.grafical` file of `<type>`, `<style>`, `<weight>` and `<hue>` blocks that says every value of a look  [a-stylesheet-is-a-grafical-file-and-the]
 │   ├── 67 Built-in hues are color values, and each stylesheet draws them its own way — Every color attribute takes a hue as well as a hex value: `#red` · `#amber` · `#green` · `#blue` · `#purple` · `#gray`, as the owner chose on 2026-11-12  [built-in-hues-are-color-values-and-each]
 │   ├── 68 Marks of any kind — What keeps marks within the principles: A mark has a slot and a size step and never a position or a size in pixels  [marks-of-any-kind]
 │   ├── 69 Edge weights — A weight is a named level or a width in pixels  [edge-weights]
@@ -3063,7 +3063,7 @@ A node, an edge, a group or a lane may name another object with `like`, and it t
 
 `a-stylesheet-is-a-grafical-file-and-the` · #looks
 
-A stylesheet is a `.grafical` file of `<type>`, `<style>` and `<weight>` blocks that says every value of a look
+A stylesheet is a `.grafical` file of `<type>`, `<style>`, `<weight>` and `<hue>` blocks that says every value of a look
 
 Decided: 2026-11-09, as number 104
 
@@ -3073,7 +3073,7 @@ A look must be shared by many diagrams and changed in one place. The look many d
 
 **The choice**
 
-- A stylesheet is a `.grafical` file of `<type>`, `<style>` and `<weight>` blocks that says every value of a look.
+- A stylesheet is a `.grafical` file of `<type>`, `<style>`, `<weight>` and `<hue>` blocks that says every value of a look.
 - The built-in stylesheets `default` · `dark` · `print` are files of that form, and together they are the library `grafical` ships.
 - A diagram names its stylesheet in its own file, and takes `default` when it names none.
   - Changing a stylesheet changes every diagram that names it, which is how a team keeps one look.
@@ -3097,7 +3097,7 @@ Every value of a look has a block and an attribute, so the built-in stylesheets 
 
 **Shapes** (5):
 
-- 🟨 [Built-in stylesheets](FEATURES.md#built-in-stylesheets)
+- ✅ [Built-in stylesheets](FEATURES.md#built-in-stylesheets)
 - ✅ [A stylesheet of your own](FEATURES.md#a-stylesheet-of-your-own)
 - ✅ [The object model](FEATURES.md#the-object-model)
 - [What `grafical` cannot fully read, it refuses](DESIGNS.md#what-grafical-cannot-fully-read-it)
@@ -3154,8 +3154,8 @@ A hue follows the stylesheet, and a hex value stays as written. A group drawn wh
 **Shapes** (4):
 
 - ✅ [Emphasis](FEATURES.md#emphasis)
-- 🟨 [Built-in stylesheets](FEATURES.md#built-in-stylesheets)
-- ⬜ [Colors by hue](FEATURES.md#colors-by-hue)
+- ✅ [Built-in stylesheets](FEATURES.md#built-in-stylesheets)
+- ✅ [Colors by hue](FEATURES.md#colors-by-hue)
 - [A simple diagram needs no setting](DESIGNS.md#a-simple-diagram-needs-no-setting)
 
 ---

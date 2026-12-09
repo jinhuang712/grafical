@@ -148,7 +148,7 @@ The words `grafical` uses, one name for each thing. Each entry gives the meaning
   - Not the engine, which is the whole of `grafical` that places, routes, checks and draws.
 - **Diagram file:** `<name>.grafical`.
   - It holds facts and never a coordinate.
-- **Stylesheet:** a `.grafical` file of `<type>`, `<style>` and `<weight>` blocks that sets every value of a diagram's look.
+- **Stylesheet:** a `.grafical` file of `<type>`, `<style>`, `<weight>` and `<hue>` blocks that sets every value of a diagram's look.
   - The built-in ones are `default`, `dark` and `print`.
   - One of the agent's starts from a built-in one.
   - A diagram names it with `--stylesheet`.

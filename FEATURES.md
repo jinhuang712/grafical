@@ -71,8 +71,8 @@ Features
 │   ├── 🟨 4.1 Title, subtitle and caption — the words around the picture  [title-subtitle-and-caption]
 │   ├── 🟨 4.2 Legend — a key for colors, shapes, lines, widths and marks  [legend]
 │   │   └── 🟨 4.2.1 A legend as a small diagram — entries, their layout and their samples  [a-legend-as-a-small-diagram]
-│   ├── 🟨 4.3 Built-in stylesheets — the whole look from one name  [built-in-stylesheets]
-│   │   ├── ⬜ 4.3.1 Colors by hue — six hues drawn to read on each stylesheet  [colors-by-hue]
+│   ├── ✅ 4.3 Built-in stylesheets — the whole look from one name  [built-in-stylesheets]
+│   │   ├── ✅ 4.3.1 Colors by hue — six hues drawn to read on each stylesheet  [colors-by-hue]
 │   │   └── ✅ 4.3.2 A default look that needs no tuning — a picture worth keeping from an agent that sets no look  [a-default-look-that-needs-no-tuning]
 │   ├── ✅ 4.4 A stylesheet of your own — colors, widths and type sizes  [a-stylesheet-of-your-own]
 │   ├── ⬜ 4.5 Brand fonts — a team's own typeface  [brand-fonts]
@@ -316,8 +316,7 @@ A node can carry up to five marks, such as `⚠️` on a node that matters, or `
   - A diamond and a dot have corner slots only.
 - A mark is an emoji, a text of up to 6 characters or an SVG or PNG file inside the diagram's folder.
 - A text mark sits on a plate.
-  - Its background, text and border take a color as `#rrggbb` or by name: `red` · `amber` · `green` · `blue` · `purple` · `gray` · `dark`.
-  - The names are planned to go, so that a color takes `#rrggbb` or a hue such as `#green` as on every other object.
+  - Its background, text and border take a color as every other object's do: `#rrggbb` or a hue such as `#green`.
   - A plate is rounded unless the agent makes it square or a pill.
   - Without a text color, `grafical` picks the light or dark text that reads better.
 - Any mark is 16 px high when small, 20 px when medium and 28 px when large.
@@ -2173,7 +2172,7 @@ Every operation and every command answers fast enough that an agent never waits 
 
 how the picture looks
 
-**Not built yet**: not built: a legend entry's own look · brand fonts · hues · bold or monospace text · a diagram with no title.
+**Not built yet**: not built: a legend entry's own look · brand fonts · bold or monospace text · a diagram with no title.
 
 The words and the look of the picture as a whole: its title, its legend and its stylesheet.
 
@@ -2314,11 +2313,9 @@ A legend is a small diagram of its own, and a picture may have one or none.
 <a id="built-in-stylesheets"></a>
 ### 4.3 Built-in stylesheets
 
-`built-in-stylesheets` · 🟨 building · must-have · #target-look
+`built-in-stylesheets` · ✅ verified · must-have · #target-look
 
 the whole look from one name
-
-**Not built yet**: colors by hue not built.
 
 A diagram takes its whole look from a stylesheet. `grafical` ships three, and a diagram that names none takes `default`.
 
@@ -2334,7 +2331,7 @@ A diagram takes its whole look from a stylesheet. `grafical` ships three, and a 
 - Each holds ready styles and hues, so a simple diagram needs no value of its own:
   - `compact` makes the whole diagram tighter and `airy` roomier.
   - `emphasis` makes a node stand out.
-  - Six hues such as `#red` are planned in [Colors by hue](#colors-by-hue).
+  - Six hues such as `#red`, as [Colors by hue](#colors-by-hue) says.
 
 - **Design:**
   - [Looks are free, while shape and dash follow the type](DESIGNS.md#looks-are-free-while-shape-and-dash)
@@ -2346,6 +2343,8 @@ A diagram takes its whole look from a stylesheet. `grafical` ships three, and a 
 - An agent picks a built-in stylesheet, to give a diagram the look the user asks for in one word.
 - An agent fills a node with `#red`, to show a status without choosing a color value.
 
+**Proof**: test/theme/themes.test.ts and test/theme/hues.test.ts
+
 **Shaped by** (2):
 
 - [A stylesheet is a .grafical file, and the built-in ones form a library](DECISIONS.md#a-stylesheet-is-a-grafical-file-and-the)
@@ -2353,12 +2352,12 @@ A diagram takes its whole look from a stylesheet. `grafical` ships three, and a 
 
 **Relates** (1):
 
-- ⬜ [Colors by hue](#colors-by-hue)
+- ✅ [Colors by hue](#colors-by-hue)
 
 <a id="colors-by-hue"></a>
 #### 4.3.1 Colors by hue
 
-`colors-by-hue` · ⬜ agreed · P2 · good-to-have · #default-look
+`colors-by-hue` · ✅ verified · P2 · good-to-have · #default-look
 
 six hues drawn to read on each stylesheet
 
@@ -2368,7 +2367,9 @@ Every color of every object takes one of six hues in place of a hex value: `#red
 - The attribute picks the shade: a fill takes the soft one · a border the middle one · a text or a line the strong one.
   - Soft and strong are set against the ground, so on `dark` a soft fill is a dark tint and a strong text is light.
 - `print` draws the hues in color too, with borders a step stronger than `default`'s.
-- A hex value is drawn as written and takes no shades.
+- A hex value is `#rrggbb`, drawn as written, and takes no shades.
+- A text mark's plate takes the soft shade, its outline the middle one and its text the strong one.
+- A stylesheet of the agent's may draw a hue its own way in a `<hue>` block and name a hue in its types and styles.
 - An agent names a hue and never makes up a value.
 
 **Stories:**
@@ -2379,13 +2380,18 @@ Every color of every object takes one of six hues in place of a hex value: `#red
   - The owner kept the values on 2026-11-12: `plan/evidence/hue-values.txt` holds the 18 of each stylesheet, and `plan/evidence/hues.png` draws them.
   - Its words come from each color attribute's entry in its sort's table, since the work One declaration for each attribute was done on 2026-12-04.
 
+  - Since 2026-12-09 every color takes a hue, and a color that is none is refused with the colors there are and the one most likely meant.
+  - The same day a color became `#rrggbb` alone, as [CLI](CLI.md) says: the code had taken three to eight digits, so `#12345`, which is no color, was written.
+
 **A test that each built-in stylesheet reads on its ground**
 
-- **Why**: DESIGNS 15 says the built-in stylesheets must stay readable on every ground, and no test checks a color against its ground.
+- **Why**: DESIGNS 15 says the built-in stylesheets must stay readable on every ground, and no test checked a color against its ground.
   - Six hues take three shades on each of three stylesheets: 54 values in `plan/evidence/hue-values.txt`, which the owner chose by eye on 2026-11-12.
-  - A value changed later could leave a text unreadable on `dark`, and no test would fail.
-  - On 2026-11-13 no file of `src/` or `test/` checks the contrast of two colors.
+  - Since 2026-12-09 `test/theme/hues.test.ts` holds each text of each built-in stylesheet to a contrast of 4.5 against what lies behind it, the least WCAG 2 asks of small text.
+  - It found the quiet grey of `default` under 4.5 on a group, a store, a terminal, an emphasized node and three hues, and 4.1 at the least, so `#6b727c` became `#646b75`.
 - **Found**: the review of 2026-11-12, agreed by the owner on 2026-11-13
+
+**Proof**: test/theme/hues.test.ts, and one diagram with the six hues looked at in default, dark and print on 2026-12-09
 
 **Delivered by** (1):
 
@@ -2397,7 +2403,7 @@ Every color of every object takes one of six hues in place of a hex value: `#red
 
 **Relates** (2):
 
-- 🟨 [Built-in stylesheets](#built-in-stylesheets)
+- ✅ [Built-in stylesheets](#built-in-stylesheets)
 - [A simple diagram needs no setting](DESIGNS.md#a-simple-diagram-needs-no-setting)
 
 <a id="a-default-look-that-needs-no-tuning"></a>
@@ -2457,6 +2463,7 @@ A stylesheet of one's own is a `.grafical` file that starts from a built-in one 
   - `<type> diagram` also holds the diagram's margins · `row-gap` · `column-gap`.
 - A `<style>` of its own is a look a diagram may mark, and it comes before the diagram's own styles.
 - `<weight>` blocks set `thin` and `thick` and add levels such as `critical`.
+- `<hue>` blocks set the shades of a hue such as `red`.
 - Larger type changes the layout, and text that no longer fits is refused as `overflow`.
 - An unknown block, an unknown attribute or a wrong value is refused as `bad-stylesheet` with its line.
 - Only a dashed type of edge takes a dash.

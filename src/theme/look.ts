@@ -5,7 +5,9 @@
 import { typeOf } from "../objects/classes/type.ts";
 import type { Diagram } from "../objects/diagram.ts";
 import type { Look } from "../objects/file/style-attributes.ts";
-import { stylesOf } from "./themes.ts";
+import { type Mark, markStyle } from "../objects/nodes/mark.ts";
+import { drawnColor, type Paint } from "./paint.ts";
+import { stylesOf, themeOf } from "./themes.ts";
 
 /** What the styles an object marks set, a style defined later over an earlier one. */
 export function markedLook(d: Diagram, names: readonly string[] | undefined): Look {
@@ -27,14 +29,26 @@ export interface Looking extends Pick<Look, "fill" | "border" | "borderWidth" | 
   type?: string;
 }
 
-/** The paint an object holds, only what it sets. */
-function paintOf(from: Pick<Look, "fill" | "border" | "borderWidth" | "color">): Look {
+/** The paint an object holds, only what it sets, with each hue in the shade it is drawn in. */
+function paintOf(P: Paint, from: Pick<Look, "fill" | "border" | "borderWidth" | "color">): Look {
   const { fill, border, borderWidth, color } = from;
   return {
-    ...(fill === undefined ? {} : { fill }),
-    ...(border === undefined ? {} : { border }),
+    ...(fill === undefined ? {} : { fill: drawnColor(P, "fill", fill) }),
+    ...(border === undefined ? {} : { border: drawnColor(P, "border", border) }),
     ...(borderWidth === undefined ? {} : { borderWidth }),
-    ...(color === undefined ? {} : { color }),
+    ...(color === undefined ? {} : { color: drawnColor(P, "color", color) }),
+  };
+}
+
+/** A mark as it is drawn: its plate, its outline and its text with each hue in the shade it is drawn in. */
+export function drawnMark(P: Paint, mark: Mark): Mark {
+  if (typeof mark === "string" || "file" in mark) return mark;
+  const { bg, border, fg } = markStyle(mark);
+  return {
+    ...mark,
+    ...(bg === undefined ? {} : { bg: drawnColor(P, "fill", bg) }),
+    ...(border === undefined ? {} : { border: drawnColor(P, "border", border) }),
+    ...(fg === undefined ? {} : { fg: drawnColor(P, "color", fg) }),
   };
 }
 
@@ -44,7 +58,7 @@ function typeLook(d: Diagram, type: string | undefined): Look {
   const chain: string[] = [];
   for (let at = type; at !== undefined; at = typeOf(d.types, at)?.base) chain.unshift(at);
   for (const id of chain) {
-    Object.assign(look, paintOf(typeOf(d.types, id) ?? {}));
+    Object.assign(look, paintOf(themeOf(d).paint, typeOf(d.types, id) ?? {}));
   }
   return look;
 }
@@ -65,7 +79,7 @@ export function lookOf(
   if (followed !== undefined) Object.assign(look, lookOf(d, followed, among));
   // Spacing is placement's: only the paint of a style is a look.
   for (const from of [markedLook(d, o?.style), o ?? {}]) {
-    Object.assign(look, paintOf(from));
+    Object.assign(look, paintOf(themeOf(d).paint, from));
   }
   return Object.keys(look).length > 0 ? look : undefined;
 }

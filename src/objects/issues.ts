@@ -4,6 +4,7 @@ import type { z } from "zod";
 import type { Facts, OpError } from "../core/errors.ts";
 import { ownerSort } from "./diagram.ts";
 import { STEP_NUMBER_MAX, WEIGHT_MAX, WEIGHT_MIN } from "./edges/edge.ts";
+import { BAD_COLOR, COLORS } from "./file/color.ts";
 import { ID_NODE, ID_SUFFIX, STEP_NUMBER, WEIGHT } from "./file/fields.ts";
 import { closest, editDistance } from "./file/suggest.ts";
 import { kebab } from "./file/write.ts";
@@ -273,6 +274,12 @@ export function badFileChoice(
   return choiceError(raw, path, at, values);
 }
 
+/** The hue a value most likely means, such as `#red` for `red`, or no fact where it is near none. */
+function nearColor(found: unknown): Facts {
+  if (typeof found !== "string") return {};
+  return nearValue(found.toLowerCase().replace(/^#?/, "#"), COLORS);
+}
+
 /** The error of an issue that a field's own check names by its message, or nothing for another issue. */
 function messageError(issue: z.core.$ZodIssue, at: IssueAt): OpError | undefined {
   const message = issue.message;
@@ -292,6 +299,7 @@ function messageError(issue: z.core.$ZodIssue, at: IssueAt): OpError | undefined
   if (message === WEIGHT) {
     return badValue(at, { allowed: ["thin", "thick", "heavy"], min: WEIGHT_MIN, max: WEIGHT_MAX });
   }
+  if (message === BAD_COLOR) return badValue(at, { allowed: COLORS, ...nearColor(at.found) });
   if (message === STEP_NUMBER) return badValue(at, { min: 1, max: STEP_NUMBER_MAX });
   if (issue.code === "invalid_union" || message === BAD_MARK || message === "mark-too-long") {
     return markError(at);

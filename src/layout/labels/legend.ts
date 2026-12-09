@@ -164,7 +164,7 @@ function markEntries(f: Finding): LegendEntry[] {
   return [...markWords.keys()].flatMap((id) => {
     const mk = first.get(id);
     if (mk === undefined) return [];
-    return [entry({ sort: "mark", id, row: "marks", sample: markSample(mk) }, markWords)];
+    return [entry({ sort: "mark", id, row: "marks", sample: markSample(f, mk) }, markWords)];
   });
 }
 

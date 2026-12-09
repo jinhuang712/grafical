@@ -62,6 +62,11 @@ What changed in each release of `grafical`, from the side of the agent that draw
 - A stylesheet of your own may set the radius of any type of node.
 - A file whose `<type>` holds an attribute the types of its sort do not take is refused, where it had been read.
 - A change of a type that would take the arrowhead from an edge with arrowheads at both ends is refused.
+- Every color takes a hue as well as `#rrggbb`: `#red` · `#amber` · `#green` · `#blue` · `#purple` · `#gray`, which each stylesheet draws to read on its own ground.
+  - A text mark takes a hue too, and no bare name such as `red`.
+  - A value that is no color is refused with the colors there are and the one most likely meant.
+  - A stylesheet of your own may draw a hue its own way in a `<hue>` block.
+- The quiet grey of `default` is a little darker, so that it reads on every fill.
 - The built-in style `emphasis` makes any number of nodes stand out.
 - A bar or a band takes a fill, a border and a text color as a node does, so a gateway and a message bus may differ.
 - A color, a border or a margin means the same on every object: `color` is the text of a box and the line of an edge.

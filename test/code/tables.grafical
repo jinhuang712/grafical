@@ -21,7 +21,7 @@
 }
 
 <style> warm {
-  fill: #fc8
+  fill: #ffcc88
 }
 
 <layer> top {
@@ -31,10 +31,10 @@
 <layer> mid {
   lane: @l1
   look: box
-  fill: #ddd
-  border: #111
+  fill: #dddddd
+  border: #111111
   border-width: 2
-  color: #222
+  color: #222222
   margin-top: 4
   margin-right: 4
   margin-bottom: 4
@@ -51,10 +51,10 @@
 
 <group> g {
   type: @boundary
-  fill: #efe
-  border: #111
+  fill: #eeffee
+  border: #111111
   border-width: 2
-  color: #222
+  color: #222222
   margin-top: 4
   margin-right: 4
   margin-bottom: 4
@@ -68,10 +68,10 @@
 }
 
 <lane> l1 {
-  fill: #abc
-  border: #111
+  fill: #aabbcc
+  border: #111111
   border-width: 2
-  color: #222
+  color: #222222
   margin-top: 4
   margin-right: 4
   margin-bottom: 4
@@ -148,10 +148,10 @@
   size: l
   width: 1.5
   height: 2
-  fill: #eee
-  border: #111
+  fill: #eeeeee
+  border: #111111
   border-width: 2
-  color: #222
+  color: #222222
   margin-top: 4
   margin-right: 4
   margin-bottom: 4
@@ -192,7 +192,7 @@
   both: true
   pass: true
   number: 3
-  color: #f00
+  color: #ff0000
   style: @warm
 }
 
@@ -258,10 +258,10 @@
   text: "go"
   seat: beside
   align: left
-  fill: #ff0
-  border: #111
+  fill: #ffff00
+  border: #111111
   border-width: 1
-  color: #000
+  color: #000000
   style: @warm
 }
 
@@ -269,10 +269,10 @@
   text: "hi"
   side: top
   at: 0.25
-  fill: #eee
-  border: #111
+  fill: #eeeeee
+  border: #111111
   border-width: 2
-  color: #222
+  color: #222222
 }
 
 <text> t2 {

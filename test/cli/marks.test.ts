@@ -133,7 +133,9 @@ describe("grafical mark --set", () => {
     ]) {
       await run(...args);
     }
-    expect((await run("mark", "set", f, "n:top-left", "--text", "P0", "--bg", "red")).code).toBe(0);
+    expect(
+      (await run("mark", "set", f, "n:top-left", "--text", "P0", "--bg", "#d1242f")).code,
+    ).toBe(0);
     expect(
       (await run("mark", "set", f, "n:top-right", "--text", "NEW", "--bg", "#f5c542")).code,
     ).toBe(0);
@@ -145,15 +147,15 @@ describe("grafical mark --set", () => {
     // Light text on the red badge, dark text on the yellow one.
     expect(svg).toMatch(/fill="#ffffff"[^>]*>P0</);
     expect(svg).toMatch(/fill="#1f2328"[^>]*>NEW</);
-    expect((await run("mark", "set", f, "n:left", "--text", "⚠️", "--bg", "red")).out).toContain(
+    expect((await run("mark", "set", f, "n:left", "--text", "⚠️", "--bg", "#red")).out).toContain(
       "  ERROR mark-style-on-picture\n",
     );
     expect((await run("mark", "set", f, "n:left", "--text", "P1", "--bg", "pink")).out).toContain(
-      "allowed: red, amber, green, blue, purple, gray, dark, #rrggbb\n",
+      "allowed: #red, #amber, #green, #blue, #purple, #gray, #rrggbb\n",
     );
     // A mark set again keeps what it does not name: only its background changes.
-    expect((await run("mark", "set", f, "n:top-left", "--bg", "blue")).code).toBe(0);
-    expect((await run("show", f)).out).toContain("mark.top-left.bg=#0969da");
+    expect((await run("mark", "set", f, "n:top-left", "--bg", "#blue")).code).toBe(0);
+    expect((await run("show", f)).out).toContain("mark.top-left.bg=#blue");
     expect((await run("show", f)).out).toContain('mark.top-left="P0"');
   });
 
@@ -178,7 +180,7 @@ describe("grafical mark --set", () => {
           "top-right",
           "NEW",
           "--bg",
-          "blue",
+          "#0969da",
           "--fg",
           "#ffd43b",
           "--size",
@@ -202,7 +204,7 @@ describe("grafical mark --set", () => {
 
   it("refuses a style on an emoji, and a shape that does not exist", async () => {
     const f = "h.grafical";
-    expect((await run("mark", "set", f, "n:left", "--text", "⚠️", "--fg", "red")).out).toContain(
+    expect((await run("mark", "set", f, "n:left", "--text", "⚠️", "--fg", "#red")).out).toContain(
       "  ERROR mark-style-on-picture\n",
     );
     expect(

@@ -1,14 +1,23 @@
-// A stylesheet is a .grafical file of looks: one <stylesheet> block, then <type>, <style> and <weight>
+// A stylesheet is a .grafical file of looks: one <stylesheet> block, then <type>, <style>, <weight> and <hue>
 // blocks that say every value of a theme (DECISIONS.md, "A stylesheet is a .grafical file, and the built-in ones form a library").
 // The built-in themes are stylesheets too, and a stylesheet an agent writes starts from one of them.
 
 import type { OpError } from "../core/errors.ts";
 import type { Style } from "../objects/classes/style.ts";
 import type { TypeSort } from "../objects/classes/type.ts";
+import { hueOf, type Shade } from "../objects/file/color.ts";
 import { type Block, parseBlocks, value } from "../objects/file/read.ts";
 import { SIZE_MULTIPLES } from "../objects/file/style-attributes.ts";
 import { SIZE_STEPS } from "../shapes/sizes.ts";
-import { type Attr, check, ownTypeAttrs, SIZE_ATTRS, SPACE_ATTRS, STYLE_LOOKS } from "./attrs.ts";
+import {
+  type Attr,
+  check,
+  ownTypeAttrs,
+  SIZE_ATTRS,
+  SPACE_ATTRS,
+  STYLE_LOOKS,
+  shadeOf,
+} from "./attrs.ts";
 import { attrsOf, type Declared, everyPath, KINDS_AT, type Known, SORTS } from "./declared.ts";
 
 /**
@@ -42,7 +51,7 @@ export interface Sheet {
   base: string | undefined;
   about: string | undefined;
   declares: string[][];
-  values: { path: string[]; value: unknown }[];
+  values: { path: string[]; value: unknown; shade: Shade }[];
   styles: Style[];
 }
 
@@ -127,6 +136,7 @@ function readValues(b: Block, name: string, attrs: Record<string, Attr>, sheet: 
     sheet.values.push({
       path: attr.path,
       value: attr.scale === undefined ? v : (v as number) * attr.scale,
+      shade: shadeOf(key),
     });
   }
   return errors;
@@ -197,6 +207,14 @@ function got(o: unknown, path: string[]): unknown {
   return path.reduce<unknown>((x, k) => (x as Record<string, unknown> | undefined)?.[k], o);
 }
 
+/** Gives each value of a sheet that names a hue the shade the theme draws it in, once the theme holds its hues. */
+function drawHues(out: Record<string, unknown>, sheet: Sheet): void {
+  for (const { path, value: v, shade } of sheet.values) {
+    const hue = typeof v === "string" ? hueOf(v) : undefined;
+    if (hue !== undefined) put(out, path, got(out, ["paint", "hues", hue, shade]));
+  }
+}
+
 /** What a theme is made of. */
 export interface ThemeParts {
   paint: unknown;
@@ -220,6 +238,7 @@ export function themeFrom(sheet: Sheet, base: ThemeParts | undefined): ThemePart
         };
   declare(out, sheet);
   for (const v of sheet.values) put(out, v.path, v.value);
+  drawHues(out, sheet);
   const kinds = kindsIn(out);
   const fault = nodeTypeFault(out, kinds.node);
   if (fault !== undefined) throw new Error(fault);

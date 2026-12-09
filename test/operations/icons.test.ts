@@ -71,45 +71,45 @@ describe('mark --set (DECISIONS.md, "Marks of any kind")', () => {
     expect(e).toMatchObject([{ code: "mark-file-unread" }]);
   });
 
-  it("gives a text mark a background by name or by hex, and keeps the hex", () => {
+  it("gives a text mark a background by hue or by hex, and keeps it as written", () => {
     const d = run([
-      { op: "mark.set", ids: ["x:top-left"], text: "P0", bg: "red" },
+      { op: "mark.set", ids: ["x:top-left"], text: "P0", bg: "#red" },
       { op: "mark.set", ids: ["x:top-right"], text: "NEW", bg: "#F5C542" },
     ]) as Diagram;
     expect(marksOf(d, "x")).toEqual({
-      "top-left": { text: "P0", bg: "#d1242f" },
-      "top-right": { text: "NEW", bg: "#f5c542" },
+      "top-left": { text: "P0", bg: "#red" },
+      "top-right": { text: "NEW", bg: "#F5C542" },
     });
   });
 
-  it("refuses a background that is no color, and lists the names", () => {
+  it("refuses a background that is no color, and lists the colors", () => {
     const e = run([{ op: "mark.set", ids: ["x:top-left"], text: "P0", bg: "pink" }]);
     expect(e).toMatchObject([
       {
         code: "bad-value",
         field: "bg",
-        facts: { allowed: ["red", "amber", "green", "blue", "purple", "gray", "dark", "#rrggbb"] },
+        facts: { allowed: ["#red", "#amber", "#green", "#blue", "#purple", "#gray", "#rrggbb"] },
       },
     ]);
   });
 
   it("refuses a background on an emoji or on a file", () => {
-    expect(run([{ op: "mark.set", ids: ["x:top-left"], text: "⚠️", bg: "red" }])).toMatchObject([
+    expect(run([{ op: "mark.set", ids: ["x:top-left"], text: "⚠️", bg: "#red" }])).toMatchObject([
       { code: "mark-style-on-picture", field: "bg" },
     ]);
     expect(
-      run([{ op: "mark.set", ids: ["x:top-left"], file: "a.svg", hash: HASH, bg: "red" }]),
+      run([{ op: "mark.set", ids: ["x:top-left"], file: "a.svg", hash: HASH, bg: "#red" }]),
     ).toMatchObject([{ code: "mark-style-on-picture", field: "bg" }]);
   });
 
   it("setting the slot again keeps its background, and --bg - drops it", () => {
     const d = run([
-      { op: "mark.set", ids: ["x:top-left"], text: "P0", bg: "red" },
+      { op: "mark.set", ids: ["x:top-left"], text: "P0", bg: "#red" },
       { op: "mark.set", ids: ["x:top-left"], text: "P1" },
     ]) as Diagram;
-    expect(marksOf(d, "x")).toEqual({ "top-left": { text: "P1", bg: "#d1242f" } });
+    expect(marksOf(d, "x")).toEqual({ "top-left": { text: "P1", bg: "#red" } });
     const plain = run([
-      { op: "mark.set", ids: ["x:top-left"], text: "P0", bg: "red" },
+      { op: "mark.set", ids: ["x:top-left"], text: "P0", bg: "#red" },
       { op: "mark.set", ids: ["x:top-left"], bg: "-" },
     ]) as Diagram;
     expect(marksOf(plain, "x")).toEqual({ "top-left": "P0" });
@@ -121,9 +121,9 @@ describe('mark --set (DECISIONS.md, "Marks of any kind")', () => {
         op: "mark.set",
         ids: ["x:top-left"],
         text: "P0",
-        bg: "red",
+        bg: "#red",
         fg: "#FFFFFF",
-        border: "dark",
+        border: "#1f2328",
         shape: "pill",
         size: "l",
       },
@@ -133,8 +133,8 @@ describe('mark --set (DECISIONS.md, "Marks of any kind")', () => {
     expect(marksOf(d, "x")).toEqual({
       "top-left": {
         text: "P0",
-        bg: "#d1242f",
-        fg: "#ffffff",
+        bg: "#red",
+        fg: "#FFFFFF",
         border: "#1f2328",
         shape: "pill",
         size: "l",
@@ -153,7 +153,7 @@ describe('mark --set (DECISIONS.md, "Marks of any kind")', () => {
       "top-right": { file: "a.svg", hash: HASH, size: "s" },
     });
     for (const f of ["bg", "fg", "border", "shape"] as const) {
-      const v = f === "shape" ? "pill" : "red";
+      const v = f === "shape" ? "pill" : "#red";
       expect(run([{ op: "mark.set", ids: ["x:left"], text: "⚠️", [f]: v }])).toMatchObject([
         { code: "mark-style-on-picture", field: f, facts: { allowed: ["size"] } },
       ]);
@@ -170,11 +170,11 @@ describe('mark --set (DECISIONS.md, "Marks of any kind")', () => {
 
   it("round-trips a styled mark and a sized picture, with keys sorted, and diff rebuilds them", () => {
     const d = run([
-      { op: "mark.set", ids: ["x:top-left"], text: "P0", bg: "red", border: "dark", size: "s" },
+      { op: "mark.set", ids: ["x:top-left"], text: "P0", bg: "#red", border: "#1f2328", size: "s" },
       { op: "mark.set", ids: ["x:top-right"], text: "🔥", size: "l" },
     ]) as Diagram;
     const text = writeDiagram(d);
-    expect(text).toMatch(/bg: "#d1242f"\n\s+border: "#1f2328"\n\s+size: "s"\n\s+text: "P0"/);
+    expect(text).toMatch(/bg: "#red"\n\s+border: "#1f2328"\n\s+size: "s"\n\s+text: "P0"/);
     expect(readDiagram(text)).toEqual(d);
     expect(writeDiagram(readDiagram(text) as Diagram)).toBe(text);
     expect(run(diffDiagrams(base, d))).toEqual(d);
@@ -234,16 +234,16 @@ describe("marks in the file", () => {
   });
 
   it("round-trips a text mark with a background, and diff rebuilds it", () => {
-    const d = run([{ op: "mark.set", ids: ["x:top-right"], text: "P0", bg: "red" }]) as Diagram;
+    const d = run([{ op: "mark.set", ids: ["x:top-right"], text: "P0", bg: "#red" }]) as Diagram;
     const text = writeDiagram(d);
-    expect(text).toMatch(/slot: top-right\n\s+bg: "#d1242f"\n\s+text: "P0"/);
+    expect(text).toMatch(/slot: top-right\n\s+bg: "#red"\n\s+text: "P0"/);
     expect(readDiagram(text)).toEqual(d);
     expect(run(diffDiagrams(base, d))).toEqual(d);
   });
 
-  it("refuses a background that is not #rrggbb in the file", () => {
-    const d = run([{ op: "mark.set", ids: ["x:top-right"], text: "P0", bg: "red" }]) as Diagram;
-    const r = readDiagram(writeDiagram(d).replace("#d1242f", "red"));
+  it("refuses a background that is no color in the file", () => {
+    const d = run([{ op: "mark.set", ids: ["x:top-right"], text: "P0", bg: "#red" }]) as Diagram;
+    const r = readDiagram(writeDiagram(d).replace("#red", "red"));
     expect(Array.isArray(r) && r[0]?.code).toBeDefined();
   });
 });

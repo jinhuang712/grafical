@@ -224,6 +224,8 @@ Its blocks:
                           color; async and optional also dash
   <weight> thin, thick or a level of your own
                           width; thin and thick also arrow-length · arrow-width
+  <hue> red and each other hue
+                          fill · border · color, the shade each takes
 
 The built-in ones hold the styles compact and airy, for a tighter or a
 roomier diagram: diagram --set --style compact. They also hold emphasis,

@@ -472,7 +472,7 @@ A reference to a type or a style that does not exist refuses the file, as every 
 <a id="spec-grafical-file-stylesheets"></a>
 ## Stylesheets
 
-A stylesheet is a `.grafical` file that opens with a `<stylesheet>` block and holds `<type>`, `<style>` and `<weight>` blocks of looks and nothing else. A diagram names it with `stylesheet`, by a built-in name such as `dark` or by a path, which may lie anywhere. Its own `<style>` blocks are styles a diagram may mark, and they come before the diagram's. In a built-in stylesheet a `<type>` block says what it is a type of with `base`: `@node` with its `shape`, `@edge`, or `@group`, and a type of edge with no arrowhead says `head: off`. A stylesheet of the agent's holds no `base`, `shape` or `head` and no type of its own.
+A stylesheet is a `.grafical` file that opens with a `<stylesheet>` block and holds `<type>`, `<style>`, `<weight>` and `<hue>` blocks of looks and nothing else. A diagram names it with `stylesheet`, by a built-in name such as `dark` or by a path, which may lie anywhere. Its own `<style>` blocks are styles a diagram may mark, and they come before the diagram's. In a built-in stylesheet a `<type>` block says what it is a type of with `base`: `@node` with its `shape`, `@edge`, or `@group`, and a type of edge with no arrowhead says `head: off`. A stylesheet of the agent's holds no `base`, `shape` or `head` and no type of its own.
 
 <a id="spec-grafical-file-decisions"></a>
 ## Decisions

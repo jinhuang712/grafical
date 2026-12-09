@@ -40,7 +40,7 @@ export const weighted = ok(fx, [
 export const marked = ok(fx, [
   { op: "mark.set", ids: ["pipelines:top-left"], text: "⚠️" },
   { op: "mark.set", ids: ["service:top-left"], text: "⚠️" },
-  { op: "mark.set", ids: ["relay:top-right"], text: "P0", bg: "red" },
+  { op: "mark.set", ids: ["relay:top-right"], text: "P0", bg: "#d1242f" },
 ]);
 export const markEntries = (d: Diagram) =>
   (layout(d, m).legend ?? []).filter((x) => x.sample.kind === "mark");

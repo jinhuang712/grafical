@@ -69,7 +69,7 @@ describe("a text's id and its looks", () => {
     ]).diagram;
     expect(reset.texts?.[0]).toEqual({ id: "utc", text: words, layer: "top" });
     expect(fail(d, [{ op: "text.set", ids: ["utc"], fill: "red" }])[0]).toMatchObject({
-      code: "invalid",
+      code: "bad-value",
       field: "fill",
     });
   });

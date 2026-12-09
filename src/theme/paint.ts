@@ -10,6 +10,7 @@ import {
   typesOf,
 } from "../objects/classes/type.ts";
 import { DEFAULT_EDGE_KIND, type EdgeKind } from "../objects/edges/edge.ts";
+import { type Hue, hueOf, type Shade } from "../objects/file/color.ts";
 import { DEFAULT_NODE_KIND, type NodeKind } from "../objects/nodes/node.ts";
 import { DEFAULT_GROUP_KIND } from "../objects/regions/group.ts";
 import { SHAPES, type Shape, type ShapeDef } from "../shapes/index.ts";
@@ -58,6 +59,8 @@ export interface LanePaint extends BoxPaint {
 
 export interface Paint {
   background: string;
+  /** The shades of each hue a color may name, which read on this theme's ground (DECISIONS.md, "Built-in hues are color values, and each stylesheet draws them its own way"). */
+  hues: Record<Hue, Record<Shade, string>>;
   text: {
     title: string;
     subtitle: string;
@@ -114,6 +117,12 @@ export interface Paint {
     /** The patch behind an edge label, so the label stays readable over edges. */
     labelBackground: { fill: string; padX: number; padY: number; radius: number };
   };
+}
+
+/** A color as it is drawn: a hue in the shade the attribute takes of it, and any other color as written. */
+export function drawnColor(P: Paint, shade: Shade, color: string): string {
+  const hue = hueOf(color);
+  return hue === undefined ? color : P.hues[hue][shade];
 }
 
 /** The paint of a node of the default type, which a box that stands for a node takes too. */

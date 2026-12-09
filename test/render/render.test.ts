@@ -19,16 +19,16 @@ const pixels = (png: Uint8Array): string => sha(PNG.sync.read(Buffer.from(png)).
 // Pinned hashes. If the paint or the writer changes on purpose, update them.
 const EXPECTED = {
   mixed: {
-    svg: "4265e2b22b08b1919c69ef3c36bad24c76c9e60c74f874b0d395cd83f4306926",
-    png: "d5e9681780929d6ff1e9f8557c7c7d442deadc5e1704a4aabfefbe16d54fc263",
+    svg: "05c3298390bd3e9d3d6ac435b3f20fe65fbae5f9c6868cafb2150ac7b26ee6f6",
+    png: "70de9bdd9041c8dd2970456db049fe4af72eb462666ce37f4d33209199573066",
   },
   tiny: {
     svg: "d94079fdb03a36c371ffd7ec591b3c9f0913cd4a3b4675ce6a6113c61818707c",
     png: "fc6b4be4333c56e0a9850b48aa28016e984a512f5522508f523d6e17bcf75798",
   },
   grouped: {
-    svg: "63eeeb4d90d2798f8c13087b4595dd7b5ca521711e7d8e45f58e3dfcaebdc545",
-    png: "dd549ddde1f7e22761aa8a59ccec3bca98c1414759e047d60c573df55d5c4f89",
+    svg: "50ded7f0157f0986f7b6fdd720fd726d9838f47ff8aa541e176701cfa457c032",
+    png: "2db6b3e1c0e0446ae72215807ebc96676ad50062676e3a437cd0c6b952487182",
   },
   escape: {
     svg: "8fd21fe8b59a88bb37c573a42527d6a241ddda5ba0875a04f711390a35c59f12",

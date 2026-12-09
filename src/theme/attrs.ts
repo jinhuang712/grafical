@@ -2,12 +2,14 @@
 // in a theme and the kind of value it takes (DECISIONS.md, "A stylesheet is a .grafical file, and the built-in ones form a library").
 
 import { WEIGHT_LEVEL, WEIGHT_MAX, WEIGHT_MIN } from "../objects/edges/edge.ts";
+import { HEX, HUES, isColor, SHADES, type Shade } from "../objects/file/color.ts";
 import { DASH, SIZE_MAX } from "../objects/file/style-attributes.ts";
 import { SHAPES } from "../shapes/index.ts";
 
 /** What a value must be. */
 export type Kind =
   | "color"
+  | "hex"
   | "size"
   | "width"
   | "dash"
@@ -229,7 +231,20 @@ export function weightAttrs(id: string): Record<string, Attr> | undefined {
   return undefined;
 }
 
-const COLOR = /^#[0-9a-fA-F]{6}$/;
+/**
+ * The attributes of a `<hue>` block by its ID: the shade each attribute of an object takes (DECISIONS.md, "Built-in
+ * hues are color values, and each stylesheet draws them its own way"). Undefined: no such hue.
+ */
+export function hueAttrs(id: string): Record<string, Attr> | undefined {
+  if (!(HUES as readonly string[]).includes(id)) return undefined;
+  return Object.fromEntries(SHADES.map((shade) => [shade, a("hex", "paint", "hues", id, shade)]));
+}
+
+/** The shade an attribute of a stylesheet takes of a hue: `head-fill` is a fill, and any other text or line its color. */
+export function shadeOf(name: string): Shade {
+  if (name.endsWith("fill")) return "fill";
+  return name === "border" ? "border" : "color";
+}
 
 /** The least and the most a text's size may be, in pixels: from a caption that can still be read to a heading. */
 const TEXT_SIZE_RANGE = { min: 6, max: 48 };
@@ -253,7 +268,8 @@ function within(raw: unknown, min: number, max: number): raw is number {
 
 /** What makes a raw value one of each kind. */
 const IS_KIND: Record<Kind, (raw: unknown) => boolean> = {
-  color: (raw) => typeof raw === "string" && COLOR.test(raw),
+  color: isColor,
+  hex: (raw) => typeof raw === "string" && HEX.test(raw),
   dash: (raw) => typeof raw === "string" && DASH.test(raw),
   size: (raw) => within(raw, 0, SIZE_MAX),
   width: (raw) => within(raw, WEIGHT_MIN, WEIGHT_MAX),

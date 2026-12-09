@@ -31,7 +31,7 @@ The verbs work the same on every noun that takes them:
   - `badge`: ⬜ `--fill` · `--border` · `--border-width` · `--color` · `--shape` · `--hollow`.
   - `diagram`: `--row-gap` · `--column-gap`.
   - A label takes them only when it is an edge's label.
-- A color is `#rrggbb`, and ⬜ a hue: `#red` · `#amber` · `#green` · `#blue` · `#purple` · `#gray`.
+- A color is `#rrggbb` or a hue: `#red` · `#amber` · `#green` · `#blue` · `#purple` · `#gray`.
   - Each stylesheet draws a hue in its own shades: `--fill` takes the soft one · `--border` the middle one · `--color` the strong one, set against the stylesheet's ground.
   - A hex value is drawn as written.
   - A shell drops an unquoted `#` and the rest of its line, so a color is quoted, such as `--fill "#green"`.
@@ -464,7 +464,6 @@ A mark is named by its node and slot, such as `api:top-left`.
 - ⬜ `--set` with a `<set>:<name>` mark.
 - ⬜ `--shape` takes `box` · `pill` in place of `square` · `rounded` · `pill`, and a plate's round corners are a box's radius.
 - ⬜ `--fill` · `--color` in place of `--bg` · `--fg`.
-- ⬜ A color takes `#rrggbb` or a hue as on every object, and no bare name such as `red`.
 
 **Called by:** both
 

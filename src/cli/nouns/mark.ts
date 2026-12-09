@@ -1,6 +1,7 @@
 // The mark noun: its flags, its help pages and its line in `show`.
 
-import { MARK_ATTRIBUTES, MARK_COLORS, MARK_SHAPES, MARK_SIZES } from "../../objects/nodes/mark.ts";
+import { HUES } from "../../objects/file/color.ts";
+import { MARK_ATTRIBUTES, MARK_SHAPES, MARK_SIZES } from "../../objects/nodes/mark.ts";
 import { IDS, type Noun } from "./shared.ts";
 
 export const mark: Noun = {
@@ -41,8 +42,8 @@ Good to know:
       --fg      the text color (light or dark, whichever reads on --bg)
       --border  a border color (none if left out)
       --shape   ${MARK_SHAPES.join(", ")} (rounded if left out)
-    A color is #rrggbb or one of
-    ${Object.keys(MARK_COLORS).join(", ")}.
+    A color is #rrggbb or a hue:
+    ${HUES.map((hue) => `#${hue}`).join(", ")}.
   - --size ${MARK_SIZES.join(", ")} sets any mark's size (m if left out). An emoji or
     a file takes --size only.
   - The left slot narrows the text. A diamond and a dot have corner slots only.
@@ -51,7 +52,7 @@ Good to know:
 
 Example:
   grafical -f d.grafical mark --set billing:top-left --text "⚠️"
-  grafical -f d.grafical mark --set billing:top-right --text P0 --bg red
+  grafical -f d.grafical mark --set billing:top-right --text P0 --bg "#red"
 `,
     },
   },

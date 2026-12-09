@@ -1,5 +1,6 @@
 // The style noun: its flags, its help pages and its line in `show`.
 
+import { HUES } from "../../objects/file/color.ts";
 import { STYLE_ATTRIBUTES } from "../../objects/file/style-attributes.ts";
 import { IDS, type Noun } from "./shared.ts";
 
@@ -45,6 +46,10 @@ Good to know:
   - An option that does not apply to what marks the style is left out, as
     --row-gap on a node.
   - An object may set these options on itself too, and they beat its styles.
+  - A color is #rrggbb or a hue, which every stylesheet draws to read on its
+    ground: ${HUES.map((hue) => `#${hue}`).join(", ")}.
+    --fill takes its soft shade, --border its middle one and --color its
+    strong one. A shell drops an unquoted #, so quote it: --fill "#green".
   - A margin is room outside the object's own box on that side: a lane's or a
     column's parts it from what lies beside it, a layer's left and right keep
     its content from the canvas side, and none reaches what lies inside.

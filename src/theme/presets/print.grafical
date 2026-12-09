@@ -137,3 +137,39 @@
 <type> optional {
   color: #333333
 }
+
+<hue> red {
+  fill: #fef3f2
+  border: #d92d20
+  color: #912018
+}
+
+<hue> amber {
+  fill: #fffaeb
+  border: #dc6803
+  color: #93370d
+}
+
+<hue> green {
+  fill: #ecfdf3
+  border: #079455
+  color: #074d31
+}
+
+<hue> blue {
+  fill: #eff8ff
+  border: #1570ef
+  color: #194185
+}
+
+<hue> purple {
+  fill: #f4f3ff
+  border: #7a5af8
+  color: #4a1fb8
+}
+
+<hue> gray {
+  fill: #eaecf0
+  border: #475467
+  color: #101828
+}

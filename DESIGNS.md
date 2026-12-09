@@ -466,7 +466,7 @@ Every attribute has a default that draws a simple diagram well, so an agent that
 
 **Relates** (1):
 
-- ⬜ [Colors by hue](FEATURES.md#colors-by-hue)
+- ✅ [Colors by hue](FEATURES.md#colors-by-hue)
 
 ---
 

@@ -5,7 +5,7 @@
 
 <type> diagram {
   fill: #ffffff
-  muted: #6b727c
+  muted: #646b75
   margin-top: 32
   margin-right: 32
   margin-bottom: 32
@@ -21,13 +21,13 @@
 }
 
 <type> subtitle {
-  color: #6b727c
+  color: #646b75
   text-size: 12
   text-weight: 400
 }
 
 <type> note {
-  color: #6b727c
+  color: #646b75
   text-size: 11
   text-weight: 400
 }
@@ -88,7 +88,7 @@
   radius: 6
   border-width: 1
   color: #1f2328
-  sublabel-color: #6b727c
+  sublabel-color: #646b75
   text-size: 13
   text-weight: 600
   sublabel-size: 11
@@ -251,4 +251,40 @@
   margin-left: 40
   row-gap: 56
   column-gap: 48
+}
+
+<hue> red {
+  fill: #fef3f2
+  border: #fda29b
+  color: #b42318
+}
+
+<hue> amber {
+  fill: #fffaeb
+  border: #fedf89
+  color: #b54708
+}
+
+<hue> green {
+  fill: #ecfdf3
+  border: #abefc6
+  color: #067647
+}
+
+<hue> blue {
+  fill: #eff8ff
+  border: #b2ddff
+  color: #175cd3
+}
+
+<hue> purple {
+  fill: #f4f3ff
+  border: #d9d6fe
+  color: #5925dc
+}
+
+<hue> gray {
+  fill: #eaecf0
+  border: #98a2b3
+  color: #344054
 }

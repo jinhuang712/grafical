@@ -1612,7 +1612,7 @@ kind: decision
 
 title: A stylesheet is a .grafical file, and the built-in ones form a library
 
-summary: A stylesheet is a `.grafical` file of `<type>`, `<style>` and `<weight>` blocks that says every value of a look
+summary: A stylesheet is a `.grafical` file of `<type>`, `<style>`, `<weight>` and `<hue>` blocks that says every value of a look
 
 rank: zzzzzzl
 
@@ -1637,7 +1637,7 @@ A look must be shared by many diagrams and changed in one place. The look many d
 
 **The choice**
 
-- A stylesheet is a `.grafical` file of `<type>`, `<style>` and `<weight>` blocks that says every value of a look.
+- A stylesheet is a `.grafical` file of `<type>`, `<style>`, `<weight>` and `<hue>` blocks that says every value of a look.
 - The built-in stylesheets `default` · `dark` · `print` are files of that form, and together they are the library `grafical` ships.
 - A diagram names its stylesheet in its own file, and takes `default` when it names none.
   - Changing a stylesheet changes every diagram that names it, which is how a team keeps one look.
@@ -1688,6 +1688,7 @@ A stylesheet of one's own is a `.grafical` file that starts from a built-in one 
   - `<type> diagram` also holds the diagram's margins · `row-gap` · `column-gap`.
 - A `<style>` of its own is a look a diagram may mark, and it comes before the diagram's own styles.
 - `<weight>` blocks set `thin` and `thick` and add levels such as `critical`.
+- `<hue>` blocks set the shades of a hue such as `red`.
 - Larger type changes the layout, and text that no longer fits is refused as `overflow`.
 - An unknown block, an unknown attribute or a wrong value is refused as `bad-stylesheet` with its line.
 - Only a dashed type of edge takes a dash.
@@ -3592,7 +3593,9 @@ title: Built-in stylesheets
 
 summary: the whole look from one name
 
-status: building
+status: verified
+
+proof: test/theme/themes.test.ts and test/theme/hues.test.ts
 
 class: must-have
 
@@ -3603,8 +3606,6 @@ rank: k
 tag: target-look
 
 ---
-**Not built yet**: colors by hue not built.
-
 A diagram takes its whole look from a stylesheet. `grafical` ships three, and a diagram that names none takes `default`.
 
 - **Commands:**
@@ -3619,7 +3620,7 @@ A diagram takes its whole look from a stylesheet. `grafical` ships three, and a 
 - Each holds ready styles and hues, so a simple diagram needs no value of its own:
   - `compact` makes the whole diagram tighter and `airy` roomier.
   - `emphasis` makes a node stand out.
-  - Six hues such as `#red` are planned in [[colors-by-hue]].
+  - Six hues such as `#red`, as [[colors-by-hue]] says.
 
 - **Design:**
   - [[looks-are-free-while-shape-and-dash]]
@@ -3762,6 +3763,11 @@ rank: k
 - A stylesheet of your own may set the radius of any type of node.
 - A file whose `<type>` holds an attribute the types of its sort do not take is refused, where it had been read.
 - A change of a type that would take the arrowhead from an edge with arrowheads at both ends is refused.
+- Every color takes a hue as well as `#rrggbb`: `#red` · `#amber` · `#green` · `#blue` · `#purple` · `#gray`, which each stylesheet draws to read on its own ground.
+  - A text mark takes a hue too, and no bare name such as `red`.
+  - A value that is no color is refused with the colors there are and the one most likely meant.
+  - A stylesheet of your own may draw a hue its own way in a `<hue>` block.
+- The quiet grey of `default` is a little darker, so that it reads on every fill.
 - The built-in style `emphasis` makes any number of nodes stand out.
 - A bar or a band takes a fill, a border and a text color as a node does, so a gateway and a message bus may differ.
 - A color, a border or a margin means the same on every object: `color` is the text of a box and the line of an edge.
@@ -4215,7 +4221,7 @@ The verbs work the same on every noun that takes them:
   - `badge`: ⬜ `--fill` · `--border` · `--border-width` · `--color` · `--shape` · `--hollow`.
   - `diagram`: `--row-gap` · `--column-gap`.
   - A label takes them only when it is an edge's label.
-- A color is `#rrggbb`, and ⬜ a hue: `#red` · `#amber` · `#green` · `#blue` · `#purple` · `#gray`.
+- A color is `#rrggbb` or a hue: `#red` · `#amber` · `#green` · `#blue` · `#purple` · `#gray`.
   - Each stylesheet draws a hue in its own shades: `--fill` takes the soft one · `--border` the middle one · `--color` the strong one, set against the stylesheet's ground.
   - A hex value is drawn as written.
   - A shell drops an unquoted `#` and the rest of its line, so a color is quoted, such as `--fill "#green"`.
@@ -4764,7 +4770,6 @@ A mark is named by its node and slot, such as `api:top-left`.
 - ⬜ `--set` with a `<set>:<name>` mark.
 - ⬜ `--shape` takes `box` · `pill` in place of `square` · `rounded` · `pill`, and a plate's round corners are a box's radius.
 - ⬜ `--fill` · `--color` in place of `--bg` · `--fg`.
-- ⬜ A color takes `#rrggbb` or a hue as on every object, and no bare name such as `red`.
 
 **Called by:** both
 
@@ -5198,7 +5203,9 @@ title: Colors by hue
 
 summary: six hues drawn to read on each stylesheet
 
-status: agreed
+status: verified
+
+proof: test/theme/hues.test.ts, and one diagram with the six hues looked at in default, dark and print on 2026-12-09
 
 priority: P2
 
@@ -5221,7 +5228,9 @@ Every color of every object takes one of six hues in place of a hex value: `#red
 - The attribute picks the shade: a fill takes the soft one · a border the middle one · a text or a line the strong one.
   - Soft and strong are set against the ground, so on `dark` a soft fill is a dark tint and a strong text is light.
 - `print` draws the hues in color too, with borders a step stronger than `default`'s.
-- A hex value is drawn as written and takes no shades.
+- A hex value is `#rrggbb`, drawn as written, and takes no shades.
+- A text mark's plate takes the soft shade, its outline the middle one and its text the strong one.
+- A stylesheet of the agent's may draw a hue its own way in a `<hue>` block and name a hue in its types and styles.
 - An agent names a hue and never makes up a value.
 
 **Stories:**
@@ -5232,12 +5241,15 @@ Every color of every object takes one of six hues in place of a hex value: `#red
   - The owner kept the values on 2026-11-12: `plan/evidence/hue-values.txt` holds the 18 of each stylesheet, and `plan/evidence/hues.png` draws them.
   - Its words come from each color attribute's entry in its sort's table, since the work One declaration for each attribute was done on 2026-12-04.
 
+  - Since 2026-12-09 every color takes a hue, and a color that is none is refused with the colors there are and the one most likely meant.
+  - The same day a color became `#rrggbb` alone, as [[cli]] says: the code had taken three to eight digits, so `#12345`, which is no color, was written.
+
 **A test that each built-in stylesheet reads on its ground**
 
-- **Why**: DESIGNS 15 says the built-in stylesheets must stay readable on every ground, and no test checks a color against its ground.
+- **Why**: DESIGNS 15 says the built-in stylesheets must stay readable on every ground, and no test checked a color against its ground.
   - Six hues take three shades on each of three stylesheets: 54 values in `plan/evidence/hue-values.txt`, which the owner chose by eye on 2026-11-12.
-  - A value changed later could leave a text unreadable on `dark`, and no test would fail.
-  - On 2026-11-13 no file of `src/` or `test/` checks the contrast of two colors.
+  - Since 2026-12-09 `test/theme/hues.test.ts` holds each text of each built-in stylesheet to a contrast of 4.5 against what lies behind it, the least WCAG 2 asks of small text.
+  - It found the quiet grey of `default` under 4.5 on a group, a store, a terminal, an emphasized node and three hues, and 4.1 at the least, so `#6b727c` became `#646b75`.
 - **Found**: the review of 2026-11-12, agreed by the owner on 2026-11-13
 
 == column-dividers
@@ -8243,7 +8255,7 @@ rank: n
   - Not the engine, which is the whole of `grafical` that places, routes, checks and draws.
 - **Diagram file:** `<name>.grafical`.
   - It holds facts and never a coordinate.
-- **Stylesheet:** a `.grafical` file of `<type>`, `<style>` and `<weight>` blocks that sets every value of a diagram's look.
+- **Stylesheet:** a `.grafical` file of `<type>`, `<style>`, `<weight>` and `<hue>` blocks that sets every value of a diagram's look.
   - The built-in ones are `default`, `dark` and `print`.
   - One of the agent's starts from a built-in one.
   - A diagram names it with `--stylesheet`.
@@ -10885,7 +10897,7 @@ status: building
 rank: zp
 
 ---
-**Not built yet**: not built: a legend entry's own look · brand fonts · hues · bold or monospace text · a diagram with no title.
+**Not built yet**: not built: a legend entry's own look · brand fonts · bold or monospace text · a diagram with no title.
 
 The words and the look of the picture as a whole: its title, its legend and its stylesheet.
 
@@ -11027,8 +11039,7 @@ A node can carry up to five marks, such as `⚠️` on a node that matters, or `
   - A diamond and a dot have corner slots only.
 - A mark is an emoji, a text of up to 6 characters or an SVG or PNG file inside the diagram's folder.
 - A text mark sits on a plate.
-  - Its background, text and border take a color as `#rrggbb` or by name: `red` · `amber` · `green` · `blue` · `purple` · `gray` · `dark`.
-  - The names are planned to go, so that a color takes `#rrggbb` or a hue such as `#green` as on every other object.
+  - Its background, text and border take a color as every other object's do: `#rrggbb` or a hue such as `#green`.
   - A plate is rounded unless the agent makes it square or a pill.
   - Without a text color, `grafical` picks the light or dark text that reads better.
 - Any mark is 16 px high when small, 20 px when medium and 28 px when large.
@@ -15764,7 +15775,7 @@ parent: spec-grafical-file
 rank: q
 
 ---
-A stylesheet is a `.grafical` file that opens with a `<stylesheet>` block and holds `<type>`, `<style>` and `<weight>` blocks of looks and nothing else. A diagram names it with `stylesheet`, by a built-in name such as `dark` or by a path, which may lie anywhere. Its own `<style>` blocks are styles a diagram may mark, and they come before the diagram's. In a built-in stylesheet a `<type>` block says what it is a type of with `base`: `@node` with its `shape`, `@edge`, or `@group`, and a type of edge with no arrowhead says `head: off`. A stylesheet of the agent's holds no `base`, `shape` or `head` and no type of its own.
+A stylesheet is a `.grafical` file that opens with a `<stylesheet>` block and holds `<type>`, `<style>`, `<weight>` and `<hue>` blocks of looks and nothing else. A diagram names it with `stylesheet`, by a built-in name such as `dark` or by a path, which may lie anywhere. Its own `<style>` blocks are styles a diagram may mark, and they come before the diagram's. In a built-in stylesheet a `<type>` block says what it is a type of with `base`: `@node` with its `shape`, `@edge`, or `@group`, and a type of edge with no arrowhead says `head: off`. A stylesheet of the agent's holds no `base`, `shape` or `head` and no type of its own.
 
 == spec-grafical-file-text
 kind: section
@@ -17391,9 +17402,9 @@ parent: spec-theme
 rank: i
 
 ---
-A stylesheet is a `.grafical` file. It opens with one `<stylesheet>` block that holds `format`, an optional `base` and, for a built-in one, `about`. Each block after it sets values of the look: `<type>` blocks for the diagram, the title and other texts, groups, the dash of a boundary, bands, lanes, nodes and each type of node, edges and each type of edge, `<style>` blocks a diagram may mark, and `<weight>` blocks for `thin`, `thick`, `heavy` and any other level. `<type> diagram` also holds the diagram's four margins, `row-gap` and `column-gap`. A built-in stylesheet declares each type by a `<type>` block that says what it is a type of with `base`, as a type of the diagram's own does: `base: @node` with its `shape`, `base: @edge`, or `base: @group`. A type of edge that draws no arrowhead says `head: off`. So the types of node, of edge and of group are data of the theme and no list in the code. A stylesheet of the agent's sets the paint of those types: it adds no type, writes no `base`, `shape` or `head`, and may set a `radius` on any type of node. A table in `src/theme/stylesheet.ts` maps each attribute to the value it sets, and nothing else is accepted: an unknown block, an unknown attribute or a wrong value is refused as `bad-stylesheet`.
+A stylesheet is a `.grafical` file. It opens with one `<stylesheet>` block that holds `format`, an optional `base` and, for a built-in one, `about`. Each block after it sets values of the look: `<type>` blocks for the diagram, the title and other texts, groups, the dash of a boundary, bands, lanes, nodes and each type of node, edges and each type of edge, `<style>` blocks a diagram may mark, `<weight>` blocks for `thin`, `thick`, `heavy` and any other level, and `<hue>` blocks for the shades of each hue. `<type> diagram` also holds the diagram's four margins, `row-gap` and `column-gap`. A built-in stylesheet declares each type by a `<type>` block that says what it is a type of with `base`, as a type of the diagram's own does: `base: @node` with its `shape`, `base: @edge`, or `base: @group`. A type of edge that draws no arrowhead says `head: off`. So the types of node, of edge and of group are data of the theme and no list in the code. A stylesheet of the agent's sets the paint of those types: it adds no type, writes no `base`, `shape` or `head`, and may set a `radius` on any type of node. A table in `src/theme/stylesheet.ts` maps each attribute to the value it sets, and nothing else is accepted: an unknown block, an unknown attribute or a wrong value is refused as `bad-stylesheet`.
 
-The built-in stylesheets live in `src/theme/presets/` and ship with the package. `default` says every value and no value of a look is written in the code. Its styles `compact` and `airy` make a diagram tighter or roomier, its style `emphasis` makes an object stand out, and a stylesheet's styles come before the diagram's own. It will draw the hues `#red` · `#amber` · `#green` · `#blue` · `#purple` · `#gray` that any color takes, each in a soft, a middle and a strong shade for a fill, a border and a text or a line. `dark` and `print` will draw each hue in shades that read on their own ground, and `print` keeps them in color with stronger borders. `dark` and `print` name `default` as their base and say what differs. A stylesheet of the agent's starts from `default`, or from the built-in one it names, and says only what it changes.
+The built-in stylesheets live in `src/theme/presets/` and ship with the package. `default` says every value and no value of a look is written in the code. Its styles `compact` and `airy` make a diagram tighter or roomier, its style `emphasis` makes an object stand out, and a stylesheet's styles come before the diagram's own. Its `<hue>` blocks draw the hues `#red` · `#amber` · `#green` · `#blue` · `#purple` · `#gray` that any color takes: `fill` holds the soft shade, `border` the middle one, and `color` the strong one for a text or a line. `dark` and `print` draw each hue in shades that read on their own ground, and `print` keeps them in color with stronger borders. The file and the model keep the hue, and the theme turns it into its shade when it gives an object its final look. `test/theme/hues.test.ts` holds every text of each built-in stylesheet to a contrast of 4.5 against what lies behind it. `dark` and `print` name `default` as their base and say what differs. A stylesheet of the agent's starts from `default`, or from the built-in one it names, and says only what it changes.
 
 The layout reads its type sizes from the result, so a stylesheet with larger type changes the layout as well as the colors.
 

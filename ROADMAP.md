@@ -395,7 +395,7 @@ Once the work of [A good picture with nothing tuned](#a-good-picture-with-nothin
 **Delivers** (31):
 
 - ⬜ [More shapes](FEATURES.md#more-shapes)
-- ⬜ [Colors by hue](FEATURES.md#colors-by-hue)
+- ✅ [Colors by hue](FEATURES.md#colors-by-hue)
 - ✅ [A default look that needs no tuning](FEATURES.md#a-default-look-that-needs-no-tuning)
 - ⬜ [The faults a reader meets](FEATURES.md#the-faults-a-reader-meets)
 - ⬜ [Pages for the owner's verdicts](ISSUES.md#pages-for-the-owner-s-verdicts)

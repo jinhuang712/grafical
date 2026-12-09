@@ -3,12 +3,14 @@
 // (DECISIONS.md, "The code is cut by five concepts: element, shape, class, theme and layout").
 
 import type { TypeSort } from "../objects/classes/type.ts";
+import { HUES } from "../objects/file/color.ts";
 import type { Block } from "../objects/file/read.ts";
 import type { Shape } from "../shapes/index.ts";
 import {
   type Attr,
   edgeKindAttrs,
   groupKindAttrs,
+  hueAttrs,
   nodeKindAttrs,
   ownTypeAttrs,
   WORDS,
@@ -67,6 +69,7 @@ export function attrsOf(
   if (b.id === undefined) return undefined;
   if (b.sort === "type") return typeAttrs(b.id, declared, known);
   if (b.sort === "weight") return weightAttrs(b.id);
+  if (b.sort === "hue") return hueAttrs(b.id);
   return undefined;
 }
 
@@ -94,13 +97,14 @@ const DECLARED: Record<TypeSort, (id: string) => Record<string, Attr>> = {
   group: (id) => groupKindAttrs(id, "declared"),
 };
 
-/** The general blocks every full stylesheet says, and the weights. */
+/** The general blocks every full stylesheet says, the weights and the hues. */
 const GENERAL: readonly [string, string][] = [
   ...["diagram", ...Object.keys(WORDS), "group", "band", "lane", "node", "edge"].map(
     (id) => ["type", id] as [string, string],
   ),
   ["weight", "thin"],
   ["weight", "thick"],
+  ...HUES.map((id) => ["hue", id] as [string, string]),
 ];
 
 /** Every path a full stylesheet sets, with the types of each sort it declares: the built-in default says each one. */
