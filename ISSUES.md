@@ -885,6 +885,8 @@ Bugs
 
 `two-defaults-that-mislead` · ⬜ agreed · #default-look #fix
 
+- **Moved**: the owner held both too trivial to hold up the work on 2026-12-09, so they wait in [Later](ROADMAP.md#later).
+
 **`compact` gives a node more room**
 
 - **Why**: `compact` sets every margin to 24 px, where the default stylesheet gives a diagram 32 px.
@@ -903,7 +905,7 @@ Bugs
 
 **Delivered by** (1):
 
-- 🟨 [A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
+- 💭 [Later](ROADMAP.md#later)
 
 **Blocked by** (1):
 

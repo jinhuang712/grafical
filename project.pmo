@@ -523,8 +523,6 @@ link: delivers the-tests-of-the-command-line-run-in
 
 link: delivers the-theme-holds-which-value-wins-and-the
 
-link: delivers two-defaults-that-mislead
-
 link: delivers where-nodes-land-is-found-once-for-each
 
 link: must-pass goals-r1-stability
@@ -10351,6 +10349,8 @@ link: delivers sequence-diagrams
 
 link: delivers the-space-the-router-works-in
 
+link: delivers two-defaults-that-mislead
+
 link: delivers views-of-one-file
 
 ---
@@ -19378,8 +19378,6 @@ status: agreed
 
 rank: zzzzzzzzz
 
-step: j
-
 was: compact-gives-a-node-more-room
 
 tag: default-look
@@ -19391,6 +19389,8 @@ link: relates spacing
 link: relates weight
 
 ---
+- **Moved**: the owner held both too trivial to hold up the work on 2026-12-09, so they wait in [[later]].
+
 **`compact` gives a node more room**
 
 - **Why**: `compact` sets every margin to 24 px, where the default stylesheet gives a diagram 32 px.

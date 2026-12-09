@@ -391,10 +391,9 @@ Once the work of [A good picture with nothing tuned](#a-good-picture-with-nothin
   - [Stability](GOALS.md#goals-r1-stability)
   - [Mechanical defects](GOALS.md#goals-r2-mechanical-defects)
 
-**Delivers** (31):
+**Delivers** (30):
 
 - ✅ [More shapes](FEATURES.md#more-shapes)
-- ⬜ [Two defaults that mislead: `compact` on a node and the heavy arrowhead](ISSUES.md#two-defaults-that-mislead)
 - ✅ [Colors by hue](FEATURES.md#colors-by-hue)
 - ✅ [A default look that needs no tuning](FEATURES.md#a-default-look-that-needs-no-tuning)
 - ⬜ [The faults a reader meets](FEATURES.md#the-faults-a-reader-meets)
@@ -948,7 +947,7 @@ The magical features with no plan yet: what a node holds past its label, and two
 
 **Exit criteria:** none yet.
 
-**Delivers** (26):
+**Delivers** (27):
 
 - ⬜ [Rich content](FEATURES.md#rich-content)
 - ⬜ [End labels](FEATURES.md#end-labels)
@@ -970,6 +969,7 @@ The magical features with no plan yet: what a node holds past its label, and two
 - ⬜ [Folded groups](FEATURES.md#folded-groups)
 - ⬜ [One catalog of systems](FEATURES.md#one-catalog-of-systems)
 - ⬜ [An MCP server](FEATURES.md#an-mcp-server)
+- ⬜ [Two defaults that mislead: `compact` on a node and the heavy arrowhead](ISSUES.md#two-defaults-that-mislead)
 - ⬜ [The space the router works in](ISSUES.md#the-space-the-router-works-in)
 - ⬜ [A model screens pictures by the rubric](ISSUES.md#a-model-screens-pictures-by-the-rubric)
 - ⬜ [A type of diagram has fixed places](ISSUES.md#a-type-of-diagram-has-fixed-places)
