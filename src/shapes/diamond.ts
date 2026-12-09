@@ -1,8 +1,8 @@
 // A diamond: four slanted sides. Its text lies inside them, so its room narrows as the text block grows.
 
 import type { Point, Rect } from "../core/geometry.ts";
-import { textTop } from "./common.ts";
-import { dashAttr, num } from "./draw.ts";
+import { corner, textTop } from "./common.ts";
+import { polygonOutline } from "./draw.ts";
 import { SHAPE, type SizeStep } from "./sizes.ts";
 import type { DrawnNode, SampleOf, ShapeDef } from "./types.ts";
 
@@ -33,25 +33,26 @@ export function diamondMeet(r: Rect, end: Point, next: Point): Point {
   return end;
 }
 
-/** A diamond on a node. */
-export function diamondDraw(n: DrawnNode): string[] {
-  const r = n.rect;
+/** The corners of a diamond as high as a box, `hw` wide on each side of its middle. */
+function corners(r: Rect, hw: number): Point[] {
   const cx = r.x + r.w / 2;
   const cy = r.y + r.h / 2;
-  const d = `M${num(cx)} ${num(r.y)}L${num(r.x + r.w)} ${num(cy)}L${num(cx)} ${num(r.y + r.h)}L${num(r.x)} ${num(cy)}Z`;
   return [
-    `<path d="${d}" fill="${n.fill}" stroke="${n.stroke}" stroke-width="${num(n.sw)}"${dashAttr(n.dash)}/>`,
+    { x: cx, y: r.y },
+    { x: cx + hw, y: cy },
+    { x: cx, y: r.y + r.h },
+    { x: cx - hw, y: cy },
   ];
+}
+
+/** A diamond on a node. */
+export function diamondDraw(n: DrawnNode): string[] {
+  return polygonOutline(corners(n.rect, n.rect.w / 2), n);
 }
 
 /** A diamond in a legend sample, `hw` wide on each side of the middle. */
 export function diamondSample(s: SampleOf, hw: number): string[] {
-  const r = s.rect;
-  const cx = r.x + r.w / 2;
-  const cy = r.y + r.h / 2;
-  const d = `M${num(cx)} ${num(r.y)}L${num(cx + hw)} ${num(cy)}L${num(cx)} ${num(r.y + r.h)}L${num(cx - hw)} ${num(cy)}Z`;
-  const paint = `fill="${s.fill}" stroke="${s.stroke}" stroke-width="${num(s.sw)}"`;
-  return [`<path d="${d}" ${paint}${dashAttr(s.dash)}/>`];
+  return polygonOutline(corners(s.rect, hw), s);
 }
 
 export const diamond: ShapeDef = {
@@ -79,6 +80,7 @@ export const diamond: ShapeDef = {
     return dx / (r.w / 2) + dy / (r.h / 2) <= 1 + e;
   },
   textTop,
+  corner,
   meet: diamondMeet,
   draw: diamondDraw,
   // The diamond is as wide as its node.

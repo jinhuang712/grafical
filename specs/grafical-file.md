@@ -93,12 +93,16 @@ The built-in node types:
 |---|---|
 | `service` | `box` |
 | `store` | `cylinder` |
-| `queue` | a tinted `box` |
+| `queue` | a tinted `pipe` |
 | `external` | a dashed `box` |
 | `actor` | `pill` |
 | `state` | a `box` with round corners |
 | `terminal` | a tinted `pill` |
 | `decision` | `diamond` |
+| `io` | `parallelogram` |
+| `document` | `document` |
+| `preparation` | `hexagon` |
+| `event` | `circle` |
 | `choice` | `small-diamond` |
 | `initial` | `dot` |
 | `final` | `ring` |
@@ -127,6 +131,11 @@ The shapes:
 | `box` | a rectangle, with corners of its type's radius |
 | `pill` | a capsule |
 | `cylinder` | a cylinder |
+| `pipe` | a cylinder on its side, open on the right |
+| `document` | a sheet with a wavy foot |
+| `parallelogram` | a parallelogram leaning right |
+| `hexagon` | a hexagon with a tip on each side |
+| `circle` | a circle with its text inside |
 | `diamond` | a diamond with its text inside |
 | `small-diamond` | a small diamond with no text |
 | `dot` | a filled dot |

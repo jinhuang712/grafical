@@ -111,7 +111,7 @@
 
 <type> queue {
   base: @node
-  shape: box
+  shape: pipe
   fill: #fbf6ec
   border: #cdbf9f
 }
@@ -149,6 +149,34 @@
 <type> decision {
   base: @node
   shape: diamond
+  fill: #ffffff
+  border: #b4bac3
+}
+
+<type> io {
+  base: @node
+  shape: parallelogram
+  fill: #ffffff
+  border: #b4bac3
+}
+
+<type> document {
+  base: @node
+  shape: document
+  fill: #ffffff
+  border: #b4bac3
+}
+
+<type> preparation {
+  base: @node
+  shape: hexagon
+  fill: #ffffff
+  border: #b4bac3
+}
+
+<type> event {
+  base: @node
+  shape: circle
   fill: #ffffff
   border: #b4bac3
 }

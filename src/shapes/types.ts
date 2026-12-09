@@ -27,13 +27,16 @@ export interface SampleOf {
   dash: string | undefined;
 }
 
+/** A corner of a node, where a mark may sit. */
+export type Corner = "top-left" | "top-right" | "bottom-left" | "bottom-right";
+
 export interface ShapeDef {
   name: Shape;
   /** A dot has one size, a small box of no step, and draws no label. */
   dot: boolean;
   /** Has it a slot for a mark left of its text (DECISIONS.md, "Marks of any kind")? */
   leftSlot: boolean;
-  /** Does the room for text narrow as the text block grows? Only a diamond's does. */
+  /** Does the room for text narrow as the text block grows, as a diamond's and a circle's do? */
   narrowsWithText: boolean;
   /** Does the node keep its own height in a layer, so that the layer's plain nodes do not take it? */
   ownHeight: boolean;
@@ -47,6 +50,8 @@ export interface ShapeDef {
   textInside(r: Rect, t: Rect): boolean;
   /** The top of the text block, `blockH` tall. */
   textTop(r: Rect, blockH: number): number;
+  /** The point of the outline a mark on this corner is centred on. */
+  corner(r: Rect, at: Corner): Point;
   /** Where an edge ending at the node's side at `end`, next at `next`, meets the drawn outline. */
   meet(r: Rect, end: Point, next: Point): Point;
   /** The outline on a node, as SVG elements. */

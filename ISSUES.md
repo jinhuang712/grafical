@@ -422,7 +422,7 @@ Issues
 **Relates** (2):
 
 - 🟨 [Types and shapes](FEATURES.md#types-and-shapes)
-- ⬜ [More shapes](FEATURES.md#more-shapes)
+- ✅ [More shapes](FEATURES.md#more-shapes)
 
 ---
 

@@ -3010,7 +3010,7 @@ A shape no longer says one thing across diagrams, so a type with its own shape n
 
 - 🟨 [Nodes](FEATURES.md#nodes)
 - 🟨 [Types and shapes](FEATURES.md#types-and-shapes)
-- ⬜ [More shapes](FEATURES.md#more-shapes)
+- ✅ [More shapes](FEATURES.md#more-shapes)
 - ✅ [Dashed frames](FEATURES.md#dashed-frames)
 - [Looks are free, while shape and dash follow the type](DESIGNS.md#looks-are-free-while-shape-and-dash)
 

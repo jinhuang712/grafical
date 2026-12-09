@@ -46,17 +46,17 @@ export function markHeight(mark: Mark): number {
   return MARK_STEP[markStyle(mark).size ?? DEFAULT_MARK_SIZE].h;
 }
 
-/** The width a node's text gives up for its left mark `mark` (DECISIONS.md, "Marks of any kind"). A diamond and a dot have no left slot. */
+/** The width a node's text gives up for its left mark `mark` (DECISIONS.md, "Marks of any kind"). A diamond, a circle and a dot have no left slot. */
 export function leftInset(mark: Mark | undefined, m: Measurer, shape: ShapeDef): number {
   if (mark === undefined || !shape.leftSlot) return 0;
   return markWidth(mark, m) + MARK.leftGap;
 }
 
 /**
- * Where a node's marks go (DECISIONS.md, "Marks of any kind"). A corner mark is centred on its corner, on the height
- * of the mark: half of it lies outside the node on each axis, so a large mark covers the
+ * Where a node's marks go (DECISIONS.md, "Marks of any kind"). A corner mark is centred on the corner of its node's
+ * shape, on the height of the mark: half of it lies outside the node on each axis, so a large mark covers the
  * corner as a small one does. A wide badge grows inward along the edge. The left mark is
- * inside the box, centred in its column. A diamond and a dot have corner marks only.
+ * inside the box, where the room for text starts. A diamond, a circle and a dot have corner marks only.
  */
 export function markRects(
   marks: Marks | undefined,
@@ -74,11 +74,12 @@ export function markRects(
     let rect: Rect;
     if (slot === "left") {
       if (leftInset(mark, m, shape) === 0) continue;
-      rect = { x: r.x + SHAPE.textPad, y: r.y + (r.h - h) / 2, w, h };
+      rect = { x: r.x + (r.w - shape.lineRoom(r.w, r.h, 0)) / 2, y: r.y + (r.h - h) / 2, w, h };
     } else {
       // A corner mark grows away from its corner, so it stays over the same corner.
-      const x = slot.endsWith("left") ? r.x - overhang : r.x + r.w - w + overhang;
-      const y = slot.startsWith("top") ? r.y - overhang : r.y + r.h - h + overhang;
+      const at = shape.corner(r, slot);
+      const x = slot.endsWith("left") ? at.x - overhang : at.x - w + overhang;
+      const y = at.y - overhang;
       rect = { x, y, w, h };
     }
     out.push({ slot, rect, mark });
@@ -86,7 +87,7 @@ export function markRects(
   return out;
 }
 
-/** How many times a diamond's lines are wrapped again at most, each for the taller block the last wrap needed. */
+/** How many times the lines of a diamond or a circle are wrapped again at most, each for the taller block the last wrap needed. */
 const REWRAPS = 4;
 /** How far a line or a block may run past its room and still fit: float noise, never a real pixel. */
 const FIT_SLACK = 1e-6;
@@ -110,7 +111,7 @@ export function nodeLines(
     room,
   });
   if (!shape.narrowsWithText) return wrap(shape.lineRoom(w, h, 0) - inset);
-  // A diamond's lines narrow as its text block grows, so wrap again until the block
+  // These lines narrow as the text block grows, so wrap again until the block
   // the lines were wrapped for holds them.
   const lh = lineHeight("node-label", m, T);
   const subLh = lineHeight("node-sublabel", m, T);
@@ -151,10 +152,11 @@ interface Sized {
   label: string;
   sublabel: string | undefined;
   inset: number;
+  shape: ShapeDef;
   step: SizeStep;
 }
 
-// The answer depends only on the node's text, the measurer and the type sizes, so
+// The answer depends only on the node's text, its shape, the measurer and the type sizes, so
 // it is kept per node object while those are unchanged: slot choice lays out many trials.
 const cache = new WeakMap<Measurer, WeakMap<DiagramNode, Sized & { ramp: TypeRamp }>>();
 
@@ -173,6 +175,7 @@ function autoSize(
   if (
     hit !== undefined &&
     hit.ramp === T &&
+    hit.shape === shape &&
     hit.label === node.text &&
     hit.sublabel === node.sublabel &&
     hit.inset === leftInset(left, m, shape)
@@ -184,6 +187,7 @@ function autoSize(
     label: node.text,
     sublabel: node.sublabel,
     inset: leftInset(left, m, shape),
+    shape,
     step,
     ramp: T,
   });
@@ -242,7 +246,7 @@ export function cellBox(o: Occupant, shape: (n: DiagramNode) => ShapeDef): Box {
 
 /**
  * The height of what takes each cell, in its layer: the plain nodes of a layer take the height of the tallest of them,
- * so that their tops line up. Dots, diamonds, a node with a multiple of its height and a text keep their own, and a
+ * so that their tops line up. Dots, diamonds, circles, a node with a multiple of its height and a text keep their own, and a
  * shorter one is centred in the layer. The nodes must be sized (withSizes).
  */
 export function layerHeights(d: Diagram, rows: Rows): Map<string, number> {

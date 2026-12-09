@@ -2,7 +2,7 @@
 // Its text drops below the lid, and the gutters beside its layer keep more room from it.
 
 import type { Point, Rect } from "../core/geometry.ts";
-import { lineRoom, textInside } from "./common.ts";
+import { corner, ellipseInset, lineRoom, textInside } from "./common.ts";
 import { num } from "./draw.ts";
 import { BOX, SHAPE } from "./sizes.ts";
 import type { ShapeDef } from "./types.ts";
@@ -43,10 +43,7 @@ function outline(
  * away from the middle.
  */
 function storeInset(r: Rect, x: number): number {
-  const ry = SHAPE.cylinderLid;
-  const hw = r.w / 2;
-  const d = Math.min(1, Math.abs(x - (r.x + hw)) / hw);
-  return ry - ry * Math.sqrt(1 - d * d);
+  return ellipseInset(SHAPE.cylinderLid, r.w / 2, x - (r.x + r.w / 2));
 }
 
 /** How near, in px, a route's end must lie to a cylinder's top or bottom to count as ending on it. */
@@ -69,6 +66,7 @@ export const cylinder: ShapeDef = {
     const drop = Math.max(0, Math.min(SHAPE.cylinderLid / 2, slack - SHAPE.cylinderLid));
     return r.y + slack + drop;
   },
+  corner,
   meet(r: Rect, end: Point, next: Point): Point {
     if (end.x !== next.x) return end;
     const inset = storeInset(r, end.x);

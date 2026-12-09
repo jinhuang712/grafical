@@ -3718,6 +3718,7 @@ rank: j
   - A group of the type `boundary` draws a dashed frame as a C4 system boundary does.
   - Lanes say who owns what.
   - Walls keep edges apart.
+- Five more shapes come with a built-in type each: `io` draws a parallelogram · `document` a sheet with a wavy foot · `preparation` a hexagon · `event` a circle that holds its text · `queue` a pipe, where it drew a tinted box.
   - Notes sit on a node, an edge or a group.
 - A text such as "All times are UTC" puts words of the picture's own in a cell, at a side of the picture or at its foot.
 - An edge may take: a side · a weight · a step's number · arrowheads at both ends · a label that sits on it.
@@ -5113,7 +5114,7 @@ rank: w
 | Flag | Means | Default |
 |---|---|---|
 | `--base <base>` | the type it starts from and the sort it is for, required for a new type | — |
-| `--shape <shape>` | a node type's: `box` · `pill` · `cylinder` · `diamond` · `small-diamond` · `dot` · `ring` | its base's |
+| `--shape <shape>` | a node type's: `box` · `pill` · `cylinder` · `pipe` · `document` · `parallelogram` · `hexagon` · `circle` · `diamond` · `small-diamond` · `dot` · `ring` | its base's |
 | `--radius <n>` | a node type's corners where it draws a box, from 0 to 64 | its base's |
 | `--dash <dash>` | the lengths of a dash and a gap, such as `"4 3"` | its base's |
 | `--head <on\|off>` | an edge type's arrowhead at its end | its base's |
@@ -11034,7 +11035,8 @@ A node can carry up to five marks, such as `⚠️` on a node that matters, or `
 - **Commands:** [[cli-mark]]
 
 - A node has five slots of one mark each: `top-left` · `top-right` · `bottom-left` · `bottom-right` · `left`.
-  - A diamond and a dot have corner slots only.
+  - A diamond, a circle and a dot have corner slots only.
+  - A corner mark sits on the corner of the node's outline, such as the top of a parallelogram's slanted side.
 - A mark is an emoji, a text of up to 6 characters or an SVG or PNG file inside the diagram's folder.
 - A text mark sits on a plate.
   - Its background, text and border take a color as every other object's do: `#rrggbb` or a hue such as `#green`.
@@ -11357,9 +11359,11 @@ kind: feature
 
 title: More shapes
 
-summary: a parallelogram, a trapezoid, a circle and others
+summary: a pipe, a document, a parallelogram, a hexagon and a circle
 
-status: agreed
+status: verified
+
+proof: test/shapes/shapes.test.ts, and the five shapes drawn through the command line with marks, side edges and stretches, looked at on 2026-12-09
 
 priority: P1
 
@@ -11374,22 +11378,26 @@ step: i
 tag: more-shapes
 
 ---
-Shapes past the seven `grafical` draws, for diagrams that use them by convention.
+Five shapes past the seven `grafical` drew, for diagrams that use them by convention. A built-in type draws each, so an agent that names the type gets the shape with nothing set.
 
-- The candidates:
-  - a parallelogram, for input and output
-  - a trapezoid, for a manual step
-  - a circle that holds text
-  - a hexagon, for a preparation step
-  - a document, with a wavy foot
-  - a double circle, for an end event
-- Each needs an outline and room for text, and says where edges meet it and how it stretches.
-- Each reads apart at a glance from the shapes there are, or it waits.
+| Shape | Type | For |
+|---|---|---|
+| `pipe` | `queue` | a topic or a stream: a cylinder on its side |
+| `document` | `document` | a file, a report or a form: a sheet with a wavy foot |
+| `parallelogram` | `io` | what a process takes in or gives out |
+| `hexagon` | `preparation` | what is set up before the work |
+| `circle` | `event` | what happens at one moment |
+
+- `queue` drew a tinted box before, so a queue reads apart from a service by its outline too.
+- A circle holds text as a diamond does, and its lines narrow as its text grows.
+  - It is 64, 88 or 120 px across by size step, and keeps its own height in a layer.
+- Each says where its text sits, where an edge meets its outline and where a corner mark sits on it.
+- A multiple of a node's width or height stretches the outline, and a circle becomes an ellipse.
+- The owner chose these five on 2026-12-09 from eight drawn side by side, and left out a person, a trapezoid and a double circle.
 
 - **Stance:** [[philosophy-is-grafical-a-new-way-to-draw]]
 
-**On the road, in A good picture with nothing tuned**: Shapes past the eight `grafical` draws such as a parallelogram, a trapezoid and a circle.
-  - Which of them come is chosen when the work is planned.
+**On the road, in A good picture with nothing tuned**: Five shapes past the seven `grafical` drew: a pipe, a document, a parallelogram, a hexagon and a circle.
 
 == moving
 kind: feature
@@ -14418,10 +14426,14 @@ A node may be wider or taller than its size by a multiple, such as 1.5, to tune 
 
 | Shape | Stretches | Stays |
 |---|---|---|
-| box (`service` · `queue` · `external` · `state`) | the box | its corners and its dash |
+| box (`service` · `external` · `state`) | the box | its corners and its dash |
 | pill (`actor` · `terminal`) | the box | half-circle ends |
 | cylinder (`store`) | its sides | the depth of its lid |
 | diamond (`decision`) | the diamond | a corner at the middle of each side |
+| pipe (`queue`) | its top and foot | the width of its ends |
+| document (`document`) | the sheet | the height of its wave |
+| parallelogram (`io`) · hexagon (`preparation`) | the box | how far its sides lean |
+| circle (`event`) | an ellipse | — |
 
 - A dot or a `choice` has one size, so a multiple set on it is refused as `fixed-size`.
   - So is a type that makes a node with a multiple a dot or a `choice`.
@@ -15912,12 +15924,16 @@ The built-in node types:
 |---|---|
 | `service` | `box` |
 | `store` | `cylinder` |
-| `queue` | a tinted `box` |
+| `queue` | a tinted `pipe` |
 | `external` | a dashed `box` |
 | `actor` | `pill` |
 | `state` | a `box` with round corners |
 | `terminal` | a tinted `pill` |
 | `decision` | `diamond` |
+| `io` | `parallelogram` |
+| `document` | `document` |
+| `preparation` | `hexagon` |
+| `event` | `circle` |
 | `choice` | `small-diamond` |
 | `initial` | `dot` |
 | `final` | `ring` |
@@ -15946,6 +15962,11 @@ The shapes:
 | `box` | a rectangle, with corners of its type's radius |
 | `pill` | a capsule |
 | `cylinder` | a cylinder |
+| `pipe` | a cylinder on its side, open on the right |
+| `document` | a sheet with a wavy foot |
+| `parallelogram` | a parallelogram leaning right |
+| `hexagon` | a hexagon with a tip on each side |
+| `circle` | a circle with its text inside |
 | `diamond` | a diamond with its text inside |
 | `small-diamond` | a small diamond with no text |
 | `dot` | a filled dot |
@@ -16729,12 +16750,13 @@ A node's size step, its own or the one a style it marks gives it, sets its size.
 |---|---|---|---|
 | Node | 112 × 48 | 136 × 56 | 184 × 72 |
 | Decision diamond | 136 × 64 | 184 × 80 | 232 × 96 |
+| Circle | 64 × 64 | 88 × 88 | 120 × 120 |
 
 A dot is 24 px across and a `choice` diamond 28 px, whatever the step.
 
 A node's `width` and `height` may each take 0.75, 1.25, 1.5 or 2 times that size, rounded up to 8 px across and 4 px down, from the node itself or a style it marks. A region takes none, since its size follows what it holds. A dot and a `choice` keep their size.
 
-Every plain node in a layer without a height multiple is drawn as tall as the tallest of them, so their tops line up. Dots, diamonds and a node with a height multiple keep their own height. A layer is as tall as its tallest shape, and a shorter shape is centred in it. A layer with no node is 56 px high, unless it is drawn as a bar.
+Every plain node in a layer without a height multiple is drawn as tall as the tallest of them, so their tops line up. Dots, diamonds, circles and a node with a height multiple keep their own height. A layer is as tall as its tallest shape, and a shorter shape is centred in it. A layer with no node is 56 px high, unless it is drawn as a bar.
 
 == spec-placement-the-column-grid
 kind: section
@@ -17388,9 +17410,9 @@ parent: spec-theme
 rank: j
 
 ---
-The sizes of nodes by size step lie with the shapes. The steps a gutter grows by, the 12 px between tracks and the distances the router keeps are constants of the layout, in `src/layout/base/sizes.ts`. No stylesheet changes any of them. Spacing comes from the stylesheet, the styles an object marks and the object itself. The node sizes and the spacing are multiples of 4 px, and the widths of plain nodes, decision diamonds and dots multiples of 8, so that their centres and sides stay on the 4 px grid.
+The sizes of nodes by size step lie with the shapes. The steps a gutter grows by, the 12 px between tracks and the distances the router keeps are constants of the layout, in `src/layout/base/sizes.ts`. No stylesheet changes any of them. Spacing comes from the stylesheet, the styles an object marks and the object itself. The node sizes and the spacing are multiples of 4 px, and the widths of plain nodes, decision diamonds, circles and dots multiples of 8, so that their centres and sides stay on the 4 px grid.
 
-A node's type decides the shape drawn inside its node, and the shape says the rest: how much room its text has, where the text sits, and where an edge that ends at its side meets the outline. A shape is one file and names no type. A type is read as one chain: its shape, the radius of its corners, its dash and whether it draws an arrowhead come from the nearest type of the chain that states them, from the diagram's own types to the built-in type of the theme. A type of the diagram's own may name another shape than the built-in type it starts from, and its node is drawn in that shape with the paint and the dash of its chain. A box's corners take the radius of its chain, or the theme's node radius where none states one, so `state` is a box with a larger radius. A type's look is read apart, since it ranks below `like` and the styles. The outline follows the node's box, so a multiple of its width or height stretches it, while a box's corners and a cylinder's lid keep the theme's fixed sizes. A dot or a small diamond has one size, and its label is not drawn.
+A node's type decides the shape drawn inside its node, and the shape says the rest: how much room its text has, where the text sits, where an edge that ends at its side meets the outline and where a corner mark sits on it. A shape is one file and names no type. A type is read as one chain: its shape, the radius of its corners, its dash and whether it draws an arrowhead come from the nearest type of the chain that states them, from the diagram's own types to the built-in type of the theme. A type of the diagram's own may name another shape than the built-in type it starts from, and its node is drawn in that shape with the paint and the dash of its chain. A box's corners take the radius of its chain, or the theme's node radius where none states one, so `state` is a box with a larger radius. A type's look is read apart, since it ranks below `like` and the styles. The outline follows the node's box, so a multiple of its width or height stretches it, while a box's corners, a cylinder's lid, a pipe's ends, a document's wave and the lean of a parallelogram's and a hexagon's sides keep the theme's fixed sizes. A dot or a small diamond has one size, and its label is not drawn.
 
 == spec-theme-stylesheets
 kind: section
@@ -19445,12 +19467,16 @@ A node's type says what it is and decides how it is drawn.
 |---|---|
 | `service` | a box |
 | `store` | a cylinder |
-| `queue` | a box in its own tint |
+| `queue` | a tinted pipe, a cylinder on its side |
 | `external` | a box with a dashed border |
 | `actor` | a pill |
 | `state` | a box with rounder corners |
 | `terminal` | a tinted pill, a flowchart's start or end |
 | `decision` | a diamond, its text in the middle |
+| `io` | a parallelogram, for what comes in or goes out |
+| `document` | a sheet with a wavy foot |
+| `preparation` | a hexagon, for what is set up first |
+| `event` | a circle that holds its text |
 | `initial` · `final` | a filled dot · a ringed dot |
 | `choice` | a small diamond with no text |
 

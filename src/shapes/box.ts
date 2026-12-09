@@ -1,7 +1,7 @@
 // A box: a rectangle whose corners take the radius its type states, or the theme's node radius.
 // A pill is a box with other corners, so this file also holds what the two share.
 
-import { lineRoom, meetAtEnd, textInside, textTop } from "./common.ts";
+import { corner, lineRoom, meetAtEnd, textInside, textTop } from "./common.ts";
 import { rectOutline } from "./draw.ts";
 import { BOX } from "./sizes.ts";
 import type { DrawnNode, SampleOf, ShapeDef } from "./types.ts";
@@ -27,6 +27,7 @@ export function roundedBox(
     lineRoom,
     textInside,
     textTop,
+    corner,
     meet: meetAtEnd,
     draw: (n) => rectOutline(n.rect, radii.node(n), n),
     sample: (s) => rectOutline(s.rect, sampleRadius(s), s),

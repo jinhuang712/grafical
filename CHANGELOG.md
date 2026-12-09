@@ -31,6 +31,7 @@ What changed in each release of `grafical`, from the side of the agent that draw
   - A group of the type `boundary` draws a dashed frame as a C4 system boundary does.
   - Lanes say who owns what.
   - Walls keep edges apart.
+- Five more shapes come with a built-in type each: `io` draws a parallelogram · `document` a sheet with a wavy foot · `preparation` a hexagon · `event` a circle that holds its text · `queue` a pipe, where it drew a tinted box.
   - Notes sit on a node, an edge or a group.
 - A text such as "All times are UTC" puts words of the picture's own in a cell, at a side of the picture or at its foot.
 - An edge may take: a side · a weight · a step's number · arrowheads at both ends · a label that sits on it.

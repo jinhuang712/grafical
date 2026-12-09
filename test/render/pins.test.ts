@@ -26,13 +26,13 @@ const pixels = (png: Uint8Array): string => sha(PNG.sync.read(Buffer.from(png)).
 const PINS: Record<string, { diagram: Diagram; svg: string; png: string }> = {
   grouped: {
     diagram: catalogSyncGrouped,
-    svg: "e08c1886f8653b91b1be2b093a388354edae91cbc9fcb0ea9ccdd08fcd705f91",
-    png: "a21c1a17fbdfffeb87383e4bb9d8e7e187fc3d5eb0df27e3cc47f2aae5219733",
+    svg: "7f2c3f6bab18d3260ab38413fdecf2b1711c0a172f0863e8b2559eef53b68ed4",
+    png: "88396f813d03a59d8906f954743c9bb7cb0a46e519ac829b6903fbcfee5338d1",
   },
   lanesRows: {
     diagram: lanesLayers,
-    svg: "49882b0d800262dd0f4c7e9456188ef5ab4bd936d747312ff09fa48f1ee4eb06",
-    png: "f2026f1a1bada22f3de2c0e04f5248eb20c661ea8ca488845dc29ce296bca090",
+    svg: "31c416f00e8f1c793bf5c607dcc81442a8d03de77e178b6084f4c7853d7652ef",
+    png: "4c6d05666c1b0d496eb72d375935affe8d4fb0f80b0f41c9f4558e6d25d4b024",
   },
   flowchart: {
     diagram: flowchart,
@@ -46,8 +46,8 @@ const PINS: Record<string, { diagram: Diagram; svg: string; png: string }> = {
   },
   nested: {
     diagram: nested,
-    svg: "7085e1a8b65c2fcef8f5ef4bc53df169409e1ce989297721e3d6163aaa763e45",
-    png: "691a5ea61e92678a856f5e8201d25ff385a3fa4419940e8d4ca4549aaac8a3a7",
+    svg: "9d0541f593ad40ae4628442d96890bfe06df9fe852f3048c89cebf62baa0df21",
+    png: "530f15556809940de9d792dfb2ac0972dc3728ae7aaada31d920121ce99737ca",
   },
   lanesColumns: {
     diagram: lanesColumns,
@@ -56,8 +56,8 @@ const PINS: Record<string, { diagram: Diagram; svg: string; png: string }> = {
   },
   steps: {
     diagram: steps,
-    svg: "214da4c4788192e5f7df8802e0750ae641c51738a918fb781e85d59196098ab5",
-    png: "5bb4d6ad6cb0b34c43deafd4c90a79146517a6b478ff353c7c6f5cf7d871093e",
+    svg: "b879619e4df1997f0e36a254379fda1c59d20eb48046dcc1baaf7e452a25b0a8",
+    png: "461eb09b15a86437a23d1e7643d99a8bbba4dc1b0ac19af2d9c60deeffab8e36",
   },
 };
 

@@ -93,6 +93,22 @@
   border: #555555
 }
 
+<type> io {
+  border: #555555
+}
+
+<type> document {
+  border: #555555
+}
+
+<type> preparation {
+  border: #555555
+}
+
+<type> event {
+  border: #555555
+}
+
 <type> initial {
   fill: #111111
   border: #111111

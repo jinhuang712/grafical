@@ -1,6 +1,6 @@
 // A small diamond: one size, as wide as it is high, and no label drawn (FEATURES.md, "Types and shapes").
 
-import { lineRoom, textInside, textTop } from "./common.ts";
+import { corner, lineRoom, textInside, textTop } from "./common.ts";
 import { diamondDraw, diamondMeet, diamondSample } from "./diamond.ts";
 import type { ShapeDef } from "./types.ts";
 
@@ -18,6 +18,7 @@ export const smallDiamond: ShapeDef = {
   lineRoom,
   textInside,
   textTop,
+  corner,
   meet: diamondMeet,
   draw: diamondDraw,
   // A small diamond is as wide as it is high.

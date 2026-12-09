@@ -403,6 +403,12 @@ const NODE_GUESS: Record<string, string[]> = {
   person: ["actor"],
   question: ["decision"],
   condition: ["decision"],
+  input: ["io"],
+  output: ["io"],
+  file: ["document"],
+  report: ["document"],
+  setup: ["preparation"],
+  prepare: ["preparation"],
 };
 const EDGE_GUESS: Record<string, string> = {
   request: "call",

@@ -393,7 +393,7 @@ Once the work of [A good picture with nothing tuned](#a-good-picture-with-nothin
 
 **Delivers** (31):
 
-- ⬜ [More shapes](FEATURES.md#more-shapes)
+- ✅ [More shapes](FEATURES.md#more-shapes)
 - ⬜ [Two defaults that mislead: `compact` on a node and the heavy arrowhead](ISSUES.md#two-defaults-that-mislead)
 - ✅ [Colors by hue](FEATURES.md#colors-by-hue)
 - ✅ [A default look that needs no tuning](FEATURES.md#a-default-look-that-needs-no-tuning)

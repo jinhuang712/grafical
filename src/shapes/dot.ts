@@ -1,30 +1,11 @@
 // A dot: a filled circle of one size, and no label drawn (DECISIONS.md, "Every layered diagram type").
 
-import type { Point, Rect } from "../core/geometry.ts";
-import { lineRoom, textInside, textTop } from "./common.ts";
+import { corner, ellipseMeet, lineRoom, textInside, textTop } from "./common.ts";
 import { num } from "./draw.ts";
 import type { ShapeDef } from "./types.ts";
 
 /** The one size of a dot and a ring (DECISIONS.md, "Every layered diagram type"). */
 export const DOT = 24;
-
-/** Where an edge along the node's side meets a dot's round outline. */
-export function circleMeet(r: Rect, end: Point, next: Point): Point {
-  const rad = r.w / 2;
-  const cx = r.x + rad;
-  const cy = r.y + rad;
-  if (end.x === next.x) {
-    const dx = Math.min(rad, Math.abs(end.x - cx));
-    const inset = rad - Math.sqrt(rad * rad - dx * dx);
-    return { x: end.x, y: next.y < end.y ? r.y + inset : r.y + r.h - inset };
-  }
-  if (end.y === next.y) {
-    const dy = Math.min(rad, Math.abs(end.y - cy));
-    const inset = rad - Math.sqrt(rad * rad - dy * dy);
-    return { x: next.x < end.x ? r.x + inset : r.x + r.w - inset, y: end.y };
-  }
-  return end;
-}
 
 export const dot: ShapeDef = {
   name: "dot",
@@ -37,7 +18,8 @@ export const dot: ShapeDef = {
   lineRoom,
   textInside,
   textTop,
-  meet: circleMeet,
+  corner,
+  meet: ellipseMeet,
   draw: (n) => {
     const rad = n.rect.w / 2;
     const cx = num(n.rect.x + rad);

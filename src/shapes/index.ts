@@ -7,23 +7,33 @@
 // objects/classes/type.ts's.
 
 import { box } from "./box.ts";
+import { circle } from "./circle.ts";
 import { cylinder } from "./cylinder.ts";
 import { diamond } from "./diamond.ts";
+import { document } from "./document.ts";
 import { dot } from "./dot.ts";
+import { hexagon } from "./hexagon.ts";
+import { parallelogram } from "./parallelogram.ts";
 import { pill } from "./pill.ts";
+import { pipe } from "./pipe.ts";
 import { ring } from "./ring.ts";
 import { SHAPE } from "./sizes.ts";
 import { smallDiamond } from "./small-diamond.ts";
 import type { ShapeDef } from "./types.ts";
 
 export { BOX, SHAPE, SIZE_STEPS, type SizeStep } from "./sizes.ts";
-export type { DrawnNode, SampleOf, ShapeDef } from "./types.ts";
+export type { Corner, DrawnNode, SampleOf, ShapeDef } from "./types.ts";
 
 /** Every shape, by its name. */
 export const SHAPES = {
   box,
   pill,
   cylinder,
+  pipe,
+  document,
+  parallelogram,
+  hexagon,
+  circle,
   diamond,
   "small-diamond": smallDiamond,
   dot,

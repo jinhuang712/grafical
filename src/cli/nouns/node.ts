@@ -57,18 +57,22 @@ export const node: Noun = {
 none. A node that exists keeps its place.`,
       after: `
 Types:
-  service    something that runs: an app, an API, a job, a step (default)
-  store      where data rests: a database, a bucket, a cache
-  queue      a topic or stream; one node may stand for several
-  external   something you do not own: a card processor, a SaaS API
-  actor      a person or a caller outside the system
-  terminal   a process's Start and End
-  decision   a process's question, kept short ("Within 30 days?")
-  state      a state of one thing, named by what the thing is ("Paid")
-  initial    the start dot of a states diagram; its label is not drawn
-  final      the end ring of a states diagram; its label is not drawn
-  choice     a small diamond where an edge splits; its label is not drawn,
-             the question goes on the edge into it
+  service      something that runs: an app, an API, a job, a step (default)
+  store        where data rests: a database, a bucket, a cache
+  queue        a topic or stream; one node may stand for several
+  external     something you do not own: a card processor, a SaaS API
+  actor        a person or a caller outside the system
+  terminal     a process's Start and End
+  decision     a process's question, kept short ("Within 30 days?")
+  io           what a process takes in or gives out ("Read the order")
+  document     a file, a report or a form ("Invoice")
+  preparation  what is set up before the work ("Load the rates")
+  event        what happens at one moment, in a word or two ("Paid")
+  state        a state of one thing, named by what the thing is ("Paid")
+  initial      the start dot of a states diagram; its label is not drawn
+  final        the end ring of a states diagram; its label is not drawn
+  choice       a small diamond where an edge splits; its label is not drawn,
+               the question goes on the edge into it
 
 Good to know:
   - Leave --size out: grafical sizes the node to its text. Shorten a long

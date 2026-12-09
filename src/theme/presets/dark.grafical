@@ -94,6 +94,26 @@
   border: #444c56
 }
 
+<type> io {
+  fill: #1c2128
+  border: #444c56
+}
+
+<type> document {
+  fill: #1c2128
+  border: #444c56
+}
+
+<type> preparation {
+  fill: #1c2128
+  border: #444c56
+}
+
+<type> event {
+  fill: #1c2128
+  border: #444c56
+}
+
 <type> initial {
   fill: #adbac7
   border: #adbac7

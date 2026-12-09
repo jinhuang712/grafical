@@ -32,12 +32,13 @@ A node's size step, its own or the one a style it marks gives it, sets its size.
 |---|---|---|---|
 | Node | 112 × 48 | 136 × 56 | 184 × 72 |
 | Decision diamond | 136 × 64 | 184 × 80 | 232 × 96 |
+| Circle | 64 × 64 | 88 × 88 | 120 × 120 |
 
 A dot is 24 px across and a `choice` diamond 28 px, whatever the step.
 
 A node's `width` and `height` may each take 0.75, 1.25, 1.5 or 2 times that size, rounded up to 8 px across and 4 px down, from the node itself or a style it marks. A region takes none, since its size follows what it holds. A dot and a `choice` keep their size.
 
-Every plain node in a layer without a height multiple is drawn as tall as the tallest of them, so their tops line up. Dots, diamonds and a node with a height multiple keep their own height. A layer is as tall as its tallest shape, and a shorter shape is centred in it. A layer with no node is 56 px high, unless it is drawn as a bar.
+Every plain node in a layer without a height multiple is drawn as tall as the tallest of them, so their tops line up. Dots, diamonds, circles and a node with a height multiple keep their own height. A layer is as tall as its tallest shape, and a shorter shape is centred in it. A layer with no node is 56 px high, unless it is drawn as a bar.
 
 <a id="spec-placement-the-column-grid"></a>
 ## The column grid

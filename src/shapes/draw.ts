@@ -1,6 +1,6 @@
 // The pieces of SVG that every shape's drawing is made of.
 
-import type { Rect } from "../core/geometry.ts";
+import type { Point, Rect } from "../core/geometry.ts";
 
 /** What a number is multiplied by before it is rounded to a whole and divided again: 100 keeps 2 decimals. */
 const DECIMALS = 100;
@@ -35,4 +35,16 @@ export function rectOutline(r: Rect, rx: number, paint: OutlinePaint): string[] 
   return [
     `<rect ${rectAttrs(r)} rx="${num(rx)}" fill="${fill}" stroke="${stroke}" stroke-width="${num(sw)}"${dashAttr(dash)}/>`,
   ];
+}
+
+/** A path, painted. */
+export function pathOutline(d: string, paint: OutlinePaint): string {
+  const { fill, stroke, sw, dash } = paint;
+  return `<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${num(sw)}"${dashAttr(dash)}/>`;
+}
+
+/** A closed outline of straight sides through its corners, painted. */
+export function polygonOutline(corners: readonly Point[], paint: OutlinePaint): string[] {
+  const d = corners.map((c, i) => `${i === 0 ? "M" : "L"}${num(c.x)} ${num(c.y)}`).join("");
+  return [pathOutline(`${d}Z`, paint)];
 }

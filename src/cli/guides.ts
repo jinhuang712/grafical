@@ -94,6 +94,8 @@ person or a caller. Edges are calls, reads and writes.
 - A layer per step, top to bottom.
 - Start and End are type terminal; a question is type decision, kept short
   ("Within 30 days?"). Not initial and final: they draw no label.
+- What comes in or goes out is type io, a file or a report type document,
+  and what is set up before the work type preparation.
 - Label each answer out of a decision ("yes", "no"), and nothing else.
 - A long question that splits into many answers: type choice, a small diamond
   with no text, and the question as the label of the edge into it.

@@ -18,7 +18,7 @@ Features
 │   │   ├── ✅ 1.1.6 Emphasis — a built-in style makes a node stand out  [emphasis]
 │   │   ├── ✅ 1.1.7 Node looks — colors set on a node or in its styles  [node-looks]
 │   │   ├── ✅ 1.1.8 Size multiples — a multiple of a node's width or height  [size-multiples]
-│   │   ├── ⬜ 1.1.9 More shapes — a parallelogram, a trapezoid, a circle and others  [more-shapes]
+│   │   ├── ✅ 1.1.9 More shapes — a pipe, a document, a parallelogram, a hexagon and a circle  [more-shapes]
 │   │   └── ⬜ 1.1.10 Rich content — a list of text or a small key inside a node  [rich-content]
 │   ├── 🟨 1.2 Edges — what connects to what  [edges]
 │   │   ├── ✅ 1.2.1 Types — an edge's type sets its style  [types]
@@ -217,12 +217,16 @@ A node's type says what it is and decides how it is drawn.
 |---|---|
 | `service` | a box |
 | `store` | a cylinder |
-| `queue` | a box in its own tint |
+| `queue` | a tinted pipe, a cylinder on its side |
 | `external` | a box with a dashed border |
 | `actor` | a pill |
 | `state` | a box with rounder corners |
 | `terminal` | a tinted pill, a flowchart's start or end |
 | `decision` | a diamond, its text in the middle |
+| `io` | a parallelogram, for what comes in or goes out |
+| `document` | a sheet with a wavy foot |
+| `preparation` | a hexagon, for what is set up first |
+| `event` | a circle that holds its text |
 | `initial` · `final` | a filled dot · a ringed dot |
 | `choice` | a small diamond with no text |
 
@@ -313,7 +317,8 @@ A node can carry up to five marks, such as `⚠️` on a node that matters, or `
 - **Commands:** [mark](CLI.md#cli-mark)
 
 - A node has five slots of one mark each: `top-left` · `top-right` · `bottom-left` · `bottom-right` · `left`.
-  - A diamond and a dot have corner slots only.
+  - A diamond, a circle and a dot have corner slots only.
+  - A corner mark sits on the corner of the node's outline, such as the top of a parallelogram's slanted side.
 - A mark is an emoji, a text of up to 6 characters or an SVG or PNG file inside the diagram's folder.
 - A text mark sits on a plate.
   - Its background, text and border take a color as every other object's do: `#rrggbb` or a hue such as `#green`.
@@ -460,10 +465,14 @@ A node may be wider or taller than its size by a multiple, such as 1.5, to tune 
 
 | Shape | Stretches | Stays |
 |---|---|---|
-| box (`service` · `queue` · `external` · `state`) | the box | its corners and its dash |
+| box (`service` · `external` · `state`) | the box | its corners and its dash |
 | pill (`actor` · `terminal`) | the box | half-circle ends |
 | cylinder (`store`) | its sides | the depth of its lid |
 | diamond (`decision`) | the diamond | a corner at the middle of each side |
+| pipe (`queue`) | its top and foot | the width of its ends |
+| document (`document`) | the sheet | the height of its wave |
+| parallelogram (`io`) · hexagon (`preparation`) | the box | how far its sides lean |
+| circle (`event`) | an ellipse | — |
 
 - A dot or a `choice` has one size, so a multiple set on it is refused as `fixed-size`.
   - So is a type that makes a node with a multiple a dot or a `choice`.
@@ -488,26 +497,32 @@ A node may be wider or taller than its size by a multiple, such as 1.5, to tune 
 <a id="more-shapes"></a>
 #### 1.1.9 More shapes
 
-`more-shapes` · ⬜ agreed · P1 · good-to-have · #more-shapes
+`more-shapes` · ✅ verified · P1 · good-to-have · #more-shapes
 
-a parallelogram, a trapezoid, a circle and others
+a pipe, a document, a parallelogram, a hexagon and a circle
 
-Shapes past the seven `grafical` draws, for diagrams that use them by convention.
+Five shapes past the seven `grafical` drew, for diagrams that use them by convention. A built-in type draws each, so an agent that names the type gets the shape with nothing set.
 
-- The candidates:
-  - a parallelogram, for input and output
-  - a trapezoid, for a manual step
-  - a circle that holds text
-  - a hexagon, for a preparation step
-  - a document, with a wavy foot
-  - a double circle, for an end event
-- Each needs an outline and room for text, and says where edges meet it and how it stretches.
-- Each reads apart at a glance from the shapes there are, or it waits.
+| Shape | Type | For |
+|---|---|---|
+| `pipe` | `queue` | a topic or a stream: a cylinder on its side |
+| `document` | `document` | a file, a report or a form: a sheet with a wavy foot |
+| `parallelogram` | `io` | what a process takes in or gives out |
+| `hexagon` | `preparation` | what is set up before the work |
+| `circle` | `event` | what happens at one moment |
+
+- `queue` drew a tinted box before, so a queue reads apart from a service by its outline too.
+- A circle holds text as a diamond does, and its lines narrow as its text grows.
+  - It is 64, 88 or 120 px across by size step, and keeps its own height in a layer.
+- Each says where its text sits, where an edge meets its outline and where a corner mark sits on it.
+- A multiple of a node's width or height stretches the outline, and a circle becomes an ellipse.
+- The owner chose these five on 2026-12-09 from eight drawn side by side, and left out a person, a trapezoid and a double circle.
 
 - **Stance:** [Is `grafical` a new way to draw?](PHILOSOPHY.md#philosophy-is-grafical-a-new-way-to-draw)
 
-**On the road, in A good picture with nothing tuned**: Shapes past the eight `grafical` draws such as a parallelogram, a trapezoid and a circle.
-  - Which of them come is chosen when the work is planned.
+**On the road, in A good picture with nothing tuned**: Five shapes past the seven `grafical` drew: a pipe, a document, a parallelogram, a hexagon and a circle.
+
+**Proof**: test/shapes/shapes.test.ts, and the five shapes drawn through the command line with marks, side edges and stretches, looked at on 2026-12-09
 
 **Delivered by** (1):
 

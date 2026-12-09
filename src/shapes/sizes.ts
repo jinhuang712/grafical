@@ -22,6 +22,14 @@ export const SHAPE = {
   textPad: 8,
   /** Vertical padding inside a node, the room the checker allows above and below text (DECISIONS.md, "Defects owned by who can fix them"). */
   textPadY: 4,
+  /** How far the slanted sides of a parallelogram and a hexagon lean in, in px: less than portInset, so a port above or below meets a flat side. */
+  slant: 14,
+  /** Half the width of the round ends of a pipe. */
+  pipeEnd: 6,
+  /** The room a parallelogram, a hexagon and a pipe keep for their sides left and right of their text. */
+  sideRoom: 16,
+  /** Half the height of the wave at a document's foot. */
+  wave: 5,
   /** Half the height of a cylinder's elliptical lid and bottom. Its text sits up to half this lower, below the lid. */
   cylinderLid: 7,
   /** Half the height of the elliptical lid and bottom of a cylinder drawn as a legend sample. */

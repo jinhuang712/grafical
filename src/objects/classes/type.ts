@@ -37,7 +37,7 @@ const TYPE_FIELDS = {
     value: z.enum(Object.keys(SHAPES) as [Shape, ...Shape[]]),
     help: {
       words: "shape",
-      about: "a node's: box, pill, cylinder, diamond, small-diamond, dot or ring",
+      about: `a node's: ${Object.keys(SHAPES).join(", ")}`,
     },
   }),
   /** The radius of a node's corners where it draws a box. */
