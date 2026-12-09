@@ -11,7 +11,8 @@ import {
   widest as widestMargin,
 } from "../base/space.ts";
 import { columnOf, nodeOf } from "../grid/cells.ts";
-import { type PGroup, type PNode, reach } from "../place/across.ts";
+import type { PGroup, PNode } from "../place/across.ts";
+import { reach } from "../place/group-frames.ts";
 import { type DrawnEdge, thingsOf } from "../scene/things.ts";
 import { firstOnHead, type forbidden, hitsTaken, type Taken } from "./bars.ts";
 

@@ -14,7 +14,7 @@ import {
   widestEntry,
 } from "../labels/legend.ts";
 import { measureText } from "../labels/text.ts";
-import { outsideOf } from "../place/across.ts";
+import { outsideOf } from "../place/group-frames.ts";
 import type { PlacedText, SceneLegendItem } from "../scene/scene.ts";
 import type { across } from "./across.ts";
 

@@ -10,7 +10,7 @@ import { firstClear } from "../base/along.ts";
 import { alignedIn, empty, lineHeight, placeLine, placeLines } from "../base/lines.ts";
 import { BAND, GROUP, LANE } from "../base/sizes.ts";
 import { ceil4 } from "../base/snap.ts";
-import { atSide, outsideOf } from "../place/across.ts";
+import { atSide, outsideOf } from "../place/group-frames.ts";
 import { trackLead } from "../route/gutter-height.ts";
 import { assemble } from "../route/index.ts";
 import type {
