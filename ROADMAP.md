@@ -428,10 +428,11 @@ Once the work of [A good picture with nothing tuned](#a-good-picture-with-nothin
 
 - ⬜ [0.1.0](RELEASES.md#v0-1-0)
 
-**Shaped by** (2):
+**Shaped by** (3):
 
 - [Models draw first, and the release holds what the MVP bar needs](DECISIONS.md#models-draw-first-and-the-release-holds)
 - [The default look and the shapes come before the rest of the round](DECISIONS.md#the-default-look-and-the-shapes-come)
+- [One bar for the code](DECISIONS.md#one-bar-for-the-code)
 
 **Must pass** (2):
 

@@ -16,20 +16,22 @@ The owner decides what `grafical` is, so a change to what it can do starts with 
 - No option without a second value.
 - Do not refactor unrelated code in passing.
   - Note it and change it in its own step.
-- Code in `src/` meets a bar of two levels, which the owner set on 2026-11-13, with lines as Biome counts them:
+- The code meets one bar, as decision [One bar for the code](DECISIONS.md#one-bar-for-the-code) records:
 
-  | Smell | Warning | Alarm |
-  |---|---|---|
-  | a function | over 50 lines | over 100 lines |
-  | a file | over 300 lines | over 500 lines |
-  | a number | a named number with no reason given | a bare number, as Biome's `noMagicNumbers` finds it |
+  | Smell | Soft limit | Hard limit | Checked by |
+  |---|---|---|---|
+  | a function | over 50 lines | over 100 lines | Biome · `broom` |
+  | a file | over 300 lines | over 500 lines | Biome · `broom` |
+  | a function's complexity | over 10 | over 20 | `broom` |
+  | a number | named with no reason given | bare | a reader · Biome's `noMagicNumbers` |
 
-  - An alarm fails `pnpm test`, through `test/code/alarms.test.ts` and `biome.alarm.json`.
-    - `test/code/alarms.txt` holds the alarms of 2026-11-13, and each may only go down.
-    - Save the shorter list with `UPDATE_ALARMS=1 pnpm test test/code/alarms.test.ts` in the commit that clears an alarm.
-  - A warning prints on `pnpm lint` through `biome.warn.json`, and it fails nothing.
-    - Each checkpoint's clean-up lowers the count of warnings, and no change raises it.
-  - Clean up of [A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned) clears every smell the `broom` plugin finds as well, as decision [Every smell `broom` finds is cleared before the work goes on](DECISIONS.md#every-smell-broom-finds-is-cleared) records, and its limits are stricter.
+  - Biome checks `src/` and counts every line.
+    - A hard limit fails `pnpm test` through `test/code/alarms.test.ts` and `biome.alarm.json`.
+    - A soft one prints on `pnpm lint` through `biome.warn.json`.
+  - The `broom` plugin checks `src/`, `bench/` and `test/` at every commit made with it, and counts the lines that hold code.
+    - `.broom.json` gives it the bar's numbers, and its own defaults hold for the rest, such as nesting and repeated blocks.
+    - A test file may be twice as long as a file of code.
+  - No change raises a count, and each checkpoint's clean-up clears every soft limit and every smell, as decision [Every smell `broom` finds is cleared before the work goes on](DECISIONS.md#every-smell-broom-finds-is-cleared) records.
   - A named number says what it holds and why it has its value, which a reader checks since no tool can.
 - A runtime dependency is under one of these licenses: MIT · ISC · BSD · MPL-2.0.
   - `test/docs/licenses.test.ts` checks every installed one.

@@ -116,7 +116,8 @@ Decisions
     ├── 95 The file and the model in the code are one thing in two forms — The file and the model in the code are one thing in two forms: each object of the code is a block of the file, with the block's attributes and its references, and nothing more  [the-file-and-the-model-in-the-code-are]
     ├── 96 A command runs on one context, and a typed path meets its folder only at the disk — A command is a function of one context that gives back its exit code  [a-command-runs-on-one-context-and-a]
     ├── 97 Each drawn thing is one of five things, and every part asks by them — Each sort of drawn thing says once which of five things it is, and its footprint is the box it draws  [each-drawn-thing-is-one-of-five-things]
-    └── 98 What a drawn thing keeps off follows where its place comes from — Each drawn thing has one of three tiers by where its place comes from  [what-a-drawn-thing-keeps-off-follows]
+    ├── 98 What a drawn thing keeps off follows where its place comes from — Each drawn thing has one of three tiers by where its place comes from  [what-a-drawn-thing-keeps-off-follows]
+    └── 101 One bar for the code — CONTRIBUTING and broom hold one set of limits, the stricter of each, and every soft limit is cleared  [one-bar-for-the-code]
 ```
 
 ---
@@ -4719,6 +4720,42 @@ The same nodes and edges then went from 16 crossings to 1 with one `node --move`
 **Consequences**
 
 Which shapes are missing is chosen without a run for each kind of diagram. The floor, the headroom and the red line stay unmeasured until a round runs. A weak model's picture may look better and still be tangled until the check before stopping is built.
+
+**Shapes** (1):
+
+- 🟨 [A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
+
+---
+
+<a id="one-bar-for-the-code"></a>
+## 101 One bar for the code
+
+`one-bar-for-the-code` · #the-code
+
+CONTRIBUTING and broom hold one set of limits, the stricter of each, and every soft limit is cleared
+
+Decided: 2026-12-09, as number 159
+
+**The problem**
+
+Two bars measured the code. CONTRIBUTING held one of two levels that the owner set on 2026-11-13, checked by Biome in `src/`, and decision [Every smell `broom` finds is cleared before the work goes on](#every-smell-broom-finds-is-cleared) cleared every smell that `broom` finds, with limits of its own. CONTRIBUTING called `broom`'s limits the stricter, and for files they were not: 20 files of `src/` were over its 300 lines while `broom` found none over its 400, and the clean-up of [A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned) left those 20 warnings standing. The bar of 2026-11-13 also asked each clean-up only to lower the count of warnings, while the decision of 2026-11-19 cleared every smell.
+
+**The choice**
+
+- The code meets one bar, written in CONTRIBUTING alone, and `.broom.json` gives `broom` the same numbers.
+- Each limit takes the stricter value of the two: a function over 50 lines and over 100 · a file over 300 lines and over 500 · a complexity over 10 and over 20.
+- Every soft limit is cleared as a smell is, so the 20 files over 300 lines are split by what they hold.
+- `pnpm test` fails on any hard limit Biome finds in `src/`, with no saved list of alarms, since none is left.
+
+**Not chosen**
+
+- `broom`'s limits for files, 400 and 1000 lines: about 6 files would have been split where 20 are.
+- Two bars side by side: two numbers for one question give two answers.
+
+**Consequences**
+
+- Biome counts every line of a file and `broom` only the lines that hold code, so in `src/` Biome's count binds first, and in `bench/` and `test/` `broom`'s.
+- Complexity, nesting, parameters and repeated blocks are checked by `broom` alone, at every commit made with it.
 
 **Shapes** (1):
 
