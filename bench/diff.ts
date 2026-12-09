@@ -189,6 +189,20 @@ export interface DiffOptions {
   cwd: string;
 }
 
+/** The signals that stop a run, after which its worktree at <ref> must not stay registered. */
+const STOPS = ["SIGINT", "SIGTERM", "SIGHUP"] as const;
+
+/** Removes the worktree at <ref> and the scratch folder once, whether the run ends or is stopped. */
+function cleaner(cwd: string, old: string, tmp: string): () => void {
+  let done = false;
+  return () => {
+    if (done) return;
+    done = true;
+    execFileSync("git", ["worktree", "remove", "--force", old], { cwd, stdio: "ignore" });
+    rmSync(tmp, { recursive: true, force: true });
+  };
+}
+
 /** Runs the whole comparison and returns the records to print. */
 export async function runDiff(o: DiffOptions): Promise<string[]> {
   const main = mainCheckout(o.cwd);
@@ -199,6 +213,13 @@ export async function runDiff(o: DiffOptions): Promise<string[]> {
     encoding: "utf8",
   }).trim();
   execFileSync("git", ["worktree", "add", "--detach", old, o.ref], { cwd: o.cwd, stdio: "ignore" });
+  const clean = cleaner(o.cwd, old, tmp);
+  // A stopped run cleans up, then stops as the signal asked, since `once` has taken the listener off.
+  const stop = (signal: NodeJS.Signals) => {
+    clean();
+    process.kill(process.pid, signal);
+  };
+  for (const s of STOPS) process.once(s, stop);
   try {
     const modules = join(main, "node_modules");
     if (existsSync(modules)) symlinkSync(modules, join(old, "node_modules"));
@@ -219,7 +240,7 @@ export async function runDiff(o: DiffOptions): Promise<string[]> {
     }
     return lines;
   } finally {
-    execFileSync("git", ["worktree", "remove", "--force", old], { cwd: o.cwd, stdio: "ignore" });
-    rmSync(tmp, { recursive: true, force: true });
+    for (const s of STOPS) process.off(s, stop);
+    clean();
   }
 }
