@@ -14,7 +14,8 @@ import { columnOf, nodeOf } from "../grid/cells.ts";
 import type { PGroup, PNode } from "../place/across.ts";
 import { reach } from "../place/group-frames.ts";
 import { type DrawnEdge, thingsOf } from "../scene/things.ts";
-import { firstOnHead, type forbidden, hitsTaken, type Taken } from "./bars.ts";
+import { firstOnHead, hitsTaken, type Taken } from "./bands.ts";
+import type { forbidden } from "./forbidden.ts";
 
 type Barred = ReturnType<typeof forbidden>;
 type BandLayer = Barred["bandLayers"] extends Map<number, infer B> ? B : never;
