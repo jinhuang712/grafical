@@ -29,3 +29,15 @@ Cost: one chain runs first, and the owner approves the total from its real cost 
 - The harness found grafical in 1 of its 23 Bash calls, which ran 108 commands, since the agent called it through a shell function. The harness now logs each command (specs/benchmark.md, "What each step records").
 - The numbers of this chain come from a replay of its Bash commands with the log, which gave the same diagram file after each of the 9 steps: 108 commands, 70 edits, 4 refused. Its `metrics.json` keeps the old counts.
 - p1g counted Bash calls and this round counts commands, so their shares of refused calls do not compare. In p1g too, 10 of the 46 grafical steps hold a call that the old counter could not see or read, by a search of the transcripts for shell functions, `./bin/grafical` and `/dev/null`.
+
+## Stopped after the first chain
+
+On 2026-12-09 the owner looked at the first chain and chose to improve the tool before more models draw (DECISIONS.md, "The default look and the shapes come before the rest of the round"). The other 48 chains did not run.
+
+The draft recomposed with grafical's own commands, with the same nodes and edges:
+
+| | Crossings | Bends | Width |
+|---|---|---|---|
+| Haiku's draft | 16 | 38 | 824 px |
+| one `node --move` of the stores and the outside systems into one layer | 1 | 22 | 1232 px |
+| six commands | 0 | 18 | 1344 px |

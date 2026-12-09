@@ -15,7 +15,8 @@ Decisions
 │   ├── 6 The evaluation answers five questions, and the owner judges how good a picture is — The evaluation answers five questions  [the-evaluation-answers-five-questions]
 │   ├── 7 An agent learns from the tool's answers and its own looking, before the help and the guides — The best way is the run itself: prompts · warnings · errors  [an-agent-learns-from-the-tool-s-answers]
 │   ├── 8 A feature is weighed by its class and not by a measure — Every feature and sub-feature carries one of five classes, and the owner gives it: must have: the basic needs to draw at all. magical: it changes what `grafical` can be. better to have: it draws better, more or more finely. …  [a-feature-is-weighed-by-its-class-and]
-│   └── 99 Models draw first, and the release holds what the MVP bar needs — The roadmap measures before it builds, and looks come after the release  [models-draw-first-and-the-release-holds]
+│   ├── 99 Models draw first, and the release holds what the MVP bar needs — The roadmap measures before it builds, and looks come after the release  [models-draw-first-and-the-release-holds]
+│   └── 100 The default look and the shapes come before the rest of the round — The first chain showed enough, so the tool is improved before more models draw  [the-default-look-and-the-shapes-come]
 ├── #who-owns-what
 │   ├── 9 A fact is the agent's and a coordinate is the engine's — What a fact can state is the agent's: content · structure · size · room · look  [a-fact-is-the-agent-s-and-a-coordinate]
 │   ├── 10 Curation stays with the agent — The agent decides what a diagram holds: what to merge · what to leave out · the order of the layers · how to split a wide layer  [curation-stays-with-the-agent]
@@ -4680,9 +4681,45 @@ Five checkpoints of building stood before the first round that asks a model to d
 
 **Consequences**
 
-The first pictures may look bad, since nothing was tuned for them. A round at the end of each checkpoint costs money and the owner's time. 0.1.0 ships with the looks it has today. A copied picture that needs a look brings it forward.
+Since the same day the default look and the new shapes come before the rest of the first round, as [The default look and the shapes come before the rest of the round](#the-default-look-and-the-shapes-come) records. The first pictures may look bad, since nothing was tuned for them. A round at the end of each checkpoint costs money and the owner's time. 0.1.0 ships with the looks it has today. A copied picture that needs a look brings it forward.
 
 **Shapes** (2):
 
 - 🟨 [A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
 - ⬜ [0.1.0](RELEASES.md#v0-1-0)
+
+---
+
+<a id="the-default-look-and-the-shapes-come"></a>
+## 100 The default look and the shapes come before the rest of the round
+
+`the-default-look-and-the-shapes-come` · #what-grafical-is-for
+
+The first chain showed enough, so the tool is improved before more models draw
+
+Decided: 2026-12-09, as number 158
+
+**The problem**
+
+[Models draw first, and the release holds what the MVP bar needs](#models-draw-first-and-the-release-holds) put a round of 49 chains first. Its first chain ran: Haiku used today's commands with 4 of 108 refused, and its picture had 16 crossings. The owner held that drawing more times would not make it good, and that the tool needs more work.
+
+The same nodes and edges then went from 16 crossings to 1 with one `node --move`, and to 0 with six commands, so the picture lacked composition and no routing. The agent had given the stores and the outside systems a layer each, by what they are and not by who calls them. One answer brought it 72 warnings, 18 of them for nodes whose edges came later in the same call, and it cut the counts off the render with `tail`.
+
+**The choice**
+
+- The other 48 chains of round p2a do not run now.
+- The default look and the new shapes come first.
+- The check before stopping stays where it was, in [Commands an agent learns from](ROADMAP.md#commands-an-agent-learns-from).
+
+**Not chosen**
+
+- The check before stopping first, with trial drafts by Haiku for up to $1: it was recommended, since a tangled picture stays tangled in any look.
+- The rest of the round with Opus 5.5 or Fable 5.2 beside Haiku.
+
+**Consequences**
+
+Which shapes are missing is chosen without a run for each kind of diagram. The floor, the headroom and the red line stay unmeasured until a round runs. A weak model's picture may look better and still be tangled until the check before stopping is built.
+
+**Shapes** (1):
+
+- 🟨 [A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)

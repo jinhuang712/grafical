@@ -340,20 +340,7 @@ Once the work of [Drawing more](#drawing-more) is done, its code is made easy to
 
 a picture worth keeping from facts alone
 
-A diagram whose agent sets no look comes out worth keeping, and a node takes the shape its kind of diagram gives it by convention. The owner made this the most urgent work on 2026-11-12, after ranking two pictures in a tuned look above two in the default look. Neither the default look nor the new shapes are designed, so each starts with its design.
-
-**Models draw first** ⬜
-
-Models draw with today's commands, and the owner looks before more is built. The last runs of an agent are of 2026-11-06, and the command line was rebuilt on 2026-11-10, so the order of all later work rests on no run.
-
-1. [A round with today's commands](ISSUES.md#a-round-with-today-s-commands): the weakest model on sale draws the basic tasks, and the weakest and the strongest each draw the brief of 50 components.
-2. [Pages for the owner's verdicts](ISSUES.md#pages-for-the-owner-s-verdicts): the owner looks.
-3. [A round answers what agents lack and what a picture costs](ISSUES.md#a-round-answers-what-agents-lack-and): what the runs say.
-4. One run for each kind of diagram, which shows the shapes that are missing.
-
-The same small round runs again at the end of this checkpoint, of [Commands an agent learns from](#commands-an-agent-learns-from) and of [Layout](#layout-checkpoint). The owner approves the cost of each round first.
-
-**Exit criteria:** the owner has looked at the pictures, and the order of the later work was read again against them.
+A diagram whose agent sets no look comes out worth keeping, and a node takes the shape its kind of diagram gives it by convention. The owner made this the most urgent work on 2026-11-12, after ranking two pictures in a tuned look above two in the default look. The look was settled in November and the new shapes are not designed yet.
 
 **The default look** 🟨
 
@@ -369,7 +356,7 @@ The default stylesheet draws a picture worth keeping from facts alone. The owner
 
 **More shapes** ⬜
 
-A node takes more of the shapes that diagrams use by convention, each read apart at a glance from the shapes there are. The first runs say which shapes are missing.
+A node takes more of the shapes that diagrams use by convention, each read apart at a glance from the shapes there are.
 
 **Exit criteria:**
 
@@ -381,6 +368,18 @@ A node takes more of the shapes that diagrams use by convention, each read apart
 An agent is told each fault of 2026-11-12 that a measure can state. The first drafts show whether a warning sounds on a picture with nothing to mend.
 
 **Exit criteria:** none yet.
+
+**A round with today's commands** ⏸️
+
+Models draw with today's commands, and the owner looks. Its first chain ran on 2026-12-09, and the rest waits for the default look and the new shapes, as decision [The default look and the shapes come before the rest of the round](DECISIONS.md#the-default-look-and-the-shapes-come) records.
+
+1. [A round with today's commands](ISSUES.md#a-round-with-today-s-commands): the weakest model on sale draws the basic tasks, and the weakest and the strongest each draw the brief of 50 components.
+2. [Pages for the owner's verdicts](ISSUES.md#pages-for-the-owner-s-verdicts): the owner looks.
+3. [A round answers what agents lack and what a picture costs](ISSUES.md#a-round-answers-what-agents-lack-and): what the runs say.
+
+The same small round runs again at the end of [Commands an agent learns from](#commands-an-agent-learns-from) and of [Layout](#layout-checkpoint). The owner approves the cost of each round first.
+
+**Exit criteria:** the owner has looked at the pictures, and the order of the later work was read again against them.
 
 **Clean up** 🟨
 
@@ -395,11 +394,11 @@ Once the work of [A good picture with nothing tuned](#a-good-picture-with-nothin
 **Delivers** (31):
 
 - ⬜ [More shapes](FEATURES.md#more-shapes)
+- ⬜ [Two defaults that mislead: `compact` on a node and the heavy arrowhead](ISSUES.md#two-defaults-that-mislead)
 - ✅ [Colors by hue](FEATURES.md#colors-by-hue)
 - ✅ [A default look that needs no tuning](FEATURES.md#a-default-look-that-needs-no-tuning)
 - ⬜ [The faults a reader meets](FEATURES.md#the-faults-a-reader-meets)
 - ⬜ [Pages for the owner's verdicts](ISSUES.md#pages-for-the-owner-s-verdicts)
-- ⬜ [Two defaults that mislead: `compact` on a node and the heavy arrowhead](ISSUES.md#two-defaults-that-mislead)
 - ⬜ [A round with today's commands](ISSUES.md#a-round-with-today-s-commands)
 - 🟨 [Every smell `broom` finds is cleared](ISSUES.md#every-smell-broom-finds-is-cleared-issue)
 - ⬜ [A round answers what agents lack and what a picture costs](ISSUES.md#a-round-answers-what-agents-lack-and)
@@ -430,9 +429,10 @@ Once the work of [A good picture with nothing tuned](#a-good-picture-with-nothin
 
 - ⬜ [0.1.0](RELEASES.md#v0-1-0)
 
-**Shaped by** (1):
+**Shaped by** (2):
 
 - [Models draw first, and the release holds what the MVP bar needs](DECISIONS.md#models-draw-first-and-the-release-holds)
+- [The default look and the shapes come before the rest of the round](DECISIONS.md#the-default-look-and-the-shapes-come)
 
 **Must pass** (2):
 

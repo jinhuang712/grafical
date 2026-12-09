@@ -91,9 +91,8 @@ Issues
 
 - 🟨 [A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
 
-**Blocks** (2):
+**Blocks** (1):
 
-- ⬜ [More shapes](FEATURES.md#more-shapes)
 - ⬜ [The faults a reader meets](FEATURES.md#the-faults-a-reader-meets)
 
 ---
@@ -564,6 +563,11 @@ Where a node sits beside another · where notes and step badges sit.
     - The task A check before stopping of A check before stopping of [Commands an agent learns from](ROADMAP.md#commands-an-agent-learns-from).
     - [A skill for agents](FEATURES.md#a-skill-for-agents), which meets an agent before the help does.
   - Whether these guide agents well shows in the tags of [A round answers what agents lack and what a picture costs](#a-round-answers-what-agents-lack-and), such as what an agent read and whether an answer helped.
+  - What the first chain of round p2a showed on 2026-12-09, for the check before stopping:
+    - The agent looked at its picture once, saw that edges cross and stopped, as the drafts of 2026-10-12 did.
+    - One `node --move` would have taken 16 crossings to 1, and no answer said that the order of one layer held 15 of them.
+    - One answer brought 72 warnings in 75% of its text, and 18 were `lonely-node` for nodes whose edges came later in the same call.
+    - The counts stand at the head of what `render` prints, and the agent read only its last 20 lines.
 - **Created**: 2026-11-13
 - **Found**: the owner, talking through the help's example, 2026-11-13.
 - **Next**: agree what each does, then what each holds.

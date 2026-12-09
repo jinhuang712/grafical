@@ -552,20 +552,7 @@ link: watches goals-o3-a-basic-diagram-from-a-weak
 link: watches goals-t2-the-red-line
 
 ---
-A diagram whose agent sets no look comes out worth keeping, and a node takes the shape its kind of diagram gives it by convention. The owner made this the most urgent work on 2026-11-12, after ranking two pictures in a tuned look above two in the default look. Neither the default look nor the new shapes are designed, so each starts with its design.
-
-**Models draw first** ⬜
-
-Models draw with today's commands, and the owner looks before more is built. The last runs of an agent are of 2026-11-06, and the command line was rebuilt on 2026-11-10, so the order of all later work rests on no run.
-
-1. [[a-round-with-today-s-commands]]: the weakest model on sale draws the basic tasks, and the weakest and the strongest each draw the brief of 50 components.
-2. [[pages-for-the-owner-s-verdicts]]: the owner looks.
-3. [[a-round-answers-what-agents-lack-and]]: what the runs say.
-4. One run for each kind of diagram, which shows the shapes that are missing.
-
-The same small round runs again at the end of this checkpoint, of [[commands-an-agent-learns-from]] and of [[layout-checkpoint]]. The owner approves the cost of each round first.
-
-**Exit criteria:** the owner has looked at the pictures, and the order of the later work was read again against them.
+A diagram whose agent sets no look comes out worth keeping, and a node takes the shape its kind of diagram gives it by convention. The owner made this the most urgent work on 2026-11-12, after ranking two pictures in a tuned look above two in the default look. The look was settled in November and the new shapes are not designed yet.
 
 **The default look** 🟨
 
@@ -581,7 +568,7 @@ The default stylesheet draws a picture worth keeping from facts alone. The owner
 
 **More shapes** ⬜
 
-A node takes more of the shapes that diagrams use by convention, each read apart at a glance from the shapes there are. The first runs say which shapes are missing.
+A node takes more of the shapes that diagrams use by convention, each read apart at a glance from the shapes there are.
 
 **Exit criteria:**
 
@@ -593,6 +580,18 @@ A node takes more of the shapes that diagrams use by convention, each read apart
 An agent is told each fault of 2026-11-12 that a measure can state. The first drafts show whether a warning sounds on a picture with nothing to mend.
 
 **Exit criteria:** none yet.
+
+**A round with today's commands** ⏸️
+
+Models draw with today's commands, and the owner looks. Its first chain ran on 2026-12-09, and the rest waits for the default look and the new shapes, as decision [[the-default-look-and-the-shapes-come]] records.
+
+1. [[a-round-with-today-s-commands]]: the weakest model on sale draws the basic tasks, and the weakest and the strongest each draw the brief of 50 components.
+2. [[pages-for-the-owner-s-verdicts]]: the owner looks.
+3. [[a-round-answers-what-agents-lack-and]]: what the runs say.
+
+The same small round runs again at the end of [[commands-an-agent-learns-from]] and of [[layout-checkpoint]]. The owner approves the cost of each round first.
+
+**Exit criteria:** the owner has looked at the pictures, and the order of the later work was read again against them.
 
 **Clean up** 🟨
 
@@ -1414,8 +1413,6 @@ was: the-first-numbers
 tag: bench
 
 tag: command-use
-
-link: blocks more-shapes
 
 link: blocks the-faults-a-reader-meets
 
@@ -9768,6 +9765,11 @@ rank: zzzzzzzzzzzzzzzzzzzk
     - The task A check before stopping of A check before stopping of [[commands-an-agent-learns-from]].
     - [[a-skill-for-agents]], which meets an agent before the help does.
   - Whether these guide agents well shows in the tags of [[a-round-answers-what-agents-lack-and]], such as what an agent read and whether an answer helped.
+  - What the first chain of round p2a showed on 2026-12-09, for the check before stopping:
+    - The agent looked at its picture once, saw that edges cross and stopped, as the drafts of 2026-10-12 did.
+    - One `node --move` would have taken 16 crossings to 1, and no answer said that the order of one layer held 15 of them.
+    - One answer brought 72 warnings in 75% of its text, and 18 were `lonely-node` for nodes whose edges came later in the same call.
+    - The counts stand at the head of what `render` prints, and the agent read only its last 20 lines.
 - **Created**: 2026-11-13
 - **Found**: the owner, talking through the help's example, 2026-11-13.
 - **Next**: agree what each does, then what each holds.
@@ -11316,7 +11318,7 @@ Five checkpoints of building stood before the first round that asks a model to d
 
 **Consequences**
 
-The first pictures may look bad, since nothing was tuned for them. A round at the end of each checkpoint costs money and the owner's time. 0.1.0 ships with the looks it has today. A copied picture that needs a look brings it forward.
+Since the same day the default look and the new shapes come before the rest of the first round, as [[the-default-look-and-the-shapes-come]] records. The first pictures may look bad, since nothing was tuned for them. A round at the end of each checkpoint costs money and the owner's time. 0.1.0 ships with the looks it has today. A copied picture that needs a look brings it forward.
 
 == more-combinations-of-operations
 kind: feature
@@ -11370,6 +11372,8 @@ class: good-to-have
 parent: nodes
 
 rank: q
+
+step: i
 
 tag: more-shapes
 
@@ -18049,6 +18053,43 @@ Every operation is a command, and every write reports what it changed, so that t
   - [[spec-architecture]]
   - [[spec-answers]]
 
+== the-default-look-and-the-shapes-come
+kind: decision
+
+title: The default look and the shapes come before the rest of the round
+
+summary: The first chain showed enough, so the tool is improved before more models draw
+
+rank: zzzzzzzzzzzzzzzzzzzzzl
+
+tag: what-grafical-is-for
+
+link: shapes a-good-picture-with-nothing-tuned
+
+---
+Decided: 2026-12-09, as number 158
+
+**The problem**
+
+[[models-draw-first-and-the-release-holds]] put a round of 49 chains first. Its first chain ran: Haiku used today's commands with 4 of 108 refused, and its picture had 16 crossings. The owner held that drawing more times would not make it good, and that the tool needs more work.
+
+The same nodes and edges then went from 16 crossings to 1 with one `node --move`, and to 0 with six commands, so the picture lacked composition and no routing. The agent had given the stores and the outside systems a layer each, by what they are and not by who calls them. One answer brought it 72 warnings, 18 of them for nodes whose edges came later in the same call, and it cut the counts off the render with `tail`.
+
+**The choice**
+
+- The other 48 chains of round p2a do not run now.
+- The default look and the new shapes come first.
+- The check before stopping stays where it was, in [[commands-an-agent-learns-from]].
+
+**Not chosen**
+
+- The check before stopping first, with trial drafts by Haiku for up to $1: it was recommended, since a tangled picture stays tangled in any look.
+- The rest of the round with Opus 5.5 or Fable 5.2 beside Haiku.
+
+**Consequences**
+
+Which shapes are missing is chosen without a run for each kind of diagram. The floor, the headroom and the red line stay unmeasured until a round runs. A weak model's picture may look better and still be tangled until the check before stopping is built.
+
 == the-diagram-file
 kind: feature
 
@@ -19318,6 +19359,8 @@ title: Two defaults that mislead: `compact` on a node and the heavy arrowhead
 status: agreed
 
 rank: zzzzzzzzz
+
+step: j
 
 was: compact-gives-a-node-more-room
 

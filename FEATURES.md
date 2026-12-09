@@ -513,10 +513,6 @@ Shapes past the seven `grafical` draws, for diagrams that use them by convention
 
 - 🟨 [A good picture with nothing tuned](ROADMAP.md#a-good-picture-with-nothing-tuned)
 
-**Blocked by** (1):
-
-- ⬜ [A round with today's commands](ISSUES.md#a-round-with-today-s-commands)
-
 **Shaped by** (1):
 
 - [A type sets a shape and a dash, and one object cannot change them](DECISIONS.md#a-type-sets-a-shape-and-a-dash-and-one)
