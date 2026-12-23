@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-l="zh">
+<head>
+<meta charset="utf-8">
+<title>grafical</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="面向 agents 的 AI native 画图方式。">
+<link rel="canonical" href="https://project.huangjin.online/grafical/">
+<link rel="icon" href="assets/icon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="grafical">
+<meta property="og:description" content="面向 agents 的 AI native 画图方式。">
+<meta property="og:url" content="https://project.huangjin.online/grafical/">
+<style>
+@font-face{font-family:'Instrument Sans';font-weight:400 700;font-display:swap;src:url(assets/fonts/instrument-sans.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'JetBrains Mono';font-weight:400 700;font-display:swap;src:url(assets/fonts/jetbrains-mono.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+:root{color-scheme:light;--bg:#fff;--ink:#22252B;--dim:#646B78;--line:#D9DDE5;--soft:#EFF1F6;--accent:#3F5BD8;--mark:#9AA6C4;--cbg:#F3F5F9;--cink:#22252B;--cline:#C6CCD9;--r:12px;--warn:#C6CCD9;--say:#EFF1F6;--sayink:#22252B;--sans:'Instrument Sans','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,'PingFang SC',monospace;--h1:700 54px/1.1 'Instrument Sans','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif;--h2:700 27px/1.35 'Instrument Sans','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 var(--sans);overflow-x:clip}
+:root[data-l=zh] .en,:root[data-l=en] .zh{display:none}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--mark);text-decoration-thickness:2px;text-underline-offset:.28em}
+a:hover{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:820px;margin:0 auto;padding:0 24px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:24px;padding-bottom:24px;font-size:15px}
+.bar nav{display:flex;align-items:center;gap:20px}
+.lang{display:flex;border:1px solid var(--line);border-radius:var(--r)}
+.lang button{border:0;background:none;color:inherit;font:inherit;font-size:14px;line-height:1;padding:9px 11px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.intro{padding-top:40px;padding-bottom:16px}
+.id{display:flex;align-items:center;gap:18px}
+.id .logo{width:60px;height:60px;flex:none;border-radius:var(--r);display:block;object-fit:contain}
+h1{margin:0;font:var(--h1);letter-spacing:-.02em;overflow-wrap:anywhere}
+.lead{margin:22px 0 0;font-size:20px;line-height:1.65;text-wrap:pretty}
+.facts{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:4px 22px;color:var(--dim);font-size:15px}
+section{padding:44px 0 0}
+h2{margin:0 0 14px;font:var(--h2);line-height:1.35}
+h3{margin:30px 0 8px;font-size:17px;line-height:1.5}
+p{margin:0 0 14px;text-wrap:pretty}
+.dim{color:var(--dim);font-size:15px}
+ul,ol{margin:0 0 16px;padding-left:1.3em}
+li{margin:6px 0}
+dl{margin:20px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 34px}
+dt{font-weight:700}
+dd{margin:2px 0 0;color:var(--dim)}
+code,pre,kbd{font-family:var(--mono)}
+:not(pre)>code{font-size:.9em;background:var(--soft);padding:.12em .36em;border-radius:4px;overflow-wrap:anywhere}
+figure{margin:18px 0}
+figcaption{color:var(--dim);font-size:14px;line-height:1.6;margin-top:8px}
+.cb{display:flex;align-items:flex-end;background:var(--cbg);color:var(--cink);border-radius:var(--r)}
+.code figcaption{margin:0 0 6px;color:inherit;font-weight:600}
+pre.w{white-space:pre-wrap;overflow-wrap:anywhere}
+.cb{gap:12px}
+pre{margin:0;flex:1;padding:16px 18px;font-size:14px;line-height:1.7;overflow-x:auto;tab-size:2}
+.copy{flex:none;margin:10px 10px 11px 0;white-space:nowrap;border:1px solid var(--cline);border-radius:var(--r);background:none;color:inherit;font:13px/1 var(--sans);padding:8px 10px;cursor:pointer}
+.copy:hover{background:var(--cink);color:var(--cbg)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.6;margin:14px 0}
+th,td{text-align:left;vertical-align:top;padding:10px 16px 10px 0;border-bottom:1px solid var(--line)}
+td:first-child code{white-space:nowrap}
+th{font-weight:600;color:var(--dim);font-size:14px}
+.pic img{width:100%;height:auto;border:1px solid var(--line);border-radius:var(--r);background:#fff}
+.wide svg{min-width:640px;width:100%;height:auto;display:block}
+.wideimg img{min-width:660px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+details{margin:14px 0}summary{cursor:pointer;font-weight:600}
+.note{border:1.5px solid var(--warn);border-radius:var(--r);padding:14px 18px;margin:22px 0;font-size:15px}
+.say{list-style:none;padding:0;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.say li{margin:0;background:var(--say);color:var(--sayink);border-radius:16px 16px 16px 4px;padding:9px 16px}
+.docs{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 34px}
+footer{margin-top:64px;border-top:1px solid var(--line);padding:22px 0 40px;color:var(--dim);font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
+@media(max-width:600px){.wrap{padding-left:18px;padding-right:18px}.intro{padding-top:18px}.lead{font-size:18px}dl,.docs,.pair{grid-template-columns:minmax(0,1fr)}.id .logo{width:48px;height:48px}pre{padding:14px}.cb{flex-direction:column;align-items:stretch;gap:0}.copy{align-self:flex-end;margin:0 10px 10px}section{padding-top:36px}.bar{padding-top:16px;padding-bottom:16px}.bar nav{gap:14px}table{min-width:520px}.t2{min-width:0}}
+.id .logo{border-radius:12px}.pair{grid-template-columns:448fr 736fr}.pair figure{margin:0 0 8px}@media(max-width:600px){.pair{grid-template-columns:minmax(0,1fr)}.pair figure:first-child{width:61%}}</style>
+<script>
+{
+let l;try{l=localStorage.getItem('lang')}catch{}
+l=l||(/^zh/i.test(navigator.language)?'zh':'en');
+const r=document.documentElement;r.dataset.l=l;r.lang=l==='zh'?'zh-CN':'en';
+}
+</script>
+</head>
+<body>
+<div class="top"><div class="wrap bar"><a href="https://huangjin.online/">huangjin.online</a><nav><a href="https://github.com/jinhuang712/grafical">GitHub</a><div class="lang" role="group" aria-label="Language"><button data-set="zh" lang="zh-CN">中文</button><button data-set="en" lang="en">EN</button></div></nav></div>
+<header class="wrap intro"><div class="id"><svg class="logo" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path fill="#2F6B5B" d="M0 0h16v16H0z"/><path fill="#fff" d="M1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM1 2h1v1h-1zM6 2h1v1h-1zM1 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM1 4h1v1h-1zM6 4h1v1h-1zM11 4h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM11 5h1v1h-1zM4 6h1v1h-1zM11 6h1v1h-1zM4 7h1v1h-1zM11 7h1v1h-1zM4 8h1v1h-1zM11 8h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM6 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM2 10h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM13 10h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM6 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM11 11h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM2 12h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM13 12h1v1h-1z"/></svg><h1>grafical</h1></div>
+<p class="lead"><span class="zh">面向 agents 的 AI native 画图方式。</span><span class="en">A diagram CLI tool that is AI native for agents.</span></p>
+<p class="facts"><span><span class="zh">SVG 与 PNG</span><span class="en">SVG and PNG</span></span><span><span class="zh">开发中，从源码安装</span><span class="en">In development, installed from source</span></span><span>MIT</span></p></header></div>
+<main class="wrap">
+<p><span class="zh">agent 每次用一条命令说明图里有什么：这个节点在哪一层，和谁相连。grafical 决定所有内容的位置，并在每次改动后重新排版。<strong>agent 从不写坐标。</strong></span><span class="en">An agent states what a diagram says, one command at a time: this node is in that layer, connected to that one. grafical decides where everything goes and lays the picture out again after every change. <strong>The agent never gives a coordinate.</strong></span></p>
+<figure class="pic wideimg"><div class="scroll" tabindex="0"><img class="zh" src="assets/pipeline.png" alt="grafical 的工作方式：agent 发送操作，grafical 校验并应用、排版和走线、检查，再把事实和计数返回给 agent" loading="lazy"><img class="en" src="assets/pipeline.png" alt="How grafical works: a coding agent sends operations, grafical validates and applies them, lays out and routes the picture, checks it, and sends facts and counts back" loading="lazy"></div><figcaption><span class="zh">这张图也是 grafical 自己画的。</span><span class="en">grafical drew this picture itself.</span></figcaption></figure>
+<section><h2><span class="zh">一步一步画出来</span><span class="en">Drawn step by step</span></h2>
+<p><span class="zh">对 agent 说一句“用 grafical 画出订单流程”就够了。它会这样画一个服务和它的数据库：</span><span class="en">Tell your agent to draw the order flow with grafical. This is how it draws a service and its database:</span></p>
+<figure class="code"><div class="cb"><pre tabindex="0"><code>grafical -f arch.grafical diagram --set --title "Order flow"
+grafical -f arch.grafical layer --set app,data
+grafical -f arch.grafical node --set api --label "Order API" --type service --layer app
+grafical -f arch.grafical node --set db --label Postgres --type store --layer data
+grafical -f arch.grafical edge --set api-db --from api --to db --label writes
+grafical -f arch.grafical render --png arch.png</code></pre><button class="copy" type="button"><span class="zh">复制</span><span class="en">Copy</span></button></div></figure>
+<p><span class="zh">以后要加一个缓存，只需再走两步。原有的节点保持所在的层和顺序：</span><span class="en">Adding a cache later takes two more steps. The nodes that were there keep their layers and their order:</span></p>
+<figure class="code"><div class="cb"><pre tabindex="0"><code>grafical -f arch.grafical node --set cache --label Redis --type store --layer data --after db
+grafical -f arch.grafical edge --set api-cache --from api --to cache --label reads</code></pre><button class="copy" type="button"><span class="zh">复制</span><span class="en">Copy</span></button></div></figure>
+<div class="pair"><figure class="pic "><img class="zh" src="assets/order-flow-before.png" alt="订单流程：Order API 写入 Postgres" loading="lazy"><img class="en" src="assets/order-flow-before.png" alt="Order flow: the Order API writes to Postgres" loading="lazy"><figcaption><span class="zh">加缓存之前</span><span class="en">Before</span></figcaption></figure><figure class="pic "><img class="zh" src="assets/order-flow-after.png" alt="加入缓存后：Order API 写入 Postgres，并从 Redis 读取" loading="lazy"><img class="en" src="assets/order-flow-after.png" alt="With a cache: the Order API writes to Postgres and reads from Redis" loading="lazy"><figcaption><span class="zh">加缓存之后</span><span class="en">After</span></figcaption></figure></div>
+</section>
+<section><h2><span class="zh">为什么不直接让 agent 写 SVG</span><span class="en">Why not let the agent write SVG</span></h2>
+<dl><div><dt><span class="zh">小步修改</span><span class="en">Small steps</span></dt><dd><span class="zh">每次改动就是一条命令，没有提到的内容保持不变。加上 <code>--try</code> 可以先看结果，不写入文件。</span><span class="en">Every change is one command, and it keeps every fact it does not name. <code>--try</code> shows the result and writes nothing.</span></dd></div><div><dt><span class="zh">排版交给引擎</span><span class="en">The engine does the dirty work</span></dt><dd><span class="zh">节点的大小、位置、间距和连线的走向都由引擎计算。</span><span class="en">It sizes, places and spaces every node, and it routes every edge.</span></dd></div><div><dt><span class="zh">错误当场拒绝</span><span class="en">Mistakes are refused at once</span></dt><dd><span class="zh">每次写入都会检查，并告诉 agent 修正所需的事实。</span><span class="en">Every write is checked for defects, and the agent gets the facts to fix them.</span></dd></div><div><dt><span class="zh">图保存在 git 里</span><span class="en">A file in git</span></dt><dd><span class="zh">一张图是一个 <code>.grafical</code> 文件，在任何机器上都生成相同的图片。<code>grafical diff</code> 可以查看改动。</span><span class="en">A diagram is one <code>.grafical</code> file, and it gives the same picture on any machine. <code>grafical diff</code> shows what changed.</span></dd></div><div><dt><span class="zh">agent 自己就能学会</span><span class="en">Agents learn it by themselves</span></dt><dd><span class="zh">运行 <code>grafical --help</code> 即可上手。每次回复只有事实和计数。</span><span class="en"><code>grafical --help</code> is all an agent needs. Every reply is facts and counts.</span></dd></div><div><dt><span class="zh">看着它画</span><span class="en">Watch it draw</span></dt><dd><span class="zh"><code>grafical view</code> 打开一个窗口，每次改动后自动刷新。</span><span class="en"><code>grafical view</code> opens a window that redraws on every change.</span></dd></div></dl>
+</section>
+<section><h2><span class="zh">安装</span><span class="en">Install</span></h2>
+<figure class="code"><div class="cb"><pre tabindex="0" class=w><code>git clone https://github.com/jinhuang712/grafical.git &amp;&amp; cd grafical &amp;&amp; pnpm install</code></pre><button class="copy" type="button"><span class="zh">复制</span><span class="en">Copy</span></button></div></figure>
+<p><span class="zh">从源码运行时，用 <code>node src/cli/main.ts</code> 代替 <code>grafical</code>。项目还没有发布正式版本。</span><span class="en">From a clone, write <code>node src/cli/main.ts</code> in place of <code>grafical</code>. There is no release yet.</span></p>
+</section>
+<section><h2><span class="zh">文档</span><span class="en">Docs</span></h2>
+<ul class=docs><li><a href="https://github.com/jinhuang712/grafical/blob/main/INSTALL.md"><span class="zh">安装要求与检查</span><span class="en">Requirements and checks</span></a></li><li><a href="https://github.com/jinhuang712/grafical/blob/main/CLI.md"><span class="zh">命令参考</span><span class="en">Command reference</span></a></li><li><a href="https://github.com/jinhuang712/grafical/blob/main/FEATURES.md"><span class="zh">功能与边界</span><span class="en">Features and limits</span></a></li><li><a href="https://github.com/jinhuang712/grafical/blob/main/PHILOSOPHY.md"><span class="zh">理念</span><span class="en">Philosophy</span></a></li><li><a href="https://github.com/jinhuang712/grafical/blob/main/specs/ARCHITECTURE.md"><span class="zh">架构</span><span class="en">Architecture</span></a></li><li><a href="https://github.com/jinhuang712/grafical/blob/main/ROADMAP.md"><span class="zh">路线图</span><span class="en">Roadmap</span></a></li></ul>
+</section>
+</main>
+<div class="wrap"><footer><span><a href="https://github.com/jinhuang712/grafical">github.com/jinhuang712/grafical</a></span><span>MIT</span></footer></div>
+<script>
+{
+const root=document.documentElement,btns=document.querySelectorAll('[data-set]');
+const show=l=>{root.dataset.l=l;root.lang=l==='zh'?'zh-CN':'en';btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===l))};
+btns.forEach(b=>b.addEventListener('click',()=>{show(b.dataset.set);try{localStorage.setItem('lang',b.dataset.set)}catch{}}));
+show(root.dataset.l);
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{
+const code=b.parentElement.querySelector('code'),old=b.innerHTML;
+try{await navigator.clipboard.writeText(code.dataset.copy||code.textContent);b.textContent=root.dataset.l==='zh'?'已复制':'Copied'}
+catch{getSelection().selectAllChildren(code);b.textContent=root.dataset.l==='zh'?'已选中':'Selected'}
+setTimeout(()=>b.innerHTML=old,1500)}));
+}
+</script>
+</body>
+</html>
